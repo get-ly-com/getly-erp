@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import AppShell from '@/components/AppShell';
+import Attachments from '@/components/Attachments';
 import Icon from '@/components/Icon';
 import CrmNav from '@/components/CrmNav';
 import { TagChips, useTags } from '@/components/Tags';
@@ -200,6 +201,8 @@ function DealApp() {
               </table>
             </div>
           )}
+
+          <div className="card no-print"><Attachments recordType="deal" recordId={deal.id} /></div>
 
           <Timeline key={quotes.length} links={{ deal_id: deal.id }} extra={[...moves, ...dateMoves]} />
 

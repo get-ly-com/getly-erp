@@ -17,7 +17,8 @@ export default function SchoolClass() {
   return <AppShell><ClassApp /></AppShell>;
 }
 
-type Student = { contact_id: string; name: string; email: string | null; phone: string | null; roll_no: string | null; customer_id: string | null; customer: string | null };
+type Student = { contact_id: string; name: string; email: string | null; phone: string | null; roll_no: string | null; customer_id: string | null; customer: string | null;
+  has_allergy?: boolean; allergy?: string | null };
 type Klass = { id: string; name: string; section: string | null; year_label: string | null; teacher: string | null; is_active: boolean; can_admin: boolean; students: Student[] };
 
 function ClassApp() {
@@ -135,7 +136,8 @@ function ClassApp() {
                   {klass.students.map((s) => (
                     <tr key={s.contact_id}>
                       <td className={st.wide}>{s.roll_no || '—'}</td>
-                      <td><Link href={`/saas/crm/contact/${s.contact_id}`}><strong>{s.name}</strong></Link></td>
+                      <td><Link href={`/saas/crm/contact/${s.contact_id}`}><strong>{s.name}</strong></Link>
+                        {s.has_allergy && <div><span className="badge overdue" title={s.allergy || undefined}>{s.allergy ? `Allergy: ${s.allergy}` : 'Has allergy: see nurse'}</span></div>}</td>
                       <td className={`muted small ${st.wide}`}>{[s.email, s.phone].filter(Boolean).join(' · ') || '—'}</td>
                       {klass.can_admin && (
                         <>

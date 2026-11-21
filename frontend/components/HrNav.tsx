@@ -34,6 +34,9 @@ export const SECTIONS = [
   { name: 'Roles and job descriptions', path: '/saas/hr/roles' },
   { name: 'Exit interviews', path: '/saas/hr/exit-interviews' },
   { name: 'Announcements', path: '/saas/hr/announcements' },
+  { name: 'Kudos', path: '/saas/hr/kudos' },
+  { name: 'People reports', path: '/saas/hr/reports' },
+  { name: 'My details', path: '/saas/hr/my-details' },
   { name: 'Settings', path: '/saas/hr/settings' }
 ];
 

@@ -3,6 +3,7 @@ import { useRouter } from 'next/router';
 import { ReactNode, createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { celebrate } from '@/components/Celebrate';
 import CommandPalette, { openPalette, rememberRecent } from '@/components/CommandPalette';
+import HelpDrawer from '@/components/HelpDrawer';
 import Icon from '@/components/Icon';
 import InstallAppButton from '@/components/InstallAppButton';
 import NotificationBell from '@/components/NotificationBell';
@@ -82,6 +83,8 @@ export default function AppShell({ children }: { children: ReactNode }) {
   const [collapsed, setCollapsed] = useState(false);
   const [drawer, setDrawer] = useState(false);
   const [help, setHelp] = useState(false);
+  // Product help drawer (migration 892): articles for this page, search, contact support
+  const [helpDrawer, setHelpDrawer] = useState(false);
 
   useEffect(() => {
     const load = async () => {
@@ -160,6 +163,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
   }, [drawer]);
 
   const showHelp = useCallback(() => setHelp(true), []);
+  const showHelpDrawer = useCallback(() => { setDrawer(false); setHelpDrawer(true); }, []);
   useShortcuts({ onHelp: showHelp });
 
   // Remember pages for the palette's "Recent" group
@@ -220,10 +224,10 @@ export default function AppShell({ children }: { children: ReactNode }) {
     <AccountContext.Provider value={account}>
       <a href="#main" className="skip-link">Skip to content</a>
       <div className={`shell ${collapsed ? 'is-collapsed' : ''} ${drawer ? 'drawer-open' : ''}`}>
-        <Sidebar me={me} collapsed={collapsed} onNavigate={() => setDrawer(false)} onHelp={showHelp} />
+        <Sidebar me={me} collapsed={collapsed} onNavigate={() => setDrawer(false)} onHelp={showHelpDrawer} />
         <div className="sidebar-scrim" onClick={() => setDrawer(false)} aria-hidden="true" />
         <div className="shell-body">
-          <TopBar me={me} onToggle={toggleSidebar} drawer={drawer} onHelp={showHelp} onSignOut={signOut} />
+          <TopBar me={me} onToggle={toggleSidebar} drawer={drawer} onHelp={showHelp} onHelpDrawer={showHelpDrawer} onSignOut={signOut} />
           <div className="shell-scroll">
             <main id="main" tabIndex={-1} className={`page ${role === 'viewer' ? 'read-only' : ''}`}><SupportBanner />{children}</main>
           </div>
@@ -231,6 +235,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
       </div>
       <CommandPalette onShortcuts={showHelp} />
       {help && <ShortcutsSheet onClose={() => setHelp(false)} />}
+      <HelpDrawer open={helpDrawer} onClose={() => setHelpDrawer(false)} onShortcuts={showHelp} />
     </AccountContext.Provider>
   );
 }
@@ -365,9 +370,9 @@ function Sidebar({ me, collapsed, onNavigate, onHelp }: { me: Me; collapsed: boo
         <ul>
           {NAV_FOOT.map(link)}
           <li>
-            <button type="button" className="side-link always" data-tip="Help and shortcuts" onClick={onHelp}>
+            <button type="button" className="side-link always" data-tip="Help" onClick={onHelp}>
               <Icon name="help" />
-              <span className="side-label">Help and shortcuts</span>
+              <span className="side-label">Help</span>
             </button>
           </li>
         </ul>
@@ -576,11 +581,12 @@ function SetupBar({ tenantId, onNavigate }: { tenantId: string; onNavigate: () =
   );
 }
 
-function TopBar({ me, onToggle, drawer, onHelp, onSignOut }: {
+function TopBar({ me, onToggle, drawer, onHelp, onHelpDrawer, onSignOut }: {
   me: Me;
   onToggle: () => void;
   drawer: boolean;
   onHelp: () => void;
+  onHelpDrawer: () => void;
   onSignOut: () => void;
 }) {
   const { pathname } = useRouter();
@@ -621,7 +627,7 @@ function TopBar({ me, onToggle, drawer, onHelp, onSignOut }: {
         <NotificationBell />
         <LanguageSwitcher />
         <ThemeMenu />
-        <AccountMenu me={me} onHelp={onHelp} onSignOut={onSignOut} />
+        <AccountMenu me={me} onHelp={onHelp} onHelpDrawer={onHelpDrawer} onSignOut={onSignOut} />
       </div>
     </header>
   );
@@ -675,7 +681,7 @@ function ThemeMenu() {
   );
 }
 
-function AccountMenu({ me, onHelp, onSignOut }: { me: Me; onHelp: () => void; onSignOut: () => void }) {
+function AccountMenu({ me, onHelp, onHelpDrawer, onSignOut }: { me: Me; onHelp: () => void; onHelpDrawer: () => void; onSignOut: () => void }) {
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   useDismiss(open, box, () => setOpen(false));
@@ -696,6 +702,7 @@ function AccountMenu({ me, onHelp, onSignOut }: { me: Me; onHelp: () => void; on
           </div>
           <div className="menu-sep" />
           <Link href="/saas/team" className="menu-item" onClick={() => setOpen(false)}><Icon name="settings" size={16} /><span>Team and settings</span></Link>
+          <button type="button" className="menu-item always" onClick={() => { setOpen(false); onHelpDrawer(); }}><Icon name="help" size={16} /><span>Help and support</span></button>
           <button type="button" className="menu-item always" onClick={() => { setOpen(false); onHelp(); }}><Icon name="keyboard" size={16} /><span>Keyboard shortcuts</span></button>
           <div className="menu-install"><InstallAppButton /></div>
           <div className="menu-sep" />

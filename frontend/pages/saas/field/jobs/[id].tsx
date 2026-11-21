@@ -5,6 +5,8 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import FieldAlerts from '@/components/FieldAlerts';
+import { JobEquipmentPanel } from '@/components/FieldEquipment';
+import { JobChargesPanel } from '@/components/FieldPriceBook';
 import FieldNav from '@/components/FieldNav';
 import {
   CancelModal, CompleteModal, GLYPHS, Glyph, JobForm, JobStatus, Priority, STATUS_LABELS, STATUS_TONE, ScheduleModal, SlaPill, Skills, TravelModal,
@@ -154,7 +156,9 @@ function JobApp() {
         <div className={s.col}>
           <FieldAlerts job={job} canEdit={canEdit} />
           <WorkPanel job={job} editable={canEdit && job.status !== 'cancelled'} onSaved={take} />
+          <JobChargesPanel job={job} editable={editable} onChanged={load} />
           <PartsPanel job={job} editable={editable} locations={overview?.locations || []} onSaved={take} />
+          <JobEquipmentPanel job={job} editable={canEdit && job.status !== 'cancelled'} />
           <PhotosPanel job={job} editable={canEdit && job.status !== 'cancelled'} onSaved={take} />
           <SignPanel job={job} editable={canEdit && job.status !== 'cancelled'} onSaved={take} />
         </div>

@@ -102,7 +102,12 @@ function ProjectsApp() {
           <h1>Projects</h1>
           <p className="muted">Plan the work, track every hour against it, and turn approved time into invoices.</p>
         </div>
-        {canEdit && <button className="primary" onClick={() => setAdding(true)}><Icon name="plus" size={16} /> New project</button>}
+        {canEdit && (
+          <div style={{ display: 'flex', gap: 'var(--s-2)', flexWrap: 'wrap' }}>
+            <Link href="/saas/projects/templates" className="button">From a template or copy</Link>
+            <button className="primary" onClick={() => setAdding(true)}><Icon name="plus" size={16} /> New project</button>
+          </div>
+        )}
       </div>
 
       <ErrorNotice message={error} onRetry={() => load()} />

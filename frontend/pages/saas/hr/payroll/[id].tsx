@@ -162,6 +162,8 @@ function PayRunApp() {
         </div>
       )}
 
+      {run.status !== 'void' && <HandoffCard handoff={run.handoff} draft={draft} />}
+
       {run.lines.length === 0 ? (
         <div className="card">
           <EmptyState icon="team" title="No one on this pay run"
@@ -227,6 +229,55 @@ function PayRunApp() {
           toast.success('Pay run paid', { detail: `${money(run.net)} of take-home pay is on its way. Payslips are ready.` });
           celebrate();
         }} />
+      )}
+    </div>
+  );
+}
+
+// Approved overtime and staff loan instalments this run brought in (migration 860), and the ones it left for later
+function HandoffCard({ handoff, draft }: { handoff: any; draft: boolean }) {
+  if (!handoff || typeof handoff !== 'object') return null;
+  const list = (value: any) => (Array.isArray(value) ? value : []);
+  const otPaid = list(handoff.overtime?.paid);
+  const otHeld = list(handoff.overtime?.held);
+  const lnDone = list(handoff.loans?.deducted);
+  const lnHeld = list(handoff.loans?.held);
+  if (!otPaid.length && !otHeld.length && !lnDone.length && !lnHeld.length) return null;
+  const hours = (n: any) => `${Number(n || 0)} h`;
+  const held = [
+    ...otHeld.map((item: any, i: number) => ({ key: `ot${i}`, who: item.employee, what: `Overtime, ${hours(item.hours)}`, reason: item.reason, link: '/saas/hr/overtime' })),
+    ...lnHeld.map((item: any, i: number) => ({ key: `ln${i}`, who: item.employee, what: `Staff loan, ${item.instalments} ${Number(item.instalments) === 1 ? 'instalment' : 'instalments'} (${money(item.amount)})`, reason: item.reason, link: '/saas/hr/loans' }))
+  ];
+  return (
+    <div className="card">
+      <h2 style={{ marginTop: 0 }}>Overtime and staff loans</h2>
+      <p className="muted small" style={{ marginTop: 0 }}>
+        {otPaid.length > 0 ? `${money(handoff.overtime?.amount)} of approved overtime for ${otPaid.length} ${otPaid.length === 1 ? 'person' : 'people'} is in additions. ` : ''}
+        {lnDone.length > 0 ? `${money(handoff.loans?.amount)} of loan repayments for ${lnDone.length} ${lnDone.length === 1 ? 'person' : 'people'} is in other deductions. ` : ''}
+        {handoff.at ? `Checked ${formatDate(handoff.at)}.` : ''}
+      </p>
+      {held.length > 0 && (
+        <>
+          <h3 style={{ marginBottom: 4 }}>Held for later ({held.length})</h3>
+          <p className="muted small" style={{ marginTop: 0 }}>
+            These stay approved or due and are not in this run. {draft ? 'Fix the reason, then recalculate to bring them in.' : 'They can go into the next run.'}
+          </p>
+          <div className="table-wrap">
+            <table>
+              <thead><tr><th>Person</th><th>Item</th><th>Why it was held</th><th><span className="sr-only">Open</span></th></tr></thead>
+              <tbody>
+                {held.map((item) => (
+                  <tr key={item.key}>
+                    <td className="wrap">{item.who || 'Someone'}</td>
+                    <td className="wrap">{item.what}</td>
+                    <td className="wrap">{item.reason ? item.reason.charAt(0).toUpperCase() + item.reason.slice(1) : '—'}</td>
+                    <td><Link href={item.link}>Open</Link></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
       )}
     </div>
   );

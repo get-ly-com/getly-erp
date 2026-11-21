@@ -2,6 +2,7 @@ import { useRouter } from 'next/router';
 import ErrorNotice from '@/components/ErrorNotice';
 import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
+import { DocumentFooter, DocumentPrintStyle, DocumentSeller, useDocumentBranding } from '@/components/BrandedDocument';
 import { PayStepper, monthName } from '@/components/HrForms';
 import HrNav from '@/components/HrNav';
 import Icon from '@/components/Icon';
@@ -20,6 +21,7 @@ function PayslipApp() {
   const [slip, setSlip] = useState<any>(null);
   const [detail, setDetail] = useState<any>(null);
   const [error, setError] = useState('');
+  const brand = useDocumentBranding();
 
   const load = () => { if (id) { setError(''); api.get(`/api/hr/payslips/${id}`).then(setSlip).catch((err) => setError(err.message)); } };
   useEffect(() => {
@@ -79,11 +81,12 @@ function PayslipApp() {
       {run.status === 'draft' && <p className="muted no-print"><span className="badge pending">Draft</span> This pay run is still a draft, so the payslip may change.</p>}
       {run.status === 'void' && <ErrorNotice message="This pay run was voided." />}
 
-      <article className={`card ${styles.slip}`} aria-label="Payslip">
+      <article className={`card ${styles.slip}`} aria-label="Payslip" style={brand ? { borderTop: `4px solid ${brand.accent_color}` } : undefined}>
+        <DocumentPrintStyle paper={brand?.paper} />
         <header className={styles.slipHead}>
           <div>
-            <div className={styles.slipTitle}>Payslip</div>
-            <p className={styles.slipCompany}>{company}</p>
+            <div className={styles.slipTitle}>{brand?.options?.payslip?.title || 'Payslip'}</div>
+            <DocumentSeller brand={brand} kind="payslip" fallbackName={company} compact />
             <div className="muted">{monthName(run.period_start)}</div>
           </div>
           <dl className={styles.slipMeta}>
@@ -131,6 +134,7 @@ function PayslipApp() {
           {pick('info').filter((row) => Number(row.value) === 0).map((row) => <div key={row.label} style={{ marginTop: 6 }}>{row.label}</div>)}
           {line.note && <div style={{ marginTop: 6, color: 'var(--text-2)' }}>{line.note}</div>}
         </footer>
+        <DocumentFooter brand={brand} kind="payslip" className={styles.slipFoot} />
       </article>
     </div>
   );

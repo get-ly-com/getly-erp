@@ -10,6 +10,7 @@ import NextActions from '@/components/NextActions';
 import RecordTimeline from '@/components/RecordTimeline';
 import { EmployeeChecklists } from '@/components/HrWork';
 import EmployeeOffboarding from '@/components/HrOffboarding';
+import { EmployeePersonal } from '@/components/HrPersonal';
 import Icon from '@/components/Icon';
 import Skeleton, { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -25,7 +26,7 @@ export default function EmployeePage() {
   return <AppShell><EmployeeApp /></AppShell>;
 }
 
-type Tab = 'overview' | 'activity' | 'leave' | 'pay' | 'goals' | 'checklists' | 'offboarding' | 'documents';
+type Tab = 'overview' | 'activity' | 'leave' | 'pay' | 'goals' | 'checklists' | 'offboarding' | 'documents' | 'personal';
 
 function EmployeeApp() {
   const router = useRouter();
@@ -138,7 +139,8 @@ function EmployeeApp() {
     ...(manager || isMe ? [{ id: 'goals' as Tab, label: 'Goals' }] : []),
     { id: 'checklists', label: 'Checklists' },
     ...(manager ? [{ id: 'offboarding' as Tab, label: 'Offboarding' }] : []),
-    ...(manager || isMe ? [{ id: 'documents' as Tab, label: 'Documents' }] : [])
+    ...(manager || isMe ? [{ id: 'documents' as Tab, label: 'Documents' }] : []),
+    ...(manager || isMe ? [{ id: 'personal' as Tab, label: 'Personal' }] : [])
   ];
   const shown = tabs.some((row) => row.id === tab) ? tab : 'overview';
 
@@ -311,6 +313,8 @@ function EmployeeApp() {
       {shown === 'goals' && (manager || isMe) && <EmployeeGoals employee={person} />}
 
       {shown === 'documents' && (manager || isMe) && <EmployeeDocuments employee={person} manager={manager} />}
+
+      {shown === 'personal' && (manager || isMe) && <EmployeePersonal employeeId={person.id} />}
 
       {editing && (
         <EmployeeForm initial={employeeForm(person)} people={people} onClose={() => setEditing(false)}

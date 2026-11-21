@@ -4,6 +4,7 @@ import { createPortal } from 'react-dom';
 import Icon from '@/components/Icon';
 import { api, money } from '@/lib/api';
 import { cachedGet } from '@/lib/cache';
+import { rpc } from '@/lib/db';
 import { Plan, checkPlan, looksLikeCommand, parseLocal } from '@/lib/commandParser';
 import { logCommand, logOutcome, planWithModel, prepare } from '@/lib/commandRun';
 import { intelligence } from '@/lib/intelligence';
@@ -17,7 +18,7 @@ import { isMac, store, trapTab, useReturnFocus, useScrollLock } from '@/lib/ui';
 const OPEN_EVENT = 'getly:palette';
 const RECENT_KEY = 'getly:recent';
 const MAX_RECENT = 5;
-const MAX_RECORDS = 12;
+const MAX_RECORDS = 18;
 
 export const openPalette = (query = '') => window.dispatchEvent(new CustomEvent(OPEN_EVENT, { detail: query }));
 
@@ -96,17 +97,26 @@ const THEME_ACTIONS: { pref: ThemePref; title: string; icon: string }[] = [
   { pref: 'system', title: 'Match the system theme', icon: 'monitor' }
 ];
 
+// Rows from core.search_records and the icon each kind shows with
+type SearchRow = { kind: string; id: string; title: string; hint: string; link: string; amount?: number | null; currency?: string | null };
+const SEARCH_KINDS: Record<string, string> = {
+  employee: 'hr', supplier: 'company', bill: 'invoice', purchase_order: 'item', project: 'projects', document: 'docs'
+};
+
 const searchRecords = async (text: string): Promise<Item[]> => {
   const needle = text.toLowerCase();
   const has = (...values: (string | null | undefined)[]) => values.some((value) => value && String(value).toLowerCase().includes(needle));
   // Each source is on its own: one that fails or is off limits is just left out
   const safe = <T,>(work: Promise<T>) => work.catch(() => null);
 
-  const [crm, invoices, customers, items] = await Promise.all([
+  const [crm, invoices, customers, items, more] = await Promise.all([
     safe(api.get(`/api/crm/search?q=${encodeURIComponent(text)}`)),
     safe(cachedGet('/api/accounting/invoices', 60_000)),
     safe(cachedGet('/api/accounting/customers', 60_000)),
-    safe(cachedGet('/api/inventory/items', 60_000))
+    safe(cachedGet('/api/inventory/items', 60_000)),
+    // Employees, suppliers, bills, purchase orders, projects and documents. The server only
+    // returns records this person is allowed to open.
+    safe(rpc<SearchRow[]>('core', 'search_records', { p_q: text }))
   ]);
 
   const found: Item[] = [];
@@ -132,7 +142,22 @@ const searchRecords = async (text: string): Promise<Item[]> => {
       id: `item:${row.id}`, group: 'Records', title: row.name, hint: `Item${row.sku ? ` · ${row.sku}` : ''}`, icon: 'item', path: '/saas/inventory'
     }));
   }
-  return found.slice(0, MAX_RECORDS);
+  // Interleave the server rows by kind, and keep room for them so CRM matches can't push them all out
+  const extra = Array.isArray(more) ? more.filter((row) => row && row.id && row.link && SEARCH_KINDS[row.kind]) : [];
+  const byKind = new Map<string, SearchRow[]>();
+  extra.forEach((row) => byKind.set(row.kind, [...(byKind.get(row.kind) || []), row]));
+  const lists = Array.from(byKind.values());
+  const others: Item[] = [];
+  for (let n = 0; lists.some((list) => n < list.length); n++) {
+    for (const list of lists) {
+      const row = list[n];
+      if (!row) continue;
+      const hint = row.amount !== null && row.amount !== undefined ? `${row.hint} · ${money(Number(row.amount), row.currency || undefined)}` : row.hint;
+      others.push({ id: `${row.kind}:${row.id}`, group: 'Records', title: row.title, hint, icon: SEARCH_KINDS[row.kind], path: row.link });
+    }
+  }
+  const room = Math.min(others.length, MAX_RECORDS / 2);
+  return [...found.slice(0, MAX_RECORDS - room), ...others].slice(0, MAX_RECORDS);
 };
 
 export default function CommandPalette({ onShortcuts }: { onShortcuts: () => void }) {
@@ -503,7 +528,7 @@ export default function CommandPalette({ onShortcuts }: { onShortcuts: () => voi
           ))}
           {showRecordsNote && (
             <div className="palette-note" role="presentation">
-              {searching ? 'Searching your records…' : 'No records match. Try a name, an invoice number or a SKU.'}
+              {searching ? 'Searching your records…' : 'No records match. Try a name, an invoice, bill or order number, a SKU or a file name.'}
             </div>
           )}
           {!items.length && !showRecordsNote && <div className="palette-note">Nothing matches “{query}”.</div>}

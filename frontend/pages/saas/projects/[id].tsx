@@ -9,6 +9,7 @@ import Icon from '@/components/Icon';
 import { Avatar, Avatars, BILLING_LABELS, BudgetMeter, Health, PRIORITY_LABELS, PriorityFlag, ProjectForm, ProjectStatus, TimeStatus, stageTone } from '@/components/ProjectForms';
 import ProjectsNav from '@/components/ProjectsNav';
 import ProjectTimeline from '@/components/ProjectTimeline';
+import RepeatTask from '@/components/RepeatTask';
 import { SkeletonStats, SkeletonText } from '@/components/Skeleton';
 import Segmented from '@/components/ui/Segmented';
 import { CompareBars, ShareBar, Tone } from '@/components/ui/DataViz';
@@ -128,6 +129,8 @@ function ProjectApp() {
             <ProjectStatus status={project.status} />
             <Health stats={stats} />
             {canEdit && detail.can_lead && <button type="button" onClick={() => setEditing(true)}><Icon name="settings" size={15} /> Edit project</button>}
+            {canEdit && <Link href={`/saas/projects/templates?copy=${project.id}`} className="button"><Icon name="copy" size={15} /> Copy</Link>}
+            {canEdit && <Link href={`/saas/projects/templates?save=${project.id}`} className="button">Save as template</Link>}
           </div>
         </div>
         {project.description && <p className="muted" style={{ margin: 0, maxWidth: '72ch' }}>{project.description}</p>}
@@ -544,6 +547,8 @@ function TaskDrawer({ taskId, stages, tasks, people, editable, onClose, onChange
           </form>
 
           <ErrorNotice message={error} />
+
+          <RepeatTask task={task} editable={editable} onChanged={async () => { await Promise.all([load(task.id), onChanged()]); }} />
 
           {editable && (
             <section className={s.section}>

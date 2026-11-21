@@ -2,6 +2,8 @@ import { FormEvent, useEffect, useState } from 'react';
 import { MERGE_FIELDS } from '@/components/EmailForm';
 import Modal from '@/components/Modal';
 import { api } from '@/lib/api';
+import { rpc } from '@/lib/db';
+import { toast } from '@/components/Toast';
 import useSubmit from '@/lib/useSubmit';
 
 const blankTemplate = { name: '', subject: '', body: '' };
@@ -53,6 +55,7 @@ export default function EmailSettings() {
         </p>
       )}
       {error && <p className="error">{error}</p>}
+      <TrackingSettings />
       <table>
         <thead><tr><th>Template</th><th>Subject</th><th /></tr></thead>
         <tbody>
@@ -113,5 +116,47 @@ function TemplateForm({ initial, onClose, onSaved }: { initial: any; onClose: ()
         </div>
       </form>
     </Modal>
+  );
+}
+
+// Open, click and reply tracking for CRM email (migration 872). Owners and admins switch it.
+const PROVIDER: Record<string, string> = { gmail: 'Gmail', outlook: 'Outlook' };
+
+function TrackingSettings() {
+  const [s, setS] = useState<any>(null);
+  const { busy, run } = useSubmit();
+
+  useEffect(() => {
+    rpc('crm', 'email_tracking_settings').then(setS).catch(() => setS(null));
+  }, []);
+
+  const save = (change: Record<string, boolean>) => run(async () => {
+    const next = { ...s, ...change };
+    try {
+      setS(await rpc('crm', 'save_email_tracking', { p_opens: next.track_opens, p_clicks: next.track_clicks, p_replies: next.detect_replies }));
+      toast.success('Tracking saved');
+    } catch (err: any) {
+      toast.error('Not saved', { detail: err.message });
+    }
+  });
+
+  if (!s) return null;
+  const boxes: any[] = s.mailboxes || [];
+  return (
+    <fieldset style={{ border: 0, padding: 0, margin: '0 0 16px' }}>
+      <legend><h3 style={{ margin: '0 0 6px' }}>Tracking</h3></legend>
+      <label className="check"><input type="checkbox" checked={!!s.track_opens} disabled={busy || !s.can_manage} onChange={(e) => save({ track_opens: e.target.checked })} />Track opens</label>
+      <p className="muted small" style={{ margin: '0 0 8px 26px' }}>Adds a tiny image to each email. Opens are a hint only: Apple Mail Privacy Protection and some company filters load it for every email, and other mail apps block it.</p>
+      <label className="check"><input type="checkbox" checked={!!s.track_clicks} disabled={busy || !s.can_manage} onChange={(e) => save({ track_clicks: e.target.checked })} />Track link clicks</label>
+      <p className="muted small" style={{ margin: '0 0 8px 26px' }}>Links go through Get-ly first, then straight on. Some spam filters check links before the person sees them, which can show as a click.</p>
+      <label className="check"><input type="checkbox" checked={!!s.detect_replies} disabled={busy || !s.can_manage} onChange={(e) => save({ detect_replies: e.target.checked })} />Look for replies</label>
+      <p className="muted small" style={{ margin: '0 0 8px 26px' }}>
+        A reply goes on the timeline and stops the person&apos;s sequences. Replies are found in the shared inbox (Chat, Email) and in Gmail or Outlook connected with read access.
+        {boxes.length === 0 && ' You have no mailbox connected.'}
+        {boxes.map((b) => ` ${PROVIDER[b.provider] || b.provider} (${b.email}): ${b.can_read ? (b.last_error ? `last check failed, ${b.last_error}` : b.last_polled_at ? 'checked' : 'ready') : 'connected for sending only, so replies can’t be read yet'}.`).join('')}
+        {' '}You can always use Mark replied on a contact.
+      </p>
+      {!s.can_manage && <p className="muted small" style={{ margin: 0 }}>Only owners and admins can change tracking.</p>}
+    </fieldset>
   );
 }

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { FormEvent, useEffect, useState } from 'react';
 import { Amount, DrawerHero, Facts, PageHead, StatusPill, rowOpener, styles } from '@/components/AccountingKit';
 import AccountingNav from '@/components/AccountingNav';
+import Attachments from '@/components/Attachments';
 import { useAccount } from '@/components/AppShell';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
@@ -160,6 +161,7 @@ export default function PartyList({ title, noun, path, balanceLabel, statementPa
               ['Address', open.address ? <span style={{ whiteSpace: 'pre-wrap' }}>{open.address}</span> : <span className="muted">Not saved</span>]
             ]} />
             {statementPath && <p className="muted">Every invoice and payment for {open.name} is on their statement.</p>}
+            <Attachments recordType={isCustomer ? 'customer' : 'vendor'} recordId={open.id} />
           </>
         )}
       </Drawer>

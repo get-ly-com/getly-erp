@@ -28,6 +28,8 @@ function ProformaDocument() {
   const [advance, setAdvance] = useState<any>(null);
   const [convert, setConvert] = useState<any>(null);
   const [deleting, setDeleting] = useState(false);
+  // The reason typed in the Cancel dialog; null while the dialog is closed
+  const [cancelling, setCancelling] = useState<string | null>(null);
   const { busy, run } = useSubmit();
 
   const load = async () => {
@@ -77,15 +79,18 @@ function ProformaDocument() {
   const hasExport = pf.incoterm || pf.country_of_origin || pf.port_of_loading || pf.port_of_discharge || pf.shipping_method
     || (pf.line_items || []).some((l: any) => l.hs_code);
 
-  const cancel = () => run(async () => {
-    const reason = window.prompt(`Cancel ${pf.number}? Give a reason (optional).`);
-    if (reason === null) return;
-    try {
-      await rpc('accounting', 'cancel_proforma', { p_id: pf.id, p_reason: reason });
-      await load();
-      toast.success(`${pf.number} cancelled`);
-    } catch (err: any) { setError(err.message); }
-  });
+  // Asked in a dialog on the page, like Delete: browsers can block window.prompt
+  const cancel = (event: FormEvent) => {
+    event.preventDefault();
+    return run(async () => {
+      try {
+        await rpc('accounting', 'cancel_proforma', { p_id: pf.id, p_reason: (cancelling || '').trim() });
+        setCancelling(null);
+        await load();
+        toast.success(`${pf.number} cancelled`);
+      } catch (err: any) { setError(err.message); }
+    });
+  };
 
   const voidAdvance = (a: any) => run(async () => {
     const reason = window.prompt(`Void the advance of ${money(a.amount, cur)}? Say why, for example entered twice or returned to the customer.`);
@@ -165,7 +170,7 @@ function ProformaDocument() {
             <button disabled={busy} onClick={() => act(null, () => rpc('accounting', 'set_proforma_status', { p_id: pf.id, p_status: 'draft' }), `${pf.number} reopened as a draft`)}>Reopen</button>
           )}
           {options?.can_edit && !['converted', 'cancelled'].includes(pf.status) && live.length === 0 && (
-            <button className="danger" disabled={busy} onClick={cancel}>Cancel proforma</button>
+            <button className="danger" disabled={busy} onClick={() => { setError(''); setCancelling(''); }}>Cancel proforma</button>
           )}
           {options?.can_edit && (['draft', 'expired'].includes(pf.status) || (pf.status === 'cancelled' && options.can_manage)) && live.length === 0 && (
             <button className="danger" disabled={busy} onClick={() => { setError(''); setDeleting(true); }}>Delete</button>
@@ -330,6 +335,22 @@ function ProformaDocument() {
             <button className="danger" disabled={busy} onClick={remove}>Delete</button>
             <button type="button" onClick={() => setDeleting(false)}>Keep it</button>
           </div>
+        </Modal>
+      )}
+
+      {cancelling !== null && (
+        <Modal title={`Cancel ${pf.number}?`} onClose={() => setCancelling(null)}>
+          <form onSubmit={cancel}>
+            <p>It stays on file as cancelled and can't be converted to an invoice. You can reopen it as a draft later.</p>
+            <label>Reason (optional)
+              <textarea rows={2} maxLength={500} value={cancelling} onChange={(e) => setCancelling(e.target.value)} placeholder="For example, the customer changed the order" />
+            </label>
+            <ErrorNotice message={error} />
+            <div className="form-actions">
+              <button className="danger" disabled={busy}>Cancel proforma</button>
+              <button type="button" onClick={() => setCancelling(null)}>Keep it</button>
+            </div>
+          </form>
         </Modal>
       )}
 

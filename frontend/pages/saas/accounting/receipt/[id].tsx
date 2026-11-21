@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import BrandedDocument, { useDocumentBranding } from '@/components/BrandedDocument';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import { SkeletonText } from '@/components/Skeleton';
@@ -39,6 +40,7 @@ function ReceiptDocument() {
   const [error, setError] = useState('');
   const [to, setTo] = useState('');
   const { busy, run } = useSubmit();
+  const brand = useDocumentBranding();
 
   const load = () => rpc<Receipt>('accounting', 'payment_receipt', { p_payment: id })
     .then((r) => { setData(r); setTo((current) => current || r.customer.email || ''); setError(''); })
@@ -79,18 +81,8 @@ function ReceiptDocument() {
 
       {p.voided && <p className="error no-print" role="alert">This payment was voided, so this receipt is no longer valid.</p>}
 
-      <div className="card stack">
-        <div className="row-actions" style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
-          <div>
-            <h2 style={{ margin: 0 }}>{data.company}</h2>
-            <div className="muted">{data.fund ? 'Donation receipt' : 'Payment receipt'}</div>
-          </div>
-          <div style={{ textAlign: 'right' }}>
-            <strong>{data.number || 'No number'}</strong>
-            <div className="muted">{formatDate(p.date)}</div>
-          </div>
-        </div>
-
+      <BrandedDocument kind="receipt" brand={brand} fallbackName={data.company} title={data.fund ? 'Donation receipt' : undefined}
+        number={data.number || 'No number'} meta={[['Date', formatDate(p.date)]]}>
         <div className="form-grid">
           <div>
             <div className="stat-label">Received from</div>
@@ -128,7 +120,7 @@ function ReceiptDocument() {
         {data.fund
           ? <p>Thank you for your donation to {data.fund}. Your generosity makes our work possible.</p>
           : <p>Thank you for your payment.</p>}
-      </div>
+      </BrandedDocument>
 
       {!p.voided && (
         <div className="card stack no-print">

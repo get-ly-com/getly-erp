@@ -124,6 +124,29 @@ export default function PartnerPortal() {
                 )}
               </section>
 
+              {info.affiliate?.links?.length > 0 && (
+                <section className={s.portalSection}>
+                  <h2>Your affiliate links</h2>
+                  <p className="muted" style={{ margin: 0 }}>A click counts for {info.affiliate.cookie_days} days. Sales earn commission {info.affiliate.hold_days ? `${info.affiliate.hold_days} days after they are paid, if not refunded` : 'once they are paid'}.</p>
+                  <div className={s.tableScroll}>
+                    <table>
+                      <thead><tr><th>Link</th><th className="num">Clicks</th><th className="num">Sales</th><th className="num">Rate</th><th className="num">Earned</th></tr></thead>
+                      <tbody>
+                        {info.affiliate.links.map((l: any) => (
+                          <tr key={l.code}>
+                            <td>{l.name}<div className={s.sub}>{typeof window !== 'undefined' ? window.location.origin : ''}/api/a/{l.code}{l.coupon ? ` · coupon ${l.coupon}` : ''}</div></td>
+                            <td className="num">{Number(l.clicks).toLocaleString()}</td>
+                            <td className="num">{l.sales}{l.pending > 0 && <div className={s.sub}>{l.pending} in hold</div>}</td>
+                            <td className="num">{Number(l.rate).toLocaleString(undefined, { maximumFractionDigits: 2 })}%</td>
+                            <td className="num"><strong>{money(l.commission, cur)}</strong></td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              )}
+
               <section className={s.portalSection}>
                 <h2>Commission earned</h2>
                 {info.commissions.length === 0 ? <p className="muted" style={{ margin: 0 }}>Commission shows here as your customers pay.</p> : (

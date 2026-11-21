@@ -28,6 +28,7 @@ export const GROUPS = [
       { name: 'Speak-up reports', path: '/saas/governance/speak-up' },
       { name: 'Conflicts and gifts', path: '/saas/governance/conflicts' },
       { name: 'Sanctions screening', path: '/saas/governance/screening' },
+      { name: 'Supplier security reviews', path: '/saas/governance/vendor-risk' },
       { name: 'Business continuity', path: '/saas/governance/continuity' }
     ]
   },

@@ -408,7 +408,7 @@ function RefundForm({ detail, onClose, onDone }: { detail: any; onClose: () => v
           p_order: o.id,
           p_data: { method, reason, restock, shipping, lines: Object.entries(qty).filter(([, q]) => q > 0).map(([line_id, quantity]) => ({ line_id, quantity })) }
         });
-        toast.success(`Refunded ${amount(result.amount, cur)}`, { detail: restock ? 'Returned items are back in stock' : 'Stock was not changed' });
+        toast.success(`Refunded ${amount(result.amount, cur)}`, { detail: method === 'store_credit' ? `Store credit balance is now ${amount(result.store_credit_balance, cur)}` : restock ? 'Returned items are back in stock' : 'Stock was not changed' });
         await onDone();
         onClose();
       } catch (err: any) {
@@ -444,6 +444,7 @@ function RefundForm({ detail, onClose, onDone }: { detail: any; onClose: () => v
               <option value="cash">Cash from the register</option>
               <option value="card">Card</option>
               <option value="bank">Bank transfer</option>
+              {o.customer_id && <option value="store_credit">Store credit for the customer</option>}
             </select>
           </label>
           <label style={{ gridColumn: '1 / -1' }}>Reason<input required maxLength={300} value={reason} onChange={(e) => setReason(e.target.value)} placeholder="e.g. damaged in transit" /></label>

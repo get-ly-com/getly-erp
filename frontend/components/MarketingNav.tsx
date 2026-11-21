@@ -13,6 +13,8 @@ export const SECTIONS = [
   { name: 'Push', path: '/saas/marketing/push' },
   { name: 'Landing pages', path: '/saas/marketing/pages' },
   { name: 'Events', path: '/saas/marketing/events' },
+  { name: 'Blog', path: '/saas/marketing/blog' },
+  { name: 'Refer a friend', path: '/saas/marketing/referrals' },
   { name: 'Journeys', path: '/saas/marketing/journeys' },
   { name: 'Behaviour', path: '/saas/marketing/behaviour' },
   { name: 'Personalize', path: '/saas/marketing/personalize' },

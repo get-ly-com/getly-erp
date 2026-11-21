@@ -3,6 +3,7 @@ import { FormEvent, useEffect, useState } from 'react';
 import Modal from '@/components/Modal';
 import Skeleton from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
+import { BookingFormsLine } from '@/components/WaiverSign';
 import { LOCATIONS, dayLabel, googleCalendarLink, placesText } from '@/components/SchedulerNav';
 import { api, money } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
@@ -378,6 +379,7 @@ export function BookingDetails({ booking, data, onClose, onSaved }: {
         <div><div className="stat-label">Booked</div>{booking.source === 'public' ? 'Online by the customer' : 'By the team'}
           {booking.campaign && <div className="muted">Campaign: {booking.campaign}</div>}
         </div>
+        <BookingFormsLine bookingId={booking.id} />
         {(booking.invoice_id || booking.invoice_note) && (
           <div><div className="stat-label">Invoice</div>
             {booking.invoice_id && (

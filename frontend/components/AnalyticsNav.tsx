@@ -8,6 +8,7 @@ export const SECTIONS = [
   { name: 'Reports', path: '/saas/analytics/reports' },
   { name: 'Goals', path: '/saas/analytics/goals' },
   { name: 'History', path: '/saas/analytics/history' },
+  { name: 'Alerts', path: '/saas/analytics/alerts' },
   { name: 'Plans', path: '/saas/analytics/plans' },
   { name: 'Variance', path: '/saas/analytics/variance' },
   { name: 'Forecast', path: '/saas/analytics/forecast' }

@@ -3,6 +3,7 @@ import { useRouter } from 'next/router';
 import { useState } from 'react';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
+import { CourierSetupCard } from '@/components/CourierPanel';
 import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import InventoryNav, { Attention, SearchBox } from '@/components/InventoryNav';
@@ -77,10 +78,7 @@ function ShippingApp() {
         </>
       )}
 
-      <div className={ops.slot}>
-        <span><strong>Carrier labels: not connected.</strong> Print labels from your carrier's site for now, then type the tracking number in when you ship.</span>
-        <span className="badge inactive">Coming later</span>
-      </div>
+      <CourierSetupCard />
 
       <h2>Waiting to be picked</h2>
       <p className="muted small">Sent invoices from the last {data?.days ?? 30} days with stock on them. The invoice already took the stock, so picking only moves stock if you pick from a different place.</p>

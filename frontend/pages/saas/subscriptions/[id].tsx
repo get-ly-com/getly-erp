@@ -135,6 +135,16 @@ function SubscriptionApp() {
     }
   });
 
+  const copyBilling = () => run(async () => {
+    try {
+      const token = await rpc<string>('billing', 'portal_link', { p_sub: sub.id });
+      await navigator.clipboard?.writeText(`${window.location.origin}/billing/${token}`);
+      toast.success('Billing page link copied', { detail: `${sub.customer_name} can manage or cancel their subscription there.` });
+    } catch (err: any) {
+      toast.error('That didn’t work', { detail: err.message });
+    }
+  });
+
   const copyPay = (token: string) => {
     navigator.clipboard?.writeText(`${window.location.origin}/pay/${token}`)
       .then(() => toast.success('Pay link copied', { detail: `Paste it into a message to ${sub.customer_name}.` }))
@@ -162,6 +172,7 @@ function SubscriptionApp() {
               <>
                 {running && !sub.cancel_at_period_end && <button onClick={() => setOpen('change')}><Icon name="arrow-up-right" size={15} /> Change plans</button>}
                 {running && <button onClick={() => setOpen('pause')}>Pause</button>}
+                {!ended && <button disabled={busy} onClick={copyBilling}>Copy billing page link</button>}
                 {sub.status === 'paused' && <button className="primary" disabled={busy} onClick={() => act('resume_subscription', 'Subscription resumed', `${sub.customer_name} is billed again from the next billing date.`)}>Resume</button>}
                 {sub.cancel_at_period_end && running && <button className="primary" disabled={busy} onClick={() => act('reactivate_subscription', 'Cancellation undone', `${sub.customer_name} keeps renewing as before.`)}>Keep subscription</button>}
                 {ended && <button className="primary" disabled={busy} onClick={() => act('reactivate_subscription', 'Subscription brought back', `${sub.customer_name} is active again and billed from today.`)}>Reactivate</button>}

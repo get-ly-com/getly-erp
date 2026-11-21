@@ -155,6 +155,17 @@ function ProductForm({ product, taxRates, onClose, onSaved }: { product: any; ta
     online: !!product.online, photo_url: product.photo_url || '', description: product.description || '',
     tax: product.no_tax ? 'none' : product.tax_rate_id || '', sort: String(product.sort ?? 0), season: product.season || ''
   });
+  // The product's own page on the web shop (migration 873): web address, search text and more photos
+  const [page, setPage] = useState({ slug: '', seo_title: '', seo_description: '', images: '' });
+  const [shopSlug, setShopSlug] = useState('');
+  useEffect(() => {
+    rpc('commerce', 'get_product_page', { p_item: product.item_id }).then((d: any) => {
+      if (!d) return;
+      setPage({ slug: d.slug || '', seo_title: d.seo_title || '', seo_description: d.seo_description || '', images: (d.images || []).join('\n') });
+      setShopSlug(d.shop_slug || '');
+    }).catch(() => undefined);
+  }, [product.item_id]);
+  const setP = (key: string, value: string) => setPage((current) => ({ ...current, [key]: value }));
   const [error, setError] = useState('');
   const { busy, run } = useSubmit();
   const set = (key: string, value: any) => setForm((current) => ({ ...current, [key]: value }));
@@ -167,6 +178,11 @@ function ProductForm({ product, taxRates, onClose, onSaved }: { product: any; ta
           p_item: product.item_id,
           p_data: { online: form.online, photo_url: form.photo_url, description: form.description, sort: form.sort, season: form.season,
             no_tax: form.tax === 'none', tax_rate_id: form.tax === 'none' ? null : form.tax || null }
+        });
+        await rpc('commerce', 'save_product_page', {
+          p_item: product.item_id,
+          p_data: { slug: page.slug, seo_title: page.seo_title, seo_description: page.seo_description,
+            images: page.images.split('\n').map((x) => x.trim()).filter(Boolean) }
         });
         toast.success('Product saved', { detail: product.name });
         await onSaved();
@@ -201,7 +217,15 @@ function ProductForm({ product, taxRates, onClose, onSaved }: { product: any; ta
           <label>Position in the shop<input type="number" min="-10000" max="10000" step="1" value={form.sort} onChange={(e) => set('sort', e.target.value)} />
             <span className="muted small">Lower numbers show first</span>
           </label>
-          <p className="muted small" style={{ gridColumn: '1 / -1', margin: 0 }}>Price, stock and barcode come from the item in Inventory.</p>
+          <label style={{ gridColumn: '1 / -1' }}>More photos<textarea rows={2} value={page.images} onChange={(e) => setP('images', e.target.value)} placeholder="One https:// link per line, up to 8" />
+            <span className="muted small">Shown on the product page after the main photo</span>
+          </label>
+          <label>Web address<input maxLength={60} value={page.slug} onChange={(e) => setP('slug', e.target.value)} placeholder="e.g. blue-linen-shirt" />
+            <span className="muted small">{shopSlug ? `/shop/${shopSlug}/p/${page.slug.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || '...'}` : 'Letters, numbers and dashes'}</span>
+          </label>
+          <label>Search title<input maxLength={70} value={page.seo_title} onChange={(e) => setP('seo_title', e.target.value)} placeholder="Optional, up to 70 characters" /></label>
+          <label style={{ gridColumn: '1 / -1' }}>Search description<textarea rows={2} maxLength={300} value={page.seo_description} onChange={(e) => setP('seo_description', e.target.value)} placeholder="Optional. Shown by search engines and link previews." /></label>
+          <p className="muted small" style={{ gridColumn: '1 / -1', margin: 0 }}>Price, stock and barcode come from the item in Inventory. Group products for the shop in <Link href="/saas/shop/collections">Collections</Link>.</p>
         </div>
         <ErrorNotice message={error} />
         <div className="form-actions">

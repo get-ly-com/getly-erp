@@ -396,7 +396,7 @@ function RegisterApp() {
         </section>
 
         <aside className={`card ${s.cart}`} aria-label="Sale">
-          <CustomerPicker customer={customer} onPick={(c) => { setCustomer(c); setRedeem(''); }} loyaltyOn={Number(loyalty.points_per_unit) > 0} canEdit={canEdit} />
+          <CustomerPicker customer={customer} onPick={(c) => { setCustomer(c); setRedeem(''); setGift((g) => (g?.label ? null : g)); }} loyaltyOn={Number(loyalty.points_per_unit) > 0} canEdit={canEdit} />
 
           <p className="sr-only" role="status" aria-live="polite">{cart.length ? `${cart.length} ${cart.length === 1 ? 'line' : 'lines'} in the sale` : 'Sale is empty'}</p>
           {cart.length === 0 ? <EmptyState compact icon="money" title="New sale" line="Scan or tap a product to start." /> : (
@@ -450,12 +450,13 @@ function RegisterApp() {
               )}
               {rxLines.length === 0 && cdLines.length > 0 && <p className="muted small">Controlled drug: this sale is written to the controlled-drug register.</p>}
               {canEdit && <GiftCardBox gift={gift} onChange={setGift} maxUse={dueBeforeGift} currency={cur} />}
+              {canEdit && customer && !gift && <StoreCreditButton customerId={customer.id} maxUse={dueBeforeGift} currency={cur} onUse={setGift} />}
 
               <div className={s.totals}>
                 <div><span>Subtotal{discount > 0 ? ` (after ${amount(discount, cur)} off)` : ''}</span><span>{amount(subtotal, cur)}</span></div>
                 <div><span>Tax</span><span>{amount(tax, cur)}</span></div>
                 {pointsValue > 0 && <div><span>Points ({redeemPoints})</span><span>−{amount(pointsValue, cur)}</span></div>}
-                {giftUsed > 0 && <div><span>Gift card</span><span>−{amount(giftUsed, cur)}</span></div>}
+                {giftUsed > 0 && <div><span>{gift?.label || 'Gift card'}</span><span>−{amount(giftUsed, cur)}</span></div>}
                 <div className={s.grand}><span>To pay</span><span>{amount(due, cur)}</span></div>
               </div>
               <ErrorNotice message={pointsProblem} />
@@ -702,7 +703,7 @@ function SaleDone({ sale, currency, onClose }: { sale: any; currency: string; on
 }
 
 // Gift card at checkout: look the code up, show what is left, take up to the amount due
-type GiftApplied = { code: string; balance: number; use: string };
+type GiftApplied = { code: string; balance: number; use: string; label?: string };
 
 function GiftCardBox({ gift, onChange, maxUse, currency }: { gift: GiftApplied | null; onChange: (g: GiftApplied | null) => void; maxUse: number; currency: string }) {
   const [code, setCode] = useState('');
@@ -731,7 +732,7 @@ function GiftCardBox({ gift, onChange, maxUse, currency }: { gift: GiftApplied |
   if (gift) {
     return (
       <div className={s.inlineCheck}>
-        <span>Gift card ••{gift.code.slice(-4)}</span>
+        <span>{gift.label || `Gift card ••${gift.code.slice(-4)}`}</span>
         <input type="number" min="0.01" step="0.01" max={Math.min(gift.balance, maxUse)} value={gift.use}
           onChange={(e) => onChange({ ...gift, use: e.target.value })} aria-label="Amount to take off the gift card" style={{ width: 100 }} />
         <span className="muted small">of {amount(gift.balance, currency)} left</span>
@@ -749,6 +750,24 @@ function GiftCardBox({ gift, onChange, maxUse, currency }: { gift: GiftApplied |
       </div>
       <ErrorNotice message={problem} />
     </>
+  );
+}
+
+// Store credit for the chosen customer (from refunds). It is spent like a gift card, on this customer's sale only.
+function StoreCreditButton({ customerId, maxUse, currency, onUse }: { customerId: string; maxUse: number; currency: string; onUse: (g: GiftApplied) => void }) {
+  const [credit, setCredit] = useState<{ code: string; balance: number } | null>(null);
+  useEffect(() => {
+    setCredit(null);
+    rpc('commerce', 'customer_store_credit', { p_customer: customerId })
+      .then((c: any) => setCredit(c?.code && Number(c.balance) > 0 ? { code: c.code, balance: Number(c.balance) } : null))
+      .catch(() => setCredit(null));
+  }, [customerId]);
+  if (!credit || maxUse <= 0) return null;
+  return (
+    <div className={s.inlineCheck}>
+      <span>Store credit {amount(credit.balance, currency)}</span>
+      <button type="button" className="small always" onClick={() => onUse({ code: credit.code, balance: credit.balance, use: Math.min(credit.balance, maxUse).toFixed(2), label: 'Store credit' })}>Use store credit</button>
+    </div>
   );
 }
 

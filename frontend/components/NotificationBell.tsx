@@ -102,6 +102,9 @@ export default function NotificationBell() {
               <small>{[item.body, formatDate(item.created_at)].filter(Boolean).join(' · ')}</small>
             </button>
           ))}
+          <div className="bell-head">
+            <button className="link always" onClick={() => { setOpen(false); router.push('/saas/setup/notifications'); }}>Notification settings</button>
+          </div>
         </div>
       )}
     </div>

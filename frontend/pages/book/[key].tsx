@@ -7,6 +7,7 @@ import Icon from '@/components/Icon';
 import { AddToCalendar, Answers } from '@/components/SchedulerForms';
 import { LOCATIONS, addDays, dayLabel, placesText } from '@/components/SchedulerNav';
 import Skeleton from '@/components/Skeleton';
+import { BookingForms } from '@/components/WaiverSign';
 import { money } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 import p from '@/styles/public.module.css';
@@ -172,6 +173,7 @@ export default function BookingPage() {
                   )}
                 </dl>
                 <AddToCalendar booking={done} token={done.token} />
+                <BookingForms token={done.token} onBooking compact />
                 <div className={p.keep}>
                   <p><strong>Save this link.</strong> We don&apos;t send emails, so this is how you get back to your booking to change the time or cancel it:</p>
                   <p><Link href={`/book/cancel/${done.token}`}>{cancelLink || 'Manage your booking'}</Link></p>

@@ -86,6 +86,14 @@ const optionalNumber = (value) => {
   return parsed;
 };
 
+// Staff count for territory routing: a whole number of 0 or more, blank clears it
+const parseEmployees = (value) => {
+  if (value === '' || value === null || value === undefined) return null;
+  const parsed = Number(value);
+  if (!Number.isInteger(parsed) || parsed < 0 || parsed > 2000000000) throw new Error('Enter employees as a whole number');
+  return parsed;
+};
+
 // The database checks quote lines; numbers that aren't real numbers are stopped here
 const parseQuoteLines = (lines) => {
   if (!Array.isArray(lines)) return lines;
@@ -214,6 +222,10 @@ const companyFields = (body) => {
       website: optional,
       industry: optional,
       phone: optional,
+      country: optional,
+      region: optional,
+      postcode: optional,
+      employees: parseEmployees,
       notes: optional,
       owner_id: optional,
       custom: (value) => value,
@@ -251,6 +263,11 @@ const leadFields = (body) => {
     company_name: optional,
     job_title: optional,
     source: optional,
+    country: optional,
+    region: optional,
+    postcode: optional,
+    industry: optional,
+    employees: parseEmployees,
     notes: optional,
     status: (value) => value,
     disqualified_reason: optional,
@@ -664,6 +681,9 @@ const sendThroughProvider = async (email) => {
         to: [email.to],
         subject: email.subject,
         text: email.body,
+        // When the company tracks opens or clicks, the database builds an HTML copy with the
+        // tracked links and the open pixel (migration 872); otherwise it is plain text only
+        ...(typeof email.html === 'string' && email.html ? { html: email.html } : {}),
         ...(email.reply_to ? { reply_to: email.reply_to } : {})
       }),
       signal: AbortSignal.timeout(15000)

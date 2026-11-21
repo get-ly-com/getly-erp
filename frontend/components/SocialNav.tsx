@@ -4,6 +4,7 @@ import { useRouter } from 'next/router';
 export const SECTIONS = [
   { name: 'Planner', path: '/saas/social' },
   { name: 'Inbox', path: '/saas/social/inbox' },
+  { name: 'Listening', path: '/saas/social/listening' },
   { name: 'Results', path: '/saas/social/results' },
   { name: 'Library', path: '/saas/social/library' },
   { name: 'Accounts', path: '/saas/social/accounts' },

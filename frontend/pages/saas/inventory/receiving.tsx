@@ -12,6 +12,7 @@ import styles from '@/styles/inventory.module.css';
 import Modal from '@/components/Modal';
 import { call, ops, qty, useProcure } from '@/components/OpsKit';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
+import { UnitSelect, unitFactor, useItemUnits } from '@/components/StockUnits';
 import { toast } from '@/components/Toast';
 import { TraceButton } from '@/components/TraceChain';
 import { api, formatDate, money, today } from '@/lib/api';
@@ -174,8 +175,12 @@ function ReceiveForm({ order, places, bins, lotItems, onClose, onDone }: { order
   const [ref, setRef] = useState('');
   const [notes, setNotes] = useState('');
   const [lines, setLines] = useState<any[]>(order.lines.map((line: any) => ({
-    ...line, arriving: '', rejected: '', reason: '', bin_id: line.home_bin || '', lot_number: '', expiry_date: ''
+    ...line, arriving: '', rejected: '', reason: '', bin_id: line.home_bin || '', lot_number: '', expiry_date: '', entry_unit: line.uom || ''
   })));
+  // Lines can be counted in a case or box; the server turns that into base units (migration 893)
+  const units = useItemUnits();
+  const ordered = (line: any) => (line.uom ? { name: line.uom, factor: Number(line.uom_factor) } : undefined);
+  const factor = (line: any) => unitFactor(units[line.item_id], line.entry_unit, ordered(line));
   const tracks = (line: any) => !!line.item_id && lotItems.includes(line.item_id);
   const anyLots = lines.some(tracks);
   const [error, setError] = useState('');
@@ -190,7 +195,8 @@ function ReceiveForm({ order, places, bins, lotItems, onClose, onDone }: { order
         const p_data = {
           location_id: place, received_on: date, delivery_ref: ref, notes,
           lines: lines.map((line) => ({ po_line: line.po_line, quantity: line.arriving || '0', rejected: line.rejected || '0', reject_reason: line.reason, bin_id: placeBins.some((b) => b.id === line.bin_id) ? line.bin_id : '',
-            ...(tracks(line) ? { lot_number: line.lot_number, expiry_date: line.expiry_date } : {}) }))
+            ...(tracks(line) ? { lot_number: line.lot_number, expiry_date: line.expiry_date } : {}),
+            ...(line.item_id && line.entry_unit ? { unit: line.entry_unit } : {}) }))
         };
         // Items that track lots go through the lot-aware receive; everything else is received exactly as before
         onDone(anyLots ? await rpc('inventory', 'receive_with_lots', { p_po: order.id, p_data }) : await call('receive', { p_po: order.id, p_data }));
@@ -214,7 +220,10 @@ function ReceiveForm({ order, places, bins, lotItems, onClose, onDone }: { order
         </div>
         <div className={ops.spread} style={{ margin: 'var(--s-3) 0 var(--s-2)' }}>
           <span className="muted small">Enter what arrived. Leave a line blank if none of it came.</span>
-          <button type="button" className="small" onClick={() => setLines(lines.map((line) => ({ ...line, arriving: String(Number(line.outstanding)) })))}>Everything arrived</button>
+          <button type="button" className="small" onClick={() => setLines(lines.map((line) => {
+            const whole = Number(line.outstanding) / factor(line);
+            return Number.isInteger(whole) ? { ...line, arriving: String(whole) } : { ...line, entry_unit: '', arriving: String(Number(line.outstanding)) };
+          }))}>Everything arrived</button>
         </div>
         <div className="table-wrap">
           <table>
@@ -223,10 +232,17 @@ function ReceiveForm({ order, places, bins, lotItems, onClose, onDone }: { order
               {lines.map((line, index) => (
                 <tr key={line.po_line}>
                   <td className="wrap">{line.description}{Number(line.received) > 0 && <span className={ops.sub}>{qty(line.received)} came before</span>}</td>
-                  <td className="num">{qty(line.quantity)}</td>
+                  <td className="num">{qty(line.quantity)}{line.uom && Number(line.uom_factor) > 1 && <span className={ops.sub}>{qty(Number(line.quantity) / Number(line.uom_factor))} {line.uom}</span>}</td>
                   <td className="num">{qty(line.outstanding)}</td>
                   <td className="num"><input aria-label={`Arrived of ${line.description}`} className={ops.pickInput} type="number" min="0" step={line.item_id ? '1' : '0.01'}
-                    value={line.arriving} onChange={(e) => set(index, { arriving: e.target.value })} /></td>
+                    value={line.arriving} onChange={(e) => set(index, { arriving: e.target.value })} />
+                    {line.item_id && (units[line.item_id] || line.uom) && (
+                      <div style={{ marginTop: 4 }}>
+                        <UnitSelect label={`Unit for ${line.description}`} units={units[line.item_id] || { item_id: line.item_id, base: line.unit, units: [] }}
+                          extra={ordered(line)} value={line.entry_unit} onChange={(entry_unit) => set(index, { entry_unit })} />
+                        {line.entry_unit && Number(line.arriving) > 0 && <span className={ops.sub}>= {qty(Number(line.arriving) * factor(line))} {line.unit}</span>}
+                      </div>
+                    )}</td>
                   <td className="num">
                     <input aria-label={`Rejected of ${line.description}`} className={ops.pickInput} type="number" min="0" step={line.item_id ? '1' : '0.01'}
                       value={line.rejected} onChange={(e) => set(index, { rejected: e.target.value })} />

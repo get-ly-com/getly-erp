@@ -497,11 +497,15 @@ type Inbox = Source<{ items: Approval[]; skipped: string[] }>;
 
 const APPROVAL_LABELS: Record<string, string> = {
   leave: 'Leave', expense: 'Expense', bill: 'Bill', purchase_order: 'Purchase order', purchase_request: 'Purchase request',
-  timesheet: 'Timesheet', job_request: 'Contractor', project_time: 'Project time'
+  timesheet: 'Timesheet', job_request: 'Contractor', project_time: 'Project time',
+  overtime: 'Overtime', staff_loan: 'Staff loan', quote_discount: 'Quote discount', contract: 'Contract',
+  access_request: 'Access request', rota_claim: 'Rota shift', spend_request: 'Spend request'
 };
 const APPROVAL_ICONS: Record<string, string> = {
   leave: 'leave', expense: 'money', bill: 'invoice', purchase_order: 'item', purchase_request: 'inventory',
-  timesheet: 'clock', job_request: 'workforce', project_time: 'projects'
+  timesheet: 'clock', job_request: 'workforce', project_time: 'projects',
+  overtime: 'clock', staff_loan: 'money', quote_discount: 'quote', contract: 'docs',
+  access_request: 'governance', rota_claim: 'scheduler', spend_request: 'finance'
 };
 
 function useInbox(tenant: string): Inbox {

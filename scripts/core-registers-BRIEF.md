@@ -146,4 +146,18 @@ Same rules. Numbers 893-900 (check free first; else the next free above 905 and 
 - 898 signed waivers/intake forms for studio and service bookings (reuse e-sign and clinic consent patterns).
 - 899 construction submittals and drawings register (projects).
 - 900 analytics threshold alerts ("tell me when margin < 30%") via bell/email.
-Final round after everything: multi-language UI (Arabic/Urdu, RTL) on its own.
+Multi-language UI (Arabic/Urdu) is DROPPED by the founder (2026-11-21): English only for now.
+
+## Round 11 (2026-11-21): follow-ups reported by earlier builders
+Same rules. Numbers 901-909 (check free first).
+- 901 (accounting/portal): invoice page (accounting/invoice/[id].tsx, 870 is done so it is free) gets a "Receive payment"
+  link and the customer's credit on account (accounting.ar_customer, migration 871), and the Attachments component
+  (add 'invoice' to core.attachments type check, core.attachment_record_tenant, core.attachment_module, see 883);
+  branded customer-portal invoice via a portal-token branding function (870); proforma "Cancel" uses window.prompt,
+  replace with an in-page dialog like Delete (861).
+- 902 (platform/crm/hr): today.tsx labels and icons for approval kinds overtime, staff_loan, quote_discount, contract,
+  access_request, rota_claim, spend_request (888); "Notification settings" link in the bell menu (887); lead and
+  company forms send country, region, postcode, employees (856) incl. crm-service leadFields/companyFields
+  whitelist (report that crm-service needs a Railway deploy); pay run page shows held overtime/loan items from
+  hr.pay_runs.handoff (860); fix QA tenant 36690c5e PO lines stored as an object instead of an array (QA test data
+  only, never touch Northwind or real tenants).

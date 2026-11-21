@@ -11,10 +11,14 @@ export const SECTIONS = [
   { name: 'Seating', path: '/saas/school/seating' },
   { name: 'Report cards', path: '/saas/school/report-cards' },
   { name: 'Homework', path: '/saas/school/homework' },
+  { name: 'Behaviour', path: '/saas/school/behaviour' },
+  { name: 'Health', path: '/saas/school/health' },
   { name: 'Fees', path: '/saas/school/fees' },
   { name: 'Transport', path: '/saas/school/transport' },
   { name: 'Parents', path: '/saas/school/parents' },
+  { name: 'Messages', path: '/saas/school/messages' },
   { name: 'Admissions', path: '/saas/school/admissions' },
+  { name: 'End of year', path: '/saas/school/promotion' },
   { name: 'Teachers and HR', path: '/saas/school/teachers' }
 ];
 

@@ -5,6 +5,7 @@ import { PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import { celebrate } from '@/components/Celebrate';
+import { CourierShip, CourierTracking } from '@/components/CourierPanel';
 import InventoryNav, { Attention } from '@/components/InventoryNav';
 import Stat from '@/components/ui/Stat';
 import styles from '@/styles/inventory.module.css';
@@ -23,6 +24,7 @@ function PickListApp() {
   const id = queryId(router.query.id as string | undefined);
   const [list, setList] = useState<any>(null);
   const [error, setError] = useState('');
+  const [courier, setCourier] = useState(false);
 
   const load = async () => {
     if (!id) return;
@@ -85,7 +87,8 @@ function PickListApp() {
 
       {(list.status === 'open' || list.status === 'picked') && <PickSection list={list} onSaved={load} />}
       {(list.status === 'picked' || list.status === 'packed') && <PackSection list={list} onSaved={load} />}
-      {list.status === 'packed' && <ShipSection list={list} onSaved={load} />}
+      {list.status === 'packed' && <CourierShip list={list} onShipped={load} onConnection={setCourier} />}
+      {list.status === 'packed' && <ShipSection list={list} onSaved={load} courier={courier} />}
       {list.status === 'shipped' && (
         <section className="card">
           <h2 style={{ marginTop: 0 }}>Shipped</h2>
@@ -94,6 +97,7 @@ function PickListApp() {
           <PackedSummary list={list} />
         </section>
       )}
+      {(list.status === 'shipped' || list.status === 'packed') && <CourierTracking list={list} onChanged={load} />}
       <ShipToSection list={list} onSaved={load} />
     </div>
   );
@@ -256,7 +260,7 @@ function PackedSummary({ list }: { list: any }) {
   );
 }
 
-function ShipSection({ list, onSaved }: { list: any; onSaved: () => Promise<void> }) {
+function ShipSection({ list, onSaved, courier = false }: { list: any; onSaved: () => Promise<void>; courier?: boolean }) {
   const [form, setForm] = useState({ carrier: '', service: '', tracking_number: '', shipped_on: today() });
   const [error, setError] = useState('');
   const { busy, run } = useSubmit();
@@ -276,9 +280,11 @@ function ShipSection({ list, onSaved }: { list: any; onSaved: () => Promise<void
   };
   return (
     <section className="card">
-      <h2 style={{ marginTop: 0 }}>Ship</h2>
+      <h2 style={{ marginTop: 0 }}>{courier ? 'Or ship another way' : 'Ship'}</h2>
       <div className={ops.slot} style={{ marginBottom: 'var(--s-3)' }}>
-        <span><strong>Carrier labels: not connected.</strong> Make the label on your carrier's site and type the tracking number here.</span>
+        {courier
+          ? <span>Own van, collected, or a label made somewhere else? Type the carrier and tracking number here instead.</span>
+          : <span><strong>Carrier labels: not connected.</strong> Make the label on your carrier's site and type the tracking number here.</span>}
       </div>
       <form onSubmit={submit}>
         <div className="form-grid">

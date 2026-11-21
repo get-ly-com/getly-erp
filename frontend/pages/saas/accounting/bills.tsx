@@ -12,6 +12,7 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import CurrencyFields from '@/components/CurrencyFields';
 import Drawer from '@/components/Drawer';
+import Attachments from '@/components/Attachments';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
 import PaymentForm from '@/components/PaymentForm';
@@ -353,6 +354,8 @@ function BillsApp() {
                 </table>
               </DrawerSection>
             )}
+
+            <Attachments recordType="bill" recordId={open.id} />
 
             {canEdit && open.status !== 'void' && (
               <DrawerActions>

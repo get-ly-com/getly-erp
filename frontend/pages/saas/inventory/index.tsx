@@ -3,10 +3,12 @@ import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import { ScanWithCamera } from '@/components/BarcodeScanner';
 import Drawer from '@/components/Drawer';
+import Attachments from '@/components/Attachments';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import InventoryNav, { Attention, SearchBox, StockBar, stockLevel } from '@/components/InventoryNav';
 import LotsPanel from '@/components/LotsPanel';
+import { AvailabilityPanel, CommittedNote, UnitsPanel, useCommitted } from '@/components/StockUnits';
 import Modal from '@/components/Modal';
 import Segmented from '@/components/ui/Segmented';
 import Stat from '@/components/ui/Stat';
@@ -44,6 +46,7 @@ export default function Inventory() {
 function InventoryApp() {
   const [items, setItems] = useState<any[]>([]);
   const listFields = useListFields('item', items.map((item) => item.id));
+  const committed = useCommitted(items);
   const [places, setPlaces] = useState<any[]>([]);
   const [categories, setCategories] = useState<any[]>([]);
   const [suppliers, setSuppliers] = useState<any[]>([]);
@@ -270,6 +273,7 @@ function InventoryApp() {
                   <td>
                     <StockBar item={item} quantity={place ? levelAt(item, place) : undefined} />
                     {place && <div className="muted small">of {item.quantity} in all</div>}
+                    <CommittedNote row={committed[item.id]} />
                   </td>
                   <td className={`num ${styles.hideSm}`}>{Number(item.avg_cost) ? money(item.avg_cost) : '—'}</td>
                   <td className="num">{money(item.stock_value)}</td>
@@ -297,7 +301,7 @@ function InventoryApp() {
             <button className="primary" onClick={() => fromDrawer(() => setAdjusting(open))}>Adjust stock</button>
           </>
         )}>
-        {open && <ItemDetails item={open} places={places} suppliers={suppliers} />}
+        {open && <><ItemDetails item={open} places={places} suppliers={suppliers} /><Attachments recordType="item" recordId={open.id} /></>}
       </Drawer>
 
       {itemForm && (
@@ -357,6 +361,8 @@ function ItemDetails({ item, places, suppliers }: { item: any; places: any[]; su
         <div><dt>Selling price</dt><dd>{item.price === null ? '—' : money(item.price)}</dd></div>
       </dl>
 
+      <AvailabilityPanel item={item} reloadKey={moved} />
+
       {places.length > 1 && (
         <>
           <h3 className={styles.section}>Where it is</h3>
@@ -374,6 +380,7 @@ function ItemDetails({ item, places, suppliers }: { item: any; places: any[]; su
         </>
       )}
 
+      <UnitsPanel item={item} />
       <LotsPanel item={item} places={places} onChanged={() => setMoved((n) => n + 1)} />
 
       <h3 className={styles.section}>Stock changes</h3>

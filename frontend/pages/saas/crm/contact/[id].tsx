@@ -9,11 +9,13 @@ import { TagChips, useTags } from '@/components/Tags';
 import { ContactForm, DealForm } from '@/components/CrmForms';
 import { CustomValues } from '@/components/CustomFields';
 import { CrmIcon, RecordHeader, RecordSkeleton } from '@/components/CrmRecord';
+import EmailTracking from '@/components/EmailTracking';
 import EmptyState from '@/components/EmptyState';
 import { toast } from '@/components/Toast';
 import NextActions from '@/components/NextActions';
 import RecordTimeline from '@/components/RecordTimeline';
 import Timeline from '@/components/Timeline';
+import { ClientForms } from '@/components/WaiverSign';
 import { api, money, queryId } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 import { whatsappLink, whatsappNumber } from '@/lib/whatsapp';
@@ -142,7 +144,9 @@ function ContactApp() {
             </table>
           </div>
           <Billing query={`contact_id=${contact.id}`} />
+          <ClientForms contactId={contact.id} />
           <RecordTimeline kind="contact" id={contact.id} name={contact.name} />
+          <EmailTracking contactId={contact.id} />
           <Timeline links={{ contact_id: contact.id }} />
           {editing && <ContactForm initial={contact} onClose={() => setEditing(false)} onSaved={async () => { toast.success('Saved'); await load(); }} />}
           {sequencing && <AddToSequence contactId={contact.id} onClose={() => setSequencing(false)} />}

@@ -17,14 +17,24 @@ type Child = {
   exam_cards?: ExamCard[];
   bus?: { route: string; vehicle: string | null; driver: string | null; driver_phone: string | null; stop: string | null; pickup_time: string | null;
     near_at: string | null; arrived_at: string | null; last_seen: { lat: number; lng: number; at: string } | null } | null;
+  behaviour?: { totals: { merits: number; merit_points: number; incidents: number; incident_points: number } | null;
+    entries: { kind: 'merit' | 'incident'; category: string; points: number; happened_on: string; details: string | null; action_taken: string | null }[] };
+  health?: {
+    record: { allergies: string | null; allergy_severity: string | null; conditions: string | null; dietary: string | null; blood_group: string | null; doctor: string | null;
+      emergency_contact: string | null; emergency_phone: string | null; emergency_plan: string | null } | null;
+    medications: { name: string; dose: string; schedule: string | null; instructions: string | null; kept_at: string | null; ends_on: string | null }[];
+    visits: { visited_at: string; reason: string; treatment: string | null; medication_given: string | null; outcome: string; parent_informed: boolean }[];
+  };
 };
+const OUTCOMES: Record<string, string> = { back_to_class: 'Back to class', rested: 'Rested, then back to class', sent_home: 'Sent home', hospital: 'Hospital', other: 'Other' };
+type Announcement = { title: string; body: string; sent_at: string; for: string | null };
 type ExamCard = {
   term: { id: string; name: string } | null; exams: { id: string; name: string; max_marks: number }[];
   subjects: { id: string; name: string; percent: number | null; grade: string | null; exams: Record<string, { marks: number | null; absent: boolean; max: number }> }[];
   percent: number | null; grade: string | null; position: number | null; class_size: number | null;
 };
 const timeText = (v: string) => new Date(v).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
-type Portal = { school: string; parent: string; children: Child[] };
+type Portal = { school: string; parent: string; children: Child[]; announcements?: Announcement[] };
 
 export default function ParentPortal() {
   const router = useRouter();
@@ -53,6 +63,18 @@ export default function ParentPortal() {
             <h1>Hello, {data.parent}</h1>
             <p className="muted">Attendance for the last 90 days, report cards and fees for your children. Please keep this link private.</p>
           </header>
+          {(data.announcements || []).length > 0 && (
+            <section className="card stack">
+              <h2>Messages from the school</h2>
+              {(data.announcements || []).map((a, i) => (
+                <article key={`${a.sent_at}-${i}`}>
+                  <h3 style={{ margin: 0 }}>{a.title}</h3>
+                  <p className="muted small" style={{ margin: 0 }}>{formatDate(a.sent_at)}{a.for ? ` · ${a.for}` : ''}</p>
+                  <p style={{ whiteSpace: 'pre-line' }}>{a.body}</p>
+                </article>
+              ))}
+            </section>
+          )}
           {data.children.length === 0 && <div className="card"><p className="muted">No children are linked to you yet. Please ask the school.</p></div>}
           {data.children.map((child) => {
             const att = child.attendance;
@@ -88,6 +110,56 @@ export default function ParentPortal() {
                         : <span className="muted">The bus has not been near your stop yet today.</span>}
                     </p>
                     {child.bus.last_seen && <p className="small"><a href={`https://www.openstreetmap.org/?mlat=${child.bus.last_seen.lat}&mlon=${child.bus.last_seen.lng}#map=16/${child.bus.last_seen.lat}/${child.bus.last_seen.lng}`} target="_blank" rel="noreferrer">See where the bus is on a map</a> <span className="muted">(updated {timeText(child.bus.last_seen.at)})</span></p>}
+                  </div>
+                )}
+
+                {child.health && (child.health.record || child.health.medications.length > 0 || child.health.visits.length > 0) && (
+                  <div className="card stack">
+                    <h3>Health record</h3>
+                    <p className="muted small">What the school has on file. Please tell the school if anything has changed.</p>
+                    {child.health.record && (
+                      <ul style={{ margin: 0, paddingLeft: '1.2rem' }}>
+                        {child.health.record.allergies && <li><strong>Allergies:</strong> {child.health.record.allergies}{child.health.record.allergy_severity ? ` (${child.health.record.allergy_severity})` : ''}</li>}
+                        {child.health.record.conditions && <li><strong>Conditions:</strong> {child.health.record.conditions}</li>}
+                        {child.health.record.dietary && <li><strong>Diet:</strong> {child.health.record.dietary}</li>}
+                        {child.health.record.blood_group && <li><strong>Blood group:</strong> {child.health.record.blood_group}</li>}
+                        {child.health.record.doctor && <li><strong>Doctor:</strong> {child.health.record.doctor}</li>}
+                        {(child.health.record.emergency_contact || child.health.record.emergency_phone) && <li><strong>Emergency contact:</strong> {[child.health.record.emergency_contact, child.health.record.emergency_phone].filter(Boolean).join(', ')}</li>}
+                        {child.health.record.emergency_plan && <li><strong>In an emergency:</strong> {child.health.record.emergency_plan}</li>}
+                      </ul>
+                    )}
+                    {child.health.medications.length > 0 && (
+                      <div className="table-wrap"><table>
+                        <thead><tr><th>Medicine</th><th>Dose</th><th>When</th></tr></thead>
+                        <tbody>{child.health.medications.map((m, i) => <tr key={`${m.name}-${i}`}><td>{m.name}{m.instructions ? <div className="muted small">{m.instructions}</div> : null}</td><td>{m.dose}</td><td>{m.schedule || ''}</td></tr>)}</tbody>
+                      </table></div>
+                    )}
+                    {child.health.visits.length > 0 && (
+                      <>
+                        <h4>Visits to the school nurse</h4>
+                        <div className="table-wrap"><table>
+                          <thead><tr><th>When</th><th>Reason</th><th>What happened</th></tr></thead>
+                          <tbody>{child.health.visits.map((v, i) => (
+                            <tr key={`${v.visited_at}-${i}`}><td>{formatDate(v.visited_at)} {timeText(v.visited_at)}</td><td>{v.reason}</td>
+                              <td>{[v.treatment, v.medication_given && `Given: ${v.medication_given}`, OUTCOMES[v.outcome] || v.outcome].filter(Boolean).join('. ')}</td></tr>
+                          ))}</tbody>
+                        </table></div>
+                      </>
+                    )}
+                  </div>
+                )}
+
+                {child.behaviour && (child.behaviour.totals || child.behaviour.entries.length > 0) && (
+                  <div className="card stack">
+                    <h3>Behaviour, last 90 days</h3>
+                    {child.behaviour.totals && <p>{child.behaviour.totals.merits} {child.behaviour.totals.merits === 1 ? 'merit' : 'merits'} ({child.behaviour.totals.merit_points} points), {child.behaviour.totals.incidents} {child.behaviour.totals.incidents === 1 ? 'incident' : 'incidents'}.</p>}
+                    {child.behaviour.entries.length > 0 && (
+                      <ul style={{ margin: 0, paddingLeft: '1.2rem' }}>
+                        {child.behaviour.entries.map((e, i) => (
+                          <li key={`${e.happened_on}-${i}`}>{formatDate(e.happened_on)}: <strong>{e.kind === 'merit' ? 'Merit' : 'Incident'}, {e.category}</strong>{e.details ? `. ${e.details}` : ''}{e.action_taken ? ` What the school did: ${e.action_taken}` : ''}</li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
                 )}
 

@@ -6,6 +6,7 @@ import { Facts, rowOpener } from '@/components/AccountingKit';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import FieldNav from '@/components/FieldNav';
+import { PickedLine, PriceBookPicker, serviceLine } from '@/components/FieldPriceBook';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -26,7 +27,7 @@ const STATUS: Record<string, [string, string]> = {
   draft: ['Draft', 'pending'], sent: ['Waiting for customer', 'waiting'], approved: ['Approved', 'approved'], declined: ['Declined', 'declined']
 };
 
-type Line = { description: string; quantity: string; unit_price: string };
+type Line = { description: string; quantity: string; unit_price: string; service_id?: string; item_id?: string };
 type Option = { name: string; description: string; lines: Line[] };
 const blankLine = (): Line => ({ description: '', quantity: '1', unit_price: '' });
 const BLANK_OPTIONS: Option[] = ['Good', 'Better', 'Best'].map((name) => ({ name, description: '', lines: [blankLine()] }));
@@ -241,7 +242,7 @@ function EstimateForm({ estimate, jobTypes, currency, onClose, onSaved }: {
     notes: estimate.notes || '', valid_until: estimate.valid_until || ''
   });
   const [options, setOptions] = useState<Option[]>(estimate.options?.length
-    ? estimate.options.map((o: any) => ({ name: o.name, description: o.description || '', lines: o.lines.map((l: any) => ({ description: l.description, quantity: String(l.quantity), unit_price: String(l.unit_price) })) }))
+    ? estimate.options.map((o: any) => ({ name: o.name, description: o.description || '', lines: o.lines.map((l: any) => ({ description: l.description, quantity: String(l.quantity), unit_price: String(l.unit_price), service_id: l.service_id, item_id: l.item_id })) }))
     : BLANK_OPTIONS.map((o) => ({ ...o, lines: [blankLine()] })));
   const [error, setError] = useState('');
   const { busy, run } = useSubmit();
@@ -249,6 +250,20 @@ function EstimateForm({ estimate, jobTypes, currency, onClose, onSaved }: {
   const setOption = (i: number, change: Partial<Option>) => setOptions((list) => list.map((o, n) => (n === i ? { ...o, ...change } : o)));
   const setLine = (i: number, j: number, change: Partial<Line>) =>
     setOption(i, { lines: options[i].lines.map((l, n) => (n === j ? { ...l, ...change } : l)) });
+  // A line from the price book fills an empty last line, or goes after the others
+  const withLine = (o: Option, line: PickedLine): Option => {
+    const last = o.lines[o.lines.length - 1];
+    return { ...o, lines: last && !last.description.trim() && !last.unit_price ? [...o.lines.slice(0, -1), line] : [...o.lines, line] };
+  };
+  const pickTiers = (byTier: Record<string, any>) => setOptions((list) => {
+    const next = [...list];
+    (['good', 'better', 'best'] as const).forEach((tier, n) => {
+      if (!byTier[tier]) return;
+      while (next.length <= n) next.push({ name: ['Good', 'Better', 'Best'][next.length], description: '', lines: [blankLine()] });
+      next[n] = withLine(next[n], serviceLine(byTier[tier]));
+    });
+    return next;
+  });
   const total = (o: Option) => o.lines.reduce((sum, l) => sum + (Number(l.quantity) || 0) * (Number(l.unit_price) || 0), 0);
 
   const submit = (event: FormEvent) => {
@@ -301,6 +316,7 @@ function EstimateForm({ estimate, jobTypes, currency, onClose, onSaved }: {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
               <span style={{ display: 'flex', gap: 6 }}>
                 <button type="button" className="small ghost" onClick={() => setOption(i, { lines: [...o.lines, blankLine()] })}><Icon name="plus" size={14} /> Add line</button>
+                <PriceBookPicker onPick={(line) => setOptions((list) => list.map((x, n) => (n === i ? withLine(x, line) : x)))} onTiers={pickTiers} />
                 {options.length > 1 && <button type="button" className="small ghost danger" onClick={() => setOptions(options.filter((_, n) => n !== i))}>Remove option</button>}
               </span>
               <strong className={s.num}>{money(total(o), currency)}</strong>

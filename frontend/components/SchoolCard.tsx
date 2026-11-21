@@ -5,10 +5,12 @@ export type Card = {
   subjects: { name: string; max_marks: number; marks: number | null; grade: string | null; comment: string | null }[];
   total: number | null; out_of: number | null; percent: number | null; grade: string | null;
   attendance: { days: number; present: number; absent: number } | null;
+  behaviour?: { merits: number; merit_points: number; incidents: number; incident_points: number } | null;
 };
 
 export default function SchoolCard({ card }: { card: Card }) {
   const att = card.attendance;
+  const beh = card.behaviour;
   return (
     <div className="stack">
       {card.subjects.length === 0 ? <p className="muted">No marks entered for this term yet.</p> : (
@@ -25,6 +27,7 @@ export default function SchoolCard({ card }: { card: Card }) {
         </div>
       )}
       {att && <p>Attendance this term: <strong>{att.present} of {att.days}</strong> days{att.days ? ` (${Math.round((100 * att.present) / att.days)}%)` : ''}{att.absent ? `, ${att.absent} absent` : ''}.</p>}
+      {beh && <p>Behaviour this term: <strong>{beh.merits} {beh.merits === 1 ? 'merit' : 'merits'}</strong> ({beh.merit_points} points), {beh.incidents} {beh.incidents === 1 ? 'incident' : 'incidents'}{beh.incidents ? ` (${beh.incident_points} points)` : ''}.</p>}
     </div>
   );
 }

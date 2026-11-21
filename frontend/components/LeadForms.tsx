@@ -20,9 +20,9 @@ export function LeadForm({ initial, onClose, onSaved }: { initial?: any; onClose
   const fields = useCustomFields('lead');
   const tags = useTags();
   const { form, set, error, submit, busy } = useForm(
-    { name: '', email: '', phone: '', company_name: '', job_title: '', source: '', owner_id: '', notes: '', custom: {}, tags: [], ...initial },
-    ({ id, name, email, phone, company_name, job_title, source, owner_id, notes, custom, tags }) => {
-      const body = { name, email, phone, company_name, job_title, source, owner_id, notes, custom, tags: tags || [] };
+    { name: '', email: '', phone: '', company_name: '', job_title: '', source: '', country: '', region: '', postcode: '', industry: '', employees: '', owner_id: '', notes: '', custom: {}, tags: [], ...initial },
+    ({ id, name, email, phone, company_name, job_title, source, country, region, postcode, industry, employees, owner_id, notes, custom, tags }) => {
+      const body = { name, email, phone, company_name, job_title, source, country, region, postcode, industry, employees: employees ?? '', owner_id, notes, custom, tags: tags || [] };
       return id ? api.put(`/api/crm/leads/${id}`, body) : api.post('/api/crm/leads', body);
     },
     onClose,
@@ -42,6 +42,11 @@ export function LeadForm({ initial, onClose, onSaved }: { initial?: any; onClose
             <input list="lead-sources" value={form.source || ''} onChange={(e) => set('source', e.target.value)} />
             <datalist id="lead-sources">{SOURCES.map((source) => <option key={source} value={source} />)}</datalist>
           </label>
+          <label>Country<input value={form.country || ''} maxLength={100} autoComplete="country-name" onChange={(e) => set('country', e.target.value)} /></label>
+          <label>Region or state<input value={form.region || ''} maxLength={100} autoComplete="address-level1" onChange={(e) => set('region', e.target.value)} /></label>
+          <label>Postcode<input value={form.postcode || ''} maxLength={20} autoComplete="postal-code" onChange={(e) => set('postcode', e.target.value)} /></label>
+          <label>Industry<input value={form.industry || ''} maxLength={100} onChange={(e) => set('industry', e.target.value)} /></label>
+          <label>Employees<input type="number" min={0} step={1} inputMode="numeric" value={form.employees ?? ''} onChange={(e) => set('employees', e.target.value)} /></label>
           <OwnerField value={form.owner_id} members={members} onChange={(value) => set('owner_id', value)} empty={form.id ? 'Unassigned' : 'Assign automatically'} />
           <CustomInputs fields={fields} values={form.custom} onChange={(custom) => set('custom', custom)} />
         </div>

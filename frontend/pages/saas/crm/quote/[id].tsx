@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
+import BrandedDocument, { useDocumentBranding } from '@/components/BrandedDocument';
+import Attachments from '@/components/Attachments';
 import { SkeletonTable, SkeletonText } from '@/components/Skeleton';
 import ErrorNotice from '@/components/ErrorNotice';
 import CrmNav from '@/components/CrmNav';
@@ -23,6 +25,7 @@ function QuoteApp() {
   const [company, setCompany] = useState('');
   const [error, setError] = useState('');
   const [editing, setEditing] = useState(false);
+  const brand = useDocumentBranding();
 
   const load = async () => {
     try {
@@ -120,26 +123,9 @@ function QuoteApp() {
 
           <QuotePricing quote={quote} onChanged={load} />
 
-          <div className="card document">
-            <div className="document-head">
-              <div>
-                <h1>{company}</h1>
-                <p className="muted">Quote</p>
-              </div>
-              <div className="document-meta">
-                <div><strong>{quote.quote_number}</strong></div>
-                <div>Date {formatDate(quote.issue_date)}</div>
-                {quote.valid_until && <div>Valid until {formatDate(quote.valid_until)}</div>}
-              </div>
-            </div>
-
-            <div>
-              <div className="muted">For</div>
-              {quote.company && <div>{quote.company.name}</div>}
-              {quote.contact && <div>{quote.contact.name}</div>}
-              {quote.contact?.email && <div>{quote.contact.email}</div>}
-            </div>
-
+          <BrandedDocument kind="quote" brand={brand} fallbackName={company} number={quote.quote_number}
+            meta={[['Date', formatDate(quote.issue_date)], ['Valid until', quote.valid_until ? formatDate(quote.valid_until) : null]]}
+            parties={[{ label: 'For', lines: [quote.company?.name, quote.contact?.name, quote.contact?.email] }]}>
             <div className="table-wrap">
               <table>
                 <thead><tr><th>Description</th><th className="num">Quantity</th><th className="num">Price</th><th className="num">Discount</th><th className="num">Amount</th></tr></thead>
@@ -165,7 +151,9 @@ function QuoteApp() {
 
             <p className="muted">Payment due {quote.due_days} days after invoice.</p>
             {quote.notes && <p className="wrap">{quote.notes}</p>}
-          </div>
+          </BrandedDocument>
+
+          <div className="card no-print"><Attachments recordType="quote" recordId={quote.id} /></div>
 
           {editing && <QuoteForm initial={{ ...quote, valid_until: quote.valid_until || '', deal_id: quote.deal_id || '', contact_id: quote.contact_id || '', company_id: quote.company_id || '' }} onClose={() => setEditing(false)} onSaved={load} />}
         </>

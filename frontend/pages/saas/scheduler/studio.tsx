@@ -11,6 +11,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import Stat from '@/components/ui/Stat';
+import { toast } from '@/components/Toast';
 import sc from '@/styles/scheduler.module.css';
 
 // Fitness and studio: class timetable with capacity and waitlist, memberships and class packs,
@@ -143,7 +144,11 @@ function Roster({ cls, members, onClose }: { cls: any; members: any; onClose: ()
     if (!window.confirm(`Mark ${b.name} as a no-show${info.no_show_fee > 0 ? ` and invoice the ${money(info.no_show_fee)} fee` : ''}?`)) return;
     if (await act('scheduler', 'studio_no_show', { p_booking: b.id }, 'Marked as no-show')) roster.reload();
   });
-  const attended = (b: any) => run(async () => { if (await act('scheduler', 'mark_attendance', { p_booking: b.id, p_value: 'attended' }, 'Marked as attended')) roster.reload(); });
+  const attended = (b: any) => run(async () => {
+    const r = await act<any>('scheduler', 'mark_attendance', { p_booking: b.id, p_value: 'attended' }, 'Marked as attended');
+    if (r?.forms_missing?.length) toast.info(`${b.name} has not signed ${r.forms_missing.join(', ')}`, { action: { label: 'Sign now', onClick: () => { window.location.href = `/saas/scheduler/forms?booking=${b.id}`; } } });
+    if (r) roster.reload();
+  });
   const tip = (b: any) => run(async () => {
     const amount = window.prompt(`Tip for the instructor from ${b.name}`, '5');
     if (!amount) return;

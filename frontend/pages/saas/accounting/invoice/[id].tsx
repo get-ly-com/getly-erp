@@ -1,8 +1,10 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { FormEvent, useEffect, useRef, useState } from 'react';
+import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { Amount, StatusPill, shownStatus, styles } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
+import Attachments from '@/components/Attachments';
+import BrandedDocument, { useDocumentBranding } from '@/components/BrandedDocument';
 import ErrorNotice from '@/components/ErrorNotice';
 import Modal from '@/components/Modal';
 import PaymentLinkModal, { payLinkUrl } from '@/components/PaymentLinkModal';
@@ -12,7 +14,9 @@ import { toast } from '@/components/Toast';
 import WriteOffForm from '@/components/WriteOffForm';
 import { api, formatDate, money, today, queryId } from '@/lib/api';
 import { rpc } from '@/lib/db';
+import { qrSvgPath } from '@/lib/qr';
 import useSubmit from '@/lib/useSubmit';
+import docStyles from '@/styles/document.module.css';
 
 export default function Invoice() {
   return <AppShell><InvoiceDocument /></AppShell>;
@@ -28,6 +32,13 @@ function InvoiceDocument() {
   const [writingOff, setWritingOff] = useState(false);
   const [linking, setLinking] = useState(false);
   const [dispute, setDispute] = useState<{ id: string; reference: string; status_label: string } | null>(null);
+  // Buyer address and tax number, and the signed e-invoice QR when there is one (migration 870)
+  const [extras, setExtras] = useState<{ customer?: { address?: string | null; tax_number?: string | null }; einvoice?: { number: string; qr: string } | null } | null>(null);
+  // The customer's credit on account and whether this invoice can be paid from Receive payment (migration 871:
+  // only invoices in the main currency are listed there)
+  const [ar, setAr] = useState<{ credit: number; listed: boolean } | null>(null);
+  const brand = useDocumentBranding();
+  const qr = useMemo(() => { try { return extras?.einvoice?.qr ? qrSvgPath(extras.einvoice.qr) : null; } catch { return null; } }, [extras?.einvoice?.qr]);
 
   const load = async () => {
     try {
@@ -44,7 +55,20 @@ function InvoiceDocument() {
     api.get('/api/me').then((me) => setCompany(me.tenant.name)).catch((err) => setError(err.message));
     rpc<{ live: { id: string; reference: string; status_label: string } | null }>('accounting', 'invoice_dispute_badge', { p_invoice: id })
       .then((res) => setDispute(res?.live || null)).catch(() => undefined);
+    rpc<any>('accounting', 'document_invoice_extras', { p_invoice: id }).then(setExtras).catch(() => setExtras(null));
   }, [id]);
+
+  const customerId: string = invoice?.customer_id || '';
+  const paidSoFar = invoice ? `${invoice.amount_paid}/${invoice.amount_credited}/${invoice.status}` : '';
+  useEffect(() => {
+    setAr(null);
+    if (!customerId || !id) return;
+    let live = true;
+    rpc<{ credit: number; invoices: { id: string }[] }>('accounting', 'ar_customer', { p_customer: customerId })
+      .then((res) => { if (live) setAr({ credit: Number(res?.credit || 0), listed: (res?.invoices || []).some((row) => row.id === id) }); })
+      .catch(() => undefined);
+    return () => { live = false; };
+  }, [customerId, id, paidSoFar]);
 
   // Every unpaid invoice carries a pay-now link (page and PDF) once card payments are set up
   const autoLinked = useRef(false);
@@ -107,6 +131,7 @@ function InvoiceDocument() {
         </div>
         <div className="row-actions">
           {invoice.customer_id && <Link href={`/saas/accounting/statements?customer=${invoice.customer_id}`}>Customer statement</Link>}
+          {payable && ar?.listed && <Link className="button" href={`/saas/accounting/receive-payment?customer=${invoice.customer_id}`}>Receive payment</Link>}
           {payable && <button onClick={() => setLinking(true)}>Get payment link</button>}
           {payable && (
             <button onClick={() => setWritingOff(true)}>Write off</button>
@@ -136,26 +161,42 @@ function InvoiceDocument() {
         </div>
       )}
 
-      <div className="card document">
-        <div className="document-head">
-          <div>
-            <h1>{company}</h1>
-            <p className="muted">Invoice {invoice.status === 'void' && <StatusPill status="void" />}</p>
-          </div>
-          <div className="document-meta">
-            <div><strong>{invoice.invoice_number}</strong></div>
-            <div>Date {formatDate(invoice.invoice_date)}</div>
-            <div>Due {formatDate(invoice.due_date)}</div>
-            {Number(invoice.exchange_rate) !== 1 && <div>Rate {Number(invoice.exchange_rate)}</div>}
-          </div>
+      {payable && ar?.listed && ar.credit > 0 && (
+        <div className="card no-print" role="note" aria-label="Credit on account">
+          <p className="wrap" style={{ margin: 0 }}>
+            {invoice.customer_name} has {money(ar.credit, invoice.currency)} of credit on account.{' '}
+            <Link href={`/saas/accounting/receive-payment?tab=credit&customer=${invoice.customer_id}`}>Use it on this invoice</Link>
+          </p>
         </div>
+      )}
 
-        <div>
-          <div className="muted">Bill to</div>
-          <div>{invoice.customer_name}</div>
-          {invoice.customer_email && <div>{invoice.customer_email}</div>}
-        </div>
-
+      <BrandedDocument
+        kind="invoice"
+        brand={brand}
+        fallbackName={company}
+        number={invoice.invoice_number}
+        status={invoice.status === 'void' ? <StatusPill status="void" /> : undefined}
+        meta={[
+          ['Date', formatDate(invoice.invoice_date)],
+          ['Due', formatDate(invoice.due_date)],
+          ['Currency', invoice.currency],
+          ['Rate', Number(invoice.exchange_rate) !== 1 ? String(Number(invoice.exchange_rate)) : null]
+        ]}
+        parties={[{ label: 'Bill to', lines: [
+          invoice.customer_name,
+          extras?.customer?.address || null,
+          invoice.customer_email || null,
+          extras?.customer?.tax_number ? `Tax number ${extras.customer.tax_number}` : null
+        ] }]}
+        extra={qr && (
+          <>
+            <div className={docStyles.qr}>
+              <svg viewBox={`0 0 ${qr.size} ${qr.size}`} role="img" aria-label={`E-invoice QR code for ${invoice.invoice_number}`} shapeRendering="crispEdges"><path d={qr.path} fill="#000" /></svg>
+            </div>
+            <div className="muted small">E-invoice {extras?.einvoice?.number}</div>
+          </>
+        )}
+      >
         <div className="table-wrap">
           <table>
             <thead>
@@ -192,7 +233,7 @@ function InvoiceDocument() {
         {payable && payUrl && (
           <p className="wrap"><strong>Pay online by card, bank or local methods:</strong> <a href={payUrl}>{payUrl}</a></p>
         )}
-      </div>
+      </BrandedDocument>
 
       {toReview.length > 0 && (
         <div className="card no-print">
@@ -219,6 +260,8 @@ function InvoiceDocument() {
       )}
 
       <div className="card no-print"><TraceChain kind="invoice" id={invoice.id} /></div>
+
+      <div className="card no-print"><Attachments recordType="invoice" recordId={invoice.id} /></div>
 
       {invoice.payments.length > 0 && (
         <div className="card table-wrap no-print">

@@ -9,6 +9,7 @@ import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, formatDate } from '@/lib/api';
+import { post } from '@/lib/connectClient';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import Stat from '@/components/ui/Stat';
@@ -67,6 +68,8 @@ function SequencesApp() {
     rpc('crm', 'process_sequences').catch(() => null).finally(load);
     api.get('/api/crm/email-templates').then(setTemplates).catch(() => setTemplates([]));
     api.get('/api/crm/emails/status').then(setEmailStatus).catch(() => setEmailStatus(null));
+    // Look for replies in a connected mailbox (needs read access); a reply stops that person's sequences
+    post<any>('/api/crm/email-replies').then((r) => { if (r?.replies) load(); }).catch(() => null);
   }, []);
   useEffect(() => { if (sequences) load(); }, [filter]);
 
@@ -109,8 +112,9 @@ function SequencesApp() {
       </div>
       <p className="muted">
         A sequence is a set of follow-up steps: emails, calls, LinkedIn touches and waits. Tasks land in Activities.
-        Emails are prepared from your templates and wait below for you to send. People leave a sequence when they unsubscribe or a deal of theirs is won.
-        Replies aren&apos;t tracked automatically yet, so mark them as replied when they write back.
+        Emails are prepared from your templates and wait below for you to send. People leave a sequence when they reply, unsubscribe or a deal of theirs is won.
+        Replies are picked up from the shared inbox, and from Gmail or Outlook once the connector can read mail. Otherwise use Replied when they write back.
+        Opens are a hint only: Apple Mail and some company filters open every email on their own.
       </p>
 
       <ErrorNotice message={error} onRetry={load} />
@@ -123,6 +127,18 @@ function SequencesApp() {
               <Stat label="Emails ready to send" value={outbox.length} tone={outbox.length ? 'warn' : 'good'} note={outbox.length ? 'Waiting for you below' : 'Nothing waiting'} />
               <Stat label="People active" value={sequences.reduce((sum, seq) => sum + Number(seq.active_count || 0), 0)} note={`in ${sequences.filter((seq) => seq.active).length} running ${sequences.filter((seq) => seq.active).length === 1 ? 'sequence' : 'sequences'}`} />
               <Stat label="Finished" value={sequences.reduce((sum, seq) => sum + Number(seq.finished || 0), 0)} />
+              {(() => {
+                const total = (key: string) => sequences.reduce((sum, seq) => sum + Number(seq[key] || 0), 0);
+                const sent = total('emails_sent');
+                const pct = (n: number) => (sent ? `${Math.round((n / sent) * 100)}% of ${sent} sent` : 'No emails sent yet');
+                return (
+                  <>
+                    <Stat label="Replied" value={total('emails_replied')} tone={total('emails_replied') ? 'good' : undefined} note={pct(total('emails_replied'))} />
+                    <Stat label="Clicked" value={total('emails_clicked')} note={pct(total('emails_clicked'))} />
+                    <Stat label="Opened" value={total('emails_opened')} note={sent ? `${pct(total('emails_opened'))}, a hint only` : 'No emails sent yet'} />
+                  </>
+                );
+              })()}
             </div>
           )}
           {outbox.length > 0 && (
@@ -133,10 +149,10 @@ function SequencesApp() {
           )}
           <div className="card table-wrap" aria-live="polite">
             <table>
-              <thead><tr><th>Sequence</th><th className={styles.hideSm}>Steps</th><th className={`num ${styles.hideSm}`}>Enrolled</th><th className="num">Active</th><th className={`num ${styles.hideSm}`}>Finished</th><th className={`num ${styles.hideSm}`}>Stopped</th><th><span className="sr-only">Actions</span></th></tr></thead>
+              <thead><tr><th>Sequence</th><th className={styles.hideSm}>Steps</th><th className={`num ${styles.hideSm}`}>Enrolled</th><th className="num">Active</th><th className={`num ${styles.hideSm}`}>Finished</th><th className={`num ${styles.hideSm}`}>Stopped</th><th className={`num ${styles.hideSm}`}>Emails</th><th className={`num ${styles.hideSm}`} title="Opened / clicked / replied">Opened · clicked · replied</th><th><span className="sr-only">Actions</span></th></tr></thead>
               <tbody>
                 {sequences.length === 0 && (
-                  <tr><td colSpan={7}><EmptyState compact icon="sparkle" title="No sequences yet" line="Line up a few emails and calls once, then add people and let it run."
+                  <tr><td colSpan={9}><EmptyState compact icon="sparkle" title="No sequences yet" line="Line up a few emails and calls once, then add people and let it run."
                     action={{ label: 'New sequence', onClick: () => setEditing({ name: '', description: '', active: true, steps: [{ kind: 'email' }] }) }} /></td></tr>
                 )}
                 {sequences.map((seq) => (
@@ -147,6 +163,8 @@ function SequencesApp() {
                     <td className="num">{seq.active_count}</td>
                     <td className={`num ${styles.hideSm}`}>{seq.finished}</td>
                     <td className={`num ${styles.hideSm}`}>{seq.stopped}</td>
+                    <td className={`num ${styles.hideSm}`}>{seq.emails_sent || 0}</td>
+                    <td className={`num ${styles.hideSm}`}>{seq.emails_opened || 0} · {seq.emails_clicked || 0} · {seq.emails_replied || 0}</td>
                     <td>
                       <div className="row-actions">
                         <button disabled={!seq.active} aria-label={`Add people to ${seq.name}`} onClick={() => setEnrolling(seq)}>Add people</button>
@@ -205,7 +223,10 @@ function SequencesApp() {
                     <td>{Math.min(row.current_step + 1, row.step_count)} of {row.step_count}</td>
                     <td>{row.status === 'active' && row.next_run_at ? formatDate(row.next_run_at) : '—'}</td>
                     <td><span className={`badge ${STATUS_BADGE[row.status] || ''}`}>{STATUS_NAMES[row.status] || row.status}</span>
-                      {row.stop_reason && row.status !== 'active' && <div className="muted">{row.stop_reason}</div>}</td>
+                      {row.stop_reason && row.status !== 'active' && <div className="muted">{row.stop_reason}</div>}
+                      {Number(row.emails_sent) > 0 && (
+                        <div className="muted small">{row.emails_sent} sent{row.opened ? ', opened' : ''}{row.clicked ? ', clicked' : ''}{row.replied ? ', replied' : ''}</div>
+                      )}</td>
                     <td>
                       <div className="row-actions">
                         {row.status === 'active' && <button disabled={busy} onClick={() => act(row, 'pause')}>Pause</button>}
@@ -240,7 +261,11 @@ function SequencesApp() {
                   ['Enrolled', seq.enrolled],
                   ['Active', seq.active_count],
                   ['Finished', seq.finished],
-                  ['Stopped', seq.stopped]
+                  ['Stopped', seq.stopped],
+                  ['Emails sent', seq.emails_sent || 0],
+                  ['Opened', `${seq.emails_opened || 0} (a hint only)`],
+                  ['Clicked', seq.emails_clicked || 0],
+                  ['Replied', `${seq.emails_replied || 0} emails, ${seq.replied_people || 0} people stopped`]
                 ]} />
                 <h3>Steps</h3>
                 <ol>{seq.steps.map((step: Step, i: number) => <li key={i}>{stepLine(step, templates)}</li>)}</ol>

@@ -1,6 +1,8 @@
 import EmptyState from '@/components/EmptyState';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
+import PlatformHelpAdmin from '@/components/PlatformHelpAdmin';
+import PlatformStatusAdmin from '@/components/PlatformStatusAdmin';
 import Skeleton from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, rememberCompany } from '@/lib/api';
@@ -15,7 +17,7 @@ export default function Platform() {
   return <AppShell><PlatformApp /></AppShell>;
 }
 
-const TABS = [['overview', 'Overview'], ['users', 'Users'], ['companies', 'Companies'], ['admins', 'Platform admins'], ['audit', 'Audit log']] as const;
+const TABS = [['overview', 'Overview'], ['users', 'Users'], ['companies', 'Companies'], ['admins', 'Platform admins'], ['help', 'Help articles'], ['status', 'Status page'], ['audit', 'Audit log']] as const;
 type Tab = typeof TABS[number][0];
 
 function PlatformApp() {
@@ -53,6 +55,8 @@ function PlatformApp() {
       {tab === 'users' && <UsersTab />}
       {tab === 'companies' && <CompaniesTab />}
       {tab === 'admins' && <AdminsTab />}
+      {tab === 'help' && <PlatformHelpAdmin />}
+      {tab === 'status' && <PlatformStatusAdmin />}
       {tab === 'audit' && <AuditTab />}
     </div>
   );

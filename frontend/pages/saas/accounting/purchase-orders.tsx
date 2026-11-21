@@ -3,6 +3,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import AccountingNav from '@/components/AccountingNav';
 import { Amount, PageHead, StatusPill, Facts, rowOpener } from '@/components/AccountingKit';
 import Drawer from '@/components/Drawer';
+import Attachments from '@/components/Attachments';
 import Link from 'next/link';
 import AppShell, { useAccount } from '@/components/AppShell';
 import CurrencyFields from '@/components/CurrencyFields';
@@ -12,6 +13,7 @@ import k from '@/styles/accounting.module.css';
 import Modal from '@/components/Modal';
 import PreparedNote from '@/components/PreparedNote';
 import { SkeletonTable } from '@/components/Skeleton';
+import { StockLinePicker, toEntryLine, useItemUnits, useStockItems } from '@/components/StockUnits';
 import { TraceButton } from '@/components/TraceChain';
 import { toast } from '@/components/Toast';
 import { api, formatDate, money, today } from '@/lib/api';
@@ -122,10 +124,13 @@ function OrdersApp() {
       </PageHead>
 
       <Drawer open={!!open} title={open?.po_number || ''} subtitle={open?.vendor?.name} onClose={() => setOpen(null)}
-        footer={open && <Link className="button" href="/saas/accounting/bills">Go to bills</Link>}>
+        footer={open && <><Link className="button" href={`/saas/accounting/purchase-order/${open.id}`}>Print or save as PDF</Link> <Link className="button" href="/saas/accounting/bills">Go to bills</Link></>}>
         {open && (
+          <>
           <Facts items={[['Vendor', open.vendor?.name || '—'], ['Order date', formatDate(open.order_date)], ['Expected', open.expected_date ? formatDate(open.expected_date) : '—'],
             ['Status', <StatusPill key="s" status={open.status} />], ['Amount', <Amount key="a" value={open.amount} currency={open.currency} />], ['Notes', open.notes || open.decision_note || '—']]} />
+          <Attachments recordType="purchase_order" recordId={open.id} />
+          </>
         )}
       </Drawer>
       {!loading && <p className="sr-only" role="status" aria-live="polite">{`${orders.length} ${orders.length === 1 ? 'purchase order' : 'purchase orders'}`}</p>}
@@ -185,7 +190,7 @@ function OrdersApp() {
                       )}
                       {['draft', 'rejected'].includes(order.status) && (
                         <>
-                          <button className="small" onClick={() => setForm({ ...order, expected_date: order.expected_date || '', notes: order.notes || '' })}>Edit</button>
+                          <button className="small" onClick={() => setForm({ ...order, expected_date: order.expected_date || '', notes: order.notes || '', line_items: (order.line_items || []).map(toEntryLine) })}>Edit</button>
                           <button className="small danger" onClick={() => remove(order)}>Delete</button>
                         </>
                       )}
@@ -221,6 +226,12 @@ function OrderForm({ initial, vendors, accounts, taxRates, costCenters, onClose,
 
   const setLine = (index: number, field: string, value: string) =>
     set('line_items', form.line_items.map((line: any, i: number) => (i === index ? { ...line, [field]: value } : line)));
+  // Stock item and the unit it is bought in (case of 12 and so on); stock still arrives in base units
+  const stockItems = useStockItems();
+  const itemUnits = useItemUnits();
+  const stockAccountId = accounts.find((account) => account.code === '1400')?.id;
+  const setLineFields = (index: number, changes: any) =>
+    set('line_items', form.line_items.map((line: any, i: number) => (i === index ? { ...line, ...changes } : line)));
 
   const net = (line: any) => Number(line.quantity || 0) * Number(line.unit_price || 0);
   const subtotal = form.line_items.reduce((sum: number, line: any) => sum + net(line), 0);
@@ -269,7 +280,8 @@ function OrderForm({ initial, vendors, accounts, taxRates, costCenters, onClose,
         </div>
         <div className="lines">
           {form.line_items.map((line: any, index: number) => (
-            <div className="order-line" key={index}>
+            <div key={index}>
+            <div className="order-line">
               <input required aria-label="Description" placeholder="Description" value={line.description} onChange={(e) => setLine(index, 'description', e.target.value)} />
               <select required aria-label="Account" value={line.account_id} onChange={(e) => setLine(index, 'account_id', e.target.value)}>
                 <option value="">Account</option>
@@ -286,6 +298,8 @@ function OrderForm({ initial, vendors, accounts, taxRates, costCenters, onClose,
                 {costCenters.filter((center) => center.is_active || center.id === line.cost_center_id).map((center) => <option key={center.id} value={center.id}>{center.code} {center.name}</option>)}
               </select>
               <button type="button" aria-label="Remove line" disabled={form.line_items.length === 1} onClick={() => set('line_items', form.line_items.filter((_: any, i: number) => i !== index))}>×</button>
+            </div>
+            <StockLinePicker line={line} items={stockItems} units={itemUnits} stockAccountId={stockAccountId} onChange={(changes) => setLineFields(index, changes)} />
             </div>
           ))}
         </div>
