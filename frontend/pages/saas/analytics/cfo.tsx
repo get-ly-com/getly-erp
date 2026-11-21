@@ -37,7 +37,8 @@ export default function CfoPage() {
                 <Stat label="Net sales tax, 90 days" value={money(n(m.tax_net_90d), base)} note="Tax collected less tax you can reclaim" />
               </div>
               <div className="stats">
-                <Stat label="Days to get paid (DSO)" value={text(m.dso)} />
+                <Stat label="Days to get paid (DSO)" value={m.dso_30 !== undefined && m.dso_30 !== null ? `${m.dso_30} days` : text(m.dso)}
+                  note={m.dso_30 !== undefined && m.dso_30 !== null ? `On the last 30 days of sales. On 90 days: ${text(m.dso)} (used in the cash cycle)` : 'On 90 days of sales'} />
                 <Stat label="Days to pay suppliers (DPO)" value={text(m.dpo)} />
                 <Stat label="Days of stock (DIO)" value={text(m.dio)} />
                 <Stat label="Cash cycle" value={text(m.cycle)} note={`Working capital tied up: ${text(m.wc)}`} />

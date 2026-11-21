@@ -16,6 +16,8 @@ type Cause = {
   groups: { by: string; rows: Row[] }[];
   records: { label: string; detail: string; age: number | null; value?: number | null; link: string }[];
   steps: string[];
+  trend?: { weeks: { week: string | null; n: number }[]; findings: string[]; history_from: string | null };
+  data_checks?: string[];
 };
 
 export default function RootCause({ metric, onClose }: { metric: string | null; onClose: () => void }) {
@@ -37,6 +39,39 @@ export default function RootCause({ metric, onClose }: { metric: string | null; 
             <section className="card" aria-label="What the records show">
               <h3 style={{ marginTop: 0 }}>What the records show</h3>
               <ul style={{ margin: 0, paddingLeft: 18 }}>{data.findings.map((f) => <li key={f}>{f}</li>)}</ul>
+            </section>
+          )}
+          {data.trend && (data.trend.findings.length > 0 || data.trend.weeks.some((w) => w.n > 0)) && (
+            <section className="card" aria-label="Has it changed?">
+              <h3 style={{ marginTop: 0 }}>Has it changed?</h3>
+              {data.trend.findings.length > 0 && <ul style={{ margin: '0 0 8px', paddingLeft: 18 }}>{data.trend.findings.map((f) => <li key={f}>{f}</li>)}</ul>}
+              {data.trend.weeks.some((w) => w.n > 0) && (() => {
+                const max = Math.max(1, ...data.trend!.weeks.map((w) => w.n));
+                return (
+                  <>
+                    <p className="muted small" style={{ margin: '0 0 4px' }}>When each record began, by week</p>
+                    <div role="img" aria-label={data.trend!.weeks.map((w) => `${w.week ? new Date(`${w.week}T00:00:00`).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) : 'Earlier'}: ${w.n}`).join(', ')}
+                      style={{ display: 'grid', gridTemplateColumns: `repeat(${data.trend!.weeks.length}, minmax(0, 1fr))`, gap: 4, alignItems: 'end', height: 90 }}>
+                      {data.trend!.weeks.map((w, i) => (
+                        <div key={i} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-end', height: '100%', minWidth: 0 }}>
+                          <span className="small">{w.n || ''}</span>
+                          <div style={{ width: '100%', height: `${(w.n / max) * 60}px`, minHeight: w.n ? 3 : 1, background: w.n ? 'var(--accent)' : 'var(--sunken)', borderRadius: 3 }} />
+                          <span className="muted small" style={{ fontSize: 10, whiteSpace: 'nowrap', overflow: 'hidden', maxWidth: '100%' }}>
+                            {w.week ? new Date(`${w.week}T00:00:00`).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) : 'Earlier'}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </>
+                );
+              })()}
+              {data.trend.history_from && <p className="muted small" style={{ margin: '8px 0 0' }}>Daily history of this number since {new Date(`${data.trend.history_from}T00:00:00`).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}; week-on-week comparisons appear after 7 days.</p>}
+            </section>
+          )}
+          {data.data_checks && data.data_checks.length > 0 && (
+            <section className="card" aria-label="Could it be the data?">
+              <h3 style={{ marginTop: 0 }}>Could it be the data?</h3>
+              <ul style={{ margin: 0, paddingLeft: 18 }}>{data.data_checks.map((f) => <li key={f}>{f}</li>)}</ul>
             </section>
           )}
           {data.steps.length > 0 && (
