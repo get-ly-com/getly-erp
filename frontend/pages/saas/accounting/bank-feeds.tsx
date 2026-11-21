@@ -10,6 +10,7 @@ import { toast } from '@/components/Toast';
 import { api, formatDate, money } from '@/lib/api';
 import { gocardlessApi } from '@/lib/connectClient';
 import { rpc } from '@/lib/db';
+import { isMt940, isoDate, num, parseCsv, parseMt940, parseOfx, type Parsed } from '@/lib/statements';
 import useSubmit from '@/lib/useSubmit';
 
 export default function BankFeeds() {
@@ -26,87 +27,9 @@ type Overview = {
 type Candidate = { kind: 'invoice' | 'bill'; target_id: string; label: string; owed: number; confidence: number };
 type Line = { id: string; date: string; amount: number; description: string; counterparty: string | null; reference: string | null;
   source: string; status: string; rule: any; candidates: Candidate[] | null };
-type Parsed = { provider_txn_id?: string; date: string; amount: number; description: string; counterparty?: string; reference?: string; currency?: string; occurrence?: number };
 type Providers = { plaid: boolean; plaid_env: string; gocardless_bank_data: boolean; saltedge: boolean };
 
 // ---------------------------------------------------------------- file parsers (run in the browser)
-
-const isoDate = (raw: string): string => {
-  const s = raw.trim();
-  let m = s.match(/^(\d{4})-?(\d{2})-?(\d{2})/);
-  if (m) return `${m[1]}-${m[2]}-${m[3]}`;
-  m = s.match(/^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2,4})$/);
-  if (m) {
-    const y = m[3].length === 2 ? `20${m[3]}` : m[3];
-    // Day first unless the first number can only be a month
-    const [d, mo] = Number(m[2]) > 12 ? [m[2], m[1]] : [m[1], m[2]];
-    return `${y}-${mo.padStart(2, '0')}-${d.padStart(2, '0')}`;
-  }
-  return '';
-};
-const num = (raw: string | undefined | null) => {
-  if (!raw) return NaN;
-  let s = raw.replace(/[^\d,.\-()]/g, '');
-  if (/^\(.*\)$/.test(s)) s = `-${s.slice(1, -1)}`;
-  if (/,\d{2}$/.test(s) && !/\.\d{2}$/.test(s)) s = s.replace(/\./g, '').replace(',', '.');
-  return Number(s.replace(/,/g, ''));
-};
-
-function splitCsv(text: string): string[][] {
-  const rows: string[][] = [];
-  let row: string[] = []; let cell = ''; let quoted = false;
-  const delim = (text.split('\n')[0].match(/;/g) || []).length > (text.split('\n')[0].match(/,/g) || []).length ? ';' : ',';
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (quoted) {
-      if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; } else if (c === '"') quoted = false; else cell += c;
-    } else if (c === '"') quoted = true;
-    else if (c === delim) { row.push(cell); cell = ''; }
-    else if (c === '\n' || c === '\r') {
-      if (c === '\r' && text[i + 1] === '\n') i++;
-      row.push(cell); cell = '';
-      if (row.some((x) => x.trim())) rows.push(row);
-      row = [];
-    } else cell += c;
-  }
-  row.push(cell);
-  if (row.some((x) => x.trim())) rows.push(row);
-  return rows;
-}
-
-function parseCsv(text: string): Parsed[] {
-  const rows = splitCsv(text);
-  if (rows.length < 2) throw new Error('The CSV file has no lines');
-  const head = rows[0].map((h) => h.trim().toLowerCase());
-  const col = (...names: string[]) => head.findIndex((h) => names.some((n) => h.includes(n)));
-  const date = col('date', 'posted');
-  const desc = col('description', 'details', 'narrative', 'memo', 'payee', 'name');
-  const amount = col('amount', 'value');
-  const debit = col('debit', 'paid out', 'withdrawal', 'money out');
-  const credit = col('credit', 'paid in', 'deposit', 'money in');
-  const ref = col('reference', 'ref');
-  const id = col('transaction id', 'fitid', 'id');
-  if (date < 0 || desc < 0 || (amount < 0 && debit < 0 && credit < 0)) {
-    throw new Error('The CSV needs columns for date, description and amount (or debit and credit)');
-  }
-  return rows.slice(1).map((r) => {
-    const value = amount >= 0 && r[amount]?.trim() ? num(r[amount]) : (num(r[credit]) || 0) - Math.abs(num(r[debit]) || 0);
-    return { date: isoDate(r[date] || ''), description: (r[desc] || '').trim(), amount: value,
-      reference: ref >= 0 && ref !== desc ? r[ref]?.trim() : undefined, provider_txn_id: id >= 0 && id !== ref ? r[id]?.trim() || undefined : undefined };
-  });
-}
-
-function parseOfx(text: string): Parsed[] {
-  const tag = (block: string, name: string) => block.match(new RegExp(`<${name}>([^<\\r\\n]*)`, 'i'))?.[1]?.trim() || '';
-  const blocks = text.split(/<STMTTRN>/i).slice(1);
-  if (!blocks.length) throw new Error('No transactions were found in the OFX / QFX file');
-  return blocks.map((b) => {
-    const name = tag(b, 'NAME'); const memo = tag(b, 'MEMO');
-    return { provider_txn_id: tag(b, 'FITID') || undefined, date: isoDate(tag(b, 'DTPOSTED')), amount: num(tag(b, 'TRNAMT')),
-      description: [name, memo].filter(Boolean).join(' · ') || tag(b, 'TRNTYPE'), counterparty: name || undefined,
-      reference: tag(b, 'CHECKNUM') || tag(b, 'REFNUM') || undefined };
-  });
-}
 
 function parseCamt(text: string): Parsed[] {
   const doc = new DOMParser().parseFromString(text, 'application/xml');
@@ -130,13 +53,16 @@ function parseCamt(text: string): Parsed[] {
   });
 }
 
-function parseFile(name: string, text: string): { source: 'csv' | 'ofx' | 'camt053'; lines: Parsed[] } {
+type FileSource = 'csv' | 'ofx' | 'camt053' | 'mt940' | 'mobile_money';
+
+function parseFile(name: string, text: string): { source: FileSource; lines: Parsed[] } {
   const lower = name.toLowerCase();
-  let source: 'csv' | 'ofx' | 'camt053';
+  let source: FileSource;
   let lines: Parsed[];
-  if (lower.endsWith('.xml') || /camt\.053/i.test(text.slice(0, 2000))) { source = 'camt053'; lines = parseCamt(text); }
+  if (lower.endsWith('.xml') || /camt\.05[234]/i.test(text.slice(0, 2000))) { source = 'camt053'; lines = parseCamt(text); }
   else if (lower.endsWith('.ofx') || lower.endsWith('.qfx') || /<OFX>/i.test(text)) { source = 'ofx'; lines = parseOfx(text); }
-  else { source = 'csv'; lines = parseCsv(text); }
+  else if (/\.(sta|mt940|940|swi)$/.test(lower) || isMt940(text.slice(0, 5000))) { source = 'mt940'; lines = parseMt940(text); }
+  else { const csv = parseCsv(text, name); source = csv.mobile ? 'mobile_money' : 'csv'; lines = csv.lines; }
   const valid = lines.filter((l) => l.date && l.description && Number.isFinite(l.amount) && l.amount !== 0)
     .map((l) => ({ ...l, amount: Math.round(l.amount * 100) / 100 }));
   // Two identical lines on one day are both real: number them so the hash keeps both
@@ -390,8 +316,8 @@ function Feeds() {
             ? manager && <button className="primary" disabled={busy} onClick={connectPlaid}>Connect with Plaid{providers.plaid_env !== 'production' ? ` (${providers.plaid_env})` : ''}</button>
             : <span className="notice">Plaid (US, Canada) needs keys: PLAID_CLIENT_ID, PLAID_SECRET.</span>}
           <label className="button">
-            Import a file (CSV, OFX, QFX, CAMT.053)
-            <input type="file" hidden accept=".csv,.ofx,.qfx,.xml,text/csv,application/xml" disabled={busy} onChange={onFile} />
+            Import a statement (CSV, MT940, CAMT.053, OFX, M-Pesa or other mobile money)
+            <input type="file" hidden accept=".csv,.txt,.sta,.mt940,.940,.ofx,.qfx,.xml,text/csv,text/plain,application/xml" disabled={busy} onChange={onFile} />
           </label>
         </div>
         {gc?.configured ? manager && (
