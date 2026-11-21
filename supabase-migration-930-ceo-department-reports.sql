@@ -105,7 +105,7 @@ begin
   src := replace(src, $a$      from (select area, area_name, count(*) n from intelligence.module_measures group by area, area_name) z), '[]'::jsonb));$a$,
 $a$      from (select area, area_name, count(*) n from intelligence.module_measures group by area, area_name) z), '[]'::jsonb)
     || coalesce((select jsonb_agg(jsonb_build_object('key', 'dept:'||module, 'group', 'Every department', 'title', name,
-        'question', 'Everything '||lower(name)||' records: how much, how recent, rising or falling.', 'available', true) order by sort)
+        'question', 'Every record this department keeps: how much, how recent, rising or falling.', 'available', true) order by sort)
       from intelligence.departments), '[]'::jsonb));$a$);
   src := replace(src, $a$      'module_areas', (select count(distinct area) from intelligence.module_measures),$a$,
                       $a$      'module_areas', (select count(distinct area) from intelligence.module_measures),
