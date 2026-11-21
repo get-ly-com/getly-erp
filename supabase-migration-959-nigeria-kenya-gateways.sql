@@ -1,4 +1,4 @@
--- 957: Built-in gateways for Nigeria and Kenya (Nigeria already had Paystack, Flutterwave, dLocal;
+-- 959: Built-in gateways for Nigeria and Kenya (Nigeria already had Paystack, Flutterwave, dLocal;
 -- Kenya had M-Pesa, Paystack, Flutterwave, dLocal). Applied with the same DO-patch of save_card_connector as 955/956.
 --   monnify  NG   hosted checkout (bank transfer, cards, USSD); config: api_key, contract_code; secret: secret key
 --   pesapal  KE UG TZ RW MW ZM ZW   hosted checkout (M-Pesa, Airtel, cards); config: consumer_key; secret: consumer secret
