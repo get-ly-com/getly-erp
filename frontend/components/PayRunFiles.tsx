@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
-import { COUNTRIES, FILING, bankCsv, cash, downloadText, saudiWps, uaeSif } from '@/lib/people';
+import { bankCsv, cash, countryLabel, downloadText, filingFor, saudiWps, uaeSif } from '@/lib/people';
 import s from '@/styles/people.module.css';
 
 const KIND_WORDS: Record<string, string> = { tax: 'Tax withheld', employee: 'Employee contributions', employer: 'Employer contributions' };
@@ -63,10 +63,10 @@ export default function PayRunFiles({ run }: { run: any }) {
         {countries.map((country) => {
           const rows = files.filing.filter((row: any) => row.country === country);
           const total = rows.reduce((sum: number, row: any) => sum + Number(row.amount), 0);
-          const filing = FILING[country] || FILING[''];
+          const filing = filingFor(country);
           return (
             <div key={country} className="card" style={{ boxShadow: 'none' }}>
-              <div className={s.packName}>{COUNTRIES[country] || 'Other'}</div>
+              <div className={s.packName}>{countryLabel(country)}</div>
               <div className={s.breakdown} style={{ marginTop: 8 }}>
                 {rows.map((row: any) => (
                   <div key={`${row.kind}-${row.code}`}><span>{row.label}<span className={s.muted}> {KIND_WORDS[row.kind]}, {row.people}</span></span><span>{cash(row.amount)}</span></div>

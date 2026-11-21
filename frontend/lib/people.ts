@@ -36,6 +36,23 @@ export const FILING: Record<string, { where: string; url: string; line: string }
   '': { where: 'Your tax office', url: '', line: 'People without a rule pack use the flat rates in HR settings.' }
 };
 
+// Country name for any ISO code, including packs made from Get-ly's country packs
+export const countryLabel = (code: string) => {
+  if (!code) return 'Other';
+  if (COUNTRIES[code]) return COUNTRIES[code];
+  try {
+    return new Intl.DisplayNames(['en'], { type: 'region' }).of(code) || code;
+  } catch {
+    return code;
+  }
+};
+
+// Filing line for countries without a hand-written one
+export const filingFor = (code: string) => FILING[code] || (code ? {
+  where: `the ${countryLabel(code)} social insurance and tax authorities`, url: '',
+  line: 'Pay the social insurance and any tax withheld below to the authority that collects it, by its deadline.'
+} : FILING['']);
+
 export const cash = (value: unknown, currency?: string) => money(Number(value || 0), currency || undefined);
 
 export const getPath = (object: any, path: string) =>

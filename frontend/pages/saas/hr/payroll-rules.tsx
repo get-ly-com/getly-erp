@@ -97,6 +97,13 @@ const FIELDS: Record<string, { title: string; fields: Field[] }[]> = {
   ]
 };
 
+const countryName = (pack: any) => COUNTRIES[pack.country] || pack.country_name || pack.country;
+
+// Packs made from a country pack carry a list of social insurance lines instead of hand-built fields
+const isGeneric = (params: any) => Array.isArray(params?.social);
+
+const APPLIES: Record<string, string> = { all: 'Everyone', national: 'Nationals only', non_national: 'Non-nationals only' };
+
 const SWITCHES: Record<string, { path: string; label: string }[]> = {
   GB: [{ path: 'pension.on', label: 'Work out workplace pension' }],
   US: [{ path: 'futa.on', label: 'Work out FUTA' }]
@@ -160,7 +167,8 @@ function RulesApp() {
       <p className="notice" role="status" aria-live="polite">
         These rules are a starting point, taken from official sources on 7 November 2026. Laws and rates change, and some cases are not
         built in (cumulative UK tax, Scottish rates, student loans, US state rules, GOSI special cases). Check each pack with your accountant
-        or the official source before you pay anyone, then mark it as checked. Filing is done on the government portals; Payroll gives you the totals.
+        or the official source before you pay anyone, then mark it as checked. Other countries start from the social insurance rates in
+        Get-ly&apos;s country packs; add income tax brackets yourself where they apply. Filing is done on the government portals; Payroll gives you the totals.
       </p>
 
       <div className="tabs" role="tablist">
@@ -173,7 +181,7 @@ function RulesApp() {
         packs.length === 0 ? (
           <div className="card">
             <EmptyState icon="money" title="No rule packs yet"
-              line="Add Saudi Arabia, the UAE, the UK or the US. People you don't put on a pack keep the flat rates in HR settings."
+              line="Add any of 180+ countries. People you don't put on a pack keep the flat rates in HR settings."
               action={{ label: 'Add a country', onClick: () => setAdding(true) }} />
           </div>
         ) : (
@@ -183,7 +191,7 @@ function RulesApp() {
                 <div className={s.packTop}>
                   <div>
                     <div className={s.packName}>{pack.name}</div>
-                    <div className="muted small">{COUNTRIES[pack.country]}, amounts in {pack.currency}</div>
+                    <div className="muted small">{countryName(pack)}, amounts in {pack.currency}</div>
                   </div>
                   {pack.is_active ? <span className="badge active">On</span> : <span className="badge inactive">Off</span>}
                 </div>
@@ -275,8 +283,15 @@ function Breakdown({ result }: { result: any }) {
 
 function AddPack({ onClose, onSaved }: { onClose: () => void; onSaved: (pack: any) => void }) {
   const [country, setCountry] = useState('SA');
+  const [choices, setChoices] = useState<any[]>([]);
   const [error, setError] = useState('');
   const { busy, run } = useSubmit();
+  useEffect(() => {
+    rpc('hr', 'payroll_countries').then((list: any) => setChoices(Array.isArray(list) ? list : [])).catch(() => setChoices([]));
+  }, []);
+  const builtIn = choices.filter((c) => c.built_in);
+  const fromPacks = choices.filter((c) => !c.built_in);
+  const chosen = choices.find((c) => c.country === country);
   const submit = (event: FormEvent) => {
     event.preventDefault();
     return run(async () => {
@@ -294,10 +309,23 @@ function AddPack({ onClose, onSaved }: { onClose: () => void; onSaved: (pack: an
       <form onSubmit={submit}>
         <label>Country
           <select value={country} onChange={(e) => setCountry(e.target.value)}>
-            {Object.entries(COUNTRIES).map(([code, name]) => <option key={code} value={code}>{name}</option>)}
+            {choices.length === 0 ? Object.entries(COUNTRIES).map(([code, name]) => <option key={code} value={code}>{name}</option>) : (
+              <>
+                <optgroup label="Full rules built in">
+                  {builtIn.map((c) => <option key={c.country} value={c.country}>{COUNTRIES[c.country] || c.name}</option>)}
+                </optgroup>
+                <optgroup label="Social insurance from country packs">
+                  {fromPacks.map((c) => <option key={c.country} value={c.country}>{c.name}{c.status === 'verified' ? '' : ' (unverified)'}</option>)}
+                </optgroup>
+              </>
+            )}
           </select>
         </label>
         <p className="muted">You get your own copy of the current rules, which you can change. You can add more than one, for example for next tax year.</p>
+        {chosen && !chosen.built_in && (
+          <p className="notice">{chosen.name} starts with the social insurance rates from Get-ly&apos;s country pack. Income tax is not worked out
+            until you add its brackets. Check every line against the official source before you pay anyone.</p>
+        )}
         {error && <ErrorNotice message={error} />}
         <div className="form-actions">
           <button className="primary" disabled={busy}>Add</button>
@@ -353,7 +381,7 @@ function PackForm({ pack, onClose, onSaved }: { pack: any; onClose: () => void; 
   const setList = (path: string, rows: any[]) => setParams(setPath(params, path, rows));
 
   return (
-    <Modal title={`${COUNTRIES[pack.country]} rules`} onClose={onClose}>
+    <Modal title={`${countryName(pack)} rules`} onClose={onClose}>
       <form onSubmit={submit}>
         <div className={s.fields}>
           <label>Name<input required maxLength={80} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></label>
@@ -377,6 +405,10 @@ function PackForm({ pack, onClose, onSaved }: { pack: any; onClose: () => void; 
             <input type="checkbox" checked={Boolean(getPath(params, item.path))} onChange={(e) => setParams(setPath(params, item.path, e.target.checked))} /> {item.label}
           </label>
         ))}
+
+        {isGeneric(params) && (
+          <GenericRules params={params} currency={form.currency} list={list} setList={setList} setParams={setParams} />
+        )}
 
         {pack.country === 'SA' && (
           <div className={s.section}>
@@ -456,6 +488,101 @@ function PackForm({ pack, onClose, onSaved }: { pack: any; onClose: () => void; 
   );
 }
 
+const WAGE_PARTS: [string, string][] = [['basic', 'Basic'], ['housing', 'Housing'], ['transport', 'Transport'], ['other', 'Other allowances']];
+
+function GenericRules({ params, currency, list, setList, setParams }: {
+  params: any; currency: string; list: (path: string) => any[]; setList: (path: string, rows: any[]) => void; setParams: (next: any) => void;
+}) {
+  const toCheck: string[] = Array.isArray(params.to_check) ? params.to_check : [];
+  const flagged = (i: number) => toCheck.some((path) => path.startsWith(`social.${i}.`));
+  const edit = (path: string, i: number, patch: any) => setList(path, list(path).map((row, j) => (j === i ? { ...row, ...patch } : row)));
+  const num = (value: string) => (value === '' ? null : Number(value));
+  const parts: string[] = Array.isArray(params.wage_parts) ? params.wage_parts : ['basic'];
+  return (
+    <>
+      <div className={s.section}>
+        <h3>Social insurance</h3>
+        <p className="muted small" style={{ margin: 0 }}>
+          Taken from Get-ly&apos;s country pack{params.pack_status ? ` (${params.pack_status}${params.pack_updated ? `, ${formatDate(params.pack_updated)}` : ''})` : ''}.
+          Rates are a percentage of the contribution wage, up to the highest wage counted. Lines marked to check had a missing rate or a cap
+          Get-ly could not read.
+        </p>
+        <table className={s.rowsTable}>
+          <thead><tr><th>Line</th><th>Who pays</th><th>Employee (%)</th><th>Employer (%)</th><th>Highest wage counted ({currency}, blank for none)</th><th><span className="sr-only">Actions</span></th></tr></thead>
+          <tbody>
+            {list('social').map((row, i) => (
+              <tr key={i}>
+                <td>
+                  <input required maxLength={80} value={row.label ?? ''} onChange={(e) => edit('social', i, { label: e.target.value })} />
+                  {row.note && <span className={s.fieldHint}>{row.note}</span>}
+                  {flagged(i) && <span className="badge due" style={{ marginTop: 4 }}>Check this line</span>}
+                </td>
+                <td>
+                  <select value={row.applies || 'all'} onChange={(e) => edit('social', i, { applies: e.target.value })}>
+                    {Object.entries(APPLIES).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                  </select>
+                </td>
+                <td><input type="number" step="any" min="0" max="60" required value={row.employee ?? 0} onChange={(e) => edit('social', i, { employee: num(e.target.value) ?? 0 })} /></td>
+                <td><input type="number" step="any" min="0" max="60" required value={row.employer ?? 0} onChange={(e) => edit('social', i, { employer: num(e.target.value) ?? 0 })} /></td>
+                <td><input type="number" step="any" min="0" value={row.max_wage ?? ''} onChange={(e) => edit('social', i, { max_wage: num(e.target.value) })} /></td>
+                <td><button type="button" className="small ghost" onClick={() => setList('social', list('social').filter((_, j) => j !== i))}>Remove</button></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <div><button type="button" className="small" onClick={() => setList('social', [...list('social'), { code: `si_${Date.now()}`, label: 'Social insurance', applies: 'all', employee: 0, employer: 0, max_wage: null }])}>Add a line</button></div>
+      </div>
+
+      <div className={s.section}>
+        <h3>Contribution wage is made of</h3>
+        <div className={s.chips}>
+          {WAGE_PARTS.map(([part, label]) => (
+            <label key={part} className={s.check}>
+              <input type="checkbox" checked={parts.includes(part)}
+                onChange={(e) => setParams({ ...params, wage_parts: e.target.checked ? [...parts, part] : parts.filter((x) => x !== part) })} /> {label}
+            </label>
+          ))}
+        </div>
+      </div>
+
+      <div className={s.section}>
+        <h3>Income tax</h3>
+        {params.income_tax?.note && <p className="muted small" style={{ margin: 0 }}>From the country pack: {params.income_tax.note}</p>}
+        <p className="muted small" style={{ margin: 0 }}>Yearly brackets on gross pay after the tax-free allowance, worked out a month at a time. Leave empty to not work out income tax.</p>
+        <div className={s.fields}>
+          <label>Tax-free allowance a year ({currency})
+            <input type="number" step="any" min="0" value={params.income_tax?.allowance ?? 0}
+              onChange={(e) => setParams({ ...params, income_tax: { ...(params.income_tax || {}), allowance: num(e.target.value) ?? 0 } })} />
+          </label>
+        </div>
+        <table className={s.rowsTable}>
+          <thead><tr><th>Taxable income a year over ({currency})</th><th>Rate (%)</th><th><span className="sr-only">Actions</span></th></tr></thead>
+          <tbody>
+            {list('income_tax.brackets').map((row, i) => (
+              <tr key={i}>
+                <td><input type="number" step="any" min="0" required value={row.from} onChange={(e) => edit('income_tax.brackets', i, { from: Number(e.target.value) })} /></td>
+                <td><input type="number" step="any" min="0" max="100" required value={row.rate} onChange={(e) => edit('income_tax.brackets', i, { rate: Number(e.target.value) })} /></td>
+                <td><button type="button" className="small ghost" onClick={() => setList('income_tax.brackets', list('income_tax.brackets').filter((_, j) => j !== i))}>Remove</button></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <div><button type="button" className="small" onClick={() => {
+          const rows = list('income_tax.brackets');
+          setList('income_tax.brackets', [...rows, { from: rows.length ? Number(rows[rows.length - 1].from) + 10000 : 0, rate: rows.length ? Number(rows[rows.length - 1].rate) : 0 }]);
+        }}>Add a bracket</button></div>
+      </div>
+
+      {params.end_of_service_note && (
+        <div className={s.section}>
+          <h3>End of service</h3>
+          <p className="muted small" style={{ margin: 0 }}>From the country pack: {params.end_of_service_note} Not worked out on pay runs for this country yet.</p>
+        </div>
+      )}
+    </>
+  );
+}
+
 const blank = (value: any) => (value === null || value === undefined ? '' : String(value));
 
 function ProfileForm({ row, packs, onClose, onSaved }: { row: any; packs: any[]; onClose: () => void; onSaved: () => void }) {
@@ -470,7 +597,9 @@ function ProfileForm({ row, packs, onClose, onSaved }: { row: any; packs: any[];
   });
   const [error, setError] = useState('');
   const set = (field: string, value: any) => setForm({ ...form, [field]: value });
-  const country = packs.find((pack) => pack.id === form.rule_pack_id)?.country || '';
+  const chosenPack = packs.find((pack) => pack.id === form.rule_pack_id);
+  const country = chosenPack?.country || '';
+  const nationalMatters = isGeneric(chosenPack?.params) && chosenPack.params.social.some((line: any) => line.applies && line.applies !== 'all');
   const { busy, run } = useSubmit();
 
   const submit = (event: FormEvent) => {
@@ -509,6 +638,12 @@ function ProfileForm({ row, packs, onClose, onSaved }: { row: any; packs: any[];
               <label className={s.check}><input type="checkbox" checked={form.gosi_new_law} onChange={(e) => set('gosi_new_law', e.target.checked)} />
                 First joined GOSI on or after 3 July 2024 (new law rates)</label>
             )}
+          </div>
+        )}
+        {nationalMatters && (
+          <div className={s.section}>
+            <label className={s.check}><input type="checkbox" checked={form.is_national} onChange={(e) => set('is_national', e.target.checked)} />
+              {countryName(chosenPack)} national (some social insurance lines are for nationals only)</label>
           </div>
         )}
         <div className={s.section}>
