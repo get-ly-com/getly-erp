@@ -82,6 +82,7 @@ function CeoApp() {
   const [data, setData] = useState<Overview | null>(null);
   const [error, setError] = useState('');
   const busy = useSubmit();
+  const [why, setWhy] = useState<Alert | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -154,6 +155,7 @@ function CeoApp() {
     ),
     action: (
       <span style={{ display: 'inline-flex', gap: 8 }}>
+        <button type="button" className="btn ghost small" onClick={() => setWhy(x)}>Why?</button>
         {FIX[x.metric] && <Link className="btn ghost small" href={FIX[x.metric].href}>{FIX[x.metric].label}</Link>}
         {data.can_act && (x.status === 'active'
           ? <button type="button" className="btn ghost small" disabled={busy.busy} onClick={() => setStatus(x, 'acknowledged')}>Mark seen</button>
@@ -186,7 +188,13 @@ function CeoApp() {
 
       <Opportunities items={data.opportunities} base={base} canAct={data.can_act} onChanged={load} />
 
+      <Benchmarks base={base} />
+
+      <WhatIf m={m} base={base} />
+
       <Reports base={base} />
+
+      <WhyPanel alert={why} base={base} onClose={() => setWhy(null)} />
 
       <div className="stats">
         <Stat label="Sales, last 30 days" value={money(m.revenue_30d, base)}
@@ -512,6 +520,169 @@ function Reports({ base }: { base: string }) {
               </div>
             )}
       </Drawer>
+    </Card>
+  );
+}
+
+type Explain = {
+  metric: string; headline: string; causes: string[]; checks: string[];
+  drivers: {
+    accounts: { account: string; type: string; now: number; before: number; change: number }[];
+    customers: { customer: string; now: number; before: number; change: number }[];
+    overdue_invoices: { invoice: string | null; customer: string; amount: number; due: string; days_late: number }[];
+    cash_out_90d?: { account: string; amount: number }[];
+  };
+};
+
+// "Why?" on an alert: what moved the number, worked out by rules from the books (migration 926/927)
+function WhyPanel({ alert, base, onClose }: { alert: Alert | null; base: string; onClose: () => void }) {
+  const [data, setData] = useState<Explain | null>(null);
+  const [error, setError] = useState('');
+  useEffect(() => {
+    if (!alert) return;
+    setData(null); setError('');
+    rpc<Explain>('analytics', 'ceo_explain', { p_metric: alert.metric }).then(setData).catch((err) => setError(err.message));
+  }, [alert]);
+  const d = data?.drivers;
+  const Table = ({ head, rows }: { head: string[]; rows: (string | number)[][] }) => (
+    <div className="table-wrap"><table>
+      <thead><tr>{head.map((h, i) => <th key={h} className={i ? 'num' : ''}>{h}</th>)}</tr></thead>
+      <tbody>{rows.map((r, i) => <tr key={i}>{r.map((v, j) => <td key={j} className={j ? 'num' : ''}>{v}</td>)}</tr>)}</tbody>
+    </table></div>
+  );
+  return (
+    <Drawer open={!!alert} title={alert ? `Why: ${LABEL[alert.metric] || alert.metric}` : ''} subtitle="What moved this number, from your books" onClose={onClose} width={760}>
+      {error ? <ErrorNotice message={error} /> : !data ? <SkeletonStats /> : (
+        <div className="stack">
+          <p className={c.question}>{data.headline}</p>
+          {data.causes.length > 0 && (
+            <div><span className="stat-label">Biggest causes</span><ol className={c.steps}>{data.causes.map((t) => <li key={t}>{t}</li>)}</ol></div>
+          )}
+          {data.checks.length > 0 && (
+            <div className="card" style={{ background: 'var(--warn-soft)' }}>
+              <span className="stat-label">Check before acting</span>
+              <ul className={c.steps}>{data.checks.map((t) => <li key={t}>{t}</li>)}</ul>
+            </div>
+          )}
+          {d && d.accounts.length > 0 && (data.metric === 'net_margin_pct' || data.metric === 'revenue_growth_pct') && (
+            <div><span className="stat-label">Accounts, last 30 days against the 30 before</span>
+              <Table head={['Account', 'Before', 'Now', 'Change']} rows={d.accounts.map((a2) => [a2.account, money(a2.before, base), money(a2.now, base), money(a2.change, base)])} /></div>
+          )}
+          {d && d.customers.length > 0 && (
+            <div><span className="stat-label">Customers, last 30 days against the 30 before</span>
+              <Table head={['Customer', 'Before', 'Now', 'Change']} rows={d.customers.map((x) => [x.customer, money(x.before, base), money(x.now, base), money(x.change, base)])} /></div>
+          )}
+          {d && d.overdue_invoices.length > 0 && (
+            <div><span className="stat-label">Overdue invoices</span>
+              <Table head={['Customer', 'Invoice', 'Amount', 'Days late']} rows={d.overdue_invoices.map((x) => [x.customer, x.invoice || '—', money(x.amount, base), x.days_late])} /></div>
+          )}
+          {d?.cash_out_90d && d.cash_out_90d.length > 0 && (
+            <div><span className="stat-label">Where cash went, last 90 days</span>
+              <Table head={['Paid for', 'Amount']} rows={d.cash_out_90d.map((x) => [x.account, money(x.amount, base)])} /></div>
+          )}
+          <p className="muted small">Worked out by fixed rules from your ledger and invoices. Nothing here is guessed.</p>
+        </div>
+      )}
+    </Drawer>
+  );
+}
+
+type Bench = {
+  industry: string | null; sector: string | null; computed_at: string | null;
+  metrics: { metric: string; higher_is_better: boolean; you: number | null; group: string | null; group_key: string | null; n: number | null;
+    p25: number | null; p50: number | null; p75: number | null; quartile: 'top' | 'upper' | 'lower' | 'bottom' | null }[];
+};
+const BENCH_LABEL: Record<string, string> = { ...LABEL, revenue_per_employee_annual: 'Sales per employee' };
+const QUARTILE: Record<string, { text: string; cls: string }> = {
+  top: { text: 'Top quarter', cls: 'done' }, upper: { text: 'Above middle', cls: 'info' },
+  lower: { text: 'Below middle', cls: 'pending' }, bottom: { text: 'Bottom quarter', cls: 'overdue' }
+};
+const benchValue = (metric: string, v: number | null, base: string) =>
+  v === null || v === undefined ? '—' : metric.endsWith('_pct') ? `${v}%` : metric === 'dso_days' ? `${v} days` : metric === 'cash_runway_months' ? `${v} months` : money(v, base);
+
+// How the company compares with other Get-ly companies: quartiles only, groups of 5 or more, nobody named
+function Benchmarks({ base }: { base: string }) {
+  const [b, setB] = useState<Bench | null>(null);
+  useEffect(() => { rpc<Bench>('analytics', 'ceo_benchmarks').then(setB).catch(() => setB(null)); }, []);
+  if (!b) return null;
+  const rows = b.metrics.filter((x) => x.n);
+  const groupName = (x: Bench['metrics'][number]) => x.group === 'industry' ? 'your industry' : x.group === 'sector' ? `${x.group_key}` : 'all Get-ly companies';
+  return (
+    <Card title="How you compare" aside={<span className="muted small">Other Get-ly companies, never named, groups of 5 or more</span>}>
+      {rows.length === 0 ? <p className="muted">Not enough similar companies yet to compare fairly.</p> : (
+        <div className="table-wrap"><table>
+          <thead><tr><th>Measure</th><th className="num">You</th><th className="num">Middle</th><th className="num">Middle half</th><th>Where you sit</th><th>Compared with</th></tr></thead>
+          <tbody>
+            {rows.map((x) => (
+              <tr key={x.metric}>
+                <td>{BENCH_LABEL[x.metric] || x.metric}</td>
+                <td className="num">{benchValue(x.metric, x.you, base)}</td>
+                <td className="num">{benchValue(x.metric, x.p50, base)}</td>
+                <td className="num">{benchValue(x.metric, x.p25, base)} to {benchValue(x.metric, x.p75, base)}</td>
+                <td>{x.quartile ? <span className={`badge ${QUARTILE[x.quartile].cls}`}>{QUARTILE[x.quartile].text}</span> : '—'}</td>
+                <td className="muted small">{groupName(x)} ({x.n})</td>
+              </tr>
+            ))}
+          </tbody>
+        </table></div>
+      )}
+      <p className="muted small" style={{ marginTop: 8 }}>
+        {b.industry ? 'Your own industry is used once 5 or more active companies share it; until then the wider group is shown. ' : ''}
+        Only companies with sales in the last 90 days count. Updated nightly.
+      </p>
+    </Card>
+  );
+}
+
+function Slider({ label, value, set, min, max, hint }: { label: string; value: number; set: (v: number) => void; min: number; max: number; hint: string }) {
+  return (
+    <label className={c.noteRow}>
+      <span className="small"><b>{label}: {value > 0 ? '+' : ''}{value}%</b> <span className="muted">{hint}</span></span>
+      <input type="range" min={min} max={max} step={1} value={value} onChange={(e) => set(Number(e.target.value))} aria-label={label} />
+    </label>
+  );
+}
+
+// What if: move the levers and see profit, margin and runway. Plain arithmetic on this month's numbers.
+function WhatIf({ m, base }: { m: Metrics; base: string }) {
+  const [price, setPrice] = useState(0);
+  const [volume, setVolume] = useState(0);
+  const [cut, setCut] = useState(0);
+  const [collect, setCollect] = useState(0);
+  const rev = Number(m.revenue_30d || 0);
+  const cost = Number(m.expenses_30d || 0);
+  const burn = Number(m.monthly_burn || 0);
+  const cash = Number(m.cash_balance || 0);
+  const overdue = Number(m.ar_overdue || 0);
+  const rev2 = rev * (1 + price / 100) * (1 + volume / 100);
+  const cost2 = cost * (1 - cut / 100);
+  const profit = rev - cost, profit2 = rev2 - cost2;
+  const margin2 = rev2 > 0 ? Math.round((profit2 / rev2) * 1000) / 10 : null;
+  const cash2 = cash + overdue * (collect / 100);
+  const burn2 = burn * (1 - cut / 100);
+  const runway = burn > 0 ? cash / burn : null;
+  const runway2 = burn2 > 0 ? cash2 / burn2 : null;
+  const reset = () => { setPrice(0); setVolume(0); setCut(0); setCollect(0); };
+  const changed = price || volume || cut || collect;
+  return (
+    <Card title="What if" aside={changed ? <button type="button" className="btn ghost small" onClick={reset}>Reset</button> : <span className="muted small">Move a lever to see the effect</span>}>
+      <div className={c.reportGroups}>
+        <div className="stack">
+          <Slider label="Prices" value={price} set={setPrice} min={-20} max={30} hint="same customers, new prices" />
+          <Slider label="Sales volume" value={volume} set={setVolume} min={-50} max={100} hint="more or fewer orders" />
+          <Slider label="Costs" value={cut} set={setCut} min={0} max={50} hint="cut from this month's costs" />
+          <Slider label="Overdue collected" value={collect} set={setCollect} min={0} max={100} hint={`of ${money(overdue, base)} overdue`} />
+        </div>
+        <div className="stats" style={{ alignContent: 'start' }}>
+          <Stat label="Profit, a month" value={money(profit2, base)} tone={profit2 < 0 ? 'bad' : 'good'} note={changed ? `Now ${money(profit, base)}` : 'Last 30 days'} />
+          <Stat label="Margin" value={margin2 === null ? '—' : `${margin2}%`} tone={margin2 !== null && margin2 < 5 ? (margin2 < 0 ? 'bad' : 'warn') : 'good'} note={changed ? `Now ${pct(m.net_margin_pct)}` : 'Last 30 days'} />
+          <Stat label="Cash runway" value={runway2 === null ? '—' : `${Math.round(runway2 * 10) / 10} months`} tone={runway2 !== null && runway2 < 6 ? (runway2 < 3 ? 'bad' : 'warn') : 'good'}
+            note={changed && runway !== null ? `Now ${Math.round(runway * 10) / 10} months` : `Cash ${money(cash2, base)}`} />
+        </div>
+      </div>
+      <p className="muted small" style={{ marginTop: 8 }}>
+        Sales = last 30 days × prices × volume. Costs = last 30 days less your cut; costs that grow with volume are not added, so a big volume rise looks better here than it will be.
+      </p>
     </Card>
   );
 }
