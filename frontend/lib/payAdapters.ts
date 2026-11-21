@@ -221,6 +221,25 @@ const momoSign = (secret: string, raw: string) => createHmac('sha256', secret).u
 // The redirect helper turns gateway returns (which add their own ?params) into a clean visit to the pay page
 const viaBack = (input: StartInput) => (input.return_url ? `${input.origin}/api/paylink/back?to=${encodeURIComponent(input.return_url)}` : back(input));
 
+
+// ---- PayMongo (Philippines) -------------------------------------------------------------------------------
+const PAYMONGO = 'https://api.paymongo.com/v1';
+
+// ---- 2C2P (Thailand and South-East Asia): every request and answer is a JWT signed with the merchant secret ---
+const twoc2pBase = (mode: string) => (mode === 'live' ? 'https://pgw.2c2p.com/payment/4.3' : 'https://sandbox-pgw.2c2p.com/payment/4.3');
+const b64url = (buf: Buffer | string) => Buffer.from(buf).toString('base64').replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
+function jwtSign(secret: string, payload: Record<string, unknown>) {
+  const head = b64url(JSON.stringify({ alg: 'HS256', typ: 'JWT' }));
+  const body = b64url(JSON.stringify(payload));
+  return `${head}.${body}.${b64url(createHmac('sha256', secret).update(`${head}.${body}`).digest())}`;
+}
+// Only trust an answer whose signature checks out against the merchant secret
+function jwtRead(secret: string, token: string) {
+  const [head, body, sig] = String(token || '').split('.');
+  if (!head || !body || !sig || b64url(createHmac('sha256', secret).update(`${head}.${body}`).digest()) !== sig) throw new RouteError('2C2P sent an answer that could not be verified', 502);
+  return JSON.parse(Buffer.from(body.replace(/-/g, '+').replace(/_/g, '/'), 'base64').toString('utf8'));
+}
+
 // ---- Start ----------------------------------------------------------------------------------
 export async function startPayment(ctx: Ctx, input: StartInput): Promise<Started> {
   const { amount, currency, reference, description, origin } = input;
@@ -599,6 +618,35 @@ export async function startPayment(ctx: Ctx, input: StartInput): Promise<Started
       if (!r.ok || Number(r.json?.resultCode) !== 0 || !r.json?.payUrl) throw providerError('MoMo', { status: r.status, json: { message: r.json?.message, ...r.json } });
       return { status: 'pending', provider_ref: orderId, pay_url: r.json.payUrl, detail: null };
     }
+    case 'paymongo': {
+      const r = await providerFetch(`${PAYMONGO}/checkout_sessions`, {
+        method: 'POST', headers: json({ Authorization: basic(secret, '') }),
+        body: JSON.stringify({ data: { attributes: {
+          line_items: [{ amount: minor(amount, currency), currency, name: description.slice(0, 100), quantity: 1 }],
+          payment_method_types: ['card', 'gcash', 'paymaya', 'grab_pay', 'qrph'],
+          success_url: back(input), cancel_url: back(input), reference_number: reference.slice(0, 50), description: description.slice(0, 100),
+          send_email_receipt: false, show_description: true, show_line_items: false,
+          ...(input.customer_email ? { billing: { email: input.customer_email, name: input.customer_name || undefined } } : {})
+        } } })
+      });
+      const url = r.json?.data?.attributes?.checkout_url;
+      if (!r.ok || !r.json?.data?.id || !url) throw providerError('PayMongo', { status: r.status, json: { message: r.json?.errors?.[0]?.detail, ...r.json } });
+      return { status: 'pending', provider_ref: r.json.data.id, pay_url: url, detail: null };
+    }
+    case 'twoc2p': {
+      const invoiceNo = reference.replace(/[^A-Za-z0-9]/g, '').slice(0, 50);
+      const r = await providerFetch(`${twoc2pBase(ctx.mode)}/paymentToken`, {
+        method: 'POST', headers: json({}),
+        body: JSON.stringify({ payload: jwtSign(secret, {
+          merchantID: ctx.config.merchant_id, invoiceNo, description: description.slice(0, 100), amount: Number(amount.toFixed(2)), currencyCode: currency,
+          frontendReturnUrl: viaBack(input)   // 2C2P posts the customer back
+        }) })
+      });
+      if (!r.ok || !r.json?.payload) throw providerError('2C2P', { status: r.status, json: { message: r.json?.respDesc, ...r.json } });
+      const out = jwtRead(secret, r.json.payload);
+      if (out.respCode !== '0000' || !out.webPaymentUrl) throw providerError('2C2P', { status: 400, json: { message: out.respDesc } });
+      return { status: 'pending', provider_ref: invoiceNo, pay_url: out.webPaymentUrl, detail: null };
+    }
     default:
       throw new RouteError('This payment provider isn’t built in');
   }
@@ -881,17 +929,37 @@ export async function checkPayment(ctx: Ctx, ref: string): Promise<Checked> {
       if (code === 1006) return { status: 'cancelled', detail: 'The customer cancelled in MoMo' };
       return { status: 'pending', detail: r.json?.message || null };   // unknown order or a failed try: the customer can pay again
     }
+    case 'paymongo': {
+      const r = await providerFetch(`${PAYMONGO}/checkout_sessions/${encodeURIComponent(ref)}`, { headers: json({ Authorization: basic(secret, '') }) });
+      if (!r.ok) throw providerError('PayMongo', r);
+      const a = r.json?.data?.attributes || {};
+      const payments: any[] = a.payments || [];
+      if (payments.some((p) => p?.attributes?.status === 'paid') || a.payment_intent?.attributes?.status === 'succeeded') return { status: 'approved', detail: null };
+      if (a.status === 'expired') return { status: 'cancelled', detail: 'The checkout expired' };
+      return { status: 'pending', detail: null };
+    }
+    case 'twoc2p': {
+      const r = await providerFetch(`${twoc2pBase(ctx.mode)}/paymentInquiry`, {
+        method: 'POST', headers: json({}),
+        body: JSON.stringify({ payload: jwtSign(secret, { merchantID: ctx.config.merchant_id, invoiceNo: ref, locale: 'en' }) })
+      });
+      if (!r.ok) throw providerError('2C2P', r);
+      if (!r.json?.payload) return { status: 'pending', detail: null };   // not paid yet (2C2P answers with a plain error code)
+      const out = jwtRead(secret, r.json.payload);
+      if (out.respCode === '0000') return { status: 'approved', detail: null };
+      return { status: 'pending', detail: null };
+    }
     default:
       throw new RouteError('This payment provider isn’t built in');
   }
 }
 
 export const BUILT_IN = new Set(['stripe', 'razorpay', 'paystack', 'flutterwave', 'mpesa', 'mercadopago', 'xendit', 'moyasar', 'sumup', 'adyen',
-  'paypal', 'mollie', 'square', 'tap', 'paytabs', 'checkout', 'dlocal', 'iyzico', 'paytr', 'sslcommerz', 'bkash', 'paymob', 'monnify', 'pesapal', 'midtrans', 'vnpay', 'momo', 'custom']);
+  'paypal', 'mollie', 'square', 'tap', 'paytabs', 'checkout', 'dlocal', 'iyzico', 'paytr', 'sslcommerz', 'bkash', 'paymob', 'monnify', 'pesapal', 'midtrans', 'vnpay', 'momo', 'paymongo', 'twoc2p', 'custom']);
 
 // Names customers see on the pay page
 export const GATEWAY_NAME: Record<string, string> = {
   stripe: 'Stripe', razorpay: 'Razorpay', paystack: 'Paystack', flutterwave: 'Flutterwave', mpesa: 'M-Pesa', mercadopago: 'Mercado Pago',
   xendit: 'Xendit', moyasar: 'Moyasar', sumup: 'SumUp', adyen: 'Adyen', paypal: 'PayPal', mollie: 'Mollie', square: 'Square',
-  tap: 'Tap', paytabs: 'PayTabs', checkout: 'Checkout.com', dlocal: 'dLocal', iyzico: 'iyzico', paytr: 'PayTR', sslcommerz: 'SSLCommerz', bkash: 'bKash', paymob: 'Paymob', monnify: 'Monnify', pesapal: 'Pesapal', midtrans: 'Midtrans', vnpay: 'VNPay', momo: 'MoMo', custom: 'our payment partner'
+  tap: 'Tap', paytabs: 'PayTabs', checkout: 'Checkout.com', dlocal: 'dLocal', iyzico: 'iyzico', paytr: 'PayTR', sslcommerz: 'SSLCommerz', bkash: 'bKash', paymob: 'Paymob', monnify: 'Monnify', pesapal: 'Pesapal', midtrans: 'Midtrans', vnpay: 'VNPay', momo: 'MoMo', paymongo: 'PayMongo', twoc2p: '2C2P', custom: 'our payment partner'
 };

@@ -82,6 +82,7 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
           : form.provider === 'monnify' ? { api_key: form.api_key.trim(), contract_code: form.contract_code.trim() }
           : form.provider === 'pesapal' ? { consumer_key: form.consumer_key.trim() }
           : form.provider === 'vnpay' ? { tmn_code: form.tmn_code.trim() }
+          : form.provider === 'twoc2p' ? { merchant_id: form.merchant_id.trim() }
           : form.provider === 'momo' ? { partner_code: form.partner_code.trim(), access_key: form.access_key.trim() }
           : form.provider === 'bkash' ? { username: form.username.trim(), app_key: form.app_key.trim() }
           : form.provider === 'paymob' ? { public_key: form.public_key.trim(), integration_id: form.integration_id.trim(), region: form.paymob_region }
@@ -187,6 +188,8 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
                 <option value="midtrans">Midtrans (Indonesia)</option>
                 <option value="vnpay">VNPay (Vietnam)</option>
                 <option value="momo">MoMo (Vietnam)</option>
+                <option value="paymongo">PayMongo (Philippines)</option>
+                <option value="twoc2p">2C2P (Thailand and South-East Asia)</option>
                 <option value="custom">Your own API (any aggregator or bank)</option>
               </select>
             </label>
@@ -254,6 +257,7 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
                 <label>Contract code<input id="card-contract-code" inputMode="numeric" value={form.contract_code} onChange={(e) => setForm({ ...form, contract_code: e.target.value })} /></label>
               </>
             )}
+            {form.provider === 'twoc2p' && <label>Merchant id<input id="card-merchant-id" value={form.merchant_id} onChange={(e) => setForm({ ...form, merchant_id: e.target.value })} /></label>}
             {form.provider === 'vnpay' && <label>Terminal code (TmnCode)<input id="card-tmn-code" value={form.tmn_code} onChange={(e) => setForm({ ...form, tmn_code: e.target.value })} /></label>}
             {form.provider === 'momo' && (
               <>
