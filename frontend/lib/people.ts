@@ -158,6 +158,94 @@ export const uaeSif = (files: any) => {
   return toCsv(rows);
 };
 
+const cents = (value: number) => Math.round(value * 100) / 100;
+const hhmm = (date: Date) => `${String(date.getHours()).padStart(2, '0')}${String(date.getMinutes()).padStart(2, '0')}`;
+const yyyymmdd = (date: Date) => `${date.getFullYear()}${String(date.getMonth() + 1).padStart(2, '0')}${String(date.getDate()).padStart(2, '0')}`;
+
+// Splits a pay line the way Gulf WPS files reconcile it:
+// net = basic + extra income - deductions - social insurance (Qatar folds social insurance into deductions)
+export const wpsSplit = (line: any) => {
+  const basic = cents(Number(line.basic || 0));
+  const unpaid = cents(Number(line.unpaid_amount || 0));
+  const extra = cents(Math.max(Number(line.gross || 0) - basic + unpaid, 0));
+  const social = cents(Number(line.employee_contributions || 0));
+  const deductions = cents(Math.max(basic + extra - Number(line.net || 0) - social, 0));
+  const loan = cents(Number(line.loan_deduction || 0));
+  const tax = cents(Number(line.income_tax || 0));
+  const parts: string[] = [];
+  if (unpaid > 0) parts.push(`Unpaid leave ${unpaid.toFixed(2)}`);
+  if (loan > 0) parts.push(`Loan repayment ${loan.toFixed(2)}`);
+  if (tax > 0) parts.push(`Tax ${tax.toFixed(2)}`);
+  if (social > 0) parts.push(`Social insurance ${social.toFixed(2)}`);
+  const otherDeductions = cents(deductions - unpaid - loan - tax);
+  if (otherDeductions > 0.004) parts.push(`Other deductions ${otherDeductions.toFixed(2)}`);
+  return { basic, extra, social, deductions, unpaid, loan, note: parts.join('; ') };
+};
+
+// Calendar days in the pay period less unpaid days, as Oman and Qatar count working days
+const wpsDays = (files: any, line: any) => {
+  const days = Math.round((new Date(files.run.period_end).getTime() - new Date(files.run.period_start).getTime()) / 86400000) + 1;
+  return Math.max(0, Math.round(days - Number(line.unpaid_days || 0)));
+};
+
+// Oman WPS salary file (Central Bank of Oman layout as published by Bank Dhofar): no header row,
+// one row a person. Amounts have three decimals, ID type is C (civil ID) or P (passport).
+export const omanWps = (files: any) => {
+  const year = files.run.period_start.slice(0, 4);
+  const month = String(Number(files.run.period_start.slice(5, 7)));
+  return toCsv(files.lines.filter((line: any) => Number(line.net) > 0).map((line: any) => {
+    const split = wpsSplit(line);
+    const id = String(line.national_id || '').trim();
+    const civil = /^\d+$/.test(id);
+    return [year, month, civil ? 'C' : 'P', civil ? id.replace(/^0+/, '') : id, line.name, line.bank_code || '', line.iban || '', 'M',
+      wpsDays(files, line), Number(line.net).toFixed(3), split.basic.toFixed(3), Number(line.overtime_hours || 0).toFixed(2),
+      split.extra.toFixed(3), cents(split.deductions).toFixed(3), split.social.toFixed(3), `Salary ${files.run.period_start.slice(0, 7)}`];
+  }));
+};
+
+// Qatar WPS SIF (MoLSA / QCB specification): header names, header values, record names, then one record a person
+export const qatarSifName = (files: any, now = new Date()) =>
+  `SIF_${String(files.company?.establishment_id || '00000000').replace(/\D/g, '')}_${files.company?.bank_code || 'BANK'}_${yyyymmdd(now)}_${hhmm(now)}.csv`;
+
+export const qatarSif = (files: any, now = new Date()) => {
+  const lines = files.lines.filter((line: any) => Number(line.net) > 0);
+  const total = lines.reduce((sum: number, line: any) => sum + Number(line.net), 0);
+  const eid = String(files.company?.establishment_id || '').replace(/\D/g, '');
+  return toCsv([
+    ['Employer EID', 'File Creation Date', 'File Creation Time', 'Payer EID', 'Payer QID', 'Payer Bank Short Name', 'Payer IBAN',
+      'Salary Year and Month', 'Total Salaries', 'Total Records', 'SIF Version'],
+    [eid, yyyymmdd(now), hhmm(now), eid, '', files.company?.bank_code || '', files.company?.iban || '',
+      files.run.period_start.slice(0, 7).replace('-', ''), fixed(total), lines.length, '1'],
+    ['Record Sequence', 'Employee QID', 'Employee Visa ID', 'Employee Name', 'Employee Bank Short Name', 'Employee Account', 'Salary Frequency',
+      'Number of Working days', 'Net Salary', 'Basic Salary', 'Extra hours', 'Extra income', 'Deductions', 'Payment Type', 'Notes / Comments',
+      'Housing Allowance', 'Food Allowance', 'Transportation Allowance', 'Over Time Allowance', 'Deduction Reason Code', 'Extra Field 1', 'Extra Field 2'],
+    ...lines.map((line: any, i: number) => {
+      const split = wpsSplit(line);
+      const deductions = cents(split.deductions + split.social);
+      const id = String(line.national_id || '').trim();
+      const qid = /^\d{11}$/.test(id);
+      // 01 working hours (unpaid leave), 04 advances (loans), 99 anything else, which needs a note
+      const reason = deductions === 0 ? '' : deductions === split.unpaid ? '01' : deductions === split.loan ? '04' : '99';
+      return [String(i + 1).padStart(6, '0'), qid ? id : '', qid ? '' : id, line.name, line.bank_code || '', line.iban || '', 'M',
+        wpsDays(files, line), fixed(line.net), fixed(split.basic), fixed(line.overtime_hours), fixed(split.extra), fixed(deductions),
+        'Normal Payment', deductions > 0 ? split.note : '', fixed(line.housing), fixed(0), fixed(line.transport), fixed(line.overtime_amount), reason, '', ''];
+    })
+  ]);
+};
+
+// Bahrain: LMRA's WPS template is downloaded from its EMS portal and changes; this worksheet has every
+// field it asks for (CPR, IBAN under your CR, salary, deductions with reasons) to paste into that template.
+export const bahrainWps = (files: any) => toCsv([
+  ['CPR', 'Employee name', 'Bank', 'IBAN', 'Salary month', 'Basic salary', 'Allowances and extra pay', 'Salary before deductions',
+    'Social insurance (employee)', 'Other deductions', 'Deduction reasons', 'Net salary', 'Working days'],
+  ...files.lines.filter((line: any) => Number(line.net) > 0).map((line: any) => {
+    const split = wpsSplit(line);
+    return [line.national_id || '', line.name, line.bank_name || line.bank_code || '', line.iban || '', files.run.period_start.slice(0, 7),
+      split.basic.toFixed(3), split.extra.toFixed(3), cents(split.basic + split.extra).toFixed(3), split.social.toFixed(3),
+      split.deductions.toFixed(3), split.note, Number(line.net).toFixed(3), wpsDays(files, line)];
+  })
+]);
+
 export const bankCsv = (files: any) => toCsv([
   ['Employee number', 'Name', 'Bank', 'Bank code', 'IBAN or account', 'Amount', 'Currency', 'Reference'],
   ...files.lines.filter((line: any) => Number(line.net) > 0).map((line: any) => [line.employee_number, line.name, line.bank_name || '',

@@ -2,15 +2,28 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
-import { bankCsv, cash, countryLabel, downloadText, filingFor, saudiWps, uaeSif } from '@/lib/people';
+import { bahrainWps, bankCsv, cash, countryLabel, downloadText, filingFor, omanWps, qatarSif, qatarSifName, saudiWps, uaeSif } from '@/lib/people';
 import s from '@/styles/people.module.css';
 
 const KIND_WORDS: Record<string, string> = { tax: 'Tax withheld', employee: 'Employee contributions', employer: 'Employer contributions' };
+
+const WPS_ORDER = ['SA', 'AE', 'QA', 'OM', 'BH'];
+const WPS_FILES: Record<string, string> = {
+  SA: 'Saudi Arabia (WPS)', AE: 'UAE (WPS SIF)', QA: 'Qatar (WPS SIF)', OM: 'Oman (WPS)', BH: 'Bahrain (LMRA worksheet)'
+};
+const WPS_NOTES: Record<string, string> = {
+  SA: 'The Saudi file follows the common SIF-style layout used for Mudad and bank WPS uploads.',
+  AE: 'The UAE file follows the MOHRE SIF layout (EDR rows and an SCR control row).',
+  QA: 'The Qatar file follows the MoLSA and Qatar Central Bank SIF specification, named SIF_EID_BANK_DATE_TIME.csv. Deductions get a reason code: 01 unpaid leave, 04 loan repayment, 99 other with a note.',
+  OM: 'The Oman file follows the Central Bank of Oman salary file layout (no header row, amounts to three decimals). Some banks, such as Bank Muscat, convert it with their own tool.',
+  BH: 'Bahrain\'s LMRA publishes its WPS template inside the EMS portal. This worksheet has every field it asks for: CPR, IBAN, salary and deductions with reasons. Paste the columns into the LMRA template.'
+};
 
 // Bank payment files, government filing totals and end of service for one pay run
 export default function PayRunFiles({ run }: { run: any }) {
   const [files, setFiles] = useState<any>(null);
   const [error, setError] = useState('');
+  const [picked, setPicked] = useState('');
 
   useEffect(() => {
     rpc('hr', 'pay_run_files', { p_run: run.id }).then(setFiles).catch((err) => setError(err.message));
@@ -26,12 +39,22 @@ export default function PayRunFiles({ run }: { run: any }) {
   const countries: string[] = Array.from(new Set(files.filing.map((row: any) => row.country)));
   const flat = files.flat;
 
-  const download = (kind: 'sa' | 'ae' | 'csv') => {
+  const lineCountries = new Set(files.lines.map((line: any) => line.country).filter(Boolean));
+  const wpsChoice = WPS_ORDER.find((code) => lineCountries.has(code)) || 'SA';
+  const wps = picked || wpsChoice;
+  const setWps = setPicked;
+  const company = files.company || {};
+  const missingCompany = ['OM', 'QA'].includes(wps) && (!company.establishment_id || !company.bank_code || !company.iban);
+
+  const download = (kind: string) => {
     if (!posted && !window.confirm('This pay run is still a draft, so the amounts may change. Download anyway?')) return;
-    if (kind === 'sa') downloadText(`wps-saudi-${month}.csv`, saudiWps(files));
-    if (kind === 'ae') downloadText(`wps-uae-${month}.sif`, uaeSif(files), 'text/plain');
+    if (kind === 'SA') downloadText(`wps-saudi-${month}.csv`, saudiWps(files));
+    if (kind === 'AE') downloadText(`wps-uae-${month}.sif`, uaeSif(files), 'text/plain');
+    if (kind === 'OM') downloadText(`wps-oman-${String(company.establishment_id || '').replace(/\W/g, '')}-${month}.csv`, omanWps(files));
+    if (kind === 'QA') downloadText(qatarSifName(files), qatarSif(files));
+    if (kind === 'BH') downloadText(`wps-bahrain-worksheet-${month}.csv`, bahrainWps(files));
     if (kind === 'csv') downloadText(`bank-payments-${month}.csv`, bankCsv(files));
-    toast.info('File downloaded', { detail: 'Check it against your bank\'s template before you upload it.' });
+    toast.info('File downloaded', { detail: kind === 'BH' ? 'Paste these columns into the WPS template from the LMRA portal.' : 'Check it against your bank\'s template before you upload it.' });
   };
 
   return (
@@ -42,11 +65,20 @@ export default function PayRunFiles({ run }: { run: any }) {
           <p className="muted" style={{ margin: 0 }}>Payment files for your bank, and the totals to file on government portals.</p>
         </div>
         <div className="row-actions">
-          <button className="small always" onClick={() => download('sa')}>Saudi WPS file</button>
-          <button className="small always" onClick={() => download('ae')}>UAE WPS (SIF)</button>
+          <label className="sr-only" htmlFor="wps-country">WPS file for</label>
+          <select id="wps-country" value={wps} onChange={(e) => setWps(e.target.value)} style={{ width: 'auto' }}>
+            {WPS_ORDER.map((code) => <option key={code} value={code}>{WPS_FILES[code]}</option>)}
+          </select>
+          <button className="small always" onClick={() => download(wps)}>Download WPS file</button>
           <button className="small always" onClick={() => download('csv')}>Bank CSV</button>
         </div>
       </div>
+      {missingCompany && (
+        <p className="notice" style={{ margin: 0 }}>
+          The {wps === 'QA' ? 'Qatar SIF' : 'Oman file'} needs your {wps === 'QA' ? 'establishment ID (EID)' : 'commercial registration number'}, bank code and IBAN.
+          Add them in <Link href="/saas/hr/payroll-rules">Payroll rules</Link>, under Company and bank.
+        </p>
+      )}
       {(missingBank.length > 0 || missingId.length > 0) && (
         <p className="notice" style={{ margin: 0 }}>
           {missingBank.length > 0 && <>No IBAN yet for {missingBank.map((line: any) => line.name).join(', ')}. </>}
@@ -55,8 +87,8 @@ export default function PayRunFiles({ run }: { run: any }) {
         </p>
       )}
       <p className="muted small" style={{ margin: 0 }}>
-        The Saudi file follows the common SIF-style layout and the UAE file the MOHRE SIF layout. Banks and WPS agents differ a little, so
-        check the columns against your bank&apos;s template. Establishment ID and bank codes come from Payroll rules, under Company and bank.
+        {WPS_NOTES[wps]} Banks and WPS agents differ a little, so check the columns against your bank&apos;s template.
+        Establishment ID and bank codes come from Payroll rules, under Company and bank; ID numbers and IBANs from each person&apos;s payroll details.
       </p>
 
       <div className={s.grid}>
