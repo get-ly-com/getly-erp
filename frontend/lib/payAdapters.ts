@@ -172,6 +172,39 @@ const bkashHeaders = (ctx: Ctx, token: string) => json({ Authorization: token, '
 const PAYMOB_HOST: Record<string, string> = { egypt: 'accept.paymob.com', ksa: 'ksa.paymob.com', uae: 'uae.paymob.com', oman: 'oman.paymob.com', pakistan: 'pakistan.paymob.com' };
 const paymobBase = (ctx: Ctx) => `https://${PAYMOB_HOST[ctx.config.region] || PAYMOB_HOST.egypt}`;
 
+
+// ---- Monnify (Nigeria) ---------------------------------------------------------------------------------
+const monnifyBase = (mode: string) => (mode === 'live' ? 'https://api.monnify.com' : 'https://sandbox.monnify.com');
+async function monnifyToken(ctx: Ctx) {
+  const r = await providerFetch(`${monnifyBase(ctx.mode)}/api/v1/auth/login`, { method: 'POST', headers: json({ Authorization: basic(ctx.config.api_key, ctx.secret || '') }), body: '{}' });
+  if (!r.ok || !r.json?.responseBody?.accessToken) throw providerError('Monnify', { status: r.status, json: { message: r.json?.responseMessage, ...r.json } });
+  return r.json.responseBody.accessToken as string;
+}
+
+// ---- Pesapal (Kenya, Uganda, Tanzania, Rwanda, Malawi, Zambia, Zimbabwe) ----------------------------------
+const pesapalBase = (mode: string) => (mode === 'live' ? 'https://pay.pesapal.com/v3' : 'https://cybqa.pesapal.com/pesapalv3');
+async function pesapalToken(ctx: Ctx) {
+  const r = await providerFetch(`${pesapalBase(ctx.mode)}/api/Auth/RequestToken`, {
+    method: 'POST', headers: json({}), body: JSON.stringify({ consumer_key: ctx.config.consumer_key, consumer_secret: ctx.secret || '' })
+  });
+  if (!r.ok || !r.json?.token) throw providerError('Pesapal', { status: r.status, json: { message: r.json?.error?.message || r.json?.message, ...r.json } });
+  return r.json.token as string;
+}
+// Pesapal wants a registered notification URL on every order; register ours once per key and reuse it
+const pesapalIpn = new Map<string, string>();
+async function pesapalIpnId(ctx: Ctx, token: string, origin: string) {
+  const cacheKey = `${ctx.mode}:${ctx.config.consumer_key}:${origin}`;
+  const known = pesapalIpn.get(cacheKey);
+  if (known) return known;
+  const r = await providerFetch(`${pesapalBase(ctx.mode)}/api/URLSetup/RegisterIPN`, {
+    method: 'POST', headers: json({ Authorization: `Bearer ${token}` }),
+    body: JSON.stringify({ url: `${origin}/api/paylink/pesapal-ipn`, ipn_notification_type: 'GET' })
+  });
+  if (!r.ok || !r.json?.ipn_id) throw providerError('Pesapal', r);
+  pesapalIpn.set(cacheKey, r.json.ipn_id);
+  return r.json.ipn_id as string;
+}
+
 // ---- Start ----------------------------------------------------------------------------------
 export async function startPayment(ctx: Ctx, input: StartInput): Promise<Started> {
   const { amount, currency, reference, description, origin } = input;
@@ -476,6 +509,34 @@ export async function startPayment(ctx: Ctx, input: StartInput): Promise<Started
       if (!r.ok || !r.json?.client_secret) throw providerError('Paymob', { status: r.status, json: { message: r.json?.detail, ...r.json } });
       return { status: 'pending', provider_ref: reference, pay_url: `${paymobBase(ctx)}/unifiedcheckout/?publicKey=${encodeURIComponent(ctx.config.public_key)}&clientSecret=${encodeURIComponent(r.json.client_secret)}`, detail: null };
     }
+    case 'monnify': {
+      const token = await monnifyToken(ctx);
+      const r = await providerFetch(`${monnifyBase(ctx.mode)}/api/v1/merchant/transactions/init-transaction`, {
+        method: 'POST', headers: json({ Authorization: `Bearer ${token}` }),
+        body: JSON.stringify({
+          amount, currencyCode: currency, paymentReference: reference, paymentDescription: description.slice(0, 100), contractCode: ctx.config.contract_code,
+          customerName: (input.customer_name || 'Customer').slice(0, 100), customerEmail: input.customer_email || ctx.config.email || 'customer@example.com',
+          redirectUrl: back(input), paymentMethods: ['CARD', 'ACCOUNT_TRANSFER', 'USSD']
+        })
+      });
+      const body = r.json?.responseBody;
+      if (!r.ok || !r.json?.requestSuccessful || !body?.checkoutUrl) throw providerError('Monnify', { status: r.status, json: { message: r.json?.responseMessage, ...r.json } });
+      return { status: 'pending', provider_ref: reference, pay_url: body.checkoutUrl, detail: null };
+    }
+    case 'pesapal': {
+      const token = await pesapalToken(ctx);
+      const ipn = await pesapalIpnId(ctx, token, input.origin);
+      const [first, ...rest] = String(input.customer_name || 'Customer').trim().split(/\s+/);
+      const r = await providerFetch(`${pesapalBase(ctx.mode)}/api/Transactions/SubmitOrderRequest`, {
+        method: 'POST', headers: json({ Authorization: `Bearer ${token}` }),
+        body: JSON.stringify({
+          id: reference.slice(0, 50), currency, amount, description: description.slice(0, 100), callback_url: back(input), notification_id: ipn,
+          billing_address: { email_address: input.customer_email || ctx.config.email || 'customer@example.com', first_name: first.slice(0, 50), last_name: rest.join(' ').slice(0, 50) || undefined }
+        })
+      });
+      if (!r.ok || !r.json?.order_tracking_id || !r.json?.redirect_url) throw providerError('Pesapal', { status: r.status, json: { message: r.json?.error?.message, ...r.json } });
+      return { status: 'pending', provider_ref: r.json.order_tracking_id, pay_url: r.json.redirect_url, detail: null };
+    }
     default:
       throw new RouteError('This payment provider isn’t built in');
   }
@@ -696,17 +757,38 @@ export async function checkPayment(ctx: Ctx, ref: string): Promise<Checked> {
       if (r.json?.success === true && r.json?.pending === false && !r.json?.is_voided && !r.json?.is_refunded) return { status: 'approved', detail: null };
       return { status: 'pending', detail: null };
     }
+    case 'monnify': {
+      const token = await monnifyToken(ctx);
+      const r = await providerFetch(`${monnifyBase(ctx.mode)}/api/v2/merchant/transactions/query?paymentReference=${encodeURIComponent(ref)}`, { headers: json({ Authorization: `Bearer ${token}` }) });
+      if (r.status === 404) return { status: 'pending', detail: null };
+      if (!r.ok) throw providerError('Monnify', r);
+      const s = String(r.json?.responseBody?.paymentStatus || '').toUpperCase();
+      if (s === 'PAID' || s === 'OVERPAID') return { status: 'approved', detail: null };
+      if (s === 'FAILED') return { status: 'declined', detail: null };
+      if (s === 'CANCELLED' || s === 'EXPIRED' || s === 'REVERSED') return { status: 'cancelled', detail: null };
+      return { status: 'pending', detail: null };   // PENDING, PARTIALLY_PAID
+    }
+    case 'pesapal': {
+      const token = await pesapalToken(ctx);
+      const r = await providerFetch(`${pesapalBase(ctx.mode)}/api/Transactions/GetTransactionStatus?orderTrackingId=${encodeURIComponent(ref)}`, { headers: json({ Authorization: `Bearer ${token}` }) });
+      if (!r.ok) throw providerError('Pesapal', r);
+      const code = Number(r.json?.status_code);
+      if (code === 1) return { status: 'approved', detail: null };
+      if (code === 2) return { status: 'declined', detail: r.json?.description || null };
+      if (code === 3) return { status: 'cancelled', detail: 'Reversed' };
+      return { status: 'pending', detail: null };
+    }
     default:
       throw new RouteError('This payment provider isn’t built in');
   }
 }
 
 export const BUILT_IN = new Set(['stripe', 'razorpay', 'paystack', 'flutterwave', 'mpesa', 'mercadopago', 'xendit', 'moyasar', 'sumup', 'adyen',
-  'paypal', 'mollie', 'square', 'tap', 'paytabs', 'checkout', 'dlocal', 'iyzico', 'paytr', 'sslcommerz', 'bkash', 'paymob', 'custom']);
+  'paypal', 'mollie', 'square', 'tap', 'paytabs', 'checkout', 'dlocal', 'iyzico', 'paytr', 'sslcommerz', 'bkash', 'paymob', 'monnify', 'pesapal', 'custom']);
 
 // Names customers see on the pay page
 export const GATEWAY_NAME: Record<string, string> = {
   stripe: 'Stripe', razorpay: 'Razorpay', paystack: 'Paystack', flutterwave: 'Flutterwave', mpesa: 'M-Pesa', mercadopago: 'Mercado Pago',
   xendit: 'Xendit', moyasar: 'Moyasar', sumup: 'SumUp', adyen: 'Adyen', paypal: 'PayPal', mollie: 'Mollie', square: 'Square',
-  tap: 'Tap', paytabs: 'PayTabs', checkout: 'Checkout.com', dlocal: 'dLocal', iyzico: 'iyzico', paytr: 'PayTR', sslcommerz: 'SSLCommerz', bkash: 'bKash', paymob: 'Paymob', custom: 'our payment partner'
+  tap: 'Tap', paytabs: 'PayTabs', checkout: 'Checkout.com', dlocal: 'dLocal', iyzico: 'iyzico', paytr: 'PayTR', sslcommerz: 'SSLCommerz', bkash: 'bKash', paymob: 'Paymob', monnify: 'Monnify', pesapal: 'Pesapal', custom: 'our payment partner'
 };
