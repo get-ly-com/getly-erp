@@ -425,7 +425,9 @@ function Opportunities({ items, base, canAct, onChanged }: { items: Opportunity[
 
 type ReportCol = { key: string; label: string; type: 'text' | 'money' | 'pct' | 'num' | 'date' | 'month' };
 type ReportEntry = { key: string; group: string; title: string; question: string; available: boolean };
-type ReportData = { key: string; title: string; summary: string; columns: ReportCol[]; rows: Record<string, any>[]; base: string; generated_at: string };
+type ReportData = { key: string; title: string; summary: string; columns: ReportCol[]; rows: Record<string, any>[]; base: string; generated_at: string;
+  param?: string; options?: { value: string; label: string }[]; option_label?: string };
+type Coverage = { module_areas: number; measures: number; trades: number; countries: number; countries_verified: number; your_trade: string | null; your_country: string | null };
 
 const cell = (v: any, type: ReportCol['type'], base: string) => {
   if (v === null || v === undefined || v === '') return '—';
@@ -439,7 +441,8 @@ const cell = (v: any, type: ReportCol['type'], base: string) => {
 
 // Report library: each one runs a real query on the books when opened (migration 925)
 function Reports({ base }: { base: string }) {
-  const [list, setList] = useState<{ industry: { code: string; name: string } | null; reports: ReportEntry[] } | null>(null);
+  const [list, setList] = useState<{ industry: { code: string; name: string } | null; coverage?: Coverage; reports: ReportEntry[] } | null>(null);
+  const [optQuery, setOptQuery] = useState('');
   const [error, setError] = useState('');
   const [open, setOpen] = useState<ReportEntry | null>(null);
   const [report, setReport] = useState<ReportData | null>(null);
@@ -447,13 +450,14 @@ function Reports({ base }: { base: string }) {
   const [showAll, setShowAll] = useState(false);
 
   useEffect(() => {
-    rpc<{ industry: { code: string; name: string } | null; reports: ReportEntry[] }>('analytics', 'ceo_reports')
+    rpc<{ industry: { code: string; name: string } | null; coverage?: Coverage; reports: ReportEntry[] }>('analytics', 'ceo_reports')
       .then(setList).catch((err) => setError(err.message));
   }, []);
 
-  const show = async (r: ReportEntry) => {
+  const show = async (r: ReportEntry, param: string | null = null) => {
     setOpen(r); setReport(null); setReportError('');
-    try { setReport(await rpc<ReportData>('analytics', 'ceo_report', { p_key: r.key })); }
+    if (!param) setOptQuery('');
+    try { setReport(await rpc<ReportData>('analytics', 'ceo_report', { p_key: r.key, p_param: param })); }
     catch (err: any) { setReportError(err.message); }
   };
 
@@ -473,6 +477,12 @@ function Reports({ base }: { base: string }) {
 
   return (
     <Card title={`Reports: ${ready.length}`} aside={<span className="muted small">Worked out from your books when you open one</span>}>
+      {list.coverage && (
+        <p className="muted small" style={{ marginTop: 0 }}>
+          Built for your business: {list.coverage.module_areas} module areas ({list.coverage.measures} measures), your trade out of {list.coverage.trades.toLocaleString()} and
+          your country out of {list.coverage.countries} ({list.coverage.countries_verified} with verified tax rules). Open the trade or country report to switch to any other.
+        </p>
+      )}
       <div className={c.reportGroups}>
         {groups.map((g) => (
           <div key={g} className={c.reportGroup}>
@@ -503,6 +513,19 @@ function Reports({ base }: { base: string }) {
           : !report ? <SkeletonStats />
             : (
               <div className="stack">
+                {report.options && report.options.length > 0 && (
+                  <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'end' }}>
+                    <label className="small" style={{ minWidth: 200 }}>Find {String(report.option_label || '').toLowerCase()}
+                      <input type="search" value={optQuery} placeholder={`Type to filter ${report.options.length.toLocaleString()}`} onChange={(e) => setOptQuery(e.target.value)} />
+                    </label>
+                    <label className="small" style={{ flex: 1, minWidth: 220 }}>{report.option_label}
+                      <select value={report.param || ''} onChange={(e) => open && show(open, e.target.value)}>
+                        {report.options.filter((o) => o.value === report.param || !optQuery || o.label.toLowerCase().includes(optQuery.toLowerCase())).slice(0, 400)
+                          .map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+                      </select>
+                    </label>
+                  </div>
+                )}
                 <p>{report.summary}</p>
                 {report.rows.length === 0 ? <EmptyState icon="analytics" title="Nothing to show" line="There are no records for this report yet." /> : (
                   <div className="table-wrap">
