@@ -13,6 +13,7 @@ import TraceChain from '@/components/TraceChain';
 import { toast } from '@/components/Toast';
 import WriteOffForm from '@/components/WriteOffForm';
 import DocumentEmail from '@/components/DocumentEmail';
+import EInvoiceDownload from '@/components/EInvoiceDownload';
 import { api, formatDate, money, today, queryId } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import { qrSvgPath } from '@/lib/qr';
@@ -133,6 +134,7 @@ function InvoiceDocument() {
         <div className="row-actions">
           {invoice.customer_id && <Link href={`/saas/accounting/statements?customer=${invoice.customer_id}`}>Customer statement</Link>}
           {['sent', 'partial', 'paid'].includes(invoice.status) && <DocumentEmail kind="invoice" refId={invoice.id} label="Email invoice" />}
+          {['sent', 'partial', 'paid'].includes(invoice.status) && <EInvoiceDownload kind="invoice" refId={invoice.id} />}
           {payable && ar?.listed && <Link className="button" href={`/saas/accounting/receive-payment?customer=${invoice.customer_id}`}>Receive payment</Link>}
           {payable && <button onClick={() => setLinking(true)}>Get payment link</button>}
           {payable && (
@@ -318,6 +320,7 @@ function InvoiceDocument() {
                   <td className="num"><Amount value={credit.amount} currency={invoice.currency} dim={Boolean(credit.voided_at)} /></td>
                   <td className="num">
                     {!credit.voided_at && <DocumentEmail kind="credit_note" refId={credit.id} className="small" />}{' '}
+                    {!credit.voided_at && <EInvoiceDownload kind="credit_note" refId={credit.id} className="small" label="E-invoice" />}{' '}
                     {credit.voided_at
                       ? <StatusPill status="void" />
                       : <button className="small danger" disabled={busy} onClick={() => run(

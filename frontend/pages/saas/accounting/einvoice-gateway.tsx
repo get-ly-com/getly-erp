@@ -8,6 +8,7 @@ import { api, formatDate, money } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import Segmented from '@/components/ui/Segmented';
+import EInvoiceDownload, { EuSellerForm } from '@/components/EInvoiceDownload';
 import kit from '@/styles/accounting.module.css';
 
 // E-invoicing gateway (supabase-migration-119, backend accounting-service/einvoice).
@@ -201,6 +202,21 @@ function Gateway() {
           {manager && <button className="primary" disabled={busy || !invoice || !data.settings?.enabled}
             onClick={() => sendTo('/api/accounting/einvoice/submissions', { invoice_id: invoice }, 'Invoice sent')}>Send through gateway</button>}
         </div> : <p className="muted">Send an invoice first. Drafts and void invoices aren’t e-invoiced.</p>}
+      </div>
+
+      <div className="card">
+        <h2>EU e-invoice files (Germany, Belgium, Peppol)</h2>
+        <p className="small muted">Download any invoice as XRechnung 3.0.2 (Germany), ZUGFeRD / Factur-X XML (EN 16931 profile) or Peppol BIS Billing 3.0 (Belgium and other Peppol countries). No provider is needed for the file. Germany: every business must be able to receive e-invoices since 1 January 2025 and must send them from 1 January 2027 (turnover over €800,000) or 1 January 2028 (everyone). Belgium: Peppol e-invoices between businesses since 1 January 2026.</p>
+        {data.invoices.length ? <div className="row-actions">
+          <select aria-label="Invoice for the e-invoice file" value={invoice} onChange={(e) => setInvoice(e.target.value)}>
+            {data.invoices.map((i) => <option key={i.id} value={i.id}>{i.number} · {i.customer || 'No customer'} · {money(i.amount, i.currency)}</option>)}
+          </select>
+          {invoice && <EInvoiceDownload key={invoice} kind="invoice" refId={invoice} className="primary" />}
+        </div> : <p className="muted">Send an invoice first. Drafts and void invoices have no e-invoice.</p>}
+        <details style={{ marginTop: 12 }}>
+          <summary>Your company’s e-invoice details (VAT number, contact, IBAN, Peppol ID)</summary>
+          <EuSellerForm manager={manager} />
+        </details>
       </div>
 
       <div className="card">
