@@ -203,7 +203,6 @@ function ReportBuilder() {
         </div>
       </div>
 
-      {!openReport && <CeoReports />}
 
       <div className="card report-builder">
         <div className="form-grid">
@@ -334,6 +333,8 @@ function ReportBuilder() {
           </div>
         </div>
       )}
+
+      {!openReport && <CeoReports title="Ready-made reports" />}
 
       <div className="card table-wrap">
         <div className="page-head">

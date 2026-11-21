@@ -32,7 +32,7 @@ const cell = (v: any, type: ReportCol['type'], base: string) => {
 };
 
 // Report library: each one runs a real query on the books when opened (migration 925)
-export default function CeoReports({ base = '' }: { base?: string }) {
+export default function CeoReports({ base = '', title = 'Reports' }: { base?: string; title?: string }) {
   const [list, setList] = useState<{ industry: { code: string; name: string } | null; coverage?: Coverage; reports: ReportEntry[] } | null>(null);
   const [optQuery, setOptQuery] = useState('');
   const [error, setError] = useState('');
@@ -68,7 +68,7 @@ export default function CeoReports({ base = '' }: { base?: string }) {
   const groups = Array.from(new Set(ready.map((r) => r.group)));
 
   return (
-    <Card title={`Reports: ${ready.length}`} aside={<span className="muted small">Worked out from your books when you open one</span>}>
+    <Card title={`${title}: ${ready.length}`} aside={<span className="muted small">Worked out from your books when you open one</span>}>
       {list.coverage && (
         <p className="muted small" style={{ marginTop: 0 }}>
           Built for your business: {list.coverage.module_areas} module areas ({list.coverage.measures} measures), your trade out of {list.coverage.trades.toLocaleString()} and
