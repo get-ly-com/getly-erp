@@ -2,13 +2,15 @@ import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import AnalyticsNav, { Attention, AttentionItem, Delta } from '@/components/AnalyticsNav';
 import AppShell, { useAccount } from '@/components/AppShell';
+import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import { Card, LineChart, Stat } from '@/components/PlanningKit';
 import { SkeletonStats } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
+import { downloadCsv } from '@/lib/csv';
 import { rpc } from '@/lib/db';
-import { compact, money } from '@/lib/planning';
+import { compact, money, monthLabel } from '@/lib/planning';
 import useSubmit from '@/lib/useSubmit';
 import a from '@/styles/analytics.module.css';
 import c from '@/styles/ceo.module.css';
@@ -183,6 +185,8 @@ function CeoApp() {
       <Decisions items={data.decisions} base={base} canAct={data.can_act} onChanged={load} />
 
       <Opportunities items={data.opportunities} base={base} canAct={data.can_act} onChanged={load} />
+
+      <Reports base={base} />
 
       <div className="stats">
         <Stat label="Sales, last 30 days" value={money(m.revenue_30d, base)}
@@ -407,6 +411,107 @@ function Opportunities({ items, base, canAct, onChanged }: { items: Opportunity[
           );
         })}
       </ol>
+    </Card>
+  );
+}
+
+type ReportCol = { key: string; label: string; type: 'text' | 'money' | 'pct' | 'num' | 'date' | 'month' };
+type ReportEntry = { key: string; group: string; title: string; question: string; available: boolean };
+type ReportData = { key: string; title: string; summary: string; columns: ReportCol[]; rows: Record<string, any>[]; base: string; generated_at: string };
+
+const cell = (v: any, type: ReportCol['type'], base: string) => {
+  if (v === null || v === undefined || v === '') return '—';
+  if (type === 'money') return money(v, base);
+  if (type === 'pct') return `${v}%`;
+  if (type === 'num') return typeof v === 'number' ? v.toLocaleString() : String(v);
+  if (type === 'month') return monthLabel(String(v), true);
+  if (type === 'date') return new Date(String(v)).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+  return String(v);
+};
+
+// Report library: each one runs a real query on the books when opened (migration 925)
+function Reports({ base }: { base: string }) {
+  const [list, setList] = useState<{ industry: { code: string; name: string } | null; reports: ReportEntry[] } | null>(null);
+  const [error, setError] = useState('');
+  const [open, setOpen] = useState<ReportEntry | null>(null);
+  const [report, setReport] = useState<ReportData | null>(null);
+  const [reportError, setReportError] = useState('');
+  const [showAll, setShowAll] = useState(false);
+
+  useEffect(() => {
+    rpc<{ industry: { code: string; name: string } | null; reports: ReportEntry[] }>('analytics', 'ceo_reports')
+      .then(setList).catch((err) => setError(err.message));
+  }, []);
+
+  const show = async (r: ReportEntry) => {
+    setOpen(r); setReport(null); setReportError('');
+    try { setReport(await rpc<ReportData>('analytics', 'ceo_report', { p_key: r.key })); }
+    catch (err: any) { setReportError(err.message); }
+  };
+
+  const saveCsv = () => {
+    if (!report) return;
+    downloadCsv(`${report.key}-${new Date().toISOString().slice(0, 10)}.csv`, [
+      report.columns.map((c2) => c2.label),
+      ...report.rows.map((row) => report.columns.map((c2) => (row[c2.key] ?? '') as any))
+    ]);
+  };
+
+  if (error) return <ErrorNotice message={error} />;
+  if (!list) return null;
+  const ready = list.reports.filter((r) => r.available);
+  const missing = list.reports.filter((r) => !r.available);
+  const groups = Array.from(new Set(ready.map((r) => r.group)));
+
+  return (
+    <Card title={`Reports: ${ready.length}`} aside={<span className="muted small">Worked out from your books when you open one</span>}>
+      <div className={c.reportGroups}>
+        {groups.map((g) => (
+          <div key={g} className={c.reportGroup}>
+            <span className="stat-label">{g}</span>
+            <ul className={c.reportList}>
+              {ready.filter((r) => r.group === g).map((r) => (
+                <li key={r.key}>
+                  <button type="button" className={c.reportBtn} onClick={() => show(r)}>
+                    <strong>{r.title}</strong>
+                    <span>{r.question}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      {missing.length > 0 && (
+        <p className="muted small" style={{ marginTop: 12 }}>
+          {missing.length} more report{missing.length === 1 ? '' : 's'} appear once you have the records they need
+          {showAll ? <>: {missing.map((r) => r.title).join(', ')}.</> : <> (<button type="button" className="link" onClick={() => setShowAll(true)}>which</button>).</>}
+        </p>
+      )}
+
+      <Drawer open={!!open} title={open?.title || ''} subtitle={open?.question} onClose={() => setOpen(null)} width={880}
+        footer={report && report.rows.length > 0 ? <button type="button" className="btn ghost" onClick={saveCsv}>Download CSV</button> : undefined}>
+        {reportError ? <ErrorNotice message={reportError} onRetry={() => open && show(open)} />
+          : !report ? <SkeletonStats />
+            : (
+              <div className="stack">
+                <p>{report.summary}</p>
+                {report.rows.length === 0 ? <EmptyState icon="analytics" title="Nothing to show" line="There are no records for this report yet." /> : (
+                  <div className="table-wrap">
+                    <table>
+                      <thead><tr>{report.columns.map((col) => <th key={col.key} className={col.type === 'text' || col.type === 'month' || col.type === 'date' ? '' : 'num'}>{col.label}</th>)}</tr></thead>
+                      <tbody>
+                        {report.rows.map((row, i) => (
+                          <tr key={i}>{report.columns.map((col) => <td key={col.key} className={col.type === 'text' || col.type === 'month' || col.type === 'date' ? '' : 'num'}>{cell(row[col.key], col.type, report.base || base)}</td>)}</tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+                <p className="muted small">Worked out {when(report.generated_at)}.</p>
+              </div>
+            )}
+      </Drawer>
     </Card>
   );
 }
