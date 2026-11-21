@@ -33,7 +33,7 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
     email: '', consumer_key: '', shortcode: '', kind: 'paybill', party_b: '', passkey: '', merchant_code: '', merchant_account: '', live_prefix: '',
     client_id: '', location_id: '', profile_id: '', region: 'sa', country: '', processing_channel_id: '',
     login: '', api_key: '', merchant_id: '', extra_secret: '',
-    store_id: '', username: '', app_key: '', public_key: '', integration_id: '', paymob_region: 'egypt', contract_code: '', tmn_code: '', partner_code: '', access_key: '' });
+    store_id: '', username: '', app_key: '', public_key: '', integration_id: '', paymob_region: 'egypt', contract_code: '', tmn_code: '', partner_code: '', access_key: '', collection_id: '' });
   const { busy, run } = useSubmit();
 
   const load = () => rpc<Data>('commerce', 'card_connector').then((d) => {
@@ -47,7 +47,7 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
       login: c.config.login || '', api_key: c.config.api_key || '', merchant_id: c.config.merchant_id || '', extra_secret: '',
       store_id: c.config.store_id || '', username: c.config.username || '', app_key: c.config.app_key || '', public_key: c.config.public_key || '',
       integration_id: c.config.integration_id || '', paymob_region: c.config.region || 'egypt', contract_code: c.config.contract_code || '',
-      tmn_code: c.config.tmn_code || '', partner_code: c.config.partner_code || '', access_key: c.config.access_key || '' });
+      tmn_code: c.config.tmn_code || '', partner_code: c.config.partner_code || '', access_key: c.config.access_key || '', collection_id: c.config.collection_id || '' });
   }).catch((err) => setError(err.message));
   useEffect(() => { load(); }, []);
 
@@ -83,6 +83,7 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
           : form.provider === 'pesapal' ? { consumer_key: form.consumer_key.trim() }
           : form.provider === 'vnpay' ? { tmn_code: form.tmn_code.trim() }
           : form.provider === 'twoc2p' ? { merchant_id: form.merchant_id.trim() }
+          : form.provider === 'billplz' ? { collection_id: form.collection_id.trim() }
           : form.provider === 'momo' ? { partner_code: form.partner_code.trim(), access_key: form.access_key.trim() }
           : form.provider === 'bkash' ? { username: form.username.trim(), app_key: form.app_key.trim() }
           : form.provider === 'paymob' ? { public_key: form.public_key.trim(), integration_id: form.integration_id.trim(), region: form.paymob_region }
@@ -190,6 +191,8 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
                 <option value="momo">MoMo (Vietnam)</option>
                 <option value="paymongo">PayMongo (Philippines)</option>
                 <option value="twoc2p">2C2P (Thailand and South-East Asia)</option>
+                <option value="billplz">Billplz (Malaysia)</option>
+                <option value="hitpay">HitPay (Singapore, Malaysia, Philippines)</option>
                 <option value="custom">Your own API (any aggregator or bank)</option>
               </select>
             </label>
@@ -257,6 +260,7 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
                 <label>Contract code<input id="card-contract-code" inputMode="numeric" value={form.contract_code} onChange={(e) => setForm({ ...form, contract_code: e.target.value })} /></label>
               </>
             )}
+            {form.provider === 'billplz' && <label>Collection id<input id="card-collection-id" value={form.collection_id} onChange={(e) => setForm({ ...form, collection_id: e.target.value })} /></label>}
             {form.provider === 'twoc2p' && <label>Merchant id<input id="card-merchant-id" value={form.merchant_id} onChange={(e) => setForm({ ...form, merchant_id: e.target.value })} /></label>}
             {form.provider === 'vnpay' && <label>Terminal code (TmnCode)<input id="card-tmn-code" value={form.tmn_code} onChange={(e) => setForm({ ...form, tmn_code: e.target.value })} /></label>}
             {form.provider === 'momo' && (
@@ -295,7 +299,7 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
               </>
             )}
             {needsSecret && (
-              <label>{form.provider === 'custom' ? 'Auth header value' : form.provider === 'mpesa' ? 'Consumer secret' : form.provider === 'mercadopago' ? 'Access token' : form.provider === 'sumup' || form.provider === 'adyen' || form.provider === 'mollie' ? 'API key' : form.provider === 'paypal' ? 'Client secret' : form.provider === 'square' ? 'Access token' : form.provider === 'paytabs' ? 'Server key' : TWO_KEYS[form.provider] ? TWO_KEYS[form.provider].first : form.provider === 'sslcommerz' ? 'Store password' : form.provider === 'pesapal' ? 'Consumer secret' : form.provider === 'midtrans' ? 'Server key' : form.provider === 'vnpay' ? 'Hash secret' : 'Secret key'}
+              <label>{form.provider === 'custom' ? 'Auth header value' : form.provider === 'mpesa' ? 'Consumer secret' : form.provider === 'mercadopago' ? 'Access token' : form.provider === 'sumup' || form.provider === 'adyen' || form.provider === 'mollie' ? 'API key' : form.provider === 'paypal' ? 'Client secret' : form.provider === 'square' ? 'Access token' : form.provider === 'paytabs' ? 'Server key' : TWO_KEYS[form.provider] ? TWO_KEYS[form.provider].first : form.provider === 'sslcommerz' ? 'Store password' : form.provider === 'pesapal' ? 'Consumer secret' : form.provider === 'midtrans' ? 'Server key' : form.provider === 'vnpay' ? 'Hash secret' : form.provider === 'billplz' ? 'API secret key' : form.provider === 'hitpay' ? 'Business API key' : 'Secret key'}
                 <input id="card-secret" type="password" autoComplete="off" placeholder={c?.has_secret && c.provider === form.provider ? 'Saved. Type a new one to replace it' : form.provider === 'stripe' ? `sk_${form.mode}_…` : ''}
                   value={form.secret} onChange={(e) => setForm({ ...form, secret: e.target.value })} />
               </label>

@@ -240,6 +240,11 @@ function jwtRead(secret: string, token: string) {
   return JSON.parse(Buffer.from(body.replace(/-/g, '+').replace(/_/g, '/'), 'base64').toString('utf8'));
 }
 
+
+// ---- Billplz (Malaysia) and HitPay (Singapore, Malaysia, Philippines) ---------------------------------------
+const billplzBase = (mode: string) => (mode === 'live' ? 'https://www.billplz.com/api/v3' : 'https://www-sandbox.billplz.com/api/v3');
+const hitpayBase = (mode: string) => (mode === 'live' ? 'https://api.hit-pay.com/v1' : 'https://api.sandbox.hit-pay.com/v1');
+
 // ---- Start ----------------------------------------------------------------------------------
 export async function startPayment(ctx: Ctx, input: StartInput): Promise<Started> {
   const { amount, currency, reference, description, origin } = input;
@@ -647,6 +652,31 @@ export async function startPayment(ctx: Ctx, input: StartInput): Promise<Started
       if (out.respCode !== '0000' || !out.webPaymentUrl) throw providerError('2C2P', { status: 400, json: { message: out.respDesc } });
       return { status: 'pending', provider_ref: invoiceNo, pay_url: out.webPaymentUrl, detail: null };
     }
+    case 'billplz': {
+      if (currency !== 'MYR') throw new RouteError('Billplz takes payments in Malaysian ringgit (MYR). Invoice this customer in MYR.');
+      const r = await providerFetch(`${billplzBase(ctx.mode)}/bills`, {
+        method: 'POST', headers: { Authorization: basic(secret, ''), 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
+        body: form({
+          collection_id: ctx.config.collection_id, email: input.customer_email || ctx.config.email || 'customer@example.com',
+          name: (input.customer_name || 'Customer').slice(0, 255), amount: minor(amount, currency), description: description.slice(0, 200),
+          reference_1_label: 'Reference', reference_1: reference.slice(0, 120),
+          callback_url: `${input.origin}/api/paylink/billplz-callback`, redirect_url: viaBack(input)
+        })
+      });
+      if (!r.ok || !r.json?.id || !r.json?.url) throw providerError('Billplz', { status: r.status, json: { message: r.json?.error?.message?.[0] || r.json?.error?.message, ...r.json } });
+      return { status: 'pending', provider_ref: r.json.id, pay_url: r.json.url, detail: null };
+    }
+    case 'hitpay': {
+      const r = await providerFetch(`${hitpayBase(ctx.mode)}/payment-requests`, {
+        method: 'POST', headers: json({ 'X-BUSINESS-API-KEY': secret, 'X-Requested-With': 'XMLHttpRequest' }),
+        body: JSON.stringify({
+          amount: Number(amount.toFixed(2)), currency, purpose: description.slice(0, 100), reference_number: reference.slice(0, 50),
+          redirect_url: viaBack(input), ...(input.customer_email ? { email: input.customer_email } : {}), ...(input.customer_name ? { name: input.customer_name.slice(0, 100) } : {})
+        })
+      });
+      if (!r.ok || !r.json?.id || !r.json?.url) throw providerError('HitPay', r);
+      return { status: 'pending', provider_ref: r.json.id, pay_url: r.json.url, detail: null };
+    }
     default:
       throw new RouteError('This payment provider isn’t built in');
   }
@@ -949,17 +979,33 @@ export async function checkPayment(ctx: Ctx, ref: string): Promise<Checked> {
       if (out.respCode === '0000') return { status: 'approved', detail: null };
       return { status: 'pending', detail: null };
     }
+    case 'billplz': {
+      const r = await providerFetch(`${billplzBase(ctx.mode)}/bills/${encodeURIComponent(ref)}`, { headers: { Authorization: basic(secret, ''), Accept: 'application/json' } });
+      if (!r.ok) throw providerError('Billplz', r);
+      if (r.json?.paid === true || r.json?.state === 'paid') return { status: 'approved', detail: null };
+      if (r.json?.state === 'deleted') return { status: 'cancelled', detail: null };
+      return { status: 'pending', detail: null };
+    }
+    case 'hitpay': {
+      const r = await providerFetch(`${hitpayBase(ctx.mode)}/payment-requests/${encodeURIComponent(ref)}`, { headers: json({ 'X-BUSINESS-API-KEY': secret, 'X-Requested-With': 'XMLHttpRequest' }) });
+      if (!r.ok) throw providerError('HitPay', r);
+      const s = String(r.json?.status || '').toLowerCase();
+      const paid = (r.json?.payments || []).some((p: any) => String(p?.status).toLowerCase() === 'succeeded');
+      if (s === 'completed' || paid) return { status: 'approved', detail: null };
+      if (s === 'expired' || s === 'canceled' || s === 'cancelled') return { status: 'cancelled', detail: null };
+      return { status: 'pending', detail: null };
+    }
     default:
       throw new RouteError('This payment provider isn’t built in');
   }
 }
 
 export const BUILT_IN = new Set(['stripe', 'razorpay', 'paystack', 'flutterwave', 'mpesa', 'mercadopago', 'xendit', 'moyasar', 'sumup', 'adyen',
-  'paypal', 'mollie', 'square', 'tap', 'paytabs', 'checkout', 'dlocal', 'iyzico', 'paytr', 'sslcommerz', 'bkash', 'paymob', 'monnify', 'pesapal', 'midtrans', 'vnpay', 'momo', 'paymongo', 'twoc2p', 'custom']);
+  'paypal', 'mollie', 'square', 'tap', 'paytabs', 'checkout', 'dlocal', 'iyzico', 'paytr', 'sslcommerz', 'bkash', 'paymob', 'monnify', 'pesapal', 'midtrans', 'vnpay', 'momo', 'paymongo', 'twoc2p', 'billplz', 'hitpay', 'custom']);
 
 // Names customers see on the pay page
 export const GATEWAY_NAME: Record<string, string> = {
   stripe: 'Stripe', razorpay: 'Razorpay', paystack: 'Paystack', flutterwave: 'Flutterwave', mpesa: 'M-Pesa', mercadopago: 'Mercado Pago',
   xendit: 'Xendit', moyasar: 'Moyasar', sumup: 'SumUp', adyen: 'Adyen', paypal: 'PayPal', mollie: 'Mollie', square: 'Square',
-  tap: 'Tap', paytabs: 'PayTabs', checkout: 'Checkout.com', dlocal: 'dLocal', iyzico: 'iyzico', paytr: 'PayTR', sslcommerz: 'SSLCommerz', bkash: 'bKash', paymob: 'Paymob', monnify: 'Monnify', pesapal: 'Pesapal', midtrans: 'Midtrans', vnpay: 'VNPay', momo: 'MoMo', paymongo: 'PayMongo', twoc2p: '2C2P', custom: 'our payment partner'
+  tap: 'Tap', paytabs: 'PayTabs', checkout: 'Checkout.com', dlocal: 'dLocal', iyzico: 'iyzico', paytr: 'PayTR', sslcommerz: 'SSLCommerz', bkash: 'bKash', paymob: 'Paymob', monnify: 'Monnify', pesapal: 'Pesapal', midtrans: 'Midtrans', vnpay: 'VNPay', momo: 'MoMo', paymongo: 'PayMongo', twoc2p: '2C2P', billplz: 'Billplz', hitpay: 'HitPay', custom: 'our payment partner'
 };
