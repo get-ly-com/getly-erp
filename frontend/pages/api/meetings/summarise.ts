@@ -46,7 +46,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     if (transcript.length < 40) throw new RouteError('Paste a bit more of the transcript first');
     if (transcript.length > 200000) throw new RouteError('That transcript is too long. Paste up to about three hours of it.');
     limit(`meetsum:${subOf(token) || token.slice(-16)}`, 6);
-    if (!aiConnected()) throw new RouteError('AI notes aren’t switched on for this server', 503);
+    if (!aiConnected()) throw new RouteError('AI meeting notes are switched off in Get-ly for now. Write the notes by hand.', 503);
 
     // Checks the person can see this meeting (the function refuses otherwise)
     const { data: meta, error } = await db.schema('scheduler').rpc('list_meeting_actions', { p_tenant: tenant, p_meeting: meeting });

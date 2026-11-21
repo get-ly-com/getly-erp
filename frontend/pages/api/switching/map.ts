@@ -16,7 +16,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   if (req.method !== 'POST') return res.status(405).json({ error: 'Use POST' });
   try {
     const { token, tenant, db } = signedIn(req);
-    if (!aiConnected()) throw new RouteError('Claude isn’t connected on this server yet, so columns were matched by rules only.', 501);
+    if (!aiConnected()) throw new RouteError('Columns were matched by rules (AI is switched off in Get-ly for now). Check the matches before importing.', 503);
     limit(`switch-map:${subOf(token)}`, 20);
     // Only members of the company get to spend its AI calls
     await call(db, 'switch_imports_list', { p_tenant: tenant });

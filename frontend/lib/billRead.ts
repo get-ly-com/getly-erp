@@ -3,7 +3,7 @@
 // structured output, and saved to the bill inbox review queue (migrations 107 + 210).
 // Same schema and clean-up as backend/services/accounting-service/bill-capture.js, so both paths agree.
 // Env: SUPABASE_SERVICE_ROLE_KEY, ANTHROPIC_API_KEY, BILL_CAPTURE_MODEL (default claude-sonnet-5-5).
-import { usageLimitMessage } from '@/lib/claude';
+import { aiKey, usageLimitMessage } from '@/lib/claude';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { randomUUID } from 'crypto';
 
@@ -112,7 +112,7 @@ export function clean(raw: string): Read | null {
 }
 
 export async function readDocument(bytes: Buffer, type: string): Promise<{ read: Read | null; error: string | null }> {
-  const key = process.env.ANTHROPIC_API_KEY;
+  const key = aiKey();
   if (!key) return { read: null, error: 'AI reading is not set up yet' };
   const source = { type: 'base64', media_type: type, data: bytes.toString('base64') };
   const body: Record<string, any> = {

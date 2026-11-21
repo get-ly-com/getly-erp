@@ -1,6 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
-import { aiConnected, usageLimitMessage } from '@/lib/claude';
+import { aiConnected, usageLimitMessage, aiKey } from '@/lib/claude';
 import { RouteError, limit, sendError, signedIn, subOf } from '@/lib/serverDb';
 import { dcall } from '@/lib/discoveryServer';
 import { sameSecret, serverKey } from '@/lib/waServer';
@@ -120,7 +120,7 @@ function prompt(ctx: Ctx) {
 }
 
 async function ask(model: string, body: Record<string, any>, beta: string[]) {
-  const key = process.env.ANTHROPIC_API_KEY;
+  const key = aiKey();
   if (!key) throw new RouteError('AI research isn’t switched on for this server', 503);
   const fallback = FALLBACK.test(model);
   const payload = { model, ...body, ...(fallback ? { fallbacks: 'default' } : {}) };
@@ -249,7 +249,7 @@ async function nightly(req: NextApiRequest, res: NextApiResponse) {
   if (!key) return res.status(503).json({ error: 'Nightly research isn’t switched on for this server yet' });
   const given = String(req.headers['x-einvoice-key'] || '');
   if (!(given && sameSecret(given, key))) return res.status(403).json({ error: 'Not allowed' });
-  if (!aiConnected()) return res.status(503).json({ error: 'AI research isn’t switched on for this server' });
+  if (!aiConnected()) return res.status(503).json({ error: 'AI research is switched off in Get-ly for now.' });
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL, anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !anon) return res.status(503).json({ error: 'The database connection isn’t configured on this server' });
   const db: SupabaseClient = createClient(url, anon, { auth: { persistSession: false, autoRefreshToken: false } });

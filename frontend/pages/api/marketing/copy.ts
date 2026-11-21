@@ -18,7 +18,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   if (req.method !== 'POST') return res.status(405).json({ error: 'Use POST' });
   try {
     const { token, tenant, db } = signedIn(req);
-    if (!aiConnected()) throw new RouteError('Claude isn’t connected on this server yet, so suggestions are off.', 501);
+    if (!aiConnected()) throw new RouteError('AI features are switched off in Get-ly for now, so writing suggestions are off. Start from a template instead.', 503);
     limit(`mkt-copy:${subOf(token)}`, 20);
 
     const kind = cap(req.body?.kind, 20);

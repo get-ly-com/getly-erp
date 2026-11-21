@@ -91,7 +91,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     // Members only (the cheapest check that proves it)
     const { error } = await db.schema('marketing').rpc('experience_list', { p_tenant: tenant });
     if (error) throw new RouteError('Not found', 404);
-    if (!aiConnected()) throw new RouteError('The AI assistant isn’t switched on for this server yet', 503);
+    if (!aiConnected()) throw new RouteError('The marketing assistant uses AI, which is switched off in Get-ly for now.', 503);
 
     const reply = await claude({
       max_tokens: 3000,

@@ -1,4 +1,4 @@
-import { usageLimitMessage } from '@/lib/claude';
+import { usageLimitMessage, aiKey } from '@/lib/claude';
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { RouteError, limit, sendError, subOf, tokenOf, userClient } from '@/lib/serverDb';
 
@@ -43,7 +43,7 @@ const SYSTEM = (site: string, name: string, hints: string, known: string[]) => [
 ].filter(Boolean).join('\n');
 
 async function ask(body: Record<string, any>, model: string) {
-  const key = process.env.ANTHROPIC_API_KEY;
+  const key = aiKey();
   if (!key) throw new RouteError('Research isn’t switched on for this server yet', 503);
   const fb = FALLBACK.test(model);
   const betas = [...(basic(model) ? ['web-fetch-2025-09-10'] : []), ...(fb ? ['server-side-fallback-2026-07-01'] : [])];

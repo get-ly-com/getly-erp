@@ -3,7 +3,11 @@
 // 400 for an optional setting is tried once more without it. Only the status is ever logged.
 
 export const MODEL = () => process.env.INTELLIGENCE_MODEL || 'claude-haiku-4-5';
-export const aiConnected = () => Boolean(process.env.ANTHROPIC_API_KEY);
+// AI is off across the ERP for now (founder, 2026-11-21): every feature runs its rule-based path or says it is off.
+// Set AI_ENABLED=true on the server to switch it back on; the key alone no longer does.
+export const aiKey = () => (process.env.AI_ENABLED === 'true' ? process.env.ANTHROPIC_API_KEY : undefined);
+export const aiConnected = () => Boolean(aiKey());
+export const AI_OFF_MESSAGE = 'AI features are switched off in Get-ly for now.';
 
 const FALLBACK_MODELS = /^claude-(sonnet-5-5|opus-5-5|opus-5|fable-5-1)$/;
 
@@ -19,8 +23,8 @@ export function usageLimitMessage(status: number, json: any): string | null {
 export type Block = { type: string; text?: string; name?: string; input?: any; id?: string };
 
 export async function claude(body: Record<string, any>, plain = false): Promise<{ content: Block[]; stop_reason: string }> {
-  const key = process.env.ANTHROPIC_API_KEY;
-  if (!key) throw new Error('not connected');
+  const key = aiKey();
+  if (!key) throw new Error(AI_OFF_MESSAGE);
   const model = MODEL();
   const fallback = !plain && FALLBACK_MODELS.test(model);
   const payload: Record<string, any> = { model, ...body };

@@ -1,4 +1,6 @@
 require('dotenv').config();
+// AI is off across the ERP for now (founder, 2026-11-21). Without AI_ENABLED=true every AI path sees no key and runs its rule-based fallback or says it is off.
+if (process.env.AI_ENABLED !== 'true') delete process.env.ANTHROPIC_API_KEY;
 const express = require('express');
 const { createClient } = require('@supabase/supabase-js');
 const stripe = require('./stripe');

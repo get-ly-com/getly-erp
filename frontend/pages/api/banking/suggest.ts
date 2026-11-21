@@ -68,7 +68,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const account = String(req.body?.account || '');
     if (!UUID.test(account)) throw new RouteError('Choose a bank account');
     limit(`bankai:${subOf(token) || token.slice(-16)}`, 6);
-    if (!aiConnected()) throw new RouteError('AI matching isn’t switched on for this server', 503);
+    if (!aiConnected()) throw new RouteError('Smart matching uses AI, which is switched off in Get-ly for now. Match by amount and date instead.', 503);
 
     const context = await acall<any>(db, 'bank_ai_context', { p_tenant: tenant, p_account: account });
     if (!context.lines.length) return res.status(200).json({ suggested: 0, looked_at: 0 });
