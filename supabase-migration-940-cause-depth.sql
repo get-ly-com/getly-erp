@@ -162,3 +162,6 @@ revoke all on function intelligence.snapshot_ops(), intelligence.cause_extra(uui
 --   "none has a ... set" findings, since the data check already explains them. Order age labels end in "old".
 -- 940d (applied): fin_metrics adds dso_30 (snapshot DSO on the last 30 days of sales, as on the CEO view and in
 --   benchmarks); the CFO view shows it with the 90-day DSO used in the cash cycle as its note.
+-- 940e/940f (applied): first steps follow the findings: stuck orders say "everything is in stock: pack..." when
+-- nothing is short; tickets drop "assign" when all are assigned and add "share the queue" when one person holds them
+-- all; field jobs add "give every job a technician" and only mention the busiest technician when one is set.
