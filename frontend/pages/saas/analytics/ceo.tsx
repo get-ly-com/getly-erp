@@ -2,8 +2,10 @@ import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import AnalyticsNav, { Attention, AttentionItem, Delta } from '@/components/AnalyticsNav';
 import AppShell, { useAccount } from '@/components/AppShell';
+import { AskWhy, WhyAnswers } from '@/components/CeoAskWhy';
 import CeoBookQuality from '@/components/CeoBookQuality';
 import CeoReports from '@/components/CeoReports';
+import CeoStrategy from '@/components/CeoStrategy';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -191,7 +193,11 @@ function CeoApp() {
 
       <Opportunities items={data.opportunities} base={base} canAct={data.can_act} onChanged={load} />
 
+      <WhyAnswers />
+
       <Benchmarks base={base} />
+
+      <CeoStrategy />
 
       <WhatIf m={m} base={base} />
 
@@ -483,16 +489,20 @@ function WhyPanel({ alert, base, onClose }: { alert: Alert | null; base: string;
               <Table head={['Paid for', 'Amount']} rows={d.cash_out_90d.map((x) => [x.account, money(x.amount, base)])} /></div>
           )}
           <p className="muted small">Worked out by fixed rules from your ledger and invoices. Nothing here is guessed.</p>
+          <AskWhy metric={data.metric} causes={data.causes} />
         </div>
       )}
     </Drawer>
   );
 }
 
+type Reference = { good: number; act: number; basis: string; sector: string | null; verdict: 'good' | 'watch' | 'act' | null };
 type Bench = {
   industry: string | null; sector: string | null; computed_at: string | null;
+  peers?: { industry: number; sector: number; all: number; needed: number };
   metrics: { metric: string; higher_is_better: boolean; you: number | null; group: string | null; group_key: string | null; n: number | null;
-    p25: number | null; p50: number | null; p75: number | null; quartile: 'top' | 'upper' | 'lower' | 'bottom' | null }[];
+    p25: number | null; p50: number | null; p75: number | null; quartile: 'top' | 'upper' | 'lower' | 'bottom' | null;
+    reference?: Reference | null }[];
 };
 const BENCH_LABEL: Record<string, string> = { ...LABEL, revenue_per_employee_annual: 'Sales per employee' };
 const QUARTILE: Record<string, { text: string; cls: string }> = {
@@ -502,35 +512,52 @@ const QUARTILE: Record<string, { text: string; cls: string }> = {
 const benchValue = (metric: string, v: number | null, base: string) =>
   v === null || v === undefined ? '—' : metric.endsWith('_pct') ? `${v}%` : metric === 'dso_days' ? `${v} days` : metric === 'cash_runway_months' ? `${v} months` : money(v, base);
 
-// How the company compares with other Get-ly companies: quartiles only, groups of 5 or more, nobody named
+// How the company compares: other Get-ly companies (quartiles only, groups of 5 or more, nobody named) and,
+// for every measure, a published rule-of-thumb line so there is a yardstick before 5 peers exist (migration 950)
+const VERDICT: Record<string, { text: string; cls: string }> = {
+  good: { text: 'Healthy', cls: 'done' }, watch: { text: 'Watch', cls: 'pending' }, act: { text: 'Act', cls: 'overdue' }
+};
 function Benchmarks({ base }: { base: string }) {
   const [b, setB] = useState<Bench | null>(null);
   useEffect(() => { rpc<Bench>('analytics', 'ceo_benchmarks').then(setB).catch(() => setB(null)); }, []);
   if (!b) return null;
-  const rows = b.metrics.filter((x) => x.n);
+  const rows = b.metrics.filter((x) => x.n || x.reference);
+  const anyPeers = rows.some((x) => x.n);
   const groupName = (x: Bench['metrics'][number]) => x.group === 'industry' ? 'your industry' : x.group === 'sector' ? `${x.group_key}` : 'all Get-ly companies';
+  const lineText = (x: Bench['metrics'][number]) => {
+    const r = x.reference!;
+    const sym = x.higher_is_better ? 'at least' : 'at most';
+    return `${sym} ${benchValue(x.metric, r.good, base)}`;
+  };
+  const peers = b.peers;
+  const short = peers && b.industry ? Math.max(0, peers.needed - peers.industry) : 0;
   return (
-    <Card title="How you compare" aside={<span className="muted small">Other Get-ly companies, never named, groups of 5 or more</span>}>
-      {rows.length === 0 ? <p className="muted">Not enough similar companies yet to compare fairly.</p> : (
+    <Card title="How you compare" aside={<span className="muted small">Other Get-ly companies, never named, and common rule-of-thumb lines</span>}>
+      {rows.length === 0 ? <p className="muted">Nothing to compare yet.</p> : (
         <div className={`table-wrap ${c.tableBox}`}><table>
-          <thead><tr><th>Measure</th><th className="num">You</th><th className="num">Middle</th><th className="num">Middle half</th><th>Where you sit</th><th>Compared with</th></tr></thead>
+          <thead><tr><th>Measure</th><th className="num">You</th><th className="num">Peers, middle</th><th>Among peers</th><th>Rule of thumb</th><th>Against it</th></tr></thead>
           <tbody>
             {rows.map((x) => (
               <tr key={x.metric}>
                 <td>{BENCH_LABEL[x.metric] || x.metric}</td>
                 <td className="num">{benchValue(x.metric, x.you, base)}</td>
-                <td className="num">{benchValue(x.metric, x.p50, base)}</td>
-                <td className="num">{benchValue(x.metric, x.p25, base)} to {benchValue(x.metric, x.p75, base)}</td>
+                <td className="num">{x.n ? <>{benchValue(x.metric, x.p50, base)} <span className="muted small">({groupName(x)}, {x.n})</span></> : '—'}</td>
                 <td>{x.quartile ? <span className={`badge ${QUARTILE[x.quartile].cls}`}>{QUARTILE[x.quartile].text}</span> : '—'}</td>
-                <td className="muted small">{groupName(x)} ({x.n})</td>
+                <td className="small">{x.reference ? <span title={x.reference.basis}>{lineText(x)}<br /><span className="muted">{x.reference.basis}</span></span> : '—'}</td>
+                <td>{x.reference?.verdict ? <span className={`badge ${VERDICT[x.reference.verdict].cls}`}>{VERDICT[x.reference.verdict].text}</span> : '—'}</td>
               </tr>
             ))}
           </tbody>
         </table></div>
       )}
       <p className="muted small" style={{ marginTop: 8 }}>
-        {b.industry ? 'Your own industry is used once 5 or more active companies share it; until then the wider group is shown. ' : ''}
-        Only companies with sales in the last 90 days count. Updated nightly.
+        {peers && b.industry
+          ? short > 0
+            ? `${peers.industry} active compan${peers.industry === 1 ? 'y shares' : 'ies share'} your industry on Get-ly; ${short} more needed before you are compared with your own industry. `
+            : 'Compared with your own industry. '
+          : ''}
+        {!anyPeers ? 'Peer columns fill in once 5 similar active companies exist. ' : 'Peers are companies with sales in the last 90 days, updated nightly. '}
+        Rule-of-thumb lines are general guides, not your market.
       </p>
     </Card>
   );
