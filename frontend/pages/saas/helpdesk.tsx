@@ -1,5 +1,5 @@
 import { PageNotFound } from '@/components/PageNotFound';
-import EmptyState from '@/components/EmptyState';
+import { EmptyState } from '@/components/EmptyState';
 import { useSuspenseQuery } from '@supabase-cache-helpers/postgrest-swr';
 import { userClient } from '@/lib/serverDb';
 import Link from 'next/link';
