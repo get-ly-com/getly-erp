@@ -8,7 +8,6 @@ import { formatDate, money } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 import p from '@/styles/public.module.css';
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 const TOKEN = /^[0-9a-f]{64}$/;
 
 // Only a 429 means too many tries; anything else without a message is a general failure
@@ -26,9 +25,13 @@ export default function PayInvoice() {
   const [error, setError] = useState('');
   const [checks, setChecks] = useState(0);
 
-  const load = async () => {
+  const [phone, setPhone] = useState('');
+  const [waiting, setWaiting] = useState('');
+
+  // check=1 asks the company's gateway about payments started here and records any that went through
+  const load = async (check = false) => {
     try {
-      const response = await fetch(`${BASE_URL}/api/pay/${token}`, { cache: 'no-store' });
+      const response = await fetch(`/api/paylink/${token}${check ? '?check=1' : ''}`, { cache: 'no-store' });
       const result = await response.json().catch(() => null);
       if (!response.ok) {
         setMissing(response.status === 404 ? 'This payment link is not available.' : failure(response.status, result));
@@ -50,24 +53,29 @@ export default function PayInvoice() {
     load();
   }, [router.isReady, token]);
 
-  // Back from Stripe: the payment shows on the invoice a moment later, so check a few times
+  // Back from the gateway (or waiting for an M-Pesa PIN): ask the gateway a few times until the invoice shows it paid
   useEffect(() => {
-    if (!paid || !info || info.status !== 'open' || checks >= 10) return;
+    if (!(paid || waiting) || !info || info.status !== 'open' || checks >= 20) return;
     const timer = window.setTimeout(() => {
       setChecks((count) => count + 1);
-      load();
-    }, 3000);
+      load(true);
+    }, checks === 0 ? 800 : 3000);
     return () => window.clearTimeout(timer);
-  }, [paid, info, checks]);
+  }, [paid, waiting, info, checks]);
 
   const { busy, run } = useSubmit();
   const pay = () => run(async () => {
     setError('');
     try {
-      const response = await fetch(`${BASE_URL}/api/pay/${token}`, { method: 'POST' });
+      const response = await fetch(`/api/paylink/${token}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(info?.needs_phone ? { phone } : {})
+      });
       const result = await response.json().catch(() => null);
-      if (!response.ok || !result?.url) throw new Error(failure(response.status, result));
-      window.location.assign(result.url);
+      if (!response.ok) throw new Error(failure(response.status, result));
+      if (result?.status === 'approved') { router.replace(`/pay/${token}?paid=1`); return; }
+      if (result?.url) { window.location.assign(result.url); return; }
+      setWaiting(result?.detail || 'Check your phone and enter your PIN to pay.');
+      setChecks(0);
     } catch (err: any) {
       setError(err.message);
     }
@@ -75,7 +83,9 @@ export default function PayInvoice() {
 
   const title = info ? `Pay invoice ${info.invoice_number}` : 'Pay invoice';
 
-  const settled = info && (info.status === 'paid' || (info.status === 'open' && paid));
+  // Only the invoice itself says paid: we never show "paid" just because the customer came back
+  const settled = info && info.status === 'paid';
+  const confirming = info && info.status === 'open' && (paid || waiting) && checks < 20;
 
   // Back from a successful payment: one gentle burst, once
   const cheered = useRef(false);
@@ -162,18 +172,32 @@ export default function PayInvoice() {
                     {info.status === 'open' && (
                       <>
                         {cancelled && <p className="notice" style={{ margin: 0 }}>You left the payment page before paying. You have not been charged.</p>}
+                        {confirming && (
+                          <p className="notice" role="status" style={{ margin: 0 }}>{waiting || 'Checking your payment with the payment provider…'}</p>
+                        )}
                         {info.ready ? (
                           <>
-                            <button className={`primary ${p.payButton}`} disabled={busy} onClick={pay}>
-                              {busy ? 'Opening the payment page…' : `Pay ${money(info.balance, info.currency)} now`}
+                            {info.needs_phone && (
+                              <label className="field" style={{ margin: 0 }}>
+                                <span>M-Pesa phone number</span>
+                                <input type="tel" inputMode="tel" autoComplete="tel" placeholder="0712 345 678" value={phone} onChange={(e) => setPhone(e.target.value)} />
+                              </label>
+                            )}
+                            <button className={`primary ${p.payButton}`} disabled={busy || (info.needs_phone && phone.replace(/\D/g, '').length < 9)} onClick={pay}>
+                              {busy ? (info.needs_phone ? 'Sending the prompt…' : 'Opening the payment page…') : `Pay ${money(info.balance, info.currency)} now`}
                             </button>
                             <div className={p.secure}>
                               <Icon name="paid" size={16} />
-                              <span>You&apos;ll pay by card on a secure page from Stripe, then come back here. {info.company} never sees your card details.</span>
+                              <span>
+                                {info.needs_phone
+                                  ? `You'll get a prompt on your phone to enter your M-Pesa PIN. ${info.company} never sees your PIN.`
+                                  : `You'll pay on a secure page from ${info.gateway}, then come back here. ${info.company} never sees your card details.`}
+                              </span>
                             </div>
+                            {info.test_mode && <p className="muted" style={{ margin: 0 }}>Test mode: no real money will move.</p>}
                           </>
                         ) : (
-                          <p className="muted" style={{ margin: 0 }}>Online payments aren’t set up yet. Please contact {info.company} to pay.</p>
+                          <p className="muted" style={{ margin: 0 }}>{info.not_ready || 'Online payments aren’t set up yet.'} Please contact {info.company} to pay.</p>
                         )}
                         {error && <p className="error">{error}</p>}
                       </>

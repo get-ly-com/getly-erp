@@ -4,11 +4,12 @@ import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import styles from '@/styles/core.module.css';
 
-// Card and wallet payments at the till. Suggests the partners that work in the company's countries;
-// Stripe and Razorpay are built in, the Test simulator needs nothing, and "Your own API" connects
+// Card and wallet payments through the company's OWN gateway account, used by the till AND by every
+// invoice "Pay now" link (migration 953). Suggests the partners that work in the company's countries;
+// 17 gateways are built in, the Test simulator needs nothing (till only), and "Your own API" connects
 // any local aggregator or bank by URL. Keys go to Vault and are never shown again.
 
-type Partner = { code: string; name: string; countries: string[]; methods: string[]; adapter: 'stripe' | 'razorpay' | 'custom'; website: string; note: string | null };
+type Partner = { code: string; name: string; countries: string[]; methods: string[]; adapter: string; website: string; note: string | null };
 type Data = {
   connector: { provider: string; partner: string | null; mode: 'test' | 'live'; is_active: boolean; config: Record<string, string>; has_secret: boolean } | null;
   countries: string[];
@@ -21,7 +22,8 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState('');
   const [form, setForm] = useState({ provider: 'test', partner: '', mode: 'test' as 'test' | 'live', key_id: '', create_url: '', status_url: '', auth_header: 'Authorization', secret: '',
-    email: '', consumer_key: '', shortcode: '', kind: 'paybill', party_b: '', passkey: '', merchant_code: '', merchant_account: '', live_prefix: '' });
+    email: '', consumer_key: '', shortcode: '', kind: 'paybill', party_b: '', passkey: '', merchant_code: '', merchant_account: '', live_prefix: '',
+    client_id: '', location_id: '', profile_id: '', region: 'sa', country: '', processing_channel_id: '' });
   const { busy, run } = useSubmit();
 
   const load = () => rpc<Data>('commerce', 'card_connector').then((d) => {
@@ -29,14 +31,18 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
     const c = d.connector;
     if (c) setForm({ provider: c.provider, partner: c.partner || '', mode: c.mode, key_id: c.config.key_id || '', create_url: c.config.create_url || '', status_url: c.config.status_url || '', auth_header: c.config.auth_header || 'Authorization', secret: '',
       email: c.config.email || '', consumer_key: c.config.consumer_key || '', shortcode: c.config.shortcode || '', kind: c.config.kind || 'paybill', party_b: c.config.party_b || '', passkey: '',
-      merchant_code: c.config.merchant_code || '', merchant_account: c.config.merchant_account || '', live_prefix: c.config.live_prefix || '' });
+      merchant_code: c.config.merchant_code || '', merchant_account: c.config.merchant_account || '', live_prefix: c.config.live_prefix || '',
+      client_id: c.config.client_id || '', location_id: c.config.location_id || '', profile_id: c.config.profile_id || '', region: c.config.region || 'sa',
+      country: c.config.country || '', processing_channel_id: c.config.processing_channel_id || '' });
   }).catch((err) => setError(err.message));
   useEffect(() => { load(); }, []);
 
   const local = useMemo(() => {
     if (!data) return [];
     const mine = new Set(data.countries);
-    return data.partners.filter((p) => p.countries.some((c) => mine.has(c)));
+    // Built-in gateways (paste your keys) first, then the ones that need your own API
+    return data.partners.filter((p) => p.countries.some((c) => mine.has(c)))
+      .sort((a, b) => Number(a.adapter === 'custom') - Number(b.adapter === 'custom') || a.name.localeCompare(b.name));
   }, [data]);
 
   const choose = (p: Partner) => setForm((f) => ({ ...f, provider: p.adapter, partner: p.adapter === 'custom' ? p.code : '', secret: '', passkey: '' }));
@@ -50,7 +56,12 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
           : form.provider === 'paystack' || form.provider === 'flutterwave' ? { email: form.email.trim() }
           : form.provider === 'mpesa' ? { consumer_key: form.consumer_key.trim(), shortcode: form.shortcode.trim(), kind: form.kind, ...(form.party_b.trim() ? { party_b: form.party_b.trim() } : {}) }
           : form.provider === 'sumup' ? { merchant_code: form.merchant_code.trim() }
-          : form.provider === 'adyen' ? { merchant_account: form.merchant_account.trim(), ...(form.live_prefix.trim() ? { live_prefix: form.live_prefix.trim() } : {}) } : {};
+          : form.provider === 'adyen' ? { merchant_account: form.merchant_account.trim(), ...(form.live_prefix.trim() ? { live_prefix: form.live_prefix.trim() } : {}) }
+          : form.provider === 'paypal' ? { client_id: form.client_id.trim() }
+          : form.provider === 'square' ? { location_id: form.location_id.trim() }
+          : form.provider === 'tap' ? (form.email.trim() ? { email: form.email.trim() } : {})
+          : form.provider === 'paytabs' ? { profile_id: form.profile_id.trim(), region: form.region }
+          : form.provider === 'checkout' ? { country: form.country.trim().toUpperCase(), ...(form.processing_channel_id.trim() ? { processing_channel_id: form.processing_channel_id.trim() } : {}) } : {};
         // M-Pesa keeps two secrets together; both are needed whenever one changes
         let secret: string | null = form.secret ? form.secret : null;
         if (form.provider === 'mpesa' && (form.secret || form.passkey)) {
@@ -61,7 +72,7 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
           p_provider: form.provider, p_mode: form.provider === 'test' ? 'test' : form.mode, p_config: config,
           p_secret: secret, p_partner: form.provider === 'custom' && form.partner ? form.partner : null, p_active: true
         });
-        toast.success('Card payments saved', { detail: form.provider === 'test' ? 'The till now runs card payments through the test simulator.' : `The till now takes card payments in ${form.mode} mode.` });
+        toast.success('Card payments saved', { detail: form.provider === 'test' ? 'The till now runs card payments through the test simulator.' : `The till and your invoice pay links now take payments in ${form.mode} mode.` });
         setForm((f) => ({ ...f, secret: '', passkey: '' }));
         load();
       } catch (err: any) { toast.error('Couldn’t save card payments', { detail: err.message }); }
@@ -84,10 +95,11 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
     <section className="card stack" aria-labelledby="card-payments-title">
       <div className={styles.head}>
         <div>
-          <h3 id="card-payments-title">Card payments at the till</h3>
+          <h3 id="card-payments-title">Card payments: till and invoice links</h3>
           <p className="muted small">
             {c ? <>On: <strong>{c.provider === 'custom' ? `${partnerName(c.partner || 'custom')} (your own API)` : c.provider === 'test' ? 'Test simulator' : partnerName(c.provider)}</strong> in {c.mode} mode{c.has_secret ? ', key saved' : ''}.</>
-              : 'Off. Card payments are recorded by hand after the customer pays on your own terminal.'}
+              : 'Off. Customers can’t pay invoices online yet, and card payments at the till are recorded by hand.'}
+            {' '}Your customers pay into your own gateway account; Get-ly never holds the money.
           </p>
         </div>
         {c && canManage && <button type="button" className="small ghost" disabled={busy} onClick={remove}>Turn off</button>}
@@ -128,6 +140,12 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
                 <option value="moyasar">Moyasar</option>
                 <option value="sumup">SumUp</option>
                 <option value="adyen">Adyen</option>
+                <option value="paypal">PayPal</option>
+                <option value="mollie">Mollie</option>
+                <option value="square">Square</option>
+                <option value="tap">Tap Payments</option>
+                <option value="paytabs">PayTabs</option>
+                <option value="checkout">Checkout.com</option>
                 <option value="custom">Your own API (any aggregator or bank)</option>
               </select>
             </label>
@@ -164,6 +182,23 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
                 {form.mode === 'live' && <label>Live URL prefix<input id="card-live-prefix" value={form.live_prefix} onChange={(e) => setForm({ ...form, live_prefix: e.target.value })} /></label>}
               </>
             )}
+            {form.provider === 'paypal' && <label>Client id<input id="card-client-id" value={form.client_id} onChange={(e) => setForm({ ...form, client_id: e.target.value })} /></label>}
+            {form.provider === 'square' && <label>Location id<input id="card-location-id" value={form.location_id} onChange={(e) => setForm({ ...form, location_id: e.target.value })} /></label>}
+            {form.provider === 'tap' && <label>Fallback email for receipts (optional)<input id="card-email" type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></label>}
+            {form.provider === 'paytabs' && (
+              <>
+                <label>Profile id<input id="card-profile-id" inputMode="numeric" value={form.profile_id} onChange={(e) => setForm({ ...form, profile_id: e.target.value })} /></label>
+                <label>Region<select id="card-region" value={form.region} onChange={(e) => setForm({ ...form, region: e.target.value })}>
+                  <option value="sa">Saudi Arabia</option><option value="ae">UAE</option><option value="eg">Egypt</option><option value="om">Oman</option>
+                  <option value="jo">Jordan</option><option value="iq">Iraq</option><option value="global">Global</option></select></label>
+              </>
+            )}
+            {form.provider === 'checkout' && (
+              <>
+                <label>Your country (2 letters)<input id="card-country" maxLength={2} placeholder="AE" value={form.country} onChange={(e) => setForm({ ...form, country: e.target.value })} /></label>
+                <label>Processing channel id (if you have one)<input id="card-channel" placeholder="pc_…" value={form.processing_channel_id} onChange={(e) => setForm({ ...form, processing_channel_id: e.target.value })} /></label>
+              </>
+            )}
             {form.provider === 'razorpay' && <label>Key id<input id="card-key-id" placeholder={`rzp_${form.mode}_…`} value={form.key_id} onChange={(e) => setForm({ ...form, key_id: e.target.value })} /></label>}
             {form.provider === 'custom' && (
               <>
@@ -173,7 +208,7 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
               </>
             )}
             {needsSecret && (
-              <label>{form.provider === 'custom' ? 'Auth header value' : form.provider === 'mpesa' ? 'Consumer secret' : form.provider === 'mercadopago' ? 'Access token' : form.provider === 'sumup' || form.provider === 'adyen' ? 'API key' : 'Secret key'}
+              <label>{form.provider === 'custom' ? 'Auth header value' : form.provider === 'mpesa' ? 'Consumer secret' : form.provider === 'mercadopago' ? 'Access token' : form.provider === 'sumup' || form.provider === 'adyen' || form.provider === 'mollie' ? 'API key' : form.provider === 'paypal' ? 'Client secret' : form.provider === 'square' ? 'Access token' : form.provider === 'paytabs' ? 'Server key' : 'Secret key'}
                 <input id="card-secret" type="password" autoComplete="off" placeholder={c?.has_secret && c.provider === form.provider ? 'Saved. Type a new one to replace it' : form.provider === 'stripe' ? `sk_${form.mode}_…` : ''}
                   value={form.secret} onChange={(e) => setForm({ ...form, secret: e.target.value })} />
               </label>
@@ -187,7 +222,7 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
               <p className="small">Answer with <code>{'{ "id": "…", "status": "pending" | "approved" | "declined", "pay_url": "https://…" }'}</code>. <code>pay_url</code> is optional: when given, the till shows it as a QR code for the customer. We then call the status URL every few seconds until the status is approved, declined or cancelled.</p>
             </details>
           )}
-          <p className="muted small">Keys are stored encrypted and are only used by our server to take payments. Start in test mode and take a test sale before going live.</p>
+          <p className="muted small">Keys are stored encrypted and are only used by our server to take payments. Start in test mode and pay one invoice link before going live. Card money is recorded on the invoice automatically once your gateway confirms it.</p>
           <div><button className="primary" disabled={busy}>Save card payments</button></div>
         </form>
       )}

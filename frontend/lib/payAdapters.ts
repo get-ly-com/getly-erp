@@ -1,15 +1,21 @@
 import { RouteError } from '@/lib/serverDb';
 
-// Server-side adapters for the payment partners built into the till (see supabase-migration-130).
-// Each one starts a payment and later checks it. Most return a pay link the till shows as a QR code;
-// M-Pesa pushes a prompt straight to the customer's phone. Keys come from Vault via
-// commerce.card_server_context and never reach the browser.
+// Server-side adapters for every payment gateway a company can connect with its OWN keys
+// (migrations 130 and 953). The till and invoice "Pay now" links both use them.
+// Each one starts a payment and later checks it with the gateway itself. Most return a pay link
+// (the till shows it as a QR code; invoice links redirect to it); M-Pesa pushes a prompt straight to
+// the customer's phone. Keys come from Vault (commerce.card_server_context /
+// accounting.paylink_context) and never reach the browser.
 
 export type Status = 'pending' | 'approved' | 'declined' | 'cancelled' | 'failed';
 export type Started = { status: Status; provider_ref: string; pay_url: string | null; detail: string | null };
 export type Checked = { status: Status; detail: string | null };
 export type Ctx = { provider: string; partner: string | null; mode: 'test' | 'live'; config: Record<string, any>; secret: string | null; currency: string; company: string };
-export type StartInput = { amount: number; currency: string; reference: string; description: string; origin: string; phone?: string };
+export type StartInput = {
+  amount: number; currency: string; reference: string; description: string; origin: string; phone?: string;
+  return_url?: string;                       // where the gateway sends the customer back (default: /pay/done)
+  customer_name?: string; customer_email?: string;
+};
 
 const ZERO_DECIMAL = new Set(['BIF', 'CLP', 'DJF', 'GNF', 'JPY', 'KMF', 'KRW', 'MGA', 'PYG', 'RWF', 'UGX', 'VND', 'VUV', 'XAF', 'XOF', 'XPF']);
 export const minor = (amount: number, currency: string) => Math.round(amount * (ZERO_DECIMAL.has(currency) ? 1 : 100));
@@ -48,7 +54,9 @@ export const providerError = (name: string, r: { status: number; json: any }) =>
 
 const basic = (user: string, pass: string) => `Basic ${Buffer.from(`${user}:${pass}`).toString('base64')}`;
 const json = (headers: Record<string, string>) => ({ 'Content-Type': 'application/json', Accept: 'application/json', ...headers });
-const doneUrl = (origin: string) => `${origin}/pay/done`;
+const back = (input: StartInput) => input.return_url || `${input.origin}/pay/done`;
+// Decimal amount as a string, the way PayPal and Mollie want it
+const decimal = (amount: number, currency: string) => (ZERO_DECIMAL.has(currency) || currency === 'HUF' || currency === 'TWD' ? Math.round(amount).toFixed(0) : amount.toFixed(2));
 
 // Safaricom wants 2547XXXXXXXX
 export const kenyanPhone = (raw: string) => {
@@ -78,6 +86,41 @@ async function mpesaToken(ctx: Ctx) {
 }
 const mpesaPassword = (ctx: Ctx, stamp: string) => Buffer.from(`${ctx.config.shortcode}${mpesaSecrets(ctx.secret || '').passkey}${stamp}`).toString('base64');
 
+
+// ---- "Your own API": any local gateway or bank -------------------------------------------------
+// Their API must be a public https host, never something inside our network
+export const safeUrl = (raw: string) => {
+  let url: URL;
+  try { url = new URL(raw); } catch { throw new RouteError('The payment provider URL isn’t valid'); }
+  const host = url.hostname.toLowerCase();
+  if (url.protocol !== 'https:' || url.username || url.password) throw new RouteError('The payment provider URL must use https');
+  if (host === 'localhost' || host.endsWith('.local') || host.endsWith('.internal') || /^\[|^\d+\.\d+\.\d+\.\d+$/.test(host)) {
+    throw new RouteError('The payment provider URL must be a public web address, not an IP or local name');
+  }
+  return url.toString();
+};
+
+// ---- PayPal ---------------------------------------------------------------------------------------
+const paypalBase = (mode: string) => (mode === 'live' ? 'https://api-m.paypal.com' : 'https://api-m.sandbox.paypal.com');
+async function paypalToken(ctx: Ctx) {
+  const r = await providerFetch(`${paypalBase(ctx.mode)}/v1/oauth2/token`, {
+    method: 'POST', headers: { Authorization: basic(ctx.config.client_id, ctx.secret || ''), 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
+    body: 'grant_type=client_credentials'
+  });
+  if (!r.ok || !r.json?.access_token) throw providerError('PayPal', r);
+  return r.json.access_token as string;
+}
+
+// ---- Square, PayTabs, Checkout.com ------------------------------------------------------------------
+const squareBase = (mode: string) => (mode === 'live' ? 'https://connect.squareup.com' : 'https://connect.squareupsandbox.com');
+const squareHeaders = (secret: string) => json({ Authorization: `Bearer ${secret}`, 'Square-Version': '2024-10-17' });
+const PAYTABS_HOST: Record<string, string> = {
+  sa: 'secure.paytabs.sa', ae: 'secure.paytabs.com', eg: 'secure-egypt.paytabs.com', om: 'secure-oman.paytabs.com',
+  jo: 'secure-jordan.paytabs.com', iq: 'secure-iraq.paytabs.com', global: 'secure-global.paytabs.com'
+};
+const paytabsBase = (ctx: Ctx) => `https://${PAYTABS_HOST[ctx.config.region] || PAYTABS_HOST.global}`;
+const checkoutBase = (mode: string) => (mode === 'live' ? 'https://api.checkout.com' : 'https://api.sandbox.checkout.com');
+
 // ---- Start ----------------------------------------------------------------------------------
 export async function startPayment(ctx: Ctx, input: StartInput): Promise<Started> {
   const { amount, currency, reference, description, origin } = input;
@@ -88,7 +131,7 @@ export async function startPayment(ctx: Ctx, input: StartInput): Promise<Started
     case 'paystack': {
       const r = await providerFetch('https://api.paystack.co/transaction/initialize', {
         method: 'POST', headers: json({ Authorization: `Bearer ${secret}` }),
-        body: JSON.stringify({ email: ctx.config.email, amount: minor(amount, currency), currency, reference, callback_url: doneUrl(origin), metadata: { description } })
+        body: JSON.stringify({ email: ctx.config.email, amount: minor(amount, currency), currency, reference, callback_url: back(input), metadata: { description } })
       });
       if (!r.ok || !r.json?.status || !r.json?.data?.authorization_url) throw providerError('Paystack', r);
       return { status: 'pending', provider_ref: r.json.data.reference || reference, pay_url: r.json.data.authorization_url, detail: null };
@@ -96,7 +139,7 @@ export async function startPayment(ctx: Ctx, input: StartInput): Promise<Started
     case 'flutterwave': {
       const r = await providerFetch('https://api.flutterwave.com/v3/payments', {
         method: 'POST', headers: json({ Authorization: `Bearer ${secret}` }),
-        body: JSON.stringify({ tx_ref: reference, amount, currency, redirect_url: doneUrl(origin), customer: { email: ctx.config.email }, customizations: { title: ctx.company, description } })
+        body: JSON.stringify({ tx_ref: reference, amount, currency, redirect_url: back(input), customer: { email: ctx.config.email }, customizations: { title: ctx.company, description } })
       });
       if (!r.ok || r.json?.status !== 'success' || !r.json?.data?.link) throw providerError('Flutterwave', r);
       return { status: 'pending', provider_ref: reference, pay_url: r.json.data.link, detail: null };
@@ -122,7 +165,7 @@ export async function startPayment(ctx: Ctx, input: StartInput): Promise<Started
     case 'mercadopago': {
       const r = await providerFetch('https://api.mercadopago.com/checkout/preferences', {
         method: 'POST', headers: json({ Authorization: `Bearer ${secret}`, 'X-Idempotency-Key': reference }),
-        body: JSON.stringify({ items: [{ title: description, quantity: 1, unit_price: amount, currency_id: currency }], external_reference: reference, back_urls: { success: doneUrl(origin) } })
+        body: JSON.stringify({ items: [{ title: description, quantity: 1, unit_price: amount, currency_id: currency }], external_reference: reference, back_urls: { success: back(input) } })
       });
       const url = live ? r.json?.init_point : (r.json?.sandbox_init_point || r.json?.init_point);
       if (!r.ok || !url) throw providerError('Mercado Pago', r);
@@ -131,7 +174,7 @@ export async function startPayment(ctx: Ctx, input: StartInput): Promise<Started
     case 'xendit': {
       const r = await providerFetch('https://api.xendit.co/v2/invoices', {
         method: 'POST', headers: json({ Authorization: basic(secret, '') }),
-        body: JSON.stringify({ external_id: reference, amount, currency, description, success_redirect_url: doneUrl(origin) })
+        body: JSON.stringify({ external_id: reference, amount, currency, description, success_redirect_url: back(input) })
       });
       if (!r.ok || !r.json?.id || !r.json?.invoice_url) throw providerError('Xendit', r);
       return { status: 'pending', provider_ref: r.json.id, pay_url: r.json.invoice_url, detail: null };
@@ -139,7 +182,7 @@ export async function startPayment(ctx: Ctx, input: StartInput): Promise<Started
     case 'moyasar': {
       const r = await providerFetch('https://api.moyasar.com/v1/invoices', {
         method: 'POST', headers: json({ Authorization: basic(secret, '') }),
-        body: JSON.stringify({ amount: minor(amount, currency), currency, description, success_url: doneUrl(origin), metadata: { reference } })
+        body: JSON.stringify({ amount: minor(amount, currency), currency, description, success_url: back(input), metadata: { reference } })
       });
       if (!r.ok || !r.json?.id || !r.json?.url) throw providerError('Moyasar', r);
       return { status: 'pending', provider_ref: r.json.id, pay_url: r.json.url, detail: null };
@@ -147,7 +190,7 @@ export async function startPayment(ctx: Ctx, input: StartInput): Promise<Started
     case 'sumup': {
       const r = await providerFetch('https://api.sumup.com/v0.1/checkouts', {
         method: 'POST', headers: json({ Authorization: `Bearer ${secret}` }),
-        body: JSON.stringify({ checkout_reference: reference, amount, currency, merchant_code: ctx.config.merchant_code, description, redirect_url: doneUrl(origin), hosted_checkout: { enabled: true } })
+        body: JSON.stringify({ checkout_reference: reference, amount, currency, merchant_code: ctx.config.merchant_code, description, redirect_url: back(input), hosted_checkout: { enabled: true } })
       });
       const url = r.json?.hosted_checkout_url;
       if (!r.ok || !r.json?.id || !url) throw providerError('SumUp', r);
@@ -157,10 +200,130 @@ export async function startPayment(ctx: Ctx, input: StartInput): Promise<Started
       const base = live ? `https://${ctx.config.live_prefix}-checkout-live.adyenpayments.com/checkout/v71` : 'https://checkout-test.adyen.com/v71';
       const r = await providerFetch(`${base}/paymentLinks`, {
         method: 'POST', headers: json({ 'X-API-Key': secret, 'Idempotency-Key': reference }),
-        body: JSON.stringify({ amount: { value: minor(amount, currency), currency }, merchantAccount: ctx.config.merchant_account, reference, description, returnUrl: doneUrl(origin) })
+        body: JSON.stringify({ amount: { value: minor(amount, currency), currency }, merchantAccount: ctx.config.merchant_account, reference, description, returnUrl: back(input) })
       });
       if (!r.ok || !r.json?.id || !r.json?.url) throw providerError('Adyen', r);
       return { status: 'pending', provider_ref: r.json.id, pay_url: r.json.url, detail: null };
+    }
+    case 'stripe': {
+      const body = new URLSearchParams({
+        mode: 'payment',
+        'line_items[0][quantity]': '1',
+        'line_items[0][price_data][currency]': currency.toLowerCase(),
+        'line_items[0][price_data][unit_amount]': String(minor(amount, currency)),
+        'line_items[0][price_data][product_data][name]': description,
+        success_url: back(input),
+        'metadata[reference]': reference,
+        client_reference_id: reference
+      });
+      if (input.customer_email) body.set('customer_email', input.customer_email);
+      const r = await providerFetch('https://api.stripe.com/v1/checkout/sessions', {
+        method: 'POST', headers: { Authorization: `Bearer ${secret}`, 'Content-Type': 'application/x-www-form-urlencoded', 'Idempotency-Key': reference }, body
+      });
+      if (!r.ok || !r.json?.id) throw providerError('Stripe', r);
+      return { status: 'pending', provider_ref: r.json.id, pay_url: r.json.url, detail: null };
+    }
+    case 'razorpay': {
+      const r = await providerFetch('https://api.razorpay.com/v1/payment_links', {
+        method: 'POST', headers: json({ Authorization: basic(ctx.config?.key_id, secret) }),
+        body: JSON.stringify({ amount: minor(amount, currency), currency, reference_id: reference.slice(0, 40), description, reminder_enable: false,
+          ...(input.return_url ? { callback_url: input.return_url, callback_method: 'get' } : {}) })
+      });
+      if (!r.ok || !r.json?.id) throw providerError('Razorpay', r);
+      return { status: 'pending', provider_ref: r.json.id, pay_url: r.json.short_url, detail: null };
+    }
+    case 'paypal': {
+      const token = await paypalToken(ctx);
+      const r = await providerFetch(`${paypalBase(ctx.mode)}/v2/checkout/orders`, {
+        method: 'POST', headers: json({ Authorization: `Bearer ${token}`, 'PayPal-Request-Id': reference }),
+        body: JSON.stringify({
+          intent: 'CAPTURE',
+          purchase_units: [{ reference_id: reference.slice(0, 256), description: description.slice(0, 127), amount: { currency_code: currency, value: decimal(amount, currency) } }],
+          application_context: { brand_name: String(ctx.company || '').slice(0, 127) || undefined, user_action: 'PAY_NOW', shipping_preference: 'NO_SHIPPING', return_url: back(input), cancel_url: back(input) }
+        })
+      });
+      const url = (r.json?.links || []).find((l: any) => l.rel === 'approve' || l.rel === 'payer-action')?.href;
+      if (!r.ok || !r.json?.id || !url) throw providerError('PayPal', r);
+      return { status: 'pending', provider_ref: r.json.id, pay_url: url, detail: null };
+    }
+    case 'mollie': {
+      const r = await providerFetch('https://api.mollie.com/v2/payments', {
+        method: 'POST', headers: json({ Authorization: `Bearer ${secret}`, 'Idempotency-Key': reference }),
+        body: JSON.stringify({ amount: { currency, value: decimal(amount, currency) }, description: description.slice(0, 255), redirectUrl: back(input), metadata: { reference } })
+      });
+      const url = r.json?._links?.checkout?.href;
+      if (!r.ok || !r.json?.id || !url) throw providerError('Mollie', r);
+      return { status: 'pending', provider_ref: r.json.id, pay_url: url, detail: null };
+    }
+    case 'square': {
+      const r = await providerFetch(`${squareBase(ctx.mode)}/v2/online-checkout/payment-links`, {
+        method: 'POST', headers: squareHeaders(secret),
+        body: JSON.stringify({
+          idempotency_key: reference.slice(0, 45),
+          quick_pay: { name: description.slice(0, 255), price_money: { amount: minor(amount, currency), currency }, location_id: ctx.config.location_id },
+          checkout_options: { redirect_url: back(input) },
+          ...(input.customer_email ? { pre_populated_data: { buyer_email: input.customer_email } } : {})
+        })
+      });
+      const link = r.json?.payment_link;
+      if (!r.ok || !link?.url || !link?.order_id) throw providerError('Square', r);
+      return { status: 'pending', provider_ref: link.order_id, pay_url: link.url, detail: null };
+    }
+    case 'tap': {
+      const email = input.customer_email || ctx.config.email;
+      const [first, ...rest] = String(input.customer_name || ctx.company || 'Customer').trim().split(/\s+/);
+      const r = await providerFetch('https://api.tap.company/v2/charges/', {
+        method: 'POST', headers: json({ Authorization: `Bearer ${secret}` }),
+        body: JSON.stringify({
+          amount, currency, threeDSecure: true, save_card: false, description: description.slice(0, 255),
+          reference: { transaction: reference.slice(0, 50), order: reference.slice(0, 50) },
+          customer: { first_name: first.slice(0, 50), last_name: rest.join(' ').slice(0, 50) || undefined, ...(email ? { email } : {}) },
+          source: { id: 'src_all' }, redirect: { url: back(input) }
+        })
+      });
+      const url = r.json?.transaction?.url;
+      if (!r.ok || !r.json?.id || !url) throw providerError('Tap', r);
+      return { status: 'pending', provider_ref: r.json.id, pay_url: url, detail: null };
+    }
+    case 'paytabs': {
+      // PayTabs sends the customer back with a POST, so it needs a URL that accepts one
+      const r = await providerFetch(`${paytabsBase(ctx)}/payment/request`, {
+        method: 'POST', headers: json({ authorization: secret }),
+        body: JSON.stringify({
+          profile_id: Number(ctx.config.profile_id), tran_type: 'sale', tran_class: 'ecom',
+          cart_id: reference.slice(0, 64), cart_currency: currency, cart_amount: amount, cart_description: description.slice(0, 128),
+          return: input.return_url ? `${input.origin}/api/paylink/back?to=${encodeURIComponent(input.return_url)}` : back(input),
+          hide_shipping: true
+        })
+      });
+      if (!r.ok || !r.json?.tran_ref || !r.json?.redirect_url) throw providerError('PayTabs', r);
+      return { status: 'pending', provider_ref: r.json.tran_ref, pay_url: r.json.redirect_url, detail: null };
+    }
+    case 'checkout': {
+      const r = await providerFetch(`${checkoutBase(ctx.mode)}/payment-links`, {
+        method: 'POST', headers: json({ Authorization: `Bearer ${secret}`, 'Cko-Idempotency-Key': reference }),
+        body: JSON.stringify({
+          amount: minor(amount, currency), currency, reference: reference.slice(0, 50), description: description.slice(0, 100),
+          billing: { address: { country: ctx.config.country } }, return_url: back(input),
+          ...(ctx.config.processing_channel_id ? { processing_channel_id: ctx.config.processing_channel_id } : {}),
+          ...(input.customer_email ? { customer: { email: input.customer_email, name: input.customer_name || undefined } } : {})
+        })
+      });
+      const url = r.json?._links?.redirect?.href;
+      if (!r.ok || !r.json?.id || !url) throw providerError('Checkout.com', r);
+      return { status: 'pending', provider_ref: r.json.id, pay_url: url, detail: null };
+    }
+    case 'custom': {
+      const header = ctx.config?.auth_header || 'Authorization';
+      const r = await providerFetch(safeUrl(ctx.config?.create_url), {
+        method: 'POST', headers: json({ [header]: secret, 'Idempotency-Key': reference }),
+        body: JSON.stringify({ amount, amount_minor: minor(amount, currency), currency, reference, description, mode: ctx.mode,
+          return_url: back(input), customer_name: input.customer_name || null, customer_email: input.customer_email || null })
+      });
+      if (!r.ok) throw providerError('Your payment API', r);
+      const id = r.json?.id ?? r.json?.payment_id ?? r.json?.reference;
+      if (!id) throw new RouteError('Your payment API answered without an id. It must return { "id": "...", "status": "..." }.', 502);
+      return { status: mapStatus(r.json?.status), provider_ref: String(id), pay_url: typeof r.json?.pay_url === 'string' ? r.json.pay_url : null, detail: r.json?.message ? String(r.json.message) : null };
     }
     default:
       throw new RouteError('This payment provider isn’t built in');
@@ -237,9 +400,96 @@ export async function checkPayment(ctx: Ctx, ref: string): Promise<Checked> {
       const s = String(r.json?.status || '');
       return { status: s === 'completed' ? 'approved' : s === 'expired' ? 'cancelled' : 'pending', detail: null };
     }
+    case 'stripe': {
+      const r = await providerFetch(`https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(ref)}`, { headers: { Authorization: `Bearer ${secret}` } });
+      if (!r.ok) throw providerError('Stripe', r);
+      if (r.json?.payment_status === 'paid') return { status: 'approved', detail: null };
+      if (r.json?.status === 'expired') return { status: 'cancelled', detail: 'The pay link expired' };
+      return { status: 'pending', detail: null };
+    }
+    case 'razorpay': {
+      const r = await providerFetch(`https://api.razorpay.com/v1/payment_links/${encodeURIComponent(ref)}`, { headers: { Authorization: basic(ctx.config?.key_id, secret) } });
+      if (!r.ok) throw providerError('Razorpay', r);
+      return { status: mapStatus(r.json?.status), detail: null };
+    }
+    case 'paypal': {
+      const token = await paypalToken(ctx);
+      const base = paypalBase(ctx.mode);
+      const r = await providerFetch(`${base}/v2/checkout/orders/${encodeURIComponent(ref)}`, { headers: json({ Authorization: `Bearer ${token}` }) });
+      if (!r.ok) throw providerError('PayPal', r);
+      let s = String(r.json?.status || '');
+      // The customer approved: take the money now
+      if (s === 'APPROVED') {
+        const c = await providerFetch(`${base}/v2/checkout/orders/${encodeURIComponent(ref)}/capture`, {
+          method: 'POST', headers: json({ Authorization: `Bearer ${token}`, 'PayPal-Request-Id': `cap-${ref}` }), body: '{}'
+        });
+        if (!c.ok && c.json?.details?.[0]?.issue !== 'ORDER_ALREADY_CAPTURED') throw providerError('PayPal', c);
+        s = String(c.json?.status || 'COMPLETED');
+      }
+      if (s === 'COMPLETED') return { status: 'approved', detail: null };
+      if (s === 'VOIDED') return { status: 'cancelled', detail: null };
+      return { status: 'pending', detail: null };
+    }
+    case 'mollie': {
+      const r = await providerFetch(`https://api.mollie.com/v2/payments/${encodeURIComponent(ref)}`, { headers: { Authorization: `Bearer ${secret}` } });
+      if (!r.ok) throw providerError('Mollie', r);
+      return { status: mapStatus(r.json?.status), detail: null };
+    }
+    case 'square': {
+      const r = await providerFetch(`${squareBase(ctx.mode)}/v2/orders/${encodeURIComponent(ref)}`, { headers: squareHeaders(secret) });
+      if (!r.ok) throw providerError('Square', r);
+      const o = r.json?.order || {};
+      const due = Number(o.net_amount_due_money?.amount ?? o.total_money?.amount ?? 1);
+      if (o.state === 'COMPLETED' || ((o.tenders || []).length > 0 && due === 0)) return { status: 'approved', detail: null };
+      if (o.state === 'CANCELED') return { status: 'cancelled', detail: null };
+      return { status: 'pending', detail: null };
+    }
+    case 'tap': {
+      const r = await providerFetch(`https://api.tap.company/v2/charges/${encodeURIComponent(ref)}`, { headers: { Authorization: `Bearer ${secret}` } });
+      if (!r.ok) throw providerError('Tap', r);
+      const s = String(r.json?.status || '').toUpperCase();
+      if (s === 'CAPTURED') return { status: 'approved', detail: null };
+      if (['DECLINED', 'RESTRICTED', 'FAILED', 'TIMEDOUT'].includes(s)) return { status: 'declined', detail: r.json?.response?.message || null };
+      if (['CANCELLED', 'VOID', 'ABANDONED'].includes(s)) return { status: 'cancelled', detail: null };
+      return { status: 'pending', detail: null };
+    }
+    case 'paytabs': {
+      const r = await providerFetch(`${paytabsBase(ctx)}/payment/query`, {
+        method: 'POST', headers: json({ authorization: secret }),
+        body: JSON.stringify({ profile_id: Number(ctx.config.profile_id), tran_ref: ref })
+      });
+      if (!r.ok) throw providerError('PayTabs', r);
+      const s = String(r.json?.payment_result?.response_status || '');
+      if (s === 'A') return { status: 'approved', detail: null };
+      if (s === 'D' || s === 'E') return { status: 'declined', detail: r.json?.payment_result?.response_message || null };
+      if (s === 'V' || s === 'C') return { status: 'cancelled', detail: null };
+      return { status: 'pending', detail: null };
+    }
+    case 'checkout': {
+      const r = await providerFetch(`${checkoutBase(ctx.mode)}/payment-links/${encodeURIComponent(ref)}`, { headers: { Authorization: `Bearer ${secret}` } });
+      if (!r.ok) throw providerError('Checkout.com', r);
+      const s = String(r.json?.status || '');
+      if (s === 'Payment Received') return { status: 'approved', detail: null };
+      if (s === 'Expired') return { status: 'cancelled', detail: null };
+      return { status: 'pending', detail: null };
+    }
+    case 'custom': {
+      const header = ctx.config?.auth_header || 'Authorization';
+      const r = await providerFetch(safeUrl(String(ctx.config?.status_url || '').replace('{id}', encodeURIComponent(ref))), { headers: { [header]: secret, Accept: 'application/json' } });
+      if (!r.ok) throw providerError('Your payment API', r);
+      return { status: mapStatus(r.json?.status), detail: r.json?.message ? String(r.json.message) : null };
+    }
     default:
       throw new RouteError('This payment provider isn’t built in');
   }
 }
 
-export const BUILT_IN = new Set(['paystack', 'flutterwave', 'mpesa', 'mercadopago', 'xendit', 'moyasar', 'sumup', 'adyen']);
+export const BUILT_IN = new Set(['stripe', 'razorpay', 'paystack', 'flutterwave', 'mpesa', 'mercadopago', 'xendit', 'moyasar', 'sumup', 'adyen',
+  'paypal', 'mollie', 'square', 'tap', 'paytabs', 'checkout', 'custom']);
+
+// Names customers see on the pay page
+export const GATEWAY_NAME: Record<string, string> = {
+  stripe: 'Stripe', razorpay: 'Razorpay', paystack: 'Paystack', flutterwave: 'Flutterwave', mpesa: 'M-Pesa', mercadopago: 'Mercado Pago',
+  xendit: 'Xendit', moyasar: 'Moyasar', sumup: 'SumUp', adyen: 'Adyen', paypal: 'PayPal', mollie: 'Mollie', square: 'Square',
+  tap: 'Tap', paytabs: 'PayTabs', checkout: 'Checkout.com', custom: 'our payment partner'
+};
