@@ -61,7 +61,18 @@ export function ExplainPanel({ module, open, onClose }: { module: string; open: 
           <p style={{ fontSize: '1.05em', margin: 0 }}><strong>{data.summary}</strong></p>
 
           {data.notes.length > 0 && (
-            <ul style={{ margin: 0, paddingLeft: 18 }}>{data.notes.map((n) => <li key={n.text}>{n.text}</li>)}</ul>
+            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 6 }}>
+              {data.notes.map((n) => (
+                <li key={n.text} style={{ display: 'flex', gap: 8, alignItems: 'baseline' }}>
+                  {n.severity !== 'info' && (
+                    <span className={`badge ${n.severity === 'good' ? 'done' : SEVERITY[n.severity] || 'info'}`} style={{ flex: 'none' }}>
+                      {n.severity === 'act' ? 'Act on it' : n.severity === 'watch' ? 'Watch' : 'On target'}
+                    </span>
+                  )}
+                  <span>{n.text}</span>
+                </li>
+              ))}
+            </ul>
           )}
 
           {data.overdue.length > 0 && (
