@@ -133,3 +133,4 @@ grant execute on function analytics.cfo_overview(uuid), analytics.coo_overview(u
 
 -- Applied as 938 + 938b-938e. 938c: yield used integer division (fixed with ::numeric); 'Customers owe you' maps to
 -- ar_text. 938e: singular wording in the COO attention list ("1 purchase order is late").
+-- 938f (applied): attention amounts carry the currency ("186 USD of stock ..."); ops plan items say "Target: 0.".
