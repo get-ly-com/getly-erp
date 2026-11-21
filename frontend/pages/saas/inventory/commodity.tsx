@@ -145,8 +145,8 @@ function printReceipt(w: any) {
   const rows: [string, any][] = [['Receipt', `WR-${w.number}`], ['Issued', formatDate(w.issued_on)], ['Lot', w.lot_ref], ['Commodity', w.item], ['Depositor', w.depositor || 'Own stock'],
     ['Store', w.location], ['Gross weight', `${Number(w.gross_kg).toLocaleString()} kg`], ['Moisture', w.moisture_pct != null ? `${w.moisture_pct}%` : ''], ['Grade', w.grade],
     ['Weight deduction', `${Number(w.weight_deduct_pct)}%`], ['Net weight', `${Number(w.net_kg).toLocaleString()} kg`], ['Pledge', w.pledge_status === 'pledged' ? `Pledged to ${w.pledgee}${w.pledge_ref ? ` (${w.pledge_ref})` : ''}` : 'Not pledged']];
-  win.document.write(`<!doctype html><title>WR-${w.number}</title><style>body{font:14px system-ui;margin:40px}td{padding:6px 12px;border-bottom:1px solid #ddd}td:first-child{color:#555}</style>
-    <h1>Warehouse receipt WR-${w.number}</h1><table>${rows.filter(([, v]) => v).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}</table>
+  win.document.write(`<!doctype html><title>WR-${esc(w.number)}</title><style>body{font:14px system-ui;margin:40px}td{padding:6px 12px;border-bottom:1px solid #ddd}td:first-child{color:#555}</style>
+    <h1>Warehouse receipt WR-${esc(w.number)}</h1><table>${rows.filter(([, v]) => v).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}</table>
     <p style="margin-top:48px">Issued by: ____________________ &nbsp; Received by: ____________________</p><script>print()</script>`);
   win.document.close();
 }

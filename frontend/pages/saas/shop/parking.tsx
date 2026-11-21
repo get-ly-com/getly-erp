@@ -65,9 +65,10 @@ function printTicket(t: any) {
   const w = window.open('', '_blank', 'width=360,height=520');
   if (!w) return;
   const el = document.getElementById(`qr-${t.code}`);
-  w.document.write(`<!doctype html><title>Ticket ${t.code}</title><body style="font-family:sans-serif;text-align:center">
-    <h2>${t.lot}</h2>${el ? el.outerHTML : ''}<p style="font-size:20px;letter-spacing:2px"><b>${t.code}</b></p>
-    <p>${t.plate || ''}</p><p>In: ${new Date(t.entered_at).toLocaleString()}</p><p>Keep this ticket. Show it when you leave.</p>
+  const esc = (v: any) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string));
+  w.document.write(`<!doctype html><title>Ticket ${esc(t.code)}</title><body style="font-family:sans-serif;text-align:center">
+    <h2>${esc(t.lot)}</h2>${el ? el.outerHTML : ''}<p style="font-size:20px;letter-spacing:2px"><b>${esc(t.code)}</b></p>
+    <p>${esc(t.plate)}</p><p>In: ${new Date(t.entered_at).toLocaleString()}</p><p>Keep this ticket. Show it when you leave.</p>
     <script>window.print()</script></body>`);
   w.document.close();
 }

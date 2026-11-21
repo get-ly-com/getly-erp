@@ -20,3 +20,6 @@ out/
 
 # Demo sign-ins for the QA test company (never commit)
 demo-logins.local.md
+
+# Supabase CLI temp files (project ref, pooler URL)
+supabase/.temp/

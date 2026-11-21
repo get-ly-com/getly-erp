@@ -4,7 +4,7 @@
 BEGIN;
 
 UPDATE vault.secrets
-SET secret = 're_LkUkLMqq_Q3ybgP6ZGFhfUWcSaB6XsCgg'
+SET secret = 'REDACTED_ROTATE_THIS_KEY'
 WHERE name = 'resend_api_key';
 
 COMMIT;
