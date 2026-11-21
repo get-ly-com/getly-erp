@@ -127,3 +127,11 @@ grant execute on function analytics.ceo_report(uuid, text, text), analytics.ceo_
 -- 934b/934c (applied): tax name = the code only when it is an acronym (VAT, GST), else the tax's name when 30
 -- characters or fewer, else none (stays "Sales tax"). personalise() swaps words for numbered tokens first and expands
 -- them after, so a replacement is never replaced again ("Menu items", not "Menu menu items").
+
+-- 934d (applied): "For your industry" only for the trade, the industry report and industry-specific modules of the
+-- pack (accounting, crm, hr and analytics are in every pack, so they no longer count).
+-- Data fix (applied): module scorecards for agriculture, jewellery, hospitality, health and other industry measures
+-- get their own module tags, so they are only flagged for packs that list those modules.
+update intelligence.report_modules set module = case pattern when 'module:agriculture' then 'agriculture' when 'module:jewellery' then 'jewellery'
+  when 'module:industry' then 'industry_other' when 'module:hospitality' then 'hospitality' when 'module:health' then 'health' end
+where pattern in ('module:agriculture','module:jewellery','module:industry','module:hospitality','module:health');
