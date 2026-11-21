@@ -19,7 +19,7 @@ type ReportCol = { key: string; label: string; type: 'text' | 'money' | 'pct' | 
 type ReportEntry = { key: string; group: string; title: string; question: string; available: boolean };
 type ReportData = { key: string; title: string; summary: string; columns: ReportCol[]; rows: Record<string, any>[]; base: string; generated_at: string;
   param?: string; options?: { value: string; label: string }[]; option_label?: string };
-type Coverage = { module_areas: number; measures: number; trades: number; countries: number; countries_verified: number; your_trade: string | null; your_country: string | null };
+type Coverage = { module_areas: number; measures: number; trades: number; countries: number; countries_verified: number; your_trade: string | null; your_country: string | null; departments?: number; modules?: number };
 
 const cell = (v: any, type: ReportCol['type'], base: string) => {
   if (v === null || v === undefined || v === '') return '—';
@@ -71,7 +71,7 @@ export default function CeoReports({ base = '', title = 'Reports' }: { base?: st
     <Card title={`${title}: ${ready.length}`} aside={<span className="muted small">Worked out from your books when you open one</span>}>
       {list.coverage && (
         <p className="muted small" style={{ marginTop: 0 }}>
-          Built for your business: {list.coverage.module_areas} module areas ({list.coverage.measures} measures), your trade out of {list.coverage.trades.toLocaleString()} and
+          Built for your business: {list.coverage.departments ? `${list.coverage.departments} department reports covering the ${list.coverage.modules || 41} modules, ` : ''}{list.coverage.module_areas} module scorecards ({list.coverage.measures} measures), your trade out of {list.coverage.trades.toLocaleString()} and
           your country out of {list.coverage.countries} ({list.coverage.countries_verified} with verified tax rules). Open the trade or country report to switch to any other.
         </p>
       )}
