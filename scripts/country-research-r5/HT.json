@@ -1,0 +1,61 @@
+{
+ "country": "HT",
+ "taxes": [
+  {
+   "code": "TCA",
+   "kind": "vat",
+   "name": "Taxe sur le Chiffre d'Affaires",
+   "rates": [
+    {
+     "from": null,
+     "rate": 10,
+     "category": "standard"
+    }
+   ],
+   "filing_frequency": "monthly (1st-15th of following month, art.190 new Code fiscal)",
+   "reverse_charge_b2b": null,
+   "registration_threshold": 10000000
+  }
+ ],
+ "corporate_tax": {
+  "rate": null,
+  "note": "IS believed 30% (2015 DGI tariff table, now 404; aggregators). Not confirmed under the Code fiscal in force 2026-10-01.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "From 2026-10-01 (annual HTG): 0% to 360,000; 12% 360,001-540,000; 18% 540,001-1,080,000; 25% 1,080,001-2,160,000; 30% above. 15% withholding on bonuses/allowances/overtime from 2026-10-01. (Secondary: TopSource.)",
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "ONA old-age pension",
+    "employee_pct": 6,
+    "employer_pct": 6
+   },
+   {
+    "name": "OFATMA sickness and maternity",
+    "employee_pct": 3,
+    "employer_pct": 3
+   },
+   {
+    "name": "OFATMA work injury (employer; 2% commerce/services, 3% agriculture/industry, 6% mining)",
+    "employee_pct": null,
+    "employer_pct": 2
+   }
+  ]
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": null,
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "10-01",
+ "sources": [
+  "https://lookuptax.com/tax-changes/haiti/code-fiscal-decree-2026-tca (Code fiscal decree, Moniteur Special 48-A 2026-09-30, in force 2026-10-01: TCA 10% art.186, franchise under HTG 10m art.193, monthly return art.190; secondary; read 2026-11-21)",
+  "https://topsourceworldwide.com/global-payroll/haiti.md (verified 2026-10-07: ONA 6%/6%, OFATMA 3%/3%, work injury 2-6% employer, new PIT scale from 2026-10-01; secondary; read 2026-11-21)"
+ ],
+ "verify_notes": "No official DGI page reachable (dgi.gouv.ht PDFs 404; Le Nouvelliste paywalled). TCA and payroll figures from secondary sources only. IS rate under the new Code fiscal not confirmed, so null. Withholding rates not found.",
+ "confidence": "medium"
+}

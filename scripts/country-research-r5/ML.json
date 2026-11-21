@@ -1,0 +1,63 @@
+{
+ "country": "ML",
+ "taxes": [
+  {
+   "code": "TVA",
+   "kind": "vat",
+   "name": "Taxe sur la valeur ajoutee",
+   "rates": [
+    {
+     "from": null,
+     "rate": 18,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "zero"
+    }
+   ],
+   "filing_frequency": "monthly (by the 15th)",
+   "reverse_charge_b2b": null,
+   "registration_threshold": 50000000
+  }
+ ],
+ "corporate_tax": {
+  "rate": 30,
+  "note": "IS 30% standard; mining 25% under the Mining Code; minimum tax 1% of turnover (aggregator). Healy Consultants cites 35% (outlier, not used).",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "ITS (impot sur les traitements et salaires) withheld by employer; scale not confirmed.",
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "INPS pensions 3.4% old age + 2% invalidity/death (employer 5.4%, employee 3.6%), family 8%, AT/MP 1-4% (minimum 1% used), ANPE 1%; whole salary, no ceiling",
+    "employee_pct": 3.6,
+    "employer_pct": 15.4
+   },
+   {
+    "name": "AMO compulsory health insurance (CANAM/INPS)",
+    "employee_pct": 3.06,
+    "employer_pct": 3.5
+   }
+  ]
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": null,
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://www.cleiss.fr/docs/cotisations/mali.html (CLEISS: contributions at 1 Jan 2025 - employer 18.9-21.9%, employee 6.66%, no ceiling, AMO 3.5/3.06; read 2026-11-21)",
+  "https://taxatlas.io/country/mali/corporate-tax (aggregator: CIT 30%, mining 25%, minimum tax 1% of turnover; read 2026-11-21)",
+  "https://taxatlas.io/country/mali/vat-sales-tax (aggregator: VAT 18%, 0% exports/basic foods, registration CFA 50,000,000; read 2026-11-21)",
+  "https://www.grantthornton.global/en/insights/indirect-tax-guide/indirect-tax---Mali/ (Grant Thornton guide dated 1 Jan 2022: VAT monthly return by the 15th, turnover > XOF 50m to invoice VAT; no rate on page; read 2026-11-21)"
+ ],
+ "verify_notes": "Social security confirmed (CLEISS, 1 Jan 2025). VAT 18% and CIT 30% only from an aggregator (TaxAtlas) - no DGI Mali, CGI text, PwC or Big-4 page found (PwC Mali 404). VAT threshold XOF 50m from aggregator + Grant Thornton (2022). ITS scale, WHT (IRVM/IRC) and e-invoicing not found. CGI amended by ordinance March 2025 (mining minimum tax) per earlier round, not re-checked.",
+ "confidence": "medium"
+}
