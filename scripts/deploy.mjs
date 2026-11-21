@@ -4,8 +4,8 @@
 //   node scripts/deploy.mjs --check    run the role tests only
 //
 // The tests live in the database (migration 486). This asks for a fresh run through
-// public.role_tests_gate() with the site's public key from frontend/.env.local: no database password or
-// service key is needed on this machine. If any check fails, nothing is deployed.
+// public.role_tests_gate(p_key) with the site's public key and the private ROLE_TESTS_KEY from
+// frontend/.env.local: no database password or service key is needed on this machine. If any check fails, nothing is deployed.
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -27,8 +27,9 @@ function env(name) {
 async function main() {
   const url = env('NEXT_PUBLIC_SUPABASE_URL');
   const key = env('NEXT_PUBLIC_SUPABASE_ANON_KEY');
-  if (!url || !key) {
-    console.error('Role tests: NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY are needed (frontend/.env.local). Not deploying.');
+  const gateKey = env('ROLE_TESTS_KEY'); // private deploy gate key (migration 943); never commit it
+  if (!url || !key || !gateKey) {
+    console.error('Role tests: NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY and ROLE_TESTS_KEY are needed (frontend/.env.local). Not deploying.');
     return 1;
   }
 
@@ -38,7 +39,7 @@ async function main() {
     const res = await fetch(`${url}/rest/v1/rpc/role_tests_gate`, {
       method: 'POST',
       headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-      body: '{}'
+      body: JSON.stringify({ p_key: gateKey })
     });
     result = await res.json();
     if (!res.ok) throw new Error(result?.message || `HTTP ${res.status}`);
