@@ -406,3 +406,11 @@ grant execute on function analytics.ceo_opportunity_status(uuid, uuid, text), an
 
 -- Fill them in for every company now (the nightly job keeps them current)
 select intelligence.refresh_all();
+
+-- 924d (applied separately): thousands separators in generated text, honest "Do both" wording.
+-- Applied by patching the two functions above in place: every `||round(x)` in their text became
+-- `||intelligence.fmt(x)` and the "Do both" detail became 'Both together: the biggest effect of the first three.'
+create or replace function intelligence.fmt(v numeric, d int default 0)
+returns text language sql immutable set search_path = '' as $$
+  select to_char(round(v, d), case when d > 0 then 'FM999,999,999,990.' || repeat('0', d) else 'FM999,999,999,990' end);
+$$;
