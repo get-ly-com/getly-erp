@@ -99,7 +99,7 @@ export default function CeoReports({ base = '', title = 'Reports' }: { base?: st
         </p>
       )}
 
-      <Drawer open={!!open} title={open?.title || ''} subtitle={open?.question} onClose={() => setOpen(null)} width={880}
+      <Drawer open={!!open} title={(report && report.key === open?.key && report.param ? report.title : open?.title) || ''} subtitle={open?.question} onClose={() => setOpen(null)} width={880}
         footer={report && report.rows.length > 0 ? <button type="button" className="btn ghost" onClick={saveCsv}>Download CSV</button> : undefined}>
         {reportError ? <ErrorNotice message={reportError} onRetry={() => open && show(open)} />
           : !report ? <SkeletonStats />
@@ -112,8 +112,14 @@ export default function CeoReports({ base = '', title = 'Reports' }: { base?: st
                     </label>
                     <label className="small" style={{ flex: 1, minWidth: 220 }}>{report.option_label}
                       <select value={report.param || ''} onChange={(e) => open && show(open, e.target.value)}>
-                        {report.options.filter((o) => o.value === report.param || !optQuery || o.label.toLowerCase().includes(optQuery.toLowerCase())).slice(0, 400)
-                          .map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+                        {(() => {
+                          const q = optQuery.toLowerCase();
+                          const shown = report.options.filter((o) => !q || o.label.toLowerCase().includes(q)).slice(0, 400);
+                          const current = report.options.find((o) => o.value === report.param);
+                          // The open trade or country is always in the list, even past the first 400
+                          const list = current && !shown.some((o) => o.value === current.value) ? [current, ...shown] : shown;
+                          return list.map((o) => <option key={o.value} value={o.value}>{o.label}</option>);
+                        })()}
                       </select>
                     </label>
                   </div>
