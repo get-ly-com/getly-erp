@@ -18,7 +18,7 @@ const when = (iso: string) => new Date(iso).toLocaleString(undefined, { day: 'nu
 type ReportCol = { key: string; label: string; type: 'text' | 'money' | 'pct' | 'num' | 'date' | 'month' };
 type ReportEntry = { key: string; group: string; title: string; question: string; available: boolean };
 type ReportData = { key: string; title: string; summary: string; columns: ReportCol[]; rows: Record<string, any>[]; base: string; generated_at: string;
-  param?: string; options?: { value: string; label: string }[]; option_label?: string };
+  param?: string; options?: { value: string; label: string }[]; option_label?: string; insights?: string[] };
 type Coverage = { module_areas: number; measures: number; trades: number; countries: number; countries_verified: number; your_trade: string | null; your_country: string | null; departments?: number; modules?: number };
 
 const cell = (v: any, type: ReportCol['type'], base: string) => {
@@ -125,6 +125,13 @@ export default function CeoReports({ base = '', title = 'Reports' }: { base?: st
                   </div>
                 )}
                 <p>{report.summary}</p>
+                {report.insights && report.insights.length > 0 && (
+                  <div className="card" style={{ background: 'var(--info-soft)' }}>
+                    <span className="stat-label">What stands out</span>
+                    <ul className={c.steps}>{report.insights.map((t) => <li key={t}>{t}</li>)}</ul>
+                    <span className="muted small">Found by fixed rules in the numbers below. Nothing is guessed.</span>
+                  </div>
+                )}
                 {report.rows.length === 0 ? <EmptyState icon="analytics" title="Nothing to show" line="There are no records for this report yet." /> : (
                   <div className="table-wrap">
                     <table>
