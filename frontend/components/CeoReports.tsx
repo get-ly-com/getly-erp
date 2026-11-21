@@ -33,9 +33,9 @@ const cell = (v: any, type: ReportCol['type'], base: string) => {
 };
 
 // Report library: each one runs a real query on the books when opened (migration 925)
-export default function CeoReports({ base = '', title = 'Reports' }: { base?: string; title?: string }) {
+export default function CeoReports({ base = '', title = 'Reports', initialRole = 'All' }: { base?: string; title?: string; initialRole?: string }) {
   const [list, setList] = useState<{ industry: { code: string; name: string } | null; coverage?: Coverage; reports: ReportEntry[]; role_counts?: Record<string, number>; context?: Ctx; industry_count?: number } | null>(null);
-  const [role, setRole] = useState<string>('All');
+  const [role, setRole] = useState<string>(initialRole);
   const [optQuery, setOptQuery] = useState('');
   const [error, setError] = useState('');
   const [open, setOpen] = useState<ReportEntry | null>(null);

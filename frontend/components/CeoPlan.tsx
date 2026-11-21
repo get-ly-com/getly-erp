@@ -10,7 +10,7 @@ import c from '@/styles/ceo.module.css';
 // opportunities, each with an owner, a due date and a target that is measured from the books every time it opens.
 
 type Item = {
-  id: string; key: string; source: 'alert' | 'books' | 'cash' | 'opportunity'; title: string; why: string | null; steps: string[];
+  id: string; key: string; source: 'alert' | 'books' | 'cash' | 'opportunity' | 'ops'; title: string; why: string | null; steps: string[];
   metric: string | null; direction: 'up' | 'down' | null; baseline: number | null; target: number | null; impact: number | null;
   priority: number; due_on: string | null; owner: string | null; owner_email: string | null;
   status: 'open' | 'in_progress' | 'done' | 'dropped'; auto_closed: boolean; link: string | null; done_at: string | null;
@@ -19,7 +19,12 @@ type Item = {
 type Plan = { can_act: boolean; base: string; built_at: string | null; members: { id: string; email: string }[]; items: Item[] };
 
 const STATUS: Record<Item['status'], string> = { open: 'Not started', in_progress: 'In progress', done: 'Done', dropped: 'Dropped' };
-const SOURCE: Record<Item['source'], string> = { alert: 'Number off target', books: 'Books', cash: 'Cash', opportunity: 'Opportunity' };
+const SOURCE: Record<Item['source'], string> = { alert: 'Number off target', books: 'Books', cash: 'Cash', opportunity: 'Opportunity', ops: 'Operations' };
+// Which actions belong to the CFO's and the COO's part of the plan
+const FIN_METRICS = ['cash_runway_months', 'net_margin_pct', 'ar_overdue_pct', 'dso_days', 'cash_balance', 'monthly_burn', 'ap_overdue'];
+const inScope = (it: Item, scope: 'all' | 'finance' | 'ops') => scope === 'all' ? true
+  : scope === 'ops' ? it.source === 'ops'
+    : it.source === 'books' || it.source === 'cash' || (it.source === 'alert' && FIN_METRICS.includes(it.metric || ''));
 const fmtVal = (metric: string | null, v: number | null) => {
   if (v === null || v === undefined) return '—';
   if (!metric) return String(v);
@@ -30,7 +35,7 @@ const fmtVal = (metric: string | null, v: number | null) => {
   return Number(v).toLocaleString();
 };
 
-export default function CeoPlan() {
+export default function CeoPlan({ scope = 'all', title = '90-day plan' }: { scope?: 'all' | 'finance' | 'ops'; title?: string }) {
   const [plan, setPlan] = useState<Plan | null>(null);
   const [open, setOpen] = useState<string | null>(null);
   const [showDone, setShowDone] = useState(false);
@@ -48,16 +53,17 @@ export default function CeoPlan() {
   });
 
   if (!plan) return null;
-  const live = plan.items.filter((x) => x.status === 'open' || x.status === 'in_progress');
-  const closed = plan.items.filter((x) => x.status === 'done' || x.status === 'dropped');
+  const items = plan.items.filter((x) => inScope(x, scope));
+  const live = items.filter((x) => x.status === 'open' || x.status === 'in_progress');
+  const closed = items.filter((x) => x.status === 'done' || x.status === 'dropped');
   const atStake = live.reduce((s, x) => s + Number(x.impact || 0), 0);
   const metCount = live.filter((x) => x.met).length;
   const today = new Date().toISOString().slice(0, 10);
 
   return (
-    <section className="card" aria-label="90-day plan">
+    <section className="card" aria-label={title}>
       <div className={c.sectionHead}>
-        <h2>90-day plan: {live.length} action{live.length === 1 ? '' : 's'}</h2>
+        <h2>{title}: {live.length} action{live.length === 1 ? '' : 's'}</h2>
         <span style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
           <span className="muted small">{atStake > 0 ? `${money(atStake, plan.base)} at stake` : ''}{metCount ? ` · ${metCount} target${metCount === 1 ? '' : 's'} already met` : ''}</span>
           {plan.can_act && <button type="button" className="btn ghost small" disabled={busy.busy} onClick={rebuild}>Rebuild</button>}
