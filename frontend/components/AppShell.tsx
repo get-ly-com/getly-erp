@@ -3,6 +3,7 @@ import { useRouter } from 'next/router';
 import { ReactNode, createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { celebrate } from '@/components/Celebrate';
 import CommandPalette, { openPalette, rememberRecent } from '@/components/CommandPalette';
+import ExplainButton from '@/components/ExplainPanel';
 import HelpDrawer from '@/components/HelpDrawer';
 import Icon from '@/components/Icon';
 import InstallAppButton from '@/components/InstallAppButton';
@@ -16,6 +17,7 @@ import { boot } from '@/lib/boot';
 import { useFocusModules } from '@/lib/companyProfile';
 import { industryCatalog, type CatalogIndustry } from '@/lib/industry';
 import { industryPack } from '@/lib/packs';
+import { explainModuleFor } from '@/lib/explain';
 import { canSee, useAllowedModules } from '@/lib/navAccess';
 import { ALL_PRODUCTS, NAV_ADMIN, NAV_FOOT, NAV_GROUPS, NavProduct, PAGE_INDEX, groupFor, productFor, sectionFor } from '@/lib/nav';
 import { finishSetup, useSetup } from '@/lib/setup';
@@ -592,6 +594,7 @@ function TopBar({ me, onToggle, drawer, onHelp, onHelpDrawer, onSignOut }: {
   const { pathname } = useRouter();
   const product = productFor(pathname);
   const section = sectionFor(pathname, product);
+  const explainKey = explainModuleFor(pathname, product?.key);
   const [mod, setMod] = useState('Ctrl');
   useEffect(() => setMod(isMac() ? '⌘' : 'Ctrl'), []);
 
@@ -620,6 +623,7 @@ function TopBar({ me, onToggle, drawer, onHelp, onHelpDrawer, onSignOut }: {
         <kbd className="kbd">{mod} K</kbd>
       </button>
       <div className="topbar-actions">
+        {explainKey && <ExplainButton key={explainKey} module={explainKey} />}
         <Link href="/saas/assistant" className={`button ghost assistant-button ${pathname === '/saas/assistant' ? 'is-active' : ''}`} title="Assistant">
           <Icon name="assistant" size={16} />
           <span className="assistant-label">Assistant</span>
