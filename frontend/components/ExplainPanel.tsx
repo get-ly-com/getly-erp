@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import Drawer from '@/components/Drawer';
 import ErrorNotice from '@/components/ErrorNotice';
 import Icon from '@/components/Icon';
@@ -102,12 +103,22 @@ export function ExplainPanel({ module, open, onClose }: { module: string; open: 
 
 export default function ExplainButton({ module, label = 'Why?' }: { module: string; label?: string }) {
   const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const title = 'What the numbers on this screen mean, by fixed rules';
   return (
     <>
-      <button type="button" className="button ghost explain-button" title="What the numbers on this screen mean, by fixed rules" onClick={() => setOpen(true)}>
+      <button type="button" className="button ghost explain-button" title={title} onClick={() => setOpen(true)}>
         <Icon name="info" size={16} />
         <span className="explain-label">{label}</span>
       </button>
+      {/* Phones: a floating copy, drawn on <body> so the top bar's own layer can't pin it */}
+      {mounted && createPortal(
+        <button type="button" className="explain-fab" title={title} aria-label={label} onClick={() => setOpen(true)}>
+          <Icon name="info" size={20} />
+        </button>,
+        document.body
+      )}
       <ExplainPanel module={module} open={open} onClose={() => setOpen(false)} />
     </>
   );

@@ -1610,12 +1610,16 @@ dialog, .modal, .drawer, [role="dialog"] { border-radius: var(--r-xl); }
 .stats > .card { container-type: inline-size; }
 .stat-value { font-size: clamp(17px, 12.5cqi, 30px); overflow: visible; text-overflow: clip; white-space: nowrap; }
 
-/* Why? (rule-based explanations): on phones it floats bottom-right so the top bar still fits the screen */
+/* Why? (rule-based explanations): in the top bar on wider screens; on phones a floating button bottom-right
+   (drawn on <body>), so the top bar still fits the screen */
+.explain-fab { display: none; }
 @media (max-width: 640px) {
-  .explain-button {
+  .explain-button { display: none; }
+  .explain-fab {
+    display: inline-flex; align-items: center; justify-content: center;
     position: fixed; right: 16px; bottom: 16px; z-index: 50;
-    width: 48px; height: 48px; padding: 0; justify-content: center; border-radius: 999px;
+    width: 48px; height: 48px; padding: 0; border-radius: 999px; color: var(--text);
     background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-lg);
   }
 }
-@media print { .explain-button { display: none !important; } }
+@media print { .explain-button, .explain-fab { display: none !important; } }
