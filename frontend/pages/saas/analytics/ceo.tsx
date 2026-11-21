@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import AnalyticsNav, { Attention, AttentionItem, Delta } from '@/components/AnalyticsNav';
 import AppShell, { useAccount } from '@/components/AppShell';
+import CeoBookQuality from '@/components/CeoBookQuality';
 import CeoReports from '@/components/CeoReports';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
@@ -181,6 +182,8 @@ function CeoApp() {
         </div>
         {data.can_act && <button type="button" className="btn" onClick={refresh} disabled={busy.busy}>{busy.busy ? 'Working…' : 'Recalculate now'}</button>}
       </div>
+
+      <CeoBookQuality />
 
       <Attention items={items} title="Needs attention" clear="All key numbers are within target" />
 
