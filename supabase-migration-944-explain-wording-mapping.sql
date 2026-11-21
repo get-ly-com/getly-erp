@@ -1,4 +1,4 @@
--- 943 (applied 2026-11-21, after checking the Why? panel in the live app)
+-- 944 (applied 2026-11-21, after checking the Why? panel in the live app)
 --   * Module matching gets exclusion words, so HR no longer shows booking or stock numbers, Accounting no
 --     longer shows equipment maintenance, etc. (explain.modules.not_words)
 --   * "1 bill past its due date since ..." (was "1 bills past their due date, the oldest since ...")
