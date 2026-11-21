@@ -4,6 +4,7 @@ import AnalyticsNav, { Attention, AttentionItem, Delta } from '@/components/Anal
 import AppShell, { useAccount } from '@/components/AppShell';
 import { AskWhy, WhyAnswers } from '@/components/CeoAskWhy';
 import CeoBookQuality from '@/components/CeoBookQuality';
+import CeoPlan from '@/components/CeoPlan';
 import CeoReports from '@/components/CeoReports';
 import CeoStrategy from '@/components/CeoStrategy';
 import Drawer from '@/components/Drawer';
@@ -186,6 +187,8 @@ function CeoApp() {
       </div>
 
       <CeoBookQuality />
+
+      <CeoPlan />
 
       <Attention items={items} title="Needs attention" clear="All key numbers are within target" />
 
