@@ -16,7 +16,8 @@ import c from '@/styles/ceo.module.css';
 const when = (iso: string) => new Date(iso).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
 type ReportCol = { key: string; label: string; type: 'text' | 'money' | 'pct' | 'num' | 'date' | 'month' };
-type ReportEntry = { key: string; group: string; title: string; question: string; available: boolean };
+type ReportEntry = { key: string; group: string; title: string; question: string; available: boolean; roles?: string[]; for_industry?: boolean };
+type Ctx = { industry_name?: string | null; trade_name?: string | null; country_name?: string | null; currency?: string | null; tax_name?: string | null };
 type ReportData = { key: string; title: string; summary: string; columns: ReportCol[]; rows: Record<string, any>[]; base: string; generated_at: string;
   param?: string; options?: { value: string; label: string }[]; option_label?: string; insights?: string[] };
 type Coverage = { module_areas: number; measures: number; trades: number; countries: number; countries_verified: number; your_trade: string | null; your_country: string | null; departments?: number; modules?: number };
@@ -33,7 +34,8 @@ const cell = (v: any, type: ReportCol['type'], base: string) => {
 
 // Report library: each one runs a real query on the books when opened (migration 925)
 export default function CeoReports({ base = '', title = 'Reports' }: { base?: string; title?: string }) {
-  const [list, setList] = useState<{ industry: { code: string; name: string } | null; coverage?: Coverage; reports: ReportEntry[] } | null>(null);
+  const [list, setList] = useState<{ industry: { code: string; name: string } | null; coverage?: Coverage; reports: ReportEntry[]; role_counts?: Record<string, number>; context?: Ctx; industry_count?: number } | null>(null);
+  const [role, setRole] = useState<string>('All');
   const [optQuery, setOptQuery] = useState('');
   const [error, setError] = useState('');
   const [open, setOpen] = useState<ReportEntry | null>(null);
@@ -42,7 +44,7 @@ export default function CeoReports({ base = '', title = 'Reports' }: { base?: st
   const [showAll, setShowAll] = useState(false);
 
   useEffect(() => {
-    rpc<{ industry: { code: string; name: string } | null; coverage?: Coverage; reports: ReportEntry[] }>('analytics', 'ceo_reports')
+    rpc<{ industry: { code: string; name: string } | null; coverage?: Coverage; reports: ReportEntry[]; role_counts?: Record<string, number>; context?: Ctx; industry_count?: number }>('analytics', 'ceo_reports')
       .then(setList).catch((err) => setError(err.message));
   }, []);
 
@@ -63,7 +65,10 @@ export default function CeoReports({ base = '', title = 'Reports' }: { base?: st
 
   if (error) return /owner|admin|accountant|member/i.test(error) ? null : <ErrorNotice message={error} />;
   if (!list) return null;
-  const ready = list.reports.filter((r) => r.available);
+  const ROLES = ['All', 'Industry', 'CEO', 'CFO', 'COO', 'Sales', 'People'];
+  const allReady = list.reports.filter((r) => r.available);
+  const ready = allReady.filter((r) => role === 'All' || (role === 'Industry' ? r.for_industry : (r.roles || []).includes(role)));
+  const countFor = (x: string) => x === 'All' ? allReady.length : x === 'Industry' ? allReady.filter((r) => r.for_industry).length : (list.role_counts?.[x] || 0);
   const missing = list.reports.filter((r) => !r.available);
   const groups = Array.from(new Set(ready.map((r) => r.group)));
 
@@ -75,6 +80,21 @@ export default function CeoReports({ base = '', title = 'Reports' }: { base?: st
           your country out of {list.coverage.countries} ({list.coverage.countries_verified} with verified tax rules). Open the trade or country report to switch to any other.
         </p>
       )}
+      {list.context && (list.context.industry_name || list.context.country_name) && (
+        <p className="small" style={{ margin: '4px 0 0' }}>
+          Personalised for <b>{list.context.trade_name || list.context.industry_name}</b>
+          {list.context.industry_name && list.context.trade_name ? <> ({list.context.industry_name})</> : null}
+          {list.context.country_name ? <> in <b>{list.context.country_name}</b></> : null}
+          {list.context.currency ? <>, amounts in {list.context.currency}</> : null}. Words, order and highlights follow your industry.
+        </p>
+      )}
+      <div className="subnav" role="tablist" aria-label="Reports for" style={{ margin: '12px 0', flexWrap: 'wrap' }}>
+        {ROLES.map((x) => (
+          <button key={x} type="button" role="tab" aria-selected={role === x} className={role === x ? 'active' : ''} onClick={() => setRole(x)}>
+            {x === 'Industry' ? 'For your industry' : x} <span className="muted small">{countFor(x)}</span>
+          </button>
+        ))}
+      </div>
       <div className={c.reportGroups}>
         {groups.map((g) => (
           <div key={g} className={c.reportGroup}>
@@ -83,7 +103,7 @@ export default function CeoReports({ base = '', title = 'Reports' }: { base?: st
               {ready.filter((r) => r.group === g).map((r) => (
                 <li key={r.key}>
                   <button type="button" className={c.reportBtn} onClick={() => show(r)}>
-                    <strong>{r.title}</strong>
+                    <strong>{r.title}{r.for_industry && role !== 'Industry' ? <span className={c.recommended} style={{ marginLeft: 6 }}>For your industry</span> : null}</strong>
                     <span>{r.question}</span>
                   </button>
                 </li>
@@ -138,7 +158,12 @@ export default function CeoReports({ base = '', title = 'Reports' }: { base?: st
                       <thead><tr>{report.columns.map((col) => <th key={col.key} className={col.type === 'text' || col.type === 'month' || col.type === 'date' ? '' : 'num'}>{col.label}</th>)}</tr></thead>
                       <tbody>
                         {report.rows.map((row, i) => (
-                          <tr key={i}>{report.columns.map((col) => <td key={col.key} className={col.type === 'text' || col.type === 'month' || col.type === 'date' ? '' : 'num'}>{cell(row[col.key], col.type, report.base || base)}</td>)}</tr>
+                          <tr key={i} onClick={row.open ? () => show({ key: row.open, group: '', title: String(row.record || ''), question: 'One record type, month by month', available: true }) : undefined}
+                            style={row.open ? { cursor: 'pointer' } : undefined} title={row.open ? 'Open the report for this record type' : undefined}>
+                            {report.columns.map((col, j) => <td key={col.key} className={col.type === 'text' || col.type === 'month' || col.type === 'date' ? '' : 'num'}>
+                              {j === 0 && row.open ? <span className="link">{cell(row[col.key], col.type, report.base || base)} ›</span> : cell(row[col.key], col.type, report.base || base)}
+                            </td>)}
+                          </tr>
                         ))}
                       </tbody>
                     </table>
