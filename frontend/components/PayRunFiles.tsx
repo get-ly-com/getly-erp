@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
+import { nachaAch, pain001, payFileIssues } from '@/lib/payfiles';
 import { bahrainWps, bankCsv, cash, countryLabel, downloadText, filingFor, omanWps, qatarSif, qatarSifName, saudiWps, uaeSif } from '@/lib/people';
 import s from '@/styles/people.module.css';
 
@@ -11,7 +12,14 @@ const WPS_ORDER = ['SA', 'AE', 'QA', 'OM', 'BH'];
 const WPS_FILES: Record<string, string> = {
   SA: 'Saudi Arabia (WPS)', AE: 'UAE (WPS SIF)', QA: 'Qatar (WPS SIF)', OM: 'Oman (WPS)', BH: 'Bahrain (LMRA worksheet)'
 };
+const BANK_FILES: Record<string, string> = {
+  sepa: 'SEPA credit transfer (euro, XML)', nacha: 'US ACH direct deposit (NACHA)', iso: 'ISO 20022 bank file (any country, XML)', csv: 'Simple bank CSV'
+};
 const WPS_NOTES: Record<string, string> = {
+  sepa: 'SEPA credit transfer in ISO 20022 pain.001.001.09, the format every bank in the 36 SEPA countries accepts for euro payments. Needs an IBAN for the company and each person; names are written in SEPA\'s Latin characters.',
+  nacha: 'NACHA ACH file with one PPD batch of direct deposit credits, accepted by every US bank. The bank code is the 9-digit routing number, the account is the account number, and the employer reference is your ACH company ID. Accounts are sent as checking.',
+  iso: 'ISO 20022 pain.001.001.09 credit transfer, the standard most banks worldwide accept for bulk payments. Uses IBAN where there is one, otherwise the account number with the bank code (BIC, or a local code such as IFSC, sort code, routing number or BSB).',
+  csv: 'One row a person with bank, account and amount, for banks that take a spreadsheet upload.',
   SA: 'The Saudi file follows the common SIF-style layout used for Mudad and bank WPS uploads.',
   AE: 'The UAE file follows the MOHRE SIF layout (EDR rows and an SCR control row).',
   QA: 'The Qatar file follows the MoLSA and Qatar Central Bank SIF specification, named SIF_EID_BANK_DATE_TIME.csv. Deductions get a reason code: 01 unpaid leave, 04 loan repayment, 99 other with a note.',
@@ -40,11 +48,17 @@ export default function PayRunFiles({ run }: { run: any }) {
   const flat = files.flat;
 
   const lineCountries = new Set(files.lines.map((line: any) => line.country).filter(Boolean));
-  const wpsChoice = WPS_ORDER.find((code) => lineCountries.has(code)) || 'SA';
-  const wps = picked || wpsChoice;
+  const home = files.home_country || '';
+  // Best first choice: a Gulf WPS file where people are paid there, SEPA for euro books, ACH in the US, ISO 20022 elsewhere
+  const suggested = WPS_ORDER.find((code) => lineCountries.has(code)) || (WPS_ORDER.includes(home) ? home : '')
+    || (files.currency === 'EUR' ? 'sepa' : home === 'US' || (files.currency === 'USD' && lineCountries.has('US')) ? 'nacha' : 'iso');
+  const wps = picked || suggested;
   const setWps = setPicked;
+  const isWps = WPS_ORDER.includes(wps);
   const company = files.company || {};
   const missingCompany = ['OM', 'QA'].includes(wps) && (!company.establishment_id || !company.bank_code || !company.iban);
+  const issues = ['sepa', 'iso', 'nacha'].includes(wps) ? payFileIssues(files, wps as 'sepa' | 'iso' | 'nacha') : [];
+  const sepaBlocked = wps === 'sepa' && files.currency !== 'EUR';
 
   const download = (kind: string) => {
     if (!posted && !window.confirm('This pay run is still a draft, so the amounts may change. Download anyway?')) return;
@@ -54,6 +68,9 @@ export default function PayRunFiles({ run }: { run: any }) {
     if (kind === 'QA') downloadText(qatarSifName(files), qatarSif(files));
     if (kind === 'BH') downloadText(`wps-bahrain-worksheet-${month}.csv`, bahrainWps(files));
     if (kind === 'csv') downloadText(`bank-payments-${month}.csv`, bankCsv(files));
+    if (kind === 'sepa') downloadText(`sepa-salaries-${month}.xml`, pain001(files, true), 'application/xml');
+    if (kind === 'iso') downloadText(`salaries-pain001-${month}.xml`, pain001(files, false), 'application/xml');
+    if (kind === 'nacha') downloadText(`ach-payroll-${month}.txt`, nachaAch(files), 'text/plain');
     toast.info('File downloaded', { detail: kind === 'BH' ? 'Paste these columns into the WPS template from the LMRA portal.' : 'Check it against your bank\'s template before you upload it.' });
   };
 
@@ -65,24 +82,38 @@ export default function PayRunFiles({ run }: { run: any }) {
           <p className="muted" style={{ margin: 0 }}>Payment files for your bank, and the totals to file on government portals.</p>
         </div>
         <div className="row-actions">
-          <label className="sr-only" htmlFor="wps-country">WPS file for</label>
+          <label className="sr-only" htmlFor="wps-country">Salary payment file</label>
           <select id="wps-country" value={wps} onChange={(e) => setWps(e.target.value)} style={{ width: 'auto' }}>
-            {WPS_ORDER.map((code) => <option key={code} value={code}>{WPS_FILES[code]}</option>)}
+            <optgroup label="Gulf wage protection (WPS)">
+              {WPS_ORDER.map((code) => <option key={code} value={code}>{WPS_FILES[code]}</option>)}
+            </optgroup>
+            <optgroup label="Bank transfer files">
+              {Object.entries(BANK_FILES).map(([code, label]) => <option key={code} value={code}>{label}</option>)}
+            </optgroup>
           </select>
-          <button className="small always" onClick={() => download(wps)}>Download WPS file</button>
-          <button className="small always" onClick={() => download('csv')}>Bank CSV</button>
+          <button className="small always" disabled={sepaBlocked} onClick={() => download(wps)}>Download file</button>
         </div>
       </div>
+      {sepaBlocked && (
+        <p className="notice" style={{ margin: 0 }}>SEPA pays in euro only and your books are in {files.currency}. Use the ISO 20022 bank file instead.</p>
+      )}
+      {issues.length > 0 && !sepaBlocked && (
+        <p className="notice" style={{ margin: 0 }}>
+          Before your bank will take this file: {issues.slice(0, 6).map((issue) => `${issue.name} ${issue.problem}`).join('; ')}
+          {issues.length > 6 ? `; and ${issues.length - 6} more` : ''}. Add them in <Link href="/saas/hr/payroll-rules">Payroll rules</Link>
+          {' '}(people under People, the company under Company and bank).
+        </p>
+      )}
       {missingCompany && (
         <p className="notice" style={{ margin: 0 }}>
           The {wps === 'QA' ? 'Qatar SIF' : 'Oman file'} needs your {wps === 'QA' ? 'establishment ID (EID)' : 'commercial registration number'}, bank code and IBAN.
           Add them in <Link href="/saas/hr/payroll-rules">Payroll rules</Link>, under Company and bank.
         </p>
       )}
-      {(missingBank.length > 0 || missingId.length > 0) && (
+      {(isWps || wps === 'csv') && (missingBank.length > 0 || (isWps && missingId.length > 0)) && (
         <p className="notice" style={{ margin: 0 }}>
-          {missingBank.length > 0 && <>No IBAN yet for {missingBank.map((line: any) => line.name).join(', ')}. </>}
-          {missingId.length > 0 && <>No ID number for {missingId.map((line: any) => line.name).join(', ')}. </>}
+          {missingBank.length > 0 && <>No IBAN or account yet for {missingBank.map((line: any) => line.name).join(', ')}. </>}
+          {isWps && missingId.length > 0 && <>No ID number for {missingId.map((line: any) => line.name).join(', ')}. </>}
           Add them in <Link href="/saas/hr/payroll-rules">Payroll rules</Link>, under People.
         </p>
       )}
