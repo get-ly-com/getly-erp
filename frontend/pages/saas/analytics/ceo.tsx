@@ -11,11 +11,13 @@ import { rpc } from '@/lib/db';
 import { compact, money } from '@/lib/planning';
 import useSubmit from '@/lib/useSubmit';
 import a from '@/styles/analytics.module.css';
+import c from '@/styles/ceo.module.css';
 import p from '@/styles/planning.module.css';
 
 // The CEO view: the handful of numbers an owner checks first, worked out from the company's own books
-// (ledger, invoices, bills, staff), with alerts that say what to do. Recomputed every night at 02:15 UTC
-// by the intelligence engine (migrations 838-840); owners and admins can refresh it on demand.
+// (ledger, invoices, bills, staff), with alerts that say what to do, the decisions those alerts call for
+// (options side by side with their effect) and ranked opportunities. Recomputed every night at 02:15 UTC
+// by the intelligence engine (migrations 838-840, 923, 924); owners and admins can refresh it on demand.
 
 type Metrics = Partial<Record<
   'revenue_30d' | 'revenue_prev_30d' | 'revenue_growth_pct' | 'expenses_30d' | 'net_profit_30d' | 'net_margin_pct'
@@ -34,6 +36,21 @@ type Overview = {
   forecast: Record<string, { next: number | null; direction: string; change: number | null }>;
   alerts: Alert[];
   resolved: { id: string; level: string; metric: string; issue: string; resolved_at: string }[];
+  opportunities: Opportunity[];
+  decisions: Decision[];
+};
+
+type Opportunity = {
+  id: string; key: string; title: string; description: string; category: 'cash' | 'cost' | 'sales';
+  cash: number | null; annual: number | null; confidence: number | null; days: number | null; link: string | null;
+  detail: Record<string, any>; status: 'open' | 'in_progress' | 'done' | 'dismissed'; priority: number | null; auto: boolean;
+};
+
+type DecisionOption = { id: string; label: string; effect: number | null; effect_label: string; detail: string };
+type Decision = {
+  id: string; key: string; question: string; context: string; options: DecisionOption[]; recommended: string | null;
+  actions: string[]; status: 'open' | 'decided' | 'dismissed'; chosen: string | null; note: string | null;
+  decided_at: string | null; decided_by: string | null;
 };
 
 const LABEL: Record<string, string> = {
@@ -161,7 +178,11 @@ function CeoApp() {
         {data.can_act && <button type="button" className="btn" onClick={refresh} disabled={busy.busy}>{busy.busy ? 'Working…' : 'Recalculate now'}</button>}
       </div>
 
-      <Attention items={items} title="Needs your decision" clear="All key numbers are within target" />
+      <Attention items={items} title="Needs attention" clear="All key numbers are within target" />
+
+      <Decisions items={data.decisions} base={base} canAct={data.can_act} onChanged={load} />
+
+      <Opportunities items={data.opportunities} base={base} canAct={data.can_act} onChanged={load} />
 
       <div className="stats">
         <Stat label="Sales, last 30 days" value={money(m.revenue_30d, base)}
@@ -217,5 +238,175 @@ function CeoApp() {
         more than 45 days to get paid, or one customer over 30% of sales. Twice as bad is urgent. Compare with your plan in <Link href="/saas/analytics/variance">Variance</Link>.
       </p>
     </div>
+  );
+}
+
+// What the option does, in the unit it is measured in
+const effectText = (o: DecisionOption, base: string) => {
+  if (o.effect === null || o.effect === undefined) return <small>{o.effect_label}</small>;
+  if (o.effect_label === 'months of runway') return <>{o.effect} months<small>of runway</small></>;
+  if (o.effect_label === '% margin') return <>{o.effect}%<small>margin after</small></>;
+  if (o.effect_label === 'overdue') return <>{money(o.effect, base)}<small>overdue</small></>;
+  return <>{o.effect}<small>{o.effect_label}</small></>;
+};
+
+function Decisions({ items, base, canAct, onChanged }: { items: Decision[]; base: string; canAct: boolean; onChanged: () => Promise<void> }) {
+  const open = items.filter((d) => d.status === 'open');
+  const done = items.filter((d) => d.status !== 'open');
+  if (!items.length) return null;
+  return (
+    <section className={c.section} aria-label="Decisions">
+      <div className={c.sectionHead}>
+        <h2>{open.length ? `Decisions to make: ${open.length}` : 'No decisions waiting'}</h2>
+        <span className="muted small">Each option is worked out from your books. The recommended one is marked.</span>
+      </div>
+      {open.map((d) => <DecisionCard key={d.id} d={d} base={base} canAct={canAct} onChanged={onChanged} />)}
+      {done.length > 0 && (
+        <Card title="Decided">
+          <ul className={c.history}>
+            {done.map((d) => {
+              const pick = d.options.find((o) => o.id === d.chosen);
+              return (
+                <li key={d.id}>
+                  <span className={`badge ${d.status === 'decided' ? 'done' : ''}`}>{d.status === 'decided' ? 'Decided' : 'Not now'}</span>
+                  <span><b>{d.question}</b>{pick ? <> {pick.label}</> : null}{d.note ? <span className="muted"> “{d.note}”</span> : null}</span>
+                  <span className="muted small">{d.decided_by ? `${d.decided_by}, ` : ''}{d.decided_at ? when(d.decided_at) : ''}</span>
+                  {canAct && <ReopenDecision d={d} onChanged={onChanged} />}
+                </li>
+              );
+            })}
+          </ul>
+        </Card>
+      )}
+    </section>
+  );
+}
+
+function ReopenDecision({ d, onChanged }: { d: Decision; onChanged: () => Promise<void> }) {
+  const busy = useSubmit();
+  const reopen = () => busy.run(async () => {
+    try {
+      await rpc('analytics', 'ceo_decide', { p_id: d.id, p_status: 'open' });
+      toast.success('Back on the list');
+      await onChanged();
+    } catch (err: any) { toast.error('Not reopened', { detail: err.message }); }
+  });
+  return <button type="button" className="btn ghost small" disabled={busy.busy} onClick={reopen}>Reopen</button>;
+}
+
+function DecisionCard({ d, base, canAct, onChanged }: { d: Decision; base: string; canAct: boolean; onChanged: () => Promise<void> }) {
+  const [pick, setPick] = useState<string>(d.recommended || '');
+  const [note, setNote] = useState('');
+  const busy = useSubmit();
+  useEffect(() => { setPick(d.recommended || ''); }, [d.id, d.recommended]);
+
+  const save = (status: 'decided' | 'dismissed') => busy.run(async () => {
+    try {
+      await rpc('analytics', 'ceo_decide', { p_id: d.id, p_status: status, p_option: status === 'decided' ? pick : null, p_note: note || null });
+      toast.success(status === 'decided' ? 'Decision recorded' : 'Set aside for 30 days');
+      setNote('');
+      await onChanged();
+    } catch (err: any) { toast.error('Not saved', { detail: err.message }); }
+  });
+
+  return (
+    <article className={`card ${c.decision}`}>
+      <div>
+        <h3 className={c.question}>{d.question}</h3>
+        <p className={c.context}>{d.context}</p>
+      </div>
+      <fieldset className={c.options} disabled={!canAct || busy.busy}>
+        <legend className="sr-only">{d.question}</legend>
+        {d.options.map((o) => (
+          <label key={o.id} className={`${c.option} ${pick === o.id ? c.picked : ''} ${canAct ? '' : c.readonly}`}>
+            <input type="radio" name={`decision-${d.id}`} value={o.id} checked={pick === o.id} onChange={() => setPick(o.id)} />
+            <span className={c.optionLabel}>{o.label}{o.id === d.recommended && <span className={c.recommended}>Recommended</span>}</span>
+            <span className={c.effect}>{effectText(o, base)}</span>
+            <span className={c.optionDetail}>{o.detail}</span>
+          </label>
+        ))}
+      </fieldset>
+      {d.actions?.length > 0 && (
+        <div>
+          <span className="stat-label">First steps</span>
+          <ol className={c.steps}>{d.actions.map((s) => <li key={s}>{s}</li>)}</ol>
+        </div>
+      )}
+      {canAct ? (
+        <div className={c.noteRow}>
+          <label className="small">Note for the record (optional)
+            <textarea value={note} maxLength={2000} onChange={(e) => setNote(e.target.value)} placeholder="Why this option, who does it, by when" />
+          </label>
+          <div className={c.actions}>
+            <button type="button" className="btn" disabled={!pick || busy.busy} onClick={() => save('decided')}>
+              {busy.busy ? 'Saving…' : 'Record decision'}
+            </button>
+            <button type="button" className="btn ghost" disabled={busy.busy} onClick={() => save('dismissed')}>Not now</button>
+            <span className="muted small">“Not now” hides this question for 30 days.</span>
+          </div>
+        </div>
+      ) : <p className="muted small">The owner or an admin records the decision.</p>}
+    </article>
+  );
+}
+
+const STATUS_TEXT: Record<Opportunity['status'], string> = { open: 'Not started', in_progress: 'In progress', done: 'Done', dismissed: 'Not for us' };
+
+function Opportunities({ items, base, canAct, onChanged }: { items: Opportunity[]; base: string; canAct: boolean; onChanged: () => Promise<void> }) {
+  const busy = useSubmit();
+  if (!items.length) return null;
+  const live = items.filter((o) => o.status === 'open' || o.status === 'in_progress');
+  const yearly = live.reduce((s, o) => s + Number(o.annual || 0), 0);
+  const cash = live.reduce((s, o) => s + Number(o.cash || 0), 0);
+
+  const setStatus = (o: Opportunity, status: Opportunity['status']) => busy.run(async () => {
+    try {
+      await rpc('analytics', 'ceo_opportunity_status', { p_id: o.id, p_status: status });
+      toast.success(`Marked ${STATUS_TEXT[status].toLowerCase()}`);
+      await onChanged();
+    } catch (err: any) { toast.error('Not changed', { detail: err.message }); }
+  });
+
+  return (
+    <Card title={live.length ? `Opportunities: ${live.length}` : 'Opportunities'}
+      aside={<span className="muted small">
+        {[cash > 0 ? `${compact(cash, base)} cash to collect` : '', yearly > 0 ? `${compact(yearly, base)} a year` : ''].filter(Boolean).join(' · ') || 'Nothing open'}
+      </span>}>
+      <ol className={c.opps}>
+        {items.map((o, i) => {
+          const closed = o.status === 'done' || o.status === 'dismissed';
+          return (
+            <li key={o.id} className={`${c.opp} ${closed ? c.closed : ''}`}>
+              <span className={c.rank} aria-label={closed ? STATUS_TEXT[o.status] : `Priority ${o.priority ?? i + 1}`}>{closed ? '✓' : o.priority ?? i + 1}</span>
+              <div>
+                <p className={c.oppTitle}>{o.title}</p>
+                <p className={c.oppText}>{o.description}</p>
+                {o.key === 'win_back' && Array.isArray(o.detail?.top) && (
+                  <p className={c.oppMeta}>Biggest: {o.detail.top.map((t: any) => `${t.name} (${compact(t.sales_12m, base)})`).join(', ')}</p>
+                )}
+                <p className={c.oppMeta}>
+                  {o.confidence !== null ? `${Math.round(Number(o.confidence) * 100)}% likely` : ''}
+                  {o.days ? ` · about ${o.days} days` : ''}
+                  {o.auto ? ' · Cleared by your books' : ''}
+                </p>
+              </div>
+              <div className={c.money}>
+                {o.cash ? <><strong>{money(o.cash, base)}</strong><span>cash in</span></> : null}
+                {o.annual ? <><strong>{money(o.annual, base)}</strong><span>a year</span></> : null}
+              </div>
+              <div className={c.oppActions}>
+                {canAct ? (
+                  <select aria-label={`Status of ${o.title}`} value={o.status} disabled={busy.busy}
+                    onChange={(e) => setStatus(o, e.target.value as Opportunity['status'])}>
+                    {(Object.keys(STATUS_TEXT) as Opportunity['status'][]).map((k) => <option key={k} value={k}>{STATUS_TEXT[k]}</option>)}
+                  </select>
+                ) : <span className={`badge ${o.status}`}>{o.auto ? 'Cleared' : STATUS_TEXT[o.status]}</span>}
+                {o.link && !closed && <Link className="btn ghost small" href={o.link}>Open</Link>}
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </Card>
   );
 }
