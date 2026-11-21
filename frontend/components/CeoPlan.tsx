@@ -12,7 +12,7 @@ import c from '@/styles/ceo.module.css';
 type Item = {
   id: string; key: string; source: 'alert' | 'books' | 'cash' | 'opportunity' | 'ops'; title: string; why: string | null; steps: string[];
   metric: string | null; direction: 'up' | 'down' | null; baseline: number | null; target: number | null; impact: number | null;
-  priority: number; due_on: string | null; owner: string | null; owner_email: string | null;
+  priority: number; due_on: string | null; owner: string | null; owner_email: string | null; suggested_owner?: string | null; suggested_email?: string | null;
   status: 'open' | 'in_progress' | 'done' | 'dropped'; auto_closed: boolean; link: string | null; done_at: string | null;
   current: number | null; progress: number | null; met: boolean;
   stages?: { n: number; label: string; target: number; by: string; met: boolean }[];
@@ -49,6 +49,10 @@ export default function CeoPlan({ scope = 'all', title = '90-day plan' }: { scop
     try { await rpc('analytics', 'ceo_plan_update', { p_id: it.id, p_patch: patch }); toast.success(done); await load(); }
     catch (err: any) { toast.error('Not saved', { detail: err.message }); }
   });
+  const assignAll = () => busy.run(async () => {
+    try { const r = await rpc<{ assigned: number }>('analytics', 'ceo_plan_assign_suggested'); toast.success(`${r.assigned} action${r.assigned === 1 ? '' : 's'} given an owner`); await load(); }
+    catch (err: any) { toast.error('Not assigned', { detail: err.message }); }
+  });
   const rebuild = () => busy.run(async () => {
     try { const r = await rpc<{ open: number }>('analytics', 'ceo_plan_build'); toast.success(`Plan rebuilt: ${r.open} open actions`); await load(); }
     catch (err: any) { toast.error('Not rebuilt', { detail: err.message }); }
@@ -68,6 +72,9 @@ export default function CeoPlan({ scope = 'all', title = '90-day plan' }: { scop
         <h2>{title}: {live.length} action{live.length === 1 ? '' : 's'}</h2>
         <span style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
           <span className="muted small">{atStake > 0 ? `${money(atStake, plan.base)} at stake` : ''}{metCount ? ` · ${metCount} target${metCount === 1 ? '' : 's'} already met` : ''}</span>
+          {plan.can_act && live.some((x) => !x.owner && x.suggested_owner) && (
+            <button type="button" className="btn ghost small" disabled={busy.busy} onClick={assignAll}>Give owners to {live.filter((x) => !x.owner && x.suggested_owner).length} actions</button>
+          )}
           {plan.can_act && <button type="button" className="btn ghost small" disabled={busy.busy} onClick={rebuild}>Rebuild</button>}
         </span>
       </div>
@@ -107,7 +114,7 @@ export default function CeoPlan({ scope = 'all', title = '90-day plan' }: { scop
                   })()}
                   <p className={c.oppMeta}>
                     {SOURCE[it.source]} · due {it.due_on ? new Date(it.due_on).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) : '—'}
-                    {overdue ? ' (overdue)' : ''}{it.owner_email ? ` · ${it.owner_email}` : ' · no owner yet'}
+                    {overdue ? ' (overdue)' : ''}{it.owner_email ? ` · ${it.owner_email}` : it.suggested_email ? ` · no owner yet (suggested: ${it.suggested_email})` : ' · no owner yet'}
                     {it.steps.length > 0 && <> · <button type="button" className="link" onClick={() => setOpen(open === it.id ? null : it.id)}>{open === it.id ? 'Hide steps' : 'First steps'}</button></>}
                   </p>
                   {open === it.id && <ol className={c.steps}>{it.steps.map((s) => <li key={s}>{s}</li>)}</ol>}

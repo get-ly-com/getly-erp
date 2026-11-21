@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { toast } from '@/components/Toast';
 import AnalyticsNav from '@/components/AnalyticsNav';
 import AppShell, { useAccount } from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -24,6 +25,9 @@ type Results = {
   network: { companies: number; needed?: number; met_pct?: number; actions?: number };
 };
 
+type Since = { ready: boolean; base: string; note?: string; joined?: string; start?: string; now?: string; summary?: string;
+  rows?: { key: string; label: string; start: number; now: number; better: boolean | null }[]; better?: number; worse?: number };
+
 const fmt = (key: string, v: number | null, base: string) => {
   if (v === null || v === undefined) return '—';
   if (key.endsWith('_pct')) return `${v}%`;
@@ -35,11 +39,13 @@ function Review() {
   const account = useAccount();
   const [pack, setPack] = useState<Pack | null>(null);
   const [res, setRes] = useState<Results | null>(null);
+  const [since, setSince] = useState<Since | null>(null);
   const [error, setError] = useState('');
   useEffect(() => {
     if (!account?.tenantId) return;
     Promise.all([rpc<Pack>('analytics', 'review_pack'), rpc<Results>('analytics', 'plan_results')])
       .then(([p, r]) => { setPack(p); setRes(r); }).catch((e) => setError(e.message));
+    rpc<Since>('analytics', 'since_start').then(setSince).catch(() => setSince(null));
   }, [account?.tenantId]);
 
   const head = (
@@ -96,6 +102,29 @@ function Review() {
           </div>
         )}
       </section>
+
+      {since && (
+        <section className="card" aria-label="Since you started on Get-ly">
+          <h2 style={{ marginTop: 0 }}>Since you started on Get-ly</h2>
+          {!since.ready ? <p className="muted">{since.note}</p> : (
+            <>
+              <p style={{ marginTop: 0 }}>{since.summary}</p>
+              <div className={c.tableBox}>
+                <table>
+                  <thead><tr><th>Number</th><th className="num">{since.start ? new Date(`${since.start}T00:00:00`).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : 'Start'}</th><th className="num">Now</th><th>Direction</th></tr></thead>
+                  <tbody>{(since.rows || []).map((m) => (
+                    <tr key={m.key}><td>{m.label}</td><td className="num">{fmt(m.key, m.start, since.base)}</td><td className="num">{fmt(m.key, m.now, since.base)}</td>
+                      <td>{m.better === null ? <span className="muted">No change</span> : m.better ? <span className="badge done">Better</span> : <span className="badge danger">Worse</span>}</td></tr>
+                  ))}</tbody>
+                </table>
+              </div>
+              <p style={{ margin: '8px 0 0' }}>
+                <button type="button" className="btn ghost small" onClick={() => { navigator.clipboard?.writeText(since.summary || '').then(() => toast.success('Summary copied')).catch(() => toast.error('Could not copy')); }}>Copy summary to share</button>
+              </p>
+            </>
+          )}
+        </section>
+      )}
 
       <section className="card" aria-label="Results so far">
         <h2 style={{ marginTop: 0 }}>Results so far</h2>

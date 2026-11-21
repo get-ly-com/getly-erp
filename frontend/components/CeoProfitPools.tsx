@@ -14,11 +14,18 @@ type Pools = {
   options?: { key: string; title: string; impact: number | null; assumption: string; risk: 'low' | 'medium' | 'high' }[];
 };
 const RISK = { low: 'Low risk', medium: 'Some risk', high: 'Risk to manage' };
+type Bridge = { ready: boolean; base: string; change?: number; volume?: number; rate?: number; overheads?: number; profit_now?: number; profit_before?: number;
+  findings?: string[]; top_costs?: { account: string; before: number; now: number; change: number }[] };
+const signed = (v: number | undefined, base: string) => (v === undefined ? '—' : `${v >= 0 ? '+' : '-'}${money(Math.abs(v), base)}`);
 
 export default function CeoProfitPools() {
   const [d, setD] = useState<Pools | null>(null);
   const [more, setMore] = useState(false);
-  useEffect(() => { rpc<Pools>('analytics', 'ceo_profit_pools').then(setD).catch(() => setD(null)); }, []);
+  const [b, setB] = useState<Bridge | null>(null);
+  useEffect(() => {
+    rpc<Pools>('analytics', 'ceo_profit_pools').then(setD).catch(() => setD(null));
+    rpc<Bridge>('analytics', 'ceo_margin_bridge').then(setB).catch(() => setB(null));
+  }, []);
   if (!d) return null;
   if (!d.ready) return <section className="card" aria-label="Where you make money"><h2 style={{ marginTop: 0 }}>Where you make money</h2><p className="muted">{d.note}</p></section>;
 
@@ -29,6 +36,22 @@ export default function CeoProfitPools() {
         <span className="muted small">{money(d.revenue, d.base)} of sales in 12 months{d.costed_share_pct !== undefined ? ` · ${d.costed_share_pct}% with a known cost` : ''}</span>
       </div>
       {d.findings && d.findings.length > 0 && <ul style={{ margin: '8px 0', paddingLeft: 18 }}>{d.findings.map((f) => <li key={f}>{f}</li>)}</ul>}
+      {b && b.ready && (
+        <div style={{ margin: '12px 0' }}>
+          <h3 style={{ margin: '0 0 4px' }}>What moved profit, last 90 days against the 90 before</h3>
+          <div className="stats">
+            <div className="card"><span className="stat-label">Profit change</span><span className="stat-value">{signed(b.change, b.base)}</span>
+              <span className="muted small">{money(b.profit_before, b.base)} to {money(b.profit_now, b.base)}</span></div>
+            <div className="card"><span className="stat-label">Sales volume</span><span className="stat-value">{signed(b.volume, b.base)}</span></div>
+            <div className="card"><span className="stat-label">Margin rate</span><span className="stat-value">{signed(b.rate, b.base)}</span></div>
+            <div className="card"><span className="stat-label">Overheads</span><span className="stat-value">{signed(b.overheads, b.base)}</span></div>
+          </div>
+          {b.findings && b.findings.length > 1 && <ul style={{ margin: '8px 0 0', paddingLeft: 18 }}>{b.findings.slice(1).map((f) => <li key={f}>{f}</li>)}</ul>}
+          {b.top_costs && b.top_costs.length > 1 && (
+            <p className="muted small" style={{ margin: '4px 0 0' }}>Costs that grew most: {b.top_costs.map((t) => `${t.account} ${signed(t.change, b.base)}`).join(' · ')}</p>
+          )}
+        </div>
+      )}
       {d.options && d.options.length > 0 && (
         <>
           <h3 style={{ margin: '12px 0 4px' }}>Strategic options</h3>
