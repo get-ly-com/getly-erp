@@ -1,9 +1,18 @@
 import { RouteError } from '@/lib/serverDb';
 import { minor } from '@/lib/payAdapters';
+import type { CardSaver, ChargeInput, FeeCharge, Gateway, SavedCard, SetupRow, StartInput, Started } from '@/lib/cardSavers/common';
+import { adyenSaver } from '@/lib/cardSavers/adyen';
+import { tapSaver } from '@/lib/cardSavers/tap';
+import { mollieSaver } from '@/lib/cardSavers/mollie';
 
-// Saved cards for no-show and late-cancel fees (migration 981), through the company's OWN Stripe account.
-// Get-ly never sees a card number: Stripe Checkout (setup mode) collects it, Get-ly keeps the customer and
-// payment method ids, and fees are charged off-session with them. Server-side only.
+export type { CardSaver, FeeCharge, Gateway } from '@/lib/cardSavers/common';
+
+// Saved cards for no-show and late-cancel fees (migrations 981 and 1040), through the company's OWN gateway.
+// Get-ly never sees a card number: the gateway's hosted page collects it, Get-ly keeps the gateway's customer
+// and card ids plus brand and last 4, and fees are charged off-session with them. Server-side only.
+// Stripe was first (Checkout in setup mode); Adyen, Tap and Mollie have adapters in lib/cardSavers.
+// Checkout.com, Moyasar, Square and PayPal have no hosted page that saves a card without charging it, and
+// Razorpay needs a 36-hour notice before each charge, so they stay without saved cards.
 
 const STRIPE = 'https://api.stripe.com/v1';
 
@@ -88,8 +97,6 @@ export async function finishCardSetup(secret: string, sessionId: string, expecte
   return { method: String(pm.id), brand: pm.card?.brand || null, last4: pm.card?.last4 || null, exp_month: pm.card?.exp_month || null, exp_year: pm.card?.exp_year || null };
 }
 
-export type FeeCharge = { status: 'charged' | 'needs_customer' | 'failed'; ref: string | null; detail: string | null };
-
 // Charge a fee to the saved card without the customer present. If the bank wants the customer to
 // authenticate (3-D Secure) or declines, the fee falls back to a pay link.
 export async function chargeSavedCard(secret: string, input: {
@@ -119,3 +126,31 @@ export async function chargeSavedCard(secret: string, input: {
   if (r.status === 401 || r.status === 403) return { status: 'failed', ref: null, detail: 'Stripe refused the company’s key. Check it in Shop settings.' };
   return { status: 'failed', ref: pi?.id || null, detail: message || `Stripe error ${r.status}` };
 }
+
+// Stripe as an adapter: the same three calls as before, unchanged
+export const stripeSaver: CardSaver = {
+  name: 'Stripe',
+  async start(gw: Gateway, input: StartInput): Promise<Started> {
+    const s = await startCardSetup(gw.secret, {
+      customer_ref: input.customer_ref, name: input.name, email: input.email, consent: input.consent,
+      // Stripe fills in its own session id
+      success_url: input.return_url.replace(input.setup_id, '{CHECKOUT_SESSION_ID}'),
+      cancel_url: input.cancel_url, booking: input.booking
+    });
+    return { session: s.session, provider_ref: null, url: s.url, customer: s.customer };
+  },
+  async finish(gw: Gateway, setup: SetupRow): Promise<SavedCard | null> {
+    const card = await finishCardSetup(gw.secret, setup.session, setup.customer_ref);
+    return card ? { ...card, agreement: null } : null;
+  },
+  charge(gw: Gateway, input: ChargeInput) {
+    return chargeSavedCard(gw.secret, input);
+  }
+};
+
+const SAVERS: Record<string, CardSaver> = { stripe: stripeSaver, adyen: adyenSaver, tap: tapSaver, mollie: mollieSaver };
+
+// The adapter for a gateway, or null when that gateway can't save cards for later fees.
+// Keep this list the same as scheduler.card_saver_ok (migration 1040).
+export const cardSaverFor = (provider: string | null | undefined): CardSaver | null => (provider && Object.prototype.hasOwnProperty.call(SAVERS, provider) ? SAVERS[provider] : null);
+export const CARD_SAVER_PROVIDERS = Object.keys(SAVERS);

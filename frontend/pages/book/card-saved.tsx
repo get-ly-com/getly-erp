@@ -4,7 +4,7 @@ import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import p from '@/styles/public.module.css';
 
-// Where Stripe sends a visitor after saving a card for their booking. Checks the setup with Stripe and saves it.
+// Where the company's gateway sends a visitor after saving a card for their booking. Checks the setup with the gateway and saves it.
 export default function CardSaved() {
   const router = useRouter();
   const token = typeof router.query.token === 'string' ? router.query.token : '';
@@ -40,7 +40,7 @@ export default function CardSaved() {
                 <p>{error}</p>
               </>
             ) : !info ? (
-              <p role="status">Checking with Stripe…</p>
+              <p role="status">Checking with the payment provider…</p>
             ) : (
               <>
                 <h1>Card saved</h1>

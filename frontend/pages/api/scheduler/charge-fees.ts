@@ -1,13 +1,13 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { timingSafeEqual } from 'crypto';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { chargeSavedCard, type FeeCharge } from '@/lib/savedCards';
-import { RouteError, sendError, userClient } from '@/lib/serverDb';
+import { cardSaverFor, type FeeCharge } from '@/lib/savedCards';
+import { RouteError, appOrigin, sendError, userClient } from '@/lib/serverDb';
 
-// Charges queued no-show and late-cancel fees to saved cards (migration 981). The database wakes this
+// Charges queued no-show and late-cancel fees to saved cards (migrations 981 and 1040), on the gateway each card was saved with. The database wakes this
 // (scheduler.kick_fee_charges, through pg_net, with the X-Einvoice-Key header) whenever a fee is queued;
 // a Vercel cron with "Authorization: Bearer $CRON_SECRET" works too. Fees are claimed in the database so two
-// runs never charge the same fee, and each charge has a Stripe idempotency key.
+// runs never charge the same fee, and each charge has the gateway's idempotency key.
 
 export const config = { maxDuration: 60 };
 
@@ -46,13 +46,14 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         result = { status: 'failed', ref: null, detail: 'Ran out of time; it will be tried again.' };
       } else if (!fee.method_ref || !fee.customer_ref) {
         result = { status: 'needs_customer', ref: null, detail: 'The saved card was removed. Send the customer the pay link.' };
-      } else if (fee.gateway?.provider !== 'stripe' || fee.card_provider !== 'stripe' || fee.gateway?.mode !== fee.card_mode) {
+      } else if (!cardSaverFor(fee.card_provider) || fee.gateway?.provider !== fee.card_provider || fee.gateway?.mode !== fee.card_mode) {
         result = { status: 'needs_customer', ref: null, detail: 'The card was saved with a different payment gateway. Send the customer the pay link.' };
       } else {
         try {
-          result = await chargeSavedCard(fee.gateway.secret, {
+          result = await cardSaverFor(fee.card_provider)!.charge(fee.gateway, {
             amount: Number(fee.amount), currency: fee.currency, customer_ref: fee.customer_ref, method_ref: fee.method_ref,
-            description: fee.description, fee_id: fee.fee_id, attempt: Number(fee.attempt || 1)
+            agreement_ref: fee.agreement_ref || null, description: fee.description, fee_id: fee.fee_id, attempt: Number(fee.attempt || 1),
+            origin: appOrigin(req)
           });
         } catch (err: any) {
           result = { status: 'failed', ref: null, detail: String(err?.message || err).slice(0, 200) };
