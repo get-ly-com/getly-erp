@@ -75,7 +75,7 @@ function Review() {
               <thead><tr><th>Number</th><th className="num">Then</th><th className="num">Now</th><th>Direction</th></tr></thead>
               <tbody>{pack.moves.map((m) => (
                 <tr key={m.key}><td>{m.label}</td><td className="num">{fmt(m.key, m.before, pack.base)}</td><td className="num">{fmt(m.key, m.now, pack.base)}</td>
-                  <td>{m.better === null ? <span className="muted">No change</span> : m.better ? <span className="badge done">Better</span> : <span className="badge danger">Worse</span>}</td></tr>
+                  <td>{m.before === null ? <span className="muted">No earlier figure</span> : m.better === null ? <span className="muted">No change</span> : m.better ? <span className="badge done">Better</span> : <span className="badge danger">Worse</span>}</td></tr>
               ))}</tbody>
             </table>
           </div>
