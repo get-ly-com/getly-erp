@@ -153,6 +153,25 @@ function iyzicoHeaders(ctx: Ctx, path: string, body: string) {
 const paytrToken = (key: string, salt: string, text: string) => createHmac('sha256', key).update(text + salt).digest('base64');
 const form = (fields: Record<string, string | number>) => new URLSearchParams(Object.entries(fields).map(([k, v]) => [k, String(v)])).toString();
 
+
+// ---- SSLCommerz and bKash (Bangladesh) ------------------------------------------------------------------
+const sslBase = (mode: string) => (mode === 'live' ? 'https://securepay.sslcommerz.com' : 'https://sandbox.sslcommerz.com');
+const bkashBase = (mode: string) => (mode === 'live' ? 'https://tokenized.pay.bka.sh/v1.2.0-beta' : 'https://tokenized.sandbox.bka.sh/v1.2.0-beta');
+async function bkashToken(ctx: Ctx) {
+  const { password, app_secret } = jsonSecret(ctx.secret || '', 'bKash', ['password', 'app_secret']);
+  const r = await providerFetch(`${bkashBase(ctx.mode)}/tokenized/checkout/token/grant`, {
+    method: 'POST', headers: json({ username: ctx.config.username, password }),
+    body: JSON.stringify({ app_key: ctx.config.app_key, app_secret })
+  });
+  if (!r.ok || !r.json?.id_token) throw providerError('bKash', { status: r.status, json: { message: r.json?.statusMessage || r.json?.msg, ...r.json } });
+  return r.json.id_token as string;
+}
+const bkashHeaders = (ctx: Ctx, token: string) => json({ Authorization: token, 'X-APP-Key': ctx.config.app_key });
+
+// ---- Paymob (Egypt, plus KSA, UAE, Oman, Pakistan) ----------------------------------------------------
+const PAYMOB_HOST: Record<string, string> = { egypt: 'accept.paymob.com', ksa: 'ksa.paymob.com', uae: 'uae.paymob.com', oman: 'oman.paymob.com', pakistan: 'pakistan.paymob.com' };
+const paymobBase = (ctx: Ctx) => `https://${PAYMOB_HOST[ctx.config.region] || PAYMOB_HOST.egypt}`;
+
 // ---- Start ----------------------------------------------------------------------------------
 export async function startPayment(ctx: Ctx, input: StartInput): Promise<Started> {
   const { amount, currency, reference, description, origin } = input;
@@ -409,6 +428,54 @@ export async function startPayment(ctx: Ctx, input: StartInput): Promise<Started
       if (!r.ok || r.json?.status !== 'success' || !r.json?.token) throw providerError('PayTR', { status: r.status, json: { message: r.json?.reason, ...r.json } });
       return { status: 'pending', provider_ref: oid, pay_url: `https://www.paytr.com/odeme/guvenli/${r.json.token}`, detail: null };
     }
+    case 'sslcommerz': {
+      // SSLCommerz posts the customer back, so the return goes through our redirect helper
+      const backUrl = input.return_url ? `${input.origin}/api/paylink/back?to=${encodeURIComponent(input.return_url)}` : back(input);
+      const tran = reference.replace(/[^A-Za-z0-9_-]/g, '').slice(0, 30);
+      const r = await providerFetch(`${sslBase(ctx.mode)}/gwprocess/v4/api.php`, {
+        method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
+        body: form({
+          store_id: ctx.config.store_id, store_passwd: secret, total_amount: amount.toFixed(2), currency, tran_id: tran,
+          success_url: backUrl, fail_url: backUrl, cancel_url: backUrl,
+          cus_name: (input.customer_name || 'Customer').slice(0, 50), cus_email: input.customer_email || ctx.config.email || 'customer@example.com',
+          cus_add1: 'Dhaka', cus_city: 'Dhaka', cus_country: 'Bangladesh', cus_phone: ctx.config.phone || '01700000000',
+          shipping_method: 'NO', product_name: description.slice(0, 100), product_category: 'Invoice', product_profile: 'non-physical-goods'
+        })
+      });
+      if (!r.ok || String(r.json?.status).toUpperCase() !== 'SUCCESS' || !r.json?.GatewayPageURL) throw providerError('SSLCommerz', { status: r.status, json: { message: r.json?.failedreason, ...r.json } });
+      return { status: 'pending', provider_ref: tran, pay_url: r.json.GatewayPageURL, detail: null };
+    }
+    case 'bkash': {
+      const token = await bkashToken(ctx);
+      const r = await providerFetch(`${bkashBase(ctx.mode)}/tokenized/checkout/create`, {
+        method: 'POST', headers: bkashHeaders(ctx, token),
+        body: JSON.stringify({
+          mode: '0011', payerReference: reference.slice(0, 50), intent: 'sale', currency, amount: amount.toFixed(2),
+          merchantInvoiceNumber: reference.slice(0, 50),
+          // bKash adds ?paymentID=…&status=… to this URL; our redirect helper only keeps the pay page
+          callbackURL: input.return_url ? `${input.origin}/api/paylink/back?to=${encodeURIComponent(input.return_url)}` : back(input)
+        })
+      });
+      if (!r.ok || !r.json?.paymentID || !r.json?.bkashURL) throw providerError('bKash', { status: r.status, json: { message: r.json?.statusMessage, ...r.json } });
+      return { status: 'pending', provider_ref: r.json.paymentID, pay_url: r.json.bkashURL, detail: null };
+    }
+    case 'paymob': {
+      const { secret_key } = jsonSecret(secret, 'Paymob', ['secret_key', 'api_key']);
+      const [first, ...rest] = String(input.customer_name || ctx.company || 'Customer').trim().split(/\s+/);
+      const country = ({ egypt: 'EG', ksa: 'SA', uae: 'AE', oman: 'OM', pakistan: 'PK' } as Record<string, string>)[ctx.config.region || 'egypt'] || 'EG';
+      const r = await providerFetch(`${paymobBase(ctx)}/v1/intention/`, {
+        method: 'POST', headers: json({ Authorization: `Token ${secret_key}` }),
+        body: JSON.stringify({
+          amount: minor(amount, currency), currency, payment_methods: [Number(ctx.config.integration_id)],
+          items: [{ name: description.slice(0, 50), amount: minor(amount, currency), description: description.slice(0, 100), quantity: 1 }],
+          billing_data: { first_name: first.slice(0, 50), last_name: rest.join(' ').slice(0, 50) || 'NA', email: input.customer_email || ctx.config.email || 'customer@example.com',
+            phone_number: ctx.config.phone || '+200000000000', apartment: 'NA', street: 'NA', building: 'NA', floor: 'NA', city: 'NA', state: 'NA', country },
+          special_reference: reference, redirection_url: back(input)
+        })
+      });
+      if (!r.ok || !r.json?.client_secret) throw providerError('Paymob', { status: r.status, json: { message: r.json?.detail, ...r.json } });
+      return { status: 'pending', provider_ref: reference, pay_url: `${paymobBase(ctx)}/unifiedcheckout/?publicKey=${encodeURIComponent(ctx.config.public_key)}&clientSecret=${encodeURIComponent(r.json.client_secret)}`, detail: null };
+    }
     default:
       throw new RouteError('This payment provider isn’t built in');
   }
@@ -592,17 +659,54 @@ export async function checkPayment(ctx: Ctx, ref: string): Promise<Checked> {
       // Only a completed payment comes back as success; anything else means not paid (yet)
       return { status: r.json?.status === 'success' && Number(r.json?.payment_amount ?? r.json?.payment_total ?? 0) > 0 ? 'approved' : 'pending', detail: null };
     }
+    case 'sslcommerz': {
+      const q = new URLSearchParams({ tran_id: ref, store_id: ctx.config.store_id, store_passwd: secret, format: 'json' });
+      const r = await providerFetch(`${sslBase(ctx.mode)}/validator/api/merchantTransIDvalidationAPI.php?${q}`, { headers: { Accept: 'application/json' } });
+      if (!r.ok) throw providerError('SSLCommerz', r);
+      const rows: any[] = r.json?.element || [];
+      if (rows.some((e) => ['VALID', 'VALIDATED'].includes(String(e.status).toUpperCase()))) return { status: 'approved', detail: null };
+      return { status: 'pending', detail: null };
+    }
+    case 'bkash': {
+      const token = await bkashToken(ctx);
+      const base = bkashBase(ctx.mode);
+      const ask = () => providerFetch(`${base}/tokenized/checkout/payment/status`, { method: 'POST', headers: bkashHeaders(ctx, token), body: JSON.stringify({ paymentID: ref }) });
+      let r = await ask();
+      if (!r.ok) throw providerError('bKash', r);
+      // The customer approved in the bKash app: take the money now
+      if (String(r.json?.transactionStatus) === 'Initiated' || String(r.json?.transactionStatus) === 'Authorized') {
+        await providerFetch(`${base}/tokenized/checkout/execute`, { method: 'POST', headers: bkashHeaders(ctx, token), body: JSON.stringify({ paymentID: ref }) });
+        r = await ask();
+      }
+      const s = String(r.json?.transactionStatus || '');
+      if (s === 'Completed') return { status: 'approved', detail: null };
+      if (s === 'Failed' || s === 'Cancelled' || s === 'Expired') return { status: 'cancelled', detail: null };
+      return { status: 'pending', detail: null };
+    }
+    case 'paymob': {
+      const { api_key } = jsonSecret(secret, 'Paymob', ['secret_key', 'api_key']);
+      const base = paymobBase(ctx);
+      const auth = await providerFetch(`${base}/api/auth/tokens`, { method: 'POST', headers: json({}), body: JSON.stringify({ api_key }) });
+      if (!auth.ok || !auth.json?.token) throw providerError('Paymob', auth);
+      const r = await providerFetch(`${base}/api/ecommerce/orders/transaction_inquiry`, {
+        method: 'POST', headers: json({ Authorization: `Bearer ${auth.json.token}` }), body: JSON.stringify({ merchant_order_id: ref })
+      });
+      if (r.status === 404) return { status: 'pending', detail: null };
+      if (!r.ok) throw providerError('Paymob', r);
+      if (r.json?.success === true && r.json?.pending === false && !r.json?.is_voided && !r.json?.is_refunded) return { status: 'approved', detail: null };
+      return { status: 'pending', detail: null };
+    }
     default:
       throw new RouteError('This payment provider isn’t built in');
   }
 }
 
 export const BUILT_IN = new Set(['stripe', 'razorpay', 'paystack', 'flutterwave', 'mpesa', 'mercadopago', 'xendit', 'moyasar', 'sumup', 'adyen',
-  'paypal', 'mollie', 'square', 'tap', 'paytabs', 'checkout', 'dlocal', 'iyzico', 'paytr', 'custom']);
+  'paypal', 'mollie', 'square', 'tap', 'paytabs', 'checkout', 'dlocal', 'iyzico', 'paytr', 'sslcommerz', 'bkash', 'paymob', 'custom']);
 
 // Names customers see on the pay page
 export const GATEWAY_NAME: Record<string, string> = {
   stripe: 'Stripe', razorpay: 'Razorpay', paystack: 'Paystack', flutterwave: 'Flutterwave', mpesa: 'M-Pesa', mercadopago: 'Mercado Pago',
   xendit: 'Xendit', moyasar: 'Moyasar', sumup: 'SumUp', adyen: 'Adyen', paypal: 'PayPal', mollie: 'Mollie', square: 'Square',
-  tap: 'Tap', paytabs: 'PayTabs', checkout: 'Checkout.com', dlocal: 'dLocal', iyzico: 'iyzico', paytr: 'PayTR', custom: 'our payment partner'
+  tap: 'Tap', paytabs: 'PayTabs', checkout: 'Checkout.com', dlocal: 'dLocal', iyzico: 'iyzico', paytr: 'PayTR', sslcommerz: 'SSLCommerz', bkash: 'bKash', paymob: 'Paymob', custom: 'our payment partner'
 };

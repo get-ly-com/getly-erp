@@ -16,6 +16,14 @@ type Data = {
   partners: Partner[];
 };
 
+// Gateways that keep two secrets together: the main secret box, then a second one
+const TWO_KEYS: Record<string, { fields: [string, string]; first: string; second: string }> = {
+  dlocal: { fields: ['trans_key', 'secret_key'], first: 'X-Trans-Key', second: 'Secret key' },
+  paytr: { fields: ['merchant_key', 'merchant_salt'], first: 'Merchant key', second: 'Merchant salt' },
+  bkash: { fields: ['password', 'app_secret'], first: 'Password', second: 'App secret' },
+  paymob: { fields: ['secret_key', 'api_key'], first: 'Secret key', second: 'API key' }
+};
+
 const METHOD: Record<string, string> = { card_present: 'card reader', pay_link: 'pay link', qr: 'QR', wallet: 'wallet', mobile_money: 'mobile money' };
 
 export default function CardConnector({ canManage }: { canManage: boolean }) {
@@ -24,7 +32,8 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
   const [form, setForm] = useState({ provider: 'test', partner: '', mode: 'test' as 'test' | 'live', key_id: '', create_url: '', status_url: '', auth_header: 'Authorization', secret: '',
     email: '', consumer_key: '', shortcode: '', kind: 'paybill', party_b: '', passkey: '', merchant_code: '', merchant_account: '', live_prefix: '',
     client_id: '', location_id: '', profile_id: '', region: 'sa', country: '', processing_channel_id: '',
-    login: '', api_key: '', merchant_id: '', extra_secret: '' });
+    login: '', api_key: '', merchant_id: '', extra_secret: '',
+    store_id: '', username: '', app_key: '', public_key: '', integration_id: '', paymob_region: 'egypt' });
   const { busy, run } = useSubmit();
 
   const load = () => rpc<Data>('commerce', 'card_connector').then((d) => {
@@ -35,7 +44,9 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
       merchant_code: c.config.merchant_code || '', merchant_account: c.config.merchant_account || '', live_prefix: c.config.live_prefix || '',
       client_id: c.config.client_id || '', location_id: c.config.location_id || '', profile_id: c.config.profile_id || '', region: c.config.region || 'sa',
       country: c.config.country || '', processing_channel_id: c.config.processing_channel_id || '',
-      login: c.config.login || '', api_key: c.config.api_key || '', merchant_id: c.config.merchant_id || '', extra_secret: '' });
+      login: c.config.login || '', api_key: c.config.api_key || '', merchant_id: c.config.merchant_id || '', extra_secret: '',
+      store_id: c.config.store_id || '', username: c.config.username || '', app_key: c.config.app_key || '', public_key: c.config.public_key || '',
+      integration_id: c.config.integration_id || '', paymob_region: c.config.region || 'egypt' });
   }).catch((err) => setError(err.message));
   useEffect(() => { load(); }, []);
 
@@ -66,6 +77,9 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
           : form.provider === 'dlocal' ? { login: form.login.trim(), country: form.country.trim().toUpperCase() }
           : form.provider === 'iyzico' ? { api_key: form.api_key.trim() }
           : form.provider === 'paytr' ? { merchant_id: form.merchant_id.trim() }
+          : form.provider === 'sslcommerz' ? { store_id: form.store_id.trim() }
+          : form.provider === 'bkash' ? { username: form.username.trim(), app_key: form.app_key.trim() }
+          : form.provider === 'paymob' ? { public_key: form.public_key.trim(), integration_id: form.integration_id.trim(), region: form.paymob_region }
           : form.provider === 'checkout' ? { country: form.country.trim().toUpperCase(), ...(form.processing_channel_id.trim() ? { processing_channel_id: form.processing_channel_id.trim() } : {}) } : {};
         // M-Pesa keeps two secrets together; both are needed whenever one changes
         let secret: string | null = form.secret ? form.secret : null;
@@ -74,9 +88,10 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
           secret = JSON.stringify({ consumer_secret: form.secret, passkey: form.passkey });
         }
         // dLocal and PayTR also keep two secrets together
-        if ((form.provider === 'dlocal' || form.provider === 'paytr') && (form.secret || form.extra_secret)) {
+        if (TWO_KEYS[form.provider] && (form.secret || form.extra_secret)) {
           if (!form.secret || !form.extra_secret) throw new Error('Enter both keys');
-          secret = JSON.stringify(form.provider === 'dlocal' ? { trans_key: form.secret.trim(), secret_key: form.extra_secret.trim() } : { merchant_key: form.secret.trim(), merchant_salt: form.extra_secret.trim() });
+          const [a, b] = TWO_KEYS[form.provider].fields;
+          secret = JSON.stringify({ [a]: form.secret.trim(), [b]: form.extra_secret.trim() });
         }
         await rpc('commerce', 'save_card_connector', {
           p_provider: form.provider, p_mode: form.provider === 'test' ? 'test' : form.mode, p_config: config,
@@ -159,6 +174,9 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
                 <option value="dlocal">dLocal (Pakistan, Turkey and 35+ markets)</option>
                 <option value="iyzico">iyzico (Turkey)</option>
                 <option value="paytr">PayTR (Turkey)</option>
+                <option value="sslcommerz">SSLCommerz (Bangladesh)</option>
+                <option value="bkash">bKash (Bangladesh)</option>
+                <option value="paymob">Paymob (Egypt, Gulf, Pakistan)</option>
                 <option value="custom">Your own API (any aggregator or bank)</option>
               </select>
             </label>
@@ -220,8 +238,23 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
             )}
             {form.provider === 'iyzico' && <label>API key<input id="card-api-key" placeholder={form.mode === 'test' ? 'sandbox-…' : ''} value={form.api_key} onChange={(e) => setForm({ ...form, api_key: e.target.value })} /></label>}
             {form.provider === 'paytr' && <label>Merchant id<input id="card-merchant-id" inputMode="numeric" value={form.merchant_id} onChange={(e) => setForm({ ...form, merchant_id: e.target.value })} /></label>}
-            {(form.provider === 'dlocal' || form.provider === 'paytr') && (
-              <label>{form.provider === 'dlocal' ? 'Secret key' : 'Merchant salt'}
+            {form.provider === 'sslcommerz' && <label>Store id<input id="card-store-id" value={form.store_id} onChange={(e) => setForm({ ...form, store_id: e.target.value })} /></label>}
+            {form.provider === 'bkash' && (
+              <>
+                <label>Username<input id="card-username" value={form.username} onChange={(e) => setForm({ ...form, username: e.target.value })} /></label>
+                <label>App key<input id="card-app-key" value={form.app_key} onChange={(e) => setForm({ ...form, app_key: e.target.value })} /></label>
+              </>
+            )}
+            {form.provider === 'paymob' && (
+              <>
+                <label>Public key<input id="card-public-key" value={form.public_key} onChange={(e) => setForm({ ...form, public_key: e.target.value })} /></label>
+                <label>Card integration id<input id="card-integration-id" inputMode="numeric" value={form.integration_id} onChange={(e) => setForm({ ...form, integration_id: e.target.value })} /></label>
+                <label>Region<select id="card-paymob-region" value={form.paymob_region} onChange={(e) => setForm({ ...form, paymob_region: e.target.value })}>
+                  <option value="egypt">Egypt</option><option value="ksa">Saudi Arabia</option><option value="uae">UAE</option><option value="oman">Oman</option><option value="pakistan">Pakistan</option></select></label>
+              </>
+            )}
+            {TWO_KEYS[form.provider] && (
+              <label>{TWO_KEYS[form.provider].second}
                 <input id="card-extra-secret" type="password" autoComplete="off" placeholder={c?.has_secret && c.provider === form.provider ? 'Saved. Type both to replace' : ''} value={form.extra_secret} onChange={(e) => setForm({ ...form, extra_secret: e.target.value })} />
               </label>
             )}
@@ -234,7 +267,7 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
               </>
             )}
             {needsSecret && (
-              <label>{form.provider === 'custom' ? 'Auth header value' : form.provider === 'mpesa' ? 'Consumer secret' : form.provider === 'mercadopago' ? 'Access token' : form.provider === 'sumup' || form.provider === 'adyen' || form.provider === 'mollie' ? 'API key' : form.provider === 'paypal' ? 'Client secret' : form.provider === 'square' ? 'Access token' : form.provider === 'paytabs' ? 'Server key' : form.provider === 'dlocal' ? 'X-Trans-Key' : form.provider === 'paytr' ? 'Merchant key' : 'Secret key'}
+              <label>{form.provider === 'custom' ? 'Auth header value' : form.provider === 'mpesa' ? 'Consumer secret' : form.provider === 'mercadopago' ? 'Access token' : form.provider === 'sumup' || form.provider === 'adyen' || form.provider === 'mollie' ? 'API key' : form.provider === 'paypal' ? 'Client secret' : form.provider === 'square' ? 'Access token' : form.provider === 'paytabs' ? 'Server key' : TWO_KEYS[form.provider] ? TWO_KEYS[form.provider].first : form.provider === 'sslcommerz' ? 'Store password' : 'Secret key'}
                 <input id="card-secret" type="password" autoComplete="off" placeholder={c?.has_secret && c.provider === form.provider ? 'Saved. Type a new one to replace it' : form.provider === 'stripe' ? `sk_${form.mode}_…` : ''}
                   value={form.secret} onChange={(e) => setForm({ ...form, secret: e.target.value })} />
               </label>
