@@ -288,3 +288,4 @@ grant execute on function analytics.ops_cause(uuid, text), analytics.coo_overvie
 -- "97% of the total is 31 to 60 days"; "None of the 3 has a technician set"; amounts carry the currency. ops_causes
 -- rewrites "3 of 3" as "All 3" and "1 of 1 were" as "It was"; the duplicate no-supplier finding is gone.
 -- 939c (applied): operations stages are paced by the week (7 days a stage), others by the month; "All of it is ...".
+-- 939d (applied): the age dimension of overdue invoices and bills is named 'Days overdue' (heading 'By days overdue').
