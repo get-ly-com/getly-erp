@@ -10,7 +10,9 @@ import HrNav from '@/components/HrNav';
 import Icon from '@/components/Icon';
 import Skeleton, { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
+import { MobileLeaveForm } from '@/components/MobileForms';
 import { api, today } from '@/lib/api';
+import { isOfflineNow, keepCopy, queueStaff, readCopy, useStaffQueue } from '@/lib/offlineStaff';
 import { usePrefill } from '@/lib/prefill';
 import { plural } from '@/lib/format';
 import { store } from '@/lib/ui';
@@ -54,6 +56,11 @@ function LeaveApp() {
   const [decided, setDecided] = useState<Record<string, 'approved' | 'rejected' | 'leaving'>>({});
   const latest = useRef(0);
   const cleared = useRef(false);
+  const [savedAt, setSavedAt] = useState<number | null>(null);
+  const [types, setTypes] = useState<any[]>([]);
+  const queue = useStaffQueue();
+  const queuedLeave = queue.ops.filter((op) => op.kind === 'leave');
+  const queuedDecisions = queue.ops.filter((op) => op.kind === 'decision' && op.args.kind === 'leave');
 
   const load = async () => {
     // Only the newest load is shown, so a quick change of filter can't be overwritten by an older answer
@@ -76,7 +83,21 @@ function LeaveApp() {
       setMe(mine);
       setManager(summary.is_manager);
       setError('');
+      setSavedAt(null);
+      const kinds = await api.get('/api/hr/leave-types').catch(() => null);
+      if (kinds) setTypes(kinds);
+      if (!filter) keepCopy('hr-leave', { rows, waiting: waiting ?? rows, away, staff, mine, manager: summary.is_manager, types: kinds || [] });
     } catch (err: any) {
+      // No signal: show the last copy; requests and decisions are kept on the phone until it's back
+      const kept = readCopy('hr-leave');
+      if (ticket === latest.current && isOfflineNow() && kept) {
+        const v = kept.value;
+        setRequests(filter ? (v.rows || []).filter((row: any) => row.status === filter) : v.rows || []);
+        setPending(v.waiting || []); setOut(v.away || []); setPeople(v.staff || []); setMe(v.mine); setManager(Boolean(v.manager)); setTypes(v.types || []);
+        setSavedAt(kept.at);
+        setError('');
+        return;
+      }
       setError(err.message);
     }
   };
@@ -84,6 +105,9 @@ function LeaveApp() {
   useEffect(() => {
     load();
   }, [filter]);
+  useEffect(() => {
+    if (queue.online && savedAt) load();
+  }, [queue.online]);
 
   const { busy, run: once } = useSubmit();
   // One action at a time, so a double click cannot repeat it
@@ -101,8 +125,17 @@ function LeaveApp() {
   const decide = async (row: any, status: 'approved' | 'rejected') => {
     const note = status === 'rejected' ? window.prompt('Reason for saying no (optional)') : '';
     if (note === null) return;
-    setDecided((current) => ({ ...current, [row.id]: status }));
     const name = fullName(row.employee);
+    if (!queue.online || savedAt) {
+      try {
+        await queueStaff('decision', { kind: 'leave', id: row.id, status, note }, `${status === 'approved' ? 'Approve' : 'Decline'} leave: ${name}, ${shortDates(row)}`);
+        toast.info(status === 'approved' ? 'Approval saved on this phone' : 'Decline saved on this phone', { detail: 'It is applied when you’re back online. If someone else decides first, you’ll be told.' });
+      } catch (err: any) {
+        toast.error('That did not go through', { detail: err.message });
+      }
+      return;
+    }
+    setDecided((current) => ({ ...current, [row.id]: status }));
     // The card shows its tick while the list reloads, then slides away
     const done = await once(async () => {
       try {
@@ -138,7 +171,8 @@ function LeaveApp() {
   // From the command palette: a filled-in leave request to check
   usePrefill('leave', requests !== null && askable.length > 0, (fields) => { setPrefilled({ ...fields, _prepared: true }); setAsking(true); });
 
-  const cards = pending.filter((row) => row.status === 'pending' && canDecide(row));
+  const queuedIds = new Set(queuedDecisions.map((op) => op.args.id));
+  const cards = pending.filter((row) => row.status === 'pending' && canDecide(row) && !queuedIds.has(row.id));
   const stillOpen = cards.filter((row) => !decided[row.id]);
   const ready = requests !== null;
   const allDecided = ready && decides && cards.length === 0;
@@ -167,6 +201,16 @@ function LeaveApp() {
       </div>
 
       {error && <ErrorNotice message={error} onRetry={() => load()} />}
+      {savedAt && <p className="muted small" role="status">No signal. Showing leave as it was {new Date(savedAt).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}. Requests and decisions are kept on this phone and sent when you’re back online.</p>}
+      {(queuedLeave.length > 0 || queuedDecisions.length > 0) && (
+        <div className="card">
+          <h2>Waiting to send <span className="count-pill">{queuedLeave.length + queuedDecisions.length}</span></h2>
+          <ul className="small" style={{ margin: 0, paddingLeft: 18 }}>
+            {[...queuedLeave, ...queuedDecisions].map((op) => <li key={op.id}>{op.label}</li>)}
+          </ul>
+          {queue.online && <div className="form-actions"><button onClick={() => queue.flush().then(() => load())}>Send now</button></div>}
+        </div>
+      )}
 
       {!ready ? (
         <div className="stack" aria-hidden="true"><Skeleton height={76} radius={12} /><Skeleton height={76} radius={12} /></div>
@@ -265,7 +309,10 @@ function LeaveApp() {
         <p className="muted small">You see your own requests, your team&apos;s if you manage people, and everyone&apos;s if you&apos;re an owner or admin. Others see only that someone is away.</p>
       </div>
 
-      {asking && (
+      {asking && (!queue.online || savedAt) && me?.employee && (
+        <MobileLeaveForm employee={me.employee} types={types} balances={me.balances} onClose={() => setAsking(false)} onDone={(queued) => { if (!queued) load(); }} />
+      )}
+      {asking && queue.online && !savedAt && (
         <LeaveForm people={askable} employeeId={manager ? undefined : mineId} initial={prefilled || undefined} onClose={() => { setAsking(false); setPrefilled(null); }}
           onSaved={async () => { await load(); toast.success('Leave requested', { detail: 'It is waiting for a decision.' }); }} />
       )}

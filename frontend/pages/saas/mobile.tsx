@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { PageHead } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
-import EmptyState from '@/components/EmptyState';
 import InstallAppButton from '@/components/InstallAppButton';
+import MobileHome from '@/components/MobileHome';
 import { SkeletonStats } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
@@ -13,8 +13,37 @@ import { currentSubscription, disablePush, enablePush, pushSupported } from '@/l
 import useSubmit from '@/lib/useSubmit';
 import m from '@/styles/marketing.module.css';
 
+// The phone home. Opened with no signal, the full app shell can't check the account, so the
+// home is shown in a plain frame from what was kept on the phone; everything on it still works.
 export default function MobileApp() {
-  return <AppShell><MobileAppScreen /></AppShell>;
+  const [offlineStart, setOfflineStart] = useState<boolean | null>(null);
+  useEffect(() => { setOfflineStart(typeof navigator !== 'undefined' && navigator.onLine === false); }, []);
+  if (offlineStart === null) return null;
+  if (offlineStart) {
+    return (
+      <main style={{ minHeight: '100vh', background: 'var(--bg)', padding: '16px' }}>
+        <div style={{ maxWidth: 640, margin: '0 auto 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <strong style={{ fontSize: 'var(--text-lg)' }}>Get-ly</strong>
+          <button className="ghost small" onClick={() => window.location.reload()}>Reload</button>
+        </div>
+        <MobileHome />
+      </main>
+    );
+  }
+  return <AppShell><MobilePage /></AppShell>;
+}
+
+function MobilePage() {
+  return (
+    <div className="stack">
+      <PageHead title="Phone home" line="The things you do every day, in big buttons. They work with no signal and send when you’re back online." />
+      <MobileHome />
+      <details style={{ marginTop: 'var(--s-4)' }}>
+        <summary style={{ cursor: 'pointer', fontWeight: 600 }}>Install the app and notifications</summary>
+        <div style={{ marginTop: 'var(--s-3)' }}><MobileAppScreen /></div>
+      </details>
+    </div>
+  );
 }
 
 type Status = {
@@ -77,7 +106,8 @@ function MobileAppScreen() {
     } catch (err: any) { toast.error('That didn’t work', { detail: err.message }); }
   });
 
-  const head = <PageHead title="Mobile app" line="Get-ly installs on your phone or computer like an app, keeps working for clock-ins and field jobs with no signal, and can send you notifications." />;
+  const head = null;
+  if (!online && !status) return <p className="muted">Install and notification settings need signal.</p>;
   if (error) return <div className="stack">{head}<ErrorNotice title="This didn’t load" message={error} onRetry={load} /></div>;
   if (!status) return <div className="stack">{head}<SkeletonStats count={3} /></div>;
 
@@ -105,7 +135,7 @@ function MobileAppScreen() {
 
         <section className="card">
           <h3 className={m.title}>Works offline</h3>
-          <p className="muted" style={{ marginTop: 0 }}>With no signal you can still <Link href="/saas/hr/attendance">clock in and out</Link> and mark <Link href="/saas/field/my-jobs">field jobs</Link> as on the way, arrived or completed. Each update keeps the time you made it and is sent once you’re back online. Sending twice never counts twice.</p>
+          <p className="muted" style={{ marginTop: 0 }}>With no signal you can still <Link href="/saas/hr/attendance">clock in and out</Link>, claim an expense with its receipt photo, ask for leave, decide leave and expense approvals, read your last 3 payslips, and mark <Link href="/saas/field/my-jobs">field jobs</Link> as on the way, arrived or completed. Each update keeps the time you made it and is sent once you’re back online. Sending twice never counts twice.</p>
           <div className="stats">
             <div className="card"><div className="stat-label">Right now</div><div className="stat-value">{online ? 'Online' : 'Offline'}</div></div>
             <div className="card"><div className="stat-label">Waiting to send</div><div className="stat-value">{pending.length}</div></div>

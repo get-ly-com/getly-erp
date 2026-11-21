@@ -1,0 +1,63 @@
+/* Phone home (/saas/mobile) and the offline staff forms */
+
+.home { display: flex; flex-direction: column; gap: var(--s-4); max-width: 640px; width: 100%; margin: 0 auto; }
+
+.status { display: flex; align-items: center; gap: var(--s-2); flex-wrap: wrap; }
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--r-full); font-size: var(--text-sm); font-weight: 600; }
+.badge::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.online { background: var(--good-soft); color: var(--good); }
+.offline { background: var(--warn-soft); color: var(--warn); }
+.waiting { background: var(--info-soft); color: var(--info); }
+
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
+.tile {
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: var(--s-2);
+  min-height: 112px; padding: var(--s-4); border-radius: var(--r-lg); border: 1px solid var(--border);
+  background: var(--card); color: var(--text); text-align: left; font: inherit; cursor: pointer;
+  box-shadow: var(--shadow-xs); transition: transform var(--dur-1) var(--ease-out), box-shadow var(--dur-1) var(--ease-out);
+}
+.tile:hover { box-shadow: var(--shadow-sm); }
+.tile:active { transform: scale(0.98); }
+.tile:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ring); }
+.tile strong { font-size: var(--text-lg); line-height: var(--leading-tight); }
+.tile small { color: var(--muted); font-size: var(--text-sm); }
+.tileIcon { display: inline-flex; width: 40px; height: 40px; align-items: center; justify-content: center; border-radius: var(--r-md); background: var(--accent-soft); color: var(--accent-text); }
+.tileWide { grid-column: 1 / -1; }
+.clockIn .tileIcon { background: var(--good-soft); color: var(--good); }
+.clockOut .tileIcon { background: var(--warn-soft); color: var(--warn); }
+.count { margin-left: auto; min-width: 24px; padding: 0 8px; border-radius: var(--r-full); background: var(--accent); color: var(--on-solid); font-size: var(--text-sm); font-weight: 700; text-align: center; line-height: 24px; }
+.tileTop { display: flex; width: 100%; align-items: center; }
+
+.list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s-2); }
+.item { display: flex; gap: var(--s-3); align-items: flex-start; justify-content: space-between; padding: var(--s-3); border: 1px solid var(--border); border-radius: var(--r-md); background: var(--card); }
+.item > div { min-width: 0; }
+.item strong { display: block; overflow-wrap: anywhere; }
+.itemActions { display: flex; gap: var(--s-2); flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
+.itemActions button { min-height: 44px; min-width: 44px; }
+.noteOk { border-left: 4px solid var(--good); }
+.noteInfo { border-left: 4px solid var(--info); }
+.noteError { border-left: 4px solid var(--danger); }
+.queued { border-style: dashed; }
+
+.photoRow { display: flex; gap: var(--s-2); flex-wrap: wrap; }
+.photoButton { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; padding: 0 var(--s-4); border-radius: var(--r-md); border: 1px solid var(--border-strong); background: var(--surface); cursor: pointer; font-weight: 600; }
+.photoButton input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+.photoButton:focus-within { box-shadow: 0 0 0 3px var(--ring); }
+.preview { display: flex; align-items: center; gap: var(--s-3); margin-top: var(--s-2); }
+.preview img { width: 72px; height: 72px; object-fit: cover; border-radius: var(--r-sm); border: 1px solid var(--border); }
+
+.slip { display: grid; grid-template-columns: 1fr auto; gap: 6px var(--s-3); margin: 0; }
+.slip dt { color: var(--text-2); }
+.slip dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.slipNet { font-weight: 700; font-size: var(--text-lg); border-top: 1px solid var(--border); padding-top: 6px; }
+
+.back { align-self: flex-start; }
+.form { display: flex; flex-direction: column; gap: var(--s-3); }
+.form label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+.form input, .form select, .form textarea { min-height: 44px; font-size: 16px; }
+.formActions { display: flex; gap: var(--s-2); flex-wrap: wrap; }
+.formActions button { min-height: 48px; flex: 1 1 140px; }
+
+@media (max-width: 360px) {
+  .tiles { grid-template-columns: 1fr; }
+}

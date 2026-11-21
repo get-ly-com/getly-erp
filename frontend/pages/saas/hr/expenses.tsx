@@ -10,7 +10,9 @@ import { ExpenseForm, openReceipt } from '@/components/HrWork';
 import Icon from '@/components/Icon';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
+import { MobileExpenseForm } from '@/components/MobileForms';
 import { api, formatDate, money, today } from '@/lib/api';
+import { isOfflineNow, keepCopy, readCopy, useStaffQueue } from '@/lib/offlineStaff';
 import styles from '@/styles/hr.module.css';
 
 export default function Expenses() {
@@ -34,6 +36,9 @@ function ExpensesApp() {
   const [payment, setPayment] = useState({ account_id: '', date: today() });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [savedAt, setSavedAt] = useState<number | null>(null);
+  const staff = useStaffQueue();
+  const queuedClaims = staff.ops.filter((op) => op.kind === 'expense');
 
   const manager = role === 'owner' || role === 'admin';
   const handles = manager || role === 'accountant';
@@ -50,6 +55,8 @@ function ExpensesApp() {
       setCategories(kinds);
       setClaims(rows);
       setError('');
+      setSavedAt(null);
+      keepCopy('hr-expenses', { role: account.tenant.role, tenantId: account.tenant.id, mine: me.employee, people: directory, categories: kinds, claims: rows });
       if (['owner', 'admin', 'accountant'].includes(account.tenant.role) && !accounts.length) {
         const ledger = await api.get('/api/accounting/accounts').catch(() => []);
         const cash = ledger.filter((row: any) => row.is_cash && row.is_active !== false);
@@ -57,6 +64,15 @@ function ExpensesApp() {
         setPayment((current) => ({ ...current, account_id: current.account_id || cash[0]?.id || '' }));
       }
     } catch (err: any) {
+      // No signal: show the last copy, and new claims are kept on the phone until it's back
+      const kept = readCopy('hr-expenses');
+      if (isOfflineNow() && kept) {
+        const v = kept.value;
+        setRole(v.role); setTenantId(v.tenantId); setMine(v.mine); setPeople(v.people || []); setCategories(v.categories || []); setClaims(v.claims || []);
+        setSavedAt(kept.at);
+        setError('');
+        return;
+      }
       setError(err.message);
     }
   };
@@ -64,6 +80,9 @@ function ExpensesApp() {
   useEffect(() => {
     load();
   }, []);
+  useEffect(() => {
+    if (staff.online && savedAt) load();
+  }, [staff.online]);
 
   const act = async (work: () => Promise<unknown>, done?: { title: string; detail?: string }) => {
     setBusy(true);
@@ -131,6 +150,16 @@ function ExpensesApp() {
         {claimants.length > 0 && <button className="primary always" onClick={() => setCreating(true)}>New claim</button>}
       </div>
       {error && <ErrorNotice message={error} onRetry={() => load()} />}
+      {savedAt && <p className="muted small" role="status">No signal. Showing claims as they were {new Date(savedAt).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}. New claims are kept on this phone and sent when you’re back online.</p>}
+      {queuedClaims.length > 0 && (
+        <div className="card">
+          <h2>Waiting to send <span className="count-pill">{queuedClaims.length}</span></h2>
+          <ul className="small" style={{ margin: 0, paddingLeft: 18 }}>
+            {queuedClaims.map((op) => <li key={op.id}>{op.label}: {money(op.args.amount)}{op.photo ? ', with receipt' : ''}</li>)}
+          </ul>
+          {staff.online && <div className="form-actions"><button onClick={() => staff.flush().then(() => load())}>Send now</button></div>}
+        </div>
+      )}
       {claims && !mine && !manager && <p className="muted">Your sign-in isn&apos;t linked to an employee, so you can&apos;t claim expenses. Ask an owner or admin to link it.</p>}
 
       {!claims && !error ? <SkeletonStats count={3} /> : (
@@ -204,7 +233,10 @@ function ExpensesApp() {
         <p className="muted small">You see your own claims, your team&apos;s if you manage people, and everyone&apos;s if you&apos;re an owner, admin or accountant. Categories and their ledger accounts are in <Link href="/saas/hr/settings">HR settings</Link>.</p>
       </div>
 
-      {creating && (
+      {creating && (!staff.online || savedAt) && mine && (
+        <MobileExpenseForm employee={mine} categories={categories} onClose={() => setCreating(false)} onDone={(queued) => { if (!queued) load(); }} />
+      )}
+      {creating && staff.online && !savedAt && (
         <ExpenseForm people={claimants} me={mine} categories={categories} tenantId={tenantId} onClose={() => setCreating(false)}
           onSaved={async () => { await load(); toast.success('Claim sent', { detail: 'Your manager will get a note to approve it.' }); }} />
       )}
