@@ -20,7 +20,7 @@ const serverKey = () => {
 };
 
 async function rpc<T = any>(db: SupabaseClient, name: string, args: Record<string, unknown>): Promise<T> {
-  const { data, error } = await db.schema('accounting').rpc(name, args);
+  const { data, error } = await db.rpc(name, args);   // public schema (migration 960)
   if (error) throw new RouteError(error.code === '42501' ? 'Online payments aren’t switched on for this server yet' : (error.message || 'That didn’t work'), error.code === '42501' ? 503 : 400);
   return data as T;
 }
