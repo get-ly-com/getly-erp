@@ -15,6 +15,7 @@ type Item = {
   priority: number; due_on: string | null; owner: string | null; owner_email: string | null;
   status: 'open' | 'in_progress' | 'done' | 'dropped'; auto_closed: boolean; link: string | null; done_at: string | null;
   current: number | null; progress: number | null; met: boolean;
+  stages?: { n: number; label: string; target: number; by: string; met: boolean }[];
 };
 type Plan = { can_act: boolean; base: string; built_at: string | null; members: { id: string; email: string }[]; items: Item[] };
 
@@ -25,6 +26,7 @@ const FIN_METRICS = ['cash_runway_months', 'net_margin_pct', 'ar_overdue_pct', '
 const inScope = (it: Item, scope: 'all' | 'finance' | 'ops') => scope === 'all' ? true
   : scope === 'ops' ? it.source === 'ops'
     : it.source === 'books' || it.source === 'cash' || (it.source === 'alert' && FIN_METRICS.includes(it.metric || ''));
+const shortDate = (d: string) => new Date(`${d}T00:00:00`).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
 const fmtVal = (metric: string | null, v: number | null) => {
   if (v === null || v === undefined) return '—';
   if (!metric) return String(v);
@@ -88,6 +90,21 @@ export default function CeoPlan({ scope = 'all', title = '90-day plan' }: { scop
                       <p className={c.oppMeta}>Now {fmtVal(it.metric, it.current)} · started at {fmtVal(it.metric, it.baseline)} · target {fmtVal(it.metric, it.target)}</p>
                     </div>
                   )}
+                  {it.stages && it.stages.length > 0 && (() => {
+                    const next = it.stages.find((s) => !s.met);
+                    return (
+                      <div style={{ marginTop: 6 }}>
+                        {next && <p className={c.oppMeta} style={{ marginTop: 0 }}><strong>Next step {next.n} of {it.stages.length}:</strong> {next.label}, {fmtVal(it.metric, next.target)} by {shortDate(next.by)}</p>}
+                        <ol aria-label={`Steps for ${it.title}`} style={{ display: 'flex', flexWrap: 'wrap', gap: 6, listStyle: 'none', padding: 0, margin: '4px 0 0' }}>
+                          {it.stages.map((s) => (
+                            <li key={s.n} className={`badge ${s.met ? 'done' : ''}`} style={{ fontWeight: next && next.n === s.n ? 600 : 400 }}>
+                              {s.met ? 'Done: ' : `${s.n}. `}{s.label} · {fmtVal(it.metric, s.target)} · {shortDate(s.by)}
+                            </li>
+                          ))}
+                        </ol>
+                      </div>
+                    );
+                  })()}
                   <p className={c.oppMeta}>
                     {SOURCE[it.source]} · due {it.due_on ? new Date(it.due_on).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) : '—'}
                     {overdue ? ' (overdue)' : ''}{it.owner_email ? ` · ${it.owner_email}` : ' · no owner yet'}

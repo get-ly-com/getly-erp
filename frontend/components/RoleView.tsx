@@ -5,6 +5,7 @@ import { useAccount } from '@/components/AppShell';
 import CeoPlan from '@/components/CeoPlan';
 import CeoReports from '@/components/CeoReports';
 import ErrorNotice from '@/components/ErrorNotice';
+import RootCause from '@/components/RootCause';
 import { SkeletonStats } from '@/components/Skeleton';
 import { rpc } from '@/lib/db';
 import a from '@/styles/analytics.module.css';
@@ -14,7 +15,7 @@ import a from '@/styles/analytics.module.css';
 
 export type RoleOverview = {
   base: string; can_act: boolean; metrics: Record<string, number | string | undefined>;
-  attention: { tone: 'warn' | 'danger'; flag: string; text: string; link: string | null }[];
+  attention: { tone: 'warn' | 'danger'; flag: string; text: string; link: string | null; metric?: string }[];
 };
 
 export default function RoleView({ fn, title, line, clear, role, scope, planTitle, top, render }: {
@@ -25,6 +26,7 @@ export default function RoleView({ fn, title, line, clear, role, scope, planTitl
   const account = useAccount();
   const [data, setData] = useState<RoleOverview | null>(null);
   const [error, setError] = useState('');
+  const [why, setWhy] = useState<string | null>(null);
   const load = useCallback(async () => {
     try { setData(await rpc<RoleOverview>('analytics', fn)); setError(''); } catch (err: any) { setError(err.message); }
   }, [fn]);
@@ -41,7 +43,12 @@ export default function RoleView({ fn, title, line, clear, role, scope, planTitl
   const base = data.base || 'USD';
   const items: AttentionItem[] = data.attention.map((x, i) => ({
     key: `${i}-${x.flag}`, tone: x.tone, flag: x.flag, text: x.text,
-    action: x.link ? <Link className="btn ghost small" href={x.link}>Open</Link> : undefined
+    action: (
+      <span style={{ display: 'inline-flex', gap: 8 }}>
+        {x.metric && <button type="button" className="btn ghost small" onClick={() => setWhy(x.metric || null)}>Why?</button>}
+        {x.link && <Link className="btn ghost small" href={x.link}>Open</Link>}
+      </span>
+    )
   }));
 
   return (
@@ -53,6 +60,7 @@ export default function RoleView({ fn, title, line, clear, role, scope, planTitl
       {top}
       <CeoPlan scope={scope} title={planTitle} />
       <CeoReports base={base} initialRole={role} title={`${role} reports`} />
+      <RootCause metric={why} onClose={() => setWhy(null)} />
     </div>
   );
 }
