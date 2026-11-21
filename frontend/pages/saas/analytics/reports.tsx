@@ -4,6 +4,7 @@ import Segmented from '@/components/ui/Segmented';
 import a from '@/styles/analytics.module.css';
 import ErrorNotice from '@/components/ErrorNotice';
 import AppShell from '@/components/AppShell';
+import CeoReports from '@/components/CeoReports';
 import Link from 'next/link';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
@@ -201,6 +202,8 @@ function ReportBuilder() {
           {canSave && <button className="primary" onClick={() => setSaving('new')}>{openReport ? 'Save as new' : 'Save report'}</button>}
         </div>
       </div>
+
+      {!openReport && <CeoReports />}
 
       <div className="card report-builder">
         <div className="form-grid">

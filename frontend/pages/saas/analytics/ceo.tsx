@@ -2,13 +2,13 @@ import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import AnalyticsNav, { Attention, AttentionItem, Delta } from '@/components/AnalyticsNav';
 import AppShell, { useAccount } from '@/components/AppShell';
+import CeoReports from '@/components/CeoReports';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import { Card, LineChart, Stat } from '@/components/PlanningKit';
 import { SkeletonStats } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
-import { downloadCsv } from '@/lib/csv';
 import { rpc } from '@/lib/db';
 import { compact, money, monthLabel } from '@/lib/planning';
 import useSubmit from '@/lib/useSubmit';
@@ -192,7 +192,7 @@ function CeoApp() {
 
       <WhatIf m={m} base={base} />
 
-      <Reports base={base} />
+      <CeoReports base={base} />
 
       <WhyPanel alert={why} base={base} onClose={() => setWhy(null)} />
 
@@ -419,130 +419,6 @@ function Opportunities({ items, base, canAct, onChanged }: { items: Opportunity[
           );
         })}
       </ol>
-    </Card>
-  );
-}
-
-type ReportCol = { key: string; label: string; type: 'text' | 'money' | 'pct' | 'num' | 'date' | 'month' };
-type ReportEntry = { key: string; group: string; title: string; question: string; available: boolean };
-type ReportData = { key: string; title: string; summary: string; columns: ReportCol[]; rows: Record<string, any>[]; base: string; generated_at: string;
-  param?: string; options?: { value: string; label: string }[]; option_label?: string };
-type Coverage = { module_areas: number; measures: number; trades: number; countries: number; countries_verified: number; your_trade: string | null; your_country: string | null };
-
-const cell = (v: any, type: ReportCol['type'], base: string) => {
-  if (v === null || v === undefined || v === '') return '—';
-  if (type === 'money') return money(v, base);
-  if (type === 'pct') return `${v}%`;
-  if (type === 'num') return typeof v === 'number' ? v.toLocaleString() : String(v);
-  if (type === 'month') return monthLabel(String(v), true);
-  if (type === 'date') return new Date(String(v)).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
-  return String(v);
-};
-
-// Report library: each one runs a real query on the books when opened (migration 925)
-function Reports({ base }: { base: string }) {
-  const [list, setList] = useState<{ industry: { code: string; name: string } | null; coverage?: Coverage; reports: ReportEntry[] } | null>(null);
-  const [optQuery, setOptQuery] = useState('');
-  const [error, setError] = useState('');
-  const [open, setOpen] = useState<ReportEntry | null>(null);
-  const [report, setReport] = useState<ReportData | null>(null);
-  const [reportError, setReportError] = useState('');
-  const [showAll, setShowAll] = useState(false);
-
-  useEffect(() => {
-    rpc<{ industry: { code: string; name: string } | null; coverage?: Coverage; reports: ReportEntry[] }>('analytics', 'ceo_reports')
-      .then(setList).catch((err) => setError(err.message));
-  }, []);
-
-  const show = async (r: ReportEntry, param: string | null = null) => {
-    setOpen(r); setReport(null); setReportError('');
-    if (!param) setOptQuery('');
-    try { setReport(await rpc<ReportData>('analytics', 'ceo_report', { p_key: r.key, p_param: param })); }
-    catch (err: any) { setReportError(err.message); }
-  };
-
-  const saveCsv = () => {
-    if (!report) return;
-    downloadCsv(`${report.key}-${new Date().toISOString().slice(0, 10)}.csv`, [
-      report.columns.map((c2) => c2.label),
-      ...report.rows.map((row) => report.columns.map((c2) => (row[c2.key] ?? '') as any))
-    ]);
-  };
-
-  if (error) return <ErrorNotice message={error} />;
-  if (!list) return null;
-  const ready = list.reports.filter((r) => r.available);
-  const missing = list.reports.filter((r) => !r.available);
-  const groups = Array.from(new Set(ready.map((r) => r.group)));
-
-  return (
-    <Card title={`Reports: ${ready.length}`} aside={<span className="muted small">Worked out from your books when you open one</span>}>
-      {list.coverage && (
-        <p className="muted small" style={{ marginTop: 0 }}>
-          Built for your business: {list.coverage.module_areas} module areas ({list.coverage.measures} measures), your trade out of {list.coverage.trades.toLocaleString()} and
-          your country out of {list.coverage.countries} ({list.coverage.countries_verified} with verified tax rules). Open the trade or country report to switch to any other.
-        </p>
-      )}
-      <div className={c.reportGroups}>
-        {groups.map((g) => (
-          <div key={g} className={c.reportGroup}>
-            <span className="stat-label">{g}</span>
-            <ul className={c.reportList}>
-              {ready.filter((r) => r.group === g).map((r) => (
-                <li key={r.key}>
-                  <button type="button" className={c.reportBtn} onClick={() => show(r)}>
-                    <strong>{r.title}</strong>
-                    <span>{r.question}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-      {missing.length > 0 && (
-        <p className="muted small" style={{ marginTop: 12 }}>
-          {missing.length} more report{missing.length === 1 ? '' : 's'} appear once you have the records they need
-          {showAll ? <>: {missing.map((r) => r.title).join(', ')}.</> : <> (<button type="button" className="link" onClick={() => setShowAll(true)}>which</button>).</>}
-        </p>
-      )}
-
-      <Drawer open={!!open} title={open?.title || ''} subtitle={open?.question} onClose={() => setOpen(null)} width={880}
-        footer={report && report.rows.length > 0 ? <button type="button" className="btn ghost" onClick={saveCsv}>Download CSV</button> : undefined}>
-        {reportError ? <ErrorNotice message={reportError} onRetry={() => open && show(open)} />
-          : !report ? <SkeletonStats />
-            : (
-              <div className="stack">
-                {report.options && report.options.length > 0 && (
-                  <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'end' }}>
-                    <label className="small" style={{ minWidth: 200 }}>Find {String(report.option_label || '').toLowerCase()}
-                      <input type="search" value={optQuery} placeholder={`Type to filter ${report.options.length.toLocaleString()}`} onChange={(e) => setOptQuery(e.target.value)} />
-                    </label>
-                    <label className="small" style={{ flex: 1, minWidth: 220 }}>{report.option_label}
-                      <select value={report.param || ''} onChange={(e) => open && show(open, e.target.value)}>
-                        {report.options.filter((o) => o.value === report.param || !optQuery || o.label.toLowerCase().includes(optQuery.toLowerCase())).slice(0, 400)
-                          .map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
-                      </select>
-                    </label>
-                  </div>
-                )}
-                <p>{report.summary}</p>
-                {report.rows.length === 0 ? <EmptyState icon="analytics" title="Nothing to show" line="There are no records for this report yet." /> : (
-                  <div className="table-wrap">
-                    <table>
-                      <thead><tr>{report.columns.map((col) => <th key={col.key} className={col.type === 'text' || col.type === 'month' || col.type === 'date' ? '' : 'num'}>{col.label}</th>)}</tr></thead>
-                      <tbody>
-                        {report.rows.map((row, i) => (
-                          <tr key={i}>{report.columns.map((col) => <td key={col.key} className={col.type === 'text' || col.type === 'month' || col.type === 'date' ? '' : 'num'}>{cell(row[col.key], col.type, report.base || base)}</td>)}</tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                )}
-                <p className="muted small">Worked out {when(report.generated_at)}.</p>
-              </div>
-            )}
-      </Drawer>
     </Card>
   );
 }
