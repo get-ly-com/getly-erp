@@ -117,8 +117,11 @@ function Wizard() {
           <Link href="/saas/setup/fields" className="button ghost">Custom fields</Link>
           <Link href="/saas/setup/export" className="button ghost">Download all data</Link>
           <Link href="/saas/setup/documents" className="button ghost">Documents and branding</Link>
+          <Link href="/saas/setup/email-sending" className="button ghost">Email sending</Link>
           <Link href="/saas/setup/notifications" className="button ghost">Notifications</Link>
           <Link href="/saas/setup/audit" className="button ghost">Audit trail</Link>
+          <Link href="/saas/setup/recycle-bin" className="button ghost">Recycle bin</Link>
+          <Link href="/saas/setup/provisioning" className="button ghost">User provisioning</Link>
         </div>
       </div>
 

@@ -15,7 +15,7 @@ export default function Commissions() {
   return <AppShell><CommissionsApp /></AppShell>;
 }
 
-const COVERS: Record<string, string> = { all: 'All sales', products: 'All products', services: 'All services', item: 'One product', service: 'One service' };
+const COVERS: Record<string, string> = { all: 'All sales', products: 'All products', services: 'All services', item: 'One product', service: 'One service', field: 'Field jobs' };
 
 const monthStart = () => { const d = new Date(); return isoDate(new Date(d.getFullYear(), d.getMonth(), 1)); };
 const monthEnd = () => { const d = new Date(); return isoDate(new Date(d.getFullYear(), d.getMonth() + 1, 0)); };
@@ -52,7 +52,7 @@ function CommissionsApp() {
 
   return (
     <div className="stack">
-      <PageHead title="Commissions" line="Set a percentage per person, product or service. Commission is worked out from shop and till sales, van sales and bookings in the period.">
+      <PageHead title="Commissions" line="Set a percentage per person, product or service. Commission is worked out from shop and till sales, van sales, bookings and invoiced field jobs (credited to the job's technician) in the period.">
         {data?.is_manager && <button className="primary" onClick={() => setRule({})}>Add a rule</button>}
       </PageHead>
       <HrNav />
@@ -71,7 +71,7 @@ function CommissionsApp() {
         <>
           <section className="card">
             <h2 style={{ marginTop: 0 }}>{data.is_manager ? 'Commission by person' : 'Your commission'}</h2>
-            {data.staff.length === 0 ? <EmptyState compact icon="hr" title="No commissionable sales in this period" line="Sales rung up in the shop or till, van sales and bookings show here." /> : (
+            {data.staff.length === 0 ? <EmptyState compact icon="hr" title="No commissionable sales in this period" line="Sales rung up in the shop or till, van sales, bookings and invoiced field jobs show here." /> : (
               <div className="table-wrap">
                 <table>
                   <thead><tr><th>Person</th><th className="num">Sales</th><th className="num">Commission</th><th>Statement</th><th><span className="sr-only">Actions</span></th></tr></thead>

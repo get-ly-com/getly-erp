@@ -5,6 +5,7 @@ import { Amount, PageHead, StatusPill, Facts, rowOpener } from '@/components/Acc
 import Drawer from '@/components/Drawer';
 import Attachments from '@/components/Attachments';
 import Link from 'next/link';
+import { useRouter } from 'next/router';
 import AppShell, { useAccount } from '@/components/AppShell';
 import CurrencyFields from '@/components/CurrencyFields';
 import EmptyState from '@/components/EmptyState';
@@ -86,6 +87,15 @@ function OrdersApp() {
   useEffect(() => {
     load();
   }, []);
+
+  // Links from comments and the bell (?open=<order id>) open that order's panel
+  const router = useRouter();
+  useEffect(() => {
+    const wanted = router.query.open;
+    if (typeof wanted !== 'string' || loading) return;
+    const found = orders.find((order) => order.id === wanted);
+    if (found) setOpen(found);
+  }, [router.query.open, loading]);
 
   const { busy, run: once } = useSubmit();
   // One action at a time, so a double click cannot repeat it

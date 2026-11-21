@@ -21,6 +21,9 @@ import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, formatDate, money, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
+import { rpc } from '@/lib/db';
+import SavedViews, { Filters } from '@/components/SavedViews';
+import BulkBar, { BulkAction, BulkResult, useSelection } from '@/components/BulkBar';
 import k from '@/styles/accounting.module.css';
 
 const blankLine = { description: '', account_id: '', amount: '', tax_rate_id: '', cost_center_id: '' };
@@ -44,6 +47,12 @@ const FILTERS: Record<Filter, (bill: any) => boolean> = {
   overdue: (bill) => isOverdue(bill),
   paid: (bill) => bill.status === 'paid'
 };
+
+const BILL_BULK: BulkAction[] = [
+  { value: 'approve', label: 'Approve drafts', done: 'Approved' },
+  { value: 'void', label: 'Void', danger: true, done: 'Voided', confirm: 'Void {count}? Their ledger entries will be reversed. Drafts and bills with payments are left as they are.' },
+  { value: 'delete', label: 'Delete drafts', danger: true, done: 'Deleted', confirm: 'Delete {count}? Only drafts are deleted, and this can’t be undone.' }
+];
 
 export default function Bills() {
   return <AppShell><BillsApp /></AppShell>;
@@ -146,6 +155,11 @@ function BillsApp() {
     const wanted = router.query.filter;
     if (typeof wanted === 'string' && wanted in FILTERS) setFilter(wanted as Filter);
   }, [router.query.filter]);
+  // Links from comments and the bell (?open=<bill id>) open that bill's panel
+  useEffect(() => {
+    const wanted = router.query.open;
+    if (typeof wanted === 'string' && !loading && bills.some((bill) => bill.id === wanted)) setOpenId(wanted);
+  }, [router.query.open, loading]);
   const editBill = (bill: any) => setForm({ ...bill, vendor_ref: bill.vendor_ref || '', due_date: bill.due_date || '', notes: bill.notes || '' });
   const fromDrawer = (open: () => void) => () => {
     setOpenId('');
@@ -157,6 +171,14 @@ function BillsApp() {
   const shown = bills.filter(FILTERS[filter]).filter((bill) => !needle || [bill.bill_number, bill.vendor_ref, bill.vendor?.name].some((v) => String(v || '').toLowerCase().includes(needle)));
   const counts = (Object.keys(FILTERS) as Filter[]).reduce((all, key) => ({ ...all, [key]: bills.filter(FILTERS[key]).length }), {} as Record<Filter, number>);
   const listCurrency = sharedCurrency(shown);
+  const selection = useSelection(canEdit ? shown.map(({ id }) => id) : []);
+  // A saved view keeps the search and the status pill
+  const viewFilters: Filters = { search: q, status: filter };
+  const applyView = (view: Filters) => {
+    setQ(view.search || '');
+    setFilter(view.status && view.status in FILTERS ? view.status as Filter : 'all');
+  };
+  const runBulk = (action: string) => rpc<BulkResult>('accounting', 'bulk_bills', { p_ids: selection.selected, p_action: action });
 
   return (
     <div className="stack">
@@ -191,6 +213,8 @@ function BillsApp() {
           <input type="search" placeholder="Search bill number, vendor or their ref" value={q} onChange={(e) => setQ(e.target.value)} /></label>
       )}
 
+      {!loading && bills.length > 0 && <SavedViews entity="bill" filters={viewFilters} onApply={applyView} />}
+
       {!loading && bills.length > 0 && (
         <FilterPills<Filter>
           label="Show bills"
@@ -205,6 +229,9 @@ function BillsApp() {
           ]}
         />
       )}
+
+      <BulkBar entity="bill" nouns={['bill', 'bills']} selected={selection.selected} onClear={selection.clear} actions={BILL_BULK}
+        run={runBulk} onDone={async (message) => { toast.success('Done', { detail: message }); await load(); }} />
 
       {loading ? <SkeletonTable rows={6} columns={6} /> : shown.length === 0 ? (
         <div className="card">
@@ -229,11 +256,12 @@ function BillsApp() {
         <div className="card table-wrap" aria-live="polite">
           <table className={k.collapse}>
             <thead>
-              <tr><th>Bill</th><th>Vendor</th><th>Due</th><th>Status</th><th className={`num ${k.lo}`}>Amount</th><th className="num">Balance</th><th /></tr>
+              <tr>{canEdit && <th className="pick"><input type="checkbox" aria-label="Select all shown" checked={selection.all} onChange={selection.toggleAll} /></th>}<th>Bill</th><th>Vendor</th><th>Due</th><th>Status</th><th className={`num ${k.lo}`}>Amount</th><th className="num">Balance</th><th /></tr>
             </thead>
             <tbody>
               {shown.map((bill) => (
                 <tr key={bill.id} {...rowOpener(() => setOpenId(bill.id))}>
+                  {canEdit && <td className="pick"><input type="checkbox" aria-label={`Select ${bill.bill_number}`} checked={selection.has(bill.id)} onChange={() => selection.toggle(bill.id)} /></td>}
                   <td>
                     <button type="button" className={`${styles.rowTitle} always`} onClick={() => setOpenId(bill.id)}>{bill.bill_number}</button>
                     {bill.vendor_ref && <span className={styles.rowSub}>Their ref {bill.vendor_ref}</span>}
@@ -257,7 +285,7 @@ function BillsApp() {
               ))}
               {listCurrency !== null && shown.length > 1 && (
                 <tr className={styles.totalRow}>
-                  <td colSpan={4}>Total of {shown.length} bills</td>
+                  <td colSpan={canEdit ? 5 : 4}>Total of {shown.length} bills</td>
                   <td className={`num ${k.lo}`}><Amount value={shown.reduce((sum, bill) => sum + Number(bill.amount), 0)} currency={listCurrency || undefined} strong /></td>
                   <td className="num"><Amount value={shown.filter((bill) => bill.status !== 'void' && bill.status !== 'draft').reduce((sum, bill) => sum + billBalance(bill), 0)} currency={listCurrency || undefined} strong /></td>
                   <td />

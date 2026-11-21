@@ -57,6 +57,7 @@ export default function Unsubscribe() {
               <h1 style={{ fontSize: 'var(--text-2xl)', margin: 0 }}>Stop marketing emails from {info.company}?</h1>
               <p className="muted" style={{ margin: 0 }}>We’ll stop sending them to {info.email}.</p>
               <button className="primary" onClick={confirm} disabled={busy} style={{ minHeight: 44 }}>Unsubscribe</button>
+              <a href={`/lp/preferences?t=${token}`} className="muted small">Or choose which emails you get</a>
             </div>
           )}
         </div>

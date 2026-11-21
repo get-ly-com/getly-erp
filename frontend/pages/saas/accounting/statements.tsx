@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Amount, PageHead, styles } from '@/components/AccountingKit';
 import AccountingNav from '@/components/AccountingNav';
 import AppShell from '@/components/AppShell';
+import DocumentEmail from '@/components/DocumentEmail';
 import ErrorNotice from '@/components/ErrorNotice';
 import k from '@/styles/accounting.module.css';
 import EmptyState from '@/components/EmptyState';
@@ -118,6 +119,7 @@ function StatementsApp() {
         line="Everything a customer was invoiced and paid in a period, and what they still owe. Amounts are in your main currency."
       >
         {mailto && <a href={mailto} className="button">Open in email app</a>}
+        {statement && customerId && <DocumentEmail kind="statement" refId={customerId} from={from} to={to} label="Email statement" className="always" />}
         {statement && <button className="always" onClick={copyText}>Copy as text</button>}
         {statement && <button className="primary always" onClick={() => window.print()}>Print or save as PDF</button>}
       </PageHead>

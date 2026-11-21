@@ -21,6 +21,8 @@ import WriteOffForm from '@/components/WriteOffForm';
 import { api, formatDate, money, today } from '@/lib/api';
 import { usePrefill } from '@/lib/prefill';
 import useSubmit from '@/lib/useSubmit';
+import { rpc } from '@/lib/db';
+import BulkBar, { BulkAction, BulkResult, useSelection } from '@/components/BulkBar';
 import PreparedNote from '@/components/PreparedNote';
 import Segmented from '@/components/ui/Segmented';
 import k from '@/styles/accounting.module.css';
@@ -65,6 +67,12 @@ const FILTERS: Record<Filter, (invoice: any) => boolean> = {
   overdue: (invoice) => isOverdue(invoice),
   paid: (invoice) => invoice.status === 'paid'
 };
+
+const INVOICE_BULK: BulkAction[] = [
+  { value: 'send', label: 'Mark drafts as sent', done: 'Marked as sent', confirm: 'Mark {count} as sent? Drafts are posted to the ledger. No email goes out.' },
+  { value: 'void', label: 'Void', danger: true, done: 'Voided', confirm: 'Void {count}? Their ledger entries will be reversed. Drafts and invoices with payments are left as they are.' },
+  { value: 'delete', label: 'Delete drafts', danger: true, done: 'Deleted', confirm: 'Delete {count}? Only drafts are deleted, and this can’t be undone.' }
+];
 
 export default function Accounting() {
   return <AppShell><AccountingApp /></AppShell>;
@@ -187,6 +195,8 @@ function AccountingApp() {
   const counts = (Object.keys(FILTERS) as Filter[]).reduce((all, key) => ({ ...all, [key]: invoices.filter(FILTERS[key]).length }), {} as Record<Filter, number>);
   const listCurrency = sharedCurrency(shown);
   const openInvoice = invoices.find((invoice) => invoice.id === openId);
+  const selection = useSelection(canEdit && tab === 'invoices' ? shown.map(({ id }) => id) : []);
+  const runBulk = (action: string) => rpc<BulkResult>('accounting', 'bulk_invoices', { p_ids: selection.selected, p_action: action });
 
   return (
     <div className="stack">
@@ -242,6 +252,10 @@ function AccountingApp() {
         </div>
       )}
 
+      {tab === 'invoices' && (
+        <BulkBar entity="invoice" nouns={['invoice', 'invoices']} selected={selection.selected} onClear={selection.clear} actions={INVOICE_BULK}
+          run={runBulk} onDone={async (message) => { toast.success('Done', { detail: message }); await load(); }} />
+      )}
       {!loading && tab === 'invoices' && <p className="sr-only" role="status" aria-live="polite">{`${shown.length} ${shown.length === 1 ? 'invoice' : 'invoices'}`}</p>}
       {loading ? <SkeletonTable rows={7} columns={6} /> : tab === 'invoices' ? (
         shown.length === 0 ? (
@@ -251,13 +265,14 @@ function AccountingApp() {
           <div className="card table-wrap">
             <table className={k.collapse}>
               <thead>
-                <tr><th>Invoice</th><th>Customer</th><th className={k.lo}>Due</th><th>Status</th><th className={`num ${k.lo}`}>Amount</th><th className="num">Balance</th><th /></tr>
+                <tr>{canEdit && <th className="pick"><input type="checkbox" aria-label="Select all shown" checked={selection.all} onChange={selection.toggleAll} /></th>}<th>Invoice</th><th>Customer</th><th className={k.lo}>Due</th><th>Status</th><th className={`num ${k.lo}`}>Amount</th><th className="num">Balance</th><th /></tr>
               </thead>
               <tbody>
                 {shown.map((invoice) => {
                   const note = dueNote(invoice);
                   return (
                     <tr key={invoice.id} {...rowOpener(() => setOpenId(invoice.id))}>
+                      {canEdit && <td className="pick"><input type="checkbox" aria-label={`Select ${invoice.invoice_number}`} checked={selection.has(invoice.id)} onChange={() => selection.toggle(invoice.id)} /></td>}
                       <td>
                         <button type="button" className={`${styles.rowTitle} always`} onClick={() => setOpenId(invoice.id)}>{invoice.invoice_number}</button>
                         <span className={styles.rowSub}>{formatDate(invoice.invoice_date)}</span>
@@ -285,7 +300,7 @@ function AccountingApp() {
                 })}
                 {listCurrency !== null && shown.length > 1 && (
                   <tr className={styles.totalRow}>
-                    <td colSpan={4}>Total of {shown.length} invoices</td>
+                    <td colSpan={canEdit ? 5 : 4}>Total of {shown.length} invoices</td>
                     <td className="num"><Amount value={shown.reduce((sum, invoice) => sum + Number(invoice.amount), 0)} currency={listCurrency || undefined} strong /></td>
                     <td className="num"><Amount value={shown.filter((invoice) => invoice.status !== 'void' && invoice.status !== 'draft').reduce((sum, invoice) => sum + invoiceBalance(invoice), 0)} currency={listCurrency || undefined} strong /></td>
                     <td />

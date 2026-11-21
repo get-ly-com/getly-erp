@@ -7,6 +7,7 @@ import Attachments from '@/components/Attachments';
 import { SkeletonTable, SkeletonText } from '@/components/Skeleton';
 import ErrorNotice from '@/components/ErrorNotice';
 import CrmNav from '@/components/CrmNav';
+import DocumentEmail from '@/components/DocumentEmail';
 import QuoteForm from '@/components/QuoteForm';
 import QuotePricing from '@/components/QuotePricing';
 import { api, formatDate, money, queryId } from '@/lib/api';
@@ -101,6 +102,7 @@ function QuoteApp() {
                 </>
               )}
               {['sent', 'declined'].includes(quote.status) && <button onClick={() => setStatus('draft')}>Back to draft</button>}
+              {['draft', 'sent', 'accepted'].includes(quote.status) && <DocumentEmail kind="quote" refId={quote.id} label="Email quote" onSent={load} />}
               <button className="primary always" onClick={() => window.print()}>Print or save as PDF</button>
             </div>
           </div>

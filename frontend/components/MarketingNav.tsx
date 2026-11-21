@@ -7,6 +7,7 @@ import m from '@/styles/marketing.module.css';
 export const SECTIONS = [
   { name: 'Campaigns', path: '/saas/marketing' },
   { name: 'Emails', path: '/saas/marketing/email-builder' },
+  { name: 'Email topics', path: '/saas/marketing/topics' },
   { name: 'WhatsApp', path: '/saas/marketing/whatsapp' },
   { name: 'SMS', path: '/saas/marketing/sms' },
   { name: 'MMS', path: '/saas/marketing/mms' },

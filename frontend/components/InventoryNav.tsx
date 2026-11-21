@@ -9,7 +9,9 @@ export const GROUPS = [
     sections: [
       { name: 'Items', path: '/saas/inventory' },
       { name: 'Warehouses', path: '/saas/inventory/locations' },
+      { name: 'Transfers', path: '/saas/inventory/transfers' },
       { name: 'Bins and cycle counts', path: '/saas/inventory/bins' },
+      { name: 'Barcode labels', path: '/saas/inventory/labels' },
       { name: 'Stock counts', path: '/saas/inventory/counts' },
       { name: 'Expiry dates', path: '/saas/inventory/expiry' },
       { name: 'Serial numbers', path: '/saas/inventory/serials' },
@@ -51,6 +53,7 @@ export const GROUPS = [
       { name: 'Demand forecast', path: '/saas/inventory/forecast' },
       { name: 'Replenishment plan', path: '/saas/inventory/replenishment' },
       { name: 'ABC classification', path: '/saas/inventory/abc' },
+      { name: 'Stock aging', path: '/saas/inventory/aging' },
       { name: 'Reorder', path: '/saas/inventory/reorder' }
     ]
   }

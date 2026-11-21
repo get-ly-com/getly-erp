@@ -29,6 +29,8 @@ export const GROUPS = [
       { name: 'Conflicts and gifts', path: '/saas/governance/conflicts' },
       { name: 'Sanctions screening', path: '/saas/governance/screening' },
       { name: 'Supplier security reviews', path: '/saas/governance/vendor-risk' },
+      { name: 'Vulnerabilities', path: '/saas/governance/vulnerabilities' },
+      { name: 'Trust centre', path: '/saas/governance/trust-centre' },
       { name: 'Business continuity', path: '/saas/governance/continuity' }
     ]
   },

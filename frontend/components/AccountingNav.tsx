@@ -17,6 +17,8 @@ export const GROUPS: { name: string; only?: string; sections: { name: string; pa
       { name: 'Proforma invoices', path: '/saas/accounting/proforma' },
       { name: 'Statements', path: '/saas/accounting/statements' },
       { name: 'Recurring invoices', path: '/saas/accounting/recurring' },
+      { name: 'Recurring bills', path: '/saas/accounting/recurring-bills' },
+      { name: 'Recurring journals', path: '/saas/accounting/recurring-journals' },
       { name: 'Instalment plans', path: '/saas/accounting/instalments', only: 'property' },
       { name: 'Revenue schedules', path: '/saas/accounting/revenue' }
     ]

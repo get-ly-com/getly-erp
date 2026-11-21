@@ -161,3 +161,33 @@ Same rules. Numbers 901-909 (check free first).
   whitelist (report that crm-service needs a Railway deploy); pay run page shows held overtime/loan items from
   hr.pay_runs.handoff (860); fix QA tenant 36690c5e PO lines stored as an object instead of an array (QA test data
   only, never touch Northwind or real tenants).
+
+## Round 12 (2026-11-21): fresh audit gaps, built in parallel
+Same rules (Gotcha: WHERE on every DELETE/UPDATE; append-only to shared check constraints; read live definitions with
+pg_get_functiondef before replacing; check your migration number is free; English only). Numbers 910-922 in order.
+Ownership (re-read a shared file right before editing it, keep edits minimal, small unique anchors):
+- accounting/invoice/[id].tsx: 910 adds the email button; 917 adds the comments panel. Both minimal.
+- accounting/index.tsx and bills.tsx list pages belong to 914 (bulk actions). 916 (recycle bin) must not edit them.
+- Storefront.tsx / shop checkout belong to 913. 912 hooks shop emails with triggers on commerce.orders/shipments,
+  never by editing shop_checkout.
+- Email sending: 911 owns per-company sender identity. It must make the existing send paths (marketing.sends queue,
+  reminders, receipts) use the company's verified domain automatically, so 910 and 912 just use the existing queues.
+- 910 email invoices, quotes, statements, credit notes to customers; recurring auto-send really emails; remittance
+  advice after payment runs.
+- 911 per-company sending domain (verification, DKIM/SPF via the existing email provider, test mode only, no new
+  paid accounts) + email preference centre with topics.
+- 912 shop order confirmation + shipped emails; subscription emails (trial ending, renewal, payment failed, plan change).
+- 913 shipping zones and rates; was/now sale prices with dates; pre-orders and back-in-stock alerts; wishlist.
+- 914 recurring bills and journals; bulk actions on invoice and bill lists; SavedViews/BulkBar on HR people,
+  inventory items, accounting bills lists.
+- 915 leave policies: accrual, service-based entitlement, custom leave year, manual adjustments and time in lieu.
+- 916 recycle bin: soft delete + restore for invoices, bills, customers, suppliers, items, deals (new page
+  /saas/setup/recycle-bin; change the delete RPCs, not the list pages).
+- 917 comments and @mentions on invoices, bills, POs, items (one shared component + bell notifications).
+- 918 inventory: transfers with in-transit stage; stock aging / slow-moving report; barcode label printing.
+- 919 field: estimate follow-up reminders; technician commission; customer online booking of service visits.
+- 920 projects: client share view; task automation rules; site inspections with checklists; meetings and minutes.
+- 921 school: lesson plans; multi-year transcript; library (catalogue, issue/return, overdue).
+- 922 hr/governance: job requisition approval; 360 feedback; people compliance tracker; vulnerability register with
+  SLA; trust centre + questionnaire answer bank; SCIM provisioning endpoint (Google Workspace / Entra) without
+  creating any external accounts.

@@ -1,5 +1,9 @@
 import { FormEvent, KeyboardEvent, MouseEvent, useEffect, useState } from 'react';
-import AppShell from '@/components/AppShell';
+import { useRouter } from 'next/router';
+import AppShell, { useAccount } from '@/components/AppShell';
+import SavedViews, { Filters } from '@/components/SavedViews';
+import BulkBar, { BulkAction, BulkResult, useSelection } from '@/components/BulkBar';
+import { rpc } from '@/lib/db';
 import ErrorNotice from '@/components/ErrorNotice';
 import { ScanWithCamera } from '@/components/BarcodeScanner';
 import Drawer from '@/components/Drawer';
@@ -62,6 +66,8 @@ function InventoryApp() {
   const [costing, setCosting] = useState<any>(null);
   const [open, setOpen] = useState<any>(null);
   const [managingCategories, setManagingCategories] = useState(false);
+  const router = useRouter();
+  const canEdit = useAccount()?.canEdit !== false;
 
   const load = async () => {
     try {
@@ -162,6 +168,30 @@ function InventoryApp() {
   const filtered = Boolean(query || category || place || level);
   const goodCount = items.length - lowCount;
   const clearFilters = () => { setSearch(''); setCategory(''); setPlace(''); setLevel(''); };
+  const selection = useSelection(canEdit ? visible.map(({ id }) => id) : []);
+  // A saved view keeps the search, category, place and stock level
+  const viewFilters: Filters = { search, category, place, level };
+  const applyView = (view: Filters) => {
+    setSearch(view.search || '');
+    setCategory(view.category || '');
+    setPlace(view.place || '');
+    setLevel(view.level || '');
+  };
+  const bulkActions: BulkAction[] = [
+    { value: 'category', label: 'Move to a category', blank: 'No category', options: categories.map((row) => ({ value: row.id, label: row.name })) },
+    { value: 'supplier', label: 'Set supplier', blank: 'No supplier', options: suppliers.map((row) => ({ value: row.id, label: row.name })) },
+    { value: 'reorder_level', label: 'Set reorder level', input: 'number', placeholder: 'Reorder at' },
+    { value: 'delete', label: 'Delete', danger: true, done: 'Deleted', confirm: 'Delete {count} and their history? Items used on other records are kept. This can’t be undone.' }
+  ];
+  const runBulk = (action: string, value: string) => rpc<BulkResult>('inventory', 'bulk_items', { p_ids: selection.selected, p_action: action, p_value: value });
+
+  // Links from comments and the bell (?open=<item id>) open that item's panel
+  useEffect(() => {
+    const wanted = router.query.open;
+    if (typeof wanted !== 'string' || loading) return;
+    const found = items.find((row) => row.id === wanted);
+    if (found) setOpen(found);
+  }, [router.query.open, loading]);
 
   return (
     <div className={`stack ${styles.screen}`}>
@@ -230,6 +260,7 @@ function InventoryApp() {
           </label>
         )}
       </form>
+      {!loading && items.length > 0 && <SavedViews entity="item" filters={viewFilters} onApply={applyView} />}
       <div className="row-actions" style={{ flexWrap: 'wrap', justifyContent: 'space-between' }}>
         <Segmented label="Stock level" value={level || 'all'} onChange={(v) => setLevel(v === 'all' ? '' : v)} options={[
           { value: 'all', label: `All ${count(items.length)}` },
@@ -239,6 +270,9 @@ function InventoryApp() {
         ]} />
         {filtered && <button type="button" className="small ghost always" onClick={clearFilters}>Clear filters</button>}
       </div>
+
+      <BulkBar entity="item" nouns={['item', 'items']} selected={selection.selected} onClear={selection.clear} actions={bulkActions}
+        run={runBulk} onDone={async (message) => { toast.success('Done', { detail: message }); await load(); }} />
 
       {loading ? <SkeletonTable rows={8} columns={6} /> : items.length === 0 ? (
         <div className="card">
@@ -257,6 +291,7 @@ function InventoryApp() {
           <table>
             <thead>
               <tr>
+                {canEdit && <th className="pick"><input type="checkbox" aria-label="Select all shown" checked={selection.all} onChange={selection.toggleAll} /></th>}
                 <th>Item</th><th className={styles.hideSm}>SKU</th>
                 <th>{placeName ? `At ${placeName}` : 'Stock'}</th>
                 <th className={`num ${styles.hideSm}`}>Average cost</th><th className="num">Value</th><th className={`num ${styles.hideMd}`}>Price</th><th className={`num ${styles.hideMd}`}>Margin</th><ListFieldHeads list={listFields} /><th><span className="sr-only">Actions</span></th>
@@ -265,6 +300,11 @@ function InventoryApp() {
             <tbody>
               {visible.map((item) => (
                 <tr key={item.id} tabIndex={0} onClick={() => setOpen(item)} onKeyDown={(e) => openRow(e, item)} aria-label={`Open ${item.name}`}>
+                  {canEdit && (
+                    <td className="pick" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
+                      <input type="checkbox" aria-label={`Select ${item.name}`} checked={selection.has(item.id)} onChange={() => selection.toggle(item.id)} />
+                    </td>
+                  )}
                   <td className="wrap">
                     <div className={styles.itemName}>{item.name}</div>
                     {item.category && <span className="muted small">{item.category.name}</span>}

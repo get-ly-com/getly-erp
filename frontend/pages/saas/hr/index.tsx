@@ -13,6 +13,9 @@ import Segmented from '@/components/ui/Segmented';
 import { toast } from '@/components/Toast';
 import { api, formatDate, money, today } from '@/lib/api';
 import { plural } from '@/lib/format';
+import { rpc } from '@/lib/db';
+import SavedViews, { Filters } from '@/components/SavedViews';
+import BulkBar, { BulkAction, BulkResult, useSelection } from '@/components/BulkBar';
 import styles from '@/styles/hr.module.css';
 
 export default function People() {
@@ -49,6 +52,7 @@ function PeopleApp() {
   const [editing, setEditing] = useState<any>(null);
   const [asking, setAsking] = useState(false);
   const [open, setOpen] = useState<any>(null);
+  const [departmentRows, setDepartmentRows] = useState<any[]>([]);
 
   const load = async () => {
     try {
@@ -58,6 +62,7 @@ function PeopleApp() {
       setPeople(rows);
       setError('');
       api.get('/api/hr/upcoming?days=45').then(setUpcoming).catch(() => setUpcoming([]));
+      api.get('/api/hr/departments').then(setDepartmentRows).catch(() => setDepartmentRows([]));
     } catch (err: any) {
       setError(err.message);
     } finally {
@@ -87,6 +92,21 @@ function PeopleApp() {
     overview?.starting_soon > 0 && { key: 'new', tone: 'accent', text: `${plural(overview.starting_soon, 'person', 'people')} starting soon`, onClick: () => setShow('starting'), cta: 'Show them' }
   ].filter(Boolean) as { key: string; tone: string; text: string; href?: string; onClick?: () => void; cta: string }[];
   const clearFilters = () => { setSearch(''); setDepartment(''); setShow('current'); };
+  const selection = useSelection(manager ? visible.map(({ id }) => id) : []);
+  // A saved view keeps the search, department and who is shown
+  const viewFilters: Filters = { search, department, show };
+  const applyView = (view: Filters) => {
+    setSearch(view.search || '');
+    setDepartment(view.department || '');
+    setShow(['current', 'starting', 'left', 'all'].includes(view.show || '') ? view.show as typeof show : 'current');
+  };
+  const bulkActions: BulkAction[] = [
+    { value: 'department', label: 'Move to a department', blank: 'No department', options: departmentRows.map((row) => ({ value: row.id, label: row.name })) },
+    { value: 'manager', label: 'Change manager', blank: 'No manager', options: current.map((person) => ({ value: person.id, label: fullName(person) })) },
+    { value: 'location', label: 'Set work location', input: 'text', placeholder: 'Office or site' },
+    { value: 'employment_type', label: 'Set employment type', options: Object.entries(EMPLOYMENT_TYPES).map(([value, label]) => ({ value, label: String(label) })) }
+  ];
+  const runBulk = (action: string, value: string) => rpc<BulkResult>('hr', 'bulk_employees', { p_ids: selection.selected, p_action: action, p_value: value });
 
   const openRow = (event: KeyboardEvent<HTMLTableRowElement>, person: any) => {
     if (event.key === 'Enter' || event.key === ' ') {
@@ -194,6 +214,7 @@ function PeopleApp() {
         <p className="muted">Your sign-in isn&apos;t linked to an employee yet. Ask an owner or admin to link it so you can ask for leave.</p>
       )}
 
+      {!loading && people.length > 0 && <SavedViews entity="employee" filters={viewFilters} onApply={applyView} />}
       <div className="report-filters">
         <label>Search
           <input type="search" aria-label="Search people" placeholder="Name, job or department" value={search} onChange={(e) => setSearch(e.target.value)} />
@@ -217,6 +238,11 @@ function PeopleApp() {
         </div>
       </div>
 
+      {manager && (
+        <BulkBar entity="employee" nouns={['person', 'people']} selected={selection.selected} onClear={selection.clear} actions={bulkActions}
+          run={runBulk} onDone={async (message) => { toast.success('Done', { detail: message }); await load(); }} />
+      )}
+
       {loading ? <SkeletonTable rows={6} columns={6} /> : people.length === 0 ? (
         <div className="card">
           <EmptyState icon="team" title="No one here yet"
@@ -232,13 +258,18 @@ function PeopleApp() {
         <div className={`card table-wrap ${styles.directory}`}>
           <table>
             <thead>
-              <tr><th>Name</th><th>Role</th><th>Department</th><th className={styles.wide}>Manager</th><th className={styles.wide}>Started</th><th>Status</th><ListFieldHeads list={listFields} />{payroll && <th className="num">Pay</th>}</tr>
+              <tr>{manager && <th className="pick"><input type="checkbox" aria-label="Select all shown" checked={selection.all} onChange={selection.toggleAll} /></th>}<th>Name</th><th>Role</th><th>Department</th><th className={styles.wide}>Manager</th><th className={styles.wide}>Started</th><th>Status</th><ListFieldHeads list={listFields} />{payroll && <th className="num">Pay</th>}</tr>
             </thead>
             <tbody>
               {visible.map((person) => {
                 const state = status(person);
                 return (
                   <tr key={person.id} tabIndex={0} onClick={() => setOpen(person)} onKeyDown={(e) => openRow(e, person)} aria-label={`Open ${fullName(person)}`}>
+                    {manager && (
+                      <td className="pick" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
+                        <input type="checkbox" aria-label={`Select ${fullName(person)}`} checked={selection.has(person.id)} onChange={() => selection.toggle(person.id)} />
+                      </td>
+                    )}
                     <td className="wrap"><PersonCell person={person} sub={person.email || `#${person.employee_number}`} /></td>
                     <td className="wrap">
                       <div>{person.job_title || <span className="muted">No job title</span>}</div>

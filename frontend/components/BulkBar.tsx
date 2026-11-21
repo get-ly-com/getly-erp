@@ -4,6 +4,23 @@ import { api } from '@/lib/api';
 
 type Entity = 'contact' | 'company' | 'lead' | 'deal';
 
+// Lists outside CRM pass their own actions and a run function (an RPC), so the bar works the same everywhere
+export type BulkOption = { value: string; label: string };
+export type BulkAction = {
+  value: string;
+  label: string;
+  options?: BulkOption[];
+  // The empty choice is allowed and clears the field ("No department")
+  blank?: string;
+  input?: 'number' | 'text';
+  placeholder?: string;
+  danger?: boolean;
+  confirm?: string;
+  // Past tense for the result line, such as "Voided"
+  done?: string;
+};
+export type BulkResult = { changed: number; skipped?: number; errors?: { id: string; number?: string; message: string }[] };
+
 const NAMES: Record<Entity, [string, string]> = {
   contact: ['contact', 'contacts'],
   company: ['company', 'companies'],
@@ -32,14 +49,17 @@ export const useSelection = (visibleIds: string[]) => {
   };
 };
 
-export default function BulkBar({ entity, selected, onDone, onClear, tags, members, stages = [] }: {
-  entity: Entity;
+export default function BulkBar({ entity, selected, onDone, onClear, tags = [], members = [], stages = [], nouns, actions, run }: {
+  entity: Entity | string;
   selected: string[];
   onDone: (message: string) => void;
   onClear: () => void;
-  tags: Tag[];
-  members: any[];
+  tags?: Tag[];
+  members?: any[];
   stages?: { id: string; name: string; kind: string; pipeline?: string }[];
+  nouns?: [string, string];
+  actions?: BulkAction[];
+  run?: (action: string, value: string) => Promise<BulkResult>;
 }) {
   const [action, setAction] = useState('');
   const [value, setValue] = useState('');
@@ -47,7 +67,8 @@ export default function BulkBar({ entity, selected, onDone, onClear, tags, membe
   const [reasons, setReasons] = useState<any[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const [one, many] = NAMES[entity];
+  const [one, many] = nouns || NAMES[entity as Entity] || ['row', 'rows'];
+  const custom = actions?.find(({ value }) => value === action);
   const count = selected.length;
   const label = `${count} ${count === 1 ? one : many}`;
 
@@ -59,14 +80,29 @@ export default function BulkBar({ entity, selected, onDone, onClear, tags, membe
 
   const stageKind = stages.find(({ id }) => id === value)?.kind;
   const needsReason = (action === 'stage' && stageKind === 'lost') || (action === 'status' && value === 'disqualified');
-  const needsValue = ['add_tag', 'remove_tag', 'stage', 'status'].includes(action);
+  const needsValue = custom ? Boolean((custom.options && custom.blank === undefined) || custom.input) : ['add_tag', 'remove_tag', 'stage', 'status'].includes(action);
 
   const apply = async (event: FormEvent) => {
     event.preventDefault();
     if (!action) return;
-    if (action === 'delete' && !window.confirm(`Delete ${label}? This can't be undone.`)) return;
+    if (custom) {
+      if (custom.confirm && !window.confirm(custom.confirm.replace('{count}', label))) return;
+    } else if (action === 'delete' && !window.confirm(`Delete ${label}? This can't be undone.`)) return;
     setBusy(true);
     try {
+      if (run) {
+        const result = await run(action, value);
+        const changed = Number(result.changed);
+        const errors = result.errors || [];
+        const skipped = Math.max(count - changed - errors.length, 0);
+        const failed = errors.slice(0, 3).map((row) => `${row.number || 'One row'}: ${row.message}`).join(' ');
+        onDone(`${custom?.done || 'Changed'} ${changed} of ${label}.${skipped ? ` ${skipped} already matched or did not apply.` : ''}${errors.length ? ` ${errors.length} could not change. ${failed}` : ''}`);
+        setAction('');
+        setValue('');
+        setError('');
+        onClear();
+        return;
+      }
       const result = await api.post('/api/crm/bulk', { entity, ids: selected, action, value, reason });
       const changed = Number(result.changed);
       const skipped = count - changed;
@@ -95,15 +131,28 @@ export default function BulkBar({ entity, selected, onDone, onClear, tags, membe
       <strong>{label} selected</strong>
       <select aria-label="What to do with the selected rows" value={action} onChange={(e) => choose(e.target.value)}>
         <option value="">Choose an action…</option>
+        {actions ? actions.map((row) => <option key={row.value} value={row.value}>{row.label}</option>) : <>
         <option value="owner">Change owner</option>
         {tags.length > 0 && <option value="add_tag">Add a tag</option>}
         {tags.length > 0 && <option value="remove_tag">Remove a tag</option>}
         {entity === 'deal' && <option value="stage">Move to a stage</option>}
         {entity === 'lead' && <option value="status">Set status</option>}
         <option value="delete">Delete</option>
+        </>}
       </select>
 
-      {action === 'owner' && (
+      {custom?.options && (
+        <select aria-label={custom.label} required={custom.blank === undefined} value={value} onChange={(e) => setValue(e.target.value)}>
+          <option value="">{custom.blank ?? 'Choose…'}</option>
+          {custom.options.map((row) => <option key={row.value} value={row.value}>{row.label}</option>)}
+        </select>
+      )}
+      {custom?.input && (
+        <input aria-label={custom.label} required type={custom.input} min={custom.input === 'number' ? 0 : undefined} step={custom.input === 'number' ? 1 : undefined}
+          maxLength={custom.input === 'text' ? 120 : undefined} placeholder={custom.placeholder} value={value} onChange={(e) => setValue(e.target.value)} />
+      )}
+
+      {!custom && action === 'owner' && (
         <select aria-label="New owner" value={value} onChange={(e) => setValue(e.target.value)}>
           <option value="">Unassigned</option>
           {members.filter((member) => member.role !== 'viewer').map((member) => <option key={member.user_id} value={member.user_id}>{member.email}</option>)}
@@ -136,7 +185,7 @@ export default function BulkBar({ entity, selected, onDone, onClear, tags, membe
         </>
       )}
 
-      <button className={action === 'delete' ? 'danger' : 'primary'} disabled={busy || !action || (needsValue && !value)}>{action === 'delete' ? 'Delete' : 'Apply'}</button>
+      <button className={(custom ? custom.danger : action === 'delete') ? 'danger' : 'primary'} disabled={busy || !action || (needsValue && !value)}>{custom ? (custom.danger ? custom.label : 'Apply') : action === 'delete' ? 'Delete' : 'Apply'}</button>
       <button type="button" onClick={onClear}>Clear selection</button>
       {error && <p className="error">{error}</p>}
     </form>

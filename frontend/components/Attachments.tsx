@@ -4,6 +4,7 @@ import { formatDate } from '@/lib/api';
 import { currentTenantId, rpc } from '@/lib/db';
 import { safeFileName } from '@/lib/people';
 import { getSupabase } from '@/lib/supabase';
+import RecordComments, { COMMENT_RECORD_TYPES, CommentRecordType } from '@/components/RecordComments';
 
 // Files attached to a core record (customer, vendor, deal, quote, purchase order, inventory item, bill, invoice).
 // Files sit in the private record-files bucket at <tenant>/<record type>/<record id>/<uuid>-<file name>.
@@ -30,7 +31,9 @@ type FileRow = {
   uploader: string | null; created_at: string; can_delete: boolean;
 };
 
-export default function Attachments({ recordType, recordId, title = 'Files' }: { recordType: AttachmentRecordType; recordId: string; title?: string }) {
+// Invoices, bills, purchase orders and items also show their comments under the files (migration 917).
+// Pass comments={false} to show files only.
+export default function Attachments({ recordType, recordId, title = 'Files', comments = true }: { recordType: AttachmentRecordType; recordId: string; title?: string; comments?: boolean }) {
   const [files, setFiles] = useState<FileRow[]>([]);
   const [canAdd, setCanAdd] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -122,6 +125,7 @@ export default function Attachments({ recordType, recordId, title = 'Files' }: {
 
   if (!recordId) return null;
   return (
+    <>
     <section style={{ marginTop: 16 }} aria-label={title}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
         <h3 style={{ margin: 0 }}>{title}{files.length ? ` (${files.length})` : ''}</h3>
@@ -152,5 +156,9 @@ export default function Attachments({ recordType, recordId, title = 'Files' }: {
           </ul>
         )}
     </section>
+    {comments && COMMENT_RECORD_TYPES.includes(recordType) && (
+      <RecordComments recordType={recordType as CommentRecordType} recordId={recordId} />
+    )}
+    </>
   );
 }

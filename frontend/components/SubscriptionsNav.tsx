@@ -12,6 +12,7 @@ export const SECTIONS = [
   { name: 'Franchise', path: '/saas/subscriptions/franchise' },
   { name: 'Door check-in', path: '/saas/subscriptions/door' },
   { name: 'Internet service', path: '/saas/subscriptions/isp' },
+  { name: 'Emails', path: '/saas/subscriptions/emails' },
   { name: 'Settings', path: '/saas/subscriptions/settings' }
 ];
 

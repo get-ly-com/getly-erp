@@ -3,6 +3,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import AccountingNav from '@/components/AccountingNav';
 import { PageHead, StatusPill } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
+import DocumentEmail from '@/components/DocumentEmail';
 import EmptyState from '@/components/EmptyState';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -205,11 +206,12 @@ function PaymentRunsApp() {
                   {r.approved_by && <div className="muted">Approved by {r.approved_by}</div>}</td>
                 <td className="num">
                   <button className="ghost small" onClick={() => exportFile(r)}>Bank file</button>
+                  {data.is_manager && r.status === 'paid' && <DocumentEmail kind="remittance" refId={r.id} label="Email remittance" className="ghost small" />}
                   {data.is_manager && r.status === 'draft' && <button className="ghost small" disabled={busy} onClick={() => act(() => rpc('accounting', 'ap_set_run_status', { p_run: r.id, p_status: 'approved' }), `${r.run_number} approved`)}>Approve</button>}
                   {data.is_manager && r.status === 'approved' && (
                     <>
                       <button className="ghost small" disabled={busy} onClick={() => window.confirm(`Post ${r.lines.length} payments totalling ${money(r.total_cash)} on ${formatDate(r.pay_date)}?`) &&
-                        act(() => rpc('accounting', 'ap_pay_run', { p_run: r.id }), `${r.run_number} paid and posted`)}>Mark paid</button>
+                        act(() => rpc('accounting', 'ap_pay_run', { p_run: r.id }), `${r.run_number} paid and posted. Use Email remittance to tell your suppliers.`)}>Mark paid</button>
                       <button className="ghost small" disabled={busy} onClick={() => act(() => rpc('accounting', 'ap_set_run_status', { p_run: r.id, p_status: 'draft' }), 'Back to draft')}>Unapprove</button>
                     </>
                   )}

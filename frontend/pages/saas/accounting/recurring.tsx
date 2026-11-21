@@ -110,7 +110,7 @@ function RecurringApp() {
   return (
     <div className="stack">
       <AccountingNav />
-      <PageHead title="Recurring invoices" line="Invoices are created when you run this. Nothing goes out by itself, and no email is sent.">
+      <PageHead title="Recurring invoices" line="Invoices are created when you run this. Plans set to send straight away also run by themselves each morning and email the customer.">
         <button className="primary" onClick={newPlan}>New recurring invoice</button>
       </PageHead>
 
@@ -270,7 +270,7 @@ function PlanForm({ initial, customers, taxRates, costCenters, onClose, onSaved 
         <p>Before tax: <strong>{money(total, form.currency || undefined)}</strong></p>
         <label className="check">
           <input type="checkbox" checked={form.auto_send} onChange={(e) => set('auto_send', e.target.checked)} />
-          Mark invoices as sent straight away, which posts them to the ledger
+          Send invoices straight away: they post to the ledger, are emailed to the customer, and are created each morning by themselves
         </label>
         <ErrorNotice message={error} />
         <div className="form-actions">

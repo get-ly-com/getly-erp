@@ -178,7 +178,8 @@ function LocationsApp() {
                     <td>{formatDate(row.created_at)}</td>
                     <td>{row.from?.name}</td>
                     <td>{row.to?.name}</td>
-                    <td className={`wrap ${styles.hideSm}`}>{row.lines.map((line: any) => `${line.quantity} × ${line.name}`).join(', ')}</td>
+                    <td className={`wrap ${styles.hideSm}`}>{row.lines.map((line: any) => `${line.quantity} × ${line.name}`).join(', ')}
+                      {row.status && row.status !== 'done' && <> <a className="badge pending" href={`/saas/inventory/transfers?id=${row.id}`}>{row.status === 'in_transit' ? 'In transit' : row.status === 'draft' ? 'Draft' : 'Cancelled'}</a></>}</td>
                     <td className={`wrap ${styles.hideMd}`}>{row.note || '—'}</td>
                   </tr>
                 ))}

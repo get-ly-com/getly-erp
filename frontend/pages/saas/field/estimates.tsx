@@ -99,7 +99,10 @@ function EstimatesApp() {
           <h1>Estimates</h1>
           <p className="muted">Give customers a Good, Better and Best option. They pick one and sign from a link, and the job is created for you.</p>
         </div>
-        {canEdit && <button className="primary" onClick={() => setEditing({})}><Icon name="plus" size={16} /> New estimate</button>}
+        <div className="row-actions">
+          <Link className="button ghost" href="/saas/field/estimate-follow-ups">Follow-ups{waiting ? ` (${waiting})` : ''}</Link>
+          {canEdit && <button className="primary" onClick={() => setEditing({})}><Icon name="plus" size={16} /> New estimate</button>}
+        </div>
       </div>
       <ErrorNotice message={error} onRetry={() => load()} />
 

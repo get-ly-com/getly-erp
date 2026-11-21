@@ -9,6 +9,7 @@ import Icon from '@/components/Icon';
 import { Avatar, Avatars, BILLING_LABELS, BudgetMeter, Health, PRIORITY_LABELS, PriorityFlag, ProjectForm, ProjectStatus, TimeStatus, stageTone } from '@/components/ProjectForms';
 import ProjectsNav from '@/components/ProjectsNav';
 import ProjectTimeline from '@/components/ProjectTimeline';
+import ProjectClientShare from '@/components/ProjectClientShare';
 import RepeatTask from '@/components/RepeatTask';
 import { SkeletonStats, SkeletonText } from '@/components/Skeleton';
 import Segmented from '@/components/ui/Segmented';
@@ -31,6 +32,7 @@ function ProjectApp() {
   const [error, setError] = useState('');
   const [view, setViewState] = useState<View>('board');
   const [editing, setEditing] = useState(false);
+  const [sharing, setSharing] = useState(false);
   const [openTask, setOpenTask] = useState<string | null>(null);
   const [filter, setFilter] = useState<TaskFilter>('all');
   const [search, setSearch] = useState('');
@@ -131,6 +133,7 @@ function ProjectApp() {
             {canEdit && detail.can_lead && <button type="button" onClick={() => setEditing(true)}><Icon name="settings" size={15} /> Edit project</button>}
             {canEdit && <Link href={`/saas/projects/templates?copy=${project.id}`} className="button"><Icon name="copy" size={15} /> Copy</Link>}
             {canEdit && <Link href={`/saas/projects/templates?save=${project.id}`} className="button">Save as template</Link>}
+            {canEdit && detail.can_lead && <button type="button" onClick={() => setSharing(true)}>{project.shared ? 'Client view (shared)' : 'Share with client'}</button>}
           </div>
         </div>
         {project.description && <p className="muted" style={{ margin: 0, maxWidth: '72ch' }}>{project.description}</p>}
@@ -217,6 +220,7 @@ function ProjectApp() {
       )}
 
       {editing && <ProjectForm project={project} onClose={() => setEditing(false)} onSaved={load} />}
+      {sharing && <ProjectClientShare projectId={project.id} onClose={() => { setSharing(false); load(); }} />}
       <TaskDrawer taskId={openTask} stages={sortedStages} tasks={tasks} people={people} editable={!!editable} onClose={() => setOpenTask(null)} onChanged={load} />
     </div>
   );
