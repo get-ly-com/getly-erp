@@ -1,5 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
-import { aiConnected, claude, textOf } from '@/lib/claude';
+import { aiFor, textOf } from '@/lib/aiGate';
 import { RouteError, limit, sendError, signedIn, subOf } from '@/lib/serverDb';
 import { dcall } from '@/lib/discoveryServer';
 
@@ -37,12 +37,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   try {
     const { token, tenant, db } = signedIn(req);
     limit(`score:${subOf(token) || token.slice(-16)}`, 10);
-    if (!aiConnected()) throw new RouteError('AI scoring is switched off in Get-ly for now.', 503);
+    const ai = await aiFor(db, tenant, 'lead_scoring');
     const input = await dcall<any>(db, 'to_score', { p_tenant: tenant, p_limit: 25 });
     if (!input.ideal_customer) throw new RouteError('Describe your ideal customer first, so there is something to score against');
     if (!input.prospects.length) return res.status(200).json({ scored: 0 });
 
-    const reply = await claude({
+    const reply = await ai.call({
       max_tokens: 4000,
       output_config: { effort: 'low', format: { type: 'json_schema', schema: SCHEMA } },
       system: [

@@ -1,5 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
-import { aiConnected, claude, textOf } from '@/lib/claude';
+import { aiFor, textOf } from '@/lib/aiGate';
 import { RouteError, limit, sendError, signedIn, subOf } from '@/lib/serverDb';
 
 // POST /api/marketing/assistant { tenant, kind: 'segment' | 'journey', prompt }
@@ -91,9 +91,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     // Members only (the cheapest check that proves it)
     const { error } = await db.schema('marketing').rpc('experience_list', { p_tenant: tenant });
     if (error) throw new RouteError('Not found', 404);
-    if (!aiConnected()) throw new RouteError('The marketing assistant uses AI, which is switched off in Get-ly for now.', 503);
+    const ai = await aiFor(db, tenant, 'marketing_assistant');
 
-    const reply = await claude({
+    const reply = await ai.call({
       max_tokens: 3000,
       output_config: { format: { type: 'json_schema', schema: kind === 'journey' ? JOURNEY : AUDIENCE } },
       system: SYSTEM,

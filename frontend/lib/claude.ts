@@ -22,10 +22,12 @@ export function usageLimitMessage(status: number, json: any): string | null {
 
 export type Block = { type: string; text?: string; name?: string; input?: any; id?: string };
 
-export async function claude(body: Record<string, any>, plain = false): Promise<{ content: Block[]; stop_reason: string }> {
-  const key = aiKey();
-  if (!key) throw new Error(AI_OFF_MESSAGE);
-  const model = MODEL();
+export type Usage = { input_tokens: number; output_tokens: number };
+export type Reply = { content: Block[]; stop_reason: string; usage: Usage };
+
+// One Messages API call with a given key and model. Used by claude() (server key, AI_ENABLED) and by
+// lib/aiGate.ts (per-company opt-in: the company's own key or Get-ly AI).
+export async function send(key: string, model: string, body: Record<string, any>, plain = false): Promise<Reply> {
   const fallback = !plain && FALLBACK_MODELS.test(model);
   const payload: Record<string, any> = { model, ...body };
   if (fallback) payload.fallbacks = 'default';
@@ -52,11 +54,20 @@ export async function claude(body: Record<string, any>, plain = false): Promise<
     console.error('Ask model error:', response.status, json?.error?.type || '', String(json?.error?.message || '').slice(0, 200));
     const limited = usageLimitMessage(response.status, json);
     if (limited) throw new Error(limited);
-    if (response.status === 400 && !plain) return claude(body, true);
+    if (response.status === 401) throw new Error('The API key was refused. Check it in Settings → AI.');
+    if (response.status === 400 && !plain) return send(key, model, body, true);
     throw new Error(`model ${response.status}`);
   }
-  if (json?.stop_reason === 'refusal') throw new Error('refused');
-  return { content: json?.content || [], stop_reason: json?.stop_reason || '' };
+  const usage: Usage = { input_tokens: Number(json?.usage?.input_tokens || 0) + Number(json?.usage?.cache_read_input_tokens || 0) + Number(json?.usage?.cache_creation_input_tokens || 0),
+    output_tokens: Number(json?.usage?.output_tokens || 0) };
+  if (json?.stop_reason === 'refusal') throw Object.assign(new Error('refused'), { usage });
+  return { content: json?.content || [], stop_reason: json?.stop_reason || '', usage };
+}
+
+export async function claude(body: Record<string, any>, plain = false): Promise<Reply> {
+  const key = aiKey();
+  if (!key) throw new Error(AI_OFF_MESSAGE);
+  return send(key, MODEL(), body, plain);
 }
 
 export const textOf = (blocks: Block[]) => blocks.filter((b) => b.type === 'text').map((b) => b.text || '').join('\n').trim();

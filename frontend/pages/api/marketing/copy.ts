@@ -1,5 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
-import { aiConnected, claude, textOf } from '@/lib/claude';
+import { aiFor, textOf } from '@/lib/aiGate';
 import { limit, RouteError, sendError, signedIn, subOf } from '@/lib/serverDb';
 
 // Claude suggests other wordings for one part of a landing page (heading, text or button).
@@ -18,7 +18,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   if (req.method !== 'POST') return res.status(405).json({ error: 'Use POST' });
   try {
     const { token, tenant, db } = signedIn(req);
-    if (!aiConnected()) throw new RouteError('AI features are switched off in Get-ly for now, so writing suggestions are off. Start from a template instead.', 503);
+    const ai = await aiFor(db, tenant, 'marketing_copy');
     limit(`mkt-copy:${subOf(token)}`, 20);
 
     const kind = cap(req.body?.kind, 20);
@@ -45,7 +45,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       'Reply with JSON only: {"options":["...","...","..."]}'
     ].filter(Boolean).join('\n');
 
-    const reply = await claude({ max_tokens: 800, messages: [{ role: 'user', content: prompt }] });
+    const reply = await ai.call({ max_tokens: 800, messages: [{ role: 'user', content: prompt }] });
     const json = JSON.parse((/\{[\s\S]*\}/.exec(textOf(reply.content)) || ['{}'])[0]);
     const max = kind === 'button' ? 60 : kind === 'heading' ? 200 : 5000;
     const options = (Array.isArray(json?.options) ? json.options : [])

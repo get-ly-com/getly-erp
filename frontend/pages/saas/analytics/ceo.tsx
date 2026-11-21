@@ -545,7 +545,7 @@ function WhyPanel({ alert, base, onClose }: { alert: Alert | null; base: string;
   }, [alert]);
   const d = data?.drivers;
   const Table = ({ head, rows }: { head: string[]; rows: (string | number)[][] }) => (
-    <div className="table-wrap"><table>
+    <div className={`table-wrap ${c.tableBox}`}><table>
       <thead><tr>{head.map((h, i) => <th key={h} className={i ? 'num' : ''}>{h}</th>)}</tr></thead>
       <tbody>{rows.map((r, i) => <tr key={i}>{r.map((v, j) => <td key={j} className={j ? 'num' : ''}>{v}</td>)}</tr>)}</tbody>
     </table></div>
@@ -610,7 +610,7 @@ function Benchmarks({ base }: { base: string }) {
   return (
     <Card title="How you compare" aside={<span className="muted small">Other Get-ly companies, never named, groups of 5 or more</span>}>
       {rows.length === 0 ? <p className="muted">Not enough similar companies yet to compare fairly.</p> : (
-        <div className="table-wrap"><table>
+        <div className={`table-wrap ${c.tableBox}`}><table>
           <thead><tr><th>Measure</th><th className="num">You</th><th className="num">Middle</th><th className="num">Middle half</th><th>Where you sit</th><th>Compared with</th></tr></thead>
           <tbody>
             {rows.map((x) => (

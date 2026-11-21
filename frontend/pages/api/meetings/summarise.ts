@@ -1,5 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
-import { aiConnected, claude, textOf } from '@/lib/claude';
+import { aiFor, textOf } from '@/lib/aiGate';
 import { RouteError, limit, sendError, signedIn, subOf } from '@/lib/serverDb';
 
 // POST /api/meetings/summarise  { tenant, meeting, transcript, contacts: string[] }
@@ -46,13 +46,13 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     if (transcript.length < 40) throw new RouteError('Paste a bit more of the transcript first');
     if (transcript.length > 200000) throw new RouteError('That transcript is too long. Paste up to about three hours of it.');
     limit(`meetsum:${subOf(token) || token.slice(-16)}`, 6);
-    if (!aiConnected()) throw new RouteError('AI meeting notes are switched off in Get-ly for now. Write the notes by hand.', 503);
+    const ai = await aiFor(db, tenant, 'meeting_notes');
 
     // Checks the person can see this meeting (the function refuses otherwise)
     const { data: meta, error } = await db.schema('scheduler').rpc('list_meeting_actions', { p_tenant: tenant, p_meeting: meeting });
     if (error) throw new RouteError(error.message || 'Not found', 404);
 
-    const reply = await claude({
+    const reply = await ai.call({
       max_tokens: 3000,
       output_config: { format: { type: 'json_schema', schema: SCHEMA } },
       system: SYSTEM,
