@@ -21,7 +21,11 @@ export default function Studio() {
   return <AppShell><StudioPage /></AppShell>;
 }
 
-const TABS: [string, string][] = [['timetable', 'Timetable'], ['members', 'Memberships'], ['earnings', 'Commission and tips'], ['rules', 'Class rules']];
+const TABS: [string, string][] = [['timetable', 'Timetable'], ['members', 'Memberships'], ['fees', 'Fees and saved cards'], ['earnings', 'Commission and tips'], ['rules', 'Class rules']];
+const CHARGE: Record<string, [string, string]> = {
+  none: ['No saved card', 'draft'], queued: ['Charging soon', 'pending'], charging: ['Charging', 'pending'],
+  charged: ['Charged to card', 'paid'], needs_customer: ['Send pay link', 'overdue'], failed: ['Charge failed', 'overdue']
+};
 const when = (iso: string) => new Date(iso).toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 const STATUS_BADGE: Record<string, string> = { active: 'paid', frozen: 'draft', cancelled: 'overdue', expired: 'overdue' };
 
@@ -39,6 +43,7 @@ function StudioPage() {
       <div id="studio-panel" role="tabpanel">
         {tab === 'timetable' && <Timetable />}
         {tab === 'members' && <Members />}
+        {tab === 'fees' && <Fees />}
         {tab === 'earnings' && <Earnings />}
         {tab === 'rules' && <Rules />}
       </div>
@@ -141,7 +146,7 @@ function Roster({ cls, members, onClose }: { cls: any; members: any; onClose: ()
     if (r) roster.reload();
   });
   const noShow = (b: any) => run(async () => {
-    if (!window.confirm(`Mark ${b.name} as a no-show${info.no_show_fee > 0 ? ` and invoice the ${money(info.no_show_fee)} fee` : ''}?`)) return;
+    if (!window.confirm(`Mark ${b.name} as a no-show${info.no_show_fee > 0 ? ` and invoice the ${money(info.no_show_fee)} fee? If they saved a card, it is charged automatically` : ''}?`)) return;
     if (await act('scheduler', 'studio_no_show', { p_booking: b.id }, 'Marked as no-show')) roster.reload();
   });
   const attended = (b: any) => run(async () => {
@@ -328,6 +333,58 @@ function PlanForm({ plan, onClose, onDone }: { plan: any; onClose: () => void; o
 }
 
 // ---------- Commission and tips ----------
+// ---------- Fees and saved cards ----------
+function Fees() {
+  const data = useRpc<any[]>('scheduler', 'fee_charges', {}, []);
+  const rows: any[] = data.data || [];
+  const [busy, setBusy] = useState('');
+  const retry = async (fee: any) => {
+    setBusy(fee.fee_id);
+    if (await act('scheduler', 'retry_fee_charge', { p_fee: fee.fee_id }, 'Charging the saved card again')) setTimeout(data.reload, 4000);
+    setBusy('');
+  };
+  const copy = async (token: string) => {
+    try {
+      await navigator.clipboard.writeText(`${window.location.origin}/pay/${token}`);
+      toast.success('Pay link copied', { detail: 'Send it to the customer.' });
+    } catch {
+      toast.info(`${window.location.origin}/pay/${token}`);
+    }
+  };
+  const sum = (status: string) => rows.filter((r) => r.status === status).reduce((n, r) => n + Number(r.amount), 0);
+  return (
+    <div className="stack">
+      <p className="muted">
+        Customers can save a card when they book a service with a no-show or late-cancel fee (on your public booking page and their booking link).
+        It needs Stripe connected in Shop settings. When you mark a no-show, or someone cancels late, the fee is charged to the saved card straight away
+        and paid into Accounting. If the card&apos;s bank asks the customer to confirm, or declines, send them the pay link.
+      </p>
+      <div className="stats">
+        <Stat label="Charged to cards" value={<span className={sc.num}>{money(sum('charged'))}</span>} />
+        <Stat label="Waiting for the customer" value={<span className={sc.num}>{money(sum('needs_customer') + sum('failed'))}</span>} />
+        <Stat label="No saved card" value={<span className={sc.num}>{money(sum('none'))}</span>} />
+      </div>
+      <ErrorNotice message={data.error} onRetry={data.reload} />
+      {!data.data ? (data.error ? null : <SkeletonTable rows={4} columns={5} />) : (
+        <Table empty="No no-show or late cancellation fees in the last 90 days" search="Search fees" rows={rows} columns={[
+          { label: 'Booking', render: (f) => <>{f.customer}<div className="muted small">{when(f.when)}</div></> },
+          { label: 'Fee', render: (f) => (f.kind === 'no_show' ? 'No-show' : 'Late cancellation') },
+          { label: 'Amount', right: true, render: (f) => money(f.amount) },
+          { label: 'Card', hidePhone: true, render: (f) => f.card || '—' },
+          { label: 'Status', render: (f) => <><span className={`badge ${CHARGE[f.status]?.[1] || 'draft'}`}>{CHARGE[f.status]?.[0] || f.status}</span>
+            {f.detail && <div className="muted small">{f.detail}</div>}</> },
+          { label: '', right: true, render: (f) => (
+            <div className="row-actions">
+              {['needs_customer', 'failed', 'none'].includes(f.status) && f.card && <button className="small" disabled={busy === f.fee_id} onClick={() => retry(f)}>Charge again</button>}
+              {f.pay_token && f.status !== 'charged' && <button className="small" onClick={() => copy(f.pay_token)}>Copy pay link</button>}
+            </div>
+          ) }
+        ]} />
+      )}
+    </div>
+  );
+}
+
 function Earnings() {
   const start = `${today().slice(0, 8)}01`;
   const [range, setRange] = useState({ from: start, to: today() });

@@ -4,6 +4,7 @@ import { FormEvent, useEffect, useState } from 'react';
 import { AddToCalendar, AnswerList } from '@/components/SchedulerForms';
 import { LOCATIONS, addDays, dayLabel, placesText } from '@/components/SchedulerNav';
 import Icon from '@/components/Icon';
+import SaveCardOffer from '@/components/SaveCardOffer';
 import Skeleton from '@/components/Skeleton';
 import useSubmit from '@/lib/useSubmit';
 import p from '@/styles/public.module.css';
@@ -155,6 +156,7 @@ export default function ManageBooking() {
                 )}
                 <AnswerList answers={booking.answers} />
                 {token && <AddToCalendar booking={booking} token={token} />}
+                {token && booking.status === 'booked' && <SaveCardOffer token={token} />}
 
                 {booking.can_reschedule && !moving && (
                   <div className="row-actions" style={{ alignItems: 'center', flexWrap: 'wrap' }}>

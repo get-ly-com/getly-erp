@@ -4,6 +4,7 @@ import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useRef, useState } from 'react';
 import { celebrate } from '@/components/Celebrate';
 import Icon from '@/components/Icon';
+import SaveCardOffer from '@/components/SaveCardOffer';
 import { AddToCalendar, Answers } from '@/components/SchedulerForms';
 import { LOCATIONS, addDays, dayLabel, placesText } from '@/components/SchedulerNav';
 import Skeleton from '@/components/Skeleton';
@@ -174,6 +175,7 @@ export default function BookingPage() {
                 </dl>
                 <AddToCalendar booking={done} token={done.token} />
                 <BookingForms token={done.token} onBooking compact />
+                {done.token && <SaveCardOffer token={done.token} />}
                 <div className={p.keep}>
                   <p><strong>Save this link.</strong> We don&apos;t send emails, so this is how you get back to your booking to change the time or cancel it:</p>
                   <p><Link href={`/book/cancel/${done.token}`}>{cancelLink || 'Manage your booking'}</Link></p>
