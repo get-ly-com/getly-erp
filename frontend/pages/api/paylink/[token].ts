@@ -114,6 +114,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         description: `Invoice ${c.invoice_number} from ${c.company}`.slice(0, 120),
         origin, return_url: `${origin}/pay/${token}?paid=1`,
         phone: typeof req.body?.phone === 'string' ? req.body.phone : undefined,
+        ip: ipOf(req),
         customer_name: c.customer_name || undefined,
         customer_email: typeof c.customer_email === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.customer_email) ? c.customer_email : undefined
       });

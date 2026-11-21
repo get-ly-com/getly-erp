@@ -1,3 +1,4 @@
+import { createHmac, randomBytes } from 'crypto';
 import { RouteError } from '@/lib/serverDb';
 
 // Server-side adapters for every payment gateway a company can connect with its OWN keys
@@ -15,6 +16,7 @@ export type StartInput = {
   amount: number; currency: string; reference: string; description: string; origin: string; phone?: string;
   return_url?: string;                       // where the gateway sends the customer back (default: /pay/done)
   customer_name?: string; customer_email?: string;
+  ip?: string;                               // the customer's IP (iyzico and PayTR need it)
 };
 
 const ZERO_DECIMAL = new Set(['BIF', 'CLP', 'DJF', 'GNF', 'JPY', 'KMF', 'KRW', 'MGA', 'PYG', 'RWF', 'UGX', 'VND', 'VUV', 'XAF', 'XOF', 'XPF']);
@@ -120,6 +122,36 @@ const PAYTABS_HOST: Record<string, string> = {
 };
 const paytabsBase = (ctx: Ctx) => `https://${PAYTABS_HOST[ctx.config.region] || PAYTABS_HOST.global}`;
 const checkoutBase = (mode: string) => (mode === 'live' ? 'https://api.checkout.com' : 'https://api.sandbox.checkout.com');
+
+
+// ---- dLocal (Pakistan, Turkey and ~35 emerging markets) ---------------------------------------------
+const dlocalBase = (mode: string) => (mode === 'live' ? 'https://api.dlocal.com' : 'https://sandbox.dlocal.com');
+const jsonSecret = (secret: string, name: string, keys: string[]) => {
+  try {
+    const v = JSON.parse(secret);
+    if (keys.every((k) => typeof v[k] === 'string' && v[k])) return v as Record<string, string>;
+  } catch { /* fall through */ }
+  throw new RouteError(`Re-enter the ${name} keys in Shop settings`);
+};
+function dlocalHeaders(ctx: Ctx, body: string) {
+  const { trans_key, secret_key } = jsonSecret(ctx.secret || '', 'dLocal', ['trans_key', 'secret_key']);
+  const date = new Date().toISOString();
+  const sig = createHmac('sha256', secret_key).update(`${ctx.config.login}${date}${body}`).digest('hex');
+  return json({ 'X-Date': date, 'X-Login': ctx.config.login, 'X-Trans-Key': trans_key, 'X-Version': '2.1', Authorization: `V2-HMAC-SHA256, Signature: ${sig}` });
+}
+
+// ---- iyzico (Turkey) ----------------------------------------------------------------------------------
+const iyzicoBase = (mode: string) => (mode === 'live' ? 'https://api.iyzipay.com' : 'https://sandbox-api.iyzipay.com');
+function iyzicoHeaders(ctx: Ctx, path: string, body: string) {
+  const rnd = `${Date.now()}${randomBytes(4).toString('hex')}`;
+  const sig = createHmac('sha256', ctx.secret || '').update(rnd + path + body).digest('hex');
+  const auth = Buffer.from(`apiKey:${ctx.config.api_key}&randomKey:${rnd}&signature:${sig}`).toString('base64');
+  return json({ Authorization: `IYZWSv2 ${auth}`, 'x-iyzi-rnd': rnd });
+}
+
+// ---- PayTR (Turkey) -----------------------------------------------------------------------------------
+const paytrToken = (key: string, salt: string, text: string) => createHmac('sha256', key).update(text + salt).digest('base64');
+const form = (fields: Record<string, string | number>) => new URLSearchParams(Object.entries(fields).map(([k, v]) => [k, String(v)])).toString();
 
 // ---- Start ----------------------------------------------------------------------------------
 export async function startPayment(ctx: Ctx, input: StartInput): Promise<Started> {
@@ -325,6 +357,58 @@ export async function startPayment(ctx: Ctx, input: StartInput): Promise<Started
       if (!id) throw new RouteError('Your payment API answered without an id. It must return { "id": "...", "status": "..." }.', 502);
       return { status: mapStatus(r.json?.status), provider_ref: String(id), pay_url: typeof r.json?.pay_url === 'string' ? r.json.pay_url : null, detail: r.json?.message ? String(r.json.message) : null };
     }
+    case 'dlocal': {
+      const body = JSON.stringify({
+        amount, currency, country: ctx.config.country, payment_method_flow: 'REDIRECT', order_id: reference, description: description.slice(0, 100),
+        payer: { name: input.customer_name || ctx.company || 'Customer', email: input.customer_email || ctx.config.email || undefined },
+        callback_url: back(input)
+      });
+      const r = await providerFetch(`${dlocalBase(ctx.mode)}/payments`, { method: 'POST', headers: dlocalHeaders(ctx, body), body });
+      if (!r.ok || !r.json?.id || !r.json?.redirect_url) throw providerError('dLocal', r);
+      return { status: 'pending', provider_ref: r.json.id, pay_url: r.json.redirect_url, detail: null };
+    }
+    case 'iyzico': {
+      // iyzico sends the customer back with a POST, so the callback goes through our redirect helper
+      const path = '/payment/iyzipos/checkoutform/initialize/auth/ecom';
+      const [first, ...rest] = String(input.customer_name || ctx.company || 'Customer').trim().split(/\s+/);
+      const city = ctx.config.city || 'Istanbul';
+      const address = ctx.config.address || city;
+      const price = amount.toFixed(2);
+      const body = JSON.stringify({
+        locale: 'en', conversationId: reference, price, paidPrice: price, currency, basketId: reference, paymentGroup: 'PRODUCT',
+        callbackUrl: input.return_url ? `${input.origin}/api/paylink/back?to=${encodeURIComponent(input.return_url)}` : back(input),
+        enabledInstallments: [1],
+        buyer: { id: reference, name: first.slice(0, 50), surname: rest.join(' ').slice(0, 50) || first.slice(0, 50), email: input.customer_email || ctx.config.email || 'customer@example.com',
+          identityNumber: '11111111111', registrationAddress: address, city, country: 'Turkey', ip: input.ip || '127.0.0.1' },
+        billingAddress: { contactName: (input.customer_name || ctx.company || 'Customer').slice(0, 100), city, country: 'Turkey', address },
+        basketItems: [{ id: reference, name: description.slice(0, 100), category1: 'Invoice', itemType: 'VIRTUAL', price }]
+      });
+      const r = await providerFetch(`${iyzicoBase(ctx.mode)}${path}`, { method: 'POST', headers: iyzicoHeaders(ctx, path, body), body });
+      if (!r.ok || r.json?.status !== 'success' || !r.json?.token || !r.json?.paymentPageUrl) throw providerError('iyzico', { status: r.status, json: { message: r.json?.errorMessage, ...r.json } });
+      return { status: 'pending', provider_ref: r.json.token, pay_url: r.json.paymentPageUrl, detail: null };
+    }
+    case 'paytr': {
+      const { merchant_key, merchant_salt } = jsonSecret(secret, 'PayTR', ['merchant_key', 'merchant_salt']);
+      const oid = reference.replace(/[^A-Za-z0-9]/g, '').slice(0, 64);
+      const email = input.customer_email || ctx.config.email || 'customer@example.com';
+      const ip = input.ip || '127.0.0.1';
+      const paymentAmount = Math.round(amount * 100);
+      const basket = Buffer.from(JSON.stringify([[description.slice(0, 100), amount.toFixed(2), 1]])).toString('base64');
+      const testMode = live ? '0' : '1';
+      const tok = paytrToken(merchant_key, merchant_salt, `${ctx.config.merchant_id}${ip}${oid}${email}${paymentAmount}${basket}10${currency === 'TRY' ? 'TL' : currency}${testMode}`);
+      const r = await providerFetch('https://www.paytr.com/odeme/api/get-token', {
+        method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
+        body: form({
+          merchant_id: ctx.config.merchant_id, user_ip: ip, merchant_oid: oid, email, payment_amount: paymentAmount, paytr_token: tok,
+          user_basket: basket, debug_on: 0, no_installment: 1, max_installment: 0, user_name: (input.customer_name || 'Customer').slice(0, 60),
+          user_address: ctx.config.address || 'Turkey', user_phone: ctx.config.phone || '0000000000',
+          merchant_ok_url: back(input), merchant_fail_url: back(input), timeout_limit: 30,
+          currency: currency === 'TRY' ? 'TL' : currency, test_mode: testMode, lang: 'en'
+        })
+      });
+      if (!r.ok || r.json?.status !== 'success' || !r.json?.token) throw providerError('PayTR', { status: r.status, json: { message: r.json?.reason, ...r.json } });
+      return { status: 'pending', provider_ref: oid, pay_url: `https://www.paytr.com/odeme/guvenli/${r.json.token}`, detail: null };
+    }
     default:
       throw new RouteError('This payment provider isn’t built in');
   }
@@ -479,17 +563,46 @@ export async function checkPayment(ctx: Ctx, ref: string): Promise<Checked> {
       if (!r.ok) throw providerError('Your payment API', r);
       return { status: mapStatus(r.json?.status), detail: r.json?.message ? String(r.json.message) : null };
     }
+    case 'dlocal': {
+      const path = `/payments/${encodeURIComponent(ref)}`;
+      const r = await providerFetch(`${dlocalBase(ctx.mode)}${path}`, { headers: dlocalHeaders(ctx, '') });
+      if (!r.ok) throw providerError('dLocal', r);
+      const s = String(r.json?.status || '').toUpperCase();
+      if (s === 'PAID') return { status: 'approved', detail: null };
+      if (s === 'REJECTED') return { status: 'declined', detail: r.json?.status_detail || null };
+      if (s === 'CANCELLED' || s === 'EXPIRED') return { status: 'cancelled', detail: null };
+      return { status: 'pending', detail: null };
+    }
+    case 'iyzico': {
+      const path = '/payment/iyzipos/checkoutform/auth/ecom/detail';
+      const body = JSON.stringify({ locale: 'en', token: ref });
+      const r = await providerFetch(`${iyzicoBase(ctx.mode)}${path}`, { method: 'POST', headers: iyzicoHeaders(ctx, path, body), body });
+      if (!r.ok) throw providerError('iyzico', r);
+      if (r.json?.status === 'success' && String(r.json?.paymentStatus || '').toUpperCase() === 'SUCCESS') return { status: 'approved', detail: null };
+      if (String(r.json?.paymentStatus || '').toUpperCase() === 'FAILURE') return { status: 'declined', detail: r.json?.errorMessage || null };
+      return { status: 'pending', detail: null };
+    }
+    case 'paytr': {
+      const { merchant_key, merchant_salt } = jsonSecret(secret, 'PayTR', ['merchant_key', 'merchant_salt']);
+      const r = await providerFetch('https://www.paytr.com/odeme/durum-sorgu', {
+        method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
+        body: form({ merchant_id: ctx.config.merchant_id, merchant_oid: ref, paytr_token: paytrToken(merchant_key, merchant_salt, `${ctx.config.merchant_id}${ref}`) })
+      });
+      if (!r.ok) throw providerError('PayTR', r);
+      // Only a completed payment comes back as success; anything else means not paid (yet)
+      return { status: r.json?.status === 'success' && Number(r.json?.payment_amount ?? r.json?.payment_total ?? 0) > 0 ? 'approved' : 'pending', detail: null };
+    }
     default:
       throw new RouteError('This payment provider isn’t built in');
   }
 }
 
 export const BUILT_IN = new Set(['stripe', 'razorpay', 'paystack', 'flutterwave', 'mpesa', 'mercadopago', 'xendit', 'moyasar', 'sumup', 'adyen',
-  'paypal', 'mollie', 'square', 'tap', 'paytabs', 'checkout', 'custom']);
+  'paypal', 'mollie', 'square', 'tap', 'paytabs', 'checkout', 'dlocal', 'iyzico', 'paytr', 'custom']);
 
 // Names customers see on the pay page
 export const GATEWAY_NAME: Record<string, string> = {
   stripe: 'Stripe', razorpay: 'Razorpay', paystack: 'Paystack', flutterwave: 'Flutterwave', mpesa: 'M-Pesa', mercadopago: 'Mercado Pago',
   xendit: 'Xendit', moyasar: 'Moyasar', sumup: 'SumUp', adyen: 'Adyen', paypal: 'PayPal', mollie: 'Mollie', square: 'Square',
-  tap: 'Tap', paytabs: 'PayTabs', checkout: 'Checkout.com', custom: 'our payment partner'
+  tap: 'Tap', paytabs: 'PayTabs', checkout: 'Checkout.com', dlocal: 'dLocal', iyzico: 'iyzico', paytr: 'PayTR', custom: 'our payment partner'
 };
