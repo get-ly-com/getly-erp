@@ -63,3 +63,17 @@ insert into explain.actions (pattern, status, text) values
  ('staff cost|wage|payroll','act','Put weekly hours worked next to weekly sales; cut overtime and quiet-day shifts first, then check whether prices still cover labour.'),
  ('staff cost|wage|payroll','act','Check for staff on payroll who no longer work regular shifts, and for pay rises not matched by price rises.'),
  ('staff cost|wage|payroll','watch','Review the rota against sales by day of the week before adding any new hire.');
+
+-- Industry-specific measures (a KPI for only 1-3 packs, e.g. hotel occupancy) show only for companies in
+-- one of those packs; generic and widely shared measures still show for everyone. Seen live: a meat
+-- processor was told to fill hotel rooms because of sample records.
+do $$
+declare d text;
+begin
+  d := pg_get_functiondef('explain.build(uuid,text)'::regprocedure);
+  d := replace(d, $r$or (m.scope = 'module' and exists (select 1 from explain.measure_modules mm where mm.measure = km.key and mm.module = m.key))$r$,
+                  $r$or (m.scope = 'module' and exists (select 1 from explain.measure_modules mm where mm.measure = km.key and mm.module = m.key)
+            and (pk.measure is not null or c->>'pack' is null
+                 or (select count(*) from intelligence.pack_kpis p2 where p2.measure = km.key) not between 1 and 3))$r$);
+  execute d;
+end $$;
