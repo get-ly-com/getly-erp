@@ -9,6 +9,7 @@ export const SECTIONS = [
   { name: 'CFO view', path: '/saas/analytics/cfo' },
   { name: 'COO view', path: '/saas/analytics/coo' },
   { name: 'Reports', path: '/saas/analytics/reports' },
+  { name: 'Toolkit', path: '/saas/analytics/toolkit' },
   { name: 'Goals', path: '/saas/analytics/goals' },
   { name: 'History', path: '/saas/analytics/history' },
   { name: 'Alerts', path: '/saas/analytics/alerts' },

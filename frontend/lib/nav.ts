@@ -96,6 +96,7 @@ const P = {
   // Shortcuts: each opens the product that already does this job
   procurement: { key: 'procurement', name: 'Procurement', path: '/saas/inventory/requests', icon: 'inventory', alias: true, words: 'purchase requests suppliers quotes purchase orders sourcing rfq' },
   supply_chain: { key: 'supply_chain', name: 'Supply Chain', path: '/saas/inventory/replenishment', icon: 'inventory', alias: true, words: 'logistics demand forecast replenishment reorder fulfillment' },
+  toolkit: { key: 'toolkit', name: 'Consulting toolkit', path: '/saas/analytics/toolkit', icon: 'analytics', alias: true, words: 'consulting frameworks strategy swot pestel porter five forces bcg matrix ge mckinsey nine box 7s three horizons vrio value chain mece issue tree scqa pyramid principle 2x2 star balanced scorecard influence model kpi tree decision tree root cause 5 whys dmaic dmadv six sigma raci sipoc' },
   ceo: { key: 'ceo', name: 'CEO view', path: '/saas/analytics/ceo', icon: 'analytics', alias: true, words: 'ceo intelligence executive owner kpi alerts runway margin cash overdue decisions' },
   forecasting: { key: 'forecasting', name: 'Forecasting', path: '/saas/analytics/forecast', icon: 'analytics', alias: true, words: 'forecast revenue cash runway projections' },
   contracts: { key: 'contracts', name: 'Contracts', path: '/saas/docs/contracts', icon: 'docs', alias: true, words: 'agreements legal renewal obligations terms clauses' },
@@ -120,7 +121,7 @@ export const NAV_GROUPS: { label: string; items: NavProduct[] }[] = [
   { label: 'Operations', items: [P.projects, P.field, P.manufacturing, P.iot, P.contracts] },
   { label: 'People', items: [P.hr, P.compensation, P.workforce, P.travel, P.scheduler, P.meetings, P.learning] },
   { label: 'Education', items: [P.school] },
-  { label: 'Insights', items: [P.analytics, P.ceo, P.forecasting, P.planning, P.scenarios] },
+  { label: 'Insights', items: [P.analytics, P.ceo, P.toolkit, P.forecasting, P.planning, P.scenarios] },
   { label: 'Governance', items: [P.governance, P.compliance, P.audit, P.sustainability] },
   { label: 'Workspace', items: [P.setup, P.discuss, P.docs, P.integrations, P.developer_api, P.import, P.countries, P.industries, P.mobile, P.partners_portal] }
 ];
