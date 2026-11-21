@@ -205,6 +205,22 @@ async function pesapalIpnId(ctx: Ctx, token: string, origin: string) {
   return r.json.ipn_id as string;
 }
 
+
+// ---- Midtrans (Indonesia) ---------------------------------------------------------------------------------
+const midtransSnap = (mode: string) => (mode === 'live' ? 'https://app.midtrans.com' : 'https://app.sandbox.midtrans.com');
+const midtransApi = (mode: string) => (mode === 'live' ? 'https://api.midtrans.com' : 'https://api.sandbox.midtrans.com');
+
+// ---- VNPay and MoMo (Vietnam) -----------------------------------------------------------------------------
+const vnpayPay = (mode: string) => (mode === 'live' ? 'https://pay.vnpay.vn/vpcpay.html' : 'https://sandbox.vnpayment.vn/paymentv2/vpcpay.html');
+const vnpayApi = (mode: string) => (mode === 'live' ? 'https://merchant.vnpay.vn/merchant_webapi/api/transaction' : 'https://sandbox.vnpayment.vn/merchant_webapi/api/transaction');
+// VNPay wants Vietnam time as yyyyMMddHHmmss
+const hanoiStamp = (d = new Date()) => new Date(d.getTime() + 7 * 3600000).toISOString().replace(/[-:T]/g, '').slice(0, 14);
+const vnpaySign = (secret: string, data: string) => createHmac('sha512', secret).update(Buffer.from(data, 'utf-8')).digest('hex');
+const momoBase = (mode: string) => (mode === 'live' ? 'https://payment.momo.vn' : 'https://test-payment.momo.vn');
+const momoSign = (secret: string, raw: string) => createHmac('sha256', secret).update(raw).digest('hex');
+// The redirect helper turns gateway returns (which add their own ?params) into a clean visit to the pay page
+const viaBack = (input: StartInput) => (input.return_url ? `${input.origin}/api/paylink/back?to=${encodeURIComponent(input.return_url)}` : back(input));
+
 // ---- Start ----------------------------------------------------------------------------------
 export async function startPayment(ctx: Ctx, input: StartInput): Promise<Started> {
   const { amount, currency, reference, description, origin } = input;
@@ -537,6 +553,52 @@ export async function startPayment(ctx: Ctx, input: StartInput): Promise<Started
       if (!r.ok || !r.json?.order_tracking_id || !r.json?.redirect_url) throw providerError('Pesapal', { status: r.status, json: { message: r.json?.error?.message, ...r.json } });
       return { status: 'pending', provider_ref: r.json.order_tracking_id, pay_url: r.json.redirect_url, detail: null };
     }
+    case 'midtrans': {
+      const r = await providerFetch(`${midtransSnap(ctx.mode)}/snap/v1/transactions`, {
+        method: 'POST', headers: json({ Authorization: basic(secret, '') }),
+        body: JSON.stringify({
+          transaction_details: { order_id: reference.slice(0, 50), gross_amount: Math.round(amount) },
+          item_details: [{ id: reference.slice(0, 50), price: Math.round(amount), quantity: 1, name: description.slice(0, 50) }],
+          customer_details: { first_name: (input.customer_name || 'Customer').slice(0, 50), ...(input.customer_email ? { email: input.customer_email } : {}) },
+          callbacks: { finish: back(input) }
+        })
+      });
+      if (!r.ok || !r.json?.redirect_url) throw providerError('Midtrans', { status: r.status, json: { message: r.json?.error_messages?.[0], ...r.json } });
+      return { status: 'pending', provider_ref: reference.slice(0, 50), pay_url: r.json.redirect_url, detail: null };
+    }
+    case 'vnpay': {
+      if (currency !== 'VND') throw new RouteError('VNPay takes payments in Vietnamese dong (VND). Invoice this customer in VND.');
+      const txn = reference.replace(/[^A-Za-z0-9]/g, '').slice(0, 30);
+      const created = hanoiStamp();
+      const params: Record<string, string> = {
+        vnp_Version: '2.1.0', vnp_Command: 'pay', vnp_TmnCode: ctx.config.tmn_code, vnp_Locale: 'vn', vnp_CurrCode: 'VND',
+        vnp_TxnRef: txn, vnp_OrderInfo: description.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w .,-]/g, '').slice(0, 200) || txn, vnp_OrderType: 'other',
+        vnp_Amount: String(Math.round(amount) * 100), vnp_ReturnUrl: viaBack(input), vnp_IpAddr: input.ip || '127.0.0.1',
+        vnp_CreateDate: created, vnp_ExpireDate: hanoiStamp(new Date(Date.now() + 60 * 60000))
+      };
+      const query = Object.keys(params).sort().map((k) => `${encodeURIComponent(k)}=${encodeURIComponent(params[k]).replace(/%20/g, '+')}`).join('&');
+      const url = `${vnpayPay(ctx.mode)}?${query}&vnp_SecureHash=${vnpaySign(secret, query)}`;
+      // The status check needs the original date, so it travels in the reference
+      return { status: 'pending', provider_ref: `${txn}.${created}`, pay_url: url, detail: null };
+    }
+    case 'momo': {
+      if (currency !== 'VND') throw new RouteError('MoMo takes payments in Vietnamese dong (VND). Invoice this customer in VND.');
+      const orderId = reference.replace(/[^A-Za-z0-9_-]/g, '').slice(0, 50);
+      const requestId = `${orderId}-${Date.now().toString(36)}`.slice(0, 50);
+      const redirectUrl = viaBack(input);
+      const ipnUrl = `${input.origin}/api/paylink/momo-ipn`;
+      const orderInfo = description.slice(0, 100);
+      const requestType = 'captureWallet';
+      const extraData = '';
+      const amt = String(Math.round(amount));
+      const raw = `accessKey=${ctx.config.access_key}&amount=${amt}&extraData=${extraData}&ipnUrl=${ipnUrl}&orderId=${orderId}&orderInfo=${orderInfo}&partnerCode=${ctx.config.partner_code}&redirectUrl=${redirectUrl}&requestId=${requestId}&requestType=${requestType}`;
+      const r = await providerFetch(`${momoBase(ctx.mode)}/v2/gateway/api/create`, {
+        method: 'POST', headers: json({}),
+        body: JSON.stringify({ partnerCode: ctx.config.partner_code, requestId, amount: Number(amt), orderId, orderInfo, redirectUrl, ipnUrl, requestType, extraData, lang: 'en', signature: momoSign(secret, raw) })
+      });
+      if (!r.ok || Number(r.json?.resultCode) !== 0 || !r.json?.payUrl) throw providerError('MoMo', { status: r.status, json: { message: r.json?.message, ...r.json } });
+      return { status: 'pending', provider_ref: orderId, pay_url: r.json.payUrl, detail: null };
+    }
     default:
       throw new RouteError('This payment provider isn’t built in');
   }
@@ -778,17 +840,58 @@ export async function checkPayment(ctx: Ctx, ref: string): Promise<Checked> {
       if (code === 3) return { status: 'cancelled', detail: 'Reversed' };
       return { status: 'pending', detail: null };
     }
+    case 'midtrans': {
+      const r = await providerFetch(`${midtransApi(ctx.mode)}/v2/${encodeURIComponent(ref)}/status`, { headers: json({ Authorization: basic(secret, '') }) });
+      if (!r.ok) throw providerError('Midtrans', r);
+      if (String(r.json?.status_code) === '404') return { status: 'pending', detail: null };
+      const s = String(r.json?.transaction_status || '');
+      if (s === 'settlement' || (s === 'capture' && r.json?.fraud_status !== 'challenge' && r.json?.fraud_status !== 'deny')) return { status: 'approved', detail: null };
+      if (s === 'deny' || s === 'failure') return { status: 'declined', detail: null };
+      if (s === 'cancel' || s === 'expire') return { status: 'cancelled', detail: null };
+      return { status: 'pending', detail: null };
+    }
+    case 'vnpay': {
+      const [txn, created] = ref.split('.');
+      const requestId = `${Date.now()}${randomBytes(3).toString('hex')}`.slice(0, 32);
+      const now = hanoiStamp();
+      const ip = '127.0.0.1';
+      const info = `Status ${txn}`;
+      const data = [requestId, '2.1.0', 'querydr', ctx.config.tmn_code, txn, created, now, ip, info].join('|');
+      const r = await providerFetch(vnpayApi(ctx.mode), {
+        method: 'POST', headers: json({}),
+        body: JSON.stringify({ vnp_RequestId: requestId, vnp_Version: '2.1.0', vnp_Command: 'querydr', vnp_TmnCode: ctx.config.tmn_code, vnp_TxnRef: txn,
+          vnp_OrderInfo: info, vnp_TransactionDate: created, vnp_CreateDate: now, vnp_IpAddr: ip, vnp_SecureHash: vnpaySign(secret, data) })
+      });
+      if (!r.ok) throw providerError('VNPay', r);
+      if (r.json?.vnp_ResponseCode === '00' && r.json?.vnp_TransactionStatus === '00') return { status: 'approved', detail: null };
+      if (r.json?.vnp_ResponseCode === '00' && ['02', '04', '06', '07', '09'].includes(String(r.json?.vnp_TransactionStatus))) return { status: 'declined', detail: null };
+      return { status: 'pending', detail: null };
+    }
+    case 'momo': {
+      const requestId = `${ref}-q${Date.now().toString(36)}`.slice(0, 50);
+      const raw = `accessKey=${ctx.config.access_key}&orderId=${ref}&partnerCode=${ctx.config.partner_code}&requestId=${requestId}`;
+      const r = await providerFetch(`${momoBase(ctx.mode)}/v2/gateway/api/query`, {
+        method: 'POST', headers: json({}),
+        body: JSON.stringify({ partnerCode: ctx.config.partner_code, requestId, orderId: ref, lang: 'en', signature: momoSign(secret, raw) })
+      });
+      if (!r.ok) throw providerError('MoMo', r);
+      const code = Number(r.json?.resultCode);
+      if (code === 0) return { status: 'approved', detail: null };
+      if (code === 1000 || code === 7000 || code === 7002 || code === 9000) return { status: 'pending', detail: null };   // waiting for the customer or still processing
+      if (code === 1006) return { status: 'cancelled', detail: 'The customer cancelled in MoMo' };
+      return { status: 'pending', detail: r.json?.message || null };   // unknown order or a failed try: the customer can pay again
+    }
     default:
       throw new RouteError('This payment provider isn’t built in');
   }
 }
 
 export const BUILT_IN = new Set(['stripe', 'razorpay', 'paystack', 'flutterwave', 'mpesa', 'mercadopago', 'xendit', 'moyasar', 'sumup', 'adyen',
-  'paypal', 'mollie', 'square', 'tap', 'paytabs', 'checkout', 'dlocal', 'iyzico', 'paytr', 'sslcommerz', 'bkash', 'paymob', 'monnify', 'pesapal', 'custom']);
+  'paypal', 'mollie', 'square', 'tap', 'paytabs', 'checkout', 'dlocal', 'iyzico', 'paytr', 'sslcommerz', 'bkash', 'paymob', 'monnify', 'pesapal', 'midtrans', 'vnpay', 'momo', 'custom']);
 
 // Names customers see on the pay page
 export const GATEWAY_NAME: Record<string, string> = {
   stripe: 'Stripe', razorpay: 'Razorpay', paystack: 'Paystack', flutterwave: 'Flutterwave', mpesa: 'M-Pesa', mercadopago: 'Mercado Pago',
   xendit: 'Xendit', moyasar: 'Moyasar', sumup: 'SumUp', adyen: 'Adyen', paypal: 'PayPal', mollie: 'Mollie', square: 'Square',
-  tap: 'Tap', paytabs: 'PayTabs', checkout: 'Checkout.com', dlocal: 'dLocal', iyzico: 'iyzico', paytr: 'PayTR', sslcommerz: 'SSLCommerz', bkash: 'bKash', paymob: 'Paymob', monnify: 'Monnify', pesapal: 'Pesapal', custom: 'our payment partner'
+  tap: 'Tap', paytabs: 'PayTabs', checkout: 'Checkout.com', dlocal: 'dLocal', iyzico: 'iyzico', paytr: 'PayTR', sslcommerz: 'SSLCommerz', bkash: 'bKash', paymob: 'Paymob', monnify: 'Monnify', pesapal: 'Pesapal', midtrans: 'Midtrans', vnpay: 'VNPay', momo: 'MoMo', custom: 'our payment partner'
 };
