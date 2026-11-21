@@ -47,6 +47,7 @@ export const GROUPS: { name: string; only?: string; sections: { name: string; pa
       { name: 'Withholding and 1099', path: '/saas/accounting/withholding' },
       { name: 'E-invoicing', path: '/saas/accounting/e-invoicing' },
       { name: 'E-invoicing gateway', path: '/saas/accounting/einvoice-gateway' },
+      { name: 'Egypt and Kenya e-invoicing', path: '/saas/accounting/einvoice-eg-ke' },
       { name: 'KSeF (Poland)', path: '/saas/accounting/ksef' },
       { name: 'Currencies', path: '/saas/accounting/currencies' }
     ]
