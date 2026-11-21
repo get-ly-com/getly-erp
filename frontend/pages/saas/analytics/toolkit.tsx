@@ -22,7 +22,7 @@ type Suggestion = { section: string; title: string; note?: string; basis: string
 type Framework = {
   key: string; family: string; name: string; purpose: string; how: string; layout: 'quad' | 'matrix' | 'columns' | 'tree' | 'table';
   sections: Section[]; x_label: string | null; y_label: string | null; x_mid: number | null; y_mid: number | null;
-  base: string; can_edit: boolean; items: Item[]; suggestions: Suggestion[];
+  base: string; can_edit: boolean; items: Item[]; suggestions: Suggestion[]; stale?: number;
 };
 type Draft = { id: string; section: string; parent_id: string; title: string; note: string; score: string; score2: string; extra: Extra };
 
@@ -99,12 +99,21 @@ function Toolkit() {
     try {
       for (const s of list) {
         const r = await save({ section: s.section, title: s.title, note: s.note || '', score: s.score ?? '', score2: s.score2 ?? '',
-          extra: s.extra || {}, parent_id: s.parent ? ids.get(s.parent) || '' : '' });
+          extra: { ...(s.extra || {}), auto: true }, parent_id: s.parent ? ids.get(s.parent) || '' : '' });
         ids.set(s.title, r.id);
       }
       toast.success(list.length === 1 ? 'Added' : `Added ${list.length}`);
       reload();
     } catch (err: any) { toast.error('Not added', { detail: err.message }); reload(); }
+  });
+
+  // Items the rules added earlier but that today's rules would place differently (977d); typed items are never touched
+  const refreshAuto = () => busy.run(async () => {
+    try {
+      const r = await rpc<{ removed: number; added: number }>('analytics', 'framework_refresh_auto', { p_key: key });
+      toast.success(`Refreshed: ${r.removed} old item${r.removed === 1 ? '' : 's'} replaced, ${r.added} added from today's rules`);
+      reload();
+    } catch (err: any) { toast.error('Not refreshed', { detail: err.message }); }
   });
 
   const edit = (i: Item) => fw?.can_edit && setDraft({
@@ -161,6 +170,12 @@ function Toolkit() {
 
               <Card title="Your board" aside={fw.can_edit && fw.layout !== 'quad' && fw.layout !== 'columns' && (
                 <button type="button" className="btn ghost small" onClick={() => add(fw.sections[0].key)}>Add {fw.layout === 'tree' ? 'top item' : 'item'}</button>)}>
+                {!!fw.stale && fw.can_edit && (
+                  <div className={f.stale} role="status">
+                    <span className="small">{fw.stale} item{fw.stale === 1 ? ' was' : 's were'} added with older rules and would be placed differently today. Items you typed yourself stay as they are.</span>
+                    <button type="button" className="btn small" disabled={busy.busy} onClick={refreshAuto}>{busy.busy ? 'Refreshing…' : 'Refresh from today’s rules'}</button>
+                  </div>
+                )}
                 <Board fw={fw} onEdit={edit} onAdd={add} />
               </Card>
 
