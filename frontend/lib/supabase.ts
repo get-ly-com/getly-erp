@@ -13,5 +13,12 @@ export const getSupabase = () => {
   return client;
 };
 
-// Default export for backward compatibility
-export const supabase = getSupabase();
+// Kept for older imports. It connects on first use, not on import, so code (and tests) that only
+// load this file never need the Supabase URL.
+export const supabase = new Proxy({} as SupabaseClient, {
+  get(_target, prop) {
+    const c = getSupabase();
+    const v = (c as any)[prop];
+    return typeof v === 'function' ? v.bind(c) : v;
+  },
+});
