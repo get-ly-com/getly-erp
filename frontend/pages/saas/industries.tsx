@@ -126,6 +126,7 @@ function IndustriesApp() {
           <h1>Industries</h1>
           <p className="muted">Every kind of business, from a one-person freelancer to a multinational: {sectors.length || 26} sectors, {subs.length || '1,300+'} sub-industries. Pick what your company does and GET-LY sets itself up for it. Size, business model and customers are separate choices, so a small builder and a global contractor share an industry but not a profile.</p>
         </div>
+        <Link className="button" href="/saas/industries/compare">Compare industries</Link>
       </div>
 
       {error && <ErrorNotice title="Industries didn’t load" message={error} onRetry={load} />}

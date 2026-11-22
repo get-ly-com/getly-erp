@@ -63,6 +63,7 @@ function IndustryTemplate() {
         <div>
           <nav aria-label="Breadcrumb" className="muted small"><Link href="/saas/industries">Industries</Link>{data.sector ? ` › ${data.sector}` : ''}{data.level === 3 && data.industry ? ` › ${data.industry}` : ''}</nav>
           <h1>{data.name}</h1>
+          <p className="small"><Link href={`/saas/industries/compare?c=${data.code}`}>Compare with another industry</Link></p>
           <p className="muted">Prebuilt template: runs on the <strong>{data.pack_name || data.pack}</strong> pack{data.naics ? <> · NAICS {data.naics} · NACE {data.nace}</> : null}</p>
         </div>
         {account?.isManager && data.pack && <button className="primary" disabled={busy} aria-busy={busy} onClick={setUp}>{busy ? 'Setting up…' : `Set up GET-LY for ${data.name.toLowerCase()}`}</button>}

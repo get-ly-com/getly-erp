@@ -13,6 +13,7 @@ import { SECTIONS as MANUFACTURING } from '@/components/ManufacturingNav';
 import { SECTIONS as IOT } from '@/components/IotNav';
 import { SECTIONS as WORKFORCE } from '@/components/WorkforceNav';
 import { SECTIONS as DISCUSS } from '@/components/DiscussNav';
+import { SECTIONS as MEETINGS } from '@/components/MeetingsNav';
 import { SECTIONS as SUBSCRIPTIONS } from '@/components/SubscriptionsNav';
 import { SECTIONS as FIELD } from '@/components/FieldNav';
 import { SECTIONS as DOCS } from '@/components/DocsNav';
@@ -71,7 +72,7 @@ const P = {
   manufacturing: { key: 'manufacturing', name: 'Manufacturing', path: '/saas/manufacturing', icon: 'manufacturing', key2: 'y', sections: MANUFACTURING, words: 'production bill of materials bom work orders quality maintenance mrp' },
   hr: { key: 'hr', name: 'HR', path: '/saas/hr', icon: 'hr', key2: 'h', sections: HR, words: 'people staff employees' },
   scheduler: { key: 'scheduler', name: 'Scheduler', path: '/saas/scheduler', icon: 'scheduler', key2: 's', sections: SCHEDULER, words: 'bookings calendar appointments' },
-  meetings: { key: 'meetings', name: 'Meetings', path: '/saas/video', icon: 'meetings', key2: 'm', words: 'video calls' },
+  meetings: { key: 'meetings', name: 'Meetings', path: '/saas/video', icon: 'meetings', key2: 'm', sections: MEETINGS, words: 'video calls' },
   analytics: { key: 'analytics', name: 'Analytics', path: '/saas/analytics', icon: 'analytics', key2: 'n', sections: ANALYTICS, words: 'numbers reports insights' },
   integrations: { key: 'integrations', name: 'Integrations', path: '/saas/integrations', icon: 'integrations', key2: 'x', sections: INTEGRATIONS, words: 'api webhooks keys connect' },
   developer_api: { key: 'developer_api', name: 'Developer API', path: '/saas/api', icon: 'integrations', words: 'api keys usage billing pay as you go developers metered charges spend limit' },

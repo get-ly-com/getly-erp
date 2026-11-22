@@ -5,6 +5,7 @@ import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import ErrorNotice from '@/components/ErrorNotice';
 import MeetingOutcome from '@/components/MeetingOutcome';
+import MeetingsNav from '@/components/MeetingsNav';
 import Modal from '@/components/Modal';
 import { dayLabel } from '@/components/SchedulerNav';
 import Skeleton from '@/components/Skeleton';
@@ -110,6 +111,7 @@ function MeetingsApp() {
           </div>
         )}
       </div>
+      <MeetingsNav />
       {error && <ErrorNotice message={error} onRetry={() => { setError(''); load(); }} />}
       {meetings === null && !past && !error && <Skeleton height={64} radius={12} />}
 

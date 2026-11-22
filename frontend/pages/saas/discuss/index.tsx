@@ -170,6 +170,15 @@ function DiscussApp() {
     setTimeout(() => setFlash(null), 2200);
   };
 
+  // ?m=<message id> (from Mentions and Search) opens the conversation at that message, once
+  const jumped = useRef<number | null>(null);
+  useEffect(() => {
+    const id = Number(router.query.m);
+    if (!id || jumped.current === id || !stream || stream.loading || stream.channelId !== activeId) return;
+    jumped.current = id;
+    jumpTo(id);
+  }, [stream, router.query.m, activeId]);
+
   const replaceMessage = (message: Message) => {
     setStream((cur) => (cur && cur.channelId === message.channel_id ? { ...cur, list: merge(cur.list, [message]) } : cur));
     setPinned((list) => {
