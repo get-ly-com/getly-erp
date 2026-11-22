@@ -20,7 +20,19 @@ import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/field.module.css';
 
+// With no signal the full job page can't load, so the technician's phone view of the same job opens
+// instead: it works from the copy kept on the phone.
 export default function FieldJob() {
+  const router = useRouter();
+  const id = queryId(router.query.id);
+  const [offline, setOffline] = useState(false);
+  useEffect(() => {
+    if (id && navigator.onLine === false) {
+      setOffline(true);
+      router.replace({ pathname: '/saas/field/my-jobs', query: { job: id } });
+    }
+  }, [id]);
+  if (offline) return null;
   return <AppShell><JobApp /></AppShell>;
 }
 
@@ -43,6 +55,8 @@ function JobApp() {
       setJob(await rpc('field', 'job_detail', { p_job: jobId }));
       setError('');
     } catch (err: any) {
+      // Lost signal while opening: the phone view works from the kept copy
+      if (navigator.onLine === false) return void router.replace({ pathname: '/saas/field/my-jobs', query: { job: jobId } });
       setError(err.message);
     }
   };

@@ -4,7 +4,7 @@ import Modal from '@/components/Modal';
 import { toast } from '@/components/Toast';
 import { api, today } from '@/lib/api';
 import { currentTenantId, rpc } from '@/lib/db';
-import { runOrQueue } from '@/lib/offline';
+import { queueField } from '@/lib/offline';
 import { getSupabase } from '@/lib/supabase';
 import useSubmit from '@/lib/useSubmit';
 import fs from '@/styles/field.module.css';
@@ -432,8 +432,8 @@ export function ScheduleModal({ job, technicians, date, techId, time, onClose, o
 }
 
 // "On my way", with a rough arrival time the customer can be told
-// offline: from My day, where the step is kept on the device with no signal and sent later.
-// onSaved then gets { queued: true, status } (or { status }) instead of the full job.
+// offline: from My day, where the step is saved on the phone first and sent when there is signal.
+// onSaved then gets { queued: true, status } instead of the full job.
 export function TravelModal({ job, onClose, onSaved, offline }: { job: any; onClose: () => void; onSaved: (result: any) => void; offline?: boolean }) {
   const [eta, setEta] = useState('20');
   const [error, setError] = useState('');
@@ -443,9 +443,10 @@ export function TravelModal({ job, onClose, onSaved, offline }: { job: any; onCl
     return run(async () => {
       try {
         if (offline) {
-          const sent = await runOrQueue('job', { p_job: job.id, p_status: 'travelling', p_data: { eta_minutes: eta } }, `On my way to ${job.number}`);
-          toast.success('On your way', { detail: sent.queued ? 'Saved on this device. It sends when you’re back online.' : eta ? `Arriving in about ${eta} minutes` : job.title });
-          await onSaved({ queued: sent.queued, status: 'travelling' });
+          await queueField(job.id, 'status', { status: 'travelling', data: { eta_minutes: eta }, base_technician: job.technician_id || '' }, `On my way to ${job.number}`);
+          const queued = typeof navigator !== 'undefined' && navigator.onLine === false;
+          toast.success('On your way', { detail: queued ? 'Saved on this phone. It sends when you’re back online.' : eta ? `Arriving in about ${eta} minutes` : job.title });
+          await onSaved({ queued: true, status: 'travelling' });
           onClose();
           return;
         }
@@ -498,12 +499,18 @@ export function CompleteModal({ job, onClose, onSaved, offline }: { job: any; on
     return run(async () => {
       try {
         if (offline) {
-          const sent = await runOrQueue('job', { p_job: job.id, p_status: 'completed', p_data: form }, `Complete ${job.number}`);
-          const r = sent.result || {};
+          // The summary goes as its own change, checked against the office's version, so completing
+          // a job never overwrites what the office wrote while the phone was offline
+          if (form.work_summary !== blank(job.work_summary)) {
+            await queueField(job.id, 'work', { fields: { work_summary: { base: blank(job.work_summary), value: form.work_summary } } }, `Summary on ${job.number}`);
+          }
+          const { work_summary: _summary, ...rest } = form;
+          await queueField(job.id, 'status', { status: 'completed', data: rest, base_technician: job.technician_id || '' }, `Complete ${job.number}`);
+          const queued = typeof navigator !== 'undefined' && navigator.onLine === false;
           toast.success(form.needs_return ? 'Job completed, return visit added' : 'Job completed', {
-            detail: sent.queued ? 'Saved on this device. It sends when you’re back online.' : r.invoice ? `Invoice ${r.invoice.number} drafted` : r.invoice_note || undefined
+            detail: queued ? 'Saved on this phone. It sends when you’re back online.' : 'Labour and parts go on the invoice if billing is on.'
           });
-          await onSaved({ queued: sent.queued, status: 'completed' });
+          await onSaved({ queued: true, status: 'completed' });
           onClose();
           return;
         }

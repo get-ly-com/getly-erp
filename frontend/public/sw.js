@@ -3,8 +3,11 @@
    - Pages go to the network first and fall back to the last copy, then to the offline page.
    - API calls, Next data requests and anything on another site are never touched or cached.
    - Push notifications (approvals and alerts) are shown here, and a tap opens the right page.
-   - When the connection comes back, open pages are told to send their offline updates. */
-const VERSION = 'v3';
+   - When the connection comes back, open pages are told to send their offline updates: on the
+     browser's background sync, and also the first time a request gets through after one failed.
+   - Pages can ask for other pages to be kept ahead of time ("getly-warm"), so a field technician's
+     screens open with no signal even if they were never visited on this phone. */
+const VERSION = 'v4';
 const SHELL_CACHE = `getly-shell-${VERSION}`;
 const STATIC_CACHE = `getly-static-${VERSION}`;
 const PAGE_CACHE = `getly-pages-${VERSION}`;
@@ -60,10 +63,23 @@ async function trimPages(cache) {
   for (let i = 0; i < keys.length - MAX_PAGES; i++) await cache.delete(keys[i]);
 }
 
+// Remembers a failed request, so the next one that gets through can tell pages the signal is back
+let lastFailed = false;
+const tellPages = () =>
+  self.clients.matchAll({ type: 'window', includeUncontrolled: true })
+    .then((list) => list.forEach((client) => client.postMessage({ type: 'getly-sync' })));
+const noteSuccess = () => {
+  if (lastFailed) {
+    lastFailed = false;
+    tellPages();
+  }
+};
+
 async function networkFirstPage(request) {
   const cache = await caches.open(PAGE_CACHE);
   try {
     const response = await fetch(request);
+    noteSuccess();
     if (cacheable(response)) {
       // Query strings are dropped so each page is kept once
       const url = new URL(request.url);
@@ -72,6 +88,7 @@ async function networkFirstPage(request) {
     }
     return response;
   } catch (err) {
+    lastFailed = true;
     const url = new URL(request.url);
     const copy = await cache.match(url.origin + url.pathname);
     if (copy) return copy;
@@ -139,6 +156,36 @@ self.addEventListener('notificationclick', (event) => {
       return self.clients.openWindow(target.href);
     })
   );
+});
+
+// A page asks for some pages to be kept now (same site only, at most 20)
+self.addEventListener('message', (event) => {
+  const data = event.data || {};
+  if (data.type !== 'getly-warm' || !Array.isArray(data.urls)) return;
+  event.waitUntil((async () => {
+    const cache = await caches.open(PAGE_CACHE);
+    for (const raw of data.urls.slice(0, 20)) {
+      try {
+        const url = new URL(raw, self.location.origin);
+        if (url.origin !== self.location.origin || neverCache(url)) continue;
+        const response = await fetch(url.origin + url.pathname, { credentials: 'same-origin' });
+        if (!cacheable(response)) continue;
+        await cache.put(url.origin + url.pathname, response.clone());
+        // The page's own scripts and styles, so it can start with no signal
+        const html = await response.text();
+        const assets = Array.from(new Set(html.match(/\/_next\/static\/[^"'\s)]+/g) || [])).slice(0, 60);
+        const statics = await caches.open(STATIC_CACHE);
+        for (const asset of assets) {
+          if (await statics.match(asset)) continue;
+          const file = await fetch(asset).catch(() => null);
+          if (cacheable(file)) await statics.put(asset, file);
+        }
+      } catch (err) {
+        // Offline right now: it will be kept on the next visit
+      }
+    }
+    trimPages(cache);
+  })());
 });
 
 // Background sync: the browser says the connection is back, so pages send what is waiting
