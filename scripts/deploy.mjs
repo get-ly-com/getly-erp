@@ -76,6 +76,12 @@ async function main() {
       return 1;
     }
     console.log(`Report and payroll tests: all ${rep.passed} passed across ${rep.companies} companies and ${rep.countries ?? 0} payroll countries.`);
+    // Tax tables whose year has ended or ends soon (migration 1129): a reminder to load next year's figures, never a blocker
+    const due = Array.isArray(rep.warnings) ? rep.warnings : [];
+    if (due.length) {
+      console.warn(`Tax tables to update: ${due.length}`);
+      for (const w of due) console.warn(`  - ${w.country}: ${w.tax_year} ${w.state === 'ended' ? `ended ${w.ends_on}` : w.state === 'no_end_date' ? 'has no end date' : `ends ${w.ends_on} (${w.days_left} days)`}`);
+    }
   } catch (err) {
     console.error(`Report tests: could not run (${err.message}). Not deploying.`);
     return 1;

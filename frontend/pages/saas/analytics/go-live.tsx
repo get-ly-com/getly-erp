@@ -5,6 +5,7 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import { Card, Stat } from '@/components/PlanningKit';
 import { SkeletonStats } from '@/components/Skeleton';
+import { formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import { getSupabase } from '@/lib/supabase';
 import { platformApi } from '@/lib/platform';
@@ -17,6 +18,8 @@ type Status = 'done' | 'test' | 'todo' | 'na';
 type Item = { area: string; key: string; title: string; status: Status; detail: string; link: string | null; country?: string | null };
 type Checklist = { country: string | null; items: Item[]; done: number; applicable: number };
 type PlatformKey = { name: string; what: string; set: boolean };
+type TaxRow = { country: string; tax_year: string; ends_on: string | null; state?: string; days_left?: number };
+type TaxTables = { soon_days: number; tables: TaxRow[]; all: TaxRow[] | null };
 
 const BADGE: Record<Status, string> = { done: 'Done', test: 'Test mode', todo: 'To do', na: 'Not needed' };
 
@@ -28,6 +31,7 @@ function GoLive() {
   const account = useAccount();
   const [data, setData] = useState<Checklist | null>(null);
   const [keys, setKeys] = useState<PlatformKey[] | null>(null);
+  const [tables, setTables] = useState<TaxTables | null>(null);
   const [error, setError] = useState('');
 
   const load = useCallback(async () => {
@@ -37,6 +41,7 @@ function GoLive() {
         const { data: s } = await getSupabase().auth.getSession();
         const r = await fetch('/api/platform/readiness', { headers: { Authorization: `Bearer ${s.session?.access_token || ''}` } });
         if (r.ok) setKeys((await r.json()).keys);
+        try { setTables(await rpc<TaxTables>('public', 'platform_tax_tables', {}, false)); } catch { /* optional */ }
       }
     } catch { /* platform section is optional */ }
   }, []);
@@ -78,6 +83,20 @@ function GoLive() {
             </table>
           </Card>
         </>
+      )}
+      {tables && (
+        <Card title="Payroll tax tables" aside={<span className="muted small">Platform admins only · migration 1129</span>}>
+          <p className="muted small">Each country&apos;s figures are for one tax year. These have ended or end within {tables.soon_days} days: load next year&apos;s figures (research, check, migration) before then. Companies see a notice on their pack once its year has ended.</p>
+          {tables.tables.length === 0 ? <p className="muted">Every table is current for at least {tables.soon_days} days.</p> : (
+            <table className="table">
+              <tbody>{tables.tables.map((t) => (
+                <tr key={t.country}>
+                  <td style={{ width: 120 }}><span className={`badge ${t.state === 'ended' ? 'bad' : 'warn'}`}>{t.state === 'ended' ? 'Ended' : t.state === 'no_end_date' ? 'No end date' : `${t.days_left} days left`}</span></td>
+                  <td><strong>{t.country}</strong> · {t.tax_year}<div className="muted small">{t.ends_on ? `Year ends ${formatDate(t.ends_on)}` : 'No end date recorded'}</div></td>
+                </tr>))}</tbody>
+            </table>
+          )}
+        </Card>
       )}
       {keys && (
         <Card title="Get-ly platform keys" aside={<span className="muted small">Platform admins only · names, never values</span>}>

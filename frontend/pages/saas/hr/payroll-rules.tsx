@@ -246,6 +246,12 @@ function RulesApp() {
                     <span className="muted">Changed: {describeChanges(pack.latest.changed)}. If you edited this pack yourself, refreshing replaces your edits.</span>
                   </p>
                 )}
+                {pack.latest?.year_ended && !pack.latest?.differs && (
+                  <p className="small" role="status" style={{ margin: 0 }}>
+                    <strong>The tax year these figures cover ended on {formatDate(pack.latest.ends_on)}.</strong>{' '}
+                    <span className="muted">Get-ly is loading the new year&apos;s figures; until then, check the bands and rates with the official source before you pay anyone.</span>
+                  </p>
+                )}
                 {pack.refreshed_at && <p className="muted small" style={{ margin: 0 }}>Refreshed to Get-ly&apos;s figures {formatDate(pack.refreshed_at)}.</p>}
                 <div className="row-actions" style={{ justifyContent: 'flex-start' }}>
                   <button className="small" onClick={() => setEditing(pack)}>Check and edit</button>
