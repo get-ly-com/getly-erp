@@ -87,7 +87,7 @@ export default function TwoFactor() {
       {mode === 'enrol' && enrol && (
         <>
           <p className="muted">
-            {required ? 'Your company asks everyone to use two-factor sign-in. ' : ''}
+            {required ? 'Your company asks people in your role to use two-factor sign-in. ' : ''}
             Scan this with an authenticator app (Google Authenticator, Microsoft Authenticator, 1Password and others work), then type the code it shows.
           </p>
           <div style={{ display: 'grid', justifyItems: 'center', gap: 8, margin: '12px 0' }}>

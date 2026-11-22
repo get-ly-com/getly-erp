@@ -61,15 +61,19 @@ const initials = (text: string) =>
 // Checked on each full load: someone who has an authenticator but hasn't entered this sign-in's
 // code goes to /mfa. A failed check lets the page show; the database gate is what insists.
 let twoFactorReason = '';
-const needsTwoFactor = async (_tenantId: string) => {
+const needsTwoFactor = async (tenantId: string) => {
   try {
     const supabase = getSupabase();
     const { data: level } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
     if (level?.currentLevel === 'aal2') return false;
     twoFactorReason = '';
-    // Only a sign-in that still owes its code. Which roles must use two-step is set on the
-    // Access page and enforced by the database gate (migration 134).
-    return level?.nextLevel === 'aal2';
+    // A sign-in that still owes its code
+    if (level?.nextLevel === 'aal2') return true;
+    // No authenticator yet, but this role must use one (set on the Access page, enforced by the
+    // database gate): send them to set it up instead of letting pages fail
+    const { data: required } = await supabase.rpc('my_mfa_required', { p_tenant: tenantId });
+    if (required === true) { twoFactorReason = '&reason=required'; return true; }
+    return false;
   } catch {
     return false;
   }
