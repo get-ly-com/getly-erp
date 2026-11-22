@@ -102,6 +102,21 @@ const countryName = (pack: any) => COUNTRIES[pack.country] || pack.country_name 
 // Packs made from a country pack carry a list of social insurance lines instead of hand-built fields
 const isGeneric = (params: any) => Array.isArray(params?.social);
 
+// Plain names for what changed between a pack and Get-ly's latest figures (hr.rule_pack_latest)
+const CHANGE_NAMES: Record<string, string> = {
+  social: 'social insurance', brackets: 'tax bands', credit: 'tax credit', allowance: 'allowance', options: 'questions for each person',
+  charges: 'extra charges', social_caps: 'contribution limits', tax_credits: 'tax credits', withholding_limit: 'no-tax limit',
+  reduction: 'tax reduction', income_reductions: 'income reductions', expense_deduction: 'standard costs', deduct_social: 'deductible contributions',
+  simplified_alternative: 'simplified deduction', tax_year: 'tax year', basis: 'description', minimum_base: 'personal minimum'
+};
+function describeChanges(changed: string[] | undefined) {
+  const names = Array.from(new Set((changed || []).map((key) => {
+    const last = key.replace(/^income_tax\./, '');
+    return CHANGE_NAMES[last] || last.replace(/_/g, ' ');
+  })));
+  return names.length ? names.slice(0, 6).join(', ') + (names.length > 6 ? ` and ${names.length - 6} more` : '') : 'details';
+}
+
 const APPLIES: Record<string, string> = { all: 'Everyone', national: 'Nationals only', non_national: 'Non-nationals only' };
 
 const SWITCHES: Record<string, { path: string; label: string }[]> = {
@@ -127,6 +142,28 @@ function RulesApp() {
     }
   };
   useEffect(() => { load(); }, []);
+
+  // Rule packs keep their own copy of the figures (migration 1128): refresh to Get-ly's latest, or go back once
+  const refreshPack = async (pack: any) => {
+    if (!window.confirm(`Replace the figures in "${pack.name}" with Get-ly's latest for ${countryName(pack)}? Your current copy is kept so you can undo. Draft pay runs use the new figures when you recalculate them.`)) return;
+    try {
+      await rpc('hr', 'refresh_rule_pack', { p_pack: pack.id });
+      toast.success('Pack refreshed', { detail: 'Check the figures, then mark the pack as checked again.' });
+      await load();
+    } catch (err: any) {
+      toast.error('Not refreshed', { detail: err.message });
+    }
+  };
+  const undoRefresh = async (pack: any) => {
+    if (!window.confirm(`Put back the figures "${pack.name}" had before it was refreshed?`)) return;
+    try {
+      await rpc('hr', 'undo_rule_pack_refresh', { p_pack: pack.id });
+      toast.success('Earlier figures put back');
+      await load();
+    } catch (err: any) {
+      toast.error('Not undone', { detail: err.message });
+    }
+  };
 
   const showPreview = async (row: any) => {
     try {
@@ -202,8 +239,18 @@ function RulesApp() {
                 {pack.currency !== data.currency && (
                   <p className="muted small" style={{ margin: 0 }}>Your books are in {data.currency}. Limits in this pack are in {pack.currency}.</p>
                 )}
+                {pack.latest?.differs && (
+                  <p className="small" role="status" style={{ margin: 0 }}>
+                    <strong>Get-ly has newer figures for {countryName(pack)}</strong>
+                    {pack.latest.latest_year && pack.latest.latest_year !== pack.latest.current_year ? ` (${pack.latest.latest_year})` : ''}.{' '}
+                    <span className="muted">Changed: {describeChanges(pack.latest.changed)}. If you edited this pack yourself, refreshing replaces your edits.</span>
+                  </p>
+                )}
+                {pack.refreshed_at && <p className="muted small" style={{ margin: 0 }}>Refreshed to Get-ly&apos;s figures {formatDate(pack.refreshed_at)}.</p>}
                 <div className="row-actions" style={{ justifyContent: 'flex-start' }}>
                   <button className="small" onClick={() => setEditing(pack)}>Check and edit</button>
+                  {pack.latest?.differs && <button className="small primary" onClick={() => refreshPack(pack)}>Refresh to latest figures</button>}
+                  {pack.can_undo && <button className="small ghost" onClick={() => undoRefresh(pack)}>Undo refresh</button>}
                 </div>
               </div>
             ))}
