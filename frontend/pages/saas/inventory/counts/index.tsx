@@ -63,7 +63,10 @@ function CountsApp() {
           <h1>Stock counts</h1>
           <p className="muted">Scan the shelves, then set stock to what is really there in one go.</p>
         </div>
-        <button type="button" className="primary" onClick={() => setStarting(true)}>Start a count</button>
+        <div className="row-actions">
+          <Link className="button" href="/saas/inventory/counts/scan">Count on a phone</Link>
+          <button type="button" className="primary" onClick={() => setStarting(true)}>Start a count</button>
+        </div>
       </div>
       <InventoryNav />
       <p className="muted small">

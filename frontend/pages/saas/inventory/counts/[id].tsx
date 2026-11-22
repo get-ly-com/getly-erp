@@ -3,6 +3,7 @@ import { FormEvent, useEffect, useRef, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import { ScanWithCamera } from '@/components/BarcodeScanner';
+import CountReviewPanel from '@/components/CountReviewPanel';
 import { celebrate } from '@/components/Celebrate';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
@@ -148,7 +149,8 @@ function CountSheetApp() {
     if (!window.confirm(
       `Apply count ${sheet.number}? ${changes.length} ${changes.length === 1 ? 'item changes' : 'items change'}, about ${money(estimate)} in value. This can't be undone, but a new count can correct it.`
     )) return;
-    await save();
+    // Only typed changes are saved first, so tallies phones sent since this page loaded are kept
+    if (dirty) await save();
     const result = await api.post(`/api/inventory/counts/${id}/apply`, {});
     toast.success('Count applied', { detail: `${result.adjusted} ${result.adjusted === 1 ? 'item' : 'items'} adjusted, ${money(result.value_change)} in value. Shelves and books agree.` });
     celebrate({ from: applyButton.current });
@@ -210,6 +212,7 @@ function CountSheetApp() {
       </div>
 
       <ErrorNotice message={error} onRetry={() => load()} />
+      <CountReviewPanel countId={id} open={open} lines={sheet.lines} onChanged={load} />
 
       {open ? (
         <section className={styles.scanHero} aria-label="Scan items">
