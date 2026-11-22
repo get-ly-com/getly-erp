@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useRef } from 'react';
+import { qrSvgPath } from '@/lib/qr';
 import s from '@/styles/shop.module.css';
 
 export const SECTIONS = [
@@ -106,6 +107,25 @@ export const cents = (value: number) => Math.round((value + Number.EPSILON) * 10
 const esc = (value: unknown) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string));
 
 // Opens a plain receipt in a new window and asks the browser to print it
+// Pakistan FBR POS: the FBR invoice number and its QR code, which every Tier-1 retail receipt must carry
+// (einvoice.fbr_documents, migration 1005). Shown only when the sale was reported to FBR.
+export function fbrBlock(fbr: any, cur: string) {
+  if (!fbr || fbr.kind !== 'pos') return '';
+  if (fbr.status !== 'accepted' || !fbr.fbr_number) {
+    return fbr.status === 'demo' ? '' : '<p style="margin-top:12px">FBR invoice number: waiting to report to FBR. It prints on a reprint once FBR has it.</p>';
+  }
+  let svg = '';
+  try {
+    const q = qrSvgPath(String(fbr.fbr_number));
+    svg = `<svg viewBox="0 0 ${q.size} ${q.size}" width="96" height="96" shape-rendering="crispEdges" role="img" aria-label="FBR QR code"><rect width="100%" height="100%" fill="#fff"/><path d="${q.path}" fill="#000"/></svg>`;
+  } catch { /* the number still prints */ }
+  const fee = Number(fbr.fee) > 0 ? `<p>FBR POS service fee: ${esc(amount(fbr.fee, cur))}</p>` : '';
+  return `<div style="margin-top:12px;text-align:center;border-top:1px dashed #999;padding-top:10px">
+    <p style="color:#111;font-weight:700">FBR POS invoice</p>${fbr.seller_strn ? `<p>STRN ${esc(fbr.seller_strn)}${fbr.pos_id ? ` · POS ${esc(fbr.pos_id)}` : ''}</p>` : ''}<p style="color:#111;font-family:monospace">${esc(fbr.fbr_number)}</p>
+    ${svg ? `<div style="margin:6px auto 2px;width:96px">${svg}</div>` : ''}${fee}
+    <p><small>Verify this invoice on FBR’s Tax Asaan app${fbr.environment === 'sandbox' ? ' · FBR sandbox (test)' : ''}</small></p></div>`;
+}
+
 export function printReceipt(detail: any) {
   const o = detail.order;
   const cur = o.currency;
@@ -131,6 +151,7 @@ export function printReceipt(detail: any) {
     ${Number(o.refunded) > 0 ? `<tr><td>Refunded</td><td class="n">-${esc(amount(o.refunded, cur))}</td></tr>` : ''}
     </table>
     ${o.points_earned > 0 ? `<p style="margin-top:10px">${esc(o.customer_name)} earned ${esc(o.points_earned)} points</p>` : ''}
+    ${fbrBlock(detail.fbr, cur)}
     <p style="margin-top:14px">Thank you</p></body></html>`;
   const win = window.open('', '_blank', 'width=380,height=640');
   if (!win) return false;

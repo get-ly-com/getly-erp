@@ -5,6 +5,7 @@ import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
 import ErrorNotice from '@/components/ErrorNotice';
 import ShopNav, { Attention, amount, cents, printReceipt } from '@/components/ShopNav';
+import { orderWithFbr } from '@/lib/fbr/client';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
@@ -306,7 +307,7 @@ function PayTab({ tab, items, currency, onClose, onDone }: { tab: any; items: an
         toast.success(`Sale #${result.number} paid`, {
           detail: `${amount(result.total, currency)}${Number(result.change) > 0 ? ` · change ${amount(result.change, currency)}` : ''}${Number(result.tip) > 0 ? ` · tip ${amount(result.tip, currency)} kept apart from sales` : ''}`
         });
-        rpc('commerce', 'get_order', { p_order: result.id }).then((d) => printReceipt(d)).catch(() => null);
+        orderWithFbr(result.id).then((d) => printReceipt(d)).catch(() => null);
         onDone(result.tab || await rpc('commerce', 'get_tab', { p_tab: tab.id }));
       } catch (err: any) { setProblem(err.message); }
     });

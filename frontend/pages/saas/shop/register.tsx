@@ -14,6 +14,7 @@ import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { currentTenantId, rpc } from '@/lib/db';
 import { qrSvgPath } from '@/lib/qr';
+import { orderWithFbr } from '@/lib/fbr/client';
 import { ScaleSettings, parseScaleBarcode, samePlu, weighedLine } from '@/lib/scaleLabels';
 import { getSupabase } from '@/lib/supabase';
 import { QueuedSale, cacheRegister, cachedRegister, dropSale, flushSales, isNetworkError, newSaleId, queueSale, queuedSales } from '@/lib/offlineSales';
@@ -668,9 +669,17 @@ function CardPaying({ payment, currency, check, onFinish }: { payment: { id: str
 
 function SaleDone({ sale, currency, onClose }: { sale: any; currency: string; onClose: () => void }) {
   const { busy, run } = useSubmit();
+  // Pakistan FBR POS: report the sale straight away so the FBR number is on the receipt
+  const [fbr, setFbr] = useState<any>(null);
+  useEffect(() => {
+    if (sale.offline || !sale.id) return;
+    let live = true;
+    orderWithFbr(sale.id).then((d) => { if (live) setFbr(d?.fbr || null); }).catch(() => null);
+    return () => { live = false; };
+  }, [sale.id, sale.offline]);
   const print = () => run(async () => {
     try {
-      const detail = await rpc('commerce', 'get_order', { p_order: sale.id });
+      const detail = await orderWithFbr(sale.id);
       if (!printReceipt(detail)) toast.error('The receipt window was blocked', { detail: 'Allow pop-ups for this site, then try again' });
     } catch (err: any) {
       toast.error('Receipt didn’t load', { detail: err.message });
@@ -693,6 +702,7 @@ function SaleDone({ sale, currency, onClose }: { sale: any; currency: string; on
         {Number(sale.change) > 0 && <div className={s.grand}><span>Change to give</span><span>{amount(sale.change, currency)}</span></div>}
         {Number(sale.points_earned) > 0 && <div><span>Points earned</span><span>{sale.points_earned}</span></div>}
         <div><span>Invoice</span><span>{sale.invoice_number}</span></div>
+        {fbr && fbr.status !== 'demo' && <div><span>FBR invoice</span><span>{fbr.fbr_number || (fbr.status === 'rejected' ? 'FBR rejected it: see the FBR page' : 'Waiting to report')}</span></div>}
       </div>
       <div className="form-actions">
         <button className="primary always" autoFocus onClick={onClose}>New sale</button>

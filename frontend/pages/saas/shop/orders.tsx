@@ -13,6 +13,7 @@ import Segmented from '@/components/ui/Segmented';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { isUuid } from '@/lib/api';
+import { orderWithFbr } from '@/lib/fbr/client';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/shop.module.css';
@@ -253,10 +254,14 @@ function OrderDrawer({ id, onClose, onChanged }: { id: string | null; onClose: (
               {detail.refunds.map((r: any) => (
                 <li key={r.id}><span>Refund {amount(r.amount, cur)} to {TENDER[r.method] || r.method}{r.restocked ? ', back on the shelf' : ''} · {r.reason}</span><span className="muted">{new Date(r.created_at).toLocaleString()}</span></li>
               ))}
+              {detail.fbr && detail.fbr.status !== 'demo' && <li><span>FBR invoice {detail.fbr.fbr_number || (detail.fbr.status === 'rejected' ? 'rejected by FBR (see the FBR page)' : 'waiting to report')}</span><span className="muted">{detail.fbr.environment === 'sandbox' ? 'FBR sandbox' : 'FBR'}</span></li>}
               {o.cancelled_at && <li><span>Cancelled, stock put back</span><span className="muted">{new Date(o.cancelled_at).toLocaleString()}</span></li>}
             </ul>
             <div className="form-actions">
-              <button className="always" onClick={() => { if (!printReceipt(detail)) toast.error('The receipt window was blocked', { detail: 'Allow pop-ups for this site, then try again' }); }}>Print receipt</button>
+              <button className="always" onClick={async () => {
+                const win = detail.fbr && detail.fbr.status !== 'accepted' ? await orderWithFbr(o.id).catch(() => detail) : detail;
+                if (!printReceipt(win)) toast.error('The receipt window was blocked', { detail: 'Allow pop-ups for this site, then try again' });
+              }}>Print receipt</button>
             </div>
           </>
         )}
