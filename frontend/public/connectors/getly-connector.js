@@ -15,12 +15,17 @@
  *   dlms    DLMS/COSEM (IEC 62056) smart meters and data concentrators: TCP wrapper (port 4059) or HDLC
  *           (through a serial-to-Ethernet converter). Reads values by OBIS code, such as 1.0.1.8.0.255
  *           for import energy; Register scalers and units are applied for you. Security: none (public
- *           client), low (password) or high: HLS mechanism 5 (GMAC) with security suite 0 (AES-128-GCM),
- *           encrypted or authenticated-only, using the meter's encryption and authentication keys and
- *           a system title. Both sides prove they hold the keys; every answer's signature and the meter's
- *           counter are checked. The connector's own counter is saved next to the config
- *           (<config>.state.json) so it only goes up; set "invocation_counter" to start above a value
- *           the meter has already seen. Not supported: dedicated keys, ECDSA (suites 1 and 2).
+ *           client), low (password) or high, encrypted or authenticated-only, with the meter's encryption
+ *           and authentication keys and a system title:
+ *             - HLS-GMAC (mechanism 5) on security suite 0, 1 (AES-128-GCM) or 2 (AES-256-GCM)
+ *             - HLS-ECDSA (mechanism 7) on suite 1 (P-256, SHA-256) or 2 (P-384, SHA-384), with our
+ *               private key and the meter's public key as PEM files next to the config
+ *             - optional dedicated key ("dedicated_key": true): a fresh key per session, sent inside the
+ *               ciphered InitiateRequest, that protects every message once both sides are proven
+ *           Both sides prove themselves; every answer's tag, suite and the meter's counter are checked.
+ *           The connector's own counter is saved next to the config (<config>.state.json) so it only
+ *           goes up; set "invocation_counter" to start above a value the meter has already seen.
+ *           Not supported: general-ciphering with key agreement (ECDH), and signed (general-signing) APDUs.
  *   text    A networked weighbridge indicator (or anything) that streams lines of text over TCP,
  *           such as "ST,GS,+0012340 kg". Sends the weight in kg when it is steady.
  *
@@ -29,6 +34,7 @@
  * Keep the config file private: it holds device keys.
  */
 'use strict';
+const crypto = require('crypto');
 const fs = require('fs');
 const net = require('net');
 const path = require('path');
@@ -72,11 +78,22 @@ for (const [i, s] of sources.entries()) {
     if (s.security && !['none', 'low', 'high'].includes(s.security)) fail(`${where}: security must be "none", "low" or "high".`);
     if (s.security === 'low' && !s.password) fail(`${where}: low security needs the meter password.`);
     if (s.security === 'high') {
+      const suite = Number(s.security_suite ?? (s.authentication === 'ecdsa' ? 1 : 0));
+      if (![0, 1, 2].includes(suite)) fail(`${where}: security_suite must be 0, 1 or 2.`);
+      if (s.authentication && !['gmac', 'ecdsa'].includes(s.authentication)) fail(`${where}: authentication must be "gmac" or "ecdsa".`);
+      if (s.authentication === 'ecdsa' && suite === 0) fail(`${where}: ECDSA needs security_suite 1 (P-256) or 2 (P-384).`);
+      const hexLen = suite === 2 ? 64 : 32;
       for (const k of ['encryption_key', 'authentication_key']) {
-        if (!/^[0-9a-fA-F]{32}$/.test(String(s[k] || '').replace(/\s/g, ''))) fail(`${where}: ${k} must be the meter's 16-byte key as 32 hex characters.`);
+        if (!new RegExp(`^[0-9a-fA-F]{${hexLen}}$`).test(String(s[k] || '').replace(/\s/g, ''))) fail(`${where}: ${k} must be the meter's ${hexLen / 2}-byte key as ${hexLen} hex characters (security suite ${suite}).`);
       }
       try { systemTitle(s.system_title); } catch (e) { fail(`${where}: ${e.message}`); }
       if (s.ciphering && !['encrypted', 'authenticated'].includes(s.ciphering)) fail(`${where}: ciphering must be "encrypted" or "authenticated".`);
+      if (s.authentication === 'ecdsa') {
+        for (const k of ['client_private_key_file', 'meter_public_key_file']) {
+          if (!s[k]) fail(`${where}: ECDSA needs ${k} (a PEM file next to the config).`);
+          try { s[`_${k}`] = loadKey(s[k], k.startsWith('client'), suite); } catch (e) { fail(`${where}: ${k}: ${e.message}`); }
+        }
+      }
     }
     for (const p of s.points) {
       if (!/^[a-z][a-z0-9_.-]{0,39}$/.test(String(p.metric || '').toLowerCase())) fail(`${where}: metric "${p.metric}" must be a short name like energy_kwh.`);
@@ -186,9 +203,9 @@ function getApdu(classId, obis, attribute) {
 // ---- High-level security (HLS mechanism 5, GMAC) with security suite 0 (AES-128-GCM, 12-byte tags).
 // Messages are glo-ciphered: tag | length | security control | invocation counter | ciphertext | auth tag,
 // IV = sender's system title + counter, signed data = security control + authentication key (+ challenge).
-const crypto = require('crypto');
 const SC_ENCRYPTED = 0x30, SC_AUTHENTICATED = 0x10;
 const GLO = { 0x01: 0x21, 0xc0: 0xc8, 0xc3: 0xcb }; // initiate, get, action requests -> glo- tags
+const DED = { 0xc0: 0xd0, 0xc3: 0xd3 };              // get, action requests -> ded- tags (dedicated key)
 function systemTitle(v) {
   const s = String(v || '');
   if (/^[0-9a-fA-F]{16}$/.test(s)) return Buffer.from(s, 'hex');
@@ -196,33 +213,46 @@ function systemTitle(v) {
   throw new Error('system_title must be 8 characters (like GLY00001) or 16 hex characters');
 }
 function hexKey(v) { return Buffer.from(String(v).replace(/\s/g, ''), 'hex'); }
+// ECDSA keys: PEM files (path relative to the config). Suite 1 uses P-256, suite 2 uses P-384.
+function loadKey(file, isPrivate, suite) {
+  const text = fs.readFileSync(path.resolve(path.dirname(configPath), file), 'utf8');
+  const key = isPrivate ? crypto.createPrivateKey(text) : crypto.createPublicKey(text);
+  const curve = key.asymmetricKeyDetails?.namedCurve;
+  const want = suite === 2 ? 'secp384r1' : 'prime256v1';
+  if (key.asymmetricKeyType !== 'ec' || curve !== want) throw new Error(`must be an EC ${suite === 2 ? 'P-384' : 'P-256'} key for security suite ${suite} (this one is ${key.asymmetricKeyType} ${curve || ''})`);
+  return key;
+}
 function berLength(n) { return n < 0x80 ? Buffer.from([n]) : n < 0x100 ? Buffer.from([0x81, n]) : Buffer.from([0x82, n >> 8, n & 0xff]); }
 function readBerLength(b, o) { const f = b[o]; if (f < 0x80) return [f, o + 1]; const k = f & 0x7f; return [b.readUIntBE(o + 1, k), o + 1 + k]; }
+// Suite 0 and 1 use AES-128-GCM, suite 2 AES-256-GCM; the algorithm follows the key length.
+const gcmAlg = (key) => (key.length === 32 ? 'aes-256-gcm' : 'aes-128-gcm');
 function gcmTag(key, iv, aad, plain) {
-  const c = crypto.createCipheriv('aes-128-gcm', key, iv, { authTagLength: 12 });
+  const c = crypto.createCipheriv(gcmAlg(key), key, iv, { authTagLength: 12 });
   c.setAAD(aad);
   const ct = Buffer.concat([c.update(plain), c.final()]);
   return { ct, tag: c.getAuthTag() };
 }
-function cipher(sec, tag, plain) {
+// key: the global encryption key, or the dedicated key once the association is up
+function cipher(sec, tag, plain, key = sec.ek) {
   const ic = Buffer.alloc(4); ic.writeUInt32BE(sec.nextCounter() >>> 0);
   const iv = Buffer.concat([sec.title, ic]);
-  const body = sec.sc === SC_ENCRYPTED
-    ? (({ ct, tag: t }) => Buffer.concat([ct, t]))(gcmTag(sec.ek, iv, Buffer.concat([Buffer.from([sec.sc]), sec.ak]), plain))
-    : Buffer.concat([plain, gcmTag(sec.ek, iv, Buffer.concat([Buffer.from([sec.sc]), sec.ak, plain]), Buffer.alloc(0)).tag]);
+  const body = (sec.sc & 0x20) !== 0
+    ? (({ ct, tag: t }) => Buffer.concat([ct, t]))(gcmTag(key, iv, Buffer.concat([Buffer.from([sec.sc]), sec.ak]), plain))
+    : Buffer.concat([plain, gcmTag(key, iv, Buffer.concat([Buffer.from([sec.sc]), sec.ak, plain]), Buffer.alloc(0)).tag]);
   const content = Buffer.concat([Buffer.from([sec.sc]), ic, body]);
   return Buffer.concat([Buffer.from([tag]), berLength(content.length), content]);
 }
-function decipher(sec, apdu) {
+function decipher(sec, apdu, key = sec.ek) {
   const [len, start] = readBerLength(apdu, 1);
   const content = apdu.subarray(start, start + len);
   const sc = content[0], ic = content.readUInt32BE(1), rest = content.subarray(5);
+  if ((sc & 0x0f) !== sec.suite) throw new Error(`the meter answered with security suite ${sc & 0x0f}, not ${sec.suite}`);
   if (sec.lastMeterCounter != null && ic <= sec.lastMeterCounter) throw new Error('the meter sent an old message counter (possible replay); stopped');
   sec.lastMeterCounter = ic;
   if (!sec.meterTitle) throw new Error('the meter did not send its system title');
   const iv = Buffer.concat([sec.meterTitle, content.subarray(1, 5)]);
   const tag = rest.subarray(rest.length - 12), data = rest.subarray(0, rest.length - 12);
-  const d = crypto.createDecipheriv('aes-128-gcm', sec.ek, iv, { authTagLength: 12 });
+  const d = crypto.createDecipheriv(gcmAlg(key), key, iv, { authTagLength: 12 });
   if ((sc & 0x20) !== 0) {
     d.setAAD(Buffer.concat([Buffer.from([sc]), sec.ak])); d.setAuthTag(tag);
     try { return Buffer.concat([d.update(data), d.final()]); } catch { throw new Error('the meter\'s answer failed its security check (check the encryption and authentication keys)'); }
@@ -231,18 +261,33 @@ function decipher(sec, apdu) {
   try { d.final(); } catch { throw new Error('the meter\'s answer failed its security check (check the authentication key)'); }
   return data;
 }
-// f(challenge) for HLS pass 3 and 4: security control 0x10 + counter + GMAC over (0x10 | AK | challenge)
-function hlsProof(key, ak, title, counter, challenge) {
+// f(challenge) for HLS-GMAC pass 3 and 4: (0x10 | suite) + counter + GMAC over ((0x10 | suite) | AK | challenge),
+// always with the global encryption key
+function hlsProof(key, ak, title, counter, challenge, suite = 0) {
+  const sc = SC_AUTHENTICATED | suite;
   const ic = Buffer.alloc(4); ic.writeUInt32BE(counter >>> 0);
-  const { tag } = gcmTag(key, Buffer.concat([title, ic]), Buffer.concat([Buffer.from([SC_AUTHENTICATED]), ak, challenge]), Buffer.alloc(0));
-  return Buffer.concat([Buffer.from([SC_AUTHENTICATED]), ic, tag]);
+  const { tag } = gcmTag(key, Buffer.concat([title, ic]), Buffer.concat([Buffer.from([sc]), ak, challenge]), Buffer.alloc(0));
+  return Buffer.concat([Buffer.from([sc]), ic, tag]);
+}
+// HLS-ECDSA (mechanism 7): raw r||s signature, SHA-256 on P-256 (suite 1) or SHA-384 on P-384 (suite 2).
+// We sign our title | meter title | meter challenge | our challenge; the meter signs the mirror order.
+const ecdsaHash = (suite) => (suite === 2 ? 'sha384' : 'sha256');
+function ecdsaSign(sec, meterChallenge) {
+  return crypto.sign(ecdsaHash(sec.suite), Buffer.concat([sec.title, sec.meterTitle, meterChallenge, sec.challenge]), { key: sec.privateKey, dsaEncoding: 'ieee-p1363' });
+}
+function ecdsaVerify(sec, meterChallenge, signature) {
+  return crypto.verify(ecdsaHash(sec.suite), Buffer.concat([sec.meterTitle, sec.title, sec.challenge, meterChallenge]), { key: sec.meterPublicKey, dsaEncoding: 'ieee-p1363' }, signature);
 }
 function aarqHighApdu(sec) {
-  const initiate = cipher(sec, 0x21, Buffer.from('01000000065f1f0400401e5dffff', 'hex'));
+  // InitiateRequest; with a dedicated key it carries the key (only ever inside the ciphered message)
+  const plain = sec.dedicatedKey
+    ? Buffer.concat([Buffer.from([0x01, 0x01, sec.dedicatedKey.length]), sec.dedicatedKey, Buffer.from('0000065f1f0400401e5dffff', 'hex')])
+    : Buffer.from('01000000065f1f0400401e5dffff', 'hex');
+  const initiate = cipher(sec, 0x21, plain);
   const body = Buffer.concat([
     Buffer.from('a109060760857405080103', 'hex'),                 // LN with ciphering
     Buffer.from([0xa6, sec.title.length + 2, 0x04, sec.title.length]), sec.title, // calling AP title
-    Buffer.from('8a0207808b0760857405080205', 'hex'),             // HLS mechanism 5 (GMAC)
+    Buffer.from('8a0207808b07608574050802', 'hex'), Buffer.from([sec.ecdsa ? 7 : 5]), // HLS mechanism 5 (GMAC) or 7 (ECDSA)
     Buffer.from([0xac, sec.challenge.length + 2, 0x80, sec.challenge.length]), sec.challenge,
     Buffer.from([0xbe]), berLength(initiate.length + 2), Buffer.from([0x04]), berLength(initiate.length), initiate
   ]);
@@ -347,10 +392,15 @@ class DlmsSession {
     this.buf = Buffer.alloc(0); this.waiter = null; this.ns = 0; this.nr = 0;
     if (s.security === 'high') {
       const counterKey = `${s.host}:${s.port || ''}:${this.client}:${s.system_title}`;
+      const suite = Number(s.security_suite ?? (s.authentication === 'ecdsa' ? 1 : 0));
+      const ek = hexKey(s.encryption_key);
       this.sec = {
-        title: systemTitle(s.system_title), ek: hexKey(s.encryption_key), ak: hexKey(s.authentication_key),
-        sc: s.ciphering === 'authenticated' ? SC_AUTHENTICATED : SC_ENCRYPTED,
+        suite, title: systemTitle(s.system_title), ek, ak: hexKey(s.authentication_key),
+        sc: (s.ciphering === 'authenticated' ? SC_AUTHENTICATED : SC_ENCRYPTED) | suite,
         challenge: s.test_challenge ? Buffer.from(s.test_challenge, 'hex') : crypto.randomBytes(16),
+        // A fresh key for this session only, sent inside the ciphered InitiateRequest
+        dedicatedKey: s.dedicated_key ? (s.test_dedicated_key ? Buffer.from(s.test_dedicated_key, 'hex') : crypto.randomBytes(ek.length)) : null,
+        ecdsa: s.authentication === 'ecdsa', privateKey: s._client_private_key_file, meterPublicKey: s._meter_public_key_file,
         nextCounter: () => counters.next(counterKey, s.invocation_counter)
       };
     }
@@ -409,7 +459,13 @@ class DlmsSession {
   // Sends one APDU and returns the answer; with high security, both are ciphered and checked
   async request(apdu) {
     if (!this.sec || !GLO[apdu[0]]) return this.send(apdu);
-    const answer = await this.send(cipher(this.sec, GLO[apdu[0]], apdu));
+    // Once associated, a dedicated key (if any) protects everything; before that, the global key
+    const ded = this.sec.dedicatedKey && this.associated && DED[apdu[0]];
+    const answer = await this.send(ded ? cipher(this.sec, DED[apdu[0]], apdu, this.sec.dedicatedKey) : cipher(this.sec, GLO[apdu[0]], apdu));
+    if ([0xd4, 0xd7].includes(answer[0])) {
+      if (!this.sec.dedicatedKey) throw new Error('the meter answered with a dedicated key we did not agree');
+      return decipher(this.sec, answer, this.sec.dedicatedKey);
+    }
     if ([0xcc, 0xcf, 0x28].includes(answer[0])) return decipher(this.sec, answer);
     return answer; // plain exception or error answers
   }
@@ -455,17 +511,29 @@ class DlmsSession {
     const initiate = parts.user[0] === 0x28 ? decipher(this.sec, parts.user) : parts.user;
     if (initiate[0] === 0x0e) throw new Error('the meter rejected the session settings (confirmed service error)');
     if (initiate[0] !== 0x08) throw new Error('unexpected InitiateResponse from the meter');
-    // Pass 3: prove we hold the keys by signing the meter's challenge (reply_to_HLS_authentication)
-    const proof = hlsProof(this.sec.ek, this.sec.ak, this.sec.title, this.sec.nextCounter(), parts.challenge);
-    const action = Buffer.concat([Buffer.from('c301c1000f0000280000ff010109', 'hex'), Buffer.from([proof.length]), proof]);
+    // Pass 3: prove we hold the keys by signing the meter's challenge (reply_to_HLS_authentication).
+    // This still goes with the global key; the dedicated key takes over once both sides are proven.
+    const proof = this.sec.ecdsa
+      ? ecdsaSign(this.sec, parts.challenge)
+      : hlsProof(this.sec.ek, this.sec.ak, this.sec.title, this.sec.nextCounter(), parts.challenge, this.sec.suite);
+    const action = Buffer.concat([Buffer.from('c301c1000f0000280000ff010109', 'hex'), berLength(proof.length), proof]);
     const reply = await this.request(action);
     if (reply[0] !== 0xc7) throw new Error('unexpected answer to the security check');
-    if (reply[3] !== 0) throw new Error(reply[3] === 3 ? 'the meter refused our security proof (check the authentication key and system title)' : `the meter refused the security check (result ${reply[3]})`);
+    if (reply[3] !== 0) {
+      const what = this.sec.ecdsa ? 'check our private key matches the certificate the meter has, and the system title' : 'check the authentication key and system title';
+      throw new Error(reply[3] === 3 ? `the meter refused our security proof (${what})` : `the meter refused the security check (result ${reply[3]})`);
+    }
     // Pass 4: the meter proves it holds the keys by signing our challenge
     const [theirs] = reply[4] === 1 && reply[5] === 0 ? axdr(reply, 6) : [null];
-    if (!Buffer.isBuffer(theirs) || theirs.length !== 17) throw new Error('the meter did not return its security proof');
-    const expected = hlsProof(this.sec.ek, this.sec.ak, this.sec.meterTitle, theirs.readUInt32BE(1), this.sec.challenge);
-    if (!crypto.timingSafeEqual(expected, theirs)) throw new Error('the meter\'s security proof is wrong (it does not hold the same keys); stopped');
+    if (!Buffer.isBuffer(theirs)) throw new Error('the meter did not return its security proof');
+    if (this.sec.ecdsa) {
+      if (!ecdsaVerify(this.sec, parts.challenge, theirs)) throw new Error('the meter\'s signature is wrong (it is not the meter whose public key we have); stopped');
+    } else {
+      if (theirs.length !== 17) throw new Error('the meter did not return its security proof');
+      const expected = hlsProof(this.sec.ek, this.sec.ak, this.sec.meterTitle, theirs.readUInt32BE(1), this.sec.challenge, this.sec.suite);
+      if (!crypto.timingSafeEqual(expected, theirs)) throw new Error('the meter\'s security proof is wrong (it does not hold the same keys); stopped');
+    }
+    this.associated = true; // from here on, the dedicated key (if any) protects every message
   }
 }
 

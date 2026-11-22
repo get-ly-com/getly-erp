@@ -13,7 +13,7 @@ type Point = {
   protocol: Protocol; meter: string; host: string; port: string;
   unit_id: string; address: string; fn: string; type: string; word_order: string;            // Modbus
   transport: string; security: string; client: string; logical: string; physical: string; obis: string; cls: string; // DLMS
-  ciphering: string; title: string;                                                            // DLMS high security
+  ciphering: string; title: string; auth: string; suite: string; dedicated: boolean;           // DLMS high security
   scale: string;
 };
 
@@ -26,7 +26,7 @@ const OBIS: [string, string][] = [
 const blank = (meter = '', protocol: Protocol = 'modbus'): Point => ({
   protocol, meter, host: '', port: protocol === 'dlms' ? '4059' : '502', unit_id: '1', address: '', fn: '3', type: 'float32', word_order: 'big',
   transport: 'wrapper', security: 'low', client: '17', logical: '1', physical: '17', obis: '1.0.1.8.0.255', cls: '3', scale: protocol === 'dlms' ? '0.001' : '1',
-  ciphering: 'encrypted', title: ''
+  ciphering: 'encrypted', title: '', auth: 'gmac', suite: '0', dedicated: false
 });
 const CLIENT_FOR: Record<string, string> = { none: '16', low: '17', high: '1' };
 const OBIS_RE = /^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}(\.\d{1,3})?$/;
@@ -51,14 +51,19 @@ export default function OnSiteConnector({ meters, devices }: { meters: Meter[]; 
         src.points.push({ metric: m.iot_metric || 'energy', address: Number(p.address), function: Number(p.fn), type: p.type, word_order: p.word_order, scale: Number(p.scale) || 1, unit });
         bySource.set(id, src);
       } else {
-        const id = `dlms|${m.iot_device_id}|${p.host}|${p.port}|${p.transport}|${p.client}|${p.physical}`;
+        const id = `dlms|${m.iot_device_id}|${p.host}|${p.port}|${p.transport}|${p.client}|${p.physical}|${p.security}|${p.auth}|${p.suite}|${p.dedicated}`;
         const src = bySource.get(id) || {
           name: `${dev?.name || m.name} at ${p.host}`, type: 'dlms', transport: p.transport, host: p.host, port: Number(p.port) || (p.transport === 'hdlc' ? 4060 : 4059),
           security: p.security, ...(p.security === 'low' ? { password: 'TYPE_THE_METER_PASSWORD' } : {}),
-          ...(p.security === 'high' ? {
-            ciphering: p.ciphering, system_title: p.title,
-            encryption_key: 'PASTE_THE_METER_ENCRYPTION_KEY_32_HEX', authentication_key: 'PASTE_THE_METER_AUTHENTICATION_KEY_32_HEX'
-          } : {}),
+          ...(p.security === 'high' ? (() => {
+            const hex = p.suite === '2' ? 64 : 32;
+            return {
+              ciphering: p.ciphering, system_title: p.title, security_suite: Number(p.suite), authentication: p.auth,
+              ...(p.dedicated ? { dedicated_key: true } : {}),
+              encryption_key: `PASTE_THE_METER_ENCRYPTION_KEY_${hex}_HEX`, authentication_key: `PASTE_THE_METER_AUTHENTICATION_KEY_${hex}_HEX`,
+              ...(p.auth === 'ecdsa' ? { client_private_key_file: 'getly-client-private-key.pem', meter_public_key_file: 'meter-public-key.pem' } : {})
+            };
+          })() : {}),
           client_address: Number(p.client) || Number(CLIENT_FOR[p.security]), logical_address: Number(p.logical) || 1,
           ...(p.transport === 'hdlc' ? { physical_address: Number(p.physical) || 17 } : {}), device_key: keyName, points: []
         };
@@ -138,6 +143,17 @@ export default function OnSiteConnector({ meters, devices }: { meters: Meter[]; 
                     <>
                       <label>Messages<select value={draft.ciphering} onChange={set('ciphering')}><option value="encrypted">Encrypted and signed</option><option value="authenticated">Signed only</option></select></label>
                       <label>System title<input value={draft.title} onChange={set('title')} placeholder="GLY00001" maxLength={16} title="This connector’s 8-character name (or 16 hex) as the meter or head-end knows it" /></label>
+                      <label>Proof<select value={draft.auth} onChange={(e) => { const auth = e.target.value; setDraft((d) => ({ ...d, auth, suite: auth === 'ecdsa' && d.suite === '0' ? '1' : d.suite })); }}>
+                        <option value="gmac">Shared keys (GMAC)</option><option value="ecdsa">Certificates (ECDSA)</option>
+                      </select></label>
+                      <label>Security suite<select value={draft.suite} onChange={set('suite')}>
+                        {draft.auth !== 'ecdsa' && <option value="0">Suite 0 (AES-128)</option>}
+                        <option value="1">Suite 1 (AES-128{draft.auth === 'ecdsa' ? ', P-256' : ''})</option>
+                        <option value="2">Suite 2 (AES-256{draft.auth === 'ecdsa' ? ', P-384' : ''})</option>
+                      </select></label>
+                      <label style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+                        <input type="checkbox" checked={draft.dedicated} onChange={(e) => setDraft((d) => ({ ...d, dedicated: e.target.checked }))} />Dedicated key per session
+                      </label>
                     </>
                   )}
                   <label>Client address<input value={draft.client} onChange={set('client')} inputMode="numeric" title="Usually 16 for the public client, 17 for a password login and 1 for high security (management client)" /></label>
@@ -158,8 +174,13 @@ export default function OnSiteConnector({ meters, devices }: { meters: Meter[]; 
               <p className="muted small" style={{ margin: 0 }}>
                 High security uses the meter’s encryption key and authentication key (the global unicast key and authentication key from the meter’s key
                 sheet or your head-end). Paste them into the downloaded file on the site computer, not here, so they never leave the site. Both sides
-                prove they hold the keys and every answer is checked; a fake or wrongly keyed meter is refused. Dedicated keys and certificate (ECDSA)
-                security aren’t supported.
+                prove they hold the keys and every answer is checked; a fake or wrongly keyed meter is refused.
+                {draft.auth === 'ecdsa' && <> With certificates, put this connector’s private key and the meter’s public key next to the config as
+                  PEM files (<code>getly-client-private-key.pem</code> and <code>meter-public-key.pem</code>); the meter must already hold the
+                  connector’s certificate.</>}
+                {draft.dedicated && <> A dedicated key is a fresh key the connector makes for each session; it travels only inside the encrypted
+                  opening message, so a captured session can’t be read with the global key alone.</>}
+                {' '}Key agreement (ECDH general-ciphering) and signed messages aren’t supported.
               </p>
             )}
             {points.length > 0 && (
@@ -170,7 +191,7 @@ export default function OnSiteConnector({ meters, devices }: { meters: Meter[]; 
                   <a className="button" href="/connectors/getly-connector.js" download>Download connector</a>
                   <button type="button" className="ghost" onClick={() => setPoints([])}>Start again</button>
                 </div>
-                <p className="muted small" style={{ margin: 0 }}>Replace each <code>iotk_PASTE_…</code> with that device’s key{points.some((p) => p.protocol === 'dlms' && p.security === 'low') ? <>, <code>TYPE_THE_METER_PASSWORD</code> with the meter’s password</> : null}{points.some((p) => p.protocol === 'dlms' && p.security === 'high') ? <>, and the two <code>PASTE_THE_METER_…_KEY</code> lines with the meter’s keys (32 hex characters each)</> : null}. Keep the file private.</p>
+                <p className="muted small" style={{ margin: 0 }}>Replace each <code>iotk_PASTE_…</code> with that device’s key{points.some((p) => p.protocol === 'dlms' && p.security === 'low') ? <>, <code>TYPE_THE_METER_PASSWORD</code> with the meter’s password</> : null}{points.some((p) => p.protocol === 'dlms' && p.security === 'high') ? <>, and the two <code>PASTE_THE_METER_…_KEY</code> lines with the meter’s keys (32 hex characters each, 64 for suite 2){points.some((p) => p.auth === 'ecdsa' && p.security === 'high') ? ', and add the two PEM key files' : ''}</> : null}. Keep the file private.</p>
               </>
             )}
           </>
