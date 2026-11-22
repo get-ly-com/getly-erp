@@ -15,6 +15,7 @@ import Segmented from '@/components/ui/Segmented';
 import Stat from '@/components/ui/Stat';
 import { formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
+import { partnerPost } from '@/lib/partnerApi';
 import useSubmit from '@/lib/useSubmit';
 import d from '@/styles/docs.module.css';
 
@@ -297,7 +298,19 @@ function SignDrawer({ id, onClose, onChanged }: { id: string | null; onClose: ()
         )}>
         {!detail ? (loadError ? <ErrorNotice title="That request didn’t load" message={loadError} onRetry={() => { load(); }} /> : <div aria-busy="true"><SkeletonText lines={6} /></div>) : (
           <div className={`stack ${d.page}`}>
-            {detail.final_error && <p className="error">The signed copy could not be made: {detail.final_error}</p>}
+            {detail.final_error && (
+              <p className="error">The signed copy could not be made: {detail.final_error}{' '}
+                {status === 'completed' && !detail.final_document_id && (
+                  <button type="button" className="small" disabled={busy} onClick={() => run(async () => {
+                    try {
+                      await partnerPost('/api/docs/sign-finalize', { request: detail.id });
+                      toast.success('Signed copy made', { detail: 'With its certificate of completion.' });
+                      await changed();
+                    } catch (err: any) { toast.error('Still not made', { detail: err.message }); }
+                  })}>Try again</button>
+                )}
+              </p>
+            )}
             {detail.closed_reason && <p className={d.notice}>{status === 'declined' ? 'Declined' : 'Cancelled'}: {detail.closed_reason}</p>}
             <div className={d.progressRow}>
               <div className={d.progressBar} role="progressbar" aria-label="Signatures collected" aria-valuemin={0} aria-valuemax={detail.signers.length || 1} aria-valuenow={signed}>
@@ -332,6 +345,12 @@ function SignDrawer({ id, onClose, onChanged }: { id: string | null; onClose: ()
                         </div>
                         <div className={d.signerSide}>
                           {status !== 'draft' && <Pill map={SIGNER_STATUS} status={s.status} />}
+                          {status === 'sent' && s.token && ['ready', 'waiting'].includes(s.status) && (
+                            <button type="button" aria-label={`Copy the signing link for ${s.name}`} title={s.status === 'waiting' ? 'They can open it now, but can sign only when it is their turn' : 'Send this link to them'}
+                              onClick={() => { const url = `${window.location.origin}/sign/${s.token}`; navigator.clipboard.writeText(url).then(() => toast.success('Signing link copied', { detail: `Send it to ${s.name}${s.email ? ` (${s.email})` : ''}. It works until ${formatDate(detail.expires_at)}.` }), () => window.prompt('Copy this signing link', url)); }}>
+                              Copy link
+                            </button>
+                          )}
                           {status === 'sent' && s.status === 'ready' && <button type="button" disabled={busy} aria-label={`Remind ${s.name}`} onClick={() => remind(s)}>Remind</button>}
                         </div>
                       </li>
