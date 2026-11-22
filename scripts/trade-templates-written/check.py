@@ -50,7 +50,7 @@ def check(code):
             continue
         if not (o.get('title') or '').strip(): probs.append(f'{k}: empty title')
         lost = placeholders(kind, s['body']) - placeholders(kind, ob)
-        added = placeholders(kind, ob) - placeholders(kind, s['body'])
+        added = placeholders(kind, ob) - placeholders(kind, s['body']) - {'{company}', '{name}'}  # sign-offs may be added
         if lost: probs.append(f'{k}: dropped placeholders {sorted(lost)}')
         if added: probs.append(f'{k}: new placeholders {sorted(added)} (not allowed)')
         if kind == 'canned' and not isinstance(ob.get('replies'), list):

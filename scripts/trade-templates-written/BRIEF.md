@@ -27,7 +27,7 @@ Today these are made by rules (base, sector, pack, generated from screens and la
 
 ## Placeholders (must survive)
 Keep every `{...}` placeholder that the original has, spelled exactly the same (`{name}`, `{company}`, `{f:exam_date}`, `{invoice_no}`, `{link}`, ...).
-You may move them, but not drop, rename or invent new ones. `[...]` fill-ins may be kept, reworded or dropped.
+You may move them, but not drop, rename or invent new ones. Exception: you may add `{name}` (greeting) and `{company}` (sign-off) where they read naturally. `[...]` fill-ins may be kept, reworded or dropped.
 
 ## Check before you finish
 `python scripts/trade-templates-written/check.py <code>` must print `OK`. Fix anything it lists.

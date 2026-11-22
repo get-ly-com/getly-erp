@@ -25,3 +25,13 @@ begin
   return n;
 end $$;
 revoke all on function core.load_written_templates(text, jsonb) from public, anon, authenticated;
+
+-- 1169b: trades in an industry that have no written templates yet
+create or replace function core.trade_written_todo(p_industry text)
+returns jsonb language sql stable security definer set search_path to '' as $$
+  select coalesce(jsonb_agg(jsonb_build_object('code', x.code, 'name', x.name) order by x.sort), '[]')
+    from core.industry_taxonomy x
+   where x.level = 3 and x.parent = p_industry
+     and not exists (select 1 from core.module_templates m where m.scope = x.code and not m.generated)
+$$;
+revoke all on function core.trade_written_todo(text) from public, anon, authenticated;
