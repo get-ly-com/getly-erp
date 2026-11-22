@@ -13,6 +13,7 @@ type Point = {
   protocol: Protocol; meter: string; host: string; port: string;
   unit_id: string; address: string; fn: string; type: string; word_order: string;            // Modbus
   transport: string; security: string; client: string; logical: string; physical: string; obis: string; cls: string; // DLMS
+  ciphering: string; title: string;                                                            // DLMS high security
   scale: string;
 };
 
@@ -24,8 +25,10 @@ const OBIS: [string, string][] = [
 ];
 const blank = (meter = '', protocol: Protocol = 'modbus'): Point => ({
   protocol, meter, host: '', port: protocol === 'dlms' ? '4059' : '502', unit_id: '1', address: '', fn: '3', type: 'float32', word_order: 'big',
-  transport: 'wrapper', security: 'low', client: '17', logical: '1', physical: '17', obis: '1.0.1.8.0.255', cls: '3', scale: protocol === 'dlms' ? '0.001' : '1'
+  transport: 'wrapper', security: 'low', client: '17', logical: '1', physical: '17', obis: '1.0.1.8.0.255', cls: '3', scale: protocol === 'dlms' ? '0.001' : '1',
+  ciphering: 'encrypted', title: ''
 });
+const CLIENT_FOR: Record<string, string> = { none: '16', low: '17', high: '1' };
 const OBIS_RE = /^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}(\.\d{1,3})?$/;
 
 export default function OnSiteConnector({ meters, devices }: { meters: Meter[]; devices: { id: string; name: string }[] }) {
@@ -52,7 +55,11 @@ export default function OnSiteConnector({ meters, devices }: { meters: Meter[]; 
         const src = bySource.get(id) || {
           name: `${dev?.name || m.name} at ${p.host}`, type: 'dlms', transport: p.transport, host: p.host, port: Number(p.port) || (p.transport === 'hdlc' ? 4060 : 4059),
           security: p.security, ...(p.security === 'low' ? { password: 'TYPE_THE_METER_PASSWORD' } : {}),
-          client_address: Number(p.client) || (p.security === 'low' ? 17 : 16), logical_address: Number(p.logical) || 1,
+          ...(p.security === 'high' ? {
+            ciphering: p.ciphering, system_title: p.title,
+            encryption_key: 'PASTE_THE_METER_ENCRYPTION_KEY_32_HEX', authentication_key: 'PASTE_THE_METER_AUTHENTICATION_KEY_32_HEX'
+          } : {}),
+          client_address: Number(p.client) || Number(CLIENT_FOR[p.security]), logical_address: Number(p.logical) || 1,
           ...(p.transport === 'hdlc' ? { physical_address: Number(p.physical) || 17 } : {}), device_key: keyName, points: []
         };
         src.points.push({ metric: m.iot_metric || 'energy', obis: p.obis.split('.').length === 5 ? `${p.obis}.255` : p.obis, class: Number(p.cls) || 3, scale: Number(p.scale) || 1, unit });
@@ -66,8 +73,11 @@ export default function OnSiteConnector({ meters, devices }: { meters: Meter[]; 
     if (!draft.meter || !draft.host.trim()) { toast.error('Pick the meter and enter its IP address'); return; }
     if (draft.protocol === 'modbus') {
       if (!/^\d+$/.test(draft.address)) { toast.error('The register address is a whole number, like 0 or 30073'); return; }
-    } else if (!OBIS_RE.test(draft.obis.trim())) { toast.error('The OBIS code looks like 1.0.1.8.0.255'); return; }
-    setPoints((p) => [...p, { ...draft, host: draft.host.trim(), obis: draft.obis.trim() }]);
+    } else {
+      if (!OBIS_RE.test(draft.obis.trim())) { toast.error('The OBIS code looks like 1.0.1.8.0.255'); return; }
+      if (draft.security === 'high' && !/^([\x20-\x7e]{8}|[0-9a-fA-F]{16})$/.test(draft.title.trim())) { toast.error('The system title is 8 characters (like GLY00001) or 16 hex characters'); return; }
+    }
+    setPoints((p) => [...p, { ...draft, host: draft.host.trim(), obis: draft.obis.trim(), title: draft.title.trim() }]);
     setDraft((d) => ({ ...d, address: '' }));
   };
 
@@ -80,7 +90,7 @@ export default function OnSiteConnector({ meters, devices }: { meters: Meter[]; 
   const set = (k: keyof Point) => (e: any) => setDraft((d) => ({ ...d, [k]: e.target.value }));
   const setProtocol = (protocol: Protocol) => { setDraft((d) => ({ ...blank(d.meter, protocol), host: d.host })); setOtherObis(false); };
   const setTransport = (transport: string) => setDraft((d) => ({ ...d, transport, port: transport === 'hdlc' ? '4060' : '4059' }));
-  const setSecurity = (security: string) => setDraft((d) => ({ ...d, security, client: security === 'low' ? '17' : '16' }));
+  const setSecurity = (security: string) => setDraft((d) => ({ ...d, security, client: CLIENT_FOR[security] }));
   const dlms = draft.protocol === 'dlms';
 
   return (
@@ -121,8 +131,16 @@ export default function OnSiteConnector({ meters, devices }: { meters: Meter[]; 
               )}
               {dlms && (
                 <>
-                  <label>Security<select value={draft.security} onChange={(e) => setSecurity(e.target.value)}><option value="low">Password (low security)</option><option value="none">None (public client)</option></select></label>
-                  <label>Client address<input value={draft.client} onChange={set('client')} inputMode="numeric" title="Usually 16 for the public client, 17 or 1 for a password login" /></label>
+                  <label>Security<select value={draft.security} onChange={(e) => setSecurity(e.target.value)}>
+                    <option value="low">Password (low security)</option><option value="high">Encryption keys (high security, HLS)</option><option value="none">None (public client)</option>
+                  </select></label>
+                  {draft.security === 'high' && (
+                    <>
+                      <label>Messages<select value={draft.ciphering} onChange={set('ciphering')}><option value="encrypted">Encrypted and signed</option><option value="authenticated">Signed only</option></select></label>
+                      <label>System title<input value={draft.title} onChange={set('title')} placeholder="GLY00001" maxLength={16} title="This connector’s 8-character name (or 16 hex) as the meter or head-end knows it" /></label>
+                    </>
+                  )}
+                  <label>Client address<input value={draft.client} onChange={set('client')} inputMode="numeric" title="Usually 16 for the public client, 17 for a password login and 1 for high security (management client)" /></label>
                   <label>Logical device<input value={draft.logical} onChange={set('logical')} inputMode="numeric" title="Usually 1 (the management logical device)" /></label>
                   {draft.transport === 'hdlc' && <label>Physical address<input value={draft.physical} onChange={set('physical')} inputMode="numeric" title="The meter’s HDLC physical (lower) address; often printed on it or set in its tool" /></label>}
                   <label>Value
@@ -136,7 +154,14 @@ export default function OnSiteConnector({ meters, devices }: { meters: Meter[]; 
               <label>Multiply by<input value={draft.scale} onChange={set('scale')} inputMode="decimal" title={dlms ? 'The meter’s own scaler is applied first; 0.001 then turns Wh into kWh' : 'For example 0.001 to turn Wh into kWh'} /></label>
               <button type="button" onClick={add}>{dlms ? 'Add value' : 'Add register'}</button>
             </div>
-            {dlms && <p className="muted small" style={{ margin: 0 }}>Meters that only allow encrypted (high-security, HLS) sessions aren’t supported yet; for those, use the head-end system’s export or post its readings to the device.</p>}
+            {dlms && draft.security === 'high' && (
+              <p className="muted small" style={{ margin: 0 }}>
+                High security uses the meter’s encryption key and authentication key (the global unicast key and authentication key from the meter’s key
+                sheet or your head-end). Paste them into the downloaded file on the site computer, not here, so they never leave the site. Both sides
+                prove they hold the keys and every answer is checked; a fake or wrongly keyed meter is refused. Dedicated keys and certificate (ECDSA)
+                security aren’t supported.
+              </p>
+            )}
             {points.length > 0 && (
               <>
                 <pre className="small" style={{ maxHeight: 260, overflow: 'auto', background: 'var(--surface-2, #f6f7f9)', padding: 12, borderRadius: 8, margin: 0 }}>{config}</pre>
@@ -145,7 +170,7 @@ export default function OnSiteConnector({ meters, devices }: { meters: Meter[]; 
                   <a className="button" href="/connectors/getly-connector.js" download>Download connector</a>
                   <button type="button" className="ghost" onClick={() => setPoints([])}>Start again</button>
                 </div>
-                <p className="muted small" style={{ margin: 0 }}>Replace each <code>iotk_PASTE_…</code> with that device’s key{points.some((p) => p.protocol === 'dlms' && p.security === 'low') ? <>, and <code>TYPE_THE_METER_PASSWORD</code> with the meter’s password</> : null}. Keep the file private.</p>
+                <p className="muted small" style={{ margin: 0 }}>Replace each <code>iotk_PASTE_…</code> with that device’s key{points.some((p) => p.protocol === 'dlms' && p.security === 'low') ? <>, <code>TYPE_THE_METER_PASSWORD</code> with the meter’s password</> : null}{points.some((p) => p.protocol === 'dlms' && p.security === 'high') ? <>, and the two <code>PASTE_THE_METER_…_KEY</code> lines with the meter’s keys (32 hex characters each)</> : null}. Keep the file private.</p>
               </>
             )}
           </>

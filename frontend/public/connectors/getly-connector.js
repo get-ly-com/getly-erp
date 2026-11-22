@@ -15,8 +15,12 @@
  *   dlms    DLMS/COSEM (IEC 62056) smart meters and data concentrators: TCP wrapper (port 4059) or HDLC
  *           (through a serial-to-Ethernet converter). Reads values by OBIS code, such as 1.0.1.8.0.255
  *           for import energy; Register scalers and units are applied for you. Security: none (public
- *           client) or low-level password. Meters that only accept encrypted (HLS) sessions are not
- *           supported yet.
+ *           client), low (password) or high: HLS mechanism 5 (GMAC) with security suite 0 (AES-128-GCM),
+ *           encrypted or authenticated-only, using the meter's encryption and authentication keys and
+ *           a system title. Both sides prove they hold the keys; every answer's signature and the meter's
+ *           counter are checked. The connector's own counter is saved next to the config
+ *           (<config>.state.json) so it only goes up; set "invocation_counter" to start above a value
+ *           the meter has already seen. Not supported: dedicated keys, ECDSA (suites 1 and 2).
  *   text    A networked weighbridge indicator (or anything) that streams lines of text over TCP,
  *           such as "ST,GS,+0012340 kg". Sends the weight in kg when it is steady.
  *
@@ -65,8 +69,15 @@ for (const [i, s] of sources.entries()) {
   } else if (s.type === 'dlms') {
     if (!Array.isArray(s.points) || !s.points.length) fail(`${where}: add at least one point.`);
     if (s.transport && !['wrapper', 'hdlc'].includes(s.transport)) fail(`${where}: transport must be "wrapper" or "hdlc".`);
-    if (s.security && !['none', 'low'].includes(s.security)) fail(`${where}: security must be "none" or "low" (encrypted meters are not supported yet).`);
+    if (s.security && !['none', 'low', 'high'].includes(s.security)) fail(`${where}: security must be "none", "low" or "high".`);
     if (s.security === 'low' && !s.password) fail(`${where}: low security needs the meter password.`);
+    if (s.security === 'high') {
+      for (const k of ['encryption_key', 'authentication_key']) {
+        if (!/^[0-9a-fA-F]{32}$/.test(String(s[k] || '').replace(/\s/g, ''))) fail(`${where}: ${k} must be the meter's 16-byte key as 32 hex characters.`);
+      }
+      try { systemTitle(s.system_title); } catch (e) { fail(`${where}: ${e.message}`); }
+      if (s.ciphering && !['encrypted', 'authenticated'].includes(s.ciphering)) fail(`${where}: ciphering must be "encrypted" or "authenticated".`);
+    }
     for (const p of s.points) {
       if (!/^[a-z][a-z0-9_.-]{0,39}$/.test(String(p.metric || '').toLowerCase())) fail(`${where}: metric "${p.metric}" must be a short name like energy_kwh.`);
       try { obisBytes(p.obis); } catch (e) { fail(`${where}: point ${p.metric}: ${e.message}`); }
@@ -172,19 +183,100 @@ function getApdu(classId, obis, attribute) {
   return b;
 }
 
-// A-ASSOCIATE response: returns null when accepted, or why not.
-function aareProblem(apdu) {
-  if (apdu[0] !== 0x61) return `unexpected answer (0x${apdu[0].toString(16)}) to the association request`;
-  for (let i = 2; i < apdu.length;) {
-    const tag = apdu[i], len = apdu[i + 1], v = apdu.subarray(i + 2, i + 2 + len);
-    if (tag === 0xa2 && v[2] !== 0) {
-      const diag = apdu.indexOf(0xa3, i);
-      const code = diag > 0 ? apdu[diag + 6] : null;
-      return code === 13 ? 'the meter refused the password' : code === 11 ? 'the meter does not support this security level' : `the meter refused the association (result ${v[2]}${code != null ? `, reason ${code}` : ''})`;
-    }
-    i += 2 + len;
+// ---- High-level security (HLS mechanism 5, GMAC) with security suite 0 (AES-128-GCM, 12-byte tags).
+// Messages are glo-ciphered: tag | length | security control | invocation counter | ciphertext | auth tag,
+// IV = sender's system title + counter, signed data = security control + authentication key (+ challenge).
+const crypto = require('crypto');
+const SC_ENCRYPTED = 0x30, SC_AUTHENTICATED = 0x10;
+const GLO = { 0x01: 0x21, 0xc0: 0xc8, 0xc3: 0xcb }; // initiate, get, action requests -> glo- tags
+function systemTitle(v) {
+  const s = String(v || '');
+  if (/^[0-9a-fA-F]{16}$/.test(s)) return Buffer.from(s, 'hex');
+  if (s.length === 8) return Buffer.from(s, 'latin1');
+  throw new Error('system_title must be 8 characters (like GLY00001) or 16 hex characters');
+}
+function hexKey(v) { return Buffer.from(String(v).replace(/\s/g, ''), 'hex'); }
+function berLength(n) { return n < 0x80 ? Buffer.from([n]) : n < 0x100 ? Buffer.from([0x81, n]) : Buffer.from([0x82, n >> 8, n & 0xff]); }
+function readBerLength(b, o) { const f = b[o]; if (f < 0x80) return [f, o + 1]; const k = f & 0x7f; return [b.readUIntBE(o + 1, k), o + 1 + k]; }
+function gcmTag(key, iv, aad, plain) {
+  const c = crypto.createCipheriv('aes-128-gcm', key, iv, { authTagLength: 12 });
+  c.setAAD(aad);
+  const ct = Buffer.concat([c.update(plain), c.final()]);
+  return { ct, tag: c.getAuthTag() };
+}
+function cipher(sec, tag, plain) {
+  const ic = Buffer.alloc(4); ic.writeUInt32BE(sec.nextCounter() >>> 0);
+  const iv = Buffer.concat([sec.title, ic]);
+  const body = sec.sc === SC_ENCRYPTED
+    ? (({ ct, tag: t }) => Buffer.concat([ct, t]))(gcmTag(sec.ek, iv, Buffer.concat([Buffer.from([sec.sc]), sec.ak]), plain))
+    : Buffer.concat([plain, gcmTag(sec.ek, iv, Buffer.concat([Buffer.from([sec.sc]), sec.ak, plain]), Buffer.alloc(0)).tag]);
+  const content = Buffer.concat([Buffer.from([sec.sc]), ic, body]);
+  return Buffer.concat([Buffer.from([tag]), berLength(content.length), content]);
+}
+function decipher(sec, apdu) {
+  const [len, start] = readBerLength(apdu, 1);
+  const content = apdu.subarray(start, start + len);
+  const sc = content[0], ic = content.readUInt32BE(1), rest = content.subarray(5);
+  if (sec.lastMeterCounter != null && ic <= sec.lastMeterCounter) throw new Error('the meter sent an old message counter (possible replay); stopped');
+  sec.lastMeterCounter = ic;
+  if (!sec.meterTitle) throw new Error('the meter did not send its system title');
+  const iv = Buffer.concat([sec.meterTitle, content.subarray(1, 5)]);
+  const tag = rest.subarray(rest.length - 12), data = rest.subarray(0, rest.length - 12);
+  const d = crypto.createDecipheriv('aes-128-gcm', sec.ek, iv, { authTagLength: 12 });
+  if ((sc & 0x20) !== 0) {
+    d.setAAD(Buffer.concat([Buffer.from([sc]), sec.ak])); d.setAuthTag(tag);
+    try { return Buffer.concat([d.update(data), d.final()]); } catch { throw new Error('the meter\'s answer failed its security check (check the encryption and authentication keys)'); }
   }
-  return null;
+  d.setAAD(Buffer.concat([Buffer.from([sc]), sec.ak, data])); d.setAuthTag(tag);
+  try { d.final(); } catch { throw new Error('the meter\'s answer failed its security check (check the authentication key)'); }
+  return data;
+}
+// f(challenge) for HLS pass 3 and 4: security control 0x10 + counter + GMAC over (0x10 | AK | challenge)
+function hlsProof(key, ak, title, counter, challenge) {
+  const ic = Buffer.alloc(4); ic.writeUInt32BE(counter >>> 0);
+  const { tag } = gcmTag(key, Buffer.concat([title, ic]), Buffer.concat([Buffer.from([SC_AUTHENTICATED]), ak, challenge]), Buffer.alloc(0));
+  return Buffer.concat([Buffer.from([SC_AUTHENTICATED]), ic, tag]);
+}
+function aarqHighApdu(sec) {
+  const initiate = cipher(sec, 0x21, Buffer.from('01000000065f1f0400401e5dffff', 'hex'));
+  const body = Buffer.concat([
+    Buffer.from('a109060760857405080103', 'hex'),                 // LN with ciphering
+    Buffer.from([0xa6, sec.title.length + 2, 0x04, sec.title.length]), sec.title, // calling AP title
+    Buffer.from('8a0207808b0760857405080205', 'hex'),             // HLS mechanism 5 (GMAC)
+    Buffer.from([0xac, sec.challenge.length + 2, 0x80, sec.challenge.length]), sec.challenge,
+    Buffer.from([0xbe]), berLength(initiate.length + 2), Buffer.from([0x04]), berLength(initiate.length), initiate
+  ]);
+  return Buffer.concat([Buffer.from([0x60]), berLength(body.length), body]);
+}
+// Pulls the meter's system title, its challenge and the ciphered InitiateResponse out of an AARE
+function aareParts(apdu) {
+  const out = {};
+  let [total, i] = readBerLength(apdu, 1); const end = i + total;
+  while (i < end) {
+    const tag = apdu[i]; const [len, v] = readBerLength(apdu, i + 1); const val = apdu.subarray(v, v + len);
+    if (tag === 0xa4) out.title = val.subarray(2, 2 + val[1]);
+    if (tag === 0xaa) out.challenge = val.subarray(2, 2 + val[1]);
+    if (tag === 0xbe) { const [l2, s2] = readBerLength(val, 1); out.user = val.subarray(s2, s2 + l2); }
+    i = v + len;
+  }
+  return out;
+}
+
+// A-ASSOCIATE response: returns null when accepted, or why not.
+function aareProblem(apdu, high) {
+  if (apdu[0] !== 0x61) return `unexpected answer (0x${apdu[0].toString(16)}) to the association request`;
+  let [total, i] = readBerLength(apdu, 1); const end = i + total;
+  let result = 0, diag = null;
+  while (i < end) {
+    const tag = apdu[i]; const [len, v] = readBerLength(apdu, i + 1); const val = apdu.subarray(v, v + len);
+    if (tag === 0xa2) result = val[2];
+    if (tag === 0xa3) diag = val[val.length - 1];
+    i = v + len;
+  }
+  if (result === 0) return null;
+  if (diag === 13) return high ? 'the meter refused the keys or system title' : 'the meter refused the password';
+  if (diag === 11) return 'the meter does not support this security level';
+  return `the meter refused the association (result ${result}${diag != null ? `, reason ${diag}` : ''})`;
 }
 
 const DATA_ERRORS = { 1: 'hardware fault', 2: 'temporary failure', 3: 'read denied', 4: 'object not on this meter', 9: 'object class mismatch', 11: 'object unavailable', 12: 'type unmatched', 13: 'scope of access violated', 250: 'other reason' };
@@ -248,11 +340,20 @@ class DlmsSession {
   constructor(s) {
     this.s = s;
     this.transport = s.transport || 'wrapper';
-    this.client = Number(s.client_address ?? (s.security === 'low' ? 17 : 16));
+    this.client = Number(s.client_address ?? (s.security === 'high' ? 1 : s.security === 'low' ? 17 : 16));
     this.logical = Number(s.logical_address ?? 1);
     this.physical = Number(s.physical_address ?? 17);
     this.timeout = s.timeout_ms || 8000;
     this.buf = Buffer.alloc(0); this.waiter = null; this.ns = 0; this.nr = 0;
+    if (s.security === 'high') {
+      const counterKey = `${s.host}:${s.port || ''}:${this.client}:${s.system_title}`;
+      this.sec = {
+        title: systemTitle(s.system_title), ek: hexKey(s.encryption_key), ak: hexKey(s.authentication_key),
+        sc: s.ciphering === 'authenticated' ? SC_AUTHENTICATED : SC_ENCRYPTED,
+        challenge: s.test_challenge ? Buffer.from(s.test_challenge, 'hex') : crypto.randomBytes(16),
+        nextCounter: () => counters.next(counterKey, s.invocation_counter)
+      };
+    }
   }
   open() {
     return new Promise((resolve, reject) => {
@@ -305,7 +406,14 @@ class DlmsSession {
     const info = frame.length > i + 3 ? frame.subarray(i + 3, frame.length - 2) : Buffer.alloc(0);
     return { control, segmented, info };
   }
+  // Sends one APDU and returns the answer; with high security, both are ciphered and checked
   async request(apdu) {
+    if (!this.sec || !GLO[apdu[0]]) return this.send(apdu);
+    const answer = await this.send(cipher(this.sec, GLO[apdu[0]], apdu));
+    if ([0xcc, 0xcf, 0x28].includes(answer[0])) return decipher(this.sec, answer);
+    return answer; // plain exception or error answers
+  }
+  async send(apdu) {
     if (this.transport === 'wrapper') {
       const h = Buffer.alloc(8);
       h.writeUInt16BE(1, 0); h.writeUInt16BE(this.client, 2); h.writeUInt16BE(this.logical, 4); h.writeUInt16BE(apdu.length, 6);
@@ -332,10 +440,48 @@ class DlmsSession {
       const ua = this.hdlcParts(await this.next());
       if ((ua.control & 0xef) !== 0x63) throw new Error('the meter did not accept the HDLC link (check the logical and physical address)');
     }
-    const problem = aareProblem(await this.request(aarqApdu(this.s.security, this.s.password)));
+    if (!this.sec) {
+      const problem = aareProblem(await this.send(aarqApdu(this.s.security, this.s.password)));
+      if (problem) throw new Error(problem);
+      return;
+    }
+    // HLS pass 1 and 2: ciphered association request, the meter answers with its title and challenge
+    const aare = await this.send(aarqHighApdu(this.sec));
+    const problem = aareProblem(aare, true);
     if (problem) throw new Error(problem);
+    const parts = aareParts(aare);
+    if (!parts.title || !parts.challenge || !parts.user) throw new Error('the meter did not answer with high security (it may not support HLS, or uses another client address)');
+    this.sec.meterTitle = parts.title;
+    const initiate = parts.user[0] === 0x28 ? decipher(this.sec, parts.user) : parts.user;
+    if (initiate[0] === 0x0e) throw new Error('the meter rejected the session settings (confirmed service error)');
+    if (initiate[0] !== 0x08) throw new Error('unexpected InitiateResponse from the meter');
+    // Pass 3: prove we hold the keys by signing the meter's challenge (reply_to_HLS_authentication)
+    const proof = hlsProof(this.sec.ek, this.sec.ak, this.sec.title, this.sec.nextCounter(), parts.challenge);
+    const action = Buffer.concat([Buffer.from('c301c1000f0000280000ff010109', 'hex'), Buffer.from([proof.length]), proof]);
+    const reply = await this.request(action);
+    if (reply[0] !== 0xc7) throw new Error('unexpected answer to the security check');
+    if (reply[3] !== 0) throw new Error(reply[3] === 3 ? 'the meter refused our security proof (check the authentication key and system title)' : `the meter refused the security check (result ${reply[3]})`);
+    // Pass 4: the meter proves it holds the keys by signing our challenge
+    const [theirs] = reply[4] === 1 && reply[5] === 0 ? axdr(reply, 6) : [null];
+    if (!Buffer.isBuffer(theirs) || theirs.length !== 17) throw new Error('the meter did not return its security proof');
+    const expected = hlsProof(this.sec.ek, this.sec.ak, this.sec.meterTitle, theirs.readUInt32BE(1), this.sec.challenge);
+    if (!crypto.timingSafeEqual(expected, theirs)) throw new Error('the meter\'s security proof is wrong (it does not hold the same keys); stopped');
   }
 }
+
+// Invocation counters for high security, kept in a file next to the config so they only ever go up,
+// even after a restart (meters refuse a counter they have already seen).
+const counters = {
+  file: configPath.replace(/\.json$/i, '') + '.state.json',
+  data: null,
+  next(key, start) {
+    if (!this.data) { try { this.data = JSON.parse(fs.readFileSync(this.file, 'utf8')); } catch { this.data = {}; } }
+    const n = Math.max(Number(this.data[key] || 0), Number(start || 0)) + 1;
+    this.data[key] = n;
+    fs.writeFileSync(this.file, JSON.stringify(this.data, null, 2));
+    return n;
+  }
+};
 
 async function readDlms(s) {
   const out = [];
