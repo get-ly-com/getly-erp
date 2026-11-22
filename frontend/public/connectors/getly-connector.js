@@ -12,6 +12,11 @@
  * What it can read
  *   modbus  Modbus TCP: power and energy meters, AMR concentrators, inverters, PLCs and SCADA gateways
  *           (function 3 holding or 4 input registers; uint16, int16, uint32, int32, float32, float64)
+ *   dlms    DLMS/COSEM (IEC 62056) smart meters and data concentrators: TCP wrapper (port 4059) or HDLC
+ *           (through a serial-to-Ethernet converter). Reads values by OBIS code, such as 1.0.1.8.0.255
+ *           for import energy; Register scalers and units are applied for you. Security: none (public
+ *           client) or low-level password. Meters that only accept encrypted (HLS) sessions are not
+ *           supported yet.
  *   text    A networked weighbridge indicator (or anything) that streams lines of text over TCP,
  *           such as "ST,GS,+0012340 kg". Sends the weight in kg when it is steady.
  *
@@ -57,9 +62,18 @@ for (const [i, s] of sources.entries()) {
       if (!/^[a-z][a-z0-9_.-]{0,39}$/.test(String(p.metric || '').toLowerCase())) fail(`${where}: metric "${p.metric}" must be a short name like energy_kwh.`);
       if (!Number.isInteger(p.address)) fail(`${where}: point ${p.metric} needs a whole-number address.`);
     }
+  } else if (s.type === 'dlms') {
+    if (!Array.isArray(s.points) || !s.points.length) fail(`${where}: add at least one point.`);
+    if (s.transport && !['wrapper', 'hdlc'].includes(s.transport)) fail(`${where}: transport must be "wrapper" or "hdlc".`);
+    if (s.security && !['none', 'low'].includes(s.security)) fail(`${where}: security must be "none" or "low" (encrypted meters are not supported yet).`);
+    if (s.security === 'low' && !s.password) fail(`${where}: low security needs the meter password.`);
+    for (const p of s.points) {
+      if (!/^[a-z][a-z0-9_.-]{0,39}$/.test(String(p.metric || '').toLowerCase())) fail(`${where}: metric "${p.metric}" must be a short name like energy_kwh.`);
+      try { obisBytes(p.obis); } catch (e) { fail(`${where}: point ${p.metric}: ${e.message}`); }
+    }
   } else if (s.type === 'text') {
     if (!s.port) fail(`${where}: port is missing.`);
-  } else fail(`${where}: type must be "modbus" or "text".`);
+  } else fail(`${where}: type must be "modbus", "dlms" or "text".`);
 }
 
 // ---------------------------------------------------------------- Modbus TCP (read only)
@@ -127,6 +141,225 @@ async function readModbus(s) {
       out.push({ metric: String(p.metric).toLowerCase(), value: Math.round(value * 1e6) / 1e6, unit: p.unit || undefined, ts: new Date().toISOString() });
     } catch (e) { log(`! ${s.name || s.host} ${p.metric}: ${e.message}`); }
   }
+  return out;
+}
+
+// ---------------------------------------------------------------- DLMS/COSEM (read only)
+// Logical-name referencing, GET.request-normal, no ciphering. Frames match the Gurux reference client.
+function obisBytes(obis) {
+  const parts = String(obis || '').trim().split(/[.:\-*]/).map(Number);
+  if (parts.length === 5) parts.push(255);
+  if (parts.length !== 6 || parts.some((n) => !Number.isInteger(n) || n < 0 || n > 255)) throw new Error(`OBIS code "${obis}" should look like 1.0.1.8.0.255`);
+  return Buffer.from(parts);
+}
+
+function aarqApdu(security, password) {
+  const ctx = Buffer.from('a109060760857405080101', 'hex'); // application context: LN, no ciphering
+  const initiate = Buffer.from('be10040e01000000065f1f0400401e5dffff', 'hex'); // xDLMS InitiateRequest
+  let body;
+  if (security === 'low') {
+    const pw = Buffer.from(String(password), 'latin1');
+    body = Buffer.concat([ctx, Buffer.from('8a0207808b0760857405080201', 'hex'),
+      Buffer.from([0xac, pw.length + 2, 0x80, pw.length]), pw, initiate]);
+  } else body = Buffer.concat([ctx, initiate]);
+  return Buffer.concat([Buffer.from([0x60, body.length]), body]);
+}
+
+function getApdu(classId, obis, attribute) {
+  const b = Buffer.alloc(13);
+  b.writeUInt8(0xc0, 0); b.writeUInt8(0x01, 1); b.writeUInt8(0xc1, 2); b.writeUInt16BE(classId, 3);
+  obisBytes(obis).copy(b, 5); b.writeUInt8(attribute, 11); b.writeUInt8(0, 12);
+  return b;
+}
+
+// A-ASSOCIATE response: returns null when accepted, or why not.
+function aareProblem(apdu) {
+  if (apdu[0] !== 0x61) return `unexpected answer (0x${apdu[0].toString(16)}) to the association request`;
+  for (let i = 2; i < apdu.length;) {
+    const tag = apdu[i], len = apdu[i + 1], v = apdu.subarray(i + 2, i + 2 + len);
+    if (tag === 0xa2 && v[2] !== 0) {
+      const diag = apdu.indexOf(0xa3, i);
+      const code = diag > 0 ? apdu[diag + 6] : null;
+      return code === 13 ? 'the meter refused the password' : code === 11 ? 'the meter does not support this security level' : `the meter refused the association (result ${v[2]}${code != null ? `, reason ${code}` : ''})`;
+    }
+    i += 2 + len;
+  }
+  return null;
+}
+
+const DATA_ERRORS = { 1: 'hardware fault', 2: 'temporary failure', 3: 'read denied', 4: 'object not on this meter', 9: 'object class mismatch', 11: 'object unavailable', 12: 'type unmatched', 13: 'scope of access violated', 250: 'other reason' };
+
+// Decodes one A-XDR value; returns [value, nextOffset]
+function axdr(b, o) {
+  const t = b[o++];
+  switch (t) {
+    case 0x00: return [null, o];
+    case 0x03: return [b[o] !== 0, o + 1];
+    case 0x05: return [b.readInt32BE(o), o + 4];
+    case 0x06: return [b.readUInt32BE(o), o + 4];
+    case 0x0f: return [b.readInt8(o), o + 1];
+    case 0x10: return [b.readInt16BE(o), o + 2];
+    case 0x11: return [b.readUInt8(o), o + 1];
+    case 0x12: return [b.readUInt16BE(o), o + 2];
+    case 0x14: return [Number(b.readBigInt64BE(o)), o + 8];
+    case 0x15: return [Number(b.readBigUInt64BE(o)), o + 8];
+    case 0x16: return [b.readUInt8(o), o + 1];
+    case 0x17: return [b.readFloatBE(o), o + 4];
+    case 0x18: return [b.readDoubleBE(o), o + 8];
+    case 0x09: case 0x0a: case 0x0c: { let n = b[o++]; if (n & 0x80) { const k = n & 0x7f; n = b.readUIntBE(o, k); o += k; } return [t === 0x0a ? b.toString('latin1', o, o + n) : b.subarray(o, o + n), o + n]; }
+    case 0x01: case 0x02: {
+      let n = b[o++]; if (n & 0x80) { const k = n & 0x7f; n = b.readUIntBE(o, k); o += k; }
+      const items = []; for (let i = 0; i < n; i++) { const [v, next] = axdr(b, o); items.push(v); o = next; }
+      return [items, o];
+    }
+    default: throw new Error(`value type 0x${t.toString(16)} is not supported`);
+  }
+}
+
+function getResult(apdu) {
+  if (apdu[0] === 0xd8) throw new Error('the meter rejected the request (exception response)');
+  if (apdu[0] !== 0xc4 || apdu[1] !== 0x01) throw new Error(`unexpected answer 0x${apdu[0].toString(16)}${apdu[1] === 0x02 ? ' (long value in blocks is not supported yet)' : ''}`);
+  if (apdu[3] !== 0) throw new Error(DATA_ERRORS[apdu[4]] || `meter error ${apdu[4]}`);
+  return axdr(apdu, 4)[0];
+}
+
+// CRC-16/X-25, as HDLC uses for the header (HCS) and frame (FCS) checks
+function crc16(buf) {
+  let crc = 0xffff;
+  for (const byte of buf) { crc ^= byte; for (let i = 0; i < 8; i++) crc = crc & 1 ? (crc >>> 1) ^ 0x8408 : crc >>> 1; }
+  return (crc ^ 0xffff) & 0xffff;
+}
+function hdlcAddress(v) {
+  if (v < 0x80) return Buffer.from([(v << 1) | 1]);
+  if (v < 0x4000) return Buffer.from([((v >> 7) & 0x7f) << 1, ((v & 0x7f) << 1) | 1]);
+  return Buffer.from([((v >> 21) & 0x7f) << 1, ((v >> 14) & 0x7f) << 1, ((v >> 7) & 0x7f) << 1, ((v & 0x7f) << 1) | 1]);
+}
+function hdlcFrame(dest, src, control, info) {
+  const head = Buffer.concat([Buffer.alloc(2), dest, src, Buffer.from([control])]);
+  const total = head.length + 2 + (info ? info.length + 2 : 0);
+  head.writeUInt16BE(0xa000 | total, 0);
+  const hcs = Buffer.alloc(2); hcs.writeUInt16LE(crc16(head), 0);
+  let body = Buffer.concat([head, hcs]);
+  if (info) { const fcs = Buffer.alloc(2); body = Buffer.concat([body, info]); fcs.writeUInt16LE(crc16(body), 0); body = Buffer.concat([body, fcs]); }
+  return Buffer.concat([Buffer.from([0x7e]), body, Buffer.from([0x7e])]);
+}
+
+class DlmsSession {
+  constructor(s) {
+    this.s = s;
+    this.transport = s.transport || 'wrapper';
+    this.client = Number(s.client_address ?? (s.security === 'low' ? 17 : 16));
+    this.logical = Number(s.logical_address ?? 1);
+    this.physical = Number(s.physical_address ?? 17);
+    this.timeout = s.timeout_ms || 8000;
+    this.buf = Buffer.alloc(0); this.waiter = null; this.ns = 0; this.nr = 0;
+  }
+  open() {
+    return new Promise((resolve, reject) => {
+      this.sock = net.createConnection({ host: this.s.host, port: this.s.port || (this.transport === 'hdlc' ? 4060 : 4059) });
+      this.sock.once('connect', resolve);
+      this.sock.on('error', (e) => { if (this.waiter) this.waiter.reject(e); else reject(e); });
+      this.sock.on('data', (d) => { this.buf = Buffer.concat([this.buf, d]); this.pump(); });
+    });
+  }
+  close() { try { if (this.transport === 'hdlc' && this.sock.writable) this.sock.write(this.frame(0x53)); } catch { /* closing anyway */ } this.sock?.destroy(); }
+  frame(control, info) {
+    const server = this.physical < 0x80 && this.logical < 0x80 ? (this.logical << 7) | this.physical : (this.logical << 14) | this.physical;
+    return hdlcFrame(hdlcAddress(server), hdlcAddress(this.client), control, info);
+  }
+  // Waits for one complete transport unit: a wrapper PDU, or an HDLC frame
+  next() {
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => { this.waiter = null; reject(new Error(`no answer from ${this.s.host} in ${this.timeout / 1000}s`)); }, this.timeout);
+      this.waiter = { resolve: (v) => { clearTimeout(timer); resolve(v); }, reject: (e) => { clearTimeout(timer); reject(e); } };
+      this.pump();
+    });
+  }
+  pump() {
+    if (!this.waiter) return;
+    if (this.transport === 'wrapper') {
+      if (this.buf.length < 8) return;
+      const len = this.buf.readUInt16BE(6);
+      if (this.buf.length < 8 + len) return;
+      const apdu = this.buf.subarray(8, 8 + len); this.buf = this.buf.subarray(8 + len);
+      const w = this.waiter; this.waiter = null; w.resolve(apdu);
+    } else {
+      const start = this.buf.indexOf(0x7e);
+      if (start < 0) { this.buf = Buffer.alloc(0); return; }
+      if (start > 0) this.buf = this.buf.subarray(start);
+      if (this.buf.length < 3) return;
+      const len = this.buf.readUInt16BE(1) & 0x07ff;
+      if (this.buf.length < len + 2) return;
+      const frame = this.buf.subarray(1, len + 1); this.buf = this.buf.subarray(len + 2);
+      if (this.buf[0] !== 0x7e && this.buf.length) this.buf = Buffer.concat([Buffer.from([0x7e]), this.buf]);
+      const w = this.waiter; this.waiter = null;
+      if (crc16(frame.subarray(0, frame.length - 2)) !== frame.readUInt16LE(frame.length - 2)) return w.reject(new Error('damaged HDLC frame (check sum)'));
+      w.resolve(frame);
+    }
+  }
+  // HDLC: parse address fields to find the control byte and the information field
+  hdlcParts(frame) {
+    let i = 2; while (!(frame[i] & 1)) i++; i++; while (!(frame[i] & 1)) i++; i++;
+    const control = frame[i];
+    const segmented = (frame.readUInt16BE(0) & 0x0800) !== 0;
+    const info = frame.length > i + 3 ? frame.subarray(i + 3, frame.length - 2) : Buffer.alloc(0);
+    return { control, segmented, info };
+  }
+  async request(apdu) {
+    if (this.transport === 'wrapper') {
+      const h = Buffer.alloc(8);
+      h.writeUInt16BE(1, 0); h.writeUInt16BE(this.client, 2); h.writeUInt16BE(this.logical, 4); h.writeUInt16BE(apdu.length, 6);
+      this.sock.write(Buffer.concat([h, apdu]));
+      return this.next();
+    }
+    this.sock.write(this.frame((this.nr << 5) | 0x10 | (this.ns << 1), Buffer.concat([Buffer.from([0xe6, 0xe6, 0x00]), apdu])));
+    this.ns = (this.ns + 1) & 7;
+    let data = Buffer.alloc(0);
+    for (;;) {
+      const p = this.hdlcParts(await this.next());
+      if ((p.control & 1) === 0) this.nr = ((p.control >> 1) + 1) & 7; // I-frame from the meter
+      else if ((p.control & 0xef) === 0x1f || (p.control & 0xef) === 0x43) throw new Error('the meter closed the HDLC link');
+      data = Buffer.concat([data, p.info]);
+      if (!p.segmented) break;
+      this.sock.write(this.frame((this.nr << 5) | 0x11)); // receive ready: send the next segment
+    }
+    return data[0] === 0xe6 ? data.subarray(3) : data;
+  }
+  async connect() {
+    await this.open();
+    if (this.transport === 'hdlc') {
+      this.sock.write(this.frame(0x93));
+      const ua = this.hdlcParts(await this.next());
+      if ((ua.control & 0xef) !== 0x63) throw new Error('the meter did not accept the HDLC link (check the logical and physical address)');
+    }
+    const problem = aareProblem(await this.request(aarqApdu(this.s.security, this.s.password)));
+    if (problem) throw new Error(problem);
+  }
+}
+
+async function readDlms(s) {
+  const out = [];
+  const session = new DlmsSession(s);
+  try {
+    await session.connect();
+    for (const p of s.points) {
+      try {
+        const cls = Number(p.class ?? 3);
+        let value = await session.request(getApdu(cls, p.obis, Number(p.attribute ?? 2))).then(getResult);
+        if (typeof value !== 'number') throw new Error(`the value is not a number (${Buffer.isBuffer(value) ? 'text' : typeof value}); pick a numeric object`);
+        if ((cls === 3 || cls === 4) && p.apply_scaler !== false) {
+          const su = await session.request(getApdu(cls, p.obis, 3)).then(getResult);
+          if (Array.isArray(su) && typeof su[0] === 'number') value *= Math.pow(10, su[0]);
+        }
+        value *= p.scale ?? 1;
+        out.push({ metric: String(p.metric).toLowerCase(), value: Math.round(value * 1e6) / 1e6, unit: p.unit || undefined, ts: new Date().toISOString() });
+      } catch (e) { log(`! ${s.name || s.host} ${p.metric} (${p.obis}): ${e.message}`); }
+    }
+  } catch (e) {
+    const why = { ECONNREFUSED: `nothing is answering on ${s.host}:${session.sock?.remotePort || s.port || ''} (check the IP address, port and that the meter's TCP port is switched on)`,
+      EHOSTUNREACH: `${s.host} can't be reached from this computer`, ETIMEDOUT: `${s.host} didn't answer in time` }[e.code];
+    log(`! ${s.name || s.host}: ${why || e.message}`);
+  } finally { session.close(); }
   return out;
 }
 
@@ -210,8 +443,8 @@ async function flush() {
 // ---------------------------------------------------------------- run
 (async () => {
   if (testOnly) {
-    for (const s of sources.filter((x) => x.type === 'modbus')) {
-      const r = await readModbus(s);
+    for (const s of sources.filter((x) => x.type === 'modbus' || x.type === 'dlms')) {
+      const r = s.type === 'dlms' ? await readDlms(s) : await readModbus(s);
       for (const x of r) console.log(`${s.name || s.host}  ${x.metric} = ${x.value}${x.unit ? ' ' + x.unit : ''}`);
     }
     if (sources.some((x) => x.type === 'text')) console.log('Text sources are not tested with --test; run normally and watch the log.');
@@ -222,7 +455,7 @@ async function flush() {
     if (s.type === 'text') watchText(s, push);
     else {
       const every = Math.max(10, Number(s.every_seconds || config.every_seconds || 60)) * 1000;
-      const tick = async () => { push(s, await readModbus(s)); };
+      const tick = async () => { push(s, s.type === 'dlms' ? await readDlms(s) : await readModbus(s)); };
       tick(); setInterval(tick, every);
     }
   }
@@ -240,6 +473,15 @@ function EXAMPLE() {
         points: [
           { metric: 'energy', address: 0, function: 3, type: 'float32', word_order: 'big', scale: 1, unit: 'kWh' },
           { metric: 'power_kw', address: 52, function: 4, type: 'float32', scale: 0.001, unit: 'kW' }
+        ]
+      },
+      {
+        name: 'Smart meter (DLMS)', type: 'dlms', transport: 'wrapper', host: '192.168.1.70', port: 4059,
+        security: 'low', password: '00000000', client_address: 17, logical_address: 1, physical_address: 17,
+        device_key: 'iotk_paste_the_device_key_from_getly_here',
+        points: [
+          { metric: 'energy', obis: '1.0.1.8.0.255', class: 3, attribute: 2, scale: 0.001, unit: 'kWh' },
+          { metric: 'voltage_l1', obis: '1.0.32.7.0.255', class: 3, unit: 'V' }
         ]
       },
       { name: 'Weighbridge 1', type: 'text', host: '192.168.1.60', port: 4001, metric: 'net_kg', min_kg: 200,
