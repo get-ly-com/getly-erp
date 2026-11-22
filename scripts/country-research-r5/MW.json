@@ -24,7 +24,7 @@
  ],
  "corporate_tax": {
   "rate": 30,
-  "note": "30% locally incorporated companies; 40% reported for companies with profits of MWK 5bn or more (secondary); foreign branches 35% historically, reportedly cut to 30% in 2025/26 budget (not confirmed).",
+  "note": "30% standard corporate rate; taxable profits above MWK 5bn taxed at 40% (2025/26 mid-year budget, threshold cut from MWK 10bn); Minimum Alternate Tax 0.5% of turnover where higher than CIT, for companies with turnover > MWK 5bn operating > 3 years. Foreign branch rate (35% historically, reportedly cut to 30%) not confirmed.",
   "threshold": null
  },
  "payroll": {
@@ -73,8 +73,11 @@
   "https://www.lookuptax.com/docs/country/malawi-vat-guidelines-indirect-tax (secondary with legal refs: VAT (Amendment)(No.2) Act No. 37 of 2025 replaces 16.5 with 17.5; threshold MWK 50m s.11(1)(a); monthly return by 25th s.34; imported services paid by receiver s.8(c); EIS rollout 1 May 2026; read 2026-11-21)",
   "https://communityhub.sage.com/za/sage-payroll-professional/f/announcements/261213/malawi-tax-changes-effective-january-2026 (Sage citing MRA: PAYE bands from 1 Jan 2026, Act No. 36 of 2025; read 2026-11-21)",
   "https://mwnation.com/a-glimpse-at-the-new-pension-act/ (news: Pension Act 2023 minimum contributions 10% employer, 5% employee; read 2026-11-21)",
-  "https://www.mauritiustrade.mu/en/market-intelligence/explore-markets/malawi/business-environment (secondary: CIT 30% resident, 35% branches; employer minimum 10%; fiscal year 1 Jul-30 Jun; VAT shown as outdated 16.5%; read 2026-11-21)"
+  "https://www.mauritiustrade.mu/en/market-intelligence/explore-markets/malawi/business-environment (secondary: CIT 30% resident, 35% branches; employer minimum 10%; fiscal year 1 Jul-30 Jun; VAT shown as outdated 16.5%; read 2026-11-21)",
+  "https://www.mra.mw/admin/storage/download_files/1793197797_1.%20VAT%20Guide%20(003)%20reviewed%2029092026.docx (MRA VAT Guide reviewed 29 Sep 2026: standard rate 17.5%, zero rate 0%; read 2026-11-22)",
+  "https://www.deloitte.com/content/dam/assets-zone1/ke/en/docs/services/tax/2025/2025-26-mid-year-budget-deloitte-commentary.pdf (Deloitte 2025/26 Mid-Year Budget commentary: normal corporate rate 30%, profits above MK5bn at 40%, MAT 0.5% of turnover; VAT 16.5% -> 17.5%; read 2026-11-22)",
+  "https://www.issa.int/sites/default/files/documents/2024-07/Malawi.pdf (ISSA country profile, policies as of 1 Jul 2022, notes Pension Act 2023: mandatory individual account employee 5%, employer 10% of gross monthly earnings; read 2026-11-22)"
  ],
- "verify_notes": "VAT 17.5% from secondary page quoting Act No. 37 of 2025 (and news); MRA site and PwC Malawi (404) not readable. CIT 30% only from secondary trade-portal page (which still shows old 16.5% VAT, so not fully reliable); 40% bracket for profits >= MWK 5bn and branch rate cut unconfirmed. Pension 10%/5% from press summary of Pension Act 2023 (ISSA profile blocked). WHT entries are budget measures announced March 2026 (reported enacted with 2026/27 budget). Reverse charge true = imported services VAT paid by the recipient (s.8(c)).",
- "confidence": "medium"
+ "verify_notes": "VAT 17.5% confirmed by MRA's own VAT Guide (reviewed Sep 2026). CIT 30% (40% on profits above MWK 5bn, 0.5% MAT) confirmed by Deloitte 2025/26 mid-year commentary. Pension 5% employee / 10% employer confirmed by ISSA profile (consistent with Pension Act 2023 press). Branch rate still unconfirmed. WHT entries are budget measures announced March 2026 (reported enacted with 2026/27 budget). Reverse charge true = imported services VAT paid by the recipient (s.8(c)).",
+ "confidence": "high"
 }

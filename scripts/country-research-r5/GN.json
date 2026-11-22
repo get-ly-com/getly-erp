@@ -32,9 +32,24 @@
   "end_of_service": null,
   "social_security": [
    {
-    "name": "CNSS - rates UNCONFIRMED (guides conflict: employer 18%/16%/13%, employee 5%/2.5%)",
-    "employee_pct": null,
-    "employer_pct": null
+    "name": "CNSS old age, disability and survivors; earnings floor = minimum wage, ceiling GNF 2,500,000/month",
+    "employee_pct": 2.5,
+    "employer_pct": 4
+   },
+   {
+    "name": "CNSS health / sickness and maternity (same base and ceiling)",
+    "employee_pct": 2.5,
+    "employer_pct": 4
+   },
+   {
+    "name": "CNSS work injury (employer only)",
+    "employee_pct": 0,
+    "employer_pct": 4
+   },
+   {
+    "name": "CNSS family allowances (employer only)",
+    "employee_pct": 0,
+    "employer_pct": 6
    }
   ]
  },
@@ -79,8 +94,9 @@
  },
  "fiscal_year_start": "01-01",
  "sources": [
-  "https://www.mbudget.gov.gn/wp-content/uploads/Code-General-des-Impots.pdf (Ministry of Budget CGI, applicable from 2022-01-01 per art.1242: IS 25/30/35% art.229, IMF 0.5% art.244, TVA 18% art.373, franchise GNF 1bn art.359, monthly TVA return by 15th, RTS brackets art.63, VF 6% art.201, IRCM/services/rent WHT 15%; read 2026-11-21)"
+  "https://www.mbudget.gov.gn/wp-content/uploads/Code-General-des-Impots.pdf (Ministry of Budget CGI, applicable from 2022-01-01 per art.1242: IS 25/30/35% art.229, IMF 0.5% art.244, TVA 18% art.373, franchise GNF 1bn art.359, monthly TVA return by 15th, RTS brackets art.63, VF 6% art.201, IRCM/services/rent WHT 15%; read 2026-11-21)",
+  "https://www.issa.int/sites/default/files/documents/2024-07/Guinea.pdf (ISSA country profile, policies as of 1 Jul 2022: pension 2.5%/4%, health 2.5%/4%, work injury 0/4%, family 0/6% = employee 5%, employer 18%; ceiling GNF 2,500,000/month, floor minimum wage GNF 550,000; monthly payment if 20+ employees, else quarterly; read 2026-11-22)"
  ],
- "verify_notes": "Tax figures from the official CGI PDF (title page says 'Projet', final article says applicable from 2022-01-01); finance laws 2023-2026 may have amended rates and were not checked. CNSS employer/employee rates and ceiling could not be confirmed from any official source (only conflicting job-site guides), so left null. Taxe d'apprentissage rate not extracted. VAT reverse charge for non-established suppliers exists in CGI art.361 Quater but not verified, left null.",
- "confidence": "medium"
+ "verify_notes": "Tax figures from the official CGI PDF (title page says 'Projet', final article says applicable from 2022-01-01); finance laws 2023-2026 may have amended rates and were not checked. CNSS rates (employee 5%, employer 18%, ceiling GNF 2.5m/month) from ISSA profile (policies as of 1 Jul 2022); matches 18%/5% in payroll guides, no CNSS page opened. Taxe d'apprentissage rate not extracted. VAT reverse charge for non-established suppliers exists in CGI art.361 Quater but not verified, left null.",
+ "confidence": "high"
 }

@@ -37,7 +37,7 @@
   "end_of_service": null,
   "social_security": [
    {
-    "name": "CNPS (employer capped XAF 82,500/month, employee XAF 17,500/month)",
+    "name": "CNPS (16.5% employer / 3.5% employee on salary capped at XAF 500,000/month, i.e. max XAF 82,500 / 17,500 per month)",
     "employee_pct": 3.5,
     "employer_pct": 16.5
    },
@@ -89,8 +89,10 @@
   "https://www.lookuptax.com/docs/country/chad-vat-guidelines-indirect-tax (VAT 17.5% since 1 Jan 2024, invoiced 19.25% incl. 10% centimes additionnels, regime thresholds XAF 100m RSI / 500m reel, monthly filing, FEN mandatory since 1 Jan 2024; read 2026-11-21)",
   "https://kpmg.com/us/en/taxnewsflash/news/2026/02/tnf-chad-direct-and-indirect-tax-changes-in-finance-law-2026.html (LF 2026 effective 1 Jan 2026; 9% rate extended to dairy/meat; e-invoices mandatory for public expenditure; e-Tax exclusive channel; no CIT change reported; read 2026-11-21)",
   "https://taxsummaries.pwc.com/chad/corporate/other-taxes (CNPS 16.5% employer cap XAF 82,500, 3.5% employee cap XAF 17,500, payroll tax 7.5%, FONAP 1.2%; last reviewed 2024-08-12; read 2026-11-21)",
-  "https://taxsummaries.pwc.com/chad/corporate/taxes-on-corporate-income (still shows 35% and 1.5% minimum tax, superseded by LF 2024; read 2026-11-21)"
+  "https://taxsummaries.pwc.com/chad/corporate/taxes-on-corporate-income (still shows 35% and 1.5% minimum tax, superseded by LF 2024; read 2026-11-21)",
+  "https://africarrieres.com/chad/en/guide/employeur-entreprise/employer-taxes (published 2026-02-25, verified against CNPS 2026-08-06: CNPS employer 16.5% and employee 3.5% since Dec 2009 per decrees 1634-1636/PR/PM/MFPT/2009, ceiling XAF 500,000/month since Dec 2007; read 2026-11-22)",
+  "https://afrotools.com/fr/tchad/calculateur-salaire-net/ (Bareme 2026 calculator, verified Jan 2026: employee CNPS 3.5% of gross confirmed; uses 17.5% employer for indicative cost, conflicting with 16.5%; read 2026-11-22)"
  ],
- "verify_notes": "Closed gaps: CIT corrected from 35% to 30% (official LF 2024 text; PwC outdated), VAT standard corrected from 18% to 17.5% (official LF 2024 art.238, reconfirmed for 2026 by LF 2026 coverage), minimum tax 2%, WHT, FEN e-invoicing live since 2024-01-01. VAT invoiced at 19.25% because of 10% centimes additionnels (not modelled as separate rate). Registration threshold set to XAF 100m (RSI regime entry, lookuptax); XAF 50-100m band VAT liability unclear. Still missing: 2025-2026 source for CNPS rates (PwC Aug 2024 only), PIT bands from 2025-2026 source, LF 2025 dividend/IRCM WHT (reportedly 20%->18%) not opened. Fiscal year not confirmed (OHADA calendar year expected).",
- "confidence": "medium"
+ "verify_notes": "Closed gaps: CIT corrected from 35% to 30% (official LF 2024 text; PwC outdated), VAT standard corrected from 18% to 17.5% (official LF 2024 art.238, reconfirmed for 2026 by LF 2026 coverage), minimum tax 2%, WHT, FEN e-invoicing live since 2024-01-01. VAT invoiced at 19.25% because of 10% centimes additionnels (not modelled as separate rate). Registration threshold set to XAF 100m (RSI regime entry, lookuptax); XAF 50-100m band VAT liability unclear. CNPS 16.5%/3.5% now confirmed by a 2026 source (africarrieres, citing 2009 decrees, ceiling XAF 500,000/month, consistent with PwC caps); afrotools 2026 calculator uses 17.5% employer (conflict noted, 16.5% kept as decree-backed). Still missing: PIT bands from 2025-2026 source, LF 2025 dividend/IRCM WHT (reportedly 20%->18%) not opened. Fiscal year not confirmed (OHADA calendar year expected).",
+ "confidence": "high"
 }

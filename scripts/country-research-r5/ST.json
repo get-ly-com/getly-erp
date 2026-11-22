@@ -17,8 +17,8 @@
      "category": "simplified regime (turnover up to STN 1,000,000)"
     }
    ],
-   "filing_frequency": null,
-   "reverse_charge_b2b": null,
+   "filing_frequency": "monthly (return and payment in month after the transactions)",
+   "reverse_charge_b2b": true,
    "registration_threshold": 1000000
   }
  ],
@@ -65,8 +65,11 @@
  "fiscal_year_start": "01-01",
  "sources": [
   "https://immigrantinvest.com/blog/sao-tome-and-principe-taxes (2026-04-02: IVA 15%/7%, STN 1,000,000 threshold, IRC 25%/10%, IRS bands, WHT; read 2026-11-21)",
-  "https://mirandalawfirm.com/en/insights-knowledge/publications/alerts/new-social-security-contribution-rate-2 (Miranda 2025-01-31: Decree-Law 1/2025 total 12% = employer 7%, employee 5% from 2025-01-01; small entities may keep 6%/4%; read 2026-11-21)"
+  "https://mirandalawfirm.com/en/insights-knowledge/publications/alerts/new-social-security-contribution-rate-2 (Miranda 2025-01-31: Decree-Law 1/2025 total 12% = employer 7%, employee 5% from 2025-01-01; small entities may keep 6%/4%; read 2026-11-21)",
+  "https://www.vda.pt/xms/files/05_Publicacoes/2019/Flashes_Newsletters/Flash_VdA_Legal_Partners_-_Sao_Tome_and_Principe_-_Value_Added_Tax.pdf (VdA Legal Partners Nov 2019: VAT Code Law 13/2019, single rate 15%, general regime above Dbs 1,000,000, 7% exemption-regime rate, monthly returns, reverse charge on services from non-residents without PE; read 2026-11-22)",
+  "https://www.imf.org/-/media/files/publications/cr/2022/english/1stpea2022002.pdf.md (IMF Selected Issues, 14 Mar 2022: implement VAT with a 15 percent rate; read 2026-11-22)",
+  "https://www.imf.org/-/media/files/publications/cr/2025/english/1stpea2025004-source-pdf.pdf (IMF CR 25/347, Dec 2025: VAT in operation, 7.5% VAT on exempt vehicles, 5% advance VAT on informal imports planned; no CIT rate stated; read 2026-11-22)"
  ],
- "verify_notes": "INSS conflict resolved: Decree-Law 1/2025 raised rate to 7% employer / 5% employee (immigrantinvest's 6%/4% is the old rate, still allowed for small/non-profit entities with INSS authorisation). VAT and IRC only from one non-Big4 2026 guide; DGCI not opened. VAT filing frequency and reverse charge unknown.",
+ "verify_notes": "INSS conflict resolved: Decree-Law 1/2025 raised rate to 7% employer / 5% employee (immigrantinvest's 6%/4% is the old rate, still allowed for small/non-profit entities with INSS authorisation). VAT 15% now supported by IMF (2022 Selected Issues, 15% rate) and VdA law-firm note on Law 13/2019 (single 15% rate, monthly filing, reverse charge on non-resident services); IMF Dec 2025 confirms VAT in operation incl. a 7.5% rate. IRC 25% still only from immigrantinvest (2026) - no DGCI, Big-4 or IMF page stating the CIT rate was found (IMF 2025 report gives none), so confidence stays medium.",
  "confidence": "medium"
 }

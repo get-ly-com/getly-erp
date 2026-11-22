@@ -13,6 +13,11 @@
     },
     {
      "from": null,
+     "rate": 5,
+     "category": "reduced (goods listed in CGI art.195 point D)"
+    },
+    {
+     "from": null,
      "rate": 0,
      "category": "zero"
     }
@@ -24,7 +29,7 @@
  ],
  "corporate_tax": {
   "rate": 30,
-  "note": "IS 30% standard; mining 25% under the Mining Code; minimum tax 1% of turnover (aggregator). Healy Consultants cites 35% (outlier, not used).",
+  "note": "IS 30% (CGI art.85, Loi 11-078); minimum tax 1% of turnover for real-regime taxpayers (art.86); mining 25% under the Mining Code (aggregator). Healy Consultants cites 35% (outlier, not used).",
   "threshold": null
  },
  "payroll": {
@@ -56,8 +61,9 @@
   "https://www.cleiss.fr/docs/cotisations/mali.html (CLEISS: contributions at 1 Jan 2025 - employer 18.9-21.9%, employee 6.66%, no ceiling, AMO 3.5/3.06; read 2026-11-21)",
   "https://taxatlas.io/country/mali/corporate-tax (aggregator: CIT 30%, mining 25%, minimum tax 1% of turnover; read 2026-11-21)",
   "https://taxatlas.io/country/mali/vat-sales-tax (aggregator: VAT 18%, 0% exports/basic foods, registration CFA 50,000,000; read 2026-11-21)",
-  "https://www.grantthornton.global/en/insights/indirect-tax-guide/indirect-tax---Mali/ (Grant Thornton guide dated 1 Jan 2022: VAT monthly return by the 15th, turnover > XOF 50m to invoice VAT; no rate on page; read 2026-11-21)"
+  "https://www.grantthornton.global/en/insights/indirect-tax-guide/indirect-tax---Mali/ (Grant Thornton guide dated 1 Jan 2022: VAT monthly return by the 15th, turnover > XOF 50m to invoice VAT; no rate on page; read 2026-11-21)",
+  "https://www.dgi.gouv.ml/CGI/ (DGI Mali online CGI: art.85 IS rate 30%, art.86 minimum 1% of turnover, art.229 TVA 18% general and 5% reduced; read 2026-11-22)"
  ],
- "verify_notes": "Social security confirmed (CLEISS, 1 Jan 2025). VAT 18% and CIT 30% only from an aggregator (TaxAtlas) - no DGI Mali, CGI text, PwC or Big-4 page found (PwC Mali 404). VAT threshold XOF 50m from aggregator + Grant Thornton (2022). ITS scale, WHT (IRVM/IRC) and e-invoicing not found. CGI amended by ordinance March 2025 (mining minimum tax) per earlier round, not re-checked.",
- "confidence": "medium"
+ "verify_notes": "VAT 18% (plus 5% reduced) and CIT 30% now confirmed in DGI Mali's online CGI (art.229, art.85); DGI text is consolidated to about 2017-2018, later finance laws not checked. Social security confirmed (CLEISS, 1 Jan 2025). VAT threshold XOF 50m from aggregator + Grant Thornton (2022). ITS scale, WHT (IRVM/IRC) and e-invoicing not added. CGI amended by ordinance March 2025 (mining minimum tax) per earlier round, not re-checked.",
+ "confidence": "high"
 }

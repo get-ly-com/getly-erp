@@ -29,7 +29,7 @@
  ],
  "corporate_tax": {
   "rate": 28,
-  "note": "28% per Deloitte Highlights 2026 (updated Jan 2026). Government announced (Oct 2025) further income tax cuts to 22% in stages over five years; 2026 step not published in any opened source. Reduced 11% VAT is for hotels and marina berthing.",
+  "note": "28% per Deloitte Highlights 2026 (updated Jan 2026). The staged cut to 22% was announced in Oct 2025 by the outgoing ULP government; the NDP won the 27 Nov 2025 election and its 2026 Budget Address (9 Feb 2026) enacts no income tax rate cut (only a VAT relief review targeting Oct 2026). Reduced 11% VAT is for hotels and marina berthing.",
   "threshold": null
  },
  "payroll": {
@@ -77,8 +77,9 @@
   "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-stvincentandthegrenadineshighlights-2026.pdf (Deloitte SVG Highlights 2026, updated Jan 2026: VAT 16/11/0, threshold XCD 300,000, monthly by 15th; CIT 28%; PIT; NIS 7.5%/6.5% ceiling XCD 5,200; WHT 20% non-residents; tax year = company fiscal year; read 2026-11-21)",
   "https://www.nbcsvg.com/2025/10/28/prime-minister-announces-new-income-tax-reductions-and-broader-relief-measures/ (Oct 2025: personal and corporate income tax to be reduced to 22% in stages over five years, threshold raised; no dates; read 2026-11-21)",
   "https://kpmg.com/us/en/taxnewsflash/news/2025/12/saint-vincent-grenadines-direct-indirect-rate-cuts-announced.html (Dec 2025: CIT decrease and PIT threshold increase announced for 2026, no figures; read 2026-11-21)",
-  "https://www.gov.vc/images/pdf_documents/IRD-Media-Release---30-March-2026.pdf (IRD 30 Mar 2026: 2025 returns due 31 Mar; no rates; read 2026-11-21)"
+  "https://www.gov.vc/images/pdf_documents/IRD-Media-Release---30-March-2026.pdf (IRD 30 Mar 2026: 2025 returns due 31 Mar; no rates; read 2026-11-21)",
+  "https://finance.gov.vc/finance/images/PDF/budgetaddress/Budget_Address_2026.pdf (2026 Budget Address, PM/Finance Minister Godwin Friday, 9 Feb 2026: no corporate/personal income tax rate change; VAT reduction options under assessment for Oct 2026 implementation; property tax reform without rate increases; read 2026-11-22)"
  ],
- "verify_notes": "VAT, CIT, NIS, PIT, WHT all confirmed from Deloitte Jan 2026. Kept medium because a staged cut of income tax toward 22% was announced for 2026 and the enacted 2026 CIT rate/threshold could not be found (no Income Tax Amendment Act or IRD rate notice opened). Tax year follows company year-end (fiscal_year_start null). No e-invoicing mandate found.",
- "confidence": "medium"
+ "verify_notes": "VAT, CIT, NIS, PIT, WHT all confirmed from Deloitte Jan 2026. The announced staged income tax cut toward 22% (Oct 2025) came from the previous government; the new NDP government's 2026 Budget Address (Feb 2026) contains no income tax rate cut, so 28% stands. VAT relief (general rate cut / removal on essentials and electricity) is under review for Oct 2026 - recheck 16% after that date. PIT threshold increase for 2026 not confirmed. Tax year follows company year-end (fiscal_year_start null). No e-invoicing mandate found.",
+ "confidence": "high"
 }

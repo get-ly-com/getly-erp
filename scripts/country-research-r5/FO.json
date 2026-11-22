@@ -32,19 +32,24 @@
   "end_of_service": null,
   "social_security": [
    {
-    "name": "Labour market pension (Arbeidsmarknadareftirlon) 3.0% (payer split not stated)",
-    "employee_pct": null,
-    "employer_pct": null
+    "name": "ALS unemployment fee 0.6% of A-income from 2026-01-01 (Kunngerd nr. 176/2025, was 0.8%); employees and employers paying A-income are each liable",
+    "employee_pct": 0.6,
+    "employer_pct": 0.6
    },
    {
-    "name": "ALS unemployment fee: taks.fo 0.6%, als.fo 0.8% of A-income, shared employer/employee, split not published",
-    "employee_pct": null,
-    "employer_pct": null
+    "name": "Labour market pension AMEG (Arbeidsmarknadareftirlon) 3.0%; employers pay the same share on A-income paid out (not for foreigners under FAS)",
+    "employee_pct": 3.0,
+    "employer_pct": 3.0
    },
    {
-    "name": "Parental fund (barsilsgjald) 0.86% of A-income (payer split not stated)",
-    "employee_pct": null,
-    "employer_pct": null
+    "name": "Parental fund (Barsilsskipan) 0.86% of A-income, paid by both employees and employers",
+    "employee_pct": 0.86,
+    "employer_pct": 0.86
+   },
+   {
+    "name": "Occupational disease fund (Vinnusjukugrunnur), employer only (TAKS 2026 table; older English page says 0.1%)",
+    "employee_pct": 0,
+    "employer_pct": 0.05
    }
   ]
  },
@@ -75,8 +80,13 @@
   "https://www.als.fo/en/unemployment-benefits/the-als-fee (ALS 0.8% of A-income, employer+employee, split not stated; read 2026-11-21)",
   "https://www.faroeislands.fo/economy-business/invest-in-the-faroe-islands (corporation tax 18%; read 2026-11-21)",
   "https://www.taks.fo/en/business/tax/dividend-tax-refunds (dividend WHT normally 35%, treaty rates 0-25%; read 2026-11-21)",
-  "https://www.taks.fo/en/business/tax/tax-and-royalties (royalty WHT 25% / 0% under DTA; read 2026-11-21)"
+  "https://www.taks.fo/en/business/tax/tax-and-royalties (royalty WHT 25% / 0% under DTA; read 2026-11-21)",
+  "https://www.taks.fo/fo/vinna/studul/almenn-gjoeld-hja-arbeidsgevarum (TAKS employer charges 2026: Vinnusjukugrunnur 0.05%, Trygdargrunnur 2/1000, Barsilsskipan 0.86%, Arbeidsloysisskipan 0.6%, Arbeidsmarknadareftirlon 3.0%; read 2026-11-22)",
+  "https://www.taks.fo/fo/vinna/eftirloen/arbeidsmarknadareftirloen (TAKS: AMEG 3.0%, employers pay the same share of A-income paid out; read 2026-11-22)",
+  "https://www.taks.fo/en/business/parental-benefits/parental-benefits (TAKS: employers' parental contribution 0.86% of A-income; read 2026-11-22)",
+  "https://www.als.fo/fo/studul/als-gjaldid (ALS: employers and employees finance ALS, fixed fee 0.6% of A-income; liable include employees and employers paying A-income; read 2026-11-22)",
+  "https://www.kunngerdaportalur.fo/Umbraco/surface/Document/GetDocument?id=5853 (Kunngerd nr. 176 of 18 Nov 2025: ALS fee 0.8% -> 0.6% from 1 Jan 2026; read 2026-11-22)"
  ],
- "verify_notes": "VAT, CIT, payroll charges and WHT confirmed on official sites. Employer social security rate is NOT published as a split: ALS (0.6% vs 0.8% conflict), AM pension 3%, barsilsgjald 0.86% all lack employer/employee split, so employer_pct left null. Reverse charge not confirmed.",
- "confidence": "medium"
+ "verify_notes": "VAT, CIT, payroll charges and WHT confirmed on official sites. Employer social charges now confirmed from TAKS employer table (2026): ALS 0.6%, AMEG 3.0%, Barsil 0.86%, Vinnusjukugrunnur 0.05% (~4.51% total, plus Trygdargrunnur 2/1000 of total income); employees pay ALS 0.6%, AMEG 3.0%, Barsil 0.86% plus health insurance. ALS 0.6% vs 0.8% conflict resolved: cut to 0.6% from 2026. Mandatory pension (min 12%) is paid by the employer into the employee's own pension account from salary; not counted as employer social security. Reverse charge not confirmed.",
+ "confidence": "high"
 }

@@ -27,7 +27,7 @@
      "category": "zero (exports/Annex 1)"
     }
    ],
-   "filing_frequency": "monthly",
+   "filing_frequency": "monthly (return and payment before the 16th of the following month)",
    "reverse_charge_b2b": null,
    "registration_threshold": 1000000
   }
@@ -45,6 +45,16 @@
     "name": "AOV (old-age fund) premium, withheld from wages",
     "employee_pct": 4,
     "employer_pct": null
+   },
+   {
+    "name": "General pension APF (Wet Algemeen Pensioen 2014 art.8): premium split 50/50 employer/employee; base SRD 500-5,000/month at enactment; current rate not confirmed (law: 3% rising 0.5 pt a year from 2016, max 28%)",
+    "employee_pct": null,
+    "employer_pct": null
+   },
+   {
+    "name": "Fonds Arbeidsbescherming Gezin (Wet Arbeidsbescherming Gezin 2019): 1.0% of wage, employer at least half",
+    "employee_pct": 0.5,
+    "employer_pct": 0.5
    }
   ]
  },
@@ -67,8 +77,12 @@
   "https://belastingdienst.sr/wp-content/uploads/2024/10/Wet-Inkomstenbelasting.pdf (official consolidated income tax law: art. 36 corporate 36%, art. 34 PIT bands; read 2026-11-21)",
   "https://belastingdienst.sr/wp-content/uploads/2024/10/Wet-AOV.pdf (official AOV law art. 20: premium 4% of base, levied by withholding on wages; read 2026-11-21)",
   "https://www.riotimesonline.com/taxes-suriname-expats-2026/ (2026-09-26: BTW 10/5/25/0%, SRD 1,000,000 registration, 36% CIT, 25% dividend WHT, monthly wage tax/AOV filing; read 2026-11-21)",
-  "https://www.milliman.com/nl-NL/insight/ifrs-waarderingen-werkgevers-suriname-impact-wet-algemeen-pensioen (2026-08-13: Wet Algemeen Pensioen minimum scheme, salary cap SRD 5,000, no premium rate; read 2026-11-21)"
+  "https://www.milliman.com/nl-NL/insight/ifrs-waarderingen-werkgevers-suriname-impact-wet-algemeen-pensioen (2026-08-13: Wet Algemeen Pensioen minimum scheme, salary cap SRD 5,000, no premium rate; read 2026-11-21)",
+  "https://belastingdienst.sr/belastingen/btw/algemeen/ (Belastingdienst: BTW rates 10% general, 0%, 5%, 25%; registration above SRD 1,000,000 turnover; read 2026-11-22)",
+  "https://belastingdienst.sr/wp-content/uploads/2025/06/Brochure-met-een-beschrijving-van-de-BTW-wetgeving-op-hoofdlijnen-2025.pdf (Belastingdienst BTW brochure 2025: monthly return and payment before the 16th; read 2026-11-22)",
+  "https://www.dna.sr/media/edbanrlx/wet_algemeen_pensioen_2014.pdf (Wet Algemeen Pensioen 2014 art.8: premium 3% rising 0.5 pt/yr from 2016 to max 28%, split 50/50, base SRD 500-5,000; read 2026-11-22)",
+  "https://www.dna.sr/media/3bjewn4q/sb_2019___64.pdf (Wet Arbeidsbescherming Gezin 2019: contribution 1.0%, employee max 50%, employer min 50%; read 2026-11-22)"
  ],
- "verify_notes": "CIT and PIT from official law text. BTW rates and threshold from a 2026 news guide only (official VAT law PDF 404). Employer social contributions not confirmed: AOV 4% is an employee premium; Wet Algemeen Pensioen and basic health insurance (SZF) employer rates not found. BTW monthly filing assumed.",
+ "verify_notes": "CIT and PIT from official law text. BTW 10/5/25/0%, SRD 1m threshold and monthly filing now confirmed on Belastingdienst pages. Employer social contributions still not fully confirmed: AOV 4% is employee-only; APF general pension is split 50/50 by law but the current premium rate was not found on an official page; family protection fund 1% (employer min 0.5%) confirmed; SZF/basic health insurance employer premium not found. Search quota ran out before APF/SZF rates could be confirmed.",
  "confidence": "medium"
 }

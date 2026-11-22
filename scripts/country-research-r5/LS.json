@@ -42,7 +42,7 @@
   "end_of_service": null,
   "social_security": [
    {
-    "name": "No mandatory national social security contributions (National Social Security Bill pending); Workmen's Compensation for some sectors",
+    "name": "No contributory national social security scheme (universal tax-funded Old Age Pension; sickness, maternity and work injury are employer-liability only)",
     "employee_pct": 0,
     "employer_pct": 0
    }
@@ -63,8 +63,10 @@
   "https://www.lookuptax.com/docs/country/lesotho-vat-guidelines-indirect-tax (secondary with legal refs: VAT 15% standard reg 6(1)(c) LN 27/2018, telecom 15% LN 18/2020, electricity 10% LN 30/2021, 0% zero; threshold M2,000,000 per RSL VAT 101; monthly filing within 20 days; read 2026-11-21)",
   "https://globaltaxnews.ey.com/news/2018-5393-lesotho-issues-2018-budget-with-vat-rate-increase-proposed-from-1-april-2018 (EY: VAT increase to 15% from 1 Apr 2018 proposed; read 2026-11-21)",
   "https://www.afriwise.com/blog/the-legal-and-practical-implications-of-the-value-added-tax-e-invoicing-regulations-2026-in-lesotho (VAT (E-Invoicing) Regulations 2026, LN 25 of 2026, in force 1 Apr 2026, IDMS clearance model; read 2026-11-21)",
-  "https://remotepeople.com/countries/lesotho/hire-employees/payroll-tax/ (secondary: no mandatory social security contributions; 2025/26 PAYE bands and credit; read 2026-11-21)"
+  "https://remotepeople.com/countries/lesotho/hire-employees/payroll-tax/ (secondary: no mandatory social security contributions; 2025/26 PAYE bands and credit; read 2026-11-21)",
+  "https://www.rsl.org.ls/sites/default/files/2026-09/Guide%20on%20Value%20Added%20Tax%20Invoice%2C%20Credit%20Note%20and%20Debit%20Note%20-%20VAT%20105%20%281%29.pdf (RSL VAT 105 guide, linked from rsl.org.ls/node/113: standard rate of tax 15%; read 2026-11-22)",
+  "https://www.issa.int/sites/default/files/documents/2024-07/Lesotho.pdf (ISSA profile, policies as of 1 Jul 2022: universal Old Age Pension paid fully by government; no statutory health benefits; sickness, maternity, work injury employer liability; no contributory scheme; read 2026-11-22)"
  ],
- "verify_notes": "VAT 15% standard is from a secondary site citing the VAT Regulations (plus EY 2018 news of the increase); no RSL page stating 15% could be opened (RSL PDFs refuse connection). Threshold: RSL registration page still says M850,000; 2025/26 budget raised it to M2,000,000 (secondary citing RSL VAT 101) - M2m used. No social security: secondary only (National Social Security Bill reportedly pending; not confirmed enacted). WHT rates not found (RSL WHT guide unreachable), left empty. E-invoicing: 'aggregator_supported' true means accredited third-party EBS can connect, per secondary legal blog. Fiscal year 04-01 is the government/tax year; companies may use other year-ends.",
- "confidence": "medium"
+ "verify_notes": "VAT 15% standard now confirmed by RSL's own VAT 105 guide (also secondary citing LN 27/2018 and EY 2018). Threshold: RSL registration page still says M850,000; 2025/26 budget raised it to M2,000,000 (secondary citing RSL VAT 101) - M2m used. No general employer social security confirmed by ISSA profile (2022): universal tax-funded old-age pension, employer-liability benefits only; National Social Security Bill reportedly pending, not confirmed enacted. WHT rates not found, left empty. E-invoicing 'aggregator_supported' true per secondary legal blog. Fiscal year 04-01 is the government/tax year.",
+ "confidence": "high"
 }
