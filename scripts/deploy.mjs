@@ -9,7 +9,7 @@
 // public.role_tests_gate(p_key) with the site's public key and the private ROLE_TESTS_KEY from
 // frontend/.env.local: no database password or service key is needed on this machine. If any check fails, nothing is deployed.
 import { execSync } from 'node:child_process';
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -69,8 +69,27 @@ async function main() {
 
   // --head: deploy only what is committed, from a clean checkout of HEAD, so half-finished files that other
   // sessions have not committed yet can never break the production build.
-  const dir = mkdtempSync(join(tmpdir(), 'getly-deploy-'));
+  // One --head deploy at a time (each needs a full checkout and an upload): a second one waits, and if the
+  // running one is already shipping this same commit there is nothing to do, since it carries everything committed.
+  const lockFile = join(root, '.git', 'getly-deploy.lock');
+  const alive = (pid) => { try { process.kill(pid, 0); return true; } catch { return false; } };
+  const readLock = () => { try { return JSON.parse(readFileSync(lockFile, 'utf8')); } catch { return null; } };
+  const waitedSince = Date.now();
+  for (;;) {
+    const lock = readLock();
+    if (!lock || !alive(lock.pid) || Date.now() - lock.started > 30 * 60000) break;
+    const current = execSync('git rev-parse --short HEAD', { cwd: root }).toString().trim();
+    if (lock.head === current) {
+      console.log(`Another deploy is already shipping committed HEAD ${current}; nothing more to do.`);
+      return 0;
+    }
+    if (Date.now() - waitedSince > 25 * 60000) { console.error('Waited 25 minutes for the other deploy. Not deploying; try again.'); return 1; }
+    console.log(`Another deploy (${lock.head}) is running; waiting for it to finish…`);
+    await new Promise((r) => setTimeout(r, 15000));
+  }
   const head = execSync('git rev-parse --short HEAD', { cwd: root }).toString().trim();
+  writeFileSync(lockFile, JSON.stringify({ pid: process.pid, head, started: Date.now() }));
+  const dir = mkdtempSync(join(tmpdir(), 'getly-deploy-'));
   try {
     execSync(`git worktree add --detach "${dir}" HEAD`, { cwd: root, stdio: 'ignore' });
     mkdirSync(join(dir, '.vercel'), { recursive: true });
@@ -79,6 +98,7 @@ async function main() {
     execSync('vercel deploy --prod --yes --archive=tgz', { cwd: dir, stdio: 'inherit' });
   } finally {
     try { execSync(`git worktree remove --force "${dir}"`, { cwd: root, stdio: 'ignore' }); } catch { rmSync(dir, { recursive: true, force: true }); }
+    try { if (readLock()?.pid === process.pid) unlinkSync(lockFile); } catch { /* already gone */ }
   }
   return 0;
 }
