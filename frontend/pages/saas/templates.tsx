@@ -36,6 +36,11 @@ const LABELS: Record<string, string> = {
   lessons: 'Lessons', phases: 'Phases', tiles: 'Tiles', columns: 'Columns', includes: 'Includes'
 };
 const words = (s: string) => s.replace(/_/g, ' ');
+// Templates that can become real records (core.use_template); edit first to add prices like "Sausages (per kg) 12.50"
+const USE: Record<string, string> = {
+  'revenue/document/price_list': 'Add to Inventory',
+  'accounting/checklist/accounts': 'Add to my accounts'
+};
 const sourceLabel = (src: string) => src === 'base' ? 'Every business'
   : src.startsWith('pack:') ? 'Your trade' : 'Your sector';
 
@@ -157,6 +162,15 @@ function TemplatesApp() {
       await load();
     } catch (err: any) { toast.error(err.message); }
   });
+  const use = (t: Tpl) => run(async () => {
+    try {
+      const r = await rpc<{ added: number; skipped: number; what: string; href: string }>('core', 'use_template', { p_module: t.module, p_kind: t.kind, p_key: t.key });
+      const noun = r.what === 'accounts' ? (r.added === 1 ? 'account' : 'accounts') : (r.added === 1 ? 'item' : 'items');
+      toast.success(r.added ? `Added ${r.added} ${noun}` : `Nothing new to add`, {
+        detail: r.skipped ? `${r.skipped} already there, so they were left as they are.` : undefined
+      });
+    } catch (err: any) { toast.error(err.message); }
+  });
   const reset = (t: Tpl) => run(async () => {
     try {
       await rpc('core', 'reset_template', { p_module: t.module, p_kind: t.kind, p_key: t.key });
@@ -229,6 +243,7 @@ function TemplatesApp() {
                         {editing !== id(t) && (
                           <div className={styles.chips}>
                             <button type="button" className="small primary" onClick={() => copy(t)}>Copy</button>
+                            {page.can_edit && USE[id(t)] && <button type="button" className="small ghost" disabled={busy} onClick={() => use(t)}>{USE[id(t)]}</button>}
                             {page.can_edit && <button type="button" className="small ghost" onClick={() => setEditing(id(t))}>Edit</button>}
                             {page.can_edit && t.saved && <button type="button" className="small ghost" disabled={busy} onClick={() => reset(t)}>Use ready-made version</button>}
                           </div>
