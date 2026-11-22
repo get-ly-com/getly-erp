@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ModuleTemplates from '@/components/ModuleTemplates';
 import { useRouter } from 'next/router';
 import { ReactNode, createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { celebrate } from '@/components/Celebrate';
@@ -235,7 +236,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
         <div className="shell-body">
           <TopBar me={me} onToggle={toggleSidebar} drawer={drawer} onHelp={showHelp} onHelpDrawer={showHelpDrawer} onSignOut={signOut} />
           <div className="shell-scroll">
-            <main id="main" tabIndex={-1} className={`page ${role === 'viewer' ? 'read-only' : ''}`}><SupportBanner />{children}</main>
+            <main id="main" tabIndex={-1} className={`page ${role === 'viewer' ? 'read-only' : ''}`}><SupportBanner />{children}<ModuleTemplates tenantId={me.tenant.id} /></main>
           </div>
         </div>
       </div>
