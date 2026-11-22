@@ -21,6 +21,7 @@ export const SECTIONS = [
   { name: 'Expenses', path: '/saas/hr/expenses' },
   { name: 'Payroll', path: '/saas/hr/payroll' },
   { name: 'Payroll rules', path: '/saas/hr/payroll-rules' },
+  { name: 'Year-end statements', path: '/saas/hr/year-end' },
   { name: 'Staff loans', path: '/saas/hr/loans' },
   { name: 'Commissions', path: '/saas/hr/commissions' },
   { name: 'Recruitment', path: '/saas/hr/recruitment' },
