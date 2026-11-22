@@ -25,7 +25,14 @@
  *           Both sides prove themselves; every answer's tag, suite and the meter's counter are checked.
  *           The connector's own counter is saved next to the config (<config>.state.json) so it only
  *           goes up; set "invocation_counter" to start above a value the meter has already seen.
- *           Not supported: general-ciphering with key agreement (ECDH), and signed (general-signing) APDUs.
+ *             - optional ECDH key agreement ("key_agreement": "one-pass" or "static", suites 1 and 2): after
+ *               the association, every read is general-ciphering with a key agreed for that message
+ *               (one-pass: our fresh ephemeral key, signed; static: both agreement keys and the transaction
+ *               id), derived with the NIST SP 800-56A concatenation KDF. Needs our agreement private key and
+ *               the meter's agreement public key as PEM files. The meter's answer, its ephemeral key
+ *               signature and its system titles are all checked.
+ *           Not supported: signed (general-signing) APDUs, and the Ephemeral Unified Model, which is for
+ *           changing a meter's keys (this connector never writes to a meter).
  *   text    A networked weighbridge indicator (or anything) that streams lines of text over TCP,
  *           such as "ST,GS,+0012340 kg". Sends the weight in kg when it is steady.
  *
@@ -88,6 +95,15 @@ for (const [i, s] of sources.entries()) {
       }
       try { systemTitle(s.system_title); } catch (e) { fail(`${where}: ${e.message}`); }
       if (s.ciphering && !['encrypted', 'authenticated'].includes(s.ciphering)) fail(`${where}: ciphering must be "encrypted" or "authenticated".`);
+      if (s.key_agreement) {
+        if (!['one-pass', 'static'].includes(s.key_agreement)) fail(`${where}: key_agreement must be "one-pass" or "static".`);
+        if (suite === 0) fail(`${where}: key agreement needs security_suite 1 or 2.`);
+        if (s.key_agreement === 'one-pass' && s.authentication !== 'ecdsa') fail(`${where}: one-pass key agreement signs its ephemeral keys, so it needs authentication "ecdsa" and its key files.`);
+        for (const k of ['client_agreement_key_file', 'meter_agreement_public_key_file']) {
+          if (!s[k]) fail(`${where}: key agreement needs ${k} (a PEM file next to the config).`);
+          try { s[`_${k}`] = loadKey(s[k], k.startsWith('client'), suite); } catch (e) { fail(`${where}: ${k}: ${e.message}`); }
+        }
+      }
       if (s.authentication === 'ecdsa') {
         for (const k of ['client_private_key_file', 'meter_public_key_file']) {
           if (!s[k]) fail(`${where}: ECDSA needs ${k} (a PEM file next to the config).`);
@@ -278,6 +294,65 @@ function ecdsaSign(sec, meterChallenge) {
 function ecdsaVerify(sec, meterChallenge, signature) {
   return crypto.verify(ecdsaHash(sec.suite), Buffer.concat([sec.meterTitle, sec.title, sec.challenge, meterChallenge]), { key: sec.meterPublicKey, dsaEncoding: 'ieee-p1363' }, signature);
 }
+// ---- ECDH key agreement in general-ciphering (Green Book, security suites 1 and 2), read requests only.
+// One-pass Diffie-Hellman C(1e,1s): a fresh ephemeral key pair per message; Z = ECDH(ephemeral, other side's
+// static agreement key); the ephemeral public key travels with our signature over (key-id | x | y).
+// Static unified model C(0e,2s): Z = ECDH(our static agreement key, theirs); the transaction id makes each key unique.
+// Key = NIST SP 800-56A concatenation KDF: Hash(00000001 | Z | AlgorithmID | PartyUInfo | PartyVInfo), cut to the
+// AES key size. AlgorithmID = 60 85 74 05 08 03 00 (AES-GCM-128) / 01 (AES-GCM-256).
+const KA_ONE_PASS = 1, KA_STATIC = 2;
+function kdf(suite, z, senderTitle, partyV) {
+  const algorithmId = Buffer.from([0x60, 0x85, 0x74, 0x05, 0x08, 0x03, suite === 2 ? 1 : 0]);
+  const h = crypto.createHash(suite === 2 ? 'sha384' : 'sha256').update(Buffer.concat([Buffer.from([0, 0, 0, 1]), z, algorithmId, senderTitle, partyV])).digest();
+  return h.subarray(0, suite === 2 ? 32 : 16);
+}
+const ecRaw = (key) => { const j = key.export({ format: 'jwk' }); return Buffer.concat([Buffer.from(j.x, 'base64url'), Buffer.from(j.y, 'base64url')]); };
+function ecFromRaw(raw, suite) {
+  const n = raw.length / 2;
+  return crypto.createPublicKey({ key: { kty: 'EC', crv: suite === 2 ? 'P-384' : 'P-256', x: raw.subarray(0, n).toString('base64url'), y: raw.subarray(n).toString('base64url') }, format: 'jwk' });
+}
+function ecdh(privateKey, publicKey) { return crypto.diffieHellman({ privateKey, publicKey }); }
+function txidLv(txid) { return Buffer.concat([Buffer.from([txid.length]), txid]); }
+function generalCipher(sec, plain) {
+  const scheme = sec.keyAgreement;
+  const txid = Buffer.alloc(8); txid.writeBigUInt64BE(BigInt(sec.nextCounter()));
+  let z, partyV, keyData;
+  if (scheme === KA_ONE_PASS) {
+    const eph = crypto.generateKeyPairSync('ec', { namedCurve: sec.suite === 2 ? 'secp384r1' : 'prime256v1' });
+    const ephRaw = ecRaw(eph.publicKey);
+    const sig = crypto.sign(ecdsaHash(sec.suite), Buffer.concat([Buffer.from([scheme]), ephRaw]), { key: sec.privateKey, dsaEncoding: 'ieee-p1363' });
+    z = ecdh(eph.privateKey, sec.meterAgreementKey); partyV = sec.meterTitle; keyData = Buffer.concat([ephRaw, sig]);
+  } else {
+    z = ecdh(sec.agreementKey, sec.meterAgreementKey); partyV = Buffer.concat([txidLv(txid), sec.meterTitle]); keyData = Buffer.alloc(0);
+  }
+  const key = kdf(sec.suite, z, sec.title, partyV);
+  const content = cipher(sec, 0x00, plain, key).subarray(1); // length | SC | IC | ciphertext | tag
+  return Buffer.concat([Buffer.from([0xdd]), txidLv(txid), Buffer.from([8]), sec.title, Buffer.from([8]), sec.meterTitle, Buffer.from([0, 0]),
+    Buffer.from([0x01, 0x02, 0x01, scheme]), berLength(keyData.length), keyData, content]);
+}
+function generalDecipher(sec, apdu) {
+  if (apdu[0] !== 0xdd) throw new Error(`expected a general-ciphering answer, got 0x${apdu[0].toString(16)}`);
+  let o = 1;
+  const take = () => { const [n, s] = readBerLength(apdu, o); o = s + n; return apdu.subarray(s, s + n); };
+  const txid = take(), from = take(), to = take(); take(); take(); // date-time, other-information
+  if (!from.equals(sec.meterTitle) || !to.equals(sec.title)) throw new Error('the answer is not from this meter to us (system titles do not match); stopped');
+  if (apdu[o] !== 0x01 || apdu[o + 1] !== 0x02) throw new Error('the meter answered without agreed-key information');
+  const scheme = apdu[o + 3]; o += 4;
+  if (scheme !== sec.keyAgreement) throw new Error(`the meter answered with key agreement ${scheme}, not ${sec.keyAgreement}`);
+  const keyData = take();
+  let z, partyV;
+  if (scheme === KA_ONE_PASS) {
+    const n = keyData.length / 2, ephRaw = keyData.subarray(0, n), sig = keyData.subarray(n);
+    if (!crypto.verify(ecdsaHash(sec.suite), Buffer.concat([Buffer.from([scheme]), ephRaw]), { key: sec.meterPublicKey, dsaEncoding: 'ieee-p1363' }, sig)) {
+      throw new Error('the meter\'s ephemeral key is not signed by the meter; stopped');
+    }
+    z = ecdh(sec.agreementKey, ecFromRaw(ephRaw, sec.suite)); partyV = sec.title;
+  } else {
+    z = ecdh(sec.agreementKey, sec.meterAgreementKey); partyV = Buffer.concat([txidLv(txid), sec.title]);
+  }
+  const key = kdf(sec.suite, z, sec.meterTitle, partyV);
+  return decipher(sec, Buffer.concat([Buffer.from([0x00]), apdu.subarray(o)]), key);
+}
 function aarqHighApdu(sec) {
   // InitiateRequest; with a dedicated key it carries the key (only ever inside the ciphered message)
   const plain = sec.dedicatedKey
@@ -401,6 +476,8 @@ class DlmsSession {
         // A fresh key for this session only, sent inside the ciphered InitiateRequest
         dedicatedKey: s.dedicated_key ? (s.test_dedicated_key ? Buffer.from(s.test_dedicated_key, 'hex') : crypto.randomBytes(ek.length)) : null,
         ecdsa: s.authentication === 'ecdsa', privateKey: s._client_private_key_file, meterPublicKey: s._meter_public_key_file,
+        keyAgreement: s.key_agreement === 'one-pass' ? KA_ONE_PASS : s.key_agreement === 'static' ? KA_STATIC : 0,
+        agreementKey: s._client_agreement_key_file, meterAgreementKey: s._meter_agreement_public_key_file,
         nextCounter: () => counters.next(counterKey, s.invocation_counter)
       };
     }
@@ -459,6 +536,16 @@ class DlmsSession {
   // Sends one APDU and returns the answer; with high security, both are ciphered and checked
   async request(apdu) {
     if (!this.sec || !GLO[apdu[0]]) return this.send(apdu);
+    // With key agreement, reads after the association go as general-ciphering with a freshly agreed key
+    if (this.sec.keyAgreement && this.associated && apdu[0] === 0xc0) {
+      const answer = await this.send(generalCipher(this.sec, apdu));
+      if (answer[0] === 0xd8) throw new Error('the meter could not open our key-agreement request (check that it holds our agreement public key, and that we have its agreement key)');
+      if (answer[0] !== 0xdd) return answer;
+      try { return generalDecipher(this.sec, answer); } catch (e) {
+        if (/security check/.test(e.message)) throw new Error('the meter\'s answer failed its security check (check our agreement private key matches the one the meter has)');
+        throw e;
+      }
+    }
     // Once associated, a dedicated key (if any) protects everything; before that, the global key
     const ded = this.sec.dedicatedKey && this.associated && DED[apdu[0]];
     const answer = await this.send(ded ? cipher(this.sec, DED[apdu[0]], apdu, this.sec.dedicatedKey) : cipher(this.sec, GLO[apdu[0]], apdu));
