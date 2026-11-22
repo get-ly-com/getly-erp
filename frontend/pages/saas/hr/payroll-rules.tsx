@@ -10,6 +10,7 @@ import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, today } from '@/lib/api';
+import { csvRecords, downloadCsv } from '@/lib/csv';
 import { rpc } from '@/lib/db';
 import { COUNTRIES, RULE_SOURCES, cash, getPath, setPath } from '@/lib/people';
 import useSubmit from '@/lib/useSubmit';
@@ -132,6 +133,7 @@ function RulesApp() {
   const [person, setPerson] = useState<any>(null);
   const [preview, setPreview] = useState<any>(null);
   const [adding, setAdding] = useState(false);
+  const [importing, setImporting] = useState(false);
 
   const load = async () => {
     try {
@@ -297,6 +299,7 @@ function RulesApp() {
 
       {adding && <AddPack onClose={() => setAdding(false)} onSaved={async (pack: any) => { setAdding(false); await load(); setTab('packs'); setEditing(pack); }} />}
       {editing && <PackForm pack={editing} onClose={() => setEditing(null)} onSaved={async () => { setEditing(null); await load(); }} />}
+      {importing && <OpeningsImport people={data?.people || []} onClose={() => setImporting(false)} onSaved={async () => { setImporting(false); await load(); }} />}
       {person && <ProfileForm row={person} packs={packs} onClose={() => setPerson(null)} onSaved={async () => { setPerson(null); await load(); }} />}
       <Drawer open={!!preview} title={preview ? `A month for ${fullName(preview.row)}` : ''} subtitle={preview?.result?.pack_name}
         onClose={() => setPreview(null)}>
@@ -731,6 +734,69 @@ function GenericRules({ params, currency, list, setList, setParams }: {
         </div>
       )}
     </>
+  );
+}
+
+// Year-to-date opening balances for everyone at once (migration 1141): checked first, saved only if every row is fine
+const OPENING_COLUMNS = ['employee_number', 'email', 'name', 'as_of', 'periods', 'gross', 'tax', 'social', 'note'];
+function OpeningsImport({ people, onClose, onSaved }: { people: any[]; onClose: () => void; onSaved: () => void }) {
+  const [rows, setRows] = useState<Record<string, string>[]>([]);
+  const [fileName, setFileName] = useState('');
+  const [result, setResult] = useState<any>(null);
+  const [error, setError] = useState('');
+  const { busy, run } = useSubmit();
+  const template = () => downloadCsv('pay-so-far-this-year.csv', [OPENING_COLUMNS,
+    ...people.filter((p) => !p.end_date).map((p) => [p.employee_number, '', fullName(p), '', '', '', '', '', ''])]);
+  const send = (dryRun: boolean, list = rows) => run(async () => {
+    setError('');
+    try {
+      const out = await rpc<any>('hr', 'import_payroll_openings', { p_rows: list.map(({ name, ...rest }) => rest), p_dry_run: dryRun });
+      setResult(out);
+      if (!dryRun && out?.saved) {
+        toast.success(`Pay so far saved for ${out.saved} ${out.saved === 1 ? 'person' : 'people'}`, { detail: 'Recalculate a draft pay run to use them.' });
+        onSaved();
+      }
+    } catch (err: any) { setError(err.message); }
+  });
+  const readFile = async (event: any) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    setFileName(file.name); setResult(null); setError('');
+    const list = csvRecords(await file.text()).filter((r) => Object.values(r).some(Boolean));
+    if (!list.length) { setRows([]); setError('The file has no rows under the header line'); return; }
+    if (!('as_of' in list[0])) { setRows([]); setError('The header line needs an as_of column. Download the template to see the columns.'); return; }
+    setRows(list);
+    send(true, list);
+  };
+  const errors: any[] = result?.errors || [];
+  return (
+    <Modal title="Import pay and tax so far this year" onClose={onClose}>
+      <p className="muted">For people paid on another payroll earlier this tax year. One row per person: <b>as_of</b> is the last day the old payroll covered (YYYY-MM-DD), then pay periods paid, gross pay, income tax withheld (<b>tax</b>) and employee contributions (<b>social</b>). Name people by employee number or email. Nothing is saved unless every row is right; importing the same date again replaces it.</p>
+      <div className="row-actions" style={{ margin: '8px 0' }}>
+        <button type="button" className="small" onClick={template}>Download the template</button>
+      </div>
+      <label>CSV file<input type="file" accept=".csv,text/csv" onChange={readFile} /></label>
+      {error && <ErrorNotice message={error} />}
+      {result && rows.length > 0 && (
+        errors.length ? (
+          <div className="notice" role="alert" style={{ marginTop: 12 }}>
+            <b>{errors.length} {errors.length === 1 ? 'row needs' : 'rows need'} fixing in {fileName}</b>, so nothing has been saved:
+            <ul style={{ margin: '6px 0 0', paddingLeft: 18 }}>
+              {errors.slice(0, 50).map((e) => <li key={e.row}>Row {e.row + 1}{rows[e.row - 1]?.name ? ` (${rows[e.row - 1].name})` : ''}: {e.error}</li>)}
+            </ul>
+            {errors.length > 50 && <p className="muted small">and {errors.length - 50} more.</p>}
+          </div>
+        ) : (
+          <p className="notice" role="status" style={{ marginTop: 12 }}>All {result.ok_rows} rows are fine: gross pay {cash(result.gross)}, income tax {cash(result.tax)} in total.</p>
+        )
+      )}
+      <div className="form-actions">
+        <button type="button" className="primary" disabled={busy || !rows.length || !result || errors.length > 0} onClick={() => send(false)}>
+          {busy ? 'Saving…' : rows.length ? `Save ${rows.length} ${rows.length === 1 ? 'row' : 'rows'}` : 'Save'}
+        </button>
+        <button type="button" onClick={onClose}>Cancel</button>
+      </div>
+    </Modal>
   );
 }
 
