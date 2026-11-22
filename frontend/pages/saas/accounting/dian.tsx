@@ -79,6 +79,27 @@ function Screen() {
     } catch (err: any) { toast.error('Not saved', { detail: err.message }); }
   });
 
+  const [ranges, setRanges] = useState<any[] | null>(null);
+  const getRanges = () => run(async () => {
+    try {
+      const r: any = await post('/api/einvoice/dian', { action: 'ranges' });
+      if (r.demo) { toast.info('Demo company: DIAN is not asked'); return; }
+      setRanges(r.ranges || []);
+      if (!r.ranges?.length) toast.error('DIAN lists no numbering ranges for this software', { detail: r.description || '' });
+    } catch (err: any) { toast.error('Could not get the ranges', { detail: err.message }); }
+  });
+  const applyRange = (x: any) => run(async () => {
+    try {
+      const r: any = await post('/api/einvoice/dian', { action: 'use_range', resolution: x.resolution, prefix: x.prefix });
+      const g = r.range;
+      const next = { ...s, prefix: g.prefix, resolution: g.resolution, range_from: g.from, range_to: g.to, valid_from: g.validFrom || s.valid_from, valid_to: g.validTo || s.valid_to };
+      await rpc('einvoice', 'direct_save_profile', { p_scheme: 'dian', p_environment: env, p_settings: next });
+      setRanges(null);
+      toast.info(`Using range ${g.prefix}${g.from}–${g.to}; technical key saved`);
+      await load();
+    } catch (err: any) { toast.error('Range not saved', { detail: err.message }); }
+  });
+
   const act = (action: 'check' | 'send' | 'status', extra: Record<string, string> = {}) => run(async () => {
     try {
       const r: any = await post('/api/einvoice/dian', { action, ...extra });
@@ -132,7 +153,19 @@ function Screen() {
           <div className="row">
             <button className="primary" disabled={busy} onClick={save}>Save</button>
             <button disabled={busy || !p?.settings?.nit} onClick={() => act('check')}>Check certificate</button>
+            <button disabled={busy || !p?.settings?.software_id || env !== 'production'} title={env !== 'production' ? 'DIAN lists ranges in production only' : ''} onClick={getRanges}>Get numbering ranges from DIAN</button>
           </div>
+        )}
+        {ranges && ranges.length > 0 && (
+          <table className="table">
+            <thead><tr><th>Prefix</th><th>Resolution</th><th>Numbers</th><th>Valid</th><th /></tr></thead>
+            <tbody>{ranges.map((x) => (
+              <tr key={`${x.resolution}-${x.prefix}`}>
+                <td>{x.prefix || '—'}</td><td>{x.resolution}{x.resolutionDate ? <div className="muted small">{x.resolutionDate}</div> : null}</td>
+                <td>{x.from}–{x.to}</td><td className="small">{x.validFrom || '?'} to {x.validTo || '?'}</td>
+                <td><button className="small" disabled={busy || !x.has_key} onClick={() => applyRange(x)}>Use this range</button></td>
+              </tr>))}</tbody>
+          </table>
         )}
         {p?.last_check && <p className={`small ${p.last_check.ok ? 'muted' : 'error'}`}>Last check {formatDate(p.last_check.at)}: {p.last_check.message}</p>}
         {data.is_demo && <p className="muted small">This is a demo company: invoices are numbered but never signed or sent to DIAN.</p>}

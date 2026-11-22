@@ -5,7 +5,7 @@
 // Server only.
 
 import { createHash, createSign, randomUUID, X509Certificate } from 'crypto';
-import { el, El, serialize } from '@/lib/zatca/xml';
+import { el, serialize, type El } from '@/lib/zatca/xml';
 import { zipStore } from '@/lib/ixbrl';
 
 export const DIAN_URL = { '1': 'https://vpfe.dian.gov.co/WcfDianCustomerServices.svc', '2': 'https://vpfe-hab.dian.gov.co/WcfDianCustomerServices.svc' } as const;
@@ -80,4 +80,18 @@ export function parse(xml: string): DianResult {
   const errors = Array.from(errBlock.matchAll(/<(?:[A-Za-z0-9_]+:)?(?:string|ProcessedMessage)(?:\s[^>]*)?>([\s\S]*?)<\/(?:[A-Za-z0-9_]+:)?(?:string|ProcessedMessage)>/g)).map((m) => m[1].trim()).filter(Boolean);
   return { valid: tag(xml, 'IsValid') === 'true', statusCode: tag(xml, 'StatusCode'), description: tag(xml, 'StatusDescription'), errors,
     documentKey: tag(xml, 'XmlDocumentKey'), zipKey: tag(xml, 'ZipKey'), fault: tag(xml, 'Text') || tag(xml, 'faultstring') };
+}
+
+// ---------------------------------------------------------------- GetNumberingRange (accountCode, accountCodeT, softwareCode)
+// Answer: NumberRangeResponseList → OperationCode (100 = found), OperationDescription and one NumberRangeResponse per
+// authorised range, each with ResolutionNumber, ResolutionDate, Prefix, FromNumber, ToNumber, ValidDateFrom, ValidDateTo
+// and TechnicalKey (the ClTec that goes into the CUFE). Only production returns real ranges; in habilitación DIAN's
+// test range and its fixed test key are used instead.
+export type DianRange = { resolution: string; resolutionDate: string | null; prefix: string; from: string; to: string; validFrom: string | null; validTo: string | null; technicalKey: string | null };
+export function parseRanges(xml: string): { code: string | null; description: string | null; ranges: DianRange[]; fault: string | null } {
+  const blocks = Array.from(xml.matchAll(/<(?:[A-Za-z0-9_]+:)?NumberRangeResponse(?:\s[^>]*)?>([\s\S]*?)<\/(?:[A-Za-z0-9_]+:)?NumberRangeResponse>/g)).map((m) => m[1]);
+  const ranges = blocks.map((b) => ({ resolution: tag(b, 'ResolutionNumber') || '', resolutionDate: tag(b, 'ResolutionDate'), prefix: tag(b, 'Prefix') || '',
+    from: tag(b, 'FromNumber') || '', to: tag(b, 'ToNumber') || '', validFrom: tag(b, 'ValidDateFrom'), validTo: tag(b, 'ValidDateTo'), technicalKey: tag(b, 'TechnicalKey') }))
+    .filter((r) => r.resolution && /^\d+$/.test(r.from) && /^\d+$/.test(r.to));
+  return { code: tag(xml, 'OperationCode'), description: tag(xml, 'OperationDescription'), ranges, fault: tag(xml, 'Text') || tag(xml, 'faultstring') };
 }

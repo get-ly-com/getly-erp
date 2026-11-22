@@ -8,6 +8,7 @@ import MyWork from '@/components/MyWork';
 import { celebrate } from '@/components/Celebrate';
 import EdgeCard from '@/components/EdgeCard';
 import EmptyState from '@/components/EmptyState';
+import GoLiveCard from '@/components/GoLiveCard';
 import ErrorNotice from '@/components/ErrorNotice';
 import Icon from '@/components/Icon';
 import Skeleton from '@/components/Skeleton';
@@ -114,6 +115,7 @@ function TodayPage() {
           {!account?.isManager && tenant && <MyWork tenant={tenant} />}
           <Approvals inbox={inbox} marks={marks} />
           {account?.isManager && tenant && <MyWork tenant={tenant} />}
+          {account?.isManager && tenant && <GoLiveCard tenant={tenant} />}
           {tenant && <EdgeCard tenant={tenant} />}
           <ToDo feed={feed} tenant={tenant} setup={setup} marks={marks} />
           <GettingStarted tenant={tenant} setup={setup} />

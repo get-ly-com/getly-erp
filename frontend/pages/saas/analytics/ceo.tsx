@@ -11,6 +11,7 @@ import CeoStrategy from '@/components/CeoStrategy';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
+import GoLiveCard from '@/components/GoLiveCard';
 import { Card, LineChart, Stat } from '@/components/PlanningKit';
 import { SkeletonStats } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -186,6 +187,8 @@ function CeoApp() {
         </div>
         {data.can_act && <button type="button" className="btn" onClick={refresh} disabled={busy.busy}>{busy.busy ? 'Working…' : 'Recalculate now'}</button>}
       </div>
+
+      <GoLiveCard />
 
       <CeoBookQuality />
 

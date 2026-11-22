@@ -59,6 +59,28 @@ async function main() {
   }
   console.log(`Role tests: all ${result.passed} passed${result.fresh ? '' : ' (run in the last minute)'}.`);
 
+  // Report tests (migration 1120): the six CEO reports must open for every company and their numbers must agree
+  console.log('Report tests: running…');
+  try {
+    const res = await fetch(`${url}/rest/v1/rpc/report_tests_gate`, {
+      method: 'POST',
+      headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_key: gateKey })
+    });
+    const rep = await res.json();
+    if (!res.ok) throw new Error(rep?.message || `HTTP ${res.status}`);
+    if (!rep.ok) {
+      console.error(`Report tests FAILED: ${rep.passed} passed, ${rep.failed} failed:`);
+      for (const f of rep.failures) console.error(`  - ${f.report}: ${f.check}${f.error ? ` (${f.error})` : ''} [company ${f.company}]`);
+      console.error('Not deploying. Fix these first.');
+      return 1;
+    }
+    console.log(`Report tests: all ${rep.passed} passed across ${rep.companies} companies.`);
+  } catch (err) {
+    console.error(`Report tests: could not run (${err.message}). Not deploying.`);
+    return 1;
+  }
+
   if (process.argv.includes('--check')) return 0;
 
   if (!process.argv.includes('--head')) {
