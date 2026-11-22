@@ -848,7 +848,7 @@ function ProfileForm({ row, packs, onClose, onSaved }: { row: any; packs: any[];
           if (value === '' || value === null || value === undefined || value === false) continue;
           tax_options[key] = typeof value === 'string' && /^\d+(\.\d+)?$/.test(value) && !optionDefs.some((o) => o.key === key && o.type === 'choice') ? Number(value) : value;
         }
-        await rpc('hr', 'save_payroll_profile', { p_employee: row.employee_id, p_data: generic ? { ...form, tax_options } : form });
+        await rpc('hr', 'save_payroll_profile', { p_employee: row.employee_id, p_data: generic || country === 'US' ? { ...form, tax_options } : form });
         if (opening.as_of && (opening.as_of !== blank(firstOpening.as_of) || ['periods', 'gross', 'tax', 'social', 'note'].some((k) => opening[k] !== blank(firstOpening[k])))) {
           if (firstOpening.as_of && opening.as_of !== blank(firstOpening.as_of)) {
             await rpc('hr', 'save_payroll_opening', { p_employee: row.employee_id, p_data: { as_of: firstOpening.as_of } });
@@ -967,6 +967,10 @@ function ProfileForm({ row, packs, onClose, onSaved }: { row: any; packs: any[];
               {money('extra_withholding', 'Extra withholding a month', 'W-4 step 4(c)')}
               <label>Own state tax rate (%)<input type="number" min="0" max="20" step="0.001" value={form.state_rate} onChange={(e) => set('state_rate', e.target.value)} />
                 <span className={s.fieldHint}>Blank uses the pack rate</span></label>
+              <label>401(k) contribution (% of pay)<input type="number" min="0" max="100" step="0.01" value={taxOpts.pretax_401k_pct ?? ''} onChange={(e) => setOpt('pretax_401k_pct', e.target.value)} />
+                <span className={s.fieldHint}>Before federal and state tax; still in Social Security and Medicare wages. W-2 box 12 code D</span></label>
+              <label>Health plan premium a month (section 125)<input type="number" min="0" step="0.01" value={taxOpts.pretax_health ?? ''} onChange={(e) => setOpt('pretax_health', e.target.value)} />
+                <span className={s.fieldHint}>Before income tax, Social Security and Medicare. W-2 box 12 code DD</span></label>
             </div>
           </div>
         )}

@@ -207,6 +207,8 @@ function Statement({ employee, year }: { employee: string; year: string }) {
               {line('Box 4: Social security tax withheld', us.box4)}
               {line('Box 5: Medicare wages and tips', us.box5)}
               {line('Box 6: Medicare tax withheld', us.box6)}
+              {Number(us.box12_d) > 0 && line('Box 12 code D: 401(k) elective deferrals', us.box12_d)}
+              {Number(us.box12_dd) > 0 && line('Box 12 code DD: health cover (employee share)', us.box12_dd)}
             </section>
             <section className={styles.slipCol}>
               <h3>State</h3>
