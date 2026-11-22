@@ -11,6 +11,7 @@ export const GROUPS: { name: string; only?: string; sections: { name: string; pa
       { name: 'Invoices and expenses', path: '/saas/accounting' },
       { name: 'Customers', path: '/saas/accounting/customers' },
       { name: 'Follow-ups', path: '/saas/accounting/follow-ups' },
+      { name: 'Collections', path: '/saas/accounting/collections' },
       { name: 'Automatic reminders', path: '/saas/accounting/reminders' },
       { name: 'Receive payment', path: '/saas/accounting/receive-payment' },
       { name: 'Disputes', path: '/saas/accounting/disputes' },
