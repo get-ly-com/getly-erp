@@ -22,6 +22,13 @@ import s from '@/styles/settings.module.css';
 // all in one transaction. Each import can be undone as a whole.
 
 type PastImport = { id: string; source: string; cutover_date: string; created_at: string; summary: any; undone_at: string | null; undo_summary: any };
+type NewMatched = { new: number; matched: number };
+type NewKept = { new: number; kept: number };
+type Preview = {
+  customers: NewMatched; vendors: NewMatched; items: NewMatched; invoices: NewKept; bills: NewKept;
+  account_links: Record<string, string>;
+  replaces_opening: { id: string; cutover_date: string; created_at: string } | null;
+};
 
 const MAX_ROWS = 20000;
 const TYPES = ['asset', 'liability', 'equity', 'revenue', 'expense'];
@@ -57,7 +64,11 @@ export default function SwitchWizard() {
   const [thinking, setThinking] = useState(false);
   const [done, setDone] = useState<{ id: string; summary: any } | null>(null);
   const [past, setPast] = useState<PastImport[]>([]);
+  const [links, setLinks] = useState<Record<string, string>>({});
+  const [preview, setPreview] = useState<Preview | null>(null);
+  const [suggested, setSuggested] = useState<SourceId | null>(null);
   const { busy, run } = useSubmit();
+  const sourceInfo = SOURCES.find((x) => x.id === source) || SOURCES[0];
 
   const loadPast = () => rpc<PastImport[]>('public', 'switch_imports_list').then(setPast).catch(() => undefined);
   const loadAccounts = () => api.get('/api/accounting/accounts')
@@ -66,8 +77,25 @@ export default function SwitchWizard() {
 
   useEffect(() => { loadAccounts(); loadPast(); }, []);
 
-  const plan = useMemo(() => (files.length ? buildPlan(files, { source, cutover, existing, overrides }) : null), [files, source, cutover, existing, overrides]);
-  const sourceInfo = SOURCES.find((x) => x.id === source) || SOURCES[0];
+  const plan = useMemo(() => (files.length ? buildPlan(files, { source, cutover, existing, overrides, links }) : null), [files, source, cutover, existing, overrides, links]);
+
+  // What the database would match from earlier runs or records already in Get-ly, before anything is saved
+  useEffect(() => {
+    if (!plan) { setPreview(null); return; }
+    let live = true;
+    const timer = setTimeout(() => {
+      rpc<Preview>('public', 'switch_import_preview', { p_source: sourceInfo.label, p_payload: plan.payload })
+        .then((p) => {
+          if (!live) return;
+          setPreview(p);
+          const next = p?.account_links || {};
+          setLinks((had) => (JSON.stringify(had) === JSON.stringify(next) ? had : next));
+        })
+        .catch(() => { if (live) setPreview(null); });
+    }, 400);
+    return () => { live = false; clearTimeout(timer); };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [plan, source]);
   const errors = plan?.problems.filter((p) => p.severity === 'error') || [];
   const warnings = plan?.problems.filter((p) => p.severity === 'warning') || [];
 
@@ -167,14 +195,16 @@ export default function SwitchWizard() {
     }
   });
 
+  // Each count, with what the database says is already in Get-ly (matched, not added again)
+  const already = (n?: NewMatched | NewKept) => (n ? ('matched' in n ? n.matched : n.kept) : 0);
   const counts = plan ? [
-    ['Accounts to add', plan.payload.accounts.length],
-    ['Customers', plan.payload.customers.length],
-    ['Vendors', plan.payload.vendors.length],
-    ['Items', plan.payload.items.length],
-    ['Open invoices', plan.payload.invoices.length],
-    ['Unpaid bills', plan.payload.bills.length]
-  ] as [string, number][] : [];
+    ['Accounts to add', plan.payload.accounts.length, 0, ''],
+    ['Customers', plan.payload.customers.length, already(preview?.customers), 'already in Get-ly'],
+    ['Vendors', plan.payload.vendors.length, already(preview?.vendors), 'already in Get-ly'],
+    ['Items', plan.payload.items.length, already(preview?.items), 'already in Get-ly'],
+    ['Open invoices', plan.payload.invoices.length, already(preview?.invoices), 'brought over before'],
+    ['Unpaid bills', plan.payload.bills.length, already(preview?.bills), 'brought over before']
+  ] as [string, number, number, string][] : [];
   const balanced = plan ? Math.abs(plan.totals.debit - plan.totals.credit) < 0.005 : false;
 
   return (
@@ -255,8 +285,21 @@ export default function SwitchWizard() {
             </div>
           </div>
           <div className="stats">
-            {counts.map(([label, n]) => <div className="card" key={label}><div className="stat-label">{label}</div><div className="stat-value">{n.toLocaleString()}</div></div>)}
+            {counts.map(([label, n, matched, what]) => (
+              <div className="card" key={label}>
+                <div className="stat-label">{label}</div>
+                <div className="stat-value">{n.toLocaleString()}</div>
+                {matched > 0 && <div className="small muted">{matched.toLocaleString()} {what}, matched not added</div>}
+              </div>
+            ))}
           </div>
+          {preview?.replaces_opening && plan.payload.opening.length > 0 && (
+            <p className="small" style={{ margin: 0 }}>
+              <span className="badge pending">Re-run</span>{' '}
+              You brought opening balances from {sourceInfo.label} on {formatDate(preview.replaces_opening.created_at)} (switch date {formatDate(preview.replaces_opening.cutover_date)}).
+              Importing this trial balance replaces them: the earlier opening entry is reversed on its own date, so nothing is counted twice.
+            </p>
+          )}
 
           {(errors.length > 0 || warnings.length > 0) && (
             <div className="stack" style={{ gap: 6 }}>
@@ -333,10 +376,33 @@ export default function SwitchWizard() {
       {done && (
         <div className="card stack">
           <h2 style={{ margin: 0 }}>Switched. Welcome to Get-ly.</h2>
-          <p className="muted" style={{ margin: 0 }}>
-            {done.summary.accounts} accounts, {done.summary.customers} customers, {done.summary.vendors} vendors, {done.summary.items} items,{' '}
-            {done.summary.invoices} open invoices ({money(done.summary.invoices_total)}) and {done.summary.bills} unpaid bills ({money(done.summary.bills_total)}) came over
-            {done.summary.opening_total ? `, with opening balances of ${money(done.summary.opening_total)} on each side` : ''}.
+          <div className="table-wrap">
+            <table>
+              <thead><tr><th>What</th><th className="num">Added</th><th className="num">Matched, already here</th><th /></tr></thead>
+              <tbody>
+                {[
+                  ['Accounts', done.summary.accounts, done.summary.accounts_kept, '/saas/accounting/accounts'],
+                  ['Customers', done.summary.customers, done.summary.customers_kept, '/saas/accounting/customers'],
+                  ['Vendors', done.summary.vendors, done.summary.vendors_kept, '/saas/accounting/vendors'],
+                  ['Items', done.summary.items, done.summary.items_kept, '/saas/inventory'],
+                  [`Open invoices${done.summary.invoices_total ? ` (${money(done.summary.invoices_total)})` : ''}`, done.summary.invoices, done.summary.invoices_kept, '/saas/accounting'],
+                  [`Unpaid bills${done.summary.bills_total ? ` (${money(done.summary.bills_total)})` : ''}`, done.summary.bills, done.summary.bills_kept, '/saas/accounting/bills']
+                ].map(([label, added, kept, href]) => (
+                  <tr key={String(href)}>
+                    <td>{label}</td>
+                    <td className="num">{Number(added || 0).toLocaleString()}</td>
+                    <td className="num">{Number(kept || 0).toLocaleString()}</td>
+                    <td><Link href={String(href)}>Open</Link></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="muted small" style={{ margin: 0 }}>
+            {done.summary.opening_total ? `Opening balances of ${money(done.summary.opening_total)} on each side were posted as one journal dated ${formatDate(cutover)}.` : 'No opening balances were posted.'}
+            {done.summary.replaced?.length ? ' The opening balances from your earlier import were replaced, not added to.' : ''}
+            {done.summary.items_repriced ? ` ${done.summary.items_repriced} item price${done.summary.items_repriced === 1 ? ' was' : 's were'} updated from the new file.` : ''}
+            {' '}Run it again any time with newer files: what came over before is matched, not doubled.
           </p>
           <div className="row-actions" style={{ justifyContent: 'flex-start' }}>
             <Link className="button primary" href="/saas/accounting/trial-balance">Check the trial balance</Link>

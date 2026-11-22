@@ -69,6 +69,7 @@ export const GROUPS: { name: string; only?: string; sections: { name: string; pa
       { name: 'Prepayments and accruals', path: '/saas/accounting/prepayments' },
       { name: 'Budgets', path: '/saas/accounting/budgets' },
       { name: 'Board pack', path: '/saas/accounting/board-pack' },
+      { name: 'Lender pack', path: '/saas/accounting/lender-pack' },
       { name: 'Planning', path: '/saas/accounting/planning' },
       { name: 'Allocations', path: '/saas/accounting/allocations' },
       { name: 'Cost centers', path: '/saas/accounting/cost-centers' },

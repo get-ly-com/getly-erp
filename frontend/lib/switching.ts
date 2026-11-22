@@ -7,7 +7,7 @@
 // back out of receivables and payables so the trial balance still matches to the cent.
 
 export type Target = 'accounts' | 'customers' | 'vendors' | 'items' | 'invoices' | 'bills' | 'trial_balance';
-export type SourceId = 'quickbooks' | 'xero' | 'sage' | 'tally' | 'odoo' | 'other';
+export type SourceId = 'quickbooks' | 'quickbooks_desktop' | 'xero' | 'zoho' | 'tally' | 'qoyod' | 'wafeq' | 'sage' | 'odoo' | 'other';
 export type Mapping = Record<string, number>;
 export type Severity = 'error' | 'warning';
 export type Problem = { file: string; row?: number; severity: Severity; message: string };
@@ -41,13 +41,19 @@ export type AccountPlan = {
 
 export type Payload = {
   accounts: { code: string; name: string; type: string; is_cash: boolean }[];
-  customers: { name: string; email: string | null; phone: string | null; address: string | null }[];
-  vendors: { name: string; email: string | null; phone: string | null; address: string | null }[];
-  items: { sku: string; name: string; price: number | null; unit: string | null; barcode: string | null }[];
+  customers: Party[];
+  vendors: Party[];
+  items: { sku: string; name: string; price: number | null; unit: string | null; barcode: string | null; ref: string | null }[];
   invoices: { number: string; customer: string; date: string | null; due_date: string | null; balance: number }[];
   bills: { number: string; vendor: string; date: string | null; due_date: string | null; balance: number }[];
   opening: { code: string; debit: number; credit: number }[];
+  // Every old account and the Get-ly code it goes to, so a second run offers the same mapping
+  account_links: { key: string; code: string }[];
+  // Which product it came from: earlier runs from the same source are matched, not repeated
+  source_id: SourceId;
 };
+
+export type Party = { name: string; email: string | null; phone: string | null; address: string | null; tax_number: string | null; ref: string | null };
 
 export type Plan = {
   payload: Payload;
@@ -132,14 +138,18 @@ FIELDS.bills = FIELDS.invoices.map((f) => {
   return f;
 });
 
+// Lower case, no punctuation. Arabic headers (Qoyod, Wafeq, Arabic Excel) keep their letters, with
+// the spelling variants of alef, taa marbuta and yaa folded together and the vowel marks dropped.
 export const clean = (header: string) =>
-  String(header || '').replace(/^\uFEFF/, '').trim().replace(/^\*/, '').toLowerCase().replace(/#/g, ' no ').replace(/[^a-z0-9]+/g, ' ').trim();
+  String(header || '').replace(/^\uFEFF/, '').trim().replace(/^\*/, '').toLowerCase().replace(/#/g, ' no ')
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[\u0622\u0623\u0625]/g, '\u0627').replace(/\u0629/g, '\u0647').replace(/\u0649/g, '\u064A')
+    .replace(/[^a-z0-9\u0621-\u064A]+/g, ' ').trim();
 
 const fieldsFor = (target: Target) => FIELDS[target];
 
 // Some reports put a title, company name and date above the header row
 export const findHeaderRow = (rows: string[][]) => {
-  const known = new Set(Object.values(FIELDS).flat().flatMap((f) => f.names));
+  const known = new Set(Object.values(FIELDS).flat().flatMap((f) => f.names.map(clean)));
   let best = 0;
   let bestScore = 0;
   rows.slice(0, 15).forEach((row, index) => {
@@ -157,13 +167,14 @@ export const autoMap = (target: Target, headers: string[]): { mapping: Mapping; 
   const mapping: Mapping = {};
   for (const field of fieldsFor(target)) {
     let found = -1;
-    for (const name of field.names) {
+    const names = field.names.map(clean);
+    for (const name of names) {
       const at = cleaned.findIndex((h, i) => h === name && !used.has(i));
       if (at >= 0) { found = at; break; }
     }
     if (found < 0) {
       // "Open balance (USD)", "Debit - YTD": a header that starts with a known name
-      for (const name of field.names) {
+      for (const name of names) {
         if (name.length < 4) continue;
         const at = cleaned.findIndex((h, i) => !used.has(i) && h.startsWith(name + ' '));
         if (at >= 0) { found = at; break; }
@@ -391,7 +402,7 @@ const splitName = (code: string, name: string) => {
   return { code: c, name: n };
 };
 
-export const planAccounts = (sources: SourceAccount[], existing: ExistingAccount[]): AccountPlan[] => {
+export const planAccounts = (sources: SourceAccount[], existing: ExistingAccount[], links: Record<string, string> = {}): AccountPlan[] => {
   const taken = new Set(existing.map((a) => a.code));
   const byName = new Map(existing.map((a) => [clean(a.name), a]));
   const byCode = new Map(existing.map((a) => [a.code, a]));
@@ -400,6 +411,9 @@ export const planAccounts = (sources: SourceAccount[], existing: ExistingAccount
     const t = clean(s.sourceType);
     const type = accountType(s.sourceType, s.name);
     const base = { key: s.key, sourceCode: s.sourceCode, name: s.name, sourceType: s.sourceType, type, isCash: type === 'asset' && isCashAccount(s.sourceType, s.name) };
+    // Mapped on an earlier run from the same product: the same place again
+    const before = links[s.key] ? byCode.get(links[s.key]) : undefined;
+    if (before) return { ...base, type: before.type, isCash: false, code: before.code, action: 'existing' as const, reason: 'Where it went on your last import' };
     const role = ROLES.find((r) => r.test(n, t));
     if (role && byCode.has(role.code)) return { ...base, type: byCode.get(role.code)!.type, isCash: false, code: role.code, action: 'existing' as const, reason: `Your ${role.why} in Get-ly` };
     const same = byName.get(n);
@@ -422,7 +436,7 @@ const isTotalRow = (text: string) => /^(total|grand total|net income|net profit|
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
-export type PlanOptions = { source: SourceId; cutover: string; existing: ExistingAccount[]; overrides?: Record<string, Partial<AccountPlan>> };
+export type PlanOptions = { source: SourceId; cutover: string; existing: ExistingAccount[]; overrides?: Record<string, Partial<AccountPlan>>; links?: Record<string, string> };
 
 export const buildPlan = (files: SwitchFile[], options: PlanOptions): Plan => {
   const problems: Problem[] = [];
@@ -472,7 +486,7 @@ export const buildPlan = (files: SwitchFile[], options: PlanOptions): Plan => {
     if (net !== 0) tb.push({ key, net, file: f.name, row: f.headerAt + i + 2 });
   }));
 
-  const planned = planAccounts(Array.from(sources.values()), options.existing).map((a) => {
+  const planned = planAccounts(Array.from(sources.values()), options.existing, options.links).map((a) => {
     const o = options.overrides?.[a.key];
     return o ? { ...a, ...o } as AccountPlan : a;
   });
@@ -513,20 +527,25 @@ export const buildPlan = (files: SwitchFile[], options: PlanOptions): Plan => {
   const parties = (target: 'customers' | 'vendors') => {
     const seen = new Set<string>();
     const list: Payload['customers'] = [];
+    let dupes = 0;
     of(target).forEach((f) => f.body.forEach((r, i) => {
       const name = cell(r, f.mapping, 'name');
       if (!name || isTotalRow(name)) {
         if (r.some(Boolean) && !name) problems.push({ file: f.name, row: f.headerAt + i + 2, severity: 'warning', message: 'No name, so this row is skipped' });
         return;
       }
-      const k = clean(name);
-      if (seen.has(k)) return;
+      const k = clean(name) || name.trim().toLowerCase();
+      if (seen.has(k)) { dupes += 1; return; }
       seen.add(k);
       const email = cell(r, f.mapping, 'email').toLowerCase();
       if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) problems.push({ file: f.name, row: f.headerAt + i + 2, severity: 'warning', message: `“${email}” doesn’t look like an email, so it is left off ${name}` });
       const address = ['address', 'city', 'postcode', 'country'].map((key) => cell(r, f.mapping, key)).filter(Boolean).join(', ');
-      list.push({ name, email: email && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? email : null, phone: cell(r, f.mapping, 'phone') || null, address: address || null });
+      list.push({
+        name, email: email && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? email : null, phone: cell(r, f.mapping, 'phone') || null, address: address || null,
+        tax_number: cell(r, f.mapping, 'tax_number') || null, ref: cell(r, f.mapping, 'ref') || null
+      });
     }));
+    if (dupes) problems.push({ file: of(target)[0]?.name || '', severity: 'warning', message: `${dupes} ${target === 'customers' ? 'customer' : 'vendor'} name${dupes === 1 ? ' appears' : 's appear'} more than once. Each is brought over once, from its first row.` });
     return list;
   };
   const customers = parties('customers');
@@ -544,7 +563,7 @@ export const buildPlan = (files: SwitchFile[], options: PlanOptions): Plan => {
     skus.add(sku.toLowerCase());
     const price = parseAmount(cell(r, f.mapping, 'price'));
     if (price !== null && price < 0) problems.push({ file: f.name, row: f.headerAt + i + 2, severity: 'warning', message: `${name} has a negative price, so it is left blank` });
-    items.push({ sku, name, price: price !== null && price >= 0 ? price : null, unit: cell(r, f.mapping, 'unit') || null, barcode: cell(r, f.mapping, 'barcode') || null });
+    items.push({ sku, name, price: price !== null && price >= 0 ? price : null, unit: cell(r, f.mapping, 'unit') || null, barcode: cell(r, f.mapping, 'barcode') || null, ref: cell(r, f.mapping, 'ref') || null });
   }));
 
   // Open invoices and bills. Xero and Odoo exports have one row per line, so rows are grouped by number.
@@ -618,7 +637,8 @@ export const buildPlan = (files: SwitchFile[], options: PlanOptions): Plan => {
     }
   });
 
-  const payload: Payload = { accounts, customers, vendors, items, invoices, bills, opening };
+  const account_links = planned.filter((a) => a.code && (a.action === 'existing' || a.type)).map((a) => ({ key: a.key, code: a.code }));
+  const payload: Payload = { accounts, customers, vendors, items, invoices, bills, opening, account_links, source_id: options.source };
   return {
     payload,
     accounts: planned,

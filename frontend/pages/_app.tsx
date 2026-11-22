@@ -1,7 +1,7 @@
 import type { AppProps } from 'next/app';
 import { Instrument_Sans } from 'next/font/google';
 import Head from 'next/head';
-import { useRouter } from 'next/router';
+import Router, { useRouter } from 'next/router';
 import { useEffect, useRef, useState } from 'react';
 import { watchInstallPrompt } from '@/components/InstallAppButton';
 import { ToastProvider } from '@/components/Toast';
@@ -50,6 +50,8 @@ export default function App({ Component, pageProps }: AppProps) {
     watchSystemTheme();
     // Clock-ins and field updates made with no signal are sent when the connection is back
     startOfflineSync();
+    // Inside the Get-ly phone app: links, back button, notification taps and file saving
+    if ((window as any).Capacitor) import('@/lib/native').then((m) => m.startNativeShell((path) => { Router.push(path); }));
     // Only the live site gets the offline cache; in development it would hide code changes
     if (process.env.NODE_ENV === 'production' && 'serviceWorker' in navigator) {
       navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
