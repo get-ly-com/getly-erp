@@ -23,7 +23,6 @@ interface EarlyPayOpportunity {
   days_until_due: number;
   can_take_discount: boolean;
   annual_rate: number;
-  currency: string;
 }
 
 export default function EarlyPayDiscounts() {
@@ -179,10 +178,10 @@ function EarlyPayDiscountsApp() {
                     <span className={k.title}>{opp.bill_number}</span>
                     <span className={k.sub}>{opp.vendor_name}</span>
                   </td>
-                  <td className="num">{money(opp.amount, opp.currency)}</td>
+                  <td className="num">{money(opp.amount)}</td>
                   <td className="num">
                     <strong className={opp.can_take_discount ? '' : 'muted'}>
-                      {opp.discount_percent}% = {money(opp.discount_amount, opp.currency)}
+                      {opp.discount_percent}% = {money(opp.discount_amount)}
                     </strong>
                     <span className={k.sub}>Pay in {opp.discount_days} days</span>
                   </td>
@@ -252,7 +251,7 @@ function EarlyPayDrawer({ opp, onClose }: { opp: EarlyPayOpportunity; onClose: (
       <dl className="stack">
         <div>
           <dt className="muted small">Amount</dt>
-          <dd className={k.amount}>{money(opp.amount, opp.currency)}</dd>
+          <dd className={k.amount}>{money(opp.amount)}</dd>
         </div>
 
         <div>
@@ -265,7 +264,7 @@ function EarlyPayDrawer({ opp, onClose }: { opp: EarlyPayOpportunity; onClose: (
           <dd>
             <strong>{opp.discount_percent}%</strong>
             {' = '}
-            <strong className={opp.can_take_discount ? 'accent' : ''}>{money(opp.discount_amount, opp.currency)}</strong>
+            <strong className={opp.can_take_discount ? 'accent' : ''}>{money(opp.discount_amount)}</strong>
           </dd>
         </div>
 
@@ -283,7 +282,7 @@ function EarlyPayDrawer({ opp, onClose }: { opp: EarlyPayOpportunity; onClose: (
         <div>
           <dt className="muted small">Amount after discount</dt>
           <dd>
-            <strong>{money(Number(opp.amount) - Number(opp.discount_amount), opp.currency)}</strong>
+            <strong>{money(Number(opp.amount) - Number(opp.discount_amount))}</strong>
           </dd>
         </div>
 
