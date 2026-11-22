@@ -318,6 +318,8 @@ function Matrix({ fw, onEdit }: { fw: Framework; onEdit: (i: Item) => void }) {
   const range = (vals: number[], mid: number, lo?: number, hi?: number): [number, number] => {
     if (lo !== undefined && hi !== undefined) return [lo, hi];
     const min = Math.min(mid, ...vals); const max = Math.max(mid, ...vals);
+    // a measure that cannot go below zero (share, days late) starts at zero instead of leaving an empty left half
+    if (min >= 0) return [-Math.max(max, mid * 2, 1) * 0.04, Math.max(max, mid * 2) * 1.08 || 1];
     const span = Math.max(max - mid, mid - min, 1) * 1.15;
     return [mid - span, mid + span];
   };
@@ -347,6 +349,14 @@ function Matrix({ fw, onEdit }: { fw: Framework; onEdit: (i: Item) => void }) {
       y = Math.min(96, Math.max(4, y + Math.sin(a) * Math.min(9, 2.4 * m)));
     }
     return { p, n: idx + 1, x, y, label: false, left: x > 72 };
+  });
+  // push apart any dots still touching: step up or down the y axis until each sits clear of the ones before it
+  const near = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.abs(a.x - b.x) < 3.4 && Math.abs(a.y - b.y) < 5.5;
+  [...placed].sort((a, b) => a.x - b.x).forEach((d, i, arr) => {
+    const y0d = d.y;
+    for (let k = 1; k < 16 && arr.slice(0, i).some((o) => near(o, d)); k++) {
+      d.y = Math.min(96, Math.max(4, y0d + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 6));
+    }
   });
   const boxes: [number, number, number, number][] = [];
   [...placed].sort((a, b) => Math.abs(Number(b.p.score)) - Math.abs(Number(a.p.score))).forEach((d) => {
