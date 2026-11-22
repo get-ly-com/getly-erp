@@ -18,7 +18,7 @@ export default function Reports() {
 }
 
 type Choice = { key: string; label: string; money?: boolean; agg?: string };
-type Dataset = { key: string; label: string; dates: Choice[]; groups: Choice[]; measures: Choice[]; filters: Choice[] | null };
+type Dataset = { key: string; label: string; module?: string; dates: Choice[]; groups: Choice[]; measures: Choice[]; filters: Choice[] | null };
 type Spec = {
   dataset: string; group: string; measure: string; date_field: string; filter: string;
   by_month: boolean; period: string; from: string; to: string; chart: 'bar' | 'table';
@@ -208,7 +208,11 @@ function ReportBuilder() {
         <div className="form-grid">
           <label>Report on
             <select value={spec.dataset} onChange={(e) => pickDataset(e.target.value)}>
-              {options.map((item) => <option key={item.key} value={item.key}>{item.label}</option>)}
+              {Array.from(new Set(options.map((item) => item.module || 'Other'))).map((module) => (
+                <optgroup key={module} label={module}>
+                  {options.filter((item) => (item.module || 'Other') === module).map((item) => <option key={item.key} value={item.key}>{item.label}</option>)}
+                </optgroup>
+              ))}
             </select>
           </label>
           <label>Group by
