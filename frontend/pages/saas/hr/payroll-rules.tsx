@@ -971,6 +971,15 @@ function ProfileForm({ row, packs, onClose, onSaved }: { row: any; packs: any[];
                 <span className={s.fieldHint}>Before federal and state tax; still in Social Security and Medicare wages. W-2 box 12 code D</span></label>
               <label>Health plan premium a month (section 125)<input type="number" min="0" step="0.01" value={taxOpts.pretax_health ?? ''} onChange={(e) => setOpt('pretax_health', e.target.value)} />
                 <span className={s.fieldHint}>Before income tax, Social Security and Medicare. W-2 box 12 code DD</span></label>
+              <label>Employer share of health cover a month<input type="number" min="0" step="0.01" value={taxOpts.employer_health ?? ''} onChange={(e) => setOpt('employer_health', e.target.value)} />
+                <span className={s.fieldHint}>An employer cost, not taken from pay. Added to W-2 box 12 DD</span></label>
+              <label>401(k) catch-up
+                <select value={taxOpts.k401_catchup ?? ''} onChange={(e) => setOpt('k401_catchup', e.target.value)}>
+                  <option value="">None (limit USD 24,500 in 2026)</option>
+                  <option value="50">Age 50 or over (USD 8,000 more)</option>
+                  <option value="60">Age 60 to 63 (USD 11,250 more)</option>
+                </select>
+              </label>
             </div>
           </div>
         )}

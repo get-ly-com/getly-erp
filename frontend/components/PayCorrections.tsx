@@ -63,7 +63,7 @@ export default function PayCorrections({ runs }: { runs: any[] }) {
                       <td>{r.employee}<div className="muted small">No. {r.employee_number}</div></td>
                       <td className="wrap">{r.reason}<div className="muted small">Recorded {formatDate(r.created_at)}</div></td>
                       <td>{r.source_run ? monthName(r.source_run.period_start) : <span className="muted">Not given</span>}</td>
-                      <td className="num">{Number(r.amount) > 0 ? <>Pay {money(r.amount)}</> : <>Take back {money(-Number(r.amount))}</>}<div className="muted small">{Number(r.amount) > 0 ? 'Extra gross pay' : r.basis === 'gross' ? 'Gross: tax put right' : 'Take-home only'}</div></td>
+                      <td className="num">{Number(r.amount) > 0 ? <>Pay {money(r.amount)}</> : <>Take back {money(-Number(r.amount))}</>}<div className="muted small">{Number(r.amount) > 0 ? (r.basis === 'net' ? 'Take-home, no tax' : 'Extra gross pay') : r.basis === 'gross' ? 'Gross: tax put right' : 'Take-home only'}</div></td>
                       <td><span className={`badge ${tone}`}>{label}</span>{r.applied_run && <div className="muted small">{monthName(r.applied_run.period_start)} run</div>}</td>
                       <td>{(r.status === 'waiting' || r.status === 'in_draft') && <button className="small ghost" disabled={busy} onClick={() => cancel(r)}>Cancel</button>}</td>
                     </tr>
@@ -124,17 +124,24 @@ function NewCorrection({ runs, onClose, onSaved }: { runs: any[]; onClose: () =>
           </label>
           <fieldset className="span-2" style={{ border: 0, padding: 0, margin: 0 }}>
             <legend className="small">What happened</legend>
-            <label className="check"><input type="radio" name="direction" checked={form.direction === 'underpaid'} onChange={() => set('direction', 'underpaid')} /> They were paid too little: pay the difference (it is taxed)</label>
+            <label className="check"><input type="radio" name="direction" checked={form.direction === 'underpaid'} onChange={() => set('direction', 'underpaid')} /> They were paid too little: pay the difference</label>
             <label className="check"><input type="radio" name="direction" checked={form.direction === 'overpaid'} onChange={() => set('direction', 'overpaid')} /> They were paid too much: take it back from their take-home pay</label>
           </fieldset>
+          {form.direction === 'underpaid' && (
+            <fieldset className="span-2" style={{ border: 0, padding: 0, margin: 0 }}>
+              <legend className="small">What was too low</legend>
+              <label className="check"><input type="radio" name="basis" checked={form.basis === 'gross'} onChange={() => set('basis', 'gross')} /> Gross pay (for example overtime left out): paid as extra pay, with tax and contributions</label>
+              <label className="check"><input type="radio" name="basis" checked={form.basis === 'net'} onChange={() => set('basis', 'net')} /> Only take-home pay (for example a deduction taken by mistake): added to take-home pay with no tax, and booked against payroll liabilities</label>
+            </fieldset>
+          )}
           {form.direction === 'overpaid' && (
             <fieldset className="span-2" style={{ border: 0, padding: 0, margin: 0 }}>
               <legend className="small">What was too high</legend>
-              <label className="check"><input type="radio" name="basis" checked={form.basis === 'gross'} onChange={() => set('basis', 'gross')} /> Gross pay (for example a bonus paid twice): the gross amount is taken back and counts as negative pay for the year, so tax worked out on the year so far (UK, China, Malaysia, Thailand, Turkey) is refunded in the next payslip</label>
+              <label className="check"><input type="radio" name="basis" checked={form.basis === 'gross'} onChange={() => set('basis', 'gross')} /> Gross pay (for example a bonus paid twice): the gross amount is taken back and its tax refunded. Where tax is worked out on the year so far (UK, China, Malaysia, Thailand, Turkey) the next payslip does it; elsewhere, pick the wrong run above and the tax on it is refunded with the recovery</label>
               <label className="check"><input type="radio" name="basis" checked={form.basis === 'net'} onChange={() => set('basis', 'net')} /> Only take-home pay (for example a deduction was missed): that amount is taken back, tax is not changed</label>
             </fieldset>
           )}
-          <label>{form.direction === 'underpaid' ? 'Gross amount to pay' : 'Amount to take back'}
+          <label>{form.direction === 'underpaid' ? (form.basis === 'net' ? 'Take-home amount to pay' : 'Gross amount to pay') : 'Amount to take back'}
             <input required type="number" min="0.01" step="0.01" value={form.amount} onChange={(e) => set('amount', e.target.value)} />
           </label>
           <label>What it is for
