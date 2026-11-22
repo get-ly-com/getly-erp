@@ -1,3 +1,4 @@
+import type React from 'react';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { celebrate } from '@/components/Celebrate';
@@ -342,7 +343,7 @@ export function IdeaDrawer({ idea, loading, error, canDecide, onClose, onChanged
   const status = idea ? statusOf(idea.status) : null;
   const impact = impactText(idea?.expected_impact);
 
-  let footer: JSX.Element | undefined;
+  let footer: React.JSX.Element | undefined;
   if (idea && decidable && !canDecide) {
     footer = <p className={s.readOnly}><Icon name="info" size={16} />Only owners and admins can approve ideas.</p>;
   } else if (idea && decidable && canDecide) {

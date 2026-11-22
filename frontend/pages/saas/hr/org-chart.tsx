@@ -1,3 +1,4 @@
+import type React from 'react';
 import Link from 'next/link';
 import ErrorNotice from '@/components/ErrorNotice';
 import { useEffect, useState } from 'react';
@@ -40,7 +41,7 @@ function OrgChartApp() {
       || (reportsOf.get(person.id) || []).some((row) => inBranch(row, seen));
   };
 
-  const branch = (person: any, seen: Set<string>): JSX.Element | null => {
+  const branch = (person: any, seen: Set<string>): React.JSX.Element | null => {
     if (seen.has(person.id)) return null;
     seen.add(person.id);
     const reports = (reportsOf.get(person.id) || []).filter((row) => inBranch(row, new Set(seen)));

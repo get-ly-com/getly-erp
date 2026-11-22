@@ -18,7 +18,7 @@ const sans = Instrument_Sans({ subsets: ['latin'], display: 'swap', variable: '-
 function RouteProgress() {
   const router = useRouter();
   const [state, setState] = useState<'idle' | 'loading' | 'done'>('idle');
-  const timer = useRef<ReturnType<typeof setTimeout>>();
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   useEffect(() => {
     const start = (url: string, { shallow }: { shallow: boolean }) => {

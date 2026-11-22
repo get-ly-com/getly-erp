@@ -1,3 +1,4 @@
+import type React from 'react';
 import Link from 'next/link';
 import Segmented from '@/components/ui/Segmented';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -245,7 +246,7 @@ function ExpensesApp() {
 }
 
 function ClaimTable({ rows, onReceipt, actions, select }: {
-  rows: any[]; onReceipt: (claim: any) => void; actions?: (claim: any) => JSX.Element;
+  rows: any[]; onReceipt: (claim: any) => void; actions?: (claim: any) => React.JSX.Element;
   select?: { chosen: string[]; setChosen: (ids: string[]) => void };
 }) {
   return (

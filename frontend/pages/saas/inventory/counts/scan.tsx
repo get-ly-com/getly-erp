@@ -163,7 +163,7 @@ function Counter({ count }: { count: string }) {
   const [sendState, setSendState] = useState<'' | 'sending' | 'failed'>('');
   const [savedAt, setSavedAt] = useState(0);
   const box = useRef<HTMLInputElement>(null);
-  const sendTimer = useRef<number>();
+  const sendTimer = useRef<number>(undefined);
   const lastRefresh = useRef(0);
 
   // Section remembered per count on this phone

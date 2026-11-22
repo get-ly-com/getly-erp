@@ -47,7 +47,7 @@ const ICONS: Record<Tone, string> = { success: 'paid', error: 'error', info: 'in
 function ToastCard({ item }: { item: Item }) {
   // Errors and toasts with an action stay a little longer, so there is time to read or undo
   const duration = item.duration ?? (item.tone === 'error' || item.action ? 7000 : 4500);
-  const timer = useRef<ReturnType<typeof setTimeout>>();
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const start = () => {
     clearTimeout(timer.current);
     if (duration > 0) timer.current = setTimeout(() => dismiss(item.id), duration);

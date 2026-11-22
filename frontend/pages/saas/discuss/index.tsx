@@ -69,7 +69,7 @@ function DiscussApp() {
   const [filter, setFilter] = useState('');
   const [view, setView] = useState<'all' | 'unread' | 'mentions'>('all');
   const seqRef = useRef(0);
-  const homeTimer = useRef<ReturnType<typeof setTimeout>>();
+  const homeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const people = useMemo(() => new Map<string, Person>((home?.people || []).map((p) => [p.user_id, p])), [home?.people]);
   const me = home?.me || '';

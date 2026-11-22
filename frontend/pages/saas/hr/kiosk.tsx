@@ -21,7 +21,7 @@ export default function Kiosk() {
   // A clock in or out that just worked: a big tick, the name and the time
   const [done, setDone] = useState<{ in: boolean; name: string; at: string; hours: string } | null>(null);
   const [busy, setBusy] = useState(false);
-  const reset = useRef<ReturnType<typeof setTimeout>>();
+  const reset = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   useEffect(() => {
     getSupabase().auth.getSession().then(({ data }) => setReady(Boolean(data.session)));
