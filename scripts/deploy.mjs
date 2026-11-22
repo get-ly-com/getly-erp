@@ -9,7 +9,7 @@
 // public.role_tests_gate(p_key) with the site's public key and the private ROLE_TESTS_KEY from
 // frontend/.env.local: no database password or service key is needed on this machine. If any check fails, nothing is deployed.
 import { execSync } from 'node:child_process';
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmdirSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -94,9 +94,22 @@ async function main() {
     execSync(`git worktree add --detach "${dir}" HEAD`, { cwd: root, stdio: 'ignore' });
     mkdirSync(join(dir, '.vercel'), { recursive: true });
     copyFileSync(join(root, '.vercel', 'project.json'), join(dir, '.vercel', 'project.json'));
+    // Type-check exactly what will ship, using the installed packages (a junction, nothing is copied).
+    // Catches a committed file that imports something not committed, in a minute instead of a failed Vercel build.
+    symlinkSync(join(root, 'node_modules'), join(dir, 'node_modules'), 'junction');
+    console.log(`Type-checking committed HEAD ${head}…`);
+    try {
+      execSync(`"${join(root, 'node_modules', '.bin', 'tsc')}" --noEmit -p frontend --incremental false`, { cwd: dir, stdio: 'pipe' });
+    } catch (err) {
+      const out = String(err.stdout || '') + String(err.stderr || '');
+      console.error(`Type check of committed code failed. Not deploying:\n${out.split('\n').filter((l) => l.includes('error TS')).slice(0, 15).join('\n')}`);
+      return 1;
+    }
     console.log(`Deploying committed HEAD ${head} to production…`);
     execSync('vercel deploy --prod --yes --archive=tgz', { cwd: dir, stdio: 'inherit' });
   } finally {
+    // Remove the node_modules junction itself first, so nothing below can ever reach the real packages
+    try { rmdirSync(join(dir, 'node_modules')); } catch { /* not created */ }
     try { execSync(`git worktree remove --force "${dir}"`, { cwd: root, stdio: 'ignore' }); } catch { rmSync(dir, { recursive: true, force: true }); }
     try { if (readLock()?.pid === process.pid) unlinkSync(lockFile); } catch { /* already gone */ }
   }
