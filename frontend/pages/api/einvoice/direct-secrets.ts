@@ -8,7 +8,8 @@ import { handle, HttpError, isUuid, srv, userClient } from '@/lib/zatca/server';
 const ALLOWED: Record<string, string[]> = {
   eta: ['client_id', 'client_secret', 'signer_token', 'signing_key', 'pos_key'],
   etims: ['cmc_key'],
-  verifactu: ['cert_pfx', 'cert_password']
+  verifactu: ['cert_pfx', 'cert_password'],
+  mydata: ['user_id', 'subscription_key']
 };
 
 export default handle(async (req: NextApiRequest, res: NextApiResponse) => {
