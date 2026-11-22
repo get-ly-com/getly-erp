@@ -28,6 +28,10 @@
 --               look; someone outside the company cannot read calls, the inbox, custom fields or export
 --               rows; the owner can open export, succession and enrolment admin; anon cannot execute
 --               any private function from these screens (820 removed PUBLIC execute)
+--   Added in migration 1139 (sysadmin.role_tests_chat_privacy):
+--   Team chat   a direct message stays with the two people in it: someone else in the company gets
+--               nothing from message search, Mentions (even when @mentioned), file access or joining;
+--               the member still finds it; chat tables keep RLS on with members-only read rules
 
 -- The suite now lives in the database (migration 486, redefined in 488, extended in 610: sysadmin.role_tests_body) so it runs before every
 -- deploy (node scripts/deploy.mjs) and every hour. Run it now and see the result:
