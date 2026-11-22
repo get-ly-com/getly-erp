@@ -1,5 +1,5 @@
 import { useRouter } from 'next/router';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import AnalyticsNav from '@/components/AnalyticsNav';
 import AppShell, { useAccount } from '@/components/AppShell';
 import Drawer from '@/components/Drawer';
@@ -51,6 +51,34 @@ const RACI = [['r', 'Responsible'], ['a', 'Accountable'], ['c', 'Consulted'], ['
 
 const fmt = (v: number | null | undefined) => v === null || v === undefined ? '' : Math.abs(v) >= 1000 ? Math.round(v).toLocaleString() : String(Math.round(v * 100) / 100);
 
+// Speed: frameworks already opened are kept in memory and in this tab's sessionStorage (per company), shown at once and
+// refreshed quietly; hovering a framework in the list fetches it ahead; switching keeps the old board up until the new
+// one arrives. The database side takes a few ms; nearly all the wait is the network round trip.
+const memo = new Map<string, Framework>();
+const inflight = new Map<string, Promise<Framework>>();
+const KEEP = 'getly.toolkit.v1';
+const readStore = (tenant: string): { list?: Summary[]; fws?: Record<string, Framework> } => {
+  try { const v = JSON.parse(sessionStorage.getItem(`${KEEP}.${tenant}`) || '{}'); return v && typeof v === 'object' ? v : {}; } catch { return {}; }
+};
+const writeStore = (tenant: string, patch: { list?: Summary[]; fw?: Framework }) => {
+  try {
+    const v = readStore(tenant);
+    if (patch.list) v.list = patch.list;
+    if (patch.fw) v.fws = { ...(v.fws || {}), [patch.fw.key]: patch.fw };
+    sessionStorage.setItem(`${KEEP}.${tenant}`, JSON.stringify(v));
+  } catch { /* storage full or blocked: the page still works, just without the head start */ }
+};
+const cachedFw = (tenant: string, key: string): Framework | null => memo.get(`${tenant}|${key}`) || readStore(tenant).fws?.[key] || null;
+const fetchFw = (tenant: string, key: string, force = false): Promise<Framework> => {
+  const id = `${tenant}|${key}`;
+  if (!force && inflight.has(id)) return inflight.get(id)!;
+  const run = rpc<Framework>('analytics', 'framework', { p_key: key })
+    .then((r) => { memo.set(id, r); writeStore(tenant, { fw: r }); return r; })
+    .finally(() => { if (inflight.get(id) === run) inflight.delete(id); });
+  inflight.set(id, run);
+  return run;
+};
+
 export default function ToolkitPage() {
   return <AppShell><Toolkit /></AppShell>;
 }
@@ -65,13 +93,32 @@ function Toolkit() {
   const busy = useSubmit();
   const key = typeof router.query.f === 'string' ? router.query.f : 'swot';
 
-  const loadList = useCallback(() => rpc<{ frameworks: Summary[] }>('analytics', 'frameworks').then((r) => setList(r.frameworks)).catch((err) => setError(err.message)), []);
-  const loadFw = useCallback(() => rpc<Framework>('analytics', 'framework', { p_key: key }).then((r) => { setFw(r); setError(''); }).catch((err) => setError(err.message)), [key]);
-  useEffect(() => { if (account?.tenantId) loadList(); }, [account?.tenantId, loadList]);
-  useEffect(() => { if (account?.tenantId && router.isReady) { setFw(null); loadFw(); } }, [account?.tenantId, router.isReady, loadFw]);
+  const tenant = account?.tenantId || '';
+  const current = useRef(key);
+  current.current = key;
+  const loadList = useCallback(() => rpc<{ frameworks: Summary[] }>('analytics', 'frameworks')
+    .then((r) => { setList(r.frameworks); if (tenant) writeStore(tenant, { list: r.frameworks }); }).catch((err) => setError(err.message)), [tenant]);
+  const loadFw = useCallback((force = false) => {
+    if (!tenant) return;
+    fetchFw(tenant, key, force).then((r) => { if (current.current === r.key) { setFw(r); setError(''); } })
+      .catch((err) => { if (current.current === key) setError(err.message); });
+  }, [tenant, key]);
+  useEffect(() => {
+    if (!tenant) return;
+    const kept = readStore(tenant).list;
+    if (kept) setList((l) => l || kept);
+    loadList();
+  }, [tenant, loadList]);
+  useEffect(() => {
+    if (!tenant || !router.isReady) return;
+    const hit = cachedFw(tenant, key);
+    if (hit) setFw(hit);
+    loadFw();
+  }, [tenant, router.isReady, key, loadFw]);
+  const prefetch = (k: string) => { if (tenant && !memo.has(`${tenant}|${k}`)) fetchFw(tenant, k).catch(() => undefined); };
 
   const pick = (k: string) => router.push({ pathname: router.pathname, query: { f: k } }, undefined, { shallow: true });
-  const reload = () => { loadFw(); loadList(); };
+  const reload = () => { loadFw(true); loadList(); };
 
   const save = async (row: Record<string, any>) => rpc<{ id: string }>('analytics', 'framework_item_save', { p_row: { framework: key, ...row } });
 
@@ -122,7 +169,9 @@ function Toolkit() {
   });
   const add = (section: string, parent_id = '') => setDraft({ id: '', section, parent_id, title: '', note: '', score: '', score2: '', extra: {} });
 
-  const current = list?.find((x) => x.key === key);
+  const picked = list?.find((x) => x.key === key);
+  // the old board stays up (dimmed, not clickable) until the newly picked framework arrives
+  const stale = !!fw && fw.key !== key;
 
   return (
     <div className="stack">
@@ -150,7 +199,7 @@ function Toolkit() {
             <div key={fam.key} className={f.family}>
               <p className={f.familyName}>{fam.name}</p>
               {(list || []).filter((x) => x.family === fam.key).map((x) => (
-                <button key={x.key} type="button" className={`${f.pick} ${x.key === key ? f.on : ''}`} aria-current={x.key === key ? 'page' : undefined} onClick={() => pick(x.key)}>
+                <button key={x.key} type="button" className={`${f.pick} ${x.key === key ? f.on : ''}`} aria-current={x.key === key ? 'page' : undefined} onClick={() => pick(x.key)} onMouseEnter={() => prefetch(x.key)} onFocus={() => prefetch(x.key)}>
                   <span>{x.name}</span>{x.items > 0 && <span className={f.count}>{x.items}</span>}
                 </button>
               ))}
@@ -160,12 +209,12 @@ function Toolkit() {
 
         <div className="stack">
           {error && <ErrorNotice message={error} onRetry={reload} />}
-          {!fw ? (!error && <Card title={current?.name || 'Loading'}><p className="muted">Working it out from your books…</p></Card>) : (
-            <>
+          {!fw ? (!error && <Card title={picked?.name || 'Loading'}><p className="muted">Working it out from your books…</p></Card>) : (
+            <div className={`stack ${stale ? f.dim : ''}`} aria-busy={stale}>
               <div className={f.head}>
-                <h2>{fw.name}</h2>
-                <p className={f.purpose}>{fw.purpose}</p>
-                <p className={f.how}>{fw.how}</p>
+                <h2>{stale ? `${picked?.name || 'Loading'}…` : fw.name}</h2>
+                <p className={f.purpose}>{stale ? picked?.purpose : fw.purpose}</p>
+                {!stale && <p className={f.how}>{fw.how}</p>}
               </div>
 
               <Card title="Your board" aside={fw.can_edit && fw.layout !== 'quad' && fw.layout !== 'columns' && (
@@ -200,7 +249,7 @@ function Toolkit() {
                 )}
                 <p className="muted small" style={{ marginTop: 12 }}>Worked out by fixed rules from your ledger, invoices, bills, team, the competitors and market facts you entered, and your country pack. Nothing is looked up outside and no AI is used.</p>
               </Card>
-            </>
+            </div>
           )}
         </div>
       </div>

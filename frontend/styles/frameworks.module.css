@@ -96,3 +96,6 @@ button.item:hover { background: var(--hover); }
   margin-bottom: var(--s-3); padding: 8px 12px; border-radius: var(--r-md);
   background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
 }
+
+/* old board while the newly picked framework loads */
+.dim > :not(:first-child) { opacity: .45; pointer-events: none; transition: opacity var(--dur-2) var(--ease-out); }
