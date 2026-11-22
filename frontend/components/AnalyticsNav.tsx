@@ -16,6 +16,7 @@ export const SECTIONS = [
   { name: 'Pricing', path: '/saas/analytics/pricing' },
   { name: 'Staff', path: '/saas/analytics/staff' },
   { name: 'Growth', path: '/saas/analytics/growth' },
+  { name: 'Go-live', path: '/saas/analytics/go-live' },
   { name: 'Toolkit', path: '/saas/analytics/toolkit' },
   { name: 'Goals', path: '/saas/analytics/goals' },
   { name: 'History', path: '/saas/analytics/history' },
