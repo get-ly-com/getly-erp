@@ -110,7 +110,12 @@ async function main() {
   } finally {
     // Remove the node_modules junction itself first, so nothing below can ever reach the real packages
     try { rmdirSync(join(dir, 'node_modules')); } catch { /* not created */ }
-    try { execSync(`git worktree remove --force "${dir}"`, { cwd: root, stdio: 'ignore' }); } catch { rmSync(dir, { recursive: true, force: true }); }
+    // Windows often keeps the folder locked for a moment after the upload: retry before giving up
+    for (let attempt = 0; attempt < 5; attempt++) {
+      try { execSync(`git worktree remove --force "${dir}"`, { cwd: root, stdio: 'ignore' }); break; } catch { /* try plain delete */ }
+      try { rmSync(dir, { recursive: true, force: true }); try { execSync('git worktree prune', { cwd: root, stdio: 'ignore' }); } catch { /* ok */ } break; } catch { /* locked */ }
+      await new Promise((r) => setTimeout(r, 3000));
+    }
     try { if (readLock()?.pid === process.pid) unlinkSync(lockFile); } catch { /* already gone */ }
   }
   return 0;
