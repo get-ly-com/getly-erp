@@ -10,7 +10,7 @@ import c from '@/styles/ceo.module.css';
 // opportunities, each with an owner, a due date and a target that is measured from the books every time it opens.
 
 type Item = {
-  id: string; key: string; source: 'alert' | 'books' | 'cash' | 'opportunity' | 'ops'; title: string; why: string | null; steps: string[];
+  id: string; key: string; source: 'alert' | 'books' | 'cash' | 'opportunity' | 'ops' | 'report'; title: string; why: string | null; steps: string[];
   metric: string | null; direction: 'up' | 'down' | null; baseline: number | null; target: number | null; impact: number | null;
   priority: number; due_on: string | null; owner: string | null; owner_email: string | null; suggested_owner?: string | null; suggested_email?: string | null;
   status: 'open' | 'in_progress' | 'done' | 'dropped'; auto_closed: boolean; link: string | null; done_at: string | null;
@@ -20,7 +20,7 @@ type Item = {
 type Plan = { can_act: boolean; base: string; built_at: string | null; members: { id: string; email: string }[]; items: Item[] };
 
 const STATUS: Record<Item['status'], string> = { open: 'Not started', in_progress: 'In progress', done: 'Done', dropped: 'Dropped' };
-const SOURCE: Record<Item['source'], string> = { alert: 'Number off target', books: 'Books', cash: 'Cash', opportunity: 'Opportunity', ops: 'Operations' };
+const SOURCE: Record<Item['source'], string> = { alert: 'Number off target', books: 'Books', cash: 'Cash', opportunity: 'Opportunity', ops: 'Operations', report: 'From a report' };
 // Which actions belong to the CFO's and the COO's part of the plan
 const FIN_METRICS = ['cash_runway_months', 'net_margin_pct', 'ar_overdue_pct', 'dso_days', 'cash_balance', 'monthly_burn', 'ap_overdue'];
 const inScope = (it: Item, scope: 'all' | 'finance' | 'ops') => scope === 'all' ? true

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
+import AddToPlan from '@/components/AddToPlan';
 import AnalyticsNav from '@/components/AnalyticsNav';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
@@ -95,6 +96,7 @@ function Report({ d }: { d: Plan }) {
           </div>
           {f.list.length > 10 && <p className="muted small">And {f.list.length - 10} more.</p>}
           <ul>{f.actions.map((a) => <li key={a}>{a}</li>)}</ul>
+          <AddToPlan item={{ report: 'cost_cut', fkey: f.key, title: f.title, why: f.how, steps: f.actions, impact: f.money, link: '/saas/analytics/cost-cut' }} />
         </Card>
       ))}
       {clear.length > 0 && (

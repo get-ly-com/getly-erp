@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
+import AddToPlan from '@/components/AddToPlan';
 import AnalyticsNav from '@/components/AnalyticsNav';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
@@ -155,6 +156,7 @@ function Report({ d }: { d: Result }) {
       {d.actions.length > 0 && (
         <Card title="What to do next" aside={<span className="muted small">Biggest money first</span>}>
           <ol>{d.actions.map((a) => <li key={a.step}>{a.step}{a.money !== null && <span className="muted small"> ({cur(a.money)})</span>}</li>)}</ol>
+          <AddToPlan item={{ report: 'growth', fkey: 'growth_actions', title: 'Growth actions for the next 90 days', steps: d.actions.map((a) => a.step), link: '/saas/analytics/growth', days: 90, metric: 'revenue_growth_pct', direction: 'up', target: 10 }} />
         </Card>
       )}
 

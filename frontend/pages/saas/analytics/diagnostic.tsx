@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
+import AddToPlan from '@/components/AddToPlan';
 import AnalyticsNav from '@/components/AnalyticsNav';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
@@ -25,6 +26,10 @@ type Diagnostic = {
 const FRAMEWORK: Record<string, [string, string]> = {
   late_customers: ['KPI tree', 'kpi_tree'], very_late: ['Root cause analysis', 'rca'], early_bills: ['Value chain', 'value_chain'],
   slow_stock: ['BCG matrix', 'bcg'], profit_leak: ['Root cause analysis', 'rca'], concentration: ['GE-McKinsey nine-box', 'ge_nine_box']
+};
+const MEASURE: Record<string, { metric: 'ar_overdue' | 'top_customer_share_pct'; direction: 'down'; target?: number }> = {
+  late_customers: { metric: 'ar_overdue', direction: 'down' }, very_late: { metric: 'ar_overdue', direction: 'down' },
+  concentration: { metric: 'top_customer_share_pct', direction: 'down', target: 25 }
 };
 const days = (v: number | null | undefined) => (v === null || v === undefined ? '—' : `${v} days`);
 
@@ -99,6 +104,7 @@ function Report({ d }: { d: Diagnostic }) {
               </table>
             )}
             <ul>{f.actions.map((a) => <li key={a}>{a}</li>)}</ul>
+            <AddToPlan item={{ report: 'diagnostic', fkey: f.key, title: f.title, why: f.detail, steps: f.actions, impact: f.kind === 'risk' ? null : f.money, link: '/saas/analytics/diagnostic', ...MEASURE[f.key] }} />
             {FRAMEWORK[f.key] && <p className="small no-print">Dig deeper: <Link href={`/saas/analytics/toolkit?f=${FRAMEWORK[f.key][1]}`}>{FRAMEWORK[f.key][0]}</Link></p>}
           </Card>
         ))}

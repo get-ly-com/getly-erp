@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
+import AddToPlan from '@/components/AddToPlan';
 import AnalyticsNav from '@/components/AnalyticsNav';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
@@ -96,6 +97,7 @@ function Report({ d }: { d: Result }) {
           {f.key === 'spread' && <Table head={['Line', 'Customer', 'Invoice', 'Usual price', 'Charged', 'Given away']}
             rows={(f.list || []).map((r) => [r.line, r.customer, r.invoice, cur(r.usual), cur(r.charged), cur(r.given)])} />}
           <ul>{f.actions.map((a) => <li key={a}>{a}</li>)}</ul>
+          <AddToPlan item={{ report: 'pricing', fkey: f.key, title: f.title, why: f.how, steps: f.actions, impact: f.money, link: '/saas/analytics/pricing' }} />
         </Card>
       ))}
       {clear.length > 0 && (

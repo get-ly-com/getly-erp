@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
+import AddToPlan from '@/components/AddToPlan';
 import AnalyticsNav from '@/components/AnalyticsNav';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
@@ -106,6 +107,7 @@ function Report({ d }: { d: Result }) {
               ))}
             </tbody>
           </table>
+          <AddToPlan item={{ report: 'staff', fkey: 'spans', title: 'Review managers with too few or too many people', steps: [...stretched, ...narrow].map((s) => `${s.manager}: ${s.reports} direct reports`), link: '/saas/analytics/staff', days: 60 }} />
         </Card>
       )}
 
@@ -115,6 +117,7 @@ function Report({ d }: { d: Result }) {
           <table className="table">
             <tbody>{d.overtime.map((r) => <tr key={r.person}><td>{r.person}<div className="muted small">{r.title || 'No job title'}</div></td><td style={{ textAlign: 'right' }}>{cur(r.overtime)}</td><td style={{ textAlign: 'right' }}>{r.pct}% of base pay</td></tr>)}</tbody>
           </table>
+          <AddToPlan item={{ report: 'staff', fkey: 'overtime', title: 'Bring steady overtime down', why: `${cur(t.overtime_12m)} overtime paid in 12 months.`, steps: ['Check whether one more hire costs less than the overtime', 'Spread work across the team', 'Approve overtime in advance'], impact: t.overtime_12m, link: '/saas/analytics/staff', days: 60 }} />
         </Card>
       )}
 
@@ -125,6 +128,7 @@ function Report({ d }: { d: Result }) {
             <thead><tr><th>Person</th><th style={{ textAlign: 'right' }}>A month</th><th style={{ textAlign: 'right' }}>Middle for the job</th><th style={{ textAlign: 'right' }}>Difference</th></tr></thead>
             <tbody>{d.outliers.map((r) => <tr key={r.person}><td>{r.person}<div className="muted small">{r.title}</div></td><td style={{ textAlign: 'right' }}>{cur(r.monthly)}</td><td style={{ textAlign: 'right' }}>{cur(r.middle)}</td><td style={{ textAlign: 'right' }}>{r.diff_pct > 0 ? '+' : ''}{r.diff_pct}%</td></tr>)}</tbody>
           </table>
+          <AddToPlan item={{ report: 'staff', fkey: 'pay_outliers', title: 'Check pay that is out of line with the same job', steps: d.outliers.map((r) => `${r.person} (${r.title}): ${r.diff_pct > 0 ? '+' : ''}${r.diff_pct}% against the middle`), link: '/saas/analytics/staff', days: 60 }} />
         </Card>
       )}
 

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import AddToPlan from '@/components/AddToPlan';
 import AnalyticsNav from '@/components/AnalyticsNav';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
@@ -114,6 +115,7 @@ function Report({ d, rows, rate, setRate, group, setGroup, sort, setSort }: {
               </li>
             ))}
           </ul>
+          <AddToPlan item={{ report: 'customer_profit', fkey: 'losing_customers', title: 'Fix or reprice the customers who cost us money', why: `${t.losing ?? 0} customers lost ${cur(t.losing_amount)} in the last 12 months.`, steps: losers.map((r) => `${r.customer}: review price, terms and cost to serve`), impact: t.losing_amount ?? null, link: '/saas/analytics/customer-profit' }} />
         </Card>
       )}
 
