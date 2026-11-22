@@ -71,11 +71,11 @@ async function main() {
     if (!res.ok) throw new Error(rep?.message || `HTTP ${res.status}`);
     if (!rep.ok) {
       console.error(`Report tests FAILED: ${rep.passed} passed, ${rep.failed} failed:`);
-      for (const f of rep.failures) console.error(`  - ${f.report}: ${f.check}${f.error ? ` (${f.error})` : ''} [company ${f.company}]`);
+      for (const f of rep.failures) console.error(`  - ${f.report}: ${f.check}${f.error ? ` (${f.error})` : ''}${f.company ? ` [company ${f.company}]` : ''}`);
       console.error('Not deploying. Fix these first.');
       return 1;
     }
-    console.log(`Report tests: all ${rep.passed} passed across ${rep.companies} companies.`);
+    console.log(`Report and payroll tests: all ${rep.passed} passed across ${rep.companies} companies and ${rep.countries ?? 0} payroll countries.`);
   } catch (err) {
     console.error(`Report tests: could not run (${err.message}). Not deploying.`);
     return 1;
