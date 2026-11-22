@@ -10,6 +10,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import { CsvImport, date, Figures, FormButton, opts, pct, qty, Table, Tabs, useAct, useOverview } from '@/components/ResKit';
 import { today } from '@/lib/api';
 import { rpc } from '@/lib/db';
+import WeighbridgeSerial from '@/components/WeighbridgeSerial';
 
 // Mining and quarrying: grade control and mine-to-mill reconciliation, the explosives magazine register,
 // the mine plan against actual, and weighbridge tickets. Reserves, royalty and HSE returns are on Reserves and returns.
@@ -196,6 +197,7 @@ function Weighbridge({ d, reload }: P) {
   const [post, setPost] = useState({ site: '', from: today().slice(0, 8) + '01', to: today() });
   return (
     <div className="stack">
+      <WeighbridgeSerial sites={d.sites || []} customers={d.customers || []} onSaved={reload} />
       <div className="card stack">
         <h3 style={{ margin: 0 }}>Bring in tickets</h3>
         <p className="muted">Export the day's tickets from the weighbridge software as CSV. Tickets already loaded are skipped.</p>
@@ -224,7 +226,7 @@ function Weighbridge({ d, reload }: P) {
         cols={[['Ticket', (t) => t.ticket_no], ['Weighed', (t) => String(t.weighed_at).replace('T', ' ').slice(0, 16), undefined, true], ['Site', (t) => t.site, undefined, true], ['Direction', (t) => t.direction],
           ['Vehicle', (t) => t.vehicle || '—', undefined, true], ['Customer', (t) => t.customer || '—', undefined, true], ['Net (t)', (t) => qty(Number(t.net_kg) / 1000), 'right'], ['From', (t) => t.source, undefined, true],
           ['', (t) => t.production_id ? <span className="badge">In production</span> : <button className="link" disabled={busy} aria-busy={busy || undefined} onClick={() => act(() => rpc('mfg', 'mn_weigh_remove', { p_id: t.id }), 'Removed', 'Remove this ticket?')}>Remove</button>, 'right']]} />
-      <p className="muted">Direct connections to weighbridge indicators are not built in yet. Use the CSV export, or have the weighbridge software post each weight to a connected device.</p>
+      <p className="muted">Three ways in: connect the indicator to this computer with its cable (above), have a networked indicator or the weighbridge software post weights to a connected device (the on-site connector in Energy → Import also reads Modbus TCP indicators), or upload a CSV.</p>
     </div>
   );
 }

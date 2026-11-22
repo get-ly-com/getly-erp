@@ -10,6 +10,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import { cash, CsvImport, date, FormButton, opts, pct, qty, Table, Tabs, useAct, useOverview } from '@/components/ResKit';
 import { today } from '@/lib/api';
 import { rpc } from '@/lib/db';
+import OnSiteConnector from '@/components/OnSiteConnector';
 
 // Power and renewable energy: time-of-use and stepped tariffs, meter data import, power purchase agreements
 // (capacity payments and indexation), curtailment and availability claims, and renewable certificates / carbon credits.
@@ -148,7 +149,8 @@ function Import({ d, reload }: P) {
             {m.iot_device_id && <button className="link" disabled={busy} aria-busy={busy || undefined} onClick={() => act(() => rpc('mfg', 'en_device_pull', { p_meter: m.id }), (r) => `${r.added} new readings`)}>Fetch now</button>}
           </div>, 'right'],
         ]} />
-      <p className="muted">Your AMR or SCADA system can post readings to the device's web address with its key. Direct connections to vendor head-end systems are not built in yet.</p>
+      <OnSiteConnector meters={d.meters || []} devices={d.devices || []} />
+      <p className="muted">Other ways in: an AMR head-end or SCADA historian can post readings itself to the device’s web address with its key, or export a CSV and upload it above.</p>
     </div>
   );
 }
