@@ -87,10 +87,10 @@ export function buildInvoicesDoc(inv: MdInvoice, settings: MdSettings) {
 }
 
 // ---------------------------------------------------------------- response
-const tag = (xml: string, name: string) => { const m = xml.match(new RegExp(`<(?:[A-Za-z0-9_]+:)?${name}>([\\s\\S]*?)</(?:[A-Za-z0-9_]+:)?${name}>`)); return m ? m[1].trim() : null; };
+const tag = (xml: string, name: string) => { const m = xml.match(new RegExp(`<(?:[A-Za-z0-9_]+:)?${name}(?:\\s[^>]*)?>([\\s\\S]*?)</(?:[A-Za-z0-9_]+:)?${name}>`)); return m ? m[1].trim() : null; };
 export type MdResult = { status: string | null; uid: string | null; mark: string | null; cancellationMark: string | null; qr: string | null; auth: string | null; errors: { code: string; message: string }[] };
 export function parseResponse(xml: string): MdResult {
-  const errors = Array.from(xml.matchAll(/<(?:[A-Za-z0-9_]+:)?error>([\s\S]*?)<\/(?:[A-Za-z0-9_]+:)?error>/g))
+  const errors = Array.from(xml.matchAll(/<(?:[A-Za-z0-9_]+:)?error(?:\s[^>]*)?>([\s\S]*?)<\/(?:[A-Za-z0-9_]+:)?error>/g))
     .map((m) => ({ code: tag(m[1], 'code') || '', message: tag(m[1], 'message') || '' }));
   return { status: tag(xml, 'statusCode'), uid: tag(xml, 'invoiceUid'), mark: tag(xml, 'invoiceMark'), cancellationMark: tag(xml, 'cancellationMark'),
     qr: tag(xml, 'qrUrl'), auth: tag(xml, 'authenticationCode'), errors };

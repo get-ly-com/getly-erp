@@ -9,7 +9,8 @@ const ALLOWED: Record<string, string[]> = {
   eta: ['client_id', 'client_secret', 'signer_token', 'signing_key', 'pos_key'],
   etims: ['cmc_key'],
   verifactu: ['cert_pfx', 'cert_password'],
-  mydata: ['user_id', 'subscription_key']
+  mydata: ['user_id', 'subscription_key'],
+  dian: ['cert_pem', 'key_pem', 'software_pin', 'technical_key']
 };
 
 export default handle(async (req: NextApiRequest, res: NextApiResponse) => {
@@ -26,6 +27,8 @@ export default handle(async (req: NextApiRequest, res: NextApiResponse) => {
     if (k === 'signing_key' && value && !/-----BEGIN (RSA |EC |ENCRYPTED )?PRIVATE KEY-----/.test(value)) throw new HttpError(400, 'The private key must be in PEM format (-----BEGIN PRIVATE KEY-----)');
     if (k === 'signing_key' && /ENCRYPTED/.test(value)) throw new HttpError(400, 'Paste the private key without a password');
     if (k === 'cert_pfx' && value && !/^[A-Za-z0-9+/=\s]+$/.test(value)) throw new HttpError(400, 'Upload the certificate file (.p12 or .pfx)');
+    if (k === 'cert_pem' && value && !value.includes('-----BEGIN CERTIFICATE-----')) throw new HttpError(400, 'Paste the certificate in PEM format (-----BEGIN CERTIFICATE-----)');
+    if (k === 'key_pem' && value && (!/-----BEGIN (RSA )?PRIVATE KEY-----/.test(value) || /ENCRYPTED/.test(value))) throw new HttpError(400, 'Paste the private key in PEM format, without a password (-----BEGIN PRIVATE KEY-----)');
     data[k] = k === 'cert_pfx' ? value.replace(/\s+/g, '') : value;
   }
   const db = userClient(req);

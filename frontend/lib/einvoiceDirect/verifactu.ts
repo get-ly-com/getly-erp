@@ -166,11 +166,11 @@ export const qrUrl = (env: VfEnv, nif: string, number: string, issueDate: string
 };
 
 // ---------------------------------------------------------------- response
-const tag = (xml: string, name: string) => { const m = xml.match(new RegExp(`<(?:[A-Za-z0-9_]+:)?${name}>([\\s\\S]*?)</(?:[A-Za-z0-9_]+:)?${name}>`)); return m ? m[1].trim() : null; };
+const tag = (xml: string, name: string) => { const m = xml.match(new RegExp(`<(?:[A-Za-z0-9_]+:)?${name}(?:\\s[^>]*)?>([\\s\\S]*?)</(?:[A-Za-z0-9_]+:)?${name}>`)); return m ? m[1].trim() : null; };
 export type VfResult = { sent: 'Correcto' | 'ParcialmenteCorrecto' | 'Incorrecto' | null; csv: string | null; lines: { number: string | null; state: string | null; code: string | null; message: string | null }[]; fault: string | null };
 export function parseResponse(xml: string): VfResult {
   const fault = tag(xml, 'faultstring');
-  const lines = Array.from(xml.matchAll(/<(?:[A-Za-z0-9_]+:)?RespuestaLinea>([\s\S]*?)<\/(?:[A-Za-z0-9_]+:)?RespuestaLinea>/g)).map((m) => ({
+  const lines = Array.from(xml.matchAll(/<(?:[A-Za-z0-9_]+:)?RespuestaLinea(?:\s[^>]*)?>([\s\S]*?)<\/(?:[A-Za-z0-9_]+:)?RespuestaLinea>/g)).map((m) => ({
     number: tag(m[1], 'NumSerieFactura'), state: tag(m[1], 'EstadoRegistro'), code: tag(m[1], 'CodigoErrorRegistro'), message: tag(m[1], 'DescripcionErrorRegistro')
   }));
   return { sent: tag(xml, 'EstadoEnvio') as VfResult['sent'], csv: tag(xml, 'CSV'), lines, fault };

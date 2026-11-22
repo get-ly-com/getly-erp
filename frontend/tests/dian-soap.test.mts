@@ -1,0 +1,10 @@
+import fs from 'fs';
+import { envelope, zipBase64, parse } from '../lib/dian/soap.ts';
+const d = process.argv[2];
+const signer = { certPem: fs.readFileSync(d + '/cert.pem', 'utf8'), keyPem: fs.readFileSync(d + '/key.pem', 'utf8') };
+const xml = fs.readFileSync(d + '/fv_b2b.xml', 'utf8');
+const env = envelope('2', 'SendTestSetAsync', [['fileName', 'z09001234560002600000001.zip'], ['contentFile', zipBase64('fv09001234560002600000001.xml', xml)], ['testSetId', '4de36cb4-9973-4ea4-a156-34e909aa24dc']], signer);
+fs.writeFileSync(d + '/soap.xml', env);
+const zip = Buffer.from(zipBase64('a.xml', xml), 'base64'); fs.writeFileSync(d + '/t.zip', zip);
+console.log('envelope bytes', env.length);
+console.log(JSON.stringify(parse('<s:Envelope><s:Body><GetStatusResponse><GetStatusResult xmlns:b="x"><b:ErrorMessage xmlns:c="y"><c:string>Regla: FAJ43b, Rechazo: nombre</c:string></b:ErrorMessage><b:IsValid>false</b:IsValid><b:StatusCode>99</b:StatusCode><b:StatusDescription>Validación contiene errores</b:StatusDescription><b:XmlDocumentKey>abc</b:XmlDocumentKey></GetStatusResult></GetStatusResponse></s:Body></s:Envelope>')));
