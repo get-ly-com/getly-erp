@@ -682,6 +682,7 @@ function GenericRules({ params, currency, list, setList, setParams }: {
 }
 
 const blank = (value: any) => (value === null || value === undefined ? '' : String(value));
+type TaxOptionDef = { key: string; type: 'bool' | 'count' | 'choice'; label: string; default?: string; choices?: [string, string][] };
 
 function ProfileForm({ row, packs, onClose, onSaved }: { row: any; packs: any[]; onClose: () => void; onSaved: () => void }) {
   const profile = row.profile || {};
@@ -697,14 +698,31 @@ function ProfileForm({ row, packs, onClose, onSaved }: { row: any; packs: any[];
   const set = (field: string, value: any) => setForm({ ...form, [field]: value });
   const chosenPack = packs.find((pack) => pack.id === form.rule_pack_id);
   const country = chosenPack?.country || '';
-  const nationalMatters = isGeneric(chosenPack?.params) && chosenPack.params.social.some((line: any) => line.applies && line.applies !== 'all');
+  const generic = isGeneric(chosenPack?.params);
+  const nationalMatters = generic && chosenPack.params.social.some((line: any) => line.applies && line.applies !== 'all');
   const { busy, run } = useSubmit();
+  // Per-employee tax details (migration 1126): what the country asks comes from hr.tax_options_for
+  const [taxOpts, setTaxOpts] = useState<Record<string, any>>(profile.tax_options || {});
+  const [optionDefs, setOptionDefs] = useState<TaxOptionDef[]>([]);
+  useEffect(() => {
+    let live = true;
+    setOptionDefs([]);
+    if (!generic || !country) return;
+    rpc<TaxOptionDef[]>('hr', 'tax_options_for', { p_country: country }, false).then((d) => { if (live) setOptionDefs(Array.isArray(d) ? d : []); }).catch(() => {});
+    return () => { live = false; };
+  }, [country, generic]);
+  const setOpt = (key: string, value: any) => setTaxOpts({ ...taxOpts, [key]: value });
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
     return run(async () => {
       try {
-        await rpc('hr', 'save_payroll_profile', { p_employee: row.employee_id, p_data: form });
+        const tax_options: Record<string, any> = {};
+        for (const [key, value] of Object.entries(taxOpts)) {
+          if (value === '' || value === null || value === undefined || value === false) continue;
+          tax_options[key] = typeof value === 'string' && /^\d+(\.\d+)?$/.test(value) && !optionDefs.some((o) => o.key === key && o.type === 'choice') ? Number(value) : value;
+        }
+        await rpc('hr', 'save_payroll_profile', { p_employee: row.employee_id, p_data: generic ? { ...form, tax_options } : form });
         toast.success('Payroll details saved', { detail: `${fullName(row)}. Recalculate a draft pay run to use them.` });
         onSaved();
       } catch (err: any) {
@@ -754,6 +772,31 @@ function ProfileForm({ row, packs, onClose, onSaved }: { row: any; packs: any[];
             <label>What the deduction is for<input maxLength={80} value={form.regular_deduction_label} onChange={(e) => set('regular_deduction_label', e.target.value)} /></label>
           </div>
         </div>
+        {generic && (
+          <div className={s.section}>
+            <h3>Tax details for this person</h3>
+            <p className="muted small" style={{ margin: 0 }}>Income tax uses these on top of the {countryName(chosenPack)} rules. Leave them blank for the standard case.</p>
+            <div className={s.fields}>
+              {optionDefs.map((o) => (
+                o.type === 'bool' ? (
+                  <label key={o.key} className={s.check}><input type="checkbox" checked={Boolean(taxOpts[o.key])} onChange={(e) => setOpt(o.key, e.target.checked)} /> {o.label}</label>
+                ) : o.type === 'choice' ? (
+                  <label key={o.key}>{o.label}
+                    <select value={taxOpts[o.key] ?? o.default ?? ''} onChange={(e) => setOpt(o.key, e.target.value)}>
+                      {(o.choices || []).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                    </select>
+                  </label>
+                ) : (
+                  <label key={o.key}>{o.label}<input type="number" min="0" max="20" step="1" value={taxOpts[o.key] ?? ''} onChange={(e) => setOpt(o.key, e.target.value)} /></label>
+                )
+              ))}
+              <label>Other deductions or allowances a year<input type="number" min="0" step="0.01" value={taxOpts.extra_deduction ?? ''} onChange={(e) => setOpt('extra_deduction', e.target.value)} />
+                <span className={s.fieldHint}>Taken off taxable income, for example a relief the tax office granted</span></label>
+              <label>Other tax credits a year<input type="number" min="0" step="0.01" value={taxOpts.extra_credit ?? ''} onChange={(e) => setOpt('extra_credit', e.target.value)} />
+                <span className={s.fieldHint}>Taken off the tax itself</span></label>
+            </div>
+          </div>
+        )}
         {country === 'GB' && (
           <div className={s.section}>
             <h3>HMRC</h3>
