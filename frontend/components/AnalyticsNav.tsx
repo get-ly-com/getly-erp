@@ -13,6 +13,7 @@ export const SECTIONS = [
   { name: 'Diagnostic', path: '/saas/analytics/diagnostic' },
   { name: 'Customer profit', path: '/saas/analytics/customer-profit' },
   { name: 'Cost cut', path: '/saas/analytics/cost-cut' },
+  { name: 'Pricing', path: '/saas/analytics/pricing' },
   { name: 'Toolkit', path: '/saas/analytics/toolkit' },
   { name: 'Goals', path: '/saas/analytics/goals' },
   { name: 'History', path: '/saas/analytics/history' },
