@@ -22,10 +22,11 @@ export const NS = {
   xades: 'http://uri.etsi.org/01903/v1.3.2#',
   xades141: 'http://uri.etsi.org/01903/v1.4.1#'
 };
-const ROOT_NS: Record<string, string> = {
-  xmlns: NS.inv, 'xmlns:cac': NS.cac, 'xmlns:cbc': NS.cbc, 'xmlns:ds': NS.ds, 'xmlns:ext': NS.ext,
+export const CREDIT_NS = 'urn:oasis:names:specification:ubl:schema:xsd:CreditNote-2';
+const rootNs = (credit: boolean): Record<string, string> => ({
+  xmlns: credit ? CREDIT_NS : NS.inv, 'xmlns:cac': NS.cac, 'xmlns:cbc': NS.cbc, 'xmlns:ds': NS.ds, 'xmlns:ext': NS.ext,
   'xmlns:sts': NS.sts, 'xmlns:xades': NS.xades, 'xmlns:xades141': NS.xades141
-};
+});
 const DIAN_AGENCY = { schemeAgencyID: '195', schemeAgencyName: 'CO, DIAN (Dirección de Impuestos y Aduanas Nacionales)' };
 export const DIAN_NIT = '800197268';           // AuthorizationProviderID (FAB31), DV 4 (FAB34)
 export const POLICY = {
@@ -56,6 +57,13 @@ export type DianInvoice = {
   paymentForm: '1' | '2'; paymentMeans: string; dueDate?: string; lines: DianLine[];
 };
 export type DianSigner = { certPem: string; keyPem: string };
+/** A credit note (Nota Crédito, CustomizationID 20) referring to an invoice DIAN accepted. The reason codes (13.2.7.4) are in
+ *  DIAN's toolbox, not the Anexo: 1 partial return, 2 cancellation, 3 discount, 4 price adjustment, 5 other (UNVERIFIED). */
+export type DianCredit = { reference: { id: string; cufe: string; issueDate: string }; responseCode: '1' | '2' | '3' | '4' | '5'; description: string };
+export const CREDIT_REASONS: Record<DianCredit['responseCode'], string> = {
+  '1': 'Devolución parcial de los bienes y/o no aceptación parcial del servicio', '2': 'Anulación de factura electrónica',
+  '3': 'Rebaja o descuento parcial o total', '4': 'Ajuste de precio', '5': 'Otros'
+};
 
 // ---------------------------------------------------------------- helpers
 const t = (name: string, value: string | number, attrs: Record<string, string> | null = null) => el(name, attrs, String(value));
@@ -87,23 +95,25 @@ export function totals(lines: DianLine[]) {
 }
 
 // ---------------------------------------------------------------- the invoice
-export function buildInvoice(inv: DianInvoice, issuer: DianIssuer, buyer: DianBuyer, num: DianNumbering, sw: DianSoftware, environment: '1' | '2', signer: DianSigner, now = new Date()) {
+export function buildInvoice(inv: DianInvoice, issuer: DianIssuer, buyer: DianBuyer, num: DianNumbering, sw: DianSoftware, environment: '1' | '2', signer: DianSigner, now = new Date(), credit: DianCredit | null = null) {
+  const isCredit = Boolean(credit);
+  const ROOT_NS = rootNs(isCredit);
   if (!/^\d{5,15}$/.test(issuer.nit)) throw new DianBuildError('The company NIT must be digits only, without the check digit.');
   if (!inv.lines.length) throw new DianBuildError('The invoice has no lines.');
   const n = Number(inv.number);
-  if (!Number.isFinite(n) || n < Number(num.from) || n > Number(num.to)) throw new DianBuildError(`Invoice number ${inv.number} is outside the authorised range ${num.from}–${num.to}.`);
-  const id = `${num.prefix}${inv.number}`;
+  if (!isCredit && (!Number.isFinite(n) || n < Number(num.from) || n > Number(num.to))) throw new DianBuildError(`Invoice number ${inv.number} is outside the authorised range ${num.from}–${num.to}.`);
+  const id = isCredit ? inv.number : `${num.prefix}${inv.number}`;
   const tot = totals(inv.lines);
   const buyerId = buyer ? buyer.id : '222222222222';
 
   const cufeIn: CufeInput = { number: id, date: inv.issueDate, time: inv.issueTime, lineTotal: dianAmount(tot.net), iva: dianAmount(tot.vat), inc: '0.00', ica: '0.00',
-    payable: dianAmount(tot.gross), issuerNit: issuer.nit, buyerId, key: num.technicalKey, environment };
+    payable: dianAmount(tot.gross), issuerNit: issuer.nit, buyerId, key: isCredit ? sw.pin : num.technicalKey, environment };   // CUDE uses the software PIN
   const key = cufe(cufeIn);
   const qrUrl = `${QR_BASE[environment]}${key}`;
-  const qrText = `NumFac: ${id}\nFecFac: ${inv.issueDate}\nHorFac: ${inv.issueTime}\nNitFac: ${issuer.nit}\nDocAdq: ${buyerId}\nValFac: ${dianAmount(tot.net)}\nValIva: ${dianAmount(tot.vat)}\nValOtroIm: 0.00\nValTolFac: ${dianAmount(tot.gross)}\nCUFE: ${key}\nQRCode: ${qrUrl}`;
+  const qrText = `NumFac: ${id}\nFecFac: ${inv.issueDate}\nHorFac: ${inv.issueTime}\nNitFac: ${issuer.nit}\nDocAdq: ${buyerId}\nValFac: ${dianAmount(tot.net)}\nValIva: ${dianAmount(tot.vat)}\nValOtroIm: 0.00\nValTolFac: ${dianAmount(tot.gross)}\n${isCredit ? 'CUDE' : 'CUFE'}: ${key}\nQRCode: ${qrUrl}`;
 
   const dianExt = el('sts:DianExtensions', null,
-    el('sts:InvoiceControl', null,
+    isCredit ? null : el('sts:InvoiceControl', null,
       t('sts:InvoiceAuthorization', num.resolution),
       el('sts:AuthorizationPeriod', null, t('cbc:StartDate', num.validFrom), t('cbc:EndDate', num.validTo)),
       el('sts:AuthorizedInvoices', null, t('sts:Prefix', num.prefix), t('sts:From', num.from), t('sts:To', num.to))),
@@ -143,9 +153,9 @@ export function buildInvoice(inv: DianInvoice, issuer: DianIssuer, buyer: DianBu
     ...(subtotals || [el('cac:TaxSubtotal', null, money('cbc:TaxableAmount', base), money('cbc:TaxAmount', vat),
       el('cac:TaxCategory', null, t('cbc:Percent', rate.toFixed(2)), el('cac:TaxScheme', null, t('cbc:ID', '01'), t('cbc:Name', 'IVA'))))]));
 
-  const lines = inv.lines.map((l, i) => el('cac:InvoiceLine', null,
+  const lines = inv.lines.map((l, i) => el(isCredit ? 'cac:CreditNoteLine' : 'cac:InvoiceLine', null,
     t('cbc:ID', i + 1),
-    t('cbc:InvoicedQuantity', String(l.quantity), { unitCode: '94' }),
+    t(isCredit ? 'cbc:CreditedQuantity' : 'cbc:InvoicedQuantity', String(l.quantity), { unitCode: '94' }),
     money('cbc:LineExtensionAmount', l.net),
     taxTotal(l.net, r2(l.net * l.vatRate / 100), l.vatRate),
     el('cac:Item', null, t('cbc:Description', l.description.slice(0, 300) || 'Item'),
@@ -157,12 +167,16 @@ export function buildInvoice(inv: DianInvoice, issuer: DianIssuer, buyer: DianBu
     el('ext:UBLExtension', null, el('ext:ExtensionContent', null, dianExt)),
     el('ext:UBLExtension', null, el('ext:ExtensionContent', null, signature)));
 
-  const body = (signature: El | null) => el('Invoice', ROOT_NS,
+  const body = (signature: El | null) => el(isCredit ? 'CreditNote' : 'Invoice', ROOT_NS,
     extensions(signature),
-    t('cbc:UBLVersionID', 'UBL 2.1'), t('cbc:CustomizationID', '10'), t('cbc:ProfileID', 'DIAN 2.1: Factura Electrónica de Venta'),
-    t('cbc:ProfileExecutionID', environment), t('cbc:ID', id), t('cbc:UUID', key, { schemeID: environment, schemeName: 'CUFE-SHA384' }),
-    t('cbc:IssueDate', inv.issueDate), t('cbc:IssueTime', inv.issueTime), t('cbc:InvoiceTypeCode', '01'),
+    t('cbc:UBLVersionID', 'UBL 2.1'), t('cbc:CustomizationID', isCredit ? '20' : '10'),
+    t('cbc:ProfileID', isCredit ? 'DIAN 2.1: Nota Crédito de Factura Electrónica de Venta' : 'DIAN 2.1: Factura Electrónica de Venta'),
+    t('cbc:ProfileExecutionID', environment), t('cbc:ID', id), t('cbc:UUID', key, { schemeID: environment, schemeName: isCredit ? 'CUDE-SHA384' : 'CUFE-SHA384' }),
+    t('cbc:IssueDate', inv.issueDate), t('cbc:IssueTime', inv.issueTime), isCredit ? t('cbc:CreditNoteTypeCode', '91') : t('cbc:InvoiceTypeCode', '01'),
     t('cbc:DocumentCurrencyCode', 'COP'), t('cbc:LineCountNumeric', inv.lines.length),
+    credit ? el('cac:DiscrepancyResponse', null, t('cbc:ResponseCode', credit.responseCode), t('cbc:Description', credit.description || CREDIT_REASONS[credit.responseCode])) : null,
+    credit ? el('cac:BillingReference', null, el('cac:InvoiceDocumentReference', null, t('cbc:ID', credit.reference.id),
+      t('cbc:UUID', credit.reference.cufe, { schemeName: 'CUFE-SHA384' }), t('cbc:IssueDate', credit.reference.issueDate))) : null,
     supplier, customer,
     el('cac:PaymentMeans', null, t('cbc:ID', inv.paymentForm), t('cbc:PaymentMeansCode', inv.paymentMeans), inv.paymentForm === '2' && inv.dueDate ? t('cbc:PaymentDueDate', inv.dueDate) : null),
     ...(tot.groups.length ? [taxTotal(0, tot.vat, 0, tot.groups.map((g) => el('cac:TaxSubtotal', null, money('cbc:TaxableAmount', g.base), money('cbc:TaxAmount', g.vat),
@@ -171,7 +185,7 @@ export function buildInvoice(inv: DianInvoice, issuer: DianIssuer, buyer: DianBu
       money('cbc:TaxInclusiveAmount', tot.gross), money('cbc:PayableAmount', tot.gross)),
     ...lines);
 
-  const signature = sign(body, sigId, signer, now);
+  const signature = sign(body, sigId, signer, now, ROOT_NS);
   const xml = '<?xml version="1.0" encoding="UTF-8" standalone="no"?>' + serialize(body(signature));
   return { xml, cufe: key, qrUrl, id, totals: tot };
 }
@@ -180,10 +194,11 @@ export function buildInvoice(inv: DianInvoice, issuer: DianIssuer, buyer: DianBu
 // Inclusive C14N of a subtree renders every namespace in scope on its top element; here that is the Invoice root's
 // declarations, so each signed part is serialised with them added.
 const sha256b64 = (s: string | Buffer) => createHash('sha256').update(s).digest('base64');
-const withRootNs = (e: El): El => ({ ...e, attrs: { ...ROOT_NS, ...(e.attrs || {}) } });
+
 const alg = (name: string, uri: string) => el(name, { Algorithm: uri });
 
-function sign(body: (signature: El | null) => El, sigId: string, signer: DianSigner, now: Date): El {
+function sign(body: (signature: El | null) => El, sigId: string, signer: DianSigner, now: Date, ROOT_NS: Record<string, string>): El {
+  const withRootNs = (e: El): El => ({ ...e, attrs: { ...ROOT_NS, ...(e.attrs || {}) } });
   const cert = new X509Certificate(signer.certPem);
   const certB64 = cert.raw.toString('base64');
   const issuerName = cert.issuer.split('\n').reverse().join(', ');
@@ -218,6 +233,6 @@ function sign(body: (signature: El | null) => El, sigId: string, signer: DianSig
     el('ds:Object', null, el('xades:QualifyingProperties', { Target: `#${sigId}` }, signedProps)));
 }
 
-/** fv + NIT (10 digits) + 000 (own software) + yy + 8 hex digits; z for the zip */
-export const fileName = (kind: 'fv' | 'z', nit: string, year: number, counter: number) =>
+/** fv (invoice) or nc (credit note) + NIT (10 digits) + 000 (own software) + yy + 8 hex digits; z for the zip */
+export const fileName = (kind: 'fv' | 'nc' | 'z', nit: string, year: number, counter: number) =>
   `${kind}${nit.padStart(10, '0')}000${String(year % 100).padStart(2, '0')}${counter.toString(16).padStart(8, '0')}.${kind === 'z' ? 'zip' : 'xml'}`;

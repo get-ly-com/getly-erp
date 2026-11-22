@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
 import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
+import DirectCredits from '@/components/DirectCredits';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, formatDate, money } from '@/lib/api';
@@ -16,7 +17,7 @@ type Settings = { afm?: string; branch?: string; series?: string; payment_type?:
 type Profile = { environment: 'sandbox' | 'production'; status: string; settings: Settings; last_check: { ok: boolean; message: string; at: string } | null; secrets: Record<string, boolean> };
 type Submission = { id: string; scheme: string; environment: string; invoice_id: string; number: string; status: string; official_id: string | null; qr: string | null;
   errors: { code: string; message?: string }[]; updated_at: string; customer: string | null; amount: number; currency: string | null };
-type Overview = { role: string; is_demo: boolean; profiles: Record<string, Profile>; submissions: Submission[];
+type Overview = { role: string; is_demo: boolean; profiles: Record<string, Profile>; submissions: Submission[]; credit_notes: any[];
   invoices: { id: string; number: string; customer: string | null; amount: number; currency: string | null; date: string }[] };
 
 const STATUS: Record<string, string> = { valid: 'Accepted (MARK issued)', demo: 'Demo', submitting: 'Sending', rejected: 'Rejected', failed: 'Not sent', cancelled: 'Cancelled' };
@@ -87,7 +88,7 @@ function Screen() {
   if (error) return <div className="stack"><AccountingNav /><ErrorNotice message={error} onRetry={load} /></div>;
   if (!data) return <div className="stack"><AccountingNav /><SkeletonTable /></div>;
   const subs = data.submissions.filter((x) => x.scheme === 'mydata');
-  const sentIds = new Set(subs.filter((x) => ['valid', 'demo'].includes(x.status)).map((x) => x.invoice_id));
+  const sentIds = new Set(subs.filter((x) => (x as any).kind !== 'credit' && ['valid', 'demo', 'queued', 'submitting'].includes(x.status)).map((x) => x.invoice_id));
 
   return (
     <div className="stack">
@@ -122,6 +123,7 @@ function Screen() {
           </label>
           <label>VAT exemption reason for 0% lines (AADE code)<input value={s.exemption_category || ''} disabled={!canManage} inputMode="numeric" placeholder="e.g. 14 for intra-EU supplies" onChange={(e) => setS({ ...s, exemption_category: e.target.value.replace(/\D/g, '') })} /></label>
         </div>
+        <label className="check"><input type="checkbox" checked={Boolean((s as any).auto_send)} disabled={!canManage} onChange={(e) => setS({ ...s, auto_send: e.target.checked } as any)} /> Send automatically: every invoice when it is issued, and credit notes against accepted invoices, with retries (to AADE)</label>
         <label className="check"><input type="checkbox" checked={Boolean(s.b2b_direct)} disabled={!canManage} onChange={(e) => setS({ ...s, b2b_direct: e.target.checked })} /> Send B2B invoices directly (only if AADE allows it for your company)</label>
         <h3>myDATA REST API keys</h3>
         <p className="muted small">From your myDATA REST API registration (test keys from the AADE developer registration, live keys from myAADE). Stored encrypted and never shown again. User name: {p?.secrets?.user_id ? 'saved' : 'not added'}. Subscription key: {p?.secrets?.subscription_key ? 'saved' : 'not added'}.</p>
@@ -151,6 +153,8 @@ function Screen() {
           <button className="primary" disabled={busy || !pick || !canManage} onClick={() => act('send', { invoice_id: pick })}>Send to myDATA</button>
         </div>
       </section>
+
+      <DirectCredits scheme="mydata" credits={data.credit_notes || []} submissions={subs as any} canManage={canManage} onDone={load} />
 
       <section className="card stack">
         <h3>Sent invoices</h3>

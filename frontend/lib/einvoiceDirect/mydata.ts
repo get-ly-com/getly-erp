@@ -33,24 +33,29 @@ export type MdInvoice = {
   issuerVat: string; branch?: number; series: string; number: string; issueDate: string;   // yyyy-mm-dd
   buyer?: { vat: string; country: string; name?: string; street?: string; city?: string; postalCode?: string } | null;
   lines: MdLine[]; paymentType: number; exemptionCategory?: number;
+  credit?: { mark: string } | null;          // a credit note correlated to the invoice AADE gave this MARK
 };
 export type MdSettings = { b2b_direct?: boolean };
 
 /** Which invoice type: 1.1 Greek business, 1.2 EU business, 1.3 outside the EU, 11.1 retail receipt (no buyer) */
-export const invoiceType = (buyer: MdInvoice['buyer']) => !buyer ? '11.1' : buyer.country === 'GR' ? '1.1' : EU.has(buyer.country) ? '1.2' : '1.3';
-const E3: Record<string, string> = { '1.1': 'E3_561_001', '1.2': 'E3_561_005', '1.3': 'E3_561_006', '11.1': 'E3_561_003' };
+/** 1.1 Greek business, 1.2 EU business, 1.3 outside the EU, 11.1 retail receipt; credit notes: 5.1 (correlated) and 11.4 (retail) */
+export const invoiceType = (buyer: MdInvoice['buyer'], credit = false) => credit ? (buyer ? '5.1' : '11.4')
+  : !buyer ? '11.1' : buyer.country === 'GR' ? '1.1' : EU.has(buyer.country) ? '1.2' : '1.3';
+const E3: Record<string, string> = { '1.1': 'E3_561_001', '1.2': 'E3_561_005', '1.3': 'E3_561_006', '11.1': 'E3_561_003', '11.4': 'E3_561_003' };
+const e3For = (type: string, buyer: MdInvoice['buyer']) => type === '5.1' ? E3[invoiceType(buyer)] : E3[type];
 
 export function buildInvoicesDoc(inv: MdInvoice, settings: MdSettings) {
   if (!/^\d{9}$/.test(inv.issuerVat)) throw new MdBuildError('The Greek tax number (ΑΦΜ) is 9 digits.');
   if (!inv.lines.length) throw new MdBuildError('The invoice has no lines.');
-  const type = invoiceType(inv.buyer);
-  if (type !== '11.1' && !settings.b2b_direct) {
+  const type = invoiceType(inv.buyer, Boolean(inv.credit));
+  if (inv.credit && !/^\d{1,20}$/.test(inv.credit.mark)) throw new MdBuildError('The original invoice has no MARK from AADE, so the credit note cannot refer to it.');
+  if (type !== '11.1' && type !== '11.4' && !settings.b2b_direct) {
     throw new MdBuildError('Business invoices (B2B) are set to go through a certified e-invoicing provider. If AADE allows your company to send them directly, turn on "Send B2B invoices directly" in the myDATA settings.');
   }
-  if (inv.buyer && type !== '1.1' && (!inv.buyer.name || !inv.buyer.city || !inv.buyer.postalCode)) {
+  if (inv.buyer && inv.buyer.country !== 'GR' && (!inv.buyer.name || !inv.buyer.city || !inv.buyer.postalCode)) {
     throw new MdBuildError('A foreign customer needs a name, city and postal code on the invoice.');
   }
-  const e3 = E3[type];
+  const e3 = e3For(type, inv.buyer);
   const details: string[] = []; const sums = new Map<string, number>();
   let net = 0; let vat = 0;
   inv.lines.forEach((l, i) => {
@@ -75,7 +80,7 @@ export function buildInvoicesDoc(inv: MdInvoice, settings: MdSettings) {
     + `<InvoicesDoc xmlns="${NS_INV}" xmlns:icls="${NS_ICLS}"><invoice>`
     + `<issuer><vatNumber>${inv.issuerVat}</vatNumber><country>GR</country><branch>${inv.branch || 0}</branch></issuer>`
     + (inv.buyer ? `<counterpart>${party(inv.buyer)}</counterpart>` : '')
-    + `<invoiceHeader><series>${esc(inv.series.slice(0, 50))}</series><aa>${esc(inv.number.slice(0, 50))}</aa><issueDate>${inv.issueDate.slice(0, 10)}</issueDate><invoiceType>${type}</invoiceType><currency>EUR</currency></invoiceHeader>`
+    + `<invoiceHeader><series>${esc(inv.series.slice(0, 50))}</series><aa>${esc(inv.number.slice(0, 50))}</aa><issueDate>${inv.issueDate.slice(0, 10)}</issueDate><invoiceType>${type}</invoiceType><currency>EUR</currency>${inv.credit ? `<correlatedInvoices>${inv.credit.mark}</correlatedInvoices>` : ''}</invoiceHeader>`
     + `<paymentMethods><paymentMethodDetails><type>${inv.paymentType}</type><amount>${amt(gross)}</amount></paymentMethodDetails></paymentMethods>`
     + details.join('')
     + '<invoiceSummary>'

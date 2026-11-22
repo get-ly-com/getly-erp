@@ -15,3 +15,9 @@ const b = buildInvoice({ number: '990000002', issueDate: '2026-11-22', issueTime
   lines: [{ description: 'Producto', quantity: 3, unitPrice: 10000, net: 30000, vatRate: 19 }] }, issuer, null, num, sw, '2', signer);
 fs.writeFileSync(d + '/fv_cf.xml', b.xml);
 console.log(a.id, a.totals.net, a.totals.vat, a.totals.gross, a.cufe.length, b.totals.gross, fileName('fv', '900123456', 2026, 1), fileName('z', '900123456', 2026, 1));
+const c = buildInvoice({ number: 'NC1', issueDate: '2026-11-23', issueTime: '09:00:00-05:00', paymentForm: '1', paymentMeans: '10',
+  lines: [{ description: 'Devolución', quantity: 1, unitPrice: 50000, net: 50000, vatRate: 19 }] },
+  issuer, { idType: '31', id: '800199436', dv: '5', name: 'Cliente Ejemplo S.A.', accountType: '1', taxLevel: 'O-13' }, num, sw, '2', signer, new Date(),
+  { reference: { id: a.id, cufe: a.cufe, issueDate: '2026-11-22' }, responseCode: '1', description: '' });
+fs.writeFileSync(d + '/nc.xml', c.xml);
+console.log('credit', c.id, c.totals.gross, c.cufe.length, c.xml.includes('<CreditNote xmlns="urn:oasis:names:specification:ubl:schema:xsd:CreditNote-2"'), c.xml.includes('CUDE-SHA384'), !c.xml.includes('InvoiceControl'));
