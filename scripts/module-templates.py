@@ -183,6 +183,10 @@ email(B, 'subscriptions', 'failed', 'Payment failed', 'We could not take your pa
       'Hello {name},\n\nYour payment for {plan} did not go through. Please update your card here: {link}')
 email(B, 'subscriptions', 'cancel', 'Cancellation confirmed', 'Your plan has been cancelled',
       'Hello {name},\n\nYour {plan} plan ends on {end_date}. We are sorry to see you go; reply to tell us why if you have a moment.')
+email(B, 'subscriptions', 'trial_ending', 'Trial ending', 'Your trial ends on {end_date}',
+      'Hi {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it carries on at {amount}. You do not need to do anything to keep it.\n\nIf you would rather not continue, you can cancel before then.')
+email(B, 'subscriptions', 'plan_change', 'Plan changed', 'Your {company} plan has changed',
+      'Hi {name},\n\nYour plan with {company} is now {plan} at {amount}.\n\nThank you for staying with us.')
 report(B, 'subscriptions', 'mrr', 'Monthly recurring revenue', ['mrr', 'new', 'churned', 'churn_rate'], 'month')
 add(B, 'partners', 'agreement', 'referral', 'Referral partner terms',
     {'commission_pct': 10, 'paid': 'monthly after the {customer} pays', 'length_months': 12})
@@ -225,6 +229,8 @@ add(B, 'projects', 'template', 'standard', 'Standard {project}', {'phases': ['Pl
 report(B, 'projects', 'profit', '{project} profit', ['budget', 'actual_cost', 'billed', 'margin'], 'project')
 check(B, 'field', 'job', 'On-site job', ['Arrive in the time window and text the {customer}', 'Risk check before starting', 'Photos before and after', 'Parts used recorded', '{customer} signs off', 'Invoice or payment taken on site'])
 sms(B, 'field', 'on_way', 'Technician on the way', '{company}: {technician} is on the way and should arrive around {eta}.')
+sms(B, 'field', 'arrived', 'Technician arrived', '{company}: {technician} has arrived for your job.')
+sms(B, 'field', 'done', 'Job done, rate us', '{company}: your job is done. Thank you, {name}. How did we do? {link}')
 report(B, 'field', 'first_fix', 'First-time fix', ['jobs', 'fixed_first_visit', 'first_fix_rate', 'average_time_on_site'], 'technician')
 check(B, 'manufacturing', 'batch', 'Production batch', ['Materials picked against the bill of materials', 'Machine set-up checked', 'First item inspected', 'In-process checks logged', 'Output and scrap recorded', 'Batch released by quality'])
 report(B, 'manufacturing', 'yield', 'Yield and scrap', ['planned', 'produced', 'scrap', 'yield'], 'product')

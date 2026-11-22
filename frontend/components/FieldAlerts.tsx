@@ -28,7 +28,12 @@ export default function FieldAlerts({ job, canEdit }: { job: any; canEdit: boole
   useEffect(() => {
     if (!info || !kind) return;
     const link = info.token ? `${window.location.origin}/job/${info.token}` : null;
-    setText(fieldAlertText(kind, { name: info.customer_name, company: info.company, technician: info.technician, eta: info.eta_time, link }));
+    const vars: Record<string, string | null> = { name: info.customer_name, company: info.company, technician: info.technician, eta: info.eta_time, link };
+    // The company's own wording from the Templates page wins; {name}, {technician}, {eta}, {link} and {company} are filled in
+    const saved: string | undefined = info.saved?.[kind];
+    setText(saved
+      ? saved.replace(/\{(name|company|technician|eta|link)\}/g, (_m: string, k: string) => String(vars[k] ?? ''))
+      : fieldAlertText(kind, { name: info.customer_name, company: info.company, technician: info.technician, eta: info.eta_time, link }));
   }, [info, kind]);
 
   if (!kind || !canEdit || !info) return null;
