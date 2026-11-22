@@ -848,7 +848,7 @@ function ProfileForm({ row, packs, onClose, onSaved }: { row: any; packs: any[];
           if (value === '' || value === null || value === undefined || value === false) continue;
           tax_options[key] = typeof value === 'string' && /^\d+(\.\d+)?$/.test(value) && !optionDefs.some((o) => o.key === key && o.type === 'choice') ? Number(value) : value;
         }
-        await rpc('hr', 'save_payroll_profile', { p_employee: row.employee_id, p_data: generic || country === 'US' ? { ...form, tax_options } : form });
+        await rpc('hr', 'save_payroll_profile', { p_employee: row.employee_id, p_data: generic || country === 'US' || country === 'GB' ? { ...form, tax_options } : form });
         if (opening.as_of && (opening.as_of !== blank(firstOpening.as_of) || ['periods', 'gross', 'tax', 'social', 'note'].some((k) => opening[k] !== blank(firstOpening[k])))) {
           if (firstOpening.as_of && opening.as_of !== blank(firstOpening.as_of)) {
             await rpc('hr', 'save_payroll_opening', { p_employee: row.employee_id, p_data: { as_of: firstOpening.as_of } });
@@ -951,6 +951,21 @@ function ProfileForm({ row, packs, onClose, onSaved }: { row: any; packs: any[];
             <h3>HMRC</h3>
             <div className={s.fields}>
               <label>Tax code<input maxLength={12} placeholder="1257L" value={form.tax_code} onChange={(e) => set('tax_code', e.target.value.toUpperCase())} /></label>
+              <label>Gender (as HMRC records it)
+                <select value={taxOpts.gb_gender ?? ''} onChange={(e) => setOpt('gb_gender', e.target.value)}>
+                  <option value="">Not given</option><option value="F">F</option><option value="M">M</option>
+                </select>
+              </label>
+              <label>Hours worked a week
+                <select value={taxOpts.gb_hours_band ?? ''} onChange={(e) => setOpt('gb_hours_band', e.target.value)}>
+                  <option value="">Not given</option>
+                  <option value="A">A: up to 15.99</option><option value="B">B: 16 to 23.99</option><option value="C">C: 24 to 29.99</option>
+                  <option value="D">D: 30 or more</option><option value="E">E: other (for example under 16 on irregular pay)</option>
+                </select>
+              </label>
+              <label>Date of birth<input type="date" value={taxOpts.gb_birth_date ?? ''} onChange={(e) => setOpt('gb_birth_date', e.target.value)} />
+                <span className={s.fieldHint}>Needed on the FPS when there is no National Insurance number</span></label>
+              <label>National Insurance category letter<input maxLength={1} placeholder="A" value={taxOpts.gb_ni_letter ?? ''} onChange={(e) => setOpt('gb_ni_letter', e.target.value.toUpperCase())} /></label>
             </div>
           </div>
         )}
@@ -1006,7 +1021,8 @@ function ProfileForm({ row, packs, onClose, onSaved }: { row: any; packs: any[];
 function CompanyForm({ company, onSaved }: { company: any; onSaved: () => void }) {
   const [form, setForm] = useState({
     establishment_id: blank(company?.establishment_id), employer_reference: blank(company?.employer_reference),
-    bank_code: blank(company?.bank_code), iban: blank(company?.iban), gratuity_on: company?.gratuity_on ?? true
+    bank_code: blank(company?.bank_code), iban: blank(company?.iban), gratuity_on: company?.gratuity_on ?? true,
+    accounts_office_ref: blank(company?.accounts_office_ref)
   });
   const [error, setError] = useState('');
   const { busy, run } = useSubmit();
@@ -1029,7 +1045,9 @@ function CompanyForm({ company, onSaved }: { company: any; onSaved: () => void }
         <label>Establishment or employer ID<input maxLength={40} value={form.establishment_id} onChange={(e) => setForm({ ...form, establishment_id: e.target.value })} />
           <span className={s.fieldHint}>Saudi MHRSD establishment number, or UAE MOHRE employer ID</span></label>
         <label>Employer reference<input maxLength={40} value={form.employer_reference} onChange={(e) => setForm({ ...form, employer_reference: e.target.value })} />
-          <span className={s.fieldHint}>UK PAYE reference or US EIN, for your records</span></label>
+          <span className={s.fieldHint}>UK PAYE reference (like 123/AB45678) or US EIN</span></label>
+        <label>UK Accounts Office reference<input maxLength={13} placeholder="123PA00012345" value={form.accounts_office_ref} onChange={(e) => setForm({ ...form, accounts_office_ref: e.target.value.toUpperCase() })} />
+          <span className={s.fieldHint}>For the HMRC Full Payment Submission file</span></label>
         <label>Company bank code<input maxLength={20} value={form.bank_code} onChange={(e) => setForm({ ...form, bank_code: e.target.value })} /></label>
         <label>Company IBAN<input maxLength={40} value={form.iban} onChange={(e) => setForm({ ...form, iban: e.target.value.toUpperCase() })} /></label>
       </div>

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { toast } from '@/components/Toast';
 import { downloadCsv } from '@/lib/csv';
 import { rpc } from '@/lib/db';
+import { buildFps } from '@/lib/fps';
 
 // Filing data for an approved pay run (migration 1148): sheets to key into the tax office's tool or to check against
 // its own template. Not upload files: HMRC Basic PAYE Tools has no import, and the CP39 and IIT templates change.
@@ -58,6 +59,7 @@ const general = (rows: Row[], d: any) => [
 
 export default function FilingSheets({ run }: { run: any }) {
   const [busy, setBusy] = useState(false);
+  const [fpsProblems, setFpsProblems] = useState<{ who: string; problem: string }[] | null>(null);
   if (run.status !== 'approved' && run.status !== 'paid') return null;
   const download = async (country: string | null) => {
     setBusy(true);
@@ -73,6 +75,24 @@ export default function FilingSheets({ run }: { run: any }) {
       toast.error(err.message);
     } finally { setBusy(false); }
   };
+  const downloadFps = async () => {
+    setBusy(true);
+    try {
+      const d = await rpc<any>('hr', 'filing_sheet', { p_run: run.id });
+      const out = buildFps(d);
+      setFpsProblems(out.problems);
+      if (!out.people) return;
+      const url = URL.createObjectURL(new Blob([out.xml], { type: 'application/xml' }));
+      const link = document.createElement('a');
+      link.href = url; link.download = `fps-${d.run.pay_date}.xml`;
+      document.body.appendChild(link); link.click(); link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      if (out.problems.length) toast.error('FPS file downloaded with problems to fix first', { detail: `${out.problems.length} to put right before filing; see the list.` });
+      else toast.success('FPS file downloaded', { detail: `${out.people} ${out.people === 1 ? 'person' : 'people'}. Give it to your filing service to submit.` });
+    } catch (err: any) {
+      toast.error(err.message);
+    } finally { setBusy(false); }
+  };
   const countries: string[] = [...new Set<string>((run.lines || []).map((l: any) => l.country).filter((c: any) => c && SHEETS[c]))];
   return (
     <section className="card stack" aria-labelledby="filing-head">
@@ -83,7 +103,18 @@ export default function FilingSheets({ run }: { run: any }) {
           <button key={c} disabled={busy} onClick={() => download(c)} title={SHEETS[c].note}>{SHEETS[c].name}</button>
         ))}
         <button disabled={busy} onClick={() => download(null)}>All countries (general sheet)</button>
+        {(countries.length === 0 || countries.includes('GB')) && (
+          <button disabled={busy} onClick={downloadFps} title="HMRC Full Payment Submission XML, 2026-27 schema">UK FPS file (XML)</button>
+        )}
       </div>
+      {fpsProblems && (fpsProblems.length ? (
+        <div className="notice" role="alert">
+          <b>Put these right before filing the FPS:</b>
+          <ul style={{ margin: '6px 0 0', paddingLeft: 18 }}>{fpsProblems.map((p, i) => <li key={i}>{p.who}: {p.problem}</li>)}</ul>
+        </div>
+      ) : (
+        <p className="muted small" style={{ margin: 0 }}>The FPS file follows HMRC's 2026-27 schema. Your filing service or HMRC-recognised software adds the GovTalk envelope and IRmark and submits it with your Government Gateway sign-in.</p>
+      ))}
     </section>
   );
 }
