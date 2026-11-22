@@ -1,0 +1,102 @@
+{
+ "country": "GN",
+ "taxes": [
+  {
+   "code": "TVA",
+   "kind": "vat",
+   "name": "Taxe sur la Valeur Ajoutee",
+   "rates": [
+    {
+     "from": null,
+     "rate": 18,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "zero"
+    }
+   ],
+   "filing_frequency": "monthly (return by the 15th, CGI)",
+   "reverse_charge_b2b": null,
+   "registration_threshold": 1000000000
+  }
+ ],
+ "corporate_tax": {
+  "rate": 25,
+  "note": "IS 25% general; 35% telecoms, banks, insurers and petroleum import/storage/distribution; 30% mining permit/title holders (CGI art.229). Minimum tax (IMF) 0.5% of prior-year turnover, min GNF 10m (medium) / 40m (large), max GNF 100m / 500m (art.244).",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "RTS monthly withholding (CGI art.63): 0% to GNF 1,000,000; 5% 1,000,001-3,000,000; 8% 3,000,001-5,000,000; 10% 5,000,001-10,000,000; 15% 10,000,001-20,000,000; 20% above. Employer also pays Versement Forfaitaire sur les Salaires 6% of payroll (art.201) and Taxe d'Apprentissage if under 30 employees (art.204, rate not extracted).",
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "CNSS old age, disability and survivors; earnings floor = minimum wage, ceiling GNF 2,500,000/month",
+    "employee_pct": 2.5,
+    "employer_pct": 4
+   },
+   {
+    "name": "CNSS health / sickness and maternity (same base and ceiling)",
+    "employee_pct": 2.5,
+    "employer_pct": 4
+   },
+   {
+    "name": "CNSS work injury (employer only)",
+    "employee_pct": 0,
+    "employer_pct": 4
+   },
+   {
+    "name": "CNSS family allowances (employer only)",
+    "employee_pct": 0,
+    "employer_pct": 6
+   }
+  ]
+ },
+ "withholding": [
+  {
+   "service": "Dividends (IRCM)",
+   "rate": 15,
+   "note": "CGI retenue 15% on distributed income"
+  },
+  {
+   "service": "Interest (IRCM)",
+   "rate": 15,
+   "note": "Including bond lots"
+  },
+  {
+   "service": "Services by non-residents",
+   "rate": 15,
+   "note": "On gross amount excl. TVA, services taxable in Guinea"
+  },
+  {
+   "service": "Rent",
+   "rate": 15,
+   "note": "Withheld by corporate/public tenants"
+  },
+  {
+   "service": "Certain resident service providers not subject to IS",
+   "rate": 10,
+   "note": "e.g. medical, legal/accounting, entertainment, insurance intermediaries"
+  },
+  {
+   "service": "VAT withholding by designated large buyers",
+   "rate": 50,
+   "note": "50% of VAT invoiced (ADOCC, earlier round; not re-opened)"
+  }
+ ],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": null,
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://www.mbudget.gov.gn/wp-content/uploads/Code-General-des-Impots.pdf (Ministry of Budget CGI, applicable from 2022-01-01 per art.1242: IS 25/30/35% art.229, IMF 0.5% art.244, TVA 18% art.373, franchise GNF 1bn art.359, monthly TVA return by 15th, RTS brackets art.63, VF 6% art.201, IRCM/services/rent WHT 15%; read 2026-11-21)",
+  "https://www.issa.int/sites/default/files/documents/2024-07/Guinea.pdf (ISSA country profile, policies as of 1 Jul 2022: pension 2.5%/4%, health 2.5%/4%, work injury 0/4%, family 0/6% = employee 5%, employer 18%; ceiling GNF 2,500,000/month, floor minimum wage GNF 550,000; monthly payment if 20+ employees, else quarterly; read 2026-11-22)"
+ ],
+ "verify_notes": "Tax figures from the official CGI PDF (title page says 'Projet', final article says applicable from 2022-01-01); finance laws 2023-2026 may have amended rates and were not checked. CNSS rates (employee 5%, employer 18%, ceiling GNF 2.5m/month) from ISSA profile (policies as of 1 Jul 2022); matches 18%/5% in payroll guides, no CNSS page opened. Taxe d'apprentissage rate not extracted. VAT reverse charge for non-established suppliers exists in CGI art.361 Quater but not verified, left null.",
+ "confidence": "high"
+}

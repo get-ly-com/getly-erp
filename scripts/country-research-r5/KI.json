@@ -1,0 +1,58 @@
+{
+ "country": "KI",
+ "taxes": [
+  {
+   "code": "VAT",
+   "kind": "vat",
+   "name": "Value Added Tax (VAT Act 2013/2014, amended 2025)",
+   "rates": [
+    {
+     "from": null,
+     "rate": null,
+     "category": "standard"
+    }
+   ],
+   "filing_frequency": null,
+   "reverse_charge_b2b": null,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": null,
+  "note": "Company tax rate unresolved: secondary sources give 25%, 30% or 35%; new Income Tax Act being implemented (2025 budget speech, IMF 2025).",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "Not confirmed.",
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "Kiribati Provident Fund - rates not confirmed (7.5%/7.5% in SSA 2018 profile per search snippet only)",
+    "employee_pct": null,
+    "employer_pct": null
+   }
+  ]
+ },
+ "withholding": [
+  {
+   "service": "Payments to non-residents (services, interest, royalties, other Kiribati-source income)",
+   "rate": 30,
+   "note": "International withholding tax 30% per MFED page heading (Income Tax Act s.90, 117, 121)"
+  }
+ ],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://mfed.gov.ki/node/115 (MFED: payer obligation to withhold on international payments, 'International withholding tax on 30%' fact sheet; read 2026-11-21)",
+  "https://www.imf.org/-/media/files/publications/cr/2025/english/1kirea2025001-source-pdf.pdf.md (IMF 2025 Article IV: VAT Amendment Act first reading Apr 2025, new Income Tax Act; no rates; read 2026-11-21)",
+  "https://mfed.gov.ki/sites/default/files/2025-06/HVP%202025%20Budget%20Speech%20English.pdf (2025 budget speech: VAT amendments, new Income Tax Act; no rates; earlier round)"
+ ],
+ "verify_notes": "VAT standard rate (12.5% widely cited) could NOT be confirmed from an opened page (PacLII 403/refused, MFED PDFs 404, vatcalc/vatupdate 403), so set null. Company tax and KPF rates unconfirmed (SSA and ISSA pages 403). Only the 30% international WHT is from an official page. Fiscal year from earlier round.",
+ "confidence": "low"
+}

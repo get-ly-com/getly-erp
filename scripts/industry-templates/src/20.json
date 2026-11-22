@@ -1,0 +1,225 @@
+{
+"sector": "entertainment_20",
+"name": "Entertainment, Arts, Culture & Creative Industries",
+"items": [
+{
+"code": "entertainment_20.film_music_performing_arts",
+"name": "Film, Music & Performing Arts",
+"pack": "media",
+"level": 2
+},
+{
+"code": "entertainment_20.film_music_performing_arts.film_and_cinema",
+"name": "Film and cinema",
+"industry": "Film, Music & Performing Arts",
+"pack": "media",
+"level": 3
+},
+{
+"code": "entertainment_20.film_music_performing_arts.television_and_streaming",
+"name": "Television and streaming",
+"industry": "Film, Music & Performing Arts",
+"pack": "media",
+"level": 3
+},
+{
+"code": "entertainment_20.film_music_performing_arts.music_recording",
+"name": "Music recording",
+"industry": "Film, Music & Performing Arts",
+"pack": "media",
+"level": 3
+},
+{
+"code": "entertainment_20.film_music_performing_arts.music_publishing",
+"name": "Music publishing",
+"industry": "Film, Music & Performing Arts",
+"pack": "media",
+"level": 3
+},
+{
+"code": "entertainment_20.film_music_performing_arts.live_music",
+"name": "Live music",
+"industry": "Film, Music & Performing Arts",
+"pack": "events_venue",
+"level": 3
+},
+{
+"code": "entertainment_20.film_music_performing_arts.concert_promotion",
+"name": "Concert promotion",
+"industry": "Film, Music & Performing Arts",
+"pack": "events_venue",
+"level": 3
+},
+{
+"code": "entertainment_20.film_music_performing_arts.performing_arts",
+"name": "Performing arts",
+"industry": "Film, Music & Performing Arts",
+"pack": "events_venue",
+"level": 3
+},
+{
+"code": "entertainment_20.film_music_performing_arts.theatre",
+"name": "Theatre",
+"industry": "Film, Music & Performing Arts",
+"pack": "events_venue",
+"level": 3
+},
+{
+"code": "entertainment_20.film_music_performing_arts.dance",
+"name": "Dance",
+"industry": "Film, Music & Performing Arts",
+"pack": "media",
+"level": 3
+},
+{
+"code": "entertainment_20.film_music_performing_arts.comedy",
+"name": "Comedy",
+"industry": "Film, Music & Performing Arts",
+"pack": "media",
+"level": 3
+},
+{
+"code": "entertainment_20.culture_heritage",
+"name": "Culture & Heritage",
+"pack": "nonprofit",
+"level": 2
+},
+{
+"code": "entertainment_20.culture_heritage.museums",
+"name": "Museums",
+"industry": "Culture & Heritage",
+"pack": "nonprofit",
+"level": 3
+},
+{
+"code": "entertainment_20.culture_heritage.art_galleries",
+"name": "Art galleries",
+"industry": "Culture & Heritage",
+"pack": "retail",
+"level": 3
+},
+{
+"code": "entertainment_20.culture_heritage.cultural_institutions",
+"name": "Cultural institutions",
+"industry": "Culture & Heritage",
+"pack": "nonprofit",
+"level": 3
+},
+{
+"code": "entertainment_20.culture_heritage.fine_arts",
+"name": "Fine arts",
+"industry": "Culture & Heritage",
+"pack": "nonprofit",
+"level": 3
+},
+{
+"code": "entertainment_20.digital_interactive_entertainment",
+"name": "Digital & Interactive Entertainment",
+"pack": "saas",
+"level": 2
+},
+{
+"code": "entertainment_20.digital_interactive_entertainment.photography",
+"name": "Photography",
+"industry": "Digital & Interactive Entertainment",
+"pack": "photography_studio",
+"level": 3
+},
+{
+"code": "entertainment_20.digital_interactive_entertainment.animation",
+"name": "Animation",
+"industry": "Digital & Interactive Entertainment",
+"pack": "media",
+"level": 3
+},
+{
+"code": "entertainment_20.digital_interactive_entertainment.video_games",
+"name": "Video games",
+"industry": "Digital & Interactive Entertainment",
+"pack": "saas",
+"level": 3
+},
+{
+"code": "entertainment_20.digital_interactive_entertainment.esports",
+"name": "Esports",
+"industry": "Digital & Interactive Entertainment",
+"pack": "events_venue",
+"level": 3
+},
+{
+"code": "entertainment_20.digital_interactive_entertainment.digital_entertainment",
+"name": "Digital entertainment",
+"industry": "Digital & Interactive Entertainment",
+"pack": "saas",
+"level": 3
+},
+{
+"code": "entertainment_20.publishing",
+"name": "Publishing",
+"pack": "media",
+"level": 2
+},
+{
+"code": "entertainment_20.publishing.publishing",
+"name": "Publishing",
+"industry": "Publishing",
+"pack": "media",
+"level": 3
+},
+{
+"code": "entertainment_20.publishing.books_and_literature",
+"name": "Books and literature",
+"industry": "Publishing",
+"pack": "bookstore_stationery",
+"level": 3
+},
+{
+"code": "entertainment_20.publishing.digital_publishing",
+"name": "Digital publishing",
+"industry": "Publishing",
+"pack": "media",
+"level": 3
+},
+{
+"code": "entertainment_20.creative_business_services",
+"name": "Creative Business Services",
+"pack": "agency",
+"level": 2
+},
+{
+"code": "entertainment_20.creative_business_services.fashion_and_creative_arts",
+"name": "Fashion and creative arts",
+"industry": "Creative Business Services",
+"pack": "fashion",
+"level": 3
+},
+{
+"code": "entertainment_20.creative_business_services.event_production",
+"name": "Event production",
+"industry": "Creative Business Services",
+"pack": "events_venue",
+"level": 3
+},
+{
+"code": "entertainment_20.creative_business_services.talent_management",
+"name": "Talent management",
+"industry": "Creative Business Services",
+"pack": "agency",
+"level": 3
+},
+{
+"code": "entertainment_20.creative_business_services.artist_management",
+"name": "Artist management",
+"industry": "Creative Business Services",
+"pack": "agency",
+"level": 3
+},
+{
+"code": "entertainment_20.creative_business_services.intellectual_property_licensing",
+"name": "Intellectual property licensing",
+"industry": "Creative Business Services",
+"pack": "legal",
+"level": 3
+}
+]
+}

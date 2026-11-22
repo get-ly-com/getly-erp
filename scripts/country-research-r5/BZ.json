@@ -1,0 +1,79 @@
+{
+ "country": "BZ",
+ "taxes": [
+  {
+   "code": "GST",
+   "kind": "gst",
+   "name": "General Sales Tax",
+   "rates": [
+    {
+     "from": null,
+     "rate": 12.5,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "zero"
+    }
+   ],
+   "filing_frequency": null,
+   "reverse_charge_b2b": null,
+   "registration_threshold": 75000
+  }
+ ],
+ "corporate_tax": {
+  "rate": 25,
+  "note": "Company income tax 25% (gencat trade portal, July 2026). Belize also levies business tax on gross receipts by activity: 1.75% trade/business, 3% rents/royalties, 6% professions, 6.5% electricity, 15% banks/casinos/real estate agents, 19% telecoms (BCCI page, undated); interaction between the two not confirmed.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "Flat 25% with personal relief by band: up to BZD 26,000 relief 25,600; 26,000.01-27,000 relief 24,600; 27,000.01-29,000 relief 22,600; 29,000.01+ relief 19,600 (gencat July 2026).",
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "Social Security Board: 10% of weekly insurable earnings, split slides by wage band (employer 8.13%/employee 1.88% at lowest bands to employer 5.50%/employee 4.50% at top band, insurable ceiling BZD 520/week); values shown are the top band",
+    "employee_pct": 4.5,
+    "employer_pct": 5.5
+   }
+  ]
+ },
+ "withholding": [
+  {
+   "service": "Dividends",
+   "rate": 15,
+   "note": "0% or 15% per gencat"
+  },
+  {
+   "service": "Interest",
+   "rate": 15,
+   "note": "Non-residents"
+  },
+  {
+   "service": "Royalties",
+   "rate": 15,
+   "note": "Non-residents"
+  },
+  {
+   "service": "Management/technical fees to non-residents",
+   "rate": 25,
+   "note": "BCCI page, undated"
+  }
+ ],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": null,
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://tradeportal.accio.gencat.cat/ca/mercats-potencials/belize/invertir (Trade portal, latest update July 2026: company tax 25%, GST 12.5%, PIT 25% with relief bands, WHT 15%; read 2026-11-21)",
+  "https://socialsecurity.org.bz/wp-content/uploads/2022/03/Cont_Ben_Schedule.pdf (Belize SSB official contribution schedule effective 4 Apr 2022: 10% total, employer 8.13%-5.50%, employee 1.88%-4.50% by band, ceiling BZD 520/week; read 2026-11-21)",
+  "https://www.socialsecurity.org.bz/employers/contributions/ (SSB page linking the schedule; read 2026-11-21)",
+  "https://www.belize.org/trade-investment-zone/investment-regime/tax-regime/ (BCCI: business tax rates, GST threshold BZD 75k, WHT; opened 2026-11-18, earlier round)"
+ ],
+ "verify_notes": "CIT 25% from a trade portal only; how it interacts with gross-receipts business tax (credit/prepayment) not confirmed, hence medium. SS schedule effective 2022, no later schedule found on SSB site. GST filing frequency not confirmed. E-invoicing unknown.",
+ "confidence": "medium"
+}
