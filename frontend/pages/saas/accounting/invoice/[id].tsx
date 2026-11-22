@@ -40,7 +40,10 @@ function InvoiceDocument() {
   // only invoices in the main currency are listed there)
   const [ar, setAr] = useState<{ credit: number; listed: boolean } | null>(null);
   const brand = useDocumentBranding();
-  const qr = useMemo(() => { try { return extras?.einvoice?.qr ? qrSvgPath(extras.einvoice.qr) : null; } catch { return null; } }, [extras?.einvoice?.qr]);
+  // India: IRN, acknowledgement and the IRP's signed QR code (migration 1025), printed when there is one
+  const [gst, setGst] = useState<{ irn: string; ack_no: string; ack_date: string; qr: string; status: string; environment: string; ewb_no: string | null } | null>(null);
+  const qrText = extras?.einvoice?.qr || gst?.qr || null;
+  const qr = useMemo(() => { try { return qrText ? qrSvgPath(qrText) : null; } catch { return null; } }, [qrText]);
 
   const load = async () => {
     try {
@@ -58,6 +61,7 @@ function InvoiceDocument() {
     rpc<{ live: { id: string; reference: string; status_label: string } | null }>('accounting', 'invoice_dispute_badge', { p_invoice: id })
       .then((res) => setDispute(res?.live || null)).catch(() => undefined);
     rpc<any>('accounting', 'document_invoice_extras', { p_invoice: id }).then(setExtras).catch(() => setExtras(null));
+    rpc<any>('einvoice', 'gst_for_invoice', { p_source: id }).then(setGst).catch(() => setGst(null));
   }, [id]);
 
   const customerId: string = invoice?.customer_id || '';
@@ -197,7 +201,15 @@ function InvoiceDocument() {
             <div className={docStyles.qr}>
               <svg viewBox={`0 0 ${qr.size} ${qr.size}`} role="img" aria-label={`E-invoice QR code for ${invoice.invoice_number}`} shapeRendering="crispEdges"><path d={qr.path} fill="#000" /></svg>
             </div>
-            <div className="muted small">E-invoice {extras?.einvoice?.number}</div>
+            {extras?.einvoice?.qr ? <div className="muted small">E-invoice {extras?.einvoice?.number}</div> : gst && (
+              <div className="muted small">
+                <div>IRN <span className="mono" style={{ wordBreak: 'break-all' }}>{gst.irn}</span></div>
+                <div>Ack no. {gst.ack_no} · {gst.ack_date ? new Date(gst.ack_date).toLocaleDateString() : ''}</div>
+                {gst.ewb_no && <div>E-way bill {gst.ewb_no}</div>}
+                {gst.status === 'cancelled' && <div><b>IRN cancelled</b></div>}
+                {gst.environment === 'sandbox' && <div>IRP sandbox (test)</div>}
+              </div>
+            )}
           </>
         )}
       >

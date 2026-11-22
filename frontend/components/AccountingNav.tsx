@@ -51,6 +51,7 @@ export const GROUPS: { name: string; only?: string; sections: { name: string; pa
       { name: 'KSeF (Poland)', path: '/saas/accounting/ksef' },
       { name: 'MyInvois (Malaysia)', path: '/saas/accounting/myinvois' },
       { name: 'FBR Pakistan', path: '/saas/accounting/fbr' },
+      { name: 'GST e-invoice (India)', path: '/saas/accounting/gst-einvoice' },
       { name: 'Currencies', path: '/saas/accounting/currencies' }
     ]
   },
