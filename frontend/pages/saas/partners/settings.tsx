@@ -5,6 +5,7 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import { Failed, Loading, PartnersPage, useData } from '@/components/PartnersKit';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
+import { getSupabase } from '@/lib/supabase';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/partners.module.css';
 
@@ -94,9 +95,50 @@ function SettingsApp() {
           {manager ? <button className="primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Saving…' : 'Save settings'}</button> : <span className="muted small">Owners and admins change these settings.</span>}
         </div>
       </form>
+      <StripeBalanceCard manager={manager} current={data.settings.connect_account_id || ''} onSaved={load} />
       <div className={s.callout}>
         <span>Commission is worked out from paid invoices. An invoice counts for a partner when it was made from a quote on their deal, or when it is for the deal’s company and dated within the months above. Each invoice pays one partner, the one approved first.</span>
       </div>
     </PartnersPage>
+  );
+}
+
+// Stripe Connect payouts leave the company's Stripe balance; the payout bills are paid from this cash account
+function StripeBalanceCard({ manager, current, onSaved }: { manager: boolean; current: string; onSaved: () => void }) {
+  const tenantId = useAccount()?.tenantId;
+  const [accounts, setAccounts] = useState<any[] | null>(null);
+  const [value, setValue] = useState(current);
+  const { busy, run } = useSubmit();
+  useEffect(() => { setValue(current); }, [current]);
+  useEffect(() => {
+    if (!tenantId) return;
+    getSupabase().schema('accounting').from('accounts').select('id, code, name').eq('tenant_id', tenantId).eq('is_cash', true).eq('is_active', true).order('code')
+      .then(({ data }) => setAccounts(data || []));
+  }, [tenantId]);
+  const save = () => run(async () => {
+    try {
+      await rpc('market', 'set_connect_account', { p_account: value || null });
+      toast.success(value ? 'Stripe balance account saved' : 'Stripe balance account cleared');
+      onSaved();
+    } catch (err: any) { toast.error('Not saved', { detail: err.message }); }
+  });
+  return (
+    <div className="card">
+      <h3 style={{ marginTop: 0 }}>Stripe Connect payouts</h3>
+      <p className="muted small" style={{ marginTop: 0 }}>
+        When a payout goes to a seller by Stripe transfer, its bill is approved and paid from this account, so your books match your Stripe balance.
+        Use the cash or bank account that stands for your Stripe balance (for example “Stripe balance”).
+      </p>
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'end' }}>
+        <label style={{ flex: 1, minWidth: 220 }}>Payouts are paid from
+          <select value={value} onChange={(e) => setValue(e.target.value)} disabled={!manager || !accounts}>
+            <option value="">{accounts ? 'Choose a cash or bank account' : 'Loading accounts…'}</option>
+            {(accounts || []).map((a) => <option key={a.id} value={a.id}>{a.code} {a.name}</option>)}
+          </select>
+        </label>
+        {manager && <button type="button" disabled={busy || value === current} aria-busy={busy || undefined} onClick={save}>Save</button>}
+      </div>
+      {accounts && accounts.length === 0 && <p className="notice">There are no cash or bank accounts yet. Add one in the <Link href="/saas/accounting/accounts">chart of accounts</Link>.</p>}
+    </div>
   );
 }

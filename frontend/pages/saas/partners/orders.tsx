@@ -13,8 +13,23 @@ import Segmented from '@/components/ui/Segmented';
 import { toast } from '@/components/Toast';
 import { formatDate, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
+import { partnerPost } from '@/lib/partnerApi';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/partners.module.css';
+
+// Sends Stripe transfers for payouts that are due (all, or one) and reports what happened
+async function sendStripeTransfers(payout?: string) {
+  const out = await partnerPost<any>('/api/market/connect', { action: 'transfer', ...(payout ? { payout } : {}) });
+  const sent = out.results.filter((r: any) => r.status === 'sent');
+  const failed = out.results.filter((r: any) => r.status === 'failed');
+  const waiting = out.results.filter((r: any) => r.status === 'waiting');
+  if (sent.length) toast.success(`${sent.length} ${sent.length === 1 ? 'payout' : 'payouts'} sent by Stripe${out.mode === 'test' ? ' (test mode)' : ''}`, {
+    detail: sent.some((r: any) => r.bill_error) ? sent.filter((r: any) => r.bill_error).map((r: any) => `${r.number}: ${r.bill_error}`).join(' · ') : 'Their bills were approved and marked paid.'
+  });
+  if (failed.length) toast.error(`${failed.length} ${failed.length === 1 ? 'transfer' : 'transfers'} not sent`, { detail: failed.map((r: any) => `${r.number}: ${r.reason}`).join(' · ') });
+  if (waiting.length) toast.info(`${waiting.length} waiting for Stripe set-up`, { detail: waiting.map((r: any) => r.reason).join(' · ') });
+  return out;
+}
 
 export default function MarketplaceOrders() {
   return <AppShell><OrdersApp /></AppShell>;
@@ -65,6 +80,10 @@ function OrdersApp() {
       toast.error('Not refunded', { detail: err.message });
     }
   });
+  const sendPayout = (p: any) => run(async () => {
+    try { await sendStripeTransfers(p.id); } catch (err: any) { toast.error('Not sent', { detail: err.message }); }
+    await load();
+  });
   const voidPayout = (p: any) => run(async () => {
     if (!window.confirm(`Void payout ${p.number}? Its draft bill is voided and the sales go back on ${p.seller}’s balance.`)) return;
     try {
@@ -90,7 +109,7 @@ function OrdersApp() {
         <Stat label="Paid out" value={cash(data.payouts.filter((p: any) => p.status === 'billed').reduce((sum: number, p: any) => sum + Number(p.net), 0), cur)} note="On payout bills" href="/saas/accounting/bills" />
       </div>
 
-      <StripeNote />
+      <StripeNote ready={!!data.stripe_ready} />
 
       {bySeller.length > 1 && (
         <div className={`card ${s.chartCard}`}>
@@ -163,7 +182,7 @@ function OrdersApp() {
         {data.payouts.length === 0 ? <EmptyState compact icon="money" title="No payouts yet" line="A payout run puts each seller’s balance on one payout and makes a bill for it in Accounting." /> : (
           <div className="table-wrap">
             <table>
-              <thead><tr><th>Payout</th><th>Seller</th><th>Up to</th><th className="num">Sales</th><th className="num">Fees</th><th className="num">Pay seller</th><th>Bill</th><th /></tr></thead>
+              <thead><tr><th>Payout</th><th>Seller</th><th>Up to</th><th className="num">Sales</th><th className="num">Fees</th><th className="num">Pay seller</th><th>Bill</th><th>Stripe</th><th /></tr></thead>
               <tbody>
                 {data.payouts.map((p: any) => (
                   <tr key={p.id} {...rowOpener(() => setPeek(p))} tabIndex={0} aria-label={`Open ${p.number}`} onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setPeek(p); } }}>
@@ -174,7 +193,13 @@ function OrdersApp() {
                     <td className="num">{cash(p.fees, p.currency)}</td>
                     <td className="num"><strong>{cash(p.net, p.currency)}</strong></td>
                     <td>{p.status === 'void' ? <Badge status="void" /> : p.bill_number ? <><Link href="/saas/accounting/bills">{p.bill_number}</Link><div className={s.sub}>{p.bill_status}</div></> : '—'}</td>
-                    <td>{manager && p.status === 'billed' && ['draft', 'void', undefined, null].includes(p.bill_status) && <button className="small ghost" onClick={() => voidPayout(p)} disabled={busy}>Void</button>}</td>
+                    <td>{p.transfer_status === 'sent' ? <><Badge status="paid" label="Sent" />{p.transfer_error ? <div className={s.sub}>{p.transfer_error}</div> : null}</>
+                      : p.transfer_status === 'failed' ? <><Badge status="overdue" label="Not sent" /><div className={s.sub}>{p.transfer_error}</div></>
+                      : p.transfer_status === 'pending' ? <Badge status="pending" label="Waiting" /> : <span className="muted">—</span>}</td>
+                    <td>
+                      {manager && p.status === 'billed' && ['pending', 'failed'].includes(p.transfer_status) && <button className="small" onClick={(e) => { e.stopPropagation(); sendPayout(p); }} disabled={busy}>Send by Stripe</button>}
+                      {manager && p.status === 'billed' && p.transfer_status !== 'sent' && ['draft', 'void', undefined, null].includes(p.bill_status) && <button className="small ghost" onClick={(e) => { e.stopPropagation(); voidPayout(p); }} disabled={busy}>Void</button>}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -189,6 +214,7 @@ function OrdersApp() {
                 ['Pay seller', cash(peek.net, peek.currency)],
                 ['Bill', peek.bill_number ? <Link href="/saas/accounting/bills">{peek.bill_number} · {peek.bill_status}</Link> : null],
                 ['Status', <Badge status={peek.status} />],
+                ['Stripe transfer', peek.transfer_status ? <>{peek.transfer_status === 'sent' ? `Sent ${peek.stripe_transfer_id}` : peek.transfer_status === 'failed' ? 'Not sent' : 'Waiting'}{peek.transfer_error ? <div className={s.sub}>{peek.transfer_error}</div> : null}</> : null],
               ]} />}
             </Drawer>
           </div>
@@ -278,6 +304,9 @@ function PayoutForm({ data, onClose, onSaved }: { data: any; onClose: () => void
           toast.info(`${result.held.length} ${result.held.length === 1 ? 'seller is' : 'sellers are'} on hold`, {
             detail: `Not verified yet: ${result.held.map((h: any) => h.name).join(', ')}. Verify them in Sellers to pay them.`
           });
+        }
+        if (result.payouts && data.stripe_ready) {
+          try { await sendStripeTransfers(); } catch (err: any) { toast.error('Stripe transfers not sent yet', { detail: `${err.message}. Send them from the payouts list.` }); }
         }
         await onSaved();
         onClose();

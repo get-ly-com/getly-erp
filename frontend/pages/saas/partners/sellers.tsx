@@ -11,6 +11,8 @@ import Segmented from '@/components/ui/Segmented';
 import { toast } from '@/components/Toast';
 import { formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
+import { partnerPost } from '@/lib/partnerApi';
+import { useRouter } from 'next/router';
 import { getSupabase } from '@/lib/supabase';
 import { count } from '@/lib/format';
 import useSubmit from '@/lib/useSubmit';
@@ -28,7 +30,8 @@ const KYC: Record<string, [string, string]> = {
 const DOC_KINDS: Record<string, string> = {
   registration: 'Company registration', id: 'ID of owner or director', address: 'Proof of address', bank: 'Bank statement', tax: 'Tax number', other: 'Other'
 };
-const METHODS: Record<string, string> = { bank_transfer: 'Bank transfer', paypal: 'PayPal', cheque: 'Cheque', other: 'Other' };
+const METHODS: Record<string, string> = { bank_transfer: 'Bank transfer', paypal: 'PayPal', cheque: 'Cheque', other: 'Other', stripe_connect: 'Stripe Connect' };
+const STRIPE: Record<string, [string, string]> = { none: ['', 'Not set up'], onboarding: ['pending', 'Waiting for the seller'], ready: ['active', 'Ready for payouts'], restricted: ['overdue', 'Stripe needs more details'] };
 
 function SellersApp() {
   const account = useAccount();
@@ -40,6 +43,40 @@ function SellersApp() {
   const [peek, setPeek] = useState<any>(null);
   const [status, setStatus] = useQueryFilter<'all' | 'active' | 'onboarding' | 'paused' | 'removed'>('status', ['all', 'active', 'onboarding', 'paused', 'removed'], 'all');
   const [search, setSearch] = useState('');
+  const router = useRouter();
+  const [stripeBusy, setStripeBusy] = useState('');
+
+  // Stripe sends the seller back here after onboarding (?seller=…&stripe=done) or when the link ran out (stripe=retry)
+  useEffect(() => {
+    const id = typeof router.query.seller === 'string' ? router.query.seller : '';
+    const how = router.query.stripe;
+    if (!id || (how !== 'done' && how !== 'retry') || !account?.isManager) return;
+    router.replace('/saas/partners/sellers', undefined, { shallow: true });
+    if (how === 'done') checkStripe({ id, name: 'the seller' });
+    else toast.error('That Stripe link has run out', { detail: 'Open the seller and choose Set up Stripe payouts to make a new one.' });
+  }, [router.query.seller, router.query.stripe, account?.isManager]);
+
+  const startStripe = async (x: any) => {
+    setStripeBusy(x.id);
+    try {
+      const out = await partnerPost<any>('/api/market/connect', { action: 'onboard', seller: x.id });
+      try { await navigator.clipboard.writeText(out.url); } catch { /* clipboard not allowed */ }
+      window.open(out.url, '_blank', 'noopener');
+      toast.success('Stripe onboarding link ready', { detail: `It opened in a new tab and was copied, so you can send it to ${x.name}. Stripe checks their identity and bank details; the link works for a few minutes, then make a new one.` });
+      load();
+    } catch (err: any) { toast.error('Couldn’t start Stripe onboarding', { detail: err.message }); }
+    setStripeBusy('');
+  };
+  const checkStripe = async (x: { id: string; name: string }) => {
+    setStripeBusy(x.id);
+    try {
+      const out = await partnerPost<any>('/api/market/connect', { action: 'refresh', seller: x.id });
+      if (out.stripe_status === 'ready') toast.success('Stripe payouts are ready', { detail: 'Payout runs now send this seller their money by Stripe transfer.' });
+      else toast.success(`Stripe status: ${STRIPE[out.stripe_status]?.[1] || out.stripe_status}`, { detail: out.due ? `Stripe still needs: ${out.due}` : 'Stripe is still checking their details.' });
+      load();
+    } catch (err: any) { toast.error('Couldn’t check Stripe', { detail: err.message }); }
+    setStripeBusy('');
+  };
 
   const line = 'The businesses selling through your marketplace: onboarding, fees, listings and what you owe them.';
   const add = <button className="primary" onClick={() => setSeller({})}><Icon name="plus" size={16} /> Add seller</button>;
@@ -73,7 +110,7 @@ function SellersApp() {
         <Stat label="Owed to sellers" value={cash(sellers.reduce((sum, x) => sum + Number(x.balance), 0), cur)} note="Sold and not paid out yet" href="/saas/partners/orders" />
       </div>
 
-      <StripeNote />
+      <StripeNote ready={!!data.stripe_ready} />
 
       {sellers.length === 0 ? (
         <div className="card">
@@ -134,12 +171,17 @@ function SellersApp() {
             footer={peek && canEdit ? <>
               {peek.status === 'active' && <button onClick={() => { setListing({ seller_id: peek.id }); setPeek(null); }}>Add listing</button>}
               <button onClick={() => { setKyc(peek); setPeek(null); }}>Verify</button>
+              {account?.isManager && data.stripe_ready && peek.status !== 'removed' && (peek.stripe_status !== 'ready'
+                ? <button disabled={stripeBusy === peek.id} aria-busy={stripeBusy === peek.id || undefined} onClick={() => startStripe(peek)}>{peek.stripe_account_id ? 'Continue Stripe set-up' : 'Set up Stripe payouts'}</button>
+                : null)}
+              {account?.isManager && peek.stripe_account_id && <button disabled={stripeBusy === peek.id} onClick={() => checkStripe(peek)}>Check Stripe status</button>}
               <button className="primary" onClick={() => { setSeller(peek); setPeek(null); }}>Edit</button>
             </> : undefined}>
             {peek && <Facts items={[
               ['Onboarding', <Badge status={peek.status} />],
               ['Verification', KYC[peek.kyc_status]?.[1] || 'Not verified'],
               ['Payout method', peek.payout_method ? METHODS[peek.payout_method] : null],
+              ['Stripe payouts', peek.stripe_account_id ? <><Badge status={STRIPE[peek.stripe_status]?.[0] || ''} label={STRIPE[peek.stripe_status]?.[1] || peek.stripe_status} />{peek.stripe_mode === 'test' ? ' (test mode)' : ''}{peek.stripe_due ? <div className={s.sub}>Stripe needs: {peek.stripe_due}</div> : null}</> : (data.stripe_ready ? 'Not set up' : null)],
               ['Fee', pct(peek.fee_pct)],
               ['Documents', Number(peek.documents) ? String(peek.documents) : null],
             ]} />}

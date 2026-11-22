@@ -177,14 +177,22 @@ export const daysSince = (value: string | null | undefined) =>
   value ? Math.floor((Date.now() - new Date(value).getTime()) / 86400000) : 0;
 
 // Shown wherever money moves in the seller marketplace
-export function StripeNote() {
+export function StripeNote({ ready }: { ready?: boolean }) {
   return (
     <div className={s.callout}>
       <Icon name="info" size={16} />
-      <span>
-        <strong>Card payments and automatic payouts need Stripe Connect, which isn’t connected.</strong> Until it is, record orders here
-        after the buyer pays you, and each payout run creates bills in Accounting that you pay the usual way. Fees and seller balances are kept for you either way.
-      </span>
+      {ready ? (
+        <span>
+          <strong>Stripe Connect payouts are available.</strong> Set up each seller’s Stripe payouts from their page in Sellers; once Stripe has
+          checked them, payout runs send their money straight to them by Stripe transfer and mark the payout bill paid.
+        </span>
+      ) : (
+        <span>
+          <strong>Automatic payouts use Stripe Connect on your own Stripe account.</strong> Connect Stripe as your card provider in Shop settings
+          to switch it on. Until then, record orders here after the buyer pays you, and each payout run creates bills in Accounting that you pay
+          the usual way. Fees and seller balances are kept for you either way.
+        </span>
+      )}
     </div>
   );
 }
