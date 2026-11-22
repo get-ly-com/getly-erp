@@ -328,6 +328,164 @@ doc(C, 'accounting', 'invoice', 'Payment application',
     ['Contract reference', 'Work done to date by item', 'Variations', 'Less previous applications', 'Less retention', 'Amount due'],
     ['application_no', 'contract', 'gross_value', 'retention', 'previous', 'due'])
 
+# ---------------- Sector depth (round 2) ----------------
+# Each sector: welcome email, key daily/job checklist, key document, reminder text, sector report.
+def sector(s, welcome, ck_mod, ck_key, ck_title, ck_items, doc_mod, doc_key, doc_title, doc_sections, doc_fields, sms_mod, sms_key, sms_title, sms_text, rp_mod, rp_key, rp_title, rp_measures, rp_group):
+    email(s, 'crm', 'welcome', 'Welcome new {customer}', 'Welcome to {company}', welcome)
+    check(s, ck_mod, ck_key, ck_title, ck_items)
+    doc(s, doc_mod, doc_key, doc_title, doc_sections, doc_fields)
+    sms(s, sms_mod, sms_key, sms_title, sms_text)
+    report(s, rp_mod, rp_key, rp_title, rp_measures, rp_group)
+
+sector('manufacturing_4',
+ 'Hello {name},\n\nThank you for your first order with {company}. Your account manager will confirm lead times, and every delivery comes with its batch and quality certificate.',
+ 'manufacturing', 'shift_start', 'Shift start', ['Handover notes read', 'Machine safety checks done', 'Materials staged for the first job', 'Quality gauges calibrated', 'Targets for the shift posted'],
+ 'manufacturing', 'coa', 'Certificate of conformity', ['Product and batch number', 'Specification it was made to', 'Test results', 'Released by and date'], ['product', 'batch', 'spec', 'results', 'released_by'],
+ 'supply_chain', 'dispatch', 'Dispatch notice', '{company}: your order {order_no} left our factory today. Expected delivery {eta}.',
+ 'manufacturing', 'oee', 'Machine efficiency (OEE)', ['availability', 'performance', 'quality', 'oee'], 'machine')
+sector('wholesale_7',
+ 'Hello {name},\n\nWelcome to {company}. Your trade account is open with {terms} payment terms. Our price list and order cut-off times are attached.',
+ 'inventory', 'daily_shelf', 'Daily shelf and stock check', ['Gaps on shelves filled', 'Short-dated stock marked down', 'Price labels match the till', 'Damaged stock removed', 'Fast sellers reordered'],
+ 'revenue', 'price_list', 'Trade price list', ['{items} with codes', 'Pack sizes', 'Price breaks by quantity', 'Order cut-off and delivery days'], ['item', 'pack_size', 'price', 'break_qty'],
+ 'ecommerce', 'ready', 'Order ready to collect', '{company}: your {order} {order_no} is ready to collect. Bring this text with you.',
+ 'shop', 'margin', 'Margin by product group', ['sales', 'cost', 'margin', 'markdowns'], 'category')
+sector('transportation_8',
+ 'Hello {name},\n\nThank you for choosing {company}. Book collections through your account or by reply. Every shipment gets a tracking link and proof of delivery.',
+ 'field', 'vehicle_check', 'Vehicle walk-round check', ['Tyres and wheel nuts', 'Lights and indicators', 'Brakes and air pressure', 'Load secured', 'Mirrors and windscreen', 'Defects reported before driving'],
+ 'supply_chain', 'cmr', 'Consignment note', ['Sender and receiver', 'Goods, packages and weight', 'Collection and delivery points', 'Special instructions', 'Signatures at collection and delivery'], ['consignment_no', 'sender', 'receiver', 'weight', 'packages'],
+ 'field', 'on_way', 'Driver on the way', '{company}: your delivery is about {eta} away. Driver: {technician}.',
+ 'supply_chain', 'cost_per_drop', 'Cost per delivery', ['deliveries', 'km', 'fuel_cost', 'cost_per_drop'], 'vehicle')
+sector('real_6',
+ 'Dear {name},\n\nWelcome to {company}. Your tenancy pack, deposit protection details and how to report repairs are attached. For emergencies call {phone} at any time.',
+ 'field', 'inspection', 'Property inspection', ['Meter readings taken', 'Smoke and CO alarms tested', 'Damp and leaks checked', 'Photos of every room', 'Repairs listed with priority', 'Report sent to owner'],
+ 'contracts', 'tenancy', 'Tenancy agreement', ['Parties and property', 'Rent, due date and deposit', 'Term and notice', 'Repairs and responsibilities', 'House rules', 'Signatures'], ['tenant', 'property', 'rent', 'deposit', 'start_date', 'term_months'],
+ 'accounting', 'rent_due', 'Rent reminder', '{company}: rent of {amount} for {property} is due on {due_date}. Thank you.',
+ 'accounting', 'arrears', 'Rent arrears', ['rent_due', 'paid', 'arrears', 'days_late'], 'tenant')
+sector('education_14',
+ 'Dear {name},\n\nWelcome to {company}. Your timetable, fee schedule and the parent app login are attached. Please send medical and allergy details before the first day.',
+ 'school', 'daily_register', 'Daily register', ['Register taken in the first 10 minutes', 'Absent without notice: parent called', 'Late arrivals signed in', 'Visitors signed in and badged', 'Pick-up list checked'],
+ 'school', 'report_card', 'Progress report', ['Attendance', 'Progress by subject', 'Teacher comments', 'Targets for next term'], ['student', 'term', 'attendance', 'grades', 'comments'],
+ 'school', 'absence', 'Absence alert', '{company}: {student} is not in class today. Please reply or call us to let us know.',
+ 'school', 'attendance', 'Attendance', ['sessions', 'present', 'attendance_rate', 'persistent_absence'], 'class')
+sector('banking_11',
+ 'Dear {name},\n\nWelcome to {company}. Your account is open. Please keep your login private; we will never ask for your password or one-time codes.',
+ 'compliance', 'kyc', 'Account opening checks', ['Identity document verified', 'Proof of address', 'Source of funds recorded', 'Sanctions and PEP screening', 'Risk rating set', 'Approved by second person'],
+ 'contracts', 'loan', 'Loan agreement', ['Borrower and amount', 'Interest rate and fees', 'Repayment schedule', 'Security and guarantees', 'Default and remedies', 'Signatures'], ['borrower', 'amount', 'rate', 'term_months', 'security'],
+ 'finance', 'instalment', 'Instalment reminder', '{company}: your instalment of {amount} is due on {due_date}. Please keep funds in your account.',
+ 'finance', 'portfolio', 'Loan portfolio quality', ['outstanding', 'in_arrears', 'par_30', 'write_offs'], 'product')
+sector('insurance_12',
+ 'Dear {name},\n\nThank you for choosing {company}. Your policy schedule and wording are attached. To make a claim, reply to this email or call {phone}.',
+ 'compliance', 'claim', 'Handling a claim', ['Claim acknowledged within 1 working day', 'Policy cover checked', 'Evidence and photos collected', 'Fraud checks', 'Decision letter with reasons', 'Payment made'],
+ 'contracts', 'policy_schedule', 'Policy schedule', ['Policyholder', 'What is covered and limits', 'Excess', 'Premium and payment', 'Period of cover'], ['policyholder', 'cover', 'limit', 'excess', 'premium', 'period'],
+ 'subscriptions', 'renewal_sms', 'Renewal reminder', '{company}: your policy renews on {renewal_date}. Reply if anything has changed.',
+ 'revenue', 'loss_ratio', 'Loss ratio', ['premiums', 'claims_paid', 'loss_ratio', 'open_claims'], 'product')
+sector('agriculture_1',
+ 'Hello {name},\n\nThank you for buying from {company}. Every delivery comes with its field or batch reference so you can trace it back to the farm.',
+ 'field', 'field_walk', 'Field walk', ['Crop stage recorded', 'Pests and disease noted', 'Irrigation checked', 'Fences and water troughs', 'Photos with field name'],
+ 'supply_chain', 'delivery_note', 'Produce delivery note', ['Buyer', 'Produce, grade and weight', 'Field or batch reference', 'Harvest date', 'Received by'], ['buyer', 'produce', 'grade', 'weight', 'batch'],
+ 'field', 'harvest', 'Harvest ready', '{company}: your {item} order is harvested and will be with you on {eta}.',
+ 'manufacturing', 'yield_field', 'Yield per field', ['area', 'harvested', 'yield_per_area', 'input_cost'], 'field')
+sector('mining_2',
+ 'Hello {name},\n\nWelcome to {company}. Each shipment comes with its assay certificate and weighbridge ticket.',
+ 'governance', 'shift_safety', 'Shift safety check', ['Gas readings taken', 'Ground and roof checked', 'Equipment pre-start checks', 'Everyone signed in on the tally board', 'Emergency exits clear'],
+ 'manufacturing', 'assay', 'Assay certificate', ['Sample reference', 'Grade results', 'Moisture', 'Laboratory and date'], ['sample', 'grade', 'moisture', 'lab', 'date'],
+ 'governance', 'alert', 'Safety alert', '{company} SAFETY: {message}. Follow your supervisor\'s instructions.',
+ 'manufacturing', 'tonnes', 'Tonnes and grade', ['tonnes_mined', 'tonnes_processed', 'grade', 'recovery'], 'site')
+sector('energy_3',
+ 'Dear {name},\n\nWelcome to {company}. Your supply starts on {start_date}. Please send a meter reading on that day so your first bill is accurate.',
+ 'field', 'site_check', 'Site check', ['Meter reading taken', 'Equipment alarms reviewed', 'Fencing and signs intact', 'Output compared with forecast', 'Faults logged'],
+ 'accounting', 'invoice', 'Energy bill', ['Account and supply address', 'Meter readings (start and end)', 'Units used and tariff', 'Standing charge', 'Taxes and total'], ['account', 'meter', 'units', 'tariff', 'total'],
+ 'iot', 'outage', 'Outage notice', '{company}: planned work in your area on {date} from {from} to {to}. Supply may be off during this time.',
+ 'iot', 'output', 'Output and availability', ['generated', 'forecast', 'availability', 'downtime'], 'site')
+sector('information_9',
+ 'Hello {name},\n\nWelcome to {company}. Your account is ready. Here is your onboarding plan, your support contact and our status page.',
+ 'projects', 'release', 'Before a release', ['Tests pass', 'Change reviewed by a second person', 'Backup taken', 'Rollback plan written', 'Customers told about downtime', 'Release notes published'],
+ 'contracts', 'sla', 'Service level agreement', ['Services covered', 'Uptime target', 'Response and fix times by priority', 'Service credits', 'Support hours and contacts'], ['customer', 'uptime_pct', 'p1_response', 'credits'],
+ 'chat', 'incident', 'Incident update', '{company}: we are fixing an issue affecting {service}. Next update by {time}.',
+ 'chat', 'tickets', 'Support performance', ['tickets', 'first_response', 'resolution_time', 'satisfaction'], 'priority')
+sector('telecommunications_10',
+ 'Dear {name},\n\nWelcome to {company}. Your service will be active on {start_date}. Your contract summary and how to get help are attached.',
+ 'field', 'install', 'Installation visit', ['Line or signal tested', 'Equipment installed and labelled', 'Speed test with the customer', 'Customer shown how to get help', 'Signed off'],
+ 'contracts', 'contract_summary', 'Contract summary', ['Service and speed', 'Monthly price and price rises', 'Minimum term', 'How to cancel', 'Complaints and dispute scheme'], ['customer', 'plan', 'price', 'term_months'],
+ 'chat', 'outage_sms', 'Outage notice', '{company}: there is a fault in your area. We expect service back by {time}.',
+ 'subscriptions', 'arpu', 'Revenue per subscriber', ['subscribers', 'arpu', 'churn_rate', 'faults_per_100'], 'plan')
+sector('professional_15',
+ 'Dear {name},\n\nThank you for instructing {company}. Our engagement letter, fees and the team working for you are attached.',
+ 'projects', 'new_matter', 'Opening a new engagement', ['Conflict check cleared', 'Identity checked', 'Engagement letter signed', 'Fee estimate agreed', 'Deadlines diarised'],
+ 'contracts', 'engagement', 'Engagement letter', ['Scope of work', 'Who does the work', 'Fees and billing', 'Client responsibilities', 'Limits of liability', 'Complaints'], ['client', 'scope', 'fee_basis', 'estimate'],
+ 'projects', 'deadline', 'Deadline reminder', '{company}: we need {document} from you by {date} to meet your deadline.',
+ 'projects', 'realisation', 'Billable time and realisation', ['hours_logged', 'hours_billed', 'realisation', 'wip'], 'person')
+sector('administrative_16',
+ 'Hello {name},\n\nWelcome to {company}. Your service starts on {start_date}. Your account manager and our service levels are listed in the attached pack.',
+ 'field', 'shift', 'Shift handover', ['Tasks completed listed', 'Issues raised to the client', 'Keys and equipment returned', 'Timesheet signed'],
+ 'contracts', 'sow', 'Statement of work', ['Services and locations', 'Hours and staffing', 'Service levels', 'Rates and billing', 'Review meetings'], ['client', 'services', 'hours', 'rate'],
+ 'hr', 'shift_sms', 'Shift reminder', '{company}: your shift at {site} starts at {time} tomorrow. Reply Y to confirm.',
+ 'hr', 'fill_rate', 'Shift fill rate', ['shifts', 'filled', 'fill_rate', 'late_cancellations'], 'client')
+sector('marketing_17',
+ 'Hello {name},\n\nThank you for choosing {company}. Our kick-off agenda, the brief template and your project lead are attached.',
+ 'projects', 'campaign_launch', 'Campaign launch', ['Brief signed off', 'Creative approved by client', 'Tracking links set', 'Budget caps set', 'Launch date confirmed'],
+ 'contracts', 'brief', 'Creative brief', ['Objective', 'Audience', 'Key message', 'Deliverables', 'Budget and dates'], ['client', 'objective', 'audience', 'deliverables', 'budget'],
+ 'projects', 'approval', 'Approval needed', '{company}: {deliverable} is ready for your approval. Please reply by {date}.',
+ 'marketing', 'roas', 'Return on ad spend', ['spend', 'conversions', 'cost_per_conversion', 'roas'], 'campaign')
+sector('sports_19',
+ 'Hello {name},\n\nWelcome to {company}. Your membership is active. Book your free induction and download the app to book classes.',
+ 'governance', 'open_facility', 'Opening the facility', ['Equipment checked for damage', 'Pool or water tested and logged', 'First aid kit and defibrillator checked', 'Changing rooms clean', 'Class instructors confirmed'],
+ 'docs', 'health_form', 'Health questionnaire', ['Medical conditions', 'Injuries', 'Medicines', 'Emergency contact', 'Declaration'], ['member', 'conditions', 'injuries', 'emergency_contact'],
+ 'scheduler', 'reminder_24h', 'Class reminder', '{company}: you are booked into {class} tomorrow at {time}. Cancel by {cutoff} to avoid a fee.',
+ 'subscriptions', 'retention', 'Member retention', ['members', 'visits_per_member', 'cancellations', 'retention_rate'], 'month')
+sector('entertainment_20',
+ 'Hello {name},\n\nThank you for booking with {company}. Your tickets and venue information are attached. Doors open at {doors}.',
+ 'governance', 'event_day', 'Event day', ['Capacity and stewards briefed', 'Fire exits clear', 'First aid in place', 'Sound and lights tested', 'Box office float ready'],
+ 'contracts', 'performer', 'Performer agreement', ['Parties', 'Date, venue and set times', 'Fee and payment', 'Technical rider', 'Cancellation'], ['performer', 'date', 'venue', 'fee'],
+ 'scheduler', 'reminder_24h', 'Event reminder', '{company}: see you tomorrow! Doors open {time}. Show your ticket on your phone.',
+ 'revenue', 'event', 'Event results', ['tickets_sold', 'capacity', 'sell_through', 'revenue_per_head'], 'event')
+sector('automotive_21',
+ 'Hello {name},\n\nThank you for choosing {company}. We will call you before doing any work beyond what you have approved.',
+ 'field', 'job', 'Vehicle job card', ['Customer complaint in their words', 'Mileage and registration', 'Damage noted with photos', 'Extra work approved before doing it', 'Road test', 'Old parts offered back'],
+ 'revenue', 'quote', 'Repair estimate', ['Vehicle and registration', 'Work needed and why', 'Parts and labour', 'Valid until'], ['vehicle', 'registration', 'parts', 'labour', 'total'],
+ 'field', 'ready', 'Vehicle ready', '{company}: your vehicle is ready to collect. We are open until {close_time}.',
+ 'field', 'tech', 'Technician productivity', ['clocked_hours', 'billed_hours', 'productivity', 'comebacks'], 'technician')
+sector('environmental_22',
+ 'Hello {name},\n\nWelcome to {company}. Your collection days and waste transfer notes are attached.',
+ 'field', 'collection', 'Collection run', ['Vehicle checks done', 'Every bin weighed or counted', 'Contamination photographed', 'Transfer notes signed', 'Missed collections logged with reason'],
+ 'docs', 'transfer_note', 'Waste transfer note', ['Producer and carrier', 'Waste type and code', 'Quantity', 'Destination site', 'Signatures'], ['producer', 'waste_code', 'quantity', 'site'],
+ 'field', 'missed', 'Missed collection', '{company}: we could not collect today because {reason}. We will return on {date}.',
+ 'sustainability', 'diversion', 'Recycling and diversion', ['collected', 'recycled', 'landfill', 'diversion_rate'], 'customer')
+sector('government_23',
+ 'Dear {name},\n\nThank you for contacting {company}. Your reference is {ref}. We aim to reply within {days} working days.',
+ 'procurement', 'tender', 'Running a tender', ['Need and budget approved', 'Specification written', 'Published for the required period', 'Bids scored by a panel', 'Decision recorded', 'Award published'],
+ 'docs', 'decision', 'Decision record', ['Matter', 'Options considered', 'Decision and reasons', 'Who decided and when', 'Publication'], ['matter', 'decision', 'decided_by', 'date'],
+ 'chat', 'case_update', 'Case update', '{company}: your case {ref} has been updated. Status: {status}.',
+ 'chat', 'cases', 'Cases and response times', ['cases', 'closed', 'within_target', 'average_days'], 'service')
+sector('nonprofit_24',
+ 'Dear {name},\n\nThank you for supporting {company}. Here is what your gift makes possible, and how to change how you hear from us.',
+ 'accounting', 'grant', 'Grant reporting', ['Spend tracked against the grant budget', 'Outcomes measured', 'Receipts kept', 'Report sent by the deadline', 'Unspent funds agreed with funder'],
+ 'docs', 'receipt', 'Donation receipt', ['Donor', 'Amount and date', 'Tax relief statement', 'Thank you'], ['donor', 'amount', 'date', 'tax_relief'],
+ 'crm', 'thank_you_sms', 'Donation thank you', 'Thank you {name} for your gift to {company}. It makes a real difference.',
+ 'crm', 'donors', 'Donors', ['donors', 'gifts', 'average_gift', 'retention_rate'], 'campaign')
+sector('legal_25',
+ 'Dear {name},\n\nThank you for instructing {company}. Our client care letter, fees and who is handling your matter are attached.',
+ 'projects', 'new_matter', 'Opening a new matter', ['Conflict check cleared', 'Client identity and source of funds', 'Client care letter signed', 'Costs estimate given', 'Key dates diarised'],
+ 'contracts', 'client_care', 'Client care letter', ['Scope of the matter', 'Who does the work', 'Fees and estimate', 'Client money', 'Complaints'], ['client', 'matter', 'estimate', 'fee_earner'],
+ 'projects', 'deadline', 'Court or filing date', '{company}: reminder that {event} is on {date}. Please call us with any questions.',
+ 'projects', 'wip', 'Unbilled work', ['wip', 'billed', 'lock_up_days', 'write_offs'], 'fee_earner')
+sector('specialized_26',
+ 'Hello {name},\n\nWelcome to {company}. Your onboarding plan and who to contact are attached.',
+ 'projects', 'pilot', 'Running a pilot', ['Success measures agreed', 'Risks and safety reviewed', 'Data captured from day one', 'Weekly review', 'Go or no-go decision'],
+ 'contracts', 'pilot_agreement', 'Pilot agreement', ['Scope and duration', 'Success measures', 'Data and IP', 'Fees', 'What happens after'], ['customer', 'duration', 'measures', 'fee'],
+ 'projects', 'update', 'Weekly update', '{company}: this week on {project}: {summary}.',
+ 'projects', 'pilots', 'Pilot results', ['pilots', 'converted', 'conversion_rate'], 'month')
+
+# Fill the remaining three sectors' gaps (already had some overrides)
+email(HO, 'crm', 'welcome', 'Welcome new {customer}', 'Welcome to {company}',
+      'Hello {name},\n\nThank you for booking with {company}. Let us know about allergies, occasions or access needs and we will be ready for you.')
+doc(HO, 'docs', 'allergen', 'Allergen sheet', ['Each dish', 'The 14 major allergens marked', 'May-contain warnings', 'Date checked'], ['dish', 'allergens', 'checked_on'])
+report(HO, 'pos', 'covers', 'Covers and spend per head', ['covers', 'sales', 'spend_per_head', 'table_turns'], 'service')
+email(C, 'crm', 'welcome', 'Welcome new {customer}', 'Welcome to {company}',
+      'Hello {name},\n\nThank you for choosing {company}. Your project lead, programme and how we handle variations are attached.')
+sms(C, 'field', 'on_way', 'Crew on the way', '{company}: our crew is on the way to site and should arrive around {eta}.')
+report(C, 'projects', 'profit', 'Job profit and retention', ['contract_value', 'cost_to_date', 'margin', 'retention_held'], 'project')
+
 # ---------------- Pack pilot: dental ----------------
 D = 'pack:dental'
 sms(D, 'crm', 'recall', 'Check-up recall', 'Hello {name}, you are due a check-up at {company}. Book here: {link}')
