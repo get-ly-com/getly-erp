@@ -1,3 +1,25 @@
+// Content-Security-Policy. Scripts run only from this site and the three outside hosts the app
+// loads on purpose (Plaid and Lean bank linking, the barcode reader on jsDelivr). Plugins, <base>
+// changes and plain-http loads are blocked. Production only: development mode needs eval.
+// 'unsafe-inline' stays because most pages are prerendered, so there is no per-request nonce.
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://cdn.plaid.com https://cdn.leantech.me https://cdn.jsdelivr.net",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' data: https://fonts.gstatic.com",
+  "img-src 'self' data: blob: https:",
+  "media-src 'self' data: blob: https:",
+  "connect-src 'self' https: wss:",
+  "frame-src 'self' https:",
+  "worker-src 'self' blob:",
+  "manifest-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self' https:",
+  'upgrade-insecure-requests',
+].join('; ');
+const isProd = process.env.NODE_ENV === 'production';
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -31,9 +53,12 @@ const nextConfig = {
         headers: [
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-          { key: 'Permissions-Policy', value: 'camera=(self), microphone=(self), display-capture=(self), geolocation=()' }
+          { key: 'Permissions-Policy', value: 'camera=(self), microphone=(self), display-capture=(self), geolocation=()' },
+          { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains' }
         ]
       },
+      // SCORM course files bring their own scripts, so they keep their own headers
+      ...(isProd ? [{ source: '/((?!api/scorm/).*)', headers: [{ key: 'Content-Security-Policy', value: CSP }] }] : []),
       {
         // The service worker must always be fresh so a new release reaches installed apps
         source: '/sw.js',
@@ -49,7 +74,7 @@ const nextConfig = {
         source: '/((?!chat/|book/|form/|api/scorm/).*)',
         headers: [
           { key: 'X-Frame-Options', value: 'DENY' },
-          { key: 'Content-Security-Policy', value: "frame-ancestors 'none'" }
+          { key: 'Content-Security-Policy', value: isProd ? `${CSP}; frame-ancestors 'none'` : "frame-ancestors 'none'" }
         ]
       }
     ];
