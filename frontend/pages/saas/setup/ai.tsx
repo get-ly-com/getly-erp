@@ -19,6 +19,12 @@ type Status = {
   recent: { at: string; feature: string; mode: string; input: number; output: number; charge: number; provider_cost: number; by: string | null }[] | null;
   by_feature: Record<string, { calls: number; charge: number }> | null;
 };
+// Card and monthly bills (migration 1045): Get-ly AI usage is charged to the Developer API card each month
+type Billing = {
+  live: boolean; card: { brand: string; last4: string; exp: string } | null; block: 'card' | 'failed' | null;
+  bills: { month: string; calls: number; amount: number; status: string; url: string | null; error: string | null }[];
+};
+const BILL_STATUS: Record<string, string> = { paid: 'done', pending: 'pending', failed: 'overdue', waived: '' };
 
 const FEATURES: Record<string, string> = {
   marketing_copy: 'Marketing: writing suggestions', marketing_assistant: 'Marketing: segment and journey assistant',
@@ -33,6 +39,7 @@ export default function AiSettingsPage() {
 function AiSettings() {
   const account = useAccount();
   const [s, setS] = useState<Status | null>(null);
+  const [bill, setBill] = useState<Billing | null>(null);
   const [error, setError] = useState('');
   const [mode, setMode] = useState<Status['mode']>('off');
   const [cap, setCap] = useState('25');
@@ -42,8 +49,8 @@ function AiSettings() {
 
   const load = useCallback(async () => {
     try {
-      const r = await rpc<Status>('core', 'ai_status');
-      setS(r); setMode(r.mode); setCap(String(r.cap)); setError('');
+      const [r, b] = await Promise.all([rpc<Status>('core', 'ai_status'), rpc<Billing>('core', 'ai_billing').catch(() => null)]);
+      setS(r); setBill(b); setMode(r.mode); setCap(String(r.cap)); setError('');
     } catch (err: any) { setError(err.message); }
   }, []);
   useEffect(() => { if (account?.tenantId) load(); }, [account?.tenantId, load]);
@@ -87,7 +94,7 @@ function AiSettings() {
       <div className="stats">
         <Stat label="AI is" value={s.mode === 'off' ? 'Off' : s.mode === 'own_key' ? 'On, your key' : 'On, Get-ly AI'} tone={s.mode === 'off' ? undefined : 'good'} />
         <Stat label="Calls this month" value={s.month.calls.toLocaleString()} />
-        <Stat label="Owed to Get-ly this month" value={usd(s.month.charge)} note={s.mode === 'own_key' ? 'Nothing: your key is billed by Anthropic' : 'Not charged to a card yet'} />
+        <Stat label="Owed to Get-ly this month" value={usd(s.month.charge)} note={s.mode === 'own_key' ? 'Nothing: your key is billed by Anthropic' : bill?.live ? (bill.card ? `Charged to ${bill.card.brand} ••${bill.card.last4} after the month ends` : 'Charged to your card after the month ends') : 'Not charged to a card yet'} />
         <Stat label="Monthly limit" value={usd(s.cap, 0)} note={`${usd(Math.max(0, s.cap - s.month.counted))} left`} />
       </div>
 
@@ -113,12 +120,16 @@ function AiSettings() {
                 which is {s.price.markup}x what the same calls cost with your own key ({usd(s.price.provider_input)} / {usd(s.price.provider_output)}).
                 A typical request (2,000 tokens in, 500 out) costs about {usd(per1k(2000, 500), 4)}.
               </span>
+              {bill?.live && (bill.card
+                ? <span className="small" style={{ display: 'block', marginTop: 6 }}>Billed monthly to the card on file, {bill.card.brand} ending <b>{bill.card.last4}</b>. <a href="/saas/api?tab=billing">Change card</a></span>
+                : <span className="small" style={{ display: 'block', marginTop: 6 }}>Needs a card: usage is charged to it after each month. <a href="/saas/api?tab=billing">Add a card in Developer API → Billing</a></span>)}
+              {bill?.block === 'failed' && <span className="badge overdue" style={{ display: 'inline-block', marginTop: 6 }}>Last bill could not be charged. Update the card to keep using Get-ly AI.</span>}
             </span>
           </label>
           {mode === 'getly' && !s.terms_accepted_at && (
             <label className="small" style={{ display: 'flex', gap: 8, alignItems: 'flex-start' }}>
               <input type="checkbox" checked={accept} onChange={(e) => setAccept(e.target.checked)} />
-              <span>I understand Get-ly AI costs {s.price.markup}x what using our own key would, and that usage is added to what we owe Get-ly, up to the monthly limit.</span>
+              <span>I understand Get-ly AI costs {s.price.markup}x what using our own key would, and that usage is charged to our card after each month, up to the monthly limit.</span>
             </label>
           )}
           <label className="small" style={{ maxWidth: 260 }}>Monthly limit (USD)
@@ -162,6 +173,22 @@ function AiSettings() {
               ))}</tbody>
             </table></div>
           )}
+        </Card>
+      )}
+
+      {s.can_manage && bill && bill.bills.length > 0 && (
+        <Card title="Get-ly AI bills">
+          <div className="table-wrap" style={{ overflowX: 'auto', width: 0, minWidth: '100%' }}><table>
+            <thead><tr><th>Month</th><th className="num">Calls</th><th className="num">Amount</th><th>Status</th><th></th></tr></thead>
+            <tbody>{bill.bills.map((b) => (
+              <tr key={b.month}>
+                <td>{new Date(`${b.month}T00:00:00Z`).toLocaleString(undefined, { month: 'long', year: 'numeric', timeZone: 'UTC' })}</td>
+                <td className="num">{b.calls.toLocaleString()}</td><td className="num">{usd(b.amount)}</td>
+                <td><span className={`badge ${BILL_STATUS[b.status] ?? ''}`} title={b.error || undefined}>{b.status === 'waived' ? 'Under 50¢, not charged' : b.status}</span></td>
+                <td>{b.url && <a href={b.url} target="_blank" rel="noreferrer">Invoice</a>}</td>
+              </tr>
+            ))}</tbody>
+          </table></div>
         </Card>
       )}
 

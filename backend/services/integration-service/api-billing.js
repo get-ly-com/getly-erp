@@ -183,6 +183,13 @@ const webhookRoute = (app) => {
           p_exp: card.exp_month ? `${String(card.exp_month).padStart(2, '0')}/${String(card.exp_year).slice(-2)}` : ''
         });
         runCharges().catch((e) => console.error('[api billing run]', e.message));
+      } else if ((event.type === 'invoice.paid' || event.type === 'invoice.payment_failed') && obj.metadata?.product === 'getly_ai') {
+        await rpc('ai_charge_update', {
+          p_invoice: obj.id,
+          p_status: event.type === 'invoice.paid' ? 'paid' : 'failed',
+          p_url: obj.hosted_invoice_url || null,
+          p_error: event.type === 'invoice.paid' ? null : (obj.last_finalization_error?.message || 'The card was declined')
+        });
       } else if ((event.type === 'invoice.paid' || event.type === 'invoice.payment_failed') && obj.metadata?.product === 'developer_api') {
         await rpc('api_charge_update', {
           p_invoice: obj.id,
@@ -255,8 +262,67 @@ const runCharges = async () => {
         console.error('[api billing charge]', tag, error.message);
       }
     }
+    await runAiCharges();
   } finally {
     running = false;
+  }
+};
+
+// ---- Get-ly AI (migration 1045) ----
+// Each finished month's Get-ly AI usage (Settings -> AI, mode 'getly') goes on its own invoice to the same
+// Stripe customer and card. Own-key usage is never billed. Failed AI bills are retried when the card changes.
+const runAiCharges = async () => {
+  const due = (await rpc('ai_charges_due', {})) || [];
+  for (const bill of due) {
+    const month = String(bill.month).slice(0, 10);
+    const tag = `${bill.tenant_id}-${month}`;
+    const base = { p_tenant: bill.tenant_id, p_month: month, p_calls: bill.calls, p_amount: bill.amount_cents };
+    if (!bill.customer || !bill.card_last4) continue;
+    if (bill.amount_cents < 50) {
+      await rpc('ai_charge_record', { ...base, p_status: 'waived', p_invoice: null, p_url: null, p_error: null });
+      continue;
+    }
+    try {
+      const label = new Date(`${month}T00:00:00Z`).toLocaleString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+      const invoice = await stripe('POST', '/invoices', {
+        customer: bill.customer,
+        collection_method: 'charge_automatically',
+        auto_advance: 'true',
+        pending_invoice_items_behavior: 'exclude',
+        description: `Get-ly AI usage, ${label}`,
+        metadata: { product: 'getly_ai', getly_tenant_id: bill.tenant_id, month }
+      }, `getly-ai-inv-${tag}`);
+      await stripe('POST', '/invoiceitems', {
+        customer: bill.customer,
+        invoice: invoice.id,
+        amount: bill.amount_cents,
+        currency: 'usd',
+        description: `Get-ly AI, ${label}: ${Number(bill.calls).toLocaleString()} requests`
+      }, `getly-ai-item-${tag}`);
+      await rpc('ai_charge_record', { ...base, p_status: 'pending', p_invoice: invoice.id, p_url: null, p_error: null });
+      const finalized = await stripe('POST', `/invoices/${invoice.id}/finalize`, {}, `getly-ai-fin-${tag}`);
+      let paid = finalized;
+      try {
+        paid = await stripe('POST', `/invoices/${invoice.id}/pay`, {}, `getly-ai-pay-${tag}-${bill.card_last4}`);
+      } catch (error) {
+        await rpc('ai_charge_record', { ...base, p_status: 'failed', p_invoice: invoice.id, p_url: finalized.hosted_invoice_url, p_error: error.message });
+        continue;
+      }
+      await rpc('ai_charge_record', { ...base, p_status: paid.status === 'paid' ? 'paid' : 'pending', p_invoice: invoice.id, p_url: paid.hosted_invoice_url, p_error: null });
+    } catch (error) {
+      console.error('[ai billing charge]', tag, error.message);
+    }
+  }
+  // Retry failed AI bills once per card (the idempotency key carries the card's last 4 digits)
+  const failed = (await rpc('ai_charges_failed', {})) || [];
+  for (const f of failed) {
+    if (!f.card_last4 || !f.invoice) continue;
+    try {
+      const paid = await stripe('POST', `/invoices/${f.invoice}/pay`, {}, `getly-ai-pay-${f.tenant_id}-${String(f.month).slice(0, 10)}-${f.card_last4}`);
+      if (paid.status === 'paid') await rpc('ai_charge_update', { p_invoice: f.invoice, p_status: 'paid', p_url: paid.hosted_invoice_url || null, p_error: null });
+    } catch (error) {
+      // Same card already tried: Stripe replays the stored result; keep it failed
+    }
   }
 };
 

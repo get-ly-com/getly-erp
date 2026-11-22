@@ -63,6 +63,9 @@ export async function aiFor(db: any, tenant: string, feature: string): Promise<A
   if (error) throw new RouteError(error.message || 'Couldn’t check the AI setting', error.code === '42501' ? 403 : 400);
   if (!gate?.allowed) {
     if (gate?.reason === 'cap') throw new RouteError(`This month’s AI limit (${gate.cap} USD) is used up. ${gate.can_manage ? 'Raise it in Settings → AI.' : 'Ask the owner or an admin to raise it in Settings → AI.'}`, 403);
+    const ask = gate?.can_manage ? '' : 'Ask the owner or an admin to ';
+    if (gate?.reason === 'billing_card') throw new RouteError(`Get-ly AI is charged to a card each month and none is saved. ${ask ? `${ask}add` : 'Add'} one in Developer API → Billing, or use your own key in Settings → AI.`, 402);
+    if (gate?.reason === 'billing_failed') throw new RouteError(`The last Get-ly AI bill could not be charged. ${ask ? `${ask}update` : 'Update'} the card in Developer API → Billing.`, 402);
     throw new RouteError(AI_OFF(Boolean(gate?.can_manage)), 403);
   }
   const mode = gate.mode as 'own_key' | 'getly';
