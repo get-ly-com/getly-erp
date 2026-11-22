@@ -246,6 +246,19 @@ export const bahrainWps = (files: any) => toCsv([
   })
 ]);
 
+// Kuwait: salaries must go by local bank transfer, checked by PAM through Ashal. Each Kuwaiti bank has its own
+// upload template, so this worksheet carries every field they ask for (Civil ID, IBAN, salary split, PIFSS share).
+export const kuwaitWps = (files: any) => toCsv([
+  ['Civil ID', 'Employee name', 'Bank', 'IBAN', 'Salary month', 'Basic salary', 'Allowances and extra pay', 'Salary before deductions',
+    'PIFSS (employee share)', 'Other deductions', 'Deduction reasons', 'Net salary', 'Working days'],
+  ...files.lines.filter((line: any) => Number(line.net) > 0).map((line: any) => {
+    const split = wpsSplit(line);
+    return [line.national_id || '', line.name, line.bank_name || line.bank_code || '', line.iban || '', files.run.period_start.slice(0, 7),
+      split.basic.toFixed(3), split.extra.toFixed(3), cents(split.basic + split.extra).toFixed(3), split.social.toFixed(3),
+      split.deductions.toFixed(3), split.note, Number(line.net).toFixed(3), wpsDays(files, line)];
+  })
+]);
+
 export const bankCsv = (files: any) => toCsv([
   ['Employee number', 'Name', 'Bank', 'Bank code', 'IBAN or account', 'Amount', 'Currency', 'Reference'],
   ...files.lines.filter((line: any) => Number(line.net) > 0).map((line: any) => [line.employee_number, line.name, line.bank_name || '',

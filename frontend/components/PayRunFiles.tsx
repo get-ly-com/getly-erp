@@ -3,14 +3,14 @@ import { useEffect, useState } from 'react';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import { nachaAch, pain001, payFileIssues } from '@/lib/payfiles';
-import { bahrainWps, bankCsv, cash, countryLabel, downloadText, filingFor, omanWps, qatarSif, qatarSifName, saudiWps, uaeSif } from '@/lib/people';
+import { bahrainWps, kuwaitWps, bankCsv, cash, countryLabel, downloadText, filingFor, omanWps, qatarSif, qatarSifName, saudiWps, uaeSif } from '@/lib/people';
 import s from '@/styles/people.module.css';
 
 const KIND_WORDS: Record<string, string> = { tax: 'Tax withheld', employee: 'Employee contributions', employer: 'Employer contributions' };
 
-const WPS_ORDER = ['SA', 'AE', 'QA', 'OM', 'BH'];
+const WPS_ORDER = ['SA', 'AE', 'QA', 'OM', 'BH', 'KW'];
 const WPS_FILES: Record<string, string> = {
-  SA: 'Saudi Arabia (WPS)', AE: 'UAE (WPS SIF)', QA: 'Qatar (WPS SIF)', OM: 'Oman (WPS)', BH: 'Bahrain (LMRA worksheet)'
+  SA: 'Saudi Arabia (WPS)', AE: 'UAE (WPS SIF)', QA: 'Qatar (WPS SIF)', OM: 'Oman (WPS)', BH: 'Bahrain (LMRA worksheet)', KW: 'Kuwait (bank salary worksheet)'
 };
 const BANK_FILES: Record<string, string> = {
   sepa: 'SEPA credit transfer (euro, XML)', nacha: 'US ACH direct deposit (NACHA)', iso: 'ISO 20022 bank file (any country, XML)', csv: 'Simple bank CSV'
@@ -24,7 +24,8 @@ const WPS_NOTES: Record<string, string> = {
   AE: 'The UAE file follows the MOHRE SIF layout (EDR rows and an SCR control row).',
   QA: 'The Qatar file follows the MoLSA and Qatar Central Bank SIF specification, named SIF_EID_BANK_DATE_TIME.csv. Deductions get a reason code: 01 unpaid leave, 04 loan repayment, 99 other with a note.',
   OM: 'The Oman file follows the Central Bank of Oman salary file layout (no header row, amounts to three decimals). Some banks, such as Bank Muscat, convert it with their own tool.',
-  BH: 'Bahrain\'s LMRA publishes its WPS template inside the EMS portal. This worksheet has every field it asks for: CPR, IBAN, salary and deductions with reasons. Paste the columns into the LMRA template.'
+  BH: 'Bahrain\'s LMRA publishes its WPS template inside the EMS portal. This worksheet has every field it asks for: CPR, IBAN, salary and deductions with reasons. Paste the columns into the LMRA template.',
+  KW: 'Kuwait has no single WPS file: salaries go by local bank transfer and PAM checks them through Ashal. This worksheet has what every Kuwaiti bank\'s salary template asks for: Civil ID, IBAN, salary split, PIFSS share and deductions with reasons, to three decimals.'
 };
 
 // Bank payment files, government filing totals and end of service for one pay run
@@ -67,11 +68,12 @@ export default function PayRunFiles({ run }: { run: any }) {
     if (kind === 'OM') downloadText(`wps-oman-${String(company.establishment_id || '').replace(/\W/g, '')}-${month}.csv`, omanWps(files));
     if (kind === 'QA') downloadText(qatarSifName(files), qatarSif(files));
     if (kind === 'BH') downloadText(`wps-bahrain-worksheet-${month}.csv`, bahrainWps(files));
+    if (kind === 'KW') downloadText(`salaries-kuwait-worksheet-${month}.csv`, kuwaitWps(files));
     if (kind === 'csv') downloadText(`bank-payments-${month}.csv`, bankCsv(files));
     if (kind === 'sepa') downloadText(`sepa-salaries-${month}.xml`, pain001(files, true), 'application/xml');
     if (kind === 'iso') downloadText(`salaries-pain001-${month}.xml`, pain001(files, false), 'application/xml');
     if (kind === 'nacha') downloadText(`ach-payroll-${month}.txt`, nachaAch(files), 'text/plain');
-    toast.info('File downloaded', { detail: kind === 'BH' ? 'Paste these columns into the WPS template from the LMRA portal.' : 'Check it against your bank\'s template before you upload it.' });
+    toast.info('File downloaded', { detail: kind === 'BH' ? 'Paste these columns into the WPS template from the LMRA portal.' : kind === 'KW' ? 'Paste these columns into your bank\'s salary transfer template.' : 'Check it against your bank\'s template before you upload it.' });
   };
 
   return (
