@@ -1,6 +1,6 @@
 import ErrorNotice from '@/components/ErrorNotice';
 import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import BusinessFinder from '@/components/BusinessFinder';
@@ -28,6 +28,13 @@ const DIM_LABEL: Record<string, string> = {
   maturity: 'Business stage', geo_scope: 'Where you operate', customer_type: 'Who you sell to', market_served: 'Markets served', capability: 'Cross-industry capabilities'
 };
 const DIM_ORDER = ['company_size', 'business_model', 'customer_type', 'market_served', 'geo_scope', 'ownership', 'legal_structure', 'maturity', 'capability'];
+// The company profile is a short wizard: one question group per screen
+const WIZ: { title: string; line: string; dims: string[] }[] = [
+  { title: 'Your business', line: 'Type what your company does, or browse the sectors below and press “Make main”.', dims: [] },
+  { title: 'Size and model', line: 'How big you are and how you make money.', dims: ['company_size', 'business_model', 'customer_type', 'market_served'] },
+  { title: 'Reach and structure', line: 'Where you operate, who owns you and what stage you are at.', dims: ['geo_scope', 'ownership', 'legal_structure', 'maturity', 'capability'] },
+  { title: 'Niches and review', line: 'Add your specialisations, check everything, then save.', dims: [] }
+];
 
 function IndustriesApp() {
   const account = useAccount();
@@ -41,6 +48,7 @@ function IndustriesApp() {
   const [secondary, setSecondary] = useState<string[]>([]);
   const [specs, setSpecs] = useState('');
   const [dims, setDims] = useState<Record<string, string | string[]>>({});
+  const [wiz, setWiz] = useState(0);
   const { busy, run } = useSubmit();
 
   const load = () => rpc<Data>('core', 'industry_taxonomy_for')
@@ -155,13 +163,25 @@ function IndustriesApp() {
                   <p className="muted small">{mainNode?.pn ? <>Your main industry runs on the <strong>{mainNode.pn}</strong> pack: its workflows, KPIs, roles and go-live checklist. <Link href="/saas/setup/packs">See installed packs</Link>.</> : 'Choose a main industry below, then save.'}</p>
                 </div>
                 <div className={styles.chips}>
+                  <span className="muted small">Step {wiz + 1} of {WIZ.length}</span>
                   <button className="ghost" disabled={busy} onClick={() => save(false)}>Save profile</button>
                   <button className="primary" disabled={busy || !mainNode?.k} onClick={() => save(true)}>Save and set up for this industry</button>
                 </div>
               </div>
+              <ol className={styles.chips} aria-label="Profile steps" style={{ listStyle: 'none', padding: 0, margin: '0 0 12px' }}>
+                {WIZ.map((w, i) => (
+                  <li key={w.title}><button type="button" className={`small ${i === wiz ? 'primary' : 'ghost'}`} aria-current={i === wiz ? 'step' : undefined} onClick={() => setWiz(i)}>{i < wiz ? '✓' : i + 1} {w.title}</button></li>
+                ))}
+              </ol>
               <div className="stack">
-                <BusinessFinder value={primary} onPick={(h) => setPrimary(h.code)} />
-                {DIM_ORDER.map((dim) => {
+                <div><h3 style={{ margin: 0 }}>{WIZ[wiz].title}</h3><p className="muted small" style={{ margin: '2px 0 0' }}>{WIZ[wiz].line}</p></div>
+                {wiz === 0 && (
+                  <>
+                    <BusinessFinder value={primary} onPick={(h) => setPrimary(h.code)} />
+                    <p className="small">Main industry: <strong>{mainNode ? pathText(mainNode.c) : 'not chosen yet'}</strong></p>
+                  </>
+                )}
+                {WIZ[wiz].dims.map((dim) => {
                   const opts = data.dims.filter((d) => d.dim === dim);
                   if (!opts.length) return null;
                   const multi = opts[0].multi;
@@ -178,15 +198,30 @@ function IndustriesApp() {
                     </div>
                   );
                 })}
-                <div>
-                  <label className="small" htmlFor="specs"><strong>Specialisations</strong> <span className="muted">· your niches, comma separated (for example: cosmetic dentistry, organic dates, cross-border B2B payments)</span></label>
-                  <input id="specs" value={specs} onChange={(e) => setSpecs(e.target.value)} placeholder="Add your niches" />
-                </div>
-                {secondary.length > 0 && (
-                  <div className={styles.chips} aria-label="Secondary industries">
-                    {secondary.map((c) => <button key={c} type="button" className="small" onClick={() => toggleSecondary(c)} aria-label={`Remove ${byCode.get(c)?.n || c}`}>{byCode.get(c)?.n} <span aria-hidden="true">×</span></button>)}
-                  </div>
+                {wiz === 3 && (
+                  <>
+                    <div>
+                      <label className="small" htmlFor="specs"><strong>Specialisations</strong> <span className="muted">· your niches, comma separated (for example: cosmetic dentistry, organic dates, cross-border B2B payments)</span></label>
+                      <input id="specs" value={specs} onChange={(e) => setSpecs(e.target.value)} placeholder="Add your niches" />
+                    </div>
+                    {secondary.length > 0 && (
+                      <div className={styles.chips} aria-label="Secondary industries">
+                        {secondary.map((c) => <button key={c} type="button" className="small" onClick={() => toggleSecondary(c)} aria-label={`Remove ${byCode.get(c)?.n || c}`}>{byCode.get(c)?.n} <span aria-hidden="true">×</span></button>)}
+                      </div>
+                    )}
+                    <dl className="small" style={{ display: 'grid', gridTemplateColumns: 'max-content 1fr', gap: '4px 12px', margin: 0 }}>
+                      <dt className="muted">Main industry</dt><dd style={{ margin: 0 }}>{mainNode?.n || 'Not set'}</dd>
+                      {DIM_ORDER.filter((d) => (Array.isArray(dims[d]) ? (dims[d] as string[]).length : dims[d])).map((d) => {
+                        const codes = Array.isArray(dims[d]) ? (dims[d] as string[]) : [dims[d] as string];
+                        return <Fragment key={d}><dt className="muted">{DIM_LABEL[d]}</dt><dd style={{ margin: 0 }}>{codes.map((c) => data.dims.find((o) => o.dim === d && o.code === c)?.name || c).join(', ')}</dd></Fragment>;
+                      })}
+                    </dl>
+                  </>
                 )}
+                <div className={styles.chips}>
+                  {wiz > 0 && <button type="button" className="ghost" onClick={() => setWiz(wiz - 1)}>Back</button>}
+                  {wiz < WIZ.length - 1 && <button type="button" className="primary" onClick={() => setWiz(wiz + 1)}>Continue</button>}
+                </div>
               </div>
             </div>
           )}

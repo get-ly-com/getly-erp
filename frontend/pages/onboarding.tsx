@@ -95,6 +95,8 @@ type LogLine = { text: string; state: 'wait' | 'ok' | 'bad' };
 export default function Onboarding() {
   const router = useRouter();
   const [step, setStep] = useState(0);
+  // Busy screens are split into smaller screens inside one step
+  const [sub, setSub] = useState(0);
   const [hello, setHello] = useState(0);
   const [ready, setReady] = useState(false);
   const [error, setError] = useState('');
@@ -185,7 +187,7 @@ export default function Onboarding() {
     track('pain_picked', { key });
   };
   // An error belongs to the step it happened on
-  useEffect(() => { setError(''); }, [step]);
+  useEffect(() => { setError(''); setSub(0); }, [step]);
   // An industry that was already installed still suggests its modules
   useEffect(() => {
     if (step !== 5 || !industry || modules.length !== ALWAYS.length) return;
@@ -436,8 +438,9 @@ export default function Onboarding() {
   const canNext = [true, true, false, Boolean(pain), true, modules.length > 0, true, Boolean(country), Boolean(country), done, true, true][step];
   const phase = PHASES.findIndex((p) => p.screens.includes(step));
   // Quick Start with research skips Blueprint and Compliance: the AI has chosen them, shown on the Cash plan
-  const next = () => setStep(step === 3 && fast ? 8 : step + 1);
-  const back = () => setStep(step === 8 && fast ? 3 : step - 1);
+  const subs = step === 1 && found && !scanning ? 3 : step === 5 && questions.length > 0 ? 2 : step === 8 ? (found ? 3 : 2) : 1;
+  const next = () => (sub < subs - 1 ? setSub(sub + 1) : setStep(step === 3 && fast ? 8 : step + 1));
+  const back = () => (sub > 0 ? setSub(sub - 1) : setStep(step === 8 && fast ? 3 : step - 1));
 
   return (
     <div className={s.desk}>
@@ -510,6 +513,7 @@ export default function Onboarding() {
                 )}
                 {found && !scanning && (
                   <div className={s.scroll}>
+                    {sub === 0 && <>
                     <h1 className={s.h}>Here’s what we found</h1>
                     <p className={s.sub}>Fix anything that’s wrong. This is what the Brain will work from.</p>
                     <label className={s.field}>What you do
@@ -520,8 +524,10 @@ export default function Onboarding() {
                       <label className={s.field}>Who buys<input value={found.profile.customers} onChange={(e) => editProfile({ customers: e.target.value })} /></label>
                     </div>
                     {found.profile.offerings.length > 0 && <div className={s.chips} style={{ marginBottom: 14 }}>{found.profile.offerings.map((o) => <span className={s.chip} key={o}>{o}</span>)}</div>}
-
-                    <h2 className={s.h2}>Your competitors</h2>
+                    </>}
+                    {sub === 1 && <>
+                    <h1 className={s.h}>Your competitors</h1>
+                    <p className={s.sub}>Remove any that aren’t real rivals and add the ones we missed.</p>
                     <div className={s.comps}>
                       {found.competitors.length === 0 && <p className="muted">We didn’t find any. Add the ones you know below.</p>}
                       {found.competitors.map((c) => (
@@ -542,10 +548,11 @@ export default function Onboarding() {
                         onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); pushComp(); } }} />
                       <button type="button" className="ghost" onClick={pushComp}>Add</button>
                     </div>
-
+                    </>}
+                    {sub === 2 && <>
+                    <h1 className={s.h}>Where you can win</h1>
                     {(found.edge.moves.length > 0 || found.edge.gaps.length > 0) && (
                       <div className={s.edge}>
-                        <h2 className={s.h2} style={{ marginTop: 0 }}>Where you can win</h2>
                         {found.edge.position && <p>{found.edge.position}</p>}
                         {found.edge.gaps.length > 0 && <><strong>Gaps to close</strong><ul>{found.edge.gaps.map((g) => <li key={g}>{g}</li>)}</ul></>}
                         {found.edge.moves.length > 0 && <><strong>Moves</strong><ol>{found.edge.moves.map((m) => <li key={m}>{m}</li>)}</ol></>}
@@ -557,7 +564,9 @@ export default function Onboarding() {
                         <ul>{found.sources.map((x) => <li key={x.url}><a href={x.url} target="_blank" rel="noreferrer noopener">{x.title || x.url}</a></li>)}</ul>
                       </details>
                     )}
+                    {!found.edge.moves.length && !found.edge.gaps.length && <p className={s.sub}>No clear gaps yet. The Brain keeps looking once you’re live.</p>}
                     <button type="button" className="ghost" style={{ marginTop: 12 }} onClick={() => setFound(null)}>Research again</button>
+                    </>}
                   </div>
                 )}
               </>
@@ -660,10 +669,14 @@ export default function Onboarding() {
 
             {step === 5 && (
               <>
+                {sub === 0 && questions.length > 0 ? (<>
+                <h1 className={s.h}>How do you work today?</h1>
+                <p className={s.sub}>A few questions. Your answers decide which modules we recommend next.</p>
+                <div className={s.scroll}><Questions /></div>
+                </>) : (<>
                 <h1 className={s.h}>Your modules, explained</h1>
-                <p className={s.sub}>A few questions about how you work today, then each module with why it’s here. Accept or turn off any of them.</p>
+                <p className={s.sub}>Each module with why it’s here. Accept or turn off any of them.</p>
                 <div className={s.scroll}>
-                  <Questions />
                   <ul className={s.recs}>
                     {recs.map((x) => {
                       const p = PICKABLE.find((m) => m.key === x.key)!;
@@ -678,6 +691,7 @@ export default function Onboarding() {
                     })}
                   </ul>
                 </div>
+                </>)}
               </>
             )}
 
@@ -701,19 +715,22 @@ export default function Onboarding() {
 
             {step === 8 && (
               <div className={s.scroll}>
+                {sub === 0 && <>
                 <div className={s.glyph}><Icon name="finance" size={28} /></div>
                 <h1 className={s.h}>Cash first, then go live</h1>
                 <p className={s.sub}>How much cash is in the bank today? It becomes the starting point of your cash dashboard. You can connect your bank after setup.</p>
                 <label className={s.field}>Cash in the bank today (optional)
                   <input inputMode="decimal" value={cash} onChange={(e) => setCash(e.target.value)} placeholder="25,000" />
                 </label>
-                <h2 className={s.h2}>Your setup plan</h2>
                 <div className={s.qOpts} role="radiogroup" aria-label="Setup depth" style={{ marginBottom: 8 }}>
                   {DEPTHS.map(([key, title]) => (
                     <button key={key} type="button" role="radio" aria-checked={depth === key} className={`${s.qOpt} ${depth === key ? s.qOn : ''}`} onClick={() => { setDepth(key); setDepthPicked(true); }}>{title}</button>
                   ))}
                 </div>
                 {depth === 'enterprise' && <p className="muted" style={{ fontSize: 13 }}>Looks like a group. We set up this company now; our team helps add the other entities, countries and approvals.</p>}
+                </>}
+                {sub === 1 && <>
+                <h1 className={s.h}>Your setup plan</h1>
                 <p className={s.sub}>{found ? `We worked this out from ${found.website}. Check it, untick anything you don’t want, then install.` : 'Check your choices, then install.'} Every change is listed afterwards and can be undone.</p>
                 <div className={s.plan}>
                   <button type="button" className={s.planRow} onClick={() => setStep(3)}><span>Priority</span><strong>{painInfo?.label || 'Choose…'}</strong><small>Shapes your 30/60/90-day plan · Change</small></button>
@@ -729,9 +746,11 @@ export default function Onboarding() {
                     <Questions />
                   </>
                 )}
-                {found && (
+                </>}
+                {sub === 2 && found && (
                   <>
-                    <h2 className={s.h2}>The AI will also set up</h2>
+                    <h1 className={s.h}>The AI will also set up</h1>
+                    <p className={s.sub}>Untick anything you don’t want. Every change is listed afterwards and can be undone.</p>
                     <div className={s.autos}>
                       {([
                         ['currency', `Base currency ${found.profile.currency || ''}`.trim(), 'Only if you have none yet', !!found.profile.currency],
@@ -880,12 +899,12 @@ export default function Onboarding() {
             <button type="submit" form="research-form" className="primary" disabled={scanning || !website.trim()}>{scanning ? 'Researching…' : 'Research my company'}</button>
           ) : step === 2 ? (
             <button type="submit" form="company-form" className="primary" disabled={busy || !name.trim()}>{busy ? 'Creating…' : 'Continue'}</button>
-          ) : step === 8 ? (
+          ) : step === 8 && sub === subs - 1 ? (
             <button type="button" className="primary" disabled={!country} onClick={provision}>Install and go live</button>
           ) : step === 11 ? (
             <button type="button" className="primary" onClick={() => { rememberCompany(tenantId); window.location.assign('/saas/today'); }}>Open Getly</button>
           ) : step === 10 ? null : (
-            <button type="button" className="primary" disabled={!canNext} onClick={next}>{step === 0 ? 'Get started' : 'Continue'}</button>
+            <button type="button" className="primary" disabled={!canNext && !(step === 8 && sub < subs - 1)} onClick={next}>{step === 0 ? 'Get started' : 'Continue'}{subs > 1 ? ` (${sub + 1}/${subs})` : ''}</button>
           )}
         </div>
       </main>
