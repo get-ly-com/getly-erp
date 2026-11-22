@@ -66,7 +66,8 @@ async function view(db: SupabaseClient, key: string, token: string) {
     not_ready: c.not_ready,
     gateway: c.gateway ? (c.gateway.provider === 'custom' ? 'our payment partner' : GATEWAY_NAME[c.gateway.provider] || 'our payment partner') : null,
     test_mode: c.gateway?.mode === 'test',
-    needs_phone: c.gateway?.provider === 'mpesa'
+    needs_phone: ['mpesa', 'tabby', 'tamara'].includes(c.gateway?.provider),
+    phone_push: c.gateway?.provider === 'mpesa'
   };
 }
 

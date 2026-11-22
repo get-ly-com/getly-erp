@@ -89,6 +89,17 @@ async function mpesaToken(ctx: Ctx) {
 const mpesaPassword = (ctx: Ctx, stamp: string) => Buffer.from(`${ctx.config.shortcode}${mpesaSecrets(ctx.secret || '').passkey}${stamp}`).toString('base64');
 
 
+// ---- Tabby and Tamara (Gulf buy now, pay later) -------------------------------------------------------
+// Both send the customer to a hosted checkout; once the customer finishes, we confirm and capture.
+const TABBY = 'https://api.tabby.ai/api/v2';
+const tamaraBase = (mode: string) => (mode === 'live' ? 'https://api.tamara.co' : 'https://api-sandbox.tamara.co');
+const BNPL_COUNTRY: Record<string, string> = { SAR: 'SA', AED: 'AE', KWD: 'KW', BHD: 'BH', QAR: 'QA', OMR: 'OM' };
+const bnplBuyer = (input: StartInput, name: string) => {
+  if (!input.customer_email || !input.phone) throw new RouteError(`${name} needs the customer's email and mobile number. Add them to the customer first.`);
+  const [first, ...rest] = String(input.customer_name || 'Customer').trim().split(/\s+/);
+  return { first: first.slice(0, 50), last: rest.join(' ').slice(0, 50) || first.slice(0, 50), email: input.customer_email, phone: String(input.phone).replace(/[^\d+]/g, '') };
+};
+
 // ---- "Your own API": any local gateway or bank -------------------------------------------------
 // Their API must be a public https host, never something inside our network
 export const safeUrl = (raw: string) => {
@@ -681,6 +692,50 @@ export async function startPayment(ctx: Ctx, input: StartInput): Promise<Started
       if (!r.ok || !r.json?.id || !r.json?.url) throw providerError('HitPay', r);
       return { status: 'pending', provider_ref: r.json.id, pay_url: r.json.url, detail: null };
     }
+    case 'tabby': {
+      if (!['SAR', 'AED', 'KWD', 'BHD', 'QAR'].includes(currency)) throw new RouteError('Tabby takes SAR, AED, KWD, BHD or QAR. Invoice this customer in one of those.');
+      const b = bnplBuyer(input, 'Tabby');
+      const amt = amount.toFixed(currency === 'KWD' || currency === 'BHD' ? 3 : 2);
+      const r = await providerFetch(`${TABBY}/checkout`, {
+        method: 'POST', headers: json({ Authorization: `Bearer ${secret}` }),
+        body: JSON.stringify({
+          lang: 'en', merchant_code: ctx.config.merchant_code,
+          merchant_urls: { success: back(input), cancel: back(input), failure: back(input) },
+          payment: {
+            amount: amt, currency, description: description.slice(0, 200),
+            buyer: { name: `${b.first} ${b.last}`.trim(), email: b.email, phone: b.phone },
+            order: { reference_id: reference.slice(0, 50), items: [{ title: description.slice(0, 100), quantity: 1, unit_price: amt, category: 'General', reference_id: reference.slice(0, 50) }] },
+            buyer_history: { registered_since: new Date().toISOString(), loyalty_level: 0 },
+            shipping_address: { city: 'N/A', address: 'N/A', zip: '00000' }
+          }
+        })
+      });
+      if (r.ok && r.json?.status === 'rejected') throw new RouteError('Tabby turned this customer down for pay later. Offer another way to pay.');
+      const url = r.json?.configuration?.available_products?.installments?.[0]?.web_url;
+      if (!r.ok || !r.json?.payment?.id || !url) throw providerError('Tabby', r);
+      return { status: 'pending', provider_ref: r.json.payment.id, pay_url: url, detail: null };
+    }
+    case 'tamara': {
+      const country = BNPL_COUNTRY[currency];
+      if (!country) throw new RouteError('Tamara takes SAR, AED, KWD, BHD, QAR or OMR. Invoice this customer in one of those.');
+      const b = bnplBuyer(input, 'Tamara');
+      const money = { amount: Number(amount.toFixed(2)), currency };
+      const zero = { amount: 0, currency };
+      const r = await providerFetch(`${tamaraBase(ctx.mode)}/checkout`, {
+        method: 'POST', headers: json({ Authorization: `Bearer ${secret}` }),
+        body: JSON.stringify({
+          order_reference_id: reference.slice(0, 50), order_number: reference.slice(0, 50), total_amount: money, description: description.slice(0, 200),
+          country_code: country, payment_type: 'PAY_BY_INSTALMENTS', locale: 'en_US',
+          items: [{ reference_id: reference.slice(0, 50), type: 'Service', name: description.slice(0, 100), sku: reference.slice(0, 50), quantity: 1, total_amount: money }],
+          consumer: { first_name: b.first, last_name: b.last, phone_number: b.phone, email: b.email },
+          shipping_address: { first_name: b.first, last_name: b.last, line1: 'N/A', city: 'N/A', country_code: country },
+          tax_amount: zero, shipping_amount: zero,
+          merchant_url: { success: back(input), failure: back(input), cancel: back(input) }
+        })
+      });
+      if (!r.ok || !r.json?.order_id || !r.json?.checkout_url) throw providerError('Tamara', r);
+      return { status: 'pending', provider_ref: r.json.order_id, pay_url: r.json.checkout_url, detail: null };
+    }
     case 'komoju': {
       const r = await providerFetch(`${KOMOJU}/sessions`, {
         method: 'POST', headers: json({ Authorization: basic(secret, ''), 'X-KOMOJU-IDEMPOTENCY': reference }),
@@ -1012,6 +1067,46 @@ export async function checkPayment(ctx: Ctx, ref: string): Promise<Checked> {
       if (s === 'expired' || s === 'canceled' || s === 'cancelled') return { status: 'cancelled', detail: null };
       return { status: 'pending', detail: null };
     }
+    case 'tabby': {
+      const r = await providerFetch(`${TABBY}/payments/${encodeURIComponent(ref)}`, { headers: json({ Authorization: `Bearer ${secret}` }) });
+      if (!r.ok) throw providerError('Tabby', r);
+      const s = String(r.json?.status || '').toUpperCase();
+      if (s === 'AUTHORIZED') {   // the customer finished; take the money
+        const cap = await providerFetch(`${TABBY}/payments/${encodeURIComponent(ref)}/captures`, {
+          method: 'POST', headers: json({ Authorization: `Bearer ${secret}` }), body: JSON.stringify({ amount: r.json.amount, reference_id: `cap-${ref}`.slice(0, 50) })
+        });
+        if (!cap.ok) throw providerError('Tabby', cap);
+        return { status: 'approved', detail: null };
+      }
+      if (s === 'CLOSED') return { status: 'approved', detail: null };
+      if (s === 'REJECTED') return { status: 'declined', detail: 'Tabby turned the customer down' };
+      if (s === 'EXPIRED') return { status: 'cancelled', detail: 'The Tabby checkout expired' };
+      return { status: 'pending', detail: null };
+    }
+    case 'tamara': {
+      const base = tamaraBase(ctx.mode);
+      const auth = json({ Authorization: `Bearer ${secret}` });
+      const r = await providerFetch(`${base}/orders/${encodeURIComponent(ref)}`, { headers: auth });
+      if (!r.ok) throw providerError('Tamara', r);
+      let s = String(r.json?.status || '').toLowerCase();
+      if (s === 'approved') {   // the customer finished; authorise, then capture
+        const a = await providerFetch(`${base}/orders/${encodeURIComponent(ref)}/authorise`, { method: 'POST', headers: auth, body: '{}' });
+        if (!a.ok) throw providerError('Tamara', a);
+        s = 'authorised';
+      }
+      if (s === 'authorised') {
+        const c = await providerFetch(`${base}/payments/capture`, {
+          method: 'POST', headers: auth,
+          body: JSON.stringify({ order_id: ref, total_amount: r.json?.total_amount, shipping_info: { shipped_at: new Date().toISOString(), shipping_company: 'N/A' } })
+        });
+        if (!c.ok) throw providerError('Tamara', c);
+        return { status: 'approved', detail: null };
+      }
+      if (s === 'fully_captured' || s === 'partially_captured') return { status: 'approved', detail: null };
+      if (s === 'declined') return { status: 'declined', detail: 'Tamara turned the customer down' };
+      if (s === 'expired' || s === 'canceled' || s === 'cancelled') return { status: 'cancelled', detail: null };
+      return { status: 'pending', detail: null };
+    }
     case 'komoju': {
       const r = await providerFetch(`${KOMOJU}/sessions/${encodeURIComponent(ref)}`, { headers: json({ Authorization: basic(secret, '') }) });
       if (!r.ok) throw providerError('KOMOJU', r);
@@ -1027,11 +1122,11 @@ export async function checkPayment(ctx: Ctx, ref: string): Promise<Checked> {
 }
 
 export const BUILT_IN = new Set(['stripe', 'razorpay', 'paystack', 'flutterwave', 'mpesa', 'mercadopago', 'xendit', 'moyasar', 'sumup', 'adyen',
-  'paypal', 'mollie', 'square', 'tap', 'paytabs', 'checkout', 'dlocal', 'iyzico', 'paytr', 'sslcommerz', 'bkash', 'paymob', 'monnify', 'pesapal', 'midtrans', 'vnpay', 'momo', 'paymongo', 'twoc2p', 'billplz', 'hitpay', 'komoju', 'custom']);
+  'paypal', 'mollie', 'square', 'tap', 'paytabs', 'checkout', 'dlocal', 'iyzico', 'paytr', 'sslcommerz', 'bkash', 'paymob', 'monnify', 'pesapal', 'midtrans', 'vnpay', 'momo', 'paymongo', 'twoc2p', 'billplz', 'hitpay', 'komoju', 'tabby', 'tamara', 'custom']);
 
 // Names customers see on the pay page
 export const GATEWAY_NAME: Record<string, string> = {
   stripe: 'Stripe', razorpay: 'Razorpay', paystack: 'Paystack', flutterwave: 'Flutterwave', mpesa: 'M-Pesa', mercadopago: 'Mercado Pago',
   xendit: 'Xendit', moyasar: 'Moyasar', sumup: 'SumUp', adyen: 'Adyen', paypal: 'PayPal', mollie: 'Mollie', square: 'Square',
-  tap: 'Tap', paytabs: 'PayTabs', checkout: 'Checkout.com', dlocal: 'dLocal', iyzico: 'iyzico', paytr: 'PayTR', sslcommerz: 'SSLCommerz', bkash: 'bKash', paymob: 'Paymob', monnify: 'Monnify', pesapal: 'Pesapal', midtrans: 'Midtrans', vnpay: 'VNPay', momo: 'MoMo', paymongo: 'PayMongo', twoc2p: '2C2P', billplz: 'Billplz', hitpay: 'HitPay', komoju: 'KOMOJU', custom: 'our payment partner'
+  tap: 'Tap', paytabs: 'PayTabs', checkout: 'Checkout.com', dlocal: 'dLocal', iyzico: 'iyzico', paytr: 'PayTR', sslcommerz: 'SSLCommerz', bkash: 'bKash', paymob: 'Paymob', monnify: 'Monnify', pesapal: 'Pesapal', midtrans: 'Midtrans', vnpay: 'VNPay', momo: 'MoMo', paymongo: 'PayMongo', twoc2p: '2C2P', billplz: 'Billplz', hitpay: 'HitPay', komoju: 'KOMOJU', tabby: 'Tabby', tamara: 'Tamara', custom: 'our payment partner'
 };

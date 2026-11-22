@@ -179,17 +179,17 @@ export default function PayInvoice() {
                           <>
                             {info.needs_phone && (
                               <label className="field" style={{ margin: 0 }}>
-                                <span>M-Pesa phone number</span>
-                                <input type="tel" inputMode="tel" autoComplete="tel" placeholder="0712 345 678" value={phone} onChange={(e) => setPhone(e.target.value)} />
+                                <span>{info.phone_push ? 'M-Pesa phone number' : 'Mobile number'}</span>
+                                <input type="tel" inputMode="tel" autoComplete="tel" placeholder={info.phone_push ? '0712 345 678' : '+966 5X XXX XXXX'} value={phone} onChange={(e) => setPhone(e.target.value)} />
                               </label>
                             )}
                             <button className={`primary ${p.payButton}`} disabled={busy || (info.needs_phone && phone.replace(/\D/g, '').length < 9)} onClick={pay}>
-                              {busy ? (info.needs_phone ? 'Sending the prompt…' : 'Opening the payment page…') : `Pay ${money(info.balance, info.currency)} now`}
+                              {busy ? (info.phone_push ? 'Sending the prompt…' : 'Opening the payment page…') : `Pay ${money(info.balance, info.currency)} now`}
                             </button>
                             <div className={p.secure}>
                               <Icon name="paid" size={16} />
                               <span>
-                                {info.needs_phone
+                                {info.phone_push
                                   ? `You'll get a prompt on your phone to enter your M-Pesa PIN. ${info.company} never sees your PIN.`
                                   : `You'll pay on a secure page from ${info.gateway}, then come back here. ${info.company} never sees your card details.`}
                               </span>

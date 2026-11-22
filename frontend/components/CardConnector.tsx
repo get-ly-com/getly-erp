@@ -84,6 +84,7 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
           : form.provider === 'vnpay' ? { tmn_code: form.tmn_code.trim() }
           : form.provider === 'twoc2p' ? { merchant_id: form.merchant_id.trim() }
           : form.provider === 'billplz' ? { collection_id: form.collection_id.trim() }
+          : form.provider === 'tabby' ? { merchant_code: form.merchant_code.trim() }
           : form.provider === 'momo' ? { partner_code: form.partner_code.trim(), access_key: form.access_key.trim() }
           : form.provider === 'bkash' ? { username: form.username.trim(), app_key: form.app_key.trim() }
           : form.provider === 'paymob' ? { public_key: form.public_key.trim(), integration_id: form.integration_id.trim(), region: form.paymob_region }
@@ -194,6 +195,8 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
                 <option value="billplz">Billplz (Malaysia)</option>
                 <option value="hitpay">HitPay (Singapore, Malaysia, Philippines)</option>
                 <option value="komoju">KOMOJU (Japan, South Korea)</option>
+                <option value="tabby">Tabby (pay later: Saudi Arabia, UAE, Kuwait, Bahrain, Qatar)</option>
+                <option value="tamara">Tamara (pay later: Saudi Arabia, UAE, Kuwait, Bahrain, Qatar, Oman)</option>
                 <option value="custom">Your own API (any aggregator or bank)</option>
               </select>
             </label>
@@ -262,6 +265,7 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
               </>
             )}
             {form.provider === 'billplz' && <label>Collection id<input id="card-collection-id" value={form.collection_id} onChange={(e) => setForm({ ...form, collection_id: e.target.value })} /></label>}
+            {form.provider === 'tabby' && <label>Merchant code<input id="card-merchant-code" value={form.merchant_code} onChange={(e) => setForm({ ...form, merchant_code: e.target.value })} /></label>}
             {form.provider === 'twoc2p' && <label>Merchant id<input id="card-merchant-id" value={form.merchant_id} onChange={(e) => setForm({ ...form, merchant_id: e.target.value })} /></label>}
             {form.provider === 'vnpay' && <label>Terminal code (TmnCode)<input id="card-tmn-code" value={form.tmn_code} onChange={(e) => setForm({ ...form, tmn_code: e.target.value })} /></label>}
             {form.provider === 'momo' && (
@@ -300,7 +304,7 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
               </>
             )}
             {needsSecret && (
-              <label>{form.provider === 'custom' ? 'Auth header value' : form.provider === 'mpesa' ? 'Consumer secret' : form.provider === 'mercadopago' ? 'Access token' : form.provider === 'sumup' || form.provider === 'adyen' || form.provider === 'mollie' ? 'API key' : form.provider === 'paypal' ? 'Client secret' : form.provider === 'square' ? 'Access token' : form.provider === 'paytabs' ? 'Server key' : TWO_KEYS[form.provider] ? TWO_KEYS[form.provider].first : form.provider === 'sslcommerz' ? 'Store password' : form.provider === 'pesapal' ? 'Consumer secret' : form.provider === 'midtrans' ? 'Server key' : form.provider === 'vnpay' ? 'Hash secret' : form.provider === 'billplz' ? 'API secret key' : form.provider === 'hitpay' ? 'Business API key' : 'Secret key'}
+              <label>{form.provider === 'custom' ? 'Auth header value' : form.provider === 'mpesa' ? 'Consumer secret' : form.provider === 'mercadopago' ? 'Access token' : form.provider === 'sumup' || form.provider === 'adyen' || form.provider === 'mollie' ? 'API key' : form.provider === 'paypal' ? 'Client secret' : form.provider === 'square' ? 'Access token' : form.provider === 'paytabs' ? 'Server key' : TWO_KEYS[form.provider] ? TWO_KEYS[form.provider].first : form.provider === 'sslcommerz' ? 'Store password' : form.provider === 'pesapal' ? 'Consumer secret' : form.provider === 'midtrans' ? 'Server key' : form.provider === 'vnpay' ? 'Hash secret' : form.provider === 'billplz' ? 'API secret key' : form.provider === 'hitpay' ? 'Business API key' : form.provider === 'tamara' ? 'API token' : 'Secret key'}
                 <input id="card-secret" type="password" autoComplete="off" placeholder={c?.has_secret && c.provider === form.provider ? 'Saved. Type a new one to replace it' : form.provider === 'stripe' ? `sk_${form.mode}_…` : ''}
                   value={form.secret} onChange={(e) => setForm({ ...form, secret: e.target.value })} />
               </label>
