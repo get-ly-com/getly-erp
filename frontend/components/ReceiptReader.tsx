@@ -1,7 +1,8 @@
 import { useRef, useState } from 'react';
 import Icon from '@/components/Icon';
 import Skeleton from '@/components/Skeleton';
-import { api, money } from '@/lib/api';
+import { money } from '@/lib/api';
+import { partnerPost } from '@/lib/partnerApi';
 import useSubmit from '@/lib/useSubmit';
 
 export type ReceiptFields = {
@@ -79,7 +80,7 @@ export default function ReceiptReader({ onRead }: { onRead: (fields: ReceiptFiel
     run(async () => {
       try {
         const image = await shrink(file);
-        const fields: ReceiptFields = await api.post('/api/analytics/assistant/receipt', { image });
+        const fields: ReceiptFields = await partnerPost<ReceiptFields>('/api/spend/receipt-read', { image });
         setRead(fields);
         onRead(fields, file);
       } catch (err: any) {

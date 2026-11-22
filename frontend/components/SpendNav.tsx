@@ -4,6 +4,7 @@ import { useRouter } from 'next/router';
 export const SECTIONS = [
   { name: 'Cards', path: '/saas/spend' },
   { name: 'Transactions', path: '/saas/spend/transactions' },
+  { name: 'Receipts', path: '/saas/spend/receipts' },
   { name: 'Advances', path: '/saas/spend/advances' },
   { name: 'Requests', path: '/saas/spend/requests' },
   { name: 'Card issuing', path: '/saas/spend/issuing' }
