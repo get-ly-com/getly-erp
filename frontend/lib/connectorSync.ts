@@ -8,7 +8,8 @@ import { RouteError, call } from './serverDb';
 
 export const XERO_SCOPES = () => process.env.XERO_SCOPES || 'openid profile email offline_access accounting.contacts.read accounting.transactions.read accounting.settings.read';
 const QBO_SCOPE = 'com.intuit.quickbooks.accounting';
-const SHOPIFY_SCOPES = 'read_products,read_orders,read_customers';
+// Stock sync needs inventory write and locations; older connections are asked to reconnect for them
+const SHOPIFY_SCOPES = 'read_products,read_orders,read_customers,read_inventory,write_inventory,read_locations';
 const SHOPIFY_API = '2025-01';
 
 export const redirectUri = (origin: string) => `${origin}/saas/integrations/callback`;
@@ -189,7 +190,7 @@ async function fromXero(token: string, tenantId: string, kind: ImportKind) {
 }
 
 // ---------------------------------------------------------------- Shopify
-async function shopify(shop: string, token: string, path: string) {
+export async function shopify(shop: string, token: string, path: string) {
   return json(await fetch(`https://${shop}/admin/api/${SHOPIFY_API}/${path}`, {
     headers: { 'X-Shopify-Access-Token': token, Accept: 'application/json' }, signal: AbortSignal.timeout(20000)
   }), 'Shopify');
@@ -224,7 +225,7 @@ async function fromShopify(shop: string, token: string, kind: ImportKind) {
 // Webhooks: new orders and product changes come to our signed endpoint; new customers go to an
 // incoming webhook in Integrations, which adds them as leads
 export async function registerShopifyHooks(shop: string, token: string, ordersUrl: string, customersUrl: string | null) {
-  const topics: [string, string][] = [['orders/create', ordersUrl], ['orders/paid', ordersUrl], ['products/create', ordersUrl], ['products/update', ordersUrl], ['app/uninstalled', ordersUrl]];
+  const topics: [string, string][] = [['orders/create', ordersUrl], ['orders/paid', ordersUrl], ['orders/cancelled', ordersUrl], ['products/create', ordersUrl], ['products/update', ordersUrl], ['app/uninstalled', ordersUrl]];
   if (customersUrl) topics.push(['customers/create', customersUrl]);
   const done: string[] = [];
   for (const [topic, address] of topics) {

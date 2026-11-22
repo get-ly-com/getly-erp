@@ -4,6 +4,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import AppShell, { useAccount } from '@/components/AppShell';
 import IntegrationsNav, { CodeBlock, IntegrationsLoading, dateTime } from '@/components/IntegrationsNav';
 import ConnectedAccounts from '@/components/ConnectedAccounts';
+import ShopifyStockSync from '@/components/ShopifyStockSync';
 import Drawer from '@/components/Drawer';
 import Modal from '@/components/Modal';
 import { toast } from '@/components/Toast';
@@ -117,6 +118,7 @@ function Connectors() {
                   ))}
                 </div>
               )}
+              {key === 'shopify' && c?.status === 'connected' && manager && <ShopifyStockSync />}
               {key === 'shopify' && c?.status === 'connected' && c.inbox > 0 && (
                 <p className="notice small" style={{ margin: 0 }}>
                   {c.inbox} new from Shopify since the last import.{' '}
@@ -246,7 +248,7 @@ function SetupModal({ provider, connection, origin, onClose, onSaved }: { provid
         )}
         {provider === 'shopify' && (
           <ol className={p.steps}>
-            <li>In <a href={info.console} target="_blank" rel="noreferrer">{info.consoleName}</a>, create an app for your store with read access to products, orders and customers.</li>
+            <li>In <a href={info.console} target="_blank" rel="noreferrer">{info.consoleName}</a>, create an app for your store with read access to products, orders and customers, and read and write access to inventory with read access to locations (for stock sync).</li>
             <li>Set the allowed redirect URL to: <CodeBlock value={redirect} label="Redirect URL copied" /></li>
             <li>Paste the client ID and client secret here, with your shop address. When you connect, Get-ly adds webhooks so new orders and product changes arrive by themselves, and new customers come in as leads.</li>
           </ol>
