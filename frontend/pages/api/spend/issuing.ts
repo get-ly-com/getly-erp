@@ -6,10 +6,13 @@ import { RouteError, limit, sendError, signedIn, subOf } from '@/lib/serverDb';
 // POST /api/spend/issuing
 //   { tenant, action: 'issue', employee, policy?, name, per_txn?, monthly?, address: {line1, city, postal_code, country, state?} }
 //   { tenant, action: 'status', card, status: 'active' | 'inactive' | 'canceled' }   (unfreeze / freeze / cancel)
+//   { tenant, action: 'reveal_start', card }          publishable key and Stripe card id, so Stripe.js can make a nonce
+//   { tenant, action: 'reveal', card, nonce }         ephemeral key for Stripe's Issuing Elements to show the card (logged)
 // Issues virtual company cards through the company's own Stripe Issuing account. The Stripe key is read
 // from Vault by spend.issuing_server_context, which only answers this server (EINVOICE_SERVER_KEY).
-// Card numbers and CVCs never pass through Get-ly: showing them needs Stripe's Issuing Elements, which
-// isn't built yet, so the app shows only the last 4 digits and expiry.
+// Card numbers and CVCs never pass through Get-ly: Stripe's Issuing Elements draw them in Stripe's own
+// iframes, using a short-lived ephemeral key for that one card. Only the cardholder or an owner or admin
+// can reveal a card, and each reveal is logged (spend.card_reveals).
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -39,6 +42,19 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const key = serverKey();
     limit(`issuing:${subOf(token) || token.slice(-16)}`, 20);
     const body = req.body || {};
+
+    if (body.action === 'reveal_start' || body.action === 'reveal') {
+      const card = String(body.card || '');
+      if (!UUID.test(card)) throw new RouteError('Card not found');
+      const start = body.action === 'reveal_start';
+      const ctx = await rpc<any>(db, 'issuing_reveal_context', { p_key: key, p_tenant: tenant, p_card: card, p_log: !start });
+      if (start) return res.status(200).json({ ok: true, publishable_key: ctx.publishable_key, provider_card_id: ctx.provider_card_id, mode: ctx.mode });
+      const nonce = String(body.nonce || '');
+      if (!/^ephkn_(pub_)?[A-Za-z0-9_]{8,200}$/.test(nonce)) throw new RouteError('Stripe didn’t give a valid nonce; try again');
+      // Issuing Elements need the ephemeral key made with this API version
+      const eph = await stripe<any>(ctx.secret, 'POST', '/ephemeral_keys', { issuing_card: ctx.provider_card_id, nonce }, undefined, { 'Stripe-Version': '2020-03-02' });
+      return res.status(200).json({ ok: true, ephemeral_key_secret: eph.secret, provider_card_id: ctx.provider_card_id, nonce, expires: eph.expires });
+    }
 
     if (body.action === 'issue') {
       const employee = String(body.employee || '');

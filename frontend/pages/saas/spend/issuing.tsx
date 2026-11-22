@@ -14,7 +14,7 @@ export default function CardIssuing() {
   return <AppShell><IssuingApp /></AppShell>;
 }
 
-type Connector = { provider: string; mode: 'test' | 'live'; currency: string; is_active: boolean; has_secret: boolean; has_webhook_secret: boolean; updated_at: string };
+type Connector = { provider: string; mode: 'test' | 'live'; currency: string; is_active: boolean; has_secret: boolean; has_webhook_secret: boolean; publishable_key?: string | null; updated_at: string };
 type Decision = { id: string; provider_auth_id: string; amount: number; currency: string; merchant: string | null; merchant_category: string | null; approved: boolean; reason: string | null; created_at: string };
 type Data = { connector: Connector | null; policies: { id: string; name: string }[]; recent: Decision[] };
 
@@ -22,7 +22,7 @@ function IssuingApp() {
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState('');
   const [tenant, setTenant] = useState('');
-  const [form, setForm] = useState({ mode: 'test' as 'test' | 'live', currency: 'USD', secret: '', webhook: '', active: true });
+  const [form, setForm] = useState({ mode: 'test' as 'test' | 'live', currency: 'USD', secret: '', webhook: '', active: true, publishable: '' });
   const { busy, run } = useSubmit();
   const [openId, setOpenId] = useState<string | null>(null);
 
@@ -30,7 +30,7 @@ function IssuingApp() {
     try {
       const d = await rpc<Data>('spend', 'issuing_connector');
       setData(d);
-      if (d.connector) setForm((f) => ({ ...f, mode: d.connector!.mode, currency: d.connector!.currency, active: d.connector!.is_active }));
+      if (d.connector) setForm((f) => ({ ...f, mode: d.connector!.mode, currency: d.connector!.currency, active: d.connector!.is_active, publishable: d.connector!.publishable_key || '' }));
       setError('');
     } catch (err: any) { setError(err.message); }
   }, []);
@@ -43,6 +43,10 @@ function IssuingApp() {
         await rpc('spend', 'save_issuing_connector', {
           p_mode: form.mode, p_currency: form.currency.toUpperCase(), p_secret: form.secret.trim() || null, p_webhook_secret: form.webhook.trim() || null, p_active: form.active
         });
+        // The publishable key (pk_…) lets Stripe show a card's full number in its own secure frames
+        if ((form.publishable.trim() || null) !== (data?.connector?.publishable_key || null)) {
+          await rpc('spend', 'set_issuing_publishable', { p_key: form.publishable.trim() || null });
+        }
         toast.success('Stripe Issuing saved', { detail: form.mode === 'test' ? 'Test mode: no real cards or money' : 'Live mode: real cards' });
         setForm((f) => ({ ...f, secret: '', webhook: '' }));
         await load();
@@ -55,7 +59,7 @@ function IssuingApp() {
     try {
       await rpc('spend', 'remove_issuing_connector', {});
       toast.success('Stripe Issuing disconnected');
-      setForm({ mode: 'test', currency: 'USD', secret: '', webhook: '', active: true });
+      setForm({ mode: 'test', currency: 'USD', secret: '', webhook: '', active: true, publishable: '' });
       await load();
     } catch (err: any) { toast.error('That didn’t work', { detail: err.message }); }
   });
@@ -108,6 +112,10 @@ function IssuingApp() {
           </label>
           <label>Webhook signing secret {c?.has_webhook_secret && <span className="muted small">(saved)</span>}
             <input type="password" autoComplete="off" placeholder="whsec_…" value={form.webhook} onChange={(e) => setForm({ ...form, webhook: e.target.value })} />
+          </label>
+          <label>Publishable key {c?.publishable_key && <span className="muted small">(saved)</span>}
+            <input autoComplete="off" spellCheck={false} placeholder={`pk_${form.mode}_…`} value={form.publishable} onChange={(e) => setForm({ ...form, publishable: e.target.value })} />
+            <span className="muted small">Needed for Reveal: Stripe uses it to show a card’s full number in its own secure display. It’s public, so it’s fine to keep here.</span>
           </label>
           <label className="check"><input type="checkbox" checked={form.active} onChange={(e) => setForm({ ...form, active: e.target.checked })} /> Switched on</label>
         </div>

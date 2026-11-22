@@ -46,7 +46,7 @@ export class StripeError extends Error {
   constructor(message: string, status = 502) { super(message); this.status = status; }
 }
 
-export async function stripe<T = any>(secret: string, method: 'GET' | 'POST', path: string, body?: Record<string, unknown>, idempotencyKey?: string): Promise<T> {
+export async function stripe<T = any>(secret: string, method: 'GET' | 'POST', path: string, body?: Record<string, unknown>, idempotencyKey?: string, extraHeaders?: Record<string, string>): Promise<T> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 15000);
   try {
@@ -55,7 +55,8 @@ export async function stripe<T = any>(secret: string, method: 'GET' | 'POST', pa
       headers: {
         Authorization: `Bearer ${secret}`,
         'Content-Type': 'application/x-www-form-urlencoded',
-        ...(idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : {})
+        ...(idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : {}),
+        ...(extraHeaders || {})
       },
       body: body ? formEncode(body) : undefined,
       signal: controller.signal,

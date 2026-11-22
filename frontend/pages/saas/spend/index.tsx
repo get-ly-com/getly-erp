@@ -4,6 +4,7 @@ import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import IssueCardModal from '@/components/IssueCardModal';
+import RevealCard from '@/components/RevealCard';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import SpendNav from '@/components/SpendNav';
 import { toast } from '@/components/Toast';
@@ -28,6 +29,7 @@ function Cards() {
   const { busy, run } = useSubmit();
   const [issuing, setIssuing] = useState(false);
   const [viewId, setViewId] = useState<string | null>(null);
+  const [revealing, setRevealing] = useState<{ id: string; name: string; last4: string } | null>(null);
   const [issued, setIssued] = useState<Record<string, Issued>>({});
   const loadIssued = useCallback(() => {
     rpc<Issued[]>('spend', 'issued_cards').then((list) => setIssued(Object.fromEntries(list.map((c) => [c.id, c])))).catch(() => undefined);
@@ -101,6 +103,7 @@ function Cards() {
 
   return (
     <div className="stack">
+      {revealing && <RevealCard card={revealing} onClose={() => setRevealing(null)} />}
       <SpendNav />
       <div className="page-head">
         <div>
@@ -210,7 +213,7 @@ function Cards() {
                     <button type="button" className="ghost small" onClick={() => { setPaying(c); setPay({ amount: String(Math.max(c.posted - c.paid, 0) || ''), date: today(), from: data.cash_accounts[0]?.id || '', note: '' }); }}>Pay</button>
                     {issued[c.id] && issued[c.id].provider_status !== 'canceled' && <>
                       <button type="button" className="ghost small" disabled={busy} onClick={() => setIssuedStatus(c, issued[c.id].provider_status === 'active' ? 'inactive' : 'active')}>{issued[c.id].provider_status === 'active' ? 'Freeze' : 'Unfreeze'}</button>
-                      <button type="button" className="ghost small" disabled title="Showing the full number needs Stripe’s secure card display, which isn’t built yet">Reveal (not built yet)</button>
+                      <button type="button" className="ghost small" onClick={() => setRevealing(c)} title="Show the full number, expiry and CVC in Stripe’s secure display">Reveal</button>
                       <button type="button" className="ghost small" disabled={busy} onClick={() => { if (window.confirm(`Cancel ${c.name} ••${c.last4} for good? It can't be turned back on.`)) setIssuedStatus(c, 'canceled'); }}>Cancel card</button>
                     </>}
                     {!issued[c.id] && <>
