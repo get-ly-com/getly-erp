@@ -37,15 +37,23 @@ async function main() {
   }
 
   console.log('Role tests: running…');
+  // The gate starts the suite as a background database job (migration 1142: the public key's 3s
+  // statement limit is shorter than the suite) and answers {pending: true}; ask again until it's done.
   let result;
   try {
-    const res = await fetch(`${url}/rest/v1/rpc/role_tests_gate`, {
-      method: 'POST',
-      headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ p_key: gateKey })
-    });
-    result = await res.json();
-    if (!res.ok) throw new Error(result?.message || `HTTP ${res.status}`);
+    const started = Date.now();
+    for (;;) {
+      const res = await fetch(`${url}/rest/v1/rpc/role_tests_gate`, {
+        method: 'POST',
+        headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_key: gateKey })
+      });
+      result = await res.json();
+      if (!res.ok) throw new Error(result?.message || `HTTP ${res.status}`);
+      if (!result.pending) break;
+      if (Date.now() - started > 180000) throw new Error('the test run did not finish within 3 minutes');
+      await new Promise((r) => setTimeout(r, 4000));
+    }
   } catch (err) {
     console.error(`Role tests: could not run (${err.message}). Not deploying.`);
     return 1;
