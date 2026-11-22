@@ -17,6 +17,7 @@ import { currentTenantId, rpc } from '@/lib/db';
 import { CATEGORIES, categoryName, docStatus, DocStatus, ENVIRONMENTS, EXEMPTIONS, ID_SCHEMES, KIND } from '@/lib/einvoice';
 import { qrSvgPath } from '@/lib/qr';
 import useSubmit from '@/lib/useSubmit';
+import UaeEinvoicing from '@/components/UaeEinvoicing';
 import { linesForBooks, readZatcaXml, ZatcaDoc } from '@/lib/zatcaRead';
 import kit from '@/styles/accounting.module.css';
 import e from '@/styles/einvoice.module.css';
@@ -44,7 +45,7 @@ type Data = {
   events: { id: string; step: string; ok: boolean; message: string; created_at: string }[];
 };
 
-type Tab = 'invoices' | 'imported' | 'setup' | 'details' | 'countries';
+type Tab = 'invoices' | 'imported' | 'setup' | 'details' | 'countries' | 'uae';
 const when = (v: string | null | undefined) => (v ? new Date(v).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) : '');
 
 function EInvoicingApp() {
@@ -75,7 +76,7 @@ function EInvoicingApp() {
   useEffect(() => { load(); }, [load]);
   useEffect(() => {
     const q = router.query.tab;
-    if (q === 'invoices' || q === 'imported' || q === 'setup' || q === 'details' || q === 'countries') setTab(q);
+    if (q === 'invoices' || q === 'imported' || q === 'setup' || q === 'details' || q === 'countries' || q === 'uae') setTab(q);
   }, [router.query.tab]);
 
   const head = <PageHead title="E-invoicing" line="Send invoices to the tax authority the way the law asks: signed, numbered in an unbroken chain, with a QR code. Saudi Arabia (ZATCA) works today; more countries are on the way." />;
@@ -94,7 +95,7 @@ function EInvoicingApp() {
       {p && p.environment !== 'production' && !data.is_demo && <p className="notice">You’re connected to ZATCA’s {env?.label.toLowerCase()}. Nothing here counts for tax until you switch to production.</p>}
 
       <div className="tabs" role="tablist">
-        {([['invoices', 'Invoices'], ['imported', 'From InvoiceQ'], ['setup', 'Setup'], ['details', 'Tax rates and customers'], ['countries', 'Countries']] as [Tab, string][]).map(([id, label]) => (
+        {([['invoices', 'Invoices'], ['imported', 'From InvoiceQ'], ['setup', 'Setup'], ['details', 'Tax rates and customers'], ['uae', 'UAE'], ['countries', 'Countries']] as [Tab, string][]).map(([id, label]) => (
           <button key={id} role="tab" aria-selected={tab === id} className={`${tab === id ? 'active' : ''} always`} onClick={() => setTab(id)}>{label}</button>
         ))}
       </div>
@@ -104,6 +105,7 @@ function EInvoicingApp() {
       {tab === 'setup' && <SetupTab data={data} canEdit={canEdit && account?.isManager !== false} reload={load} />}
       {tab === 'details' && <DetailsTab data={data} canEdit={canEdit} reload={load} />}
       {tab === 'countries' && <CountriesTab schemes={data.schemes} />}
+      {tab === 'uae' && <UaeEinvoicing canEdit={canEdit} isManager={canEdit && account?.isManager !== false} />}
 
       <DocumentDrawer id={open} isDemo={data.is_demo} canEdit={canEdit} onClose={() => setOpen(null)} reload={load} />
     </div>
