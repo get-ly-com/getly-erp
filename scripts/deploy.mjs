@@ -80,7 +80,7 @@ async function main() {
     const due = Array.isArray(rep.warnings) ? rep.warnings : [];
     if (due.length) {
       console.warn(`Tax tables to update: ${due.length}`);
-      for (const w of due) console.warn(`  - ${w.country}: ${w.tax_year} ${w.state === 'ended' ? `ended ${w.ends_on}` : w.state === 'no_end_date' ? 'has no end date' : `ends ${w.ends_on} (${w.days_left} days)`}`);
+      for (const w of due) console.warn(`  - ${w.country}: ${w.tax_year} ${w.state === 'pending' ? `next year loaded, still to confirm: ${w.pending}` : w.state === 'ended' ? `ended ${w.ends_on}` : w.state === 'no_end_date' ? 'has no end date' : `ends ${w.ends_on} (${w.days_left} days), next year not loaded`}`);
     }
   } catch (err) {
     console.error(`Report tests: could not run (${err.message}). Not deploying.`);

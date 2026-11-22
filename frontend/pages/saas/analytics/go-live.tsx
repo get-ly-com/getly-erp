@@ -18,8 +18,8 @@ type Status = 'done' | 'test' | 'todo' | 'na';
 type Item = { area: string; key: string; title: string; status: Status; detail: string; link: string | null; country?: string | null };
 type Checklist = { country: string | null; items: Item[]; done: number; applicable: number };
 type PlatformKey = { name: string; what: string; set: boolean };
-type TaxRow = { country: string; tax_year: string; ends_on: string | null; state?: string; days_left?: number };
-type TaxTables = { soon_days: number; tables: TaxRow[]; all: TaxRow[] | null };
+type TaxRow = { country: string; tax_year: string; ends_on: string | null; state?: string; days_left?: number; pending?: string | null; from?: string };
+type TaxTables = { soon_days: number; tables: TaxRow[]; next?: TaxRow[]; all: TaxRow[] | null };
 
 const BADGE: Record<Status, string> = { done: 'Done', test: 'Test mode', todo: 'To do', na: 'Not needed' };
 
@@ -91,10 +91,13 @@ function GoLive() {
             <table className="table">
               <tbody>{tables.tables.map((t) => (
                 <tr key={t.country}>
-                  <td style={{ width: 120 }}><span className={`badge ${t.state === 'ended' ? 'bad' : 'warn'}`}>{t.state === 'ended' ? 'Ended' : t.state === 'no_end_date' ? 'No end date' : `${t.days_left} days left`}</span></td>
-                  <td><strong>{t.country}</strong> · {t.tax_year}<div className="muted small">{t.ends_on ? `Year ends ${formatDate(t.ends_on)}` : 'No end date recorded'}</div></td>
+                  <td style={{ width: 120 }}><span className={`badge ${t.state === 'ended' ? 'bad' : 'warn'}`}>{t.state === 'pending' ? 'Loaded, to confirm' : t.state === 'ended' ? 'Ended' : t.state === 'no_end_date' ? 'No end date' : `${t.days_left} days left`}</span></td>
+                  <td><strong>{t.country}</strong> · {t.tax_year}<div className="muted small">{t.state === 'pending' ? `Next year loaded. Still to confirm: ${t.pending}` : t.ends_on ? `Year ends ${formatDate(t.ends_on)}; next year not loaded yet` : 'No end date recorded'}</div></td>
                 </tr>))}</tbody>
             </table>
+          )}
+          {tables.next && tables.next.length > 0 && (
+            <p className="muted small">Next year loaded, switching over on its start date: {tables.next.map((t) => `${t.country} (${formatDate(t.from || '')}${t.pending ? ', to confirm' : ''})`).join(', ')}.</p>
           )}
         </Card>
       )}
