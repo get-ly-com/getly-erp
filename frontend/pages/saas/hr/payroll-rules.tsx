@@ -765,6 +765,13 @@ function ProfileForm({ row, packs, onClose, onSaved }: { row: any; packs: any[];
     return () => { live = false; };
   }, [country, generic]);
   const setOpt = (key: string, value: any) => setTaxOpts({ ...taxOpts, [key]: value });
+  // Year-to-date from a previous payroll (migration 1140)
+  const firstOpening = (row.openings || [])[0] || {};
+  const [opening, setOpening] = useState<any>({
+    as_of: blank(firstOpening.as_of), periods: blank(firstOpening.periods), gross: blank(firstOpening.gross),
+    tax: blank(firstOpening.tax), social: blank(firstOpening.social), note: blank(firstOpening.note)
+  });
+  const setOpen = (field: string, value: any) => setOpening({ ...opening, [field]: value });
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
@@ -776,6 +783,14 @@ function ProfileForm({ row, packs, onClose, onSaved }: { row: any; packs: any[];
           tax_options[key] = typeof value === 'string' && /^\d+(\.\d+)?$/.test(value) && !optionDefs.some((o) => o.key === key && o.type === 'choice') ? Number(value) : value;
         }
         await rpc('hr', 'save_payroll_profile', { p_employee: row.employee_id, p_data: generic ? { ...form, tax_options } : form });
+        if (opening.as_of && (opening.as_of !== blank(firstOpening.as_of) || ['periods', 'gross', 'tax', 'social', 'note'].some((k) => opening[k] !== blank(firstOpening[k])))) {
+          if (firstOpening.as_of && opening.as_of !== blank(firstOpening.as_of)) {
+            await rpc('hr', 'save_payroll_opening', { p_employee: row.employee_id, p_data: { as_of: firstOpening.as_of } });
+          }
+          await rpc('hr', 'save_payroll_opening', { p_employee: row.employee_id, p_data: opening });
+        } else if (!opening.as_of && firstOpening.as_of) {
+          await rpc('hr', 'save_payroll_opening', { p_employee: row.employee_id, p_data: { as_of: firstOpening.as_of } });
+        }
         toast.success('Payroll details saved', { detail: `${fullName(row)}. Recalculate a draft pay run to use them.` });
         onSaved();
       } catch (err: any) {
@@ -847,6 +862,21 @@ function ProfileForm({ row, packs, onClose, onSaved }: { row: any; packs: any[];
                 <span className={s.fieldHint}>Taken off taxable income, for example a relief the tax office granted</span></label>
               <label>Other tax credits a year<input type="number" min="0" step="0.01" value={taxOpts.extra_credit ?? ''} onChange={(e) => setOpt('extra_credit', e.target.value)} />
                 <span className={s.fieldHint}>Taken off the tax itself</span></label>
+            </div>
+          </div>
+        )}
+        {form.rule_pack_id && (
+          <div className={s.section}>
+            <h3>Pay and tax so far this year (from your previous payroll)</h3>
+            <p className="muted small" style={{ margin: 0 }}>Only if this person was paid on another system earlier this tax year. Countries that work tax out on the year so far (UK, China, Malaysia, Thailand, Indonesia in December) start from these figures. Clear the date to remove them.</p>
+            <div className={s.fields}>
+              <label>Up to and including<input type="date" value={opening.as_of} onChange={(e) => setOpen('as_of', e.target.value)} />
+                <span className={s.fieldHint}>The last day the old payroll covered</span></label>
+              <label>Pay periods paid<input type="number" min="0" max="53" step="1" value={opening.periods} onChange={(e) => setOpen('periods', e.target.value)} /></label>
+              <label>Gross pay<input type="number" min="0" step="0.01" value={opening.gross} onChange={(e) => setOpen('gross', e.target.value)} /></label>
+              <label>Income tax withheld<input type="number" step="0.01" value={opening.tax} onChange={(e) => setOpen('tax', e.target.value)} /></label>
+              <label>Employee contributions<input type="number" min="0" step="0.01" value={opening.social} onChange={(e) => setOpen('social', e.target.value)} /></label>
+              <label>Note<input maxLength={200} value={opening.note} onChange={(e) => setOpen('note', e.target.value)} placeholder="For example: P45 from old payroll" /></label>
             </div>
           </div>
         )}
