@@ -1,0 +1,501 @@
+[
+  {
+    "key": "invoice_sent",
+    "body": {
+      "subject": "Invoice {invoice_no} from {company}",
+      "body": "Hello {name},\n\nPlease find invoice {invoice_no} for {total} for our agency fees. It is due on {due_date}.\n\nYou can pay online using the link below. If anything on it does not match your agreement with us, reply and we will check it.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Invoice for agency fees",
+    "module_key": "accounting"
+  },
+  {
+    "key": "receipt",
+    "body": {
+      "subject": "Thank you, payment received",
+      "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\nKeep this email for your records."
+    },
+    "kind": "email",
+    "title": "Payment received",
+    "module_key": "accounting"
+  },
+  {
+    "key": "reminder_1",
+    "body": {
+      "subject": "Invoice {invoice_no} is due on {due_date}",
+      "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you, and please ignore this."
+    },
+    "kind": "email",
+    "title": "Fee reminder (friendly)",
+    "module_key": "accounting"
+  },
+  {
+    "key": "reminder_2",
+    "body": {
+      "subject": "Invoice {invoice_no} is now overdue",
+      "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if there is a problem with the invoice."
+    },
+    "kind": "email",
+    "title": "Fee reminder (overdue)",
+    "module_key": "accounting"
+  },
+  {
+    "key": "reminder_final",
+    "body": {
+      "subject": "Final notice: invoice {invoice_no}",
+      "body": "Hello {name},\n\nWe have still not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days, we will pause further work on your property and may pass the debt to collection.\n\nIf something is wrong, call or reply now."
+    },
+    "kind": "email",
+    "title": "Final notice on unpaid fees",
+    "module_key": "accounting"
+  },
+  {
+    "key": "rent_due",
+    "body": {
+      "body": "{company}: a reminder that rent of {amount} for {property} is due on {due_date}. Thank you."
+    },
+    "kind": "sms",
+    "title": "Rent reminder to tenant",
+    "module_key": "accounting"
+  },
+  {
+    "key": "common",
+    "body": {
+      "replies": [
+        "Thanks, I am looking into this for you now.",
+        "Could you send your lease number so I can find your tenancy?",
+        "Sorry for the trouble. Here is what we will do: ...",
+        "Good, that is sorted. Is there anything else about the property?"
+      ]
+    },
+    "kind": "canned",
+    "title": "Saved replies",
+    "module_key": "chat"
+  },
+  {
+    "key": "trade_faq",
+    "body": {
+      "replies": [
+        "What is your fee? Our fee is [your fee], on [your contract terms].",
+        "Is there a tie-in? Our agreements run for [your tie-in period].",
+        "How long will it take to sell? It depends on the asking price and the local market. We will give you our honest view at the valuation.",
+        "Do you do the viewings? Yes, one of our team goes to every viewing with the buyer.",
+        "Do you also let homes? Yes, we offer [your lettings services]."
+      ]
+    },
+    "kind": "canned",
+    "title": "Answers sellers and landlords ask",
+    "module_key": "chat"
+  },
+  {
+    "key": "auto_reply",
+    "body": {
+      "body": "{company}: thanks for your message. The office is closed now. We will reply when we open at {open_time}."
+    },
+    "kind": "sms",
+    "title": "Out-of-hours reply",
+    "module_key": "chat"
+  },
+  {
+    "key": "renewal_due",
+    "body": {
+      "subject": "Your agreement with us renews on {renewal_date}",
+      "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}. If you want to change anything, such as the asking price or the marketing, reply before then and we will talk it through.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Agency agreement renewal",
+    "module_key": "contracts"
+  },
+  {
+    "key": "birthday",
+    "body": {
+      "subject": "Happy birthday from {company}",
+      "body": "Hello {name},\n\nEveryone in the office at {company} wishes you a happy birthday. We hope you have a lovely day.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Birthday greeting",
+    "module_key": "crm"
+  },
+  {
+    "key": "review_ask",
+    "body": {
+      "subject": "How did we do with your move?",
+      "body": "Hello {name},\n\nWould you take a minute to write a short review of how we handled your sale or move? Other people choosing an agent read them, and it helps a local business a lot.\n\nThank you,\n{company}"
+    },
+    "kind": "email",
+    "title": "Ask for a review after a move",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_agency_agreements",
+    "body": {
+      "subject": "Your agency agreement details from {company}",
+      "body": "Hello {name},\n\nHere are the details of your agency agreement with us:\n\nSeller or landlord: {f:client}\nContract: {f:contract}\nAnnual value: {f:annual_value}\nCommenced: {f:commenced}\nRenewal date: {f:renewal_date}\nBreak notice: {f:break_notice}\nLegal reviewed: {f:legal_reviewed}\nSLA terms: {f:sla_terms}\n\nPlease check them. If anything is wrong, reply and we will correct it.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Send: agency agreement details",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_agency_aml_checks",
+    "body": {
+      "subject": "Your ID check with {company}",
+      "body": "Hello {name},\n\nBy law we must check the identity of everyone we act for or deal with on a sale. Here is the record of your check:\n\nClient: {f:client}\nRole: {f:role}\nValue: {f:value}\nVerified: {f:verified}\n\nIf anything is wrong, reply and we will put it right.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Send: ID and anti-money laundering check",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_agent_pipeline",
+    "body": {
+      "subject": "Where your property deal stands",
+      "body": "Hello {name},\n\nHere is where things stand with your property:\n\nClient: {f:client}\nStage: {f:stage}\nAgent: {f:agent}\nDeal value: {f:deal_value}\n\nYour agent will be in touch at the next step. Reply if anything looks wrong.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Send: where your deal stands",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_property_valuations_booked",
+    "body": {
+      "subject": "Your property valuation with {company}",
+      "body": "Hello {name},\n\nThank you for having us round to value your home. Here are the details:\n\nVendor: {f:vendor}\nDate: {f:valuation_date}\nSuggested price: {f:suggested_price}\nInstructed: {f:instructed}\n\nIf you have questions about the price, reply and your agent will go through the local sales with you.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Send: valuation details",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_sales_progression",
+    "body": {
+      "subject": "Update on your sale",
+      "body": "Hello {name},\n\nHere is the latest on your sale:\n\nSale: {f:sale}\nMilestone: {f:milestone}\nDays to exchange: {f:days_to_exchange}\nChased: {f:chased}\n\nWe keep chasing the solicitors and the chain until completion. Reply if you have heard anything we should know.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Send: sale progress update",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_seller_and_buyer_data_consents",
+    "body": {
+      "subject": "Your data consent record with {company}",
+      "body": "Hello {name},\n\nHere is the record of what you agreed we may do with your personal data:\n\nClient: {f:subject_name}\nRecord type: {f:record_type}\nDate signed: {f:signed_on}\nOutcome: {f:outcome}\nRecords covered: {f:records_covered}\nCaptured by: {f:captured_by}\nRenew by: {f:renew_by}\n\nYou can change your mind at any time by replying to this email.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Send: your data consent record",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_viewings",
+    "body": {
+      "subject": "Your viewing details from {company}",
+      "body": "Hello {name},\n\nHere are the details of your viewing:\n\nApplicant: {f:applicant}\nViewing date: {f:viewing}\nProperty: {f:property}\nAccompanied by: {f:accompanied_by}\nFeedback: {f:feedback}\nPeople attending: {f:party}\n\nIf you need to change the time, reply and we will rearrange it.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Send: viewing details",
+    "module_key": "crm"
+  },
+  {
+    "key": "thank_you",
+    "body": {
+      "subject": "Thank you from {company}",
+      "body": "Hello {name},\n\nThank you for renting through {company}. We hope moving in went smoothly. If anything at the property is not as you expected, reply and we will sort it.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Thank you after a tenancy starts",
+    "module_key": "crm"
+  },
+  {
+    "key": "trade_welcome",
+    "body": {
+      "subject": "Sell your home at the right price",
+      "body": "Hello {name},\n\nIf you own a home in [your area] and are thinking of selling, book a free valuation. We will give you a price backed by recent local sales, not a number just to win your business.\n\nWhat you get with us:\n- Honest pricing: a price range backed by recent sales nearby.\n- Marketing that shows the home: photos, floor plans and listings on [your portals].\n- Viewing feedback: we tell you what buyers said after every viewing.\n- Sale progressed: we chase solicitors and buyers through to completion.\n- Local knowledge: agents who sell in [your area] every week.\n\nReply any time if you have a question.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Welcome to homeowners thinking of selling",
+    "module_key": "crm"
+  },
+  {
+    "key": "welcome",
+    "body": {
+      "subject": "Welcome to your new home",
+      "body": "Dear {name},\n\nWelcome to your new home, and to {company}. Attached are your tenancy pack, your deposit protection details and how to report a repair.\n\nFor an emergency at the property, call {phone} at any time.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Welcome a new tenant",
+    "module_key": "crm"
+  },
+  {
+    "key": "win_back",
+    "body": {
+      "subject": "Looking for your next home?",
+      "body": "Hello {name},\n\nIt has been a while since your last tenancy with us. If you are looking to move again, we have new homes to rent in the area. Reply and tell us what you need, and we will send you a shortlist.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Check in with a former tenant",
+    "module_key": "crm"
+  },
+  {
+    "key": "thank_you_sms",
+    "body": {
+      "body": "{company}: thank you for renting with us, {name}. Reply here if you need anything at the property."
+    },
+    "kind": "sms",
+    "title": "Thank-you text to a tenant",
+    "module_key": "crm"
+  },
+  {
+    "key": "first_touch",
+    "body": {
+      "subject": "An idea for {lead_company}",
+      "body": "Hello {name},\n\nI noticed {reason}. {company} lets and sells property for owners like you in the area. Would a short call this week be useful?\n\n{company}"
+    },
+    "kind": "email",
+    "title": "First note to a landlord or developer lead",
+    "module_key": "discovery"
+  },
+  {
+    "key": "follow_up",
+    "body": {
+      "subject": "Following up on my note",
+      "body": "Hello {name},\n\nI am following up on my last note. If now is not the right time, reply and I will check back later."
+    },
+    "kind": "email",
+    "title": "Lead follow-up",
+    "module_key": "discovery"
+  },
+  {
+    "key": "abandoned",
+    "body": {
+      "subject": "Your application is not finished",
+      "body": "Hello {name},\n\nYou started an application with us but did not finish it. Your details are saved. Pick up where you left off here: {basket_link}"
+    },
+    "kind": "email",
+    "title": "Unfinished rental application",
+    "module_key": "ecommerce"
+  },
+  {
+    "key": "order_confirm",
+    "body": {
+      "subject": "We have your application {order_no}",
+      "body": "Hello {name},\n\nThank you. We have your application for the property. We will be in touch about referencing and the next steps."
+    },
+    "kind": "email",
+    "title": "Online application received",
+    "module_key": "ecommerce"
+  },
+  {
+    "key": "shipped",
+    "body": {
+      "subject": "Your documents for {order_no} are on the way",
+      "body": "Hello {name},\n\nThe documents for {order_no} have been sent to you. You can track them here: {tracking_link}\n\nPlease let us know when they arrive."
+    },
+    "kind": "email",
+    "title": "Keys or documents sent",
+    "module_key": "ecommerce"
+  },
+  {
+    "key": "arrived",
+    "body": {
+      "body": "{company}: {technician} has arrived at the property."
+    },
+    "kind": "sms",
+    "title": "Agent arrived",
+    "module_key": "field"
+  },
+  {
+    "key": "done",
+    "body": {
+      "body": "{company}: thanks for your time today, {name}. How did we do? {link}"
+    },
+    "kind": "sms",
+    "title": "Visit done, rate us",
+    "module_key": "field"
+  },
+  {
+    "key": "on_way",
+    "body": {
+      "body": "{company}: {technician} is on the way and should arrive around {eta}."
+    },
+    "kind": "sms",
+    "title": "Agent on the way",
+    "module_key": "field"
+  },
+  {
+    "key": "pack_message",
+    "body": {
+      "body": "{company}: a contractor will come to {property} on {date} to deal with {issue}. Please make sure they can get in."
+    },
+    "kind": "sms",
+    "title": "Repair booked",
+    "module_key": "field"
+  },
+  {
+    "key": "newsletter",
+    "body": {
+      "subject": "Property news from {company}",
+      "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nThinking of moving? Reply and we will give you a free valuation.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Monthly property update",
+    "module_key": "marketing"
+  },
+  {
+    "key": "offer",
+    "body": {
+      "subject": "{offer_title} at {company}",
+      "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends on {end_date}. Reply to book your valuation.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Seasonal offer",
+    "module_key": "marketing"
+  },
+  {
+    "key": "offer_sms",
+    "body": {
+      "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+    },
+    "kind": "sms",
+    "title": "Offer text",
+    "module_key": "marketing"
+  },
+  {
+    "key": "quote_follow",
+    "body": {
+      "subject": "Any questions about your proposal?",
+      "body": "Hello {name},\n\nI wanted to check whether you had any questions about proposal {quote_no}. If you would like a different level of service, reply and I will adjust it."
+    },
+    "kind": "email",
+    "title": "Fee proposal follow-up",
+    "module_key": "revenue"
+  },
+  {
+    "key": "quote_sent",
+    "body": {
+      "subject": "Your proposal from {company}",
+      "body": "Hello {name},\n\nThank you for asking us. Proposal {quote_no} for {total} is attached and is valid until {valid_until}.\n\nTo instruct us, reply or click accept and we will send the agency agreement.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Fee proposal sent",
+    "module_key": "revenue"
+  },
+  {
+    "key": "confirmed",
+    "body": {
+      "subject": "Your appointment is booked for {date}",
+      "body": "Hello {name},\n\nYour appointment with us is booked for {date} at {time}. Use the link below to add it to your calendar or to change the time."
+    },
+    "kind": "email",
+    "title": "Viewing or valuation booked",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "no_show",
+    "body": {
+      "subject": "We missed you today",
+      "body": "Hello {name},\n\nWe had you booked for {time} today but did not see you. Would you like to book another viewing? Reply and we will find a time."
+    },
+    "kind": "email",
+    "title": "Missed viewing",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "recall",
+    "body": {
+      "subject": "Time to book your next {service}",
+      "body": "Dear {name},\n\nIt is time to book your next {service}. Choose a time that suits you here: {link}\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Time to book again",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "reminder",
+    "body": {
+      "subject": "Reminder: {service} on {date}",
+      "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Appointment reminder email",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "reminder_24h",
+    "body": {
+      "body": "{company}: your appointment with us is tomorrow at {time}. Reply C to confirm or R to rearrange."
+    },
+    "kind": "sms",
+    "title": "Reminder 24 hours before",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "reminder_2h",
+    "body": {
+      "body": "{company}: see you at {time} today."
+    },
+    "kind": "sms",
+    "title": "Reminder 2 hours before",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "fee_reminder",
+    "body": {
+      "subject": "Fees due on {due_date}",
+      "body": "Dear parent,\n\nThe fees for {student} for this term ({amount}) are due on {due_date}. Reply if you have a question."
+    },
+    "kind": "email",
+    "title": "Fee reminder",
+    "module_key": "school"
+  },
+  {
+    "key": "cancel",
+    "body": {
+      "subject": "Your management plan has been cancelled",
+      "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. We are sorry to see you go. If you have a moment, reply and tell us why."
+    },
+    "kind": "email",
+    "title": "Management plan cancelled",
+    "module_key": "subscriptions"
+  },
+  {
+    "key": "failed",
+    "body": {
+      "subject": "We could not take your payment",
+      "body": "Hello {name},\n\nYour payment for the {plan} plan did not go through. Please update your card here: {link}"
+    },
+    "kind": "email",
+    "title": "Plan payment failed",
+    "module_key": "subscriptions"
+  },
+  {
+    "key": "plan_change",
+    "body": {
+      "subject": "Your {company} plan has changed",
+      "body": "Hi {name},\n\nYour plan with {company} is now {plan} at {amount}.\n\nThank you for staying with us.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Management plan changed",
+    "module_key": "subscriptions"
+  },
+  {
+    "key": "renewal",
+    "body": {
+      "subject": "Your plan renews on {renewal_date}",
+      "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. You do not need to do anything."
+    },
+    "kind": "email",
+    "title": "Management plan renewal",
+    "module_key": "subscriptions"
+  },
+  {
+    "key": "trial_ending",
+    "body": {
+      "subject": "Your trial ends on {end_date}",
+      "body": "Hi {name},\n\nYour trial of the {plan} plan with {company} ends on {end_date}. After that it carries on at {amount}, and you do not need to do anything to keep it.\n\nIf you would rather not continue, you can cancel before then.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Trial ending",
+    "module_key": "subscriptions"
+  }
+]

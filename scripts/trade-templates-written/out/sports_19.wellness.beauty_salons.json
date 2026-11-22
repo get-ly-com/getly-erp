@@ -1,0 +1,472 @@
+[
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "invoice_sent",
+    "title": "Invoice for your treatment",
+    "body": {
+      "subject": "Invoice {invoice_no} from {company}",
+      "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, due on {due_date}.\nYou can pay online with the link below.\n\nThank you for coming to {company}."
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "receipt",
+    "title": "Payment received",
+    "body": {
+      "subject": "Thank you, your payment is in",
+      "body": "Hello {name},\n\nWe received {amount} on {date} for invoice {invoice_no}. Your balance is now {balance}.\n\nWe look forward to seeing you at your next appointment."
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_1",
+    "title": "Invoice due soon",
+    "body": {
+      "subject": "Invoice {invoice_no} is due soon",
+      "body": "Hello {name},\n\nA gentle reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you, and please ignore this."
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_2",
+    "title": "Invoice overdue",
+    "body": {
+      "subject": "Invoice {invoice_no} is overdue",
+      "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if anything on the invoice looks wrong."
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_final",
+    "title": "Final notice on an unpaid invoice",
+    "body": {
+      "subject": "Final notice: invoice {invoice_no}",
+      "body": "Hello {name},\n\nWe have still not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will hold any further bookings and may pass the debt to a collection agency.\n\nPlease reply if you would like to talk it through."
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "canned",
+    "key": "common",
+    "title": "Quick replies",
+    "body": {
+      "replies": [
+        "Thank you, I am checking the diary now.",
+        "Could you send the name and date of your appointment so I can find it?",
+        "I am sorry about that. Here is what we will do: ...",
+        "Lovely, that is all sorted. Is there anything else before your appointment?"
+      ]
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "canned",
+    "key": "trade_faq",
+    "title": "Questions clients ask us",
+    "body": {
+      "replies": [
+        "How much do treatments cost? Our prices are here: [your price list]. Your therapist confirms the exact price at your consultation.",
+        "Do I need a patch test? Yes for colour, lash lifts and brow tints, at least [your patch test lead time] before your appointment.",
+        "Can I book more than one treatment? Yes. Tell us what you would like and we will set aside enough time.",
+        "What is your cancellation policy? Please give us [your cancellation window] notice. [your deposit policy].",
+        "I have sensitive skin. Is that OK? Please tell us when you book. We will talk through products and may suggest a test first."
+      ]
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "sms",
+    "key": "auto_reply",
+    "title": "Salon closed reply",
+    "body": {
+      "body": "{company}: thank you for your message. The salon is closed right now. We will reply when we open at {open_time}."
+    }
+  },
+  {
+    "module_key": "contracts",
+    "kind": "email",
+    "key": "renewal_due",
+    "title": "Treatment package renewing",
+    "body": {
+      "subject": "Your agreement renews on {renewal_date}",
+      "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}. If you would like to change anything before then, just reply to this email."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "birthday",
+    "title": "Birthday message",
+    "body": {
+      "subject": "Happy birthday from {company}",
+      "body": "Hello {name},\n\nHappy birthday from everyone at {company}. We hope you have a lovely day."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "review_ask",
+    "title": "Ask for a review",
+    "body": {
+      "subject": "How was your visit?",
+      "body": "Hello {name},\n\nIf you were happy with your treatment, would you leave us a short review? A few words about {company} helps other clients choose a salon they can trust."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_appointments",
+    "title": "Send: appointment details",
+    "body": {
+      "subject": "Your appointment at {company}",
+      "body": "Hello {name},\n\nHere are your appointment details:\n\nClient: {f:client}\nService: {f:service}\nAppointment date: {f:appointment_date}\nStylist: {f:stylist}\nMinutes: {f:minutes}\n\nIf anything looks wrong, reply and we will put it right.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_client_consultation_and_consent",
+    "title": "Send: consultation and consent",
+    "body": {
+      "subject": "Your consultation notes from {company}",
+      "body": "Hello {name},\n\nHere is what we recorded at your consultation:\n\nClient: {f:client}\nService: {f:service}\nDate: {f:consult_date}\nContraindications noted: {f:contraindications}\nConsent signed: {f:consent_signed}\nAllergies: {f:allergies}\n\nIf anything has changed or looks wrong, please reply before your treatment.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_client_photo_data_consent",
+    "title": "Send: before and after photo consent",
+    "body": {
+      "subject": "Your photo consent at {company}",
+      "body": "Hello {name},\n\nHere is what you agreed to about before and after photos:\n\nClient: {f:person}\nConsent for: {f:purpose}\nCaptured via: {f:captured_via}\nTreatment photographed: {f:treatment}\nConsent date: {f:consent_date}\nConsent withdrawn: {f:withdrawn}\nClients covered: {f:clients_covered}\n\nYou can change your mind at any time. Just reply.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_colour_formula_card",
+    "title": "Send: colour formula card",
+    "body": {
+      "subject": "Your colour formula from {company}",
+      "body": "Hello {name},\n\nHere is the colour formula your stylist used, so we can match it next time:\n\nClient: {f:client}\nApplied on: {f:applied_on}\nDeveloper volume: {f:developer_volume}\nProcessing (minutes): {f:processing_minutes}\nFormula: {f:formula}\n\nIf anything looks wrong, reply and we will put it right.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_patch_test_record",
+    "title": "Send: patch test result",
+    "body": {
+      "subject": "Your patch test result from {company}",
+      "body": "Hello {name},\n\nHere is the record of your patch test:\n\nClient: {f:client}\nProduct: {f:product}\nTest date: {f:test_date}\nHours after: {f:hours_after}\nReaction: {f:reaction}\n\nIf you noticed any reaction we have not recorded, please reply before your appointment.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "thank_you",
+    "title": "Thank you after a treatment",
+    "body": {
+      "subject": "Thank you from {company}",
+      "body": "Hello {name},\n\nThank you for coming in. We hope you love the result. If anything is not quite right, reply and we will look at it for you."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "trade_welcome",
+    "title": "Welcome, in your words",
+    "body": {
+      "subject": "Leave the salon feeling like yourself",
+      "body": "Hello {name},\n\nWe do hair, nails, lashes and brows near [your area]. Book online, and colour or new treatments start with a free consultation.\n\nWhat you get with us:\n- A consultation first: We talk through what you want and show examples before we start.\n- Prices agreed up front: You know the cost before your treatment begins.\n- Patch tests done properly: For colour, lashes and tints we patch test ahead, as product guidance requires.\n- Everything under one roof: Hair, nails, lashes, brows and [your treatments] with [your qualifications] staff.\n\nAny questions, just reply.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "welcome",
+    "title": "Welcome a new client",
+    "body": {
+      "subject": "Welcome to {company}",
+      "body": "Hello {name},\n\nWelcome to {company}. Your details are with us, so booking online is quick. If you are trying colour, lashes or tints for the first time, book a patch test before your appointment."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "win_back",
+    "title": "Bring back a client",
+    "body": {
+      "subject": "We miss you at {company}",
+      "body": "Hello {name},\n\nIt has been a while since your last appointment. Your notes and colour formula are still on file, so we can pick up where we left off. Book a time online whenever suits you."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "sms",
+    "key": "thank_you_sms",
+    "title": "Thank-you text",
+    "body": {
+      "body": "{company}: thank you for coming in, {name}. If anything is not quite right, reply here."
+    }
+  },
+  {
+    "module_key": "discovery",
+    "kind": "email",
+    "key": "first_touch",
+    "title": "First message to a business lead",
+    "body": {
+      "subject": "An idea for {lead_company}",
+      "body": "Hello {name},\n\nI noticed {reason}. At {company} we offer treatments for teams and events like yours. Would a short call this week be useful?"
+    }
+  },
+  {
+    "module_key": "discovery",
+    "kind": "email",
+    "key": "follow_up",
+    "title": "Follow up a lead",
+    "body": {
+      "subject": "Following up",
+      "body": "Hello {name},\n\nJust following up on my last note. If now is not the right time, reply and I will check back later."
+    }
+  },
+  {
+    "module_key": "ecommerce",
+    "kind": "email",
+    "key": "abandoned",
+    "title": "Unfinished online order",
+    "body": {
+      "subject": "Your basket is still saved",
+      "body": "Hello {name},\n\nYou left some items in your basket. It is saved, so you can finish your order here: {basket_link}"
+    }
+  },
+  {
+    "module_key": "ecommerce",
+    "kind": "email",
+    "key": "order_confirm",
+    "title": "Product or gift card order confirmed",
+    "body": {
+      "subject": "Order {order_no} is confirmed",
+      "body": "Hello {name},\n\nThank you for your order of salon products. We will email you when it is on its way."
+    }
+  },
+  {
+    "module_key": "ecommerce",
+    "kind": "email",
+    "key": "shipped",
+    "title": "Product order sent",
+    "body": {
+      "subject": "Your order is on the way",
+      "body": "Hello {name},\n\nOrder {order_no} has been sent. You can track it here: {tracking_link}"
+    }
+  },
+  {
+    "module_key": "field",
+    "kind": "sms",
+    "key": "arrived",
+    "title": "Mobile therapist arrived",
+    "body": {
+      "body": "{company}: {technician} has arrived for your appointment."
+    }
+  },
+  {
+    "module_key": "field",
+    "kind": "sms",
+    "key": "done",
+    "title": "Home visit done, rate us",
+    "body": {
+      "body": "{company}: thank you, {name}. Your treatment is finished. How did we do? {link}"
+    }
+  },
+  {
+    "module_key": "field",
+    "kind": "sms",
+    "key": "on_way",
+    "title": "Mobile therapist on the way",
+    "body": {
+      "body": "{company}: {technician} is on the way and should be with you around {eta}."
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "email",
+    "key": "newsletter",
+    "title": "Monthly salon news",
+    "body": {
+      "subject": "This month at {company}",
+      "body": "Hello {name},\n\nHere is what is new at the salon this month: {news}.\n\nWe hope to see you soon."
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "email",
+    "key": "offer",
+    "title": "Salon offer",
+    "body": {
+      "subject": "{offer_title} at {company}",
+      "body": "Hello {name},\n\n{offer_text}\n\nBook before the offer ends on {end_date}."
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "sms",
+    "key": "offer_sms",
+    "title": "Offer text",
+    "body": {
+      "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+    }
+  },
+  {
+    "module_key": "revenue",
+    "kind": "email",
+    "key": "quote_follow",
+    "title": "Follow up a bridal or event quote",
+    "body": {
+      "subject": "Any questions about your quote?",
+      "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. We are happy to change it to suit your day."
+    }
+  },
+  {
+    "module_key": "revenue",
+    "kind": "email",
+    "key": "quote_sent",
+    "title": "Bridal or event quote",
+    "body": {
+      "subject": "Your quote from {company}",
+      "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached and is valid until {valid_until}. Reply or click accept to secure your booking."
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "confirmed",
+    "title": "Appointment confirmed",
+    "body": {
+      "subject": "Your appointment is booked for {date}",
+      "body": "Hello {name},\n\nYour appointment is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link."
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "no_show",
+    "title": "Missed appointment",
+    "body": {
+      "subject": "We missed you today",
+      "body": "Hello {name},\n\nWe had your appointment ready for {time} today. Would you like to book another time?"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "recall",
+    "title": "Time to rebook",
+    "body": {
+      "subject": "Time to book your next {service}",
+      "body": "Hello {name},\n\nIt is about time for your next {service}. Choose a time that suits you here: {link}\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "reminder",
+    "title": "Appointment reminder email",
+    "body": {
+      "subject": "Reminder: {service} on {date}",
+      "body": "Hello {name},\n\nA reminder of your {service} on {date} at {time}.\n\nIf you need to move or cancel, please reply to this email.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "sms",
+    "key": "pack_message",
+    "title": "Rebook text",
+    "body": {
+      "body": "{company}: ready for your next treatment? Book here: {link}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "sms",
+    "key": "reminder_24h",
+    "title": "Reminder the day before",
+    "body": {
+      "body": "{company}: you are booked in for {class} tomorrow at {time}. Cancel by {cutoff} to avoid a fee."
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "sms",
+    "key": "reminder_2h",
+    "title": "Reminder 2 hours before",
+    "body": {
+      "body": "{company}: see you at {time} today. Your therapist will be ready."
+    }
+  },
+  {
+    "module_key": "school",
+    "kind": "email",
+    "key": "fee_reminder",
+    "title": "Course fee reminder",
+    "body": {
+      "subject": "Course fees due on {due_date}",
+      "body": "Dear parent,\n\nThe beauty course fees for {student} ({amount}) are due on {due_date}. Reply if you have any questions."
+    }
+  },
+  {
+    "module_key": "subscriptions",
+    "kind": "email",
+    "key": "cancel",
+    "title": "Treatment plan cancelled",
+    "body": {
+      "subject": "Your plan has been cancelled",
+      "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. We are sorry to see you go. If you have a moment, reply and tell us why. You can still book treatments any time."
+    }
+  },
+  {
+    "module_key": "subscriptions",
+    "kind": "email",
+    "key": "failed",
+    "title": "Plan payment failed",
+    "body": {
+      "subject": "We could not take your payment",
+      "body": "Hello {name},\n\nYour payment for the {plan} plan did not go through. Please update your card here so your treatments stay covered: {link}"
+    }
+  },
+  {
+    "module_key": "subscriptions",
+    "kind": "email",
+    "key": "plan_change",
+    "title": "Treatment plan changed",
+    "body": {
+      "subject": "Your {company} plan has changed",
+      "body": "Hello {name},\n\nYour plan with {company} is now {plan} at {amount}.\n\nThank you for staying with us."
+    }
+  },
+  {
+    "module_key": "subscriptions",
+    "kind": "email",
+    "key": "renewal",
+    "title": "Treatment plan renewing",
+    "body": {
+      "subject": "Your plan renews on {renewal_date}",
+      "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. You do not need to do anything."
+    }
+  },
+  {
+    "module_key": "subscriptions",
+    "kind": "email",
+    "key": "trial_ending",
+    "title": "Plan trial ending",
+    "body": {
+      "subject": "Your trial ends on {end_date}",
+      "body": "Hello {name},\n\nYour trial of the {plan} plan with {company} ends on {end_date}. After that it carries on at {amount}, and you do not need to do anything to keep it.\n\nIf you would rather not continue, you can cancel before then."
+    }
+  }
+]

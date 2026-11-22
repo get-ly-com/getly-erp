@@ -1,0 +1,471 @@
+[
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "invoice_sent",
+    "title": "Invoice for your pest treatment",
+    "body": {
+      "subject": "Invoice {invoice_no} for your pest treatment",
+      "body": "Hello {name},\n\nThanks for having us out. Invoice {invoice_no} for {total} is attached and is due by {due_date}. It covers the inspection, treatment and any follow-up visits we agreed.\n\nYou can pay online with the link below.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "receipt",
+    "title": "Payment received",
+    "body": {
+      "subject": "Payment received, thank you",
+      "body": "Hello {name},\n\nWe received {amount} on {date} for invoice {invoice_no}. Your balance with us is now {balance}.\n\nFood businesses: keep this with your pest control records for your next inspection."
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_1",
+    "title": "Friendly payment reminder",
+    "body": {
+      "subject": "Invoice {invoice_no} is due soon",
+      "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you, and please ignore this."
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_2",
+    "title": "Overdue payment reminder",
+    "body": {
+      "subject": "Invoice {invoice_no} is overdue",
+      "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if something about the treatment or the invoice is not right."
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_final",
+    "title": "Final notice before visits stop",
+    "body": {
+      "subject": "Final notice: invoice {invoice_no}",
+      "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will stop further visits, including follow-up treatments, and may pass the debt to a collection agency.\n\nPlease reply now if there is a problem."
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "canned",
+    "key": "common",
+    "title": "Quick replies",
+    "body": {
+      "replies": [
+        "Thanks, I am checking this for you now.",
+        "Could you send your job number or address so I can find your visit?",
+        "Sorry about that. Here is what we will do: ...",
+        "Good to hear it is sorted. Tell us straight away if you see any more activity."
+      ]
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "canned",
+    "key": "trade_faq",
+    "title": "Pest control questions customers ask",
+    "body": {
+      "replies": [
+        "How much does treatment cost? It depends on the pest and the size of the property. Treatments start from [your starting price].",
+        "Is it safe for children and pets? We use [your products] and tell you exactly how long to keep them out of the treated area.",
+        "How soon can you come out? Usually [your response time].",
+        "Do you offer contracts for businesses? Yes, with routine visits and inspection reports for your records."
+      ]
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "sms",
+    "key": "auto_reply",
+    "title": "Out-of-hours reply",
+    "body": {
+      "body": "{company}: thanks for your message. We are closed now and will reply when we open at {open_time}. Keep food covered and do not disturb any nest."
+    }
+  },
+  {
+    "module_key": "contracts",
+    "kind": "email",
+    "key": "renewal_due",
+    "title": "Contract renewal coming up",
+    "body": {
+      "subject": "Your pest control contract renews on {renewal_date}",
+      "body": "Hello {name},\n\nYour pest control agreement with {company} renews on {renewal_date}. If your site, opening hours or number of visits has changed, reply before then and we will update it."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "birthday",
+    "title": "Birthday greeting",
+    "body": {
+      "subject": "Happy birthday from {company}",
+      "body": "Hello {name},\n\nHappy birthday from everyone at {company}. We hope the only guests today are the ones you invited."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "review_ask",
+    "title": "Ask for a review",
+    "body": {
+      "subject": "How did our technician do?",
+      "body": "Hello {name},\n\nThanks for trusting us with your pest problem. If you were happy with the treatment, would you leave a short review? People with mice or wasps read them before they call anyone, and it helps a small firm like ours a lot.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_callout_bookings",
+    "title": "Send: your callout booking",
+    "body": {
+      "subject": "Your pest callout booking with {company}",
+      "body": "Hello {name},\n\nHere is the callout we have booked for you:\n\nCustomer: {f:customer}\nBooked for: {f:booked_for}\nPest: {f:pest}\nPriority: {f:priority}\nVisits booked: {f:visits}\n\nPlease do not clean away droppings or spray anything before we arrive, so we can see what is going on.\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_pest_service_contracts",
+    "title": "Send: your service contract",
+    "body": {
+      "subject": "Your pest control contract with {company}",
+      "body": "Hello {name},\n\nHere is a summary of your pest control contract:\n\nClient: {f:client}\nRoutine visits per year: {f:visits_per_year}\nAudit standard: {f:standard}\nCallouts included: {f:callouts_included}\nRenewal date: {f:renewal_date}\nAnnual value: {f:annual_value}\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_pest_sightings",
+    "title": "Send: pest sightings log",
+    "body": {
+      "subject": "Pest sightings logged at your site",
+      "body": "Hello {name},\n\nHere are the sightings logged at your site:\n\nLocation: {f:location}\nPest: {f:pest}\nReported on: {f:reported_on}\nSightings: {f:sightings}\n\nIf your staff see any more, ask them to note where and when so we can treat the right spot.\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_proofing_recommendations",
+    "title": "Send: proofing recommendations",
+    "body": {
+      "subject": "How to stop pests getting back in",
+      "body": "Hello {name},\n\nOn our visit we checked how pests are getting in. Here is what we found:\n\nSite: {f:site}\nClient informed: {f:client_informed}\nEntry points found: {f:entry_points}\nFixed: {f:fixed}\n\nSealing the gaps that are still open is the best way to stop them coming back.\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_technician_certification",
+    "title": "Send: technician certification",
+    "body": {
+      "subject": "Your technician's certification",
+      "body": "Hello {name},\n\nHere are the qualification details for the technician who treats your site, for your audit file:\n\nTechnician: {f:technician}\nQualification: {f:qualification}\nExpires on: {f:expires_on}\nCPD hours: {f:hours}\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "thank_you",
+    "title": "Thank you after treatment",
+    "body": {
+      "subject": "Thanks for having us out",
+      "body": "Hello {name},\n\nThanks for having us out. Follow the safety advice we gave you for the treated areas. If you still see activity after the time we mentioned, reply here and we will come back.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "trade_welcome",
+    "title": "Welcome, in your words",
+    "body": {
+      "subject": "Get rid of the pests and keep them from coming back",
+      "body": "Hello {name},\n\nWe help homes, restaurants, shops and offices with pest problems. A trained technician finds where the pests come from, treats them and comes back to check, with a price agreed before treatment.\n\nWhat you get with us:\n- Source found first: We check entry points, nests and food sources before treating.\n- Treatment for your pest: Gel, bait, traps or spray chosen for the species and the space.\n- Follow-up visits: We come back to check results: [your follow-up schedule].\n- Records for food businesses: Service reports and site maps ready for health inspections.\n- Safe around families and pets: We explain precautions and re-entry times before we start.\n\nReply any time if you have a question.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "welcome",
+    "title": "Welcome new contract customer",
+    "body": {
+      "subject": "Welcome to {company}",
+      "body": "Hello {name},\n\nWelcome to {company}. Your pest control service starts on {start_date}. The attached pack names your account manager and sets out how often we visit and how fast we respond to callouts."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "win_back",
+    "title": "Win back a past customer",
+    "body": {
+      "subject": "Any sign of pests coming back, {name}?",
+      "body": "Hello {name},\n\nIt has been a while since our last treatment at your property. Autumn brings mice indoors and summer brings wasps. If you spot droppings, gnaw marks or a nest, reply and we will book a visit.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "sms",
+    "key": "thank_you_sms",
+    "title": "Thank-you text",
+    "body": {
+      "body": "{company}: thanks for having us out, {name}. If you still see activity, reply here and we will come back."
+    }
+  },
+  {
+    "module_key": "discovery",
+    "kind": "email",
+    "key": "first_touch",
+    "title": "First message to a new lead",
+    "body": {
+      "subject": "Pest control for {lead_company}",
+      "body": "Hello {name},\n\nI noticed {reason}. {company} runs pest control contracts for businesses like yours, with routine visits and the reports inspectors ask for. Would a short call this week help?"
+    }
+  },
+  {
+    "module_key": "discovery",
+    "kind": "email",
+    "key": "follow_up",
+    "title": "Lead follow-up",
+    "body": {
+      "subject": "Following up on pest control",
+      "body": "Hello {name},\n\nJust following up on my last note. If now is not the right time, reply and I will get back in touch later."
+    }
+  },
+  {
+    "module_key": "ecommerce",
+    "kind": "email",
+    "key": "abandoned",
+    "title": "Unfinished online booking",
+    "body": {
+      "subject": "You did not finish booking your treatment",
+      "body": "Hello {name},\n\nYou started booking a pest treatment but did not finish. Your details are saved. Pick it up here: {basket_link}"
+    }
+  },
+  {
+    "module_key": "ecommerce",
+    "kind": "email",
+    "key": "order_confirm",
+    "title": "Online booking confirmed",
+    "body": {
+      "subject": "Your pest treatment {order_no} is confirmed",
+      "body": "Hello {name},\n\nThanks for booking with us. We have your request and will be in touch to confirm the visit time."
+    }
+  },
+  {
+    "module_key": "ecommerce",
+    "kind": "email",
+    "key": "shipped",
+    "title": "Products on the way",
+    "body": {
+      "subject": "Your order {order_no} is on the way",
+      "body": "Hello {name},\n\nThe products for order {order_no} have been sent. You can track them here: {tracking_link}\n\nRead the label before use and keep them away from children and pets."
+    }
+  },
+  {
+    "module_key": "field",
+    "kind": "sms",
+    "key": "arrived",
+    "title": "Technician arrived",
+    "body": {
+      "body": "{company}: {technician} has arrived for your pest treatment."
+    }
+  },
+  {
+    "module_key": "field",
+    "kind": "sms",
+    "key": "done",
+    "title": "Treatment done, rate us",
+    "body": {
+      "body": "{company}: your treatment is done. Thanks, {name}. Keep to the re-entry advice. How did we do? {link}"
+    }
+  },
+  {
+    "module_key": "field",
+    "kind": "sms",
+    "key": "on_way",
+    "title": "Technician on the way",
+    "body": {
+      "body": "{company}: {technician} is on the way and should arrive around {eta}. Please keep pets and children out of the problem area."
+    }
+  },
+  {
+    "module_key": "field",
+    "kind": "sms",
+    "key": "pack_message",
+    "title": "Quote follow-up",
+    "body": {
+      "body": "{company}: did you get a chance to look at our quote for {job}? Reply with any questions."
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "email",
+    "key": "newsletter",
+    "title": "Monthly newsletter",
+    "body": {
+      "subject": "Pest control news from {company}",
+      "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf you spot any signs of pests, just reply."
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "email",
+    "key": "offer",
+    "title": "Seasonal offer",
+    "body": {
+      "subject": "{offer_title} at {company}",
+      "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply to book a visit."
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "sms",
+    "key": "offer_sms",
+    "title": "Offer text",
+    "body": {
+      "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+    }
+  },
+  {
+    "module_key": "revenue",
+    "kind": "email",
+    "key": "quote_follow",
+    "title": "Quote follow-up",
+    "body": {
+      "subject": "Any questions about your pest control quote?",
+      "body": "Hello {name},\n\nI wanted to check if you had any questions about quote {quote_no}. If you need more visits or a different treatment, I can redo it."
+    }
+  },
+  {
+    "module_key": "revenue",
+    "kind": "email",
+    "key": "quote_sent",
+    "title": "Quote sent",
+    "body": {
+      "subject": "Your pest control quote from {company}",
+      "body": "Hello {name},\n\nThanks for asking. Your quote {quote_no} for {total} is attached and is valid until {valid_until}. It sets out the treatment and the follow-up visits.\n\nReply or click accept to book it in."
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "confirmed",
+    "title": "Visit confirmed",
+    "body": {
+      "subject": "Your pest treatment is booked for {date}",
+      "body": "Hello {name},\n\nYour pest treatment is booked for {date} at {time}. Add it to your calendar with the link below, or use the same link to move it.\n\nPlease do not clean up droppings or move nests before we arrive."
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "no_show",
+    "title": "Missed visit",
+    "body": {
+      "subject": "We could not get in today",
+      "body": "Hello {name},\n\nOur technician came for your {time} visit today but could not get in. Reply and we will book another time, as pests will keep breeding until treated."
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "recall",
+    "title": "Time for a routine visit",
+    "body": {
+      "subject": "Time to book your next {service}",
+      "body": "Dear {name},\n\nIt is time to book your next {service}. Regular checks catch activity early, before it spreads. Pick a time here: {link}\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "reminder",
+    "title": "Visit reminder email",
+    "body": {
+      "subject": "Reminder: {service} on {date}",
+      "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nTo change or cancel, please reply to this email.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "sms",
+    "key": "reminder_24h",
+    "title": "Reminder the day before",
+    "body": {
+      "body": "{company}: your pest treatment is tomorrow at {time}. Reply C to confirm or R to rearrange."
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "sms",
+    "key": "reminder_2h",
+    "title": "Reminder 2 hours before",
+    "body": {
+      "body": "{company}: your technician will see you at {time} today. Please keep pets out of the problem area."
+    }
+  },
+  {
+    "module_key": "school",
+    "kind": "email",
+    "key": "fee_reminder",
+    "title": "Instalment due",
+    "body": {
+      "subject": "Instalment due on {due_date}",
+      "body": "Hello,\n\nThe next instalment for {student} ({amount}) is due on {due_date}. Reply if you need to talk about the payment dates."
+    }
+  },
+  {
+    "module_key": "subscriptions",
+    "kind": "email",
+    "key": "cancel",
+    "title": "Contract cancelled",
+    "body": {
+      "subject": "Your pest control plan has been cancelled",
+      "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. After that, routine visits stop and callouts are charged as normal. If you have a moment, reply and tell us why you are leaving."
+    }
+  },
+  {
+    "module_key": "subscriptions",
+    "kind": "email",
+    "key": "failed",
+    "title": "Payment failed",
+    "body": {
+      "subject": "We could not take your plan payment",
+      "body": "Hello {name},\n\nYour payment for {plan} did not go through. To keep your visits going, please update your card here: {link}"
+    }
+  },
+  {
+    "module_key": "subscriptions",
+    "kind": "email",
+    "key": "plan_change",
+    "title": "Plan changed",
+    "body": {
+      "subject": "Your {company} pest control plan has changed",
+      "body": "Hi {name},\n\nYour plan with {company} is now {plan} at {amount}.\n\nThanks for staying with us."
+    }
+  },
+  {
+    "module_key": "subscriptions",
+    "kind": "email",
+    "key": "renewal",
+    "title": "Renewal notice",
+    "body": {
+      "subject": "Your pest control plan renews on {renewal_date}",
+      "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. You do not need to do anything."
+    }
+  },
+  {
+    "module_key": "subscriptions",
+    "kind": "email",
+    "key": "trial_ending",
+    "title": "Trial ending",
+    "body": {
+      "subject": "Your trial ends on {end_date}",
+      "body": "Hi {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it carries on at {amount}, and you do not need to do anything to keep it.\n\nIf you would rather stop, you can cancel before then."
+    }
+  }
+]

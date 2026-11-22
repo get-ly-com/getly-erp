@@ -1,0 +1,482 @@
+[
+  {
+    "key": "invoice_sent",
+    "body": {
+      "subject": "Invoice {invoice_no} for your shoot",
+      "body": "Hello {name},\n\nThank you for choosing {company}. Invoice {invoice_no} for {total} is attached and is due on {due_date}.\n\nYou can pay online using the link below.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Invoice for your shoot",
+    "module_key": "accounting"
+  },
+  {
+    "key": "receipt",
+    "body": {
+      "subject": "Thank you, payment received",
+      "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.\n\nThank you."
+    },
+    "kind": "email",
+    "title": "Payment received",
+    "module_key": "accounting"
+  },
+  {
+    "key": "reminder_1",
+    "body": {
+      "subject": "Invoice {invoice_no} is due soon",
+      "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you, and please ignore this."
+    },
+    "kind": "email",
+    "title": "Payment reminder (friendly)",
+    "module_key": "accounting"
+  },
+  {
+    "key": "reminder_2",
+    "body": {
+      "subject": "Invoice {invoice_no} is now overdue",
+      "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if there is a problem with the invoice."
+    },
+    "kind": "email",
+    "title": "Payment reminder (overdue)",
+    "module_key": "accounting"
+  },
+  {
+    "key": "reminder_final",
+    "body": {
+      "subject": "Final notice: invoice {invoice_no}",
+      "body": "Hello {name},\n\nWe have still not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days, we will pause editing and delivery of your images and may pass the debt to collection."
+    },
+    "kind": "email",
+    "title": "Final notice",
+    "module_key": "accounting"
+  },
+  {
+    "key": "common",
+    "body": {
+      "replies": [
+        "Thanks, I am looking into this now.",
+        "Could you send your order number so I can find your shoot?",
+        "Sorry about that. Here is what I will do: ...",
+        "Glad that is sorted. Anything else about your photos?"
+      ]
+    },
+    "kind": "canned",
+    "title": "Saved replies",
+    "module_key": "chat"
+  },
+  {
+    "key": "trade_faq",
+    "body": {
+      "replies": [
+        "How much does a shoot cost? Packages start from [your starting price]. You get a written quote before you book.",
+        "Do you travel? We cover [your area], and travel further on [your travel terms].",
+        "How many photos will we get? It depends on the package and how long we shoot. Your quote gives a guide range.",
+        "How do I secure the date? A booking fee of [your deposit terms] holds your date.",
+        "What if we need to reschedule? We will move your date where we can, under [your reschedule policy]."
+      ]
+    },
+    "kind": "canned",
+    "title": "Answers clients often ask",
+    "module_key": "chat"
+  },
+  {
+    "key": "auto_reply",
+    "body": {
+      "body": "{company}: thanks for your message. I am away from the studio now and will reply when we open at {open_time}."
+    },
+    "kind": "sms",
+    "title": "Out-of-hours reply",
+    "module_key": "chat"
+  },
+  {
+    "key": "renewal_due",
+    "body": {
+      "subject": "Your photography agreement renews on {renewal_date}",
+      "body": "Hello {name},\n\nYour photography agreement with {company} renews on {renewal_date}. If you want to change the number of shoots or what we cover, reply before then.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Contract renewal coming up",
+    "module_key": "contracts"
+  },
+  {
+    "key": "birthday",
+    "body": {
+      "subject": "Happy birthday from {company}",
+      "body": "Hello {name},\n\nHappy birthday from all of us at {company}. We hope it is a day worth a few photos.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Birthday greeting",
+    "module_key": "crm"
+  },
+  {
+    "key": "review_ask",
+    "body": {
+      "subject": "Would you review your photos?",
+      "body": "Hello {name},\n\nI hope you love your photos. Would you take a minute to write a short review? Other couples and families read them when choosing a photographer, and it helps a small studio a lot.\n\nThank you,\n{company}"
+    },
+    "kind": "email",
+    "title": "Ask for a review",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_booking_refunds",
+    "body": {
+      "subject": "Your cancellation and refund details",
+      "body": "Hello {name},\n\nHere is the record of your cancelled booking:\n\nClient: {f:client}\nDate: {f:date}\nReason: {f:reason}\nDeposit kept: {f:deposit_kept}\nRefund: {f:refund}\n\nIf anything is wrong, reply to this email and we will put it right.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Send: cancellation and refund details",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_client_contracts_and_deposits",
+    "body": {
+      "subject": "Your contract and deposit with {company}",
+      "body": "Hello {name},\n\nHere are the details of your photography contract and deposit:\n\nClient: {f:client}\nPackage: {f:package}\nDate: {f:booking_date}\nDeposit amount: {f:deposit}\nContract signed: {f:contract_signed}\n\nYour date is held once the contract is signed and the deposit is paid. Reply if anything is wrong.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Send: contract and deposit details",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_client_image_data_requests",
+    "body": {
+      "subject": "Your image data request with {company}",
+      "body": "Hello {name},\n\nHere is the record of your request about your images and personal data:\n\nClient: {f:client}\nRequest: {f:request}\nImages affected: {f:images_affected}\nReceived on: {f:received_on}\nCompleted: {f:completed}\n\nIf anything is wrong, reply to this email and we will check it.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Send: image data request record",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_image_delivery",
+    "body": {
+      "subject": "Your photos have been delivered",
+      "body": "Hello {name},\n\nYour edited photos are ready. Here are the details:\n\nClient: {f:client}\nDelivered on: {f:delivered_on}\nImages delivered: {f:images_delivered}\nGallery link: {f:gallery_link}\n\nPlease download your images and keep a backup. Reply if anything is missing.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Send: image delivery details",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_model_and_property_releases",
+    "body": {
+      "subject": "Your release form with {company}",
+      "body": "Hello {name},\n\nHere is the record of the release you signed for your photos:\n\nSubject: {f:subject}\nRelease type: {f:release_type}\nSigned on: {f:signed_on}\nImages covered: {f:images_covered}\n\nIf anything is wrong, reply to this email and we will put it right.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Send: release form record",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_shoot_bookings",
+    "body": {
+      "subject": "Your shoot booking with {company}",
+      "body": "Hello {name},\n\nThank you for booking. Here are the details of your shoot:\n\nClient: {f:client}\nShoot type: {f:shoot_type}\nShoot date: {f:shoot_date}\nHours: {f:hours}\nDeposit amount: {f:deposit}\n\nWe will be in touch before the day to plan the shot list. Reply if anything needs changing.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Send: shoot booking details",
+    "module_key": "crm"
+  },
+  {
+    "key": "thank_you",
+    "body": {
+      "subject": "Thank you from {company}",
+      "body": "Hello {name},\n\nThank you for having me photograph your day. I hope your photos are everything you hoped for. If anything is not right, reply and tell me.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Thank you after a shoot",
+    "module_key": "crm"
+  },
+  {
+    "key": "trade_welcome",
+    "body": {
+      "subject": "Photos you will be glad to have years from now",
+      "body": "Hello {name},\n\nWe photograph couples, families, brands and events. Check if your date is free and get a package with no obligation.\n\nWhat you get with us:\n- A plan before the shoot: we agree a shot list and timings so the moments that matter are covered.\n- Clear packages: hours, number of edited images and delivery time written down upfront.\n- A delivery date you know: edited images delivered within [your delivery time] in a private online gallery.\n- Directing that feels natural: gentle direction so you look relaxed, not posed.\n\nReply any time if you have a question.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Welcome, in your words",
+    "module_key": "crm"
+  },
+  {
+    "key": "welcome",
+    "body": {
+      "subject": "Welcome to {company}",
+      "body": "Hello {name},\n\nThank you for booking with {company}. Your booking details and the venue information are attached. On the day, doors open at {doors}.\n\nReply any time if you have a question before the shoot.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Welcome a new client",
+    "module_key": "crm"
+  },
+  {
+    "key": "win_back",
+    "body": {
+      "subject": "Time for new photos?",
+      "body": "Hello {name},\n\nIt has been a while since your last shoot with us. Families grow and businesses change. If you would like new photos, reply and I will check my dates for you.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Win back a past client",
+    "module_key": "crm"
+  },
+  {
+    "key": "pack_message",
+    "body": {
+      "body": "{company}: your photos are ready. View your gallery and choose your favourites here: {link}"
+    },
+    "kind": "sms",
+    "title": "Gallery ready",
+    "module_key": "crm"
+  },
+  {
+    "key": "thank_you_sms",
+    "body": {
+      "body": "{company}: thank you for your shoot with us, {name}. Reply here if you need anything."
+    },
+    "kind": "sms",
+    "title": "Thank-you text",
+    "module_key": "crm"
+  },
+  {
+    "key": "first_touch",
+    "body": {
+      "subject": "Photos for {lead_company}",
+      "body": "Hello {name},\n\nI noticed {reason}. {company} takes product, team and event photos for businesses like yours. Would a short call this week be useful?\n\n{company}"
+    },
+    "kind": "email",
+    "title": "First note to a business lead",
+    "module_key": "discovery"
+  },
+  {
+    "key": "follow_up",
+    "body": {
+      "subject": "Following up",
+      "body": "Hello {name},\n\nI am following up on my last note. If now is not the right time, reply and I will check back later."
+    },
+    "kind": "email",
+    "title": "Lead follow-up",
+    "module_key": "discovery"
+  },
+  {
+    "key": "abandoned",
+    "body": {
+      "subject": "Your prints are still in your basket",
+      "body": "Hello {name},\n\nYou left prints or a package in your basket. They are saved for you. Finish your order here: {basket_link}"
+    },
+    "kind": "email",
+    "title": "Left in basket",
+    "module_key": "ecommerce"
+  },
+  {
+    "key": "order_confirm",
+    "body": {
+      "subject": "Your order {order_no} is confirmed",
+      "body": "Hello {name},\n\nThank you for your order. We will send your prints to the lab and tell you when they are posted."
+    },
+    "kind": "email",
+    "title": "Print order confirmed",
+    "module_key": "ecommerce"
+  },
+  {
+    "key": "shipped",
+    "body": {
+      "subject": "Your prints are on the way",
+      "body": "Hello {name},\n\nYour order {order_no} has been posted. Track it here: {tracking_link}"
+    },
+    "kind": "email",
+    "title": "Prints posted",
+    "module_key": "ecommerce"
+  },
+  {
+    "key": "arrived",
+    "body": {
+      "body": "{company}: {technician} has arrived for your shoot."
+    },
+    "kind": "sms",
+    "title": "Photographer arrived",
+    "module_key": "field"
+  },
+  {
+    "key": "done",
+    "body": {
+      "body": "{company}: that is a wrap. Thank you, {name}. How did we do? {link}"
+    },
+    "kind": "sms",
+    "title": "Shoot done, rate us",
+    "module_key": "field"
+  },
+  {
+    "key": "on_way",
+    "body": {
+      "body": "{company}: {technician} is on the way to your shoot and should arrive around {eta}."
+    },
+    "kind": "sms",
+    "title": "Photographer on the way",
+    "module_key": "field"
+  },
+  {
+    "key": "newsletter",
+    "body": {
+      "subject": "News from {company} this month",
+      "body": "Hello {name},\n\nHere is what is new at the studio this month: {news}.\n\nReply if you would like to book a shoot.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Monthly newsletter",
+    "module_key": "marketing"
+  },
+  {
+    "key": "offer",
+    "body": {
+      "subject": "{offer_title} at {company}",
+      "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends on {end_date}. Dates go quickly, so reply to hold yours.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Seasonal offer",
+    "module_key": "marketing"
+  },
+  {
+    "key": "offer_sms",
+    "body": {
+      "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+    },
+    "kind": "sms",
+    "title": "Offer text",
+    "module_key": "marketing"
+  },
+  {
+    "key": "quote_follow",
+    "body": {
+      "subject": "Any questions about your shoot quote?",
+      "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. Happy to change the hours or the package to fit what you need."
+    },
+    "kind": "email",
+    "title": "Quote follow-up",
+    "module_key": "revenue"
+  },
+  {
+    "key": "quote_sent",
+    "body": {
+      "subject": "Your photography quote from {company}",
+      "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to go ahead, and I will send the contract to hold your date.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Quote sent",
+    "module_key": "revenue"
+  },
+  {
+    "key": "confirmed",
+    "body": {
+      "subject": "Your shoot is booked for {date}",
+      "body": "Hello {name},\n\nYour shoot is booked for {date} at {time}. Use the link below to add it to your calendar or to change the time."
+    },
+    "kind": "email",
+    "title": "Shoot booked",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "no_show",
+    "body": {
+      "subject": "We missed you today",
+      "body": "Hello {name},\n\nWe had your session booked for {time} today but did not see you. Would you like to book another time?"
+    },
+    "kind": "email",
+    "title": "Missed session",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "recall",
+    "body": {
+      "subject": "Time to book your next {service}",
+      "body": "Dear {name},\n\nIt is time to book your next {service}. Choose a date that suits you here: {link}\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Time to book again",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "reminder",
+    "body": {
+      "subject": "Reminder: {service} on {date}",
+      "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Shoot reminder email",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "reminder_24h",
+    "body": {
+      "body": "{company}: see you tomorrow. Doors open at {time}. Have your booking to hand on your phone."
+    },
+    "kind": "sms",
+    "title": "Shoot reminder",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "reminder_2h",
+    "body": {
+      "body": "{company}: see you at {time} today for your shoot."
+    },
+    "kind": "sms",
+    "title": "Reminder 2 hours before",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "fee_reminder",
+    "body": {
+      "subject": "Photo fees due on {due_date}",
+      "body": "Dear parent,\n\nThe fees for {student}'s photos this term ({amount}) are due on {due_date}."
+    },
+    "kind": "email",
+    "title": "School photo fee reminder",
+    "module_key": "school"
+  },
+  {
+    "key": "cancel",
+    "body": {
+      "subject": "Your photography plan has been cancelled",
+      "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. We are sorry to see you go. If you have a moment, reply and tell us why."
+    },
+    "kind": "email",
+    "title": "Plan cancelled",
+    "module_key": "subscriptions"
+  },
+  {
+    "key": "failed",
+    "body": {
+      "subject": "We could not take your payment",
+      "body": "Hello {name},\n\nYour payment for the {plan} plan did not go through. Please update your card here: {link}"
+    },
+    "kind": "email",
+    "title": "Plan payment failed",
+    "module_key": "subscriptions"
+  },
+  {
+    "key": "plan_change",
+    "body": {
+      "subject": "Your {company} plan has changed",
+      "body": "Hi {name},\n\nYour plan with {company} is now {plan} at {amount}.\n\nThank you for staying with us.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Plan changed",
+    "module_key": "subscriptions"
+  },
+  {
+    "key": "renewal",
+    "body": {
+      "subject": "Your plan renews on {renewal_date}",
+      "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. You do not need to do anything."
+    },
+    "kind": "email",
+    "title": "Plan renewal notice",
+    "module_key": "subscriptions"
+  },
+  {
+    "key": "trial_ending",
+    "body": {
+      "subject": "Your trial ends on {end_date}",
+      "body": "Hi {name},\n\nYour trial of the {plan} plan with {company} ends on {end_date}. After that it carries on at {amount}, and you do not need to do anything to keep it.\n\nIf you would rather not continue, you can cancel before then.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Trial ending",
+    "module_key": "subscriptions"
+  }
+]

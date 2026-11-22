@@ -1,0 +1,492 @@
+[
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "invoice_sent",
+    "title": "Invoice for your cuts",
+    "body": {
+      "subject": "Invoice {invoice_no} from {company}",
+      "body": "Hi {name},\n\nHere is invoice {invoice_no} for {total}, due on {due_date}.\nYou can pay online with the link below.\n\nThanks for sitting in our chair.\n{company}"
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "receipt",
+    "title": "Payment received",
+    "body": {
+      "subject": "Thanks, your payment is in",
+      "body": "Hi {name},\n\nWe got your payment of {amount} on {date} for invoice {invoice_no}. Your balance is now {balance}.\n\nSee you at your next cut."
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_1",
+    "title": "Invoice due soon",
+    "body": {
+      "subject": "Invoice {invoice_no} is due soon",
+      "body": "Hi {name},\n\nJust a heads up that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thanks, and you can ignore this."
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_2",
+    "title": "Invoice overdue",
+    "body": {
+      "subject": "Invoice {invoice_no} is overdue",
+      "body": "Hi {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days late. Please pay today, or reply if something on it looks wrong and we will sort it."
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_final",
+    "title": "Last notice on an unpaid invoice",
+    "body": {
+      "subject": "Final notice: invoice {invoice_no}",
+      "body": "Hi {name},\n\nWe still have not had payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will stop taking bookings on the account and may pass the debt to a collection agency.\n\nReply if you want to talk it through."
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "canned",
+    "key": "common",
+    "title": "Quick replies",
+    "body": {
+      "replies": [
+        "Thanks, let me check the book now.",
+        "Can you send the name and time of your booking so I can find it?",
+        "Sorry about that. Here is what we will do: ...",
+        "Good, that is sorted. Anything else before your cut?"
+      ]
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "canned",
+    "key": "trade_faq",
+    "title": "Questions we get at the chair",
+    "body": {
+      "replies": [
+        "How much is a cut? Cuts start from [your price]. The full list is here: [your price list].",
+        "Do you take walk-ins? [your walk-in policy]. Booking keeps your slot with the barber you want.",
+        "How long does a cut take? About [your appointment length], a bit longer with a beard trim.",
+        "What if I need to cancel? Give us [your cancellation window] notice so someone else can have the chair.",
+        "Do you cut kids' hair? Yes, [your kids cut details]."
+      ]
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "sms",
+    "key": "auto_reply",
+    "title": "Shop closed reply",
+    "body": {
+      "body": "{company}: thanks for your message. The shop is shut right now. We will reply when we open at {open_time}."
+    }
+  },
+  {
+    "module_key": "contracts",
+    "kind": "email",
+    "key": "renewal_due",
+    "title": "Chair or service agreement renewing",
+    "body": {
+      "subject": "Your agreement renews on {renewal_date}",
+      "body": "Hi {name},\n\nYour agreement with {company} renews on {renewal_date}. If you want to change anything before then, just reply to this email."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "birthday",
+    "title": "Birthday message",
+    "body": {
+      "subject": "Happy birthday from {company}",
+      "body": "Hi {name},\n\nHappy birthday from all the barbers at {company}. Have a good one, and come in looking sharp for it."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "review_ask",
+    "title": "Ask for a review",
+    "body": {
+      "subject": "How was your cut?",
+      "body": "Hi {name},\n\nIf you liked your cut, would you leave us a quick review? A few words about {company} helps other people find a barber they can trust."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_barber_chair_rental",
+    "title": "Send: chair rental details",
+    "body": {
+      "subject": "Your chair rental details from {company}",
+      "body": "Hi {name},\n\nHere are your chair rental details:\n\nBarber: {f:barber}\nWeekly rent: {f:weekly_rent}\nChair number: {f:chair_number}\nRent paid: {f:rent_paid}\n\nIf anything looks wrong, reply and we will fix it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_barber_licences",
+    "title": "Send: barber and premises licences",
+    "body": {
+      "subject": "Your licence details from {company}",
+      "body": "Hi {name},\n\nHere are the licence details we hold for you:\n\nHolder: {f:holder}\nLicence: {f:licence}\nExpiry: {f:expiry}\nFee: {f:fee}\n\nPlease check the expiry date. If anything looks wrong, reply and we will fix it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_chair_appointments",
+    "title": "Send: your booking details",
+    "body": {
+      "subject": "Your booking at {company}",
+      "body": "Hi {name},\n\nHere is your booking:\n\nClient: {f:client}\nBarber: {f:barber}\nDate: {f:date}\nService: {f:service}\nMinutes: {f:minutes}\n\nIf anything looks wrong, reply and we will fix it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_client_allergy_and_skin_notes",
+    "title": "Send: skin and allergy notes",
+    "body": {
+      "subject": "Your skin and allergy notes at {company}",
+      "body": "Hi {name},\n\nThese are the skin and allergy notes your barber works from:\n\nClient: {f:client}\nCondition: {f:condition}\nDate: {f:record_date}\nReactions: {f:reactions}\nNotes: {f:notes}\n\nIf anything has changed or looks wrong, reply before your next shave or cut.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_client_social_photo_consent",
+    "title": "Send: photo and social media consent",
+    "body": {
+      "subject": "Your photo consent at {company}",
+      "body": "Hi {name},\n\nHere is what you agreed to about photos of your cut and your details:\n\nClient: {f:person}\nConsent for: {f:purpose}\nCaptured via: {f:captured_via}\nHappy to be tagged: {f:tag_client}\nConsent date: {f:consent_date}\nConsent withdrawn: {f:withdrawn}\nClients covered: {f:clients_covered}\n\nYou can change your mind at any time. Just reply.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_loyalty_visits",
+    "title": "Send: loyalty card",
+    "body": {
+      "subject": "Your loyalty card at {company}",
+      "body": "Hi {name},\n\nHere is where your loyalty card stands:\n\nClient: {f:client}\nLast visit: {f:last_visit}\nVisits: {f:visits}\nFree cuts redeemed: {f:free_cuts_redeemed}\n\nIf the count looks off, reply and we will check.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_walk_in_queue",
+    "title": "Send: walk-in queue details",
+    "body": {
+      "subject": "Your place in the queue at {company}",
+      "body": "Hi {name},\n\nHere are your walk-in details:\n\nClient: {f:client}\nService: {f:service}\nVisit date: {f:visit_date}\nWait (minutes): {f:wait_minutes}\nBarber: {f:barber}\n\nIf anything looks wrong, reply and we will fix it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "thank_you",
+    "title": "Thanks after a cut",
+    "body": {
+      "subject": "Thanks for coming in to {company}",
+      "body": "Hi {name},\n\nThanks for coming in. We hope the cut is sitting right. If anything is not, reply and we will tidy it up."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "trade_welcome",
+    "title": "Welcome, in your words",
+    "body": {
+      "subject": "Sharp cuts, on time, with your barber",
+      "body": "Hi {name},\n\nWe do fades, classic cuts and beard trims near [your area]. Pick your barber and your time, and you go straight in the chair when you arrive.\n\nWhat you get with us:\n- Your barber every time: Book the same barber so they know your cut.\n- Fades and beard work: Skin fades, tapers, hot towel shaves and beard shaping: [your services].\n- On time: We run to the booked time, so you keep your lunch break.\n- Kids and walk-ins: Kids cuts and [your walk-in policy].\n\nAny questions, just reply.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "welcome",
+    "title": "Welcome a new client",
+    "body": {
+      "subject": "Welcome to {company}",
+      "body": "Hi {name},\n\nWelcome to {company}. You are on our books now, so booking your next cut or beard trim online takes a minute. Ask for the same barber each time and they will learn your cut."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "win_back",
+    "title": "Bring back a client",
+    "body": {
+      "subject": "Due a cut at {company}?",
+      "body": "Hi {name},\n\nIt has been a while since your last cut with us. The chair is free when you are. Book your barber and time online and we will have you looking sharp again."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "sms",
+    "key": "thank_you_sms",
+    "title": "Thanks text after a cut",
+    "body": {
+      "body": "{company}: thanks for coming in, {name}. If the cut needs a tweak, reply here."
+    }
+  },
+  {
+    "module_key": "discovery",
+    "kind": "email",
+    "key": "first_touch",
+    "title": "First message to a business lead",
+    "body": {
+      "subject": "An idea for {lead_company}",
+      "body": "Hi {name},\n\nI saw {reason}. At {company} we look after grooming for teams like yours. Would a short call this week be useful?"
+    }
+  },
+  {
+    "module_key": "discovery",
+    "kind": "email",
+    "key": "follow_up",
+    "title": "Follow up a lead",
+    "body": {
+      "subject": "Following up",
+      "body": "Hi {name},\n\nJust following up on my last note. If now is not a good time, reply and I will check back later."
+    }
+  },
+  {
+    "module_key": "ecommerce",
+    "kind": "email",
+    "key": "abandoned",
+    "title": "Unfinished online order",
+    "body": {
+      "subject": "Your basket is still saved",
+      "body": "Hi {name},\n\nYou left some products in your basket. It is saved, so you can finish your order here: {basket_link}"
+    }
+  },
+  {
+    "module_key": "ecommerce",
+    "kind": "email",
+    "key": "order_confirm",
+    "title": "Product order confirmed",
+    "body": {
+      "subject": "Order {order_no} is confirmed",
+      "body": "Hi {name},\n\nThanks for your order of grooming products. We will let you know when it is on its way."
+    }
+  },
+  {
+    "module_key": "ecommerce",
+    "kind": "email",
+    "key": "shipped",
+    "title": "Product order sent",
+    "body": {
+      "subject": "Your products are on the way",
+      "body": "Hi {name},\n\nOrder {order_no} has been sent. You can track it here: {tracking_link}"
+    }
+  },
+  {
+    "module_key": "field",
+    "kind": "sms",
+    "key": "arrived",
+    "title": "Mobile barber arrived",
+    "body": {
+      "body": "{company}: {technician} is outside and ready for your cut."
+    }
+  },
+  {
+    "module_key": "field",
+    "kind": "sms",
+    "key": "done",
+    "title": "Mobile cut done, rate us",
+    "body": {
+      "body": "{company}: thanks, {name}. Your cut is done. How did we do? {link}"
+    }
+  },
+  {
+    "module_key": "field",
+    "kind": "sms",
+    "key": "on_way",
+    "title": "Mobile barber on the way",
+    "body": {
+      "body": "{company}: {technician} is on the way with the kit and should be with you around {eta}."
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "email",
+    "key": "newsletter",
+    "title": "Monthly news from the shop",
+    "body": {
+      "subject": "This month at {company}",
+      "body": "Hi {name},\n\nHere is what is new in the shop this month: {news}.\n\nSee you in the chair soon."
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "email",
+    "key": "offer",
+    "title": "Shop offer",
+    "body": {
+      "subject": "{offer_title} at {company}",
+      "body": "Hi {name},\n\n{offer_text}\n\nBook your barber before it ends on {end_date}."
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "sms",
+    "key": "offer_sms",
+    "title": "Offer text",
+    "body": {
+      "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+    }
+  },
+  {
+    "module_key": "revenue",
+    "kind": "email",
+    "key": "quote_follow",
+    "title": "Follow up a group booking quote",
+    "body": {
+      "subject": "Any questions about your quote?",
+      "body": "Hi {name},\n\nJust checking if you had any questions about quote {quote_no}. Happy to change it to suit your group."
+    }
+  },
+  {
+    "module_key": "revenue",
+    "kind": "email",
+    "key": "quote_sent",
+    "title": "Group or event quote",
+    "body": {
+      "subject": "Your quote from {company}",
+      "body": "Hi {name},\n\nThanks for asking. Quote {quote_no} for {total} is attached and is good until {valid_until}. Reply or click accept to book it in."
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "confirmed",
+    "title": "Booking confirmed",
+    "body": {
+      "subject": "Your cut is booked for {date}",
+      "body": "Hi {name},\n\nYou are booked in for {date} at {time}. Add it to your calendar with the link below. If you need to move it, use the same link."
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "no_show",
+    "title": "Missed booking",
+    "body": {
+      "subject": "We missed you today",
+      "body": "Hi {name},\n\nWe had the chair ready for you at {time} today. Want to book another time?"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "recall",
+    "title": "Time for a cut",
+    "body": {
+      "subject": "Time for your next {service}",
+      "body": "Hi {name},\n\nYour {service} is probably growing out by now. Pick a time that suits you here: {link}\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "reminder",
+    "title": "Booking reminder email",
+    "body": {
+      "subject": "Reminder: {service} on {date}",
+      "body": "Hi {name},\n\nA reminder of your {service} on {date} at {time}.\n\nIf you need to move or cancel, reply to this email so we can give the slot to someone else.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "sms",
+    "key": "pack_message",
+    "title": "Rebook text",
+    "body": {
+      "body": "{company}: due a fresh cut? Book your barber here: {link}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "sms",
+    "key": "reminder_24h",
+    "title": "Reminder the day before",
+    "body": {
+      "body": "{company}: you are booked in for {class} tomorrow at {time}. Cancel by {cutoff} to avoid a fee."
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "sms",
+    "key": "reminder_2h",
+    "title": "Reminder 2 hours before",
+    "body": {
+      "body": "{company}: see you at {time} today. Your barber will be ready."
+    }
+  },
+  {
+    "module_key": "school",
+    "kind": "email",
+    "key": "fee_reminder",
+    "title": "Course fee reminder",
+    "body": {
+      "subject": "Course fees due on {due_date}",
+      "body": "Dear parent,\n\nThe barbering course fees for {student} ({amount}) are due on {due_date}. Reply if you have any questions."
+    }
+  },
+  {
+    "module_key": "subscriptions",
+    "kind": "email",
+    "key": "cancel",
+    "title": "Grooming plan cancelled",
+    "body": {
+      "subject": "Your plan has been cancelled",
+      "body": "Hi {name},\n\nYour {plan} plan ends on {end_date}. Sorry to see you go. If you have a moment, reply and tell us why. You can still book cuts any time."
+    }
+  },
+  {
+    "module_key": "subscriptions",
+    "kind": "email",
+    "key": "failed",
+    "title": "Plan payment failed",
+    "body": {
+      "subject": "We could not take your payment",
+      "body": "Hi {name},\n\nYour payment for the {plan} plan did not go through. Please update your card here so your cuts stay covered: {link}"
+    }
+  },
+  {
+    "module_key": "subscriptions",
+    "kind": "email",
+    "key": "plan_change",
+    "title": "Grooming plan changed",
+    "body": {
+      "subject": "Your {company} plan has changed",
+      "body": "Hi {name},\n\nYour plan with {company} is now {plan} at {amount}.\n\nThanks for sticking with us."
+    }
+  },
+  {
+    "module_key": "subscriptions",
+    "kind": "email",
+    "key": "renewal",
+    "title": "Grooming plan renewing",
+    "body": {
+      "subject": "Your plan renews on {renewal_date}",
+      "body": "Hi {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. You do not need to do anything."
+    }
+  },
+  {
+    "module_key": "subscriptions",
+    "kind": "email",
+    "key": "trial_ending",
+    "title": "Plan trial ending",
+    "body": {
+      "subject": "Your trial ends on {end_date}",
+      "body": "Hi {name},\n\nYour trial of the {plan} plan with {company} ends on {end_date}. After that it carries on at {amount}, and you do not need to do anything to keep it.\n\nIf you would rather stop, you can cancel before then."
+    }
+  }
+]

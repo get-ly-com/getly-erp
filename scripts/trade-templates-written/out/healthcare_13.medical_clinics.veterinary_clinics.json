@@ -1,0 +1,512 @@
+[
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "invoice_sent",
+    "title": "Invoice for your pet's care",
+    "body": {
+      "subject": "Your {company} invoice {invoice_no}",
+      "body": "Hello {name},\n\nHere is invoice {invoice_no} for your pet's recent care. The total is {total} and it is due on {due_date}.\n\nYou can pay online using the link below. If you have a question about any item, just reply and our reception team will check it for you.\n\nThank you,\n{company}"
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "receipt",
+    "title": "Payment received",
+    "body": {
+      "subject": "We have your payment, thank you",
+      "body": "Hello {name},\n\nThank you. We received {amount} on {date} for invoice {invoice_no}.\n\nYour balance with us is now {balance}. Keep this email as your receipt or for a pet insurance claim."
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_1",
+    "title": "Friendly payment reminder",
+    "body": {
+      "subject": "Invoice {invoice_no} is due soon",
+      "body": "Hello {name},\n\nJust a reminder that invoice {invoice_no} for {total} for your pet's recent care is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this email."
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_2",
+    "title": "Overdue payment reminder",
+    "body": {
+      "subject": "Invoice {invoice_no} is overdue",
+      "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today using the link in the invoice. If something on it looks wrong, or you need to talk about paying, reply and our reception team will help."
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_final",
+    "title": "Final payment notice",
+    "body": {
+      "subject": "Final notice: invoice {invoice_no}",
+      "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}).\n\nIf it is not paid within 7 days, we will hold any further non-urgent appointments and may pass the debt to a collection agency. Please pay now or reply today so we can sort this out together."
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "canned",
+    "key": "common",
+    "title": "Saved replies",
+    "body": {
+      "replies": [
+        "Thanks for getting in touch. I am checking your pet's record now.",
+        "Could you send your pet's name and your surname so I can find the visit?",
+        "Sorry about that. Here is what we will do: [what happens next].",
+        "Glad that is sorted. Is there anything else we can help with for your pet?"
+      ]
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "canned",
+    "key": "trade_faq",
+    "title": "Answers to common pet owner questions",
+    "body": {
+      "replies": [
+        "How much is a consultation? Our current fees are here: [your price list].",
+        "Do you see exotic pets? We see [your species list].",
+        "What if my pet needs help out of hours? [your out-of-hours arrangement].",
+        "Do you offer a pet health plan? Yes, here is how it works: [your pet health plan].",
+        "Do you accept pet insurance? Yes. [your insurance claim process]."
+      ]
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "sms",
+    "key": "auto_reply",
+    "title": "Out-of-hours reply",
+    "body": {
+      "body": "{company}: thanks for your message. The practice is closed now. If your pet needs urgent care, please use [your out-of-hours arrangement]. We will reply when we open at {open_time}."
+    }
+  },
+  {
+    "module_key": "contracts",
+    "kind": "email",
+    "key": "renewal_due",
+    "title": "Pet health plan renewal coming up",
+    "body": {
+      "subject": "Your agreement renews on {renewal_date}",
+      "body": "Hello {name},\n\nYour pet health plan agreement with {company} renews on {renewal_date}.\n\nIf you would like to change anything before then, just reply to this email and we will update it."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "birthday",
+    "title": "Birthday greeting",
+    "body": {
+      "subject": "Happy birthday from {company}",
+      "body": "Hello {name},\n\nHappy birthday from all of us at the practice. We hope you and your pets have a lovely day.\n\nEveryone at {company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "review_ask",
+    "title": "Ask for feedback after a visit",
+    "body": {
+      "subject": "How was your pet's visit?",
+      "body": "Dear {name},\n\nWe hope your pet's recent visit went well. Could you tell us how we did? Your feedback helps us improve the care we give. It takes about a minute."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_anaesthesia_records",
+    "title": "Send: anaesthetic record",
+    "body": {
+      "subject": "Your pet's anaesthetic record from {company}",
+      "body": "Hello {name},\n\nHere is the anaesthetic record from your pet's procedure:\n\nASA grade: {f:asa_grade}\nInduction agent: {f:induction_agent}\nRecovery normal: {f:recovery_normal}\nDuration minutes: {f:duration_minutes}\nLowest SpO2: {f:lowest_spo_two}\n\nYour vet is happy to explain any of this.\n\nIf anything here is not right, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_appointments",
+    "title": "Send: vet appointment details",
+    "body": {
+      "subject": "Your pet's appointment details from {company}",
+      "body": "Hello {name},\n\nHere are the details of your pet's appointment:\n\nOwner: {f:owner}\nAnimal: {f:animal}\nReason: {f:reason}\nAppointment date: {f:slot}\nVet: {f:vet}\nBooked minutes: {f:minutes}\n\nIf anything here is not right, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_boarding_and_hospitalisation",
+    "title": "Send: hospital stay details",
+    "body": {
+      "subject": "Your pet's stay with {company}",
+      "body": "Hello {name},\n\nHere are the details of your pet's stay with us:\n\nKennel number: {f:kennel_number}\nFeeding: {f:feeding}\nAdmitted on: {f:admitted_on}\nNights: {f:nights}\n\nYou can call the practice any time for an update.\n\nIf anything here is not right, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_euthanasia_consent",
+    "title": "Send: euthanasia consent",
+    "body": {
+      "subject": "Your consent record from {company}",
+      "body": "Hello {name},\n\nWe are very sorry for your loss. For your records, here is the consent you gave:\n\nReason: {f:reason}\nOwner signed: {f:owner_signed}\nAftercare: {f:aftercare}\nPerformed on: {f:performed_on}\nBodyweight kg: {f:bodyweight_kg}\n\nIf anything here is not right, or you would like to talk to us, please reply.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_patient_animals",
+    "title": "Send: pet record",
+    "body": {
+      "subject": "Your pet's details at {company}",
+      "body": "Hello {name},\n\nHere are the details we hold for your pet:\n\nPet name: {f:pet_name}\nSpecies: {f:species}\nBreed: {f:breed}\nMicrochip number: {f:microchip_number}\nWeight kg: {f:weight_kg}\n\nPlease check the microchip number matches your registration.\n\nIf anything here is not right, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_pet_cremation_custody",
+    "title": "Send: cremation record",
+    "body": {
+      "subject": "Your pet's cremation record from {company}",
+      "body": "Hello {name},\n\nWe are thinking of you. Here is the record of your pet's care after they left us:\n\nPet and owner: {f:pet_name}\nCremation type: {f:cremation_type}\nBody tag reference: {f:tag_reference}\nCollected by crematorium on: {f:collected_by_crematorium}\nAshes returned on: {f:ashes_returned_on}\nPets: {f:pets_returned}\n\nIf anything here is not right, please reply and we will look into it straight away.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_surgery_records",
+    "title": "Send: surgery record",
+    "body": {
+      "subject": "Your pet's surgery record from {company}",
+      "body": "Hello {name},\n\nHere is the record of your pet's surgery:\n\nProcedure: {f:procedure}\nAnaesthetic: {f:anaesthetic}\nSurgery date: {f:surgery_date}\nDuration minutes: {f:duration_minutes}\n\nPlease follow the aftercare sheet your vet gave you.\n\nIf anything here is not right, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_vaccination_schedule",
+    "title": "Send: vaccination record",
+    "body": {
+      "subject": "Your pet's vaccinations from {company}",
+      "body": "Hello {name},\n\nHere is your pet's vaccination record:\n\nVaccine: {f:vaccine}\nGiven on: {f:given_on}\nDue again: {f:due_again}\nDoses: {f:doses}\n\nWe will remind you when the next one is due.\n\nIf anything here is not right, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_vet_procedure_consents",
+    "title": "Send: procedure and anaesthetic consent",
+    "body": {
+      "subject": "Your pet's consent form from {company}",
+      "body": "Hello {name},\n\nHere is a copy of the consent you gave for your pet's procedure:\n\nProcedure: {f:procedure}\nEstimate given: {f:estimate_given}\nResuscitation wish: {f:resuscitation_wish}\nContact during procedure: {f:contact_number}\nConsents: {f:consents}\nSigned on: {f:signed_on}\n\nPlease keep your phone on so we can reach you on the day.\n\nIf anything here is not right, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "thank_you",
+    "title": "Thank you after a visit",
+    "body": {
+      "subject": "Thank you from {company}",
+      "body": "Hello {name},\n\nThank you for bringing your pet in to see us. We hope the visit went as you expected.\n\nIf you have any worries about how your pet is doing at home, reply any time or call the practice.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "trade_welcome",
+    "title": "Welcome, in your words",
+    "body": {
+      "subject": "A healthy pet and a vet who explains every step",
+      "body": "Hello {name},\n\nWe look after dogs, cats and small pets, from yearly check-ups and vaccines to pets who are feeling poorly. We explain costs before any treatment.\n\nWhat you can expect from us:\n- Same-day slots for poorly pets: we keep appointments free for pets who are unwell, [your same-day policy].\n- Vaccines and yearly checks: a nose-to-tail check with every vaccination.\n- Estimates first: a written estimate before tests or surgery.\n- Neutering and dental care: planned procedures with clear aftercare.\n- Calm handling: a quiet waiting area and time for nervous pets.\n\nReply any time if you have a question.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "welcome",
+    "title": "Welcome new pet owner",
+    "body": {
+      "subject": "Welcome to {company}",
+      "body": "Dear {name},\n\nThank you for registering your pet with {company}.\n\nBefore your first visit, please fill in your pet's history form and bring their vaccination card and a list of any medicines they take."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "win_back",
+    "title": "Win back a lapsed pet owner",
+    "body": {
+      "subject": "It has been a while, {name}",
+      "body": "Hello {name},\n\nIt has been a while since we last saw your pet at {company}. A yearly health check is a good time to catch up on weight, teeth and vaccines.\n\nReply or book online and we will find a time that suits you both."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "sms",
+    "key": "pack_message",
+    "title": "Vaccine reminder text",
+    "body": {
+      "body": "{company}: {pet} is due a vaccination. Book a time here: {link}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "sms",
+    "key": "thank_you_sms",
+    "title": "Thank-you text",
+    "body": {
+      "body": "{company}: thanks for bringing your pet in today, {name}. Reply here if you have any questions."
+    }
+  },
+  {
+    "module_key": "discovery",
+    "kind": "email",
+    "key": "first_touch",
+    "title": "First note to a practice lead",
+    "body": {
+      "subject": "An idea for {lead_company}",
+      "body": "Hello {name},\n\nI noticed {reason}. At {company} we work with veterinary practices on exactly this.\n\nWould a short call this week be useful? Reply with a time that suits and I will call you."
+    }
+  },
+  {
+    "module_key": "discovery",
+    "kind": "email",
+    "key": "follow_up",
+    "title": "Follow-up to a practice lead",
+    "body": {
+      "subject": "Following up on my note",
+      "body": "Hello {name},\n\nI am following up on my last email. If now is not a good time, just say so and I will check back in a few weeks."
+    }
+  },
+  {
+    "module_key": "ecommerce",
+    "kind": "email",
+    "key": "abandoned",
+    "title": "Items left in basket",
+    "body": {
+      "subject": "Your pet food and care products are still in your basket",
+      "body": "Hello {name},\n\nYou left pet food and care products in your basket. We have saved it for you.\n\nYou can finish your order here: {basket_link}"
+    }
+  },
+  {
+    "module_key": "ecommerce",
+    "kind": "email",
+    "key": "order_confirm",
+    "title": "Online order confirmed",
+    "body": {
+      "subject": "Order {order_no} is confirmed",
+      "body": "Hello {name},\n\nThank you for your order from our practice shop. We are getting it ready now and will email you as soon as it is sent."
+    }
+  },
+  {
+    "module_key": "ecommerce",
+    "kind": "email",
+    "key": "shipped",
+    "title": "Order sent",
+    "body": {
+      "subject": "Your order {order_no} is on its way",
+      "body": "Hello {name},\n\nYour order {order_no} has left us. You can follow it here: {tracking_link}\n\nIf anything is missing or damaged when it arrives, reply to this email."
+    }
+  },
+  {
+    "module_key": "field",
+    "kind": "sms",
+    "key": "arrived",
+    "title": "Vet arrived",
+    "body": {
+      "body": "{company}: {technician} has arrived for your home visit."
+    }
+  },
+  {
+    "module_key": "field",
+    "kind": "sms",
+    "key": "done",
+    "title": "Home visit done, rate us",
+    "body": {
+      "body": "{company}: your home visit is finished. Thank you, {name}. How did we do? {link}"
+    }
+  },
+  {
+    "module_key": "field",
+    "kind": "sms",
+    "key": "on_way",
+    "title": "Vet on the way",
+    "body": {
+      "body": "{company}: {technician} is on the way for your home visit and should be with you around {eta}."
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "email",
+    "key": "newsletter",
+    "title": "Monthly newsletter",
+    "body": {
+      "subject": "This month at {company}",
+      "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nGive your pets a fuss from us. See you soon."
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "email",
+    "key": "offer",
+    "title": "Seasonal offer",
+    "body": {
+      "subject": "{offer_title} at {company}",
+      "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends on {end_date}. Reply or call reception to book."
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "sms",
+    "key": "offer_sms",
+    "title": "Offer text",
+    "body": {
+      "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+    }
+  },
+  {
+    "module_key": "revenue",
+    "kind": "email",
+    "key": "quote_follow",
+    "title": "Treatment estimate follow-up",
+    "body": {
+      "subject": "Any questions about your treatment estimate?",
+      "body": "Hello {name},\n\nI wanted to check whether you have any questions about treatment estimate {quote_no}.\n\nWe are happy to go through it with you, or talk about other options for your pet."
+    }
+  },
+  {
+    "module_key": "revenue",
+    "kind": "email",
+    "key": "quote_sent",
+    "title": "Treatment estimate sent",
+    "body": {
+      "subject": "Your pet's treatment estimate from {company}",
+      "body": "Hello {name},\n\nThank you for asking. Estimate {quote_no} for your pet's treatment is attached. The total is {total} and it is valid until {valid_until}.\n\nReply or click accept to go ahead, or ask us anything first."
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "confirmed",
+    "title": "Vet appointment booked",
+    "body": {
+      "subject": "Your vet appointment is booked for {date}",
+      "body": "Hello {name},\n\nYour vet appointment is booked for {date} at {time}.\n\nUse the link below to add it to your calendar. If you need to move it, use the same link."
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "no_show",
+    "title": "Missed vet appointment",
+    "body": {
+      "subject": "We missed you today",
+      "body": "Hello {name},\n\nWe had you booked in for {time} today but did not see you. We hope you and your pet are both all right.\n\nReply to this email and we will find you another time."
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "recall",
+    "title": "Time to book again",
+    "body": {
+      "subject": "Time to book your next {service}",
+      "body": "Dear {name},\n\nIt is time to book your next {service}. Regular checks help us spot problems early.\n\nPick a time that suits you here: {link}\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "reminder",
+    "title": "Vet appointment reminder email",
+    "body": {
+      "subject": "Reminder: {service} on {date}",
+      "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nPlease bring your pet's vaccination card and any medicines they are taking.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "sms",
+    "key": "reminder_24h",
+    "title": "Vet appointment reminder text",
+    "body": {
+      "body": "{company}: your pet's appointment is tomorrow at {time}. Reply C to confirm or call us to change it. Please arrive 10 minutes early."
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "sms",
+    "key": "reminder_2h",
+    "title": "Reminder 2 hours before",
+    "body": {
+      "body": "{company}: see you and your pet at {time} today."
+    }
+  },
+  {
+    "module_key": "school",
+    "kind": "email",
+    "key": "fee_reminder",
+    "title": "Course fee reminder",
+    "body": {
+      "subject": "Fees for {student} due on {due_date}",
+      "body": "Dear parent,\n\nThe fees for {student}'s animal care course this term ({amount}) are due on {due_date}. Reply if you have any questions."
+    }
+  },
+  {
+    "module_key": "subscriptions",
+    "kind": "email",
+    "key": "cancel",
+    "title": "Pet health plan cancelled",
+    "body": {
+      "subject": "Your pet health plan has been cancelled",
+      "body": "Hello {name},\n\nYour {plan} pet health plan ends on {end_date}. You can still book visits with us after that date.\n\nWe are sorry to see you go. If you have a moment, reply and tell us why."
+    }
+  },
+  {
+    "module_key": "subscriptions",
+    "kind": "email",
+    "key": "failed",
+    "title": "Pet health plan payment failed",
+    "body": {
+      "subject": "We could not take your pet health plan payment",
+      "body": "Hello {name},\n\nYour payment for your {plan} pet health plan did not go through. Please update your card here so your cover carries on: {link}"
+    }
+  },
+  {
+    "module_key": "subscriptions",
+    "kind": "email",
+    "key": "plan_change",
+    "title": "Pet health plan changed",
+    "body": {
+      "subject": "Your pet health plan has changed",
+      "body": "Hi {name},\n\nYour pet health plan with {company} is now {plan} at {amount}.\n\nThank you for staying with us."
+    }
+  },
+  {
+    "module_key": "subscriptions",
+    "kind": "email",
+    "key": "renewal",
+    "title": "Pet health plan renewal notice",
+    "body": {
+      "subject": "Your plan renews on {renewal_date}",
+      "body": "Hello {name},\n\nYour {plan} pet health plan renews on {renewal_date} for {amount}. You do not need to do anything."
+    }
+  },
+  {
+    "module_key": "subscriptions",
+    "kind": "email",
+    "key": "trial_ending",
+    "title": "Pet health plan trial ending",
+    "body": {
+      "subject": "Your trial ends on {end_date}",
+      "body": "Hi {name},\n\nYour trial of the {plan} pet health plan with {company} ends on {end_date}. After that it carries on at {amount}, and you do not need to do anything to keep it.\n\nIf you would rather not continue, you can cancel before then."
+    }
+  }
+]

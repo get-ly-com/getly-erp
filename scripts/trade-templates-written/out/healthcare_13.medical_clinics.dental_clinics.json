@@ -1,0 +1,437 @@
+[
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "invoice_sent",
+    "title": "Invoice for dental treatment",
+    "body": {
+      "subject": "Your {company} invoice {invoice_no}",
+      "body": "Hello {name},\n\nHere is invoice {invoice_no} for your recent dental treatment. The total is {total} and it is due on {due_date}.\n\nYou can pay online using the link below. If you have a question about any item, just reply and our reception team will check it for you.\n\nThank you,\n{company}"
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "receipt",
+    "title": "Payment received",
+    "body": {
+      "subject": "We have your payment, thank you",
+      "body": "Hello {name},\n\nThank you. We received {amount} on {date} for invoice {invoice_no}.\n\nYour balance with us is now {balance}. Keep this email as your receipt."
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_1",
+    "title": "Friendly payment reminder",
+    "body": {
+      "subject": "Invoice {invoice_no} is due soon",
+      "body": "Hello {name},\n\nJust a reminder that invoice {invoice_no} for {total} for your recent dental treatment is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this email."
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_2",
+    "title": "Overdue payment reminder",
+    "body": {
+      "subject": "Invoice {invoice_no} is overdue",
+      "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today using the link in the invoice. If something on it looks wrong, or you need to talk about paying, reply and our reception team will help."
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_final",
+    "title": "Final payment notice",
+    "body": {
+      "subject": "Final notice: invoice {invoice_no}",
+      "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}).\n\nIf it is not paid within 7 days, we will hold any further non-urgent appointments and may pass the debt to a collection agency. Please pay now or reply today so we can sort this out together."
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "canned",
+    "key": "common",
+    "title": "Saved replies",
+    "body": {
+      "replies": [
+        "Thanks for getting in touch. I am checking your patient record now.",
+        "Could you send your date of birth or appointment date so I can find your visit?",
+        "Sorry about that. Here is what we will do: [what happens next].",
+        "Glad that is sorted. Is there anything else we can help with before your next check-up?"
+      ]
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "sms",
+    "key": "auto_reply",
+    "title": "Out-of-hours reply",
+    "body": {
+      "body": "{company}: thanks for your message. The practice is closed now. We will reply when we open at {open_time}."
+    }
+  },
+  {
+    "module_key": "contracts",
+    "kind": "email",
+    "key": "renewal_due",
+    "title": "Dental plan renewal coming up",
+    "body": {
+      "subject": "Your agreement renews on {renewal_date}",
+      "body": "Hello {name},\n\nYour dental plan agreement with {company} renews on {renewal_date}.\n\nIf you would like to change anything before then, just reply to this email and we will update it."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "birthday",
+    "title": "Birthday greeting",
+    "body": {
+      "subject": "Happy birthday from {company}",
+      "body": "Hello {name},\n\nHappy birthday from all of us at the practice. We hope you have a lovely day.\n\nEveryone at {company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "recall_email",
+    "title": "Six-month check-up recall",
+    "body": {
+      "subject": "Time for your dental check-up",
+      "body": "Dear {name},\n\nIt has been six months since your last check-up with us. Regular check-ups help us catch problems early, while they are easier to treat.\n\nBook a time that suits you here: {link}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "review_ask",
+    "title": "Ask for feedback after a visit",
+    "body": {
+      "subject": "How was your visit to the practice?",
+      "body": "Dear {name},\n\nWe hope your recent appointment went well. Could you tell us how it went? Your feedback helps us improve the care we give. It takes about a minute."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_patient_exam",
+    "title": "Send: dental examination",
+    "body": {
+      "subject": "Your dental examination results from {company}",
+      "body": "Hello {name},\n\nHere is a summary of your dental examination:\n\nExam type: {f:exam_type}\nTeeth examined: {f:teeth_examined}\nCavities found: {f:cavities_found}\nExam date: {f:exam_date}\nNext visit due: {f:next_visit}\n\nYour dentist will talk you through any treatment you need.\n\nIf anything here is not right, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_prescriptions",
+    "title": "Send: dental prescription",
+    "body": {
+      "subject": "Your prescription from {company}",
+      "body": "Hello {name},\n\nHere are the details of the prescription your dentist gave you:\n\nMedication: {f:medication}\nDosage: {f:dosage}\nPrescribed date: {f:prescribed_date}\nQuantity: {f:quantity}\nRefills authorised: {f:refills}\n\nPlease take it exactly as your dentist explained.\n\nIf anything here is not right, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_treatment_plan",
+    "title": "Send: treatment plan",
+    "body": {
+      "subject": "Your dental treatment plan from {company}",
+      "body": "Hello {name},\n\nHere is your dental treatment plan:\n\nTreatment code: {f:treatment_code}\nSessions estimated: {f:sessions_est}\nCost estimated: {f:cost_est}\nUrgency: {f:urgency}\nStart date: {f:start_date}\n\nReply if you would like to talk through any stage before you start.\n\nIf anything here is not right, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "thank_you",
+    "title": "Thank you after a visit",
+    "body": {
+      "subject": "Thank you from {company}",
+      "body": "Hello {name},\n\nThank you for coming in to see us. We hope your appointment went as you expected.\n\nIf anything feels wrong after your treatment, or you have a question, reply any time and the team will get back to you.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "welcome",
+    "title": "Welcome new patient",
+    "body": {
+      "subject": "Welcome to {company}",
+      "body": "Dear {name},\n\nThank you for registering with {company}.\n\nBefore your first appointment, please fill in your medical history form and bring a list of any medicines you take. This helps your dentist plan safe care for you."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "win_back",
+    "title": "Win back a lapsed patient",
+    "body": {
+      "subject": "It has been a while, {name}",
+      "body": "Hello {name},\n\nIt has been a while since we last saw you at {company}. A routine check-up and clean is a good place to start again.\n\nReply to this email or book online and we will find a time that suits you."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "sms",
+    "key": "recall",
+    "title": "Check-up recall text",
+    "body": {
+      "body": "{company}: hello {name}, you are due a dental check-up. Book a time here: {link}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "sms",
+    "key": "thank_you_sms",
+    "title": "Thank-you text",
+    "body": {
+      "body": "{company}: thanks for coming in today, {name}. Reply here if you have any questions about your treatment."
+    }
+  },
+  {
+    "module_key": "discovery",
+    "kind": "email",
+    "key": "first_touch",
+    "title": "First note to a practice lead",
+    "body": {
+      "subject": "An idea for {lead_company}",
+      "body": "Hello {name},\n\nI noticed {reason}. At {company} we work with dental practices on exactly this.\n\nWould a short call this week be useful? Reply with a time that suits and I will call you."
+    }
+  },
+  {
+    "module_key": "discovery",
+    "kind": "email",
+    "key": "follow_up",
+    "title": "Follow-up to a practice lead",
+    "body": {
+      "subject": "Following up on my note",
+      "body": "Hello {name},\n\nI am following up on my last email. If now is not a good time, just say so and I will check back in a few weeks."
+    }
+  },
+  {
+    "module_key": "ecommerce",
+    "kind": "email",
+    "key": "abandoned",
+    "title": "Items left in basket",
+    "body": {
+      "subject": "Your dental care products are still in your basket",
+      "body": "Hello {name},\n\nYou left dental care products in your basket. We have saved it for you.\n\nYou can finish your order here: {basket_link}"
+    }
+  },
+  {
+    "module_key": "ecommerce",
+    "kind": "email",
+    "key": "order_confirm",
+    "title": "Online order confirmed",
+    "body": {
+      "subject": "Order {order_no} is confirmed",
+      "body": "Hello {name},\n\nThank you for your order from our practice shop. We are getting it ready now and will email you as soon as it is sent."
+    }
+  },
+  {
+    "module_key": "ecommerce",
+    "kind": "email",
+    "key": "shipped",
+    "title": "Order sent",
+    "body": {
+      "subject": "Your order {order_no} is on its way",
+      "body": "Hello {name},\n\nYour order {order_no} has left us. You can follow it here: {tracking_link}\n\nIf anything is missing or damaged when it arrives, reply to this email."
+    }
+  },
+  {
+    "module_key": "field",
+    "kind": "sms",
+    "key": "arrived",
+    "title": "Dentist arrived",
+    "body": {
+      "body": "{company}: {technician} has arrived for your domiciliary dental visit."
+    }
+  },
+  {
+    "module_key": "field",
+    "kind": "sms",
+    "key": "done",
+    "title": "Home visit done, rate us",
+    "body": {
+      "body": "{company}: your domiciliary dental visit is finished. Thank you, {name}. How did we do? {link}"
+    }
+  },
+  {
+    "module_key": "field",
+    "kind": "sms",
+    "key": "on_way",
+    "title": "Dentist on the way",
+    "body": {
+      "body": "{company}: {technician} is on the way for your domiciliary dental visit and should be with you around {eta}."
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "email",
+    "key": "newsletter",
+    "title": "Monthly newsletter",
+    "body": {
+      "subject": "This month at {company}",
+      "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nSee you at your next check-up."
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "email",
+    "key": "offer",
+    "title": "Seasonal offer",
+    "body": {
+      "subject": "{offer_title} at {company}",
+      "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends on {end_date}. Reply or call reception to book."
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "sms",
+    "key": "offer_sms",
+    "title": "Offer text",
+    "body": {
+      "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+    }
+  },
+  {
+    "module_key": "revenue",
+    "kind": "email",
+    "key": "quote_follow",
+    "title": "Treatment estimate follow-up",
+    "body": {
+      "subject": "Any questions about your treatment estimate?",
+      "body": "Hello {name},\n\nI wanted to check whether you have any questions about treatment estimate {quote_no}.\n\nWe are happy to talk you through each stage again or look at other options with you."
+    }
+  },
+  {
+    "module_key": "revenue",
+    "kind": "email",
+    "key": "quote_sent",
+    "title": "Treatment plan sent",
+    "body": {
+      "subject": "Your treatment plan and costs from {company}",
+      "body": "Dear {name},\n\nAs we discussed at your appointment, your treatment plan is attached with the cost of each stage.\n\nYou can pay stage by stage as treatment goes ahead. Reply with any questions and we will go through it with you."
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "confirmed",
+    "title": "Dental appointment booked",
+    "body": {
+      "subject": "Your dental appointment is booked for {date}",
+      "body": "Hello {name},\n\nYour dental appointment is booked for {date} at {time}.\n\nUse the link below to add it to your calendar. If you need to move it, use the same link."
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "no_show",
+    "title": "Missed dental appointment",
+    "body": {
+      "subject": "We missed you today",
+      "body": "Hello {name},\n\nWe had you booked in for {time} today but did not see you. We hope everything is all right.\n\nReply to this email and we will find you another time."
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "recall",
+    "title": "Time to book again",
+    "body": {
+      "subject": "Time to book your next {service}",
+      "body": "Dear {name},\n\nIt is time to book your next {service}. Regular visits help us spot small problems before they grow.\n\nPick a time that suits you here: {link}\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "reminder",
+    "title": "Dental appointment reminder email",
+    "body": {
+      "subject": "Reminder: {service} on {date}",
+      "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nPlease bring a list of any medicines you take, and let us know if your medical history has changed.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "sms",
+    "key": "reminder_24h",
+    "title": "Appointment reminder text",
+    "body": {
+      "body": "{company}: your dental appointment is tomorrow at {time}. Reply C to confirm or call us to change it. Please arrive 10 minutes early."
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "sms",
+    "key": "reminder_2h",
+    "title": "Reminder 2 hours before",
+    "body": {
+      "body": "{company}: see you at {time} today for your dental appointment."
+    }
+  },
+  {
+    "module_key": "school",
+    "kind": "email",
+    "key": "fee_reminder",
+    "title": "Course fee reminder",
+    "body": {
+      "subject": "Fees for {student} due on {due_date}",
+      "body": "Dear parent,\n\nThe fees for {student}'s orthodontic or hygiene course this term ({amount}) are due on {due_date}. Reply if you have any questions."
+    }
+  },
+  {
+    "module_key": "subscriptions",
+    "kind": "email",
+    "key": "cancel",
+    "title": "Dental plan cancelled",
+    "body": {
+      "subject": "Your dental plan has been cancelled",
+      "body": "Hello {name},\n\nYour {plan} dental plan ends on {end_date}. You can still book appointments with us after that date.\n\nWe are sorry to see you go. If you have a moment, reply and tell us why."
+    }
+  },
+  {
+    "module_key": "subscriptions",
+    "kind": "email",
+    "key": "failed",
+    "title": "Dental plan payment failed",
+    "body": {
+      "subject": "We could not take your dental plan payment",
+      "body": "Hello {name},\n\nYour payment for your {plan} dental plan did not go through. Please update your card here so your cover carries on: {link}"
+    }
+  },
+  {
+    "module_key": "subscriptions",
+    "kind": "email",
+    "key": "plan_change",
+    "title": "Dental plan changed",
+    "body": {
+      "subject": "Your dental plan has changed",
+      "body": "Hi {name},\n\nYour dental plan with {company} is now {plan} at {amount}.\n\nThank you for staying with us."
+    }
+  },
+  {
+    "module_key": "subscriptions",
+    "kind": "email",
+    "key": "renewal",
+    "title": "Dental plan renewal notice",
+    "body": {
+      "subject": "Your plan renews on {renewal_date}",
+      "body": "Hello {name},\n\nYour {plan} dental plan renews on {renewal_date} for {amount}. You do not need to do anything."
+    }
+  },
+  {
+    "module_key": "subscriptions",
+    "kind": "email",
+    "key": "trial_ending",
+    "title": "Dental plan trial ending",
+    "body": {
+      "subject": "Your trial ends on {end_date}",
+      "body": "Hi {name},\n\nYour trial of the {plan} dental plan with {company} ends on {end_date}. After that it carries on at {amount}, and you do not need to do anything to keep it.\n\nIf you would rather not continue, you can cancel before then."
+    }
+  }
+]

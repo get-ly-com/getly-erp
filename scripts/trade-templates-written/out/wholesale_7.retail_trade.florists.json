@@ -1,0 +1,426 @@
+[
+  {
+    "key": "invoice_sent",
+    "body": {
+      "subject": "Invoice {invoice_no} from {company}",
+      "body": "Hello {name},\n\nThank you for your flower order. Invoice {invoice_no} for {total} is attached and is due on {due_date}.\n\nYou can pay online using the link below.\n\nThank you for choosing {company}."
+    },
+    "kind": "email",
+    "title": "Invoice for flowers",
+    "module_key": "accounting"
+  },
+  {
+    "key": "receipt",
+    "body": {
+      "subject": "Thank you, payment received",
+      "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.\n\nThank you."
+    },
+    "kind": "email",
+    "title": "Payment received",
+    "module_key": "accounting"
+  },
+  {
+    "key": "reminder_1",
+    "body": {
+      "subject": "Invoice {invoice_no} is due soon",
+      "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you, and please ignore this."
+    },
+    "kind": "email",
+    "title": "Payment reminder (friendly)",
+    "module_key": "accounting"
+  },
+  {
+    "key": "reminder_2",
+    "body": {
+      "subject": "Invoice {invoice_no} is now overdue",
+      "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if something is wrong with the invoice."
+    },
+    "kind": "email",
+    "title": "Payment reminder (overdue)",
+    "module_key": "accounting"
+  },
+  {
+    "key": "reminder_final",
+    "body": {
+      "subject": "Final notice: invoice {invoice_no}",
+      "body": "Hello {name},\n\nWe have still not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days, we will pause further orders on your account and may pass the debt to collection."
+    },
+    "kind": "email",
+    "title": "Final notice",
+    "module_key": "accounting"
+  },
+  {
+    "key": "common",
+    "body": {
+      "replies": [
+        "Thanks, I am checking on your flowers now.",
+        "Could you send your order number so I can find it?",
+        "I am sorry about that. Here is what we will do: ...",
+        "Glad that is sorted. Anything else I can help with?"
+      ]
+    },
+    "kind": "canned",
+    "title": "Saved replies",
+    "module_key": "chat"
+  },
+  {
+    "key": "auto_reply",
+    "body": {
+      "body": "{company}: thanks for your message. The shop is closed now. We will reply when we open at {open_time}."
+    },
+    "kind": "sms",
+    "title": "Out-of-hours reply",
+    "module_key": "chat"
+  },
+  {
+    "key": "renewal_due",
+    "body": {
+      "subject": "Your flower contract renews on {renewal_date}",
+      "body": "Hello {name},\n\nYour regular flower agreement with {company} renews on {renewal_date}. If you would like to change the arrangements, the day or the budget, reply before then.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Flower contract renewal",
+    "module_key": "contracts"
+  },
+  {
+    "key": "birthday",
+    "body": {
+      "subject": "Happy birthday from {company}",
+      "body": "Hello {name},\n\nEveryone at {company} wishes you a very happy birthday. We hope your day is full of flowers.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Birthday greeting",
+    "module_key": "crm"
+  },
+  {
+    "key": "review_ask",
+    "body": {
+      "subject": "How were your flowers?",
+      "body": "Hello {name},\n\nWe hope the flowers were just right. Would you take a minute to leave us a short review? It helps a small flower shop a lot.\n\nThank you,\n{company}"
+    },
+    "kind": "email",
+    "title": "Ask for a review",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_delivery_tracking",
+    "body": {
+      "subject": "Your flower delivery details",
+      "body": "Hello {name},\n\nHere are the delivery details for your flowers:\n\nDelivery time: {f:delivery_time}\nDelivery address: {f:delivery_address}\nSignature received: {f:signature_received}\nDelivery date: {f:delivery_date}\nDelivery notes: {f:delivery_notes}\n\nIf anything is wrong, reply to this email and we will put it right.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Send: delivery details",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_flower_order",
+    "body": {
+      "subject": "Your flower order with {company}",
+      "body": "Hello {name},\n\nThank you for your order. Here is what we will make for you:\n\nArrangement type: {f:arrange_type}\nFlowers in arrangement: {f:flowers_count}\nDelivery date: {f:delivery_date}\nTotal charge: {f:total_charge}\nSpecial requests: {f:special_requests}\n\nPlease check the details and the card message. If anything needs changing, reply to this email.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Send: flower order details",
+    "module_key": "crm"
+  },
+  {
+    "key": "thank_you",
+    "body": {
+      "subject": "Thank you from {company}",
+      "body": "Hello {name},\n\nThank you for ordering your flowers with us. We hope they were just what you wanted. If anything was not right, reply and tell us.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Thank you after an order",
+    "module_key": "crm"
+  },
+  {
+    "key": "welcome",
+    "body": {
+      "subject": "Welcome to {company}",
+      "body": "Hello {name},\n\nWelcome to {company}. Your trade account is now open on {terms} payment terms. Our price list and order cut-off times are attached.\n\nReply any time to place an order or ask what is in season.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Welcome a new trade customer",
+    "module_key": "crm"
+  },
+  {
+    "key": "win_back",
+    "body": {
+      "subject": "It has been a while",
+      "body": "Hello {name},\n\nIt has been a while since your last order with us. We have new seasonal flowers in the shop. Whether it is a birthday, a thank you or just because, we would love to make something for you again.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Win back a past customer",
+    "module_key": "crm"
+  },
+  {
+    "key": "thank_you_sms",
+    "body": {
+      "body": "{company}: thank you for your flower order, {name}. Reply here if you need anything."
+    },
+    "kind": "sms",
+    "title": "Thank-you text",
+    "module_key": "crm"
+  },
+  {
+    "key": "first_touch",
+    "body": {
+      "subject": "Fresh flowers for {lead_company}",
+      "body": "Hello {name},\n\nI noticed {reason}. {company} supplies regular flowers for offices, hotels and restaurants. Would a short call this week be useful?\n\n{company}"
+    },
+    "kind": "email",
+    "title": "First note to a business lead",
+    "module_key": "discovery"
+  },
+  {
+    "key": "follow_up",
+    "body": {
+      "subject": "Following up",
+      "body": "Hello {name},\n\nI am following up on my last note. If now is not the right time, reply and I will check back later."
+    },
+    "kind": "email",
+    "title": "Lead follow-up",
+    "module_key": "discovery"
+  },
+  {
+    "key": "abandoned",
+    "body": {
+      "subject": "Your flowers are still in your basket",
+      "body": "Hello {name},\n\nYou left some flowers in your basket. They are saved for you. Finish your order here: {basket_link}"
+    },
+    "kind": "email",
+    "title": "Left in basket",
+    "module_key": "ecommerce"
+  },
+  {
+    "key": "order_confirm",
+    "body": {
+      "subject": "Your flower order {order_no} is confirmed",
+      "body": "Hello {name},\n\nThank you for your order. Our florists will make it up fresh, and we will tell you when it is out for delivery."
+    },
+    "kind": "email",
+    "title": "Online flower order confirmed",
+    "module_key": "ecommerce"
+  },
+  {
+    "key": "shipped",
+    "body": {
+      "subject": "Your flowers are on the way",
+      "body": "Hello {name},\n\nOrder {order_no} has left the shop and is on its way. Track it here: {tracking_link}"
+    },
+    "kind": "email",
+    "title": "Flowers out for delivery",
+    "module_key": "ecommerce"
+  },
+  {
+    "key": "ready",
+    "body": {
+      "body": "{company}: your flowers for order {order_no} are ready to collect. Please bring this text with you."
+    },
+    "kind": "sms",
+    "title": "Flowers ready to collect",
+    "module_key": "ecommerce"
+  },
+  {
+    "key": "arrived",
+    "body": {
+      "body": "{company}: {technician} has arrived with your flowers."
+    },
+    "kind": "sms",
+    "title": "Driver arrived",
+    "module_key": "field"
+  },
+  {
+    "key": "done",
+    "body": {
+      "body": "{company}: your flowers have been delivered. Thank you, {name}. How did we do? {link}"
+    },
+    "kind": "sms",
+    "title": "Delivered, rate us",
+    "module_key": "field"
+  },
+  {
+    "key": "on_way",
+    "body": {
+      "body": "{company}: {technician} is on the way with your flowers and should arrive around {eta}."
+    },
+    "kind": "sms",
+    "title": "Driver on the way",
+    "module_key": "field"
+  },
+  {
+    "key": "newsletter",
+    "body": {
+      "subject": "What is in season at {company}",
+      "body": "Hello {name},\n\nHere is what is new in the shop this month: {news}.\n\nCome in and see us, or order online.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Monthly newsletter",
+    "module_key": "marketing"
+  },
+  {
+    "key": "offer",
+    "body": {
+      "subject": "{offer_title} at {company}",
+      "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends on {end_date}. Order early for the best choice of stems.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Seasonal offer",
+    "module_key": "marketing"
+  },
+  {
+    "key": "offer_sms",
+    "body": {
+      "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+    },
+    "kind": "sms",
+    "title": "Offer text",
+    "module_key": "marketing"
+  },
+  {
+    "key": "pack_message",
+    "body": {
+      "body": "{company}: you have {points} points to spend on flowers. Use them by {date}."
+    },
+    "kind": "sms",
+    "title": "Loyalty points",
+    "module_key": "marketing"
+  },
+  {
+    "key": "quote_follow",
+    "body": {
+      "subject": "Any questions about your flower quote?",
+      "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. Happy to change the flowers or colours to fit what you have in mind."
+    },
+    "kind": "email",
+    "title": "Quote follow-up",
+    "module_key": "revenue"
+  },
+  {
+    "key": "quote_sent",
+    "body": {
+      "subject": "Your flower quote from {company}",
+      "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to go ahead, and we will book in your flowers.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Quote sent",
+    "module_key": "revenue"
+  },
+  {
+    "key": "confirmed",
+    "body": {
+      "subject": "Your flower consultation is booked for {date}",
+      "body": "Hello {name},\n\nYour flower consultation is booked for {date} at {time}. Add it to your calendar or change the time with the link below.\n\nBring any photos or colour ideas you like."
+    },
+    "kind": "email",
+    "title": "Consultation booked",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "no_show",
+    "body": {
+      "subject": "We missed you today",
+      "body": "Hello {name},\n\nWe had you booked in for {time} today but did not see you. Would you like to book another time?"
+    },
+    "kind": "email",
+    "title": "Missed consultation",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "recall",
+    "body": {
+      "subject": "Time to book your next {service}",
+      "body": "Dear {name},\n\nIt is time to book your next {service}. Choose a time that suits you here: {link}\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Time to order again",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "reminder",
+    "body": {
+      "subject": "Reminder: {service} on {date}",
+      "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Appointment reminder email",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "reminder_24h",
+    "body": {
+      "body": "{company}: your flower appointment is tomorrow at {time}. Reply C to confirm or R to rearrange."
+    },
+    "kind": "sms",
+    "title": "Reminder 24 hours before",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "reminder_2h",
+    "body": {
+      "body": "{company}: see you in the shop at {time} today."
+    },
+    "kind": "sms",
+    "title": "Reminder 2 hours before",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "fee_reminder",
+    "body": {
+      "subject": "Workshop fees due on {due_date}",
+      "body": "Dear parent,\n\nThe flower workshop fees for {student} this term ({amount}) are due on {due_date}."
+    },
+    "kind": "email",
+    "title": "Workshop fee reminder",
+    "module_key": "school"
+  },
+  {
+    "key": "cancel",
+    "body": {
+      "subject": "Your flower subscription has been cancelled",
+      "body": "Hello {name},\n\nYour {plan} flower subscription ends on {end_date}. We are sorry to see you go. If you have a moment, reply and tell us why."
+    },
+    "kind": "email",
+    "title": "Flower subscription cancelled",
+    "module_key": "subscriptions"
+  },
+  {
+    "key": "failed",
+    "body": {
+      "subject": "We could not take your payment",
+      "body": "Hello {name},\n\nYour payment for the {plan} flower subscription did not go through. Please update your card here so your next bunch arrives: {link}"
+    },
+    "kind": "email",
+    "title": "Subscription payment failed",
+    "module_key": "subscriptions"
+  },
+  {
+    "key": "plan_change",
+    "body": {
+      "subject": "Your {company} subscription has changed",
+      "body": "Hi {name},\n\nYour flower subscription with {company} is now {plan} at {amount}.\n\nThank you for staying with us.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Flower subscription changed",
+    "module_key": "subscriptions"
+  },
+  {
+    "key": "renewal",
+    "body": {
+      "subject": "Your subscription renews on {renewal_date}",
+      "body": "Hello {name},\n\nYour {plan} flower subscription renews on {renewal_date} for {amount}. You do not need to do anything."
+    },
+    "kind": "email",
+    "title": "Subscription renewal",
+    "module_key": "subscriptions"
+  },
+  {
+    "key": "trial_ending",
+    "body": {
+      "subject": "Your trial ends on {end_date}",
+      "body": "Hi {name},\n\nYour trial of the {plan} flower subscription with {company} ends on {end_date}. After that it carries on at {amount}, and you do not need to do anything to keep your flowers coming.\n\nIf you would rather stop, you can cancel before then.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Subscription trial ending",
+    "module_key": "subscriptions"
+  }
+]
