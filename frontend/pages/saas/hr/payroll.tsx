@@ -9,6 +9,7 @@ import EmptyState from '@/components/EmptyState';
 import { PayStepper, monthName } from '@/components/HrForms';
 import HrNav from '@/components/HrNav';
 import Modal from '@/components/Modal';
+import PayCorrections from '@/components/PayCorrections';
 import Skeleton, { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, formatDate, money, today } from '@/lib/api';
@@ -122,6 +123,8 @@ function PayrollApp() {
       <p className="muted small">
         Approving a run books the cost in Accounting. Marking it paid takes the wages out of your bank account.
       </p>
+
+      {payroll && runs && <PayCorrections runs={runs} />}
 
       {payroll && <Liabilities />}
 
