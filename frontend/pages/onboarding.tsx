@@ -158,7 +158,7 @@ export default function Onboarding() {
     if ((step !== 4 && !(fast && step === 8)) || !clues.length || matches.length) return;
     let live = true;
     setMatching(true);
-    Promise.all(clues.map((q) => rpc<IndustryHit[]>('core', 'find_industry', { p_text: q.slice(0, 120) }).catch(() => [] as IndustryHit[])))
+    Promise.all(clues.map((q) => rpc<IndustryHit[]>('core', 'find_industry', { p_text: q.slice(0, 120) }, false).catch(() => [] as IndustryHit[])))
       .then((lists) => {
         if (!live) return;
         // A type found by several clues ranks higher than one found by a single clue

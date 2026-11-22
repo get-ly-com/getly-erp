@@ -18,7 +18,7 @@ export default function BusinessFinder({ value, onPick, autoFocus }: { value?: s
     let live = true;
     setBusy(true);
     const t = setTimeout(() => {
-      rpc<IndustryHit[]>('core', 'find_industry', { p_text: q })
+      rpc<IndustryHit[]>('core', 'find_industry', { p_text: q }, false)
         .then((h) => { if (live) setHits((h || []).filter((x) => x.pack)); })
         .catch(() => { if (live) setHits([]); })
         .finally(() => { if (live) setBusy(false); });
