@@ -1,6 +1,7 @@
 import { useRouter } from 'next/router';
 import { FormEvent, useState } from 'react';
 import { getSupabase } from '@/lib/supabase';
+import { isLeakedPassword, LEAKED_PASSWORD_MESSAGE } from '@/lib/leakedPassword';
 
 export default function ResetPassword() {
   const router = useRouter();
@@ -9,6 +10,8 @@ export default function ResetPassword() {
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
+    setError('');
+    if (await isLeakedPassword(password)) return setError(LEAKED_PASSWORD_MESSAGE);
     const { error } = await getSupabase().auth.updateUser({ password });
     if (error) setError(error.message);
     else router.push('/saas/today');

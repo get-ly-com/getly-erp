@@ -8,6 +8,7 @@ import { toast } from '@/components/Toast';
 import { formatDate, rememberCompany } from '@/lib/api';
 import { getSupabase } from '@/lib/supabase';
 import { PlatformUser, platformApi, randomPassword } from '@/lib/platform';
+import { isLeakedPassword, LEAKED_PASSWORD_MESSAGE } from '@/lib/leakedPassword';
 import useSubmit from '@/lib/useSubmit';
 import a from '@/styles/access.module.css';
 
@@ -172,7 +173,9 @@ function UsersTab() {
   const submitPassword = (event: FormEvent) => {
     event.preventDefault();
     if (!pw) return;
-    act(async () => { await platformApi.setPassword(pw.user.id, pw.password); setPw(null); }, 'Password set. They are signed out everywhere.');
+    act(async () => {
+      if (await isLeakedPassword(pw.password)) throw new Error(LEAKED_PASSWORD_MESSAGE);
+      await platformApi.setPassword(pw.user.id, pw.password); setPw(null); }, 'Password set. They are signed out everywhere.');
   };
 
   return (

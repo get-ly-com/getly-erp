@@ -2,6 +2,7 @@ import { useRouter } from 'next/router';
 import { afterSignIn } from '@/lib/landing';
 import { FormEvent, useEffect, useState } from 'react';
 import { getSupabase } from '@/lib/supabase';
+import { isLeakedPassword, LEAKED_PASSWORD_MESSAGE } from '@/lib/leakedPassword';
 
 type Mode = 'signin' | 'signup' | 'reset';
 
@@ -32,6 +33,7 @@ export default function Login() {
       if (error) setError(error.message);
       else setNotice('If that email has an account, a reset link is on its way.');
     } else if (mode === 'signup') {
+      if (await isLeakedPassword(password)) { setError(LEAKED_PASSWORD_MESSAGE); setBusy(false); return; }
       const { data, error } = await auth.signUp({
         email,
         password,
