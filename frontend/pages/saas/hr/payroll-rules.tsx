@@ -559,13 +559,54 @@ function GenericRules({ params, currency, list, setList, setParams }: {
           </p>
         )}
         {params.income_tax?.note && !params.income_tax?.sources && <p className="muted small" style={{ margin: 0 }}>From the country pack: {params.income_tax.note}</p>}
-        <p className="muted small" style={{ margin: 0 }}>Yearly brackets on gross pay after the tax-free allowance, worked out a month at a time. Leave empty to not work out income tax.</p>
+        <p className="muted small" style={{ margin: 0 }}>Yearly brackets on gross pay after the work expense deduction, any social insurance taken off and the tax-free allowance, worked out a month at a time. Leave empty to not work out income tax.</p>
         <div className={s.fields}>
           <label>Tax-free allowance a year ({currency})
             <input type="number" step="any" min="0" value={params.income_tax?.allowance ?? 0}
               onChange={(e) => setParams({ ...params, income_tax: { ...(params.income_tax || {}), allowance: num(e.target.value) ?? 0 } })} />
           </label>
+          <label>Work expense deduction (% of gross pay)
+            <input type="number" step="any" min="0" max="100" value={params.income_tax?.expense_deduction?.pct ?? ''}
+              onChange={(e) => {
+                const pct = num(e.target.value);
+                const cur = params.income_tax?.expense_deduction || {};
+                setTax({ expense_deduction: pct == null && !cur.rates ? null : { ...cur, pct } });
+              }} />
+            {Array.isArray(params.income_tax?.expense_deduction?.rates) && (
+              <span className={s.fieldHint}>
+                Share depends on gross pay a year: {params.income_tax.expense_deduction.rates.map((r: any) => `${r.pct}%${Number(r.from) > 0 ? ` over ${Number(r.from).toLocaleString()}` : ''}`).join(', ')}.
+              </span>
+            )}
+          </label>
+          <label>Largest work expense deduction a year ({currency}, blank for no limit)
+            <input type="number" step="any" min="0" value={params.income_tax?.expense_deduction?.max ?? ''}
+              disabled={!params.income_tax?.expense_deduction}
+              onChange={(e) => setTax({ expense_deduction: { ...(params.income_tax?.expense_deduction || {}), max: num(e.target.value) } })} />
+          </label>
+          <label>Tax credit a year ({currency}, taken off the tax)
+            <input type="number" step="any" min="0" value={params.income_tax?.credit ?? ''}
+              onChange={(e) => setTax({ credit: num(e.target.value) })} />
+          </label>
+          <label>Minimum tax a year ({currency}, once income is over the nil band)
+            <input type="number" step="any" min="0" value={params.income_tax?.min_tax ?? ''}
+              onChange={(e) => setTax({ min_tax: num(e.target.value) })} />
+          </label>
         </div>
+        <label className={s.check}>
+          <input type="checkbox" checked={Boolean(params.income_tax?.deduct_social)}
+            onChange={(e) => setTax({ deduct_social: e.target.checked ? true : null })} /> Take the employee&apos;s social insurance off before tax
+        </label>
+        {Array.isArray(params.income_tax?.deduct_social) && (
+          <p className="muted small" style={{ margin: 0 }}>
+            Only these lines count: {params.income_tax.deduct_social.map((g: any) => `${Array.isArray(g.labels) ? g.labels.join(', ') : 'all lines'}${g.max != null ? ` (up to ${Number(g.max).toLocaleString()} a year)` : ''}`).join('; ')}.
+            Line names must match the social insurance lines above.
+          </p>
+        )}
+        {Array.isArray(params.income_tax?.brackets_by_income) && params.income_tax.brackets_by_income.length > 0 && (
+          <p className="muted small" style={{ margin: 0 }}>
+            Higher incomes use their own brackets: {params.income_tax.brackets_by_income.map((b: any) => `over ${Number(b.over).toLocaleString()}, ${(b.brackets || []).map((x: any) => `${x.rate}% from ${Number(x.from).toLocaleString()}`).join(', ')}`).join('; ')}.
+          </p>
+        )}
         <table className={s.rowsTable}>
           <thead><tr><th>Taxable income a year over ({currency})</th><th>Rate (%)</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
