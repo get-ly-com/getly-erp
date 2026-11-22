@@ -31,8 +31,11 @@
  *               id), derived with the NIST SP 800-56A concatenation KDF. Needs our agreement private key and
  *               the meter's agreement public key as PEM files. The meter's answer, its ephemeral key
  *               signature and its system titles are all checked.
- *           Not supported: signed (general-signing) APDUs, and the Ephemeral Unified Model, which is for
- *           changing a meter's keys (this connector never writes to a meter).
+ *             - optional general-signing ("general_signing": true, needs ECDSA): after the association every
+ *               read is also wrapped and signed with our certificate key, and the meter's answer must carry a
+ *               valid meter signature (and the right system titles) before its content is even opened
+ *           Not supported: the Ephemeral Unified Model, which is for changing a meter's keys (this connector
+ *           never writes to a meter), and general-signing combined with key agreement in one message.
  *   text    A networked weighbridge indicator (or anything) that streams lines of text over TCP,
  *           such as "ST,GS,+0012340 kg". Sends the weight in kg when it is steady.
  *
@@ -95,6 +98,11 @@ for (const [i, s] of sources.entries()) {
       }
       try { systemTitle(s.system_title); } catch (e) { fail(`${where}: ${e.message}`); }
       if (s.ciphering && !['encrypted', 'authenticated'].includes(s.ciphering)) fail(`${where}: ciphering must be "encrypted" or "authenticated".`);
+      if (s.general_signing !== undefined && typeof s.general_signing !== 'boolean') fail(`${where}: general_signing must be true or false.`);
+      if (s.general_signing) {
+        if (s.authentication !== 'ecdsa') fail(`${where}: general-signing signs with our certificate key, so it needs authentication "ecdsa" and its key files.`);
+        if (s.key_agreement) fail(`${where}: choose general-signing or key agreement, not both.`);
+      }
       if (s.key_agreement) {
         if (!['one-pass', 'static'].includes(s.key_agreement)) fail(`${where}: key_agreement must be "one-pass" or "static".`);
         if (suite === 0) fail(`${where}: key agreement needs security_suite 1 or 2.`);
@@ -353,6 +361,26 @@ function generalDecipher(sec, apdu) {
   const key = kdf(sec.suite, z, sec.meterTitle, partyV);
   return decipher(sec, Buffer.concat([Buffer.from([0x00]), apdu.subarray(o)]), key);
 }
+// ---- General-signing (suites 1 and 2): the (ciphered) APDU is wrapped and signed by the sender with ECDSA.
+// DF | transaction-id | originator | recipient | date-time | other-information | content | signature.
+// The signature covers everything after the tag up to the content, then the content itself (not its length).
+function generalSign(sec, content) {
+  const txid = Buffer.alloc(8); txid.writeBigUInt64BE(BigInt(sec.nextCounter()));
+  const header = Buffer.concat([txidLv(txid), Buffer.from([8]), sec.title, Buffer.from([8]), sec.meterTitle, Buffer.from([0, 0])]);
+  const sig = crypto.sign(ecdsaHash(sec.suite), Buffer.concat([header, content]), { key: sec.privateKey, dsaEncoding: 'ieee-p1363' });
+  return Buffer.concat([Buffer.from([0xdf]), header, berLength(content.length), content, berLength(sig.length), sig]);
+}
+function generalVerify(sec, apdu) {
+  if (apdu[0] !== 0xdf) throw new Error(`expected a signed answer, got 0x${apdu[0].toString(16)}; stopped`);
+  let o = 1;
+  const take = () => { const [n, s] = readBerLength(apdu, o); o = s + n; return apdu.subarray(s, s + n); };
+  take(); const from = take(), to = take(); take(); take();
+  const headerEnd = o; const content = take(); const sig = take();
+  if (!from.equals(sec.meterTitle) || !to.equals(sec.title)) throw new Error('the signed answer is not from this meter to us (system titles do not match); stopped');
+  const signed = Buffer.concat([apdu.subarray(1, headerEnd), content]);
+  if (!crypto.verify(ecdsaHash(sec.suite), signed, { key: sec.meterPublicKey, dsaEncoding: 'ieee-p1363' }, sig)) throw new Error('the meter\'s signature on its answer is wrong (forged or changed on the way); stopped');
+  return content;
+}
 function aarqHighApdu(sec) {
   // InitiateRequest; with a dedicated key it carries the key (only ever inside the ciphered message)
   const plain = sec.dedicatedKey
@@ -477,6 +505,7 @@ class DlmsSession {
         dedicatedKey: s.dedicated_key ? (s.test_dedicated_key ? Buffer.from(s.test_dedicated_key, 'hex') : crypto.randomBytes(ek.length)) : null,
         ecdsa: s.authentication === 'ecdsa', privateKey: s._client_private_key_file, meterPublicKey: s._meter_public_key_file,
         keyAgreement: s.key_agreement === 'one-pass' ? KA_ONE_PASS : s.key_agreement === 'static' ? KA_STATIC : 0,
+        generalSigning: s.general_signing === true,
         agreementKey: s._client_agreement_key_file, meterAgreementKey: s._meter_agreement_public_key_file,
         nextCounter: () => counters.next(counterKey, s.invocation_counter)
       };
@@ -548,7 +577,14 @@ class DlmsSession {
     }
     // Once associated, a dedicated key (if any) protects everything; before that, the global key
     const ded = this.sec.dedicatedKey && this.associated && DED[apdu[0]];
-    const answer = await this.send(ded ? cipher(this.sec, DED[apdu[0]], apdu, this.sec.dedicatedKey) : cipher(this.sec, GLO[apdu[0]], apdu));
+    const ciphered = ded ? cipher(this.sec, DED[apdu[0]], apdu, this.sec.dedicatedKey) : cipher(this.sec, GLO[apdu[0]], apdu);
+    // With general-signing, reads after the association are also signed, and the meter must sign its answer
+    const signing = this.sec.generalSigning && this.associated && apdu[0] === 0xc0;
+    let answer = await this.send(signing ? generalSign(this.sec, ciphered) : ciphered);
+    if (signing) {
+      if (answer[0] === 0xd8) throw new Error('the meter refused our signed request (check that it holds our certificate, and that it allows general-signing)');
+      answer = generalVerify(this.sec, answer);
+    }
     if ([0xd4, 0xd7].includes(answer[0])) {
       if (!this.sec.dedicatedKey) throw new Error('the meter answered with a dedicated key we did not agree');
       return decipher(this.sec, answer, this.sec.dedicatedKey);
