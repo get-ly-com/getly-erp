@@ -1,10 +1,11 @@
-import { ChangeEvent, useMemo, useState } from 'react';
+import { ChangeEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import SpendNav from '@/components/SpendNav';
+import SpendCategoryRules, { NEW_RULE, Rule, RuleDraft, ruleTextFor } from '@/components/SpendCategoryRules';
 import { toast } from '@/components/Toast';
 import { formatDate, money } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -30,6 +31,15 @@ function Transactions() {
   const [picked, setPicked] = useState<Record<string, string>>({});
   const { busy, run } = useSubmit();
   const [openId, setOpenId] = useState<string | null>(null);
+  const [rules, setRules] = useState<{ rules: Rule[]; sources: Record<string, string> }>({ rules: [], sources: {} });
+  const [ruleDraft, setRuleDraft] = useState<RuleDraft | null>(null);
+  const loadRules = useCallback(async () => {
+    try { setRules(await rpc('spend', 'category_rules_list')); } catch { /* the rules list is extra; the page still works */ }
+  }, []);
+  useEffect(() => { loadRules(); }, [loadRules]);
+  const reloadAll = async () => { await Promise.all([load(), loadRules()]); };
+  // The category chosen in the list, else the one a rule or the merchant's history suggested
+  const pick = (t: { id: string; category_id: string | null }) => picked[t.id] ?? t.category_id ?? '';
 
   const cards = data?.cards || [];
   const card = cardId || cards[0]?.id || '';
@@ -54,8 +64,8 @@ function Transactions() {
 
   const review = (id: string, status: string) => run(async () => {
     try {
-      await rpc('spend', 'review_card_txn', { p_txn: id, p_status: status, p_category: status === 'posted' ? picked[id] || null : null, p_note: null });
-      await load();
+      await rpc('spend', 'review_card_txn', { p_txn: id, p_status: status, p_category: status === 'posted' ? pick(data!.transactions.find((t) => t.id === id)!) || null : null, p_note: null });
+      await reloadAll();
     } catch (err: any) {
       setError(err.message);
     }
@@ -81,7 +91,7 @@ function Transactions() {
       <div className="page-head">
         <div>
           <h1>Card transactions</h1>
-          <p className="muted">Import a statement, pick a category for each charge and post it. Personal charges stay off the books.</p>
+          <p className="muted">Import a statement, check each charge’s category (rules and past postings fill most in) and post it. Personal charges stay off the books.</p>
         </div>
       </div>
 
@@ -145,17 +155,21 @@ function Transactions() {
                   <td className="num">{money(t.amount)}</td>
                   <td>
                     {t.status === 'open' ? (
-                      <select aria-label={`Category for ${t.merchant}`} value={picked[t.id] || ''} onChange={(e) => setPicked({ ...picked, [t.id]: e.target.value })}>
+                      <><select aria-label={`Category for ${t.merchant}`} value={pick(t)} onChange={(e) => setPicked({ ...picked, [t.id]: e.target.value })}>
                         <option value="">Choose…</option>
                         {data.categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
                       </select>
+                      {!(t.id in picked) && rules.sources[t.id] === 'rule' && <div className="muted small">From a rule</div>}
+                      {!(t.id in picked) && rules.sources[t.id] === 'learned' && <div className="muted small">Same as last time</div>}
+                      {pick(t) && <button type="button" className="link small" onClick={() => setRuleDraft({ ...NEW_RULE, match_text: ruleTextFor(t.merchant), category_id: pick(t) })}>Always</button>}
+                      </>
                     ) : (t.category_id && t.status === 'posted' ? catName[t.category_id] : '—')}
                   </td>
                   <td><span className={`badge ${TXN_BADGE[t.status] || ''}`}>{TXN_STATUS[t.status] || t.status}</span></td>
                   <td className="num">
                     {t.claim_id ? <span className="muted">On a claim</span> : t.status === 'open' ? (
                       <>
-                        <button type="button" className="small" disabled={busy || !picked[t.id]} onClick={() => review(t.id, 'posted')}>Post</button>
+                        <button type="button" className="small" disabled={busy || !pick(t)} onClick={() => review(t.id, 'posted')}>Post</button>
                         <button type="button" className="ghost small" disabled={busy} onClick={() => review(t.id, 'personal')}>Personal</button>
                         <button type="button" className="ghost small" disabled={busy} onClick={() => review(t.id, 'ignored')}>Ignore</button>
                       </>
@@ -171,6 +185,8 @@ function Transactions() {
         <p className="muted small" aria-live="polite">{shown.length} {shown.length === 1 ? 'transaction' : 'transactions'}</p>
         {data.categories.length === 0 && <p className="muted">No expense categories yet. Add them in HR → Expenses settings.</p>}
       </div>
+
+      <SpendCategoryRules rules={rules.rules} cards={cards} categories={data.categories} draft={ruleDraft} setDraft={(d) => { setRuleDraft(d); if (d) setTimeout(() => document.getElementById('category-rules')?.scrollIntoView({ behavior: 'smooth' }), 0); }} onSaved={reloadAll} />
 
       <Drawer open={!!openTxn} title={openTxn?.merchant || ''} subtitle={openTxn ? `${formatDate(openTxn.txn_date)} · ${cardName[openTxn.card_id] || ''}` : undefined} onClose={() => setOpenId(null)}>
         {openTxn && (
