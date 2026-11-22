@@ -614,6 +614,14 @@ for p, (mm, mt, mtext, cm, ct, citems, rm, rt, rmeas, rg) in PACKS.items():
     check(sc, cm, 'pack_daily', ct, citems)
     report(sc, rm, 'pack_report', rt, rmeas, rg)
 
+# ---------------- written per trade (scripts/trade-templates-written/out/<code>.json) ----------------
+_wdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'trade-templates-written', 'out')
+if os.path.isdir(_wdir):
+    for _f in sorted(os.listdir(_wdir)):
+        if _f.endswith('.json'):
+            for _r in json.load(open(os.path.join(_wdir, _f), encoding='utf-8')):
+                add(_f[:-5], _r['module_key'], _r['kind'], _r['key'], _r['title'], _r['body'])
+
 # ---------------- emit ----------------
 def q(s):
     return "'" + s.replace("'", "''") + "'"
