@@ -1,0 +1,11 @@
+import { selfTest, buildAlta, buildAnulacion, envelope, qrUrl, vfTimestamp, parseResponse } from '../lib/einvoiceDirect/verifactu.ts';
+console.log('selfTest', selfTest());
+const sys = { producerName: 'Get-ly', producerOther: { country: 'GB', idType: '04', id: 'GETLY' }, systemName: 'Get-ly', systemId: 'GL', version: '1.0', installation: 'T1' };
+const a = buildAlta({ nif: '89890001K', issuerName: 'Empresa & Co', number: 'F-0001', issueDate: '2026-11-22', type: 'F1', description: 'Venta', buyer: { name: 'Cliente SL', nif: 'B12345678' }, lines: [{ rate: 21, base: 100, vat: 21 }] }, sys, null, '2026-11-22T10:00:00+01:00');
+const b = buildAlta({ nif: '89890001K', issuerName: 'Empresa', number: 'F-0002', issueDate: '2026-11-22', type: 'F2', description: 'Venta', lines: [{ rate: 10, base: 50, vat: 5 }] }, sys, a.next, '2026-11-22T10:01:00+01:00');
+const c = buildAnulacion({ nif: '89890001K', number: 'F-0002', issueDate: '2026-11-22' }, sys, b.next, '2026-11-22T10:02:00+01:00');
+const env = envelope({ name: 'Empresa & Co', nif: '89890001K' }, [a.xml, b.xml, c.xml]);
+const fs = await import('fs'); fs.writeFileSync(process.argv[2], env);
+console.log(a.total, a.vat, a.huella.length, b.xml.includes('<sf:RegistroAnterior>'), qrUrl('sandbox', '89890001K', 'F-0001', '2026-11-22', 121));
+console.log('ts', vfTimestamp());
+console.log(JSON.stringify(parseResponse('<env:Body><tikR:RespuestaRegFactuSistemaFacturacion><tikR:CSV>ABC</tikR:CSV><tikR:EstadoEnvio>Correcto</tikR:EstadoEnvio><tikR:RespuestaLinea><tikR:IDFactura><tik:NumSerieFactura>F-0001</tik:NumSerieFactura></tikR:IDFactura><tikR:EstadoRegistro>Correcto</tikR:EstadoRegistro></tikR:RespuestaLinea></tikR:RespuestaRegFactuSistemaFacturacion></env:Body>')));
