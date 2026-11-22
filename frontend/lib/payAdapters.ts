@@ -245,6 +245,10 @@ function jwtRead(secret: string, token: string) {
 const billplzBase = (mode: string) => (mode === 'live' ? 'https://www.billplz.com/api/v3' : 'https://www-sandbox.billplz.com/api/v3');
 const hitpayBase = (mode: string) => (mode === 'live' ? 'https://api.hit-pay.com/v1' : 'https://api.sandbox.hit-pay.com/v1');
 
+
+// ---- KOMOJU (Japan, South Korea) ----------------------------------------------------------------------------
+const KOMOJU = 'https://komoju.com/api/v1';
+
 // ---- Start ----------------------------------------------------------------------------------
 export async function startPayment(ctx: Ctx, input: StartInput): Promise<Started> {
   const { amount, currency, reference, description, origin } = input;
@@ -677,6 +681,19 @@ export async function startPayment(ctx: Ctx, input: StartInput): Promise<Started
       if (!r.ok || !r.json?.id || !r.json?.url) throw providerError('HitPay', r);
       return { status: 'pending', provider_ref: r.json.id, pay_url: r.json.url, detail: null };
     }
+    case 'komoju': {
+      const r = await providerFetch(`${KOMOJU}/sessions`, {
+        method: 'POST', headers: json({ Authorization: basic(secret, ''), 'X-KOMOJU-IDEMPOTENCY': reference }),
+        body: JSON.stringify({
+          amount: minor(amount, currency), currency, return_url: back(input), external_order_num: reference.slice(0, 50),
+          default_locale: currency === 'KRW' ? 'ko' : currency === 'JPY' ? 'ja' : 'en',
+          ...(input.customer_email ? { email: input.customer_email } : {}),
+          metadata: { description: description.slice(0, 100) }
+        })
+      });
+      if (!r.ok || !r.json?.id || !r.json?.session_url) throw providerError('KOMOJU', { status: r.status, json: { message: r.json?.error?.message, ...r.json } });
+      return { status: 'pending', provider_ref: r.json.id, pay_url: r.json.session_url, detail: null };
+    }
     default:
       throw new RouteError('This payment provider isn’t built in');
   }
@@ -995,17 +1012,26 @@ export async function checkPayment(ctx: Ctx, ref: string): Promise<Checked> {
       if (s === 'expired' || s === 'canceled' || s === 'cancelled') return { status: 'cancelled', detail: null };
       return { status: 'pending', detail: null };
     }
+    case 'komoju': {
+      const r = await providerFetch(`${KOMOJU}/sessions/${encodeURIComponent(ref)}`, { headers: json({ Authorization: basic(secret, '') }) });
+      if (!r.ok) throw providerError('KOMOJU', r);
+      const pay = String(r.json?.payment?.status || '');
+      if (pay === 'captured') return { status: 'approved', detail: null };
+      if (pay === 'failed') return { status: 'declined', detail: null };
+      if (r.json?.status === 'cancelled' || pay === 'cancelled' || pay === 'expired') return { status: 'cancelled', detail: null };
+      return { status: 'pending', detail: null };   // includes konbini and bank transfer still waiting for the customer
+    }
     default:
       throw new RouteError('This payment provider isn’t built in');
   }
 }
 
 export const BUILT_IN = new Set(['stripe', 'razorpay', 'paystack', 'flutterwave', 'mpesa', 'mercadopago', 'xendit', 'moyasar', 'sumup', 'adyen',
-  'paypal', 'mollie', 'square', 'tap', 'paytabs', 'checkout', 'dlocal', 'iyzico', 'paytr', 'sslcommerz', 'bkash', 'paymob', 'monnify', 'pesapal', 'midtrans', 'vnpay', 'momo', 'paymongo', 'twoc2p', 'billplz', 'hitpay', 'custom']);
+  'paypal', 'mollie', 'square', 'tap', 'paytabs', 'checkout', 'dlocal', 'iyzico', 'paytr', 'sslcommerz', 'bkash', 'paymob', 'monnify', 'pesapal', 'midtrans', 'vnpay', 'momo', 'paymongo', 'twoc2p', 'billplz', 'hitpay', 'komoju', 'custom']);
 
 // Names customers see on the pay page
 export const GATEWAY_NAME: Record<string, string> = {
   stripe: 'Stripe', razorpay: 'Razorpay', paystack: 'Paystack', flutterwave: 'Flutterwave', mpesa: 'M-Pesa', mercadopago: 'Mercado Pago',
   xendit: 'Xendit', moyasar: 'Moyasar', sumup: 'SumUp', adyen: 'Adyen', paypal: 'PayPal', mollie: 'Mollie', square: 'Square',
-  tap: 'Tap', paytabs: 'PayTabs', checkout: 'Checkout.com', dlocal: 'dLocal', iyzico: 'iyzico', paytr: 'PayTR', sslcommerz: 'SSLCommerz', bkash: 'bKash', paymob: 'Paymob', monnify: 'Monnify', pesapal: 'Pesapal', midtrans: 'Midtrans', vnpay: 'VNPay', momo: 'MoMo', paymongo: 'PayMongo', twoc2p: '2C2P', billplz: 'Billplz', hitpay: 'HitPay', custom: 'our payment partner'
+  tap: 'Tap', paytabs: 'PayTabs', checkout: 'Checkout.com', dlocal: 'dLocal', iyzico: 'iyzico', paytr: 'PayTR', sslcommerz: 'SSLCommerz', bkash: 'bKash', paymob: 'Paymob', monnify: 'Monnify', pesapal: 'Pesapal', midtrans: 'Midtrans', vnpay: 'VNPay', momo: 'MoMo', paymongo: 'PayMongo', twoc2p: '2C2P', billplz: 'Billplz', hitpay: 'HitPay', komoju: 'KOMOJU', custom: 'our payment partner'
 };

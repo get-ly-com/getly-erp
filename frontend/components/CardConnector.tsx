@@ -193,6 +193,7 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
                 <option value="twoc2p">2C2P (Thailand and South-East Asia)</option>
                 <option value="billplz">Billplz (Malaysia)</option>
                 <option value="hitpay">HitPay (Singapore, Malaysia, Philippines)</option>
+                <option value="komoju">KOMOJU (Japan, South Korea)</option>
                 <option value="custom">Your own API (any aggregator or bank)</option>
               </select>
             </label>
