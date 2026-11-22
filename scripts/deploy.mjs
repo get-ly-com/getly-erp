@@ -70,13 +70,21 @@ async function main() {
   // Report tests (migration 1120): the six CEO reports must open for every company and their numbers must agree
   console.log('Report tests: running…');
   try {
-    const res = await fetch(`${url}/rest/v1/rpc/report_tests_gate`, {
-      method: 'POST',
-      headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ p_key: gateKey })
-    });
-    const rep = await res.json();
-    if (!res.ok) throw new Error(rep?.message || `HTTP ${res.status}`);
+    // Like the role tests, the suites run as a background database job (migration 1145); ask until done
+    let rep;
+    const started = Date.now();
+    for (;;) {
+      const res = await fetch(`${url}/rest/v1/rpc/report_tests_gate`, {
+        method: 'POST',
+        headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_key: gateKey })
+      });
+      rep = await res.json();
+      if (!res.ok) throw new Error(rep?.message || `HTTP ${res.status}`);
+      if (!rep.pending) break;
+      if (Date.now() - started > 240000) throw new Error('the report tests did not finish within 4 minutes');
+      await new Promise((r) => setTimeout(r, 4000));
+    }
     if (!rep.ok) {
       console.error(`Report tests FAILED: ${rep.passed} passed, ${rep.failed} failed:`);
       for (const f of rep.failures) console.error(`  - ${f.report}: ${f.check}${f.error ? ` (${f.error})` : ''}${f.company ? ` [company ${f.company}]` : ''}`);
