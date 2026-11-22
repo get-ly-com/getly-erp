@@ -133,6 +133,10 @@ email(B, 'scheduler', 'confirmed', 'Booking confirmed', 'Your {order} is booked 
       'Hello {name},\n\nYour {order} is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.')
 email(B, 'scheduler', 'no_show', 'Missed booking', 'We missed you today',
       'Hello {name},\n\nWe had you booked for {time} today. Would you like to book another time?')
+email(B, 'scheduler', 'reminder', 'Appointment reminder email', 'Reminder: {service} on {date}',
+      'Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}')
+email(B, 'scheduler', 'recall', 'Time to book again', 'Time to book your next {service}',
+      'Dear {name},\n\nIt is time to book your next {service}. Book a time that suits you here: {link}\n\n{company}')
 check(B, 'scheduler', 'policy', 'Booking policy set-up', ['Opening hours entered', 'Slot length per {item}', 'Buffer between bookings', 'Cancellation notice period', 'No-show fee decided', 'Deposit rule for large bookings'])
 report(B, 'scheduler', 'utilisation', 'How full we are', ['slots', 'booked', 'utilisation', 'no_shows', 'no_show_rate'], 'resource', 'week')
 email(B, 'meetings', 'invite', 'Meeting invite', '{title} on {date}',
