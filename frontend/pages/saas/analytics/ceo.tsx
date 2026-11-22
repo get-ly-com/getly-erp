@@ -71,8 +71,8 @@ const FIX: Record<string, { label: string; href: string }> = {
   cash_runway_months: { label: 'Cash flow', href: '/saas/finance' },
   net_margin_pct: { label: 'Profit and loss', href: '/saas/accounting/reports' },
   revenue_growth_pct: { label: 'Sales report', href: '/saas/analytics/reports' },
-  ar_overdue_pct: { label: 'Overdue invoices', href: '/saas/accounting/invoices' },
-  dso_days: { label: 'Invoices', href: '/saas/accounting/invoices' },
+  ar_overdue_pct: { label: 'Overdue invoices', href: '/saas/accounting?filter=overdue' },
+  dso_days: { label: 'Invoices', href: '/saas/accounting?filter=unpaid' },
   top_customer_share_pct: { label: 'Customers', href: '/saas/crm' }
 };
 

@@ -14,10 +14,10 @@ export default function Contacts() {
         <div className="page-header">
           <h1>Contacts</h1>
           <div className="actions">
-            <Link href="/saas/engagement/contacts/import" className="btn-secondary">
+            <Link href="/saas/setup/import" className="btn-secondary">
               Import CSV
             </Link>
-            <Link href="/saas/engagement/contacts/new" className="btn-primary">
+            <Link href="/saas/crm/contacts" className="btn-primary">
               Add Contact
             </Link>
           </div>
@@ -26,7 +26,7 @@ export default function Contacts() {
         <div className="empty-state">
           <h2>No contacts yet</h2>
           <p>Import contacts from CSV or add them manually to start running campaigns.</p>
-          <Link href="/saas/engagement/contacts/import" className="btn-primary">
+          <Link href="/saas/setup/import" className="btn-primary">
             Import CSV
           </Link>
         </div>

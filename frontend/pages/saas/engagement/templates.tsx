@@ -13,7 +13,7 @@ export default function Templates() {
       <div className="page">
         <div className="page-header">
           <h1>Message Templates</h1>
-          <Link href="/saas/engagement/templates/new" className="btn-primary">
+          <Link href="/saas/marketing/email-builder" className="btn-primary">
             New Template
           </Link>
         </div>
@@ -21,7 +21,7 @@ export default function Templates() {
         <div className="empty-state">
           <h2>No templates yet</h2>
           <p>Create templates for marketing and utility messages. Templates help you send consistent, quick campaigns.</p>
-          <Link href="/saas/engagement/templates/new" className="btn-primary">
+          <Link href="/saas/marketing/email-builder" className="btn-primary">
             Create Template
           </Link>
         </div>

@@ -53,7 +53,7 @@ export const MODULES: ModuleAutonomy[] = [
     a('season.buy', 'Buy ahead of busy months', 'medium', 3, 'Seasonal forecast from your sales history; covers lead time plus a month; makes purchase requests, not orders', 'season'),
     a('ship.late', 'Warn customers about late orders', 'low', 3, 'Learns your shipping pace; names the hold-up; drafts the heads-up, you send it; once every 3 days per order', 'ship')
   ]},
-  { key: 'procurement', name: 'Procurement', path: '/saas/procurement', actions: [
+  { key: 'procurement', name: 'Procurement', path: '/saas/accounting/purchase-orders', actions: [
     a('rfq.send', 'Send requests for quote to suppliers', 'low', 4, 'Approved supplier list only'),
     a('po.approve', 'Approve purchase orders', 'high', 3, 'Within budget line and safe limit'),
     a('po.chase', 'Chase late supplier deliveries', 'low', 3, 'Drafts the email; you send it from your own mail; once every 3 days per order', 'chase'),
@@ -109,7 +109,7 @@ export const MODULES: ModuleAutonomy[] = [
   { key: 'travel', name: 'Travel', path: '/saas/travel', actions: [
     a('trip.book', 'Book in-policy travel', 'medium', 3, 'Policy class and price cap')
   ]},
-  { key: 'tax', name: 'Tax', path: '/saas/tax', actions: [
+  { key: 'tax', name: 'Tax', path: '/saas/accounting/taxes', actions: [
     a('tax.code', 'Apply tax codes to transactions', 'medium', 4, 'Country rules pack; low-confidence goes to you'),
     a('tax.file', 'File tax returns', 'critical', 1, 'Legal filing: always a person')
   ]},
@@ -150,7 +150,7 @@ export const MODULES: ModuleAutonomy[] = [
     a('doc.file', 'Classify and file documents', 'low', 5, 'Reversible'),
     a('contract.redline', 'Redline contracts against your playbook', 'high', 2, 'Signing always a person')
   ]},
-  { key: 'contracts', name: 'Contracts', path: '/saas/contracts', actions: [
+  { key: 'contracts', name: 'Contracts', path: '/saas/revenue', actions: [
     a('renewal.remind', 'Remind before renewals and notice dates', 'low', 5, 'Notify only'),
     a('renewal.decide', 'Recommend renew, renegotiate or end', 'medium', 3, 'From delivery, spend and payment history; you approve; emails sent from your own mail', 'renewals'),
     a('contract.sign', 'Sign contracts', 'critical', 1, 'Legal: always a person')
@@ -162,7 +162,7 @@ export const MODULES: ModuleAutonomy[] = [
   { key: 'integrations', name: 'Integrations', path: '/saas/integrations', actions: [
     a('sync.repair', 'Retry and repair failed syncs', 'low', 5, 'Idempotent retries only')
   ]},
-  { key: 'compliance', name: 'Compliance & Audit', path: '/saas/compliance', actions: [
+  { key: 'compliance', name: 'Compliance & Audit', path: '/saas/governance/compliance', actions: [
     a('control.test', 'Test controls continuously', 'low', 5, 'Evidence saved'),
     a('sanction.screen', 'Screen customers and suppliers on sanction lists', 'medium', 4, 'Matches block and go to a person')
   ]},
@@ -171,7 +171,7 @@ export const MODULES: ModuleAutonomy[] = [
     a('access.revoke', 'Lock an account on attack signals', 'high', 3, 'Owner told at once'),
     a('access.grant', 'Grant permissions', 'critical', 1, 'Access: always a person')
   ]},
-  { key: 'sustainability', name: 'Sustainability', path: '/saas/sustainability', actions: [
+  { key: 'sustainability', name: 'Sustainability', path: '/saas/governance/esg', actions: [
     a('carbon.calc', 'Calculate emissions from spend and travel', 'low', 5, 'Method shown')
   ]}
 ];

@@ -13,7 +13,7 @@ export default function Campaigns() {
       <div className="page">
         <div className="page-header">
           <h1>Campaigns</h1>
-          <Link href="/saas/engagement/campaigns/new" className="btn-primary">
+          <Link href="/saas/marketing" className="btn-primary">
             New Campaign
           </Link>
         </div>
@@ -21,7 +21,7 @@ export default function Campaigns() {
         <div className="empty-state">
           <h2>No campaigns yet</h2>
           <p>Create your first WhatsApp campaign to start engaging with customers.</p>
-          <Link href="/saas/engagement/campaigns/new" className="btn-primary">
+          <Link href="/saas/marketing" className="btn-primary">
             Create Campaign
           </Link>
         </div>

@@ -104,7 +104,7 @@ function ClientStockApp() {
                     <td className={`num ${styles.hideMd}`}>{b.per_pallet_day == null ? <span className="muted">Not set</span> : money(b.per_pallet_day)}</td>
                     <td className={`num ${styles.hideMd}`}>{b.per_bin_day == null ? <span className="muted">Not set</span> : money(b.per_bin_day)}</td>
                     <td className={`num ${styles.hideSm}`}>{Number(b.pallet_days)}</td><td className={`num ${styles.hideSm}`}>{Number(b.bin_days)}</td><td className="num">{money(b.amount)}</td>
-                    <td>{b.invoice_id ? <Link href={`/saas/accounting/invoices?open=${b.invoice_id}`}>Billed {money(b.billed)}</Link> : <span className="muted">Not yet</span>}</td>
+                    <td>{b.invoice_id ? <Link href={`/saas/accounting/invoice/${b.invoice_id}`}>Billed {money(b.billed)}</Link> : <span className="muted">Not yet</span>}</td>
                     <td>{data.can_bill && <button type="button" className="small" aria-label={`Rates for ${b.customer}`} onClick={() => setRate(b)}>Rates</button>}</td></tr>
                 ))}</tbody>
               </table></div>

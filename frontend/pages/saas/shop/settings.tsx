@@ -90,7 +90,7 @@ function SettingsApp() {
       {head}
       <Attention clear="Your online shop is open and takes card payments." items={[
         !form.enabled && { label: 'The online shop is switched off, so shoppers can’t order', tone: 'warn' },
-        !data.online_payments && !data.demo && { label: 'Card payments online aren’t connected; shoppers can only pay by transfer or on delivery', href: '/saas/settings', cta: 'Connect', tone: 'warn' }
+        !data.online_payments && !data.demo && { label: 'Card payments online aren’t connected; shoppers can only pay by transfer or on delivery', href: '#card-payments', cta: 'Connect', tone: 'warn' }
       ]} />
       {data.demo && <p className="notice">This is the demo company, so the shop never takes card payments or sends email. Orders, stock and the books all work as they would for you.</p>}
 
@@ -171,7 +171,7 @@ function SettingsApp() {
         {canEdit && <div className="form-actions"><button className="primary" disabled={busy}>Save settings</button></div>}
       </form>
       <StoreLook canEdit={canEdit} />
-      <CardConnector canManage={!!account?.isManager} />
+      <div id="card-payments"><CardConnector canManage={!!account?.isManager} /></div>
     </div>
   );
 }
