@@ -1,0 +1,336 @@
+{
+  "schema_version": 1,
+  "country": "BO",
+  "name": "Bolivia",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "BOB",
+    "languages": [
+      "es",
+      "qu",
+      "ay"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1.234,56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "America/La_Paz"
+  },
+  "gaap": {
+    "framework": "local GAAP (NIIF/IFRS adopted via Colegio de Auditores/CAB)",
+    "ifrs_status": "required",
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "1101",
+      "name": "Caja",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1102",
+      "name": "Bancos M/N",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1201",
+      "name": "Cuentas por cobrar clientes",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1202",
+      "name": "Documentos por cobrar",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1250",
+      "name": "Credito fiscal IVA",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1260",
+      "name": "Gastos pagados por anticipado",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1400",
+      "name": "Inventarios",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1500",
+      "name": "Activo fijo (PPE)",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1510",
+      "name": "Depreciacion acumulada",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "1600",
+      "name": "Intangibles",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2101",
+      "name": "Cuentas por pagar proveedores",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2102",
+      "name": "Gastos acumulados por pagar",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2110",
+      "name": "Sueldos por pagar",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2120",
+      "name": "Aportes sociales por pagar",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2130",
+      "name": "Debito fiscal IVA por pagar",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2140",
+      "name": "Impuesto sobre las utilidades por pagar (IUE)",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2150",
+      "name": "Prestamos bancarios corto plazo",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2250",
+      "name": "Prestamos bancarios largo plazo",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2700",
+      "name": "Previsión por indemnizacion (beneficios sociales)",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "3101",
+      "name": "Capital social",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3201",
+      "name": "Reservas",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "3202",
+      "name": "Resultados acumulados",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4101",
+      "name": "Ventas",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4201",
+      "name": "Ingresos financieros y otros",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "5101",
+      "name": "Costo de ventas",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6101",
+      "name": "Gastos de administracion y ventas",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6102",
+      "name": "Sueldos y salarios",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6201",
+      "name": "Alquileres y servicios basicos",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "7101",
+      "name": "Diferencias de cambio",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "7201",
+      "name": "Gastos financieros",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8101",
+      "name": "Gasto por impuesto sobre las utilidades",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "IVA",
+      "name": "Impuesto al Valor Agregado",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 13,
+          "from": "1973-01-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": null
+        },
+        {
+          "category": "exempt",
+          "rate": 0,
+          "from": null
+        },
+        {
+          "category": "reduced",
+          "rate": null,
+          "from": null
+        }
+      ],
+      "registration_threshold": null,
+      "filing_frequency": "monthly",
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "professional_services_rent_and_other_retentions",
+      "rate": null,
+      "note": "Retention regimes (RC-IVA, RC-IT, IT) exist; rates not verified"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 25,
+    "threshold": null,
+    "note": "Impuesto sobre las Utilidades de las Empresas (IUE); rate to verify"
+  },
+  "einvoicing": {
+    "mandate": "phased",
+    "system": "SIN facturación electrónica (Servicio de Impuestos Nacionales)",
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "NIT of seller",
+    "NIT/CI of buyer",
+    "invoice number and authorization code (CAF)",
+    "tax amount shown separately",
+    "control code"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "AFP (pension)",
+        "employee_pct": null,
+        "employer_pct": null
+      },
+      {
+        "name": "CNS health",
+        "employee_pct": null,
+        "employer_pct": null
+      }
+    ],
+    "end_of_service": "Indemnización por años de servicio / aguinaldo (13th salary) per labour law; verify",
+    "income_tax": "RC-IVA on wages; verify"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "Año Nuevo"
+    },
+    {
+      "date": "2027-01-22",
+      "name": "Día del Estado Plurinacional"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Día del Trabajador"
+    },
+    {
+      "date": "2027-06-21",
+      "name": "Año Nuevo Andino Amazónico (Aymara)"
+    },
+    {
+      "date": "2027-08-06",
+      "name": "Día de la Independencia"
+    },
+    {
+      "date": "2027-11-02",
+      "name": "Día de Todos Santos"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Navidad"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [],
+    "iban": false
+  },
+  "sources": [
+    "https://www.impuestos.gob.bo",
+    "https://www.sin.gob.bo"
+  ],
+  "verify_notes": [
+    "VAT standard rate 13% (IVA) from memory; confirm current rate and any changes as of 2026-11-10.",
+    "Reduced/zero/exempt categories and their rates unverified; left null where unknown.",
+    "IUE corporate rate 25% and any threshold/regimes unverified.",
+    "Withholding (RC-IVA, RC-IT, IT) rates left null; verify.",
+    "Payroll contribution rates (AFP, CNS, RC-IVA) unknown; left null.",
+    "E-invoicing: SIN electronic invoicing rollout dates and format unverified; mandate set to phased tentatively.",
+    "Holidays: only fixed-date ones listed; Carnival, Good Friday, Corpus Christi and other lunar holidays omitted. Verify 2027 list and any decrees moving holidays.",
+    "Bank IBAN usage and payment file formats unknown; left empty/false pending verification."
+  ]
+}

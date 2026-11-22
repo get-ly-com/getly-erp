@@ -1,0 +1,101 @@
+{
+ "country": "NP",
+ "taxes": [
+  {
+   "code": "VAT",
+   "kind": "vat",
+   "name": "Value Added Tax",
+   "rates": [
+    {
+     "from": null,
+     "rate": 13,
+     "category": "standard"
+    },
+    {
+     "from": "2026-07-17",
+     "rate": 5,
+     "category": "reduced"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "zero"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "exempt"
+    }
+   ],
+   "filing_frequency": "monthly",
+   "reverse_charge_b2b": null,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": 25,
+  "note": "FY 2083/84 (from 17 Jul 2026, Finance Act 2083): 25% general; 30% banks/financial institutions, insurance, telecom/internet, money transfer, securities business, tobacco/alcohol/beer, petroleum.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "FY 2083/84 progressive: 1% to NPR 1,000,000 (social security tax, deposited to SSF; not applicable to SSF contributors); 10% to 1.5m; 20% to 2.5m; 27% to 4m; 29% above. Withheld by employer (s.87 ITA).",
+  "end_of_service": "Employer's 8.33% gratuity is part of the 20% SSF contribution for SSF-enrolled employers.",
+  "social_security": [
+   {
+    "name": "Social Security Fund, % of basic salary: employee 10% PF + 1% SST; employer 10% PF + 8.33% gratuity + 1.67% other schemes (total 31%); deposit by 15th of following month",
+    "employee_pct": 11,
+    "employer_pct": 20
+   }
+  ]
+ },
+ "withholding": [
+  {
+   "service": "Interest, royalty, service fee, commission",
+   "rate": 15,
+   "note": "FY 2083/84"
+  },
+  {
+   "service": "Service fee to VAT-registered or VAT-exempt entity",
+   "rate": 1.5,
+   "note": ""
+  },
+  {
+   "service": "Rent with source in Nepal",
+   "rate": 10,
+   "note": ""
+  },
+  {
+   "service": "Dividends with source in Nepal",
+   "rate": 5,
+   "note": ""
+  },
+  {
+   "service": "Contract payments above NPR 50,000",
+   "rate": 1.5,
+   "note": ""
+  },
+  {
+   "service": "Windfall gains",
+   "rate": 25,
+   "note": ""
+  }
+ ],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "07-17",
+ "sources": [
+  "https://www.pradhanlaw.com/file-upload/files/P&A Client Briefing - Income Tax Rates 2083-84 (2026-27 AD).pdf (Pradhan & Associates briefing 2026-07-20 on Finance Act 2083: PIT slabs, CIT 25%/30%, WHT table, VAT 13% standard plus new 5% rates, FY from 17 Jul 2026; read 2026-11-21)",
+  "https://primelawnepal.com/?p=4049 (Prime Law, 2025-06-23: SSF employee 11% (10% PF + 1% SST), employer 20% (10% PF + 8.33% gratuity + 1.67%), deposit within 15 days; read 2026-11-21)",
+  "https://english.khabarhub.com/2025/04/489066/ (news 2025-08-04: workers 11%, employers 20%, 31% of basic salary; read 2026-11-21)",
+  "https://global.lockton.com/us/en/news-insights/nepal-introduces-mandatory-social-security-contribution (Lockton 2019: 20% employer / 11% employee, 31% total; read 2026-11-21)",
+  "https://ird.gov.np/faq/ (Inland Revenue Department FAQ, Nepali: VAT 'karko dar 13 pratishat'; entity income tax table (FY 2080/81) 25% general, 30% banks/financial institutions, insurance, telecom, tobacco, alcohol, petroleum; read 2026-11-22)",
+  "https://www.ilo.org/resource/news/nepal-launches-contribution-based-social-security-scheme (ILO 2018-11-27: workers contribute 11% of basic salary, employers 20%; read 2026-11-22)"
+ ],
+ "verify_notes": "VAT 13% and CIT 25% (30% for banks/insurance/telecom/tobacco/alcohol/petroleum) now confirmed on the IRD's own FAQ page (CIT table labelled FY 2080/81); FY 2083/84 rates unchanged per Pradhan & Associates briefing on Finance Act 2083. SSF 11% employee / 20% employer of basic salary confirmed by ILO launch note (2018) plus 2025 Nepal law-firm article and news; ssf.gov.np pages opened had no rate text. VAT registration threshold (believed NPR 5m goods / 3m services) not confirmed - null. Fiscal year starts 1 Shrawan (16 or 17 July; 17 July in 2026).",
+ "confidence": "high"
+}

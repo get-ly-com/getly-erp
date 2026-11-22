@@ -1,0 +1,552 @@
+{
+"sector": "healthcare_13",
+"name": "Healthcare, Medical Services & Life Sciences",
+"items": [
+{
+"code": "healthcare_13.hospitals",
+"name": "Hospitals",
+"pack": "hospital",
+"level": 2
+},
+{
+"code": "healthcare_13.hospitals.general_hospitals",
+"name": "General hospitals",
+"industry": "Hospitals",
+"pack": "hospital",
+"level": 3
+},
+{
+"code": "healthcare_13.hospitals.private_hospitals",
+"name": "Private hospitals",
+"industry": "Hospitals",
+"pack": "hospital",
+"level": 3
+},
+{
+"code": "healthcare_13.hospitals.public_hospitals",
+"name": "Public hospitals",
+"industry": "Hospitals",
+"pack": "hospital",
+"level": 3
+},
+{
+"code": "healthcare_13.hospitals.teaching_hospitals",
+"name": "Teaching hospitals",
+"industry": "Hospitals",
+"pack": "hospital",
+"level": 3
+},
+{
+"code": "healthcare_13.hospitals.specialty_hospitals",
+"name": "Specialty hospitals",
+"industry": "Hospitals",
+"pack": "hospital",
+"level": 3
+},
+{
+"code": "healthcare_13.hospitals.rehabilitation_hospitals",
+"name": "Rehabilitation hospitals",
+"industry": "Hospitals",
+"pack": "hospital",
+"level": 3
+},
+{
+"code": "healthcare_13.hospitals.children_s_hospitals",
+"name": "Children's hospitals",
+"industry": "Hospitals",
+"pack": "hospital",
+"level": 3
+},
+{
+"code": "healthcare_13.hospitals.maternity_hospitals",
+"name": "Maternity hospitals",
+"industry": "Hospitals",
+"pack": "hospital",
+"level": 3
+},
+{
+"code": "healthcare_13.hospitals.emergency_hospitals",
+"name": "Emergency hospitals",
+"industry": "Hospitals",
+"pack": "hospital",
+"level": 3
+},
+{
+"code": "healthcare_13.medical_clinics",
+"name": "Medical Clinics",
+"pack": "healthcare",
+"level": 2
+},
+{
+"code": "healthcare_13.medical_clinics.general_practice",
+"name": "General practice",
+"industry": "Medical Clinics",
+"pack": "healthcare",
+"level": 3
+},
+{
+"code": "healthcare_13.medical_clinics.family_medicine",
+"name": "Family medicine",
+"industry": "Medical Clinics",
+"pack": "healthcare",
+"level": 3
+},
+{
+"code": "healthcare_13.medical_clinics.internal_medicine",
+"name": "Internal medicine",
+"industry": "Medical Clinics",
+"pack": "healthcare",
+"level": 3
+},
+{
+"code": "healthcare_13.medical_clinics.cardiology",
+"name": "Cardiology",
+"industry": "Medical Clinics",
+"pack": "healthcare",
+"level": 3
+},
+{
+"code": "healthcare_13.medical_clinics.dermatology",
+"name": "Dermatology",
+"industry": "Medical Clinics",
+"pack": "healthcare",
+"level": 3
+},
+{
+"code": "healthcare_13.medical_clinics.orthopedics",
+"name": "Orthopedics",
+"industry": "Medical Clinics",
+"pack": "healthcare",
+"level": 3
+},
+{
+"code": "healthcare_13.medical_clinics.neurology",
+"name": "Neurology",
+"industry": "Medical Clinics",
+"pack": "healthcare",
+"level": 3
+},
+{
+"code": "healthcare_13.medical_clinics.ophthalmology",
+"name": "Ophthalmology",
+"industry": "Medical Clinics",
+"pack": "optical",
+"level": 3
+},
+{
+"code": "healthcare_13.medical_clinics.ent",
+"name": "ENT",
+"industry": "Medical Clinics",
+"pack": "healthcare",
+"level": 3
+},
+{
+"code": "healthcare_13.medical_clinics.dentistry",
+"name": "Dentistry",
+"industry": "Medical Clinics",
+"pack": "dental",
+"level": 3
+},
+{
+"code": "healthcare_13.medical_clinics.gynecology",
+"name": "Gynecology",
+"industry": "Medical Clinics",
+"pack": "healthcare",
+"level": 3
+},
+{
+"code": "healthcare_13.medical_clinics.pediatrics",
+"name": "Pediatrics",
+"industry": "Medical Clinics",
+"pack": "healthcare",
+"level": 3
+},
+{
+"code": "healthcare_13.medical_clinics.psychiatry",
+"name": "Psychiatry",
+"industry": "Medical Clinics",
+"pack": "healthcare",
+"level": 3
+},
+{
+"code": "healthcare_13.medical_clinics.physiotherapy",
+"name": "Physiotherapy",
+"industry": "Medical Clinics",
+"pack": "physiotherapy",
+"level": 3
+},
+{
+"code": "healthcare_13.medical_clinics.fertility_clinics",
+"name": "Fertility clinics",
+"industry": "Medical Clinics",
+"pack": "healthcare",
+"level": 3
+},
+{
+"code": "healthcare_13.medical_clinics.aesthetic_medicine",
+"name": "Aesthetic medicine",
+"industry": "Medical Clinics",
+"pack": "salon_spa",
+"level": 3
+},
+{
+"code": "healthcare_13.medical_clinics.veterinary_clinics",
+"name": "Veterinary clinics",
+"industry": "Medical Clinics",
+"pack": "veterinary",
+"level": 3
+},
+{
+"code": "healthcare_13.diagnostics",
+"name": "Diagnostics",
+"pack": "diagnostic_lab",
+"level": 2
+},
+{
+"code": "healthcare_13.diagnostics.medical_laboratories",
+"name": "Medical laboratories",
+"industry": "Diagnostics",
+"pack": "diagnostic_lab",
+"level": 3
+},
+{
+"code": "healthcare_13.diagnostics.pathology",
+"name": "Pathology",
+"industry": "Diagnostics",
+"pack": "diagnostic_lab",
+"level": 3
+},
+{
+"code": "healthcare_13.diagnostics.radiology",
+"name": "Radiology",
+"industry": "Diagnostics",
+"pack": "diagnostic_lab",
+"level": 3
+},
+{
+"code": "healthcare_13.diagnostics.mri_centers",
+"name": "MRI centers",
+"industry": "Diagnostics",
+"pack": "diagnostic_lab",
+"level": 3
+},
+{
+"code": "healthcare_13.diagnostics.ct_scanning",
+"name": "CT scanning",
+"industry": "Diagnostics",
+"pack": "diagnostic_lab",
+"level": 3
+},
+{
+"code": "healthcare_13.diagnostics.ultrasound",
+"name": "Ultrasound",
+"industry": "Diagnostics",
+"pack": "diagnostic_lab",
+"level": 3
+},
+{
+"code": "healthcare_13.diagnostics.molecular_diagnostics",
+"name": "Molecular diagnostics",
+"industry": "Diagnostics",
+"pack": "diagnostic_lab",
+"level": 3
+},
+{
+"code": "healthcare_13.diagnostics.genetic_testing",
+"name": "Genetic testing",
+"industry": "Diagnostics",
+"pack": "diagnostic_lab",
+"level": 3
+},
+{
+"code": "healthcare_13.diagnostics.medical_screening",
+"name": "Medical screening",
+"industry": "Diagnostics",
+"pack": "diagnostic_lab",
+"level": 3
+},
+{
+"code": "healthcare_13.pharmaceutical_services",
+"name": "Pharmaceutical Services",
+"pack": "pharmacy",
+"level": 2
+},
+{
+"code": "healthcare_13.pharmaceutical_services.retail_pharmacies",
+"name": "Retail pharmacies",
+"industry": "Pharmaceutical Services",
+"pack": "pharmacy",
+"level": 3
+},
+{
+"code": "healthcare_13.pharmaceutical_services.hospital_pharmacies",
+"name": "Hospital pharmacies",
+"industry": "Pharmaceutical Services",
+"pack": "pharmacy",
+"level": 3
+},
+{
+"code": "healthcare_13.pharmaceutical_services.pharmaceutical_distribution",
+"name": "Pharmaceutical distribution",
+"industry": "Pharmaceutical Services",
+"pack": "trading",
+"level": 3
+},
+{
+"code": "healthcare_13.pharmaceutical_services.pharmaceutical_research",
+"name": "Pharmaceutical research",
+"industry": "Pharmaceutical Services",
+"pack": "pharma_mfg",
+"level": 3
+},
+{
+"code": "healthcare_13.pharmaceutical_services.drug_development",
+"name": "Drug development",
+"industry": "Pharmaceutical Services",
+"pack": "pharma_mfg",
+"level": 3
+},
+{
+"code": "healthcare_13.pharmaceutical_services.clinical_trials",
+"name": "Clinical trials",
+"industry": "Pharmaceutical Services",
+"pack": "diagnostic_lab",
+"level": 3
+},
+{
+"code": "healthcare_13.pharmaceutical_services.contract_manufacturing",
+"name": "Contract manufacturing",
+"industry": "Pharmaceutical Services",
+"pack": "pharma_mfg",
+"level": 3
+},
+{
+"code": "healthcare_13.pharmaceutical_services.pharmacovigilance",
+"name": "Pharmacovigilance",
+"industry": "Pharmaceutical Services",
+"pack": "pharma_mfg",
+"level": 3
+},
+{
+"code": "healthcare_13.biotechnology_life_sciences",
+"name": "Biotechnology & Life Sciences",
+"pack": "pharma_mfg",
+"level": 2
+},
+{
+"code": "healthcare_13.biotechnology_life_sciences.medical_biotechnology",
+"name": "Medical biotechnology",
+"industry": "Biotechnology & Life Sciences",
+"pack": "pharma_mfg",
+"level": 3
+},
+{
+"code": "healthcare_13.biotechnology_life_sciences.industrial_biotechnology",
+"name": "Industrial biotechnology",
+"industry": "Biotechnology & Life Sciences",
+"pack": "pharma_mfg",
+"level": 3
+},
+{
+"code": "healthcare_13.biotechnology_life_sciences.agricultural_biotechnology",
+"name": "Agricultural biotechnology",
+"industry": "Biotechnology & Life Sciences",
+"pack": "agriculture",
+"level": 3
+},
+{
+"code": "healthcare_13.biotechnology_life_sciences.genetic_engineering",
+"name": "Genetic engineering",
+"industry": "Biotechnology & Life Sciences",
+"pack": "pharma_mfg",
+"level": 3
+},
+{
+"code": "healthcare_13.biotechnology_life_sciences.genomics",
+"name": "Genomics",
+"industry": "Biotechnology & Life Sciences",
+"pack": "pharma_mfg",
+"level": 3
+},
+{
+"code": "healthcare_13.biotechnology_life_sciences.proteomics",
+"name": "Proteomics",
+"industry": "Biotechnology & Life Sciences",
+"pack": "pharma_mfg",
+"level": 3
+},
+{
+"code": "healthcare_13.biotechnology_life_sciences.cell_therapy",
+"name": "Cell therapy",
+"industry": "Biotechnology & Life Sciences",
+"pack": "pharma_mfg",
+"level": 3
+},
+{
+"code": "healthcare_13.biotechnology_life_sciences.gene_therapy",
+"name": "Gene therapy",
+"industry": "Biotechnology & Life Sciences",
+"pack": "pharma_mfg",
+"level": 3
+},
+{
+"code": "healthcare_13.biotechnology_life_sciences.biomanufacturing",
+"name": "Biomanufacturing",
+"industry": "Biotechnology & Life Sciences",
+"pack": "pharma_mfg",
+"level": 3
+},
+{
+"code": "healthcare_13.biotechnology_life_sciences.bioinformatics",
+"name": "Bioinformatics",
+"industry": "Biotechnology & Life Sciences",
+"pack": "saas",
+"level": 3
+},
+{
+"code": "healthcare_13.biotechnology_life_sciences.synthetic_biology",
+"name": "Synthetic biology",
+"industry": "Biotechnology & Life Sciences",
+"pack": "pharma_mfg",
+"level": 3
+},
+{
+"code": "healthcare_13.healthcare_technology",
+"name": "Healthcare Technology",
+"pack": "saas",
+"level": 2
+},
+{
+"code": "healthcare_13.healthcare_technology.healthtech",
+"name": "HealthTech",
+"industry": "Healthcare Technology",
+"pack": "saas",
+"level": 3
+},
+{
+"code": "healthcare_13.healthcare_technology.telemedicine",
+"name": "Telemedicine",
+"industry": "Healthcare Technology",
+"pack": "healthcare",
+"level": 3
+},
+{
+"code": "healthcare_13.healthcare_technology.electronic_health_records",
+"name": "Electronic health records",
+"industry": "Healthcare Technology",
+"pack": "saas",
+"level": 3
+},
+{
+"code": "healthcare_13.healthcare_technology.hospital_management_systems",
+"name": "Hospital management systems",
+"industry": "Healthcare Technology",
+"pack": "saas",
+"level": 3
+},
+{
+"code": "healthcare_13.healthcare_technology.medical_ai",
+"name": "Medical AI",
+"industry": "Healthcare Technology",
+"pack": "saas",
+"level": 3
+},
+{
+"code": "healthcare_13.healthcare_technology.remote_patient_monitoring",
+"name": "Remote patient monitoring",
+"industry": "Healthcare Technology",
+"pack": "home_healthcare",
+"level": 3
+},
+{
+"code": "healthcare_13.healthcare_technology.wearable_health_devices",
+"name": "Wearable health devices",
+"industry": "Healthcare Technology",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "healthcare_13.healthcare_technology.digital_therapeutics",
+"name": "Digital therapeutics",
+"industry": "Healthcare Technology",
+"pack": "saas",
+"level": 3
+},
+{
+"code": "healthcare_13.healthcare_technology.healthcare_analytics",
+"name": "Healthcare analytics",
+"industry": "Healthcare Technology",
+"pack": "saas",
+"level": 3
+},
+{
+"code": "healthcare_13.care_services",
+"name": "Care Services",
+"pack": "home_healthcare",
+"level": 2
+},
+{
+"code": "healthcare_13.care_services.home_healthcare",
+"name": "Home healthcare",
+"industry": "Care Services",
+"pack": "home_healthcare",
+"level": 3
+},
+{
+"code": "healthcare_13.care_services.elderly_care",
+"name": "Elderly care",
+"industry": "Care Services",
+"pack": "elder_care",
+"level": 3
+},
+{
+"code": "healthcare_13.care_services.nursing_care",
+"name": "Nursing care",
+"industry": "Care Services",
+"pack": "elder_care",
+"level": 3
+},
+{
+"code": "healthcare_13.care_services.long_term_care",
+"name": "Long-term care",
+"industry": "Care Services",
+"pack": "elder_care",
+"level": 3
+},
+{
+"code": "healthcare_13.care_services.assisted_living",
+"name": "Assisted living",
+"industry": "Care Services",
+"pack": "elder_care",
+"level": 3
+},
+{
+"code": "healthcare_13.care_services.hospice_care",
+"name": "Hospice care",
+"industry": "Care Services",
+"pack": "elder_care",
+"level": 3
+},
+{
+"code": "healthcare_13.care_services.rehabilitation",
+"name": "Rehabilitation",
+"industry": "Care Services",
+"pack": "physiotherapy",
+"level": 3
+},
+{
+"code": "healthcare_13.care_services.mental_health_services",
+"name": "Mental health services",
+"industry": "Care Services",
+"pack": "healthcare",
+"level": 3
+},
+{
+"code": "healthcare_13.care_services.occupational_therapy",
+"name": "Occupational therapy",
+"industry": "Care Services",
+"pack": "physiotherapy",
+"level": 3
+}
+]
+}

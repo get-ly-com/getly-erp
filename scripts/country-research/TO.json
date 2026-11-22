@@ -1,0 +1,45 @@
+{
+ "country": "TO",
+ "taxes": [
+  {
+   "code": "CT",
+   "kind": "gst",
+   "name": "Consumption Tax",
+   "rates": [
+    {
+     "from": null,
+     "rate": 15,
+     "category": "standard"
+    }
+   ],
+   "filing_frequency": null,
+   "reverse_charge_b2b": null,
+   "registration_threshold": 100000
+  }
+ ],
+ "corporate_tax": {
+  "rate": 25,
+  "note": "25% (secondary sources)",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "PAYE graduated (bands not confirmed)",
+  "social_security": []
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none_confirmed",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://www.imf.org/-/media/files/publications/cr/2025/english/1tonea2025001-source-pdf.pdf.md (CT 15%; search result only)",
+  "https://tradingeconomics.com/tonga/corporate-tax-rate (CIT 25%; search result only)",
+  "https://www.imf.org/-/media/files/publications/cr/2025/english/1tonea2025001-source-pdf.pdf.md (opened: 'consumption tax rate is 15 percent'; checked 2026-11-18)"
+ ],
+ "verify_notes": "CT 15% supported by IMF 2025 report; TOP 100,000 threshold from secondary sources. Payroll and fiscal year unconfirmed. 2026-11-18: IMF 2025 Article IV opened, CT 15% confirmed. CIT 25%, PAYE bands and retirement fund rates only from conflicting secondary sources; official revenue.gov.to failed (TLS error).",
+ "confidence": "low"
+}
