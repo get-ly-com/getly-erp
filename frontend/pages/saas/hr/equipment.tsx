@@ -1,3 +1,4 @@
+import type React from 'react';
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import Drawer from '@/components/Drawer';
@@ -227,7 +228,7 @@ function EquipmentApp() {
 const canIssue = (x: any) => (x.tracking === 'unit' ? x.status === 'in_store' : x.status !== 'retired' && x.stock_qty > 0);
 const blankItem = () => ({ name: '', kind: 'laptop', tracking: 'unit', asset_tag: '', serial_number: '', value: '', condition: 'good', status: 'in_store', stock_qty: 0, fixed_asset_id: '', serial_id: '', notes: '' });
 
-function IssueTable({ rows, busy, empty, onReturn, onDelete }: { rows: any[]; busy: boolean; empty: JSX.Element; onReturn: (i: any) => void; onDelete: (i: any) => void }) {
+function IssueTable({ rows, busy, empty, onReturn, onDelete }: { rows: any[]; busy: boolean; empty: React.JSX.Element; onReturn: (i: any) => void; onDelete: (i: any) => void }) {
   if (rows.length === 0) return <div className="card">{empty}</div>;
   return (
     <div className="card table-wrap">

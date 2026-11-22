@@ -1,3 +1,4 @@
+import type React from 'react';
 import Link from 'next/link';
 import { FormEvent, useEffect, useState } from 'react';
 import { Amount, DrawerHero, Facts, PageHead, StatusPill, rowOpener, styles } from '@/components/AccountingKit';
@@ -154,7 +155,7 @@ export default function PartyList({ title, noun, path, balanceLabel, statementPa
             <Facts items={[
               ...(isCustomer ? [['Credit limit', open.credit_limit != null
                 ? <span><Amount value={open.credit_limit} />{overLimit(open) ? <span className="muted"> · over by <Amount value={Number(open.balance) - Number(open.credit_limit)} /></span> : null}</span>
-                : <span className="muted">No limit</span>] as [string, JSX.Element]] : []),
+                : <span className="muted">No limit</span>] as [string, React.JSX.Element]] : []),
               ['Email', open.email ? <a href={`mailto:${open.email}`}>{open.email}</a> : <span className="muted">Not saved</span>],
               ['Phone', open.phone || <span className="muted">Not saved</span>],
               ['Tax number', open.tax_number || <span className="muted">Not saved</span>],

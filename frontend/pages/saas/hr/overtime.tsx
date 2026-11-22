@@ -1,3 +1,4 @@
+import type React from 'react';
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import Drawer from '@/components/Drawer';
@@ -218,7 +219,7 @@ const fromRow = (r: any) => ({
 });
 
 function Warnings({ r }: { r: any }) {
-  const out: JSX.Element[] = [];
+  const out: React.JSX.Element[] = [];
   if (r.month_total?.over) out.push(<span key="m" className="badge overdue" title={`${hrs(r.month_total.hours)} this month, cap ${hrs(r.month_total.cap)}`}>Over monthly cap</span>);
   if (r.week?.over) out.push(<span key="w" className="badge overdue" title={`Week of ${formatDate(r.week.week_start)}, ${SOURCE[r.week.source]}`}>{hrs(r.week.hours)} week, over {hrs(r.week.limit)}</span>);
   return out.length ? <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 4 }}>{out}</div> : null;

@@ -189,7 +189,7 @@ function DoorTablet({ onExit }: { onExit: () => void }) {
   const [pin, setPin] = useState('');
   const [result, setResult] = useState<any>(null);
   const input = useRef<HTMLInputElement>(null);
-  const timer = useRef<ReturnType<typeof setTimeout>>();
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   useEffect(() => { input.current?.focus(); return () => clearTimeout(timer.current); }, []);
 

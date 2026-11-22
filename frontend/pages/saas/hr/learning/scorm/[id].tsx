@@ -67,7 +67,7 @@ function ScormApp() {
   const [frameKey, setFrameKey] = useState(0);
   const [certificate, setCertificate] = useState('');
   const finishedRef = useRef(false);
-  const saveRef = useRef<(finish: boolean) => Promise<void>>();
+  const saveRef = useRef<(finish: boolean) => Promise<void>>(undefined);
 
   // Puts the sign-in in a cookie that only /api/scorm receives, so the frame's files load as this person
   const openSession = async () => {

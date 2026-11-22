@@ -1,3 +1,4 @@
+import type React from 'react';
 import { useRouter } from 'next/router';
 import ErrorNotice from '@/components/ErrorNotice';
 import { FormEvent, Fragment, useEffect, useMemo, useRef, useState } from 'react';
@@ -189,7 +190,7 @@ function KnowledgeApp() {
     setMode('new');
   };
 
-  const tree = (parent: string | null, depth: number): JSX.Element[] =>
+  const tree = (parent: string | null, depth: number): React.JSX.Element[] =>
     (children.get(parent) || []).map((page) => {
       const kids = children.get(page.id) || [];
       const closed = collapsed.has(page.id);
