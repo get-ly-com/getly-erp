@@ -329,6 +329,34 @@ function Matrix({ fw, onEdit }: { fw: Framework; onEdit: (i: Item) => void }) {
   const sx = nine ? [11 / 3, 19 / 3] : [xm];
   const sy = nine ? [11 / 3, 19 / 3] : [ym];
   const midX = ((xm - x0) / (x1 - x0)) * 100; const midY = ((ym - y0) / (y1 - y0)) * 100;
+
+  // Every dot gets a number (matching the table below). Dots on the same spot are fanned out a little, and a name is
+  // printed only where it has room: biggest items first, skipping any label that would cover one already placed.
+  const cx = (v: number) => Math.min(96, Math.max(4, ((v - x0) / (x1 - x0)) * 100));
+  const cy = (v: number) => Math.min(96, Math.max(4, ((v - y0) / (y1 - y0)) * 100));
+  const spots = new Map<string, number>();
+  pts.forEach((p) => { const k = `${cx(Number(p.score)).toFixed(1)}|${cy(Number(p.score2)).toFixed(1)}`; spots.set(k, (spots.get(k) || 0) + 1); });
+  const seen = new Map<string, number>();
+  const placed = pts.map((p, idx) => {
+    let x = cx(Number(p.score)); let y = cy(Number(p.score2));
+    const k = `${x.toFixed(1)}|${y.toFixed(1)}`; const m = spots.get(k) || 1;
+    if (m > 1) {
+      const j = seen.get(k) || 0; seen.set(k, j + 1);
+      const a = (2 * Math.PI * j) / m;
+      x = Math.min(97, Math.max(3, x + Math.cos(a) * Math.min(6, 1.5 * m)));
+      y = Math.min(96, Math.max(4, y + Math.sin(a) * Math.min(9, 2.4 * m)));
+    }
+    return { p, n: idx + 1, x, y, label: false, left: x > 72 };
+  });
+  const boxes: [number, number, number, number][] = [];
+  [...placed].sort((a, b) => Math.abs(Number(b.p.score)) - Math.abs(Number(a.p.score))).forEach((d) => {
+    const w = 24; const h = 7;
+    const box: [number, number, number, number] = d.left ? [d.x - w - 2, d.y - h / 2, d.x - 2, d.y + h / 2] : [d.x + 2, d.y - h / 2, d.x + w + 2, d.y + h / 2];
+    const hits = boxes.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1])
+      || placed.some((o) => o !== d && o.x > box[0] && o.x < box[2] && o.y > box[1] && o.y < box[3]);
+    if (!hits) { d.label = true; boxes.push(box); }
+  });
+  const numberOf = new Map(placed.map((d) => [d.p.id, d.n]));
   return (
     <div className="stack">
       <div className={f.matrixWrap}>
@@ -352,10 +380,11 @@ function Matrix({ fw, onEdit }: { fw: Framework; onEdit: (i: Item) => void }) {
           )}
           {sx.map((v) => <div key={`x${v}`} className={f.split} style={{ left: px(v), top: 0, bottom: 0, width: 1 }} />)}
           {sy.map((v) => <div key={`y${v}`} className={f.split} style={{ bottom: py(v), left: 0, right: 0, height: 1 }} />)}
-          {pts.map((p) => (
-            <button key={p.id} type="button" className={`${f.dot} ${p.extra?.new ? f.ghost : ''}`} style={{ left: px(Number(p.score)), bottom: py(Number(p.score2)) }}
-              title={`${p.title}: ${fmt(p.score)} / ${fmt(p.score2)}${p.extra?.new ? ' (new, too early to measure growth)' : ''}`} onClick={() => fw.can_edit && onEdit(p)}>
-              <i /><span>{p.title}</span>
+          {placed.map(({ p, n, x, y, label, left }) => (
+            <button key={p.id} type="button" className={`${f.dot} ${p.extra?.new ? f.ghost : ''} ${left ? f.flip : ''}`} style={{ left: `${x}%`, bottom: `${y}%` }}
+              title={`${n}. ${p.title}: ${fmt(p.score)} / ${fmt(p.score2)}${p.extra?.new ? ' (new, too early to measure growth)' : ''}`}
+              aria-label={`${n}. ${p.title}`} onClick={() => fw.can_edit && onEdit(p)}>
+              <i aria-hidden="true">{n}</i>{label && <span aria-hidden="true">{p.title}</span>}
             </button>
           ))}
         </div>
@@ -364,10 +393,10 @@ function Matrix({ fw, onEdit }: { fw: Framework; onEdit: (i: Item) => void }) {
       {pts.some((p) => p.extra?.new) && <p className="muted small">Dashed dots are new lines with no earlier sales to compare, so they sit on the middle line until there is a year of history.</p>}
       {fw.items.length === 0 ? <p className="muted small">Nothing placed yet. Add the suggestions below or your own items.</p> : (
         <div className="table-wrap"><table>
-          <thead><tr><th>Item</th><th className="num">{fw.x_label}</th><th className="num">{fw.y_label}</th><th>Note</th></tr></thead>
+          <thead><tr><th className="num">#</th><th>Item</th><th className="num">{fw.x_label}</th><th className="num">{fw.y_label}</th><th>Note</th></tr></thead>
           <tbody>{fw.items.map((i) => (
             <tr key={i.id} onClick={() => fw.can_edit && onEdit(i)} style={fw.can_edit ? { cursor: 'pointer' } : undefined}>
-              <td>{i.title}</td><td className="num">{fmt(i.score)}</td><td className="num">{fmt(i.score2)}</td><td className="wrap small muted">{i.note}</td>
+              <td className="num muted">{numberOf.get(i.id) ?? ''}</td><td>{i.title}</td><td className="num">{fmt(i.score)}</td><td className="num">{fmt(i.score2)}</td><td className="wrap small muted">{i.note}</td>
             </tr>))}
           </tbody>
         </table></div>
