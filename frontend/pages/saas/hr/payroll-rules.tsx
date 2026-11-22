@@ -811,7 +811,8 @@ function ProfileForm({ row, packs, onClose, onSaved }: { row: any; packs: any[];
     other_allowance: blank(profile.other_allowance), regular_deduction: blank(profile.regular_deduction),
     regular_deduction_label: blank(profile.regular_deduction_label), tax_code: blank(profile.tax_code), filing_status: profile.filing_status || 'single',
     extra_withholding: blank(profile.extra_withholding), state_rate: blank(profile.state_rate), national_id: blank(profile.national_id),
-    bank_name: blank(profile.bank_name), bank_code: blank(profile.bank_code), iban: blank(profile.iban)
+    bank_name: blank(profile.bank_name), bank_code: blank(profile.bank_code), iban: blank(profile.iban),
+    home_address: blank(profile.home_address), home_postcode: blank(profile.home_postcode)
   });
   const [error, setError] = useState('');
   const set = (field: string, value: any) => setForm({ ...form, [field]: value });
@@ -966,6 +967,17 @@ function ProfileForm({ row, packs, onClose, onSaved }: { row: any; packs: any[];
               <label>Date of birth<input type="date" value={taxOpts.gb_birth_date ?? ''} onChange={(e) => setOpt('gb_birth_date', e.target.value)} />
                 <span className={s.fieldHint}>Needed on the FPS when there is no National Insurance number</span></label>
               <label>National Insurance category letter<input maxLength={1} placeholder="A" value={taxOpts.gb_ni_letter ?? ''} onChange={(e) => setOpt('gb_ni_letter', e.target.value.toUpperCase())} /></label>
+              <label>Starter declaration
+                <select value={taxOpts.gb_start_dec ?? ''} onChange={(e) => setOpt('gb_start_dec', e.target.value)}>
+                  <option value="">Not a new starter / not given</option>
+                  <option value="A">A: first job since 6 April, no benefits or pension</option>
+                  <option value="B">B: now only job, had another job or benefits since 6 April</option>
+                  <option value="C">C: has another job or a pension</option>
+                </select>
+                <span className={s.fieldHint}>From their starter checklist (or P45). HMRC needs it on the first FPS</span></label>
+              <label>Home address<textarea rows={3} maxLength={160} value={form.home_address} onChange={(e) => set('home_address', e.target.value)} placeholder={'1 High Street\nLeeds'} />
+                <span className={s.fieldHint}>One line each; HMRC needs two lines for starters and people with no NI number</span></label>
+              <label>Postcode<input maxLength={10} value={form.home_postcode} onChange={(e) => set('home_postcode', e.target.value.toUpperCase())} /></label>
             </div>
           </div>
         )}

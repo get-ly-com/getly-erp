@@ -40,7 +40,22 @@ export function buildFps(d: any): { xml: string; problems: FpsProblem[]; people:
     if (nino && !NINO.test(nino)) problems.push({ who, problem: `National Insurance number ${nino} doesn't look right.` });
     if (!g.gender) problems.push({ who, problem: 'Gender (M or F, as HMRC records it) is missing in the payroll details.' });
     if (!g.hours_band) problems.push({ who, problem: 'Hours worked band (A to E) is missing in the payroll details.' });
-    if (!nino && !g.birth_date) problems.push({ who, problem: 'With no National Insurance number HMRC needs the date of birth and address.' });
+    // HMRC business rules (FullPaymentSubmission-2027-v1-0.sch)
+    if (!g.birth_date) problems.push({ who, problem: 'Date of birth is missing: HMRC needs it for everyone paid as an individual.' });
+    else if (g.birth_date > new Date().toISOString().slice(0, 10)) problems.push({ who, problem: 'Date of birth is in the future.' });
+    const lines = String(g.address || '').split(/\r?\n|,/).map((l) => l.replace(/[^A-Za-z0-9 .,\-()/=!"%&*;<>'+:?]/g, '').trim().slice(0, 35)).filter((l) => /^[A-Za-z0-9]/.test(l)).slice(0, 4);
+    const postcode = String(g.postcode || '').toUpperCase().replace(/[^A-Z0-9 ]/g, '').trim().slice(0, 10);
+    const validNino = !!nino && NINO.test(nino);
+    if ((!validNino || r.starter) && lines.length < 2)
+      problems.push({ who, problem: `${r.starter ? 'A new starter' : 'With no National Insurance number, the person'} needs at least two address lines in the payroll details.` });
+    if (r.starter && !['A', 'B', 'C'].includes(g.start_dec || ''))
+      problems.push({ who, problem: 'A new starter needs the starter declaration (A, B or C from their starter checklist) in the payroll details.' });
+    const letter = String(g.ni_letter || 'A').toUpperCase();
+    if (['B', 'E', 'I', 'T'].includes(letter) && g.gender === 'M') problems.push({ who, problem: `NI category letter ${letter} is for women only.` });
+    if (['B', 'E', 'I', 'T'].includes(letter) && g.birth_date && g.birth_date > '1961-04-05') problems.push({ who, problem: `NI category letter ${letter} is only for people born on or before 5 April 1961.` });
+    if (['F', 'I', 'L', 'S', 'N', 'E', 'D'].includes(letter)) problems.push({ who, problem: `NI category letter ${letter} (freeport, investment zone or veteran) also needs the workplace postcode, which this file does not send yet.` });
+    if (r.starter && r.start_date && r.start_date > new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10)) problems.push({ who, problem: 'Start date is more than 30 days ahead.' });
+    if (r.leaver && r.end_date && r.end_date > new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10)) problems.push({ who, problem: 'Leaving date is more than 30 days ahead.' });
     const code = String(r.tax_code || '1257L').toUpperCase();
     const cm = code.match(CODE);
     if (!cm) problems.push({ who, problem: `Tax code ${code} is not one HMRC accepts.` });
@@ -50,13 +65,14 @@ export function buildFps(d: any): { xml: string; problems: FpsProblem[]; people:
     return [
       '<Employee>',
       '<EmployeeDetails>',
-      nino && NINO.test(nino) ? el('NINO', nino) : '',
+      validNino ? el('NINO', nino) : '',
       '<Name>', el('Fore', cleanName(r.first_name, true) || 'X'), el('Sur', cleanName(r.last_name, false) || 'X'), '</Name>',
+      lines.length ? `<Address>${lines.map((l) => el('Line', l)).join('')}${postcode ? el('UKPostcode', postcode) : ''}</Address>` : '',
       g.birth_date ? el('BirthDate', g.birth_date) : '',
       el('Gender', g.gender === 'F' ? 'F' : 'M'),
       '</EmployeeDetails>',
       '<Employment>',
-      r.starter ? `<Starter>${el('StartDate', r.start_date)}</Starter>` : '',
+      r.starter ? `<Starter>${el('StartDate', r.start_date)}${['A', 'B', 'C'].includes(g.start_dec || '') ? el('StartDec', g.start_dec) : ''}</Starter>` : '',
       el('PayId', String(r.employee_number)),
       r.leaver && r.end_date ? el('LeavingDate', r.end_date) : '',
       '<FiguresToDate>', el('TaxablePay', money(Math.max(Number(g.taxable_pay_td), 0))), el('TotalTax', money(g.total_tax_td)), '</FiguresToDate>',
@@ -69,7 +85,7 @@ export function buildFps(d: any): { xml: string; problems: FpsProblem[]; people:
       el('TaxDeductedOrRefunded', money(r.income_tax)),
       '</Payment>',
       '<NIlettersAndValues>',
-      el('NIletter', g.ni_letter || 'A'),
+      el('NIletter', letter),
       el('GrossEarningsForNICsInPd', money(r.gross)), el('GrossEarningsForNICsYTD', money(g.ni_gross_td)),
       el('AtLELYTD', whole(g.at_lel_td)), el('LELtoPTYTD', whole(g.lel_to_pt_td)), el('PTtoUELYTD', whole(g.pt_to_uel_td)),
       el('TotalEmpNICInPd', money(Number(g.ni_employee) + Number(g.ni_employer))), el('TotalEmpNICYTD', money(Number(g.ni_employee_td) + Number(g.ni_employer_td))),
