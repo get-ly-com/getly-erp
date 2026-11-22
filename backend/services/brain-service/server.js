@@ -3,6 +3,7 @@ require('dotenv').config();
 if (process.env.AI_ENABLED !== 'true') delete process.env.ANTHROPIC_API_KEY;
 const crypto = require('crypto');
 const express = require('express');
+const helmet = require('helmet');
 
 // The Business Brain. It thinks about the whole company, proposes ideas with evidence, pros, cons
 // and risks, waits for an owner or admin to approve one in the app, then carries out the approved
@@ -30,6 +31,8 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 // Railway terminates TLS in front of the service (the MCP domain is public)
 app.set('trust proxy', 1);
 app.disable('x-powered-by');
+// Standard security headers (HSTS, nosniff, no framing, strict CSP): this service only answers JSON
+app.use(helmet({ contentSecurityPolicy: { directives: { defaultSrc: ["'none'"], frameAncestors: ["'none'"] } } }));
 
 // Only our own messages and the ones the database functions raise (P0001) reach people
 const sendError = (res, error) => {
