@@ -9,8 +9,8 @@
 // The XML is written in canonical form (C14N) from the start, so the bytes hashed are the bytes sent. Server only.
 
 import { createHash, createSign, randomUUID, X509Certificate } from 'crypto';
-import { el, El, serialize } from '@/lib/zatca/xml';
-import { cufe, CufeInput, dianAmount, softwareSecurityCode } from './cufe';
+import { el, serialize, type El } from '@/lib/zatca/xml';
+import { cufe, dianAmount, softwareSecurityCode, type CufeInput } from './cufe';
 
 export const NS = {
   inv: 'urn:oasis:names:specification:ubl:schema:xsd:Invoice-2',
