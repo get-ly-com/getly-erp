@@ -11,6 +11,7 @@ import HrNav from '@/components/HrNav';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
 import PayRunFiles from '@/components/PayRunFiles';
+import FilingSheets from '@/components/FilingSheets';
 import Skeleton, { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import styles from '@/styles/hr.module.css';
@@ -221,6 +222,7 @@ function PayRunApp() {
       )}
       {draft && <p className="muted small">Taxes start from each person&apos;s rule pack in <Link href="/saas/hr/payroll-rules">Payroll rules</Link>, or the flat rates in HR settings. Base pay includes allowances for people on a pack. Change any line to add a bonus or overtime, or to enter the exact tax for that person.</p>}
       {run.lines.length > 0 && run.status !== 'void' && <PayRunFiles run={run} />}
+      {run.lines.length > 0 && <FilingSheets run={run} />}
 
       {editing && <LineForm line={editing} onClose={() => setEditing(null)} onSaved={async () => { await load(); toast.success('Line saved', { detail: fullName(editing.employee) }); }} />}
       {paying && (

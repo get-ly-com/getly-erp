@@ -101,6 +101,22 @@ function List({ initialYear }: { initialYear: string }) {
               {!data.complete && ' The year is not over yet, so these are the figures so far.'} {data.form.note}
             </p>
           )}
+          {data?.w3 && (
+            <section className="card" aria-label="Form W-3 totals">
+              <h2 style={{ margin: '0 0 var(--s-2)', fontSize: 'var(--text-md)' }}>Form W-3 totals</h2>
+              <p className="muted small" style={{ marginTop: 0 }}>The transmittal that goes to the SSA with the W-2s: the sum of every W-2 below ({data.w3.forms} {data.w3.forms === 1 ? 'form' : 'forms'}, box c).</p>
+              <dl className={styles.slipMeta}>
+                <dt>Box 1 wages, tips, other compensation</dt><dd>{cash(data.w3.box1)}</dd>
+                <dt>Box 2 federal income tax withheld</dt><dd>{cash(data.w3.box2)}</dd>
+                <dt>Box 3 social security wages</dt><dd>{cash(data.w3.box3)}</dd>
+                <dt>Box 4 social security tax withheld</dt><dd>{cash(data.w3.box4)}</dd>
+                <dt>Box 5 Medicare wages and tips</dt><dd>{cash(data.w3.box5)}</dd>
+                <dt>Box 6 Medicare tax withheld</dt><dd>{cash(data.w3.box6)}</dd>
+                <dt>Box 16 state wages</dt><dd>{cash(data.w3.box16)}</dd>
+                <dt>Box 17 state income tax</dt><dd>{cash(data.w3.box17)}</dd>
+              </dl>
+            </section>
+          )}
           {!data && !error ? <SkeletonTable rows={4} /> : data && people.length === 0 ? (
             <EmptyState title="No pay in this tax year" line="No approved or paid runs, or pay from a previous payroll, fall in this year for anyone on these rules." />
           ) : data && (

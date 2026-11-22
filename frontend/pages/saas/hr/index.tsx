@@ -6,6 +6,7 @@ import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import { Avatar, Balances, EMPLOYMENT_TYPES, EmployeeForm, LeaveForm, PersonCell, blankEmployee, fullName } from '@/components/HrForms';
 import HrNav from '@/components/HrNav';
+import MyYearEnd from '@/components/MyYearEnd';
 import { ListFieldCells, ListFieldHeads, useListFields } from '@/components/RecordCustomFields';
 import Icon from '@/components/Icon';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
@@ -188,6 +189,7 @@ function PeopleApp() {
                 ))}
               </div>
             )}
+            <MyYearEnd className={styles.chips} />
           </div>
           <Balances rows={me.balances} />
         </div>
