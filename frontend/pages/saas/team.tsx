@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
+import DeleteAccountCard from '@/components/DeleteAccountCard';
 import Icon from '@/components/Icon';
 import Skeleton from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -208,6 +209,7 @@ function TeamApp() {
           </div>
         </div>
       </div>
+      <DeleteAccountCard />
     </div>
   );
 }

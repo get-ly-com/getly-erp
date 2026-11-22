@@ -1,14 +1,17 @@
 import crypto from 'crypto';
 import type { NextApiRequest, NextApiResponse } from 'next';
+import { NativeItem, sendNative } from '@/lib/nativePushSend';
 import { serverRpc } from '@/lib/serverRpc';
 
 // Delivers queued Web Push notifications. The database calls this every minute when something is
 // waiting (marketing.push_dispatch), with the shared secret from Vault. This route keeps no secret
 // of its own: it hands the secret back to claim the batch and the VAPID key to sign it.
 // Encryption is RFC 8291 (aes128gcm) and the sender is identified with VAPID (RFC 8292).
+// Phone app items (kind 'native', migration 1011) go out through Firebase / Apple push in lib/nativePushSend.ts,
+// which does nothing until its keys are in Vercel env vars.
 
-type Item = { id: number; endpoint: string; p256dh: string; auth: string; payload: Record<string, unknown> };
-type Claim = { public_key: string; private_jwk: string | null; subject: string; items: Item[] };
+type Item = { id: number; kind?: 'web'; endpoint: string; p256dh: string; auth: string; payload: Record<string, unknown> };
+type Claim = { public_key: string; private_jwk: string | null; subject: string; items: (Item | NativeItem)[] };
 
 const b64url = (value: Buffer) => value.toString('base64url');
 
@@ -86,19 +89,31 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   if (!claimed.ok) return res.status(claimed.status).json({ error: claimed.error });
   const claim = claimed.data;
   if (!claim.items.length) return res.status(200).json({ sent: 0 });
-  if (!claim.private_jwk) return res.status(503).json({ error: 'Push is not set up' });
 
-  let key: crypto.KeyObject;
-  try {
-    key = crypto.createPrivateKey({ key: JSON.parse(claim.private_jwk), format: 'jwk' });
-  } catch {
-    return res.status(503).json({ error: 'The push key could not be read' });
-  }
+  const web = claim.items.filter((item): item is Item => item.kind !== 'native');
+  const phones = claim.items.filter((item): item is NativeItem => item.kind === 'native');
+  const results: { id: number; ok: boolean; gone?: boolean; status?: string; error?: string }[] = [];
 
-  const results = [];
-  for (let i = 0; i < claim.items.length; i += 10) {
-    results.push(...(await Promise.all(claim.items.slice(i, i + 10).map((item) => deliver(item, key, claim)))));
+  if (web.length) {
+    let key: crypto.KeyObject | null = null;
+    let problem = '';
+    if (!claim.private_jwk) problem = 'Push is not set up';
+    else {
+      try {
+        key = crypto.createPrivateKey({ key: JSON.parse(claim.private_jwk), format: 'jwk' });
+      } catch {
+        problem = 'The push key could not be read';
+      }
+    }
+    if (!key) results.push(...web.map((item) => ({ id: item.id, ok: false, error: problem })));
+    else {
+      for (let i = 0; i < web.length; i += 10) {
+        results.push(...(await Promise.all(web.slice(i, i + 10).map((item) => deliver(item, key!, claim)))));
+      }
+    }
   }
+  results.push(...(await sendNative(phones)));
+
   const finished = await serverRpc('push_finish', { p_secret: secret, p_results: results });
   return res.status(200).json(finished.ok ? finished.data : { sent: results.filter((r) => r.ok).length });
 }
