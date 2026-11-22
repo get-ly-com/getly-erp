@@ -2,12 +2,15 @@
 // Deploy api.get-ly.com, but only after the role access tests pass.
 //   node scripts/deploy.mjs            run the role tests, then deploy to production
 //   node scripts/deploy.mjs --check    run the role tests only
+//   node scripts/deploy.mjs --head     deploy only committed code (clean checkout of HEAD); use this while
+//                                      other sessions have unfinished files in the folder
 //
 // The tests live in the database (migration 486). This asks for a fresh run through
 // public.role_tests_gate(p_key) with the site's public key and the private ROLE_TESTS_KEY from
 // frontend/.env.local: no database password or service key is needed on this machine. If any check fails, nothing is deployed.
 import { execSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -58,8 +61,25 @@ async function main() {
 
   if (process.argv.includes('--check')) return 0;
 
-  console.log('Deploying to production…');
-  execSync('vercel deploy --prod --yes --archive=tgz', { cwd: root, stdio: 'inherit' });
+  if (!process.argv.includes('--head')) {
+    console.log('Deploying to production…');
+    execSync('vercel deploy --prod --yes --archive=tgz', { cwd: root, stdio: 'inherit' });
+    return 0;
+  }
+
+  // --head: deploy only what is committed, from a clean checkout of HEAD, so half-finished files that other
+  // sessions have not committed yet can never break the production build.
+  const dir = mkdtempSync(join(tmpdir(), 'getly-deploy-'));
+  const head = execSync('git rev-parse --short HEAD', { cwd: root }).toString().trim();
+  try {
+    execSync(`git worktree add --detach "${dir}" HEAD`, { cwd: root, stdio: 'ignore' });
+    mkdirSync(join(dir, '.vercel'), { recursive: true });
+    copyFileSync(join(root, '.vercel', 'project.json'), join(dir, '.vercel', 'project.json'));
+    console.log(`Deploying committed HEAD ${head} to production…`);
+    execSync('vercel deploy --prod --yes --archive=tgz', { cwd: dir, stdio: 'inherit' });
+  } finally {
+    try { execSync(`git worktree remove --force "${dir}"`, { cwd: root, stdio: 'ignore' }); } catch { rmSync(dir, { recursive: true, force: true }); }
+  }
   return 0;
 }
 
