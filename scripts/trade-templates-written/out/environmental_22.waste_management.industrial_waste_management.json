@@ -1,0 +1,451 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for your collections",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, covering your industrial waste collections. It is due on {due_date}.\n\nYou can pay online with the link below. If a lift or container on it looks wrong, reply and we will check it against our transfer notes.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\nYour collections carry on as normal.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Friendly payment reminder",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} for your industrial waste collections is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if there is a problem with the invoice so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days, we will stop further collections and may pass the debt to a collection agency.\n\nPlease reply now if there is a problem.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Quick replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this with the driver now.",
+    "Could you send your site name or a transfer note number so I can find it?",
+    "Sorry about that. Here is what we will do: ...",
+    "Good to hear it is sorted. Tell us if you need anything else for your collections."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Will this cost more? Not necessarily. Your quote shows your current costs next to what we propose.",
+    "What about our current contracts? We plan the switch around your notice periods so there is no gap in collections.",
+    "Can you take hazardous streams too? [Say whether included or handled by a partner.]",
+    "How do we get reports? [Your reporting method and how often.]",
+    "Which areas do you cover? [Your area served.]"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. The office is closed now and we will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Agreement renewal coming up",
+  "body": {
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} for industrial waste collections renews on {renewal_date}. If you want to change anything before then, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from everyone at {company}. We hope you have a good day.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How are we doing?",
+   "body": "Hello {name},\n\nCould you take a minute to leave a short review of {company}? Other plant and facilities managers want to know if we lift on time and report clearly. It helps a business like ours a lot.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_customer_service_agreements",
+  "title": "Send: waste service agreement",
+  "body": {
+   "subject": "Your waste service agreement from {company}",
+   "body": "Hello {name},\n\nHere is a summary of the waste service agreement we hold for your site:\n\nCustomer: {f:customer}\nService: {f:service}\nLifts per month: {f:lifts_per_month}\nAnnual value: {f:annual_value}\nDuty of care annex signed: {f:duty_of_care_annex}\nRenewal date: {f:renewal_date}\n\nIf any of this does not match your copy, reply to this email and we will put it right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_duty_of_care_checks",
+  "title": "Send: carrier licence check",
+  "body": {
+   "subject": "Carrier licence check from {company}",
+   "body": "Hello {name},\n\nAs part of our duty of care, here is the carrier licence check we made:\n\nCarrier: {f:carrier}\nLicence number: {f:licence_number}\nLicence expiry: {f:licence_expiry}\nVehicles checked: {f:vehicles_checked}\n\nPlease keep this with your waste records. If anything is wrong, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_site_permit_returns",
+  "title": "Send: site permit tonnage return",
+  "body": {
+   "subject": "Site permit tonnage return from {company}",
+   "body": "Hello {name},\n\nHere is the tonnage return for our permitted site for this quarter:\n\nQuarter: {f:quarter}\nTonnes received: {f:tonnes_received}\nTonnes removed: {f:tonnes_removed}\nSubmitted: {f:submitted}\n\nIf the figures do not match your records, reply to this email and we will go through them.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_skip_and_container_hires",
+  "title": "Send: skip or container hire",
+  "body": {
+   "subject": "Your skip and container hire from {company}",
+   "body": "Hello {name},\n\nHere are the details of the skip or container on your site:\n\nContainer ID: {f:container_id}\nContainer type: {f:container_type}\nPlaced on: {f:placed_on}\nLifts this month: {f:lifts_this_month}\n\nIf you need more lifts or a different container, reply to this email and we will arrange it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_transfer_notes",
+  "title": "Send: waste transfer note",
+  "body": {
+   "subject": "Your waste transfer note from {company}",
+   "body": "Hello {name},\n\nHere is the waste transfer note for your latest collection:\n\nTransfer note number: {f:transfer_note_number}\nCarrier: {f:carrier}\nTransfer date: {f:transfer_date}\nWeight (t): {f:weight_t}\n\nPlease keep this on file with your waste records. If anything is wrong, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_waste_profiles",
+  "title": "Send: waste stream profile",
+  "body": {
+   "subject": "Your waste stream profile from {company}",
+   "body": "Hello {name},\n\nHere is the profile we hold for one of your waste streams. We use it to route the waste to the right outlet:\n\nWaste stream: {f:waste_stream}\nEWC code: {f:ewc_code}\nPhysical form: {f:physical_form}\nAnnual volume (t): {f:annual_volume_t}\n\nIf the stream or volume has changed, reply to this email so we can update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a collection",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for choosing {company} for your industrial waste collections. If anything was not right, reply any time and we will sort it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Cut your waste bill by sorting it at the source",
+   "body": "Hello {name},\n\nWe work with factories and plants that pay several contractors for mixed waste. We walk your site, look at each stream and quote one service with segregation built in.\n\nWhat you get with us:\n- Streams separated at the line: bins and bays set up where the waste is made, labelled for your staff.\n- Value from recyclables: metals, cardboard and plastics sent to outlets that pay or cost less.\n- One invoice, one report: a monthly report by stream and by site.\n- Lifts that match production: collections that follow your shifts and volumes.\n\nReply any time if you have a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new customer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Your collection schedule and waste transfer notes are attached. Please keep the transfer notes on file for at least two years.\n\nReply if you have any questions.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a former customer",
+  "body": {
+   "subject": "Need us to collect again?",
+   "body": "Hello {name},\n\nIt has been a while since we last worked together. If you have waste streams to clear again, mixed, recyclable or general, reply and we will review your site and send a quote.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for choosing us for your collections, {name}. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "Waste collections for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} collects mixed, recyclable and general waste from factories and plants, with segregation set up at the line and one monthly report. Would a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on your industrial waste collections",
+   "body": "Hello {name},\n\nJust following up on my last note about your industrial waste collections. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "arrived",
+  "title": "Driver arrived",
+  "body": {
+   "body": "{company}: {technician} has arrived to lift your containers."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "done",
+  "title": "Collection done, rate us",
+  "body": {
+   "body": "{company}: your containers have been lifted. Thank you, {name}. How did we do? {link}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "missed",
+  "title": "Missed collection",
+  "body": {
+   "body": "{company}: we could not collect today because {reason}. We will come back on {date}."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "on_way",
+  "title": "Driver on the way",
+  "body": {
+   "body": "{company}: {technician} is on the way to lift your containers and should arrive around {eta}."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Collection day",
+  "body": {
+   "body": "{company}: collection at {site} is on {date}. Please leave the containers clear and easy to reach."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nAs always, tell us if your production or waste volumes change.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nOffer ends {end_date}. Reply to this email to add it to your collections.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about your quote?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. We can change container sizes, streams or lift days to fit your production.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} is attached, with the containers, streams and lift schedule we suggest. It is valid until {valid_until}.\n\nReply or click accept to go ahead and we will book your first collection.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Collection booked",
+  "body": {
+   "subject": "Your collection is booked for {date}",
+   "body": "Hello {name},\n\nYour collection is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\nPlease have the container lids closed, labels on and the access clear.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Could not collect",
+  "body": {
+   "subject": "We could not collect today",
+   "body": "Hello {name},\n\nOur driver called for your booked collection at {time} today but could not collect. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Pick a day that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Collection reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please have the container lids closed, labels on and the access clear.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your collection is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: our driver will be with you at {time} today. Please have the containers ready."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "cancel",
+  "title": "Plan cancelled",
+  "body": {
+   "subject": "Your waste service plan has been cancelled",
+   "body": "Hello {name},\n\nYour {plan} waste service plan ends on {end_date}. We will arrange to pick up our containers after that if any are on site. We are sorry to see you go; reply to tell us why if you have a moment.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "failed",
+  "title": "Payment failed",
+  "body": {
+   "subject": "We could not take your payment",
+   "body": "Hello {name},\n\nYour payment for your {plan} waste service plan did not go through. Please update your card here so your collections carry on: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "plan_change",
+  "title": "Plan changed",
+  "body": {
+   "subject": "Your {company} plan has changed",
+   "body": "Hi {name},\n\nYour waste service plan with {company} is now {plan} at {amount}.\n\nThank you for staying with us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "renewal",
+  "title": "Renewal notice",
+  "body": {
+   "subject": "Your plan renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour {plan} waste service plan renews on {renewal_date} for {amount}. You do not need to do anything; your collections carry on as normal.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "trial_ending",
+  "title": "Trial ending",
+  "body": {
+   "subject": "Your trial ends on {end_date}",
+   "body": "Hi {name},\n\nYour trial of the {plan} waste service plan with {company} ends on {end_date}. After that it carries on at {amount}. You do not need to do anything to keep your collections.\n\nIf you would rather not continue, you can cancel before then.\n\n{company}"
+  }
+ }
+]

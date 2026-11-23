@@ -1,0 +1,333 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for grid management services",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} covers the control room support and grid services delivered in the period. Payment is due on {due_date}.\n\nYou can pay online with the link below. If any line does not match your records, reply and we will check it against the service schedule in your contract.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. The balance on your account is now {balance}.\n\nPlease keep this email for your records.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Invoice due soon",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total}, covering the control room support and grid services delivered in the period, is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this note.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please arrange payment today.\n\nIf something on the invoice is holding it up, such as hours of cover not delivered or a service report you have not received, reply and tell us so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice before collection",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days, we will pause non-urgent support work and may pass the debt to a collection agency.\n\nIf you have already paid, or want to agree a payment plan, reply to this email now.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Usage alert",
+  "body": {
+   "body": "{company}: load on your network this month was {pct}% above normal. Please review feeders near their limits."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now.",
+    "Could you send the incident or switching reference so I can check?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Glad that is sorted. Anything else for the control room?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Does this replace our control system? Not necessarily. We can work alongside your existing systems. We cover this in the walkthrough.",
+    "Can you cover nights and weekends? Our support hours are [your support hours]. Tell us what cover you need.",
+    "What will it cost? It depends on network size, service hours and the systems involved. We give you a written figure after we have looked at your details. Typical work starts from [your starting price].",
+    "Do you cover our area? We work across [your service area]. If your network is outside it, tell us in the form and we will say honestly whether we can help."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our service desk is closed now. We will reply when we open at {open_time}. For a live network incident, use [your control room support line]."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Grid services agreement renewal coming up",
+  "body": {
+   "subject": "Your grid services agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour grid services agreement with {company} renews on {renewal_date}.\n\nIf you want to change the support hours, the systems covered or the escalation contacts before then, reply to this email and we will go through it with you. If nothing needs to change, you do not need to do anything.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from everyone at {company}. Thank you for working with us on your network. We hope you get some time away from the control room today.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask a network operator for a review",
+  "body": {
+   "subject": "How did the setup of your control room support go?",
+   "body": "Hello {name},\n\nNow that your control room support is running, would you take two minutes to write a short review of {company}?\n\nYour honest view helps other network operators decide who to trust with their control room. It helps a small team like ours a lot.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_balancing_service_contracts",
+  "title": "Send: balancing service contract",
+  "body": {
+   "subject": "Your balancing service contract summary",
+   "body": "Hello {name},\n\nHere is a summary of your balancing service contract with us, as we hold it on file:\n\nProvider: {f:party}\nContract type: {f:contract_type}\nContracted MW: {f:contracted_mw}\nAnnual value: {f:annual_value}\nStart date: {f:starts_on}\nExpiry date: {f:expires_on}\nNotice period: {f:notice_period}\nAuto renews: {f:auto_renews}\n\nIf any of this does not match your copy, reply to this email and we will correct our records.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_operator_certification",
+  "title": "Send: operator certification",
+  "body": {
+   "subject": "Operator certification on file at {company}",
+   "body": "Hello {name},\n\nHere is the operator certification we hold on file for your team member:\n\nOperator: {f:operator}\nCertification: {f:certification}\nExpires: {f:expires}\nCE (hours): {f:ce_hours}\n\nIf the certificate has been renewed or any detail is wrong, reply with the new details and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after go-live",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for trusting us to support your control room. We hope everything went as you expected.\n\nIf anything is not right, reply to this email and we will deal with it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "See faults sooner and get customers back on supply faster",
+   "body": "Hello {name},\n\nWe support network operators and municipal utilities with outages, switching and load. Book a walkthrough of how we work with your control room.\n\nWhat you get:\n- Faults found faster: network monitoring shows where a fault sits, so crews go to the right section.\n- Switching planned ahead: sequences prepared and checked before crews arrive.\n- Planned work coordinated: outage requests from field teams scheduled to avoid overlaps.\n- Reports for your regulator: outage records kept ready for [your regulator].\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome a new network operator",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nWelcome to {company}. Our support for your control room starts on {start_date}.\n\nBefore then we will agree the support hours, the escalation contacts and how we connect to your existing systems. Please send your current switching and outage procedures.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past network operator",
+  "body": {
+   "subject": "It has been a while, {name}",
+   "body": "Hello {name},\n\nIt has been a while since we last worked together on support for your control room. Since then we have added [what is new, for example new fault location tools or regulator reports].\n\nIf you have something coming up, reply and we can talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for trusting us with your control room, {name}. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. At {company} we support control rooms with fault location, switching plans and outage reporting for network operators like {lead_company}.\n\nWould a short call this week help to see whether it fits?"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on my note",
+   "body": "Hello {name},\n\nI am following up on my last email about faster fault finding and restoration. If now is not the right time, reply and tell me when to check back."
+  }
+ },
+ {
+  "module_key": "iot",
+  "kind": "sms",
+  "key": "outage",
+  "title": "Planned outage notice",
+  "body": {
+   "body": "{company}: planned switching on {date} from {from} to {to}. Customers on the affected section may lose supply during this window."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly news",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what has been happening at {company} this month: {news}.\n\nIf you want a walkthrough of a new feature with your control room team, reply and we will book it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply to this email to book a control room walkthrough.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you have any questions about quote {quote_no} for your grid management services.\n\nIf the support hours or systems covered need to change, tell me and I will revise it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote {quote_no} from {company}",
+   "body": "Hello {name},\n\nThank you for sending your details. Quote {quote_no} for your grid management services comes to {total} and is attached. It is valid until {valid_until}.\n\nTo go ahead, click accept or reply to this email. We will then agree the start date and the connection to your systems.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Control room walkthrough confirmed",
+  "body": {
+   "subject": "Your control room walkthrough is booked for {date}",
+   "body": "Hello {name},\n\nYour control room walkthrough is booked for {date} at {time}. Please have a shift lead available to show us your current tools.\n\nUse the link below to add it to your calendar or to change the time."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed control room walkthrough",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had your control room walkthrough booked for {time} today, but we could not reach anyone at your control room.\n\nWould you like to book another time? Reply with a day that suits you."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. A regular review keeps switching plans and contacts up to date.\n\nPick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Control room walkthrough reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please have a shift lead available to show us your current tools.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder, your control room walkthrough is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today for your control room walkthrough."
+  }
+ }
+]

@@ -1,0 +1,411 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached. It covers the network work and support listed on it and is due on {due_date}.\n\nYou can pay online with the link below. If anything on it does not match what we agreed, reply and we will look at it.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\nKeep this email for your records.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due {due_date}",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this. If your finance team needs a PO number or a copy of the invoice, just reply.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease arrange payment today. If there is a problem with the invoice or the network work, reply and tell us so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}), despite our earlier reminders.\n\nIf it is not paid within 7 days, we will pause further network changes and support and may pass the debt to a collection agency. We would much rather settle this with you directly, so please pay or reply today.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now and will come back to you shortly.",
+    "Could you send me your site name or ticket number so I can check the details?",
+    "Sorry for the trouble. Here is what we will do next: [steps].",
+    "Glad that is sorted. Is there anything else on your side we should look at?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Do we need new equipment? Not always. We check first whether your current firewalls and switches can be reconfigured.",
+    "Will the internet go down during the work? We plan changes for [your quiet hours] so staff are not disrupted.",
+    "What does it cost? [your pricing]. Any equipment is quoted separately.",
+    "Which areas do you cover? [your service area].",
+    "Can you look after several branches? Yes. We can connect and secure sites across [your coverage]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. We are closed now and will reply when we open at {open_time}. If your network is down, call our support line."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "incident",
+  "title": "Incident update",
+  "body": {
+   "body": "{company}: we are working on an issue affecting {service}. Your firewall rules are unchanged. Next update by {time}."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Ticket resolved",
+  "body": {
+   "body": "{company}: ticket {ref} is resolved. The change has been tested on your network. Reply to this message if it comes back."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Renewal coming up",
+  "body": {
+   "subject": "Your managed firewall agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour managed firewall agreement with {company} renews on {renewal_date}.\n\nYour firewall support and monitoring carry on as they are. If you want to change the scope or the contacts before then, reply to this email and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. Thank you for working with us this year.\n\nBest wishes,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "Would you review our network work?",
+   "body": "Hello {name},\n\nWould you take a minute to write a short review of {company}? A line on how the firewall install or network change went is enough.\n\nBuyers in security rely on word of mouth, so an honest review from a client helps us a lot. Thank you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_managed_firewall_and_support_contracts",
+  "title": "Send: managed firewall and support contract",
+  "body": {
+   "subject": "Your managed firewall contract details from {company}",
+   "body": "Hello {name},\n\nHere is a summary of your managed firewall and support contract with us:\n\nClient or vendor: {f:counterparty}\nContract: {f:contract}\nTotal value: {f:total_value}\nStart date: {f:starts_on}\nExpiry date: {f:expires_on}\nBreak notice: {f:break_notice}\nAuto renews: {f:auto_renews}\nKey terms: {f:key_terms}\n\nIf any of this looks wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_network_segmentation_tests",
+  "title": "Send: network segmentation test",
+  "body": {
+   "subject": "Your network segmentation test results from {company}",
+   "body": "Hello {name},\n\nHere are the results of the segmentation test on your network. We checked whether traffic can cross between areas that should be kept apart.\n\nSegment: {f:segment}\nTest date: {f:test_date}\nPaths tested: {f:paths_tested}\nUnexpected paths: {f:unexpected_paths}\n\nAny unexpected path is a route we will close. If any of this looks wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after project",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for choosing us for your network project. Your firewall settings and network diagram are saved in your account.\n\nIf anything does not look right, or a question comes up later, reply any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Lock down your office network and remote access",
+   "body": "Hello {name},\n\nWe work with businesses whose offices, shops and sites connect to each other and to staff at home. We review the network, secure it and keep watch, so one weak device cannot open the door to everything.\n\nWhat you get with us:\n- Firewalls looked after: business firewalls set up, updated and reviewed on a schedule.\n- Network split by risk: guests, cameras, tills and office systems kept apart so one cannot reach another.\n- Safe remote access: staff connect from home with multi-factor login.\n- Proper Wi-Fi: staff and guest Wi-Fi separated and encrypted.\n- Alerts that reach a person: suspicious traffic flagged to our team during [your monitoring hours].\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new Client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Your account is set up.\n\nBelow you will find your onboarding plan for the network review, your named support contact and our status page. Our first step is a walk-through of your sites, firewalls and Wi-Fi.\n\nReply to this email with any questions.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed Client",
+  "body": {
+   "subject": "Time for a fresh look at your network?",
+   "body": "Hello {name},\n\nIt has been a while since we last worked together. Networks change quickly: new sites, new staff at home, new devices on the Wi-Fi. A short review will show whether your firewall rules still fit.\n\nIf it would help, we can start with a short call to see what has changed on your side.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks, {name}. Your network work is complete. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} secures office and branch networks, from firewalls and Wi-Fi to remote access, so one weak device cannot reach everything.\n\nWould a 20 minute call this week be useful? No slides, just a look at where you are.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nJust following up on my last note about securing your network. If now is not the right time, reply and I will check back in a few months.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "arrived",
+  "title": "Engineer arrived",
+  "body": {
+   "body": "{company}: {technician} has arrived on site for your firewall and network visit."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "done",
+  "title": "Job done, rate us",
+  "body": {
+   "body": "{company}: your firewall and network visit is finished. Thank you, {name}. Your network is back in normal use. How did we do? {link}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "on_way",
+  "title": "Engineer on the way",
+  "body": {
+   "body": "{company}: {technician} is on the way to your site and should arrive around {eta}."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "This month from {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nWe also share any firewall or router updates that need attention.\n\nIf you want us to look at any of this for your own setup, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply to this email to book a network review.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. We can change the scope, the number of sites or the equipment list.\n\nReply here or we can talk it through on a short call.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your network security quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached. Equipment is listed separately so you can see what is reused and what is new.\n\nIt is valid until {valid_until}. Reply or click accept to go ahead, and we will confirm a start date.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "Your network visit is booked for {date}",
+   "body": "Hello {name},\n\nYour network visit is booked for {date} at {time}. Please make sure someone can give our engineer access to the comms cabinet.\n\nAdd it to your calendar with the link below. To change the time, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed booking",
+  "body": {
+   "subject": "We missed you at {time} today",
+   "body": "Hello {name},\n\nWe had your network visit booked for {time} today but could not reach you. Would you like to pick another time? Reply to this email and we will find one.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Regular reviews keep firewall rules tidy and catch changes nobody recorded.\n\nChoose a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please have someone available with access to your network equipment.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder, your network visit is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: your network visit starts at {time} today. Please make sure the comms room is accessible."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "cancel",
+  "title": "Cancellation confirmed",
+  "body": {
+   "subject": "Your managed network plan has been cancelled",
+   "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. Firewall monitoring and support stop on that date. Your configuration backups stay in your account.\n\nWe are sorry to see you go. If you have a moment, reply and tell us why.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "failed",
+  "title": "Payment failed",
+  "body": {
+   "subject": "We could not take your payment",
+   "body": "Hello {name},\n\nYour payment for {plan} did not go through. Please update your card here: {link}\n\nMonitoring and support carry on for now, but please update the card soon so nothing is interrupted.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "plan_change",
+  "title": "Plan changed",
+  "body": {
+   "subject": "Your {company} plan has changed",
+   "body": "Hi {name},\n\nYour plan with {company} is now {plan} at {amount}. The sites and devices we cover are updated to match.\n\nThank you for staying with us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "renewal",
+  "title": "Renewal notice",
+  "body": {
+   "subject": "Your plan renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. You do not need to do anything. Firewall monitoring and support carry on as normal.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "trial_ending",
+  "title": "Trial ending",
+  "body": {
+   "subject": "Your trial ends on {end_date}",
+   "body": "Hi {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it carries on at {amount}, and you do not need to do anything to keep it.\n\nDuring the trial we have been watching your network traffic and firewall alerts. If you would rather not continue, you can cancel before then.\n\n{company}"
+  }
+ }
+]

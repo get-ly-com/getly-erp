@@ -1,0 +1,370 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Equipment invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for the equipment supplied or rented. It is due on {due_date}.\n\nYou can pay online with the link below.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Equipment payment received",
+  "body": {
+   "subject": "Payment in for invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have received {amount} on {date} for invoice {invoice_no}. Your account balance is now {balance}.\n\nThank you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Equipment invoice due soon",
+  "body": {
+   "subject": "Invoice {invoice_no} is due {due_date}",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf you have paid it already, thank you, and please ignore this note.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Equipment invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} has passed its due date",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date}. It is now {days_overdue} days overdue.\n\nPlease pay today. If a line does not match your purchase order or delivery note, reply and we will look at it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on equipment invoice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have still not had payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause further work and may pass the debt to collection.\n\nIf there is a query holding it up, reply today.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Parts desk replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking stock and dispatch now.",
+    "Could you send your order number or part number so I can check?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Good, that is sorted. Do you need any other parts?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Buyer questions about our equipment",
+  "body": {
+   "replies": [
+    "Are your parts certified? Yes. They come with [your certificates].",
+    "Can you match an old part? Send us drawings or photos and we will check.",
+    "Do you ship to remote sites? Yes, to [your delivery areas].",
+    "What are your payment terms? [your payment terms]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Parts office closed reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our parts office is closed and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Supply agreement renewal",
+  "body": {
+   "subject": "Your supply agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour equipment supply or rental agreement with {company} renews on {renewal_date}.\n\nIf the parts or units you need are changing, reply before then and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday note",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nAll of us at {company}, from the warehouse to the workshop, wish you a happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask a buyer for feedback",
+  "body": {
+   "subject": "How was the equipment we sent?",
+   "body": "Hello {name},\n\nCould you tell us how the last equipment we supplied has worked out? Was it the right spec, with the papers you needed, on time? Your answer helps us get the next order right.\n\nJust reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_equipment_supply_and_rental_agreements",
+  "title": "Send: supply agreement summary",
+  "body": {
+   "subject": "Your equipment agreement summary",
+   "body": "Hello {name},\n\nHere is a summary of the equipment supply or rental agreement we hold with you:\n\nCustomer: {f:customer}\nContract type: {f:contract_type}\nAnnual value: {f:annual_value}\nEffective from: {f:effective_from}\nRenewal due: {f:renewal_due}\nScope and service levels: {f:key_terms}\nNotice period: {f:notice}\nWarranty months: {f:warranty_months}\n\nPlease check it against your signed copy. If anything is different, reply and we will fix it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_equipment_warranty_claims",
+  "title": "Send: warranty claim status",
+  "body": {
+   "subject": "Your warranty claim status",
+   "body": "Hello {name},\n\nHere is where your warranty claim on the unit stands:\n\nUnit: {f:unit}\nCustomer: {f:customer}\nFailure: {f:failure}\nDate: {f:dated}\nClaim value: {f:claim_value}\nAccepted: {f:accepted}\n\nIf you have more photos, test results or details to add, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_rental_out",
+  "title": "Send: rental dispatch record",
+  "body": {
+   "subject": "Rental unit shipped to you",
+   "body": "Hello {name},\n\nThe rental unit has gone out to you. Here are the details:\n\nOperator: {f:operator}\nSerial: {f:serial}\nDate shipped: {f:shipped}\nDays: {f:days}\nDay rate: {f:day_rate}\n\nPlease check the serial number when it arrives. If anything does not match, reply and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after an order",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for your order. If any part did not arrive as you expected, or the papers are missing, reply and we will put it right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome to a buyer",
+  "body": {
+   "subject": "The right part at the wellsite before the rig waits",
+   "body": "Hello {name},\n\nWe supply wellhead gear, valves, pumps and tubulars to operators and drilling contractors. Send your list and we will quote with lead times.\n\nWhat you get:\n- Stock status on every line: you see what is on the shelf.\n- Test papers: material and pressure test certificates with the parts.\n- Checked to spec: our engineers confirm pressure class and sizes.\n- Urgent dispatch: express shipping when a rig is waiting.\n\nReply with any question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome a new customer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Every part we ship comes with its material and pressure test papers.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Reconnect with a past customer",
+  "body": {
+   "subject": "Parts and rentals from {company}",
+   "body": "Hello {name},\n\nIt has been a while since your last order with us. If you have wells or repairs coming up, send your parts list and we will quote it."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for your order, {name}. Reply here if you need anything else."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a buyer",
+  "body": {
+   "subject": "Wellsite equipment for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} supplies and rents wellhead gear, valves, pumps and tubulars. Would a short call this week help to see if we can cover your parts list?"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Follow-up to a buyer",
+  "body": {
+   "subject": "Following up on your parts needs",
+   "body": "Hello {name},\n\nFollowing up on my note about our equipment. If you have nothing to order yet, reply and I will get in touch later."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "arrived",
+  "title": "Field technician arrived",
+  "body": {
+   "body": "{company}: {technician} has arrived on site to work on your equipment."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "done",
+  "title": "Field service done, rate us",
+  "body": {
+   "body": "{company}: the work on your equipment is done. Thank you, {name}. How did we do? {link}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "on_way",
+  "title": "Field technician on the way",
+  "body": {
+   "body": "{company}: {technician} is heading to your site and should be there around {eta}."
+  }
+ },
+ {
+  "module_key": "governance",
+  "kind": "sms",
+  "key": "alert",
+  "title": "Equipment safety alert",
+  "body": {
+   "body": "{company} SAFETY: {message}. Follow your supervisor's instructions."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly equipment update",
+  "body": {
+   "subject": "Equipment news from {company}",
+   "body": "Hello {name},\n\nHere is what is new in our stock and rental fleet this month: {news}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Equipment offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply with your parts list to take it up.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Equipment offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Questions on quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had questions on quote {quote_no}. We can change parts or quantities to fit your spec."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Equipment quote sent",
+  "body": {
+   "subject": "Your equipment quote from {company}",
+   "body": "Hello {name},\n\nThanks for your parts list. Quote {quote_no} for {total} is attached and is valid until {valid_until}. Reply or click accept to go ahead."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Price list notice",
+  "body": {
+   "body": "{company}: our new price list starts {date}. Order before then at current prices."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Delivery or collection booked",
+  "body": {
+   "subject": "Your equipment is booked for {date}",
+   "body": "Hello {name},\n\nYour equipment delivery or collection is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed visit",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had you down for {time} today. Would you like to set another time?"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time for the next service",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nYour equipment is due its next {service}. Book a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Service reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} with {company} on {date} at {time}.\n\nTo change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your equipment visit is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: we will see you at {time} today."
+  }
+ }
+]

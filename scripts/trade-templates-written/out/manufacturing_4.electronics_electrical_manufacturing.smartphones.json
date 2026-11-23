@@ -1,0 +1,334 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for handsets",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for your handsets. It is due on {due_date}.\n\nYou can pay online with the link below. Please quote the invoice number or your PO when you pay.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Handset payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThanks, we received {amount} on {date} for invoice {invoice_no}. Your balance is now {balance}.\n\nNothing more is needed on this invoice.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Handset invoice due soon",
+  "body": {
+   "subject": "Invoice {invoice_no} is due soon",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Handset invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today, or reply if the model numbers or unit counts on the invoice look wrong.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on handset invoice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause further production runs on your account and may pass the debt to collection.\n\nIf there is a problem with the handsets or the invoice, reply today.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Handset customer replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking with the assembly line now.",
+    "Could you send your PO number or model number so I can find your handsets?",
+    "Sorry about the problem with these handsets. Here is what we will do: ...",
+    "Good, that is sorted. Anything else on this production run?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Phone buyer questions",
+  "body": {
+   "replies": [
+    "What is the minimum phone order? Production starts at [your minimum order].",
+    "Who handles certification? We coordinate testing for your markets. Approval decisions sit with each authority.",
+    "How long from order to delivery? Usually [your lead time] after spec sign-off.",
+    "Will you sign an NDA on our phone plans? Yes, before you share any product plans.",
+    "Do you supply phones for our market? We supply [your client regions]. Tell us where the phone will be sold and we explain which certifications and bands it would need."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. The office is closed now and we will reply about your handsets when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Handset agreement renewal",
+  "body": {
+   "subject": "Your supply agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour handset supply agreement with {company} renews on {renewal_date}.\n\nIf your models, markets or volumes are changing, reply before then and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday note to a handset customer",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from everyone at {company}, from the assembly line to the packing hall.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask a handset customer for a review",
+  "body": {
+   "subject": "How did your handsets work out?",
+   "body": "Hello {name},\n\nIf your last handsets did the job, would you write a short review of {company}? Brands and carriers choosing a phone maker find it useful to hear about spec advice, pilot runs and launch.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_carrier_and_brand_supply_agreements",
+  "title": "Send: handset supply agreement",
+  "body": {
+   "subject": "Your handset supply agreement summary",
+   "body": "Hello {name},\n\nHere is a summary of your carrier or brand supply agreement with us:\n\nBrand or carrier: {f:customer}\nContract type: {f:contract_type}\nContract value: {f:contract_value}\nStart date: {f:starts_on}\nRenewal due: {f:renewal_due}\nScope and service levels: {f:key_terms}\nNotice period: {f:notice}\nSigned by both parties: {f:signed}\n\nIf anything differs from your copy, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_rma_failure_analysis",
+  "title": "Send: handset RMA and failure analysis",
+  "body": {
+   "subject": "Failure analysis for RMA {f:rma_no}",
+   "body": "Hello {name},\n\nHere is what we found on the handsets you returned:\n\nRMA number: {f:rma_no}\nHandset: {f:product}\nFinding: {f:finding}\nDate received: {f:received}\nUnits: {f:units}\n8D raised: {f:eight_d}\n\nIf you want the teardown photos or test logs, reply and we will send them.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after delivery",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for your order. We hope the handsets reached your stores in good shape.\n\nIf anything is off, reply with the PO or model number and we will look at it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Your own-brand phone, built for your market",
+   "body": "Hello {name},\n\nWe build phones for brands, carriers and distributors selling under their own name. Book a call to go through specs, volumes and target market.\n\nWhat you get with us:\n- Specs matched to your price point: We help you choose parts that hit your target cost.\n- Software and branding: Ask about [your software options] such as boot screen and preloaded apps.\n- Packaging for your market: Boxes, manuals and chargers suit the countries you sell in.\n- Pilot run before volume: Check [your pilot quantity] units before full production.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome a new handset customer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for your first order with {company}. Your project lead will confirm the build plan, and every batch ships with its test and inspection record.\n\nReply here if you have any questions about your order.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed handset customer",
+  "body": {
+   "subject": "A new phone on the way?",
+   "body": "Hello {name},\n\nIt has been a while since your last order. If you are planning a new model or a refresh for your market, send the target spec and volumes and we will plan the build.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for your handset order, {name}. Reply here with the PO number if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a brand or carrier",
+  "body": {
+   "subject": "Own-brand phones for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} builds own-brand phones for brands, carriers and distributors in that position.\n\nWould a short call this week be useful, or would you rather send your target spec and volumes for a quote?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on your handsets",
+   "body": "Hello {name},\n\nFollowing up on my last note. If you have no handsets to source right now, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly handset news",
+  "body": {
+   "subject": "This month at {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nQuestions about how it affects your next production run? Just reply.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Handset offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Reply with your target spec to use it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Questions about your handset quote?",
+   "body": "Hello {name},\n\nDid quote {quote_no} cover what you need? If you want to change the spec, software, packaging, pilot size or volumes, tell me and I will requote.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your handset quote from {company}",
+   "body": "Hello {name},\n\nThanks for sending your requirements. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept and we will book the pilot run.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Phone spec call confirmed",
+  "body": {
+   "subject": "Your call is booked for {date}",
+   "body": "Hello {name},\n\nYour call with our project lead is booked for {date} at {time}. Add it to your calendar with the link below. Use the same link to change it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed call",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had a call booked at {time} today but could not reach you. Would you like another time to go through specs, volumes and your target market?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book a review",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. A regular review keeps your models, forecasts and certifications on track. Choose a slot that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Meeting reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} with us on {date} at {time}. Please have your target spec, price point and markets to hand.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your call about your handsets is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: speak at {time} today about your handsets."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "dispatch",
+  "title": "Handsets shipped",
+  "body": {
+   "body": "{company}: your handsets for order {order_no} left our factory today. Expected delivery {eta}."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Handsets ready to ship",
+  "body": {
+   "body": "{company}: handsets for order {order_no} are tested, boxed for your market and ready to ship on {date}."
+  }
+ }
+]

@@ -1,0 +1,333 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for assembly work",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} covers the vehicles we assembled for you in this period. It is due on {due_date}.\n\nYou can pay online with the link below. If the vehicle count does not match your records, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no} for assembly work. Your balance is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Invoice due soon",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total} on your assembly programme is due on {due_date}.\n\nIf it is already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today, or reply if something on the invoice does not match the vehicles we built.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on unpaid invoice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have still not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days we will pause further assembly work and may pass the debt to collection. If there is a problem with the invoice, reply now.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this with the line supervisor now.",
+    "Could you send the VIN or build number so I can pull the vehicle record?",
+    "Sorry about this. Here is what we will do on those vehicles: ...",
+    "Good, that is sorted. Anything else on the assembly programme?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Can you start with a small pilot? Yes. A pilot run proves the process and quality before volume.",
+    "Where are you located? Tell us your market and we explain how we serve it from [your location].",
+    "How soon will I hear back? We reply [within 2 working days]. If you have a launch date, say so and we look at it first.",
+    "Am I committing to an order? No. The form only asks for a price and lead time. Nothing is assembled or shipped until you approve a written quote."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message about vehicle assembly. The office is closed now. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Assembly agreement renewal",
+  "body": {
+   "subject": "Your assembly agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour assembly agreement with {company} renews on {renewal_date}.\n\nIf volumes, models or kit content are changing, reply before then and we will update it with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone on the line and in the office at {company} wishes you a happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How is our assembly work going?",
+   "body": "Hello {name},\n\nWould you take a minute to write a short review of {company}?\n\nA few words on build quality, records and keeping to schedule help other vehicle makers choose an assembly partner.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_ckd_kit_and_licence_assembly_agreements",
+  "title": "Send: CKD kit and licence assembly agreement",
+  "body": {
+   "subject": "Your CKD and licence assembly agreement from {company}",
+   "body": "Hello {name},\n\nHere is a summary of the kit and licence assembly agreement we hold:\n\nBrand owner: {f:brand_owner}\nContract type: {f:contract_type}\nContract value: {f:contract_value}\nEffective from: {f:effective_from}\nRenewal due: {f:renewal_due}\nScope and service levels: {f:key_terms}\nNotice period: {f:notice}\nLocal content target: {f:local_content}\n\nIf anything differs from your copy, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_recall_campaigns",
+  "title": "Send: recall or field campaign",
+  "body": {
+   "subject": "Campaign {f:campaign} update from {company}",
+   "body": "Hello {name},\n\nHere is the current status of the campaign on vehicles we assembled:\n\nCampaign number: {f:campaign}\nDate opened: {f:opened}\nVehicles affected: {f:vins_affected}\nVehicles completed: {f:vins_completed}\nRegulator notified: {f:regulator_notified}\nIssue: {f:issue}\n\nIf your figures differ, reply and we will reconcile the VIN list with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after handover",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for trusting us with your vehicles. Torque records and end-of-line results are kept for every one.\n\nIf anything on a vehicle is not right, reply and we will look at it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Extra assembly capacity without a new plant",
+   "body": "Hello {name},\n\nWe give vehicle makers contract assembly, kit assembly and pre-delivery work. Send your volumes and scope and we will send a costed plan.\n\nWhat you get with us:\n- A line set up to your process: we follow your work instructions and quality checks.\n- Kit and knock-down assembly: semi and complete knock-down kits are assembled close to [your market].\n- Checks you can audit: torque records, checklists and end-of-line tests are kept per vehicle.\n- Flexible volumes: capacity can move up or down with your demand.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new customer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for placing your first assembly programme with {company}.\n\nYour programme manager will confirm line slots and rates, and every vehicle comes off the line with its build record.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed customer",
+  "body": {
+   "subject": "Need assembly capacity again?",
+   "body": "Hello {name},\n\nIt has been a while since your last programme with {company}. If you have a new model, pilot run or kit programme coming, send the outline and we will plan it with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for your assembly programme, {name}. Reply here if any vehicle needs a look."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "Assembly capacity for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} provides contract and kit assembly for vehicle makers who need capacity without a new plant.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on assembly capacity",
+   "body": "Hello {name},\n\nFollowing up on my last note about contract assembly. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "News from the {company} plant",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf any of it fits a programme you are planning, reply and we can talk.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Reply with your volumes to reserve line capacity.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title} on assembly capacity. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Questions on quote {quote_no}?",
+   "body": "Hello {name},\n\nDo you have any questions about quote {quote_no}? If volumes, scope or timing need to change, tell me and I will revise it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your assembly quote {quote_no}",
+   "body": "Hello {name},\n\nThank you for the scope. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nIt covers line set-up, rates and start date. Reply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Visit confirmed",
+  "body": {
+   "subject": "Your visit is booked for {date}",
+   "body": "Hello {name},\n\nYour visit to {company} is booked for {date} at {time}. Add it to your calendar with the link below.\n\nTo change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed visit",
+  "body": {
+   "subject": "Sorry we missed you today",
+   "body": "Hello {name},\n\nWe had you booked for {time} today to walk the line and go through your programme. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Pick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} with us on {date} at {time}.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your plant visit is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today for your plant visit."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "dispatch",
+  "title": "Dispatch notice",
+  "body": {
+   "body": "{company}: vehicles on order {order_no} left our plant today. Expected delivery {eta}."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Vehicles ready",
+  "body": {
+   "body": "{company}: vehicles on order {order_no} passed end-of-line checks and are ready to ship on {date}."
+  }
+ }
+]

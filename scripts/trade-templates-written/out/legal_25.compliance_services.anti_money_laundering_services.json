@@ -1,0 +1,334 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nPlease find invoice {invoice_no} for {total}, due on {due_date}. It covers the AML work set out in our engagement letter.\n\nYou can pay online with the link below. If anything on it looks wrong, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.\n\nThank you for paying promptly.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this note.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today, or reply if there is a problem with the invoice so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have still not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause further work on your AML programme and may pass the debt to collection.\n\nIf there is a reason for the delay, reply today and we will talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "AML team replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this against your AML file now.",
+    "Could you send the client name or matter number so I can find the right file?",
+    "Sorry for the delay. Here is what we will do next on your AML programme: ...",
+    "Good, that action is closed on our side. Is there anything else before your next review?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "AML questions clients ask",
+  "body": {
+   "replies": [
+    "How much does a review cost? It depends on your size and how many business lines are in scope. We quote a fixed fee after the scoping call, from [your starting fee].",
+    "Can you act as our MLRO? Some firms use us for outsourced MLRO support where the rules allow it. We will tell you on the call whether that fits.",
+    "We have an inspection soon. Can you help in time? Put the date in the form. We will be honest about what can be done before then and what to do first.",
+    "Do you give legal advice? We advise on AML controls. If a question needs a lawyer, we will say so and can work alongside your counsel.",
+    "Which sectors do you cover? We work with [your sectors, e.g. accountants, estate agents, payment firms]. Ask if yours is not listed."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. We are closed now and will reply when we open at {open_time}. If it is about a suspicious activity report, say so and we will pick it up first."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Renewal coming up",
+  "body": {
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour AML support agreement with {company} renews on {renewal_date}.\n\nIf your needs have changed, for example new products, new countries or more alerts to review, reply before then and we will update the terms.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a very happy birthday. We hope you get some time away from the desk today.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How did we do?",
+   "body": "Hello {name},\n\nWould you take a minute to say how you found working with {company}? We would like to know whether the review and the actions we left you with were useful.\n\nA few honest words help other firms decide whether we are right for them.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_aml_client_slas",
+  "title": "Send: AML service agreement summary",
+  "body": {
+   "subject": "Your AML service agreement with {company}",
+   "body": "Hello {name},\n\nHere is a summary of the AML service agreement we hold for your firm:\n\nClient firm: {f:client}\nService: {f:service}\nService level (alerts cleared in 5 days): {f:sla}\nRenewal date: {f:renewal_date}\nAnnual value: {f:annual_value}\n\nPlease check it. If anything has changed, reply and we will update the agreement.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_transaction_monitoring_alerts",
+  "title": "Send: transaction monitoring alert outcome",
+  "body": {
+   "subject": "Monitoring alert outcome for {f:customer}",
+   "body": "Hello {name},\n\nHere is the outcome of the transaction monitoring alert we reviewed for you:\n\nCustomer: {f:customer}\nScenario: {f:scenario}\nDisposition: {f:disposition}\nReviewed: {f:reviewed}\nAmount: {f:amount}\n\nThe review notes are on file. If you see something we should look at again, reply and your MLRO can discuss it with us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after an AML review",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for working with us on your AML programme. We hope the risk assessment and the action list give your MLRO a clear plan.\n\nIf anything is unclear or you need a follow-up, reply any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Know your AML controls will stand up to inspection",
+   "body": "Hello {name},\n\nWe work with regulated firms that need their anti-money laundering programme checked or run for them. We start with a fixed-scope review, so you see the gaps before you commit to more.\n\nWhat you get with us:\n- A risk assessment that fits your business: we map your products, channels, client types and countries, and rate each risk so your controls match where the exposure really is.\n- Policies your staff can follow: onboarding, monitoring and escalation written as plain steps, matched to [your jurisdiction's rules].\n- A clear trail for every SAR decision: a simple log of internal reports, the MLRO's decision and the reason, so you can show your thinking later.\n- Training people remember: short sessions built on cases from your own sector, with records of who attended.\n\nReply any time if you have a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nThank you for instructing {company} on your anti-money laundering programme. Our engagement letter, our fees and the name of the person leading your review are attached.\n\nPlease read them and reply with any questions before we start.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed client",
+  "body": {
+   "subject": "Checking in from {company}",
+   "body": "Hello {name},\n\nIt has been a while since we last reviewed your AML controls. Rules, typologies and your own business may have moved on since then, and a short refresh can show whether your risk assessment still fits.\n\nIf it would help to talk it through, reply and we will set up a short call.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you for working with us on your AML review, {name}. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} helps regulated firms check and run their anti-money laundering controls, starting with a fixed-scope review.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nJust following up on my last note about your AML controls.\n\nIf now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf any of this affects your AML programme, reply and we will tell you what it means for your firm.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nOffer ends {end_date}. Reply to this email if you would like to book an AML health check.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "deadline",
+  "title": "Inspection or filing date",
+  "body": {
+   "body": "{company}: reminder that {event} is on {date}. Reply if you need anything from us before then."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Matter update",
+  "body": {
+   "body": "{company}: an update on {matter}: {note}."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about your quote?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. We can change the scope if you want to start with fewer business lines.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} is attached and is valid until {valid_until}. It sets out the scope of the AML work and what you will receive.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Aml review call confirmed",
+  "body": {
+   "subject": "Your AML review call is booked for {date}",
+   "body": "Hello {name},\n\nYour AML review call with us is booked for {date} at {time}. Please have your current risk assessment and AML policy to hand.\n\nAdd it to your calendar with the link below. To change the time, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed AML review call",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had a AML review call booked with you for {time} today and did not manage to connect.\n\nWould you like to book another time? Reply with a few times that suit you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Regular reviews keep your risk assessment, policies and training in step with your business and the rules.\n\nChoose a time here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Aml review call reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIt helps to have your latest risk assessment and any recent internal reports ready.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder that your AML review call is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: speak to you at {time} today for your AML review call."
+  }
+ }
+]

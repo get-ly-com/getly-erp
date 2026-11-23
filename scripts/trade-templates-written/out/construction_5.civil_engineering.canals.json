@@ -113,7 +113,7 @@
   "title": "Ask for a review",
   "body": {
    "subject": "How did we do on the canal works?",
-   "body": "Hello {name},\n\nNow that the canal works is handed over, would you write a short review of {company}? Other waterway owners read them when they choose a contractor, and it helps us a lot.\n\nThank you,\n{company}"
+   "body": "Hello {name},\n\nNow that the canal works are handed over, would you write a short review of {company}? Other waterway owners read them when they choose a contractor, and it helps us a lot.\n\nThank you,\n{company}"
   }
  },
  {
@@ -239,7 +239,7 @@
   "title": "Seasonal offer",
   "body": {
    "subject": "{offer_title} at {company}",
-   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply with your stretch of waterway details and we will price it.\n\n{company}"
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply with details of the stretch of waterway and we will price it.\n\n{company}"
   }
  },
  {

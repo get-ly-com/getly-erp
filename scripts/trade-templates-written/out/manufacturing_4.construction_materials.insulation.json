@@ -1,0 +1,313 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for insulation supplied",
+  "body": {
+   "subject": "Insulation invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for the insulation boards and rolls we delivered to your site. It is due on {due_date}.\n\nYou can pay online with the link below. Please quote your PO or site name.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Insulation payment received",
+  "body": {
+   "subject": "Payment received for {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Insulation invoice due soon",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total}, for your insulation order, is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Insulation invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today, or reply if the packs or thicknesses invoiced do not match the delivery note.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on insulation account",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause further work on your orders and may pass the debt to collection.\n\nIf there is a problem with the invoice, reply today.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Insulation sales replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this with the warehouse and transport team now.",
+    "Could you send the order or delivery note number so I can check?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Good, that is sorted. Anything else for the build?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Insulation questions",
+  "body": {
+   "replies": [
+    "Can you check our spec meets building rules? We can share product data. Compliance sign-off rests with your designer or building control.",
+    "Do you supply fire-rated products? Tell us what you need and we confirm under [your approvals].",
+    "How fast will I hear back? We reply [within 2 working days]. If a site is waiting on insulation, say so and we look at it first.",
+    "Am I committing to an order by asking? No. You only ask for a price and lead time. Nothing is made or shipped until you approve a written quote."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. The insulation sales desk is closed and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Supply agreement renewal",
+  "body": {
+   "subject": "Your insulation supply agreement renews {renewal_date}",
+   "body": "Hello {name},\n\nYour insulation supply agreement with {company} renews on {renewal_date}.\n\nIf your products, sites or volumes are changing, reply before then and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company}, from the sales desk to the drivers, wishes you a happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How was your insulation delivery?",
+   "body": "Hello {name},\n\nWould you write a short review of {company}? A line on product advice, delivery and pack condition helps other builders and installers choose a supplier.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after delivery",
+  "body": {
+   "subject": "Thank you for your insulation order",
+   "body": "Hello {name},\n\nThank you for your order. We hope the boards and rolls arrived dry, undamaged and in the right thicknesses.\n\nIf anything was not right, reply and we will look into it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Insulation for your build, specified to meet your target",
+   "body": "Hello {name},\n\nWe supply insulation boards, rolls and systems to builders, contractors and installers. Send the build and your target and we will quote.\n\nWhat you get with us:\n- Specified to your target: tell us the building element and target and we suggest products and thickness.\n- Product data for your designer: we share the data they need to check performance.\n- Delivered to site: loads scheduled to your programme.\n- Cut-to-size options: some products can be pre-cut to cut waste.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new customer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for your first insulation order with {company}. Your account manager will confirm lead times, and every delivery comes with its batch and quality certificate.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed customer",
+  "body": {
+   "subject": "Any builds to insulate, {name}?",
+   "body": "Hello {name},\n\nIt has been a while since your last insulation order. If you have walls, roofs or floors to insulate, send the build details and we will quote.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for your insulation order, {name}. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "Insulation supply for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} supplies insulation boards, rolls and systems to builders and installers on jobs like this.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on insulation supply",
+   "body": "Hello {name},\n\nFollowing up on my last note. If you have a build to price, send the details. If the timing is wrong, I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "Insulation news from {company}",
+   "body": "Hello {name},\n\nThis month at {company}: {news}.\n\nReply if it changes anything for your next build.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Send the build details and areas to get a quote.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title} on insulation. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions on quote {quote_no}?",
+   "body": "Hello {name},\n\nDo you have any questions about quote {quote_no}? If the build-up, thickness or areas have changed, send the update and I will revise it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your insulation quote {quote_no}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to go ahead and we will schedule your delivery.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Insulation delivery booked",
+  "body": {
+   "subject": "Your insulation delivery is booked for {date}",
+   "body": "Hello {name},\n\nYour insulation delivery is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed insulation delivery",
+  "body": {
+   "subject": "We missed you at {time} today",
+   "body": "Hello {name},\n\nYour insulation delivery was booked for {time} today, but no one was there to take the load. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Pick a time that suits your programme here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Insulation delivery reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please have a dry, covered place to store the packs off the ground.\n\nTo change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your insulation delivery is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: your insulation delivery is due at {time} today."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "dispatch",
+  "title": "Dispatch notice",
+  "body": {
+   "body": "{company}: your insulation order {order_no} left our depot today. Expected delivery {eta}."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Certificate sent",
+  "body": {
+   "body": "{company}: the performance certificate for insulation lot {lot} is attached."
+  }
+ }
+]

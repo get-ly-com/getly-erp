@@ -1,0 +1,420 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, due on {due_date}. It covers the storage hardware, installation and engineer time listed on it.\n\nYou can pay online with the link below. If a line does not match the quote or your purchase order, reply and we will check it.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. The balance on your account is now {balance}.\n\nKeep this email for your accounts team.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total} is due on {due_date}. It covers the storage hardware, installation and engineer time listed on it.\n\nIf your accounts team has already paid it, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease arrange payment today. If something on the invoice needs fixing, such as a missing PO number or a disk shelf you want to query, reply and we will sort it before we chase again.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause further installation work and data migration and may pass the debt to collection. If there is a problem we do not know about, reply now so we can deal with it first.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now and will come back to you shortly.",
+    "Could you send the system name or your ticket number so I can check?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Good, that is sorted. Is there anything else on your account I can help with?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Can you move our existing files? Yes. We copy data in stages, check it, and only retire the old storage once you confirm everything is there.",
+    "Cloud or on-site storage? Often a mix. We compare cost and speed for your data before recommending one.",
+    "Is there any obligation if I ask? No. You get a storage quote sized to your data, and you choose whether to buy.",
+    "Which areas do you cover? We install storage in [your service area] and set up cloud copies anywhere. Tell us where your data sits now."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our storage team is closed now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "incident",
+  "title": "Incident update",
+  "body": {
+   "body": "{company}: we are working on a storage fault affecting {service}. Next update by {time}."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Ticket resolved",
+  "body": {
+   "body": "{company}: ticket {ref} is resolved. If the problem comes back, reply here and we will reopen it."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Storage support contract renewal coming up",
+  "body": {
+   "subject": "Your storage support contract renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour storage support contract with {company} renews on {renewal_date}.\n\nIf you want to change anything before then, such as more capacity, a new off-site copy or longer support hours, reply to this email and we will go through it with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. We hope you get a quiet day with nothing to fix.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How has {company} been for you?",
+   "body": "Hello {name},\n\nWould you take two minutes to write a short review of {company}? Tell other IT managers how the storage install and data move went for you.\n\nHonest reviews help a small business a lot, and they show us what to improve.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_backup_restore_tests",
+  "title": "Send: backup restore test result",
+  "body": {
+   "subject": "Your backup restore test from {company}",
+   "body": "Hello {name},\n\nHere is the result of the backup restore test we ran:\n\nSystem: {f:system}\nBackup type: {f:backup_type}\nTest date: {f:test_date}\nRestore time (minutes): {f:restore_minutes}\nPassed: {f:passed}\n\nKeep this for your records and audits. If the restore time is longer than you can accept, reply and we will look at options.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_lun_and_volume_allocation",
+  "title": "Send: volume allocation",
+  "body": {
+   "subject": "Your storage volume details from {company}",
+   "body": "Hello {name},\n\nHere are the details of the storage volume we set up for you:\n\nVolume name: {f:volume_name}\nHost: {f:host}\nTier: {f:tier}\nSize (TB): {f:size_tb}\n\nIf the host or size is not what you asked for, reply and we will change it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_storage_support_contracts",
+  "title": "Send: storage support contract",
+  "body": {
+   "subject": "Your storage support contract with {company}",
+   "body": "Hello {name},\n\nHere is a summary of your storage support contract:\n\nVendor: {f:counterparty}\nContract: {f:contract}\nContract value: {f:contract_value}\nStart date: {f:starts_on}\nEnd date: {f:ends_on}\nTermination notice: {f:termination_notice}\nLegal review done: {f:legal_reviewed}\nService levels: {f:service_levels}\n\nPlease check the dates and service levels. If anything differs from your signed copy, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after storage install",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for choosing us for your storage. Your new system is live, and we have test-restored your backups before handover. The details are in your account.\n\nIf anything was not as you expected, reply to this email and we will look at it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Stop running out of space and fearing lost files",
+   "body": "Hello {name},\n\nWe work with businesses whose files, video, design work or databases keep growing. We look at your data and growth, then quote a system with backup built in.\n\nWhat you get with us:\n- Space planned for growth: we size capacity from your real growth rate so you are not buying again next year.\n- Fast access to big files: the right disks and network links make large files open quickly.\n- Backups that restore: snapshots and off-site copies are set up and test-restored before handover.\n- Old data on cheaper storage: archive files move to lower-cost storage and stay easy to find.\n\nReply any time with a question about your storage.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new Client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Your account is set up. Your onboarding plan starts with a look at how much data you hold, how fast it grows and how it is backed up today.\n\nSave our support contact somewhere your team can find it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed Client",
+  "body": {
+   "subject": "It has been a while, {name}",
+   "body": "Hello {name},\n\nIt has been a while since we worked on your storage. If you are running short of space or are not sure your backups would restore, we can take a fresh look.\n\nIf something put you off last time, reply and tell us. We read every answer.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks, {name}. Your storage work is complete and backups are tested. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} sizes and installs storage for growing files, video and databases, with backups that are tested before handover.\n\nWould a short call this week be useful? If it is not a priority right now, just say so.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on my last note",
+   "body": "Hello {name},\n\nFollowing up on my last email about your storage space and backups. If now is not the right time, reply and I will check back in a few months.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "arrived",
+  "title": "Engineer arrived",
+  "body": {
+   "body": "{company}: {technician} has arrived on site for your storage visit."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "done",
+  "title": "Job done, rate us",
+  "body": {
+   "body": "{company}: your storage visit is finished. Thank you, {name}. How did we do? {link}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "on_way",
+  "title": "Engineer on the way",
+  "body": {
+   "body": "{company}: {technician} is on the way for your storage visit and should arrive around {eta}."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "What is new at {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf you are close to running out of space, reply and we will check your growth rate.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends on {end_date}. Reply to this email to book a storage review.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. We can change the capacity, disk types or backup setup to fit your budget.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} is attached and is valid until {valid_until}. It covers the storage, the data move and backup setup.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "Your storage review is booked for {date}",
+   "body": "Hello {name},\n\nYour storage review is booked for {date} at {time}. Please have admin access to your current storage and backup system ready.\n\nAdd it to your calendar with the link below. To change the time, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed booking",
+  "body": {
+   "subject": "Sorry we missed you today",
+   "body": "Hello {name},\n\nWe had your storage review booked for {time} today, but could not reach you. Would you like to pick another time? Reply and we will set it up.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Hello {name},\n\nIt is time to book your next {service}. A review checks free space, disk health and that your backups still restore.\n\nPick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Hello {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please have admin access to your current storage and backup system ready.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder, your storage review is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: we will speak to you at {time} today for your storage review."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "cancel",
+  "title": "Cancellation confirmed",
+  "body": {
+   "subject": "Your {plan} plan has been cancelled",
+   "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. Before then, we will hand over admin details, volume layouts and backup settings so nothing is lost.\n\nIf you have a moment, reply and tell us why you are leaving. It helps us improve.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "failed",
+  "title": "Payment failed",
+  "body": {
+   "subject": "We could not take your payment",
+   "body": "Hello {name},\n\nYour payment for the {plan} plan did not go through. Please update your card here: {link}\n\nIf you need help updating it, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "plan_change",
+  "title": "Plan changed",
+  "body": {
+   "subject": "Your {company} plan has changed",
+   "body": "Hello {name},\n\nYour plan with {company} is now {plan} at {amount}. If this is not the change you expected, reply and we will check it.\n\nThank you for staying with us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "renewal",
+  "title": "Renewal notice",
+  "body": {
+   "subject": "Your plan renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. You do not need to do anything.\n\nIf your data has grown a lot since your last renewal, reply and we will check your plan still fits.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "trial_ending",
+  "title": "Trial ending",
+  "body": {
+   "subject": "Your trial ends on {end_date}",
+   "body": "Hello {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it carries on at {amount}, and you do not need to do anything to keep it.\n\nIf you have questions about what the plan covers, reply to this email. If you would rather not continue, you can cancel before then.\n\n{company}"
+  }
+ }
+]

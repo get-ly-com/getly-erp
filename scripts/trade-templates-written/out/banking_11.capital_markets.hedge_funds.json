@@ -1,0 +1,343 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Management and performance fees invoice",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} covers management and performance fees. It is due on {due_date}.\n\nYou can pay online with the link below. If your finance team needs a purchase order number or a different billing entity on the invoice, reply and we will reissue it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no} for management and performance fees. The balance on your investor account is now {balance}.\n\nKeep this email for your records. Thank you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Fee reminder (friendly)",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total} (management and performance fees) is due on {due_date}.\n\nIf your accounts team has already paid it, thank you and please ignore this note.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Fee reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease arrange payment today. If something on the invoice is wrong or a query is holding it up, reply and tell us so we can sort it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on fees",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days we will pause non-essential investor services and may pass the debt to collection. If there is a dispute, reply now so we can deal with it first.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now and will come back to you shortly.",
+    "Could you send your investor reference so I can find the right record?",
+    "Sorry for the trouble. Here is what we will do next: ...",
+    "Good, that is now sorted. Is there anything else you need from us today?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Who can invest? Only [your eligible investor categories]. We confirm eligibility before sending documents.",
+    "What are the liquidity terms? Redemption terms are set out in [your offering documents].",
+    "Does asking for the investor pack commit me to invest? No. The pack is for review only. Any subscription follows eligibility checks and the offering documents.",
+    "How soon will I receive the pack? We check your eligibility and send the pack [within 2 working days]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Investor relations is offline now. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Investor services agreement renewal coming up",
+  "body": {
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour investor services agreement with {company} renews on {renewal_date}.\n\nIf you want to change the scope, the contacts we hold or anything else before then, reply to this email and we will arrange it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. Thank you for investing with us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for feedback",
+  "body": {
+   "subject": "How did we do?",
+   "body": "Hello {name},\n\nWould you take a minute to tell us how your onboarding and reporting went? Honest feedback, good or bad, helps us improve and helps other professional investors decide whether we are right for them.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after Investor call",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for your time with our investment team. We hope it went as you expected.\n\nIf anything was not right, reply to this email and we will look at it straight away.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in our words",
+  "body": {
+   "subject": "Read how the strategy works before you commit capital",
+   "body": "Hello {name},\n\nThank you for your interest in {company}. We work with professional and eligible investors assessing a new allocation. Capital is at risk.\n\nHere is what we offer:\n- The strategy explained: how positions are sourced, sized and risk-managed, in plain language.\n- Answers to standard operational due diligence questionnaires on request.\n- Direct access to the portfolio managers, not only investor relations.\n\nAsk for the investor pack or a call with the investment team. Reply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new Investor",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nWelcome to {company}. Your subscription is accepted and you will receive investor statements and letters on the fund's usual schedule.\n\nPlease keep your login private. We will never ask for your password or one-time codes by email, text or phone.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed Investor",
+  "body": {
+   "subject": "It has been a while, from {company}",
+   "body": "Hello {name},\n\nIt has been a while since we last spoke about an allocation. We would be glad to update you on how the strategy has evolved and share the latest investor letter.\n\nIf it would help to talk, reply and we will set up a short call.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you for your time with our investment team, {name}. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a prospect",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} helps professional investors with assessing a new hedge fund allocation.\n\nWould a short call this week be useful? If not, no reply is needed.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Prospect follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nI am following up on my last note about assessing a new hedge fund allocation. If now is not the right time, reply and I will check back later in the year.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "finance",
+  "kind": "sms",
+  "key": "instalment",
+  "title": "Instalment reminder",
+  "body": {
+   "body": "{company}: your fee instalment of {amount} is due on {due_date}. Please make sure funds are in place."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly investor letter",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is this month's investor letter from {company}: {news}.\n\nCapital is at risk and past performance does not predict future returns. Reply if you would like to discuss any of it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Time-limited offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis runs until {end_date}. Open only to eligible investors. Capital is at risk.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Investor status update",
+  "body": {
+   "body": "{company}: weekly update on your investment: {summary}. Reply with any questions."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Terms summary follow-up",
+  "body": {
+   "subject": "Any questions about your terms summary?",
+   "body": "Hello {name},\n\nI wanted to check whether you or your colleagues have questions about terms summary {quote_no}.\n\nIf the scope needs to change to fit what you need, tell me and I will revise it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Terms summary sent",
+  "body": {
+   "subject": "Your terms summary from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Terms summary {quote_no} for {total} is attached and is valid until {valid_until}.\n\nIt sets out the share class, fees and liquidity terms we discussed. Reply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Call with the investment team confirmed",
+  "body": {
+   "subject": "Your call with the investment team is booked for {date}",
+   "body": "Hello {name},\n\nYour call with the investment team is booked for {date} at {time}. Please send any due diligence questions in advance so the right people join.\n\nAdd it to your calendar with the link below. To change the time, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed call with the investment team",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had your call with the investment team booked for {time} today but could not connect with you.\n\nWould you like to book another time? Reply and we will find a slot that works.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. A regular call with the investment team is a chance to ask about positioning and risk.\n\nPick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Call with the investment team reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please send any due diligence questions in advance so the right people join.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your call with the investment team is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: speaking with you at {time} today for your call with the investment team."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_investor_aml",
+  "title": "Send: investor checks result",
+  "body": {
+   "subject": "Your investor checks from {company}",
+   "body": "Hello {name},\n\nHere is the result of the anti-money laundering checks on your investment.\n\nInvestor: {f:investor}\nRisk: {f:risk}\nApproved on: {f:approved}\nCommitment: {f:commitment}\n\nIf we need further documents we will ask by secure message. Reply if any details are wrong.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_investor_capital_activity",
+  "title": "Send: capital activity confirmation",
+  "body": {
+   "subject": "Your capital activity from {company}",
+   "body": "Hello {name},\n\nHere are the details of your recent subscription or redemption in the fund.\n\nInvestor: {f:investor}\nActivity: {f:activity}\nLock up ends: {f:lock_up_ends}\nDealt on: {f:dealt}\nAmount: {f:amount}\n\nPlease check the amount, dealing date and lock-up end date. If anything is wrong, reply to investor relations today.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_performance_fees",
+  "title": "Send: performance fee statement",
+  "body": {
+   "subject": "Performance fee statement from {company}",
+   "body": "Hello {name},\n\nHere are the details of the performance fee crystallised on your share class.\n\nShare class: {f:share_class}\nCrystallised on: {f:crystallised}\nFee amount: {f:fee_amount}\nHigh water mark: {f:high_water_mark}\n\nThe fee is calculated under the offering documents. Reply if you would like the calculation explained.\n\n{company}"
+  }
+ }
+]

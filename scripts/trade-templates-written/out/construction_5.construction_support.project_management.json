@@ -1,0 +1,371 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "PM fee invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, covering our project management services for this period. It is due on {due_date}.\n\nYou can pay online with the link below. If anything on it does not match our appointment, reply and we will check it.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "PM fee payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\nWe will carry on running your project as planned, with the next progress report on the usual date.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Friendly payment reminder",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total}, for project management on your scheme, is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if you have a question about the period it covers so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final payment notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will stop work on your project, including progress reports and contractor meetings, and may pass the debt to collection.\n\nPlease reply now if there is a problem.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking the project file and programme now.",
+    "Could you send the project name or site address so I can find it?",
+    "Sorry about the delay. Here is where the project stands and what happens next: ...",
+    "Glad that is sorted. Is there anything else on the programme or budget you want to raise?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "How is your fee set? [your fee approach], agreed in writing before we start.",
+    "Can you take over a project already underway? Yes. We review where it stands first and tell you what we find.",
+    "Do you run the tender? Yes, from the brief through to appointing the contractor.",
+    "Where do you work? We manage projects for clients across [your area]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our office is closed now. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "PM appointment renewal coming up",
+  "body": {
+   "subject": "Your project management appointment renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour project management appointment with {company} renews on {renewal_date}. We will keep running your project on the same terms unless you tell us otherwise. If you want to change anything before then, reply and we will go through it with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from all of us at {company}. We hope the day runs to programme.\n\nBest wishes,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How did we do on your project?",
+   "body": "Hello {name},\n\nThank you for trusting us to run your project. Would you take a minute to write a short review of {company}? A line on how we kept the budget, programme and contractor in check helps other clients choose a project manager. It helps a small firm like ours a lot.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_change_requests",
+  "title": "Send: change request",
+  "body": {
+   "subject": "Change request {f:cr_no}",
+   "body": "Hello {name},\n\nHere is the decision on this change request:\n\nChange number: {f:cr_no}\nDecision: {f:decision}\nCost impact: {f:cost}\nTime impact (days): {f:time_days}\n\nWe have updated the budget and programme to match. Reply if you want to discuss it before the contractor acts on it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_pm_appointments_and_consultant_contracts",
+  "title": "Send: appointment summary",
+  "body": {
+   "subject": "Your appointment summary from {company}",
+   "body": "Hello {name},\n\nHere is a summary of the appointment on file:\n\nClient or consultant: {f:party}\nAgreement type: {f:agreement_type}\nTotal value: {f:total_value}\nEffective from: {f:effective_from}\nRenewal date: {f:renewal_date}\nNotice period: {f:notice_period}\nSigned copy held: {f:signed_copy}\nSLA terms: {f:sla_terms}\n\nPlease check the dates and terms. If anything differs from what was signed, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_programme_milestones",
+  "title": "Send: programme milestone",
+  "body": {
+   "subject": "Milestone update: {f:milestone}",
+   "body": "Hello {name},\n\nHere is the latest on this programme milestone:\n\nMilestone: {f:milestone}\nStatus: {f:status}\nPlanned date: {f:planned_date}\nFloat (days): {f:float_days}\n\nIf the float is running low, we will tell you what we are doing with the contractor to protect the date.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_stakeholder_meetings",
+  "title": "Send: meeting notes",
+  "body": {
+   "subject": "Notes from {f:meeting}",
+   "body": "Hello {name},\n\nHere is a summary of the meeting and what was agreed:\n\nMeeting: {f:meeting}\nType: {f:meeting_type}\nDate: {f:meeting_date}\nActions agreed: {f:actions}\n\nIf an action is missing or recorded wrongly, reply and we will correct the notes.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a project",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for trusting {company} to manage your project through to handover. We hope it came in the way you wanted. If anything is not as you expected, reply any time and we will look at it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "A build that stays on budget, with someone on your side",
+   "body": "Hello {name},\n\nThanks for getting in touch. We act for owners and developers who want an independent person running their project. Ask for a proposal and we will set out our approach and fee.\n\nWhat you can expect from us:\n- A budget tracked every month: cost reports so you see where the money goes.\n- A contractor held to the programme: we track progress and push for recovery when it slips.\n- Decisions on time: we tell you what needs deciding and by when.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for appointing {company} as your project manager. Attached are your named project manager, the outline programme and how we handle change requests and variations.\n\nWe will be in touch to set up the first project meeting.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past client",
+  "body": {
+   "subject": "Planning another project?",
+   "body": "Hello {name},\n\nIt has been a while since we last ran a project for you. If you are planning a new build or refurbishment, we would be glad to talk it through and set out how we would manage it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you for trusting us with your project, {name}. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} manages construction projects for owners and developers, keeping the budget, programme and contractor on track. Would a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nJust following up on my last note. If a project is starting to slip on cost or time, an independent review can help. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "arrived",
+  "title": "Project manager arrived",
+  "body": {
+   "body": "{company}: {technician} has arrived on site for your project visit."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "done",
+  "title": "Site visit done",
+  "body": {
+   "body": "{company}: today's site visit is done, {name}. Your report will follow. How did we do? {link}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "on_way",
+  "title": "Project manager on the way",
+  "body": {
+   "body": "{company}: your project manager is on the way to site and should arrive around {eta}."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf you have a project coming up, reply and we will talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nOffer ends {end_date}. Reply to this email if you would like to discuss a project.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Variation approval",
+  "body": {
+   "body": "{company}: variation {ref} for {amount} needs your approval before the contractor continues that work. Please reply to approve or ask questions."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Proposal follow-up",
+  "body": {
+   "subject": "Any questions about our proposal?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. If you want to change the scope, for example adding tender management, we can adjust it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Proposal sent",
+  "body": {
+   "subject": "Your project management proposal",
+   "body": "Hello {name},\n\nThank you for asking us. Your quote {quote_no} for {total} is attached and is valid until {valid_until}. It sets out our approach, the stages we cover and our fee. Reply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Meeting confirmed",
+  "body": {
+   "subject": "Your project meeting is booked for {date}",
+   "body": "Hello {name},\n\nYour project meeting is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed meeting",
+  "body": {
+   "subject": "We missed you at today's meeting",
+   "body": "Hello {name},\n\nWe had a project meeting booked with you for {time} today but you could not make it. Would you like to book another time? Reply and we will find one that works.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Book a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. We will go through progress, cost and any decisions needed from you.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your project meeting is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: your project meeting is at {time} today."
+  }
+ }
+]

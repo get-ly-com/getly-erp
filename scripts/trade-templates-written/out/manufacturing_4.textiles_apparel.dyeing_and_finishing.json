@@ -1,0 +1,334 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for dyeing and finishing",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for the dyeing and finishing of your fabric. It is due on {due_date}.\n\nYou can pay online with the link below. Please quote the invoice number so we can match it to your lots.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Dyehouse payment received",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance with the dyehouse is now {balance}.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Dyehouse invoice due soon",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf it is already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Dyehouse invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today. If the lots or metres on the invoice look wrong, reply and we will check.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on dyehouse invoice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have still not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause further work on your lots and may pass the debt to collection.\n\nIf there is a problem, reply today.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Dyehouse replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this with the dyehouse now.",
+    "Could you send the lot number or shade reference so I can find it?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Good, that is sorted. Anything else on your lots?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Dyeing and finishing questions",
+  "body": {
+   "replies": [
+    "How is dyeing and finishing priced? By fabric, shade, finish and quantity. We send a written quote after reviewing your specs. Guide prices: [your price range].",
+    "What is the minimum dye lot? [Your minimum order quantity] per shade. Ask about a trial lot.",
+    "How long does a dye lot take? Usually [your lead time] after you approve the lab dip.",
+    "Can you match a Pantone or a sample? Yes. Send the reference and we will make lab dips.",
+    "Where do you deliver? Finished rolls go to [your delivery area]. Freight terms are in the quote."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Dyehouse closed reply",
+  "body": {
+   "body": "{company}: thanks for your message. The dyehouse office is closed. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Processing contract renewal",
+  "body": {
+   "subject": "Your processing contract renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour processing contract with {company} renews on {renewal_date}.\n\nIf your shades, finishes or volumes are changing, reply before then and we will plan capacity with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday note to a customer",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at the dyehouse wishes you a happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask a customer for a review",
+  "body": {
+   "subject": "How did your shades turn out?",
+   "body": "Hello {name},\n\nWould you take a minute to review {company}? A few words on shade matching, lot-to-lot consistency and turnaround help other mills and brands choose a dyehouse.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_dyehouse_buyer_claims",
+  "title": "Send: shade or fastness claim",
+  "body": {
+   "subject": "Your shade and fastness claim with {company}",
+   "body": "Hello {name},\n\nHere is where your shade or fastness claim stands:\n\nBatch or order: {f:batch}\nBuyer: {f:customer}\nIssue: {f:issue}\nDate received: {f:received}\nMetres claimed: {f:metres_claimed}\nClosed: {f:closed}\n\nIf a detail is wrong, or you have test reports to add, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_processing_and_job_work_contracts",
+  "title": "Send: processing contract",
+  "body": {
+   "subject": "Your processing contract with {company}",
+   "body": "Hello {name},\n\nHere is a summary of your processing and job work contract with us:\n\nCustomer or brand: {f:party}\nContract type: {f:contract_type}\nAnnual value: {f:annual_value}\nEffective from: {f:effective_from}\nRenewal due: {f:renewal_due}\nScope and service levels: {f:key_terms}\nNotice period: {f:notice}\nExecuted copy held: {f:signed}\n\nIf this does not match your copy, reply and we will put it right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a finished lot",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for sending your fabric to us. We hope the shade and finish are what you approved.\n\nIf anything is off, reply with the lot number.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome to a new dyehouse customer",
+  "body": {
+   "subject": "Shades that match the standard, every lot",
+   "body": "Hello {name},\n\nWe dye and finish for mills, converters and garment makers. Send your fabric and shade standard and we will quote with a lab dip and lead time.\n\nWhat you get with us:\n- Lab dip first: matched to your standard for approval.\n- Shade checked per lot: against the approved shade.\n- Finishing options: softening, anti-shrink and other finishes.\n- Test reports: fastness and shrinkage per lot, as agreed.\n- Commission or full service: we dye your greige, or supply finished fabric.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new dyehouse customer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for your first lot with {company}. Your account manager will confirm lead times, and every delivery comes with its lot number and test certificate.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed customer",
+  "body": {
+   "subject": "New finishes at {company}",
+   "body": "Hello {name},\n\nIt has been a while since you last sent fabric to us. We have added new finishes since then.\n\nIf you have shades to develop, send the standards and we will make lab dips.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for your lot, {name}. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a mill or brand",
+  "body": {
+   "subject": "Dyeing and finishing for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} dyes and finishes fabric to your shade standard, with each lot checked against the approved lab dip.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Follow-up to a prospect",
+  "body": {
+   "subject": "Following up on dyeing and finishing",
+   "body": "Hello {name},\n\nFollowing up on my last note. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "manufacturing",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Lab dip approval text",
+  "body": {
+   "body": "{company}: lab dips for {style} are ready. Please approve a shade by {date}."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly dyehouse news",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nReply if you would like samples of a new finish.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal dyehouse offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Reply to book your lots.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Dyehouse offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Dyehouse quote follow-up",
+  "body": {
+   "subject": "Questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nDo you have any questions about quote {quote_no}? If the shades, finish or metres need to change, I will rework it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Dyehouse quote sent",
+  "body": {
+   "subject": "Your dyeing quote from {company}",
+   "body": "Hello {name},\n\nThank you for your enquiry. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to go ahead, and we will start lab dips.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Dyehouse visit confirmed",
+  "body": {
+   "subject": "Your visit is booked for {date}",
+   "body": "Hello {name},\n\nYour visit to the dyehouse is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed dyehouse visit",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had you booked for {time} today. Would you like to choose another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Choose a time here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} with us on {date} at {time}.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder a day before",
+  "body": {
+   "body": "{company}: reminder of your visit tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder on the day",
+  "body": {
+   "body": "{company}: see you at the dyehouse at {time} today."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "dispatch",
+  "title": "Finished fabric dispatch",
+  "body": {
+   "body": "{company}: your finished fabric for order {order_no} left the dyehouse today. Expected delivery {eta}."
+  }
+ }
+]

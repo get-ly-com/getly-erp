@@ -1,0 +1,334 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for sweets and confectionery",
+  "body": {
+   "subject": "Sweets invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for the sweets, jars and counter boxes in your recent delivery. It is due on {due_date}.\n\nYou can pay online with the link below. If a case count does not match your delivery note, reply and we will check.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Sweets payment received",
+  "body": {
+   "subject": "Payment received for {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Sweets invoice due soon",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} due {due_date}",
+   "body": "Hello {name},\n\nA friendly reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf your accounts team has already paid it, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Sweets invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today, or reply if there is a query, such as a short case or crushed boxes.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on sweets account",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have still not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause further work on your account and may pass the debt to collection.\n\nIf something is wrong, please reply today.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Sweet factory replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this with the packing room now.",
+    "Could you send your order number or delivery date so I can look it up?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Good, that is sorted. Anything else for your next sweets order?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Sweets buyer questions",
+  "body": {
+   "replies": [
+    "What is the minimum sweets order? Orders start at [your minimum order].",
+    "Do you make sugar-free or vegan sweets? We make [your free-from range], with allergens printed on every bag.",
+    "How soon can sweets ship? Usually [your lead time] for stock lines.",
+    "How long do the sweets keep? Each product sheet gives the best-before.",
+    "Do you deliver to shops outside our area? We supply [your delivery area]. Send your address and we will confirm delivery days and the minimum drop for you."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Sales office closed reply",
+  "body": {
+   "body": "{company}: thanks for your message. The sales office is closed now. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Sweets agreement renewal",
+  "body": {
+   "subject": "Your sweets agreement renews {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf you want new lines, seasonal ranges or different volumes, reply before then so we can plan production.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday note to a sweets buyer",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from everyone at {company}, from the boiling room to the packing line.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask a sweets buyer for a review",
+  "body": {
+   "subject": "How are our sweets selling?",
+   "body": "Hello {name},\n\nCould you take a minute to review {company}? A few words on taste, packaging and how quickly the sweets sell help other shops decide.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_confectionery_customer_agreements",
+  "title": "Send: confectionery customer agreement",
+  "body": {
+   "subject": "Your confectionery agreement with {company}",
+   "body": "Hello {name},\n\nHere is a summary of your confectionery agreement with us:\n\nBuyer: {f:buyer}\nContract type: {f:contract_type}\nContract value: {f:contract_value}\nStart date: {f:starts_on}\nRenewal due: {f:renewal_due}\nKey terms and service levels: {f:key_terms}\nNotice period: {f:notice}\nSigned by both parties: {f:signed}\n\nPlease check the dates and terms. If anything is wrong, reply and we will put it right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_supplier_approvals",
+  "title": "Send: supplier approval record",
+  "body": {
+   "subject": "Your supplier approval with {company}",
+   "body": "Hello {name},\n\nThis is the approval record we hold for you as a supplier to our sweet factory:\n\nSupplier: {f:supplier}\nMaterial supplied: {f:material}\nCertification scheme: {f:scheme}\nRisk rating: {f:risk}\nCertificate expiry: {f:cert_expiry}\nAudit or questionnaire score: {f:audit_score}\nApproved: {f:approved}\n\nPlease send your renewed certificate before the current one expires. If anything is wrong, reply and we will put it right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thanks after a sweets order",
+  "body": {
+   "subject": "Thank you for your sweets order",
+   "body": "Hello {name},\n\nThank you for your order. We hope the sweets arrived in good order and are already moving at the till.\n\nIf anything was not right, reply and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome for sweets buyers",
+  "body": {
+   "subject": "Sweets that sell at the till and fill seasonal shelves",
+   "body": "Hello {name},\n\nWe make sweets for shops, wholesalers and brands. Ask for samples and trade prices, including own-label.\n\nWhat you get:\n- Bags, jars and counter boxes to suit your shelf.\n- Sweets under your own brand: ask about [your own-label terms].\n- Seasonal lines on time, if you book production early.\n- Allergens and ingredients clearly printed on every pack.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome a new sweets buyer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for your first order. Your account manager will confirm lead times for each line.\n\nEvery delivery comes with its batch details and quality certificate.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed sweets buyer",
+  "body": {
+   "subject": "New sweets in the range at {company}",
+   "body": "Hello {name},\n\nIt has been a while since your last order with {company}. We have new flavours and seasonal lines since then. Reply and we will send samples and the current trade list.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Sweets thank-you text",
+  "body": {
+   "body": "{company}: thanks for your sweets order, {name}. If anything was not right, reply here."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a sweets prospect",
+  "body": {
+   "subject": "Sweets for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} makes sweets and confectionery for shops, wholesalers and own-label brands.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Follow-up to a sweets prospect",
+  "body": {
+   "subject": "Following up on sweets for your shelves",
+   "body": "Hello {name},\n\nJust following up on my note about sweets for your shelves. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "governance",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Sweets recall hold",
+  "body": {
+   "body": "{company}: please hold batch {batch} of {product}. Take it off sale and wait for our instructions."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly sweets news",
+  "body": {
+   "subject": "New from the sweet factory this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nReply if you want any of it on your next order.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal sweets offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Reply to add it to your next delivery.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Sweets offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Sweets quote follow-up",
+  "body": {
+   "subject": "Any questions on quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether quote {quote_no} works for you. We can change flavours, pack sizes or delivery dates to suit.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Sweets quote sent",
+  "body": {
+   "subject": "Your sweets quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Sweets delivery booked",
+  "body": {
+   "subject": "Your sweets delivery is booked for {date}",
+   "body": "Hello {name},\n\nYour sweets delivery is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed sweets delivery",
+  "body": {
+   "subject": "We could not hand over your sweets today",
+   "body": "Hello {name},\n\nWe were due with your sweets at {time} today but could not complete the handover. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Choose a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Sweets booking reminder",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Delivery reminder, day before",
+  "body": {
+   "body": "{company}: your sweets delivery is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Delivery reminder, same day",
+  "body": {
+   "body": "{company}: your sweets delivery arrives at {time} today."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "dispatch",
+  "title": "Sweets order dispatched",
+  "body": {
+   "body": "{company}: order {order_no} left our sweet factory today. Expected delivery {eta}."
+  }
+ }
+]

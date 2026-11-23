@@ -1,0 +1,414 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Premium invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, due on {due_date}. It is for the premium on your life cover.\n\nYou can pay online with the link below. Reply if anything on it does not look right.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.\n\nPlease keep this email with your policy documents.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Friendly payment reminder",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. Paying on time keeps your life cover running without a break.\n\nIf you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if there is a problem with the invoice. If premiums stay unpaid, a life policy can lapse and your family would lose the cover.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final payment notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days we will pause further work on your life cover account and may pass the debt to collection.\n\nPlease reply now if something is wrong.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking your life policy now.",
+    "Could you send your policy number so I can look it up?",
+    "Sorry for the trouble. Here is what I will do next: ...",
+    "Glad that is sorted. Is there anything else about your cover I can help with?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "How much does life cover cost? It depends on your age, health, the amount of cover and the term. We get real quotes once we know the basics.",
+    "Do I need a medical? Sometimes. It depends on the insurer, your age and how much cover you ask for.",
+    "Can I cancel later? Most policies can be stopped. Terms differ, and we explain them before you buy.",
+    "Is this financial advice? [Your advice status and qualifications]. We explain what our service includes on the first call.",
+    "Are you regulated? [Your licence or regulatory details]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. We are closed right now. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Claim update",
+  "body": {
+   "body": "{company}: an update on claim {ref} under the life policy. It is now {status}. Reply if you have any questions."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Life policy renewal coming up",
+  "body": {
+   "subject": "Your life policy renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour life policy with {company} renews on {renewal_date}. If your mortgage, family or health has changed, or you want to change your cover, reply before then so we can update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. We hope you have a good day.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How did we do with your life cover?",
+   "body": "Hello {name},\n\nWould you take a minute to say how we did with your life cover? A short review helps other families decide who to trust with their life cover. It helps a small firm like ours a lot.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after arranging life cover",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for arranging your life cover with us. We hope everything went as you expected. If you move house, have a child or change your mortgage, tell us so your cover keeps up. Just reply.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Protect the people who rely on your income",
+   "body": "Hello {name},\n\nThis is for parents, couples and homeowners who want to know what life cover would look like for them. Book a short call and we will talk it through. No pressure and no obligation.\n\nWhat you get with us:\n- How much cover, and for how long: we work through your mortgage, debts and family needs with you.\n- The policy types compared: term, decreasing and whole of life explained in plain words.\n- Trusts and beneficiaries: we explain how a payout can be directed, so you can decide with your family.\n- Health questions prepared: we tell you what insurers will ask, so there are no surprises.\n\nReply any time if you have a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new Policyholder",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nThank you for choosing {company}. Your policy schedule and wording are attached. Please check the sum assured, the term and the people named. Let your family know where these documents are kept.\n\nIf your family ever needs to make a claim, they can reply to this email or call {phone} and we will help them through it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a former policyholder",
+  "body": {
+   "subject": "Is your family still covered?",
+   "body": "Hello {name},\n\nIt has been a while since your life policy with us ended. If your family, home or mortgage has changed since then, it may be worth looking at cover again.\n\nReply and we will set up a short call. No obligation.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for arranging your life cover with us, {name}. Reply here if you have any questions about your life policy."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} helps families and homeowners arrange life cover that matches their mortgage and the people who depend on them. Would a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on life cover",
+   "body": "Hello {name},\n\nJust following up on my last note about life cover. If now is not the right time, reply and I will check back later in the year.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "Life cover news from {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf anything here affects your life policy, reply and we will talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply if you would like us to look at your life cover.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Ask us about your life cover. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about your life cover quote?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. If the sum assured or the term needs changing, tell me and I will ask the insurer again.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Life cover quote sent",
+  "body": {
+   "subject": "Your life cover quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking us. Your quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nPlease check the sum assured, the term and your smoker status are right. Reply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Life cover review booked",
+  "body": {
+   "subject": "Your life cover review is booked for {date}",
+   "body": "Hello {name},\n\nYour life cover review with us is booked for {date} at {time}. Add it to your calendar with the link below. To change the time, use the same link.\n\nIt helps to have your mortgage details and any existing policies to hand.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed life cover review",
+  "body": {
+   "subject": "Sorry we missed you today",
+   "body": "Hello {name},\n\nWe had your life cover review booked for {time} today but did not manage to speak. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time for your next review",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. A quick check makes sure your cover still matches your mortgage and family. Book a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Meeting reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} with us on {date} at {time}. It helps to have your mortgage details and any existing policies to hand.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder, your life cover review is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: we will speak at {time} today for your life cover review."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "sms",
+  "key": "renewal_sms",
+  "title": "Renewal reminder",
+  "body": {
+   "body": "{company}: your life policy renews on {renewal_date}. If your mortgage, family or health has changed, reply here."
+  }
+ },
+ {
+  "key": "send_beneficiary_nominations",
+  "kind": "email",
+  "title": "Send: beneficiary details",
+  "module_key": "crm",
+  "body": {
+   "subject": "The beneficiaries on your life policy",
+   "body": "Hello {name},\n\nHere are the beneficiaries we have recorded on your life policy:\n\nPolicy number: {f:policy_no}\nBeneficiary: {f:beneficiary}\nRelationship: {f:relationship}\nNominated on: {f:nominated}\nShare %: {f:share_pct}\n\nPlease check the names and shares carefully. If anything is wrong or your wishes have changed, reply and we will tell you how to update it.\n\n{company}"
+  }
+ },
+ {
+  "key": "send_cooling_off",
+  "kind": "email",
+  "title": "Send: free look cancellation",
+  "module_key": "crm",
+  "body": {
+   "subject": "Your life policy cancellation is confirmed",
+   "body": "Hello {name},\n\nAs you asked, your life policy has been cancelled within the free look period. Here are the details:\n\nPolicy reference: {f:policy_ref}\nReason: {f:reason}\nCancelled on: {f:cancelled}\nPremium refunded: {f:premium_refunded}\n\nYou are no longer covered under this policy. If you did not mean to cancel, or still need cover, reply and we will talk through your options.\n\n{company}"
+  }
+ },
+ {
+  "key": "send_death_claims",
+  "kind": "email",
+  "title": "Send: death claim details",
+  "module_key": "crm",
+  "body": {
+   "subject": "Details of the claim we are handling for you",
+   "body": "Hello {name},\n\nWe are very sorry for your loss. Here are the details of the claim as we have them:\n\nPolicy number: {f:policy_no}\nCause of death: {f:cause_of_death}\nDocuments complete: {f:documents_complete}\nNotified on: {f:notified}\nClaim amount: {f:claim_amount}\n\nIf any detail is wrong, or you are not sure which documents are still needed, reply and we will help. There is no need to rush.\n\n{company}"
+  }
+ },
+ {
+  "key": "send_gp_report_medical_consent",
+  "kind": "email",
+  "title": "Send: medical report consent",
+  "module_key": "crm",
+  "body": {
+   "subject": "Your consent for the insurer to ask your doctor",
+   "body": "Hello {name},\n\nThank you for giving consent for the insurer to ask your doctor for medical evidence. Here is what we have recorded:\n\nLife assured: {f:applicant}\nEvidence: {f:evidence}\nAccess to Medical Reports Act rights explained: {f:amra_rights_explained}\nWants to see report first: {f:wants_to_see_report}\nConsent signed on: {f:consent_date}\nReports requested: {f:reports_requested}\n\nIf you want to see a report before it goes to the insurer, or want to change your consent, reply and tell us.\n\n{company}"
+  }
+ },
+ {
+  "key": "send_medical_exam_bookings",
+  "kind": "email",
+  "title": "Send: medical exam booking",
+  "module_key": "crm",
+  "body": {
+   "subject": "Your medical exam for your life cover application",
+   "body": "Hello {name},\n\nThe insurer has asked for a short medical exam as part of your application. Here are the booking details:\n\nApplicant: {f:applicant}\nExam: {f:exam}\nBooked for: {f:booked_for}\nExaminer or clinic: {f:provider}\nAttended: {f:attended}\nExam fee: {f:fee}\n\nIf the time does not suit you, reply and we will help you rearrange it.\n\n{company}"
+  }
+ },
+ {
+  "key": "send_medical_underwriting",
+  "kind": "email",
+  "title": "Send: underwriting decision",
+  "module_key": "crm",
+  "body": {
+   "subject": "The insurer's decision on your application",
+   "body": "Hello {name},\n\nThe insurer has finished reviewing your health details. Here is their decision:\n\nApplicant: {f:applicant}\nExam required: {f:exam_required}\nRating: {f:rating}\nDecided on: {f:decided}\nBMI: {f:bmi}\n\nIf you have questions about the rating or want to talk about your options, reply and we will go through it with you.\n\n{company}"
+  }
+ },
+ {
+  "key": "send_policy_applications",
+  "kind": "email",
+  "title": "Send: application summary",
+  "module_key": "crm",
+  "body": {
+   "subject": "A summary of your life cover application",
+   "body": "Hello {name},\n\nThank you for applying. Please check the details of your application:\n\nApplicant: {f:applicant}\nPlan: {f:plan}\nSmoker: {f:smoker}\nApplied on: {f:applied}\nSum assured: {f:sum_assured}\n\nIf anything is wrong, especially your smoker status, reply now. Wrong answers can cause problems with a claim later.\n\n{company}"
+  }
+ },
+ {
+  "key": "send_policy_lapses",
+  "kind": "email",
+  "title": "Send: lapse or surrender details",
+  "module_key": "crm",
+  "body": {
+   "subject": "Your life policy has ended",
+   "body": "Hello {name},\n\nYour life policy is no longer in force. Here are the details:\n\nPolicy reference: {f:policy_ref}\nReason: {f:reason}\nDate: {f:date}\nSurrender value: {f:surrender_value}\n\nYour family is no longer covered under this policy. If this is not what you intended, reply and we will look at what can be done.\n\n{company}"
+  }
+ },
+ {
+  "key": "send_policyholder_aml",
+  "kind": "email",
+  "title": "Send: identity check record",
+  "module_key": "crm",
+  "body": {
+   "subject": "Your identity check with {company}",
+   "body": "Hello {name},\n\nBefore we arrange cover, we check the identity of every policyholder. Here is our record:\n\nPolicyholder: {f:policyholder}\nRisk: {f:risk}\nPEP: {f:pep}\nChecked on: {f:checked}\nPremium: {f:premium}\n\nIf any detail is wrong, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "key": "send_premium_refunds",
+  "kind": "email",
+  "title": "Send: premium refund",
+  "module_key": "crm",
+  "body": {
+   "subject": "Your premium refund from {company}",
+   "body": "Hello {name},\n\nWe have refunded part of your life cover premium. Here are the details:\n\nPolicyholder: {f:policyholder}\nPolicy: {f:policy}\nReason: {f:reason}\nRefunded on: {f:refunded}\nAmount refunded: {f:amount}\n\nIf the amount is not what you expected, reply and we will check it for you.\n\n{company}"
+  }
+ }
+]

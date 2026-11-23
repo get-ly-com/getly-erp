@@ -117,6 +117,26 @@
   "module_key": "crm"
  },
  {
+  "key": "send_customer_slab_selection",
+  "body": {
+   "body": "Hello {name},\n\nHere are the details of your customer slab selection with us:\n\nCustomer: {f:customer}\nBlock number: {f:block_no}\nSlabs reserved: {f:slabs_reserved}\nArea (m²): {f:area_m}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+   "subject": "Your customer slab selection details from {company}"
+  },
+  "kind": "email",
+  "title": "Send: customer slab selection",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_slab_returns",
+  "body": {
+   "body": "Hello {name},\n\nHere are the details of your slab returns and claims with us:\n\nProduct or serial: {f:item}\nCustomer: {f:customer}\nReason: {f:reason}\nDate: {f:returned}\nSlabs returned: {f:slabs_returned}\nCredit or cost: {f:credit_value}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+   "subject": "Your slab returns and claims details from {company}"
+  },
+  "kind": "email",
+  "title": "Send: slab returns and claims",
+  "module_key": "crm"
+ },
+ {
   "key": "thank_you",
   "body": {
    "body": "Hello {name},\n\nThank you for your order. We hope everything was as you expected. Reply any time if not.",
@@ -309,25 +329,5 @@
   "kind": "sms",
   "title": "Certificate sent",
   "module_key": "supply_chain"
- },
- {
-  "key": "send_customer_slab_selection",
-  "body": {
-   "body": "Hello {name},\n\nHere are the details of your customer slab selection with us:\n\nCustomer: {f:customer}\nBlock number: {f:block_no}\nSlabs reserved: {f:slabs_reserved}\nArea (m²): {f:area_m}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
-   "subject": "Your customer slab selection details from {company}"
-  },
-  "kind": "email",
-  "title": "Send: customer slab selection",
-  "module_key": "crm"
- },
- {
-  "key": "send_slab_returns",
-  "body": {
-   "body": "Hello {name},\n\nHere are the details of your slab returns and claims with us:\n\nProduct or serial: {f:item}\nCustomer: {f:customer}\nReason: {f:reason}\nDate: {f:returned}\nSlabs returned: {f:slabs_returned}\nCredit or cost: {f:credit_value}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
-   "subject": "Your slab returns and claims details from {company}"
-  },
-  "kind": "email",
-  "title": "Send: slab returns and claims",
-  "module_key": "crm"
  }
 ]

@@ -1,0 +1,420 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, due on {due_date}. It covers the devices, setup and delivery listed on it.\n\nYou can pay online with the link below. If a line does not match your order or purchase order, reply and we will check it.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. The balance on your account is now {balance}.\n\nKeep this email for your accounts team.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total} is due on {due_date}. It covers the devices, setup and delivery listed on it.\n\nIf your accounts team has already paid it, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease arrange payment today. If something on the invoice needs fixing, such as a missing PO number or a device you did not receive, reply and we will sort it before we chase again.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause further orders and deliveries on your account and may pass the debt to collection. If there is a problem we do not know about, reply now so we can deal with it first.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now and will come back to you shortly.",
+    "Could you send your order number or the device serial number so I can check?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Good, that is sorted. Is there anything else on your account I can help with?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Can you match online prices? We price fairly and include setup, which online stores do not. You get a full quote to compare.",
+    "How fast can you deliver? It depends on stock and quantity. We confirm dates in the quote, usually [your delivery time] for stock items.",
+    "Is there any obligation if I ask? No. You get a written quote for your specs and dates, and you order only if it suits you.",
+    "Which areas do you cover? We deliver and set up kit in [your service area]. Tell us your delivery address so we can confirm dates."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our sales team is closed now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "incident",
+  "title": "Incident update",
+  "body": {
+   "body": "{company}: we are working on a delay affecting {service}. Next update by {time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Supply agreement renewal coming up",
+  "body": {
+   "subject": "Your supply agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour supply agreement with {company} renews on {renewal_date}.\n\nIf you want to change anything before then, such as new device models, delivery addresses or setup options, reply to this email and we will go through it with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. We hope you get a quiet day with nothing to fix.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How has {company} been for you?",
+   "body": "Hello {name},\n\nWould you take two minutes to write a short review of {company}? Tell other businesses buying kit how the ordering, delivery and setup went for you.\n\nHonest reviews help a small business a lot, and they show us what to improve.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_customer_returns",
+  "title": "Send: return and refund details",
+  "body": {
+   "subject": "Your return and refund from {company}",
+   "body": "Hello {name},\n\nHere are the details of the device you returned to us:\n\nCustomer: {f:customer}\nDate returned: {f:returned}\nProduct and serial: {f:product}\nReason: {f:reason}\nRestocking fee charged: {f:restocking_fee}\nRefund or credit: {f:refund_amount}\n\nIf the serial number or amount does not match your records, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_dead_on_arrival_returns",
+  "title": "Send: dead on arrival return",
+  "body": {
+   "subject": "Dead on arrival return from {company}",
+   "body": "Hello {name},\n\nHere are the details of the dead on arrival return we logged with the vendor:\n\nSerial number: {f:serial_number}\nVendor: {f:vendor}\nReturn date: {f:return_date}\nUnits: {f:units}\nCredit received: {f:credit_received}\n\nIf any unit or serial number is wrong, reply and we will correct it with the vendor.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_hardware_deliveries",
+  "title": "Send: delivery details",
+  "body": {
+   "subject": "Your delivery from {company}",
+   "body": "Hello {name},\n\nHere are the details of your hardware delivery:\n\nDelivery note: {f:delivery_note}\nDelivery date: {f:delivery_date}\nDevices delivered: {f:devices_delivered}\nDamaged: {f:damaged}\n\nPlease check the count against what arrived. If anything is missing or damaged, reply with photos and we will arrange a replacement.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_hardware_quotes",
+  "title": "Send: hardware quote",
+  "body": {
+   "subject": "Your hardware quote from {company}",
+   "body": "Hello {name},\n\nHere is the hardware quote you asked for:\n\nQuote number: {f:quote_number}\nDevice: {f:device}\nUnits: {f:units}\nUnit price: {f:unit_price}\n\nIf you need a different spec or quantity, reply and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_vendor_and_customer_supply_agreements",
+  "title": "Send: supply agreement",
+  "body": {
+   "subject": "Your supply agreement with {company}",
+   "body": "Hello {name},\n\nHere is a summary of your supply agreement with us:\n\nParty: {f:counterparty}\nAgreement type: {f:agreement_type}\nTotal value: {f:total_value}\nStarted: {f:commenced}\nExpiry date: {f:expires_on}\nNotice period: {f:notice_period}\nLegal review done: {f:legal_reviewed}\nService levels: {f:service_levels}\n\nPlease check the dates and terms. If anything differs from your signed copy, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after Purchase",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for your order. We hope the devices arrived set up and ready for your staff. Warranty details for each serial number are in your account.\n\nIf anything was not as you expected, reply to this email and we will look at it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Laptops and servers set up and ready on day one",
+   "body": "Hello {name},\n\nWe work with businesses equipping new staff, refreshing old kit or adding a server. Send your list and we will quote with setup and delivery included.\n\nWhat you get with us:\n- Specs matched to the job: we ask what each role runs and suggest a model that fits, not the most expensive one.\n- Delivered set up and enrolled: devices arrive with your apps, settings and security installed, ready for staff to log in.\n- Warranty handled for you: we log faults with the manufacturer and arrange swaps under [your warranty terms].\n- Old kit wiped and collected: retired devices are data-wiped and taken away with a record of disposal.\n\nReply any time with a question about your devices.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new Customer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Your account is set up. You can send us a list of what each person needs, and we will come back with a quote that includes setup and delivery.\n\nSave our support contact somewhere your team can find it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed Customer",
+  "body": {
+   "subject": "It has been a while, {name}",
+   "body": "Hello {name},\n\nIt has been a while since your last order. If you have new starters coming or laptops reaching the end of their warranty, send us your list and we will quote with setup included.\n\nIf something put you off last time, reply and tell us. We read every answer.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Repair ready",
+  "body": {
+   "body": "{company}: your {device} repair is finished. Please bring your ticket when you collect it."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks, {name}. Your devices are delivered. Warranty details are in your account. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} supplies laptops, desktops and servers set up with your apps and security, ready for staff to log in.\n\nWould a short call this week be useful? If it is not a priority right now, just say so.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on my last note",
+   "body": "Hello {name},\n\nFollowing up on my last email about equipping your team with set-up devices. If now is not the right time, reply and I will check back in a few months.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "ecommerce",
+  "kind": "email",
+  "key": "abandoned",
+  "title": "Left in basket",
+  "body": {
+   "subject": "Your basket is saved",
+   "body": "Hello {name},\n\nThe devices you picked are still in your basket. You can finish your order here: {basket_link}\n\nIf you need a different spec or a quote for more units, reply and we will help.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "ecommerce",
+  "kind": "email",
+  "key": "order_confirm",
+  "title": "Online order confirmed",
+  "body": {
+   "subject": "Your order {order_no} is confirmed",
+   "body": "Hello {name},\n\nThank you for your order. We are getting your devices ready and will email you when they ship.\n\nIf you asked for setup, we will contact you to confirm your apps and settings first.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "ecommerce",
+  "kind": "email",
+  "key": "shipped",
+  "title": "Order shipped",
+  "body": {
+   "subject": "Your order is on the way",
+   "body": "Hello {name},\n\nYour order {order_no} has shipped. You can track it here: {tracking_link}\n\nPlease check the devices when they arrive and tell us within a few days if anything is damaged.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "arrived",
+  "title": "Engineer arrived",
+  "body": {
+   "body": "{company}: {technician} has arrived on site for your delivery and setup."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "done",
+  "title": "Job done, rate us",
+  "body": {
+   "body": "{company}: your delivery and setup is finished. Thank you, {name}. How did we do? {link}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "on_way",
+  "title": "Engineer on the way",
+  "body": {
+   "body": "{company}: {technician} is on the way for your delivery and setup and should arrive around {eta}."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "What is new at {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf you have new starters or a refresh coming up, reply with your list and we will quote.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends on {end_date}. Stock is limited, so reply to reserve units.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. We can change models, quantities or delivery dates to fit your budget.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} is attached and is valid until {valid_until}. It includes the devices, setup and delivery.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "Your delivery and setup is booked for {date}",
+   "body": "Hello {name},\n\nYour delivery and setup is booked for {date} at {time}. Please make sure someone is there to sign for the devices and that we can reach the desks.\n\nAdd it to your calendar with the link below. To change the time, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed booking",
+  "body": {
+   "subject": "Sorry we missed you today",
+   "body": "Hello {name},\n\nWe had your delivery and setup booked for {time} today, but could not deliver because no one was available to sign. Would you like to pick another time? Reply and we will set it up.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Hello {name},\n\nIt is time to book your next {service}. Devices more than a few years old slow staff down and drop out of warranty, so it is worth planning the next refresh now.\n\nPick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Hello {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please make sure someone is there to sign for the devices and that we can reach the desks.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder, your delivery and setup is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: we will be with you at {time} today for your delivery and setup."
+  }
+ }
+]

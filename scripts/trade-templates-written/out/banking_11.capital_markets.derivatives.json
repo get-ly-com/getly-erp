@@ -1,0 +1,363 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Derivatives advisory and execution fees invoice",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} covers derivatives advisory and execution fees. It is due on {due_date}.\n\nYou can pay online with the link below. If your finance team needs a purchase order number or a different billing entity on the invoice, reply and we will reissue it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no} for derivatives advisory and execution fees. The balance on your client account is now {balance}.\n\nKeep this email for your records. Thank you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Fee reminder (friendly)",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total} (derivatives advisory and execution fees) is due on {due_date}.\n\nIf your accounts team has already paid it, thank you and please ignore this note.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Fee reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease arrange payment today. If something on the invoice is wrong or a query is holding it up, reply and tell us so we can sort it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on fees",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days we will pause non-urgent advisory and reporting work and may pass the debt to collection. If there is a dispute, reply now so we can deal with it first.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now and will come back to you shortly.",
+    "Could you send your counterparty reference or trade ID so I can find the right record?",
+    "Sorry for the trouble. Here is what we will do next: ...",
+    "Good, that is now sorted. Is there anything else you need from us today?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Is this suitable for us? Derivatives carry risk and are only suitable for [your eligible clients]. We assess this before any trade.",
+    "Do we need special documentation? Usually a master agreement such as [your documentation]. We explain what is needed and why.",
+    "Does discussing a hedge commit us to a trade? No. We talk through your exposure and possible structures. No trade happens until you approve terms in writing.",
+    "How quickly can we talk? A specialist contacts you [within 1 working day]. If your exposure is live, mention the date in your message."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our derivatives team is offline now. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Derivatives services agreement renewal coming up",
+  "body": {
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour derivatives services agreement with {company} renews on {renewal_date}.\n\nIf you want to change the scope, the contacts we hold or anything else before then, reply to this email and we will arrange it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. Thank you for working with us on your hedging.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for feedback",
+  "body": {
+   "subject": "How did we do?",
+   "body": "Hello {name},\n\nWould you take a minute to tell us how working with us on your hedging went? Honest feedback, good or bad, helps us improve and helps other corporate finance teams decide whether we are right for them.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after Hedging call",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for your time discussing your hedging with us. We hope it went as you expected.\n\nIf anything was not right, reply to this email and we will look at it straight away.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in our words",
+  "body": {
+   "subject": "Hedge your rate, currency or price risk simply",
+   "body": "Hello {name},\n\nThank you for contacting {company}. We work with finance teams exposed to interest rates, currencies or commodity prices.\n\nHere is how we work:\n- We start from your exposure, mapping the risk from your forecasts and contracts before suggesting any instrument.\n- We describe swaps, forwards and options in plain terms, including what happens in a bad scenario.\n- We note the hedge accounting questions to raise with your auditor early.\n\nThe next step is a call about your exposure. Reply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new Client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nWelcome to {company}. Your documentation is in place, so we can now discuss and execute hedges within the terms you have agreed.\n\nPlease keep your login private. We will never ask for your password or one-time codes by email, text or phone.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed Client",
+  "body": {
+   "subject": "It has been a while, from {company}",
+   "body": "Hello {name},\n\nIt has been a while since we last discussed your hedging. If your forecasts, debt or contracts have changed, your exposure may have too, and a short review could be worth it.\n\nIf it would help to talk, reply and we will set up a short call.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you for your time on your hedging review, {name}. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a prospect",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} helps corporate finance teams with hedging interest rate, currency and commodity risk.\n\nWould a short call this week be useful? If not, no reply is needed.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Prospect follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nI am following up on my last note about hedging interest rate, currency and commodity risk. If now is not the right time, reply and I will check back later in the year.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "finance",
+  "kind": "sms",
+  "key": "instalment",
+  "title": "Instalment reminder",
+  "body": {
+   "body": "{company}: your service fee instalment of {amount} is due on {due_date}. Please make sure funds are in place."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly markets briefing",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is this month's markets briefing from {company}: {news}.\n\nDerivatives carry risk and are not suitable for everyone. Reply if you would like to discuss any of it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Time-limited offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis runs until {end_date}. Full terms are in your services agreement.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Hedging status update",
+  "body": {
+   "body": "{company}: weekly update on your hedging programme: {summary}. Reply with any questions."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Fee proposal follow-up",
+  "body": {
+   "subject": "Any questions about your fee proposal?",
+   "body": "Hello {name},\n\nI wanted to check whether you or your colleagues have questions about fee proposal {quote_no}.\n\nIf the scope needs to change to fit what you need, tell me and I will revise it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Fee proposal sent",
+  "body": {
+   "subject": "Your fee proposal from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Fee proposal {quote_no} for {total} is attached and is valid until {valid_until}.\n\nIt sets out the advisory and execution services we discussed and the fee for each. Reply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Hedging call confirmed",
+  "body": {
+   "subject": "Your hedging call is booked for {date}",
+   "body": "Hello {name},\n\nYour hedging call is booked for {date} at {time}. It helps if you can share your forecasts or the contracts that create the exposure beforehand.\n\nAdd it to your calendar with the link below. To change the time, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed hedging call",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had your hedging call booked for {time} today but could not connect with you.\n\nWould you like to book another time? Reply and we will find a slot that works.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. A regular hedge review checks your positions still match your exposure and flags any accounting questions early.\n\nPick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Hedging call reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. It helps if you can share your forecasts or the contracts that create the exposure beforehand.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your hedging call is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: speaking with you at {time} today for your hedging call."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_client_classification_notices",
+  "title": "Send: client categorisation notice",
+  "body": {
+   "subject": "Your client categorisation from {company}",
+   "body": "Hello {name},\n\nHere is how we have categorised you as a client, and the disclosures you acknowledged.\n\nClient: {f:client}\nClassification: {f:classification}\nOpt up assessment done: {f:opt_up_assessed}\nRisk disclosures acknowledged: {f:risk_disclosure}\nNotified on: {f:notified_on}\nClients: {f:clients}\n\nYour category affects the protections you receive. If you think it is wrong or want to discuss it, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_collateral_calls",
+  "title": "Send: collateral call",
+  "body": {
+   "subject": "Collateral call from {company}",
+   "body": "Hello {name},\n\nA collateral call has been made under your credit support terms. The details are below.\n\nCounterparty: {f:counterparty}\nDirection: {f:direction}\nAgreed: {f:agreed}\nCalled on: {f:called}\nCall amount: {f:call_amount}\n\nPlease confirm whether you agree the amount. If you dispute it, reply today so the difference can be reconciled.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_isda_agreements",
+  "title": "Send: master agreement summary",
+  "body": {
+   "subject": "Your master agreement summary from {company}",
+   "body": "Hello {name},\n\nHere is a summary of the master agreement in place between us.\n\nCounterparty: {f:counterparty}\nCSA in place: {f:csa_in_place}\nSigned on: {f:signed}\nThreshold: {f:threshold}\n\nPlease check the signing date and threshold. If anything differs from your signed copy, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_trade_confirmations",
+  "title": "Send: trade confirmation",
+  "body": {
+   "subject": "Trade confirmation from {company}",
+   "body": "Hello {name},\n\nHere are the key terms of your derivatives trade with us.\n\nCounterparty: {f:counterparty}\nProduct: {f:product}\nConfirmed: {f:confirmed}\nTrade date: {f:trade_date}\nNotional: {f:notional}\n\nPlease check the product, trade date and notional and confirm them promptly. If anything is wrong, reply today.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_valuation_disputes",
+  "title": "Send: valuation dispute record",
+  "body": {
+   "subject": "Valuation dispute record from {company}",
+   "body": "Hello {name},\n\nHere is the record of the valuation dispute between us.\n\nCounterparty: {f:counterparty}\nResolved: {f:resolved}\nRaised on: {f:raised}\nDifference: {f:difference}\nTrades disputed: {f:trades_disputed}\n\nWe will work with your team to reconcile the difference. Reply with your valuation data if you have not already sent it.\n\n{company}"
+  }
+ }
+]

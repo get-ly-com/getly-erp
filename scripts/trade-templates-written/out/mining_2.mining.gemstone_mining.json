@@ -1,0 +1,354 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for rough gemstone lot",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for the rough gemstone lot you chose. It is due on {due_date}.\n\nYou can pay online with the link below. Please quote the invoice number so we can match it to your lot.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Gemstone payment received",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Gemstone invoice reminder",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total}, for your gemstone lot, is due on {due_date}.\n\nIf you have paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Gemstone invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today, or reply if there is a problem with the lot or the invoice.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on gemstone invoice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}).\n\nIf it is not paid within 7 days, we will pause further work on your account and may pass the debt to collection.\n\nReply today if something is wrong.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Gemstone sales replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now.",
+    "Could you send your lot or sales order number so I can check?",
+    "Sorry for the trouble with this lot. Here is what we will do: ...",
+    "Glad that is sorted. Anything else about your stones?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Gemstone buyer questions",
+  "body": {
+   "replies": [
+    "Which stones do you mine? [your gemstone types and colours].",
+    "Is there a minimum purchase? [your minimum lot or order].",
+    "How are stones shipped? Insured shipping through [your carrier], with export papers.",
+    "Can I return a lot? Ask about [your return terms] before you pay.",
+    "Are your stones treated? We state the treatment status of every lot."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Gemstone office closed reply",
+  "body": {
+   "body": "{company}: thanks for your message. We are closed and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Buyer agreement renewal",
+  "body": {
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour buyer or partner agreement with {company} renews on {renewal_date}.\n\nIf you want to change the stones or sizes you buy, reply before then.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday note to a gem buyer",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from all of us at the mine.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask a gem buyer for feedback",
+  "body": {
+   "subject": "How were the stones?",
+   "body": "Hello {name},\n\nWould you take a minute to say how our rough cut for you and how the lot matched its photos? A short review helps other cutters and jewellers buy with confidence.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a gem purchase",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for buying from our mine. We hope the stones are what you expected from the photos. If not, reply and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome to gem buyers",
+  "body": {
+   "subject": "Rough gemstones from the mine, with origin you can share",
+   "body": "Hello {name},\n\nWe sell rough to cutters, jewellers and dealers buying direct. Tell us the stones and sizes you want and we will send current lots with photos and origin details.\n\nWhat you get with us:\n- Direct from our mine: stones sold by us, with the mine location stated.\n- Treatment stated honestly: our rough is [your treatment status].\n- Video and weight per lot: each lot listed with weight, photos and daylight video.\n- Return window: ask about [your return terms] before you pay.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new gem buyer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Each lot you buy comes with its weight record and export papers.\n\nReply if you want to see current lots."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed gem buyer",
+  "body": {
+   "subject": "New rough from {company}",
+   "body": "Hello {name},\n\nIt has been a while since your last lot with us. If you are buying again, reply with the stones and sizes you want and we will send what we have.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Gem purchase thank-you text",
+  "body": {
+   "body": "{company}: thank you for your purchase, {name}. Reply here if you need anything about your stones."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a cutter or jeweller",
+  "body": {
+   "subject": "Rough gemstones for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} mines and sells rough gemstones direct, with photos and origin details for each lot. Would a short call this week be useful?"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Follow-up to a gem buyer lead",
+  "body": {
+   "subject": "Following up on rough gemstones",
+   "body": "Hello {name},\n\nFollowing up on my last note. If now is not right, reply and I will send new lots when they come in."
+  }
+ },
+ {
+  "module_key": "governance",
+  "kind": "sms",
+  "key": "alert",
+  "title": "Mine safety alert",
+  "body": {
+   "body": "{company} SAFETY: {message}. Follow your supervisor's instructions."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly mine update",
+  "body": {
+   "subject": "New from the mine at {company}",
+   "body": "Hello {name},\n\nWhat came out of the mine this month: {news}.\n\nReply if you want photos of any lot.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Gemstone offer",
+  "body": {
+   "subject": "{offer_title} from {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nOffer ends {end_date}. Reply to reserve a lot.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Gemstone offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Gem lot quote follow-up",
+  "body": {
+   "subject": "Questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nAny questions about quote {quote_no}? I can send more photos or video of the lot if that helps."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Gem lot quote sent",
+  "body": {
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached and valid until {valid_until}.\n\nReply or click accept to go ahead."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Viewing booked",
+  "body": {
+   "subject": "Your viewing is booked for {date}",
+   "body": "Hello {name},\n\nYour viewing of our rough is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed viewing",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had you booked to view stones at {time} today. Would you like to book another time?"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Book the next viewing",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Book here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Viewing reminder",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Viewing tomorrow",
+  "body": {
+   "body": "{company}: your viewing is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Viewing today",
+  "body": {
+   "body": "{company}: see you at {time} today for your viewing."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Lot dispatch notice",
+  "body": {
+   "body": "{company}: dispatching {quantity} for {buyer} on {date}. Export papers and weight record will follow."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_export_permit",
+  "title": "Send: export permit",
+  "body": {
+   "subject": "Export permit details for your lot",
+   "body": "Hello {name},\n\nHere are the export permit details for your gemstone lot:\n\nLot: {f:lot}\nPermit number: {f:permit_no}\nDate issued: {f:issued}\nDeclared value: {f:value}\nRoyalty paid: {f:royalty_paid}\n\nIf anything differs from your copy, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_gem_buyer_claims",
+  "title": "Send: return or claim record",
+  "body": {
+   "subject": "Your return or claim from {company}",
+   "body": "Hello {name},\n\nThis is the return or claim we have recorded for your lot:\n\nLot: {f:lot}\nBuyer: {f:buyer}\nReason: {f:reason}\nDate: {f:dated}\nCarats returned: {f:carats_returned}\nRefunded: {f:refunded}\n\nIf any detail is wrong, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_gem_sale",
+  "title": "Send: gem sale record",
+  "body": {
+   "subject": "Your gemstone purchase details",
+   "body": "Hello {name},\n\nHere are the details of your gemstone purchase:\n\nBuyer: {f:buyer}\nSold: {f:sold}\nCarats sold: {f:carats_sold}\nPrice per carat: {f:price_per_carat}\n\nIf anything does not match, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_mining_partner_and_buyer_agreements",
+  "title": "Send: partner or buyer agreement",
+  "body": {
+   "subject": "Your agreement summary from {company}",
+   "body": "Hello {name},\n\nHere is a summary of your agreement with us:\n\nPartner or buyer: {f:partner}\nContract type: {f:contract_type}\nAnnual value: {f:annual_value}\nEffective from: {f:effective_from}\nExpiry date: {f:expires_on}\nScope and service levels: {f:key_terms}\nNotice period: {f:notice}\nExecuted copy held: {f:signed}\n\nIf this differs from your signed copy, reply and we will correct it.\n\n{company}"
+  }
+ }
+]

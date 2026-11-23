@@ -1,0 +1,334 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for computers",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for your computers. It is due on {due_date}.\n\nYou can pay online with the link below. Please quote the invoice number or your PO when you pay.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Computer payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThanks, we received {amount} on {date} for invoice {invoice_no}. Your balance is now {balance}.\n\nNothing more is needed on this invoice.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Computer invoice due soon",
+  "body": {
+   "subject": "Invoice {invoice_no} is due soon",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Computer invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today, or reply if the machine counts, specs or serial lists on the invoice look wrong.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on computer invoice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause further builds on your account and may pass the debt to collection.\n\nIf there is a problem with the computers or the invoice, reply today.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Computer customer replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking with the build room now.",
+    "Could you send your PO number or serial number so I can find your computers?",
+    "Sorry about the problem with these computers. Here is what we will do: ...",
+    "Good, that is sorted. Anything else on this rollout?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Computer buyer questions",
+  "body": {
+   "replies": [
+    "Can we pick the CPU, memory and storage? Yes, from what our suppliers can ship. If a part is short, we offer a matching alternative before building.",
+    "How long does a build take? Plan for [your build lead time] for most orders. Large rollouts are scheduled in stages.",
+    "What warranty comes with the machines? Cover is [your warranty terms]. We explain what is and is not included before you order.",
+    "Do you take back old machines? Ask about [your take-back options] when you send the form.",
+    "Do you deliver and set up at our offices? We deliver to [your delivery area]. Ask about [your on-site setup options] for desks, labs or production floors."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. The office is closed now and we will reply about your computers when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Computer agreement renewal",
+  "body": {
+   "subject": "Your supply agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour computer supply agreement with {company} renews on {renewal_date}.\n\nIf your standard specs, volumes or support terms are changing, reply before then and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday note to a computer customer",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from everyone at {company}, from the build benches to the imaging room.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask a computer customer for a review",
+  "body": {
+   "subject": "How did your computers work out?",
+   "body": "Hello {name},\n\nIf your last computers did the job, would you write a short review of {company}? IT managers choosing a supplier find it useful to hear about build quality, imaging and delivery.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_corporate_and_channel_supply_agreements",
+  "title": "Send: computer supply agreement",
+  "body": {
+   "subject": "Your computer supply agreement summary",
+   "body": "Hello {name},\n\nHere is a summary of your corporate or channel supply agreement with us:\n\nCustomer or reseller: {f:customer}\nContract type: {f:contract_type}\nContract value: {f:contract_value}\nEffective from: {f:effective_from}\nRenewal due: {f:renewal_due}\nKey terms and service levels: {f:key_terms}\nNotice period: {f:notice}\nSigned by both parties: {f:signed}\n\nIf anything differs from your copy, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_warranty_repairs",
+  "title": "Send: warranty repair",
+  "body": {
+   "subject": "Warranty repair on serial {f:serial_no}",
+   "body": "Hello {name},\n\nHere are the details of the warranty repair on your machine:\n\nCustomer: {f:customer}\nSerial number: {f:serial_no}\nParts replaced: {f:parts_replaced}\nTurnaround days: {f:turnaround_days}\n\nIf the machine shows the same fault again, reply with the serial number and we will pick it up.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after delivery",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for your order. We hope the machines were set up and in use without fuss.\n\nIf anything is off, reply with the PO or serial number and we will look at it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Computers built to your spec, ready on day one",
+   "body": "Hello {name},\n\nWe build computers for IT managers and buyers kitting out offices, labs or production floors. Send your spec and quantity and we will quote with build and delivery dates.\n\nWhat you get with us:\n- Same spec across the fleet: We lock the parts for your order so the hundredth machine matches the first.\n- Imaged before it ships: Send your image or settings and machines arrive ready to log in.\n- Asset tags and serial lists: Each unit is tagged and listed, so your inventory is done before unboxing.\n- A named contact for faults: Warranty issues go to [your support contact], not a queue.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome a new computer customer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for your first order with {company}. We will lock the spec for your order, confirm the build date and send the serial list before delivery.\n\nReply here if you have any questions about your order.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed computer customer",
+  "body": {
+   "subject": "Machines due for a refresh?",
+   "body": "Hello {name},\n\nIt has been a while since your last order. If you have new starters, a lab to kit out or machines due for replacement, send the spec and quantity and we will quote it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for your computer order, {name}. Reply here with the PO number if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to an IT manager",
+  "body": {
+   "subject": "Computers for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} builds and images desktops and workstations for teams in that position.\n\nWould a short call this week be useful, or would you rather send your spec and quantity for a quote?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on your computers",
+   "body": "Hello {name},\n\nFollowing up on my last note. If you have no computers to source right now, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly computer news",
+  "body": {
+   "subject": "This month at {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nQuestions about how it affects your next rollout? Just reply.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Computer offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Send your spec and quantity to use it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Questions about your computer quote?",
+   "body": "Hello {name},\n\nDid quote {quote_no} cover what you need? If you want to change the spec, quantity, imaging or delivery date, tell me and I will requote.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your computer quote from {company}",
+   "body": "Hello {name},\n\nThanks for sending your requirements. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept and we will reserve the parts and book the build.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Spec review call confirmed",
+  "body": {
+   "subject": "Your call is booked for {date}",
+   "body": "Hello {name},\n\nYour call with our build engineer is booked for {date} at {time}. Add it to your calendar with the link below. Use the same link to change it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed call",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had a call booked at {time} today but could not reach you. Would you like another time to go through your spec and rollout plan?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book a review",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. A regular review keeps your standard spec, warranty dates and refresh plan current. Choose a slot that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Meeting reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} with us on {date} at {time}. Please have your current spec and headcount plans to hand.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your call about your computers is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: speak at {time} today about your computers."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "dispatch",
+  "title": "Computers shipped",
+  "body": {
+   "body": "{company}: your computers for order {order_no} left our factory today. Expected delivery {eta}."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Computers ready to ship",
+  "body": {
+   "body": "{company}: computers for order {order_no} are imaged, tagged, packed and ready to ship on {date}."
+  }
+ }
+]

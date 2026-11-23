@@ -1,0 +1,343 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for potash",
+  "body": {
+   "subject": "Potash invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} for your potash is attached. Please pay by {due_date}.\n\nYou can pay online with the link below. Tonnes on the invoice match the loading records for your railcars or trucks.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Potash payment received",
+  "body": {
+   "subject": "Thanks, payment for {invoice_no} received",
+   "body": "Hello {name},\n\nWe received your payment of {amount} on {date} for invoice {invoice_no}. Your account balance now stands at {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Potash invoice due soon",
+  "body": {
+   "subject": "Potash invoice {invoice_no} due {due_date}",
+   "body": "Hello {name},\n\nA friendly reminder that potash invoice {invoice_no} for {total} is due on {due_date}.\n\nIf it is already paid, thank you, and you can ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Potash invoice overdue",
+  "body": {
+   "subject": "Potash invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nPotash invoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today. If something on the invoice is holding payment up, such as tonnage or grade, reply and we will look at it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final potash invoice notice",
+  "body": {
+   "subject": "Final notice: potash invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have not received payment for potash invoice {invoice_no} ({total}).\n\nIf it is not paid within 7 days, we will pause further loadings for you and may pass the debt to collection.\n\nPlease reply now if there is a problem with the invoice.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Potash sales replies",
+  "body": {
+   "replies": [
+    "Thanks, I am on it now.",
+    "Could you send the sales order number or railcar number so I can check the loading?",
+    "Sorry for the trouble. This is what we will do: ...",
+    "Great, that is sorted. Anything else for this season's potash?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Potash buyer questions",
+  "body": {
+   "replies": [
+    "What is your minimum order? [your minimum order]. A smaller trial lot for blend tests can often be arranged.",
+    "How soon can you load? It depends on whether you need granular or standard grade, the season and stock at the store. We usually load within [your lead time] of a confirmed order.",
+    "Where do you deliver? Potash in bulk or bags goes to [your delivery area] by truck, rail or bulk vessel. Ex-works collection from [your site] also works.",
+    "Can I fix a price for the season? Price terms depend on volume and timing. Ask us about [your contract options]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Potash office closed",
+  "body": {
+   "body": "{company}: thanks for your message. We are closed right now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Potash contract renewal",
+  "body": {
+   "subject": "Potash contract renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour potash agreement with {company} renews on {renewal_date}.\n\nIf you need different grades, volumes or shipping windows next season, reply before then and we will work it into the renewal.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from the whole team at {company}. We hope it is a good one.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Potash review request",
+  "body": {
+   "subject": "How did our potash supply go?",
+   "body": "Hello {name},\n\nWould you take a minute to review {company}? Blenders and distributors find it useful to hear how a potash supplier does on granule quality and shipping dates.\n\nThank you.\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_potash_customer_claims",
+  "title": "Send: potash claim record",
+  "body": {
+   "subject": "Your potash claim details",
+   "body": "Hello {name},\n\nHere is the claim we have recorded on your potash shipment:\n\nShipment: {f:shipment}\nCustomer: {f:customer}\nReason: {f:reason}\nDate: {f:dated}\nTonnes claimed: {f:tonnes_claimed}\nCredit value: {f:credit_value}\n\nIf any of this does not match your records, reply and we will fix it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_potash_sales_and_rail_contracts",
+  "title": "Send: potash sales and rail contract",
+  "body": {
+   "subject": "Your potash sales and rail contract",
+   "body": "Hello {name},\n\nHere is a summary of your potash sales and rail contract with us:\n\nBuyer: {f:buyer}\nContract type: {f:contract_type}\nContract value: {f:contract_value}\nStart date: {f:starts_on}\nRenewal due: {f:renewal_due}\nKey obligations: {f:key_terms}\nNotice period: {f:notice}\nExecuted copy held: {f:signed}\n\nCheck it against your copy and reply if anything is different.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_rail_and_port_loading",
+  "title": "Send: rail and port loading record",
+  "body": {
+   "subject": "Your potash loading record",
+   "body": "Hello {name},\n\nYour potash has been loaded. Details:\n\nCustomer: {f:customer}\nDate loaded: {f:loaded}\nTonnes: {f:tonnes}\nRailcars: {f:railcars}\n\nIf the railcar count or tonnes do not match, reply and we will check the loading record.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thanks after a potash order",
+  "body": {
+   "subject": "Thank you for your potash order",
+   "body": "Hello {name},\n\nThank you for your potash order. We hope the granules and grade were right for your blends.\n\nIf anything about the delivery was off, reply and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome to a new potash buyer",
+  "body": {
+   "subject": "Potash on time for your season",
+   "body": "Hello {name},\n\nWe supply potash to fertilizer blenders, makers and distributors. Tell us grade, granule size and tonnage and we will quote to your port or site.\n\nWhat you get from us:\n- Granules that hold: granular grades tested for size and hardness so blends stay even.\n- Grade on the paperwork: K2O content and moisture stated for each lot.\n- Shipping windows you can book: we share open dates so you can plan around your season.\n- Bulk or bagged: bulk vessel, rail, truck or big bags to fit your site.\n\nReply with any questions.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new potash buyer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Each potash shipment comes with its assay certificate and weighbridge ticket.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Lapsed potash buyer",
+  "body": {
+   "subject": "Potash for the coming season?",
+   "body": "Hello {name},\n\nIt has been a while since your last potash order. If you are planning stock for the coming season, tell us grade and tonnage and we will send a quote.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Potash thank-you text",
+  "body": {
+   "body": "{company}: thanks for your potash order, {name}. Reply here if you need anything on the delivery."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "Potash prospect intro",
+  "body": {
+   "subject": "Potash supply for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} supplies granular and standard potash in bulk or bags, with K2O and moisture stated per lot.\n\nWould a short call this week help?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Potash prospect follow-up",
+  "body": {
+   "subject": "Following up on potash supply",
+   "body": "Hello {name},\n\nJust following up on my note about potash. If now is not right, reply and I will check back nearer your season.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "governance",
+  "kind": "sms",
+  "key": "alert",
+  "title": "Potash site safety alert",
+  "body": {
+   "body": "{company} SAFETY: {message}. Follow your supervisor's instructions."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Potash monthly news",
+  "body": {
+   "subject": "Potash news from {company}",
+   "body": "Hello {name},\n\nWhat is new with us this month: {news}.\n\nReply to book tonnage or a shipping window.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Potash offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nOffer ends {end_date}. Reply with your grade and tonnage if you want it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Potash offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Potash quote follow-up",
+  "body": {
+   "subject": "Any questions on potash quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to see if you have questions about quote {quote_no}. If the grade, granule size or delivery needs to change, let me know and I will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Potash quote sent",
+  "body": {
+   "subject": "Your potash quote {quote_no}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to go ahead and we will book the loading.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Potash loading booked",
+  "body": {
+   "subject": "Potash loading booked for {date}",
+   "body": "Hello {name},\n\nYour potash loading is booked for {date} at {time}. Add it to your calendar using the link below. Use the same link to change it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Potash loading missed",
+  "body": {
+   "subject": "Your potash loading slot was missed",
+   "body": "Hello {name},\n\nWe had your potash loading booked for {time} today. Would you like another slot?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Book next potash loading",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Pick a slot here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Potash loading reminder",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Potash loading, 24 hours",
+  "body": {
+   "body": "{company}: your potash loading is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Potash loading, 2 hours",
+  "body": {
+   "body": "{company}: your potash loading is at {time} today. See you then."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Potash loading notice",
+  "body": {
+   "body": "{company}: loading {quantity} t of potash for {buyer} on {date}. Weighbridge tickets will follow."
+  }
+ }
+]

@@ -1,0 +1,440 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, for the testing we carried out on your app this period. It is due on {due_date}.\n\nYou can pay online with the link below. If a line does not match the test plan or the agreed days, reply and we will go through it with you.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Friendly payment reminder",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. It covers the testing we carried out on your app this period.\n\nIf you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if something on the invoice does not match the test plan or the agreed days so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final payment notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will pause testing on your releases and may pass the debt to collection.\n\nIf there is a problem, reply now and we will talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this with the test team now.",
+    "Could you send the release number or the bug ID so I can check?",
+    "Sorry for the trouble. Here is what we will do next: ...",
+    "Good, that is sorted. Is there anything else on your testing I can help with?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Can you start quickly? Often, depending on [your current capacity]. Tell us your release date in the form.",
+    "Do you sign an NDA? Yes. We are happy to sign your NDA before we see your app.",
+    "Is there any obligation if I ask? No. You get a testing quote for your scope and dates, and you choose whether to book it.",
+    "Which areas or time zones do you cover? We test remotely for teams in [your service area]. Tell us your time zone and target markets."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "Thanks for your message to {company}. We are closed now and will reply about your test cycle when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "incident",
+  "title": "Incident update",
+  "body": {
+   "body": "{company}: we are working on an issue affecting {service}. Test runs may be delayed until it is fixed. Next update by {time}."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Ticket resolved",
+  "body": {
+   "body": "{company}: ticket {ref} is resolved. If the issue comes back, reply here and we will reopen it."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Renewal coming up",
+  "body": {
+   "subject": "Your testing service agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour testing service agreement with {company} renews on {renewal_date}. If you want to change the scope, the devices or the test days before then, reply and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from everyone at {company}. Thank you for trusting us to test your app. We hope you get a proper break today.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How did we do?",
+   "body": "Hello {name},\n\nWould you take a minute to write a short review of working with {company} on testing your app? Other product teams read these when choosing a testing partner, and it helps a small team like ours a lot.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_test_coverage_reports",
+  "title": "Send: test coverage report",
+  "body": {
+   "subject": "Test coverage for release {f:release}",
+   "body": "Hello {name},\n\nHere is the test coverage report for this release:\n\nRelease: {f:release}\nLevel: {f:level}\nReport date: {f:report_date}\nCoverage (%): {f:coverage_pct}\nTarget met: {f:target_met}\n\nIf coverage is below target, reply and we will suggest where to add tests first.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_test_data_and_tester_consents",
+  "title": "Send: test data consent",
+  "body": {
+   "subject": "Consent record for test data",
+   "body": "Hello {name},\n\nHere is the consent record for the test data and testers on your project:\n\nParty: {f:subject_name}\nWhat for: {f:request_type}\nDate signed: {f:signed_on}\nStatus: {f:status}\nPeople covered: {f:people_covered}\nMethod: {f:method}\nExpires on: {f:expires_on}\n\nReply if anything is wrong or if you want the data removed sooner.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_test_environment_bookings",
+  "title": "Send: test environment booking",
+  "body": {
+   "subject": "Your test environment: {f:environment}",
+   "body": "Hello {name},\n\nHere are the details of your test environment booking:\n\nEnvironment: {f:environment}\nType: {f:env_type}\nBooked from: {f:booked_from}\nDays: {f:days}\nData masked: {f:data_masked}\n\nIf you need it for longer or the data must be masked, reply and we will arrange it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_test_plans",
+  "title": "Send: test plan",
+  "body": {
+   "subject": "Test plan for release {f:release}",
+   "body": "Hello {name},\n\nHere is the test plan for your release. Please check the scope before we start:\n\nRelease: {f:release}\nTest type: {f:test_type}\nStart date: {f:start_date}\nTest cases: {f:test_cases}\n\nIf a feature is missing or out of date, reply and we will update the plan.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_testing_service_contracts",
+  "title": "Send: testing contract",
+  "body": {
+   "subject": "Your testing contract with {company}",
+   "body": "Hello {name},\n\nHere is a summary of your testing service contract:\n\nClient: {f:party}\nContract: {f:contract}\nTotal value: {f:total_value}\nEffective from: {f:effective_from}\nRenewal date: {f:renewal_date}\nNotice period: {f:notice_period}\nLegal reviewed: {f:legal_reviewed}\nKey terms: {f:key_terms}\n\nPlease read it alongside the full contract. If anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a test cycle",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for choosing us for testing your app. We hope the release went out cleanly. If anything is not as you expected, reply any time and we will look at it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Know your app works before your users try it",
+   "body": "Hello {name},\n\nThanks for getting in touch. We test apps for product teams before a launch or a big release. Tell us what needs testing and we will send a quote covering devices, automation and load.\n\nWhat you get:\n- Real devices: phones, browsers and screen sizes chosen from your audience.\n- Automated regression: repeat checks run on each build, so your team does not have to.\n- Load testing before launch: we simulate expected traffic to find slow pages and breaking points.\n- Bug reports you can act on: every defect comes with steps, logs and screenshots.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Your account is ready. Below you will find your onboarding plan, your support contact and our status page.\n\nYour first step is the test kickoff, where we agree what to test, on which devices, and by when.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past client",
+  "body": {
+   "subject": "It has been a while, {name}",
+   "body": "Hello {name},\n\nIt has been a while since we last worked together on testing your app. Since then we have added more devices and automated more regression checks for product teams like yours.\n\nIf you have something new coming up, reply and we can set up a short call.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for choosing us for your testing, {name}. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. At {company} we help product teams getting ready for a launch or big release with testing on real devices, automating regression checks and load testing.\n\nWould a short call this week be useful? If not, no problem.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on my last note",
+   "body": "Hello {name},\n\nJust following up on my note about how we help product teams getting ready for a launch or big release. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "arrived",
+  "title": "Tester arrived",
+  "body": {
+   "body": "{company}: {technician} has arrived for your on-site test session."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "done",
+  "title": "Tester finished, rate us",
+  "body": {
+   "body": "{company}: your on-site test session is finished. Thank you, {name}. How did we do? {link}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "on_way",
+  "title": "Tester on the way",
+  "body": {
+   "body": "{company}: {technician} is on the way for your on-site test session and should arrive around {eta}."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf you have a release coming up, reply and tell us the date.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Reply if you would like to talk about how it fits your next release.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no} for testing your app. If the scope needs to change, tell me what to adjust and I will revise it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} is attached. It sets out the features, devices and test types in scope, and it is valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "Your test kickoff is booked for {date}",
+   "body": "Hello {name},\n\nYour test kickoff is booked for {date} at {time}. Add it to your calendar with the link below. To change the time, use the same link.\n\nIt helps to have a test build, any test accounts and the release date ready.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed booking",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had your test kickoff booked for {time} today but did not see you. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Hello {name},\n\nIt is time to book your next {service}. Booking ahead of your next release gives us time to update the test plan and devices.\n\nBook a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Hello {name},\n\nThis is a reminder of your {service} on {date} at {time}. It helps to have a test build, any test accounts and the release date ready.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder, your test kickoff is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today for your test kickoff."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "cancel",
+  "title": "Cancellation confirmed",
+  "body": {
+   "subject": "Your testing plan has been cancelled",
+   "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. We will send you the latest test cases and reports so your team can carry on.\n\nWe are sorry to see you go. If you have a moment, reply and tell us why.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "failed",
+  "title": "Payment failed",
+  "body": {
+   "subject": "We could not take your payment",
+   "body": "Hello {name},\n\nYour payment for your {plan} testing plan did not go through. Please update your card here: {link}\n\nIf you think this is a mistake, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "plan_change",
+  "title": "Plan changed",
+  "body": {
+   "subject": "Your {company} plan has changed",
+   "body": "Hello {name},\n\nYour testing plan with {company} is now {plan} at {amount}. Your test days and coverage now follow the new plan.\n\nThank you for staying with us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "renewal",
+  "title": "Renewal notice",
+  "body": {
+   "subject": "Your plan renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour {plan} testing plan renews on {renewal_date} for {amount}. You do not need to do anything.\n\nIf you want to change the scope, the devices or the test days first, reply before then.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "trial_ending",
+  "title": "Trial ending",
+  "body": {
+   "subject": "Your trial ends on {end_date}",
+   "body": "Hello {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it carries on at {amount}. You do not need to do anything to keep it.\n\nIf you would rather not continue, you can cancel before then.\n\n{company}"
+  }
+ }
+]

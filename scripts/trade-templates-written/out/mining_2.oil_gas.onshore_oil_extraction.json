@@ -1,0 +1,323 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Crude invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for the crude delivered to you, matched to the run tickets. It is due on {due_date}.\n\nYou can pay online with the link below.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Crude payment received",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\nThank you for buying our crude.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Crude invoice due soon",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Crude invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today. If the volumes do not match your run tickets, reply and we will check them with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on crude invoice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} ({total}) is still unpaid.\n\nUnless it is paid within 7 days, we will pause further deliveries and may pass the debt to collection.\n\nIf there is a problem, reply today.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Field office replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this with the field now.",
+    "Could you send the run ticket or lifting number so I can check?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Good, that is sorted. Anything else on your loads?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Crude buyer questions",
+  "body": {
+   "replies": [
+    "What is your crude quality? [your API and sulphur range].",
+    "How much can you supply? [your monthly volume].",
+    "How is the price set? On [your pricing basis].",
+    "Who arranges transport? [your transport terms]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Office closed reply",
+  "body": {
+   "body": "{company}: thanks for your message. The office is closed and we will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Offtake agreement renewal",
+  "body": {
+   "subject": "Your offtake agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour crude offtake agreement with {company} renews on {renewal_date}.\n\nIf you want to change volumes or delivery points, reply before then and we will talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday note to a buyer",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company}, in the field and the office, wishes you a happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask a buyer for feedback",
+  "body": {
+   "subject": "How are our crude deliveries working for you?",
+   "body": "Hello {name},\n\nWould you take a minute to tell us how our deliveries have gone, from quality to run tickets to timing? It helps us plan better for you.\n\nJust reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_mineral_lease_and_royalty_agreements",
+  "title": "Send: lease and royalty summary",
+  "body": {
+   "subject": "Your lease and royalty summary from {company}",
+   "body": "Hello {name},\n\nHere is a summary of the mineral lease or royalty agreement we hold with you:\n\nLessor or owner: {f:lessor}\nContract type: {f:contract_type}\nAnnual payments: {f:annual_payments}\nStart date: {f:starts_on}\nEnd date: {f:ends_on}\nScope and service levels: {f:key_terms}\nNotice period: {f:notice}\nRoyalty share: {f:royalty_share}\n\nPlease check it against your copy. If anything is wrong, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a lifting",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for your lifting. The run tickets are on file. If anything about the load was not as you expected, reply and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome to a crude buyer",
+  "body": {
+   "subject": "Steady onshore crude, from wellhead to your gate",
+   "body": "Hello {name},\n\nWe sell onshore crude to refiners and traders by truck, rail or pipeline. Share your volumes and delivery point and we will send an offtake offer.\n\nWhat you get:\n- Crude assay shared: quality data for our crude.\n- Run tickets for every load: volume and quality recorded per load.\n- Truck, rail or pipe: delivery to [your delivery points].\n- Monthly nominations: volumes planned with you.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome a new buyer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Each load comes with its run ticket, and we share our crude assay so you can plan your runs."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Reconnect with a past buyer",
+  "body": {
+   "subject": "Crude available again from {company}",
+   "body": "Hello {name},\n\nIt has been a while since your last lifting with us. If you need crude again, reply with volumes and timing and we will send an offer."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for your lifting, {name}. Run tickets are on file. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a buyer",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} produces onshore crude and sells it by truck, rail or pipe. Would a short call this week be useful?"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Follow-up to a buyer",
+  "body": {
+   "subject": "Following up on crude supply",
+   "body": "Hello {name},\n\nFollowing up on my last note about our crude. If now is not the right time, reply and I will check back later."
+  }
+ },
+ {
+  "module_key": "governance",
+  "kind": "sms",
+  "key": "alert",
+  "title": "Field safety alert",
+  "body": {
+   "body": "{company} SAFETY: {message}. Follow your supervisor's instructions."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly field update",
+  "body": {
+   "subject": "Field news from {company}",
+   "body": "Hello {name},\n\nHere is what is new in our fields this month: {news}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Crude supply offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply with your volumes if you want to take it up.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Crude offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Offtake offer follow-up",
+  "body": {
+   "subject": "Any questions on offer {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had questions on our offtake offer {quote_no}. We can look at volumes or delivery to fit your needs."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Offtake offer sent",
+  "body": {
+   "subject": "Your crude offer from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Offer {quote_no} for {total} is attached and is valid until {valid_until}. Reply or click accept to go ahead."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Lifting booked",
+  "body": {
+   "subject": "Your lifting is booked for {date}",
+   "body": "Hello {name},\n\nYour lifting is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed lifting slot",
+  "body": {
+   "subject": "Your lifting slot was missed today",
+   "body": "Hello {name},\n\nWe had your lifting booked for {time} today and no truck arrived. Would you like to book another slot?"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book the next lifting",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Pick a slot here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Lifting reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nTo change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your lifting is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: your lifting slot is at {time} today."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Lifting nomination",
+  "body": {
+   "body": "{company}: lifting {ref} nominated for {date}, {quantity} bbl."
+  }
+ }
+]

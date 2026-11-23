@@ -1,0 +1,353 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for compliance review",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, covering the compliance review work for this phase. It is due on {due_date}.\n\nYou can pay online with the link below, or pass it to your finance team with your purchase order number.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. The balance on your authority's account with us is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Friendly payment reminder",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If it is already with your finance team or paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please arrange payment today, or reply if it is held up by a purchase order or a query on the review so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final payment notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will pause further review work and may pass the debt to collection.\n\nPlease reply now if there is a problem we should know about.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking the review file now.",
+    "Could you send your purchase order number or the review name so I can check?",
+    "Sorry for the trouble. Here is what we will do next: ...",
+    "Glad that is sorted. Is there anything else on the action list you need help with?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Is this an official audit? No. It is an independent review to help you prepare, and it does not replace your statutory audit.",
+    "How much staff time does it take? Usually [hours] from your team, for interviews and access to files.",
+    "Will our records stay confidential? Yes. We follow [your confidentiality terms] and can sign your agreement if needed.",
+    "What does it cost? It depends on the scope. We confirm a fixed fee in writing before we start."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our office is closed now. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "case_update",
+  "title": "Case update",
+  "body": {
+   "body": "{company}: your case {ref} has been updated. Status: {status}."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Request received",
+  "body": {
+   "body": "{company}: we have your request {ref}. We will reply within {days} working days."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Review agreement renewal",
+  "body": {
+   "subject": "Your review agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour review agreement with {company} renews on {renewal_date}. If your board, procurement rules or areas of focus have changed, reply before then and we will update the scope.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone on the review team at {company} wishes you a happy birthday. Have a good day.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for feedback",
+  "body": {
+   "subject": "How did the compliance review go?",
+   "body": "Hello {name},\n\nNow that the review is done, would you take a minute to tell other public bodies what it was like working with {company}? A short review helps them decide, and tells us what to keep doing.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_anpr_cctv_requests",
+  "title": "Send: ANPR or CCTV request",
+  "body": {
+   "subject": "Your ANPR or CCTV footage request",
+   "body": "Hello {name},\n\nHere is a summary of the ANPR or CCTV footage request:\n\nRequester: {f:requester}\nRequester type: {f:requester_type}\nFootage date: {f:footage_date}\nBasis for disclosure: {f:lawful_basis}\nDisclosed: {f:disclosed}\nClips released: {f:clips}\n\nIf any detail is not right, reply to this email and we will look into it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_board_resolutions",
+  "title": "Send: board resolution",
+  "body": {
+   "subject": "Board resolution from {f:meeting_date}",
+   "body": "Hello {name},\n\nHere is the board resolution as recorded:\n\nResolution: {f:resolution}\nMeeting date: {f:meeting_date}\nVotes in favour: {f:votes_in_favour}\nPublished: {f:published}\n\nIf anything does not match the minutes, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_concession_agreements",
+  "title": "Send: concession agreement",
+  "body": {
+   "subject": "Concession agreement with {f:concessionaire}",
+   "body": "Hello {name},\n\nHere are the key terms of the concession agreement:\n\nConcessionaire: {f:concessionaire}\nSigned on: {f:signed_on}\nAnnual fee: {f:annual_fee}\nTerm (years): {f:term_years}\n\nIf any term differs from the signed agreement, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_service_supplier_slas",
+  "title": "Send: terminal supplier SLA",
+  "body": {
+   "subject": "Service levels for {f:supplier}",
+   "body": "Hello {name},\n\nHere are the service levels agreed with the terminal service supplier:\n\nSupplier: {f:supplier}\nService: {f:service}\nResponse target (hours): {f:response_hours}\nContract value: {f:contract_value}\nRenewal date: {f:renewal_date}\n\nIf you see this differently, reply before the renewal date and we will go through it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a purchase order",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for your purchase order. We are now planning the review we agreed, and your lead will be in touch about interviews and file access. If anything is not as you expected, reply any time and we will look at it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome email",
+  "body": {
+   "subject": "Ready for the auditor, the board and the public",
+   "body": "Hello {name},\n\nThank you for getting in touch. We review public bodies, boards and authorities so their decisions stand up, and every review ends with a clear action list.\n\nWhat we look at:\n- A sample of procurement awards against your rules, with what is missing.\n- How information requests are logged, tracked and answered on time.\n- Whether board and officer decisions are recorded with reasons.\n- An action plan where every finding has an owner, a fix and a suggested date.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome to a new authority contact",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nThank you for contacting {company}. Your reference is {ref}. Your message is with the lead reviewer for public bodies. We aim to reply within {days} working days.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past authority",
+  "body": {
+   "subject": "Ready for your next audit?",
+   "body": "Hello {name},\n\nIt has been a while since our last review with your authority. If an audit, a new board or a change in procurement rules is coming up, a follow-up review can show what has moved since. Reply and we will set up a call.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks, {name}. Your purchase order is in. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} reviews procurement, information requests and decision records so public bodies are ready for audit. Would a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nJust following up on my last note about your compliance review. If now is not the right time, reply and I will check back later."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly update",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nReply if any of this applies to your authority.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Offer for public bodies",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nReply to this email if you would like to hear more. This offer ends {end_date}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about your quote?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. If you want to change the scope of the review, tell me and I will update it."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} for the compliance review is attached and is valid until {valid_until}. Reply or click accept to go ahead, and send your purchase order when it is raised.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Review meeting confirmed",
+  "body": {
+   "subject": "Your review meeting is booked for {date}",
+   "body": "Hello {name},\n\nYour review meeting is booked for {date} at {time}. Please bring the officer who owns procurement and the one who handles information requests. Add it to your calendar with the link below. To change it, use the same link."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed review meeting",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had you booked for a review meeting at {time} today. Would you like to book another time? Reply and we will find one that suits."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nRules and boards change over a year. It is time to book your next {service}. Book a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please have the files we asked for ready to share.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your review meeting is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today for your review meeting."
+  }
+ }
+]

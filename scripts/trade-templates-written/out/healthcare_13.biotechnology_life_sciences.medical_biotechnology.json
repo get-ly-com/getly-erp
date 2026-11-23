@@ -1,0 +1,325 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} for your study from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} covers the study work and data delivered for you in this period. Payment is due on {due_date}.\n\nYou can pay online with the link below. If your finance team needs a purchase order number or grant code on it, reply and we will reissue the invoice.\n\nThank you for working with {company}."
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\nKeep this email for your records.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} for your study is due on {due_date}.\n\nIf your accounts team has already paid it, thank you, and please ignore this note.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease arrange payment today. If something on the invoice does not match the study work you agreed with us, reply and we will check it against your study number.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days we will pause further study work and data releases on your account and may pass the debt to collection. If there is a problem we should know about, reply today so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this with the team now.",
+    "Could you send your study number so I can find it?",
+    "Sorry for the trouble with your study. Here is what we will do: ...",
+    "Good, that is sorted. Is there anything else about your study?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "What does a study cost? It depends on the design and scale. You get a written proposal with costs after the scoping call.",
+    "Is our IP safe? We sign confidentiality terms before any detailed discussion. Your results and IP stay yours under [your terms].",
+    "Which areas do you cover? We work in [your therapeutic areas and assay types].",
+    "How soon can work start? We give you a realistic start date on the scoping call, based on current lab capacity.",
+    "Can you support a regulatory filing? We produce data to [your quality standard]. The filing strategy stays with your regulatory advisers."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our office is closed now. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Agreement renewal coming up",
+  "body": {
+   "subject": "Your study agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour study agreement with {company} renews on {renewal_date}.\n\nIf your study design, timelines or the data package you need have changed, reply before then and we will update the terms so they match what you need next.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. We hope you get a day away from the bench and the data room.\n\nBest wishes,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for feedback",
+  "body": {
+   "subject": "How did your study go?",
+   "body": "Dear {name},\n\nWe hope the data from your recent study gave you what you needed for your next milestone.\n\nTell us what worked and what we should do better. It takes about one minute and goes straight to the team who ran your study.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_collaboration_licensing",
+  "title": "Send: collaboration and licensing agreements",
+  "body": {
+   "subject": "Your collaboration and licensing agreement with {company}",
+   "body": "Hello {name},\n\nHere is a summary of your collaboration and licensing agreement with us, as we hold it on file:\n\nPartner: {f:partner}\nAgreement type: {f:agreement_type}\nValue: {f:contract_value}\nMilestones and royalties: {f:royalty_terms}\nExpires on: {f:expires_on}\n\nPlease check these against your signed copy. If anything differs, reply and we will correct our records.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_human_tissue_consents",
+  "title": "Send: donor tissue consents",
+  "body": {
+   "subject": "Donor tissue consent record from {company}",
+   "body": "Hello {name},\n\nHere is the consent record we hold for this donor tissue:\n\nDonor reference: {f:donor_reference}\nTissue: {f:tissue_type}\nConsent scope: {f:consent_scope}\nSamples: {f:samples}\nConsented on: {f:consented_on}\n\nWe only use these samples within the consent scope shown. If any detail is wrong, reply and we will correct the record before the samples are used.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a study",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for running your study with us. We hope the data package gives your team and your investors what they need.\n\nIf anything in what we sent is unclear or missing, reply any time and we will go through it with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Get the preclinical data your next funding round asks for",
+   "body": "Hello {name},\n\nWe work with biotech founders and R&D teams who need assays or studies run. Book a scoping call and we will plan the work with you before any agreement is signed.\n\nWhat you get with us:\n- Studies built around your milestone: we design from the data package your investors or regulator expect.\n- Assays you can carry forward: methods are documented so your team or a later partner can run them.\n- Regular data drops: you see results as they come in, not only at the end.\n- Work under [your quality system]: study records are kept to the standard your stage needs.\n\nReply any time if you have a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nThank you for registering with {company}.\n\nBefore our scoping call, please send a short note on your target, the question the study must answer and the milestone it supports. If you need a confidentiality agreement first, tell us and we will send ours.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed client",
+  "body": {
+   "subject": "Planning your next study?",
+   "body": "Hello {name},\n\nIt has been a while since your last study with us. If you have a new candidate, a funding round or a regulatory step coming up, we can help plan the preclinical work for it.\n\nIf something is coming up, reply with a few lines about it and we will set up a short call.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for working with us on your study, {name}. Reply here if you have any questions."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} designs and runs preclinical assays and studies for biotech teams, built around the data package the next milestone needs.\n\nWould a short call this week be useful to see if we can help?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nJust following up on my last note about preclinical studies for your programme. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "governance",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Batch release",
+  "body": {
+   "body": "{company}: batch {batch} of {product} has passed QC and is released with its certificate of analysis."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf any of this touches your programme, reply and we can talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nOffer ends {end_date}. Reply to this email if you would like to plan a study around it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about your quote?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. If the study design, sample numbers or timelines need to change, tell us and we will revise the quote.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} is attached. It covers the study design, assays and reporting set out in the proposal and is valid until {valid_until}.\n\nReply or click accept to go ahead, and we will confirm a start date.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "Your scoping call is booked for {date}",
+   "body": "Hello {name},\n\nYour scoping call is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\nIt helps if you can share any existing data or a target product profile before we talk.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed booking",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had you booked for {time} today for your scoping call and did not manage to connect. Would you like to pick another time? Reply and we will send some options.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. A short review of where your programme stands helps us plan the next study in good time.\n\nBook a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nPlease have any new data or questions ready so we can use the time well. If you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder the day before",
+  "body": {
+   "body": "{company}: reminder, your scoping call is tomorrow at {time}. Reply C to confirm or reply to change it."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: speak to you at {time} today for your scoping call."
+  }
+ }
+]

@@ -1,0 +1,343 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for vehicle work",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for the vehicle work we completed for you. It is due on {due_date}.\n\nYou can pay online with the link below. Please quote the invoice number and the contract, lot or vehicle serial number on your remittance so your payment is matched quickly.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. The balance on your account for military vehicle parts is now {balance}.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Invoice due soon",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} for your military vehicle parts is due on {due_date}.\n\nIf your accounts payable team has already paid it, thank you, and please ignore this note.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease arrange payment today. If the invoice does not match the delivery lot or refurbishment scope you accepted, reply and tell us which line is wrong so we can correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on invoice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will hold further builds, refurbishments and deliveries on your account and may pass the debt to collection.\n\nIf something is holding the payment up, reply today so we can talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Vehicle replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this with our programme team now.",
+    "Could you send the contract, lot or vehicle serial number so I can find the right record?",
+    "Sorry this has caused a problem. Here is what we will do: ...",
+    "Good, that is closed out on our side. Is there anything else on your military vehicle parts?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Military vehicle questions",
+  "body": {
+   "replies": [
+    "Can you make parts from a sample with no drawing? Often yes. Tell us what you have and we suggest a route.",
+    "How do you handle sensitive information? We agree confidentiality first and move controlled data only through secure channels.",
+    "How fast will I hear back? We reply [within 2 working days]. If it is an urgent fleet repair, say so in the message and we look at it first.",
+    "Does sending the form commit me to an order? No. It only asks for a price and lead time. Nothing is made or delivered until you approve a written quote."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our programme office is closed now and we will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Agreement renewal",
+  "body": {
+   "subject": "Your agreement with {company} renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour vehicle support contract with {company} renews on {renewal_date}.\n\nIf you expect changes to volumes, standards or scope before then, reply and we will set up a review with our programme team.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone in our programme team at {company} wishes you a happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for feedback",
+  "body": {
+   "subject": "How did your vehicle work go?",
+   "body": "Hello {name},\n\nNow your vehicles have been delivered and accepted, would you tell others what it was like working with {company}? A short review helps other fleet customers judge us fairly.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_contract_delivery_lots",
+  "title": "Send: contract delivery lots",
+  "body": {
+   "subject": "Delivery lot {f:lot_no} record from {company}",
+   "body": "Hello {name},\n\nHere is the record for this delivery lot:\n\nCustomer: {f:customer}\nLot number: {f:lot_no}\nVehicles: {f:vehicles}\nAcceptance signed: {f:acceptance_signed}\n\nIf the vehicle count or acceptance status differs from your records, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_military_vehicle_defects",
+  "title": "Send: customer defect reports",
+  "body": {
+   "subject": "Vehicle defect record from {company}",
+   "body": "Hello {name},\n\nHere is our record of the defect you reported on a vehicle or part we supplied:\n\nProduct or serial: {f:item}\nCustomer: {f:customer}\nReason: {f:reason}\nDate reported: {f:returned}\nDefects: {f:defects}\nCredit or cost: {f:credit_value}\n\nIf the defect is described differently from your crew's report, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_personnel_qualifications",
+  "title": "Send: personnel qualifications",
+  "body": {
+   "subject": "Qualification record from {company}",
+   "body": "Hello {name},\n\nHere is the qualification record we hold for this member of our fabrication and welding team:\n\nEmployee: {f:employee}\nQualification: {f:skill}\nDate issued: {f:issued}\nExpiry: {f:expiry}\nHours logged: {f:hours_logged}\nEye test current: {f:eye_test_ok}\n\nIf you need the supporting certificates for your audit, reply and we will send them.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after delivery",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for trusting us with your military vehicle parts. We hope the delivery met everything you expected.\n\nIf anything comes up in service that traces back to our work, reply here and our programme team will pick it up.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Military vehicle parts and upgrades on programme dates",
+   "body": "Hello {name},\n\nWe build armour kits, structures and sub-assemblies and refurbish vehicles for defence fleets and primes. Send the requirement and get a costed plan.\n\nWhat you get with us:\n- Heavy fabrication capacity: hull sections, armour plate and frames are cut, welded and machined [in house].\n- Legacy parts brought back: we work from old drawings, samples or scans to restore parts no longer supported.\n- Refurbishment to a plan: vehicles are stripped, assessed and rebuilt to an agreed scope with a fixed checklist.\n- Programme-ready records: weld records, inspection results and material traceability are kept for each unit.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new customer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for placing your first order for military vehicle parts with {company}. Your programme manager will confirm the schedule with you, and each delivery comes with weld records, inspection results and material traceability.\n\nReply here if anyone else on your side should be copied in.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past customer",
+  "body": {
+   "subject": "Any vehicle work coming up at your end?",
+   "body": "Hello {name},\n\nIt has been a while since we last worked together. If you have an armour kit, a refurbishment lot or legacy parts to bring back coming up, we would be glad to look at it.\n\nReply with a line about the work and we will set up a call.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you for your military vehicle parts order, {name}. Reply here if anything needs our attention."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "{lead_company} and military vehicle build and refurbishment",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} fabricates hull sections, armour kits and sub-assemblies and refurbishes vehicles to an agreed scope, with records kept for every unit.\n\nWould a short call this week help to see if we are a fit for your plans?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on military vehicle build and refurbishment",
+   "body": "Hello {name},\n\nFollowing up on my last note about military vehicle build and refurbishment. If the timing is wrong for you, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly update",
+  "body": {
+   "subject": "This month at {company}",
+   "body": "Hello {name},\n\nHere is what is new at our fabrication shop this month: {news}.\n\nIf any of it affects your military vehicle parts, our programme team can take you through it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Capacity notice",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis applies until {end_date}. Reply if you would like to discuss it for your military vehicle parts.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Capacity text",
+  "body": {
+   "body": "{company}: {offer_title}. Until {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Questions on quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you have questions on quote {quote_no} for your military vehicle parts. If the quantity, specification or delivery date needs to change, tell me and we will revise it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your vehicle quote from {company}",
+   "body": "Hello {name},\n\nThank you for the enquiry. Quote {quote_no} for {total} is attached, with the scope, quantities and delivery lots we priced against. It is valid until {valid_until}.\n\nReply or click accept to go ahead, or send questions on any line.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Meeting confirmed",
+  "body": {
+   "subject": "Your meeting with {company} is booked for {date}",
+   "body": "Hello {name},\n\nYour programme review with our programme team is booked for {date} at {time}. Add it to your calendar with the link below. Use the same link if you need to change it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed meeting",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had you booked for {time} today but could not connect. Would you like to pick another time to go through your military vehicle parts?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book the next review",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service} with us, so we can keep your military vehicle parts on plan. Pick a time that suits your team here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Meeting reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} with us on {date} at {time}.\n\nIf you need to move it or change who attends from your side, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your programme review is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today for your programme review."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "dispatch",
+  "title": "Dispatch notice",
+  "body": {
+   "body": "{company}: your order {order_no} of military vehicle parts left our site today. Expected delivery {eta}."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Ready to ship",
+  "body": {
+   "body": "{company}: order {order_no} is packed with weld records, inspection results and material traceability and ready to ship on {date}."
+  }
+ }
+]

@@ -1,0 +1,334 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for tin concentrate",
+  "body": {
+   "subject": "Tin concentrate invoice {invoice_no}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for your tin concentrate lot, due on {due_date}.\n\nThe Sn assay and tag records for the lot are on file. Pay online with the link below.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Tin payment received",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against tin invoice {invoice_no}. Your balance is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Tin invoice reminder",
+  "body": {
+   "subject": "Tin invoice {invoice_no} due {due_date}",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} on your tin concentrate is due on {due_date}.\n\nIf it is paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Tin invoice overdue",
+  "body": {
+   "subject": "Tin invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today. If the Sn content or impurity penalties look wrong, reply and we will check.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on tin invoice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nTin concentrate invoice {invoice_no} ({total}) is still unpaid.\n\nIf it is not paid within 7 days we will pause further work on your account and may pass the debt to collection.\n\nReply today if there is a problem.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Tin sales desk replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking with the plant and export team now.",
+    "Could you send the sales order or tag numbers so I can check?",
+    "Sorry for the trouble with this lot. Here is what we will do: ...",
+    "Good, that is sorted. Anything else on your tin concentrate?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Tin smelter questions",
+  "body": {
+   "replies": [
+    "Are you part of a traceability scheme? We follow [your scheme or audit]. Ask us for the documents.",
+    "How much concentrate can you commit? [your annual tin concentrate capacity] is available for contract. Spot lots depend on stock and grade.",
+    "How is tin concentrate priced? Usually on [your pricing basis, such as an LME tin reference], with impurity penalties in the offer. Nothing is fixed until both sides sign.",
+    "Who assays it? Samples are taken at [your loading point] and tested for tin and impurities by [your lab or umpire lab]. The contract sets the terms.",
+    "How do you ship? In tagged bags from [your port or rail siding] to [your markets]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Tin office closed reply",
+  "body": {
+   "body": "{company}: thanks for your message. We are closed and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Tin contract renewal",
+  "body": {
+   "subject": "Your tin contract renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour tin concentrate sales contract with {company} renews on {renewal_date}.\n\nIf you want to review volume, grade or sourcing documents, reply before then.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday note to a tin buyer",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from all of us at the mine.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask a smelter for feedback",
+  "body": {
+   "subject": "How has our tin concentrate been?",
+   "body": "Hello {name},\n\nWould you take a minute to review our tin concentrate and traceability papers? It helps other smelters decide whether to buy from us.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a tin lot",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for buying our tin concentrate. We hope the lot and its tags were in order. If not, reply and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome to tin smelters",
+  "body": {
+   "subject": "Tin concentrate with the sourcing papers your smelter needs",
+   "body": "Hello {name},\n\nWe supply tin smelters and traders who must show responsible sourcing. Share your grade window and we will send an offer with tag records and assays.\n\nWhat you get with us:\n- Tagged from mine to port: bags tagged and logged under [your traceability scheme].\n- Sn grade per lot: cassiterite concentrate assayed for tin and impurities.\n- Clean shipping papers: export and origin documents ready before loading.\n- Regular lots: monthly lots from our processing plant.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new tin buyer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Each tin concentrate lot comes with its assay certificate and weighbridge ticket.\n\nReply if you need anything before the first lot."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed tin buyer",
+  "body": {
+   "subject": "Tin concentrate from {company}",
+   "body": "Hello {name},\n\nIt has been a while since your last lot with us. If you are buying again, reply and we will share our current lots and papers.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Tin order thank-you text",
+  "body": {
+   "body": "{company}: thanks for your tin concentrate order, {name}. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a tin smelter",
+  "body": {
+   "subject": "Tin concentrate for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} mines cassiterite and tags every bag from mine to port. Would a short call this week be useful?"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Follow-up to a tin lead",
+  "body": {
+   "subject": "Following up on tin concentrate",
+   "body": "Hello {name},\n\nFollowing up on my note about tin concentrate. If now is not right, reply and I will check back later."
+  }
+ },
+ {
+  "module_key": "governance",
+  "kind": "sms",
+  "key": "alert",
+  "title": "Mine safety alert",
+  "body": {
+   "body": "{company} SAFETY: {message}. Follow your supervisor's instructions."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly tin update",
+  "body": {
+   "subject": "News from {company}",
+   "body": "Hello {name},\n\nThis month at the mine and plant: {news}.\n\nReply if you want to plan lots.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Tin offer",
+  "body": {
+   "subject": "{offer_title} from {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Reply with the quantity you want.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Tin offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Tin quote follow-up",
+  "body": {
+   "subject": "Your tin quote {quote_no}",
+   "body": "Hello {name},\n\nAny questions about tin concentrate quote {quote_no}? I can change the lot size or timing."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Tin quote sent",
+  "body": {
+   "subject": "Your tin quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached and valid until {valid_until}.\n\nReply or click accept to go ahead."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Tin collection booked",
+  "body": {
+   "subject": "Your tin concentrate collection on {date}",
+   "body": "Hello {name},\n\nCollection of your tin concentrate is booked for {date} at {time}. Add it to your calendar with the link below, or change it with the same link."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed tin collection",
+  "body": {
+   "subject": "Your collection today",
+   "body": "Hello {name},\n\nYour tin concentrate collection was booked for {time} today and did not go ahead. Shall we book another time?"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Book the next tin lot",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Pick a time here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Tin collection reminder",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} on {date} at {time}.\n\nTo change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Tin collection tomorrow",
+  "body": {
+   "body": "{company}: your tin concentrate collection is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Tin collection today",
+  "body": {
+   "body": "{company}: your tin concentrate collection is at {time} today."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Tin dispatch notice",
+  "body": {
+   "body": "{company}: dispatching {quantity} t of tagged tin concentrate for {buyer} on {date}. Weighbridge tickets will follow."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_tin_community_grievance",
+  "title": "Send: community grievance record",
+  "body": {
+   "subject": "Community grievance record from {company}",
+   "body": "Hello {name},\n\nHere is our record of the grievance raised with the tin mine:\n\nCommunity: {f:community}\nIssue: {f:issue}\nDate raised: {f:raised}\nGrievances: {f:grievances}\nClosed: {f:closed}\n\nIf anything is wrong, reply and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_tin_concentrate_sales_contracts",
+  "title": "Send: tin sales contract",
+  "body": {
+   "subject": "Your tin contract summary from {company}",
+   "body": "Hello {name},\n\nHere is a summary of your tin concentrate sales contract:\n\nBuyer: {f:buyer}\nContract type: {f:contract_type}\nAnnual value: {f:annual_value}\nEffective from: {f:effective_from}\nExpiry date: {f:expires_on}\nKey obligations: {f:key_terms}\nNotice period: {f:notice}\nExecuted copy held: {f:signed}\n\nIf anything differs from your signed copy, reply and we will correct it.\n\n{company}"
+  }
+ }
+]

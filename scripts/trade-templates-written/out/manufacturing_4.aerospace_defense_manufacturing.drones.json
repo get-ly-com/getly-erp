@@ -1,0 +1,333 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for drone work",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for the drone work we completed for you. It is due on {due_date}.\n\nYou can pay online with the link below. Please quote the invoice number and the drone serial number or order number on your remittance so your payment is matched quickly.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. The balance on your account for drones is now {balance}.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Invoice due soon",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} for your drones is due on {due_date}.\n\nIf your accounts payable team has already paid it, thank you, and please ignore this note.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease arrange payment today. If the invoice does not match the airframes, payloads and spares you ordered, reply and tell us which line is wrong so we can correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on invoice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will hold further builds and spares shipments on your account and may pass the debt to collection.\n\nIf something is holding the payment up, reply today so we can talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Drone replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this with our build team now.",
+    "Could you send the drone serial number or order number so I can find the right record?",
+    "Sorry this has caused a problem. Here is what we will do: ...",
+    "Good, that is closed out on our side. Is there anything else on your drones?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Drone build questions",
+  "body": {
+   "replies": [
+    "Can you integrate our own sensor? Yes. Send the sensor model, weight and interfaces in the message.",
+    "Do you build one-off prototypes? Yes, and small batches. Tell us the quantity and when you need them.",
+    "How fast will I hear back? We reply [within 2 working days]. If your fleet is grounded waiting on spares, say so and we look at it first.",
+    "Does sending the form commit me to an order? No. It only asks for a price and lead time. Nothing is built or shipped until you approve a written quote."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our workshop is closed now and we will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Agreement renewal",
+  "body": {
+   "subject": "Your agreement with {company} renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour supply and support agreement with {company} renews on {renewal_date}.\n\nIf you expect changes to volumes, standards or scope before then, reply and we will set up a review with our build team.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone in our build team at {company} wishes you a happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for feedback",
+  "body": {
+   "subject": "How did your drone order go?",
+   "body": "Hello {name},\n\nNow your drones have been flying for a while, would you tell others what it was like working with {company}? A short review helps other operators judge us fairly.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_customer_fleet_registration",
+  "title": "Send: customer fleet registration",
+  "body": {
+   "subject": "Your fleet registration record from {company}",
+   "body": "Hello {name},\n\nHere is the fleet registration record we hold for you:\n\nCustomer: {f:customer}\nDrones: {f:drones}\nPilots trained: {f:pilots_trained}\nRegistration numbers issued: {f:reg_numbers_issued}\n\nPlease check the numbers against your own register and reply if anything differs.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_drone_warranty_returns",
+  "title": "Send: warranty returns",
+  "body": {
+   "subject": "Warranty return record from {company}",
+   "body": "Hello {name},\n\nHere is the record of the drone or part you sent back under warranty:\n\nProduct or serial: {f:item}\nCustomer: {f:customer}\nReason: {f:reason}\nDate returned: {f:returned}\nUnits returned: {f:units_returned}\nCredit or cost: {f:credit_value}\n\nIf the fault is described differently from what your pilot saw, reply and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after delivery",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for trusting us with your drones. We hope the delivery met everything you expected.\n\nIf anything comes up in service that traces back to our work, reply here and our build team will pick it up.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Drones built for your mission, not a catalogue",
+   "body": "Hello {name},\n\nWe build custom and small-batch drones for operators, integrators and agencies. Tell us the payload and the mission and we come back with options and a price.\n\nWhat you get with us:\n- Sized to your payload: airframe, motors and batteries are chosen around the weight and power your sensor needs.\n- Honest flight time: we give expected endurance for your setup before you order, not a brochure figure.\n- Spares and repairs planned: each order comes with a spares list and a repair route.\n- Your data, your control: ask about flight controllers and data links that suit your security needs.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new customer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for placing your first order for drones with {company}. Your build lead will confirm the schedule with you, and each delivery comes with the spares list, setup notes and test flight record.\n\nReply here if anyone else on your side should be copied in.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past customer",
+  "body": {
+   "subject": "Any drone work coming up at your end?",
+   "body": "Hello {name},\n\nIt has been a while since we last worked together. If you have a new payload, more airframes or a fleet refresh coming up, we would be glad to look at it.\n\nReply with a line about the work and we will set up a call.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you for your drones order, {name}. Reply here if anything needs our attention."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "{lead_company} and custom drones",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} builds custom and small-batch drones around the payload and mission, with spares and repairs planned from day one.\n\nWould a short call this week help to see if we are a fit for your plans?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on custom drones",
+   "body": "Hello {name},\n\nFollowing up on my last note about custom drones. If the timing is wrong for you, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly update",
+  "body": {
+   "subject": "This month at {company}",
+   "body": "Hello {name},\n\nHere is what is new at our workshop this month: {news}.\n\nIf any of it affects your drones, our build team can take you through it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Capacity notice",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis applies until {end_date}. Reply if you would like to discuss it for your drones.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Capacity text",
+  "body": {
+   "body": "{company}: {offer_title}. Until {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Questions on quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you have questions on quote {quote_no} for your drones. If the quantity, specification or delivery date needs to change, tell me and we will revise it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your drone quote from {company}",
+   "body": "Hello {name},\n\nThank you for the enquiry. Quote {quote_no} for {total} is attached, with the payload, endurance and quantity we sized it for. It is valid until {valid_until}.\n\nReply or click accept to go ahead, or send questions on any line.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Meeting confirmed",
+  "body": {
+   "subject": "Your meeting with {company} is booked for {date}",
+   "body": "Hello {name},\n\nYour mission review with our build team is booked for {date} at {time}. Add it to your calendar with the link below. Use the same link if you need to change it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed meeting",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had you booked for {time} today but could not connect. Would you like to pick another time to go through your drones?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book the next review",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service} with us, so we can keep your drones on plan. Pick a time that suits your team here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Meeting reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} with us on {date} at {time}.\n\nIf you need to move it or change who attends from your side, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your mission review is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today for your mission review."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "dispatch",
+  "title": "Dispatch notice",
+  "body": {
+   "body": "{company}: your order {order_no} of drones left our site today. Expected delivery {eta}."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Ready to ship",
+  "body": {
+   "body": "{company}: order {order_no} is packed with the spares list, setup notes and test flight record and ready to ship on {date}."
+  }
+ }
+]

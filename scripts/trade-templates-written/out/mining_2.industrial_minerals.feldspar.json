@@ -1,0 +1,343 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for feldspar",
+  "body": {
+   "subject": "Feldspar invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} for your feldspar is attached. It is due on {due_date}.\n\nYou can pay online with the link below. Please quote the invoice number with your payment.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Feldspar payment received",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.\n\nThank you.\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Feldspar invoice due",
+  "body": {
+   "subject": "Feldspar invoice {invoice_no} due {due_date}",
+   "body": "Hello {name},\n\nA reminder that feldspar invoice {invoice_no} for {total} is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Feldspar invoice overdue",
+  "body": {
+   "subject": "Feldspar invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today. If a chemistry or tonnage query is holding it up, reply and we will check the lot analysis.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final feldspar invoice notice",
+  "body": {
+   "subject": "Final notice: feldspar invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause further feldspar shipments and may pass the debt to collection.\n\nReply now if anything on the invoice needs correcting.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Feldspar sales replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this now.",
+    "Could you send the sales order or lot number so I can look it up?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Glad that is sorted. Anything else for your batch house?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Feldspar buyer questions",
+  "body": {
+   "replies": [
+    "What is your minimum order? [your minimum order]. A smaller lot for line trials can often be arranged.",
+    "How soon can you load? That depends on grind size, iron removal runs and whether you need bags or bulk. We usually dispatch within [your lead time] of a confirmed order.",
+    "Where do you deliver? Feldspar in bulk or big bags goes to [your delivery area] by truck, rail or bulk vessel. You can also collect from [your site].",
+    "Do you have soda or potash feldspar? We supply [your grades]. Tell us which one you use now and we will suggest the closest match."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Feldspar office closed",
+  "body": {
+   "body": "{company}: thanks for your message. We are closed now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Feldspar supply renewal",
+  "body": {
+   "subject": "Your feldspar supply renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour feldspar supply agreement with {company} renews on {renewal_date}.\n\nIf your mesh size, iron limit or volumes are changing, reply before then and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Feldspar review request",
+  "body": {
+   "subject": "How has our feldspar run for you?",
+   "body": "Hello {name},\n\nWould you write a short review of {company}? Glass and ceramic producers want to know whether a feldspar supplier keeps iron and alkali steady.\n\nThank you.\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_feldspar_customer_claims",
+  "title": "Send: feldspar claim record",
+  "body": {
+   "subject": "Your feldspar claim details",
+   "body": "Hello {name},\n\nHere is the claim we have recorded for your glass or ceramic line:\n\nShipment: {f:shipment}\nCustomer: {f:customer}\nReason: {f:reason}\nDate: {f:dated}\nTonnes claimed: {f:tonnes_claimed}\nCredit value: {f:credit_value}\n\nIf anything does not match your records, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_feldspar_sale",
+  "title": "Send: feldspar sale record",
+  "body": {
+   "subject": "Your feldspar sale details",
+   "body": "Hello {name},\n\nHere are the details of your feldspar purchase:\n\nCustomer: {f:customer}\nRecorded on: {f:recorded_on}\nTonnes: {f:tonnes}\nPrice per tonne: {f:price_per_tonne}\n\nIf anything is not as ordered, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_silica_dust_exposure",
+  "title": "Send: silica dust monitoring result",
+  "body": {
+   "subject": "Your silica dust monitoring result",
+   "body": "Hello {name},\n\nHere is your silica dust exposure monitoring result from our mill:\n\nWorker: {f:worker}\nDate measured: {f:measured}\nRCS (mg per m3): {f:rcs_mg_m}\nRPE worn: {f:rpe_worn}\n\nIf any detail is wrong, reply and we will correct the record.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thanks after a feldspar order",
+  "body": {
+   "subject": "Thank you for your feldspar order",
+   "body": "Hello {name},\n\nThank you for your order. We hope the feldspar melted clean and matched the analysis sent with it.\n\nIf not, reply and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome to a new feldspar buyer",
+  "body": {
+   "subject": "Feldspar with the iron and alkali your melt needs",
+   "body": "Hello {name},\n\nWe supply feldspar to glass, tile and sanitaryware producers in bulk or bags. Tell us your spec and we will quote, with a lab sample first.\n\nWhat you get from us:\n- Cleaner melts: ore is sorted and magnetically separated to keep iron within your limit.\n- Your mesh size: milled to [your mesh options] to go straight into your batch house.\n- Analysis per lot: every lot ships with its own chemical analysis, not a typical-values sheet.\n- Bulk or bagged: jumbo bags, 25 kg bags or bulk tipper loads to suit your plant.\n\nReply with any question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new feldspar buyer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Each feldspar shipment comes with its assay certificate and weighbridge ticket.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Lapsed feldspar buyer",
+  "body": {
+   "subject": "Need feldspar again?",
+   "body": "Hello {name},\n\nIt has been a while since your last feldspar order. If you have batches planned, send your spec and tonnage and we will quote.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Feldspar thank-you text",
+  "body": {
+   "body": "{company}: thanks for your feldspar order, {name}. Reply here if anything about the lot needs checking."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "Feldspar prospect intro",
+  "body": {
+   "subject": "Feldspar supply for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} mills feldspar to your mesh size, with iron removed and a chemical analysis on every lot.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Feldspar prospect follow-up",
+  "body": {
+   "subject": "Following up on feldspar supply",
+   "body": "Hello {name},\n\nJust following up on my last note about feldspar. If now is not a good time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "governance",
+  "kind": "sms",
+  "key": "alert",
+  "title": "Mill safety alert",
+  "body": {
+   "body": "{company} SAFETY: {message}. Follow your supervisor's instructions."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Feldspar monthly news",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nThis month at our mine and mill: {news}.\n\nReply if you want a sample or price.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Feldspar offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nOffer ends {end_date}. Reply with your grade and tonnage to take it up.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Feldspar offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Feldspar quote follow-up",
+  "body": {
+   "subject": "Questions about feldspar quote {quote_no}?",
+   "body": "Hello {name},\n\nDo you have questions about quote {quote_no}? If the grade, mesh or packing needs to change, tell me and I will revise it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Feldspar quote sent",
+  "body": {
+   "subject": "Your feldspar quote from {company}",
+   "body": "Hello {name},\n\nThank you for your enquiry. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Feldspar loading booked",
+  "body": {
+   "subject": "Your feldspar loading is booked for {date}",
+   "body": "Hello {name},\n\nYour feldspar loading is booked for {date} at {time}. Add it to your calendar with the link below, or use the same link to change it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed feldspar loading",
+  "body": {
+   "subject": "We missed your loading today",
+   "body": "Hello {name},\n\nWe had your feldspar loading booked for {time} today. Would you like another slot?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Book next feldspar loading",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Choose a slot here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Feldspar loading reminder",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} on {date} at {time}.\n\nTo change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Feldspar loading, 24 hours",
+  "body": {
+   "body": "{company}: your feldspar loading is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Feldspar loading, 2 hours",
+  "body": {
+   "body": "{company}: your feldspar loading is at {time} today."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Feldspar loading notice",
+  "body": {
+   "body": "{company}: loading {quantity} t of feldspar for {buyer} on {date}. Weighbridge tickets will follow."
+  }
+ }
+]

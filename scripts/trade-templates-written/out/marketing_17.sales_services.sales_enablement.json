@@ -1,0 +1,443 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for enablement work",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for the enablement work on your sales team: playbook, content and coaching. It is due on {due_date}.\n\nYou can pay online with the link below.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Invoice due soon",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today, or reply if something on the invoice is not right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause further coaching and content work and may pass the debt to collection.\n\nPlease reply now if there is a problem.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies for clients",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now.",
+    "Which rep, playbook or asset is this about?",
+    "Sorry about that. Here is what we will do: ...",
+    "Good, that is sorted. Anything else for your team?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Questions sales leaders ask",
+  "body": {
+   "replies": [
+    "Do you replace our sales trainer? No. We support your managers and give them the tools to coach.",
+    "Which tools do you use? We work inside your CRM and content tools.",
+    "How long does it take? Usually [your typical timeline] for the core playbook.",
+    "How do you charge? [Your fee model]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. We are closed now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Engagement renewal coming up",
+  "body": {
+   "subject": "Your enablement agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf you are hiring more reps or changing your sales process, reply and we will adjust the plan before then.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday note",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from everyone at {company}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "Are your reps ramping faster?",
+   "body": "Hello {name},\n\nIf the playbook and coaching from {company} have helped your reps sell sooner, would you write a short review?\n\nOther sales leaders read these before choosing who to work with.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_call_coaching",
+  "title": "Send: call coaching notes",
+  "body": {
+   "subject": "Call coaching for {f:rep_name}",
+   "body": "Hello {name},\n\nHere are the coaching notes from a recent call review:\n\nRep name: {f:rep_name}\nScore: {f:score}\nCall reference: {f:call_reference}\nCoaching focus: {f:coaching_focus}\n\nPlease go through the focus area in your next one-to-one. Reply with any questions.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_call_recording_consent",
+  "title": "Send: call recording notice record",
+  "body": {
+   "subject": "Call recording consent for coaching",
+   "body": "Hello {name},\n\nHere is how call recording for coaching is set up:\n\nTool (Gong, Chorus, Teams): {f:tool}\nNotice: {f:notice}\nTwo party consent states handled: {f:two_party_states}\nReviewed on: {f:reviewed_on}\nCalls recorded per month: {f:calls_recorded}\n\nReply if anything here needs checking with your legal team.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_certification_tests",
+  "title": "Send: rep certification result",
+  "body": {
+   "subject": "Certification result for {f:rep}",
+   "body": "Hello {name},\n\nHere is the result of this rep's certification:\n\nRep: {f:rep}\nAssessment: {f:assessment}\nScore: {f:score}\nPassed: {f:passed}\n\nReply if you want a retest or extra practice set up.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_content_approval",
+  "title": "Send: content approval",
+  "body": {
+   "subject": "Content approval: {f:asset}",
+   "body": "Hello {name},\n\nHere is the approval record for this sales asset:\n\nAsset: {f:asset}\nExpires on: {f:expires_on}\nClaims made: {f:claims}\nLegal approved: {f:legal_approved}\n\nPlease make sure reps stop using it after the expiry date. Reply with any changes.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_content_usage",
+  "title": "Send: content usage report",
+  "body": {
+   "subject": "How reps are using {f:asset_title}",
+   "body": "Hello {name},\n\nHere is how this asset is being used by your team:\n\nAsset title: {f:asset_title}\nLast updated: {f:last_updated}\nShares: {f:shares}\nDeals influenced: {f:deals_influenced}\n\nReply if you want it refreshed or retired.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_playbooks",
+  "title": "Send: playbook details",
+  "body": {
+   "subject": "Playbook: {f:playbook_title}",
+   "body": "Hello {name},\n\nHere are the details of this playbook:\n\nPlaybook title: {f:playbook_title}\nPages: {f:pages}\nSales stage: {f:sales_stage}\nPublished: {f:published}\n\nReply with comments from your managers or reps.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_rep_onboarding",
+  "title": "Send: new rep onboarding progress",
+  "body": {
+   "subject": "Onboarding progress for {f:rep_name}",
+   "body": "Hello {name},\n\nHere is how your new rep is getting on:\n\nRep name: {f:rep_name}\nStart date: {f:start_date}\nModules completed: {f:modules_completed}\nRamp (days): {f:ramp_days}\n\nReply if you want to change their plan.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_third_party_content_licences",
+  "title": "Send: third-party content licence",
+  "body": {
+   "subject": "Content licence: {f:content}",
+   "body": "Hello {name},\n\nHere are the licence details for third-party content your reps use:\n\nContent (analyst report, case study, video): {f:content}\nLicensor: {f:licensor}\nUsage: {f:usage}\nExpires on: {f:expires_on}\nLicence fee: {f:licence_fee}\n\nReply if you plan to renew or stop using it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after an audit",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for working with {company}. We hope the audit and first coaching sessions gave your team something useful.\n\nIf not, reply any time and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Reps who ramp faster and win more",
+   "body": "Hello {name},\n\nWe work with sales leaders whose new hires take too long to ramp and whose content is hard to find. Ask for an audit of what your team has and needs.\n\nWhat you get with us:\n- A playbook built from what your top sellers already do.\n- Decks, case notes and one-pagers organised by stage and buyer.\n- A structured onboarding plan so new hires sell sooner.\n- Call reviews and practice built around your own deals.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome a new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for choosing {company}.\n\nAttached are the kick-off agenda, the brief template and your project lead. In the brief, please list a few recent won and lost deals so we can start on your playbook.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a former client",
+  "body": {
+   "subject": "New reps joining your team?",
+   "body": "Hello {name},\n\nIt has been a while since we last worked with your sales team.\n\nIf you are hiring again or your playbook needs a refresh, we would be glad to help. Here is what is new at {company}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for the session today, {name}. Reply here with any questions from your team."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a prospect",
+  "body": {
+   "subject": "Faster ramp for {lead_company} reps",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} helps sales teams ramp new hires faster with playbooks, content and coaching.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Prospect follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nFollowing up on my note about sales enablement. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly update",
+  "body": {
+   "subject": "Enablement notes from {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nOffer ends {end_date}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "approval",
+  "title": "Approval needed",
+  "body": {
+   "body": "{company}: {deliverable} is ready for your approval before we share it with reps. Please reply by {date}."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Feedback round",
+  "body": {
+   "body": "{company}: round {round} of {deliverable} is ready. Please send your managers' comments by {date}."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Proposal follow-up",
+  "body": {
+   "subject": "Any questions about our proposal?",
+   "body": "Hello {name},\n\nDid you have questions about proposal {quote_no}? We can change the scope to fit your team size and timeline.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Proposal sent",
+  "body": {
+   "subject": "Your enablement proposal from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Proposal {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Session booked",
+  "body": {
+   "subject": "Your session is booked for {date}",
+   "body": "Hello {name},\n\nYour session with {company} is booked for {date} at {time}. Add it to your calendar with the link below. Use the same link to change it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed session",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had a session booked for {time} today. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time for the next coaching session",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Book a time that suits your team here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Session reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} with {company} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder of your session tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today for your session."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "cancel",
+  "title": "Plan cancelled",
+  "body": {
+   "subject": "Your {plan} plan has been cancelled",
+   "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. We are sorry to see you go.\n\nIf you have a moment, reply and tell us why.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "failed",
+  "title": "Payment failed",
+  "body": {
+   "subject": "We could not take your payment",
+   "body": "Hello {name},\n\nYour payment for the {plan} plan did not go through. Please update your card here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "plan_change",
+  "title": "Plan changed",
+  "body": {
+   "subject": "Your {company} plan has changed",
+   "body": "Hi {name},\n\nYour enablement plan with {company} is now {plan} at {amount}.\n\nThank you for staying with us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "renewal",
+  "title": "Renewal notice",
+  "body": {
+   "subject": "Your plan renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. No action needed.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "trial_ending",
+  "title": "Trial ending",
+  "body": {
+   "subject": "Your trial ends on {end_date}",
+   "body": "Hi {name},\n\nYour trial of the {plan} plan with {company} ends on {end_date}. After that it carries on at {amount}. You do not need to do anything to keep it.\n\nIf you would rather not continue, you can cancel before then.\n\n{company}"
+  }
+ }
+]

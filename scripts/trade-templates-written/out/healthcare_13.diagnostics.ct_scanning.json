@@ -1,0 +1,375 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, covering your CT scan. It is due on {due_date}.\n\nYou can pay online with the link below. Reply if anything on the invoice looks wrong.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.\n\nPlease keep this email as your receipt."
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Invoice {invoice_no} is due soon",
+   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total} is due on {due_date}. It covers your CT scan.\n\nIf you have already paid, thank you, and please ignore this email."
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today using the link on the invoice.\n\nIf something on the invoice is wrong, reply and tell us so we can put it right."
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days, we will hold any new non-urgent bookings on your account and may pass the debt to a collection agency.\n\nIf you cannot pay in full, reply now and we can talk it through."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks for your message. I am checking this for you now.",
+    "Could you send me your booking reference or date of your visit so I can find the right record?",
+    "Sorry about that. Here is what we will do next: ...",
+    "Good, that is sorted. Is there anything else I can help with?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. We are closed right now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Renewal coming up",
+  "body": {
+   "subject": "Your plan renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour plan with {company} renews on {renewal_date}. If you would like to change anything before then, such as your contact details or how we send results, reply to this email and we will update it."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. We hope you have a good day."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for feedback",
+  "body": {
+   "subject": "How was your CT scan?",
+   "body": "Dear {name},\n\nThank you for coming to us for your CT scan. Could you tell us how it went? It takes about a minute, and your answers help us look after the next patient better."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a visit",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for choosing us for your CT scan. We hope everything went as you expected. If anything was not right, reply to this email and tell us."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new patient",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nThank you for registering with {company}. Before your first CT scan, please complete your medical history form and bring a list of any medicines you take."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed patient",
+  "body": {
+   "subject": "It has been a while, from {company}",
+   "body": "Hello {name},\n\nIt has been a while since your last CT scan with us. If you are due another, you can book online or reply to this email and we will find you a time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Report ready",
+  "body": {
+   "body": "{company}: your CT report is ready. View it securely here: {link}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you for coming in today, {name}. If you have a question about your visit, reply to this text."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} is a CT scanning centre with short waits, clear preparation and fast reports to referring doctors. Would a short call this week be useful to see if we can help?"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on my last note",
+   "body": "Hello {name},\n\nI am following up on my note about CT scans for your patients. If now is not the right time, reply and tell me when to check back."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nThank you for choosing us for your care."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends on {end_date}. Reply to this email or book online to use it."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about your quote?",
+   "body": "Hello {name},\n\nI wanted to check whether you have any questions about quote {quote_no} for the CT scan you asked about. If your needs are different, we can change it."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for the CT scan you asked about comes to {total} and is valid until {valid_until}. It is attached.\n\nTo go ahead, reply to this email or click accept."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "Your CT scan is booked for {date}",
+   "body": "Hello {name},\n\nYour CT scan is booked for {date} at {time}. We will send instructions about fasting, contrast and your medicines before the day. Add it to your calendar with the link below. To change it, use the same link."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed booking",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nYou were booked in for your CT scan at {time} today, but we did not see you. Would you like to book another time? Reply to this email and we will find one."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Your doctor has asked for a follow-up scan. Choose a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: your {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please follow the preparation instructions we sent, and bring your referral.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Appointment reminder",
+  "body": {
+   "body": "{company}: your CT scan is tomorrow at {time}. Reply C to confirm or call us to change it. Please arrive 10 minutes early."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today for your CT scan."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Do I need a referral? Yes, a CT scan needs a referral from [your accepted referrers].",
+    "How much does it cost? [your prices or 'we confirm cost when booking']. Some insurers cover scans: [your insurers].",
+    "Is CT safe? CT uses X-rays. Your doctor and our team weigh up the need for the scan. Ask us anything before you book.",
+    "How long does it take? The scan itself is usually short. Plan for [your visit length] including preparation.",
+    "Can I get my results directly? Results go to your referring doctor, who explains them to you."
+   ]
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_ct_contrast_consents",
+  "title": "Send: contrast consent",
+  "body": {
+   "subject": "Your contrast consent for your CT scan",
+   "body": "Hello {name},\n\nHere is the consent record for contrast or image requests linked to your CT scan.\n\nRecord: {f:record_type}\nKidney function checked: {f:renal_checked}\nAllergy history checked: {f:allergy_checked}\nSigned on: {f:signed_on}\nConsents: {f:consents}\n\nIf you have questions about this consent, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_ct_dose_records",
+  "title": "Send: CT dose record",
+  "body": {
+   "subject": "Your CT radiation dose record",
+   "body": "Hello {name},\n\nHere is the radiation dose record for your CT scan.\n\nExam: {f:exam}\nScanned on: {f:scanned_on}\nCTDIvol (mGy): {f:ctdivol_mgy}\nDLP (mGy cm): {f:dlp_mgy_cm}\nChild protocol used: {f:paediatric_protocol}\n\nKeep this with your health records. If you have questions, ask the doctor who referred you or reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_ct_reporting_slas",
+  "title": "Send: CT reporting agreement",
+  "body": {
+   "subject": "Your CT reporting agreement with {company}",
+   "body": "Hello {name},\n\nHere is a summary of the CT reporting agreement between us.\n\nClient or reporting provider: {f:client}\nScope: {f:scope}\nTurnaround target: {f:turnaround_target}\nStudies per month: {f:studies_per_month}\nRenewal date: {f:renewal_on}\n\nIf you want to change anything before renewal, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_ct_scan_requests",
+  "title": "Send: CT scan request",
+  "body": {
+   "subject": "Your CT scan request at {company}",
+   "body": "Hello {name},\n\nWe have received this CT scan request.\n\nArea to scan: {f:region}\nReason for scan: {f:indication}\nRequested on: {f:requested_on}\nContrast: {f:contrast}\nCreatinine: {f:creatinine}\n\nWe will be in touch to book the scan. Reply if any detail is wrong.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_pregnancy_status_checks",
+  "title": "Send: pregnancy check record",
+  "body": {
+   "subject": "Your pregnancy check before your CT scan",
+   "body": "Hello {name},\n\nBefore a CT scan we must ask about pregnancy. Here is the record of that check.\n\nAsked on: {f:asked_on}\nStatus: {f:status}\nDays since last period: {f:days_since_lmp}\nScan went ahead: {f:exam_proceeded}\n\nIf any detail is wrong, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_renal_function_screening",
+  "title": "Send: kidney function check",
+  "body": {
+   "subject": "Your kidney function check before contrast",
+   "body": "Hello {name},\n\nBefore a contrast scan we check how well your kidneys are working. Here is the record.\n\nTested on: {f:tested_on}\neGFR: {f:egfr}\nMetformin paused: {f:metformin_held}\nFluids given: {f:hydration_given}\n\nIf you have questions about this, reply to this email or ask the doctor who referred you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_scan_bookings",
+  "title": "Send: CT scan booking",
+  "body": {
+   "subject": "Your CT scan booking at {company}",
+   "body": "Hello {name},\n\nHere are the details of your CT scan booking.\n\nPatient: {f:patient}\nExam: {f:exam}\nScan time: {f:slot}\nContrast needed: {f:contrast}\nReferred by: {f:referrer}\nDays waited: {f:wait_days}\n\nIf you need a different time, reply to this email and we will change it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Your CT scan done soon, not in months",
+   "body": "Hello {name},\n\nThis is for patients with a doctor's referral who do not want to wait months for a CT scan. Send your details and we book a slot and send the report to your doctor.\n\nWhat you get with us:\n- Short waits: Slots usually within [your typical wait].\n- Clear preparation: Instructions on fasting, contrast and medicines sent before your visit.\n- Read by a radiologist: Scans reported by [your qualifications] radiologists.\n- Report sent to your doctor: Within [your reporting time].\n\nReply to this email with any question, and a member of our team will answer it.\n\n{company}"
+  }
+ }
+]

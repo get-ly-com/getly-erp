@@ -1,0 +1,353 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for your truck build",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for the chassis and body work on your trucks. It is due on {due_date}.\n\nYou can pay online with the link below. If a truck or stage on it looks wrong, reply and we will check the build sheet.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received for your trucks",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no} for your trucks. Your balance is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Invoice due soon",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total} on your truck build is due on {due_date}.\n\nIf it is already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease arrange payment today, or reply if a truck on the invoice does not match what we delivered.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on unpaid invoice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days we will pause further work on your trucks and may pass the debt to collection. If there is a problem with the invoice, reply now.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this with the truck shop now.",
+    "Could you send the chassis number or fleet number so I can find the truck?",
+    "Sorry about this. Here is what we will do on the truck: ...",
+    "Good, that is sorted. Anything else on the fleet to look at?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Can you work with our chosen chassis brand? Usually yes. Tell us the brand and model.",
+    "How long does a build take? It depends on chassis supply and body type. We give a dated plan with the quote.",
+    "How soon will I hear back about my trucks? We reply [within 2 working days]. If you have a contract start date, put it in the message and we look at it first.",
+    "Am I committing to an order? No. The form only asks for a price and lead time. Nothing is built until you approve a written quote for your trucks."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message about your trucks. The office is closed now. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Contract renewal",
+  "body": {
+   "subject": "Your truck contract renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour contract with {company} renews on {renewal_date}.\n\nIf your truck numbers, duties or body spec are changing, reply before then and we will update it with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone in the truck shop and office at {company} wishes you a happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How are the trucks performing?",
+   "body": "Hello {name},\n\nNow your drivers have had the trucks on the road, would you write a short review of {company}?\n\nA few words on the spec, build and handover help other hauliers choose who builds their trucks.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_customer_concerns",
+  "title": "Send: customer concern and 8D",
+  "body": {
+   "subject": "Your concern {f:ref} and 8D status from {company}",
+   "body": "Hello {name},\n\nHere is where your quality concern on the trucks stands:\n\nConcern reference: {f:ref}\nDefect: {f:defect}\n8D stage: {f:d_stage}\nDate opened: {f:opened}\nParts affected: {f:parts_affected}\nContainment done: {f:containment}\n\nWe will update you as the 8D moves on. If any detail is wrong, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_fleet_and_bodybuilder_contracts",
+  "title": "Send: fleet and bodybuilder contract",
+  "body": {
+   "subject": "Your truck contract summary from {company}",
+   "body": "Hello {name},\n\nHere is a summary of the contract we have on file with you:\n\nFleet operator or dealer: {f:operator}\nContract type: {f:contract_type}\nAnnual value: {f:annual_value}\nEffective from: {f:effective_from}\nExpiry date: {f:expires_on}\nScope and service levels: {f:key_terms}\nNotice period: {f:notice}\nTrucks on contract: {f:trucks_on_contract}\n\nIf any figure differs from your copy, reply and we will check it with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_recall_campaigns",
+  "title": "Send: recall or field campaign",
+  "body": {
+   "subject": "Campaign {f:campaign} update from {company}",
+   "body": "Hello {name},\n\nHere is the current status of the recall or field campaign on your trucks:\n\nCampaign number: {f:campaign}\nDate opened: {f:opened}\nTrucks affected: {f:vins_affected}\nTrucks completed: {f:vins_completed}\nRegulator notified: {f:regulator_notified}\nIssue: {f:issue}\n\nIf your fleet list shows different trucks, reply and we will reconcile it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_truck_warranty_claims",
+  "title": "Send: dealer warranty claim",
+  "body": {
+   "subject": "Your truck warranty claim from {company}",
+   "body": "Hello {name},\n\nHere are the details of the warranty claim we hold for this truck:\n\nTruck or serial: {f:item}\nCustomer: {f:customer}\nReason: {f:reason}\nDate: {f:returned}\nClaims: {f:claims}\nCredit or cost: {f:credit_value}\n\nIf anything does not match your dealer records, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after handover",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for trusting us with your trucks. We hope they are hauling what you need on your routes.\n\nIf anything on the build or paperwork is not right, reply any time and we will look at it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Trucks specced and built to haul what you haul",
+   "body": "Hello {name},\n\nWe spec and build trucks, chassis and bodies for haulage firms, fleet managers and dealers. Send us the duty and routes and we will come back with a costed spec.\n\nWhat you get with us:\n- Spec built around the duty: axle, power and body choices start from your loads and routes.\n- Bodies and chassis coordinated: body build is timed with chassis arrival to cut waiting.\n- Fleet repeatability: repeat orders follow the same spec for drivers and workshops.\n- Handover with paperwork: each truck comes with build records and maintenance notes.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new customer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for your first truck order with {company}.\n\nWe will confirm build dates against chassis arrival. Each truck is handed over with its build record and maintenance notes.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed customer",
+  "body": {
+   "subject": "Trucks due for replacement?",
+   "body": "Hello {name},\n\nIt has been a while since we last built for your fleet. If trucks are due for replacement or a new contract needs a different body, we would be glad to spec it.\n\nReply with the duty and numbers, and we will come back to you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you for your truck order, {name}. Reply here if any truck needs a look."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "Truck builds for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} specs and builds trucks and bodies around the loads and routes you run.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on your trucks",
+   "body": "Hello {name},\n\nI am following up on my note about truck and body builds. If the timing is wrong, reply and I will check back nearer your next fleet change.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "Truck shop news from {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf any of it suits your fleet, reply and we can talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis applies to truck builds booked before {end_date}. Reply to hold a build slot.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title} on truck and body builds. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Questions on quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you have questions about quote {quote_no} for your trucks. If the duty, numbers or body type need to change, tell me and I will revise it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your truck quote {quote_no}",
+   "body": "Hello {name},\n\nThank you for the duty and route details. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nIt covers chassis, body spec and a dated build plan. Reply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "Your truck is booked in for {date}",
+   "body": "Hello {name},\n\nYour truck is booked into our shop on {date} at {time}. Add it to your calendar with the link below.\n\nTo change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed booking",
+  "body": {
+   "subject": "We missed your truck today",
+   "body": "Hello {name},\n\nWe had your truck booked in for {time} today but it did not arrive. Would you like to book another slot?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service} for your trucks. Choose a time here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} with us on {date} at {time}.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your truck is booked in tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: we are ready for your truck at {time} today."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "dispatch",
+  "title": "Dispatch notice",
+  "body": {
+   "body": "{company}: trucks on order {order_no} left our yard today. Expected delivery {eta}."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Trucks ready",
+  "body": {
+   "body": "{company}: trucks on order {order_no} have passed final inspection and are ready on {date}."
+  }
+ }
+]

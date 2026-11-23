@@ -1,0 +1,395 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nPlease find invoice {invoice_no} for your care with us. The total is {total}, due on {due_date}.\n\nYou can pay online with the link below. If you think part of this should go to your insurer, reply and we will check it with you.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nWe received your payment of {amount} on {date} against invoice {invoice_no}.\n\nYour balance with us is now {balance}. Please keep this email as your receipt.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this email. If you have a question about the charges, reply and our billing team will go through them with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today using the link in the original invoice. If something on the invoice looks wrong, or you are waiting on your insurer, reply and tell us so we can help sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice before collection",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have still not received payment for invoice {invoice_no} ({total}).\n\nIf it is not paid within 7 days, we will pause non-urgent bookings and may pass the debt to a collection agency. Urgent care is not affected by this.\n\nIf there is a reason you cannot pay, please reply now so we can talk about it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Everyday replies",
+  "body": {
+   "replies": [
+    "Thank you, I am looking into this for you now.",
+    "Could you send the patient's full name and date of birth, or the hospital number, so I can find the record?",
+    "Sorry for the trouble. Here is what we will do next: ...",
+    "Glad that is sorted. Is there anything else we can help with?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. This inbox is closed now and we will reply from {open_time}. If you are worried about you or your baby, call the maternity unit or your local emergency number."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Agreement renewal coming up",
+  "body": {
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf you would like to change the terms, the services covered or the contacts on file, reply before then and we will arrange a time to go through it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday and a healthy year ahead.\n\nWith best wishes,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for feedback",
+  "body": {
+   "subject": "How was your care with us?",
+   "body": "Dear {name},\n\nWe hope your pregnancy care and birth with us went well. Your feedback helps us improve care for the next family. It takes about a minute.\n\nIf something went wrong and you would like us to look into it, reply to this email and our patient services team will contact you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after your birth",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for choosing {company} for the birth of your baby. We hope you are both settling in well at home.\n\nIf anything is not as you expected, or you have a question about your postnatal checks or your baby's care, reply any time and we will help.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new patient",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nThank you for booking your pregnancy care with {company}. Before your first antenatal appointment, please complete your health history form and bring any pregnancy notes, scan reports and a list of medicines you take.\n\nIf you have any access needs or need an interpreter, reply and tell us so we can plan for it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Check in with a past patient",
+  "body": {
+   "subject": "Thinking of you from {company}",
+   "body": "Hello {name},\n\nIt has been a while since we last saw you. If you are planning another pregnancy, are pregnant again or need a postnatal review, reply to this email and we will help you book.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Going home note",
+  "body": {
+   "body": "{company}: you and your baby went home on {date}. Next check: {appointment}. Call us if you are worried about you or your baby."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: congratulations and thank you, {name}. Reply here if you have a question about feeding or your postnatal checks."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a new contact",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} is a maternity hospital, and we work with organisations like yours on antenatal referrals and care for mothers and babies.\n\nWould a short call this week be useful? Reply with a time that suits you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Follow-up to a new contact",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nJust following up on my last note about working together. If now is not the right time, reply and I will check back in a few months.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf you have a question about any of these services, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal health offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply to this email to book or to ask what is included.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply to book. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Estimate follow-up",
+  "body": {
+   "subject": "Any questions about your estimate?",
+   "body": "Hello {name},\n\nI wanted to check whether you have any questions about estimate {quote_no}.\n\nIf you would like us to explain what is included, or to check your insurance cover against it, reply and we will go through it with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Estimate sent",
+  "body": {
+   "subject": "Your estimate from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Your estimate {quote_no} for {total} is attached and is valid until {valid_until}.\n\nIt lists the antenatal care, birth, stay and postnatal checks included. Reply or click accept when you are ready to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Appointment confirmed",
+  "body": {
+   "subject": "Your antenatal appointment is booked for {date}",
+   "body": "Hello {name},\n\nYour antenatal appointment at {company} is booked on {date} at {time}.\n\nPlease bring your pregnancy notes and a urine sample if your midwife asked for one. Add it to your calendar with the link below. If you need to change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed appointment",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nYou were booked in with us at {time} today, but we did not see you.\n\nIf you still need the appointment, reply and we will find you another time. If you no longer need it, please tell us so the slot can go to someone else.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your {service}",
+   "body": "Dear {name},\n\nYour midwife asked to see you again, so it is time to book your {service}.\n\nChoose a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nPlease bring your pregnancy notes. Your partner or a family member is welcome to come with you.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Appointment reminder",
+  "body": {
+   "body": "{company}: your antenatal appointment is tomorrow at {time}. Reply C to confirm or call us to change it. Please arrive 10 minutes early."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today. Please bring your pregnancy notes."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "When should I book? Many women book early in pregnancy, but you can contact us at any stage. We will advise on timing.",
+    "What does care cost? It depends on [your fees or insurance terms]. We give you the details at your first visit.",
+    "Can my partner stay overnight? Our policy is [your partner policy].",
+    "What if I need a caesarean? Our team and theatres are on site. We talk through the options with you during pregnancy.",
+    "Can I visit the unit more than once? Yes, ask when you book."
+   ]
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_antenatal_bookings",
+  "title": "Send: antenatal appointment",
+  "body": {
+   "subject": "Your antenatal appointment from {company}",
+   "body": "Hello {name},\n\nHere are the details of your antenatal appointment at {company}:\n\nMother: {f:mother}\nVisit: {f:visit}\nAppointment date: {f:appointment}\nWeeks pregnant: {f:gestation_weeks}\nMidwife: {f:midwife}\n\nIf any detail is wrong, or you need to change the date, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_antenatal_visits",
+  "title": "Send: antenatal check",
+  "body": {
+   "subject": "Your antenatal check from {company}",
+   "body": "Hello {name},\n\nHere is a copy of your antenatal check from {company}, for your own records:\n\nBlood pressure: {f:blood_pressure}\nVisit date: {f:visit_date}\nWeeks pregnant: {f:gestation_weeks}\nBump measurement (cm): {f:fundal_height_cm}\nBaby's heart rate: {f:fetal_heart_rate}\n\nIf any detail looks wrong, reply to this email and we will check it. If you have questions about what it means, please ask your midwife at your next appointment.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_cord_blood_and_placenta",
+  "title": "Send: cord and placenta record",
+  "body": {
+   "subject": "Your cord and placenta record from {company}",
+   "body": "Hello {name},\n\nHere is a copy of your cord and placenta record from {company}, for your own records:\n\nPlacenta complete: {f:placenta_complete}\nSent to the lab: {f:sent_to_histology}\nRecorded on: {f:recorded_on}\nCord pH: {f:cord_ph}\nBase excess: {f:base_excess}\n\nIf any detail looks wrong, reply to this email and we will check it. If you have questions about what it means, please ask your midwife at your next appointment.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_intervention_consents",
+  "title": "Send: birth intervention consent",
+  "body": {
+   "subject": "Your consent record from {company}",
+   "body": "Hello {name},\n\nHere is a copy of your consent record from {company}, for your own records:\n\nIntervention: {f:intervention}\nUrgency: {f:urgency}\nRisks discussed: {f:risks_discussed}\nInterpreter used: {f:interpreter_used}\nConsents: {f:consents}\nConsented on: {f:consented_on}\n\nIf any detail looks wrong, reply to this email and we will check it. If you have questions about what it means, please ask your midwife at your next appointment.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_labour_partograph",
+  "title": "Send: labour record",
+  "body": {
+   "subject": "Your labour record from {company}",
+   "body": "Hello {name},\n\nHere is a copy of your labour record from {company}, for your own records:\n\nAdmission time: {f:admission_time}\nWaters: {f:liquor}\nMembranes ruptured: {f:membranes_ruptured}\nCervix open (cm): {f:cervical_dilation_cm}\nContractions per 10 minutes: {f:contractions_per_min}\n\nIf any detail looks wrong, reply to this email and we will check it. If you have questions about what it means, please ask your midwife at your next appointment.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_maternal_early_warning",
+  "title": "Send: early warning chart",
+  "body": {
+   "subject": "Your early warning chart from {company}",
+   "body": "Hello {name},\n\nHere is a copy of your early warning chart from {company}, for your own records:\n\nBlood pressure: {f:blood_pressure}\nEscalated: {f:escalated}\nRecorded on: {f:recorded_on}\nWeeks pregnant: {f:gestation_weeks}\nEarly warning (MEOWS) triggers: {f:meows_triggers}\n\nIf any detail looks wrong, reply to this email and we will check it. If you have questions about what it means, please ask your midwife at your next appointment.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_newborn_examinations",
+  "title": "Send: newborn check",
+  "body": {
+   "subject": "Your baby's newborn check from {company}",
+   "body": "Hello {name},\n\nHere is a copy of your baby's newborn check from {company}. Please keep it with their health record:\n\nBaby ID: {f:baby_id}\nHearing screen: {f:hearing_screen}\nHips normal: {f:hips_normal}\nVitamin K given: {f:vitamin_k_given}\nBirth weight (g): {f:birth_weight_g}\nApgar score at 5 minutes: {f:apgar_five_min}\n\nIf any detail looks wrong, reply to this email and we will check it. If you have questions about what it means, please ask your midwife at your next appointment.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_postnatal_checks",
+  "title": "Send: postnatal check",
+  "body": {
+   "subject": "Your postnatal check from {company}",
+   "body": "Hello {name},\n\nHere is a copy of your postnatal check from {company}, for your own records:\n\nBreastfeeding: {f:breastfeeding}\nWomb returning to size: {f:uterus_involution}\nCheck date: {f:check_date}\nDays since birth: {f:day_postpartum}\nConcerns: {f:concerns}\n\nIf any detail looks wrong, reply to this email and we will check it. If you have questions about what it means, please ask your midwife at your next appointment.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_pph_blood_traceability",
+  "title": "Send: blood transfusion record",
+  "body": {
+   "subject": "Your blood transfusion record from {company}",
+   "body": "Hello {name},\n\nHere is a record of the blood you were given at {company}. Please keep it with your health papers:\n\nUnit number: {f:unit_number}\nComponent: {f:component}\nReason given: {f:indication}\nIssued on: {f:issued_on}\nUnits: {f:units_issued}\nFate: {f:fate}\n\nIf any detail looks wrong, reply to this email and we will check it. If you have questions about what it means, please ask your midwife at your next appointment.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Know where you will give birth, and who will be there",
+   "body": "Hello {name},\n\nThis is for pregnant women and their partners choosing where to have their baby. Visit the unit, meet the team and ask everything before you decide.\n\nHow it works with us:\n- See the rooms before the day: tour the labour, birth and recovery rooms so the place feels familiar.\n- Midwives you meet in advance: your care is led by [your qualifications] midwives, with doctors on hand when needed.\n- A birth plan you write together: we go through your wishes for pain relief, positions and who will be with you.\n- Support after the birth: feeding help and checks for you and your baby, [your postnatal services].\n- A place for your partner: partners can stay with you, following [your partner policy].\n\nReply any time if you have a question.\n\n{company}"
+  }
+ }
+]

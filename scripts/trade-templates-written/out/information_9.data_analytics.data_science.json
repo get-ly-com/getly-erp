@@ -1,0 +1,344 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for analysis work",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, covering the analysis, modelling and write-up for this period. It is due on {due_date}.\n\nYou can pay online with the link below. If your finance team needs a PO number on it, reply and we will reissue it.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Invoice due soon",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total} is due on {due_date}. If it is already in your payment run, thank you, and please ignore this note.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please arrange payment today, or reply if something needs fixing, such as a missing PO number or effort days you want to query.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice before work pauses",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will pause further work, including further analysis, model work and findings meetings, and may pass the debt to collection.\n\nPlease reply now if there is a problem we can sort out first.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Data science replies",
+  "body": {
+   "replies": [
+    "Thanks, I am going back through the analysis now.",
+    "Could you send the project name and the finding you want to check?",
+    "Sorry for the confusion in the write-up. Here is what we will do next: ...",
+    "Good, that question is answered. Is there anything else in the findings?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Questions about data science",
+  "body": {
+   "replies": [
+    "Do we have enough data? The discovery call answers that before you spend anything.",
+    "What does a project cost? A fixed price per question after discovery. [your typical range]",
+    "Is our data kept confidential? Yes, under NDA, and we can work inside your environment.",
+    "How long does a project take? Usually [your typical timeline].",
+    "Can you train our staff? Yes. We hand over the methods and code with training."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "Thanks for contacting {company}. Our team is offline now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "incident",
+  "title": "Project issue update",
+  "body": {
+   "body": "{company}: we are fixing a problem with a data feed or model affecting {service}. Next update by {time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Analysis agreement renewal",
+  "body": {
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf you have new business questions or new data this year, the scope may need to change. Reply before then and we will check the scope still fits.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. We hope today beats the forecast.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "Would you write a short review?",
+   "body": "Hello {name},\n\nIf our analysis work helped your team, would you take a minute to write a short review? Other managers read them when deciding whether to bring in data scientists. It helps a small firm like ours a lot.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_analysis_requests",
+  "title": "Send: analysis request",
+  "body": {
+   "subject": "Your analysis request: {f:request}",
+   "body": "Hello {name},\n\nThank you for your analysis request. This is what we have logged:\n\nRequest: {f:request}\nDue date: {f:due_date}\nEffort days: {f:effort_days}\nBusiness question: {f:business_question}\n\nIf the question is not quite right, reply now. Getting it right at the start saves days later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_data_licence_agreements",
+  "title": "Send: data licence agreement",
+  "body": {
+   "subject": "Your data licence agreement with {company}",
+   "body": "Hello {name},\n\nHere is a summary of the data licence agreement we hold:\n\nProvider: {f:client}\nContract type: {f:contract_type}\nAnnual value: {f:annual_value}\nEffective from: {f:effective_from}\nRenewal date: {f:renewal_date}\nBreak notice: {f:break_notice}\nAuto renews: {f:auto_renews}\nService levels: {f:service_levels}\n\nIf anything is not right, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_model_handovers",
+  "title": "Send: model handover",
+  "body": {
+   "subject": "Handover of model {f:model_name}",
+   "body": "Hello {name},\n\nHere are the handover details for your model:\n\nModel name: {f:model_name}\nHandover date: {f:handover_date}\nFeatures: {f:features}\nDocumentation done: {f:documentation_done}\n\nIf your team has questions about running or retraining it, reply and we will set up a session.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after an analysis project",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for working with us on your analysis project. We hope the findings gave you clear answers you can act on.\n\nIf anything is unclear or not working as expected, reply any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Get answers to why, not just what happened",
+   "body": "Hello {name},\n\nWe work with owners and managers who have reports but still cannot explain why customers leave or which prices work. Our data scientists analyse your data and explain the findings in plain language.\n\nWhat you get with us:\n- Answers to specific questions: each project starts from a business question, not a technique.\n- Customer segments: groups of customers by behaviour and value, with what to do for each.\n- Price and promotion analysis: which prices and offers actually changed what people bought.\n- Experiment design: A/B tests set up so you can trust the result.\n- Plain-language findings: a short write-up and a meeting, with charts your team can reuse.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Your account is ready. Below you will find your onboarding plan, the business questions we agreed to start with, the name of your support contact and our status page.\n\nReply to this email with any questions before we start.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past client",
+  "body": {
+   "subject": "Any new questions your data could answer?",
+   "body": "Hello {name},\n\nIt has been a while since we last worked together. Since our last project you have probably gathered more data, and new questions tend to come up: why customers leave, which offers work, where margin goes.\n\nIf you would like a fresh look, reply and we can set up a short call.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you for working with us on your analysis project, {name}. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. Questions like that can often be answered from data you already hold.\n\n{company} helps businesses like yours with this. Would a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on my last note",
+   "body": "Hello {name},\n\nI am following up on my note about answering a business question from your data. If now is not the right time, reply and tell me when to check back.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf any of it is relevant to your analysis work and you want to talk it through, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply if you would like to talk about how it fits your analysis work.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Weekly analysis project status",
+  "body": {
+   "body": "{company}: weekly status on your analysis project: {summary}."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had questions about quote {quote_no}. If the scope needs to change, for example one business question first instead of three, tell me and I will revise it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for your time on the call. Quote {quote_no} for {total} is attached and sets out the analysis work we discussed. It is valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Findings meeting booked",
+  "body": {
+   "subject": "Your findings meeting is booked for {date}",
+   "body": "Hello {name},\n\nYour findings meeting with us is booked for {date} at {time}. Add it to your calendar with the link below. To change the time, use the same link.\n\nPlease bring the business question you most want answered.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed meeting",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had your findings meeting booked for {time} today but did not see you on the call. Would you like to pick another time? Reply and we will send some options.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. A short check-in shows whether the findings still hold with your latest data. Choose a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Meeting reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please bring the business question you most want answered.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder of your findings meeting tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: speak to you at {time} today for your findings meeting."
+  }
+ }
+]

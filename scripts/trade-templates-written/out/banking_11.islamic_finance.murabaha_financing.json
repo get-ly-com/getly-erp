@@ -1,0 +1,393 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nPlease find invoice {invoice_no} for {total}, covering your murabaha arrangement. It is due on {due_date}.\n\nYou can pay online with the link in this email. If any line looks wrong, reply before the due date and we will check it with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\nKeep this email as your receipt. Your finance statement will show the payment too.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due {due_date}",
+   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total} (your murabaha arrangement) is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this note. If you have a question about the invoice, reply and we will help.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is {days_overdue} days overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today using the link in your invoice. If something is stopping you, reply and tell us. We would rather agree a way forward with you than let it run on.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}), despite our earlier reminders.\n\nUnless it is paid within 7 days, we will pause further work on your finance and may pass the debt to collection.\n\nIf you are having difficulty, reply now so we can talk it through before that happens.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thank you for your message. I am looking into this now and will come back to you shortly.",
+    "Could you send me your contract number so I can find your details?",
+    "I am sorry for the trouble. Here is what we will do next: ...",
+    "Good, I am glad that is sorted. Is there anything else I can help with today?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Can the price change after I sign? No. Once the sale price is agreed it is fixed, under [your contract].",
+    "Can I settle early? Yes. Please see [your policy] for how early settlement works.",
+    "Does a murabaha quote commit me to the purchase? No. You see the cost price, our profit and the instalments first. You sign only if you agree.",
+    "How quickly will I get my quote? We send your quote [within 1 working day] once you tell us what you want to buy and its price."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thank you for your message. Our office is closed now. A member of our finance team will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Renewal coming up",
+  "body": {
+   "subject": "Your finance agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour finance agreement with {company} is due to renew on {renewal_date}.\n\nIf you would like to change anything before then, reply to this email and we will go through the options with you. If you are happy as it is, you do not need to do anything.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday and a good year ahead.\n\nThank you for trusting us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How did we do, {name}?",
+   "body": "Hello {name},\n\nWould you take a minute to share your experience of financing your purchase with {company}?\n\nAn honest review helps other customers decide whether we are right for them, and it tells us what to improve.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_commodity_purchase",
+  "title": "Send: our purchase of your goods",
+  "body": {
+   "subject": "We have bought your goods: details from {company}",
+   "body": "Hello {name},\n\nWe have bought the goods you asked us to buy. Here are the details:\n\nCustomer: {f:customer}\nCommodity: {f:commodity}\nSupplier: {f:supplier}\nBought: {f:bought}\nCost price: {f:cost_price}\n\nThe next step is the murabaha sale to you at the agreed price. If anything here is not right, reply to this email before then.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_contract_sequence_checks",
+  "title": "Send: contract sequence check",
+  "body": {
+   "subject": "Sharia sequence check on your contract from {company}",
+   "body": "Hello {name},\n\nOur Sharia reviewer has checked that each step of your contract happened in the right order. Here is the result:\n\nContract: {f:contract}\nSharia reviewer: {f:reviewer}\nSteps out of order: {f:steps_out_of_order}\nOwnership before sale: {f:ownership_before_sale}\nOutcome: {f:outcome}\n\nIf you have a question about the check, reply to this email and we will explain it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_early_settlement_ibra",
+  "title": "Send: early settlement rebate (ibra)",
+  "body": {
+   "subject": "Your early settlement rebate from {company}",
+   "body": "Hello {name},\n\nThank you for settling your finance early. Here are the details of your rebate (ibra):\n\nCustomer: {f:customer}\nContract: {f:contract}\nSettled on: {f:settled}\nIbra rebate: {f:ibra}\nApproved by: {f:approved_by}\n\nIf anything is not right, reply to this email and we will look into it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_instalment_collections",
+  "title": "Send: instalment received",
+  "body": {
+   "subject": "Instalment received: details from {company}",
+   "body": "Hello {name},\n\nThank you. Here are the details of the instalment we have received:\n\nCustomer: {f:customer}\nPaid: {f:paid}\nAmount paid: {f:amount_paid}\nInstalment number: {f:instalment_no}\n\nIf this does not match your records, reply to this email and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_kyc_reviews",
+  "title": "Send: identity check review",
+  "body": {
+   "subject": "Your identity check review from {company}",
+   "body": "Hello {name},\n\nAs part of our regular checks, we have reviewed the identity details we hold for you:\n\nCustomer reference: {f:customer_ref}\nRisk: {f:risk}\nReviewed on: {f:reviewed}\nDocuments: {f:documents}\n\nIf any document has changed or expired, reply to this email and we will tell you what to send.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_late_payment_charity",
+  "title": "Send: late payment charity",
+  "body": {
+   "subject": "Late payment charity record from {company}",
+   "body": "Hello {name},\n\nA late payment charge on your finance has been paid to charity, as your contract sets out. We do not keep it as income. Here are the details:\n\nCustomer: {f:customer}\nPaid to charity: {f:paid_to_charity}\nCharity amount: {f:charity_amount}\nDays late: {f:days_late}\n\nIf you are finding it hard to keep up with instalments, reply to this email and we will talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_murabaha_credit_consent",
+  "title": "Send: credit check consent",
+  "body": {
+   "subject": "Your credit check consent record from {company}",
+   "body": "Hello {name},\n\nHere is the record of the consent you gave for us to search with a credit bureau:\n\nApplicant: {f:applicant}\nAsset financed: {f:asset}\nCredit bureau: {f:bureau}\nConsent signed on: {f:consent_date}\nSearches: {f:searches}\n\nIf anything here is not right, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_murabaha_sale_contracts",
+  "title": "Send: murabaha sale contract",
+  "body": {
+   "subject": "Your murabaha sale contract from {company}",
+   "body": "Hello {name},\n\nHere is a summary of your murabaha sale contract:\n\nCustomer: {f:customer}\nSigned on: {f:signed}\nSale price: {f:sale_price}\nProfit markup: {f:profit_markup}\nInstalments: {f:instalments}\n\nThe sale price is fixed for the life of the contract. If anything does not match your signed copy, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after Purchase",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for financing your purchase with us. We hope everything went as you expected.\n\nIf anything is unclear or not quite right, reply to this email and we will put it right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Buy what you need at an agreed price, paid in instalments",
+   "body": "Hello {name},\n\nThank you for your interest. Tell us what you want to buy and its price, and we will send a murabaha quote with our cost and profit shown.\n\nWhat you get with us:\n- Price disclosed: cost and profit shown before you sign.\n- Fixed instalments: an agreed schedule that does not change.\n- Board-approved: reviewed by [your Sharia board].\n\nIf you have a question, just reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new Customer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nWelcome to {company}. Your finance account is now open.\n\nPlease keep your login details private. We will never ask for your password or one-time codes by phone, text or email.\n\nIf you have a question, reply here and our team will help.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed Customer",
+  "body": {
+   "subject": "It has been a while, {name}",
+   "body": "Hello {name},\n\nIt has been some time since we last financed a purchase for you. A lot may have changed for you since then.\n\nIf you would like to talk about another purchase, such as a car, equipment or stock, reply to this email and we will arrange a time that suits you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you for financing your purchase with us, {name}. Reply here if you have any questions."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "An idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} works with businesses on exactly this, by buying the goods you need and selling them to you at an agreed price.\n\nWould a short call this week be useful? Reply with a time that suits you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on my note",
+   "body": "Hello {name},\n\nI am following up on my last email about murabaha finance for your next purchase.\n\nIf now is not the right time, reply and let me know when to check back. I will not keep chasing.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "finance",
+  "kind": "sms",
+  "key": "instalment",
+  "title": "Instalment reminder",
+  "body": {
+   "body": "{company}: your murabaha instalment of {amount} is due on {due_date}. Please make sure the funds are in your account."
+  }
+ },
+ {
+  "module_key": "finance",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Profit rate notice",
+  "body": {
+   "body": "{company}: the profit rate on your murabaha is {rate}, fixed for the full term as set out in your contract."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "This month at {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month:\n\n{news}\n\nIf you would like to talk about any of it for your own finance, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends on {end_date}. Terms apply, and all finance remains subject to our usual checks. Reply to this email if you would like to know more.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Terms apply. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}.\n\nIf you would like us to change the term or the number of instalments, reply and we will send a revised quote.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote {quote_no} from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} is attached. It shows the cost price, our profit and your instalments.\n\nIt is valid until {valid_until}. Reply or click accept to go ahead. Nothing is agreed until you sign.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "Your finance meeting is booked for {date}",
+   "body": "Hello {name},\n\nYour finance meeting is booked for {date} at {time}.\n\nAdd it to your calendar with the link in this email. If you need to change the time, use the same link.\n\nPlease bring photo ID and the supplier quote for what you want to buy."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed booking",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had your finance meeting booked for {time} today, but we did not see you.\n\nWould you like to book another time? Reply to this email and we will find one that suits you."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Book a time that suits you here: {link}\n\nIf you are planning another purchase, we can prepare a fresh quote in good time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nPlease bring photo ID and the supplier quote for what you want to buy.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder of your finance meeting tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today for your finance meeting."
+  }
+ }
+]

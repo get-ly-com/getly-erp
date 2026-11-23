@@ -1,0 +1,461 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached. It covers the penetration testing and retesting listed and is due on {due_date}.\n\nYou can pay online with the link below. If anything on it does not match what we agreed, reply and we will look at it.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\nKeep this email for your records.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due {due_date}",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this. If your finance team needs a PO number or a copy of the invoice, just reply.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease arrange payment today. If there is a problem with the invoice or the test, reply and tell us so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}), despite our earlier reminders.\n\nIf it is not paid within 7 days, we will pause further testing and retests and may pass the debt to a collection agency. We would much rather settle this with you directly, so please pay or reply today.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now and will come back to you shortly.",
+    "Could you send me your engagement name or ticket number so I can check the details?",
+    "Sorry for the trouble. Here is what we will do next: [steps].",
+    "Glad that is sorted. Is there anything else on your side we should look at?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Will testing break anything? We agree limits in advance and avoid destructive tests unless you approve them.",
+    "What does a test cost? It depends on scope. You get a fixed quote after scoping. [your typical range]",
+    "How soon can you start? Usually within [your typical lead time].",
+    "Can we share the report with our clients? Yes. The summary is written for that purpose.",
+    "Do you test at night or at weekends? Yes, on request."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. We are closed now and will reply when we open at {open_time}. If you need to stop a test that is running, call our support line."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "incident",
+  "title": "Incident update",
+  "body": {
+   "body": "{company}: we are working on an issue affecting {service}. Testing on your systems is paused until it is fixed. Next update by {time}."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Ticket resolved",
+  "body": {
+   "body": "{company}: ticket {ref} is resolved. Our tester has confirmed the fix. Reply to this message if it comes back."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Renewal coming up",
+  "body": {
+   "subject": "Your penetration testing agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour penetration testing agreement with {company} renews on {renewal_date}.\n\nYour scheduled tests and retests carry on as agreed. If you want to change the scope or the contacts before then, reply to this email and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. Thank you for working with us this year.\n\nBest wishes,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "Would you review our penetration test?",
+   "body": "Hello {name},\n\nWould you take a minute to write a short review of {company}? A line on how useful the report was, or how the testers worked with your team, is enough.\n\nBuyers in security rely on word of mouth, so an honest review from a client helps us a lot. Thank you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_critical_finding_notifications",
+  "title": "Send: critical finding notice",
+  "body": {
+   "subject": "Critical finding from your penetration test, {company}",
+   "body": "Hello {name},\n\nDuring testing we found a critical issue that should not wait for the final report:\n\nEngagement: {f:engagement}\nChannel: {f:channel}\nNotified on: {f:notified_on}\nCritical findings: {f:critical_findings}\nClient acknowledged: {f:acknowledged}\n\nPlease reply to confirm you have received this. We can talk your team through the fix today.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_engagement_scoping",
+  "title": "Send: engagement scope",
+  "body": {
+   "subject": "Your penetration test scope from {company}",
+   "body": "Hello {name},\n\nHere is the scope we agreed for your penetration test:\n\nClient: {f:client}\nTest type: {f:test_type}\nTargets: {f:targets}\nDays: {f:days}\nRules of engagement signed: {f:rules_of_engagement_signed}\n\nTesting cannot start until the rules of engagement are signed. If any of this looks wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_pentest_contracts_and_sows",
+  "title": "Send: pentest contract and SOW",
+  "body": {
+   "subject": "Your penetration testing contract from {company}",
+   "body": "Hello {name},\n\nHere is a summary of your penetration testing contract and statement of work:\n\nClient: {f:counterparty}\nContract type: {f:contract_type}\nAnnual value: {f:annual_value}\nCommenced: {f:commenced}\nExpiry date: {f:expires_on}\nTermination notice: {f:termination_notice}\nAuto renews: {f:auto_renews}\nService levels: {f:service_levels}\n\nIf any of this looks wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_pentest_findings",
+  "title": "Send: pentest finding",
+  "body": {
+   "subject": "Penetration test finding from {company}",
+   "body": "Hello {name},\n\nHere is a finding from your penetration test:\n\nClient: {f:client}\nFinding: {f:finding}\nRisk: {f:risk}\nCVSS score: {f:cvss_score}\nExploited: {f:exploited}\n\nProof and steps to fix are in your report. Tell us when it is fixed and we will retest.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_retest_verification",
+  "title": "Send: retest result",
+  "body": {
+   "subject": "Your retest results from {company}",
+   "body": "Hello {name},\n\nWe retested the issues your team fixed. Here are the results:\n\nClient: {f:client}\nFinding: {f:finding}\nRetest date: {f:retest_date}\nFindings closed: {f:findings_closed}\nStill open: {f:still_open}\n\nAnything still open is explained in the updated report. If any of this looks wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_rules_of_engagement",
+  "title": "Send: rules of engagement and authorisation",
+  "body": {
+   "subject": "Your rules of engagement from {company}",
+   "body": "Hello {name},\n\nHere is the record of your signed rules of engagement and testing authorisation:\n\nClient: {f:holder_name}\nDocument type: {f:document_type}\nIssued on: {f:issued_on}\nExpires on: {f:expires_on}\nCopies held: {f:copies_held}\nVerified: {f:verified}\n\nWe only test within these rules and dates. If any of this looks wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_test_data_destruction",
+  "title": "Send: test data destruction",
+  "body": {
+   "subject": "Test data destroyed, from {company}",
+   "body": "Hello {name},\n\nThe testing is complete and we have destroyed the data we collected. Here is the record:\n\nEngagement: {f:engagement}\nData: {f:data}\nDestroyed on: {f:destroyed_on}\nItems destroyed: {f:items_destroyed}\nCertificate issued: {f:certificate_issued}\n\nIf any of this looks wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after test",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for choosing us for your penetration test. Your report is ready, with each finding ranked and clear steps to fix it.\n\nIf anything does not look right, or a question comes up later, reply any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Find your weak points before a real attacker does",
+   "body": "Hello {name},\n\nWe work with companies that need a test for a client, an audit or their own peace of mind. Our testers attack your apps and network within agreed rules and show you exactly how to fix what they find.\n\nWhat you get with us:\n- Manual testing by people: testers chain flaws together the way real attackers do.\n- Scope that fits: web apps, APIs, internal and external networks, cloud or social engineering.\n- Findings ranked by risk: each issue rated, with proof and clear steps to fix.\n- Summary for leadership: a short version for managers and clients who will not read the detail.\n- Retest included: we retest fixed issues within [your retest window].\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new Client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Your account is set up.\n\nBelow you will find your scoping form and testing plan, your named support contact and our status page. Our first step is a scoping call to agree targets, test dates and rules of engagement.\n\nReply to this email with any questions.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed Client",
+  "body": {
+   "subject": "Time for a fresh look at your penetration test?",
+   "body": "Hello {name},\n\nIt has been a while since we last worked together. Many clients and auditors expect a test every year, and your systems will have changed since the last one.\n\nIf it would help, we can start with a short call to see what has changed on your side.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks, {name}. Your penetration test report is ready. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} runs manual penetration tests on apps and networks, within agreed rules, and shows you exactly how to fix what we find.\n\nWould a 20 minute call this week be useful? No slides, just a look at where you are.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nJust following up on my last note about a penetration test. If now is not the right time, reply and I will check back in a few months.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "arrived",
+  "title": "Tester arrived",
+  "body": {
+   "body": "{company}: {technician} has started your penetration test."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "done",
+  "title": "Job done, rate us",
+  "body": {
+   "body": "{company}: your penetration test is finished. Thank you, {name}. Your report will follow. How did we do? {link}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "on_way",
+  "title": "Tester on the way",
+  "body": {
+   "body": "{company}: {technician} is preparing your test and plans to start around {eta}."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "This month from {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nWe also share the flaws our testers found most often this month.\n\nIf you want us to look at any of this for your own setup, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply to this email to book a scoping call.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. We can change the scope, the test type or the number of days.\n\nReply here or we can talk it through on a short call.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your penetration test quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached. It sets out the scope, test days and retest included.\n\nIt is valid until {valid_until}. Reply or click accept to go ahead, and we will confirm a start date.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "Your scoping call is booked for {date}",
+   "body": "Hello {name},\n\nYour scoping call is booked for {date} at {time}. Please have a list of targets and a technical contact ready.\n\nAdd it to your calendar with the link below. To change the time, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed booking",
+  "body": {
+   "subject": "We missed you at {time} today",
+   "body": "Hello {name},\n\nWe had your scoping call booked for {time} today but could not reach you. Would you like to pick another time? Reply to this email and we will find one.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Testing after major changes, and at least once a year, keeps your findings current.\n\nChoose a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please make sure the rules of engagement are signed before testing starts.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder, your scoping call is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: your scoping call starts at {time} today. Please keep your technical contact reachable."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "cancel",
+  "title": "Cancellation confirmed",
+  "body": {
+   "subject": "Your testing plan has been cancelled",
+   "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. Scheduled tests after that date are cancelled. Your past reports stay in your account.\n\nWe are sorry to see you go. If you have a moment, reply and tell us why.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "failed",
+  "title": "Payment failed",
+  "body": {
+   "subject": "We could not take your payment",
+   "body": "Hello {name},\n\nYour payment for {plan} did not go through. Please update your card here: {link}\n\nPlease update the card soon so scheduled testing is not delayed.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "plan_change",
+  "title": "Plan changed",
+  "body": {
+   "subject": "Your {company} plan has changed",
+   "body": "Hi {name},\n\nYour plan with {company} is now {plan} at {amount}. The tests and retests included are updated to match.\n\nThank you for staying with us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "renewal",
+  "title": "Renewal notice",
+  "body": {
+   "subject": "Your plan renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. You do not need to do anything. Your scheduled tests carry on as planned.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "trial_ending",
+  "title": "Trial ending",
+  "body": {
+   "subject": "Your trial ends on {end_date}",
+   "body": "Hi {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it carries on at {amount}, and you do not need to do anything to keep it.\n\nDuring the trial you have had access to our testing portal. If you would rather not continue, you can cancel before then.\n\n{company}"
+  }
+ }
+]

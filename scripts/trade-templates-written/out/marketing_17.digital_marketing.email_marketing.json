@@ -1,0 +1,443 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for email marketing",
+  "body": {
+   "subject": "Invoice {invoice_no} for your email marketing",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} covers this month's campaigns, flows and list work. It is due on {due_date}. You can pay online with the link below.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.\n\nYour next sends are on schedule.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Invoice due soon",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} due {due_date}",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} for your email marketing is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today, or reply if there is a problem with the invoice.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on invoice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} ({total}) is still unpaid.\n\nIf it is not paid within 7 days, we will pause campaign and flow work and may pass the debt to collection. Reply now if something is wrong.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking the campaign now.",
+    "Could you forward me the email you mean, or send its subject line?",
+    "Sorry about that. Here is what we will do: ...",
+    "That is fixed now. Anything else in your emails to look at?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Email marketing questions",
+  "body": {
+   "replies": [
+    "Which platforms do you work with? [Your platforms, for example Klaviyo, Mailchimp or HubSpot].",
+    "Will this annoy my customers? Good emails are relevant and well spaced. Everyone can unsubscribe, and we follow consent rules.",
+    "Can you grow my list? Yes, through sign-up forms and offers on your site, always with clear consent.",
+    "How long does it take to set up flows? Usually [your typical timeline] for the core flows."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "Thanks for your message to {company}. We are closed now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Email retainer renewal",
+  "body": {
+   "subject": "Your email marketing retainer renews {renewal_date}",
+   "body": "Hello {name},\n\nYour email marketing agreement with {company} renews on {renewal_date}.\n\nIf you want more sends, new flows or a different focus, reply before then.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from all of us at {company}. This is one email we hope you open.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "Would you review our email work?",
+   "body": "Hello {name},\n\nIf our emails and flows have brought you more orders, would you leave a short review of {company}? It helps other owners decide.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_automation_flows",
+  "title": "Send: automation flow results",
+  "body": {
+   "subject": "How your {f:flow_name} flow is doing",
+   "body": "Hello {name},\n\nHere is how one of your automated email flows is performing:\n\nFlow name: {f:flow_name}\nTrigger: {f:trigger}\nEmails in flow: {f:emails_in_flow}\nRevenue: {f:revenue}\n\nReply if you want us to add emails to this flow or test a new version.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_deliverability_checks",
+  "title": "Send: deliverability check",
+  "body": {
+   "subject": "Inbox check for your emails",
+   "body": "Hello {name},\n\nWe checked whether your emails are reaching the inbox. Here is the result:\n\nCheck date: {f:check_date}\nInbox placement (%): {f:inbox_placement_pct}\nSpam complaints: {f:spam_complaints}\nDMARC pass: {f:dmarc_pass}\n\nReply if you want us to walk you through any of these numbers.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_email_campaigns",
+  "title": "Send: campaign results",
+  "body": {
+   "subject": "Results for {f:campaign_name}",
+   "body": "Hello {name},\n\nHere are the results of your latest email campaign:\n\nCampaign name: {f:campaign_name}\nSend date: {f:send_date}\nRecipients: {f:recipients}\nOpen rate (%): {f:open_rate_pct}\nClick rate (%): {f:click_rate_pct}\n\nReply with any thoughts for the next send.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_email_retainer_agreements",
+  "title": "Send: email retainer terms",
+  "body": {
+   "subject": "Your email marketing retainer terms",
+   "body": "Hello {name},\n\nHere is a summary of your email marketing retainer with us:\n\nClient: {f:client}\nSends per month: {f:sends_per_month}\nFlows managed: {f:flows_managed}\nPlatform fees included: {f:platform_fees_included}\nRenewal date: {f:renewal_date}\nMonthly fee: {f:monthly_fee}\n\nPlease check these match what we agreed. If anything is not right, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_esp_sub_processors",
+  "title": "Send: email platform data terms",
+  "body": {
+   "subject": "Data terms for your email platform",
+   "body": "Hello {name},\n\nHere is the record of the data terms for the email platform that holds your contacts:\n\nClient: {f:client}\nESP (Klaviyo, Mailchimp, Braze, SFMC): {f:esp}\nDPA signed on: {f:dpa_signed_on}\nData region: {f:data_region}\nTransfer mechanism: {f:transfer_mechanism}\nContacts held: {f:contacts_held}\n\nPlease check these details. If anything is wrong, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_list_growth",
+  "title": "Send: list growth update",
+  "body": {
+   "subject": "Your email list for {f:month}",
+   "body": "Hello {name},\n\nHere is how your email list changed this month:\n\nMonth: {f:month}\nNew subscribers: {f:new_subscribers}\nUnsubscribes: {f:unsubscribes}\nBounces: {f:bounces}\n\nReply if you want to talk about ways to grow it with clear consent.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_marketing_consent_records",
+  "title": "Send: consent record",
+  "body": {
+   "subject": "Consent record for new subscribers",
+   "body": "Hello {name},\n\nHere is the consent record for contacts who joined your list:\n\nCapture source: {f:source}\nChannel: {f:channel}\nContacts captured: {f:contacts}\nConsent wording version: {f:wording_version}\nDouble opt in: {f:double_opt_in}\n\nPlease keep this for your records. Reply if anything looks wrong.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_opt_out_and_suppression",
+  "title": "Send: unsubscribe and suppression record",
+  "body": {
+   "subject": "Unsubscribes processed on your list",
+   "body": "Hello {name},\n\nHere is the record of unsubscribes and suppressions we processed for you:\n\nList: {f:list_name}\nChannel: {f:channel}\nProcessed on: {f:processed_on}\nContacts suppressed: {f:removed}\nProcessed within (days): {f:processed_within_days}\n\nReply if you have questions about any of these.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a project",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for letting us run your email marketing. We hope your list is earning its keep.\n\nIf anything does not look right in a send, reply any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in our words",
+  "body": {
+   "subject": "Sales from the email list you already have",
+   "body": "Hello {name},\n\nIf your customer list rarely hears from you, or only gets discount blasts, we can help. We start with an audit of your emails and the first flows to add.\n\nWhat we work on:\n- Automated flows: welcome, abandoned cart, post-purchase and win-back emails that run on their own.\n- Inbox placement checked: sender settings and list health checked so your emails reach the inbox.\n- Segments, not blasts: new buyers, regulars and lapsed customers get different messages.\n- Revenue per email reported: you see which emails and flows bring orders, not just opens.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome a new email client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for choosing {company} for your email marketing. Attached are the kick-off agenda, the brief template and the name of your project lead.\n\nBefore the kick-off, please fill in the brief and give us access to your email platform.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past client",
+  "body": {
+   "subject": "How is your email list doing?",
+   "body": "Hello {name},\n\nIt has been a while since we worked on your emails. Lists go quiet quickly when nobody looks after them.\n\nIf you would like a fresh look at your flows and campaigns, reply and we will tell you what we would change.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "Thanks for working with {company} on your email marketing, {name}. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a lead",
+  "body": {
+   "subject": "An email idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. At {company} we set up email flows and campaigns that bring repeat orders from the customers you already have.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up about your emails",
+   "body": "Hello {name},\n\nI am following up on my last note about your email marketing.\n\nIf now is not a good time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "Email marketing news from {company}",
+   "body": "Hello {name},\n\nHere is what changed in email this month and what we have been working on at {company}: {news}.\n\nReply if you want to know what it means for your list.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "approval",
+  "title": "Approval needed",
+  "body": {
+   "body": "{company}: {deliverable} is ready for you to approve before it sends. Please reply by {date}."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Feedback round",
+  "body": {
+   "body": "{company}: round {round} of {deliverable} is ready. Please send your comments by {date}."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about your email quote?",
+   "body": "Hello {name},\n\nDid you have any questions about quote {quote_no}?\n\nI can adjust it, for example starting with the core flows before regular campaigns.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your email marketing quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} is attached and is valid until {valid_until}. It lists the flows, campaigns and list work included.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Call booked",
+  "body": {
+   "subject": "Your email call is booked for {date}",
+   "body": "Hello {name},\n\nYour call with us is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed call",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had a call booked with you at {time} today about your emails. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time for the next review",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time for your next {service}. We will look at what your list responded to and plan the next sends.\n\nBook a time here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Review reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your email marketing call is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: speak to you at {time} today about your emails."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "cancel",
+  "title": "Plan cancelled",
+  "body": {
+   "subject": "Your email marketing plan has been cancelled",
+   "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}.\n\nWe are sorry to see you go. If you have a moment, reply and tell us why.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "failed",
+  "title": "Payment failed",
+  "body": {
+   "subject": "We could not take your payment",
+   "body": "Hello {name},\n\nYour payment for the {plan} plan did not go through. Please update your card here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "plan_change",
+  "title": "Plan changed",
+  "body": {
+   "subject": "Your {company} email plan has changed",
+   "body": "Hi {name},\n\nYour email marketing plan with {company} is now {plan} at {amount}. We will adjust the send calendar to match.\n\nThank you for staying with us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "renewal",
+  "title": "Renewal notice",
+  "body": {
+   "subject": "Your email plan renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. No action needed.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "trial_ending",
+  "title": "Trial ending",
+  "body": {
+   "subject": "Your trial ends on {end_date}",
+   "body": "Hi {name},\n\nYour trial of the {plan} plan with {company} ends on {end_date}. After that it carries on at {amount}. You do not need to do anything to keep it.\n\nIf you would rather not continue, you can cancel before then.\n\n{company}"
+  }
+ }
+]

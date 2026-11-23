@@ -1,0 +1,430 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, due on {due_date}. It covers the cabling, network equipment and engineer time listed on it.\n\nYou can pay online with the link below. If a line does not match the survey proposal or your purchase order, reply and we will check it.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. The balance on your account is now {balance}.\n\nKeep this email for your accounts team.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total} is due on {due_date}. It covers the cabling, network equipment and engineer time listed on it.\n\nIf your accounts team has already paid it, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease arrange payment today. If something on the invoice needs fixing, such as a missing PO number or a cable run you want to query, reply and we will sort it before we chase again.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause further installation work and any planned site visits and may pass the debt to collection. If there is a problem we do not know about, reply now so we can deal with it first.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now and will come back to you shortly.",
+    "Could you send the site address or your ticket number so I can check?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Good, that is sorted. Is there anything else on your account I can help with?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Can the work be done without stopping the office? Most installation happens out of hours or in phases, and we plan any downtime with you in advance.",
+    "Do you work with our internet provider? Yes. We coordinate with your provider on line installs and router handover.",
+    "Is there any obligation if I ask? No. You get the survey results and a proposal, and you decide whether to change any equipment.",
+    "Which areas do you cover? We survey sites in [your service area]. Tell us your address and building size and we will confirm a date."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our network team is closed now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "incident",
+  "title": "Incident update",
+  "body": {
+   "body": "{company}: we are working on a network fault affecting {service}. Next update by {time}."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Ticket resolved",
+  "body": {
+   "body": "{company}: ticket {ref} is resolved. If the problem comes back, reply here and we will reopen it."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Network support contract renewal coming up",
+  "body": {
+   "subject": "Your network support contract renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour network support contract with {company} renews on {renewal_date}.\n\nIf you want to change anything before then, such as adding a site, more access points or longer support hours, reply to this email and we will go through it with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. We hope you get a quiet day with nothing to fix.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How has {company} been for you?",
+   "body": "Hello {name},\n\nWould you take two minutes to write a short review of {company}? Tell other office and IT managers how the survey, install and support went for you.\n\nHonest reviews help a small business a lot, and they show us what to improve.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_fibre_and_cable_tests",
+  "title": "Send: cable certification results",
+  "body": {
+   "subject": "Your cable test results from {company}",
+   "body": "Hello {name},\n\nHere are the certification results for the cable link we tested:\n\nLink ID: {f:link_id}\nCable: {f:cable}\nTest date: {f:test_date}\nLoss (dB): {f:loss_db}\nPassed: {f:passed}\n\nKeep these with your network drawings. If a label or result does not match what you see on site, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_network_outages",
+  "title": "Send: network outage report",
+  "body": {
+   "subject": "Network outage report from {company}",
+   "body": "Hello {name},\n\nHere is our report on the network outage at your site:\n\nSite: {f:site}\nCause: {f:cause}\nOutage date: {f:outage_date}\nMinutes down: {f:minutes_down}\nRoot cause review done: {f:rca_done}\n\nIf your team saw something different, or you want to talk through how we stop it happening again, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_network_support_contracts",
+  "title": "Send: network support contract",
+  "body": {
+   "subject": "Your network support contract with {company}",
+   "body": "Hello {name},\n\nHere is a summary of your network support contract:\n\nClient or vendor: {f:counterparty}\nAgreement type: {f:agreement_type}\nContract value: {f:contract_value}\nStarted: {f:commenced}\nRenewal date: {f:renewal_date}\nTermination notice: {f:termination_notice}\nAuto renews: {f:auto_renews}\nService levels: {f:service_levels}\n\nPlease check the dates and service levels. If anything differs from your signed copy, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_wireless_surveys",
+  "title": "Send: wireless survey results",
+  "body": {
+   "subject": "Your Wi-Fi survey results from {company}",
+   "body": "Hello {name},\n\nHere are the results of the wireless survey at your site:\n\nSite: {f:site}\nSurvey date: {f:survey_date}\nAccess points: {f:access_points}\nDead zones: {f:dead_zones}\n\nOur proposal will show where new or moved access points would close the gaps. If an area was missed, reply and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after network install",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for choosing us for your network. Your cable test results and drawings are in your account, and every port is labelled to match.\n\nIf anything was not as you expected, reply to this email and we will look at it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Wi-Fi that reaches every corner and a network that stays up",
+   "body": "Hello {name},\n\nWe work with offices, warehouses and multi-site businesses that have dead spots, slow links or messy comms rooms. We survey first and quote on what we find.\n\nWhat you get with us:\n- Coverage planned with a survey: we measure signal on site and place access points where people actually work.\n- Cabling labelled and documented: every run and port is labelled, with drawings you keep.\n- Guest and staff traffic kept apart: visitors, cameras and card machines stay off your business network.\n- Sites linked securely: branches and warehouses connect over secure links, managed from one place.\n\nReply any time with a question about your network.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new Client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Your account is set up. Your onboarding plan starts with a site survey, and we will share a status page link where we post any planned work or outages.\n\nSave our support contact somewhere your team can find it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed Client",
+  "body": {
+   "subject": "It has been a while, {name}",
+   "body": "Hello {name},\n\nIt has been a while since we worked on your network. If you have added staff, moved desks or still have Wi-Fi dead spots, we can run a fresh survey and tell you what would help.\n\nIf something put you off last time, reply and tell us. We read every answer.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks, {name}. Your network work is complete and the test results are in your account. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} surveys offices and warehouses, fixes Wi-Fi dead spots and tidies cabling, then quotes on what we find.\n\nWould a short call this week be useful? If it is not a priority right now, just say so.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on my last note",
+   "body": "Hello {name},\n\nFollowing up on my last email about a survey of your Wi-Fi and network. If now is not the right time, reply and I will check back in a few months.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "arrived",
+  "title": "Engineer arrived",
+  "body": {
+   "body": "{company}: {technician} has arrived on site for your network visit."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "done",
+  "title": "Job done, rate us",
+  "body": {
+   "body": "{company}: your network visit is finished. Thank you, {name}. How did we do? {link}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "on_way",
+  "title": "Engineer on the way",
+  "body": {
+   "body": "{company}: {technician} is on the way for your network visit and should arrive around {eta}."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "What is new at {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf your Wi-Fi is struggling or you are planning an office move, reply and we will book a survey.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends on {end_date}. Reply to this email to book your site survey.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Proposal follow-up",
+  "body": {
+   "subject": "Any questions about proposal {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about proposal {quote_no}. We can phase the work, change equipment or move install dates to suit your office.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Proposal sent",
+  "body": {
+   "subject": "Your proposal from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Your proposal {quote_no} for {total} is attached and is valid until {valid_until}. It lists the equipment, cabling and engineer days, based on what we found on the survey.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "Your site survey is booked for {date}",
+   "body": "Hello {name},\n\nYour site survey is booked for {date} at {time}. Please arrange access to your comms room and any ceiling voids, and a floor plan if you have one.\n\nAdd it to your calendar with the link below. To change the time, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed booking",
+  "body": {
+   "subject": "Sorry we missed you today",
+   "body": "Hello {name},\n\nWe had your site survey booked for {time} today, but could not get access to the site. Would you like to pick another time? Reply and we will set it up.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Hello {name},\n\nIt is time to book your next {service}. A check-up confirms coverage still reaches every desk and that switches and firmware are up to date.\n\nPick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Hello {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please arrange access to your comms room and any ceiling voids, and a floor plan if you have one.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder, your site survey is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: our engineer will be with you at {time} today for your site survey."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "cancel",
+  "title": "Cancellation confirmed",
+  "body": {
+   "subject": "Your {plan} plan has been cancelled",
+   "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. Before then, we will hand over your network drawings, device passwords and configuration backups.\n\nIf you have a moment, reply and tell us why you are leaving. It helps us improve.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "failed",
+  "title": "Payment failed",
+  "body": {
+   "subject": "We could not take your payment",
+   "body": "Hello {name},\n\nYour payment for the {plan} plan did not go through. Please update your card here: {link}\n\nIf you need help updating it, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "plan_change",
+  "title": "Plan changed",
+  "body": {
+   "subject": "Your {company} plan has changed",
+   "body": "Hello {name},\n\nYour plan with {company} is now {plan} at {amount}. If this is not the change you expected, reply and we will check it.\n\nThank you for staying with us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "renewal",
+  "title": "Renewal notice",
+  "body": {
+   "subject": "Your plan renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. You do not need to do anything.\n\nIf you have added sites or devices since your last renewal, reply and we will check your plan still covers them.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "trial_ending",
+  "title": "Trial ending",
+  "body": {
+   "subject": "Your trial ends on {end_date}",
+   "body": "Hello {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it carries on at {amount}, and you do not need to do anything to keep it.\n\nIf you have questions about what the plan covers, reply to this email. If you would rather not continue, you can cancel before then.\n\n{company}"
+  }
+ }
+]

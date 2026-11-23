@@ -1,0 +1,420 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for equipment hire",
+  "body": {
+   "subject": "Hire invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for equipment hire. It is due on {due_date}.\n\nYou can pay online with the link below. Hours and hire days match the machine records for the period.\n\nThank you for hiring with {company}."
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Hire payment received",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against hire invoice {invoice_no}. Your balance is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Hire invoice due soon",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nA reminder that hire invoice {invoice_no} for {total} is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Hire invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nHire invoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today. If the hours or days on it do not match your site records, reply and we will check them.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on hire invoice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have not received payment for hire invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause further work for you and may pass the debt to collection.\n\nPlease reply if there is a problem.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies for hire customers",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this with the hire desk now.",
+    "Could you send the machine fleet number or hire agreement number so I can check?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Good, that is sorted. Anything else for the machine?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. The hire desk is closed and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Hire agreement renewal",
+  "body": {
+   "subject": "Your hire agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour hire agreement with {company} renews on {renewal_date}.\n\nIf you need more or fewer machines, or a change to wet or dry hire, reply before then and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company}, from the hire desk to the workshop, wishes you a happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask a hire customer for a review",
+  "body": {
+   "subject": "How did the machine do on your site?",
+   "body": "Hello {name},\n\nWould you write a few lines about hiring from {company}, from the machine's condition to our field service?\n\nOther mine and quarry operators read these, and it helps us a lot.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a hire",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for hiring from us. We hope the machine kept your campaign moving.\n\nReply any time if anything from the hire is still open.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for hiring with us, {name}. Reply here if you need anything for the machine."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to an operator",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} hires serviced mining machines, wet or dry, with field service on breakdowns.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Follow up on a hire enquiry",
+  "body": {
+   "subject": "Following up on your hire",
+   "body": "Hello {name},\n\nJust following up on my last note about machines for your site. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "governance",
+  "kind": "sms",
+  "key": "alert",
+  "title": "Equipment safety alert",
+  "body": {
+   "body": "{company} SAFETY: {message}. Stop the machine if unsafe and follow your supervisor's instructions."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly fleet update",
+  "body": {
+   "subject": "Fleet news from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nReply if you want to check availability for your next campaign.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply with the machine and dates to find out more.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Hire quote follow-up",
+  "body": {
+   "subject": "Any questions about your hire quote?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}.\n\nWe can rework it for other dates, a different machine or wet or dry hire.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Hire quote sent",
+  "body": {
+   "subject": "Your hire quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to go ahead and we will hold the machine for your dates.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Delivery booked",
+  "body": {
+   "subject": "Your machine delivery is booked for {date}",
+   "body": "Hello {name},\n\nDelivery of your hire machine is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed delivery",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had a delivery or handover booked with you for {time} today. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book a service",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Choose a time that suits your shifts here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Booking reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder, your machine delivery is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: our driver expects to reach your site at {time} today."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Hire questions customers ask",
+  "body": {
+   "replies": [
+    "Is fuel included? Usually not. [your fuel terms].",
+    "Who deals with breakdowns? We do, as set out in [your service terms].",
+    "What is the minimum hire? [your minimum hire period].",
+    "Do you deliver to site? Yes, to [your delivery area]."
+   ]
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_damage_and_offhire_claim",
+  "title": "Send: damage and off-hire claim",
+  "body": {
+   "subject": "Off-hire damage claim from {company}",
+   "body": "Hello {name},\n\nThese are the details of the damage found when the machine came off hire:\n\nMachine: {f:machine}\nDamage: {f:damage}\nDate raised: {f:raised}\nRepair cost: {f:repair_cost}\nCustomer agreed: {f:agreed}\n\nIf you see it differently, reply and we will go through the off-hire inspection with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_hire_agreement",
+  "title": "Send: hire agreement",
+  "body": {
+   "subject": "Hire agreement details from {company}",
+   "body": "Hello {name},\n\nThese are the main terms of your hire agreement:\n\nClient: {f:client}\nUnit: {f:unit}\nStart: {f:start}\nHours per month: {f:hours_per_month}\nRate per hour: {f:rate_per_hour}\n\nPlease check them against your signed copy and reply if anything differs.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_mining_hire_bookings",
+  "title": "Send: hire booking",
+  "body": {
+   "subject": "Your hire booking from {company}",
+   "body": "Hello {name},\n\nHere is your machine booking:\n\nMachine: {f:machine}\nCustomer: {f:customer}\nStart date: {f:start}\nEnd date: {f:end}\nDays booked: {f:days_booked}\nOperator supplied: {f:operator_supplied}\n\nIf the dates or machine need to change, reply and we will update the booking.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "The machine you need, on site this month",
+   "body": "Hello {name},\n\nWe hire to mine and quarry operators short of fleet for a campaign or a breakdown. Tell us the machine and dates and we will send availability and rates.\n\nWhat you get with us:\n- Machines serviced before dispatch: each unit checked and service records shared.\n- Wet or dry hire: with trained operators or machine only.\n- Field service: mechanics and parts for breakdowns in [your service area].\n- Flexible terms: hire by the week, month or campaign.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome a new hire customer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Each machine leaves our yard with its service record, and our hire desk will confirm delivery and site access with you.\n\nReply with any questions.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past hire customer",
+  "body": {
+   "subject": "Need extra fleet again?",
+   "body": "Hello {name},\n\nIt has been a while since your last hire with us. If you have a campaign or shutdown coming up, tell us the machine and dates and we will check availability.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "arrived",
+  "title": "Mechanic arrived",
+  "body": {
+   "body": "{company}: {technician} has arrived at site for your machine."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "done",
+  "title": "Service done, rate us",
+  "body": {
+   "body": "{company}: the work on your machine is done. Thank you, {name}. How did we do? {link}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "on_way",
+  "title": "Mechanic on the way",
+  "body": {
+   "body": "{company}: {technician} is on the way to your machine and should arrive around {eta}."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Off-hire reminder",
+  "body": {
+   "body": "{company}: your machine hire ends {date}. Reply to extend or to book collection."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "cancel",
+  "title": "Hire plan cancelled",
+  "body": {
+   "subject": "Your hire plan has been cancelled",
+   "body": "Hello {name},\n\nYour {plan} hire plan ends on {end_date}. We are sorry to see you go. If you have a moment, reply and tell us why.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "failed",
+  "title": "Hire payment failed",
+  "body": {
+   "subject": "We could not take your hire payment",
+   "body": "Hello {name},\n\nYour payment for the {plan} hire plan did not go through. Please update your card here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "plan_change",
+  "title": "Hire plan changed",
+  "body": {
+   "subject": "Your {company} hire plan has changed",
+   "body": "Hi {name},\n\nYour hire plan with {company} is now {plan} at {amount}.\n\nThank you for staying with us."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "renewal",
+  "title": "Hire plan renewal",
+  "body": {
+   "subject": "Your hire plan renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour {plan} hire plan renews on {renewal_date} for {amount}. You do not need to do anything.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "trial_ending",
+  "title": "Trial hire ending",
+  "body": {
+   "subject": "Your trial ends on {end_date}",
+   "body": "Hi {name},\n\nYour trial of the {plan} hire plan with {company} ends on {end_date}. After that it carries on at {amount}. You do not need to do anything to keep it.\n\nIf you would rather not continue, you can cancel before then."
+  }
+ }
+]

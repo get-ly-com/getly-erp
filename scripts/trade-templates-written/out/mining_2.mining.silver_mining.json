@@ -1,0 +1,344 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for silver lot",
+  "body": {
+   "subject": "Silver invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total} for your silver concentrate or dore lot. It is due on {due_date}.\n\nPay online with the link below. Please quote the invoice number so we can match the payment to the lot.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Silver payment received",
+  "body": {
+   "subject": "Thank you: payment for invoice {invoice_no}",
+   "body": "Hello {name},\n\n{amount} arrived on {date} against silver invoice {invoice_no}. Your remaining balance is {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Silver invoice reminder",
+  "body": {
+   "subject": "Silver invoice {invoice_no} is due soon",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} on your silver lot is due on {due_date}.\n\nIf payment is already on its way, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Silver invoice overdue",
+  "body": {
+   "subject": "Silver invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} fell due on {due_date} and is now {days_overdue} days overdue.\n\nPlease settle it today. If the payable silver on the invoice does not agree with your assay, reply and we will go through it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on silver invoice",
+  "body": {
+   "subject": "Final notice: silver invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have no payment for silver invoice {invoice_no} ({total}).\n\nIf it is not paid within 7 days we will pause further work on your account and may pass the debt to collection.\n\nPlease reply today if something is wrong.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Silver sales desk replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this with the mill and shipping team.",
+    "Could you send the sales order or lot number so I can find it?",
+    "Sorry for the trouble with this lot. Here is what we will do: ...",
+    "Good, that is done. Anything else on your silver lots?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Silver buyer questions",
+  "body": {
+   "replies": [
+    "What silver grade do you produce? [your silver grade range], confirmed on each lot.",
+    "How much silver can you commit? [your annual silver capacity] is available for contract. Spot lots depend on what we have on hand.",
+    "How is silver priced? Usually on [your pricing basis, such as an LBMA silver price], with refining or treatment charges set out in the offer. Nothing is fixed until both sides sign.",
+    "Who assays the silver? Samples are taken at [your loading point] and tested for silver and by-product metals by [your lab or umpire lab]. The contract sets the terms.",
+    "How do you ship? In bulk, in bags or as dore from [your port or rail siding] to [your markets]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Silver office closed reply",
+  "body": {
+   "body": "{company}: thanks for getting in touch. The office is closed. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Silver sales contract renewal",
+  "body": {
+   "subject": "Your silver contract renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour silver sales contract with {company} renews on {renewal_date}.\n\nIf you want to change volumes, product form or payable terms, reply before then and we will discuss it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday note to a silver buyer",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from the team at the mine. Thank you for buying our silver.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask a silver buyer for feedback",
+  "body": {
+   "subject": "Would you review our silver lots?",
+   "body": "Hello {name},\n\nCould you take a minute to say how our silver lots and paperwork have worked for you? A short review helps other refiners and traders judge us.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a silver lot",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for buying our silver. We hope the lot assayed as stated. If not, reply and let us know.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome to silver buyers",
+  "body": {
+   "subject": "Silver from our mine, with assay and origin you can check",
+   "body": "Hello {name},\n\nWe sell to refiners, smelters and traders buying silver concentrate or dore. Share your terms and we will send an offer with recent assays.\n\nWhat you get with us:\n- Silver stated per lot: payable silver and gold measured at loading.\n- Concentrate or dore: sold as [your product forms].\n- Origin documents: licence, export and chain of custody papers ready.\n- Shipment plan: lots booked on a monthly schedule.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new silver buyer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Each silver lot comes with its assay certificate and weighbridge ticket.\n\nReply if you need anything before your first lot."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed silver buyer",
+  "body": {
+   "subject": "Silver lots from {company}",
+   "body": "Hello {name},\n\nWe have not shipped silver to you in a while. If you are buying again, reply and we will send what we have coming off the mill.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Silver order thank-you text",
+  "body": {
+   "body": "{company}: thanks for your silver order, {name}. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a silver buyer",
+  "body": {
+   "subject": "Silver for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} mines silver and ships concentrate or dore with full assays and origin papers. Would a short call this week help?"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Follow-up to a silver lead",
+  "body": {
+   "subject": "Following up on silver supply",
+   "body": "Hello {name},\n\nA short follow-up on my note about silver supply. If now is not good, reply and I will try again later."
+  }
+ },
+ {
+  "module_key": "governance",
+  "kind": "sms",
+  "key": "alert",
+  "title": "Mine safety alert",
+  "body": {
+   "body": "{company} SAFETY: {message}. Follow your supervisor's instructions."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly silver mine update",
+  "body": {
+   "subject": "This month at {company}",
+   "body": "Hello {name},\n\nAn update from the mine this month: {news}.\n\nReply if you want to plan your next lots.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Silver offer",
+  "body": {
+   "subject": "{offer_title}: silver from {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nAvailable until {end_date}. Reply with the quantity you want.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Silver offer text",
+  "body": {
+   "body": "{company}: {offer_title}, until {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Silver quote follow-up",
+  "body": {
+   "subject": "About your silver quote {quote_no}",
+   "body": "Hello {name},\n\nI wanted to see if you had any questions about silver quote {quote_no}. I can change the product form or lot size if needed."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Silver quote sent",
+  "body": {
+   "subject": "Silver quote {quote_no} from {company}",
+   "body": "Hello {name},\n\nThanks for your enquiry. Silver quote {quote_no} for {total} is attached, valid until {valid_until}.\n\nReply or click accept to go ahead."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Silver collection booked",
+  "body": {
+   "subject": "Your silver lot collection on {date}",
+   "body": "Hello {name},\n\nCollection of your silver lot is booked for {date} at {time}. Add it to your calendar with the link below, or change it with the same link."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed silver collection",
+  "body": {
+   "subject": "Your collection today",
+   "body": "Hello {name},\n\nYour silver lot collection was booked for {time} today and did not go ahead. Shall we set a new time?"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Book the next silver lot",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Choose a time here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Silver collection reminder",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nTo change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Silver collection tomorrow",
+  "body": {
+   "body": "{company}: your silver lot collection is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Silver collection today",
+  "body": {
+   "body": "{company}: see you at {time} today for your silver lot collection."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Silver loading notice",
+  "body": {
+   "body": "{company}: loading {quantity} t of silver product for {buyer} on {date}. Weighbridge tickets will follow."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_concentrate_and_dore_sales_contracts",
+  "title": "Send: silver sales contract",
+  "body": {
+   "subject": "Your silver sales contract summary",
+   "body": "Hello {name},\n\nHere is a summary of your concentrate or dore sales contract with us:\n\nSmelter or refiner: {f:buyer}\nContract type: {f:contract_type}\nContract value: {f:contract_value}\nEffective from: {f:effective_from}\nExpiry date: {f:expires_on}\nKey terms and service levels: {f:key_terms}\nNotice period: {f:notice}\nPayable silver terms: {f:payable_terms}\n\nIf anything differs from the signed copy, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_silver_buyer_claims",
+  "title": "Send: dore or concentrate claim",
+  "body": {
+   "subject": "Your silver lot claim from {company}",
+   "body": "Hello {name},\n\nThis is the claim we have recorded for your silver lot:\n\nLot: {f:lot}\nRefiner or smelter: {f:buyer}\nReason: {f:reason}\nDate: {f:dated}\nClaim value: {f:claim_value}\nSettled: {f:settled}\n\nIf it does not match your records, reply and we will compare assays.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_silver_community_grievance",
+  "title": "Send: community grievance record",
+  "body": {
+   "subject": "Community grievance record from {company}",
+   "body": "Hello {name},\n\nHere is our record of the grievance raised with the silver mine:\n\nCommunity: {f:community}\nIssue: {f:issue}\nDate raised: {f:raised}\nGrievances: {f:grievances}\nClosed: {f:closed}\n\nIf anything is wrong, reply and we will update it.\n\n{company}"
+  }
+ }
+]

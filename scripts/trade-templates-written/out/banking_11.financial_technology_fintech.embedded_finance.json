@@ -1,0 +1,423 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is ready and due on {due_date}. It covers your platform fees for the period, as listed on the invoice.\n\nYou can pay online with the link below. If a line does not match your records, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. The balance on your programme account is now {balance}.\n\nKeep this email for your records.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total} is due on {due_date}. It covers your platform fees for the period.\n\nIf you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today. If something on the invoice looks wrong, reply and tell us, and we will check it before we chase again.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}).\n\nIf it is not paid within 7 days, we will pause new transactions and changes on your programme and may pass the debt to collection. If there is a problem we do not know about, reply now so we can sort it out first.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now and will come back to you shortly.",
+    "Could you send your platform ID and the transaction reference so I can check?",
+    "Sorry for the trouble with your programme. Here is what we will do: ...",
+    "Glad that is sorted. Is there anything else on your programme account I can help with?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "How long does integration take? It depends on scope. We give you an estimate after the demo.",
+    "Who handles compliance? Responsibilities are shared as set out in [your terms].",
+    "Does a demo commit our product team to integrate? No. The demo shows the APIs and how finance features fit your product. Commercial terms come later, in writing.",
+    "How soon can we see a demo? We reply [within 1 working day] to book a time with a solutions engineer."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our partner support team is offline now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Programme agreement renewal coming up",
+  "body": {
+   "subject": "Your programme agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour programme agreement with {company} renews on {renewal_date}.\n\nIf you want to change anything before then, such as your products, your limits or the revenue share, reply to this email and we will go through it with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. We hope you have a good day.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How has {company} been for you?",
+   "body": "Hello {name},\n\nWould you take two minutes to write a short review of {company}? Tell other software companies how integration, launch and our support have gone for you.\n\nHonest reviews help others decide, and they show us what to fix.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_end_customer_disclosures_consent",
+  "title": "Send: consent and disclosures record",
+  "body": {
+   "subject": "Your consent record",
+   "body": "Hello {name},\n\nHere is a record of the consent you gave for this financial product:\n\nEnd customer: {f:customer}\nConsent: {f:consent}\nPartner platform: {f:partner}\nGiven on: {f:given_on}\nConsents: {f:consents}\n\nYou can withdraw your consent at any time. If anything here is not right, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_partner_platforms",
+  "title": "Send: platform summary",
+  "body": {
+   "subject": "Your programme summary",
+   "body": "Hello {name},\n\nHere is a summary of your platform on our programme:\n\nPlatform: {f:platform}\nProduct: {f:product}\nGo live: {f:go_live}\nEnd users: {f:end_users}\n\nIf any of these details are out of date, reply to this email and we will update them.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_program_limits",
+  "title": "Send: programme limits",
+  "body": {
+   "subject": "Your programme limits",
+   "body": "Hello {name},\n\nHere are your programme limits after our latest review:\n\nPlatform: {f:platform}\nReviewed on: {f:reviewed}\nExposure limit: {f:exposure_limit}\nUtilised: {f:utilised}\n\nIf you expect your volumes to grow, tell us early so we can review the limit with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_programme_agreements_slas",
+  "title": "Send: programme agreement and SLA",
+  "body": {
+   "subject": "Your programme agreement summary",
+   "body": "Hello {name},\n\nHere is a summary of your programme agreement and service levels:\n\nPartner platform: {f:partner}\nProduct: {f:product}\nSponsor bank or principal: {f:sponsor_bank}\nService level: {f:sla}\nRenewal date: {f:renewal_date}\nMinimum revenue commitment: {f:minimum_revenue}\n\nIf any of these details do not match your copy, reply to this email and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_refunds_and_reversals",
+  "title": "Send: refund or reversal",
+  "body": {
+   "subject": "Your refund has been processed",
+   "body": "Hello {name},\n\nWe have processed a refund or reversal. Here are the details:\n\nEnd customer: {f:end_customer}\nPlatform: {f:partner}\nReason: {f:reason}\nProcessed on: {f:date}\nAmount: {f:amount}\n\nIt can take a few days to show, depending on the payment method. If anything here is not right, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_revenue_share_ledger",
+  "title": "Send: revenue share statement",
+  "body": {
+   "subject": "Your revenue share for {f:month}",
+   "body": "Hello {name},\n\nHere is your revenue share statement for the month:\n\nPlatform: {f:platform}\nMonth: {f:month}\nRevenue: {f:revenue}\nShare %: {f:share_pct}\n\nPlease check it against your own figures. If anything does not match, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after launch",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for launching your finance features with {company}. Your users can now use them inside your product.\n\nIf anything was not as you expected, reply to this email and we will look at it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Offer payments, cards or lending inside your product",
+   "body": "Hello {name},\n\nThanks for your interest in {company}. We work with software companies and marketplaces. Book a demo of our embedded finance APIs.\n\nWhat you get with us:\n- Licensed infrastructure: run on [your licence or partner bank].\n- APIs and components: cards, accounts and payouts through one API.\n- Revenue share: earn on transactions under [your terms].\n\nReply any time if you have a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new partner",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nWelcome to {company}. Your partner account is open. A solutions engineer will send your API keys and integration plan.\n\nPlease keep your login private. We will never ask for your password or one-time codes, by email, text or phone.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed partner",
+  "body": {
+   "subject": "It has been a while, {name}",
+   "body": "Hello {name},\n\nIt has been a while since we last worked together on your programme. If your product plans have changed, we would be glad to hear what you need now.\n\nIf something put you off last time, reply and tell us. We read every answer.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks, {name}. Your programme is live. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} lets software companies add payments, cards or lending to their own product through our APIs.\n\nWould a 20-minute call this week be useful? If it is not a priority right now, just say so.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on my last note",
+   "body": "Hello {name},\n\nFollowing up on my last email about adding finance features to your product. If now is not the right time, reply and I will check back in a few months.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "finance",
+  "kind": "sms",
+  "key": "instalment",
+  "title": "Instalment reminder",
+  "body": {
+   "body": "{company}: your instalment of {amount} is due on {due_date}. Please make sure the money is in your account before then."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "What is new at {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf you have a question about your programme or the APIs, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends on {end_date}. The full terms are on the offer page. Reply if you have a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Commercial proposal follow-up",
+  "body": {
+   "subject": "Any questions about commercial proposal {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about commercial proposal {quote_no}. If your expected volumes or products are different, tell us and we will rework it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Commercial proposal sent",
+  "body": {
+   "subject": "Your commercial proposal from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Your commercial proposal {quote_no} for {total} is attached and is valid until {valid_until}. It sets out the products, fees and revenue share we discussed.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "Your demo is booked for {date}",
+   "body": "Hello {name},\n\nYour demo is booked for {date} at {time}. If you can, bring someone from your product or engineering team.\n\nAdd it to your calendar with the link below. To change the time, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed booking",
+  "body": {
+   "subject": "Sorry we missed you today",
+   "body": "Hello {name},\n\nWe had your demo booked for {time} today, but could not reach you. Would you like to pick another time? Reply and we will set it up.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. A short review checks your limits and products still fit your growth. Pick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. If you can, bring someone from your product or engineering team.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder, your demo is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: speak to you at {time} today for your demo."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "cancel",
+  "title": "Cancellation confirmed",
+  "body": {
+   "subject": "Your {plan} plan has been cancelled",
+   "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. We will agree with you how to wind down any accounts or cards your users still hold.\n\nIf you have a moment, reply and tell us why you left. It helps us improve.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "failed",
+  "title": "Payment failed",
+  "body": {
+   "subject": "We could not take your payment",
+   "body": "Hello {name},\n\nYour payment for the {plan} plan did not go through. Please update your card here: {link}\n\nYour programme keeps running while you sort this out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "plan_change",
+  "title": "Plan changed",
+  "body": {
+   "subject": "Your {company} plan has changed",
+   "body": "Hi {name},\n\nYour plan with {company} is now {plan} at {amount}. The new terms apply from your next billing period.\n\nThank you for staying with us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "renewal",
+  "title": "Renewal notice",
+  "body": {
+   "subject": "Your plan renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. You do not need to do anything.\n\nYour fees and revenue share stay the same unless we have told you otherwise.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "trial_ending",
+  "title": "Trial ending",
+  "body": {
+   "subject": "Your trial ends on {end_date}",
+   "body": "Hi {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it carries on at {amount}. You do not need to do anything to keep it.\n\nIf you would rather not continue, you can cancel before then. Your sandbox stays open for testing.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Trial ending",
+  "body": {
+   "body": "{company}: your trial ends in {days} days. Pick a plan to keep your programme live."
+  }
+ }
+]

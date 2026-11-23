@@ -1,0 +1,383 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Fixed income service fees invoice",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} covers fixed income service fees. It is due on {due_date}.\n\nYou can pay online with the link below. If your finance team needs a purchase order number or a different billing entity on the invoice, reply and we will reissue it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no} for fixed income service fees. The balance on your client account is now {balance}.\n\nKeep this email for your records. Thank you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Fee reminder (friendly)",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total} (fixed income service fees) is due on {due_date}.\n\nIf your accounts team has already paid it, thank you and please ignore this note.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Fee reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease arrange payment today. If something on the invoice is wrong or a query is holding it up, reply and tell us so we can sort it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on fees",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days we will pause non-urgent agency and reporting work and may pass the debt to collection. If there is a dispute, reply now so we can deal with it first.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now and will come back to you shortly.",
+    "Could you send your client reference or the ISIN so I can find the right record?",
+    "Sorry for the trouble. Here is what we will do next: ...",
+    "Good, that is now sorted. Is there anything else you need from us today?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Do you deal with retail investors? No. Our desk serves [your eligible counterparties] only.",
+    "How long does onboarding take? It depends on your documents and checks. We send a full list after the first call.",
+    "Does contacting the desk commit us to a trade? No. It opens a conversation about pricing, liquidity or a new issue. A trade is only agreed once terms are confirmed.",
+    "How quickly does the desk respond? The desk replies during [your market hours], usually the same day. For time-sensitive pricing, leave a direct number."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. The fixed income desk is closed now. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Fixed income services agreement renewal coming up",
+  "body": {
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour fixed income services agreement with {company} renews on {renewal_date}.\n\nIf you want to change the scope, the contacts we hold or anything else before then, reply to this email and we will arrange it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. Thank you for trading with our desk.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for feedback",
+  "body": {
+   "subject": "How did we do?",
+   "body": "Hello {name},\n\nWould you take a minute to tell us how working with our fixed income desk went? Honest feedback, good or bad, helps us improve and helps other treasurers and fixed income investors decide whether we are right for them.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after Desk call",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for your recent business with our fixed income desk. We hope it went as you expected.\n\nIf anything was not right, reply to this email and we will look at it straight away.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in our words",
+  "body": {
+   "subject": "Pricing and liquidity on the bonds you hold",
+   "body": "Hello {name},\n\nThank you for getting in touch with {company}. Our fixed income desk works with treasurers, asset managers and insurers who buy and sell government and corporate bonds.\n\nHere is what we offer:\n- Coverage of the issues you hold: we quote in [your markets and currencies], including off-the-run and smaller corporate issues.\n- A named salesperson who knows your mandate limits and preferred maturities.\n- New issue access: hear about primary deals that fit your criteria before books close.\n\nA short onboarding gets you set up. Reply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new Client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nWelcome to {company}. Your onboarding is complete and your named salesperson will be in touch about the markets and maturities you want to see.\n\nPlease keep your login private. We will never ask for your password or one-time codes by email, text or phone.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed Client",
+  "body": {
+   "subject": "It has been a while, from {company}",
+   "body": "Hello {name},\n\nIt has been a while since you last dealt with our fixed income desk. We now quote across more issues and currencies, and we would like to show you where we could help with your current holdings.\n\nIf it would help to talk, reply and we will set up a short call.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you for dealing with our fixed income desk, {name}. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a prospect",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} helps treasurers and fixed income investors with pricing and liquidity in government and corporate bonds.\n\nWould a short call this week be useful? If not, no reply is needed.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Prospect follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nI am following up on my last note about pricing and liquidity in government and corporate bonds. If now is not the right time, reply and I will check back later in the year.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "finance",
+  "kind": "sms",
+  "key": "instalment",
+  "title": "Instalment reminder",
+  "body": {
+   "body": "{company}: your service fee instalment of {amount} is due on {due_date}. Please make sure funds are in place."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly fixed income briefing",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is this month's fixed income briefing from {company}: {news}.\n\nUpcoming new issues that may fit your criteria are flagged by your salesperson directly. Reply if you would like to discuss any of it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Time-limited offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis runs until {end_date}. Full terms are in your services agreement.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Desk status update",
+  "body": {
+   "body": "{company}: weekly update on your bond business with us: {summary}. Reply with any questions."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Fee proposal follow-up",
+  "body": {
+   "subject": "Any questions about your fee proposal?",
+   "body": "Hello {name},\n\nI wanted to check whether you or your colleagues have questions about fee proposal {quote_no}.\n\nIf the scope needs to change to fit what you need, tell me and I will revise it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Fee proposal sent",
+  "body": {
+   "subject": "Your fee proposal from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Fee proposal {quote_no} for {total} is attached and is valid until {valid_until}.\n\nIt sets out the agency, trustee or dealing services you asked about and the fee for each. Reply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Call with the desk confirmed",
+  "body": {
+   "subject": "Your call with the desk is booked for {date}",
+   "body": "Hello {name},\n\nYour call with the desk is booked for {date} at {time}. It helps if you can share your current mandate limits and preferred maturities beforehand.\n\nAdd it to your calendar with the link below. To change the time, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed call with the desk",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had your call with the desk booked for {time} today but could not connect with you.\n\nWould you like to book another time? Reply and we will find a slot that works.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. A regular review with your salesperson keeps our coverage matched to the issues your mandate holds.\n\nPick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Call with the desk reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. It helps if you can share your current mandate limits and preferred maturities beforehand.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your call with the desk is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: speaking with you at {time} today for your call with the desk."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_agency_trustee_agreements",
+  "title": "Send: paying agent and trustee appointment",
+  "body": {
+   "subject": "Your agency and trustee appointment from {company}",
+   "body": "Hello {name},\n\nHere are the details of our appointment as paying agent or trustee on your bond issue.\n\nBond issue: {f:issue}\nRole: {f:role}\nAppointed on: {f:appointed_on}\nFee review date: {f:renewal_date}\nAnnual fee: {f:annual_fee}\n\nPlease check the role and fee review date. If anything differs from the signed agreement, reply and we will correct our records.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_coupon_payment_schedule",
+  "title": "Send: coupon payment details",
+  "body": {
+   "subject": "Coupon payment details from {company}",
+   "body": "Hello {name},\n\nHere are the coupon payment details for the bond below.\n\nISIN: {f:isin}\nPaid: {f:paid}\nPayment date: {f:payment_date}\nCoupon amount: {f:coupon_amount}\n\nIf the payment date or amount does not match your records, reply before the payment date so we can check it with the paying agent.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_global_note_custody",
+  "title": "Send: global note custody record",
+  "body": {
+   "subject": "Global note custody record from {company}",
+   "body": "Hello {name},\n\nHere is the custody record for the global note on your bond issue.\n\nBond issue: {f:issue}\nISIN: {f:isin}\nDepositary: {f:depositary}\nNote form: {f:note_form}\nDeposited on: {f:deposited_on}\nNominal amount: {f:nominal}\n\nPlease keep this with your issue documents. If the depositary, note form or nominal amount is wrong, reply and we will put it right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_new_issues",
+  "title": "Send: new issue details",
+  "body": {
+   "subject": "New issue details from {company}",
+   "body": "Hello {name},\n\nHere are the details of a new bond issue that may fit your criteria.\n\nIssuer: {f:issuer}\nRating: {f:rating}\nMaturity: {f:maturity}\nAmount: {f:amount}\nCoupon %: {f:coupon_pct}\n\nIf you would like to put in an indication of interest, reply or call your salesperson before books close.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_rating_actions",
+  "title": "Send: rating action notice",
+  "body": {
+   "subject": "Rating action notice from {company}",
+   "body": "Hello {name},\n\nA rating agency has announced an action on an issuer you hold or follow. The details are below.\n\nIssuer: {f:issuer}\nAgency: {f:agency}\nAction: {f:action}\nAnnounced on: {f:announced}\nNotches: {f:notches}\n\nReply if you would like your salesperson to talk through what this may mean for pricing and liquidity.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_secondary_trades",
+  "title": "Send: secondary trade details",
+  "body": {
+   "subject": "Your secondary trade details from {company}",
+   "body": "Hello {name},\n\nHere are the details of your secondary market bond trade with our desk.\n\nISIN: {f:isin}\nTraded on: {f:traded}\nFace value: {f:face_value}\nPrice: {f:price}\nYield %: {f:yield_pct}\n\nPlease check the price, yield and face value against your own records. If anything is wrong, reply today so we can correct it before settlement.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_trustee_reports",
+  "title": "Send: trustee covenant report",
+  "body": {
+   "subject": "Trustee covenant report from {company}",
+   "body": "Hello {name},\n\nHere is the latest trustee covenant report on the bond issue below.\n\nIssue: {f:issue}\nCovenant breach: {f:breach}\nReported on: {f:reported}\nOutstanding: {f:outstanding}\n\nIf you have questions about a reported breach or the outstanding amount, reply and the trustee team will respond.\n\n{company}"
+  }
+ }
+]

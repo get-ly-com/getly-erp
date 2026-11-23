@@ -1,0 +1,404 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for your application",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, for preparing and following up your application. Official office fees are separate. It is due on {due_date}.\n\nYou can pay online with the link below, or pass it to whoever handles your payments with your application reference.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. The balance on your account with us is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Friendly payment reminder",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If it is already with whoever handles your payments or paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please arrange payment today, or reply if it is held up by a question about the fee or the application so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final payment notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will stop work on your application and may pass the debt to collection.\n\nPlease reply now if there is a problem we should know about.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking your application now.",
+    "Could you send your application reference so I can check where it is?",
+    "Sorry for the trouble. Here is what we will do next: ...",
+    "Glad that is sorted. Do you need anything else from the local office?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Can you guarantee approval? No. The local office decides. We make sure your application is complete and correct when it goes in.",
+    "Which areas do you cover? [your area served].",
+    "How long will it take? It depends on the office and the permit. We tell you the usual time when we reply.",
+    "What do you charge? A fixed fee per application, agreed before we start. Official fees are paid separately.",
+    "What if the office asks for more documents? We tell you straight away and help you get them."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our office is closed now. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "case_update",
+  "title": "Application update",
+  "body": {
+   "body": "{company}: your application {ref} has been updated. Status: {status}."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Request received",
+  "body": {
+   "body": "{company}: we have your request {ref}. We will reply within {days} working days."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Licence renewal coming up",
+  "body": {
+   "subject": "Your service agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour service agreement with {company} renews on {renewal_date}. If your licence, business details or address have changed, reply before then and we will update the scope.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone on the permits team at {company} wishes you a happy birthday. Have a good day.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for feedback",
+  "body": {
+   "subject": "How did your application go?",
+   "body": "Hello {name},\n\nNow that your application is done, would you take a minute to tell other residents and business owners what it was like working with {company}? A short review helps them decide, and tells us what to keep doing.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_birth_and_death_registrations",
+  "title": "Send: registration details",
+  "body": {
+   "subject": "Your registration details",
+   "body": "Hello {name},\n\nHere are the details of the registration:\n\nRegister entry: {f:register_entry}\nEvent type: {f:event_type}\nEvent date: {f:event_date}\nCopies issued: {f:copies_issued}\n\nPlease check every detail carefully. If anything is wrong, reply and we will help you ask for a correction.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_cash_receipts",
+  "title": "Send: fee receipt",
+  "body": {
+   "subject": "Your fee receipt {f:receipt_no}",
+   "body": "Hello {name},\n\nHere is your receipt for the fee you paid:\n\nReceipt number: {f:receipt_no}\nService: {f:service}\nAmount: {f:amount}\nBanked: {f:banked}\n\nKeep this for your records. If anything is not right, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_counter_appointments",
+  "title": "Send: counter appointment",
+  "body": {
+   "subject": "Your counter appointment",
+   "body": "Hello {name},\n\nHere are the details of your service counter appointment:\n\nResident: {f:resident}\nService: {f:service}\nAppointment date: {f:appointment}\nWait minutes: {f:wait_minutes}\nAttended: {f:attended}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_land_records_mutation",
+  "title": "Send: land record change",
+  "body": {
+   "subject": "Land record change for parcel {f:parcel_number}",
+   "body": "Hello {name},\n\nHere is the status of the change to your land record:\n\nParcel number: {f:parcel_number}\nMutation type: {f:mutation_type}\nArea (ha): {f:area_ha}\nApproved: {f:approved}\n\nIf the parcel or area does not match your papers, reply and we will check it with the office.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_record_correction_requests",
+  "title": "Send: record correction request",
+  "body": {
+   "subject": "Your record correction request",
+   "body": "Hello {name},\n\nHere is a summary of your request to correct a personal record:\n\nApplicant: {f:requester}\nRequest: {f:request_type}\nReceived via: {f:channel}\nReceived on: {f:received_on}\nExemption applied: {f:exemption}\nCalendar days taken: {f:days_taken}\n\nIf any detail is not right, reply to this email and we will look into it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_resident_certificates",
+  "title": "Send: resident certificate",
+  "body": {
+   "subject": "Your {f:certificate_type}",
+   "body": "Hello {name},\n\nHere are the details of your certificate:\n\nCertificate type: {f:certificate_type}\nIssued on: {f:issued_on}\nFee collected: {f:fee_collected}\nVerified: {f:verified}\n\nIf anything is not right, reply and we will help you get it corrected.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_right_to_information",
+  "title": "Send: right to information request",
+  "body": {
+   "subject": "Your information request {f:request_ref}",
+   "body": "Hello {name},\n\nHere is a summary of your right to information request:\n\nRequest reference: {f:request_ref}\nSubject: {f:subject}\nOutcome: {f:outcome}\nExemption section: {f:exemption}\nFirst appeal filed: {f:appeal_filed}\nWorking days taken: {f:working_days}\n\nIf you disagree with the outcome, reply and we will explain your appeal options.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_trade_licences",
+  "title": "Send: trade licence",
+  "body": {
+   "subject": "Your trade licence for {f:business}",
+   "body": "Hello {name},\n\nHere are the details of your trade and shop licence:\n\nBusiness: {f:business}\nTrade: {f:trade}\nExpires on: {f:expires}\nLicence fee: {f:fee}\nInspected: {f:inspected}\n\nPlease renew before it expires. If anything is not right, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_village_council_meetings",
+  "title": "Send: village council meeting",
+  "body": {
+   "subject": "Village council meeting: {f:village}",
+   "body": "Hello {name},\n\nHere is a summary of the village council meeting:\n\nVillage: {f:village}\nMeeting date: {f:meeting_date}\nAttendance: {f:attendance}\nResolutions: {f:resolutions}\n\nIf anything does not match the minutes, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you for your instruction",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for asking us to handle your application. We will send you a checklist of documents and the official fee before anything is lodged. If anything is not as you expected, reply any time and we will look at it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome email",
+  "body": {
+   "subject": "Your permit filed right, without the queue",
+   "body": "Hello {name},\n\nThank you for getting in touch. Tell us which permit, licence or registration you need, and we will send a clear checklist and our fee first.\n\nWhat happens next:\n- You get a list of every document and official fee the local office will ask for.\n- We fill in and check the forms so the application is complete when it is lodged.\n- We chase the office and answer their queries for you.\n- You hear from us at each step, with the next expected date.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new applicant",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nThank you for contacting {company}. Your reference is {ref}. We will look at what you need and send a checklist of documents and fees. We aim to reply within {days} working days.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past applicant",
+  "body": {
+   "subject": "Is a renewal coming up?",
+   "body": "Hello {name},\n\nIt has been a while since we last handled a permit or licence for you. Many licences and registrations need renewing each year. If yours is due, reply and we will check the dates and send a checklist.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks, {name}. We have your instruction and will send your checklist. Reply here with any questions."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} prepares and follows up local permits, licences and registrations so applicants avoid the queues. Would a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nJust following up on my last note about your permit or licence. If now is not the right time, reply and I will check back later."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly update",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nReply if you have an application coming up.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Offer for applicants",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nReply to this email if you would like us to help. This offer ends {end_date}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about your quote?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. If what you need has changed, tell me and I will update it. Official fees are always separate."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} for preparing your application is attached and is valid until {valid_until}. Reply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Appointment confirmed",
+  "body": {
+   "subject": "Your appointment is booked for {date}",
+   "body": "Hello {name},\n\nYour appointment is booked for {date} at {time}. Please bring your ID and any documents on your checklist. Add it to your calendar with the link below. To change it, use the same link."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed appointment",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had you booked for an appointment at {time} today. Would you like to book another time? Reply and we will find one that suits."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nYour licence or registration may be due for renewal. It is time to book your next {service}. Book a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please bring your ID and the documents on your checklist.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your appointment is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today for your appointment."
+  }
+ }
+]

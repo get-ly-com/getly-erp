@@ -1,0 +1,365 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, covering the specimens we reported for you this period. It is due on {due_date}.\n\nYou can pay online with the link below. Reply if anything on the invoice looks wrong.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.\n\nPlease keep this email as your receipt."
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Invoice {invoice_no} is due soon",
+   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total} is due on {due_date}. It covers the specimens we reported for you this period.\n\nIf you have already paid, thank you, and please ignore this email."
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today using the link on the invoice.\n\nIf something on the invoice is wrong, reply and tell us so we can put it right."
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days, we will pause new work on your account and may pass the debt to a collection agency.\n\nIf you cannot pay in full, reply now and we can talk it through."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks for your message. I am checking this for you now.",
+    "Could you send me your case number or patient reference so I can find the right record?",
+    "Sorry about that. Here is what we will do next: ...",
+    "Good, that is sorted. Is there anything else I can help with?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. We are closed right now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Renewal coming up",
+  "body": {
+   "subject": "Your service agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour service agreement with {company} renews on {renewal_date}. If you would like to change anything before then, such as turnaround targets, courier days or who receives reports, reply to this email and we will update it."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. We hope you have a good day."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for feedback",
+  "body": {
+   "subject": "How is our pathology service working for you?",
+   "body": "Dear {name},\n\nThank you for sending your specimens to us. Could you tell us how we are doing, from courier pick-ups to reports? It takes about a minute and helps us improve."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after work",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for sending your cases to us. We hope the reports arrived when you needed them. If anything was not right, reply and tell us."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nThank you for opening an account with {company}. Before you send your first specimens, please complete the account form and tell us who should receive reports."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed client",
+  "body": {
+   "subject": "It has been a while, from {company}",
+   "body": "Hello {name},\n\nIt has been a while since you last sent specimens to us. If something put you off, we would like to hear about it. Reply any time and we can set up pick-ups again.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Report ready",
+  "body": {
+   "body": "{company}: the pathology report for your case is ready. View it securely here: {link}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you for your specimens, {name}. Reply here if you need anything about a case."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} is a pathology lab reporting histology and cytology for surgeons and clinics, with agreed turnaround and a pathologist you can call. Would a short call this week be useful to see if we can help?"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on my last note",
+   "body": "Hello {name},\n\nI am following up on my note about pathology reporting for your specimens. If now is not the right time, reply and tell me when to check back."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nThank you for working with us."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends on {end_date}. Reply to this email to take it up."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about your quote?",
+   "body": "Hello {name},\n\nI wanted to check whether you have any questions about quote {quote_no} for pathology reporting for your specimen volumes. If your needs are different, we can change it."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for pathology reporting for your specimen volumes comes to {total} and is valid until {valid_until}. It is attached.\n\nTo go ahead, reply to this email or click accept."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "Your specimen collection is booked for {date}",
+   "body": "Hello {name},\n\nOur courier will collect your specimens on {date} at {time}. Please have them labelled and packed with the request forms. Add it to your calendar with the link below. To change it, use the same link."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed collection",
+  "body": {
+   "subject": "We missed your collection today",
+   "body": "Hello {name},\n\nOur courier called at {time} today but no specimens were ready to collect. Would you like us to book another collection? Reply to this email."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Keeping regular collections booked keeps your turnaround on track. Choose a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: your {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please have specimens labelled and packed with their request forms.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Appointment reminder",
+  "body": {
+   "body": "{company}: our courier will collect your specimens tomorrow at {time}. Reply C to confirm or call us to change it."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: our courier will be with you at {time} today for your specimens."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "What specimens do you report? [your specimen types and specialties].",
+    "What does it cost? It depends on specimen type and volume. We send you a proposal.",
+    "Do you give second opinions? [your second opinion service].",
+    "Which area do you cover? [your service area].",
+    "How do we get reports? [your reporting methods]."
+   ]
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_cytology_screening",
+  "title": "Send: cytology screening record",
+  "body": {
+   "subject": "Cytology screening record from {company}",
+   "body": "Hello {name},\n\nHere is the screening record for the cytology sample you sent us.\n\nSample type: {f:sample_type}\nCategory: {f:category}\nScreened on: {f:screened_on}\nSlides screened: {f:slides_screened}\n\nThe full report is with the requesting clinician. Reply if any detail looks wrong.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_diagnostic_discrepancies",
+  "title": "Send: second opinion review",
+  "body": {
+   "subject": "Second opinion review from {company}",
+   "body": "Hello {name},\n\nHere is the outcome of the second opinion review on this case.\n\nCase: {f:case}\nReviewing pathologist: {f:reviewer}\nReviewed on: {f:reviewed}\nDiscrepancy: {f:discrepancy}\nCases reviewed: {f:cases_reviewed}\n\nIf you would like to discuss the case with the reviewing pathologist, reply and we will arrange a call.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_frozen_sections",
+  "title": "Send: frozen section record",
+  "body": {
+   "subject": "Frozen section record from {company}",
+   "body": "Hello {name},\n\nHere is the record of the frozen section we reported during surgery.\n\nReceived on: {f:received_on}\nIntraoperative diagnosis: {f:intraoperative_diagnosis}\nMargins clear: {f:margins_clear}\nTurnaround minutes: {f:turnaround_minutes}\n\nThe final report follows once the paraffin sections are read. Reply if anything here does not match your notes.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_histopathology_slas",
+  "title": "Send: histopathology service agreement",
+  "body": {
+   "subject": "Your histopathology agreement with {company}",
+   "body": "Hello {name},\n\nHere is a summary of the service agreement between you and our lab.\n\nClient (hospital, clinic, private surgeon): {f:client}\nTurnaround target (days, urgent cancer): {f:turnaround_target}\nCases per year: {f:cases_per_year}\nPrice terms: {f:price_terms}\nRenewal date: {f:renewal_on}\n\nIf you want to change anything before renewal, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_specimen_grossing",
+  "title": "Send: specimen grossing record",
+  "body": {
+   "subject": "Specimen received and grossed at {company}",
+   "body": "Hello {name},\n\nYour specimen has arrived and has been described and cut up for processing.\n\nSpecimen type: {f:specimen_type}\nReceived on: {f:received_on}\nFixative: {f:fixative}\nGross description: {f:gross_description}\nCassettes made: {f:cassettes_made}\n\nWe will send the report once the slides are read. Reply if any detail looks wrong.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_tissue_retention_consents",
+  "title": "Send: tissue retention consent",
+  "body": {
+   "subject": "Tissue retention consent record from {company}",
+   "body": "Hello {name},\n\nHere is the consent we hold for keeping tissue or using it in research.\n\nConsent: {f:consent_type}\nGiven by: {f:consenter}\nHTA consent form held: {f:hta_form}\nConsented on: {f:consented_on}\nSamples covered: {f:samples}\n\nConsent can be changed or withdrawn. Reply to this email if you want to do that.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Pathology reports on time, from a pathologist you can call",
+   "body": "Hello {name},\n\nThis is for surgeons, dermatologists and clinics who send us tissue or cytology. Tell us your specimen volumes and we will send you a service proposal.\n\nWhat you get with us:\n- Agreed turnaround: [your turnaround] for routine specimens, faster for urgent cases.\n- A pathologist you can talk to: Discuss any case with the reporting pathologist.\n- Specimen pick-up: Courier collection on [your schedule], with supplies provided.\n- Reports where you need them: Delivered via [your portal or integration].\n\nReply to this email with any question, and a member of our team will answer it.\n\n{company}"
+  }
+ }
+]

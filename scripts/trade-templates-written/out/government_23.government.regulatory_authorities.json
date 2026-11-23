@@ -1,0 +1,393 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for licence readiness work",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, covering the licence and inspection readiness work for this phase. It is due on {due_date}.\n\nYou can pay online with the link below, or pass it to your finance team with your purchase order number.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. The balance on your firm's account with us is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Friendly payment reminder",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If it is already with your finance team or paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please arrange payment today, or reply if it is held up by a purchase order or a query on the work so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final payment notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will pause further work on your licence file and may pass the debt to collection.\n\nPlease reply now if there is a problem we should know about.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking your licence file now.",
+    "Could you send the licence or application reference so I can check?",
+    "Sorry for the trouble. Here is what we will do next: ...",
+    "Glad that is sorted. Is there anything else the regulator has asked for?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Can you guarantee the licence? No. The regulator decides. We help you send a complete, clear application.",
+    "Which regulators do you work with? [the regulators and sectors you cover].",
+    "Is this legal advice? [your position on legal advice]. If you need a lawyer, we will tell you.",
+    "What does a review cost? A fixed fee for the agreed scope, confirmed before we start."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our office is closed now. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "case_update",
+  "title": "Licence file update",
+  "body": {
+   "body": "{company}: your licence file {ref} has been updated. Status: {status}."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Request received",
+  "body": {
+   "body": "{company}: we have your request {ref}. We will reply within {days} working days."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Compliance support renewal",
+  "body": {
+   "subject": "Your compliance support agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour compliance support agreement with {company} renews on {renewal_date}. If your licence, activities or the regulator's rules have changed, reply before then and we will update the scope.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone on the compliance team at {company} wishes you a happy birthday. Have a good day.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for feedback",
+  "body": {
+   "subject": "How did the licence work go?",
+   "body": "Hello {name},\n\nNow that your application or inspection is behind you, would you take a minute to tell other regulated firms what it was like working with {company}? A short review helps them decide, and tells us what to keep doing.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_consultation_papers",
+  "title": "Send: consultation paper",
+  "body": {
+   "subject": "Consultation: {f:paper_title}",
+   "body": "Hello {name},\n\nHere is the latest on the regulator's consultation paper:\n\nPaper title: {f:paper_title}\nClosing date: {f:closing_date}\nResponses received: {f:responses_received}\nFinal rules issued: {f:final_rules_issued}\n\nIf you want to respond, check the closing date. Reply if you would like help with a response.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_enforcement_actions",
+  "title": "Send: enforcement action",
+  "body": {
+   "subject": "Enforcement case {f:case_ref}",
+   "body": "Hello {name},\n\nHere are the details of the enforcement action:\n\nCase ref: {f:case_ref}\nAction: {f:action}\nPenalty amount: {f:penalty_amount}\nAppeal lodged: {f:appeal_lodged}\n\nIf any detail is wrong, reply as soon as you can so we can check it before any deadline.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_foi_requests",
+  "title": "Send: freedom of information request",
+  "body": {
+   "subject": "FOI request {f:request_ref}",
+   "body": "Hello {name},\n\nHere is a summary of the freedom of information request:\n\nRequest reference: {f:request_ref}\nSubject: {f:subject}\nOutcome: {f:outcome}\nExemption relied on: {f:exemption}\nRegulated firm consulted: {f:regulated_party_consulted}\nWorking days taken: {f:working_days}\n\nIf you think a detail is wrong, reply to this email and we will look at it again.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_inspector_warrants",
+  "title": "Send: inspector warrant",
+  "body": {
+   "subject": "Warrant details for {f:inspector}",
+   "body": "Hello {name},\n\nHere are the details of the inspector's warrant and authorisation:\n\nInspector: {f:inspector}\nPowers: {f:powers}\nExpires on: {f:expires}\nTraining hours: {f:training_hours}\nWarrant card issued: {f:warrant_card_issued}\n\nIf the powers or expiry date are not right, reply and we will correct the record.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_licence_applications",
+  "title": "Send: licence application",
+  "body": {
+   "subject": "Licence application for {f:applicant}",
+   "body": "Hello {name},\n\nHere is where the licence application stands:\n\nApplicant: {f:applicant}\nLicence class: {f:licence_class}\nDecision: {f:decision}\nApplication fee: {f:application_fee}\n\nIf anything is not right, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_outsourced_service_contracts",
+  "title": "Send: outsourced service contract",
+  "body": {
+   "subject": "Contract summary for {f:supplier}",
+   "body": "Hello {name},\n\nHere is a summary of the outsourced service contract:\n\nSupplier: {f:supplier}\nService: {f:service}\nContract value: {f:contract_value}\nSLA met: {f:sla_met}\nExpiry date: {f:expiry_date}\n\nIf you see this differently, reply and we will go through it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_penalties_collected",
+  "title": "Send: penalty or fee record",
+  "body": {
+   "subject": "Penalty or fee record for {f:entity}",
+   "body": "Hello {name},\n\nHere is the record of the penalty or fee:\n\nEntity: {f:entity}\nPenalty or fee type: {f:type}\nAmount: {f:amount}\nPaid: {f:paid}\n\nIf the amount or payment status is wrong, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_subject_access_requests",
+  "title": "Send: subject access request",
+  "body": {
+   "subject": "Your subject access request",
+   "body": "Hello {name},\n\nHere is a summary of the subject access request:\n\nComplainant or regulated individual: {f:requester}\nRequest: {f:request_type}\nReceived via: {f:channel}\nReceived on: {f:received_on}\nExemption applied: {f:exemption}\nCalendar days taken: {f:days_taken}\nLinked investigation or licence file: {f:linked_case}\n\nIf any detail is not right, reply to this email and we will look into it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a purchase order",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for your purchase order. We are now starting the requirements review we agreed, and your lead will send the list of documents we need first. If anything is not as you expected, reply any time and we will look at it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome email",
+  "body": {
+   "subject": "Ready for the regulator's questions",
+   "body": "Hello {name},\n\nThank you for getting in touch. We help firms apply for, renew or defend a regulatory licence. The first step is a review of your application or inspection readiness, with no obligation.\n\nWhat we do:\n- Match each requirement the regulator sets to a document or process you hold.\n- Show what is missing while there is still time to fix it.\n- Walk your team through the questions an inspector is likely to ask.\n- Keep a simple register of policies, owners and review dates.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome to a new regulated firm",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nThank you for contacting {company}. Your reference is {ref}. Your message is with our licensing team. We aim to reply within {days} working days.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past regulated firm",
+  "body": {
+   "subject": "Is your licence renewal coming up?",
+   "body": "Hello {name},\n\nIt has been a while since we last worked on your licence file. If a renewal, a rule change or an inspection is coming up, a quick readiness check can show what needs updating. Reply and we will set up a call.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks, {name}. Your purchase order is in. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} helps regulated firms prepare licence applications and get ready for inspections. Would a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nJust following up on my last note about your licence application. If now is not the right time, reply and I will check back later."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly update",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nReply if any of these changes affect your licence.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Offer for regulated firms",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nReply to this email if you would like to hear more. This offer ends {end_date}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about your quote?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. If the scope of the review needs to change, tell me and I will update it."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} for the licence review is attached and is valid until {valid_until}. Reply or click accept to go ahead, and send your purchase order when it is raised.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Review session confirmed",
+  "body": {
+   "subject": "Your review session is booked for {date}",
+   "body": "Hello {name},\n\nYour review session is booked for {date} at {time}. Please bring the person who owns compliance and your current policies. Add it to your calendar with the link below. To change it, use the same link."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed review session",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had you booked for a review session at {time} today. Would you like to book another time? Reply and we will find one that suits."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nRegulators update their rules and expectations through the year. It is time to book your next {service}. Book a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please have your policies register and any regulator letters to hand.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your review session is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today for your review session."
+  }
+ }
+]

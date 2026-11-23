@@ -1,384 +1,384 @@
 [
-  {
-    "key": "invoice_sent",
-    "body": {
-      "body": "Hello {name},\n\nPlease find invoice {invoice_no} for {total}, due on {due_date}.\nYou can pay online with the link below.\n\nThank you for choosing {company}.",
-      "subject": "Invoice {invoice_no} from {company}"
-    },
-    "kind": "email",
-    "title": "Invoice sent",
-    "module_key": "accounting"
+ {
+  "key": "invoice_sent",
+  "body": {
+   "body": "Hello {name},\n\nPlease find invoice {invoice_no} for {total}, due on {due_date}.\nYou can pay online with the link below.\n\nThank you for choosing {company}.",
+   "subject": "Invoice {invoice_no} from {company}"
   },
-  {
-    "key": "receipt",
-    "body": {
-      "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.",
-      "subject": "Thank you, payment received"
-    },
-    "kind": "email",
-    "title": "Payment receipt",
-    "module_key": "accounting"
+  "kind": "email",
+  "title": "Invoice sent",
+  "module_key": "accounting"
+ },
+ {
+  "key": "receipt",
+  "body": {
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.",
+   "subject": "Thank you, payment received"
   },
-  {
-    "key": "reminder_1",
-    "body": {
-      "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you and please ignore this.",
-      "subject": "Reminder: invoice {invoice_no} is due"
-    },
-    "kind": "email",
-    "title": "Payment reminder (friendly)",
-    "module_key": "accounting"
+  "kind": "email",
+  "title": "Payment receipt",
+  "module_key": "accounting"
+ },
+ {
+  "key": "reminder_1",
+  "body": {
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you and please ignore this.",
+   "subject": "Reminder: invoice {invoice_no} is due"
   },
-  {
-    "key": "reminder_2",
-    "body": {
-      "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today or reply if there is a problem with the invoice.",
-      "subject": "Invoice {invoice_no} is now overdue"
-    },
-    "kind": "email",
-    "title": "Payment reminder (overdue)",
-    "module_key": "accounting"
+  "kind": "email",
+  "title": "Payment reminder (friendly)",
+  "module_key": "accounting"
+ },
+ {
+  "key": "reminder_2",
+  "body": {
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today or reply if there is a problem with the invoice.",
+   "subject": "Invoice {invoice_no} is now overdue"
   },
-  {
-    "key": "reminder_final",
-    "body": {
-      "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days we will pause further work and may pass the debt to collection.",
-      "subject": "Final notice: invoice {invoice_no}"
-    },
-    "kind": "email",
-    "title": "Final notice",
-    "module_key": "accounting"
+  "kind": "email",
+  "title": "Payment reminder (overdue)",
+  "module_key": "accounting"
+ },
+ {
+  "key": "reminder_final",
+  "body": {
+   "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days we will pause further work and may pass the debt to collection.",
+   "subject": "Final notice: invoice {invoice_no}"
   },
-  {
-    "key": "common",
-    "body": {
-      "replies": [
-        "Thanks, I am looking into this now.",
-        "Could you send your order number so I can check?",
-        "Sorry for the trouble. Here is what we will do: ...",
-        "Glad that is sorted. Anything else?"
-      ]
-    },
-    "kind": "canned",
-    "title": "Saved replies",
-    "module_key": "chat"
+  "kind": "email",
+  "title": "Final notice",
+  "module_key": "accounting"
+ },
+ {
+  "key": "common",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now.",
+    "Could you send your order number so I can check?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Glad that is sorted. Anything else?"
+   ]
   },
-  {
-    "key": "trade_faq",
-    "body": {
-      "replies": [
-        "How long does a check take? Simple identity checks are quick. Employment and education checks depend on how fast past employers and schools reply, typically [your typical range].",
-        "What does it cost? It is priced per check or per package. We quote after we know your roles and volumes.",
-        "Can you check candidates abroad? We can run checks in [your countries covered]. Some countries take longer or limit what can be checked.",
-        "What if a check finds something? You see it in the report with context. Decisions stay with you, and candidates can respond where the law requires."
-      ]
-    },
-    "kind": "canned",
-    "title": "Answers to common questions",
-    "module_key": "chat"
+  "kind": "canned",
+  "title": "Saved replies",
+  "module_key": "chat"
+ },
+ {
+  "key": "trade_faq",
+  "body": {
+   "replies": [
+    "How long does a check take? Simple identity checks are quick. Employment and education checks depend on how fast past employers and schools reply, typically [your typical range].",
+    "What does it cost? It is priced per check or per package. We quote after we know your roles and volumes.",
+    "Can you check candidates abroad? We can run checks in [your countries covered]. Some countries take longer or limit what can be checked.",
+    "What if a check finds something? You see it in the report with context. Decisions stay with you, and candidates can respond where the law requires."
+   ]
   },
-  {
-    "key": "auto_reply",
-    "body": {
-      "body": "Thanks for your message to {company}. We are closed now and will reply when we open at {open_time}."
-    },
-    "kind": "sms",
-    "title": "Out-of-hours reply",
-    "module_key": "chat"
+  "kind": "canned",
+  "title": "Answers to common questions",
+  "module_key": "chat"
+ },
+ {
+  "key": "auto_reply",
+  "body": {
+   "body": "Thanks for your message to {company}. We are closed now and will reply when we open at {open_time}."
   },
-  {
-    "key": "renewal_due",
-    "body": {
-      "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}. Reply if you would like to change anything before then.",
-      "subject": "Your agreement renews on {renewal_date}"
-    },
-    "kind": "email",
-    "title": "Renewal coming up",
-    "module_key": "contracts"
+  "kind": "sms",
+  "title": "Out-of-hours reply",
+  "module_key": "chat"
+ },
+ {
+  "key": "renewal_due",
+  "body": {
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}. Reply if you would like to change anything before then.",
+   "subject": "Your agreement renews on {renewal_date}"
   },
-  {
-    "key": "birthday",
-    "body": {
-      "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday.",
-      "subject": "Happy birthday from {company}"
-    },
-    "kind": "email",
-    "title": "Birthday greeting",
-    "module_key": "crm"
+  "kind": "email",
+  "title": "Renewal coming up",
+  "module_key": "contracts"
+ },
+ {
+  "key": "birthday",
+  "body": {
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday.",
+   "subject": "Happy birthday from {company}"
   },
-  {
-    "key": "review_ask",
-    "body": {
-      "body": "Hello {name},\n\nWould you take a minute to tell others about your experience with {company}? It helps a small business a lot.",
-      "subject": "How did we do?"
-    },
-    "kind": "email",
-    "title": "Ask for a review",
-    "module_key": "crm"
+  "kind": "email",
+  "title": "Birthday greeting",
+  "module_key": "crm"
+ },
+ {
+  "key": "review_ask",
+  "body": {
+   "body": "Hello {name},\n\nWould you take a minute to tell others about your experience with {company}? It helps a small business a lot.",
+   "subject": "How did we do?"
   },
-  {
-    "key": "send_adverse_action",
-    "body": {
-      "body": "Hello {name},\n\nHere are the details of your adverse action notices with us:\n\nCandidate: {f:candidate}\nNotice: {f:notice}\nSent: {f:sent}\nDays to respond: {f:days_to_respond}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
-      "subject": "Your adverse action notices details from {company}"
-    },
-    "kind": "email",
-    "title": "Send: adverse action notices",
-    "module_key": "crm"
+  "kind": "email",
+  "title": "Ask for a review",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_adverse_action",
+  "body": {
+   "body": "Hello {name},\n\nHere are the details of your adverse action notices with us:\n\nCandidate: {f:candidate}\nNotice: {f:notice}\nSent: {f:sent}\nDays to respond: {f:days_to_respond}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+   "subject": "Your adverse action notices details from {company}"
   },
-  {
-    "key": "send_candidate_consent",
-    "body": {
-      "body": "Hello {name},\n\nHere are the details of your candidate consent with us:\n\nCandidate: {f:candidate}\nSigned: {f:signed}\nChecks authorised: {f:checks_authorised}\nWithdrawn: {f:withdrawn}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
-      "subject": "Your candidate consent details from {company}"
-    },
-    "kind": "email",
-    "title": "Send: candidate consent",
-    "module_key": "crm"
+  "kind": "email",
+  "title": "Send: adverse action notices",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_candidate_consent",
+  "body": {
+   "body": "Hello {name},\n\nHere are the details of your candidate consent with us:\n\nCandidate: {f:candidate}\nSigned: {f:signed}\nChecks authorised: {f:checks_authorised}\nWithdrawn: {f:withdrawn}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+   "subject": "Your candidate consent details from {company}"
   },
-  {
-    "key": "send_candidate_document_retention",
-    "body": {
-      "body": "Hello {name},\n\nHere are the details of your candidate document custody and retention with us:\n\nCandidate: {f:candidate}\nDocument: {f:document}\nReceived on: {f:received_on}\nDestroy by: {f:destroy_by}\nDestroyed: {f:destroyed}\nDocuments: {f:documents}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
-      "subject": "Your candidate document custody and retention details from {company}"
-    },
-    "kind": "email",
-    "title": "Send: candidate document custody and retention",
-    "module_key": "crm"
+  "kind": "email",
+  "title": "Send: candidate consent",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_candidate_document_retention",
+  "body": {
+   "body": "Hello {name},\n\nHere are the details of your candidate document custody and retention with us:\n\nCandidate: {f:candidate}\nDocument: {f:document}\nReceived on: {f:received_on}\nDestroy by: {f:destroy_by}\nDestroyed: {f:destroyed}\nDocuments: {f:documents}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+   "subject": "Your candidate document custody and retention details from {company}"
   },
-  {
-    "key": "send_client_screening_agreements",
-    "body": {
-      "body": "Hello {name},\n\nHere are the details of your client screening agreements with us:\n\nClient employer: {f:client}\nPackage: {f:package}\nTurnaround promised: {f:turnaround}\nRenewal date: {f:renewal_date}\nAnnual value: {f:annual_value}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
-      "subject": "Your client screening agreements details from {company}"
-    },
-    "kind": "email",
-    "title": "Send: client screening agreements",
-    "module_key": "crm"
+  "kind": "email",
+  "title": "Send: candidate document custody and retention",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_client_screening_agreements",
+  "body": {
+   "body": "Hello {name},\n\nHere are the details of your client screening agreements with us:\n\nClient employer: {f:client}\nPackage: {f:package}\nTurnaround promised: {f:turnaround}\nRenewal date: {f:renewal_date}\nAnnual value: {f:annual_value}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+   "subject": "Your client screening agreements details from {company}"
   },
-  {
-    "key": "send_criminal_record_checks",
-    "body": {
-      "body": "Hello {name},\n\nHere are the details of your criminal record checks with us:\n\nCandidate: {f:candidate}\nCheck level: {f:check_level}\nReturned: {f:returned}\nDays to return: {f:days_to_return}\nClear: {f:clear}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
-      "subject": "Your criminal record checks details from {company}"
-    },
-    "kind": "email",
-    "title": "Send: criminal record checks",
-    "module_key": "crm"
+  "kind": "email",
+  "title": "Send: client screening agreements",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_criminal_record_checks",
+  "body": {
+   "body": "Hello {name},\n\nHere are the details of your criminal record checks with us:\n\nCandidate: {f:candidate}\nCheck level: {f:check_level}\nReturned: {f:returned}\nDays to return: {f:days_to_return}\nClear: {f:clear}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+   "subject": "Your criminal record checks details from {company}"
   },
-  {
-    "key": "send_disputes",
-    "body": {
-      "body": "Hello {name},\n\nHere are the details of your report disputes with us:\n\nCandidate: {f:candidate}\nOutcome: {f:outcome}\nReceived: {f:received}\nItems disputed: {f:items}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
-      "subject": "Your report disputes details from {company}"
-    },
-    "kind": "email",
-    "title": "Send: report disputes",
-    "module_key": "crm"
+  "kind": "email",
+  "title": "Send: criminal record checks",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_disputes",
+  "body": {
+   "body": "Hello {name},\n\nHere are the details of your report disputes with us:\n\nCandidate: {f:candidate}\nOutcome: {f:outcome}\nReceived: {f:received}\nItems disputed: {f:items}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+   "subject": "Your report disputes details from {company}"
   },
-  {
-    "key": "send_education_verification",
-    "body": {
-      "body": "Hello {name},\n\nHere are the details of your education verification with us:\n\nCandidate: {f:candidate}\nInstitution: {f:institution}\nVerified: {f:verified}\nQualifications verified: {f:qualifications_verified}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
-      "subject": "Your education verification details from {company}"
-    },
-    "kind": "email",
-    "title": "Send: education verification",
-    "module_key": "crm"
+  "kind": "email",
+  "title": "Send: report disputes",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_education_verification",
+  "body": {
+   "body": "Hello {name},\n\nHere are the details of your education verification with us:\n\nCandidate: {f:candidate}\nInstitution: {f:institution}\nVerified: {f:verified}\nQualifications verified: {f:qualifications_verified}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+   "subject": "Your education verification details from {company}"
   },
-  {
-    "key": "send_reference_checks",
-    "body": {
-      "body": "Hello {name},\n\nHere are the details of your reference checks with us:\n\nCandidate: {f:candidate}\nCompleted: {f:completed}\nReferences received: {f:references_received}\nConcerns: {f:concerns}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
-      "subject": "Your reference checks details from {company}"
-    },
-    "kind": "email",
-    "title": "Send: reference checks",
-    "module_key": "crm"
+  "kind": "email",
+  "title": "Send: education verification",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_reference_checks",
+  "body": {
+   "body": "Hello {name},\n\nHere are the details of your reference checks with us:\n\nCandidate: {f:candidate}\nCompleted: {f:completed}\nReferences received: {f:references_received}\nConcerns: {f:concerns}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+   "subject": "Your reference checks details from {company}"
   },
-  {
-    "key": "thank_you",
-    "body": {
-      "body": "Hello {name},\n\nThank you for your order. We hope everything was as you expected. Reply any time if not.",
-      "subject": "Thank you from {company}"
-    },
-    "kind": "email",
-    "title": "Thank you after Order",
-    "module_key": "crm"
+  "kind": "email",
+  "title": "Send: reference checks",
+  "module_key": "crm"
+ },
+ {
+  "key": "thank_you",
+  "body": {
+   "body": "Hello {name},\n\nThank you for your order. We hope everything was as you expected. Reply any time if not.",
+   "subject": "Thank you from {company}"
   },
-  {
-    "key": "trade_welcome",
-    "body": {
-      "body": "Hello {name},\n\nFor HR and hiring managers who need reliable checks on new starters. Tell us the roles and we suggest only the checks each one needs.\n\nWhat you get with us:\n- Checks matched to each role: A finance role and a warehouse role need different checks. We set a package per role so you do not pay for what you do not need.\n- Candidates kept in the loop: Candidates get a secure link to give consent and upload documents, with reminders so files do not stall.\n- Reports you can read in a minute: Each report shows verified, unverified or needs review, with notes on any discrepancy.\n- Consent and data handled properly: Checks run only with candidate consent and within [your local screening and data rules], and records are kept for a set period only.\n\nReply any time if you have a question.\n\n{company}",
-      "subject": "Hire faster without skipping the checks that matter"
-    },
-    "kind": "email",
-    "title": "Welcome, in your words",
-    "module_key": "crm"
+  "kind": "email",
+  "title": "Thank you after Order",
+  "module_key": "crm"
+ },
+ {
+  "key": "trade_welcome",
+  "body": {
+   "body": "Hello {name},\n\nFor HR and hiring managers who need reliable checks on new starters. Tell us the roles and we suggest only the checks each one needs.\n\nWhat you get with us:\n- Checks matched to each role: A finance role and a warehouse role need different checks. We set a package per role so you do not pay for what you do not need.\n- Candidates kept in the loop: Candidates get a secure link to give consent and upload documents, with reminders so files do not stall.\n- Reports you can read in a minute: Each report shows verified, unverified or needs review, with notes on any discrepancy.\n- Consent and data handled properly: Checks run only with candidate consent and within [your local screening and data rules], and records are kept for a set period only.\n\nReply any time if you have a question.\n\n{company}",
+   "subject": "Hire faster without skipping the checks that matter"
   },
-  {
-    "key": "welcome",
-    "body": {
-      "body": "Dear {name},\n\nThank you for instructing {company}. Our client care letter, fees and who is handling your matter are attached.",
-      "subject": "Welcome to {company}"
-    },
-    "kind": "email",
-    "title": "Welcome new Client",
-    "module_key": "crm"
+  "kind": "email",
+  "title": "Welcome, in your words",
+  "module_key": "crm"
+ },
+ {
+  "key": "welcome",
+  "body": {
+   "body": "Dear {name},\n\nThank you for instructing {company}. Our client care letter, fees and who is handling your matter are attached.",
+   "subject": "Welcome to {company}"
   },
-  {
-    "key": "win_back",
-    "body": {
-      "body": "Hello {name},\n\nIt has been a while since your last order. Here is what is new, and we would love to see you again.",
-      "subject": "We miss you at {company}"
-    },
-    "kind": "email",
-    "title": "Win back a lapsed Client",
-    "module_key": "crm"
+  "kind": "email",
+  "title": "Welcome new Client",
+  "module_key": "crm"
+ },
+ {
+  "key": "win_back",
+  "body": {
+   "body": "Hello {name},\n\nIt has been a while since your last order. Here is what is new, and we would love to see you again.",
+   "subject": "We miss you at {company}"
   },
-  {
-    "key": "thank_you_sms",
-    "body": {
-      "body": "Thanks for your order with {company}, {name}. Reply here if you need anything."
-    },
-    "kind": "sms",
-    "title": "Thank-you text",
-    "module_key": "crm"
+  "kind": "email",
+  "title": "Win back a lapsed Client",
+  "module_key": "crm"
+ },
+ {
+  "key": "thank_you_sms",
+  "body": {
+   "body": "Thanks for your order with {company}, {name}. Reply here if you need anything."
   },
-  {
-    "key": "first_touch",
-    "body": {
-      "body": "Hello {name},\n\nI noticed {reason}. {company} helps businesses like yours with this. Would a short call this week be useful?",
-      "subject": "A quick idea for {lead_company}"
-    },
-    "kind": "email",
-    "title": "First touch to a lead",
-    "module_key": "discovery"
+  "kind": "sms",
+  "title": "Thank-you text",
+  "module_key": "crm"
+ },
+ {
+  "key": "first_touch",
+  "body": {
+   "body": "Hello {name},\n\nI noticed {reason}. {company} helps businesses like yours with this. Would a short call this week be useful?",
+   "subject": "A quick idea for {lead_company}"
   },
-  {
-    "key": "follow_up",
-    "body": {
-      "body": "Hello {name},\n\nJust following up on my last note. If now is not the right time, reply and I will check back later.",
-      "subject": "Following up"
-    },
-    "kind": "email",
-    "title": "Lead follow-up",
-    "module_key": "discovery"
+  "kind": "email",
+  "title": "First touch to a lead",
+  "module_key": "discovery"
+ },
+ {
+  "key": "follow_up",
+  "body": {
+   "body": "Hello {name},\n\nJust following up on my last note. If now is not the right time, reply and I will check back later.",
+   "subject": "Following up"
   },
-  {
-    "key": "newsletter",
-    "body": {
-      "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nSee you soon.",
-      "subject": "News from {company} this month"
-    },
-    "kind": "email",
-    "title": "Monthly newsletter",
-    "module_key": "marketing"
+  "kind": "email",
+  "title": "Lead follow-up",
+  "module_key": "discovery"
+ },
+ {
+  "key": "newsletter",
+  "body": {
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nSee you soon.",
+   "subject": "News from {company} this month"
   },
-  {
-    "key": "offer",
-    "body": {
-      "body": "Hello {name},\n\n{offer_text}\n\nOffer ends {end_date}.",
-      "subject": "{offer_title} at {company}"
-    },
-    "kind": "email",
-    "title": "Seasonal offer",
-    "module_key": "marketing"
+  "kind": "email",
+  "title": "Monthly newsletter",
+  "module_key": "marketing"
+ },
+ {
+  "key": "offer",
+  "body": {
+   "body": "Hello {name},\n\n{offer_text}\n\nOffer ends {end_date}.",
+   "subject": "{offer_title} at {company}"
   },
-  {
-    "key": "offer_sms",
-    "body": {
-      "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
-    },
-    "kind": "sms",
-    "title": "Offer text",
-    "module_key": "marketing"
+  "kind": "email",
+  "title": "Seasonal offer",
+  "module_key": "marketing"
+ },
+ {
+  "key": "offer_sms",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
   },
-  {
-    "key": "deadline",
-    "body": {
-      "body": "{company}: reminder that {event} is on {date}. Please call us with any questions."
-    },
-    "kind": "sms",
-    "title": "Court or filing date",
-    "module_key": "projects"
+  "kind": "sms",
+  "title": "Offer text",
+  "module_key": "marketing"
+ },
+ {
+  "key": "deadline",
+  "body": {
+   "body": "{company}: reminder that {event} is on {date}. Please call us with any questions."
   },
-  {
-    "key": "quote_follow",
-    "body": {
-      "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. Happy to adjust it to fit what you need.",
-      "subject": "Any questions about your quote?"
-    },
-    "kind": "email",
-    "title": "Quote follow-up",
-    "module_key": "revenue"
+  "kind": "sms",
+  "title": "Court or filing date",
+  "module_key": "projects"
+ },
+ {
+  "key": "quote_follow",
+  "body": {
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. Happy to adjust it to fit what you need.",
+   "subject": "Any questions about your quote?"
   },
-  {
-    "key": "quote_sent",
-    "body": {
-      "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} is attached and is valid until {valid_until}. Reply or click accept to go ahead.",
-      "subject": "Your quote from {company}"
-    },
-    "kind": "email",
-    "title": "Quote sent",
-    "module_key": "revenue"
+  "kind": "email",
+  "title": "Quote follow-up",
+  "module_key": "revenue"
+ },
+ {
+  "key": "quote_sent",
+  "body": {
+   "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} is attached and is valid until {valid_until}. Reply or click accept to go ahead.",
+   "subject": "Your quote from {company}"
   },
-  {
-    "key": "confirmed",
-    "body": {
-      "body": "Hello {name},\n\nYour order is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.",
-      "subject": "Your order is booked for {date}"
-    },
-    "kind": "email",
-    "title": "Booking confirmed",
-    "module_key": "scheduler"
+  "kind": "email",
+  "title": "Quote sent",
+  "module_key": "revenue"
+ },
+ {
+  "key": "confirmed",
+  "body": {
+   "body": "Hello {name},\n\nYour order is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.",
+   "subject": "Your order is booked for {date}"
   },
-  {
-    "key": "no_show",
-    "body": {
-      "body": "Hello {name},\n\nWe had you booked for {time} today. Would you like to book another time?",
-      "subject": "We missed you today"
-    },
-    "kind": "email",
-    "title": "Missed booking",
-    "module_key": "scheduler"
+  "kind": "email",
+  "title": "Booking confirmed",
+  "module_key": "scheduler"
+ },
+ {
+  "key": "no_show",
+  "body": {
+   "body": "Hello {name},\n\nWe had you booked for {time} today. Would you like to book another time?",
+   "subject": "We missed you today"
   },
-  {
-    "key": "recall",
-    "body": {
-      "body": "Dear {name},\n\nIt is time to book your next {service}. Book a time that suits you here: {link}\n\n{company}",
-      "subject": "Time to book your next {service}"
-    },
-    "kind": "email",
-    "title": "Time to book again",
-    "module_key": "scheduler"
+  "kind": "email",
+  "title": "Missed booking",
+  "module_key": "scheduler"
+ },
+ {
+  "key": "recall",
+  "body": {
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Book a time that suits you here: {link}\n\n{company}",
+   "subject": "Time to book your next {service}"
   },
-  {
-    "key": "reminder",
-    "body": {
-      "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}",
-      "subject": "Reminder: {service} on {date}"
-    },
-    "kind": "email",
-    "title": "Appointment reminder email",
-    "module_key": "scheduler"
+  "kind": "email",
+  "title": "Time to book again",
+  "module_key": "scheduler"
+ },
+ {
+  "key": "reminder",
+  "body": {
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}",
+   "subject": "Reminder: {service} on {date}"
   },
-  {
-    "key": "reminder_24h",
-    "body": {
-      "body": "Reminder: your order with {company} is tomorrow at {time}. Reply C to confirm or R to rearrange."
-    },
-    "kind": "sms",
-    "title": "Reminder 24 hours before",
-    "module_key": "scheduler"
+  "kind": "email",
+  "title": "Appointment reminder email",
+  "module_key": "scheduler"
+ },
+ {
+  "key": "reminder_24h",
+  "body": {
+   "body": "Reminder: your order with {company} is tomorrow at {time}. Reply C to confirm or R to rearrange."
   },
-  {
-    "key": "reminder_2h",
-    "body": {
-      "body": "See you at {time} today at {company}."
-    },
-    "kind": "sms",
-    "title": "Reminder 2 hours before",
-    "module_key": "scheduler"
-  }
+  "kind": "sms",
+  "title": "Reminder 24 hours before",
+  "module_key": "scheduler"
+ },
+ {
+  "key": "reminder_2h",
+  "body": {
+   "body": "See you at {time} today at {company}."
+  },
+  "kind": "sms",
+  "title": "Reminder 2 hours before",
+  "module_key": "scheduler"
+ }
 ]

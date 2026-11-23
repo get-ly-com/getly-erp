@@ -1,0 +1,423 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is ready and due on {due_date}. It covers the wallet service fees for the period, as listed on the invoice.\n\nYou can pay online with the link below. If a line does not match your records, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. The balance on your wallet account is now {balance}.\n\nKeep this email for your records.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total} is due on {due_date}. It covers the wallet service fees for the period.\n\nIf you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today. If something on the invoice looks wrong, reply and tell us, and we will check it before we chase again.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}).\n\nIf it is not paid within 7 days, we will pause new top-ups and payouts on your account and may pass the debt to collection. If there is a problem we do not know about, reply now so we can sort it out first.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now and will come back to you shortly.",
+    "Could you send your wallet ID or the transaction reference so I can check?",
+    "Sorry for the trouble with your wallet. Here is what we will do: ...",
+    "Glad that is sorted. Is there anything else on your wallet account I can help with?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Are there fees? Our fees are listed on [your fee page].",
+    "Is my money protected? Money in your wallet is held under [your safeguarding arrangement].",
+    "Do I have to add money once I get the link? No. Download the wallet and look around first. You add money only when you choose to.",
+    "How soon will I get the link? We email the download link straight away. Identity checks usually finish [within 1 working day]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our wallet support team is offline now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Wallet agreement renewal coming up",
+  "body": {
+   "subject": "Your wallet agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour wallet agreement with {company} renews on {renewal_date}.\n\nIf you want to change anything before then, such as your fee plan, your limits or your agent terms, reply to this email and we will go through it with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. We hope you have a good day.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How has {company} been for you?",
+   "body": "Hello {name},\n\nWould you take two minutes to write a short review of {company}? Tell other wallet users how topping up, paying in shops and sending money have gone for you.\n\nHonest reviews help others decide, and they show us what to fix.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_agent_float",
+  "title": "Send: agent float",
+  "body": {
+   "subject": "Your agent float for {f:day}",
+   "body": "Hello {name},\n\nHere is your agent float summary for the day:\n\nAgent: {f:agent}\nDay: {f:day}\nFloat balance: {f:float_balance}\nCash in: {f:cash_in}\nCash out: {f:cash_out}\n\nPlease check the cash in and cash out against your own book. If anything does not match, reply to this email and we will go through it with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_agent_network_agreements",
+  "title": "Send: agent agreement details",
+  "body": {
+   "subject": "Your agent agreement with {company}",
+   "body": "Hello {name},\n\nHere are the main points of your agent agreement with us:\n\nAgent: {f:agent}\nTier: {f:tier}\nExclusive agent: {f:exclusivity}\nSigned on: {f:signed_on}\nRenewal date: {f:renewal_date}\nFloat limit: {f:float_limit}\n\nIf any of these details are wrong, or you want to talk about your tier or float limit, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_dormant_wallets",
+  "title": "Send: dormant wallet notice",
+  "body": {
+   "subject": "Your wallet {f:wallet_id} has not been used",
+   "body": "Hello {name},\n\nYour wallet has had no activity for some time. Here are the details:\n\nWallet ID: {f:wallet_id}\nNotified: {f:notified}\nLast activity: {f:last_activity}\nBalance: {f:balance}\n\nThe money in your wallet is still yours. To keep the wallet active, log in or make a payment. If you would rather close it, reply and we will help you move the balance.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_mistaken_transfers",
+  "title": "Send: mistaken transfer update",
+  "body": {
+   "subject": "Update on your mistaken transfer",
+   "body": "Hello {name},\n\nHere is where we are with recovering the money sent to the wrong wallet:\n\nSender: {f:sender}\nRecipient wallet: {f:recipient}\nSent on: {f:sent_on}\nAmount sent: {f:amount}\nAmount recovered: {f:recovered}\n\nWe will keep you posted if anything changes. If any of these details are wrong, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_wallet_holder_data_consent",
+  "title": "Send: data consent record",
+  "body": {
+   "subject": "Your data consent choices at {company}",
+   "body": "Hello {name},\n\nHere is a record of the data consent choices on your wallet:\n\nWallet holder: {f:holder}\nConsent: {f:consent}\nGiven on: {f:given_on}\nWithdrawn: {f:withdrawn}\nConsents: {f:consents}\n\nYou can change these choices at any time in the app. If anything here is not right, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_wallet_kyc_tiers",
+  "title": "Send: wallet verification level",
+  "body": {
+   "subject": "Your wallet verification level",
+   "body": "Hello {name},\n\nHere is your current wallet verification level and the limit that comes with it:\n\nWallet ID: {f:wallet_id}\nTier: {f:tier}\nUpgraded on: {f:upgraded}\nBalance limit: {f:balance_limit}\n\nTo raise your limit, you can verify more details in the app. If anything here is not right, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after opening your wallet",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for opening your wallet with {company}. You can now add money, pay in shops with your phone and send money to your contacts.\n\nIf anything was not as you expected, reply to this email and we will look at it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Pay, send and receive money from one phone wallet",
+   "body": "Hello {name},\n\nThanks for your interest in {company}. Our wallet is for people who want to pay in shops, online and to friends without carrying cards. Your download link is on its way.\n\nWhat you get with us:\n- Tap to pay: pay in shops with your phone.\n- Send to anyone: transfer money to contacts by phone number.\n- Spending at a glance: see every payment in one list.\n\nReply any time if you have a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new wallet holder",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nWelcome to {company}. Your wallet is open. You can add money, pay with your phone and send money to anyone in your contacts.\n\nPlease keep your login private. We will never ask for your password or one-time codes, by email, text or phone.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed wallet holder",
+  "body": {
+   "subject": "It has been a while, {name}",
+   "body": "Hello {name},\n\nWe have not seen any payments from your wallet for a while. Your wallet is still there, and you can pick up where you left off whenever you like.\n\nIf something put you off last time, reply and tell us. We read every answer.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks, {name}. Your wallet is ready to use. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} runs a phone wallet that lets your customers pay and get paid without cards or cash.\n\nWould a 20-minute call this week be useful? If it is not a priority right now, just say so.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on my last note",
+   "body": "Hello {name},\n\nFollowing up on my last email about a phone wallet for your customers. If now is not the right time, reply and I will check back in a few months.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "finance",
+  "kind": "sms",
+  "key": "instalment",
+  "title": "Instalment reminder",
+  "body": {
+   "body": "{company}: your instalment of {amount} is due on {due_date}. Please make sure the money is in your account before then."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "What is new at {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nOpen the app to see the changes. If you have a question about your wallet, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends on {end_date}. Open the app to take part. The full terms are on the offer page.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Proposal follow-up",
+  "body": {
+   "subject": "Any questions about proposal {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about proposal {quote_no}. We can change the fee plan or limits to fit how your business uses the wallet.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Proposal sent",
+  "body": {
+   "subject": "Your proposal from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Your proposal {quote_no} for {total} is attached and is valid until {valid_until}. It sets out the wallet fees and limits we discussed.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "Your wallet set-up call is booked for {date}",
+   "body": "Hello {name},\n\nYour wallet set-up call is booked for {date} at {time}. Have your wallet ID and a photo ID to hand, in case we need to check your details.\n\nAdd it to your calendar with the link below. To change the time, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed booking",
+  "body": {
+   "subject": "Sorry we missed you today",
+   "body": "Hello {name},\n\nWe had your wallet set-up call booked for {time} today, but could not reach you. Would you like to pick another time? Reply and we will set it up.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. A short check keeps your limits and details up to date. Pick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Have your wallet ID and a photo ID to hand, in case we need to check your details.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder, your wallet set-up call is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: speak to you at {time} today for your wallet set-up call."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "cancel",
+  "title": "Cancellation confirmed",
+  "body": {
+   "subject": "Your {plan} plan has been cancelled",
+   "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. Please move any money left in your wallet to your bank account before then.\n\nIf you have a moment, reply and tell us why you left. It helps us improve.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "failed",
+  "title": "Payment failed",
+  "body": {
+   "subject": "We could not take your payment",
+   "body": "Hello {name},\n\nYour payment for the {plan} plan did not go through. Please update your card here: {link}\n\nYour wallet stays open while you sort this out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "plan_change",
+  "title": "Plan changed",
+  "body": {
+   "subject": "Your {company} plan has changed",
+   "body": "Hi {name},\n\nYour plan with {company} is now {plan} at {amount}. Your new limits and fees show in the app.\n\nThank you for staying with us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "renewal",
+  "title": "Renewal notice",
+  "body": {
+   "subject": "Your plan renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. You do not need to do anything.\n\nYour limits and fees stay the same unless we have told you otherwise.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "trial_ending",
+  "title": "Trial ending",
+  "body": {
+   "subject": "Your trial ends on {end_date}",
+   "body": "Hi {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it carries on at {amount}. You do not need to do anything to keep it.\n\nIf you would rather not continue, you can cancel before then. Any money in your wallet stays yours either way.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Trial ending",
+  "body": {
+   "body": "{company}: your trial ends in {days} days. Pick a plan to keep your wallet features."
+  }
+ }
+]

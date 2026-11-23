@@ -1,0 +1,375 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} for publishing services",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, covering the publishing administration and services agreed with you. It is due on {due_date}.\n\nYou can pay online with the link below. If a line does not match what we agreed, reply and we will check it.\n\nThank you for working with {company}."
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.\n\nWe have filed this with your writer account.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Invoice {invoice_no} is due soon",
+   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total} is due on {due_date}. It covers the publishing administration and services agreed with you.\n\nIf you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today using the link on the invoice. If something on it looks wrong, reply and tell us so we can put it right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}).\n\nIf it is not paid within 7 days, we will pause further administration work on your catalogue and may pass the debt to collection. If there is a problem we do not know about, reply now so we can talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking that now and will come back to you shortly.",
+    "Could you send me your writer name or the song title so I can find it?",
+    "Sorry about that. Here is what we will do: ...",
+    "Glad that is sorted. Is there anything else I can help with on your catalogue?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "What share does a publisher take? Our share is [your publishing share], and we explain it before you sign.",
+    "Do I give up my copyright? [Your deal type, e.g. admin deal where you keep ownership]. We explain the difference clearly.",
+    "How long is the deal? Our term is [your term], with [your retention period] after it ends.",
+    "Do my songs need to be released? It helps, but tell us about unreleased work too.",
+    "Can I sign with you if I have a label? Usually yes. Labels and publishers handle different rights."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our office is closed right now. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Publishing agreement renewal coming up",
+  "body": {
+   "subject": "Your publishing agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour publishing agreement with {company} renews on {renewal_date}.\n\nIf you want to change anything before then, such as the songs covered, the term or the territories, reply to this email and we will go through it with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a very happy birthday. We hope you get some time to write today, or a day off from it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How was working with us?",
+   "body": "Hello {name},\n\nWould you take two minutes to write a short review of {company}? Tell other songwriters how registrations, statements and sync pitching have gone for you.\n\nHonest reviews help other songwriters and composers decide, and they show us what to improve.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_royalty_statements",
+  "title": "Send: royalty statement",
+  "body": {
+   "subject": "Your royalty statement for {f:period}",
+   "body": "Hello {name},\n\nYour royalty statement is ready. Here is the summary:\n\nWriter: {f:writer}\nPeriod: {f:period}\nRoyalty amount: {f:royalty_amount}\nSource: {f:source}\n\nThe full statement is in your writer account. If an income line looks wrong, reply and we will trace it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_songwriter_admin_agreements",
+  "title": "Send: songwriter agreement",
+  "body": {
+   "subject": "Your songwriter agreement with {company}",
+   "body": "Hello {name},\n\nHere is a summary of your songwriter agreement:\n\nWriter: {f:writer}\nDeal type: {f:deal_type}\nTerm (years): {f:term_years}\nAdvance: {f:advance}\nRetention period after term: {f:retention_period}\nSigned on: {f:signed_on}\n\nIf anything here is not right, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_sync_licence_requests",
+  "title": "Send: sync licence request",
+  "body": {
+   "subject": "Sync request for {f:song_title}",
+   "body": "Hello {name},\n\nHere are the details of the sync licence request:\n\nLicensee: {f:licensee}\nSong title: {f:song_title}\nFee: {f:fee}\nMedia: {f:media}\nTerm years: {f:term_years}\n\nPlease reply to approve or to raise any questions before we confirm with the licensee.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_writer_data_and_ipi_records",
+  "title": "Send: writer details and IPI",
+  "body": {
+   "subject": "Your writer details and IPI record",
+   "body": "Hello {name},\n\nHere is the writer information we hold for you:\n\nWriter: {f:writer}\nIPI name number: {f:ipi}\nSociety mandate: {f:society}\nBank details verified by call back: {f:bank_verified}\nData request: {f:request}\nDays to respond: {f:days_to_respond}\n\nWe will never ask for bank changes by email alone. If anything here is not right, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_writer_meetings",
+  "title": "Send: writer meeting notes",
+  "body": {
+   "subject": "Notes from our meeting on {f:date}",
+   "body": "Hello {name},\n\nThank you for meeting with us. Here is a summary:\n\nWriter: {f:writer}\nDate: {f:date}\nPurpose: {f:purpose}\nHours: {f:hours}\n\nReply if you want to add anything we missed.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_writer_queries",
+  "title": "Send: royalty query update",
+  "body": {
+   "subject": "Update on your query: {f:topic}",
+   "body": "Hello {name},\n\nHere is where your query stands:\n\nWriter: {f:writer}\nTopic: {f:topic}\nDate: {f:date}\nAmount in question: {f:amount}\nResolved: {f:resolved}\n\nWe will keep you posted until it is resolved. Reply any time with more details.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_writer_splits",
+  "title": "Send: song splits",
+  "body": {
+   "subject": "Splits for {f:song_title}",
+   "body": "Hello {name},\n\nHere are the splits we have registered for this song:\n\nWriter: {f:writer}\nSong title: {f:song_title}\nShare (%): {f:share_percent}\nPublisher: {f:publisher}\n\nPlease check your share. If it does not match what the writers agreed, reply before we send it to the societies.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after signing",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for signing with {company}. We are registering your works now and will tell you when they are live with the societies.\n\nIf anything was not as you expected, reply to this email and we will look at it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Get paid every time your songs are played",
+   "body": "Hello {name},\n\nWe work with songwriters and composers who have released music. Send us your catalogue for a no-obligation review of registrations and royalties.\n\nWhat you get with us:\n- Registrations done properly: works and splits registered with [your collection societies] so royalties can find you.\n- Royalties collected worldwide: collection through [your network of sub-publishers or partners].\n- Statements you can read: clear statements showing where your income came from.\n- Sync pitching: we pitch suitable songs for film, TV, ads and games.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new Writer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for signing with {company}. We will start by checking your works and splits so royalties can find you.\n\nIf you visit us for a writer meeting, the office opens at {doors}. Reply any time with questions about your catalogue.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed Writer",
+  "body": {
+   "subject": "It has been a while, {name}",
+   "body": "Hello {name},\n\nIt has been a while since we last spoke about your songs. If you have new works or releases, we would be glad to look at registering and pitching them.\n\nIf something put you off last time, reply and tell us. We read every answer.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: hi {name}, your works are being registered. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} registers songs, collects royalties worldwide and pitches music for sync.\n\nWould a short call this week be useful? If it is not a priority right now, just say so.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on my last note",
+   "body": "Hello {name},\n\nFollowing up on my last email about publishing administration for your songs. If now is not the right time, reply and I will check back in a few months.\n\nThanks"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "This month at {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf you have new songs to register, reply and we will add them.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends on {end_date}. Reply if you would like to take part.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Proposal follow-up",
+  "body": {
+   "subject": "Any questions about proposal {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about proposal {quote_no}. We can talk through the deal type, term or share if you have questions.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Proposal sent",
+  "body": {
+   "subject": "Your proposal from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Your proposal {quote_no} for {total} is attached and is valid until {valid_until}. It sets out the deal type, our share and the term.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Sync placement",
+  "body": {
+   "body": "{company}: sync placement {ref} runs {dates}. Please confirm the final splits by {due_date}."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Writer meeting confirmed",
+  "body": {
+   "subject": "Your writer meeting is confirmed for {date}",
+   "body": "Hello {name},\n\nYour writer meeting is confirmed for {date} at {time}. Bring any new demos or release plans you would like to talk about.\n\nAdd it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed writer meeting",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had you down for a writer meeting at {time} today and did not see you. Would you like to book another time? Reply with what suits you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. It is a good moment to go through your catalogue and new releases. Pick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Bring any questions about your statements.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder the day before",
+  "body": {
+   "body": "{company}: reminder of your meeting tomorrow at {time}. Reply here if you need to move it."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today."
+  }
+ }
+]

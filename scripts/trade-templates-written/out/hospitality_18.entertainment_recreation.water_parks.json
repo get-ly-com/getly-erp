@@ -1,0 +1,345 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Water park invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached. It covers the entry, cabana, party food and locker hire on your water park booking, and it is due on {due_date}.\n\nYou can pay online with the link below. If anything does not match what you booked, reply and we will check it.\n\nThank you for choosing {company}."
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received for water park booking",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\nYour cabana or party area stays reserved for your splash day.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Water park invoice due soon",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. Paying on time keeps your cabana and group entry held.\n\nIf you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Water park invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today so we can keep your booking at the water park. If something on the invoice looks wrong, reply and we will put it right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on water park invoice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will release your cabana or party area and may pass the debt to collection. If there is a problem, reply now and we will talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies for water park guests",
+  "body": {
+   "replies": [
+    "Thanks for your message. I am checking this for you now.",
+    "Could you send your booking or ticket number so I can find your visit?",
+    "Sorry about that. Here is what we will do: ...",
+    "Glad that is sorted. Anything else before your splash day?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Water park guest questions",
+  "body": {
+   "replies": [
+    "What is the minimum age or height for the slides? It depends on the slide: [your age and height rules per slide].",
+    "Do children need an adult with them? [Your supervision ratio].",
+    "What if it rains or turns cold? [Your weather policy].",
+    "Can we bring our own food? [Your outside food policy].",
+    "Is the park open all year? [Your season dates]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Water park out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. We are closed now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Water park agreement renewal",
+  "body": {
+   "subject": "Your agreement with us renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf you want to change dates, group sizes or cabana bookings before then, reply to this email and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting for water park guest",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from all of us at the water park, lifeguards included. We hope you have a great day.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask a water park guest for a review",
+  "body": {
+   "subject": "How was your splash day at {company}?",
+   "body": "Hello {name},\n\nThank you for spending the day with us. If you enjoyed the slides and pools, a short review would mean a lot to the team.\n\nIf something was not right, reply and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_cabana_and_group_bookings",
+  "title": "Send: cabana and group booking",
+  "body": {
+   "subject": "Your cabana and group booking at {company}",
+   "body": "Hello {name},\n\nHere are the details of your booking at the water park:\n\nGuest or group: {f:guest}\nDate: {f:date}\nBooking type: {f:type}\nGuests: {f:guests}\n\nPlease check the guest numbers. If anything has changed, reply to this email and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_lifeguard_certifications",
+  "title": "Send: lifeguard certification",
+  "body": {
+   "subject": "Your lifeguard certification record at {company}",
+   "body": "Hello {name},\n\nHere is the certification record we hold for you:\n\nLifeguard: {f:lifeguard}\nExpiry: {f:expiry_date}\nIn-service training (hours): {f:in_service_hours}\nCertificate: {f:certificate}\nCPR valid: {f:cpr_valid}\n\nIf anything is out of date or wrong, reply with your latest certificate and we will update the record.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_locker_and_towel_hire",
+  "title": "Send: locker and towel hire",
+  "body": {
+   "subject": "Your locker and towel hire at {company}",
+   "body": "Hello {name},\n\nHere are the details of your locker and towel hire:\n\nLocker number: {f:locker_number}\nTowels: {f:towels}\nDeposit: {f:deposit}\nReturned: {f:returned}\n\nIf anything here is not right, reply to this email and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_season_pass_photo_consent",
+  "title": "Send: season pass and photo consent",
+  "body": {
+   "subject": "Your photo consent at {company}",
+   "body": "Hello {name},\n\nHere is the consent we hold for your season pass and park photos:\n\nPass holder: {f:person}\nConsent for: {f:purpose}\nGiven via: {f:captured_via}\nConsent date: {f:consent_date}\nConsent withdrawn: {f:withdrawn}\nPass holders covered: {f:pass_holders_covered}\n\nYou can change or withdraw this at any time. Just reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a water park visit",
+  "body": {
+   "subject": "Thank you for visiting {company}",
+   "body": "Hello {name},\n\nThank you for your day at the water park. We hope the slides were fast, the pools were warm and your group had a good base to relax.\n\nIf anything was not right, reply any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "A splash day where the adults can relax too",
+   "body": "Hello {name},\n\nWe welcome families, birthday parties and groups to [your water park]. Send us your date and numbers and we will quote for your day, with a shaded base for your group.\n\nWhat you get with us:\n- A shaded base: A reserved cabana or party area so your group has a place to meet.\n- Lifeguards on watch: [Your lifeguard cover] on every pool and slide.\n- Party food served: [Your party menus] brought to your area at a set time.\n- Lockers and towels ready: [Your locker and towel options] in the package.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new water park guest",
+  "body": {
+   "subject": "Your water park visit with {company}",
+   "body": "Hello {name},\n\nThank you for booking with {company}. Tell us about any allergies, access needs or weak swimmers in your group and we will be ready for you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past water park guest",
+  "body": {
+   "subject": "Come back for a swim at {company}",
+   "body": "Hello {name},\n\nIt has been a while since your last splash day with us. Here is what is new at the park, and we would love to see you back in the water.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text after water park visit",
+  "body": {
+   "body": "{company}: thanks for your splash day, {name}. Reply here if you left anything behind or need help."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a group lead",
+  "body": {
+   "subject": "A water park day for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} hosts team days, school trips and parties with a reserved cabana, food and lockers arranged together.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Group lead follow-up",
+  "body": {
+   "subject": "Following up on a water park day",
+   "body": "Hello {name},\n\nJust following up on my last note about a group day at the water park. If now is not the right time, reply and I will check back nearer the season.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly water park news",
+  "body": {
+   "subject": "What is new at {company} this month",
+   "body": "Hello {name},\n\nHere is what is happening at the water park this month: {news}.\n\nSee you in the water soon.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal water park offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}, so book your splash day before then.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Water park offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Group quote follow-up",
+  "body": {
+   "subject": "Any questions about your water park quote?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. We can change the date, numbers, cabana or food to suit your group.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Group quote sent",
+  "body": {
+   "subject": "Your water park quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to hold your date and cabana.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Water park visit confirmed",
+  "body": {
+   "subject": "Your water park visit is booked for {date}",
+   "body": "Hello {name},\n\nYour visit is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\nBring swimwear and a change of clothes.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed water park visit",
+  "body": {
+   "subject": "We missed you at the water park today",
+   "body": "Hello {name},\n\nWe had your visit booked for {time} today but did not see you. Would you like to pick another date?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to plan another splash day",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to plan your next {service} at the water park. Pick a date that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Water park visit reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Bring swimwear, a change of clothes and your tickets.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Final group numbers",
+  "body": {
+   "body": "{company}: please confirm final guest numbers and any dietary needs for your water park day on {date} by {cutoff}."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Water park visit reminder",
+  "body": {
+   "body": "{company}: your water park visit is tomorrow at {time} for {party_size}. Reply C to confirm or R to change."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today. Do not forget your swimwear."
+  }
+ }
+]

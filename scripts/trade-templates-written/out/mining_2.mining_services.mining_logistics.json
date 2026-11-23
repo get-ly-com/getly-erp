@@ -1,0 +1,370 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for haulage",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for haulage and handling of your cargo. It is due on {due_date}.\n\nYou can pay online with the link below. Each line matches a trip and its weighbridge tickets.\n\nThank you for shipping with {company}."
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Haulage payment received",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Haulage invoice due soon",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nA reminder that haulage invoice {invoice_no} for {total} is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Haulage invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nHaulage invoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today. If the tonnes or trips on it do not match your records, reply and we will check the tickets.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on haulage invoice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have still not received payment for haulage invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause further work for you and may pass the debt to collection.\n\nPlease reply if something is holding it up.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. The office is closed and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Haulage contract renewal",
+  "body": {
+   "subject": "Your contract renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour haulage contract with {company} renews on {renewal_date}.\n\nIf your tonnage, routes or ports are changing, reply before then and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company}, from dispatch to the drivers, wishes you a happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask a shipper for a review",
+  "body": {
+   "subject": "How did we handle your cargo?",
+   "body": "Hello {name},\n\nWould you write a few lines about moving your cargo with {company}?\n\nOther mines and traders read these when choosing a hauler, and it helps us a lot.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a shipper",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} hauls ore, concentrate and mine supplies, with daily load status and weights.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Follow up with a shipper",
+  "body": {
+   "subject": "Following up on your haulage",
+   "body": "Hello {name},\n\nJust following up on my last note about moving your cargo. If now is not the time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "governance",
+  "kind": "sms",
+  "key": "alert",
+  "title": "Road safety alert",
+  "body": {
+   "body": "{company} SAFETY: {message}. Drivers and site crews, follow your supervisor's instructions."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly logistics update",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nReply if you want to talk about your next shipments.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply with your route and tonnage to find out more.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Haulage quote follow-up",
+  "body": {
+   "subject": "Any questions about your quote?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}.\n\nWe can rework it for other tonnages, routes or dates.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Haulage quote sent",
+  "body": {
+   "subject": "Your logistics quote from {company}",
+   "body": "Hello {name},\n\nThank you for sending your route and tonnage. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to go ahead and we will plan the trucks.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed loading",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nOur truck was booked to load with you at {time} today. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Choose a time here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Trip reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} on {date} at {time}.\n\nIf the load or timing changes, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: our truck expects to reach you at {time} today."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies for shippers",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this with dispatch now.",
+    "Could you send the trip or consignment number so I can check?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Good, that is sorted. Anything else on the shipment?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Logistics questions shippers ask",
+  "body": {
+   "replies": [
+    "Do you handle concentrate in bags or bulk? Both, depending on [your capabilities].",
+    "Who clears customs? [your customs arrangement].",
+    "How are rates set? Per tonne or per trip, agreed in advance.",
+    "Which corridors do you serve? [your routes]."
+   ]
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_cargo_claims",
+  "title": "Send: cargo claim",
+  "body": {
+   "subject": "Cargo claim details from {company}",
+   "body": "Hello {name},\n\nThese are the details we hold for your shortage or contamination claim:\n\nConsignment: {f:consignment}\nCustomer: {f:customer}\nReason: {f:reason}\nDate: {f:dated}\nClaim value: {f:claim_value}\nAccepted: {f:accepted}\n\nIf anything is not right, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_concentrate_haul",
+  "title": "Send: concentrate haul",
+  "body": {
+   "subject": "Concentrate haul details from {company}",
+   "body": "Hello {name},\n\nHere are the details of your concentrate haul:\n\nClient: {f:client}\nRoute: {f:route}\nDate: {f:date}\nTonnes: {f:tonnes}\nTrucks: {f:trucks}\n\nIf the date or tonnage changes, reply and we will re-plan the trucks.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_haulage_and_port_service_contracts",
+  "title": "Send: haulage and port contract",
+  "body": {
+   "subject": "Haulage and port contract details from {company}",
+   "body": "Hello {name},\n\nThese are the terms of your haulage and port services contract:\n\nClient: {f:client}\nContract type: {f:contract_type}\nContract value: {f:contract_value}\nEffective from: {f:effective_from}\nExpiry date: {f:expires_on}\nScope and service levels: {f:key_terms}\nNotice period: {f:notice}\nSigned by both parties: {f:signed}\n\nPlease check them against your copy and reply if anything differs.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a haul",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for shipping with us. We hope your cargo arrived at the weights you expected.\n\nReply any time if anything about the trip is still open.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Ore moved from pit to port without the bottlenecks",
+   "body": "Hello {name},\n\nWe move ore, concentrate and supplies for mine and trading companies. Send your route and tonnage and we will quote.\n\nWhat you get with us:\n- Haulage to schedule: trucks or rail planned around your mill output.\n- Port handling: stockpiling, loading and documents at [your ports].\n- Inbound supply: fuel, reagents and spares delivered on a set run.\n- Tracking you can see: load status and weights shared daily.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome a new shipper",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Each load comes with its weighbridge ticket, and dispatch will share load status and weights daily.\n\nReply with any questions.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past shipper",
+  "body": {
+   "subject": "Moving cargo again?",
+   "body": "Hello {name},\n\nIt has been a while since your last haul with us. If you have tonnage to move, send the route and dates and we will quote.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for shipping with us, {name}. Reply here if you need anything about the trip."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "arrived",
+  "title": "Driver arrived",
+  "body": {
+   "body": "{company}: {technician} has arrived to load your cargo."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "done",
+  "title": "Delivery done, rate us",
+  "body": {
+   "body": "{company}: your delivery is complete. Thank you, {name}. How did we do? {link}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "on_way",
+  "title": "Driver on the way",
+  "body": {
+   "body": "{company}: {technician} is on the way to you and should arrive around {eta}."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Trip update",
+  "body": {
+   "body": "{company}: truck {vehicle} is on route with your load, ETA {eta}."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Trip booked",
+  "body": {
+   "subject": "Your trip is booked for {date}",
+   "body": "Hello {name},\n\nYour trip is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder, your trip is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ }
+]

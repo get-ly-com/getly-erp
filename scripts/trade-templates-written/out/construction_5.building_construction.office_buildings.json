@@ -154,7 +154,7 @@
   {
     "key": "follow_up",
     "body": {
-      "body": "Hello {name},\n\nI am following up on my last note. If now is not the right time for a office building, reply and I will check back later.",
+      "body": "Hello {name},\n\nI am following up on my last note. If now is not the right time for an office building, reply and I will check back later.",
       "subject": "Following up on my note"
     },
     "kind": "email",

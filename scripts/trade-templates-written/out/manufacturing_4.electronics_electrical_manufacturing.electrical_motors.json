@@ -1,0 +1,334 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for motors",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for your motors. It is due on {due_date}.\n\nYou can pay online with the link below. Please quote the invoice number or your PO when you pay.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Motor payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThanks, we received {amount} on {date} for invoice {invoice_no}. Your balance is now {balance}.\n\nNothing more is needed on this invoice.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Motor invoice due soon",
+  "body": {
+   "subject": "Invoice {invoice_no} is due soon",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Motor invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today, or reply if the motor ratings, frame sizes or quantities on the invoice look wrong.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on motor invoice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause further motor orders on your account and may pass the debt to collection.\n\nIf there is a problem with the motors or the invoice, reply today.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Motor customer replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking with the winding shop now.",
+    "Could you send your PO number or motor serial number so I can find your motors?",
+    "Sorry about the problem with these motors. Here is what we will do: ...",
+    "Good, that is sorted. Anything else on this motor order?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Motor buyer questions",
+  "body": {
+   "replies": [
+    "Can you match an old motor from the nameplate? Usually, yes. Send a photo of the nameplate and the mounting and we confirm the match.",
+    "What lead time should we expect? Stock motors ship in [your stock lead time]. Custom builds take [your custom lead time].",
+    "Do you repair motors too? Ask about [your repair service] in your message.",
+    "What efficiency class do you offer? Tell us what your site or market requires and we confirm which of our motors meet it.",
+    "Can you ship a replacement quickly to our plant? We supply [your delivery area]. Tell us if a line is down and we say honestly what can ship from stock and when."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. The office is closed now and we will reply about your motors when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Motor agreement renewal",
+  "body": {
+   "subject": "Your supply agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour motor supply agreement with {company} renews on {renewal_date}.\n\nIf your motor types, spares holding or volumes are changing, reply before then and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday note to a motor customer",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from everyone at {company}, from the winding shop to the test bay.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask a motor customer for a review",
+  "body": {
+   "subject": "How did your motors work out?",
+   "body": "Hello {name},\n\nIf your last motors did the job, would you write a short review of {company}? Engineers choosing a motor supplier find it useful to hear about sizing advice, lead times and how the motor runs.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_rewind_jobs",
+  "title": "Send: rewind job",
+  "body": {
+   "subject": "Your motor rewind details",
+   "body": "Hello {name},\n\nHere are the details of your motor rewind:\n\nCustomer: {f:customer}\nFault found: {f:fault}\nMotor kW: {f:motor_kw}\nReturned: {f:returned}\n\nIf the motor runs hot or trips after refitting, stop it and reply so we can check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_rma_failure_analysis",
+  "title": "Send: motor RMA and failure analysis",
+  "body": {
+   "subject": "Failure analysis for RMA {f:rma_no}",
+   "body": "Hello {name},\n\nHere is what we found on the motors you returned:\n\nRMA number: {f:rma_no}\nMotor: {f:product}\nFinding: {f:finding}\nDate received: {f:received}\nUnits: {f:units}\n8D raised: {f:eight_d}\n\nIf you want the strip-down photos or test results, reply and we will send them.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after delivery",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for your order. We hope the motor bolted straight in and is running well.\n\nIf anything is off, reply with the PO or motor serial number and we will look at it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "The right motor for your machine, sized properly",
+   "body": "Hello {name},\n\nWe supply standard and custom electric motors to OEMs and maintenance buyers. Send the load, speed and mounting details and we will quote with a lead time.\n\nWhat you get with us:\n- Sized to the real load: We work from your torque, speed and duty cycle, not just the old nameplate.\n- Mounting and shaft to suit: Flanges, feet and shaft ends follow your drawing so the motor bolts straight in.\n- Spares planned ahead: Ask about [your spares or stock-holding options] for the motors your line depends on.\n- Data sheet with every quote: You get the performance data to check before you order.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome a new motor customer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for your first order with {company}. We will confirm the lead time, and every motor ships with its data sheet and test record.\n\nReply here if you have any questions about your order.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed motor customer",
+  "body": {
+   "subject": "Any motors due for replacement?",
+   "body": "Hello {name},\n\nIt has been a while since your last order. If a motor on your line is due for replacement or you have a new machine coming, send the nameplate or load details and we will quote it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for your motor order, {name}. Reply here with the PO number if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a maintenance buyer",
+  "body": {
+   "subject": "Motors for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} supplies standard and custom electric motors for businesses in that position.\n\nWould a short call this week be useful, or would you rather send a nameplate photo or load details for a quote?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on your motors",
+   "body": "Hello {name},\n\nFollowing up on my last note. If you have no motors to source right now, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly motor news",
+  "body": {
+   "subject": "This month at {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nQuestions about how it affects your next motor order? Just reply.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Motor offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Send the nameplate or load details to use it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Questions about your motor quote?",
+   "body": "Hello {name},\n\nDid quote {quote_no} cover what you need? If you want to change the rating, mounting, shaft, efficiency class or lead time, tell me and I will requote.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your motor quote from {company}",
+   "body": "Hello {name},\n\nThanks for sending your requirements. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept and we will confirm the build or stock date.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Motor sizing call confirmed",
+  "body": {
+   "subject": "Your call is booked for {date}",
+   "body": "Hello {name},\n\nYour call with our applications engineer is booked for {date} at {time}. Add it to your calendar with the link below. Use the same link to change it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed call",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had a call booked at {time} today but could not reach you. Would you like another time to go through the load, speed and mounting?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book a review",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. A regular review keeps your critical motors, spares and replacement plans in view. Choose a slot that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Meeting reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} with us on {date} at {time}. Please have the nameplate details and duty cycle to hand.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your call about your motors is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: speak at {time} today about your motors."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "dispatch",
+  "title": "Motors shipped",
+  "body": {
+   "body": "{company}: your motors for order {order_no} left our factory today. Expected delivery {eta}."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Motors ready to ship",
+  "body": {
+   "body": "{company}: motors for order {order_no} are tested, crated and ready to ship on {date}."
+  }
+ }
+]

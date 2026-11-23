@@ -1,0 +1,344 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for platform work",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, covering the platform build, tuning and support for this period. It is due on {due_date}.\n\nYou can pay online with the link below. If your finance team needs a PO number on it, reply and we will reissue it.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Invoice due soon",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total} is due on {due_date}. If it is already in your payment run, thank you, and please ignore this note.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please arrange payment today, or reply if something needs fixing, such as a missing PO number or a compute line you want to query.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice before work pauses",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will pause further work, including platform changes, job tuning and support, and may pass the debt to collection.\n\nPlease reply now if there is a problem we can sort out first.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Big data team replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking the cluster and the job history now.",
+    "Could you send the job name and the time it ran slow or failed?",
+    "Sorry for the delay in processing. Here is what we will do next: ...",
+    "The job is finishing on time again. Anything else on the platform?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Questions about big data",
+  "body": {
+   "replies": [
+    "Which tools do you use? [your stack, for example Spark, Kafka, Databricks or cloud-native services].",
+    "What does it cost? An assessment is [your price]. Builds are quoted after that.",
+    "Can we keep our existing warehouse? Often yes. The lake can feed it.",
+    "How long does a build take? Usually [your typical timeline] for a first phase.",
+    "Will you support it afterwards? Yes, on [your support plan], or we train your team to run it."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "Thanks for contacting {company}. Our team is offline now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "incident",
+  "title": "Platform incident update",
+  "body": {
+   "body": "{company}: we are fixing a processing problem affecting {service}. Next update by {time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Platform support renewal",
+  "body": {
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf your data volumes, streams or teams have grown this year, the platform and support scope may need to change. Reply before then and we will check the scope still fits.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. We hope your day runs faster than any batch job.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "Would you write a short review?",
+   "body": "Hello {name},\n\nIf our data platform work helped your team, would you take a minute to write a short review? Other data teams read them when choosing who to build their platform with. It helps a small firm like ours a lot.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_cluster_and_data_provider_contracts",
+  "title": "Send: cluster or data provider contract",
+  "body": {
+   "subject": "Your contract with {f:counterparty}",
+   "body": "Hello {name},\n\nHere is a summary of the cluster or data provider contract we hold for you:\n\nProvider: {f:counterparty}\nContract: {f:contract}\nTotal value: {f:total_value}\nCommenced: {f:commenced}\nRenewal date: {f:renewal_date}\nBreak notice: {f:break_notice}\nSigned copy held: {f:signed_copy}\nSLA terms: {f:sla_terms}\n\nIf anything is not right, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_compute_spend",
+  "title": "Send: compute spend",
+  "body": {
+   "subject": "Compute spend for {f:month}",
+   "body": "Hello {name},\n\nHere is the compute spend for the month:\n\nTeam: {f:team}\nMonth: {f:month}\nCompute hours: {f:compute_hours}\nCost: {f:cost}\n\nIf the hours look high, reply and we will show you which jobs used them and what we can scale down.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_data_subject_erasure_requests",
+  "title": "Send: erasure request record",
+  "body": {
+   "subject": "Erasure request record for {f:person}",
+   "body": "Hello {name},\n\nHere is the record of this data erasure request:\n\nRequester: {f:person}\nWhat for: {f:request_type}\nDate signed: {f:signed_on}\nOutcome: {f:outcome}\nRecords covered: {f:records_covered}\nMethod: {f:method}\nReview by: {f:review_by}\n\nIf anything is not right, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a platform project",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for working with us on your platform project. We hope your jobs finish on time and the costs are where you expected.\n\nIf anything is unclear or not working as expected, reply any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Process billions of records without waiting all night",
+   "body": "Hello {name},\n\nWe work with companies collecting sensor, transaction, log or clickstream data faster than their tools can handle. We design a platform that processes it on time and at a cost you can predict.\n\nWhat you get with us:\n- Streaming and batch together: real-time streams and nightly jobs on one platform.\n- A data lake on low-cost storage: raw and processed data kept in open formats.\n- Jobs that finish on time: processing tuned and scaled so reports are ready when people need them.\n- Costs under control: compute that scales down when idle and storage tiered by age.\n- Data your analysts can query: curated tables open to SQL and BI tools.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Your account is ready. Below you will find your onboarding plan, the first data sources and jobs we will move, the name of your support contact and our status page.\n\nReply to this email with any questions before we start.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past client",
+  "body": {
+   "subject": "Has your data outgrown the platform again?",
+   "body": "Hello {name},\n\nIt has been a while since we last worked together. Data volumes rarely stand still. New sensors, logs and streams can push jobs past their window and cloud bills past their budget.\n\nIf you would like a fresh look, reply and we can set up a short call.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you for working with us on your platform project, {name}. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. Growth like that often means nightly jobs run late and cloud costs climb.\n\n{company} helps businesses like yours with this. Would a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on my last note",
+   "body": "Hello {name},\n\nI am following up on my note about processing your data on time and at a predictable cost. If now is not the right time, reply and tell me when to check back.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf any of it is relevant to your data platform and you want to talk it through, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply if you would like to talk about how it fits your data platform.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Weekly platform project status",
+  "body": {
+   "body": "{company}: weekly status on your platform project: {summary}."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had questions about quote {quote_no}. If the scope needs to change, for example one streaming source first, or the batch jobs only, tell me and I will revise it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for your time on the call. Quote {quote_no} for {total} is attached and sets out the data platform work we discussed. It is valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Platform review booked",
+  "body": {
+   "subject": "Your platform review is booked for {date}",
+   "body": "Hello {name},\n\nYour platform review with us is booked for {date} at {time}. Add it to your calendar with the link below. To change the time, use the same link.\n\nIf you can, send rough data volumes and the jobs that run late.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed meeting",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had your platform review booked for {time} today but did not see you on the call. Would you like to pick another time? Reply and we will send some options.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. A short review checks job times and compute spend against your growth. Choose a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Meeting reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. If you can, send rough data volumes and the jobs that run late.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder of your platform review tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: speak to you at {time} today for your platform review."
+  }
+ }
+]

@@ -1,0 +1,393 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for your tax advice and returns is attached. The total is {total}, due on {due_date}.\n\nYou can pay online with the link below. If anything on the invoice looks wrong, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}.\n\nYour balance with us is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for your tax advice and returns ({total}) is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this note.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today. If there is a problem with the invoice, reply and tell us so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}), despite our reminders.\n\nUnless it is paid within 7 days, we will stop work on your tax affairs and may pass the debt to a collection agency.\n\nIf something is stopping you paying, reply now and we will talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now and will come back to you.",
+    "Could you send your client reference so I can find your file?",
+    "Sorry for the trouble. Here is what we will do next: [steps].",
+    "Good, that is sorted. Is there anything else you need from us?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "What will it cost? We agree the fee with you before we start.",
+    "Do you handle international tax? We cover [your jurisdictions].",
+    "Does a tax review commit me to more work? No. The review shows where you stand. Any further work and its fee are agreed in writing first.",
+    "How quickly will you reply? We reply [within 1 working day]. If you have a tax deadline or an enquiry from the tax authority, tell us."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "Thanks for your message to {company}. The office is closed now. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Renewal coming up",
+  "body": {
+   "subject": "Your tax engagement letter renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour tax engagement letter with {company} renews on {renewal_date}.\n\nIf you would like to change the scope or anything else before then, reply to this email and we will update it."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a very happy birthday. We hope you have a good day."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "Would you leave us a short review?",
+   "body": "Hello {name},\n\nIf our tax advice was clear and on time, would you write a short review about {company}? It takes a minute and helps other people find a firm they can trust.\n\nThank you."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_agent_authorisations_consent",
+  "title": "Send: agent authorisation and data consent",
+  "body": {
+   "subject": "Your agent authorisation and data consent",
+   "body": "Hello {name},\n\nHere is the record of the authority you gave us to deal with the tax authority for you, and your consent for us to hold your data:\n\nClient: {f:client}\nAuthority: {f:authority}\nGiven on: {f:given_on}\nRevoked: {f:revoked}\nAuthorities: {f:authorities}\n\nIf anything here is wrong or out of date, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_aml_client_checks",
+  "title": "Send: identity and money laundering checks",
+  "body": {
+   "subject": "Your identity checks with {company}",
+   "body": "Hello {name},\n\nBefore we give tax advice, the law requires us to check your identity. Here is the record we have on file:\n\nClient: {f:client}\nRisk: {f:risk}\nChecked on: {f:checked}\nDocuments: {f:documents}\n\nIf anything here is wrong or out of date, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_client_consultations",
+  "title": "Send: consultation record",
+  "body": {
+   "subject": "Notes from your tax consultation",
+   "body": "Hello {name},\n\nThank you for your time. Here is our record of the consultation:\n\nClient: {f:client}\nConsultation date: {f:consult_date}\nTopic: {f:topic}\nAdviser: {f:adviser}\nHours: {f:hours}\n\nIf anything here is wrong or out of date, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_disclosure_regime",
+  "title": "Send: tax scheme disclosure",
+  "body": {
+   "subject": "Your tax scheme disclosure",
+   "body": "Hello {name},\n\nSome arrangements must be reported to the tax authority. Here is the disclosure record we hold for you:\n\nClient: {f:client}\nRegime: {f:regime}\nFiled on: {f:filed}\nArrangements: {f:arrangements}\n\nIf anything here is wrong or out of date, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_tax_engagement_fees",
+  "title": "Send: tax engagement and fees",
+  "body": {
+   "subject": "Your tax engagement and fee",
+   "body": "Hello {name},\n\nHere is a summary of the tax work we have agreed to do and the fee:\n\nClient: {f:client}\nScope: {f:scope}\nFee basis: {f:fee_basis}\nSigned on: {f:signed_on}\nFee: {f:fee}\n\nIf anything here is wrong or out of date, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_tax_planning_memos",
+  "title": "Send: tax planning memo",
+  "body": {
+   "subject": "Your tax planning memo",
+   "body": "Hello {name},\n\nHere is a summary of the tax planning memo we have issued to you:\n\nClient: {f:client}\nTopic: {f:topic}\nIssued on: {f:issued}\nEstimated saving: {f:estimated_saving}\n\nIf anything here is wrong or out of date, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_tax_returns",
+  "title": "Send: tax return",
+  "body": {
+   "subject": "Your tax return",
+   "body": "Hello {name},\n\nHere are the details of your tax return. Please make sure any tax due is paid on time:\n\nClient: {f:client}\nReturn type: {f:return_type}\nYear: {f:year}\nFiled on: {f:filed}\nTax due: {f:tax_due}\n\nIf anything here is wrong or out of date, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_transfer_pricing_files",
+  "title": "Send: transfer pricing file",
+  "body": {
+   "subject": "Your transfer pricing file",
+   "body": "Hello {name},\n\nHere is a summary of the transfer pricing file we have prepared:\n\nClient: {f:client}\nMethod: {f:method}\nPrepared on: {f:prepared}\nIntercompany value: {f:intercompany_value}\n\nIf anything here is wrong or out of date, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after the work",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for working with us on your tax this year. If a letter from the tax authority arrives, send it to us straight away.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Plan your tax before the year ends, not after",
+   "body": "Hello {name},\n\nThanks for getting in touch. We advise business owners and individuals whose tax affairs are not simple, starting with a review by one of our tax advisers.\n\nHere is what working with us looks like:\n- A review of reliefs: we check which reliefs and allowances may apply to you.\n- Planning before deadlines: actions mapped out against your year end.\n- Help with enquiries: support if the tax authority starts asking questions.\n\nIf you have a question, just reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nWelcome to {company}. Your client portal is open, so you can share documents with your tax adviser securely.\n\nPlease keep your login private. We will never ask for your password or one-time codes by email, text or phone."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed client",
+  "body": {
+   "subject": "It has been a while",
+   "body": "Hello {name},\n\nIt has been a while since we last reviewed your tax affairs. If your income, business or plans have changed, a fresh review could be worth it before the year ends.\n\nReply to this email and we will arrange a time to talk.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you, {name}. If you need anything on your tax affairs, reply here."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. We advise business owners and individuals with complex tax affairs, and plan ahead of the year end.\n\nWould a short call this week be useful? If so, reply with a time that suits you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on my last note",
+   "body": "Hello {name},\n\nI am following up on my last email. If now is not the right time, just say so and I will check back later in the year."
+  }
+ },
+ {
+  "module_key": "finance",
+  "kind": "sms",
+  "key": "instalment",
+  "title": "Instalment reminder",
+  "body": {
+   "body": "{company}: your fee instalment of {amount} is due on {due_date}. Please make sure funds are in your account."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "This month at {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf any of it affects you and you want to talk it through, reply to this email."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends on {end_date}. Reply to this email if you would like to book a time."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Documents request",
+  "body": {
+   "body": "{company}: to finish your tax work we still need {document}. Please upload it by {date}."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no} for your tax affairs.\n\nIf the scope is not quite right, tell me what to change and I will send an updated version."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for your tax affairs comes to {total} and is attached. It is valid until {valid_until}.\n\nTo go ahead, click accept or reply to this email."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Meeting confirmed",
+  "body": {
+   "subject": "Your tax review is booked for {date}",
+   "body": "Hello {name},\n\nYour tax review is booked for {date} at {time}.\n\nUse the link below to add it to your calendar. If you need to change the time, use the same link."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed meeting",
+  "body": {
+   "subject": "Sorry we missed you today",
+   "body": "Hello {name},\n\nWe had your tax review booked for {time} today but did not manage to connect.\n\nWould you like to book another time? Just reply and we will find one."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Pick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Meeting reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. If you can, bring recent tax returns and any letters from the tax authority.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your tax review is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today for your tax review."
+  }
+ }
+]

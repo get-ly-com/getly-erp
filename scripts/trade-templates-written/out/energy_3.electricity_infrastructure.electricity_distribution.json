@@ -1,0 +1,323 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for connection works",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} covers the connection works set out in your accepted offer. Payment is due on {due_date}.\n\nYou can pay online with the link below. If any line does not match your records, reply and we will check it against your accepted connection offer.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. The balance on your account is now {balance}.\n\nPlease keep this email for your records.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Invoice due soon",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total}, covering the connection works set out in your accepted offer, is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this note.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please arrange payment today.\n\nIf something on the invoice is holding it up, such as works that are not finished yet or a charge not in your offer, reply and tell us so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice before collection",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days, we will pause further connection works at your property and may pass the debt to a collection agency.\n\nIf you have already paid, or want to agree a payment plan, reply to this email now.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Usage alert",
+  "body": {
+   "body": "{company}: the load on your supply this month was {pct}% above normal. Please check for faults, or ask us if you need more capacity."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now.",
+    "Could you send your connection reference or meter point number so I can check?",
+    "Sorry for the trouble with your connection. Here is what we will do: ...",
+    "Glad that is sorted. Anything else about your supply?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Do I need an electrician first? For most connections your own electrician prepares the inside wiring. Your offer explains what is needed.",
+    "Can I use an independent contractor? In many areas an accredited contractor can do parts of the work. Ask us what applies in [your network area].",
+    "What will it cost? It depends on the load you need, distance to the network and the works involved. We give you a written figure after we have looked at your details. Typical work starts from [your starting price].",
+    "Do you cover our area? We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our connections team is closed now. We will reply when we open at {open_time}. If you have no power or see damaged equipment, call [your emergency line]."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Connection agreement renewal coming up",
+  "body": {
+   "subject": "Your connection agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour connection agreement with {company} renews on {renewal_date}.\n\nIf you want to change the capacity, the meter point or the contact details before then, reply to this email and we will go through it with you. If nothing needs to change, you do not need to do anything.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from everyone at {company}. Thank you for working with us on your new connection. We hope you get some time away from site work today.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask a customer for a review",
+  "body": {
+   "subject": "How did your new connection go?",
+   "body": "Hello {name},\n\nNow that your supply is live, would you take two minutes to write a short review of {company}?\n\nYour honest view helps other property owners and builders decide who to trust with their power connection. It helps a small team like ours a lot.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_new_connection_job",
+  "title": "Send: new connection details",
+  "body": {
+   "subject": "Your new connection details from {company}",
+   "body": "Hello {name},\n\nHere are the details of your new connection as we have recorded them:\n\nCustomer: {f:customer}\nPhase: {f:phase}\nDate connected: {f:connected}\nLoad (kVA): {f:load_kva}\n\nIf any of this does not match your copy, reply to this email and we will correct our records.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after connection",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for choosing us for your connection. We hope everything went as you expected.\n\nIf anything is not right, reply to this email and we will deal with it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Get the power connection your building needs",
+   "body": "Hello {name},\n\nWe connect builders, businesses and property owners who need a new supply, more capacity or a moved service. Start your request online and we will guide you from there.\n\nWhat you get:\n- One named contact: a connections officer follows your request from application to energisation.\n- Early survey: we book the site survey quickly so your offer is based on real conditions.\n- Clear written offer: the works, who does what and the cost, set out before you accept.\n- Updates at each stage: from design to the day your supply goes live.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome a new customer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nWelcome to {company}. Your connection works start on {start_date}.\n\nYour connections officer will confirm the survey and the works dates. Please make sure your electrician has the inside wiring ready, and that our crew can reach the meter position.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past customer",
+  "body": {
+   "subject": "It has been a while, {name}",
+   "body": "Hello {name},\n\nIt has been a while since we last worked together on your connection. If you need more capacity or a moved service, we can help with that too.\n\nIf you have something coming up, reply and we can talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for choosing us for your connection, {name}. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. At {company} we design and build new connections and supply upgrades for property owners and builders like {lead_company}.\n\nWould a short call this week help to see whether it fits?"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on my note",
+   "body": "Hello {name},\n\nI am following up on my last email about your new connection or supply upgrade. If now is not the right time, reply and tell me when to check back."
+  }
+ },
+ {
+  "module_key": "iot",
+  "kind": "sms",
+  "key": "outage",
+  "title": "Planned outage notice",
+  "body": {
+   "body": "{company}: planned work on the network in your area on {date} from {from} to {to}. Your power may be off during this time."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly news",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what has been happening at {company} this month: {news}.\n\nIf you are planning a new building or an extension, start your connection request early and we will guide you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply to this email to start your connection request.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you have any questions about quote {quote_no} for your connection works.\n\nIf the load, meter position or route needs to change, tell me and I will revise it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote {quote_no} from {company}",
+   "body": "Hello {name},\n\nThank you for sending your details. Quote {quote_no} for your connection works comes to {total} and is attached. It is valid until {valid_until}.\n\nTo go ahead, click accept or reply to this email. We will then book the works and keep you updated at each stage.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Site survey confirmed",
+  "body": {
+   "subject": "Your site survey is booked for {date}",
+   "body": "Hello {name},\n\nYour site survey is booked for {date} at {time}. Please make sure our surveyor can reach the meter position and the boundary of your property.\n\nUse the link below to add it to your calendar or to change the time."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed site survey",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had your site survey booked for {time} today, but our surveyor could not get access to the site.\n\nWould you like to book another time? Reply with a day that suits you."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. A regular check of your service and meter position keeps your supply safe.\n\nPick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Site survey reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please make sure our surveyor can reach the meter position and the boundary of your property.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder, your site survey is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today for your site survey."
+  }
+ }
+]

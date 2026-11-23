@@ -1,0 +1,453 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for your sales team",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached. It covers the outsourced sales team working on your programme and is due on {due_date}.\n\nYou can pay online with the link below. If a line does not match what we agreed, reply and your account lead will check it.\n\nThank you for working with {company}."
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Programme payment received",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\nYour reps carry on as planned.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Programme invoice due soon",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total} for your sales programme is due on {due_date}.\n\nIf it is already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Programme invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today. If something on the invoice looks wrong, such as rep days or commission, reply and we will go through it with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on programme invoice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause further work on your programme and may pass the debt to collection.\n\nIf there is a reason for the delay, please reply now so we can talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies for clients",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this with your account lead now.",
+    "Could you tell me which programme or rep this is about so I can look it up?",
+    "Sorry about that. Here is what we will do: ...",
+    "Good, that is sorted. Is there anything else on the programme you want to raise?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Questions clients ask about outsourced reps",
+  "body": {
+   "replies": [
+    "Will your customers know the reps are outsourced? Our reps work under your brand, as set out in [your contract].",
+    "How long before reps are selling? Usually [your typical ramp time] from kick-off.",
+    "Is there a minimum term? Yes: [your minimum term].",
+    "How do you charge? [Your fee model, for example base fee plus commission]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our office is closed now. Your account lead will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Sales programme renewal coming up",
+  "body": {
+   "subject": "Your sales programme renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf you want to change the number of reps, targets or territory before then, reply and we will set up a review.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday note to a client",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company}, including the reps on your programme, wishes you a happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask a client for a review",
+  "body": {
+   "subject": "How is your outsourced team doing?",
+   "body": "Hello {name},\n\nIf our reps have helped you open up new business, would you write a short review of working with {company}?\n\nOther companies thinking about outsourcing their sales listen to clients like you. It takes a minute and helps us a lot.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_cancellations_and_cooling_off",
+  "title": "Send: cancellations in the cooling-off period",
+  "body": {
+   "subject": "Cooling-off cancellation details from {company}",
+   "body": "Hello {name},\n\nHere is the record of a sale cancelled in the cooling-off period:\n\nCustomer: {f:customer}\nSale value: {f:sale_value}\nCancelled within (days): {f:cancelled_within_days}\nRefunded: {f:refunded}\n\nIf any of this does not match your records, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_client_programmes",
+  "title": "Send: your sales programme",
+  "body": {
+   "subject": "Your sales programme details from {company}",
+   "body": "Hello {name},\n\nHere is a summary of your sales programme with us:\n\nClient: {f:client}\nStart date: {f:start_date}\nReps assigned: {f:reps_assigned}\nMonthly fee: {f:monthly_fee}\nCommission (%): {f:commission_pct}\n\nIf anything differs from what we agreed, reply and we will put it right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_commission_statements",
+  "title": "Send: rep commission statement",
+  "body": {
+   "subject": "Commission statement for {f:period}",
+   "body": "Hello {name},\n\nHere is the commission statement for this period:\n\nRep name: {f:rep_name}\nPeriod: {f:period}\nRevenue closed: {f:revenue_closed}\nCommission earned: {f:commission_earned}\n\nIf a deal is missing or the figures look wrong, reply and we will check them against the pipeline.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_deal_pipeline",
+  "title": "Send: deal in your pipeline",
+  "body": {
+   "subject": "Pipeline update: {f:prospect}",
+   "body": "Hello {name},\n\nHere is where this deal stands in your pipeline:\n\nProspect: {f:prospect}\nStage: {f:stage}\nClose date: {f:close_date}\nDeal value: {f:deal_value}\n\nIf you know something about this prospect that our rep should know, reply and we will pass it on.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_point_of_sale_consent",
+  "title": "Send: consent captured at the sale",
+  "body": {
+   "subject": "Sale and consent record from {company}",
+   "body": "Hello {name},\n\nHere is the consent record taken when this sale was made:\n\nCustomer: {f:customer}\nProgramme: {f:programme}\nConsent for: {f:consent_for}\nCaptured on: {f:captured_on}\nVerified by welcome call: {f:verified_by_call}\nSale value: {f:sales_value}\n\nIf anything here is wrong, reply and we will correct the record.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_rep_activity",
+  "title": "Send: rep activity report",
+  "body": {
+   "subject": "Rep activity for {f:date}",
+   "body": "Hello {name},\n\nHere is what your rep did on this day:\n\nRep name: {f:rep_name}\nDate: {f:date}\nCalls: {f:calls}\nMeetings: {f:meetings}\nDeals closed: {f:deals_closed}\n\nQuestions about the activity? Reply and your account lead will answer.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_rep_vetting",
+  "title": "Send: rep background check",
+  "body": {
+   "subject": "Rep vetting record from {company}",
+   "body": "Hello {name},\n\nHere is the background check for a rep on your programme:\n\nPerson: {f:person}\nCheck type: {f:check_type}\nChecked on: {f:checked_on}\nYears history checked: {f:years_checked}\nCleared: {f:cleared}\n\nIf you need a different check for your sector, reply and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_sales_licences",
+  "title": "Send: rep selling licence",
+  "body": {
+   "subject": "Rep licence and badge details from {company}",
+   "body": "Hello {name},\n\nHere are the licence details for a rep selling on your behalf:\n\nRep: {f:rep}\nLicence: {f:licence}\nExpires on: {f:expires}\nID badge issued: {f:badge_issued}\nFee: {f:fee}\n\nIf anything is not right, reply and we will sort it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_sales_outsourcing_agreements",
+  "title": "Send: your outsourcing agreement",
+  "body": {
+   "subject": "Your sales outsourcing agreement from {company}",
+   "body": "Hello {name},\n\nHere are the main terms of your sales outsourcing agreement:\n\nClient: {f:client}\nChannel: {f:channel}\nCommission clawback (days): {f:clawback_days}\nExclusive territory: {f:exclusivity}\nRenewal date: {f:renewal_date}\nAnnual value: {f:annual_value}\n\nIf any term differs from the signed agreement, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a programme starts",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for trusting {company} with your sales. We hope the first weeks with your reps have gone as you expected.\n\nIf anything is not working, reply any time and your account lead will pick it up.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "A trained sales team without the hiring risk",
+   "body": "Hello {name},\n\nWe work with companies entering a new market or testing a product without hiring a full team. Ask us for a proposal for dedicated reps under your brand.\n\nWhat you get with us:\n- Reps under your brand, trained on your product, who speak as part of your team.\n- Recruiting, management, coaching and quality handled by us.\n- Activity, pipeline and wins reported in your CRM.\n- Reps added or reduced as results come in.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome a new sales client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for choosing {company} to sell for you.\n\nAttached are the kick-off agenda, the brief template and the name of your account lead. Please fill in the brief before kick-off so we can start training your reps on your product.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a former sales client",
+  "body": {
+   "subject": "Ready to add sales capacity again?",
+   "body": "Hello {name},\n\nIt has been a while since your last programme with {company}.\n\nIf you are planning a launch, a new territory or a push for the next quarter, we would be glad to talk about putting a team on it. Here is what has changed with us since we last worked together.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for starting your sales programme with us, {name}. Reply here if you need your account lead."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a prospect",
+  "body": {
+   "subject": "A sales team for {lead_company}?",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} provides trained reps who sell under your brand, so you can grow without hiring a full team.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Prospect follow-up",
+  "body": {
+   "subject": "Following up on outsourced sales",
+   "body": "Hello {name},\n\nI am following up on my note about outsourced reps. If now is not the right time, reply and tell me when to check back.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly client update",
+  "body": {
+   "subject": "Sales outsourcing news from {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf any of it is relevant to your programme, your account lead can talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nOffer ends {end_date}. Reply if you would like a proposal.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "approval",
+  "title": "Approval needed",
+  "body": {
+   "body": "{company}: {deliverable} for your sales programme is ready for your approval. Please reply by {date}."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Feedback round",
+  "body": {
+   "body": "{company}: round {round} of {deliverable} (scripts or pitch material) is ready. Please send comments by {date}."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Proposal follow-up",
+  "body": {
+   "subject": "Any questions about your proposal?",
+   "body": "Hello {name},\n\nI wanted to check whether you had questions about proposal {quote_no}. We can change the number of reps, the term or the targets to fit what you need.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Proposal sent",
+  "body": {
+   "subject": "Your sales team proposal from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Proposal {quote_no} for {total} is attached. It is valid until {valid_until}.\n\nReply or click accept to go ahead and we will book your kick-off.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Meeting confirmed",
+  "body": {
+   "subject": "Your meeting is booked for {date}",
+   "body": "Hello {name},\n\nYour meeting with {company} is booked for {date} at {time}. Add it to your calendar with the link below. To move it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed meeting",
+  "body": {
+   "subject": "Sorry we missed you today",
+   "body": "Hello {name},\n\nWe had a meeting booked with you for {time} today. Would you like to pick another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time for a programme review",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time for your next {service} so we can look at results and plan the next period. Book a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Meeting reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} with {company} on {date} at {time}.\n\nIf you need to move or cancel it, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder of your meeting with us tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: speak to you at {time} today for your programme meeting."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "cancel",
+  "title": "Programme cancellation confirmed",
+  "body": {
+   "subject": "Your {plan} programme has been cancelled",
+   "body": "Hello {name},\n\nYour {plan} programme ends on {end_date}. We are sorry to see you go.\n\nIf you have a moment, reply and tell us why. It helps us improve how we run our teams.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "failed",
+  "title": "Payment failed",
+  "body": {
+   "subject": "We could not take your programme payment",
+   "body": "Hello {name},\n\nYour payment for the {plan} programme did not go through. Please update your card here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "plan_change",
+  "title": "Programme changed",
+  "body": {
+   "subject": "Your {company} programme has changed",
+   "body": "Hi {name},\n\nYour programme with {company} is now {plan} at {amount}.\n\nThank you for continuing to work with us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "renewal",
+  "title": "Programme renewal notice",
+  "body": {
+   "subject": "Your programme renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour {plan} programme renews on {renewal_date} for {amount}. You do not need to do anything.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "trial_ending",
+  "title": "Pilot ending",
+  "body": {
+   "subject": "Your pilot ends on {end_date}",
+   "body": "Hi {name},\n\nYour pilot of the {plan} programme with {company} ends on {end_date}. After that it carries on at {amount}. You do not need to do anything to keep your reps.\n\nIf you would rather not continue, you can cancel before then.\n\n{company}"
+  }
+ }
+]

@@ -1,0 +1,354 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for copper concentrate",
+  "body": {
+   "subject": "Copper concentrate invoice {invoice_no}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} covers your copper concentrate lot and is due on {due_date}.\n\nThe assay exchange and weight certificate for the lot can be sent on request. To pay online, use the link below.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Copper payment received",
+  "body": {
+   "subject": "Payment received: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have received {amount}, paid on {date}, against invoice {invoice_no} for your copper concentrate. Your balance now stands at {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Copper invoice reminder",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} due {due_date}",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} on your copper concentrate lot is due on {due_date}.\n\nIf you have paid already, thank you and please disregard this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Copper invoice overdue",
+  "body": {
+   "subject": "Copper invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is {days_overdue} days late.\n\nPlease pay it today. If the payables, TC and RC or penalties do not agree with your final assay, reply and we will work through them.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on copper invoice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nPayment for copper concentrate invoice {invoice_no} ({total}) has still not reached us.\n\nIf it is not paid within 7 days we will pause further work on your account and may pass the debt to collection.\n\nReply today if there is an issue with the invoice.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Copper sales desk replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this with our concentrate team.",
+    "Could you send the sales order or lot number so I can check?",
+    "Sorry for the trouble with this lot. Here is what we will do: ...",
+    "Glad that is resolved. Anything else on your copper shipments?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Copper buyer questions",
+  "body": {
+   "replies": [
+    "What grade is your copper concentrate? It runs [your grade range]. Each offer gives the exact assay.",
+    "How much concentrate can you commit? [your annual copper concentrate capacity] is available on contract. Spot lots depend on stockpile and grade.",
+    "How is the price set? Usually on [your pricing basis, such as an LME copper reference], less treatment and refining charges, with arsenic penalties in the offer. Nothing is fixed until both sides sign.",
+    "Who assays the concentrate? Samples are taken at [your loading point] and tested for copper, gold and silver by [your lab or umpire lab]. The contract sets the exchange and umpire terms.",
+    "Where do you ship from? We load copper concentrate in bulk or containers at [your port or rail siding] for [your markets]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Copper office closed reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our copper sales office is closed and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Copper offtake renewal",
+  "body": {
+   "subject": "Your copper offtake renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour copper concentrate agreement with {company} renews on {renewal_date}.\n\nIf you want to revisit tonnage, quotational periods or penalty terms, reply before that date and we will set up a discussion.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday note to a smelter contact",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nBest wishes on your birthday from everyone at the mine and concentrator.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask a smelter for feedback",
+  "body": {
+   "subject": "How has our concentrate been for you?",
+   "body": "Hello {name},\n\nWould you take a minute to share how our copper concentrate and shipments have been for your plant? An honest review helps other smelters and traders decide.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a copper lot",
+  "body": {
+   "subject": "Thank you for your concentrate order",
+   "body": "Hello {name},\n\nThank you for taking our copper concentrate. We hope the lot arrived as assayed. If anything was off, reply and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome to smelters and traders",
+  "body": {
+   "subject": "Copper concentrate, payables and penalties spelled out",
+   "body": "Hello {name},\n\nWe supply smelters, traders and fabricators who want a steady copper source. Send your grade window and we will reply with an offer and recent assays.\n\nWhat you get with us:\n- Penalty elements known up front: full assays of payable and penalty elements per lot.\n- Steady monthly tonnage: shipments planned against our mill schedule.\n- Moisture under control: concentrate shipped below [your transportable moisture limit].\n- Cathode option: cathode available where we produce it [your products].\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new copper buyer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Every copper concentrate lot comes with its assay certificate and weighbridge ticket so you can check it on receipt.\n\nReply if there is anything you need before the first lot ships."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed copper buyer",
+  "body": {
+   "subject": "Copper concentrate from {company}",
+   "body": "Hello {name},\n\nIt has been some time since your last copper lot with us. If you have room in your intake again, reply with your grade window and we will share what we can ship.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Copper order thank-you text",
+  "body": {
+   "body": "{company}: thanks for your copper concentrate order, {name}. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a smelter",
+  "body": {
+   "subject": "Copper concentrate for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} produces copper concentrate with full payable and penalty assays per lot. Would a short call this week be useful?"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Follow-up to a copper lead",
+  "body": {
+   "subject": "Following up on copper concentrate",
+   "body": "Hello {name},\n\nFollowing up on my note about copper concentrate. If now is not the time, reply and I will check back before your next intake round."
+  }
+ },
+ {
+  "module_key": "governance",
+  "kind": "sms",
+  "key": "alert",
+  "title": "Mine safety alert",
+  "body": {
+   "body": "{company} SAFETY: {message}. Follow your supervisor's instructions."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly copper mine update",
+  "body": {
+   "subject": "Copper update from {company}",
+   "body": "Hello {name},\n\nHere is what is new at the mine and concentrator this month: {news}.\n\nReply if you want to talk about upcoming lots.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Copper offer",
+  "body": {
+   "subject": "{offer_title} from {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Reply with the tonnage you need to take it up.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Copper offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Copper quote follow-up",
+  "body": {
+   "subject": "Any questions on quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check if you had questions about copper concentrate quote {quote_no}. I can adjust lot size or shipment timing to fit your plan."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Copper quote sent",
+  "body": {
+   "subject": "Your copper concentrate quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached and valid until {valid_until}. It sets out payables, charges and penalties.\n\nReply or click accept to go ahead."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Copper loading booked",
+  "body": {
+   "subject": "Your concentrate loading on {date}",
+   "body": "Hello {name},\n\nYour copper concentrate loading is booked for {date} at {time}. Add it to your calendar with the link below, or use the same link to change it."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed concentrate loading",
+  "body": {
+   "subject": "Your loading slot today",
+   "body": "Hello {name},\n\nWe had your concentrate loading booked for {time} today, but it did not take place. Would you like a new slot?"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Book the next copper lot",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Pick a time here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Concentrate loading reminder",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Concentrate loading tomorrow",
+  "body": {
+   "body": "{company}: your copper concentrate loading is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Concentrate loading today",
+  "body": {
+   "body": "{company}: your concentrate loading is at {time} today."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Concentrate loading notice",
+  "body": {
+   "body": "{company}: loading {quantity} t of copper concentrate for {buyer} on {date}. Weighbridge tickets will follow."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_concentrate_offtake_contracts",
+  "title": "Send: copper offtake contract",
+  "body": {
+   "subject": "Your copper offtake contract summary",
+   "body": "Hello {name},\n\nHere is a summary of your copper concentrate offtake contract with us:\n\nSmelter or trader: {f:smelter}\nContract type: {f:contract_type}\nAnnual value: {f:annual_value}\nStart date: {f:starts_on}\nExpiry date: {f:expires_on}\nScope and service levels: {f:key_terms}\nNotice period: {f:notice}\nTC and RC terms: {f:tc_rc}\n\nIf anything differs from the signed contract, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_concentrate_quality_claims",
+  "title": "Send: concentrate assay or weight claim",
+  "body": {
+   "subject": "Your concentrate claim from {company}",
+   "body": "Hello {name},\n\nHere is the assay or weight claim we have logged for your copper concentrate:\n\nConcentrate lot: {f:lot}\nSmelter: {f:smelter}\nReason: {f:reason}\nDate: {f:dated}\nClaim value: {f:claim_value}\nUmpire assay used: {f:umpire}\n\nIf your figures differ, reply and we will compare results.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_concentrate_shipment",
+  "title": "Send: concentrate shipment",
+  "body": {
+   "subject": "Your copper concentrate shipment details",
+   "body": "Hello {name},\n\nHere are the details of the copper concentrate shipped to you:\n\nSmelter: {f:smelter}\nWet tonnes: {f:wet_tonnes}\nCu (%): {f:cu}\nMoisture (%): {f:moisture}\n\nIf these do not match your receiving figures, reply and we will check them.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_copper_community_grievance",
+  "title": "Send: community grievance record",
+  "body": {
+   "subject": "Community grievance record from {company}",
+   "body": "Hello {name},\n\nThis is our record of the grievance raised with the copper mine:\n\nCommunity: {f:community}\nIssue: {f:issue}\nDate raised: {f:raised}\nGrievances: {f:grievances}\nClosed: {f:closed}\n\nIf anything is wrong or missing, reply and we will update it.\n\n{company}"
+  }
+ }
+]

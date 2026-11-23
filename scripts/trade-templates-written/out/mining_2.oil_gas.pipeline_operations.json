@@ -1,0 +1,323 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Transport invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for pipeline transport in the period shown. It is due on {due_date}.\n\nYou can pay online with the link below.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Transport payment received",
+  "body": {
+   "subject": "Payment received on invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. {amount} reached us on {date} against invoice {invoice_no}. Your shipper account balance is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Transport invoice due soon",
+  "body": {
+   "subject": "Invoice {invoice_no} due on {due_date}",
+   "body": "Hello {name},\n\nThis is a reminder that transport invoice {invoice_no} for {total} is due on {due_date}.\n\nIf payment has already gone out, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Transport invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nTransport invoice {invoice_no} for {total} was due on {due_date} and is {days_overdue} days overdue.\n\nPlease pay today. If the volumes billed differ from your own meter or nomination records, reply and we will check.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on transport invoice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} ({total}) is still unpaid.\n\nUnless it is paid within 7 days, we will pause further work and may pass the debt to collection.\n\nIf there is a dispute, reply today so we can deal with it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Shipper desk replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking with the control room now.",
+    "Could you send your nomination or batch number so I can check?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "That is resolved now. Anything else on your shipments?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Shipper questions about our pipeline",
+  "body": {
+   "replies": [
+    "How do we connect to the line? Our engineers advise on [your tie-in process].",
+    "What is the shortest firm capacity term? [your minimum term]. Shorter interruptible capacity may be offered.",
+    "Who sets your tariffs? [your tariff regulator or terms].",
+    "What quality do you accept at entry? [your entry specs]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Commercial office closed reply",
+  "body": {
+   "body": "{company}: thanks for your message. The commercial office is closed and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Shipper agreement renewal",
+  "body": {
+   "subject": "Your transport agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour transport service agreement with {company} renews on {renewal_date}.\n\nIf your volumes or entry and exit points are changing, reply before then and we will review your capacity.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday note",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nBest wishes on your birthday from the whole team at {company}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask a shipper for feedback",
+  "body": {
+   "subject": "How is our pipeline service working for you?",
+   "body": "Hello {name},\n\nWe would like your honest view on our service. Are nominations, scheduling and measurement working the way you need? Tell us what to keep and what to fix.\n\nJust reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_transport_service_and_shipper_agreements",
+  "title": "Send: transport agreement summary",
+  "body": {
+   "subject": "Your transport agreement summary",
+   "body": "Hello {name},\n\nHere is a summary of the transport service agreement we hold with you:\n\nShipper: {f:shipper}\nContract type: {f:contract_type}\nContract value: {f:contract_value}\nStart date: {f:starts_on}\nExpiry date: {f:expires_on}\nScope and service levels: {f:key_terms}\nNotice period: {f:notice}\nContracted capacity (bbl/d): {f:capacity}\n\nPlease check it against your signed agreement. If anything is different, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you to a shipper",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for shipping on our pipeline. If anything about scheduling or delivery was not as you expected, reply and let us know.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome to a shipper",
+  "body": {
+   "subject": "Your barrels or gas moved to market by pipe",
+   "body": "Hello {name},\n\nWe move oil and gas by pipeline for producers and shippers. Tell us your volumes and your entry and exit points, and we will come back with capacity and tariffs.\n\nWhat you get:\n- Capacity stated: firm and interruptible capacity shown up front.\n- Published tariffs: set out in [your tariff terms].\n- Clear quality rules: entry specs shared before you ship.\n- Tie-in support: engineering help to connect.\n\nReply with any question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome a new shipper",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Each shipment on our line comes with a confirmed nomination and metered volumes.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Reconnect with a past shipper",
+  "body": {
+   "subject": "Capacity on our pipeline",
+   "body": "Hello {name},\n\nIt has been a while since you last shipped with us. If you have volumes to move, reply and we will tell you what capacity is open.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you for shipping with us, {name}. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a producer",
+  "body": {
+   "subject": "Pipeline capacity for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} operates a pipeline with capacity for producers and shippers. Would a short call this week help to see if it suits your volumes?"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Follow-up to a producer",
+  "body": {
+   "subject": "Following up on pipeline capacity",
+   "body": "Hello {name},\n\nI am following up on my note about capacity on our line. If you are not ready to talk, reply and I will come back to you later."
+  }
+ },
+ {
+  "module_key": "governance",
+  "kind": "sms",
+  "key": "alert",
+  "title": "Pipeline safety alert",
+  "body": {
+   "body": "{company} SAFETY: {message}. Follow your supervisor's instructions."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly pipeline update",
+  "body": {
+   "subject": "Pipeline news from {company}",
+   "body": "Hello {name},\n\nHere is the latest from our pipeline system this month: {news}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Capacity notice",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nOpen until {end_date}. Reply if you want to take up this capacity.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Capacity text",
+  "body": {
+   "body": "{company}: {offer_title}. Open until {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Capacity offer follow-up",
+  "body": {
+   "subject": "Any questions on offer {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to see whether you had questions on our capacity offer {quote_no}. We can look at the term or volumes again to fit your plans."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Capacity offer sent",
+  "body": {
+   "subject": "Your capacity offer from {company}",
+   "body": "Hello {name},\n\nThank you for your request. Capacity offer {quote_no} for {total} is attached and valid until {valid_until}. Reply or click accept to go ahead."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Shipment scheduled",
+  "body": {
+   "subject": "Your shipment is scheduled for {date}",
+   "body": "Hello {name},\n\nYour shipment is scheduled into the line on {date} at {time}. Add it to your calendar with the link below. To ask for a change, use the same link."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed call",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had a call with you planned for {time} today. Would you like to pick another time?"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to plan the next nomination",
+  "body": {
+   "subject": "Time to plan your next {service}",
+   "body": "Dear {name},\n\nIt is time to plan your next {service}. Choose a time here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Meeting reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} with {company} on {date} at {time}.\n\nTo change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your shipment enters the line tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: your shipment is due into the line at {time} today."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Batch nomination text",
+  "body": {
+   "body": "{company}: batch {ref} nominated for {date}, {quantity} bbl."
+  }
+ }
+]

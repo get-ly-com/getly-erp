@@ -1,0 +1,334 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for the pollution control work and service visits completed. It is due on {due_date}.\n\nYou can pay online with the link below. If anything on it does not match the agreed scope, reply and we will check it with you.\n\nThanks,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\nYour account is up to date and your service schedule continues as planned.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due {due_date}",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. It covers the pollution control work and service visits completed.\n\nIf you have already paid, thank you, and please ignore this note. If your accounts team needs a purchase order number or remittance details, reply and we will send them.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease arrange payment today. If something on the invoice is holding it up, such as a scope query or a missing PO, reply and tell us so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}), despite our earlier reminders.\n\nUnless it is paid within 7 days we will pause further work, including scheduled service visits and inspections, and may pass the debt to collection.\n\nIf there is a problem we do not know about, reply now and we will talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now and will come back to you shortly.",
+    "Could you send the site name or address so I can find the right file?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Good, that is sorted. Is there anything else on the site we can help with?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. The office is closed now. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Renewal coming up",
+  "body": {
+   "subject": "Your service contract renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour service contract with {company} renews on {renewal_date}.\n\nYour service visits for interceptors, bunds and extraction stay on the same schedule unless you tell us otherwise. Reply before then if you would like to change anything.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. We hope you get a day away from drains, tanks and interceptors.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "Would you review our work?",
+   "body": "Hello {name},\n\nWe hope the controls and servicing are keeping your site in good order. Would you take a minute to write a short review of working with {company}?\n\nOther yard, workshop and plant managers read reviews before they choose who to hire, so it helps us a lot.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after project",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for asking us to handle the pollution control work on your site. We hope it gave you what you needed.\n\nIf anything in the service record is unclear, or the regulator comes back with questions, reply and we will help.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. We will confirm your service schedule and the equipment we will look after, such as interceptors, bunds, valves and extraction.\n\nYou will have one named contact here. Reply to this email any time with questions.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed client",
+  "body": {
+   "subject": "Anything new on your sites?",
+   "body": "Hello {name},\n\nIt has been a while since we last worked together. If your site, drainage or storage has changed, we can reassess the risk and service what you have now.\n\nIf something is coming up, reply and we can have a short call about it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for working with us, {name}. Your service record will follow by email. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} maps drain and storage risk and services the controls that stop pollution leaving a site.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nJust following up on my last note. If you have interceptors or extraction due a service, we can take it on and keep the records ready for inspection.\n\nIf now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "missed",
+  "title": "Missed service visit",
+  "body": {
+   "body": "{company}: we could not complete today's service visit because {reason}. We will return on {date}."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf any of this affects your site, reply and we will explain what to do.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply to this email to book a site assessment or service visit.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Drawing issue",
+  "body": {
+   "body": "{company}: revision {rev} of {drawing} is now issued for {purpose}. Please use this revision from now on."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. We can adjust the visit frequency or the equipment covered to suit your site.\n\nReply here or ask for a call and we will go through it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for the enquiry. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nThe quote lists the equipment covered, the work included and how often we will visit.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Visit confirmed",
+  "body": {
+   "subject": "Your service visit is booked for {date}",
+   "body": "Hello {name},\n\nYour service visit is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\nPlease tell us before the day about site access, induction, PPE rules and anyone we should report to on arrival.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed visit",
+  "body": {
+   "subject": "We could not start your service visit today",
+   "body": "Hello {name},\n\nWe were booked to start your service visit at {time} today but could not get going on site.\n\nWould you like to book another date? Reply and let us know what works, and who will meet us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Regular servicing keeps your controls working and your records ready for inspection.\n\nBook a date that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Visit reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nPlease tell us before the day about site access, induction, PPE rules and anyone we should report to on arrival.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder, your service visit is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: our team will be with you at {time} today for your service visit."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "What does a site assessment cost? [Your fee or free policy.]",
+    "Do you service existing equipment? Yes. We can take over servicing of interceptors and extraction you already have.",
+    "How quickly can you respond to a spill? [Your emergency response hours and area.]",
+    "Do you supply spill kits? [Say whether you supply consumables.]",
+    "Where do you work? [Your area served.]"
+   ]
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_abatement_service_contracts",
+  "title": "Send: service contract and response times",
+  "body": {
+   "subject": "Your service contract summary from {company}",
+   "body": "Hello {name},\n\nHere is a summary of your pollution control service contract:\n\nClient site: {f:client}\nPlant covered: {f:unit_covered}\nBreakdown response (hours): {f:response_hours}\nService visits per year: {f:visits_per_year}\nAnnual value: {f:contract_value}\nRenewal date: {f:renewal_date}\n\nIf the plant breaks down, contact us and we will respond within the time above.\n\nIf anything is not right, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_discharge_consents",
+  "title": "Send: discharge consent",
+  "body": {
+   "subject": "Your discharge consent details from {company}",
+   "body": "Hello {name},\n\nHere are the details of your discharge consent that we hold on file:\n\nConsent number: {f:consent_number}\nExpiry date: {f:expiry}\nMax daily discharge (m3): {f:max_daily_discharge_m}\nConditions: {f:conditions}\n\nWe will remind you well before the expiry date so you have time to renew.\n\nIf anything is not right, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Stop pollution leaving your site before it costs you",
+   "body": "Hello {name},\n\nWe work with yards, workshops and plants that have drains, tanks or fumes to control. We assess your site and quote for the controls you actually need.\n\nWhat you get with us:\n- Drain and storage risk mapped: we trace where a spill would go and mark the weak points.\n- Controls sized to your site: interceptors, bunds, valves and extraction matched to your volumes.\n- Maintenance on a schedule: emptying, servicing and inspections logged for your records.\n- Staff ready for a spill: spill plans and toolbox talks your team can follow.\n\nReply any time with a question.\n\n{company}"
+  }
+ }
+]

@@ -1,0 +1,354 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for sporting goods order",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for your sporting goods order. It is due on {due_date}.\n\nYou can pay online with the link below. Please quote the invoice number with your payment.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Sporting goods payment received",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your account balance is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Sporting goods invoice due soon",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due {due_date}",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Sporting goods invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today. If the items, sizes or quantities invoiced do not match your delivery, reply and we will check.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on sporting goods invoice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause further work on your sporting goods orders and may pass the debt to collection.\n\nIf there is a problem with the invoice, reply today.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Sports gear replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking with production now.",
+    "Could you send your order number so I can look it up?",
+    "Sorry about this. Here is what we will do: ...",
+    "Good, that is sorted. Anything else on your gear order?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to buyer questions",
+  "body": {
+   "replies": [
+    "How are sporting goods priced? By product, materials and quantity. We send a written quote once we have reviewed your list. Guide prices: [your price range].",
+    "What is the minimum order per item? [Your minimum order quantity] per product and colour. Ask about a small club or shop run.",
+    "How long until goods are ready for our season? Usually [your lead time] after you test and approve samples, so plan back from your season start.",
+    "Can you meet competition specs? Tell us the spec and we will confirm whether we can meet it.",
+    "Where do you ship? To [your delivery area], packed by product and size. Freight terms are in the quote."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our sales office is closed now. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Agreement renewal coming up",
+  "body": {
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf you want to change products, sizes or season volumes before then, reply and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday note",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from all of us at {company}. We hope you have a good day.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How is the gear holding up?",
+   "body": "Hello {name},\n\nWould you write a short review of {company}? A line or two about quality, sizing and delivery before your season helps other buyers choose who to work with.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_club_bulk_orders",
+  "title": "Send: club bulk order",
+  "body": {
+   "subject": "Your club order from {company}",
+   "body": "Hello {name},\n\nHere are the details of your club order. Please check the branding before we start:\n\nClub: {f:club}\nItem: {f:item}\nDue date: {f:due_date}\nUnits: {f:units}\nBranding: {f:branding}\n\nIf anything looks wrong, reply and we will put it right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_product_recalls",
+  "title": "Send: recall update",
+  "body": {
+   "subject": "Recall update from {company}",
+   "body": "Hello {name},\n\nHere is the current status of the recall or field action:\n\nBatch: {f:lot}\nClass: {f:class}\nDate opened: {f:opened}\nUnits distributed: {f:units_distributed}\nUnits recovered: {f:units_recovered}\nRegulator notified: {f:regulator_notified}\n\nIf your stock counts differ from ours, reply and we will reconcile them.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_retailer_and_club_supply_agreements",
+  "title": "Send: supply agreement",
+  "body": {
+   "subject": "Your supply agreement from {company}",
+   "body": "Hello {name},\n\nHere are the key details of your retailer or club supply agreement:\n\nCustomer: {f:customer}\nContract type: {f:contract_type}\nContract value: {f:contract_value}\nStart date: {f:starts_on}\nEnd date: {f:ends_on}\nKey obligations: {f:key_terms}\nNotice period: {f:notice}\nCountersigned: {f:signed}\n\nIf anything does not match your copy, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_warranty_claims",
+  "title": "Send: warranty claim",
+  "body": {
+   "subject": "Your warranty claim from {company}",
+   "body": "Hello {name},\n\nHere is the outcome of your warranty claim:\n\nSerial: {f:serial}\nProduct: {f:component}\nDecision: {f:decision}\nClaim date: {f:claim_date}\nClaim value: {f:claim_value}\nRoot cause: {f:root_cause}\n\nIf you have questions about the decision, reply and we will explain.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after delivery",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for your order. We hope the gear arrived in time for your season and in the right sizes. If anything is not right, reply and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Your gear in stock before the season starts",
+   "body": "Hello {name},\n\nWe make sporting goods for sports brands, clubs and shops. Send your product list, and we will quote with samples and delivery planned for your season.\n\nWhat you get with us:\n- Season-based schedule: production planned back from your season start date.\n- Performance checks: weight, size and stitching checked to your spec.\n- Your brand and colours: logos, team colours and packaging.\n- Samples first: test samples for players or coaches.\n- Mixed orders: different products combined in one shipment.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new sports customer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for your first order with {company}. Your account manager will plan delivery back from your season start, and every batch is checked to your spec.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past customer",
+  "body": {
+   "subject": "Planning for next season?",
+   "body": "Hello {name},\n\nIt has been a while since your last order. If you are planning next season, send your product list now and we will plan delivery back from your start date.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for your sporting goods order, {name}. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a lead",
+  "body": {
+   "subject": "Sports gear for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} makes sporting goods for brands, clubs and shops, with production planned around your season. Would a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on your sports gear",
+   "body": "Hello {name},\n\nFollowing up on my last note about your sports gear. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly news",
+  "body": {
+   "subject": "Sporting goods news from {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nReply if you would like test samples of anything here.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Reply and we will include it in your next quote.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nDo you have any questions about quote {quote_no}? We can change materials, branding or quantities to fit your budget.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your sporting goods quote from {company}",
+   "body": "Hello {name},\n\nThank you for your enquiry. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to go ahead, and we will send test samples.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "Sample review booked for {date}",
+   "body": "Hello {name},\n\nYour sample review is booked for {date} at {time}. Add it to your calendar with the link below. Use the same link if you need to change it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed appointment",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had you booked for {time} today for your sample review. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nYour next {service} is due. Pick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder that your {service} is on {date} at {time}.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder, your sample review is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today for your sample review."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "dispatch",
+  "title": "Dispatch notice",
+  "body": {
+   "body": "{company}: sporting goods order {order_no} left our factory today. Expected delivery {eta}."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Ready to ship",
+  "body": {
+   "body": "{company}: sporting goods order {order_no} is packed and ready to ship on {date}."
+  }
+ }
+]

@@ -1,0 +1,355 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Park invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached. It covers the tickets, meals and extras on your park booking, and it is due on {due_date}.\n\nYou can pay online with the link below. If the visitor numbers or package do not match what you booked, reply and we will check it.\n\nThank you for choosing {company}."
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received for park booking",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\nYour tickets stay held for your visit day. We will send entry details closer to the date.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Park invoice due soon",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. Paying on time keeps your tickets and meal slots held for your group.\n\nIf you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Park invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today so we can keep your park tickets and meals held. If something on the invoice looks wrong, reply and we will sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on park invoice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will release the tickets and meal slots held for you and may pass the debt to collection. If there is a problem, reply now and we will talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies for park guests",
+  "body": {
+   "replies": [
+    "Thanks for getting in touch. I am checking this for you now.",
+    "Could you send your booking or ticket number so I can find your visit?",
+    "Sorry this happened on your day with us. Here is what we will do: ...",
+    "Glad that is sorted. Is there anything else you need before your visit?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Park visitor questions",
+  "body": {
+   "replies": [
+    "Are meals included in the package? [Your package meal terms].",
+    "Can we upgrade our tickets later? [Your upgrade options].",
+    "Is there a height limit on rides? Yes, each ride has its own: [your ride limits]. Check the ride list before you go.",
+    "What if we cannot come on our date? [Your date change and refund terms].",
+    "Do you offer accessibility support? [Your access services]. Tell us before your visit and we will have it ready."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Park out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Guest services is closed now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Park agreement renewal",
+  "body": {
+   "subject": "Your agreement with us renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf you would like to change visit dates, group sizes or the package before then, reply to this email and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting for park guest",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at the park wishes you a very happy birthday. We hope the year ahead has plenty of good days out in it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask a park guest for a review",
+  "body": {
+   "subject": "How was your day at {company}?",
+   "body": "Hello {name},\n\nThank you for spending the day with us. If you enjoyed the rides and shows, a short review would mean a lot to the park team.\n\nIf something let you down, reply and tell us. We read every message.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_group_bookings",
+  "title": "Send: group and school booking",
+  "body": {
+   "subject": "Your group booking at {company}",
+   "body": "Hello {name},\n\nHere are the details we hold for your group visit:\n\nGroup: {f:group}\nVisit date: {f:date}\nVisitors: {f:visitors}\nBooking type: {f:type}\nDeposit: {f:deposit}\n\nPlease check the visitor numbers. If anything has changed, reply to this email and we will update your tickets.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_lost_child_reports",
+  "title": "Send: lost child report",
+  "body": {
+   "subject": "Lost child report from {company}",
+   "body": "Hello {name},\n\nHere is the report our guest services team made during your visit:\n\nChild's name: {f:child_name}\nAge (years): {f:age}\nLast seen: {f:last_seen}\nReunited: {f:reunited}\n\nIf any detail is wrong, or you would like to talk to the team about what happened, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_pass_holder_ride_photo_consent",
+  "title": "Send: pass holder and ride photo consent",
+  "body": {
+   "subject": "Your ride photo consent at {company}",
+   "body": "Hello {name},\n\nHere is the consent we hold for your season pass and ride photos:\n\nPass holder: {f:person}\nConsent for: {f:purpose}\nGiven via: {f:captured_via}\nConsent date: {f:consent_date}\nConsent withdrawn: {f:withdrawn}\nPass holders covered: {f:pass_holders_covered}\n\nYou can change or withdraw this at any time. Just reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_ride_manufacturer_concession_contracts",
+  "title": "Send: ride supplier and concession contract",
+  "body": {
+   "subject": "Your contract details with {company}",
+   "body": "Hello {name},\n\nHere is a summary of the contract we hold with you at the park:\n\nManufacturer or concessionaire: {f:counterparty}\nAgreement: {f:agreement}\nKey terms (parts support, revenue share): {f:terms}\nStart date: {f:start_date}\nEnd date: {f:end_date}\nAnnual value: {f:annual_value}\n\nIf any of this does not match your copy, reply and we will check the signed agreement.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_season_pass_holders",
+  "title": "Send: season pass details",
+  "body": {
+   "subject": "Your season pass at {company}",
+   "body": "Hello {name},\n\nHere are the details of your season pass:\n\nPass number: {f:pass_number}\nPass tier: {f:pass_tier}\nExpires: {f:expiry}\nVisits so far: {f:visits}\n\nKeep your pass number handy at the gate. If anything looks wrong, reply and we will fix it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a park visit",
+  "body": {
+   "subject": "Thank you for visiting {company}",
+   "body": "Hello {name},\n\nThank you for booking your day at the park. We hope the rides, shows and food were everything you hoped for.\n\nIf anything was not right, reply any time and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "A whole day of rides and shows, planned for you",
+   "body": "Hello {name},\n\nWe welcome families, schools and companies to [your park]. Tell us your date and group size and we will put together a package with tickets, shows and meals in one place.\n\nWhat you get with us:\n- Tickets and meals in one price: [your meal options] included, so lunch holds no surprises.\n- Show times planned: We send the show and character schedule so you can plan your day.\n- Group seating for shows: Reserved seats for your group where available.\n- Company and school days: Private areas, a group welcome and [your corporate options].\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new park guest",
+  "body": {
+   "subject": "Your park visit with {company}",
+   "body": "Hello {name},\n\nThank you for booking your visit with {company}. If anyone in your group has allergies, access needs or a birthday on the day, tell us now and we will be ready for you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past park guest",
+  "body": {
+   "subject": "New at {company} since your last visit",
+   "body": "Hello {name},\n\nIt has been a while since your last day at the park. We have new rides, shows and events to show you, and we would love to welcome you back.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text after park visit",
+  "body": {
+   "body": "{company}: thanks for visiting the park, {name}. Reply here if you need anything after your day."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a group lead",
+  "body": {
+   "subject": "A park day idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} hosts company days, school trips and group visits with tickets, meals and show seating arranged together.\n\nWould a short call this week be useful to talk about a date?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Group lead follow-up",
+  "body": {
+   "subject": "Following up on a park day",
+   "body": "Hello {name},\n\nJust following up on my last note about a group day at the park. If now is not the right time, reply and I will check back later in the season.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly park news",
+  "body": {
+   "subject": "What is new at {company} this month",
+   "body": "Hello {name},\n\nHere is what is happening at the park this month: {news}.\n\nWe hope to see you soon.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal park offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}, so book your park day before then.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Park offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Group quote follow-up",
+  "body": {
+   "subject": "Any questions about your park quote?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no} for your park visit. We can change the date, numbers or meal options to suit your group.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Group quote sent",
+  "body": {
+   "subject": "Your park day quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking about a visit. Your quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to hold your date and tickets.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Park visit confirmed",
+  "body": {
+   "subject": "Your park visit is booked for {date}",
+   "body": "Hello {name},\n\nYour park visit is booked for {date}, with entry from {time}. Add it to your calendar with the link below. To change your date, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed park visit",
+  "body": {
+   "subject": "We missed you at the park today",
+   "body": "Hello {name},\n\nWe had your visit booked for {time} today but did not see you at the gate. Would you like to pick another date?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to plan another park day",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to plan your next {service} at the park. Choose a date that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Park visit reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please bring your tickets on your phone or printed.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Final group numbers",
+  "body": {
+   "body": "{company}: please confirm your final group numbers and any dietary needs for your park day on {date} by {cutoff}."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Park visit reminder",
+  "body": {
+   "body": "{company}: your park visit is tomorrow at {time} for {party_size}. Reply C to confirm or R to change."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at the park gates at {time} today."
+  }
+ }
+]

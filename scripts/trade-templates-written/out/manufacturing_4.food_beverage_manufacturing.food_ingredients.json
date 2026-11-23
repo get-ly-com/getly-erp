@@ -1,0 +1,344 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for ingredients",
+  "body": {
+   "subject": "Ingredient invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for the ingredients delivered to your factory. It is due on {due_date}.\n\nYou can pay online with the link below. If the bag count or batch numbers do not match your goods-in record, reply and we will check.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Ingredient payment received",
+  "body": {
+   "subject": "Payment received for {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Ingredient invoice due soon",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} due {due_date}",
+   "body": "Hello {name},\n\nA friendly reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf your accounts team has already paid it, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Ingredient invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today, or reply if there is a query, such as a short delivery or an out-of-spec batch.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on ingredient account",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have still not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause further work on your account and may pass the debt to collection.\n\nIf something is wrong, please reply today.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Ingredient team replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this with our technical team now.",
+    "Could you send your order number or delivery date so I can look it up?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Good, that is sorted. Anything else for your next ingredient delivery?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Ingredient customer questions",
+  "body": {
+   "replies": [
+    "What is the minimum ingredient order? Orders start at [your minimum order].",
+    "Which food safety certificates cover your ingredients? Our site holds [your certifications].",
+    "Can you blend to our recipe? Ask about [your blending service].",
+    "How soon can ingredients ship? Usually [your lead time] for stocked lines.",
+    "Do you deliver to our factory? We deliver to [your delivery area]. Send the address and your goods-in hours and we will include freight in the price."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Sales office closed reply",
+  "body": {
+   "body": "{company}: thanks for your message. The sales office is closed now. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Ingredient agreement renewal",
+  "body": {
+   "subject": "Your ingredient agreement renews {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf your specs, volumes or delivery pattern are changing, reply before then so we can plan sourcing and production.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday note to an ingredient customer",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from everyone at {company}, from the blending room to the technical team.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask an ingredient customer for a review",
+  "body": {
+   "subject": "How are our ingredients running?",
+   "body": "Hello {name},\n\nCould you take a minute to review {company}? A few words on spec consistency, documents and delivery help other food makers choose a supplier.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_customer_spec_sheets",
+  "title": "Send: customer spec sheet",
+  "body": {
+   "subject": "Your spec sheet from {company}",
+   "body": "Hello {name},\n\nHere are the agreed spec details for your ingredient:\n\nProduct: {f:product}\nSpec version: {f:spec_version}\nMoisture max (%): {f:moisture_max_percent}\nParticle size (um): {f:particle_size_um}\nSigned off: {f:signed_off}\n\nPlease check the limits and version. If anything is wrong, reply and we will put it right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_ingredient_supply_agreements",
+  "title": "Send: ingredient supply agreement",
+  "body": {
+   "subject": "Your ingredient agreement with {company}",
+   "body": "Hello {name},\n\nHere is a summary of your ingredient supply agreement with us:\n\nCustomer: {f:customer}\nContract type: {f:contract_type}\nAnnual value: {f:annual_value}\nStart date: {f:starts_on}\nExpiry date: {f:expires_on}\nScope and service levels: {f:key_terms}\nNotice period: {f:notice}\nSpecification ref: {f:spec_ref}\n\nPlease check the spec reference and dates. If anything is wrong, reply and we will put it right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_supplier_approvals",
+  "title": "Send: supplier approval record",
+  "body": {
+   "subject": "Your supplier approval with {company}",
+   "body": "Hello {name},\n\nThis is the approval record we hold for you as a supplier to our ingredient plant:\n\nSupplier: {f:supplier}\nMaterial supplied: {f:material}\nCertification scheme: {f:scheme}\nRisk rating: {f:risk}\nCertificate expiry: {f:cert_expiry}\nAudit or questionnaire score: {f:audit_score}\nApproved: {f:approved}\n\nPlease send your renewed certificate before the current one expires. If anything is wrong, reply and we will put it right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thanks after an ingredient order",
+  "body": {
+   "subject": "Thank you for your ingredient order",
+   "body": "Hello {name},\n\nThank you for your order. We hope everything arrived to spec, with the right paperwork.\n\nIf anything was not right, reply and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome for ingredient customers",
+  "body": {
+   "subject": "Ingredients that arrive to spec, batch after batch",
+   "body": "Hello {name},\n\nWe supply food makers and kitchens with flours, starches, spices and bases. Ask for samples and a price for your volumes.\n\nWhat you get:\n- A spec sheet with every sample, so you can check moisture, mesh or origin.\n- Orders scheduled to your production plan.\n- Bags, sacks or bulk to suit your line.\n- Every delivery linked to [your traceability records].\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome a new ingredient customer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for your first order. Your account manager will confirm lead times for each ingredient and pack.\n\nEvery delivery comes with its batch details and quality certificate.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed ingredient customer",
+  "body": {
+   "subject": "Ingredient supply for your next run",
+   "body": "Hello {name},\n\nIt has been a while since your last order with {company}. If you need ingredients again, reply with your specs and volumes and we will send samples and a quote.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Ingredient thank-you text",
+  "body": {
+   "body": "{company}: thanks for your ingredient order, {name}. If anything was not right, reply here."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to an ingredient prospect",
+  "body": {
+   "subject": "Ingredients for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} supplies flours, starches, spices and bases to spec for food makers and kitchens.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Follow-up to an ingredient prospect",
+  "body": {
+   "subject": "Following up on ingredient supply",
+   "body": "Hello {name},\n\nJust following up on my note about ingredient supply. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "governance",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Ingredient recall hold",
+  "body": {
+   "body": "{company}: please hold batch {batch} of {product}. Quarantine it, do not use it and wait for our instructions."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly ingredient news",
+  "body": {
+   "subject": "Ingredient news this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nReply if you want any of it on your next order.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal ingredient offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Reply to add it to your next delivery.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Ingredient offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Ingredient quote follow-up",
+  "body": {
+   "subject": "Any questions on quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether quote {quote_no} works for you. We can change specs, pack sizes or delivery schedule to suit.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Ingredient quote sent",
+  "body": {
+   "subject": "Your ingredient quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Ingredient delivery booked",
+  "body": {
+   "subject": "Your ingredient delivery is booked for {date}",
+   "body": "Hello {name},\n\nYour ingredient delivery is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed ingredient delivery",
+  "body": {
+   "subject": "We could not hand over your ingredients today",
+   "body": "Hello {name},\n\nWe were due with your ingredients at {time} today but could not complete the handover. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Choose a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Ingredient booking reminder",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Delivery reminder, day before",
+  "body": {
+   "body": "{company}: your ingredient delivery is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Delivery reminder, same day",
+  "body": {
+   "body": "{company}: your ingredient delivery arrives at {time} today."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "dispatch",
+  "title": "Ingredient order dispatched",
+  "body": {
+   "body": "{company}: order {order_no} left our ingredient plant today. Expected delivery {eta}."
+  }
+ }
+]

@@ -1,0 +1,415 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nPlease find invoice {invoice_no} for your child's care with us. The total is {total}, due on {due_date}.\n\nYou can pay online with the link below. If you think part of this should go to your insurer, reply and we will check it with you.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nWe received your payment of {amount} on {date} against invoice {invoice_no}.\n\nYour balance with us is now {balance}. Please keep this email as your receipt.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this email. If you have a question about the charges, reply and our billing team will go through them with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today using the link in the original invoice. If something on the invoice looks wrong, or you are waiting on your insurer, reply and tell us so we can help sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice before collection",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have still not received payment for invoice {invoice_no} ({total}).\n\nIf it is not paid within 7 days, we will pause non-urgent bookings and may pass the debt to a collection agency. Urgent care is not affected by this.\n\nIf there is a reason you cannot pay, please reply now so we can talk about it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Everyday replies",
+  "body": {
+   "replies": [
+    "Thank you, I am looking into this for you now.",
+    "Could you send your child's full name and date of birth, or their hospital number, so I can find the record?",
+    "Sorry for the trouble. Here is what we will do next: ...",
+    "Glad that is sorted. Is there anything else we can help with?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. This inbox is closed now and we will reply from {open_time}. If it is urgent, call your local emergency number."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Agreement renewal coming up",
+  "body": {
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf you would like to change the terms, the services covered or the contacts on file, reply before then and we will arrange a time to go through it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a very happy birthday. We hope it is a great day.\n\nWith best wishes,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for feedback",
+  "body": {
+   "subject": "How was your child's care with us?",
+   "body": "Dear {name},\n\nWe hope your child's recent visit or stay with us went well. Your feedback helps us improve care for the next family. It takes about a minute.\n\nIf something went wrong and you would like us to look into it, reply to this email and our patient services team will contact you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after your child's stay",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for trusting {company} with your child's care. We hope your child is settling back in at home.\n\nIf anything is not as you expected, or you have a question about your child's discharge letter or follow-up, reply any time and we will help.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new patient",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nThank you for registering your child with {company}. Before the first appointment, please complete the health history form and bring your child's red book or health record, and a list of any medicines they take.\n\nIf you have any access needs or need an interpreter, reply and tell us so we can plan for it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Check in with a past patient",
+  "body": {
+   "subject": "Checking in from {company}",
+   "body": "Hello {name},\n\nIt has been a while since your child's last appointment with us. If they are due a follow-up or a check, reply to this email and we will help you book it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Discharge note",
+  "body": {
+   "body": "{company}: your child was discharged on {date}. Follow-up appointment: {appointment}. Keep the discharge letter safe."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you for trusting us with your child's care, {name}. Reply here if you have a question about their follow-up."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a new contact",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} is a children's hospital, and we work with organisations like yours on paediatric referrals and shared care for children.\n\nWould a short call this week be useful? Reply with a time that suits you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Follow-up to a new contact",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nJust following up on my last note about working together. If now is not the right time, reply and I will check back in a few months.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf you have a question about any of these services, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal health offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply to this email to book or to ask what is included.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply to book. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Estimate follow-up",
+  "body": {
+   "subject": "Any questions about your estimate?",
+   "body": "Hello {name},\n\nI wanted to check whether you have any questions about estimate {quote_no}.\n\nIf you would like us to explain what is included, or to check your insurance cover against it, reply and we will go through it with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Estimate sent",
+  "body": {
+   "subject": "Your estimate from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Your estimate {quote_no} for {total} is attached and is valid until {valid_until}.\n\nIt lists the consultant, treatment, stay and follow-up included. Reply or click accept when you are ready to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Appointment confirmed",
+  "body": {
+   "subject": "Your child's appointment is booked for {date}",
+   "body": "Hello {name},\n\nYour child's appointment at {company} is booked on {date} at {time}.\n\nPlease bring your child's health record, any medicines they take and something to keep them busy while you wait. Add it to your calendar with the link below. If you need to change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed appointment",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nYour child was booked in with us at {time} today, but we did not see you.\n\nIf you still need the appointment, reply and we will find you another time. If you no longer need it, please tell us so the slot can go to someone else.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your {service}",
+   "body": "Dear {name},\n\nYour child's consultant asked to see them again, so it is time to book your {service}.\n\nChoose a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your child's {service} on {date} at {time}.\n\nPlease bring your child's health record and a list of their medicines. A favourite toy or snack can help with the wait.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Appointment reminder",
+  "body": {
+   "body": "{company}: your child's appointment is tomorrow at {time}. Reply C to confirm or call us to change it. Please arrive 10 minutes early."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today. Bring your child's health record."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Do I need a referral? For some departments, yes. Send the form anyway and we tell you what is needed for [your departments].",
+    "Can both parents come? Usually, yes. Our visitor policy is [your visitor policy].",
+    "What does it cost? It depends on the department and your cover. We confirm [your fees or insurance terms] before the visit.",
+    "Which ages do you see? We see children and young people from [your age range].",
+    "What if we need to cancel? Tell us as early as you can, ideally [your cancellation window] ahead, so another child can have the slot."
+   ]
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_breast_milk_traceability",
+  "title": "Send: breast milk feed record",
+  "body": {
+   "subject": "Your child's breast milk feed record from {company}",
+   "body": "Hello {name},\n\nHere is a record of the breast milk feed given to your baby at {company}:\n\nName band checked: {f:baby_label}\nMilk type: {f:milk_type}\nBottle label and time expressed: {f:bottle_label}\nDonor milk batch: {f:donor_batch}\nAmount (ml): {f:volume_ml}\nSecond checker: {f:second_checker}\nGiven on: {f:given_on}\n\nIf any detail looks wrong, tell the nurse looking after your baby or reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_child_records_requests",
+  "title": "Send: records request update",
+  "body": {
+   "subject": "Update on your request for your child's records",
+   "body": "Hello {name},\n\nHere is an update on the request for your child's records made to {company}:\n\nRequester: {f:requester}\nParental responsibility checked: {f:parental_responsibility_checked}\nChild able to consent for themselves: {f:gillick_competent}\nReceived on: {f:received_on}\nPages released: {f:pages_released}\nCompleted on: {f:completed_on}\n\nIf anything here is not right, or you need more, reply to this email and we will look at it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_clinic_bookings",
+  "title": "Send: clinic appointment",
+  "body": {
+   "subject": "Your child's clinic appointment from {company}",
+   "body": "Hello {name},\n\nHere are the details of your child's clinic appointment at {company}:\n\nChild: {f:child}\nClinic: {f:clinic}\nAppointment date: {f:appointment}\nParent or carer: {f:parent}\nInterpreter needed: {f:interpreter}\nWeeks on the waiting list: {f:wait_weeks}\n\nIf any detail is wrong, or you need to change the date, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_growth_charts",
+  "title": "Send: growth check",
+  "body": {
+   "subject": "Your child's growth check from {company}",
+   "body": "Hello {name},\n\nHere is a copy of your child's growth check from {company}, for your own records:\n\nMeasured on: {f:measured_on}\nWeight (kg): {f:weight_kg}\nHeight (cm): {f:height_cm}\nHead size (cm): {f:head_circumference_cm}\nPercentile: {f:percentile}\n\nIf any detail looks wrong, reply to this email and we will check it. If you have questions about what it means, please ask your child's consultant at your next appointment.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_immunisation_catch_up",
+  "title": "Send: vaccination record",
+  "body": {
+   "subject": "Your child's vaccination record from {company}",
+   "body": "Hello {name},\n\nHere is a record of the catch-up vaccination your child had at {company}. Please add it to their health record:\n\nVaccine: {f:vaccine}\nBatch number: {f:batch_number}\nWhere it was given: {f:site}\nGiven on: {f:given_on}\nDose number: {f:dose_number}\n\nIf any detail looks wrong, reply to this email and we will check it. If you have questions about what it means, please ask your child's consultant at your next appointment.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_medication_error_reports",
+  "title": "Send: medicine incident record",
+  "body": {
+   "subject": "Your child's medicine incident record from {company}",
+   "body": "Hello {name},\n\nAs we discussed, here is a written record of the medicine incident in your child's care at {company}:\n\nDrug: {f:drug}\nError type: {f:error_type}\nHarm: {f:harm}\nOccurred on: {f:occurred_on}\nDoses affected: {f:doses_affected}\n\nIf you have questions or would like to meet the team to talk about it, reply to this email and we will arrange a time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_paediatric_dose_calculator",
+  "title": "Send: medicine dose record",
+  "body": {
+   "subject": "Your child's medicine dose record from {company}",
+   "body": "Hello {name},\n\nHere is a record of how your child's medicine dose was worked out at {company}:\n\nDrug: {f:drug}\nFrequency: {f:frequency}\nRoute: {f:route}\nWeight used (kg): {f:weight_kg}\nDose (mg per kg): {f:dose_mg_per_kg}\n\nIf this does not match the label on your child's medicine, contact us or your pharmacist before the next dose.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_paediatric_early_warning_scores",
+  "title": "Send: early warning score",
+  "body": {
+   "subject": "Your child's early warning score from {company}",
+   "body": "Hello {name},\n\nHere is a copy of your child's early warning score from {company}, for your own records:\n\nAge band: {f:age_band}\nEscalated: {f:escalated}\nAction taken: {f:action_taken}\nRecorded on: {f:recorded_on}\nEarly warning (PEWS) score: {f:pews_score}\n\nIf any detail looks wrong, reply to this email and we will check it. If you have questions about what it means, please ask your child's consultant at your next appointment.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_parent_consent_forms",
+  "title": "Send: parent consent record",
+  "body": {
+   "subject": "Your child's consent record from {company}",
+   "body": "Hello {name},\n\nHere is a copy of the consent you gave for your child's procedure at {company}, for your own records:\n\nGuardian name: {f:guardian_name}\nRelationship: {f:relationship}\nProcedure: {f:procedure}\nConsent date: {f:consent_date}\nCopies given to you: {f:copies_issued}\n\nIf any detail looks wrong, reply to this email and we will check it. If you have questions about what it means, please ask your child's consultant at your next appointment.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_safeguarding_concerns",
+  "title": "Send: safeguarding concern",
+  "body": {
+   "subject": "Safeguarding concern summary from {company}",
+   "body": "Hello {name},\n\nHere is a summary of the safeguarding concern recorded at {company}:\n\nConcern type: {f:concern_type}\nRaised by: {f:raised_by}\nReferred to social care: {f:referred_to_social_care}\nRaised on: {f:raised_on}\nSiblings at risk: {f:siblings_at_risk}\n\nPlease reply to confirm you have received this, or to tell us if any detail needs correcting.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_specialised_services_contracts",
+  "title": "Send: specialised services contract",
+  "body": {
+   "subject": "Summary of our specialised services contract",
+   "body": "Hello {name},\n\nHere is a summary of our specialised services contract for your records:\n\nCommissioner: {f:commissioner}\nService (PICU, neonatal, paediatric cardiac): {f:service}\nContract type: {f:contract_type}\nContract value: {f:contract_value}\nExpiry date: {f:expires_on}\n\nIf any detail does not match your records, reply to this email and we will look at it together.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Care for your child, explained so you both understand",
+   "body": "Hello {name},\n\nThis is for parents of babies, children and teenagers who need a specialist opinion. Send a request, with or without a referral, and we will guide you from there.\n\nHow it works with us:\n- Staff who work with children every day: our doctors and nurses are [your qualifications] and used to examining and talking with young patients.\n- A parent close by: you stay with your child during examinations and, for stays, [your parent accommodation].\n- Play and calm spaces: waiting areas and rooms give children something to do while they wait.\n- Plain-language plans: you get a written plan after each visit, so you know what happens next and who to contact.\n\nReply any time if you have a question.\n\n{company}"
+  }
+ }
+]

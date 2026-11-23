@@ -1,0 +1,344 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for machine build",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for your machine, milestone or service work. It is due on {due_date}.\n\nYou can pay online with the link below. Please quote the invoice number and your purchase order.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Machine payment received",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Build invoice due soon",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} due {due_date}",
+   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf it has already gone through, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Build invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is {days_overdue} days overdue.\n\nPlease pay today. If it is waiting on a milestone sign-off or a query about the invoice, reply and we will sort it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on machine invoice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause further work and may pass the debt to collection.\n\nIf there is a problem, please reply today.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Machine builder replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this with our engineering team now.",
+    "Could you send the machine serial number or your purchase order so I can find it?",
+    "Sorry the machine is causing trouble. Here is what we will do: ...",
+    "Glad the machine is back in production. Anything else?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Machine build questions",
+  "body": {
+   "replies": [
+    "How much does a machine cost? It depends on part size, automation level and tooling. You get a fixed written quote once we have seen your drawings. Typical ranges: [your price range].",
+    "How long until the machine is on our floor? Standard builds take [your lead time]. Custom machines are scheduled in the proposal with milestone dates.",
+    "Can you retrofit our existing machines? Often, yes. Send the model and photos and we will say whether a retrofit or a new build makes more sense.",
+    "Do you install outside [your region]? We deliver and commission in [your service area]. Ask us about other locations.",
+    "What support do we get after handover? [Your warranty terms], remote help and on-site service visits from [your service team]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for getting in touch. We are closed now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Service contract renewal",
+  "body": {
+   "subject": "Your service contract renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf you have added machines, changed shifts or want a different service level, reply before then and we will adjust it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday note",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company}, from the design office to the assembly floor, wishes you a happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Review after commissioning",
+  "body": {
+   "subject": "How is the machine running?",
+   "body": "Hello {name},\n\nNow your machine is in production, would you write a short review of {company}? Tell others how the build, install and support went.\n\nIt helps a smaller machine builder a lot.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_customer_site_acceptance",
+  "title": "Send: site acceptance record",
+  "body": {
+   "subject": "Site acceptance record for {f:serial_no}",
+   "body": "Hello {name},\n\nHere is the site acceptance record for your machine:\n\nCustomer: {f:customer}\nSerial number: {f:serial_no}\nPunch items: {f:punch_items}\nSigned off: {f:signed_off}\n\nWe will work through any open punch items with you. If a detail is wrong, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_machine_sale_and_service_contracts",
+  "title": "Send: machine sale and service contract",
+  "body": {
+   "subject": "Your machine contract details from {company}",
+   "body": "Hello {name},\n\nHere is a summary of your machine sale and service contract:\n\nCustomer: {f:customer}\nContract type: {f:contract_type}\nAnnual value: {f:annual_value}\nEffective from: {f:effective_from}\nExpiry date: {f:expires_on}\nScope and service levels: {f:key_terms}\nNotice period: {f:notice}\nAcceptance terms: {f:acceptance_terms}\n\nPlease check it against your signed copy and reply if anything differs.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_warranty_claims",
+  "title": "Send: machine warranty claim",
+  "body": {
+   "subject": "Warranty claim update for {f:serial}",
+   "body": "Hello {name},\n\nHere is the status of your warranty claim:\n\nSerial: {f:serial}\nComponent: {f:component}\nDecision: {f:decision}\nClaim date: {f:claim_date}\nClaim value: {f:claim_value}\nRoot cause: {f:root_cause}\n\nIf you would like our engineer to explain the finding, reply and we will arrange a call.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after handover",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for choosing us to build your machine. We hope it is hitting the numbers you need.\n\nIf anything is not right, reply any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "A machine that hits your cycle time on your parts",
+   "body": "Hello {name},\n\nWe build machines for plant and production managers adding capacity or replacing a worn line. Send drawings and volumes, and we size the machine to your parts, not a catalogue.\n\nWhat you get with us:\n- Sized to your parts: we review drawings, materials and tolerances before proposing spindle, stroke and tooling.\n- Cycle time agreed up front: the proposal states the target and how it is checked at acceptance.\n- Factory acceptance test: see the machine run your sample parts before it ships.\n- Spares list from day one: wear parts on your shelf, not on order.\n- Install and training: we commission on your floor and train operators and maintenance staff.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new customer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for your first order with {company}. Your project manager will confirm the build schedule, milestones and the documents that come with your machine.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed plant",
+  "body": {
+   "subject": "Any new lines or upgrades planned?",
+   "body": "Hello {name},\n\nIt has been a while since your last project with {company}. If you are planning more capacity, a retrofit or a replacement line, send us the details.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you for your order, {name}. Reply here if the machine needs anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a plant",
+  "body": {
+   "subject": "An idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} designs and builds production machines sized to the parts a plant actually makes.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on my note",
+   "body": "Hello {name},\n\nJust following up. If you are not ready to look at new machinery yet, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly machine news",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nWhat is new at {company} this month: {news}.\n\nReply if you would like to talk about any of it for your plant.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal machine offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nOffer ends {end_date}. Reply with your drawings or machine details for a quote.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Proposal follow-up",
+  "body": {
+   "subject": "Questions on quote {quote_no}?",
+   "body": "Hello {name},\n\nDid you have any questions on quote {quote_no}? If the scope, tooling or cycle time needs to change, I can revise it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Machine quote sent",
+  "body": {
+   "subject": "Your machine quote from {company}",
+   "body": "Hello {name},\n\nThank you for sending your details. Quote {quote_no} for {total} is attached and valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Visit or test booked",
+  "body": {
+   "subject": "Booked for {date}",
+   "body": "Hello {name},\n\nYour booking with us is confirmed for {date} at {time}. Add it to your calendar with the link below, and use the same link if you need to change it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed visit",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had you booked for {time} today but did not manage to meet. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Machine service due",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nYour machine is due its next {service}. Pick a time that suits your production schedule here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Visit reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf the machine cannot be stopped then, reply and we will find another slot.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder the day before",
+  "body": {
+   "body": "{company}: reminder of your booking tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: our engineer will be with you at {time} today."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "dispatch",
+  "title": "Machine dispatched",
+  "body": {
+   "body": "{company}: your machine for order {order_no} left our works today. Expected delivery {eta}."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Machine crated and ready",
+  "body": {
+   "body": "{company}: your machine for order {order_no} is crated and ready to ship on {date}."
+  }
+ }
+]

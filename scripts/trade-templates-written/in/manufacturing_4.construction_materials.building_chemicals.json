@@ -87,6 +87,15 @@
   "module_key": "chat"
  },
  {
+  "key": "pack_message",
+  "body": {
+   "body": "{company}: the updated safety data sheet for {product} is attached."
+  },
+  "kind": "sms",
+  "title": "Safety data sheet",
+  "module_key": "compliance"
+ },
+ {
   "key": "renewal_due",
   "body": {
    "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}. Reply if you would like to change anything before then.",
@@ -114,6 +123,26 @@
   },
   "kind": "email",
   "title": "Ask for a review",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_dangerous_goods_shipments",
+  "body": {
+   "body": "Hello {name},\n\nHere are the details of your dangerous goods shipments with us:\n\nUN number: {f:un_number}\nClass: {f:class}\nPacking group: {f:packing_group}\nMode: {f:mode}\nShip date: {f:ship_date}\nShipped (kg): {f:kg}\nDGSA checked: {f:dgsa_checked}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+   "subject": "Your dangerous goods shipments details from {company}"
+  },
+  "kind": "email",
+  "title": "Send: dangerous goods shipments",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_site_technical_support",
+  "body": {
+   "body": "Hello {name},\n\nHere are the details of your site technical support with us:\n\nContractor: {f:contractor}\nProduct: {f:product}\nVisit date: {f:visit_date}\nBags used: {f:bags_used}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+   "subject": "Your site technical support details from {company}"
+  },
+  "kind": "email",
+  "title": "Send: site technical support",
   "module_key": "crm"
  },
  {
@@ -300,34 +329,5 @@
   "kind": "sms",
   "title": "Dispatch notice",
   "module_key": "supply_chain"
- },
- {
-  "key": "pack_message",
-  "body": {
-   "body": "{company}: the updated safety data sheet for {product} is attached."
-  },
-  "kind": "sms",
-  "title": "Safety data sheet",
-  "module_key": "compliance"
- },
- {
-  "key": "send_dangerous_goods_shipments",
-  "body": {
-   "body": "Hello {name},\n\nHere are the details of your dangerous goods shipments with us:\n\nUN number: {f:un_number}\nClass: {f:class}\nPacking group: {f:packing_group}\nMode: {f:mode}\nShip date: {f:ship_date}\nShipped (kg): {f:kg}\nDGSA checked: {f:dgsa_checked}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
-   "subject": "Your dangerous goods shipments details from {company}"
-  },
-  "kind": "email",
-  "title": "Send: dangerous goods shipments",
-  "module_key": "crm"
- },
- {
-  "key": "send_site_technical_support",
-  "body": {
-   "body": "Hello {name},\n\nHere are the details of your site technical support with us:\n\nContractor: {f:contractor}\nProduct: {f:product}\nVisit date: {f:visit_date}\nBags used: {f:bags_used}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
-   "subject": "Your site technical support details from {company}"
-  },
-  "kind": "email",
-  "title": "Send: site technical support",
-  "module_key": "crm"
  }
 ]

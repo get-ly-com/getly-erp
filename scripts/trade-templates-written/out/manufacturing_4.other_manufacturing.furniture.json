@@ -1,0 +1,411 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for furniture order",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for the furniture we made and supplied for you. It is due on {due_date}.\n\nYou can pay online with the link below. Please quote the invoice number so we can match it to your project.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Furniture payment received",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Furniture invoice due soon",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nJust a reminder that invoice {invoice_no} for {total} falls due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this note.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Furniture invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease arrange payment today. If the pieces or quantities on the invoice do not match what was delivered to site, reply and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on furniture invoice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause further work on your furniture orders and may pass the debt to collection.\n\nIf something is holding payment up, reply today so we can talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Furniture workshop replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this with the workshop now.",
+    "Could you send your order or project number so I can find the pieces?",
+    "Sorry about this. Here is how we will put it right: ...",
+    "Good, that is sorted. Is there anything else on the order I can help with?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Furniture buyer questions",
+  "body": {
+   "replies": [
+    "How is a furniture order priced? It depends on the materials, the finish and how many pieces you need. We send a written quote once we have reviewed your schedule. Guide prices: [your price range].",
+    "What is the smallest order you make? [Your minimum order quantity] per design. A trial batch for a showroom or a single floor is often possible, so ask.",
+    "How long does a run take? Usually [your lead time] from the day you sign off the prototype and finish samples.",
+    "Can you make a design we already use? Yes, from your own drawings or from designs you hold the rights to.",
+    "Do you deliver to the fit-out site? We deliver to [your delivery area], packed and labelled by room or floor. Freight terms are set out in the quote."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Workshop closed reply",
+  "body": {
+   "body": "{company}: thanks for your message. The workshop office is closed now. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Supply agreement renewal",
+  "body": {
+   "subject": "Your furniture supply agreement renews {renewal_date}",
+   "body": "Hello {name},\n\nYour furniture supply agreement with {company} renews on {renewal_date}.\n\nIf you want to change ranges, finishes or volumes before then, reply to this email and we will go through it with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday note",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone in the workshop and office at {company} wishes you a very happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How did your furniture turn out?",
+   "body": "Hello {name},\n\nNow that your pieces are in place, would you write a short review of working with {company}? A few lines about the build quality and delivery help other buyers choose a workshop.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_custom_furniture_orders",
+  "title": "Send: custom furniture order",
+  "body": {
+   "subject": "Your custom furniture order from {company}",
+   "body": "Hello {name},\n\nHere is a summary of your custom furniture order:\n\nCustomer: {f:customer}\nItem: {f:item}\nFabric or finish: {f:fabric_or_finish}\nDelivery date: {f:delivery_date}\nUnits: {f:units}\n\nPlease check the finish and quantities. If anything is wrong, reply and we will correct it before we cut.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_retailer_and_contract_supply_agreements",
+  "title": "Send: supply agreement",
+  "body": {
+   "subject": "Your supply agreement details from {company}",
+   "body": "Hello {name},\n\nHere are the main points of your retailer or contract supply agreement with us:\n\nCustomer: {f:customer}\nContract type: {f:contract_type}\nContract value: {f:contract_value}\nStart date: {f:starts_on}\nRenewal due: {f:renewal_due}\nKey terms and service levels: {f:key_terms}\nNotice period: {f:notice}\nExecuted copy held: {f:signed}\n\nIf any of this does not match your copy, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_timber_chain_of_custody",
+  "title": "Send: timber chain of custody",
+  "body": {
+   "subject": "Timber chain of custody record from {company}",
+   "body": "Hello {name},\n\nHere is the chain of custody record for the timber used in your furniture:\n\nSupplier: {f:supplier}\nSpecies: {f:species}\nClaim: {f:claim}\nReceipt date: {f:receipt_date}\nVolume (m3): {f:m_three}\nDue diligence done: {f:eudr_ok}\n\nIf you need anything else for your own records, reply and we will send it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_warranty_claims",
+  "title": "Send: furniture warranty claim",
+  "body": {
+   "subject": "Your furniture warranty claim from {company}",
+   "body": "Hello {name},\n\nHere is where your warranty claim stands:\n\nSerial: {f:serial}\nProduct: {f:component}\nDecision: {f:decision}\nClaim date: {f:claim_date}\nClaim value: {f:claim_value}\nRoot cause: {f:root_cause}\n\nIf you see it differently, reply and we will look at it again.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after delivery",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for your furniture order. We hope every piece arrived as you approved it. If a finish, joint or fitting is not right, reply and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Furniture that arrives on time and matches the sample",
+   "body": "Hello {name},\n\nWe make furniture for hotel, office and retail fit-outs and for furniture brands. Send us your schedule and we will quote each piece with materials, finish samples and delivery dates.\n\nHow we work:\n- Prototype first: we build a sample piece for you to approve before the full run.\n- Finish control: every batch is checked against your approved timber, veneer, fabric and colour samples.\n- Joinery that lasts: frames and joints made for contract use, not just the showroom.\n- Packed for the site: pieces labelled by room or floor so installers can place them quickly.\n- Delivery plan: shipments timed to your fit-out programme.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new furniture client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for placing your first furniture order with {company}. Your account manager will confirm the lead times with you, and every delivery comes with its batch and quality certificate.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past client",
+  "body": {
+   "subject": "New ranges and finishes at {company}",
+   "body": "Hello {name},\n\nIt has been a while since your last furniture order with us. We have new designs and finishes in the workshop, and we would be glad to quote your next project.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for your furniture order, {name}. Reply here if anything needs attention."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a lead",
+  "body": {
+   "subject": "Furniture for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} makes contract furniture for fit-outs like this, from prototype to site delivery. Would a short call this week help?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on your furniture project",
+   "body": "Hello {name},\n\nI am following up on my last note about furniture for your project. If the timing is wrong, reply and I will get back in touch later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "ecommerce",
+  "kind": "email",
+  "key": "abandoned",
+  "title": "Pieces left in basket",
+  "body": {
+   "subject": "Your furniture is still in your basket",
+   "body": "Hello {name},\n\nThe pieces you chose are saved in your basket. You can finish your order here: {basket_link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "ecommerce",
+  "kind": "email",
+  "key": "order_confirm",
+  "title": "Online furniture order confirmed",
+  "body": {
+   "subject": "Furniture order {order_no} is confirmed",
+   "body": "Hello {name},\n\nThank you for your furniture order. We will let you know as soon as it leaves the workshop.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "ecommerce",
+  "kind": "email",
+  "key": "shipped",
+  "title": "Furniture on its way",
+  "body": {
+   "subject": "Your furniture is on its way",
+   "body": "Hello {name},\n\nOrder {order_no} has left the workshop. You can track the delivery here: {tracking_link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "arrived",
+  "title": "Fitter arrived",
+  "body": {
+   "body": "{company}: {technician} has arrived to deliver and fit your furniture."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "done",
+  "title": "Fitting done, rate us",
+  "body": {
+   "body": "{company}: your furniture is in place. Thank you, {name}. How did we do? {link}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "on_way",
+  "title": "Fitter on the way",
+  "body": {
+   "body": "{company}: {technician} is on the way with your furniture and should arrive around {eta}."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Delivery slot",
+  "body": {
+   "body": "{company}: your furniture will be delivered on {date} between {from} and {to}."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly workshop news",
+  "body": {
+   "subject": "This month in the {company} workshop",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf any of it suits a project you have coming up, reply and we will send samples.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply if you would like a quote.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Questions about furniture quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you have any questions about quote {quote_no}. We can change materials, finishes or quantities to fit your budget and programme.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Furniture quote sent",
+  "body": {
+   "subject": "Your furniture quote from {company}",
+   "body": "Hello {name},\n\nThank you for sending your schedule. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to go ahead, and we will book the prototype.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Visit booked",
+  "body": {
+   "subject": "Your workshop visit is booked for {date}",
+   "body": "Hello {name},\n\nYour visit is booked for {date} at {time}. Add it to your calendar with the link below. If you need to change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed visit",
+  "body": {
+   "subject": "Sorry we missed you today",
+   "body": "Hello {name},\n\nWe had you booked for {time} today to review your furniture. Would you like to pick another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service} with us. Choose a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Visit reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} with us on {date} at {time}.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder, your furniture review is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today for your furniture review."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "dispatch",
+  "title": "Dispatch notice",
+  "body": {
+   "body": "{company}: furniture order {order_no} left our workshop today. Expected delivery {eta}."
+  }
+ }
+]

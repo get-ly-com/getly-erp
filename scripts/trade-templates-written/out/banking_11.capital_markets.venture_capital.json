@@ -1,0 +1,373 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Fund fees invoice",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} covers fund fees. It is due on {due_date}.\n\nYou can pay online with the link below. If your finance team needs a purchase order number or a different billing entity on the invoice, reply and we will reissue it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no} for fund fees. The balance on your investor account is now {balance}.\n\nKeep this email for your records. Thank you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Fee reminder (friendly)",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total} (fund fees) is due on {due_date}.\n\nIf your accounts team has already paid it, thank you and please ignore this note.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Fee reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease arrange payment today. If something on the invoice is wrong or a query is holding it up, reply and tell us so we can sort it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on fees",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days we will pause non-essential investor services and may pass the debt to collection. If there is a dispute, reply now so we can deal with it first.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now and will come back to you shortly.",
+    "Could you send your company name so I can find the right record?",
+    "Sorry for the trouble. Here is what we will do next: ...",
+    "Good, that is now sorted. Is there anything else you need from us today?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "What stage do you invest in? [Your stage and cheque size].",
+    "Do you sign NDAs? Generally not at first contact. Share only what you are comfortable sharing.",
+    "Does sending my pitch give you any rights over my company? No. A pitch creates no obligation on either side. Any investment depends on due diligence and a signed term sheet.",
+    "When will I hear back? We reply to every pitch [within 10 working days], even when it is not a fit."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our team is offline now. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Agreement renewal coming up",
+  "body": {
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf you want to change the scope, the contacts we hold or anything else before then, reply to this email and we will arrange it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. Thank you for letting us be part of your company.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for feedback",
+  "body": {
+   "subject": "How did we do?",
+   "body": "Hello {name},\n\nWould you take a minute to tell us how your pitch to us went? Honest feedback, good or bad, helps us improve and helps other founders decide whether we are right for them.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after Pitch meeting",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for pitching your company to us. We hope it went as you expected.\n\nIf anything was not right, reply to this email and we will look at it straight away.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in our words",
+  "body": {
+   "subject": "Funding from investors who read your deck and reply",
+   "body": "Hello {name},\n\nThank you for your interest in {company}. We back founders at [your stage] in [your sectors].\n\nHere is what we offer:\n- A reply to every pitch, even when it is a no.\n- Partners with operating backgrounds in [your sectors].\n- Help after the cheque: introductions to customers, hires and next-round investors.\n\nSend your pitch and we will respond either way. Reply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new Founder",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nWelcome to {company}. We are glad to be backing you. Your partner will be in touch to agree how and when you share updates.\n\nPlease keep your login private. We will never ask for your password or one-time codes by email, text or phone.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed Founder",
+  "body": {
+   "subject": "It has been a while, from {company}",
+   "body": "Hello {name},\n\nIt has been a while since we last spoke. If your company has moved on or you are raising again, we would like to hear how things are going.\n\nIf it would help to talk, reply and we will set up a short call.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you for pitching to us, {name}. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a prospect",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} helps founders with early-stage funding.\n\nWould a short call this week be useful? If not, no reply is needed.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Prospect follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nI am following up on my last note about early-stage funding. If now is not the right time, reply and I will check back later in the year.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "finance",
+  "kind": "sms",
+  "key": "instalment",
+  "title": "Instalment reminder",
+  "body": {
+   "body": "{company}: your fee instalment of {amount} is due on {due_date}. Please make sure funds are in place."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly portfolio update",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is this month's portfolio update from {company}: {news}.\n\nFounders in our portfolio can reply to ask for any introduction mentioned. Reply if you would like to discuss any of it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Time-limited offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis runs until {end_date}. Full details are on our website.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Deal status update",
+  "body": {
+   "body": "{company}: weekly update on our conversation about your round: {summary}. Reply with any questions."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Term sheet follow-up",
+  "body": {
+   "subject": "Any questions about your term sheet?",
+   "body": "Hello {name},\n\nI wanted to check whether you or your colleagues have questions about term sheet {quote_no}.\n\nIf the scope needs to change to fit what you need, tell me and I will revise it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Term sheet sent",
+  "body": {
+   "subject": "Your term sheet from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Term sheet {quote_no} for {total} is attached and is valid until {valid_until}.\n\nIt sets out the main terms of our proposed investment, subject to due diligence. Reply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Pitch meeting confirmed",
+  "body": {
+   "subject": "Your pitch meeting is booked for {date}",
+   "body": "Hello {name},\n\nYour pitch meeting is booked for {date} at {time}. Please bring your deck and latest metrics. Twenty minutes of pitch and the rest for questions works well.\n\nAdd it to your calendar with the link below. To change the time, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed pitch meeting",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had your pitch meeting booked for {time} today but could not connect with you.\n\nWould you like to book another time? Reply and we will find a slot that works.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. A regular catch-up with your partner is the time to ask for introductions and help.\n\nPick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Pitch meeting reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please bring your deck and latest metrics. Twenty minutes of pitch and the rest for questions works well.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your pitch meeting is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: speaking with you at {time} today for your pitch meeting."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_deal_flow",
+  "title": "Send: deal record",
+  "body": {
+   "subject": "Your company record from {company}",
+   "body": "Hello {name},\n\nHere is the record we hold for your company after your introduction to us.\n\nStartup: {f:startup}\nStage: {f:stage}\nSector: {f:sector}\nSource: {f:source}\nFirst meeting: {f:first_meeting}\nRound size: {f:round_size}\n\nIf your stage, sector or round size has changed, reply so we review the right details.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_founder_updates",
+  "title": "Send: founder update received",
+  "body": {
+   "subject": "We received your update",
+   "body": "Hello {name},\n\nThank you for your update. Here are the key figures we have recorded.\n\nStartup: {f:startup}\nReceived on: {f:received}\nRunway months: {f:runway_months}\nMonthly burn: {f:monthly_burn}\nMRR: {f:mrr}\n\nIf any figure is wrong, reply with the correct one. Your partner will be in touch if there is anything to discuss.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_investor_kyc",
+  "title": "Send: limited partner checks result",
+  "body": {
+   "subject": "Your investor checks from {company}",
+   "body": "Hello {name},\n\nHere is the result of the identity and accreditation checks on your commitment to the fund.\n\nInvestor: {f:investor}\nAccredited: {f:accredited}\nApproved on: {f:approved}\nCommitment: {f:commitment}\n\nIf we need further documents we will ask by secure message. Reply if any details are wrong.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_lp_side_letters_terms",
+  "title": "Send: side letter terms",
+  "body": {
+   "subject": "Your side letter terms from {company}",
+   "body": "Hello {name},\n\nHere is the record of the side letter terms agreed with you as a limited partner.\n\nLimited partner: {f:lp}\nTerm: {f:term}\nSigned on: {f:signed_on}\nCommitment: {f:commitment}\n\nPlease check this against your signed copy. If anything differs, reply and we will review it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_pitch_meetings",
+  "title": "Send: pitch meeting summary",
+  "body": {
+   "subject": "Your pitch meeting summary from {company}",
+   "body": "Hello {name},\n\nThank you for meeting us. Here is a summary of the pitch meeting and the agreed next step.\n\nStartup: {f:startup}\nMeeting date: {f:meeting_date}\nStage: {f:stage}\nPartner: {f:partner}\nRound size: {f:ask}\nNext step: {f:next_step}\n\nIf we have recorded anything wrongly, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_term_sheets",
+  "title": "Send: term sheet summary",
+  "body": {
+   "subject": "Term sheet summary from {company}",
+   "body": "Hello {name},\n\nHere is a summary of the main terms in the signed term sheet.\n\nStartup: {f:startup}\nLiquidation preference: {f:liquidation_preference}\nSigned on: {f:signed}\nPre money valuation: {f:pre_money_valuation}\nInvestment: {f:investment}\n\nThe full term sheet is the document that counts. Please share this with your lawyer and reply with any questions.\n\n{company}"
+  }
+ }
+]

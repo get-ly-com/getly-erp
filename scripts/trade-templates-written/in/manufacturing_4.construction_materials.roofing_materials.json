@@ -118,6 +118,36 @@
   "module_key": "crm"
  },
  {
+  "key": "send_merchant_and_contractor_agreements",
+  "body": {
+   "body": "Hello {name},\n\nHere are the details of your merchant and contractor agreements with us:\n\nCustomer: {f:customer}\nContract type: {f:contract_type}\nAnnual value: {f:annual_value}\nStart date: {f:starts_on}\nEnd date: {f:ends_on}\nKey obligations: {f:key_terms}\nNotice period: {f:notice}\nSigned by both parties: {f:signed}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+   "subject": "Your merchant and contractor agreements details from {company}"
+  },
+  "kind": "email",
+  "title": "Send: merchant and contractor agreements",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_project_roof_takeoffs",
+  "body": {
+   "body": "Hello {name},\n\nHere are the details of your project roof takeoffs with us:\n\nCustomer: {f:customer}\nProduct: {f:product}\nRoof area (m²): {f:roof_area_m}\nDelivered: {f:delivered}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+   "subject": "Your project roof takeoffs details from {company}"
+  },
+  "kind": "email",
+  "title": "Send: project roof takeoffs",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_warranty_claims",
+  "body": {
+   "body": "Hello {name},\n\nHere are the details of your warranty claims with us:\n\nSerial: {f:serial}\nProduct: {f:component}\nDecision: {f:decision}\nClaim date: {f:claim_date}\nClaim value: {f:claim_value}\nRoot cause: {f:root_cause}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+   "subject": "Your warranty claims details from {company}"
+  },
+  "kind": "email",
+  "title": "Send: warranty claims",
+  "module_key": "crm"
+ },
+ {
   "key": "thank_you",
   "body": {
    "body": "Hello {name},\n\nThank you for your order. We hope everything was as you expected. Reply any time if not.",
@@ -310,35 +340,5 @@
   "kind": "sms",
   "title": "Certificate sent",
   "module_key": "supply_chain"
- },
- {
-  "key": "send_merchant_and_contractor_agreements",
-  "body": {
-   "body": "Hello {name},\n\nHere are the details of your merchant and contractor agreements with us:\n\nCustomer: {f:customer}\nContract type: {f:contract_type}\nAnnual value: {f:annual_value}\nStart date: {f:starts_on}\nEnd date: {f:ends_on}\nKey obligations: {f:key_terms}\nNotice period: {f:notice}\nSigned by both parties: {f:signed}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
-   "subject": "Your merchant and contractor agreements details from {company}"
-  },
-  "kind": "email",
-  "title": "Send: merchant and contractor agreements",
-  "module_key": "crm"
- },
- {
-  "key": "send_project_roof_takeoffs",
-  "body": {
-   "body": "Hello {name},\n\nHere are the details of your project roof takeoffs with us:\n\nCustomer: {f:customer}\nProduct: {f:product}\nRoof area (m²): {f:roof_area_m}\nDelivered: {f:delivered}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
-   "subject": "Your project roof takeoffs details from {company}"
-  },
-  "kind": "email",
-  "title": "Send: project roof takeoffs",
-  "module_key": "crm"
- },
- {
-  "key": "send_warranty_claims",
-  "body": {
-   "body": "Hello {name},\n\nHere are the details of your warranty claims with us:\n\nSerial: {f:serial}\nProduct: {f:component}\nDecision: {f:decision}\nClaim date: {f:claim_date}\nClaim value: {f:claim_value}\nRoot cause: {f:root_cause}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
-   "subject": "Your warranty claims details from {company}"
-  },
-  "kind": "email",
-  "title": "Send: warranty claims",
-  "module_key": "crm"
  }
 ]

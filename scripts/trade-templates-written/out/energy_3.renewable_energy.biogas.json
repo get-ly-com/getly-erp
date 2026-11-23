@@ -1,0 +1,343 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nPlease find invoice {invoice_no} for feedstock taken in this period. The total is {total}, due on {due_date}.\n\nYou can pay online with the link below. If anything on the invoice looks wrong, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. The balance on your account is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you, and please ignore this note.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if there is a problem with the invoice so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have still not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days, we will pause further collections and intake and may pass the debt to collection.\n\nIf there is a reason you cannot pay, reply now and we will talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Usage alert",
+  "body": {
+   "body": "{company}: feedstock from your site this month is {pct}% above your usual volume. Reply if this is expected so we can plan intake."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this with the plant team now.",
+    "Could you send your site name or waste transfer note number so I can check?",
+    "Sorry for the trouble. Here is what we will do: [steps].",
+    "Good, that is sorted. Anything else about collections or digestate?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Will it smell? Sealed digesters keep odour down. We explain the odour controls in the design.",
+    "What permits are needed? It depends on [your environmental authority]. We help you prepare the applications.",
+    "What does it cost? It depends on feedstock volume, plant size and how you use the gas. We give you a written figure once we have your details. Typical work starts from [your starting price].",
+    "Which area do you cover? We work across [your service area]. If your site is outside it, tell us and we will say honestly whether we can help."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. The office is closed now. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Renewal coming up",
+  "body": {
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour feedstock agreement with {company} renews on {renewal_date}. If your volumes, waste types or gate fee need reviewing, reply before then.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How did we do?",
+   "body": "Hello {name},\n\nWould you take a minute to say how working with {company} on your organic waste has gone? It helps other farms and food businesses choose.\n\nThank you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_digestate_removal",
+  "title": "Send: digestate removal",
+  "body": {
+   "subject": "Your digestate removal details from {company}",
+   "body": "Hello {name},\n\nHere are the details of your digestate removal:\n\nFarm: {f:farm}\nDate: {f:date}\nTonnes: {f:tonnes}\nSpread on land: {f:spread_on_land}\n\nKeep this for your nutrient records. If anything is wrong, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_feedstock_and_gate_fee_contracts",
+  "title": "Send: feedstock and gate fee contract",
+  "body": {
+   "subject": "Your feedstock contract details from {company}",
+   "body": "Hello {name},\n\nHere are the details of your feedstock and gate fee contract with us:\n\nCounterparty: {f:client}\nAgreement type: {f:agreement_type}\nGate fee per tonne: {f:gate_fee}\nAnnual value: {f:annual_value}\nEffective from: {f:effective_from}\nRenewal date: {f:renewal_date}\nNotice period: {f:notice_period}\nSigned copy held: {f:signed_copy}\n\nPlease check these against your copy. If anything is wrong, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_feedstock_waste_transfer",
+  "title": "Send: waste transfer note",
+  "body": {
+   "subject": "Your waste transfer note from {company}",
+   "body": "Hello {name},\n\nHere are the details of the waste transfer note for your feedstock:\n\nSupplier: {f:supplier}\nWaste code: {f:waste_code}\nABP category: {f:abp_category}\nDate received: {f:received}\nTonnes: {f:tonnes}\n\nKeep this with your waste records. If anything is wrong, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a collection",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for sending your feedstock to {company}. We hope the collection went as you expected. Reply any time if not.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Turn your organic waste into gas, power and fertiliser",
+   "body": "Hello {name},\n\nThanks for getting in touch. We work with farms, food processors and councils that have organic waste.\n\nHere is what you get:\n- Gas from your waste: digesters turn it into biogas for heat, power or upgrading.\n- Digestate as fertiliser: what is left can go back on the land.\n- Less hauling: waste is treated on site instead of trucked away.\n- Sized to your feedstock: designed around your real volumes and mix.\n\nAsk us for a feedstock assessment, with no obligation. Reply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new feedstock supplier",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nWelcome to {company}. We start taking your feedstock on {start_date}. Please send your expected weekly tonnes and waste types before then so we can plan collections.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a former supplier",
+  "body": {
+   "subject": "It has been a while, from {company}",
+   "body": "Hello {name},\n\nIt has been a while since we last took feedstock from you. If you have organic waste to move, reply and we will talk through collections and gate fees.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for your feedstock, {name}. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} runs anaerobic digestion and turns organic waste into biogas and fertiliser. Would a short call this week be useful for {lead_company}?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nJust following up on my note about your organic waste. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "iot",
+  "kind": "sms",
+  "key": "outage",
+  "title": "Planned work notice",
+  "body": {
+   "body": "{company}: planned maintenance at the digester on {date} from {from} to {to}. We cannot take deliveries during this time."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nReply if your feedstock volumes are changing.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends on {end_date}. Reply if you would like to take it up or ask a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about your quote?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. If the volumes or waste mix need changing, tell me and I will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} is attached and is valid until {valid_until}. It covers the feedstock volumes and collections we discussed. Reply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Collection confirmed",
+  "body": {
+   "subject": "Your collection is booked for {date}",
+   "body": "Hello {name},\n\nYour feedstock collection is booked for {date} at {time}. Please have the waste ready and the transfer note to hand. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed collection",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nOur driver was booked to collect at {time} today but the load was not ready. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Book a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please have the load ready and the paperwork signed.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder, your feedstock collection is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: our driver will be with you at {time} today."
+  }
+ }
+]

@@ -1,0 +1,451 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for AI advisory work on your roadmap",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, covering AI advisory work on your roadmap. It is due on {due_date}.\n\nYou can pay online with the link below. If a line on it does not match what we agreed, reply and we will look at it.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\nWork on your AI roadmap carries on as planned.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Friendly payment reminder",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total}, for AI advisory work on your roadmap, is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Overdue invoice reminder",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if something on the invoice needs fixing so we can sort it out quickly.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice before work pauses",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days, we will pause further advisory work and may pass the debt to collection.\n\nIf there is a problem we do not know about, reply now and we will talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Quick replies for chat",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now.",
+    "Could you send your engagement or project reference so I can find it?",
+    "Sorry about that. Here is what we will do next: ...",
+    "Good, that is sorted. Is there anything else on your AI roadmap you need?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Do you sell software too? [your answer]. Our recommendations are based on fit, and we disclose any partner relationships.",
+    "How long does a roadmap take? Usually [your typical timeline], depending on how many teams we interview.",
+    "What does it cost? We quote a fixed fee after the first session. [your typical fee range]",
+    "We are a small team. Is this for us? Yes. The roadmap is sized to your budget and staff, and may recommend starting with tools you already pay for.",
+    "Will you help us carry it out? You can use us for delivery, or hand the roadmap to your own team or another supplier."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "Thanks for your message to {company}. We are closed now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "incident",
+  "title": "Incident update",
+  "body": {
+   "body": "{company}: we are fixing an issue affecting {service}. Your documents and data are not affected. Next update by {time}."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Ticket resolved",
+  "body": {
+   "body": "{company}: ticket {ref} is resolved. Reply if the problem comes back."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Agreement renewal coming up",
+  "body": {
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} for your AI roadmap renews on {renewal_date}. If you want to change the scope, the advisory days included or the contact details we hold, reply before then and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. Thank you for working with us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "Would you share how it went?",
+   "body": "Hello {name},\n\nWould you take a minute to write a short review of working with {company}? A line on how the roadmap has helped you decide where to use AI is plenty. Other teams weighing up an AI project read these, and it helps a small business like ours a lot.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_ai_readiness_assessments",
+  "title": "Send: AI readiness assessment",
+  "body": {
+   "subject": "Your AI readiness assessment from {company}",
+   "body": "Hello {name},\n\nHere is a summary of your AI readiness assessment:\n\nClient: {f:client}\nData maturity: {f:data_maturity}\nConsultant: {f:consultant}\nAssessment date: {f:assessment_date}\nReadiness score: {f:readiness_score}\n\nThe full findings are in your report. Reply if you want to go through the score together.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_client_data_handling",
+  "title": "Send: client data handling record",
+  "body": {
+   "subject": "How we handled your data, from {company}",
+   "body": "Hello {name},\n\nHere is the record of the data you shared with us for this project:\n\nClient: {f:client}\nClassification: {f:classification}\nReceived on: {f:received_on}\nDatasets: {f:datasets}\nDeleted after project: {f:deleted_after_project}\n\nIf you have questions about how this data was handled, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_engagement_letters",
+  "title": "Send: engagement letter summary",
+  "body": {
+   "subject": "Your engagement letter with {company}",
+   "body": "Hello {name},\n\nHere is a summary of our engagement letter as we hold it on file:\n\nClient: {f:party}\nAgreement type: {f:agreement_type}\nContract value: {f:contract_value}\nEffective from: {f:effective_from}\nEnd date: {f:ends_on}\nNotice period: {f:notice_period}\nAuto renews: {f:auto_renews}\nService levels: {f:service_levels}\n\nIf any of this looks wrong, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_proof_of_concept_tracker",
+  "title": "Send: proof of concept update",
+  "body": {
+   "subject": "Your proof of concept update from {company}",
+   "body": "Hello {name},\n\nHere is where your proof of concept stands:\n\nClient: {f:client}\nProof of concept: {f:poc_name}\nWeeks: {f:weeks}\nSuccess criteria met: {f:success_criteria_met}\nMoved to production: {f:moved_to_production}\n\nReply if you want to talk about next steps.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_proposal_pipeline",
+  "title": "Send: proposal status",
+  "body": {
+   "subject": "Your proposal from {company}",
+   "body": "Hello {name},\n\nHere is where our proposal for you stands:\n\nClient: {f:client}\nScope: {f:scope}\nDate sent: {f:submitted}\nProposal value: {f:value}\nStatus: {f:status}\n\nIf the scope needs to change, reply and we will update the proposal.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_use_case_portfolio",
+  "title": "Send: AI use case",
+  "body": {
+   "subject": "An AI use case we scored for you, from {company}",
+   "body": "Hello {name},\n\nHere is one of the AI use cases from your shortlist:\n\nClient: {f:client}\nUse case: {f:use_case}\nFeasibility: {f:feasibility}\nEstimated value: {f:estimated_value}\nPriority: {f:priority}\n\nReply if you think the priority should change.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after an engagement",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for working with us on your AI roadmap. Your ranked use cases and next steps are in the final pack. If anything is not working the way you expected, reply and we will look at it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "A clear AI plan instead of another round of vendor demos",
+   "body": "Hello {name},\n\nFor owners and managers who keep hearing they need AI but cannot tell which use cases are real. One session gives you a ranked shortlist and an honest view of what your data can support.\n\nWhat you get with us:\n- Use cases ranked by return: We score each idea on effort, cost, risk and value so you start where it counts.\n- Vendor-neutral advice: We compare build, buy and existing-tool options. [your independence statement]\n- A data readiness check: We look at where your data lives and what needs cleaning before AI can use it.\n- A staff usage policy: A plain-language policy on which AI tools staff may use, and with what data.\n- A roadmap you can act on: Phased steps with owners and budgets, sized for a team your size.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Your account is ready. First we book interviews with the people who know where the work and the data sit. You will also find your onboarding plan, your support contact and our status page.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past client",
+  "body": {
+   "subject": "Checking in from {company}",
+   "body": "Hello {name},\n\nIt has been a while since we last worked together on your AI roadmap. Since then we have helped more teams move from roadmap to a working pilot. If it would help to talk it through, reply and we will set up a short call.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks, {name}. Your roadmap pack is ready. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} gives owners and managers a ranked, vendor-neutral shortlist of AI use cases their data can actually support. Would a 20-minute call this week be useful to see if it fits?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nFollowing up on my last note about a clear AI plan for your business. If now is not the right time, reply and I will check back later in the quarter.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "arrived",
+  "title": "Consultant arrived",
+  "body": {
+   "body": "{company}: {technician} has arrived for your workshop."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "done",
+  "title": "Workshop done, rate us",
+  "body": {
+   "body": "{company}: thanks for today's session, {name}. How did we do? {link}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "on_way",
+  "title": "Consultant on the way",
+  "body": {
+   "body": "{company}: {technician} is on the way to your workshop and should arrive around {eta}."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf any of it is relevant to your AI plans, reply and we can talk about it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply if you would like to book a strategy session or a readiness check.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about your quote?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no} for your AI roadmap. If the scope or phasing needs to change, tell me and I will adjust it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached, for your AI roadmap. It is valid until {valid_until}.\n\nReply or click accept to go ahead, or send us your questions first.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Strategy session confirmed",
+  "body": {
+   "subject": "Your strategy session is booked for {date}",
+   "body": "Hello {name},\n\nYour strategy session with {company} is booked for {date} at {time}. It helps if the people who run the main processes can join, along with whoever looks after your data.\n\nAdd it to your calendar with the link below. To move it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed strategy session",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had your strategy session booked for {time} today but could not reach you. Would you like to pick another time? Reply and we will send some options.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time for your next {service}. We will check progress against your roadmap and update the priorities. Pick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} with us on {date} at {time}. It helps if the people who run the main processes can join, along with whoever looks after your data.\n\nIf you need to move or cancel it, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your strategy session is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today for your strategy session."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "cancel",
+  "title": "Cancellation confirmed",
+  "body": {
+   "subject": "Your plan has been cancelled",
+   "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. Any work already booked runs until then. Your roadmap and documents stay with you. If you have a moment, reply and tell us why you are leaving. It helps us improve.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "failed",
+  "title": "Payment failed",
+  "body": {
+   "subject": "We could not take your payment",
+   "body": "Hello {name},\n\nYour payment for {plan} did not go through. Please update your card here so your advisory support keeps running: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "plan_change",
+  "title": "Plan changed",
+  "body": {
+   "subject": "Your {company} plan has changed",
+   "body": "Hi {name},\n\nYour plan with {company} is now {plan} at {amount}. Advisory days follow the new plan from today.\n\nThank you for staying with us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "renewal",
+  "title": "Renewal notice",
+  "body": {
+   "subject": "Your plan renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. You do not need to do anything. Reply before then if you want to change it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "trial_ending",
+  "title": "Trial ending",
+  "body": {
+   "subject": "Your trial ends on {end_date}",
+   "body": "Hi {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it carries on at {amount}, and you do not need to do anything to keep it.\n\nDuring the trial, bring us the AI ideas your team keeps hearing about and we will score them. If you would rather not continue, you can cancel before then.\n\n{company}"
+  }
+ }
+]

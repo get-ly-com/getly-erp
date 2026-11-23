@@ -1,0 +1,431 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached. It covers device protection for the laptops, desktops and phones listed and is due on {due_date}.\n\nYou can pay online with the link below. If anything on it does not match what we agreed, reply and we will look at it.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\nKeep this email for your records.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due {due_date}",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this. If your finance team needs a PO number or a copy of the invoice, just reply.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease arrange payment today. If there is a problem with the invoice or the device protection service, reply and tell us so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}), despite our earlier reminders.\n\nIf it is not paid within 7 days, we will pause device monitoring and support and may pass the debt to a collection agency. We would much rather settle this with you directly, so please pay or reply today.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now and will come back to you shortly.",
+    "Could you send me your device name or ticket number so I can check the details?",
+    "Sorry for the trouble. Here is what we will do next: [steps].",
+    "Glad that is sorted. Is there anything else on your side we should look at?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "What does it cost per device? [your per-device pricing].",
+    "Will it slow laptops down? The agent is lightweight. If staff notice any slowdown, we tune it.",
+    "Do you need to come to our office? No, rollout is done remotely. Site visits are available in [your service area].",
+    "What happens if a device is infected? We isolate it, contact you within [your response times], then help clean and restore it.",
+    "Is there a minimum contract? [your contract terms]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. We are closed now and will reply when we open at {open_time}. If a device looks infected, disconnect it from the network and call our support line."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "incident",
+  "title": "Incident update",
+  "body": {
+   "body": "{company}: we are working on an issue affecting {service}. Your devices stay protected while we work on it. Next update by {time}."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Ticket resolved",
+  "body": {
+   "body": "{company}: ticket {ref} is resolved. The device has been checked and is clean. Reply to this message if it comes back."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Renewal coming up",
+  "body": {
+   "subject": "Your device protection agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour device protection agreement with {company} renews on {renewal_date}.\n\nEvery device keeps its protection agent and patching schedule. If you want to change the scope or the contacts before then, reply to this email and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. Thank you for working with us this year.\n\nBest wishes,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "Would you review our device protection?",
+   "body": "Hello {name},\n\nWould you take a minute to write a short review of {company}? A line on how the rollout went, or how we handled an alert, is enough.\n\nBuyers in security rely on word of mouth, so an honest review from a client helps us a lot. Thank you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_edr_agent_coverage",
+  "title": "Send: EDR agent coverage",
+  "body": {
+   "subject": "Your device protection coverage from {company}",
+   "body": "Hello {name},\n\nHere is the latest check of how many of your devices have our detection and response agent installed:\n\nSite: {f:site}\nCheck date: {f:check_date}\nEndpoints: {f:endpoints}\nAgents installed: {f:agents_installed}\nAgents outdated: {f:agents_outdated}\n\nDevices without an agent, or with an outdated one, are not fully protected. We will contact you about updating them.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_lost_or_stolen_devices",
+  "title": "Send: lost or stolen device",
+  "body": {
+   "subject": "Lost or stolen device update from {company}",
+   "body": "Hello {name},\n\nHere is the record of the lost or stolen device you reported:\n\nDevice tag: {f:device_tag}\nStatus: {f:status}\nReported on: {f:reported_on}\nDevices: {f:devices}\nRemote wiped: {f:remote_wiped}\n\nIf the device turns up, tell us before it is switched back on. If any of this looks wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_patch_status_reviews",
+  "title": "Send: endpoint patch status",
+  "body": {
+   "subject": "Your device patch status from {company}",
+   "body": "Hello {name},\n\nHere is the latest patch review for your devices:\n\nDevice group: {f:device_group}\nOS: {f:os}\nReview date: {f:review_date}\nMissing patches: {f:missing_patches}\nSLA met: {f:sla_met}\n\nDevices with missing patches will be updated in the next patch window. If any of this looks wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_usb_and_device_control",
+  "title": "Send: USB and device control",
+  "body": {
+   "subject": "Your USB and device control report from {company}",
+   "body": "Hello {name},\n\nHere is this week's report on USB drives and other devices plugged into your computers:\n\nHost name: {f:host_name}\nDevice class: {f:device_class}\nWeek ending: {f:week_ending}\nBlocked attempts: {f:blocked_attempts}\nExceptions granted: {f:exceptions_granted}\n\nIf staff need a device allowed for work, reply and we will review the request.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after rollout",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for choosing us for protecting your devices. Every enrolled laptop, desktop and phone now shows in your device list.\n\nIf anything does not look right, or a question comes up later, reply any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Stop ransomware at the device, before it spreads",
+   "body": "Hello {name},\n\nWe work with businesses whose staff use laptops at home, in the office and on the road. We protect every device, keep it patched and act quickly when something suspicious runs.\n\nWhat you get with us:\n- Detection and response: we spot and stop suspicious behaviour, not just known viruses.\n- People on the alerts: our team reviews alerts and isolates an infected device when needed.\n- Patching kept current: operating system and app updates applied on a schedule.\n- Encryption and remote wipe: disks encrypted, with remote lock and wipe for lost devices.\n- Windows, Mac and mobile: one service across [your supported platforms].\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new Client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Your account is set up.\n\nBelow you will find your rollout plan for installing the protection agent, your named support contact and our status page. Our first step is a list of every laptop, desktop and phone your staff use.\n\nReply to this email with any questions.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed Client",
+  "body": {
+   "subject": "Time for a fresh look at your device protection?",
+   "body": "Hello {name},\n\nIt has been a while since we last worked together. Since then you may have new laptops, new starters or staff working from new places. Any device without protection is an easy way in for ransomware.\n\nIf it would help, we can start with a short call to see what has changed on your side.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks, {name}. Your devices are enrolled and protected. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} protects staff laptops and phones with detection and response, patching and remote wipe, wherever people work.\n\nWould a 20 minute call this week be useful? No slides, just a look at where you are.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nJust following up on my last note about protecting your staff laptops and phones. If now is not the right time, reply and I will check back in a few months.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "arrived",
+  "title": "Engineer arrived",
+  "body": {
+   "body": "{company}: {technician} has arrived for your device rollout."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "done",
+  "title": "Job done, rate us",
+  "body": {
+   "body": "{company}: your device rollout is finished. Thank you, {name}. Your devices are protected and reporting in. How did we do? {link}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "on_way",
+  "title": "Engineer on the way",
+  "body": {
+   "body": "{company}: {technician} is on the way and should arrive around {eta}."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "This month from {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nWe also flag any urgent operating system updates you should apply.\n\nIf you want us to look at any of this for your own setup, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply to this email to book a device check.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. We can change the number of devices or the platforms covered.\n\nReply here or we can talk it through on a short call.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your device protection quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached. It is priced per device, so it is easy to adjust as your team grows.\n\nIt is valid until {valid_until}. Reply or click accept to go ahead, and we will confirm a start date.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "Your device rollout session is booked for {date}",
+   "body": "Hello {name},\n\nYour device rollout session is booked for {date} at {time}. Please ask staff to have their laptops charged and connected to the internet.\n\nAdd it to your calendar with the link below. To change the time, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed booking",
+  "body": {
+   "subject": "We missed you at {time} today",
+   "body": "Hello {name},\n\nWe had your device rollout session booked for {time} today but could not reach you. Would you like to pick another time? Reply to this email and we will find one.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. A regular check confirms every device has a working agent and current patches.\n\nChoose a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please make sure staff devices are switched on and online.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder, your device rollout session is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: your device rollout session starts at {time} today. Please keep staff laptops on and connected."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "cancel",
+  "title": "Cancellation confirmed",
+  "body": {
+   "subject": "Your device protection plan has been cancelled",
+   "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. Protection agents stop reporting to us on that date. We will send steps for removing them.\n\nWe are sorry to see you go. If you have a moment, reply and tell us why.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "failed",
+  "title": "Payment failed",
+  "body": {
+   "subject": "We could not take your payment",
+   "body": "Hello {name},\n\nYour payment for {plan} did not go through. Please update your card here: {link}\n\nYour devices stay protected for now, but please update the card soon so monitoring is not interrupted.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "plan_change",
+  "title": "Plan changed",
+  "body": {
+   "subject": "Your {company} plan has changed",
+   "body": "Hi {name},\n\nYour plan with {company} is now {plan} at {amount}. The number of devices we protect is updated to match.\n\nThank you for staying with us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "renewal",
+  "title": "Renewal notice",
+  "body": {
+   "subject": "Your plan renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. You do not need to do anything. Every device stays protected and patched as normal.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "trial_ending",
+  "title": "Trial ending",
+  "body": {
+   "subject": "Your trial ends on {end_date}",
+   "body": "Hi {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it carries on at {amount}, and you do not need to do anything to keep it.\n\nDuring the trial your devices have been reporting to our team. If you would rather not continue, you can cancel before then.\n\n{company}"
+  }
+ }
+]

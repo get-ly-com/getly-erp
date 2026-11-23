@@ -113,7 +113,7 @@
   "title": "Ask for a review",
   "body": {
    "subject": "How did we do on the bridge works?",
-   "body": "Hello {name},\n\nNow that the bridge works is handed over, would you write a short review of {company}? Other bridge owners read them when they choose a contractor, and it helps us a lot.\n\nThank you,\n{company}"
+   "body": "Hello {name},\n\nNow that the bridge works are handed over, would you write a short review of {company}? Other bridge owners read them when they choose a contractor, and it helps us a lot.\n\nThank you,\n{company}"
   }
  },
  {
@@ -133,7 +133,7 @@
   "title": "Thank you after handover",
   "body": {
    "subject": "Thank you from {company}",
-   "body": "Hello {name},\n\nThank you for choosing us for the bridge works. We hope the bridge works and the handover were as you expected. If anything needs a second look, reply and we will arrange a visit.\n\n{company}"
+   "body": "Hello {name},\n\nThank you for choosing us for the bridge works. We hope the work and the handover were as you expected. If anything needs a second look, reply and we will arrange a visit.\n\n{company}"
   }
  },
  {
@@ -297,7 +297,7 @@
   "title": "Missed inspection visit",
   "body": {
    "subject": "We missed you today",
-   "body": "Hello {name},\n\nWe had a inspection visit booked with you at {time} today, but there was no one to meet us at the bridge access point. Would you like to book another time?\n\n{company}"
+   "body": "Hello {name},\n\nWe had an inspection visit booked with you at {time} today, but there was no one to meet us at the bridge access point. Would you like to book another time?\n\n{company}"
   }
  },
  {

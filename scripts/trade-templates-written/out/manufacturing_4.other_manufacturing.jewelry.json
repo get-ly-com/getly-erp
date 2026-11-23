@@ -1,0 +1,374 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for jewellery order",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for your jewellery order. It is due on {due_date}.\n\nYou can pay online with the link below. Please quote the invoice number with your payment.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Jewellery payment received",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your account balance is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Jewellery invoice due soon",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due {due_date}",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Jewellery invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today. If the pieces or weights invoiced do not match what you received, reply and we will check.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on jewellery invoice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause further work on your jewellery orders and may pass the debt to collection.\n\nIf there is a problem with the invoice, reply today.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Jewellery replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking with the workshop now.",
+    "Could you send your order number so I can look it up?",
+    "Sorry about this. Here is what we will do: ...",
+    "Good, that is sorted. Anything else I can help with?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to buyer questions",
+  "body": {
+   "replies": [
+    "How is a jewellery piece priced? By metal, stones and quantity. We send a written quote once we have reviewed your request. Guide prices: [your price range].",
+    "What is the minimum order per design? [Your minimum order quantity] per design. Ask about a small capsule run for a new collection.",
+    "How long does a jewellery run take? Usually [your lead time] after you approve the cast and set sample.",
+    "Do our designs stay private? Yes. Your designs are used only for your orders, and we can sign an NDA.",
+    "How do you ship finished jewellery? Insured, to [your delivery area]. Freight and insurance terms are in the quote."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our workshop is closed now. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Agreement renewal coming up",
+  "body": {
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf you want to change designs, metals or volumes before then, reply and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday note",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from all of us at {company}. We hope you have a good day.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How do you like your jewellery?",
+   "body": "Hello {name},\n\nWould you write a short review of {company}? A line or two about the finish, the stones and our service helps other buyers choose who to work with.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_custom_orders",
+  "title": "Send: custom order",
+  "body": {
+   "subject": "Your custom piece from {company}",
+   "body": "Hello {name},\n\nHere are the details of your custom piece:\n\nCustomer: {f:customer}\nDesign: {f:design}\nDue date: {f:due_date}\nWeight (g): {f:weight_g}\nAdvance received: {f:advance_received}\n\nWe will let you know when it is ready. If anything looks wrong, reply and we will put it right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_jewellery_returns_repairs",
+  "title": "Send: return or repair",
+  "body": {
+   "subject": "Your return or repair at {company}",
+   "body": "Hello {name},\n\nHere are the details of your return or repair:\n\nProduct or serial: {f:item}\nCustomer: {f:customer}\nReason: {f:reason}\nDate: {f:returned}\nPieces returned: {f:pieces_returned}\nCredit or cost: {f:credit_value}\n\nIf anything looks wrong, reply and we will put it right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_responsible_sourcing",
+  "title": "Send: responsible sourcing record",
+  "body": {
+   "subject": "Responsible sourcing record from {company}",
+   "body": "Hello {name},\n\nHere is the sourcing record for the metal and stones in your order:\n\nSupplier: {f:supplier}\nMaterial: {f:material}\nKimberley or RJC certificate: {f:kp_certificate}\nReceipt date: {f:receipt_date}\nGrams or carats: {f:grams_or_ct}\nKYC and AML check done: {f:kyc_done}\n\nIf you need copies of the certificates, reply and we will send them.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a purchase",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for choosing {company}. We hope you love your piece and that it arrived just as you pictured it. If anything is not right, reply and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Your designs, made right, in the quantities you need",
+   "body": "Hello {name},\n\nWe make jewellery for brands, designers and retailers. Send sketches or CAD, and we will quote with metal, stone setting, sample and delivery.\n\nWhat you get with us:\n- CAD and sample first: we turn sketches into CAD and a sample before production.\n- Metal and stone records: each order lists metal purity, plating and stones used.\n- Setting checks: every piece checked for stone security and finish.\n- Small runs welcome: runs sized for growing brands.\n- Packaging and tags: optional boxes, cards and tags with your brand.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new jewellery customer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for your first order with {company}. Every piece comes with a record of its metal and stones, and our workshop is here if it ever needs care.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past customer",
+  "body": {
+   "subject": "New pieces at {company}",
+   "body": "Hello {name},\n\nIt has been a while since we last made something for you. We have new designs in the workshop, and we would be glad to show you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Piece ready to collect",
+  "body": {
+   "body": "{company}: your piece is ready to collect. Please bring photo ID when you come in."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for your jewellery order, {name}. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a lead",
+  "body": {
+   "subject": "Jewellery for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} makes jewellery for brands and retailers, from CAD and sample to finished, checked pieces. Would a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on your jewellery",
+   "body": "Hello {name},\n\nFollowing up on my last note about your jewellery collection. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "ecommerce",
+  "kind": "email",
+  "key": "abandoned",
+  "title": "Left in basket",
+  "body": {
+   "subject": "Your piece is still in your basket",
+   "body": "Hello {name},\n\nYou left a piece in your basket. We have saved it for you, so you can finish your order here: {basket_link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "ecommerce",
+  "kind": "email",
+  "key": "order_confirm",
+  "title": "Online order confirmed",
+  "body": {
+   "subject": "Your order {order_no} is confirmed",
+   "body": "Hello {name},\n\nThank you for your order. We are preparing your jewellery now and will email you as soon as it ships.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "ecommerce",
+  "kind": "email",
+  "key": "shipped",
+  "title": "Order shipped",
+  "body": {
+   "subject": "Your jewellery is on its way",
+   "body": "Hello {name},\n\nYour order {order_no} has shipped. You can track it here: {tracking_link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly news",
+  "body": {
+   "subject": "Jewellery news from {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nReply if you would like to see any of it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Reply and we will include it in your next quote.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nDo you have any questions about quote {quote_no}? We can change the metal, stones or quantities to fit your price point.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your jewellery quote from {company}",
+   "body": "Hello {name},\n\nThank you for your enquiry. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to go ahead, and we will start on the CAD and sample.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "Design appointment booked for {date}",
+   "body": "Hello {name},\n\nYour design appointment is booked for {date} at {time}. Add it to your calendar with the link below. Use the same link if you need to change it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed appointment",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had you booked for {time} today for your design appointment. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nYour next {service} is due. Pick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder that your {service} is on {date} at {time}.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder, your design appointment is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today for your design appointment."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "dispatch",
+  "title": "Dispatch notice",
+  "body": {
+   "body": "{company}: jewellery order {order_no} left our workshop today. Expected delivery {eta}."
+  }
+ }
+]

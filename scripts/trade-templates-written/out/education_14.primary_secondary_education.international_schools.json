@@ -1,0 +1,394 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "School fees invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nPlease find invoice {invoice_no} for {total} attached. It covers tuition and any other items listed, such as transport, meals or activities. Payment is due by {due_date}.\n\nYou can pay online using the link below. If you have a question about any item, reply to this email and the school office will help.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received your payment of {amount} on {date} against invoice {invoice_no}.\n\nThe balance on your account is now {balance}. Please keep this email for your records.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due soon",
+   "body": "Hello {name},\n\nA quick reminder from the school office that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this email. If you would like to talk about paying in instalments, just reply.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today using the link in the original invoice. If something is wrong with the invoice, or you are finding it hard to pay, reply and the school office will talk it through with you in confidence.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have still not received payment for invoice {invoice_no} ({total}), despite our earlier reminders.\n\nUnless it is paid within 7 days, we will have to follow our fees policy, which may include passing the debt to a collection agency. We would much rather sort this out with you directly, so please reply or contact the school office this week.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thank you for getting in touch. I am looking into this for you now.",
+    "Could you tell me your child's full name and class so I can check?",
+    "Sorry for the trouble. Here is what we will do next: ...",
+    "Glad that is sorted. Is there anything else the school can help with?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Which curriculum do you teach? We teach [your curriculum].",
+    "Can my child join mid-year? Yes, if there is a place free in their year group.",
+    "What are the fees? Tuition is [your fees], plus [your one-time fees].",
+    "Is there school transport? [Your transport options].",
+    "What documents do I need to apply? Usually [your required documents]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: Thanks for your message. The school office is closed now and will reply from {open_time}. To report an absence, leave your child's name and class."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Agreement renewal coming up",
+  "body": {
+   "subject": "Your agreement with us renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour enrolment agreement with {company} renews on {renewal_date}.\n\nIf anything has changed, such as contact details, collection arrangements or the services you use, please reply before then so we can update our records.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} would like to wish you a very happy birthday. We hope you have a lovely day.\n\nBest wishes from all the staff."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "Would you share your view of our school?",
+   "body": "Hello {name},\n\nParents who are choosing a school often look for reviews from families like yours. Would you take a minute to share what your family's experience at {company} has been like?\n\nAn honest view, good or bad, helps other families decide and helps us improve.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_admissions_applications",
+  "title": "Send: admissions application",
+  "body": {
+   "subject": "Your child's application",
+   "body": "Hello {name},\n\nThank you for applying. Here is what we have on your child's application:\n\nApplicant: {f:applicant}\nGrade applying for: {f:grade_applying}\nPrevious curriculum: {f:previous_curriculum}\nApplied on: {f:applied_on}\nEntrance test score: {f:entrance_test_score}\n\nOur admissions team will be in touch about next steps. If anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_eal_support",
+  "title": "Send: English language support",
+  "body": {
+   "subject": "Your child's English language support",
+   "body": "Hello {name},\n\nHere are the details of the English language support we are giving your child:\n\nProficiency level: {f:proficiency_level}\nHome language: {f:home_language}\nAssessed on: {f:assessed_on}\nSupport hours per week: {f:support_hours_per_week}\n\nKeeping up the home language helps too. Reply if you would like to talk to our language support team.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_intl_fee_refunds",
+  "title": "Send: withdrawal and fee refund",
+  "body": {
+   "subject": "Your withdrawal and fee refund",
+   "body": "Hello {name},\n\nHere is a summary of your child's withdrawal and any fee refund:\n\nStudent: {f:student}\nReason: {f:reason}\nNotice date: {f:notice}\nRefund value: {f:refund_value}\nDeposit forfeited: {f:deposit_forfeited}\n\nWe wish your family well with the move. If anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_intl_school_tours",
+  "title": "Send: admissions tour booking",
+  "body": {
+   "subject": "Your school tour booking",
+   "body": "Hello {name},\n\nThank you for booking a tour. Here are the details:\n\nFamily: {f:family}\nEntry grade: {f:grade}\nTour date: {f:tour_date}\nTours: {f:tours}\nIn person or video: {f:mode}\nApplied: {f:applied}\n\nIf you need to change the date, reply to this email and we will find another time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_parent_and_pupil_data_requests",
+  "title": "Send: data request update",
+  "body": {
+   "subject": "Your data request",
+   "body": "Hello {name},\n\nHere is where your request for family and student data stands:\n\nFamily: {f:family}\nRequest type: {f:request_type}\nReceived: {f:received_on}\nWe will respond by: {f:respond_by}\nDays to close: {f:days_to_close}\nIdentity verified: {f:identity_checked}\nCompleted: {f:closed}\nOutcome: {f:outcome}\n\nIf you have a question about your request, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_safeguarding_concerns",
+  "title": "Send: safeguarding concern summary",
+  "body": {
+   "subject": "Safeguarding concern record from {company}",
+   "body": "Hello {name},\n\nAs discussed, here is a summary of the safeguarding concern we have recorded about your child:\n\nConcern type: {f:concern_type}\nRaised by: {f:raised_by}\nReferred to safeguarding lead: {f:referred}\nRaised on: {f:raised_on}\nChildren involved: {f:children_involved}\n\nThis record is confidential. If anything is wrong, or you would like to talk it through, please contact our designated safeguarding lead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_student_media_and_trip_consents",
+  "title": "Send: media and trip consent",
+  "body": {
+   "subject": "Consents we hold for your child",
+   "body": "Hello {name},\n\nHere is the media and trip consent we hold for your child:\n\nStudent: {f:student}\nConsent for: {f:consent_type}\nDate given: {f:given_on}\nStudents covered: {f:students_covered}\nGiven by: {f:given_by}\nRenew by: {f:renew_by}\nOpted out since: {f:withdrawn}\nForm language: {f:language_of_form}\n\nYou can change or withdraw consent at any time. Just reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_visa_and_passport_records",
+  "title": "Send: visa and passport record",
+  "body": {
+   "subject": "Visa and passport details on file",
+   "body": "Hello {name},\n\nHere are the visa and passport details we hold for your child:\n\nNationality: {f:nationality}\nPassport expiry: {f:passport_expiry}\nResidence permit expiry: {f:residence_permit_expiry}\nDependants: {f:dependants}\n\nPlease send us a copy of any renewed passport or permit. If anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after paying fees",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for settling your fee invoice. It is much appreciated.\n\nIf anything on the invoice was not as you expected, reply to this email and the school office will look into it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "A smooth school start, wherever you move",
+   "body": "Hello {name},\n\nThank you for your interest in our school for your child, aged [age range]. Book a tour, in person or by video, and we will help you plan entry around your move.\n\nWhat your child gets with us:\n- Curriculum continuity: teaching in [your curriculum], so they can pick up where they left off.\n- Entry during the year: admissions all year where space allows, with placement checks.\n- Language support: [your language support] for children still learning the language of instruction.\n- A buddy from day one: every new student is paired with a classmate for their first weeks.\n\nReply any time with your questions.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new family",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nWelcome to {company}. We are glad your child is joining us.\n\nAttached you will find the timetable, the fee schedule and your login for the parent app. Before the first day, please send us any medical needs and allergies so staff are ready to support your child from the start.\n\nIf you have any questions, reply to this email."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Stay in touch with a former family",
+  "body": {
+   "subject": "News from {company}",
+   "body": "Hello {name},\n\nIt has been a while since we last heard from you. A lot has happened at {company} since then, from new clubs to changes in our curriculum and admissions.\n\nIf you are thinking about a place for a brother or sister, or would just like to catch up, reply and we will arrange a school tour, in person or by video.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: Thank you for paying your fee invoice, {name}. Reply here if you have any questions."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a partner",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. At {company} we are always looking for local partners who can support our families and students, from relocation help to trip venues.\n\nWould you be open to a short call this week to see if there is a way to work together?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Partner follow-up",
+  "body": {
+   "subject": "Following up on my note",
+   "body": "Hello {name},\n\nI am following up on my last email about working with our school. If now is not a good time, just reply and I will get back in touch next term.\n\nThank you."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "School newsletter",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what has been happening at {company} this month: {news}.\n\nPlease check the dates for the weeks ahead and reply if you have any questions.\n\nThank you for your support."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Open event or announcement",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis runs until {end_date}. Reply to this email if you would like to know more.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Announcement text",
+  "body": {
+   "body": "{company}: {offer_title}. Until {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Fee quote follow-up",
+  "body": {
+   "subject": "Any questions about your fee quote?",
+   "body": "Hello {name},\n\nI wanted to check whether you have any questions about fee quote {quote_no}. If you would like us to go through the costs, or talk about payment plans, sibling places or one-time fees, just reply.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Fee quote sent",
+  "body": {
+   "subject": "Your fee quote from {company}",
+   "body": "Hello {name},\n\nThank you for your interest in a place for your child. Your fee quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nTo accept, reply to this email or use the accept link. If you have questions about what is included, we are happy to explain.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Visit or meeting confirmed",
+  "body": {
+   "subject": "Your appointment at school is booked for {date}",
+   "body": "Hello {name},\n\nYour appointment with us is booked for {date} at {time}. Please sign in at reception when you arrive.\n\nYou can add it to your calendar with the link below. If you need to change the time, use the same link."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed appointment",
+  "body": {
+   "subject": "Sorry we missed you today",
+   "body": "Hello {name},\n\nWe had you booked in at {time} today but did not see you. We hope everything is all right.\n\nWould you like to book another time? Just reply and we will find one that suits you."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Please choose a time that suits you here: {link}\n\nIf none of the times work, reply and we will help.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please sign in at reception when you arrive.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: Reminder of your appointment at school tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: See you at {time} today. Please sign in at reception."
+  }
+ },
+ {
+  "module_key": "school",
+  "kind": "sms",
+  "key": "absence",
+  "title": "Absence alert",
+  "body": {
+   "body": "{company}: {student} is not in school today and we have no reason recorded. Please reply or call the school office."
+  }
+ },
+ {
+  "module_key": "school",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Results ready",
+  "body": {
+   "body": "{company}: {student}'s results for {term} are now on the parent portal."
+  }
+ }
+]

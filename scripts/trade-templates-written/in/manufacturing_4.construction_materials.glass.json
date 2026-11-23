@@ -117,6 +117,16 @@
   "module_key": "crm"
  },
  {
+  "key": "send_glazing_orders",
+  "body": {
+   "body": "Hello {name},\n\nHere are the details of your glazing orders with us:\n\nCustomer: {f:customer}\nPanels: {f:panels}\nArea (m²): {f:area_m}\nDelivered: {f:delivered}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+   "subject": "Your glazing orders details from {company}"
+  },
+  "kind": "email",
+  "title": "Send: glazing orders",
+  "module_key": "crm"
+ },
+ {
   "key": "thank_you",
   "body": {
    "body": "Hello {name},\n\nThank you for your order. We hope everything was as you expected. Reply any time if not.",
@@ -309,15 +319,5 @@
   "kind": "sms",
   "title": "Certificate sent",
   "module_key": "supply_chain"
- },
- {
-  "key": "send_glazing_orders",
-  "body": {
-   "body": "Hello {name},\n\nHere are the details of your glazing orders with us:\n\nCustomer: {f:customer}\nPanels: {f:panels}\nArea (m²): {f:area_m}\nDelivered: {f:delivered}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
-   "subject": "Your glazing orders details from {company}"
-  },
-  "kind": "email",
-  "title": "Send: glazing orders",
-  "module_key": "crm"
  }
 ]

@@ -1,0 +1,434 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Digital ads invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for our work on your ad accounts this period. It is due on {due_date}.\n\nYou can pay online with the link below.\n\nThank you for working with {company}."
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Digital ads payment received",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.\n\nThank you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Invoice due soon",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today, or reply if there is a problem with the invoice.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have still not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause further work on your ad accounts and may pass the debt to collection.\n\nIf something is wrong, reply today.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Ads team replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this in your ad account now.",
+    "Could you send the campaign name or a screenshot so I can find it?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Good, that is sorted. Anything else about your ads?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Questions about digital ads",
+  "body": {
+   "replies": [
+    "Is the audit really free? Yes. It is a written review you keep, and there is no obligation to hire us.",
+    "Will you change anything in my account? No. We only ask for view-only access for the audit.",
+    "Which platforms do you cover? [Your platforms, for example Meta, Google display, YouTube, TikTok and LinkedIn].",
+    "What is the minimum ad spend you work with? We work with budgets from [your minimum monthly spend]. Below that we will tell you honestly if testing is not practical.",
+    "How do you charge? [Your fee model]. Ad spend is paid by you directly to the platform."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Office closed reply",
+  "body": {
+   "body": "{company}: thanks for your message. We are offline now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Agreement renewal",
+  "body": {
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf you want to add platforms, change budgets or adjust what we report on, reply before then.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday note to a client",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "A short review of {company}?",
+   "body": "Hello {name},\n\nIf our work on your ads has helped, would you write a short review of {company}? Business owners read them before handing over their ad accounts, and it helps us a lot.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_ad_fraud_and_viewability",
+  "title": "Send: fraud and viewability check",
+  "body": {
+   "subject": "Fraud and viewability for {f:line_item}",
+   "body": "Hello {name},\n\nHere are the invalid traffic and viewability figures for one of your line items:\n\nLine item: {f:line_item}\nImpressions: {f:impressions}\nIVT (%): {f:ivt_percent}\nViewability (%): {f:viewability}\n\nReply if you want to talk about what we are doing about any poor figures.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_adtech_data_dpas",
+  "title": "Send: ad tech data agreement",
+  "body": {
+   "subject": "Data sharing record for {f:vendor}",
+   "body": "Hello {name},\n\nHere is the data sharing record for an ad tech vendor on your campaigns:\n\nVendor (DSP, DMP, verification): {f:vendor}\nRole: {f:role}\nTCF registered vendor: {f:tcf_registered}\nDPA signed on: {f:dpa_signed_on}\nIDs shared per month: {f:ids_shared}\n\nIf any detail is wrong, reply and we will check it with the vendor.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_display_creatives",
+  "title": "Send: display creatives",
+  "body": {
+   "subject": "Your display ads for {f:network}",
+   "body": "Hello {name},\n\nHere is the status of your display creatives:\n\nCreative size: {f:creative_size}\nNetwork: {f:network}\nVariants: {f:variants}\nApproved: {f:approved}\n\nIf you have not approved them yet, please reply with approval or changes.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_io_platform_terms",
+  "title": "Send: IO and platform terms",
+  "body": {
+   "subject": "Terms summary for {f:terms}",
+   "body": "Hello {name},\n\nHere is a summary of the terms covering your digital spend:\n\nClient, DSP or publisher: {f:party}\nTerms: {f:terms}\nMake good clause: {f:make_good_clause}\nSigned on: {f:signed_on}\nCommitted spend: {f:committed_spend}\n\nThe signed terms are what count. If this summary does not match them, reply and we will check.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_media_invoice_reconciliation",
+  "title": "Send: media invoice check",
+  "body": {
+   "subject": "Media invoice checked for {f:vendor}",
+   "body": "Hello {name},\n\nHere is how a vendor invoice compares with what we booked for you:\n\nVendor: {f:vendor}\nBooked amount: {f:booked}\nInvoiced amount: {f:invoiced}\nMake goods due: {f:make_goods}\nCleared: {f:cleared}\n\nReply if you want the delivery report behind any line.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_pixel_and_tag_checks",
+  "title": "Send: pixel and tag check",
+  "body": {
+   "subject": "Tracking check for {f:tag_name}",
+   "body": "Hello {name},\n\nWe have checked a tracking tag on your site:\n\nTag name: {f:tag_name}\nChecked on: {f:checked_on}\nPages checked: {f:pages_checked}\nFiring: {f:firing}\n\nIf the tag is not firing, your results may be undercounted. Reply and we will help your web team fix it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_programmatic_line_items",
+  "title": "Send: programmatic line item",
+  "body": {
+   "subject": "Line item {f:line_item} set up",
+   "body": "Hello {name},\n\nHere are the details of a programmatic line item on your campaign:\n\nLine item: {f:line_item}\nBudget: {f:budget}\nCPM: {f:cpm}\nDSP: {f:dsp}\nTargeting: {f:targeting}\n\nPlease check the budget and targeting. Reply straight away if anything is wrong.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a campaign",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for trusting us with your ad accounts. We hope the campaign brought in the leads and sales you were after.\n\nIf anything fell short, reply any time and we will go through the numbers.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Stop paying for ad clicks that never buy",
+   "body": "Hello {name},\n\nWe work with businesses spending on Meta, Google display, TikTok or YouTube ads without clear returns. Get a written audit of your accounts, with view-only access and nothing changed without your say.\n\nWhat you get with us:\n- Tracking you can trust. We check your pixel, conversion events and offline sales import so the numbers reflect real orders and leads.\n- Audiences that match buyers. We build audiences from your customer list, site visitors and lookalikes instead of broad interest guesses.\n- Creative that is tested, not guessed. Several hooks and formats run side by side, and losing ads are switched off quickly.\n- Spend tied to cost per sale. Budgets follow the cost per lead or sale you can afford, not the reach the platform suggests.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome a new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for choosing {company}. Attached are the kick-off agenda, our brief template and the name of your account lead.\n\nBefore kick-off, please give us access to your ad accounts and analytics so we can look at what is running now.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past client",
+  "body": {
+   "subject": "How are your ads doing, {name}?",
+   "body": "Hello {name},\n\nIt has been a while since we last worked on your ads. The platforms have changed a lot since then.\n\nIf your results have slipped or you have a launch coming, reply and we will take a fresh look.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for working with us on your ads, {name}. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a prospect",
+  "body": {
+   "subject": "An idea for {lead_company} ads",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} runs paid social and display ads for businesses that want their ad spend tied to leads or sales.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Prospect follow-up",
+  "body": {
+   "subject": "Following up on your ads",
+   "body": "Hello {name},\n\nI am following up on my last note about your ad accounts. If now is not the right time, reply and I will check back later.\n\nThanks"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly ads news",
+  "body": {
+   "subject": "Ad platform news from {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nReply if you want to know how any of it affects your accounts.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply if you want to talk about it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply for details. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "approval",
+  "title": "Ad approval needed",
+  "body": {
+   "body": "{company}: {deliverable} is ready for your approval. Please reply by {date} so the ads can go live as planned."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Creative feedback round",
+  "body": {
+   "body": "{company}: round {round} of {deliverable} is ready. Please send your comments by {date}."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had questions about quote {quote_no}. If you want to change the platforms or scope, I can adjust it.\n\nThanks"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Call booked",
+  "body": {
+   "subject": "Your call is booked for {date}",
+   "body": "Hello {name},\n\nYour call with us is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed call",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had a call booked with you at {time} today. Would you like to book another time?"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time for a results review",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}, so we can go through results and agree what to test next.\n\nPick a time here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Call reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your call with us is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: talk to you at {time} today."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "cancel",
+  "title": "Plan cancelled",
+  "body": {
+   "subject": "Your {plan} plan has been cancelled",
+   "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. We are sorry to see you go.\n\nIf you have a moment, reply and tell us why."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "failed",
+  "title": "Payment failed",
+  "body": {
+   "subject": "We could not take your payment",
+   "body": "Hello {name},\n\nYour payment for the {plan} plan did not go through. Please update your card here: {link}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "plan_change",
+  "title": "Plan changed",
+  "body": {
+   "subject": "Your {company} plan has changed",
+   "body": "Hi {name},\n\nYour management plan with {company} is now {plan} at {amount}.\n\nThank you for staying with us."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "renewal",
+  "title": "Plan renewal notice",
+  "body": {
+   "subject": "Your plan renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. You do not need to do anything.\n\nReply if you want to change it first."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "trial_ending",
+  "title": "Trial ending",
+  "body": {
+   "subject": "Your trial ends on {end_date}",
+   "body": "Hi {name},\n\nYour trial of the {plan} plan with {company} ends on {end_date}. After that it carries on at {amount}. You do not need to do anything to keep it.\n\nIf you would rather not continue, you can cancel before then."
+  }
+ }
+]

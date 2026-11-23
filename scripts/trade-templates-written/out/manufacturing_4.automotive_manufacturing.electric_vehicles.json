@@ -1,0 +1,343 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for your EV build",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for the prototype, pilot or vehicle build work on your EV programme. It is due on {due_date}.\n\nYou can pay online with the link below. If it does not match the build milestone we agreed, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received for your EV programme",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no} for your EV programme. Your balance is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Invoice due soon",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total} on your EV build is due on {due_date}.\n\nIf it is already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease arrange payment today, or reply if a milestone on the invoice is in question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on unpaid invoice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days we will pause further work on your EV build and may pass the debt to collection. If there is a problem with the invoice, reply now so we can sort it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this with the EV build team now.",
+    "Could you send the vehicle or build number so I can find it?",
+    "Sorry about this. Here is what we will do on the vehicle: ...",
+    "Good, that is sorted. Anything else on the programme to check?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "What volume makes sense for you? Tell us your target. We are best suited to [your volume range].",
+    "Can you help with testing and homologation? Ask in the meeting. We explain what we do in house and where we use partners.",
+    "How soon will I hear back about my EV build? We reply [within 2 working days]. If you have a fleet electrification target, put it in the message and we look at it first.",
+    "Am I committing to an order? No. The form only asks for a price and lead time. Nothing is built until you approve a written quote for your electric vehicles."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message about your EV build. We are closed now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Programme agreement renewal",
+  "body": {
+   "subject": "Your EV build agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour EV build agreement with {company} renews on {renewal_date}.\n\nIf your build phase, volumes or vehicle spec are changing, reply before then and we will update it with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone on the build floor and in the office at {company} wishes you a happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How was building your EV with us?",
+   "body": "Hello {name},\n\nWould you take a minute to write a short review of {company}?\n\nA few words on how we handled your prototypes, pilot build and HV work help other EV start-ups choose a build partner.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_cell_and_pack_supply_agreements",
+  "title": "Send: cell and pack supply agreement",
+  "body": {
+   "subject": "Your cell and pack agreement summary from {company}",
+   "body": "Hello {name},\n\nHere is a summary of the cell and pack supply agreement on file:\n\nCell or pack supplier: {f:cell_supplier}\nContract type: {f:contract_type}\nContract value: {f:contract_value}\nStart date: {f:starts_on}\nEnd date: {f:ends_on}\nScope and service levels: {f:key_terms}\nNotice period: {f:notice}\nGWh reserved: {f:gwh_reserved}\n\nIf any figure differs from your copy, reply and we will check it with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_ev_warranty_claims",
+  "title": "Send: warranty claim",
+  "body": {
+   "subject": "Your warranty claim details from {company}",
+   "body": "Hello {name},\n\nHere are the details of the warranty claim we hold for this vehicle:\n\nVehicle or serial: {f:item}\nCustomer: {f:customer}\nReason: {f:reason}\nDate: {f:returned}\nClaims: {f:claims}\nCredit or cost: {f:credit_value}\n\nIf anything does not match your records, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_recall_campaigns",
+  "title": "Send: recall or field campaign",
+  "body": {
+   "subject": "Campaign {f:campaign} update from {company}",
+   "body": "Hello {name},\n\nHere is the current status of the recall or field campaign on your electric vehicles:\n\nCampaign number: {f:campaign}\nDate opened: {f:opened}\nVehicles affected: {f:vins_affected}\nVehicles completed: {f:vins_completed}\nRegulator notified: {f:regulator_notified}\nIssue: {f:issue}\n\nIf your VIN list differs from ours, reply and we will reconcile it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after handover",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for trusting us with your EV build. We hope the vehicles meet the spec you set.\n\nIf anything on the build or its records is not right, reply any time and we will look at it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Build your EV without building a factory first",
+   "body": "Hello {name},\n\nWe build prototype, pilot and low-volume electric vehicles for EV start-ups and specialist makers. Book a meeting to walk us through your design and volumes.\n\nWhat you get with us:\n- Prototype to pilot under one roof: mules, prototypes and pilot builds use the same team and records.\n- High-voltage work done safely: trained staff and [your safety procedures] cover battery and HV assembly.\n- Build records that scale: every build is documented so it can move to higher volume later.\n- Supply chain help: we can help source and track parts for small runs.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new customer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for starting your first EV build with {company}.\n\nWe will confirm build slots and lead times with you. Each vehicle comes with its build record, HV checks and quality sign-off.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed customer",
+  "body": {
+   "subject": "Is your next EV phase coming up?",
+   "body": "Hello {name},\n\nIt has been a while since your last build with {company}. If you are moving to a new prototype, a pilot run or a higher volume, we would be glad to plan it with you.\n\nReply with where the programme is, and we will suggest next steps.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you for your EV build, {name}. Reply here if any vehicle needs a look."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "EV prototype and pilot builds for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} builds prototype, pilot and low-volume electric vehicles, including the HV assembly.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on your EV build",
+   "body": "Hello {name},\n\nI am following up on my note about prototype and pilot EV builds. If now is not the right point in your programme, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "EV build news from {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf any of it fits your programme, reply and we can talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis applies to EV builds booked before {end_date}. Reply to hold a build slot.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title} on EV prototype and pilot builds. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Questions on quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you have questions about quote {quote_no} for your EV build. If the build count, phase or timing needs to change, tell me and I will revise it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your EV build quote {quote_no}",
+   "body": "Hello {name},\n\nThank you for sharing your design. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nIt sets out build phases, scope and lead time. Reply or click accept to book your build slot.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Meeting confirmed",
+  "body": {
+   "subject": "Your EV build session is booked for {date}",
+   "body": "Hello {name},\n\nYour session with our EV build team is booked for {date} at {time}. Add it to your calendar with the link below.\n\nTo change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed meeting",
+  "body": {
+   "subject": "Sorry we missed you today",
+   "body": "Hello {name},\n\nWe had you booked for {time} today to go through your EV build. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service} for your electric vehicles. Choose a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} with us on {date} at {time}.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your EV build session is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today for your EV build session."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "dispatch",
+  "title": "Dispatch notice",
+  "body": {
+   "body": "{company}: vehicles on order {order_no} left our build site today. Expected delivery {eta}."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Vehicles ready",
+  "body": {
+   "body": "{company}: vehicles on order {order_no} have passed HV and final checks and are ready to ship on {date}."
+  }
+ }
+]

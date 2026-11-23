@@ -1,0 +1,443 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for media relations",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for this period's media work: pitching, interview set-up and coverage tracking. It is due on {due_date}.\n\nYou can pay online with the link below.\n\nThanks,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Media relations payment received",
+  "body": {
+   "subject": "Thanks, payment received",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Media invoice due soon",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} due {due_date}",
+   "body": "Hello {name},\n\nJust a reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf you have paid already, thanks, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Media invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nCould you pay it today? If something on it looks wrong, reply and we will sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on media invoice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have still not been paid for invoice {invoice_no} ({total}).\n\nIf it is not paid within 7 days we will pause pitching and other work for you, and may pass the debt to collection.\n\nPlease reply today if there is a problem.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Press office replies",
+  "body": {
+   "replies": [
+    "Thanks, I am on it and will come back to you shortly.",
+    "Which journalist or outlet is this about? I will check where things stand.",
+    "Sorry about that. Here is what we will do: ...",
+    "Great, that is sorted. Anything else for the press this week?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Media relations questions",
+  "body": {
+   "replies": [
+    "Can you promise coverage? No. Journalists choose what to run. We give your story its best chance.",
+    "What makes a good story? Something new, useful or surprising for that outlet's readers. Our review tells you if yours fits.",
+    "Local or national press? Both, depending on the story.",
+    "How do you charge? [Your fee model, for example per campaign or a monthly retainer]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for getting in touch. We are closed now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Retainer renewal coming",
+  "body": {
+   "subject": "Your media retainer renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf you want to change your coverage targets or the outlets we focus on, reply before then.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday note",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from all of us at {company}. Have a good one.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How was working with us?",
+   "body": "Hello {name},\n\nWould you take a minute to share how you found working with {company} on your press coverage? A short review helps other businesses decide, and it means a lot to a small press office like ours.\n\nThanks,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a campaign",
+  "body": {
+   "subject": "Thanks from {company}",
+   "body": "Hello {name},\n\nThanks for working with us on this story. We hope the coverage was what you hoped for.\n\nIf you have a new angle or news coming, reply and we will take a look.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Press coverage that makes buyers trust you",
+   "body": "Hello {name},\n\nThis is for businesses with news, expertise or a story that deserves coverage. Send us your idea and get an honest view of its press chances.\n\nWhat we do:\n- Sharpen the story first: we find the angle a journalist would care about.\n- Pitch the right person: journalists who cover your topic, not a mass list.\n- Get you ready for comment requests: so you can answer journalists quickly.\n- Track coverage: every piece logged with links and reach.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome a new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThanks for choosing {company}. Attached are the kick-off agenda, our story brief template and the name of your press lead.\n\nThe brief is where we start looking for angles, so please fill it in before we meet.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a former client",
+  "body": {
+   "subject": "Got a story worth telling?",
+   "body": "Hello {name},\n\nIt has been a while since we pitched a story for you. If you have news, data or an expert view the press could use, send it over and we will tell you honestly if it has legs.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks, {name}. If a journalist gets in touch or you need anything, reply here."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a prospect",
+  "body": {
+   "subject": "A press angle for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. There may be a story in that for the right journalist.\n\n{company} helps businesses like yours get that kind of news covered. Would a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Prospect follow-up",
+  "body": {
+   "subject": "Following up on that press angle",
+   "body": "Hello {name},\n\nJust following up on my last note about a possible story. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "Press notes from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf you have news of your own, reply and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Reply if you have a story you would like to use it for.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "approval",
+  "title": "Approval needed",
+  "body": {
+   "body": "{company}: {deliverable} is ready for you to approve before we pitch it. Please reply by {date}."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Feedback round",
+  "body": {
+   "body": "{company}: round {round} of {deliverable} is ready. Please send your comments by {date}."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about your quote?",
+   "body": "Hello {name},\n\nI wanted to check whether you had questions about quote {quote_no}. We can adjust it around the stories and outlets that matter most to you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your media relations quote from {company}",
+   "body": "Hello {name},\n\nThanks for asking. Your quote {quote_no} for {total} is attached and is valid until {valid_until}. Reply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Call booked",
+  "body": {
+   "subject": "Your call is booked for {date}",
+   "body": "Hello {name},\n\nYour call with {company} is booked for {date} at {time}. Add it to your calendar with the link below. Use the same link to change it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed call",
+  "body": {
+   "subject": "Sorry we missed you",
+   "body": "Hello {name},\n\nWe had a call booked with you at {time} today. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time for your next {service}, so we can line up the next stories.\n\nBook a time here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Call reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} with {company} on {date} at {time}.\n\nBring any news you have, even small things. To change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder of our call tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: talk to you at {time} today."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "cancel",
+  "title": "Retainer cancelled",
+  "body": {
+   "subject": "Your retainer has been cancelled",
+   "body": "Hello {name},\n\nYour {plan} retainer ends on {end_date}. Sorry to see you go. If you have a moment, reply and tell us why.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "failed",
+  "title": "Payment failed",
+  "body": {
+   "subject": "Your payment did not go through",
+   "body": "Hello {name},\n\nYour payment for {plan} did not go through. Please update your card here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "plan_change",
+  "title": "Retainer changed",
+  "body": {
+   "subject": "Your {company} retainer has changed",
+   "body": "Hi {name},\n\nYour retainer with {company} is now {plan} at {amount}.\n\nThanks for staying with us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "renewal",
+  "title": "Renewal notice",
+  "body": {
+   "subject": "Your retainer renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour {plan} retainer renews on {renewal_date} for {amount}. No action needed.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "trial_ending",
+  "title": "Trial ending",
+  "body": {
+   "subject": "Your trial ends on {end_date}",
+   "body": "Hi {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it carries on at {amount}, and you do not need to do anything to keep it.\n\nIf you would rather not continue, you can cancel before then.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_corrections_requests",
+  "title": "Send: correction request",
+  "body": {
+   "subject": "Correction request to {f:outlet}",
+   "body": "Hello {name},\n\nHere is where your correction request stands:\n\nOutlet: {f:outlet}\nError: {f:error}\nDays to correct: {f:days_to_correct}\nCorrected: {f:corrected}\n\nIf we have described the error wrongly, reply and we will update it with the outlet.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_interview_requests",
+  "title": "Send: interview request",
+  "body": {
+   "subject": "Interview request from {f:outlet}",
+   "body": "Hello {name},\n\nA journalist has asked for an interview. Here are the details:\n\nOutlet: {f:outlet}\nFormat: {f:format}\nRequested for: {f:requested_for}\nLength (minutes): {f:length_minutes}\n\nPlease reply to say yes or no. If yes, we will send a briefing before the interview.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_journalist_data",
+  "title": "Send: journalist data record",
+  "body": {
+   "subject": "Your journalist data record",
+   "body": "Hello {name},\n\nHere is our record of the journalist contact data we hold for you:\n\nDataset: {f:dataset}\nLawful basis: {f:lawful_basis}\nRecords held: {f:records_held}\nRetention (months): {f:retention_months}\nDPIA done: {f:dpia_done}\nBreach reported: {f:breach_reported}\n\nIf any of this is wrong, reply and we will correct the record.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_media_list",
+  "title": "Send: media list entry",
+  "body": {
+   "subject": "Media list: {f:journalist} at {f:outlet}",
+   "body": "Hello {name},\n\nHere is a journalist on your media list:\n\nJournalist: {f:journalist}\nOutlet: {f:outlet}\nBeat: {f:beat}\nArticles written: {f:articles_written}\nRelationship: {f:relationship}\n\nIf you know this person has moved or covers something else now, reply and we will update the list.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_media_relations_retainers",
+  "title": "Send: media retainer agreement",
+  "body": {
+   "subject": "Your media retainer with {company}",
+   "body": "Hello {name},\n\nHere are the main points of your retainer:\n\nClient: {f:client}\nModel: {f:model}\nCoverage target per month: {f:coverage_target}\nMonthly fee: {f:monthly_fee}\nRenewal date: {f:renewal_date}\n\nPlease check these match what you signed. If not, reply and we will put it right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_pitch_tracker",
+  "title": "Send: pitch tracker",
+  "body": {
+   "subject": "How your pitch is going: {f:story_angle}",
+   "body": "Hello {name},\n\nHere is how your story pitch is going:\n\nStory angle: {f:story_angle}\nJournalists pitched: {f:journalists_pitched}\nResponses: {f:responses}\nCoverage won: {f:coverage_won}\n\nWe will keep following up. If you have a new detail that could help the story, reply and send it over.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_press_events",
+  "title": "Send: press event summary",
+  "body": {
+   "subject": "Press event summary: {f:event_name}",
+   "body": "Hello {name},\n\nHere is the summary of your press event:\n\nEvent: {f:event_name}\nDate: {f:event_date}\nJournalists attended: {f:journalists_attended}\nCoverage pieces: {f:coverage_pieces}\n\nMore coverage may follow over the next few days. If a figure is wrong, reply and we will fix it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_spokesperson_releases",
+  "title": "Send: spokesperson and case study release",
+  "body": {
+   "subject": "Release record for {f:person}",
+   "body": "Hello {name},\n\nHere is the release we hold for this spokesperson or case study:\n\nPerson: {f:person}\nRelease: {f:release}\nSigned on: {f:signed_on}\nJournalists may contact directly: {f:may_be_contacted}\nOutlets used: {f:outlets}\n\nIf the person wants to change what they agreed to, reply and we will update it.\n\n{company}"
+  }
+ }
+]

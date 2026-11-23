@@ -1,0 +1,313 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for ceramics supplied",
+  "body": {
+   "subject": "Ceramics invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for the ceramic tiles and products supplied to your project. It is due on {due_date}.\n\nYou can pay online with the link below. Please quote your project reference.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Ceramics payment received",
+  "body": {
+   "subject": "We received your payment",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Ceramics invoice due soon",
+  "body": {
+   "subject": "Invoice {invoice_no} is due {due_date}",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total}, for your ceramics order, is due on {due_date}.\n\nIf it is already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Ceramics invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today, or reply if any boxes invoiced arrived broken or short.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on ceramics account",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause further work on your project and may pass the debt to collection.\n\nReply today if something is wrong.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Project sales replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this with the warehouse and production now.",
+    "Could you send the order number or project name so I can check the batch?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Good, that is sorted. Anything else for the project?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Ceramics questions",
+  "body": {
+   "replies": [
+    "Can you hold stock for phased deliveries? Yes. Project stock can be held and called off as you need it.",
+    "Do you make custom designs? Tell us the design and volume and we confirm what we can do.",
+    "How fast will I hear back? We reply [within 2 working days]. If a fit-out date depends on it, say so and we look at it first.",
+    "Does asking for a price commit me? No. You only ask for a price and lead time. Nothing is made or shipped until you approve a written quote."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our project team is away now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Supply agreement renewal",
+  "body": {
+   "subject": "Your ceramics supply agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour supply agreement with {company} renews on {renewal_date}.\n\nIf your ranges, projects or volumes are changing, reply before then and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company}, from the kilns to the warehouse, wishes you a happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How did the ceramics work out?",
+   "body": "Hello {name},\n\nWould you write a short review of {company}? A line on batch matching, packing and delivery helps other contractors and showrooms choose a supplier.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after delivery",
+  "body": {
+   "subject": "Thank you for your ceramics order",
+   "body": "Hello {name},\n\nThank you for your order. We hope every pallet arrived whole and the batch matched across the project.\n\nIf anything is not right, reply and we will look at it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Ceramic tiles and sanitaryware, matched and on time",
+   "body": "Hello {name},\n\nWe supply tiles and ceramic products in project volumes to developers, contractors and showrooms. Send the ranges and quantities and we will quote.\n\nWhat you get with us:\n- One batch for the whole project: quantities reserved from a single batch.\n- Packed to arrive whole: packing and handling planned to cut breakage.\n- Samples and mock-ups: samples sent for approval before you order.\n- Custom sizes and finishes: ask about bespoke sizes or glazes for larger projects.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new customer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for your first order with {company}. Your account manager will confirm lead times, and every delivery comes with its batch and quality certificate.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed customer",
+  "body": {
+   "subject": "Any projects coming up, {name}?",
+   "body": "Hello {name},\n\nIt has been a while since your last ceramics order. If you have a project in design or on site, send the ranges and areas and we will quote.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for your ceramics order, {name}. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "Ceramics for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} makes and supplies ceramic tiles and sanitaryware for projects like yours.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on ceramics supply",
+   "body": "Hello {name},\n\nFollowing up on my last note. If you would like samples or a project price, reply. If now is not the time, I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "New ranges and news from {company}",
+   "body": "Hello {name},\n\nThis month at {company}: {news}.\n\nReply if you would like samples for a project.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nOffer ends {end_date}. Send your ranges and quantities to get a quote.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title} on ceramics. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Questions on quote {quote_no}?",
+   "body": "Hello {name},\n\nDo you have any questions about quote {quote_no}? If the ranges or areas have changed, send them and I will update the quote.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your ceramics quote {quote_no}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to go ahead and we will reserve the batch.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Delivery booked",
+  "body": {
+   "subject": "Ceramics delivery booked for {date}",
+   "body": "Hello {name},\n\nYour ceramics delivery is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed delivery slot",
+  "body": {
+   "subject": "We could not deliver at {time} today",
+   "body": "Hello {name},\n\nYour delivery was booked for {time} today but no one was there to receive it. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Pick a time that suits the project here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Delivery reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please have a dry, covered area ready for the pallets.\n\nTo change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your ceramics delivery is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: your ceramics delivery is due at {time} today."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "dispatch",
+  "title": "Dispatch notice",
+  "body": {
+   "body": "{company}: your ceramics order {order_no} left our factory today. Expected delivery {eta}."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Certificate sent",
+  "body": {
+   "body": "{company}: the quality certificate for batch {lot} is attached."
+  }
+ }
+]

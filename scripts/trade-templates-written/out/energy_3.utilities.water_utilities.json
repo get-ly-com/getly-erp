@@ -1,0 +1,440 @@
+[
+{
+"key": "invoice_sent",
+"kind": "email",
+"module_key": "accounting",
+"title": "Water bill sent",
+"body": {
+"subject": "Your water bill {invoice_no} from {company}",
+"body": "Hello {name},\n\nYour water bill {invoice_no} is ready. The amount is {total}, due on {due_date}.\n\nThe bill shows your meter readings and the water used since your last bill. You can pay online with the link below.\n\nIf a reading looks wrong, reply with a photo of your water meter and we will check it.\n\n{company}"
+}
+},
+{
+"key": "receipt",
+"kind": "email",
+"module_key": "accounting",
+"title": "Payment receipt",
+"body": {
+"subject": "Payment received for water bill {invoice_no}",
+"body": "Hello {name},\n\nThank you. We received {amount} on {date} against water bill {invoice_no}. The balance on your water account is now {balance}.\n\nKeep this email for your records.\n\n{company}"
+}
+},
+{
+"key": "reminder_1",
+"kind": "email",
+"module_key": "accounting",
+"title": "Bill reminder (friendly)",
+"body": {
+"subject": "Reminder: water bill {invoice_no} is due",
+"body": "Hello {name},\n\nA short reminder that your water bill {invoice_no} for {total} is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this. If paying in one go is hard right now, reply and we can talk about a payment plan.\n\n{company}"
+}
+},
+{
+"key": "reminder_2",
+"kind": "email",
+"module_key": "accounting",
+"title": "Bill reminder (overdue)",
+"body": {
+"subject": "Water bill {invoice_no} is now overdue",
+"body": "Hello {name},\n\nYour water bill {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today. If the bill looks high, you may have a leak, so reply and tell us. If you are struggling to pay, tell us that too. We would rather agree a plan than chase.\n\n{company}"
+}
+},
+{
+"key": "reminder_final",
+"kind": "email",
+"module_key": "accounting",
+"title": "Final notice",
+"body": {
+"subject": "Final notice: water bill {invoice_no}",
+"body": "Hello {name},\n\nWe still have not received payment for water bill {invoice_no} ({total}).\n\nIf it is not paid within 7 days, we will take the next steps set out in your terms and may pass the debt to collection. If you are in difficulty, or someone in your home needs water for medical reasons, reply now so we can help first.\n\n{company}"
+}
+},
+{
+"key": "pack_message",
+"kind": "sms",
+"module_key": "accounting",
+"title": "Water bill ready",
+"body": {
+"body": "{company}: your water bill is {amount}, due {due_date}. Meter read: {reading}. If this looks high, check for leaks or reply to us."
+}
+},
+{
+"key": "common",
+"kind": "canned",
+"module_key": "chat",
+"title": "Saved replies",
+"body": {
+"replies": [
+"Thanks, I am looking into your water account now.",
+"Could you send your account number or water meter number so I can check?",
+"Sorry for the trouble with your water. Here is what we will do: ...",
+"Glad that is sorted. Is there anything else on your water account I can help with?"
+]
+}
+},
+{
+"key": "trade_faq",
+"kind": "canned",
+"module_key": "chat",
+"title": "Answers to common questions",
+"body": {
+"replies": [
+"How long does a new connection take? Usually [your typical timescale] after you accept the quote, depending on road works and permits.",
+"Can I report a leak or no water here? No. For a burst main, a leak or no water, call [your emergency number] so a crew can be sent.",
+"What does a connection cost? It depends on pipe size, the distance to the main and any road works. We give you a written figure after we look at your site. Typical work starts from [your starting price].",
+"Which area do you cover? We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+]
+}
+},
+{
+"key": "auto_reply",
+"kind": "sms",
+"module_key": "chat",
+"title": "Out-of-hours reply",
+"body": {
+"body": "{company}: thanks for your message. We are closed and will reply when we open at {open_time}. For a burst pipe or no water, call our emergency line."
+}
+},
+{
+"key": "renewal_due",
+"kind": "email",
+"module_key": "contracts",
+"title": "Water agreement renewal coming up",
+"body": {
+"subject": "Your water agreement renews on {renewal_date}",
+"body": "Hello {name},\n\nYour water agreement with {company} renews on {renewal_date}.\n\nIf you want to change how you pay, update your contact details or review your meter arrangements before then, reply to this email and we will go through it with you.\n\n{company}"
+}
+},
+{
+"key": "birthday",
+"kind": "email",
+"module_key": "crm",
+"title": "Birthday greeting",
+"body": {
+"subject": "Happy birthday from {company}",
+"body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. We hope you have a good day.\n\n{company}"
+}
+},
+{
+"key": "review_ask",
+"kind": "email",
+"module_key": "crm",
+"title": "Ask for a review",
+"body": {
+"subject": "How was your water connection with us?",
+"body": "Hello {name},\n\nWould you take two minutes to write a short review of {company}? Tell others how the survey, the connection work and our updates went.\n\nHonest reviews help people plan their own connection, and they show us what to fix.\n\n{company}"
+}
+},
+{
+"key": "send_backflow_device_test",
+"kind": "email",
+"module_key": "crm",
+"title": "Send: backflow device test",
+"body": {
+"subject": "Your backflow device test result from {company}",
+"body": "Hello {name},\n\nHere is the result of the backflow device test at your premises:\n\nPremises: {f:premises}\nDate tested: {f:tested}\nTest pressure (kPa): {f:pressure_kpa}\nPassed: {f:passed}\n\nThe device stops used water flowing back into the public supply. If it did not pass, it needs repair and a retest. Reply and we will help you book it.\n\n{company}"
+}
+},
+{
+"key": "send_boil_water_notice",
+"kind": "email",
+"module_key": "crm",
+"title": "Send: boil water notice",
+"body": {
+"subject": "Boil water notice for your area from {company}",
+"body": "Hello {name},\n\nThis is a boil water notice for your area:\n\nZone: {f:zone}\nReason: {f:reason}\nDate issued: {f:issued}\nProperties affected: {f:properties}\nLifted: {f:lifted}\n\nUntil the notice is lifted, bring tap water to a rolling boil and let it cool before drinking it, brushing teeth or preparing food. We will tell you as soon as it is safe again.\n\n{company}"
+}
+},
+{
+"key": "send_customer_priority_and_meter_consents",
+"kind": "email",
+"module_key": "crm",
+"title": "Send: priority support and meter consents",
+"body": {
+"subject": "Your priority support and meter choices from {company}",
+"body": "Hello {name},\n\nHere is what we hold about your priority support and meter consents:\n\nCustomer: {f:full_name}\nWhat for: {f:request_type}\nDate signed: {f:signed_on}\nConsent status: {f:consent_status}\nPeople covered: {f:people_covered}\nChannel: {f:channel}\nRenew by: {f:renew_by}\n\nPriority support means we contact you first and can arrange bottled water if your supply is off. Reply if anything needs updating.\n\n{company}"
+}
+},
+{
+"key": "send_water_customer_account",
+"kind": "email",
+"module_key": "crm",
+"title": "Send: water account",
+"body": {
+"subject": "Your water account details from {company}",
+"body": "Hello {name},\n\nHere are the details we hold for your water account:\n\nCustomer: {f:customer}\nMeter number: {f:meter_no}\nCategory: {f:category}\nConnection size (mm): {f:connection_size_mm}\n\nPlease check the meter number matches the one on your water meter. If anything is wrong, reply and we will correct it.\n\n{company}"
+}
+},
+{
+"key": "send_water_meter_reading",
+"kind": "email",
+"module_key": "crm",
+"title": "Send: water meter reading",
+"body": {
+"subject": "Your water meter reading from {company}",
+"body": "Hello {name},\n\nHere is the water meter reading we have on your account:\n\nCustomer: {f:customer}\nRead: {f:read}\nReading (m3): {f:reading_m}\nLeak suspected: {f:leak_suspected}\n\nIf we suspect a leak, turn off all taps and check whether the meter is still moving. If the reading does not match your meter, reply with a photo and we will correct it.\n\n{company}"
+}
+},
+{
+"key": "thank_you",
+"kind": "email",
+"module_key": "crm",
+"title": "Thank you after connection",
+"body": {
+"subject": "Thank you from {company}",
+"body": "Hello {name},\n\nThank you for choosing {company} for your water connection. We hope the work went as planned and the site was left tidy.\n\nIf anything about the connection, the meter or your first bill is not right, reply any time and we will look at it.\n\n{company}"
+}
+},
+{
+"key": "trade_welcome",
+"kind": "email",
+"module_key": "crm",
+"title": "Welcome, in your words",
+"body": {
+"subject": "Get water to your property, on a date you can plan around",
+"body": "Hello {name},\n\nWe connect homeowners, builders and businesses that need a new or larger water supply. Ask for a connection quote, with no obligation.\n\nWhat you get with us:\n- A named contact: one person follows your connection.\n- Survey and design: we check the main, the pressure and the pipe route.\n- Meter fitted: your meter goes in with the connection.\n- Updates by email: you hear from us at each stage.\n\nReply any time if you have a question.\n\n{company}"
+}
+},
+{
+"key": "welcome",
+"kind": "email",
+"module_key": "crm",
+"title": "Welcome new water customer",
+"body": {
+"subject": "Welcome to {company}",
+"body": "Dear {name},\n\nWelcome to {company}. Your water supply with us starts on {start_date}.\n\nPlease take a water meter reading on that day and send it to us. It means your first bill starts from the right number, not an estimate.\n\n{company}"
+}
+},
+{
+"key": "win_back",
+"kind": "email",
+"module_key": "crm",
+"title": "Win back a former customer",
+"body": {
+"subject": "Planning more water works? Talk to {company}",
+"body": "Hello {name},\n\nIt has been a while since your last connection with {company}. If you are planning a new supply, a larger pipe or a meter move, we would be glad to give you a written quote.\n\nReply with the address and what you need and we will send it over.\n\n{company}"
+}
+},
+{
+"key": "thank_you_sms",
+"kind": "sms",
+"module_key": "crm",
+"title": "Thank-you text",
+"body": {
+"body": "{company}: thanks for choosing us for your water connection, {name}. Reply here if you need anything."
+}
+},
+{
+"key": "first_touch",
+"kind": "email",
+"module_key": "discovery",
+"title": "First touch to a lead",
+"body": {
+"subject": "Water connection for {lead_company}",
+"body": "Hello {name},\n\nI noticed {reason}. {company} designs and builds water connections for sites like yours, with a named contact and a survey before the final price.\n\nWould a short call this week be useful?\n\n{company}"
+}
+},
+{
+"key": "follow_up",
+"kind": "email",
+"module_key": "discovery",
+"title": "Lead follow-up",
+"body": {
+"subject": "Following up on your water connection",
+"body": "Hello {name},\n\nJust following up on my last note about a water supply for your site. If you send the address and the size of the development, we can arrange a survey and a written quote.\n\nIf now is not the right time, reply and I will check back later.\n\n{company}"
+}
+},
+{
+"key": "arrived",
+"kind": "sms",
+"module_key": "field",
+"title": "Crew arrived",
+"body": {
+"body": "{company}: {technician} has arrived for your water job."
+}
+},
+{
+"key": "done",
+"kind": "sms",
+"module_key": "field",
+"title": "Job done, rate us",
+"body": {
+"body": "{company}: your water job is done. Thank you, {name}. Run the tap for a minute before use. How did we do? {link}"
+}
+},
+{
+"key": "on_way",
+"kind": "sms",
+"module_key": "field",
+"title": "Crew on the way",
+"body": {
+"body": "{company}: {technician} is on the way and should arrive around {eta}."
+}
+},
+{
+"key": "outage",
+"kind": "sms",
+"module_key": "iot",
+"title": "Planned water supply interruption",
+"body": {
+"body": "{company}: planned work on the water main in your area on {date} from {from} to {to}. Your water may be off. Fill a kettle and jug beforehand."
+}
+},
+{
+"key": "newsletter",
+"kind": "email",
+"module_key": "marketing",
+"title": "Monthly newsletter",
+"body": {
+"subject": "News from {company} this month",
+"body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf you have a question about your water account, a connection or a meter, reply to this email.\n\n{company}"
+}
+},
+{
+"key": "offer",
+"kind": "email",
+"module_key": "marketing",
+"title": "Seasonal offer",
+"body": {
+"subject": "{offer_title} at {company}",
+"body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply to this email if you would like to know how it applies to your property.\n\n{company}"
+}
+},
+{
+"key": "offer_sms",
+"kind": "sms",
+"module_key": "marketing",
+"title": "Offer text",
+"body": {
+"body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+}
+},
+{
+"key": "quote_follow",
+"kind": "email",
+"module_key": "revenue",
+"title": "Connection quote follow-up",
+"body": {
+"subject": "Any questions about your water quote?",
+"body": "Hello {name},\n\nI wanted to check whether you had any questions about water connection quote {quote_no}. If your plans, pipe size or start date have changed, tell me and I can update it.\n\n{company}"
+}
+},
+{
+"key": "quote_sent",
+"kind": "email",
+"module_key": "revenue",
+"title": "Connection quote sent",
+"body": {
+"subject": "Your water connection quote from {company}",
+"body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nIt sets out the pipe size, the route to the main, any road works and the meter. Reply or click accept to go ahead and we will book the work.\n\n{company}"
+}
+},
+{
+"key": "confirmed",
+"kind": "email",
+"module_key": "scheduler",
+"title": "Connection visit confirmed",
+"body": {
+"subject": "Your water connection visit is booked for {date}",
+"body": "Hello {name},\n\nYour water connection visit is booked for {date} at {time}. Please make sure our crew can reach the boundary and the meter position.\n\nAdd it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+}
+},
+{
+"key": "no_show",
+"kind": "email",
+"module_key": "scheduler",
+"title": "Missed visit",
+"body": {
+"subject": "We missed you today",
+"body": "Hello {name},\n\nOur crew called at {time} today but could not get access to the site. Would you like to book another time?\n\nReply to this email and we will find a slot.\n\n{company}"
+}
+},
+{
+"key": "recall",
+"kind": "email",
+"module_key": "scheduler",
+"title": "Time to book again",
+"body": {
+"subject": "Time to book your next {service}",
+"body": "Dear {name},\n\nIt is time to book your next {service}. Choose a time that suits you here: {link}\n\n{company}"
+}
+},
+{
+"key": "reminder",
+"kind": "email",
+"module_key": "scheduler",
+"title": "Visit reminder email",
+"body": {
+"subject": "Reminder: {service} on {date}",
+"body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please make sure our crew can reach the water meter.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+}
+},
+{
+"key": "reminder_24h",
+"kind": "sms",
+"module_key": "scheduler",
+"title": "Reminder 24 hours before",
+"body": {
+"body": "{company}: your water connection visit is tomorrow at {time}. Please clear access to the site. Reply C to confirm or R to rearrange."
+}
+},
+{
+"key": "reminder_2h",
+"kind": "sms",
+"module_key": "scheduler",
+"title": "Reminder 2 hours before",
+"body": {
+"body": "{company}: our crew will be with you at {time} today."
+}
+},
+{
+"key": "cancel",
+"kind": "email",
+"module_key": "subscriptions",
+"title": "Service plan cancelled",
+"body": {
+"subject": "Your {plan} plan has been cancelled",
+"body": "Hello {name},\n\nYour {plan} plan with {company} ends on {end_date}. Your water supply itself is not affected.\n\nIf you have a moment, reply and tell us why you cancelled. It helps us improve.\n\n{company}"
+}
+},
+{
+"key": "failed",
+"kind": "email",
+"module_key": "subscriptions",
+"title": "Plan payment failed",
+"body": {
+"subject": "We could not take your water plan payment",
+"body": "Hello {name},\n\nYour payment for your {plan} plan did not go through. Please update your card here: {link}\n\nIf you need help, reply to this email.\n\n{company}"
+}
+},
+{
+"key": "plan_change",
+"kind": "email",
+"module_key": "subscriptions",
+"title": "Plan changed",
+"body": {
+"subject": "Your {company} plan has changed",
+"body": "Hello {name},\n\nYour plan with {company} is now {plan} at {amount}.\n\nThank you for staying with us. Reply if anything about the change is not what you expected.\n\n{company}"
+}
+},
+{
+"key": "renewal",
+"kind": "email",
+"module_key": "subscriptions",
+"title": "Plan renewal notice",
+"body": {
+"subject": "Your water plan renews on {renewal_date}",
+"body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. You do not need to do anything.\n\nIf you want to change or cancel it, reply before that date.\n\n{company}"
+}
+},
+{
+"key": "trial_ending",
+"kind": "email",
+"module_key": "subscriptions",
+"title": "Trial ending",
+"body": {
+"subject": "Your trial ends on {end_date}",
+"body": "Hello {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it carries on at {amount}. You do not need to do anything to keep it.\n\nIf you would rather not continue, you can cancel before then.\n\n{company}"
+}
+}
+]

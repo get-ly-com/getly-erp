@@ -1,0 +1,344 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for roofing materials supplied",
+  "body": {
+   "subject": "Roofing invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for the roof coverings, membranes and fixings we supplied. It is due on {due_date}.\n\nYou can pay online with the link below. Please quote the job address or your PO.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Roofing payment received",
+  "body": {
+   "subject": "Payment received for {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Roofing invoice due soon",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total}, for your roofing order, is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Roofing invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today, or reply if the coverings, battens or fixings invoiced do not match what was dropped.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on roofing account",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause further work on your orders and may pass the debt to collection.\n\nIf there is a problem with the invoice, reply today.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Roofing desk replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this with the yard now.",
+    "Could you send the order number or job address so I can find the take-off?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Good, that is sorted. Anything else for the roof?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Roofing questions",
+  "body": {
+   "replies": [
+    "Can you match an existing roof? Send photos and any product names you know. We tell you honestly how close a match we can supply.",
+    "What if I over-order? Unused, undamaged stock can come back under [your returns terms].",
+    "Do you supply small repair jobs? Yes, from [your minimum order]. Small orders can often be collected instead.",
+    "How soon can a roof's worth of material arrive? Stock lines go out in [your stock lead time]. Special colours or profiles take longer, and we say so on the quote.",
+    "Do you deliver to roof level or just the kerb? We deliver to [your delivery area]. Ask about [your crane or roof-level delivery options] and tell us about parking and access."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. The roofing desk is closed and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Supply agreement renewal",
+  "body": {
+   "subject": "Your roofing supply agreement renews {renewal_date}",
+   "body": "Hello {name},\n\nYour roofing supply agreement with {company} renews on {renewal_date}.\n\nIf your products, jobs or volumes are changing, reply before then and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company}, from the take-off desk to the crane drivers, wishes you a happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How did the roof materials work out?",
+   "body": "Hello {name},\n\nWould you write a short review of {company}? A line on take-offs, completeness and delivery helps other roofers and builders choose a supplier.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_merchant_and_contractor_agreements",
+  "title": "Send: merchant or contractor agreement",
+  "body": {
+   "subject": "Your roofing supply agreement with {company}",
+   "body": "Hello {name},\n\nHere is a summary of your supply agreement with us:\n\nCustomer: {f:customer}\nContract type: {f:contract_type}\nAnnual value: {f:annual_value}\nStart date: {f:starts_on}\nEnd date: {f:ends_on}\nKey obligations: {f:key_terms}\nNotice period: {f:notice}\nSigned by both parties: {f:signed}\n\nIf anything here does not match your copy, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_project_roof_takeoffs",
+  "title": "Send: roof take-off",
+  "body": {
+   "subject": "Your roof take-off from {company}",
+   "body": "Hello {name},\n\nHere are the details of your roof take-off:\n\nCustomer: {f:customer}\nProduct: {f:product}\nRoof area (m2): {f:roof_area_m}\nDelivered: {f:delivered}\n\nIf the roof area or product does not match your plan, reply and we will re-check the take-off.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_warranty_claims",
+  "title": "Send: warranty claim",
+  "body": {
+   "subject": "Your roofing warranty claim from {company}",
+   "body": "Hello {name},\n\nHere is what we have recorded for your warranty claim:\n\nSerial: {f:serial}\nProduct: {f:component}\nDecision: {f:decision}\nClaim date: {f:claim_date}\nClaim value: {f:claim_value}\nRoot cause: {f:root_cause}\n\nIf anything is wrong or missing, reply and we will look at it again.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after delivery",
+  "body": {
+   "subject": "Thank you for your roofing order",
+   "body": "Hello {name},\n\nThank you for your order. We hope every sheet, batten and fixing was there on the day and landed where the crew needed it.\n\nIf anything was not right, reply and we will look into it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Every sheet, batten and fixing for the roof in one drop",
+   "body": "Hello {name},\n\nWe supply roofers and builders pricing a re-roof or new build. Send the roof plan or measurements and get one quote for coverings, membranes and fixings.\n\nWhat you get with us:\n- Take-off from your plan: we work out coverings, laps, ridges and valleys from your drawings, so you are not counting by hand.\n- Membranes and fixings included: underlay, battens, clips and flashings listed with the coverings.\n- Prices held for [your hold period]: long enough to win the job and place the order.\n- Dropped where the crew needs it: ask for [your delivery options], such as crane offload.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new customer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for your first roofing order with {company}. Your account manager will confirm lead times, and every delivery comes with its batch and quality certificate.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed customer",
+  "body": {
+   "subject": "Any roofs coming up, {name}?",
+   "body": "Hello {name},\n\nIt has been a while since your last roofing order. If you have a re-roof or new build to price, send the plan and we will do the take-off.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for your roofing order, {name}. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "Roofing supply for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} does take-offs and supplies roof coverings, membranes and fixings to roofers and builders like you.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on roofing supply",
+   "body": "Hello {name},\n\nFollowing up on my last note. If you have a roof plan to price, send it over. If the timing is wrong, I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "Roofing news from {company}",
+   "body": "Hello {name},\n\nThis month at {company}: {news}.\n\nReply if it affects a roof you are pricing.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Send the roof plan or measurements to get a quote.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title} on roofing materials. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions on quote {quote_no}?",
+   "body": "Hello {name},\n\nDo you have any questions about quote {quote_no}? If the roof plan, covering or colour has changed, send the update and I will revise it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your roofing quote {quote_no}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to go ahead and we will book the drop.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Roofing delivery booked",
+  "body": {
+   "subject": "Your roofing delivery is booked for {date}",
+   "body": "Hello {name},\n\nYour roofing delivery is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed roofing delivery",
+  "body": {
+   "subject": "We missed you at {time} today",
+   "body": "Hello {name},\n\nYour roofing delivery was booked for {time} today, but we could not offload at the site. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Pick a time that suits your crew here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Roofing delivery reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please keep the drop area and access clear, and tell us about any parking limits.\n\nTo change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your roofing delivery is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: your roofing delivery is due at {time} today."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "dispatch",
+  "title": "Dispatch notice",
+  "body": {
+   "body": "{company}: your roofing order {order_no} left our yard today. Expected delivery {eta}."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Certificate sent",
+  "body": {
+   "body": "{company}: the certificate for roofing lot {lot} is attached."
+  }
+ }
+]

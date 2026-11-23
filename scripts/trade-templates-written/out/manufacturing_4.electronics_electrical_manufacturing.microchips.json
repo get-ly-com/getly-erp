@@ -1,0 +1,344 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for chip supply",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for the chips we shipped to you. It is due on {due_date}.\n\nYou can pay online with the link below. Please quote the invoice number and your PO when you pay.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Chip payment received",
+  "body": {
+   "subject": "Thank you, payment received",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your account balance is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Chip invoice due soon",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} due {due_date}",
+   "body": "Hello {name},\n\nJust a note that invoice {invoice_no} for {total} falls due on {due_date}.\n\nIf it is already paid, thank you, and you can ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Chip invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is past due",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is {days_overdue} days overdue.\n\nPlease pay today, or reply if the part numbers, reel counts or prices on it do not match your PO.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on chip invoice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} ({total}) is still unpaid.\n\nUnless we receive payment within 7 days, we will pause further shipments and allocation on your account and may pass the debt to collection.\n\nPlease reply today if there is a problem we should know about.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Chip customer replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this with our supply team now.",
+    "Could you send the part number and your PO number so I can look it up?",
+    "Sorry for the trouble with these parts. Here is what we will do: ...",
+    "Glad that is cleared up. Anything else on your parts or allocation?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Chip buyer questions",
+  "body": {
+   "replies": [
+    "What volumes do you support? We work from [your minimum order]. Ask even if you are at an early stage.",
+    "Can we sign an NDA before sharing specs? Yes, before any design details are shared.",
+    "How long are lead times? They depend on the part and fab capacity. We give you current dates on the call.",
+    "Can you support long product lifecycles? Tell us how many years you need supply and we explain what we can commit to.",
+    "Do you work with companies abroad? We work with clients in [your client regions]. Tell us where your boards are built and we explain export and shipping steps for your parts."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Closed for the day reply",
+  "body": {
+   "body": "{company}: thanks for your message about your parts. We are closed now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Supply agreement renewal",
+  "body": {
+   "subject": "Your supply agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour chip supply agreement with {company} renews on {renewal_date}.\n\nIf your build forecast or part list is changing, reply before then so we can plan allocation with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday note to a chip buyer",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nAll of us at {company} wish you a happy birthday and a good year ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask a chip buyer for a review",
+  "body": {
+   "subject": "Would you share your experience?",
+   "body": "Hello {name},\n\nWould you write a few lines about buying chips from {company}? Other hardware teams want to know how we handle lead times, samples and engineering support.\n\nIt takes a minute and helps us a lot.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_customer_tape_and_reel",
+  "title": "Send: tape and reel details",
+  "body": {
+   "subject": "Tape and reel details for {f:part_no}",
+   "body": "Hello {name},\n\nHere are the tape and reel details for your parts:\n\nCustomer: {f:customer}\nPart number: {f:part_no}\nReels: {f:reels}\nUnits per reel: {f:units_per_reel}\n\nIf this does not match your PO or your pick-and-place setup, reply and we will fix it before shipping.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_osat_and_customer_agreements",
+  "title": "Send: OSAT or customer agreement",
+  "body": {
+   "subject": "Your agreement summary from {company}",
+   "body": "Hello {name},\n\nHere is a summary of the agreement between us:\n\nCustomer or OSAT: {f:customer}\nContract type: {f:contract_type}\nAnnual value: {f:annual_value}\nStart date: {f:starts_on}\nRenewal due: {f:renewal_due}\nKey obligations: {f:key_terms}\nNotice period: {f:notice}\nCountersigned: {f:signed}\n\nIf anything differs from your signed copy, reply and we will correct our record.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_rma_failure_analysis",
+  "title": "Send: chip RMA and failure analysis",
+  "body": {
+   "subject": "Failure analysis for RMA {f:rma_no}",
+   "body": "Hello {name},\n\nHere is the status of the devices you returned:\n\nRMA number: {f:rma_no}\nDevice: {f:product}\nFinding: {f:finding}\nDate received: {f:received}\nUnits: {f:units}\n8D raised: {f:eight_d}\n\nIf you need more detail on the finding, reply and our applications engineer will follow up.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a shipment",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for your order. We hope the parts arrived as expected and went straight onto your line.\n\nIf anything is not right with the reels or the parts, reply any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Secure chip supply, from samples to volume",
+   "body": "Hello {name},\n\nWe work with hardware companies that need microchips designed, packaged or supplied for their products. Book a technical call to go through your requirements.\n\nWhat you get with us:\n- Straight answers on availability: We tell you what we can supply and when, before you design it in.\n- Samples for evaluation: Ask for [your sample terms] to test in your design.\n- Supply planned with your forecast: Share your build plan and we schedule allocation around it.\n- Engineering support: Your engineers talk to [your application engineers], not just sales.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome a new chip customer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for your first order with {company}. Your account manager will confirm lead times for each part, and every shipment comes with its date code, lot details and certificate of conformance.\n\nReply here with any questions.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed chip buyer",
+  "body": {
+   "subject": "New parts and availability at {company}",
+   "body": "Hello {name},\n\nIt has been a while since your last order with us. Our part range and lead times have moved on, and we would be glad to check them against your current designs.\n\nReply with your part list and I will come back with dates.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for your chip order, {name}. Reply here if anything is wrong with the parts."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a hardware team",
+  "body": {
+   "subject": "Chip supply for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} supplies microchips to hardware teams with that kind of design and supply need.\n\nWould a short technical call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on chip supply",
+   "body": "Hello {name},\n\nFollowing up on my last note. If you are not sourcing parts right now, reply and I will check back when your next design starts.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly parts update",
+  "body": {
+   "subject": "Parts and lead times from {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf any of it touches parts you already use, reply and we will check your allocation.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Parts offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Reply with your part numbers and quantities to take it up.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions on quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether quote {quote_no} works for you. If quantities, packaging or delivery dates need to change, tell me and I will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your chip quote from {company}",
+   "body": "Hello {name},\n\nThanks for the request. Quote {quote_no} for {total} is attached and is valid until {valid_until}. It lists each part, quantity, packaging and lead time.\n\nReply or click accept to place the order.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Technical call confirmed",
+  "body": {
+   "subject": "Your technical call is booked for {date}",
+   "body": "Hello {name},\n\nYour call with our applications team is booked for {date} at {time}. Add it to your calendar with the link below, or use the same link to change it.\n\nPlease have your part list or block diagram to hand.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed technical call",
+  "body": {
+   "subject": "We missed you on the call today",
+   "body": "Hello {name},\n\nWe were set to speak at {time} today but did not connect. Would you like to book another time to go through your parts?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book a review",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time for your next {service}, so we can check supply against your build plan. Pick a time here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Meeting reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} with us on {date} at {time}.\n\nTo move or cancel it, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your call with our applications team is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: talk to you at {time} today about your parts."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "dispatch",
+  "title": "Parts shipped",
+  "body": {
+   "body": "{company}: your order {order_no} has shipped with its date codes and CoC. Expected delivery {eta}."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Parts ready to ship",
+  "body": {
+   "body": "{company}: reels for order {order_no} are packed and ready to ship on {date}."
+  }
+ }
+]

@@ -1,0 +1,363 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "QS fee invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, covering our quantity surveying services for the period just finished. It is due on {due_date}.\n\nYou can pay online with the link below. If anything on it does not match our fee proposal, reply and we will check it against the agreed scope.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "QS fee payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\nWe will carry on with the cost reports and valuations on your project as planned.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Friendly payment reminder",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total}, for our QS services, is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if you have a question about the services it covers so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final payment notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will pause cost reports and valuations on your project and may pass the debt to collection.\n\nPlease reply now if there is a problem.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking your project file and cost plan now.",
+    "Could you send the project name or site address so I can find the right file?",
+    "Sorry about the delay. Here is where the figures stand and what happens next: ...",
+    "Glad that is sorted. Is there anything else in the cost report you want to go through?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Do you work for contractors? Yes. We prepare valuations, payment claims and final accounts for contractors as well as clients.",
+    "Can you help with a dispute? We prepare the cost evidence and records. For legal advice, please speak to a lawyer.",
+    "How is your QS fee set? [your fee approach]. We set it out in writing before we start.",
+    "Where do you work? We act as QS on projects across [your area]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our office is closed now. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "QS appointment renewal coming up",
+  "body": {
+   "subject": "Your QS appointment renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour QS appointment with {company} renews on {renewal_date}. Your cost reporting and valuations carry on unchanged unless you tell us otherwise. If you want to change anything before then, reply and we will go through it with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from all of us at {company}. We hope you get a day off site to enjoy it.\n\nBest wishes,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How did we do on your project?",
+   "body": "Hello {name},\n\nThank you for trusting us with the cost side of your project. Would you take a minute to write a short review of {company}? A line on how clear our reports were and how we handled valuations and variations helps others choose a QS. It helps a small firm like ours a lot.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_bill_of_quantities",
+  "title": "Send: bill of quantities",
+  "body": {
+   "subject": "Bill of quantities item from {company}",
+   "body": "Hello {name},\n\nHere is the bill of quantities item we have measured for your project:\n\nItem reference: {f:item_ref}\nUnit: {f:unit}\nQuantity: {f:quantity}\nRate: {f:rate}\n\nIf the quantity or rate does not match your drawings or tender, reply and we will check the measure.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_cost_report",
+  "title": "Send: cost report",
+  "body": {
+   "subject": "Your cost report for {f:period}",
+   "body": "Hello {name},\n\nHere is the summary of your cost report for this period:\n\nPeriod: {f:period}\nForecast final cost: {f:forecast_cost}\nBudget: {f:budget}\nRisk allowance: {f:risk_allowance}\n\nIf the forecast moves away from budget, we will explain why and what can be done. Reply with any questions.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_final_account",
+  "title": "Send: final account",
+  "body": {
+   "subject": "Final account for {f:package}",
+   "body": "Hello {name},\n\nHere is the final account position for this package:\n\nPackage: {f:package}\nAgreed value: {f:agreed_value}\nVariations included: {f:variations}\nAgreed: {f:agreed}\n\nPlease check the variations listed. If one is missing or valued differently from your records, reply and we will review it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_interim_payment_application",
+  "title": "Send: interim valuation",
+  "body": {
+   "subject": "Interim valuation {f:application_no}",
+   "body": "Hello {name},\n\nHere is the interim valuation for this application:\n\nApplication number: {f:application_no}\nGross value: {f:gross_value}\nRetention: {f:retention}\nMaterials on site: {f:materials_on_site}\n\nThe value is based on work measured on site. If you see a difference from your own records, reply and we will go through it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_retention_tracker",
+  "title": "Send: retention",
+  "body": {
+   "subject": "Retention on {f:subcontract}",
+   "body": "Hello {name},\n\nHere is the retention we are tracking for this subcontract:\n\nSubcontract: {f:subcontract}\nRelease stage: {f:release}\nDue on: {f:due_on}\nRetention held: {f:retention_held}\n\nWe will remind you when the release date comes round. If the figure looks wrong, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a commission",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for appointing us as your quantity surveyor. We hope the cost plans, valuations and final account gave you a clear view of the money. If anything is not as you expected, reply any time and we will look at it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "A final account that matches what you agreed to pay",
+   "body": "Hello {name},\n\nThanks for getting in touch. We work for clients, developers and contractors, and we can send a fee quote for cost plans, valuations or final account support.\n\nWhat you can expect from us:\n- Cost plans that follow the design: we update the figures as the drawings develop.\n- Valuations checked on site: payments match the work actually done.\n- Final accounts without surprises: variations recorded and agreed as they happen.\n\nReply any time with questions, or send your drawings and we will tell you what we need.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for appointing {company} as your quantity surveyor. Attached are your named QS, the reporting dates we will work to and how we record and agree variations.\n\nPlease send the latest drawings and any tender documents you have, and we will start on the cost plan.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past client",
+  "body": {
+   "subject": "Any new projects coming up?",
+   "body": "Hello {name},\n\nIt has been a while since we last worked on a project together. If you have a new scheme at feasibility or tender stage, we would be glad to prepare a cost plan or take on valuations for it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you for working with us on your project, {name}. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} prepares cost plans, valuations and final accounts for clients and contractors, so the money on a project is tracked from design to handover. Would a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nJust following up on my last note. If a second opinion on a cost plan or a stuck final account would help, I am happy to take a look. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "on_way",
+  "title": "QS on the way to site",
+  "body": {
+   "body": "{company}: your quantity surveyor is on the way to site to measure and should arrive around {eta}."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf you have a project coming up that needs a cost plan, reply and we will talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nOffer ends {end_date}. Reply to this email if you would like to discuss a project.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Drawing issue",
+  "body": {
+   "body": "{company}: revision {rev} of {drawing} is issued for {purpose}. We will update the measure and cost plan to match."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Fee proposal follow-up",
+  "body": {
+   "subject": "Any questions about our fee proposal?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. If the scope needs to change, for example adding valuations or final account work, we can adjust it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Fee proposal sent",
+  "body": {
+   "subject": "Your QS fee proposal from {company}",
+   "body": "Hello {name},\n\nThank you for asking us. Your quote {quote_no} for {total} is attached and is valid until {valid_until}. It sets out the services, the stages and what is excluded. Reply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Meeting confirmed",
+  "body": {
+   "subject": "Your meeting is booked for {date}",
+   "body": "Hello {name},\n\nYour meeting with our quantity surveyor is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed meeting",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had a meeting with you booked for {time} today but could not reach you. Would you like to book another time? Reply and we will find one that works.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service} with our quantity surveyor. Book a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please have the latest drawings and any instructions or variations to hand.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your meeting with our QS is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today. Please have the latest drawings to hand."
+  }
+ }
+]

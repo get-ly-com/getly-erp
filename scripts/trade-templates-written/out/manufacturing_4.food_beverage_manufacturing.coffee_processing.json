@@ -1,0 +1,344 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for roasted coffee",
+  "body": {
+   "subject": "Coffee invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for the coffee we roasted and sent you. It is due on {due_date}.\n\nYou can pay online with the link below. If the bag count or weights do not match your delivery note, reply and we will check.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Coffee payment received",
+  "body": {
+   "subject": "Payment received for {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Coffee invoice due soon",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} due {due_date}",
+   "body": "Hello {name},\n\nA friendly reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf your accounts team has already paid it, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Coffee invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today, or reply if there is a query, such as a short delivery or a roast issue.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on coffee account",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have still not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause further work on your account and may pass the debt to collection.\n\nIf something is wrong, please reply today.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Roastery replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this with the roastery now.",
+    "Could you send your order number or delivery date so I can look it up?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Good, that is sorted. Anything else for your next roast?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Coffee customer questions",
+  "body": {
+   "replies": [
+    "Is there a minimum coffee order? Roasted coffee orders start at [your minimum order].",
+    "Where do your beans come from? We source from [your origins].",
+    "Do you offer equipment or barista training? Ask about [your equipment and training options].",
+    "Can we change our order each week? Yes, if you order by [your order cut-off] for the next roast.",
+    "Do you send coffee outside our city? We supply [your delivery area] and post bags by [your courier options]. Tell us your address and how often you want it roasted."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Roastery office closed reply",
+  "body": {
+   "body": "{company}: thanks for your message. The roastery office is closed now. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Coffee agreement renewal",
+  "body": {
+   "subject": "Your coffee agreement renews {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf your blend, volumes or delivery frequency are changing, reply before then so we can plan green coffee buying and roasting.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday note to a coffee customer",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from everyone at {company}, from the roasters to the packing bench.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask a coffee customer for a review",
+  "body": {
+   "subject": "How is our coffee going down?",
+   "body": "Hello {name},\n\nCould you take a minute to review {company}? A few words on taste, consistency and how fresh the coffee arrives help other cafes and offices choose.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_certification_chain",
+  "title": "Send: certification chain of custody",
+  "body": {
+   "subject": "Chain of custody for your coffee lot",
+   "body": "Hello {name},\n\nHere are the chain of custody details for your coffee:\n\nLot: {f:lot}\nScheme: {f:scheme}\nOrigin: {f:origin}\nKg: {f:kg}\nDeforestation due diligence done: {f:eudr_ok}\n\nKeep this with your sourcing records. If anything is wrong, reply and we will put it right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_green_coffee_and_wholesale_contracts",
+  "title": "Send: green coffee or wholesale contract",
+  "body": {
+   "subject": "Your coffee contract with {company}",
+   "body": "Hello {name},\n\nHere is a summary of your green coffee or wholesale contract with us:\n\nImporter or customer: {f:party}\nContract type: {f:contract_type}\nAnnual value: {f:annual_value}\nEffective from: {f:effective_from}\nEnd date: {f:ends_on}\nKey obligations: {f:key_terms}\nNotice period: {f:notice}\nIncoterm: {f:incoterm}\n\nPlease check the Incoterm and dates. If anything is wrong, reply and we will put it right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_supplier_approvals",
+  "title": "Send: supplier approval record",
+  "body": {
+   "subject": "Your supplier approval with {company}",
+   "body": "Hello {name},\n\nThis is the approval record we hold for you as a supplier to our roastery:\n\nSupplier: {f:supplier}\nMaterial supplied: {f:material}\nCertification scheme: {f:scheme}\nRisk rating: {f:risk}\nCertificate expiry: {f:cert_expiry}\nAudit or questionnaire score: {f:audit_score}\nApproved: {f:approved}\n\nPlease send your renewed certificate before the current one expires. If anything is wrong, reply and we will put it right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thanks after a coffee order",
+  "body": {
+   "subject": "Thank you for your coffee order",
+   "body": "Hello {name},\n\nThank you for your order. We hope the coffee arrived fresh and is pulling well.\n\nIf anything was not right, reply and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome for coffee customers",
+  "body": {
+   "subject": "Coffee roasted to the profile your customers keep ordering",
+   "body": "Hello {name},\n\nWe roast for cafes, offices, hotels and shops. Ask for samples of the range and our wholesale price list.\n\nWhat you get:\n- Roasted close to delivery: orders ship within [your roast-to-ship time].\n- A set roast profile, and notice before anything changes.\n- Your own blend: ask about [your custom blend service].\n- Wholesale, retail or office bags.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome a new coffee customer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for your first order. Your account manager will confirm lead times for each blend.\n\nEvery delivery comes with its batch details and quality certificate.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed coffee customer",
+  "body": {
+   "subject": "Fresh roasts from {company}",
+   "body": "Hello {name},\n\nIt has been a while since your last order with {company}. We have new coffees on the roaster since then. Reply and we will send samples and the wholesale list.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Coffee thank-you text",
+  "body": {
+   "body": "{company}: thanks for your coffee order, {name}. If anything was not right, reply here."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a coffee prospect",
+  "body": {
+   "subject": "Coffee for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} roasts coffee for cafes, offices, hotels and shops.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Follow-up to a coffee prospect",
+  "body": {
+   "subject": "Following up on coffee for your cafe or office",
+   "body": "Hello {name},\n\nJust following up on my note about coffee for your cafe or office. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "governance",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Coffee recall hold",
+  "body": {
+   "body": "{company}: please hold batch {batch} of {product}. Stop using or selling it and wait for our instructions."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly coffee news",
+  "body": {
+   "subject": "From the roastery this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nReply if you want any of it on your next order.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal coffee offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Reply to add it to your next delivery.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Coffee offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Coffee quote follow-up",
+  "body": {
+   "subject": "Any questions on quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether quote {quote_no} works for you. We can change the blend, bag sizes or delivery days to suit.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Coffee quote sent",
+  "body": {
+   "subject": "Your coffee quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Coffee delivery booked",
+  "body": {
+   "subject": "Your coffee delivery is booked for {date}",
+   "body": "Hello {name},\n\nYour coffee delivery is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed coffee delivery",
+  "body": {
+   "subject": "We could not hand over your coffee today",
+   "body": "Hello {name},\n\nWe were due with your coffee at {time} today but could not complete the handover. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Choose a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Coffee booking reminder",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Delivery reminder, day before",
+  "body": {
+   "body": "{company}: your coffee delivery is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Delivery reminder, same day",
+  "body": {
+   "body": "{company}: your coffee delivery arrives at {time} today."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "dispatch",
+  "title": "Coffee order dispatched",
+  "body": {
+   "body": "{company}: order {order_no} left the roastery today. Expected delivery {eta}."
+  }
+ }
+]

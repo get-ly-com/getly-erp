@@ -3,63 +3,63 @@
   "module_key": "accounting",
   "kind": "email",
   "key": "invoice_sent",
-  "title": "Invoice for data room access and technical work on the block",
+  "title": "Invoice to a licence partner",
   "body": {
    "subject": "Invoice {invoice_no} from {company}",
-   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, covering data room access and technical work on the block. It is due on {due_date}.\n\nYou can pay online with the link below. If a line does not match the work programme we agreed, reply and we will check it.\n\nThank you,\n{company}"
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached. It covers your share of the costs set out in the invoice and is due on {due_date}.\n\nYou can pay online with the link below. Please quote the invoice number with your payment.\n\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "receipt",
-  "title": "Payment received",
+  "title": "Partner payment received",
   "body": {
-   "subject": "Payment received, thank you",
-   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\n{company}"
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. The balance on your partner account is now {balance}.\n\nThank you.\n\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "reminder_1",
-  "title": "Friendly payment reminder",
+  "title": "Partner invoice due soon",
   "body": {
-   "subject": "Reminder: invoice {invoice_no} is due",
-   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total}, for data room access and technical work on the block, is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nThis is a reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf your finance team has already paid it, thank you, and please ignore this note.\n\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "reminder_2",
-  "title": "Invoice overdue",
+  "title": "Partner invoice overdue",
   "body": {
-   "subject": "Invoice {invoice_no} is now overdue",
-   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please arrange payment today, or reply if something on the invoice does not match the work programme we agreed so we can sort it out.\n\n{company}"
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease arrange payment today. If you query any cost on it, reply and we will go through the backup with you.\n\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "reminder_final",
-  "title": "Final payment notice",
+  "title": "Final notice to a partner",
   "body": {
    "subject": "Final notice: invoice {invoice_no}",
-   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will pause data room access and technical support and may pass the debt to collection.\n\nPlease reply now if there is a problem we should know about.\n\n{company}"
+   "body": "Hello {name},\n\nWe have still not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause further work for you and may pass the debt to collection.\n\nIf something is holding it up, reply today so we can sort it out.\n\n{company}"
   }
  },
  {
   "module_key": "chat",
   "kind": "canned",
   "key": "common",
-  "title": "Saved replies",
+  "title": "Exploration team replies",
   "body": {
    "replies": [
-    "Thanks, I am checking the block file now.",
-    "Could you send your company name and the block or licence number so I can look it up?",
-    "Sorry for the trouble. Here is what we will do next: ...",
-    "Good, that is sorted. Is there anything else you need on the prospect or the data?"
+    "Thanks, I am checking this with our exploration team now.",
+    "Could you tell me which block or prospect this is about so I can check?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Good, that is sorted. Is there anything else on the block you need?"
    ]
   }
  },
@@ -67,13 +67,13 @@
   "module_key": "chat",
   "kind": "canned",
   "key": "trade_faq",
-  "title": "Answers to common questions",
+  "title": "Farm-in partner questions",
   "body": {
    "replies": [
-    "Who can see the data? Qualified operators and investors, once the NDA is signed.",
-    "Where is the acreage? The block sits in [your basin and country]. The teaser has the outline map.",
-    "What deal terms are on offer? [your deal options], for example farm-in, carry or joint venture.",
-    "What approvals does a deal need? Any transfer of interest needs approval from [your regulator]."
+    "Who can see the data? Qualified companies, once they have signed our NDA.",
+    "Where is the acreage? [your basin and country].",
+    "What deal shapes are on offer? [your deal options].",
+    "What approvals does a deal need? Approval from [your regulator]."
    ]
   }
  },
@@ -81,9 +81,9 @@
   "module_key": "chat",
   "kind": "sms",
   "key": "auto_reply",
-  "title": "Out-of-hours reply",
+  "title": "Office closed reply",
   "body": {
-   "body": "{company}: thanks for your message. Our office is closed now. We will reply when we open at {open_time}. For a safety matter on site, use the emergency line in your site pack."
+   "body": "{company}: thanks for your message. Our office is closed now. The exploration team will reply when we open at {open_time}."
   }
  },
  {
@@ -93,17 +93,17 @@
   "title": "Agreement renewal coming up",
   "body": {
    "subject": "Your agreement renews on {renewal_date}",
-   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}. If you want to change the scope, data access or terms before then, reply to this email and we will go through it with you.\n\n{company}"
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf the work programme or your position has changed and you want to revisit anything, reply before then and we will set up a call.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "birthday",
-  "title": "Birthday greeting",
+  "title": "Birthday note to a partner",
   "body": {
    "subject": "Happy birthday from {company}",
-   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. Thank you for working with us.\n\n{company}"
+   "body": "Hello {name},\n\nEveryone on the exploration team at {company} wishes you a happy birthday.\n\n{company}"
   }
  },
  {
@@ -112,8 +112,8 @@
   "key": "review_ask",
   "title": "Ask a partner for feedback",
   "body": {
-   "subject": "How did we do?",
-   "body": "Hello {name},\n\nNow that you have reviewed the block with us, would you tell us how we did? A few lines on how clear the data and the deal terms were help other partners decide whether to work with {company}, and help us do better.\n\nThank you,\n{company}"
+   "subject": "How did we do on your data review?",
+   "body": "Hello {name},\n\nYou have spent time with our data and our team. Would you tell us, in a line or two, how the process felt? Honest views help us run a better data room for the next partner.\n\nJust reply to this email.\n\n{company}"
   }
  },
  {
@@ -122,8 +122,8 @@
   "key": "send_community_consultation",
   "title": "Send: community and landowner consultation",
   "body": {
-   "subject": "Record of our community consultation, from {company}",
-   "body": "Hello {name},\n\nThank you for meeting us. Here is our record of the community and landowner consultation:\n\nCommunity: {f:community}\nTopic: {f:topic}\nHeld: {f:held}\nAttendees: {f:attendees}\nGrievances raised: {f:grievances_raised}\n\nIf we have recorded anything wrong or missed a concern, reply to this email and we will correct the record.\n\n{company}"
+   "subject": "Notes from our consultation with your community",
+   "body": "Hello {name},\n\nThank you for meeting with us. Here is our record of the consultation:\n\nCommunity: {f:community}\nTopic: {f:topic}\nHeld: {f:held}\nAttendees: {f:attendees}\nGrievances raised: {f:grievances_raised}\n\nIf anything here is wrong or missing, reply to this email and we will correct the record.\n\n{company}"
   }
  },
  {
@@ -132,38 +132,38 @@
   "key": "send_exploration_grievance",
   "title": "Send: community grievance record",
   "body": {
-   "subject": "Your grievance record from {company}",
-   "body": "Hello {name},\n\nHere is where your grievance about our exploration work stands:\n\nCommunity or landowner: {f:community}\nIssue: {f:issue}\nDate raised: {f:raised}\nGrievances: {f:grievances}\nCompensation paid: {f:compensation_paid}\nClosed: {f:closed}\n\nIf any of this is wrong, or the issue is not resolved for you, reply to this email and we will look at it again.\n\n{company}"
+   "subject": "Your grievance record with {company}",
+   "body": "Hello {name},\n\nHere is the record we hold of the grievance you raised with us about our exploration work:\n\nCommunity or landowner: {f:community}\nIssue: {f:issue}\nDate raised: {f:raised}\nGrievances: {f:grievances}\nCompensation paid: {f:compensation_paid}\nClosed: {f:closed}\n\nIf any detail is wrong, reply to this email and we will put it right.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_seismic_and_drilling_service_contracts",
-  "title": "Send: seismic and drilling service contract",
+  "title": "Send: seismic and drilling contract summary",
   "body": {
-   "subject": "Your service contract summary from {company}",
-   "body": "Hello {name},\n\nHere is our summary of the seismic or drilling service contract between us:\n\nContractor: {f:contractor}\nContract type: {f:contract_type}\nContract sum: {f:contract_sum}\nEffective from: {f:effective_from}\nExpiry date: {f:expires_on}\nKey obligations: {f:key_terms}\nNotice period: {f:notice}\nDay rate: {f:day_rate}\n\nPlease check it against your copy. If anything differs, reply and we will put it right.\n\n{company}"
+   "subject": "Contract summary from {company}",
+   "body": "Hello {name},\n\nHere is a summary of the seismic or drilling service contract we hold with you:\n\nContractor: {f:contractor}\nContract type: {f:contract_type}\nContract sum: {f:contract_sum}\nEffective from: {f:effective_from}\nExpiry date: {f:expires_on}\nKey obligations: {f:key_terms}\nNotice period: {f:notice}\nDay rate: {f:day_rate}\n\nPlease check it against your copy. If anything does not match, reply and we will look into it.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "thank_you",
-  "title": "Thank you after data room session",
+  "title": "Thank you after a data room visit",
   "body": {
    "subject": "Thank you from {company}",
-   "body": "Hello {name},\n\nThank you for your time reviewing our acreage. We hope everything went as agreed. If anything in the data or the paperwork is missing or unclear, reply to this email and we will deal with it.\n\n{company}"
+   "body": "Hello {name},\n\nThank you for taking the time to review our block. If you have questions on the data or want to talk to our geoscientists, reply here.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "trade_welcome",
-  "title": "Welcome, in your words",
+  "title": "Welcome to a prospective partner",
   "body": {
    "subject": "Oil prospects mapped, licensed and ready for a partner",
-   "body": "Hello {name},\n\nThank you for registering with {company}. We hold oil exploration acreage and are looking for operators and investors to join us. Sign the NDA and we will open the data room.\n\nWhat you get with us:\n- A prospect inventory: mapped leads and prospects, each with risk notes.\n- A data room after NDA: seismic and well data ready to review.\n- Clear work commitments: licence obligations and deadlines set out up front.\n- Deal options: farm-in, carry or joint venture.\n\nReply any time with a question.\n\n{company}"
+   "body": "Hello {name},\n\nThank you for registering. We work with operators and investors looking for oil exploration acreage. Once you sign our NDA you get the teaser and data room.\n\nWhat you will find:\n- Prospect inventory: leads and prospects mapped, with risk notes.\n- Data room: seismic and well data ready to review.\n- Work commitments: licence obligations and deadlines stated.\n- Deal options: farm-in, carry or joint venture.\n\nReply any time with a question.\n\n{company}"
   }
  },
  {
@@ -173,17 +173,17 @@
   "title": "Welcome a new partner",
   "body": {
    "subject": "Welcome to {company}",
-   "body": "Hello {name},\n\nWelcome to {company}. Once your NDA is signed we will open the data room for the block, with seismic, well logs and the licence terms. Your contact here will walk you through the prospect inventory.\n\nReply to this email with any questions and the right person will answer.\n\n{company}"
+   "body": "Hello {name},\n\nWelcome to {company}. Your contact on our team will send you the NDA and data room access next. Reply here any time with a question on the block."
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "win_back",
-  "title": "Win back a lapsed partner",
+  "title": "Reconnect with a past partner",
   "body": {
-   "subject": "It has been a while, from {company}",
-   "body": "Hello {name},\n\nIt has been a while since we last spoke about our acreage. We have new mapping and reprocessed seismic on the block since then, and the licence work commitments have moved on. If it would help to talk, reply and we will set up a call.\n\n{company}"
+   "subject": "New work on our acreage at {company}",
+   "body": "Hello {name},\n\nIt has been a while since we last spoke about our acreage. We have new work to share since then. If you would like a fresh look, reply and we will set up data room access again."
   }
  },
  {
@@ -192,27 +192,27 @@
   "key": "thank_you_sms",
   "title": "Thank-you text",
   "body": {
-   "body": "{company}: thanks for reviewing our block, {name}. Reply here if anything needs following up."
+   "body": "{company}: thank you for your time on our block, {name}. Reply here with any questions on the data."
   }
  },
  {
   "module_key": "discovery",
   "kind": "email",
   "key": "first_touch",
-  "title": "First touch to a lead",
+  "title": "First note to a possible partner",
   "body": {
    "subject": "A quick idea for {lead_company}",
-   "body": "Hello {name},\n\nI noticed {reason}. {company} works with operators and investors looking for exploration acreage on exactly this: mapped prospects, a data room after NDA and clear licence commitments. Would a short call this week be useful?\n\n{company}"
+   "body": "Hello {name},\n\nI noticed {reason}. {company} holds oil exploration acreage and is looking for a partner. Would a short call this week be useful to see if it fits your portfolio?"
   }
  },
  {
   "module_key": "discovery",
   "kind": "email",
   "key": "follow_up",
-  "title": "Lead follow-up",
+  "title": "Follow-up to a possible partner",
   "body": {
-   "subject": "Following up",
-   "body": "Hello {name},\n\nFollowing up on my last note about our exploration acreage. If now is not the right time, reply and I will check back later.\n\n{company}"
+   "subject": "Following up on our acreage",
+   "body": "Hello {name},\n\nFollowing up on my last note about our exploration acreage. If the timing is wrong, reply and I will check back later."
   }
  },
  {
@@ -221,66 +221,66 @@
   "key": "alert",
   "title": "Safety alert",
   "body": {
-   "body": "{company} SAFETY: {message}. Stop work if it is unsafe and follow your site supervisor's instructions."
+   "body": "{company} SAFETY: {message}. Follow your supervisor's instructions."
   }
  },
  {
   "module_key": "marketing",
   "kind": "email",
   "key": "newsletter",
-  "title": "Monthly update",
+  "title": "Monthly exploration update",
   "body": {
-   "subject": "News from {company} this month",
-   "body": "Hello {name},\n\nHere is what changed at {company} this month: {news}.\n\nPartners under NDA can see updated maps and well data in the data room. Reply if you want to talk any of it through.\n\n{company}"
+   "subject": "Exploration update from {company}",
+   "body": "Hello {name},\n\nHere is our exploration news this month: {news}.\n\nReply if you want to talk any of it through with the team.\n\n{company}"
   }
  },
  {
   "module_key": "marketing",
   "kind": "email",
   "key": "offer",
-  "title": "Seasonal offer",
+  "title": "Farm-in round notice",
   "body": {
    "subject": "{offer_title} at {company}",
-   "body": "Hello {name},\n\n{offer_text}\n\nThis applies to farm-in or carry terms agreed before {end_date}. Reply to this email to take it up.\n\n{company}"
+   "body": "Hello {name},\n\n{offer_text}\n\nThis round closes on {end_date}. Reply if you want data room access before then.\n\n{company}"
   }
  },
  {
   "module_key": "marketing",
   "kind": "sms",
   "key": "offer_sms",
-  "title": "Offer text",
+  "title": "Farm-in round text",
   "body": {
-   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+   "body": "{company}: {offer_title}. Closes {end_date}. Reply STOP to opt out."
   }
  },
  {
   "module_key": "revenue",
   "kind": "email",
   "key": "quote_follow",
-  "title": "Quote follow-up",
+  "title": "Proposal follow-up",
   "body": {
-   "subject": "Any questions about your quote?",
-   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. If the scope or the data package needs to change, tell me and I will revise it.\n\n{company}"
+   "subject": "Any questions on proposal {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had questions on proposal {quote_no}. We are open to talking through the terms to fit your position."
   }
  },
  {
   "module_key": "revenue",
   "kind": "email",
   "key": "quote_sent",
-  "title": "Quote sent",
+  "title": "Proposal sent",
   "body": {
-   "subject": "Your quote from {company}",
-   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached, covering the technical work and data package we discussed. It is valid until {valid_until}.\n\nReply or click accept to go ahead, or tell us what to change.\n\n{company}"
+   "subject": "Your proposal from {company}",
+   "body": "Hello {name},\n\nThank you for your interest. Proposal {quote_no} for {total} is attached and is valid until {valid_until}. Reply or click accept to go ahead."
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "confirmed",
-  "title": "Data room session confirmed",
+  "title": "Data room session booked",
   "body": {
    "subject": "Your data room session is booked for {date}",
-   "body": "Hello {name},\n\nYour data room session is booked for {date} at {time}. We will have the seismic and well data loaded and a geoscientist on hand to answer questions.\n\nAdd it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+   "body": "Hello {name},\n\nYour data room session with {company} is booked for {date} at {time}. Add it to your calendar with the link below. To move it, use the same link."
   }
  },
  {
@@ -290,27 +290,27 @@
   "title": "Missed data room session",
   "body": {
    "subject": "We missed you today",
-   "body": "Hello {name},\n\nWe had your data room session booked for {time} today but did not see you. Would you like to book another time? Reply and we will find one.\n\n{company}"
+   "body": "Hello {name},\n\nWe had your data room session booked for {time} today. Would you like to pick another time?"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "recall",
-  "title": "Time to book again",
+  "title": "Time for another review",
   "body": {
    "subject": "Time to book your next {service}",
-   "body": "Dear {name},\n\nIt is time to book your next {service}. We have new data on the block since your last session. Pick a time that suits you here: {link}\n\n{company}"
+   "body": "Dear {name},\n\nWe have new material to show you. Book your next {service} at a time that suits you here: {link}\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "reminder",
-  "title": "Reminder email",
+  "title": "Meeting reminder email",
   "body": {
    "subject": "Reminder: {service} on {date}",
-   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. The data room will be open and a member of our technical team will join you.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+   "body": "Dear {name},\n\nThis is a reminder of your {service} with our exploration team on {date} at {time}.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
   }
  },
  {
@@ -328,16 +328,16 @@
   "key": "reminder_2h",
   "title": "Reminder 2 hours before",
   "body": {
-   "body": "{company}: see you at {time} today for your data room session. Your login details are in your NDA confirmation email."
+   "body": "{company}: see you at {time} today for your data room session."
   }
  },
  {
   "module_key": "supply_chain",
   "kind": "sms",
   "key": "pack_message",
-  "title": "Well test lifting nomination",
+  "title": "Test crude lifting nomination",
   "body": {
-   "body": "{company}: well test cargo {ref} nominated for lifting on {date}, {quantity} bbl. Reply to confirm or ask about timing."
+   "body": "{company}: well test crude lifting {ref} nominated for {date}, {quantity} bbl."
   }
  }
 ]

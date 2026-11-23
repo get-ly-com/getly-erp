@@ -1,0 +1,421 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached. It covers the code reviews and application testing listed and is due on {due_date}.\n\nYou can pay online with the link below. If anything on it does not match what we agreed, reply and we will look at it.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\nKeep this email for your records.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due {due_date}",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this. If your finance team needs a PO number or a copy of the invoice, just reply.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease arrange payment today. If there is a problem with the invoice or the code review, reply and tell us so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}), despite our earlier reminders.\n\nIf it is not paid within 7 days, we will pause code reviews and pipeline support and may pass the debt to a collection agency. We would much rather settle this with you directly, so please pay or reply today.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now and will come back to you shortly.",
+    "Could you send me your app name or ticket number so I can check the details?",
+    "Sorry for the trouble. Here is what we will do next: [steps].",
+    "Glad that is sorted. Is there anything else on your side we should look at?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Will this slow our releases? No. Checks are tuned to block only serious issues, so you get fewer surprises later.",
+    "Which languages do you cover? [your supported languages and frameworks].",
+    "Do you need access to our repositories? Read access to the agreed repos only, under NDA.",
+    "What does it cost? It depends on the size of the app and the depth of testing. [your pricing]",
+    "Can this help with our client audits? Yes. Our report can be used as evidence of security testing."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. We are closed now and will reply when we open at {open_time}. If you have a live security issue in production, call our support line."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "incident",
+  "title": "Incident update",
+  "body": {
+   "body": "{company}: we are working on an issue affecting {service}. Your code and pipeline settings are unchanged. Next update by {time}."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Ticket resolved",
+  "body": {
+   "body": "{company}: ticket {ref} is resolved. The fix has been checked in your code. Reply to this message if it comes back."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Renewal coming up",
+  "body": {
+   "subject": "Your application security agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour application security agreement with {company} renews on {renewal_date}.\n\nPipeline checks and code reviews carry on as they are. If you want to change the scope or the contacts before then, reply to this email and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. Thank you for working with us this year.\n\nBest wishes,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "Would you review our application security work?",
+   "body": "Hello {name},\n\nWould you take a minute to write a short review of {company}? A line on how the code review helped your developers is enough.\n\nBuyers in security rely on word of mouth, so an honest review from a client helps us a lot. Thank you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_appsec_service_and_bounty_contracts",
+  "title": "Send: appsec service and bounty contract",
+  "body": {
+   "subject": "Your application security contract details from {company}",
+   "body": "Hello {name},\n\nHere is a summary of your application security service or bug bounty agreement with us:\n\nClient or platform: {f:counterparty}\nAgreement type: {f:agreement_type}\nContract value: {f:contract_value}\nEffective from: {f:effective_from}\nEnd date: {f:ends_on}\nBreak notice: {f:break_notice}\nLegal reviewed: {f:legal_reviewed}\nService levels: {f:service_levels}\n\nIf any of this looks wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_bug_bounty_reports",
+  "title": "Send: bug bounty report",
+  "body": {
+   "subject": "Bug bounty report update from {company}",
+   "body": "Hello {name},\n\nHere is the status of a bug bounty report on your app:\n\nReport ID: {f:report_id}\nSeverity: {f:severity}\nReceived on: {f:received_on}\nBounty paid: {f:bounty_paid}\nFixed: {f:fixed}\n\nIf the fix is still open, we can help your developers confirm it is closed. If any of this looks wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_threat_models",
+  "title": "Send: threat model",
+  "body": {
+   "subject": "Your threat model summary from {company}",
+   "body": "Hello {name},\n\nHere is a summary of the threat model we built with your team:\n\nApplication: {f:application}\nMethod: {f:method}\nModelled on: {f:modelled_on}\nThreats identified: {f:threats}\nMitigations agreed: {f:mitigations_agreed}\n\nThe full model, with each threat and its fix, is in your report. If any of this looks wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after review",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for choosing us for your application security review. The findings, with fix steps for your developers, are in your report.\n\nIf anything does not look right, or a question comes up later, reply any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Catch security bugs before your customers do",
+   "body": "Hello {name},\n\nWe work with software teams shipping web and mobile apps. We review your code and pipeline, find the flaws that matter and help your developers fix them without slowing releases.\n\nWhat you get with us:\n- Code review that finds real issues: manual and automated review aimed at the flaws attackers use.\n- Less noise: scanner findings checked and ranked so developers fix what matters first.\n- Safer libraries: third-party dependencies scanned, with update paths suggested.\n- Checks in your pipeline: security tests in CI so an issue blocks a merge, not a release.\n- Training on your own code: short sessions using examples from your codebase.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new Client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Your account is set up.\n\nBelow you will find your onboarding plan for the first code review, your named support contact and our status page. Our first step is a short call with your lead developer to agree which apps and repos are in scope.\n\nReply to this email with any questions.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed Client",
+  "body": {
+   "subject": "Time for a fresh look at your application security?",
+   "body": "Hello {name},\n\nIt has been a while since we last worked together. Your apps have probably shipped many releases since our last review, with new features and new libraries. Each one can bring in new flaws.\n\nIf it would help, we can start with a short call to see what has changed on your side.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks, {name}. Your code review report is ready. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} reviews code and CI pipelines for software teams, finds the flaws attackers use and helps developers fix them without slowing releases.\n\nWould a 20 minute call this week be useful? No slides, just a look at where you are.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nJust following up on my last note about security reviews for your apps. If now is not the right time, reply and I will check back in a few months.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "arrived",
+  "title": "Security engineer arrived",
+  "body": {
+   "body": "{company}: {technician} has joined the call for your code review session."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "done",
+  "title": "Job done, rate us",
+  "body": {
+   "body": "{company}: your code review session is finished. Thank you, {name}. Findings and fix steps will follow in your report. How did we do? {link}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "on_way",
+  "title": "Security engineer on the way",
+  "body": {
+   "body": "{company}: {technician} is getting ready for your session and should join around {eta}."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "This month from {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nWe also cover library vulnerabilities your developers should know about.\n\nIf you want us to look at any of this for your own setup, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply to this email to book a code review.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. We can change which apps are in scope or the depth of testing.\n\nReply here or we can talk it through on a short call.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your application security quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached. It lists the apps, repos and type of testing included.\n\nIt is valid until {valid_until}. Reply or click accept to go ahead, and we will confirm a start date.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "Your code review session is booked for {date}",
+   "body": "Hello {name},\n\nYour code review session is booked for {date} at {time}. Please make sure a developer who knows the codebase can join.\n\nAdd it to your calendar with the link below. To change the time, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed booking",
+  "body": {
+   "subject": "We missed you at {time} today",
+   "body": "Hello {name},\n\nWe had your code review session booked for {time} today but could not reach you. Would you like to pick another time? Reply to this email and we will find one.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. A review after major releases catches flaws before customers find them.\n\nChoose a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please confirm we have read access to the agreed repositories.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder, your code review session is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: your code review session starts at {time} today. Please have a developer ready to join."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "cancel",
+  "title": "Cancellation confirmed",
+  "body": {
+   "subject": "Your application security plan has been cancelled",
+   "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. Pipeline checks we run stop on that date. Your past reports stay in your account.\n\nWe are sorry to see you go. If you have a moment, reply and tell us why.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "failed",
+  "title": "Payment failed",
+  "body": {
+   "subject": "We could not take your payment",
+   "body": "Hello {name},\n\nYour payment for {plan} did not go through. Please update your card here: {link}\n\nPipeline checks carry on for now, but please update the card soon so nothing is interrupted.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "plan_change",
+  "title": "Plan changed",
+  "body": {
+   "subject": "Your {company} plan has changed",
+   "body": "Hi {name},\n\nYour plan with {company} is now {plan} at {amount}. The apps and repos we cover are updated to match.\n\nThank you for staying with us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "renewal",
+  "title": "Renewal notice",
+  "body": {
+   "subject": "Your plan renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. You do not need to do anything. Pipeline checks and reviews carry on as normal.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "trial_ending",
+  "title": "Trial ending",
+  "body": {
+   "subject": "Your trial ends on {end_date}",
+   "body": "Hi {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it carries on at {amount}, and you do not need to do anything to keep it.\n\nDuring the trial we have been scanning the repos you connected. If you would rather not continue, you can cancel before then.\n\n{company}"
+  }
+ }
+]

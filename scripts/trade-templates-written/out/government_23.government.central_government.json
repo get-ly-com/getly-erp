@@ -1,0 +1,403 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for delivery support",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, covering the programme delivery support for this period. It is due on {due_date}.\n\nYou can pay online with the link below, or pass it to your finance business partner with your purchase order number.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. The balance on your department's account with us is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Friendly payment reminder",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If it is already with your finance business partner or paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please arrange payment today, or reply if it is held up by a purchase order, a goods receipt or a query on the work so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final payment notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will pause further work on the programme and may pass the debt to collection.\n\nPlease reply now if there is a problem we should know about.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking the programme file now.",
+    "Could you send your purchase order number or the programme name so I can check?",
+    "Sorry for the trouble. Here is what we will do next: ...",
+    "Glad that is sorted. Is there anything else on the programme you need from us?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Can you work under our procurement rules? Tell us the route you use and we will confirm whether we can engage through [your frameworks].",
+    "Do your people hold the right security vetting? Yes. We confirm [your vetting levels] for each person before they start.",
+    "How quickly can a team start? Usually [start time] after the contract is signed.",
+    "Do you replace our civil servants? No. We work alongside your team and hand skills over as we go."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our office is closed now. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "case_update",
+  "title": "Case update",
+  "body": {
+   "body": "{company}: your case {ref} has been updated. Status: {status}."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Request received",
+  "body": {
+   "body": "{company}: we have your request {ref}. We will reply within {days} working days."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Delivery agreement renewal",
+  "body": {
+   "subject": "Your delivery agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour delivery agreement with {company} renews on {renewal_date}. If your programme scope, team size or budget line has changed, reply before then and we will update the scope.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone on the delivery team at {company} wishes you a happy birthday. Have a good day.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for feedback",
+  "body": {
+   "subject": "How did the programme work go?",
+   "body": "Hello {name},\n\nNow that this phase is done, would you take a minute to tell other departments what it was like working with {company}? A short review helps them decide, and tells us what to keep doing.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_budget_allocations",
+  "title": "Send: budget allocation",
+  "body": {
+   "subject": "Budget allocation for {f:ministry}",
+   "body": "Hello {name},\n\nHere is the budget allocation we hold for your ministry:\n\nMinistry: {f:ministry}\nAllocated amount: {f:allocated_amount}\nFiscal year: {f:fiscal_year}\nReleased: {f:released}\n\nIf any figure differs from your finance records, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_cabinet_submissions",
+  "title": "Send: cabinet submission",
+  "body": {
+   "subject": "Cabinet submission: {f:submission_title}",
+   "body": "Hello {name},\n\nHere is where the cabinet submission stands:\n\nSubmission title: {f:submission_title}\nMinistry: {f:ministry}\nDecision: {f:decision}\nCabinet date: {f:cabinet_date}\nPages: {f:pages}\n\nIf the decision or date is not what you have, reply and we will correct the record.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_foi_requests",
+  "title": "Send: freedom of information request",
+  "body": {
+   "subject": "Your FOI request {f:request_ref}",
+   "body": "Hello {name},\n\nHere is a summary of the freedom of information request:\n\nRequest reference: {f:request_ref}\nSubject: {f:subject}\nOutcome: {f:outcome}\nFOIA section relied on: {f:exemption}\nPublic interest test applied: {f:public_interest_test}\nWorking days taken: {f:working_days}\n\nIf you think a detail is wrong, reply to this email and we will look at it again.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_legislative_bills",
+  "title": "Send: bill progress",
+  "body": {
+   "subject": "Bill progress: {f:bill_title}",
+   "body": "Hello {name},\n\nHere is the latest position on the bill:\n\nBill title: {f:bill_title}\nStage: {f:stage}\nNext sitting: {f:next_sitting}\nClauses: {f:clauses}\n\nIf the stage or sitting date has moved, reply and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_ministerial_correspondence",
+  "title": "Send: ministerial correspondence",
+  "body": {
+   "subject": "Ministerial letter {f:reference}",
+   "body": "Hello {name},\n\nHere is the status of the ministerial correspondence:\n\nReference: {f:reference}\nFrom: {f:from}\nDays to reply: {f:days_to_reply}\nReplied: {f:replied}\n\nIf anything does not match your log, reply and we will put it right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_parliamentary_questions",
+  "title": "Send: parliamentary question",
+  "body": {
+   "subject": "Parliamentary question {f:question_ref}",
+   "body": "Hello {name},\n\nHere is where the parliamentary question stands:\n\nQuestion reference: {f:question_ref}\nMember: {f:member}\nDays to answer: {f:days_to_answer}\nAnswered: {f:answered}\n\nIf the answer date or status is wrong, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_procurement_contracts",
+  "title": "Send: procurement contract",
+  "body": {
+   "subject": "Contract {f:contract_ref} details",
+   "body": "Hello {name},\n\nHere are the details of the procurement contract:\n\nContract reference: {f:contract_ref}\nSupplier: {f:supplier}\nMethod: {f:method}\nContract value: {f:contract_value}\nPublished on portal: {f:published}\n\nIf the value, method or publication status is not right, reply and we will fix it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_subject_access_requests",
+  "title": "Send: subject access request",
+  "body": {
+   "subject": "Your subject access request",
+   "body": "Hello {name},\n\nHere is a summary of the subject access request:\n\nCitizen or representative: {f:requester}\nRequest: {f:request_type}\nReceived via: {f:channel}\nReceived on: {f:received_on}\nExemption applied: {f:exemption}\nIdentity verified: {f:identity_verified}\nCalendar days taken: {f:days_taken}\n\nIf any detail is not right, reply to this email and we will look into it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_supplier_contract_kpis",
+  "title": "Send: supplier KPI report",
+  "body": {
+   "subject": "KPI report for contract {f:contract_ref}",
+   "body": "Hello {name},\n\nHere is the latest performance against the contract KPIs and service levels:\n\nContract reference: {f:contract_ref}\nSupplier: {f:supplier}\nKPI: {f:kpi}\nRAG status: {f:rag}\nService credits claimed: {f:service_credits}\nReview date: {f:review_date}\n\nIf you see this differently, reply before the review date and we will go through it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a purchase order",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for your purchase order. Our team is now lined up for the work we agreed, and you will hear from your lead before it starts. If anything is not as you expected, reply any time and we will look at it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome email",
+  "body": {
+   "subject": "Turning policy into services that work for citizens",
+   "body": "Hello {name},\n\nThank you for getting in touch. We work with ministry and department programme leads, and the first step is a discovery call about your delivery challenge. There is no obligation and no sales pitch.\n\nHow we work:\n- Every workstream traces back to the ministerial commitment it delivers.\n- Board reports come from delivery data, so risks show early.\n- Prototypes are tested with citizens before money goes into the build.\n- We can engage through [your frameworks or contract routes].\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome to a new department contact",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nThank you for contacting {company}. Your reference is {ref}. Your message is with the right lead on our team. We aim to reply within {days} working days.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past department client",
+  "body": {
+   "subject": "Checking in from {company}",
+   "body": "Hello {name},\n\nIt has been a while since we last worked with your department. If a new programme, spending review or ministerial commitment is coming up, we would be glad to talk it through. Reply and we will set up a call.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks, {name}. Your purchase order is in. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} works with ministries and departments to turn policy commitments into services that work. Would a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nJust following up on my last note about your delivery plans. If now is not the right time, reply and I will check back later."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly update",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nReply if any of this is useful for your programme.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Offer for departments",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nReply to this email if you would like to hear more. This offer ends {end_date}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about your quote?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. If the scope or the contract route needs to change, tell me and I will update it."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} for the delivery work is attached and is valid until {valid_until}. Reply or click accept to go ahead, and send your purchase order when it is raised.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Workshop confirmed",
+  "body": {
+   "subject": "Your workshop is booked for {date}",
+   "body": "Hello {name},\n\nYour workshop is booked for {date} at {time}. Please bring the programme lead and anyone who owns the key decisions. Add it to your calendar with the link below. To change it, use the same link."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed workshop",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had you booked for a workshop at {time} today. Would you like to book another time? Reply and we will find one that suits."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nYour last programme review was a while ago. It is time to book your next {service}. Book a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please have the latest programme plan and risk log to hand.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your workshop is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today for your workshop."
+  }
+ }
+]

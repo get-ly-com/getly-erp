@@ -1,0 +1,343 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for chemical delivery",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for the chemicals we delivered to your plant. It is due on {due_date}.\n\nYou can pay online with the link below. Please quote the invoice number on your remittance.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received against invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your account balance is now {balance}.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Invoice due soon",
+  "body": {
+   "subject": "Invoice {invoice_no} falls due on {due_date}",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} falls due on {due_date}.\n\nIf your accounts team has already paid it, thank you, and please ignore this note.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease arrange payment today. If the tonnage, grade or price on the invoice does not match your delivery notes, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause further deliveries to your site and may pass the debt to collection.\n\nIf there is a dispute, reply today so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Customer service replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this with our plant and logistics team now.",
+    "Could you send the order or delivery note number so I can trace the load?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Good, that is sorted. Is there anything else on this order?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Buyer questions",
+  "body": {
+   "replies": [
+    "Do you supply water treatment chemicals? Yes. Tell us about the system and the volumes you use, and we will suggest products.",
+    "Can we trial a product first? Trial quantities can be arranged for most of our range.",
+    "When will I hear back? We reply [within 2 working days]. If your process has stopped, say so and we look at your message first.",
+    "Does sending the form commit me to buy? No. It only asks for a price and lead time. Nothing is made or shipped until you approve our written quote."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Closed for the day",
+  "body": {
+   "body": "{company}: thanks for your message. Our office is closed now. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "compliance",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Updated SDS",
+  "body": {
+   "body": "{company}: we have updated the safety data sheet for {product}. The new version is attached. Please replace the old copy on site."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Supply agreement renewal",
+  "body": {
+   "subject": "Your supply agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour supply agreement with {company} renews on {renewal_date}.\n\nIf your volumes, grades or delivery points are changing, reply before then and we will update the agreement.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday wishes",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from all of us at {company}. Thank you for working with us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for feedback",
+  "body": {
+   "subject": "How is our supply working for your plant?",
+   "body": "Hello {name},\n\nWould you take a minute to write a short review of {company}? A few words on product quality, deliveries and support help other plant buyers decide.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_chemical_supply_and_tolling_agreements",
+  "title": "Send: supply and tolling agreement",
+  "body": {
+   "subject": "Your supply and tolling agreement with {company}",
+   "body": "Hello {name},\n\nHere is a summary of your chemical supply and tolling agreement with us:\n\nCustomer: {f:customer}\nContract type: {f:contract_type}\nTonnes contracted: {f:contract_tonnes}\nStart date: {f:starts_on}\nRenewal due: {f:renewal_due}\nScope and service levels: {f:key_terms}\nNotice period: {f:notice}\nCountersigned: {f:signed}\n\nPlease check it against your copy. If anything is wrong, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_dangerous_goods_shipments",
+  "title": "Send: dangerous goods shipment",
+  "body": {
+   "subject": "Dangerous goods shipment details from {company}",
+   "body": "Hello {name},\n\nHere are the transport details for your dangerous goods shipment:\n\nUN number: {f:un_number}\nClass: {f:class}\nPacking group: {f:packing_group}\nMode: {f:mode}\nShip date: {f:ship_date}\nShipped (kg): {f:kg}\nDGSA checked: {f:dgsa_checked}\n\nPlease check these match your receiving paperwork. If anything differs, reply before the load arrives.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_hazardous_waste_manifests",
+  "title": "Send: hazardous waste consignment",
+  "body": {
+   "subject": "Hazardous waste consignment note from {company}",
+   "body": "Hello {name},\n\nHere are the details of the hazardous waste consignment we handled for you:\n\nConsignment note: {f:note_no}\nWaste: {f:waste}\nEWC or waste code: {f:ewc_code}\nLicensed carrier: {f:carrier}\nConsignment date: {f:consign_date}\nTonnes: {f:tonnes}\nSigned note returned: {f:returned_note}\n\nKeep this with your waste records. If anything is wrong, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after delivery",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for your order. We hope the delivery arrived on time and the product met your specification.\n\nIf anything was not right, reply to this email and we will look into it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Process chemicals that keep your plant running to spec",
+   "body": "Hello {name},\n\nWe supply industrial chemicals to production, water treatment and process plants. Send us your process need and volumes and we will quote.\n\nWhat you can expect:\n- No silent grade changes. We tell you before any change to source or grade.\n- Technical help. Our team can match grades to your process conditions.\n- Stock held for you. Agreed buffer stock covers you against supply gaps.\n- Paperwork with every load. Safety data sheets and transport documents come with each delivery.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new customer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for your first order with {company}. Your account manager will confirm lead times with you.\n\nEvery delivery comes with its batch number and quality certificate, so you can check it on arrival.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed customer",
+  "body": {
+   "subject": "Still running your process with us in mind?",
+   "body": "Hello {name},\n\nIt has been a while since your last order with {company}. If your process or volumes have changed, tell us what you need now and we will send a fresh quote.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for your order, {name}. Reply here if you need a certificate or any help with the delivery."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a plant",
+  "body": {
+   "subject": "Chemical supply for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} supplies process and water treatment chemicals to plants like yours, with documents and technical support on every load.\n\nWould a short call this week be useful to see if we can help?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on chemical supply",
+   "body": "Hello {name},\n\nI am following up on my last note about your chemical supply. If now is not a good time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly update",
+  "body": {
+   "subject": "This month at {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf any of it affects the grades you buy, reply and we will talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply with the product and volume and we will send a quote.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you have any questions on quote {quote_no}. If you need a different grade, pack or delivery pattern, tell me and I will revise it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your chemical supply quote from {company}",
+   "body": "Hello {name},\n\nThank you for your enquiry. Quote {quote_no} for {total} is attached. It is valid until {valid_until}.\n\nTo go ahead, reply or click accept, and we will confirm the delivery date.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Delivery booked",
+  "body": {
+   "subject": "Your delivery is booked for {date}",
+   "body": "Hello {name},\n\nYour delivery is booked for {date} at {time}. Please make sure the receiving area and storage are ready.\n\nAdd it to your calendar with the link below. To change the slot, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed delivery slot",
+  "body": {
+   "subject": "We missed you at today's delivery",
+   "body": "Hello {name},\n\nOur driver was booked to deliver at {time} today but could not unload. Would you like to book another slot?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to reorder",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nBased on your usual usage, it is time to book your next {service}. Pick a slot that suits your plant here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Delivery reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} on {date} at {time}. Please have the offloading point and paperwork ready.\n\nTo change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your chemical delivery is due tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: your chemical delivery is due at your site at {time} today. Please have the offloading point ready."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "dispatch",
+  "title": "Dispatch notice",
+  "body": {
+   "body": "{company}: order {order_no} left our plant today. Expected delivery {eta}. Documents travel with the load."
+  }
+ }
+]

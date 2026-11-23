@@ -1,0 +1,361 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for soft drinks",
+  "body": {
+   "subject": "Drinks invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for the cases of cans and bottles on your recent deliveries. It is due on {due_date}.\n\nYou can pay online with the link below. If the case count does not match your delivery note, reply and we will check.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Drinks payment received",
+  "body": {
+   "subject": "Payment received for {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Drinks invoice due soon",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} due {due_date}",
+   "body": "Hello {name},\n\nA friendly reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf your accounts team has already paid it, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Drinks invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today, or reply if there is a query, such as a short delivery or damaged cases.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on drinks account",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have still not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause further work on your account and may pass the debt to collection.\n\nIf something is wrong, please reply today.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Drinks plant replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this with the dispatch team now.",
+    "Could you send your order number or delivery date so I can look it up?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Good, that is sorted. Anything else for your next drinks delivery?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Drinks stockist questions",
+  "body": {
+   "replies": [
+    "What is the minimum drinks order? Orders start at [your minimum order].",
+    "Do you make sugar-free drinks? We make [your sugar-free range].",
+    "Can you develop a flavour for us? Ask about [your development service].",
+    "How soon can drinks ship? Usually [your lead time], longer for own-label runs.",
+    "Do you deliver drinks to our venue? We deliver to [your delivery area]. Tell us about cellar or storage access so pallets or cases go where you need them."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Sales office closed reply",
+  "body": {
+   "body": "{company}: thanks for your message. The sales office is closed now. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Drinks agreement renewal",
+  "body": {
+   "subject": "Your drinks agreement renews {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf your flavours, formats or volumes are changing, reply before then so we can plan bottling runs.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday note to a drinks stockist",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from everyone at {company}, from the filling line to the drivers.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask a drinks stockist for a review",
+  "body": {
+   "subject": "How are our drinks selling?",
+   "body": "Hello {name},\n\nCould you take a minute to review {company}? A few words on taste, how the drinks sell and how deliveries arrive help other shops and venues choose.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_bottler_and_distributor_agreements",
+  "title": "Send: bottler or distributor agreement",
+  "body": {
+   "subject": "Your drinks agreement with {company}",
+   "body": "Hello {name},\n\nHere is a summary of your bottler or distributor agreement with us:\n\nCustomer or brand owner: {f:party}\nContract type: {f:contract_type}\nContract value: {f:contract_value}\nEffective from: {f:effective_from}\nEnd date: {f:ends_on}\nKey terms and service levels: {f:key_terms}\nNotice period: {f:notice}\nExecuted copy held: {f:signed}\n\nPlease check the dates and terms. If anything is wrong, reply and we will put it right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_supplier_approvals",
+  "title": "Send: supplier approval record",
+  "body": {
+   "subject": "Your supplier approval with {company}",
+   "body": "Hello {name},\n\nThis is the approval record we hold for you as a supplier to our drinks plant:\n\nSupplier: {f:supplier}\nMaterial supplied: {f:material}\nCertification scheme: {f:scheme}\nRisk rating: {f:risk}\nCertificate expiry: {f:cert_expiry}\nAudit or questionnaire score: {f:audit_score}\nApproved: {f:approved}\n\nPlease send your renewed certificate before the current one expires. If anything is wrong, reply and we will put it right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thanks after a drinks order",
+  "body": {
+   "subject": "Thank you for your drinks order",
+   "body": "Hello {name},\n\nThank you for your order. We hope the drinks arrived on time with every case intact.\n\nIf anything was not right, reply and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome for drinks stockists",
+  "body": {
+   "subject": "Soft drinks that stand out in the fridge and sell",
+   "body": "Hello {name},\n\nWe make soft drinks for shops, venues and brands. Ask for samples and prices, or about own-label runs.\n\nWhat you get:\n- Try the flavours before you order.\n- Short own-label runs: ask about [your minimum run].\n- Cans and bottles for fridges and bars.\n- Standing orders on your days.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome a new drinks stockist",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for your first order with {company}. Your account manager will confirm your delivery day and lead times.\n\nEvery delivery comes with its batch details and quality certificate.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed drinks stockist",
+  "body": {
+   "subject": "New flavours from {company}",
+   "body": "Hello {name},\n\nIt has been a while since your last order with {company}. We have new flavours since then. Reply and we will send samples and set up a standing order.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Weekly drinks order",
+  "body": {
+   "body": "{company}: your weekly order day is {day}. Reply with how many crates of {product} you need."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Drinks thank-you text",
+  "body": {
+   "body": "{company}: thanks for your drinks order, {name}. If anything was not right, reply here."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a drinks prospect",
+  "body": {
+   "subject": "Soft drinks for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} makes soft drinks in cans and bottles for shops, venues and own-label brands.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Follow-up to a drinks prospect",
+  "body": {
+   "subject": "Following up on soft drinks for your fridges",
+   "body": "Hello {name},\n\nJust following up on my note about soft drinks for your fridges. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "arrived",
+  "title": "Driver arrived",
+  "body": {
+   "body": "{company}: {technician} has arrived with your drinks delivery."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "done",
+  "title": "Delivery done, rate us",
+  "body": {
+   "body": "{company}: your drinks are delivered. Thank you, {name}. How did we do? {link}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "on_way",
+  "title": "Driver on the way",
+  "body": {
+   "body": "{company}: {technician} is on the way with your drinks and should arrive around {eta}."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly drinks news",
+  "body": {
+   "subject": "News from the drinks plant this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nReply if you want any of it on your next order.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal drinks offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Reply to add it to your next delivery.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Drinks offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Drinks quote follow-up",
+  "body": {
+   "subject": "Any questions on quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether quote {quote_no} works for you. We can change flavours, formats or delivery days to suit.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Drinks quote sent",
+  "body": {
+   "subject": "Your drinks quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Drinks delivery booked",
+  "body": {
+   "subject": "Your drinks delivery is booked for {date}",
+   "body": "Hello {name},\n\nYour drinks delivery is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed drinks delivery",
+  "body": {
+   "subject": "We could not hand over your drinks today",
+   "body": "Hello {name},\n\nWe were due with your drinks at {time} today but could not complete the handover. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Choose a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Drinks booking reminder",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Delivery reminder, day before",
+  "body": {
+   "body": "{company}: your drinks delivery is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Delivery reminder, same day",
+  "body": {
+   "body": "{company}: your drinks delivery arrives at {time} today."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "dispatch",
+  "title": "Drinks order dispatched",
+  "body": {
+   "body": "{company}: order {order_no} left the bottling hall today. Expected delivery {eta}."
+  }
+ }
+]

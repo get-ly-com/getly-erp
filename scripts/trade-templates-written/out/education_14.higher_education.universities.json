@@ -1,0 +1,454 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Tuition invoice",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nPlease find your tuition invoice {invoice_no} for {total}, due on {due_date}. You can pay online with the link below, or reply if you are paying through a sponsor or student loan.\n\n{company} Student Finance"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\n{company} Student Finance"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment due soon",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company} Student Finance"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if something on the invoice is wrong.\n\n{company} Student Finance"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on unpaid invoice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have still not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days we will pause further services on your student account and may pass the debt to a collection agency. If you are struggling to pay, reply and our student finance team will talk options through with you.\n\n{company} Student Finance"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Quick replies",
+  "body": {
+   "replies": [
+    "Thanks for getting in touch. I am looking into this now.",
+    "Could you send your student ID number so I can check your record?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Good, that is sorted. Is there anything else I can help with?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Questions applicants ask",
+  "body": {
+   "replies": [
+    "When is the next open day? Our next open days are [your open day dates]. You can book a place online.",
+    "Can my parents come with me? Yes. Parents, carers and friends are welcome at open days and campus tours.",
+    "What grades do I need? Each course page lists its entry requirements. Typical offers are [your typical offers].",
+    "How much does it cost to study? Tuition is [your fees]. Ask us about [your funding], including scholarships and bursaries.",
+    "Is accommodation guaranteed? [Your accommodation policy]. Our accommodation team can explain the options for your year."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Office closed reply",
+  "body": {
+   "body": "{company}: thanks for your message. The student services office is closed now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Agreement renewal coming up",
+  "body": {
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}. If you want to change anything in it, such as dates, numbers or contacts, please reply before then.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. We hope you get a break from lectures and essays to enjoy it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask a student for a review",
+  "body": {
+   "subject": "Would you share your experience?",
+   "body": "Hello {name},\n\nWould you take a minute to share what studying at {company} has been like? Honest reviews from current students help people choosing a university decide if we are right for them.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_academic_misconduct_cases",
+  "title": "Send: academic misconduct case",
+  "body": {
+   "subject": "Your academic misconduct case at {company}",
+   "body": "Hello {name},\n\nThis is the record of the academic misconduct case raised against your work:\n\nOffence: {f:offence}\nModule: {f:module}\nPenalty: {f:penalty}\nRaised on: {f:raised_on}\nSimilarity percent: {f:similarity_percent}\n\nIf you think any of these details are wrong, or you want to ask about the appeals process, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_advising_appointments",
+  "title": "Send: adviser and wellbeing appointments",
+  "body": {
+   "subject": "Your adviser and wellbeing appointments",
+   "body": "Hello {name},\n\nHere is a summary of your appointments with our advice and wellbeing service:\n\nStudent: {f:student}\nService: {f:service}\nDate: {f:slot}\nAppointments: {f:appointments}\nAttended: {f:attended}\n\nIf you need to book another appointment or something here is wrong, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_course_registration",
+  "title": "Send: module registration",
+  "body": {
+   "subject": "Your module registration at {company}",
+   "body": "Hello {name},\n\nHere are the modules you are registered on:\n\nStudent ID: {f:student_id}\nModule code: {f:module_code}\nSemester: {f:semester}\nRegistered on: {f:registered_on}\nCredits: {f:credits}\n\nPlease check these against your timetable. If a module is missing or wrong, reply before the change deadline.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_hostel_allocations",
+  "title": "Send: hall allocation",
+  "body": {
+   "subject": "Your room in halls at {company}",
+   "body": "Hello {name},\n\nHere are the details of your room in university halls:\n\nHall: {f:hall}\nRoom number: {f:room_number}\nMeal plan: {f:mess_plan}\nAllocated on: {f:allocated_on}\nRent per semester: {f:rent_per_semester}\n\nIf anything is wrong, or you have a question about moving in, reply to this email and the accommodation team will help.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_thesis_supervision",
+  "title": "Send: thesis supervision record",
+  "body": {
+   "subject": "Your thesis supervision record",
+   "body": "Hello {name},\n\nHere is the record from your latest supervision meeting:\n\nThesis title: {f:thesis_title}\nSupervisor: {f:supervisor}\nMeeting date: {f:meeting_date}\nNext milestone: {f:next_milestone}\nChapters drafted: {f:chapters_drafted}\n\nIf this does not match what you agreed with your supervisor, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_transcript_grades",
+  "title": "Send: transcript grades",
+  "body": {
+   "subject": "Your grades from {company}",
+   "body": "Hello {name},\n\nHere are your confirmed grades for this module:\n\nModule code: {f:module_code}\nGrade: {f:grade}\nTerm: {f:term}\nGrade points: {f:grade_points}\nCredits: {f:credits}\n\nIf anything here looks wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_uni_fee_refunds",
+  "title": "Send: tuition fee refund",
+  "body": {
+   "subject": "Your tuition fee refund from {company}",
+   "body": "Hello {name},\n\nHere are the details of your tuition fee refund:\n\nStudent: {f:student}\nReason: {f:reason}\nDate: {f:dated}\nRefund value: {f:refund_value}\nApproved: {f:approved}\n\nIf anything here looks wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_university_subject_access_requests",
+  "title": "Send: data access request update",
+  "body": {
+   "subject": "Your data access request at {company}",
+   "body": "Hello {name},\n\nHere is where your request for the personal data we hold about you stands:\n\nStudent or alumnus: {f:requester}\nRequest type: {f:request_type}\nRequest date: {f:request_date}\nRespond by: {f:respond_by}\nDays to close: {f:days_to_close}\nIdentity verified: {f:identity_checked}\nClosed: {f:closed}\nOutcome: {f:outcome}\n\nIf you have a question about your request, reply to this email and our data protection team will answer.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_visa_sponsorship_monitoring",
+  "title": "Send: visa sponsorship check",
+  "body": {
+   "subject": "Your student visa attendance record",
+   "body": "Hello {name},\n\nAs your visa sponsor, we keep a record of your engagement with your course. Here is your latest record:\n\nCAS number: {f:cas_number}\nReported: {f:reported_to_home_office}\nEngagement checked on: {f:engagement_check_on}\nMissed contact points: {f:missed_contacts}\n\nIf you have missed contact points for a good reason, or anything here is wrong, please reply to this email as soon as you can.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you for enrolling",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for enrolling with {company}. We hope registration, your module choices and your first weeks went as you expected. If anything did not, reply and we will help.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome email for applicants",
+  "body": {
+   "subject": "See the degree and the campus for yourself",
+   "body": "Hello {name},\n\nThank you for your interest in {company}. Choosing a university is a big decision, and the best way to make it is to come and see us. Book an open day to hear subject talks and tour the campus and halls.\n\nAt an open day you can:\n- Hear subject talks from the academics who teach the course and ask about modules.\n- Tour [your accommodation options] and ask about costs.\n- Meet current students and find out about clubs and societies.\n- Talk to admissions and funding advisers about entry and [your scholarships].\n\nReply any time if you have a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome a new student",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nWelcome to {company}. Your timetable and fee schedule are attached, along with your login for the student app. Before term starts, please send us any health, disability or support needs so we can have things in place for you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Invite a former student back",
+  "body": {
+   "subject": "Come back to {company}",
+   "body": "Hello {name},\n\nIt has been a while since you last studied with {company}. We now offer new postgraduate courses, short courses and ways to return and finish a degree. Reply if you would like to hear what fits you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for enrolling, {name}. Reply here if you need help with registration, modules or your timetable."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First message to an organisation",
+  "body": {
+   "subject": "Graduate talent for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} works with employers on graduate recruitment, student placements and staff courses. Would a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Follow-up to an organisation",
+  "body": {
+   "subject": "Following up from {company}",
+   "body": "Hello {name},\n\nI am following up on my last note. If now is not a good time, just reply and I will get back in touch later in the year.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly news",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nSee you on campus.\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends on {end_date}. Reply if you have any questions.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Proposal follow-up",
+  "body": {
+   "subject": "Any questions about your proposal?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about proposal {quote_no}. We are happy to adjust dates, numbers or content to fit what your team needs.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Proposal sent",
+  "body": {
+   "subject": "Your proposal from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Your proposal {quote_no} for {total} is attached and is valid until {valid_until}. Reply or click accept to go ahead, and we will confirm dates with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Campus visit confirmed",
+  "body": {
+   "subject": "Your campus visit is booked for {date}",
+   "body": "Hello {name},\n\nYour campus visit is booked for {date} at {time}. Add it to your calendar with the link below. If you need to change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed campus visit",
+  "body": {
+   "subject": "Sorry we missed you today",
+   "body": "Hello {name},\n\nWe had you booked for a campus visit at {time} today, but we did not see you. Would you like to book another date? Open days and campus tours run through the year.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Pick a time that suits you around your lectures here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel it, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder the day before",
+  "body": {
+   "body": "{company}: your campus visit is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder on the day",
+  "body": {
+   "body": "{company}: see you at {time} today. Ask at main reception when you arrive."
+  }
+ },
+ {
+  "module_key": "school",
+  "kind": "sms",
+  "key": "absence",
+  "title": "Absence alert",
+  "body": {
+   "body": "{company}: {student} was not at today's timetabled teaching. Please reply or contact the student office to let us know why."
+  }
+ },
+ {
+  "module_key": "school",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Fee instalment reminder",
+  "body": {
+   "body": "{company}: tuition fee instalment {n} for {student}’s course ({amount}) is due {due_date}."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "cancel",
+  "title": "Payment plan cancelled",
+  "body": {
+   "subject": "Your payment plan has been cancelled",
+   "body": "Hello {name},\n\nYour {plan} payment plan ends on {end_date}. We are sorry to see you go. If you have a moment, reply and tell us why.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "failed",
+  "title": "Payment failed",
+  "body": {
+   "subject": "We could not take your payment",
+   "body": "Hello {name},\n\nYour payment for your {plan} payment plan did not go through. Please update your card here: {link}\n\nReply if you need help.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "plan_change",
+  "title": "Payment plan changed",
+  "body": {
+   "subject": "Your {company} payment plan has changed",
+   "body": "Hi {name},\n\nYour payment plan with {company} is now {plan} at {amount}.\n\nThank you for staying with us."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "renewal",
+  "title": "Payment plan renewal",
+  "body": {
+   "subject": "Your payment plan renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour {plan} payment plan renews on {renewal_date} for {amount}. You do not need to do anything.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "trial_ending",
+  "title": "Trial ending",
+  "body": {
+   "subject": "Your trial ends on {end_date}",
+   "body": "Hi {name},\n\nYour trial of the {plan} payment plan with {company} ends on {end_date}. After that it carries on at {amount}, and you do not need to do anything to keep it.\n\nIf you would rather not continue, you can cancel before then.\n\n{company}"
+  }
+ }
+]

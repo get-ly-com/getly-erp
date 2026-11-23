@@ -1,0 +1,434 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for claim handling",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, for our work on your claim. It is due on {due_date}, in line with the fee terms you agreed.\n\nYou can pay online with the link below. If anything on it is unclear, reply and we will explain it.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Friendly payment reminder",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if you are waiting on the insurer's settlement or have a question about the fee.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final payment notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will pause further work on your claim and may pass the debt to collection.\n\nPlease reply now if there is a problem so we can talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking your claim file now.",
+    "Could you send your claim reference or policy number so I can find it?",
+    "Sorry for the wait. Here is where your claim stands and what we are doing next: ...",
+    "Glad that is sorted. Is there anything else on your claim?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Claimant questions answered",
+  "body": {
+   "replies": [
+    "How do you charge? [Your fee arrangement]. We set it out in writing before you agree to anything.",
+    "Can you guarantee a payout? No. The insurer makes the decision. We help you present your claim clearly and in full.",
+    "Is it too late to get help? Tell us the dates. We can often help with claims that are already in progress.",
+    "What areas do you cover? We work with clients in [your area].",
+    "Are you regulated? [Your licence or regulatory details]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our claims team is out of the office and will reply when we open at {open_time}. If anyone is in danger, call the emergency services."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Agreement renewal coming up",
+  "body": {
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour claims support agreement with {company} renews on {renewal_date}. If your property, business or contact details have changed, reply before then and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone in the claims team at {company} wishes you a happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How did we do with your claim?",
+   "body": "Hello {name},\n\nNow your claim is settled, would you take a minute to tell others what it was like to work with {company}? People facing a claim often look for honest reviews first, and it helps a small team a lot.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_claim_payments",
+  "title": "Send: claim payment details",
+  "body": {
+   "subject": "Claim payment details from {company}",
+   "body": "Hello {name},\n\nHere are the details of the payment on your claim:\n\nClaim reference: {f:claim_ref}\nPayee: {f:payee}\nPayment type: {f:payment_type}\nPaid: {f:paid}\nAmount: {f:amount}\n\nPlease check this against your bank account. If anything does not match, reply and we will take it up with the insurer.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_claimant_medical_consent",
+  "title": "Send: data and medical consent",
+  "body": {
+   "subject": "Your data and medical consent record from {company}",
+   "body": "Hello {name},\n\nHere is the record of the consent you gave us to use your details on the claim:\n\nClaimant: {f:claimant}\nConsent: {f:consent}\nGiven on: {f:given_on}\nConsents: {f:consents}\n\nYou can change or withdraw this at any time by replying to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_claims_evidence_chain",
+  "title": "Send: evidence log",
+  "body": {
+   "subject": "Evidence log for your claim from {company}",
+   "body": "Hello {name},\n\nHere is our log of the evidence collected for your claim:\n\nClaim reference: {f:claim}\nEvidence: {f:evidence}\nCollected by: {f:collected_by}\nStorage: {f:storage}\nCollected on: {f:collected_on}\nItems: {f:items}\n\nPlease keep any damaged items until the insurer agrees they can go. If anything is missing from this list, reply and we will add it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_first_notification_of_loss",
+  "title": "Send: loss report summary",
+  "body": {
+   "subject": "Your loss report from {company}",
+   "body": "Hello {name},\n\nHere is a summary of the loss you reported to us:\n\nPolicy number: {f:policy_no}\nLoss type: {f:loss_type}\nReported by: {f:reported_by}\nNotified on: {f:notified}\nEstimated loss: {f:estimated_loss}\n\nPlease check these details carefully. If anything is wrong, reply now so the insurer gets the right picture from the start.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_loss_adjuster_appointments",
+  "title": "Send: loss adjuster details",
+  "body": {
+   "subject": "Loss adjuster appointed on your claim",
+   "body": "Hello {name},\n\nThe insurer has appointed a loss adjuster on your claim:\n\nClaim reference: {f:claim_ref}\nAdjuster: {f:adjuster}\nSite visit: {f:site_visit}\nFee: {f:fee}\n\nWe will be in touch before the visit to help you prepare. If the visit date does not suit you, reply and we will ask for a new one.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_site_visit_bookings",
+  "title": "Send: site visit details",
+  "body": {
+   "subject": "Your loss site visit from {company}",
+   "body": "Hello {name},\n\nHere are the details of the visit to the loss address:\n\nClaimant: {f:claimant}\nLoss address: {f:address}\nVisit date: {f:visit_date}\nAdjuster: {f:adjuster}\nType: {f:kind}\nEstimate on site: {f:estimate}\n\nPlease have photos, receipts and repair quotes ready. If any detail is wrong, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_subrogation_recoveries",
+  "title": "Send: recovery details",
+  "body": {
+   "subject": "Recovery from the third party on your claim",
+   "body": "Hello {name},\n\nHere are the details of money recovered from the party responsible for the loss:\n\nClaim reference: {f:claim_ref}\nThird party: {f:third_party}\nDate: {f:date}\nRecovered: {f:recovered}\n\nIf you have questions about how this affects your excess or claim, reply and we will explain.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after settlement",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for trusting {company} with your claim. We hope the process and the outcome were what you expected.\n\nIf anything is still open, or you have a question about the settlement, reply any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Get your claim moving, without doing it alone",
+   "body": "Hello {name},\n\nWe help homeowners and businesses with fire, flood, theft and business interruption claims. Tell us what happened and we will explain how we can help. There is no obligation.\n\nWhat you get with us:\n- Your policy read for you: we explain which sections apply and what the insurer needs to see.\n- Evidence in order: photos, invoices, estimates and loss records kept in one file.\n- One point of contact: [your claims team] follows up with the insurer and adjuster, so you do not have to chase.\n- Clear updates: you know where your claim stands at every step.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nThank you for asking {company} to help with your claim. Please keep your policy schedule and wording to hand, along with any photos and receipts for the loss.\n\nTo tell us anything new about the claim, reply to this email or call {phone}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Check in with a past client",
+  "body": {
+   "subject": "Help if you ever need to claim again",
+   "body": "Hello {name},\n\nIt has been a while since we worked on your claim. We hope everything has been back to normal since.\n\nIf you ever face another loss, or want your cover checked before it happens, reply and we will help.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you for trusting us with your claim, {name}. Reply here if anything else comes up."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a lead",
+  "body": {
+   "subject": "Help with the claim at {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} helps businesses prepare and present insurance claims so they are not left chasing the insurer.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up about your claim",
+   "body": "Hello {name},\n\nJust following up on my last note. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "Claims news from {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf you have a claim coming up or a question about your cover, reply and we will help.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis runs until {end_date}. Reply if you would like to take it up.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Fee proposal follow-up",
+  "body": {
+   "subject": "Any questions about proposal {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about our fee proposal {quote_no} for your claim. If something does not fit what you need, tell me and we can look at it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Fee proposal sent",
+  "body": {
+   "subject": "Your fee proposal from {company}",
+   "body": "Hello {name},\n\nThank you for telling us about your claim. Our proposal {quote_no} for {total} is attached and is valid until {valid_until}. It sets out what we will do and how we charge.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Appointment confirmed",
+  "body": {
+   "subject": "Your claim meeting is booked for {date}",
+   "body": "Hello {name},\n\nYour claim meeting with {company} is booked for {date} at {time}. Add it to your calendar with the link below. Use the same link if you need to change it.\n\nPlease have your policy and any photos of the damage ready.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed appointment",
+  "body": {
+   "subject": "Sorry we missed you today",
+   "body": "Hello {name},\n\nWe had you booked for {time} today to go through your claim but did not manage to connect. Would you like to pick another time? Delays can hold up the insurer, so sooner is better.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service} with us. Choose a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} with {company} on {date} at {time}.\n\nIf you need to change or cancel it, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder of your claim meeting tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: speak to you at {time} today about your claim."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "cancel",
+  "title": "Cancellation confirmed",
+  "body": {
+   "subject": "Your claims support plan is cancelled",
+   "body": "Hello {name},\n\nYour {plan} plan with {company} ends on {end_date}. Any claim we are already working on will be handled as agreed.\n\nIf you have a moment, reply to tell us why you are leaving.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "failed",
+  "title": "Payment failed",
+  "body": {
+   "subject": "We could not take your payment",
+   "body": "Hello {name},\n\nYour payment for the {plan} plan did not go through. Please update your card here so your claims support carries on: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "plan_change",
+  "title": "Plan changed",
+  "body": {
+   "subject": "Your {company} plan has changed",
+   "body": "Hi {name},\n\nYour claims support plan with {company} is now {plan} at {amount}.\n\nThank you for staying with us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "renewal",
+  "title": "Renewal notice",
+  "body": {
+   "subject": "Your plan renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. There is nothing you need to do.\n\nIf your property or business has changed, reply and we will check the plan still fits.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "trial_ending",
+  "title": "Trial ending",
+  "body": {
+   "subject": "Your trial ends on {end_date}",
+   "body": "Hi {name},\n\nYour trial of the {plan} plan with {company} ends on {end_date}. After that it carries on at {amount}. You do not need to do anything to keep it.\n\nIf you would rather not continue, you can cancel before then.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Renewal quote",
+  "body": {
+   "body": "{company}: your renewal quote is ready: {premium}. Reply to renew or ask a question."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "sms",
+  "key": "renewal_sms",
+  "title": "Renewal reminder",
+  "body": {
+   "body": "{company}: your plan renews on {renewal_date}. Reply if anything about your property or business has changed."
+  }
+ }
+]

@@ -1,0 +1,443 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for mobile marketing",
+  "body": {
+   "subject": "Invoice {invoice_no} for your mobile marketing",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} covers this period's SMS, push and app store work. It is due on {due_date}. You can pay online with the link below.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Invoice due soon",
+  "body": {
+   "subject": "Invoice {invoice_no} is due {due_date}",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} for your mobile marketing is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today, or reply if there is a problem with the invoice.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on invoice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} ({total}) is still unpaid.\n\nIf it is not paid within 7 days, we will pause further campaign work and may pass the debt to collection. Reply now if something is wrong.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking the message logs now.",
+    "Could you send the campaign name or a screenshot of the message, so I can find it?",
+    "Sorry about that. Here is what we will do: ...",
+    "That is sorted. Anything else about your texts or push messages?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Mobile marketing questions",
+  "body": {
+   "replies": [
+    "Is SMS marketing allowed? Yes, with clear consent and an easy opt-out. We follow [your local messaging rules].",
+    "How often should we text customers? Rarely, and only when it matters. The plan sets a sensible frequency.",
+    "Do I need an app? No. SMS and mobile web work without one.",
+    "What does sending cost? Message costs depend on volume and provider and are shown in the plan."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "Thanks for your message to {company}. We are closed now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Agreement renewal",
+  "body": {
+   "subject": "Your mobile marketing agreement renews {renewal_date}",
+   "body": "Hello {name},\n\nYour mobile marketing agreement with {company} renews on {renewal_date}.\n\nIf you want to change how often you message customers or add push or app store work, reply before then.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from all of us at {company}. We hope your phone fills with good messages today.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "Would you review our mobile work?",
+   "body": "Hello {name},\n\nIf our texts and push messages have brought customers back to you, would you leave a short review of {company}? It helps other owners decide.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_aggregator_agreements",
+  "title": "Send: messaging provider agreement",
+  "body": {
+   "subject": "Your messaging provider agreement",
+   "body": "Hello {name},\n\nHere is a summary of the agreement with the provider that sends your messages:\n\nAggregator or carrier: {f:aggregator}\nService: {f:service}\nThroughput (msgs per second): {f:throughput}\nRenewal date: {f:renewal_date}\nMonthly cost: {f:monthly_cost}\n\nPlease check these details. Reply if anything is wrong.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_app_install_campaigns",
+  "title": "Send: app install results",
+  "body": {
+   "subject": "App install results on {f:network}",
+   "body": "Hello {name},\n\nHere are the latest results from your app install campaign:\n\nNetwork: {f:network}\nInstalls: {f:installs}\nCost per install: {f:cost_per_install}\nCountry: {f:country}\n\nReply if you want us to change budgets or countries.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_app_store_optimization",
+  "title": "Send: app store ranking",
+  "body": {
+   "subject": "App store ranking for {f:keyword}",
+   "body": "Hello {name},\n\nHere is where your app stands in the store for one search term:\n\nKeyword: {f:keyword}\nStore: {f:store}\nRank: {f:rank}\nConversion rate (%): {f:conversion_rate_pct}\n\nReply if you want us to look at other terms or update your listing.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_push_notifications",
+  "title": "Send: push message results",
+  "body": {
+   "subject": "Results for your push message",
+   "body": "Hello {name},\n\nHere are the results of a push message sent to your app users:\n\nMessage title: {f:message_title}\nSent on: {f:sent_on}\nNumber sent: {f:sent}\nNumber opened: {f:opened}\n\nReply with ideas for the next message.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_sender_id_registrations",
+  "title": "Send: sender ID registration",
+  "body": {
+   "subject": "Sender ID registration for {f:country}",
+   "body": "Hello {name},\n\nHere is the registration record for the name your texts are sent from:\n\nSender ID: {f:sender_id}\nCountry: {f:country}\nMessages per month: {f:messages_month}\nApproved: {f:approved}\n\nReply if any of these details are wrong.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_sms_and_push_consent",
+  "title": "Send: messaging consent record",
+  "body": {
+   "subject": "Consent record for texts and push",
+   "body": "Hello {name},\n\nHere is the consent record for contacts who agreed to get texts or push messages:\n\nCapture source: {f:source}\nChannel: {f:channel}\nContacts captured: {f:contacts}\nConsent wording version: {f:wording_version}\nDouble opt in: {f:double_opt_in}\n\nPlease keep this for your records. Reply if anything looks wrong.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_sms_campaigns",
+  "title": "Send: SMS campaign results",
+  "body": {
+   "subject": "Results for {f:campaign}",
+   "body": "Hello {name},\n\nHere are the results of your latest text campaign:\n\nCampaign: {f:campaign}\nMessages sent: {f:messages_sent}\nNumber delivered: {f:delivered}\nOpt outs: {f:opt_outs}\n\nReply with any thoughts for the next send.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_sms_opt_outs",
+  "title": "Send: opt-out record",
+  "body": {
+   "subject": "Opt-outs processed on your list",
+   "body": "Hello {name},\n\nHere is the record of opt-outs we processed for you:\n\nList: {f:list_name}\nChannel: {f:channel}\nProcessed on: {f:processed_on}\nContacts suppressed: {f:removed}\nProcessed within (days): {f:processed_within_days}\n\nReply if you have questions about any of these.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a project",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for letting us run your mobile marketing. We hope your customers are coming back more often.\n\nIf anything does not look right, reply any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in our words",
+  "body": {
+   "subject": "Messages on your customers' phones that bring them back",
+   "body": "Hello {name},\n\nIf you run a shop, restaurant or app and want repeat visits through SMS, push and in-app messages, we can help. We start with a plan that respects consent and avoids spam.\n\nWhat we work on:\n- Consent done properly: opt-in, opt-out and quiet hours set up to [your local messaging rules].\n- Messages triggered by behaviour: reminders, back-in-stock alerts and order updates sent when they are useful.\n- App users brought back: onboarding and win-back push and in-app messages for users who drift away.\n- App store listing improved: screenshots, keywords and descriptions tuned so more people find and install your app.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome a new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for choosing {company} for your mobile marketing. Attached are the kick-off agenda, the brief template and the name of your project lead.\n\nBefore the kick-off, please fill in the brief and tell us how your current contacts gave consent.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past client",
+  "body": {
+   "subject": "How are your customer messages doing?",
+   "body": "Hello {name},\n\nIt has been a while since we ran your texts and push messages. Customer lists cool off when they go quiet.\n\nIf you would like a fresh plan, reply and we will tell you what we would change.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "Thanks for working with {company} on your mobile marketing, {name}. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a lead",
+  "body": {
+   "subject": "A mobile idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. At {company} we set up texts, push and in-app messages that bring customers back, with proper consent.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up about mobile messages",
+   "body": "Hello {name},\n\nI am following up on my last note about texts and push messages for your business.\n\nIf now is not a good time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "Mobile marketing news from {company}",
+   "body": "Hello {name},\n\nHere is what changed in mobile messaging this month and what we have been working on at {company}: {news}.\n\nReply if you want to know what it means for you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "approval",
+  "title": "Approval needed",
+  "body": {
+   "body": "{company}: {deliverable} is ready for you to approve before it sends. Please reply by {date}."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Feedback round",
+  "body": {
+   "body": "{company}: round {round} of {deliverable} is ready. Please send your comments by {date}."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about your mobile quote?",
+   "body": "Hello {name},\n\nDid you have any questions about quote {quote_no}?\n\nI can adjust it, for example starting with SMS only.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your mobile marketing quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} is attached and is valid until {valid_until}. It sets out the messaging and app store work included.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Call booked",
+  "body": {
+   "subject": "Your mobile marketing call is booked for {date}",
+   "body": "Hello {name},\n\nYour call with us is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed call",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had a call booked with you at {time} today about your mobile marketing. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time for the next review",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time for your next {service}. We will look at which messages worked and plan the next ones.\n\nBook a time here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Review reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your mobile marketing call is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: speak to you at {time} today about your messages."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "cancel",
+  "title": "Plan cancelled",
+  "body": {
+   "subject": "Your mobile marketing plan has been cancelled",
+   "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}.\n\nWe are sorry to see you go. If you have a moment, reply and tell us why.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "failed",
+  "title": "Payment failed",
+  "body": {
+   "subject": "We could not take your payment",
+   "body": "Hello {name},\n\nYour payment for the {plan} plan did not go through. Please update your card here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "plan_change",
+  "title": "Plan changed",
+  "body": {
+   "subject": "Your {company} plan has changed",
+   "body": "Hi {name},\n\nYour mobile marketing plan with {company} is now {plan} at {amount}.\n\nThank you for staying with us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "renewal",
+  "title": "Renewal notice",
+  "body": {
+   "subject": "Your plan renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. No action needed.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "trial_ending",
+  "title": "Trial ending",
+  "body": {
+   "subject": "Your trial ends on {end_date}",
+   "body": "Hi {name},\n\nYour trial of the {plan} plan with {company} ends on {end_date}. After that it carries on at {amount}. You do not need to do anything to keep it.\n\nIf you would rather not continue, you can cancel before then.\n\n{company}"
+  }
+ }
+]

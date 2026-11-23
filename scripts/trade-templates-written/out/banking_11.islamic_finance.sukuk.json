@@ -1,0 +1,363 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nPlease find invoice {invoice_no} for {total}, covering our advisory and arrangement work. It is due on {due_date}.\n\nYou can pay online with the link in this email. If any line looks wrong, reply before the due date and we will check it with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\nKeep this email as your receipt. Your holding statement will show the payment too.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due {due_date}",
+   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total} (our advisory and arrangement work) is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this note. If you have a question about the invoice, reply and we will help.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is {days_overdue} days overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today using the link in your invoice. If something is stopping you, reply and tell us. We would rather agree a way forward with you than let it run on.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}), despite our earlier reminders.\n\nUnless it is paid within 7 days, we will pause further work on your sukuk programme and may pass the debt to collection.\n\nIf you are having difficulty, reply now so we can talk it through before that happens.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thank you for your message. I am looking into this now and will come back to you shortly.",
+    "Could you send me your sukuk reference so I can find your details?",
+    "I am sorry for the trouble. Here is what we will do next: ...",
+    "Good, I am glad that is sorted. Is there anything else I can help with today?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "How long does an issuance take? It depends on the structure, the assets and the approvals needed. We give you a timetable once we know more.",
+    "What size of issuance do you work on? Typically [your size range].",
+    "Does talking to you commit us to a mandate? No. We discuss structure, size and timing first. Any mandate is agreed in a signed letter.",
+    "How quickly will a specialist respond? A sukuk specialist replies [within 1 working day] to arrange a confidential call."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thank you for your message. Our office is closed now. A member of our capital markets team will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Renewal coming up",
+  "body": {
+   "subject": "Your mandate renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour mandate with {company} is due to renew on {renewal_date}.\n\nIf you would like to change anything before then, reply to this email and we will go through the options with you. If you are happy as it is, you do not need to do anything.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday and a good year ahead.\n\nThank you for trusting us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How did we do, {name}?",
+   "body": "Hello {name},\n\nWould you take a minute to share your experience of working with {company}?\n\nAn honest review helps other issuers and investors decide whether we are right for them, and it tells us what to improve.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_investor_register",
+  "title": "Send: certificate holding",
+  "body": {
+   "subject": "Your sukuk certificate holding with {company}",
+   "body": "Hello {name},\n\nHere are the details of your sukuk certificates as they appear on our register:\n\nHolder: {f:holder}\nCustodian: {f:custodian}\nRegistered on: {f:registered}\nCertificates: {f:certificates}\n\nIf any detail does not match your custodian's records, reply to this email and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_periodic_distributions",
+  "title": "Send: periodic distribution",
+  "body": {
+   "subject": "Your sukuk distribution from {company}",
+   "body": "Hello {name},\n\nHere are the details of the latest periodic distribution on your sukuk:\n\nSukuk reference: {f:sukuk_ref}\nPaid: {f:paid}\nDistribution: {f:distribution}\nRate %: {f:rate_pct}\n\nThe payment goes to the account held with your custodian. If anything does not match, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_sukuk_issuances",
+  "title": "Send: issuance summary",
+  "body": {
+   "subject": "Your sukuk issuance summary from {company}",
+   "body": "Hello {name},\n\nHere is the summary of your sukuk issuance as we hold it:\n\nIssuer: {f:issuer}\nStructure: {f:structure}\nIssued on: {f:issued}\nIssue size: {f:issue_size}\nTenor years: {f:tenor_years}\n\nPlease check these against your transaction documents. If anything is not right, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_sukuk_transaction_documents",
+  "title": "Send: transaction document",
+  "body": {
+   "subject": "Sukuk transaction document from {company}",
+   "body": "Hello {name},\n\nHere are the details of a transaction document for your sukuk:\n\nSukuk: {f:sukuk}\nDocument: {f:document}\nSharia approved: {f:sharia_approved}\nSigned on: {f:signed_on}\nValue: {f:value}\n\nIf anything differs from your copy or your counsel's records, reply to this email and we will look into it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_trustee_reports",
+  "title": "Send: trustee report",
+  "body": {
+   "subject": "Trustee report for your sukuk from {company}",
+   "body": "Hello {name},\n\nHere is the latest trustee report for your sukuk:\n\nSukuk: {f:sukuk}\nDissolution event: {f:dissolution_event}\nReported on: {f:reported}\nOutstanding: {f:outstanding}\n\nIf you have questions about the report, reply to this email and the trustee team will answer them.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after Mandate",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for working with us on your sukuk. We hope everything went as you expected.\n\nIf anything is unclear or not quite right, reply to this email and we will put it right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Raise capital through sukuk built on your assets",
+   "body": "Hello {name},\n\nThank you for getting in touch. We work with corporates and public bodies on structure, documentation and investors.\n\nWhat you get with us:\n- Structure options: ijara, wakala and other structures explained in plain terms.\n- Documentation: coordinated with your counsel and [your Sharia board].\n- Investor access: distribution through [your network].\n\nIf you have a question, just reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new Client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nWelcome to {company}. Your client account is now open.\n\nPlease keep your login details private. We will never ask for your password or one-time codes by phone, text or email.\n\nIf you have a question, reply here and our team will help.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed Client",
+  "body": {
+   "subject": "It has been a while, {name}",
+   "body": "Hello {name},\n\nIt has been some time since we last spoke about raising capital through sukuk. A lot may have changed for you since then.\n\nIf you would like to talk about a new issuance, a tap or a refinancing, reply to this email and we will arrange a time that suits you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you for working with us on your sukuk, {name}. Reply here if you have any questions."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "An idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} works with corporates and public bodies on exactly this, raising capital through sukuk structured around real assets.\n\nWould a short call this week be useful? Reply with a time that suits you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on my note",
+   "body": "Hello {name},\n\nI am following up on my last email about raising capital through a sukuk issuance.\n\nIf now is not the right time, reply and let me know when to check back. I will not keep chasing.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "finance",
+  "kind": "sms",
+  "key": "instalment",
+  "title": "Instalment reminder",
+  "body": {
+   "body": "{company}: your payment of {amount} is due on {due_date}. Please make sure the funds are in your account."
+  }
+ },
+ {
+  "module_key": "finance",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Distribution notice",
+  "body": {
+   "body": "{company}: the periodic distribution of {rate} on your sukuk certificates has been paid to your account."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "This month at {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month:\n\n{news}\n\nIf you would like to talk about any of it for your own sukuk programme, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends on {end_date}. Terms apply and all mandates are subject to our usual checks. Reply to this email if you would like to know more.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Terms apply. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}.\n\nIf you would like us to look again at the structure, size or timing, reply and we will send a revised quote.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote {quote_no} from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} is attached. It sets out our fees for structuring, documentation and distribution.\n\nIt is valid until {valid_until}. Reply or click accept to go ahead. Nothing is agreed until you sign.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "Your sukuk meeting is booked for {date}",
+   "body": "Hello {name},\n\nYour meeting with our sukuk team is booked for {date} at {time}.\n\nAdd it to your calendar with the link in this email. If you need to change the time, use the same link.\n\nIf it helps, bring your latest accounts and a list of assets that could support the structure."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed booking",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had your meeting with our sukuk team booked for {time} today, but we did not see you.\n\nWould you like to book another time? Reply to this email and we will find one that suits you."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Book a time that suits you here: {link}\n\nA regular review helps us plan refinancing and any new issuance well ahead of the market window.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf it helps, bring your latest accounts and a list of assets that could support the structure.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder of your sukuk meeting tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today for your sukuk meeting."
+  }
+ }
+]

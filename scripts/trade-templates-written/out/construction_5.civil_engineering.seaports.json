@@ -113,7 +113,7 @@
   "title": "Ask for a review",
   "body": {
    "subject": "How did we do on the port works?",
-   "body": "Hello {name},\n\nNow that the quay and yard works is handed over, would you write a short review of {company}? Other port authorities and terminal operators read them when they choose a contractor, and it helps us a lot.\n\nThank you,\n{company}"
+   "body": "Hello {name},\n\nNow that the quay and yard works are handed over, would you write a short review of {company}? Other port authorities and terminal operators read them when they choose a contractor, and it helps us a lot.\n\nThank you,\n{company}"
   }
  },
  {

@@ -1,0 +1,324 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for steel supplied",
+  "body": {
+   "subject": "Steel invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for the steel we cut and delivered against your order. It is due on {due_date}.\n\nYou can pay online with the link below. Please quote your PO or job number with the payment.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Steel payment received",
+  "body": {
+   "subject": "Payment received: invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your account balance is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Steel invoice due soon",
+  "body": {
+   "subject": "Invoice {invoice_no} due {due_date}",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total}, for your steel order, is due on {due_date}.\n\nIf it has already gone through, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Steel invoice overdue",
+  "body": {
+   "subject": "Overdue: invoice {invoice_no}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is {days_overdue} days overdue.\n\nPlease pay today. If the tonnage, sections or cut lengths invoiced do not match the delivery note, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on steel account",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause further work on your orders and may pass the debt to collection.\n\nIf there is a problem with the invoice, reply today.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Steel sales desk replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this with the yard now.",
+    "Could you send the order or delivery note number so I can pull up the cutting list?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Good, that is sorted. Anything else on this job?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Steel buyer questions",
+  "body": {
+   "replies": [
+    "What if steel prices move? Your quote is valid for [your quote validity]. After that we re-check it against current prices before you order.",
+    "Can you cut to length? Yes. Send the lengths and tolerances and the quote shows what we can process.",
+    "Which grades do you stock? We hold [your stocked grades]. Other grades can be sourced, with the lead time shown up front.",
+    "Do we need an account to order? Not to get a quote. Payment terms follow [your credit terms].",
+    "Can you deliver long lengths to our yard or site? We deliver to [your delivery area]. Tell us the longest bar and how you will offload, and we confirm the right vehicle before booking."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. The steel sales desk is closed and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Supply agreement renewal",
+  "body": {
+   "subject": "Your steel supply agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour steel supply agreement with {company} renews on {renewal_date}.\n\nIf your grades, sections, processing or tonnages are changing, reply before then and we will update the terms.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company}, from the sales desk to the saw line and the drivers, wishes you a happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How was your steel order?",
+   "body": "Hello {name},\n\nWould you spare a minute to review {company}? A few words on accuracy of cutting, certificates and delivery help other fabricators decide who to buy from.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_steel_customer_claims",
+  "title": "Send: steel claim",
+  "body": {
+   "subject": "Your steel claim details from {company}",
+   "body": "Hello {name},\n\nHere is what we have recorded for your claim:\n\nBatch or order: {f:batch}\nCustomer: {f:customer}\nIssue: {f:issue}\nDate received: {f:received}\nTonnes affected: {f:tonnes_affected}\nClosed: {f:closed}\n\nIf any of this is wrong or missing, reply and we will update the claim.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after delivery",
+  "body": {
+   "subject": "Thank you for your steel order",
+   "body": "Hello {name},\n\nThank you for your steel order. We hope every bundle arrived cut to your list and tagged the way you needed.\n\nIf anything did not fit, reply and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Steel cut and delivered to your fabrication schedule",
+   "body": "Hello {name},\n\nWe supply beams, plate, rebar and sections to fabricators, contractors and buyers. Send your cutting list and we will send a priced quote with lead times.\n\nWhat you get with us:\n- Quotes from your cutting list: send a list, drawing or spreadsheet and we price each grade and section as written.\n- Cut and drilled to size: ask for [your processing options] so steel arrives ready to fit.\n- Certificates with the load: tell us the traceability you need and we confirm it before the order is placed.\n- Bundled by build phase: loads tagged and grouped to match your erection sequence.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for your first steel order with {company}. Your account manager will confirm lead times, and every delivery comes with its batch and mill certificate.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed client",
+  "body": {
+   "subject": "Any steel on your next job, {name}?",
+   "body": "Hello {name},\n\nIt has been a while since your last steel order with us. If you have a new job coming in, send the cutting list and we will price it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for your steel order, {name}. Reply here if anything on the delivery needs sorting."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "Steel supply for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} supplies cut and drilled structural steel and rebar to fabricators and contractors in that position.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on steel supply",
+   "body": "Hello {name},\n\nFollowing up on my last note. If you have a cutting list to price, send it over. If now is not the time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "Steel news from {company}",
+   "body": "Hello {name},\n\nThis month at {company}: {news}.\n\nIf it affects your next order or a job you are pricing, reply and we will go through it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Send your cutting list to get a quote.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title} on steel. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Shop drawings",
+  "body": {
+   "body": "{company}: shop drawings for {job} are ready for your approval. Please check them and reply."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Questions on steel quote {quote_no}?",
+   "body": "Hello {name},\n\nDo you have any questions about quote {quote_no}? If sections, grades or quantities have changed on the drawings, send the update and I will re-price it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your steel quote {quote_no}",
+   "body": "Hello {name},\n\nThank you for sending your list. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to go ahead and we will schedule cutting and delivery.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Delivery booked",
+  "body": {
+   "subject": "Steel delivery booked for {date}",
+   "body": "Hello {name},\n\nYour steel delivery is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed delivery slot",
+  "body": {
+   "subject": "We missed your delivery at {time}",
+   "body": "Hello {name},\n\nYour steel delivery was booked for {time} today but could not be offloaded. Would you like to book another slot?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Choose a slot that suits your yard or site here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Delivery reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please have offload equipment and a clear route ready for long lengths.\n\nTo change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your steel delivery is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: your steel delivery is due at {time} today."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "dispatch",
+  "title": "Dispatch notice",
+  "body": {
+   "body": "{company}: your steel order {order_no} left our yard today. Expected delivery {eta}."
+  }
+ }
+]

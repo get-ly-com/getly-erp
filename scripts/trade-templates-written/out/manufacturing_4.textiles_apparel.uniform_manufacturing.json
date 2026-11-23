@@ -1,0 +1,364 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for uniforms",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for the uniforms we supplied. It is due on {due_date}.\n\nYou can pay online with the link below. Please quote the invoice number when you pay.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Uniform payment received",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Uniform invoice due soon",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf it is already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Uniform invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today, or reply if the items invoiced do not match what you received.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on uniform invoice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have still not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause further work on your orders and may pass the debt to collection.\n\nIf there is a problem, reply today.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Uniform account replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this with production now.",
+    "Could you send the order number, or the school or site name, so I can find it?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Good, that is sorted. Anything else on your uniforms?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "School and employer questions",
+  "body": {
+   "replies": [
+    "How are uniforms priced? By fabric, styles and quantity. We send a written quote after reviewing your specs. Guide prices: [your price range].",
+    "What is the minimum order? [Your minimum order quantity] per style. Ask about top-up orders for new staff.",
+    "How long does production take? Usually [your lead time] after you approve samples and the size plan.",
+    "Can you pack per employee? Yes. Ask about named packs.",
+    "Can you deliver to each site or school? We ship to [your delivery area], packed by name or site if needed. Freight terms are in the quote."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Closed reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our office is closed. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Uniform contract renewal",
+  "body": {
+   "subject": "Your uniform contract renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour uniform contract with {company} renews on {renewal_date}.\n\nIf your headcount, pupil numbers or styles are changing, reply before then and we will update the size plan.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday note",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask a client for a review",
+  "body": {
+   "subject": "How are the uniforms working out?",
+   "body": "Hello {name},\n\nWould you take a minute to review {company}? A few words on fit, how the uniforms wash and how we handled sizing help other schools and employers choose a supplier.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_alterations_and_returns",
+  "title": "Send: alteration or size exchange",
+  "body": {
+   "subject": "Your alteration or exchange with {company}",
+   "body": "Hello {name},\n\nHere is where your alteration or size exchange stands:\n\nWearer: {f:wearer}\nGarment: {f:garment}\nReason: {f:reason}\nRequest date: {f:request_date}\nQuantity: {f:qty}\nCompleted: {f:done}\n\nIf a detail is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_measurement_sessions",
+  "title": "Send: measurement session",
+  "body": {
+   "subject": "Your measurement session with {company}",
+   "body": "Hello {name},\n\nHere are the details of your measuring session:\n\nInstitution: {f:institution}\nSize set: {f:size_set}\nSession date: {f:session_date}\nStaff measured: {f:staff_measured}\n\nIf anything is wrong, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_parent_and_wearer_data_consents",
+  "title": "Send: data consent record",
+  "body": {
+   "subject": "Your data consent record with {company}",
+   "body": "Hello {name},\n\nHere is the consent we hold for using the wearer's details, such as name and sizes, for uniform orders:\n\nPupil or wearer: {f:wearer}\nConsent for: {f:consent_type}\nConsent date: {f:consented_on}\nRecords covered: {f:records_covered}\nGiven by: {f:given_by}\nValid until: {f:expires_on}\nConsent withdrawn: {f:withdrawn}\nForm used: {f:method}\n\nIf anything is wrong, or you want to change your consent, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_school_and_corporate_uniform_contracts",
+  "title": "Send: uniform contract",
+  "body": {
+   "subject": "Your uniform contract with {company}",
+   "body": "Hello {name},\n\nHere is a summary of your uniform contract with us:\n\nSchool or client: {f:school_or_client}\nContract type: {f:contract_type}\nAnnual value: {f:annual_value}\nEffective from: {f:effective_from}\nEnd date: {f:ends_on}\nKey terms and service levels: {f:key_terms}\nNotice period: {f:notice}\nPupils or wearers: {f:pupils}\n\nIf this does not match your copy, reply and we will put it right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_school_uniform_orders",
+  "title": "Send: school uniform order",
+  "body": {
+   "subject": "Your school uniform order with {company}",
+   "body": "Hello {name},\n\nHere are the details of your school uniform order:\n\nSchool: {f:school}\nItem: {f:item}\nSize range: {f:size_range}\nQuantity: {f:quantity}\nCrest included: {f:crest_included}\n\nIf anything needs changing, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a uniform delivery",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for your order. We hope the uniforms fit well and look smart.\n\nIf any size is wrong, reply with the wearer and garment and we will arrange an exchange.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome to a new school or employer",
+  "body": {
+   "subject": "Uniforms that fit your team and your brand",
+   "body": "Hello {name},\n\nWe make uniforms for HR, operations and school buyers. Send your headcount and styles and we will quote with samples and a size plan.\n\nWhat you get with us:\n- A size plan: based on your staff or pupils.\n- Logos that last: embroidery and prints tested after washing.\n- Reorder stock: held for top-ups, as agreed.\n- Samples to try: sets for staff to try on.\n- Fabric for the job: chosen for kitchens, wards or offices.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new uniform client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for your first uniform order with {company}. Your account manager will confirm the size plan and delivery dates with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed client",
+  "body": {
+   "subject": "Uniforms for new starters?",
+   "body": "Hello {name},\n\nIt has been a while since your last uniform order. If you have new starters, a new term or a new look planned, reply and we will quote.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for your uniform order, {name}. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a school or employer",
+  "body": {
+   "subject": "Uniforms for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} makes uniforms with a size plan for your staff or pupils and named packs if you need them.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Follow-up",
+  "body": {
+   "subject": "Following up on uniforms",
+   "body": "Hello {name},\n\nFollowing up on my last note. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "manufacturing",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Uniform sample approval text",
+  "body": {
+   "body": "{company}: the sample for {style} is ready. Please approve fit and colour by {date}."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly news",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal uniform offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Reply to order.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Uniform offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Uniform quote follow-up",
+  "body": {
+   "subject": "Questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nDo you have any questions about quote {quote_no}? If the styles, sizes or quantities need to change, I will rework it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Uniform quote sent",
+  "body": {
+   "subject": "Your uniform quote from {company}",
+   "body": "Hello {name},\n\nThank you for your enquiry. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to go ahead, and we will send samples.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Measuring session confirmed",
+  "body": {
+   "subject": "Your measuring session is booked for {date}",
+   "body": "Hello {name},\n\nYour measuring session is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed measuring session",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had a measuring session booked for {time} today. Would you like to choose another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}, for example for new starters or a new term. Choose a time here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Session reminder",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} with us on {date} at {time}.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder a day before",
+  "body": {
+   "body": "{company}: reminder of your measuring session tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder on the day",
+  "body": {
+   "body": "{company}: see you at {time} today for measuring."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "dispatch",
+  "title": "Uniform dispatch notice",
+  "body": {
+   "body": "{company}: your uniforms for order {order_no} left our factory today. Expected delivery {eta}."
+  }
+ }
+]

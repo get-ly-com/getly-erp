@@ -1,0 +1,353 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nPlease find invoice {invoice_no} for {total}, covering your takaful contribution. It is due on {due_date}.\n\nYou can pay online with the link in this email. If any line looks wrong, reply before the due date and we will check it with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\nKeep this email as your receipt. Your certificate schedule will show the payment too.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due {due_date}",
+   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total} (your takaful contribution) is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this note. If you have a question about the invoice, reply and we will help.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is {days_overdue} days overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today using the link in your invoice. If something is stopping you, reply and tell us. We would rather agree a way forward with you than let it run on.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}), despite our earlier reminders.\n\nUnless it is paid within 7 days, we will pause further work on your cover and may pass the debt to collection.\n\nIf you are having difficulty, reply now so we can talk it through before that happens.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thank you for your message. I am looking into this now and will come back to you shortly.",
+    "Could you send me your policy number so I can find your cover?",
+    "I am sorry for the trouble. Here is what we will do next: ...",
+    "Good, I am glad that is sorted. Is there anything else I can help with on your cover?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "What does my cover include? Please see [your policy wording] for what is covered and what is excluded.",
+    "How are claims paid? Claims are handled through [your claims process]. We keep you updated at each step.",
+    "Does a takaful quote commit me to cover? No. You see the contribution, what is covered and how surplus is handled. You join only if you choose to.",
+    "When will my quote arrive? We send your quote [within 1 working day]. If you need cover by a set date, tell us in your message."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thank you for your message. Our office is closed now. A member of our takaful team will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Claim update",
+  "body": {
+   "body": "{company}: your takaful claim {ref} is now {status}. Reply here if you have a question."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Renewal coming up",
+  "body": {
+   "subject": "Your takaful cover renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour takaful cover with {company} is due to renew on {renewal_date}.\n\nIf you would like to change anything before then, reply to this email and we will go through the options with you. If you are happy as it is, you do not need to do anything.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday and a good year ahead.\n\nThank you for trusting us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How did we do, {name}?",
+   "body": "Hello {name},\n\nWould you take a minute to share your experience of your cover and any claims with {company}?\n\nAn honest review helps other families and businesses decide whether we are right for them, and it tells us what to improve.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_claims",
+  "title": "Send: claim details",
+  "body": {
+   "subject": "Your takaful claim details from {company}",
+   "body": "Hello {name},\n\nHere are the details of your claim as we have recorded them:\n\nParticipant: {f:participant}\nClaim type: {f:claim_type}\nApproved: {f:approved}\nClaimed on: {f:claimed}\nClaim amount: {f:claim_amount}\n\nIf anything is missing or wrong, reply to this email and our claims team will put it right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_participant_contributions",
+  "title": "Send: contribution details",
+  "body": {
+   "subject": "Your takaful contribution details from {company}",
+   "body": "Hello {name},\n\nHere are the details of your contributions to the takaful fund:\n\nParticipant: {f:participant}\nPlan: {f:plan}\nStart: {f:start}\nContribution: {f:contribution}\n\nYour contribution goes into the shared fund that pays participants' claims. If anything is not right, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_participant_medical_consent",
+  "title": "Send: medical data consent",
+  "body": {
+   "subject": "Your medical data consent record from {company}",
+   "body": "Hello {name},\n\nHere is the record of the consent you gave for us to use your medical information for your cover:\n\nParticipant: {f:participant}\nConsent: {f:consent}\nGiven on: {f:given_on}\nWithdrawn: {f:withdrawn}\nConsents: {f:consents}\n\nYou can change or withdraw your consent at any time by replying to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_surplus_distribution",
+  "title": "Send: surplus share",
+  "body": {
+   "subject": "Your takaful surplus share from {company}",
+   "body": "Hello {name},\n\nHere are the details of your share of the takaful fund surplus:\n\nParticipant: {f:participant}\nYear: {f:year}\nPaid: {f:paid}\nSurplus share: {f:surplus_share}\n\nSurplus is what is left in the fund after claims and costs, shared under our surplus policy. If anything is not right, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after Joining",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for choosing your takaful cover with us. We hope everything went as you expected.\n\nIf anything is unclear or not quite right, reply to this email and we will put it right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Protect your family, car or home through takaful",
+   "body": "Hello {name},\n\nThank you for your interest in Sharia-compliant cover. Tell us what you want to protect and we will send you a quote.\n\nWhat you get with us:\n- Shared risk: participants contribute to a common fund that pays claims.\n- Surplus sharing: under [your surplus policy].\n- Clear cover: exclusions explained before you join.\n\nIf you have a question, just reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new Participant",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nWelcome to {company}. Your takaful account is now open.\n\nPlease keep your login details private. We will never ask for your password or one-time codes by phone, text or email.\n\nIf you have a question, reply here and our team will help.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed Participant",
+  "body": {
+   "subject": "It has been a while, {name}",
+   "body": "Hello {name},\n\nIt has been some time since we last arranged cover for you. A lot may have changed for you since then.\n\nIf you would like to talk about cover for your family, car, home or business, reply to this email and we will arrange a time that suits you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you for choosing your takaful cover with us, {name}. Reply here if you have any questions."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "An idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} works with businesses on exactly this, with cooperative takaful cover for staff, vehicles and premises.\n\nWould a short call this week be useful? Reply with a time that suits you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on my note",
+   "body": "Hello {name},\n\nI am following up on my last email about takaful cover for your business.\n\nIf now is not the right time, reply and let me know when to check back. I will not keep chasing.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "finance",
+  "kind": "sms",
+  "key": "instalment",
+  "title": "Instalment reminder",
+  "body": {
+   "body": "{company}: your takaful contribution of {amount} is due on {due_date}. Please make sure the funds are in your account."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "This month at {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month:\n\n{news}\n\nIf you would like to talk about any of it for your own cover, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends on {end_date}. Terms apply and all cover is subject to our usual checks. Reply to this email if you would like to know more.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Terms apply. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}.\n\nIf you would like us to change the level of cover or the excess, reply and we will send a revised quote.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote {quote_no} from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} is attached. It shows your contribution, what is covered, the main exclusions and how any surplus is shared.\n\nIt is valid until {valid_until}. Reply or click accept to go ahead. Nothing is agreed until you sign.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "Your cover review is booked for {date}",
+   "body": "Hello {name},\n\nYour cover review is booked for {date} at {time}.\n\nAdd it to your calendar with the link in this email. If you need to change the time, use the same link.\n\nPlease have your current certificate and any recent claims to hand so we can review your cover properly."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed booking",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had your cover review booked for {time} today, but we did not see you.\n\nWould you like to book another time? Reply to this email and we will find one that suits you."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Book a time that suits you here: {link}\n\nA yearly review makes sure your cover still matches your family, home or business.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nPlease have your current certificate and any recent claims to hand so we can review your cover properly.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder of your cover review tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today for your cover review."
+  }
+ }
+]

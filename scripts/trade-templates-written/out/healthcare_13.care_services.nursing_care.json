@@ -1,0 +1,405 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for nursing shifts",
+  "body": {
+   "subject": "Your {company} invoice {invoice_no}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for the nursing shifts this period. The total is {total} and it is due on {due_date}.\n\nYou can pay online with the link below. If anything on the invoice does not match the shifts our nurses worked, reply and we will check it.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "We have your payment, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} for invoice {invoice_no}.\n\nYour balance with us is now {balance}. Please keep this email as your receipt, for example for a funding or insurance claim.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Friendly payment reminder",
+  "body": {
+   "subject": "Invoice {invoice_no} is due soon",
+   "body": "Hello {name},\n\nJust a reminder that invoice {invoice_no} for {total} for the nursing shifts this period is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Overdue payment reminder",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today using the link in the invoice. If something looks wrong, or you would like to talk about how to pay, reply and our nursing office will help.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final payment notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}).\n\nIf it is not paid within 7 days, we will have to pause booking new nursing shifts and may pass the debt to a collection agency. Please pay now or reply today so we can agree a way forward before care is affected.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this for you now.",
+    "Could you tell me the patient's name and address so I can find their nursing record?",
+    "Sorry about that. Here is what we will do: ...",
+    "Glad that is sorted. Is there anything else about the nursing care we can help with?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "How much does nursing care cost? It depends on the hours and the clinical needs. [your rate or 'cost given after assessment']",
+    "Can funding cover this? [your accepted funding routes]. We help you find out what applies.",
+    "How fast can you start? Often within [your start time], depending on needs and staffing.",
+    "Which areas do you cover? [your service area].",
+    "Can we change the hours later? Yes, with [your notice period] notice."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "Thanks for messaging {company}. If this is a medical emergency, please call the emergency services now. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Nursing agreement renewal",
+  "body": {
+   "subject": "Your nursing agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour nursing care agreement with {company} renews on {renewal_date}.\n\nIf the patient's clinical needs or the hours you need have changed, reply before then and our nurse lead will review the care plan with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from all the nurses and the office team. We hope you have a good day with the people you love.\n\nEveryone at {company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for feedback",
+  "body": {
+   "subject": "How is the nursing care going?",
+   "body": "Dear {name},\n\nWe would like to hear how the nursing care is going. Are shifts starting on time, and do you feel the nurses know the patient's care and routine?\n\nIt takes one minute, and our nurse lead reads every answer.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_funded_nursing_contracts",
+  "title": "Send: funded nursing contract",
+  "body": {
+   "subject": "Funded nursing contract details from {company}",
+   "body": "Hello {name},\n\nHere are the details of the funded nursing care contract:\n\nPatient: {f:resident}\nFunder: {f:funder}\nWeekly fee: {f:weekly_fee}\nNursing needs assessment done: {f:assessment_done}\nReview date: {f:review_on}\n\nPlease keep this for your records. If anything here is not right, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_intake_and_output_chart",
+  "title": "Send: fluid chart",
+  "body": {
+   "subject": "Fluid intake and output chart from {company}",
+   "body": "Hello {name},\n\nHere is the fluid intake and output chart our nurses kept:\n\nCatheter: {f:catheter}\nChart date: {f:chart_date}\nIntake (ml): {f:intake_ml}\nOutput (ml): {f:output_ml}\n\nIf you have questions about these figures, our nurse lead or the GP can go through them with you. If anything here is not right, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_medication_administration_record",
+  "title": "Send: medication record",
+  "body": {
+   "subject": "Medication record from {company}",
+   "body": "Hello {name},\n\nHere is the medication record from our nursing shifts:\n\nMedicine: {f:medicine}\nRoute: {f:route}\nSecond nurse check: {f:second_check}\nGiven on: {f:given_on}\nDoses given: {f:doses_given}\n\nIf anything does not match what has been prescribed, reply and our nurse lead will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_nursing_best_interest",
+  "title": "Send: consent and best interest decisions",
+  "body": {
+   "subject": "Consent and best interest decision record from {company}",
+   "body": "Hello {name},\n\nHere is the record of the consent and best interest decision made about the patient's care:\n\nDecision (for example covert medication, catheter, PEG, DNACPR discussion): {f:decision}\nCapacity: {f:capacity}\nDecision maker: {f:decision_maker}\nFamily or IMCA consulted: {f:family_consulted}\nDecisions: {f:decisions}\nRecorded on: {f:recorded_on}\n\nIf anything here is not right, reply to this email and we will correct it. Decisions like this are reviewed if the patient's condition changes.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_nursing_observations",
+  "title": "Send: nursing observations",
+  "body": {
+   "subject": "Nursing observations from {company}",
+   "body": "Hello {name},\n\nHere are the latest observations our nurse recorded:\n\nDate: {f:obs_date}\nTemperature (C): {f:temperature_c}\nPulse: {f:pulse}\nBreathing rate: {f:respiratory_rate}\nOxygen level (SpO2 %): {f:spo_percent}\n\nIf you are worried about any change, please speak to our nurse or the GP. If anything here is not right, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after nursing care",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for trusting our nurses with your family's care. We hope each shift is giving you the support you need.\n\nIf anything is not right, from shift times to how a task is done, reply any time and our nurse lead will look into it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Skilled nursing at home, day or night",
+   "body": "Hello {name},\n\nWe help families caring for someone with complex medical needs who want a registered nurse at home, including at night. Tell us about the needs and we will arrange an assessment and give you the cost.\n\nWhat you get with us:\n- Nurses with the right skills: staff with [your qualifications], matched to the clinical tasks needed.\n- Day, night or live-in: shifts planned around the patient and family, from a few hours to [your coverage].\n- A consistent team: a core group of nurses who learn the patient's care and routine.\n- Clear clinical notes: a record kept for every shift and shared with doctors when needed.\n\nReply any time if you have a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome a new patient",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nWelcome to {company}. Before the first nursing shift, please have the patient's current medicines, discharge letter or care plan, and their GP's details ready.\n\nThe nurse will go through the care plan with you at the start of the first shift.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Check in with a former patient",
+  "body": {
+   "subject": "Checking in from {company}",
+   "body": "Hello {name},\n\nIt has been a while since our nurses last cared for your family. We hope things are going well.\n\nIf needs have changed and nursing at home would help again, for a few hours, nights or live-in, reply and we will arrange a new assessment.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Family update",
+  "body": {
+   "body": "{company}: an update on {resident}: {note}. Call us any time on {phone}."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you, {name}. If anything about the nursing shifts needs changing, just reply here."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a referrer",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. We provide registered nurses at home in [your service area], from short clinical visits to nights and live-in care. Would a short call this week be useful to talk about how we take referrals?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Referrer follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nJust following up on my note about nursing care at home in your area. If now is not a good time, reply and I will check back later."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what has been happening at {company} this month: {news}.\n\nIf the patient's needs have changed, reply and we will review the care plan.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal note",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis runs until {end_date}. Reply if you would like to talk about how it could help.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Seasonal text",
+  "body": {
+   "body": "{company}: {offer_title}. Until {end_date}. Reply to ask. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Nursing quote follow-up",
+  "body": {
+   "subject": "Any questions about your nursing quote?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about nursing quote {quote_no}.\n\nIf the hours or shift pattern do not quite fit, tell us and we will adjust it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Nursing quote sent",
+  "body": {
+   "subject": "Your nursing care quote from {company}",
+   "body": "Hello {name},\n\nThank you for telling us about the care needed. Nursing quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nIt covers the shifts and clinical tasks from the assessment. Reply or click accept to go ahead, and we will confirm the first shift.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Nursing visit booked",
+  "body": {
+   "subject": "Nursing visit booked for {date}",
+   "body": "Hello {name},\n\nYour nursing visit is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed nursing visit",
+  "body": {
+   "subject": "Our nurse could not get in today",
+   "body": "Hello {name},\n\nOur nurse came for the {time} visit today but could not get an answer. Please reply or contact the office as soon as you can so we know the patient is safe, and tell us if you would like to rebook.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time for a nursing review",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book the next {service}, where our nurse checks the care plan still fits the patient's needs. Pick a time here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Nursing visit reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of the {service} on {date} at {time}.\n\nIf you need to change or cancel it, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Nursing visit reminder",
+  "body": {
+   "body": "{company}: reminder that your nurse is due tomorrow at {time}. Reply C to confirm or reply to change it."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Nurse on the way",
+  "body": {
+   "body": "{company}: your nurse is due at {time} today."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "cancel",
+  "title": "Nursing package ended",
+  "body": {
+   "subject": "Your nursing package has ended",
+   "body": "Hello {name},\n\nYour {plan} nursing package ends on {end_date}. Thank you for letting our nurses care for your family. If you have a moment, reply and tell us why it is ending.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "failed",
+  "title": "Payment failed",
+  "body": {
+   "subject": "We could not take your payment",
+   "body": "Hello {name},\n\nThe payment for your {plan} nursing package did not go through. Please update the card here so shifts carry on as planned: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "plan_change",
+  "title": "Nursing package changed",
+  "body": {
+   "subject": "Your {company} nursing package has changed",
+   "body": "Hi {name},\n\nYour nursing package with {company} is now {plan} at {amount}.\n\nThe shift rota and care plan have been updated to match. Thank you for staying with us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "renewal",
+  "title": "Renewal notice",
+  "body": {
+   "subject": "Your {plan} renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour {plan} nursing package renews on {renewal_date} for {amount}. You do not need to do anything.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "trial_ending",
+  "title": "Trial period ending",
+  "body": {
+   "subject": "Your trial nursing period ends on {end_date}",
+   "body": "Hi {name},\n\nThe trial period of your {plan} nursing package with {company} ends on {end_date}. After that it carries on at {amount}. You do not need to do anything to keep the shifts going.\n\nIf you would rather not continue, you can cancel before then.\n\n{company}"
+  }
+ }
+]

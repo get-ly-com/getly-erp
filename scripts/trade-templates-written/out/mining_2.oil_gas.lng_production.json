@@ -1,0 +1,333 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "LNG cargo invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nPlease find attached invoice {invoice_no} for {total}, for the LNG cargo delivered as set out in the discharge or loading documents. It is due on {due_date}.\n\nUse the link below to pay online.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "LNG payment received",
+  "body": {
+   "subject": "Payment received for {invoice_no}",
+   "body": "Hello {name},\n\n{amount} arrived on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\nThank you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "LNG invoice due soon",
+  "body": {
+   "subject": "Invoice {invoice_no} due on {due_date}",
+   "body": "Hello {name},\n\nThis is a reminder that cargo invoice {invoice_no} for {total} is due on {due_date}.\n\nIf payment is already on its way, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "LNG invoice overdue",
+  "body": {
+   "subject": "Cargo invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today. If the energy quantity does not match your cargo documents, reply and our LNG accounts team will review it with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on LNG invoice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nCargo invoice {invoice_no} ({total}) is still outstanding.\n\nUnless it is paid within 7 days, we will pause further work and may pass the debt to collection.\n\nIf you have a query on the cargo, reply today so we can settle it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "LNG commercial replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking with our shipping and scheduling team.",
+    "Which cargo or delivery window is this about?",
+    "Sorry for the trouble. Here is our plan to fix it: ...",
+    "Good, that is cleared. Anything else on the cargo?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "LNG buyer questions",
+  "body": {
+   "replies": [
+    "How is LNG priced? On [your pricing basis], set out in the offer.",
+    "Do you sell spot cargoes? When capacity allows. Ask about [your spot availability].",
+    "Can you deliver to our terminal? We first check ship compatibility with [your terminal].",
+    "What is the shortest contract term? [your minimum term]. Spot cargoes come when [your spot availability] allows."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "LNG office closed reply",
+  "body": {
+   "body": "{company}: thanks for your message. The office is closed and we will reply when we open at {open_time}. Ships in transit stay with your scheduling contact."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "LNG agreement renewal",
+  "body": {
+   "subject": "Your LNG agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour LNG agreement with {company} renews on {renewal_date}.\n\nIf your annual quantity or delivery terms need to change, reply before then and we will discuss it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday note to a buyer",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nThe team at {company}, from the plant to the commercial desk, wishes you a happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask a buyer for feedback",
+  "body": {
+   "subject": "How did your LNG cargo go?",
+   "body": "Hello {name},\n\nWith your cargo now discharged, we would like your view. How did scheduling, gas quality and the documents work for you? It helps us plan your next delivery better.\n\nPlease reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_lng_cargo_quality",
+  "title": "Send: cargo quality certificate",
+  "body": {
+   "subject": "LNG cargo quality certificate from {company}",
+   "body": "Hello {name},\n\nHere are the quality results for your LNG cargo:\n\nCargo: {f:cargo}\nDate issued: {f:issued}\nGCV (MJ/m3): {f:gcv_mj_m}\nMethane (%): {f:methane_pct}\nNitrogen (%): {f:nitrogen_pct}\n\nPlease check them against your terminal's own analysis. If anything differs, reply and our lab will review it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_lng_sale_and_purchase_agreements",
+  "title": "Send: LNG SPA summary",
+  "body": {
+   "subject": "LNG agreement summary from {company}",
+   "body": "Hello {name},\n\nThis is our summary of the LNG sale and purchase agreement between us:\n\nBuyer: {f:buyer}\nContract type: {f:contract_type}\nContract value: {f:contract_value}\nStart date: {f:starts_on}\nExpiry date: {f:expires_on}\nKey obligations: {f:key_terms}\nNotice period: {f:notice}\nAnnual contract quantity (MTPA): {f:acq}\n\nPlease compare it with your signed SPA. If anything is wrong, reply and we will correct our record.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a cargo",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for taking an LNG cargo from us. If anything on the delivery was not as you expected, reply and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome to an LNG buyer",
+  "body": {
+   "subject": "LNG cargoes delivered in the window you booked",
+   "body": "Hello {name},\n\nWe produce LNG for utilities, traders and large gas users, on term or spot. Tell us your volume, port and window and we will send a written offer.\n\nWhat you get:\n- Held cargo windows: agreed in the contract and planned around our train schedule.\n- Stated gas quality: heating value and composition for every cargo.\n- Term or spot: from single cargoes up to [your term options].\n- DES or FOB: delivery terms to suit your shipping position.\n\nReply with any question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome a new LNG buyer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Every cargo comes with its quality certificate and quantity report, and our scheduling team will be in touch about your delivery programme.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Reconnect with a past buyer",
+  "body": {
+   "subject": "LNG cargoes from {company}",
+   "body": "Hello {name},\n\nIt has been a while since your last cargo with us. If you are planning LNG purchases again, reply and we will share our current availability."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you for your LNG cargo, {name}. Reply here if anything on the delivery needs attention."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to an LNG buyer",
+  "body": {
+   "subject": "LNG supply for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} produces LNG and sells term and spot cargoes. Would a short call this week help to see if we can match your needs?"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Follow-up to an LNG buyer",
+  "body": {
+   "subject": "Following up on LNG supply",
+   "body": "Hello {name},\n\nA short follow-up on my note about our LNG. If the timing does not suit, reply and I will be in touch later."
+  }
+ },
+ {
+  "module_key": "governance",
+  "kind": "sms",
+  "key": "alert",
+  "title": "Plant safety alert",
+  "body": {
+   "body": "{company} SAFETY: {message}. Follow the plant supervisor's instructions."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly plant update",
+  "body": {
+   "subject": "LNG plant news from {company}",
+   "body": "Hello {name},\n\nThis month at our LNG plant: {news}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Cargo availability notice",
+  "body": {
+   "subject": "{offer_title} from {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nAvailable until {end_date}. Reply to hold a cargo.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Cargo availability text",
+  "body": {
+   "body": "{company}: {offer_title}. Until {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "LNG offer follow-up",
+  "body": {
+   "subject": "Questions on LNG offer {quote_no}?",
+   "body": "Hello {name},\n\nDo you have questions on our LNG offer {quote_no}? We can talk through volume, window and delivery terms."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "LNG offer sent",
+  "body": {
+   "subject": "Your LNG offer from {company}",
+   "body": "Hello {name},\n\nThank you for your request. Offer {quote_no} for {total} is attached and is valid until {valid_until}. Reply or click accept to proceed."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Meeting booked",
+  "body": {
+   "subject": "Your meeting is booked for {date}",
+   "body": "Hello {name},\n\nYour meeting with {company} is booked for {date} at {time}. The link below adds it to your calendar or lets you move it."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed meeting",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe were set to meet at {time} today. Would you like another time?"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to plan the next cargo",
+  "body": {
+   "subject": "Time to plan your next {service}",
+   "body": "Dear {name},\n\nIt is time to plan your next {service}. Book a time here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Meeting reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} with {company} on {date} at {time}.\n\nReply if you need to change or cancel.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: our LNG meeting is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: speak at {time} today about your LNG cargo."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Cargo nomination notice",
+  "body": {
+   "body": "{company}: cargo {ref} nominated for {date}, {quantity} scheduled."
+  }
+ }
+]

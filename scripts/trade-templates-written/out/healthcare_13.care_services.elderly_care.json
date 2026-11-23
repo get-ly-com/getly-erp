@@ -1,0 +1,425 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for care visits",
+  "body": {
+   "subject": "Your {company} invoice {invoice_no}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for the care visits this period. The total is {total} and it is due on {due_date}.\n\nYou can pay online with the link below. If anything on the invoice does not match the visits your relative had, reply and we will check it.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "We have your payment, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} for invoice {invoice_no}.\n\nYour balance with us is now {balance}. Please keep this email as your receipt, for example for a council or funding claim.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Friendly payment reminder",
+  "body": {
+   "subject": "Invoice {invoice_no} is due soon",
+   "body": "Hello {name},\n\nJust a reminder that invoice {invoice_no} for {total} for the care visits this period is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Overdue payment reminder",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today using the link in the invoice. If something looks wrong, or you would like to talk about how to pay, reply and our care office will help.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final payment notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}).\n\nIf it is not paid within 7 days, we will have to pause booking new care visits and may pass the debt to a collection agency. Please pay now or reply today so we can talk it through before your relative's care is affected.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this for you now.",
+    "Could you tell me your relative's name and address so I can find their care record?",
+    "Sorry about that. Here is what we will do: ...",
+    "Glad that is sorted. Is there anything else about the care visits we can help with?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "How much does home care cost? It depends on how long each visit is and how often we come. [your hourly rate or 'we confirm cost after the home visit'] You get the cost in writing before care starts.",
+    "Can we change or cancel visits? Yes, with [your notice period] notice.",
+    "Are your carers checked and trained? Every carer goes through [your background checks and training] before they visit anyone.",
+    "Which areas do you cover? [your service area].",
+    "What if my mum or dad does not get on with a carer? Tell us and we will change the carer."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "Thanks for messaging {company}. If you are worried about someone's safety right now, please call the emergency services. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Care agreement renewal",
+  "body": {
+   "subject": "Your care agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour care agreement with {company} renews on {renewal_date}.\n\nIf your relative's needs have changed, or you would like different visit times or more or fewer visits, reply before then and we will review the care plan with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from all the carers and the office team. We hope it is a lovely day, with good company and something nice to eat.\n\nEveryone at {company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for feedback",
+  "body": {
+   "subject": "How are the care visits going?",
+   "body": "Dear {name},\n\nWe would like to know how the care visits are going for your relative and for you. Is the timing right, and do the carers do things the way your relative likes?\n\nIt takes one minute, and every answer is read by our care manager.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_best_interest_consents",
+  "title": "Send: consent and best interest decisions",
+  "body": {
+   "subject": "Consent and best interest decision record from {company}",
+   "body": "Hello {name},\n\nHere is the record of the consent and best interest decision we made together for your relative:\n\nDecision (for example covert medication, flu jab, bed rails, photos): {f:decision}\nCapacity: {f:capacity}\nDecision maker: {f:decision_maker}\nLPA or deputy checked on the OPG register: {f:lpa_checked}\nFamily consulted: {f:family_consulted}\nDecisions: {f:decisions}\nRecorded on: {f:recorded_on}\n\nIf anything here is not right, reply to this email and we will correct it. Decisions like this are reviewed if your relative's needs change.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_cognitive_screening",
+  "title": "Send: memory screening",
+  "body": {
+   "subject": "Your relative's memory screening results from {company}",
+   "body": "Hello {name},\n\nHere are the results of your relative's recent memory screening:\n\nTest: {f:test}\nTested on: {f:tested_on}\nScore: {f:score}\nChange since last time: {f:change_from_last}\n\nA screening is not a diagnosis. If you have questions, the GP is the right person to talk to. If anything here is not right, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_family_updates",
+  "title": "Send: family updates",
+  "body": {
+   "subject": "Family update log from {company}",
+   "body": "Hello {name},\n\nHere is the log of the updates we have given the family about your relative:\n\nFamily member: {f:family_member}\nHow we updated you: {f:method}\nUpdate date: {f:update_date}\nCalls made: {f:calls_made}\nTopics: {f:topics}\n\nIf anything here is not right, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_medication_administration_record",
+  "title": "Send: medication record",
+  "body": {
+   "subject": "Your relative's medication record from {company}",
+   "body": "Hello {name},\n\nHere is your relative's medication record from our care visits:\n\nMedicine: {f:medicine}\nDose: {f:dose}\nRefused: {f:refused}\nAs needed (PRN): {f:prn}\nGiven on: {f:given_on}\nDoses given: {f:doses_given}\n\nIf anything does not match what the GP or pharmacy has prescribed, reply and our care manager will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_resident_placement_contracts",
+  "title": "Send: placement contract",
+  "body": {
+   "subject": "Placement contract details from {company}",
+   "body": "Hello {name},\n\nHere are the details of your relative's placement contract with us:\n\nName: {f:resident}\nFunder: {f:funder}\nWeekly fee: {f:weekly_fee}\nContract and fee terms given before the start: {f:terms_given}\nNotice period: {f:notice_period}\nStart date: {f:starts_on}\n\nPlease keep this for your records. If anything here is not right, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_safeguarding_concerns",
+  "title": "Send: safeguarding concern",
+  "body": {
+   "subject": "Safeguarding concern record from {company}",
+   "body": "Hello {name},\n\nAs we discussed, here is the record of the safeguarding concern raised about your relative's care:\n\nType of concern: {f:concern_type}\nReferred: {f:referred}\nRegulator notified: {f:notified_regulator}\nRaised on: {f:raised_on}\nPeople involved: {f:people_involved}\n\nOur care manager will keep you updated. If anything here is not right, please reply.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_visit_bookings",
+  "title": "Send: family visit booking",
+  "body": {
+   "subject": "Your family visit booking with {company}",
+   "body": "Hello {name},\n\nHere are the details of your family visit booking:\n\nVisiting: {f:resident}\nVisitor: {f:visitor}\nVisit date: {f:visit_date}\nWhere: {f:location}\nNumber of visitors: {f:visitors}\n\nTo change the visit, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a care visit",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for trusting us with your relative's care. We hope the visits are going the way you and they want.\n\nIf anything is not right, from timings to how a task is done, reply any time and we will sort it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Help so your mum or dad can stay at home",
+   "body": "Hello {name},\n\nWe help older people with meals, washing, shopping and company, so they can stay in their own home. We also help families who live too far away to pop in every day. It starts with a home visit and no commitment.\n\nWhat you get with us:\n- The same small team of carers: we match [your matching approach] so your parent sees familiar faces.\n- Visits long enough to matter: visit length is set by what your parent needs, not squeezed into a rota.\n- Care around their routine: meal times, bath days and favourite programmes go into the plan.\n- A note after every visit: family can see what was done and how they seemed via [your family app or log].\n\nReply any time if you have a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome a new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nWelcome to {company}. Before the first care visit, please have a list of your relative's medicines ready, along with their GP's details and anything about their routine we should know, such as meal times or how they like their tea.\n\nThe carer will go through the care plan with you on the first visit.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Check in with a former client",
+  "body": {
+   "subject": "Checking in from {company}",
+   "body": "Hello {name},\n\nIt has been a while since we last visited your relative. We hope they are keeping well.\n\nIf things have changed and a little help at home would make a difference again, from a weekly shopping trip to daily visits, reply and we will arrange a home visit to talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Family update",
+  "body": {
+   "body": "{company}: an update on {resident}: {note}. Call us any time on {phone}."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you, {name}. If anything about your relative's care visits needs changing, just reply here."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a referrer",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. We provide home care for older people in [your service area], from short daily visits to longer support with meals, washing and company. Would a short call this week be useful to talk about how we take referrals?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Referrer follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nJust following up on my note about home care for older people in your area. If now is not a good time, reply and I will check back later."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what has been happening at {company} this month: {news}.\n\nAs always, reply if your relative's needs have changed and you would like to review their care plan.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal note",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis runs until {end_date}. Reply if you would like to talk about how it could help your relative.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Seasonal text",
+  "body": {
+   "body": "{company}: {offer_title}. Until {end_date}. Reply to ask. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Care quote follow-up",
+  "body": {
+   "subject": "Any questions about your care quote?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about care quote {quote_no}.\n\nIf the visit times or number of visits do not quite fit your relative's routine, tell us and we will adjust it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Care quote sent",
+  "body": {
+   "subject": "Your care quote from {company}",
+   "body": "Hello {name},\n\nThank you for talking to us about care for your relative. Care quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nIt sets out the visits we discussed. Reply or click accept to go ahead, and we will arrange the first visit.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Care visit booked",
+  "body": {
+   "subject": "Care visit booked for {date}",
+   "body": "Hello {name},\n\nYour relative's care visit is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed care visit",
+  "body": {
+   "subject": "We could not reach your relative today",
+   "body": "Hello {name},\n\nOur carer came for the {time} visit today but could not get an answer at the door. Please reply or contact the office as soon as you can so we know your relative is safe, and tell us if you would like to rebook.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time for a care review",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time for your relative's next {service}. This is where we check the care plan still fits. Pick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Care visit reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your relative's {service} on {date} at {time}.\n\nIf you need to change or cancel it, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Care visit reminder",
+  "body": {
+   "body": "{company}: reminder that the carer is due tomorrow at {time}. Reply C to confirm or reply to change it."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Carer on the way",
+  "body": {
+   "body": "{company}: your carer is due at {time} today."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "cancel",
+  "title": "Care package ended",
+  "body": {
+   "subject": "Your care package has ended",
+   "body": "Hello {name},\n\nYour {plan} care package ends on {end_date}. Thank you for letting us care for your relative. If you have a moment, reply and tell us why it is ending, so we can learn from it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "failed",
+  "title": "Payment failed",
+  "body": {
+   "subject": "We could not take your payment",
+   "body": "Hello {name},\n\nThe payment for your relative's {plan} care package did not go through. Please update the card here so visits carry on as planned: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "plan_change",
+  "title": "Care package changed",
+  "body": {
+   "subject": "Your {company} care package has changed",
+   "body": "Hi {name},\n\nYour relative's care package with {company} is now {plan} at {amount}.\n\nThe care plan and visit rota have been updated to match. Thank you for staying with us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "renewal",
+  "title": "Renewal notice",
+  "body": {
+   "subject": "Your {plan} renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour relative's {plan} care package renews on {renewal_date} for {amount}. You do not need to do anything.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "trial_ending",
+  "title": "Trial period ending",
+  "body": {
+   "subject": "Your trial care period ends on {end_date}",
+   "body": "Hi {name},\n\nThe trial period of your relative's {plan} care package with {company} ends on {end_date}. After that it carries on at {amount}. You do not need to do anything to keep the visits going.\n\nIf you would rather not continue, you can cancel before then.\n\n{company}"
+  }
+ }
+]

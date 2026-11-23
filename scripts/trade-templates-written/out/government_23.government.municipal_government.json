@@ -1,0 +1,393 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for your municipal system",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, covering your subscription and support for this period. It is due on {due_date}.\n\nYou can pay online with the link below, or pass it to the town treasurer or finance office with your purchase order number.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. The balance on your municipality's account is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Friendly payment reminder",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If it is already with the town treasurer or finance office or paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please arrange payment today, or reply if it is held up by a purchase order or a council approval so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final payment notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will pause support on your account and may pass the debt to collection.\n\nPlease reply now if there is a problem we should know about.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking your municipality's account now.",
+    "Could you send your municipality name or purchase order number so I can check?",
+    "Sorry for the trouble. Here is what we will do next: ...",
+    "Glad that is sorted. Is there anything else your staff need help with?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Will it work for a small municipality? Yes. You can start with [number of users] and a few resident services, then add more.",
+    "Can residents report things from their phone? Yes. Request forms work on phones and computers.",
+    "Where is resident data kept? [your hosting options], in line with [your data protection rules].",
+    "What does it cost? It depends on your population and the services you use. We quote in writing after the demo."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our support desk is closed now. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "case_update",
+  "title": "Support ticket update",
+  "body": {
+   "body": "{company}: your support ticket {ref} has been updated. Status: {status}."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Request received",
+  "body": {
+   "body": "{company}: we have your request {ref}. We will reply within {days} working days."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Subscription renewal",
+  "body": {
+   "subject": "Your subscription renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour subscription with {company} renews on {renewal_date}. If you are adding services, departments or staff users, reply before then and we will update the scope.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone on the municipal support team at {company} wishes you a happy birthday. Have a good day.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for feedback",
+  "body": {
+   "subject": "How is the system working for you?",
+   "body": "Hello {name},\n\nNow that your staff have used the system for a while, would you take a minute to tell other town clerks and municipal managers what it was like working with {company}? A short review helps them decide, and tells us what to keep doing.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_building_permits",
+  "title": "Send: building permit",
+  "body": {
+   "subject": "Building permit {f:application_number}",
+   "body": "Hello {name},\n\nHere are the details of your building permit:\n\nApplication number: {f:application_number}\nPermit type: {f:permit_type}\nDecision date: {f:decision_date}\nFloor area (sq m): {f:floor_area_m}\n\nIf any detail does not match your plans, reply to this email and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_foi_eir_requests",
+  "title": "Send: FOI or EIR request",
+  "body": {
+   "subject": "Your information request {f:request_ref}",
+   "body": "Hello {name},\n\nHere is a summary of your information request:\n\nRequest reference: {f:request_ref}\nSubject: {f:subject}\nOutcome: {f:outcome}\nFOIA exemption or EIR exception: {f:exemption}\nEIR request: {f:environmental_info}\nWorking days taken: {f:working_days}\n\nIf you think a detail is wrong, reply to this email and we will look at it again.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_hall_bookings",
+  "title": "Send: hall or pitch booking",
+  "body": {
+   "subject": "Your booking at {f:venue}",
+   "body": "Hello {name},\n\nHere are the details of your community hall or pitch booking:\n\nHirer: {f:hirer}\nVenue: {f:venue}\nBooked for: {f:booked_for}\nHours: {f:hours}\nHire fee: {f:fee}\nDeposit returned: {f:deposit_returned}\n\nIf the date, hours or fee are not right, reply and we will correct the booking.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_market_stall_licences",
+  "title": "Send: market stall licence",
+  "body": {
+   "subject": "Your market stall licence",
+   "body": "Hello {name},\n\nHere are the details of your market stall licence:\n\nStall number: {f:stall_number}\nTrade: {f:trade}\nExpiry date: {f:expiry}\nMonthly fee: {f:monthly_fee}\n\nPlease renew before the expiry date. If anything is not right, reply and we will fix it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_outsourced_service_kpis",
+  "title": "Send: contractor KPI report",
+  "body": {
+   "subject": "KPI report: {f:contract}",
+   "body": "Hello {name},\n\nHere is the contractor's performance for this period:\n\nContract: {f:contract}\nContractor: {f:contractor}\nKPI: {f:kpi}\nDefaults issued: {f:defaults}\nDeductions value: {f:deductions}\nPeriod end: {f:period_end}\n\nIf you see this differently, reply and we will go through it with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_planning_applications",
+  "title": "Send: planning application",
+  "body": {
+   "subject": "Planning application {f:application_ref}",
+   "body": "Hello {name},\n\nHere is where your planning application stands:\n\nApplication reference: {f:application_ref}\nApplication type: {f:type}\nDecision: {f:decision}\nObjections: {f:objections}\n\nIf any detail is not right, reply to this email and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_property_rates_billing",
+  "title": "Send: property rates statement",
+  "body": {
+   "subject": "Rates statement for {f:property_ref}",
+   "body": "Hello {name},\n\nHere is the rates position for your property:\n\nProperty ref: {f:property_ref}\nRateable value: {f:rateable_value}\nRate due: {f:rate_due}\nPaid: {f:paid}\n\nIf the rateable value or amount looks wrong, reply and we will review it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_resident_data_requests",
+  "title": "Send: resident data request",
+  "body": {
+   "subject": "Your data request",
+   "body": "Hello {name},\n\nHere is a summary of your data request:\n\nResident: {f:requester}\nRequest: {f:request_type}\nReceived via: {f:channel}\nReceived on: {f:received_on}\nExemption applied: {f:exemption}\nCalendar days taken: {f:days_taken}\n\nIf any detail is not right, reply to this email and we will look into it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a purchase order",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for your purchase order. We are now setting up your municipality's account, and your onboarding lead will send the first steps. If anything is not as you expected, reply any time and we will look at it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome email",
+  "body": {
+   "subject": "Answers for residents, time back for your staff",
+   "body": "Hello {name},\n\nThank you for getting in touch. We work with town clerks and municipal service managers, and the best start is a demo built around your busiest resident services. There is no obligation.\n\nWhat the system does:\n- Requests from phone, web and the counter go to the right department with a due date.\n- Permit, market and service fees are billed and matched to payments.\n- Agendas, minutes and council decisions are stored and easy to find.\n- Residents get a reference and can follow their request.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome to a new municipal contact",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nThank you for contacting {company}. Your reference is {ref}. Your message is with our municipal team. We aim to reply within {days} working days.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past municipality",
+  "body": {
+   "subject": "What is new for municipalities",
+   "body": "Hello {name},\n\nIt has been a while since your municipality used our system. We have added more for resident requests, local fees and council records since then. If it would help to see it, reply and we will book a short demo.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks, {name}. Your purchase order is in. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} helps municipalities handle resident requests, local fees and council records in one place. Would a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nJust following up on my last note about resident services at your municipality. If now is not the right time, reply and I will check back later."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly update",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nReply if you would like any of this switched on for your staff.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Offer for municipalities",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nReply to this email if you would like to know more. This offer ends {end_date}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about your quote?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. If you want to change the services or number of users, tell me and I will update it."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} for your municipality is attached and is valid until {valid_until}. Reply or click accept to go ahead, and send your purchase order when it is approved.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Demo confirmed",
+  "body": {
+   "subject": "Your demo is booked for {date}",
+   "body": "Hello {name},\n\nYour demo is booked for {date} at {time}. It helps to have the people who handle your busiest resident services on the call. Add it to your calendar with the link below. To change it, use the same link."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed demo",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had you booked for a demo at {time} today. Would you like to book another time? Reply and we will find one that suits."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nYour staff may have new questions since your last training session. It is time to book your next {service}. Book a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please have a list of the resident services you want to cover.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your demo is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today for your demo."
+  }
+ }
+]

@@ -118,6 +118,16 @@
   "module_key": "crm"
  },
  {
+  "key": "send_steel_customer_claims",
+  "body": {
+   "body": "Hello {name},\n\nHere are the details of your customer claims with us:\n\nBatch or order: {f:batch}\nCustomer: {f:customer}\nIssue: {f:issue}\nDate received: {f:received}\nTonnes affected: {f:tonnes_affected}\nClosed: {f:closed}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+   "subject": "Your customer claims details from {company}"
+  },
+  "kind": "email",
+  "title": "Send: customer claims",
+  "module_key": "crm"
+ },
+ {
   "key": "thank_you",
   "body": {
    "body": "Hello {name},\n\nThank you for your order. We hope everything was as you expected. Reply any time if not.",
@@ -216,6 +226,15 @@
   "module_key": "marketing"
  },
  {
+  "key": "pack_message",
+  "body": {
+   "body": "{company}: shop drawings for {job} are ready for approval."
+  },
+  "kind": "sms",
+  "title": "Shop drawings",
+  "module_key": "projects"
+ },
+ {
   "key": "quote_follow",
   "body": {
    "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. Happy to adjust it to fit what you need.",
@@ -301,24 +320,5 @@
   "kind": "sms",
   "title": "Dispatch notice",
   "module_key": "supply_chain"
- },
- {
-  "key": "send_steel_customer_claims",
-  "body": {
-   "body": "Hello {name},\n\nHere are the details of your customer claims with us:\n\nBatch or order: {f:batch}\nCustomer: {f:customer}\nIssue: {f:issue}\nDate received: {f:received}\nTonnes affected: {f:tonnes_affected}\nClosed: {f:closed}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
-   "subject": "Your customer claims details from {company}"
-  },
-  "kind": "email",
-  "title": "Send: customer claims",
-  "module_key": "crm"
- },
- {
-  "key": "pack_message",
-  "body": {
-   "body": "{company}: shop drawings for {job} are ready for approval."
-  },
-  "kind": "sms",
-  "title": "Shop drawings",
-  "module_key": "projects"
  }
 ]

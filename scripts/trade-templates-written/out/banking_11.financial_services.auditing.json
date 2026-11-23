@@ -1,0 +1,373 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for the audit is attached. The total is {total}, due on {due_date}.\n\nYou can pay online with the link below. If anything on the invoice looks wrong, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}.\n\nYour balance with us is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for the audit ({total}) is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this note.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today. If there is a problem with the invoice, reply and tell us so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}), despite our reminders.\n\nUnless it is paid within 7 days, we will have to pause the audit and may pass the debt to a collection agency.\n\nIf something is stopping you paying, reply now and we will talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now and will come back to you.",
+    "Could you send your company name or engagement reference so I can find your file?",
+    "Sorry for the trouble. Here is what we will do next: [steps].",
+    "Good, that is sorted. Is there anything else you need from us?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Are you registered to audit us? Yes, we are registered with [your regulatory body], and we confirm our independence before we accept.",
+    "How is the audit fee set? On the size and complexity of your organisation. It is agreed before any work starts.",
+    "Does asking for a proposal appoint you as auditor? No. Appointment needs a decision by your board or shareholders and a signed engagement letter. The proposal is for you to review.",
+    "How long until we get a proposal? After a short scoping call, we send the proposal with fees and timetable [within 5 working days]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "Thanks for your message to {company}. The office is closed now. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Renewal coming up",
+  "body": {
+   "subject": "Your audit engagement letter renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour audit engagement letter with {company} renews on {renewal_date}.\n\nIf you would like to change the scope or anything else before then, reply to this email and we will update it."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a very happy birthday. We hope you have a good day."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "Would you leave us a short review?",
+   "body": "Hello {name},\n\nIf the audit kept to the timetable your board agreed, would you write a short review about {company}? It takes a minute and helps other people find a firm they can trust.\n\nThank you."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_cpd_records",
+  "title": "Send: CPD record",
+  "body": {
+   "subject": "Your CPD record",
+   "body": "Hello {name},\n\nHere is the training (CPD) record logged for you as an auditor:\n\nAuditor: {f:auditor}\nTopic: {f:topic}\nCompleted on: {f:completed}\nHours: {f:hours}\n\nIf anything here is wrong or out of date, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_going_concern",
+  "title": "Send: going concern assessment",
+  "body": {
+   "subject": "Our going concern assessment",
+   "body": "Hello {name},\n\nHere is a summary of our going concern assessment as part of the audit:\n\nClient: {f:client}\nConclusion: {f:conclusion}\nAssessed on: {f:assessed}\nCash headroom: {f:headroom}\n\nIf anything here is wrong or out of date, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_independence_declarations",
+  "title": "Send: independence declaration",
+  "body": {
+   "subject": "Independence declaration for your audit",
+   "body": "Hello {name},\n\nBefore and during the audit, our team confirms they are independent of you. Here is the declaration on file:\n\nStaff member: {f:staff}\nClient: {f:client}\nCleared: {f:cleared}\nDeclared on: {f:declared}\nInterests declared: {f:interests}\n\nIf anything here is wrong or out of date, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_management_letter_points",
+  "title": "Send: management letter points",
+  "body": {
+   "subject": "Points from our management letter",
+   "body": "Hello {name},\n\nHere are the points raised in our management letter. We are happy to talk through any of them:\n\nClient: {f:client}\nRisk: {f:risk}\nIssued on: {f:issued}\nPoints: {f:points}\n\nIf anything here is wrong or out of date, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_sampling_tests",
+  "title": "Send: sample testing",
+  "body": {
+   "subject": "Audit sample testing results",
+   "body": "Hello {name},\n\nHere is a summary of the sample testing we carried out:\n\nClient: {f:client}\nAssertion: {f:assertion}\nTested on: {f:tested}\nItems tested: {f:items_tested}\nExceptions: {f:exceptions}\n\nIf anything here is wrong or out of date, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_stocktake_attendance",
+  "title": "Send: stocktake attendance",
+  "body": {
+   "subject": "Notes from the stocktake",
+   "body": "Hello {name},\n\nThank you for having us at the stocktake. Here is what we recorded:\n\nClient: {f:client}\nSite: {f:site}\nCount date: {f:count_date}\nTest counts made: {f:test_counts}\nDifferences found: {f:differences}\nCut off recorded: {f:cut_off_ok}\n\nIf anything here is wrong or out of date, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after the work",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for your team's help during the audit. If any point in our report or management letter needs more explanation, reply and we will set up a call.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "An audit that keeps to the timetable your board agreed",
+   "body": "Hello {name},\n\nThank you for your enquiry. We audit companies and charities that need a statutory or voluntary audit, and our proposals set out the team, timetable and fee.\n\nHere is what working with us looks like:\n- A stable audit team: the same manager and senior throughout, wherever possible.\n- An agreed timetable: planning, fieldwork and sign-off dates fixed before we start.\n- Findings as we go: issues raised during fieldwork, not saved for the end.\n\nIf you have a question, just reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nWelcome to {company}. Your client portal is open. Use it to share audit papers and track open requests.\n\nPlease keep your login private. We will never ask for your password or one-time codes by email, text or phone."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed client",
+  "body": {
+   "subject": "It has been a while",
+   "body": "Hello {name},\n\nIt has been a while since we last audited your accounts. If you need a statutory or voluntary audit this year, we would be glad to send a proposal.\n\nReply to this email and we will arrange a time to talk.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you, {name}. If you need anything on the audit, reply here."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. We carry out statutory and voluntary audits for companies and charities, with a timetable agreed before we start.\n\nWould a short call this week be useful? If so, reply with a time that suits you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on my last note",
+   "body": "Hello {name},\n\nI am following up on my last email. If now is not the right time, just say so and I will check back later in the year."
+  }
+ },
+ {
+  "module_key": "finance",
+  "kind": "sms",
+  "key": "instalment",
+  "title": "Instalment reminder",
+  "body": {
+   "body": "{company}: your audit fee instalment of {amount} is due on {due_date}. Please make sure funds are in your account."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "This month at {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf any of it affects you and you want to talk it through, reply to this email."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends on {end_date}. Reply to this email if you would like to discuss it."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Audit request",
+  "body": {
+   "body": "{company}: to keep the audit on timetable we still need {document}. Please upload it by {date}."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no} for the audit.\n\nIf the scope is not quite right, tell me what to change and I will send an updated version."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for the audit comes to {total} and is attached. It is valid until {valid_until}.\n\nTo go ahead, click accept or reply to this email."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Meeting confirmed",
+  "body": {
+   "subject": "Your audit meeting is booked for {date}",
+   "body": "Hello {name},\n\nYour audit meeting is booked for {date} at {time}.\n\nUse the link below to add it to your calendar. If you need to change the time, use the same link."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed meeting",
+  "body": {
+   "subject": "Sorry we missed you today",
+   "body": "Hello {name},\n\nWe had your audit meeting booked for {time} today but did not manage to connect.\n\nWould you like to book another time? Just reply and we will find one."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Pick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Meeting reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. If there are any papers on our request list still to send, it helps to have them ready for the meeting.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your audit meeting is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today for your audit meeting."
+  }
+ }
+]

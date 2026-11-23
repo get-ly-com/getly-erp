@@ -113,7 +113,7 @@
   "title": "Ask for a review",
   "body": {
    "subject": "How did we do on the airfield works?",
-   "body": "Hello {name},\n\nNow that the airfield works is handed over, would you write a short review of {company}? Other airport operators read them when they choose a contractor, and it helps us a lot.\n\nThank you,\n{company}"
+   "body": "Hello {name},\n\nNow that the airfield works are handed over, would you write a short review of {company}? Other airport operators read them when they choose a contractor, and it helps us a lot.\n\nThank you,\n{company}"
   }
  },
  {
@@ -297,7 +297,7 @@
   "title": "Missed airside survey",
   "body": {
    "subject": "We missed you today",
-   "body": "Hello {name},\n\nWe had a airside survey booked with you at {time} today, but there was no one to meet us at the security gate. Would you like to book another time?\n\n{company}"
+   "body": "Hello {name},\n\nWe had an airside survey booked with you at {time} today, but there was no one to meet us at the security gate. Would you like to book another time?\n\n{company}"
   }
  },
  {

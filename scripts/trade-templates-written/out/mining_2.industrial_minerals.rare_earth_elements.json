@@ -1,0 +1,343 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for rare earth material",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nAttached is invoice {invoice_no} for {total} for your rare earth oxide or concentrate. It is due on {due_date}.\n\nYou can pay online with the link below. Please quote the invoice number so we can match it to the batch.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Rare earth payment received",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.\n\nThank you.\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Rare earth invoice due",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Rare earth invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today. If a purity or quantity query is holding it up, reply and we will review the batch assay with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final rare earth invoice notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause further shipments and may pass the debt to collection.\n\nReply now if anything on the invoice needs correcting.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Rare earth sales replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now.",
+    "Could you send the sales order or batch number so I can check it?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Glad that is settled. Anything else on your offtake?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Rare earth buyer questions",
+  "body": {
+   "replies": [
+    "Which elements do you supply? [your elements and forms]. Ask us about anything not on the list.",
+    "What is the minimum volume? [your minimum order]. Sample lots for qualification may be possible.",
+    "How long does qualification take? That depends on your testing. We supply samples and data to keep it moving.",
+    "Can you meet export rules? We follow the export rules of [your country] and share the documents early."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Office closed",
+  "body": {
+   "body": "{company}: thanks for your message. We are closed now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Offtake renewal",
+  "body": {
+   "subject": "Your offtake agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour offtake agreement with {company} renews on {renewal_date}.\n\nIf the elements, purity or volumes you need are changing, reply before then and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Rare earth review request",
+  "body": {
+   "subject": "How has our supply worked for you?",
+   "body": "Hello {name},\n\nWould you write a short review of {company}? Magnet, catalyst and alloy makers want to hear how a rare earth source performs on purity, paperwork and delivery.\n\nThank you.\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_oxide_and_concentrate_offtake_contracts",
+  "title": "Send: oxide and concentrate offtake contract",
+  "body": {
+   "subject": "Your offtake contract from {company}",
+   "body": "Hello {name},\n\nHere is a summary of your oxide and concentrate offtake contract with us:\n\nBuyer: {f:buyer}\nContract type: {f:contract_type}\nContract value: {f:contract_value}\nStart date: {f:starts_on}\nRenewal due: {f:renewal_due}\nKey obligations: {f:key_terms}\nNotice period: {f:notice}\nCountersigned: {f:signed}\n\nPlease check it against your copy and reply if anything differs.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_oxide_shipment",
+  "title": "Send: oxide shipment record",
+  "body": {
+   "subject": "Your oxide shipment details",
+   "body": "Hello {name},\n\nHere are the details of your oxide shipment:\n\nCustomer: {f:customer}\nOxide: {f:oxide}\nKg: {f:kg}\nPurity (%): {f:purity}\n\nThe full assay travels with the shipping documents. Reply if any detail is wrong.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_ree_customer_claims",
+  "title": "Send: oxide claim record",
+  "body": {
+   "subject": "Your oxide claim details",
+   "body": "Hello {name},\n\nHere is the claim we have recorded on your oxide batch:\n\nBatch: {f:batch}\nCustomer: {f:customer}\nReason: {f:reason}\nDate: {f:dated}\nKg claimed: {f:kg_claimed}\nReplaced: {f:replaced}\n\nIf anything does not match your records, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thanks after a shipment",
+  "body": {
+   "subject": "Thank you for your order",
+   "body": "Hello {name},\n\nThank you for your order. We hope the material met the element and purity figures on the assay.\n\nIf anything was off, reply and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome to a new rare earth buyer",
+  "body": {
+   "subject": "Rare earth supply you can trace to the mine",
+   "body": "Hello {name},\n\nWe supply magnet, catalyst, alloy and polishing makers who need a second, documented source. Tell us the elements and purity and we will send an offer.\n\nWhat you get from us:\n- A documented source: mine of origin and processing route stated for each shipment.\n- Element and purity per lot: assays cover each element you buy, not only total oxide.\n- Offtake planning: volumes agreed against our production plan for [your contract period].\n- Export papers prepared: we handle export documents and share them before shipment.\n\nReply with any question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new rare earth buyer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Each shipment comes with its assay certificate and weighbridge ticket.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Lapsed rare earth buyer",
+  "body": {
+   "subject": "Planning your next rare earth intake?",
+   "body": "Hello {name},\n\nIt has been a while since your last order with us. If you are planning new volumes, tell us the elements and purity and we will send an offer.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for your order, {name}. Reply here if anything about the shipment needs checking."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "Rare earth prospect intro",
+  "body": {
+   "subject": "A documented rare earth source for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} supplies rare earth oxides and concentrate with mine of origin stated and assays for each element.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Rare earth prospect follow-up",
+  "body": {
+   "subject": "Following up on rare earth supply",
+   "body": "Hello {name},\n\nJust following up on my last note. If now is not a good time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "governance",
+  "kind": "sms",
+  "key": "alert",
+  "title": "Site safety alert",
+  "body": {
+   "body": "{company} SAFETY: {message}. Follow your supervisor's instructions."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly news",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nThis month at our mine and plant: {news}.\n\nReply if you would like samples or an offer.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Rare earth offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nOffer ends {end_date}. Reply with the elements and volume you need.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Rare earth quote follow-up",
+  "body": {
+   "subject": "Questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nDo you have any questions about quote {quote_no}? If the elements, purity or volume need to change, tell me and I will revise it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Rare earth quote sent",
+  "body": {
+   "subject": "Your offer from {company}",
+   "body": "Hello {name},\n\nThank you for your enquiry. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Dispatch booked",
+  "body": {
+   "subject": "Your dispatch is booked for {date}",
+   "body": "Hello {name},\n\nYour shipment dispatch is booked for {date} at {time}. Add it to your calendar with the link below. Use the same link to change it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed collection",
+  "body": {
+   "subject": "We missed your collection today",
+   "body": "Hello {name},\n\nWe had your collection booked for {time} today. Would you like another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Book next dispatch",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Choose a time here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Dispatch reminder",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} on {date} at {time}.\n\nTo change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Dispatch, 24 hours",
+  "body": {
+   "body": "{company}: your shipment dispatch is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Dispatch, 2 hours",
+  "body": {
+   "body": "{company}: your shipment dispatch is at {time} today."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Loading notice",
+  "body": {
+   "body": "{company}: loading {quantity} t for {buyer} on {date}. Weighbridge tickets will follow."
+  }
+ }
+]

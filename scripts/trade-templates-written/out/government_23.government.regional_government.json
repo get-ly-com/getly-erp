@@ -1,0 +1,393 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for bid and planning work",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, covering the funding bid and planning work for this phase. It is due on {due_date}.\n\nYou can pay online with the link below, or pass it to your finance team with your purchase order number.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. The balance on your region's account with us is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Friendly payment reminder",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If it is already with your finance team or paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please arrange payment today, or reply if it is held up by a purchase order or a query on the bid work so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final payment notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will pause further work on your bids and may pass the debt to collection.\n\nPlease reply now if there is a problem we should know about.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking the bid file now.",
+    "Could you send your purchase order number or the project name so I can check?",
+    "Sorry for the trouble. Here is what we will do next: ...",
+    "Glad that is sorted. Is there anything else on the funding pipeline you need?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Can you guarantee the funding? No. The funder decides. We make sure your bid is complete, compliant and scored against their criteria.",
+    "Which funding programmes do you know? [the funding programmes you work with].",
+    "Do you work on site? [your working model]. Most work mixes visits to the region with remote sessions.",
+    "How is the work priced? A fixed fee per bid or per phase, confirmed in writing before we start."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our office is closed now. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "case_update",
+  "title": "Case update",
+  "body": {
+   "body": "{company}: your case {ref} has been updated. Status: {status}."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Request received",
+  "body": {
+   "body": "{company}: we have your request {ref}. We will reply within {days} working days."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Support agreement renewal",
+  "body": {
+   "subject": "Your support agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour support agreement with {company} renews on {renewal_date}. If your funding priorities, project list or budget have changed, reply before then and we will update the scope.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone on the funding team at {company} wishes you a happy birthday. Have a good day.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for feedback",
+  "body": {
+   "subject": "How did the bid work go?",
+   "body": "Hello {name},\n\nNow that the bid is in, would you take a minute to tell other regional bodies what it was like working with {company}? A short review helps them decide, and tells us what to keep doing.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_citizen_data_requests",
+  "title": "Send: citizen data request",
+  "body": {
+   "subject": "Your citizen data request",
+   "body": "Hello {name},\n\nHere is a summary of the citizen data request:\n\nCitizen: {f:requester}\nRequest: {f:request_type}\nReceived via: {f:channel}\nReceived on: {f:received_on}\nExemption applied: {f:exemption}\nCalendar days taken: {f:days_taken}\n\nIf any detail is not right, reply to this email and we will look into it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_council_assembly_motions",
+  "title": "Send: assembly motion result",
+  "body": {
+   "subject": "Assembly motion result",
+   "body": "Hello {name},\n\nHere is the result of the assembly motion:\n\nMotion: {f:motion}\nVotes for: {f:votes_for}\nVotes against: {f:votes_against}\nPassed: {f:passed}\n\nIf the vote count does not match the minutes, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_disaster_response",
+  "title": "Send: disaster response update",
+  "body": {
+   "subject": "Response update: {f:event}",
+   "body": "Hello {name},\n\nHere is the latest position on the response operation:\n\nEvent: {f:event}\nHouseholds affected: {f:households_affected}\nRelief issued: {f:relief_issued}\nSituation report: {f:situation_report}\n\nIf figures on the ground differ, reply and we will update the report.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_grant_transfers_to_districts",
+  "title": "Send: district grant transfer",
+  "body": {
+   "subject": "Grant transfer to {f:district}",
+   "body": "Hello {name},\n\nHere are the details of the grant transfer to your district:\n\nDistrict: {f:district}\nGrant type: {f:grant_type}\nTransfer date: {f:transfer_date}\nAmount transferred: {f:amount_transferred}\n\nIf the amount or date does not match what you received, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_procurement_awards",
+  "title": "Send: procurement award",
+  "body": {
+   "subject": "Award for tender {f:tender_ref}",
+   "body": "Hello {name},\n\nHere are the details of the procurement award:\n\nTender reference: {f:tender_ref}\nSupplier: {f:supplier}\nAward value: {f:award_value}\nBids received: {f:bids_received}\n\nIf anything is not right, reply and we will put it right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_public_information_requests",
+  "title": "Send: information request",
+  "body": {
+   "subject": "Your information request {f:request_ref}",
+   "body": "Hello {name},\n\nHere is a summary of the public information request:\n\nRequest reference: {f:request_ref}\nSubject: {f:subject}\nOutcome: {f:outcome}\nExemption or exception: {f:exemption}\nEnvironmental information request: {f:environmental_info}\nWorking days taken: {f:working_days}\n\nIf you think a detail is wrong, reply to this email and we will look at it again.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_regional_development_plans",
+  "title": "Send: development plan",
+  "body": {
+   "subject": "Development plan: {f:plan_name}",
+   "body": "Hello {name},\n\nHere are the details of the regional development plan:\n\nPlan name: {f:plan_name}\nRegion: {f:region}\nAdopted on: {f:adopted_on}\nPlanned spend: {f:planned_spend}\n\nIf the adoption date or planned spend has changed, reply and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_supplier_contract_performance",
+  "title": "Send: supplier performance",
+  "body": {
+   "subject": "Performance report: {f:contract}",
+   "body": "Hello {name},\n\nHere is the supplier's performance for this period:\n\nContract: {f:contract}\nSupplier: {f:supplier}\nService: {f:service}\nKPIs met this period: {f:kpis_met}\nDeductions applied: {f:deductions}\nPeriod end: {f:period_end}\n\nIf you see this differently, reply and we will go through it with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a purchase order",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for your purchase order. We are now booking in the bid and planning work we agreed, and your lead will be in touch with the first steps. If anything is not as you expected, reply any time and we will look at it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome email",
+  "body": {
+   "subject": "Funding for your region, and the plan to deliver it",
+   "body": "Hello {name},\n\nThank you for getting in touch. We work with regional governments and development bodies, and the first step is a strategy call about your priorities and funding pipeline. There is no obligation.\n\nHow we help:\n- Projects scoped in advance, so you can bid fast when a call opens.\n- Each bid section mapped to what the funder scores.\n- Indicators and evidence collected from day one, so reporting is not a scramble.\n- Shared priorities agreed with the districts and municipalities in your region.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome to a new regional contact",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nThank you for contacting {company}. Your reference is {ref}. Your message is with the lead who covers your region. We aim to reply within {days} working days.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past regional client",
+  "body": {
+   "subject": "New funding calls coming up",
+   "body": "Hello {name},\n\nIt has been a while since we last worked together. If a funding call is about to open or your development plan is due for review, we would be glad to help you get ready. Reply and we will set up a call.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks, {name}. Your purchase order is in. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} helps regional governments get projects ready, win funding and report on it. Would a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nJust following up on my last note about your funding pipeline. If now is not the right time, reply and I will check back later."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly update",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nReply if any of this fits a project in your region.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Offer for regional bodies",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nReply to this email if you would like to hear more. This offer ends {end_date}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about your quote?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. If you want to change the number of bids or phases, tell me and I will update it."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} for the bid and planning work is attached and is valid until {valid_until}. Reply or click accept to go ahead, and send your purchase order when it is raised.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Planning session confirmed",
+  "body": {
+   "subject": "Your planning session is booked for {date}",
+   "body": "Hello {name},\n\nYour planning session is booked for {date} at {time}. Please bring your project list and any funder guidance you have. Add it to your calendar with the link below. To change it, use the same link."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed planning session",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had you booked for a planning session at {time} today. Would you like to book another time? Reply and we will find one that suits."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nFunding calls change through the year. It is time to book your next {service}. Book a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please have your project list and the funder's criteria to hand.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your planning session is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today for your planning session."
+  }
+ }
+]

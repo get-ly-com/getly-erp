@@ -267,7 +267,7 @@
   "title": "Quote follow-up",
   "body": {
    "subject": "Any questions about your quote?",
-   "body": "Hello {name},\n\nDid you have any questions about quote {quote_no} for the drainage works? If the scope or the drawings needs to change, tell us and we will revise it.\n\n{company}"
+   "body": "Hello {name},\n\nDid you have any questions about quote {quote_no} for the drainage works? If the scope or the drawings need to change, tell us and we will revise it.\n\n{company}"
   }
  },
  {

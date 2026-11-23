@@ -1,0 +1,323 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for storage project",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} covers the storage project milestones and dispatch services delivered in the period. Payment is due on {due_date}.\n\nYou can pay online with the link below. If any line does not match your records, reply and we will check it against the milestone and service schedule in your contract.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. The balance on your account is now {balance}.\n\nPlease keep this email for your records.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Invoice due soon",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total}, covering the storage project milestones and dispatch services delivered in the period, is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this note.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please arrange payment today.\n\nIf something on the invoice is holding it up, such as a milestone not yet signed off or a dispatch report you have not received, reply and tell us so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice before collection",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days, we will pause further work and dispatch services on your system and may pass the debt to a collection agency.\n\nIf you have already paid, or want to agree a payment plan, reply to this email now.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Usage alert",
+  "body": {
+   "body": "{company}: throughput on your storage system was {pct}% above normal this month. Please review the dispatch schedule."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now.",
+    "Could you send your project or site reference so I can check?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Glad that is sorted. Anything else on the project?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Can storage share our existing grid connection? Often it can, subject to [your network operator]'s rules. We check this early.",
+    "Who runs the system? You can run it yourself, or we run dispatch for you under a service agreement.",
+    "What will it cost? It depends on megawatts, storage hours, technology and connection works. We give you a written figure after we have looked at your details. Typical work starts from [your starting price].",
+    "Do you cover our area? We work across [your service area]. If your site is outside it, tell us in the form and we will say honestly whether we can help."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our project office is closed now. We will reply when we open at {open_time}. For an alarm on a storage system we operate, use [your control room line]."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Tolling and optimisation agreement renewal coming up",
+  "body": {
+   "subject": "Your tolling and optimisation agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour tolling and optimisation agreement with {company} renews on {renewal_date}.\n\nIf you want to change the contracted volume, the services we run or the reporting before then, reply to this email and we will go through it with you. If nothing needs to change, you do not need to do anything.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from everyone at {company}. Thank you for working with us on your storage project. We hope you get some time away from the dispatch screens today.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask a client for a review",
+  "body": {
+   "subject": "How did your storage project go?",
+   "body": "Hello {name},\n\nNow that your storage system is running, would you take two minutes to write a short review of {company}?\n\nYour honest view helps other developers and utilities decide who to trust with their storage projects. It helps a small team like ours a lot.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_tolling_and_optimisation_contracts",
+  "title": "Send: tolling and optimisation contract",
+  "body": {
+   "subject": "Your tolling and optimisation contract summary",
+   "body": "Hello {name},\n\nHere is a summary of your tolling and optimisation contract with us, as we hold it on file:\n\nCounterparty: {f:client}\nContract: {f:contract}\nContracted MWh: {f:contracted_mwh}\nContract value: {f:contract_value}\nEffective from: {f:effective_from}\nEnd date: {f:ends_on}\nBreak notice: {f:break_notice}\nAuto renews: {f:auto_renews}\n\nIf any of this does not match your copy, reply to this email and we will correct our records.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after commissioning",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for trusting us with your storage project. We hope everything went as you expected.\n\nIf anything is not right, reply to this email and we will deal with it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Turn surplus energy into power you sell when prices rise",
+   "body": "Hello {name},\n\nWe deliver megawatt-scale storage for developers, utilities and generators. Send your site details and we will send a written proposal, with no commitment.\n\nWhat you get:\n- Surplus captured: storage soaks up curtailed output and releases it when the grid wants it.\n- Several revenue streams: energy shifting, capacity and grid services modelled for your market.\n- Technology matched to duration: battery, thermal or other storage compared against the hours you need.\n- Operation after handover: our control team can run dispatch from day one.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome a new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nWelcome to {company}. Work on your storage project starts on {start_date}.\n\nBefore then we will confirm the grid connection checks and the revenue model for your market. Please send your site layout and connection details.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past client",
+  "body": {
+   "subject": "It has been a while, {name}",
+   "body": "Hello {name},\n\nIt has been a while since we last worked together on your storage project. Since then we have added [what is new, for example new markets or storage technologies].\n\nIf you have something coming up, reply and we can talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for trusting us with your storage project, {name}. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. At {company} we develop, build and operate energy storage at megawatt scale for developers and utilities like {lead_company}.\n\nWould a short call this week help to see whether it fits?"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on my note",
+   "body": "Hello {name},\n\nI am following up on my last email about adding storage to your site or portfolio. If now is not the right time, reply and tell me when to check back."
+  }
+ },
+ {
+  "module_key": "iot",
+  "kind": "sms",
+  "key": "outage",
+  "title": "Planned outage notice",
+  "body": {
+   "body": "{company}: planned maintenance on your storage system on {date} from {from} to {to}. It will not charge or discharge during this window."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly news",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what has been happening at {company} this month: {news}.\n\nIf you are looking at another site for storage, reply and we will run the numbers.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply to this email to book a site review.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you have any questions about quote {quote_no} for your storage project.\n\nIf the megawatts, storage hours or technology need to change, tell me and I will revise it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote {quote_no} from {company}",
+   "body": "Hello {name},\n\nThank you for sending your details. Quote {quote_no} for your storage project comes to {total} and is attached. It is valid until {valid_until}.\n\nTo go ahead, click accept or reply to this email. We will then confirm the connection checks and the delivery programme.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Site review confirmed",
+  "body": {
+   "subject": "Your site review is booked for {date}",
+   "body": "Hello {name},\n\nYour site review is booked for {date} at {time}. Please arrange access to the site and the point of connection.\n\nUse the link below to add it to your calendar or to change the time."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed site review",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had your site review booked for {time} today, but we could not get access to the site.\n\nWould you like to book another time? Reply with a day that suits you."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Regular checks keep your system available and earning.\n\nPick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Site review reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please arrange access to the site and the point of connection.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder, your site review is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today for your site review."
+  }
+ }
+]

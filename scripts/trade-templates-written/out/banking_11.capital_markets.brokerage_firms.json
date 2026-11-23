@@ -1,0 +1,383 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Account and dealing charges invoice",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} covers account and dealing charges. It is due on {due_date}.\n\nYou can pay online with the link below. If your finance team needs a purchase order number or a different billing entity on the invoice, reply and we will reissue it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no} for account and dealing charges. The balance on your trading account is now {balance}.\n\nKeep this email for your records. Thank you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Fee reminder (friendly)",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total} (account and dealing charges) is due on {due_date}.\n\nIf your accounts team has already paid it, thank you and please ignore this note.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Fee reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease arrange payment today. If something on the invoice is wrong or a query is holding it up, reply and tell us so we can sort it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on fees",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days we will pause non-essential account services and may pass the debt to collection. If there is a dispute, reply now so we can deal with it first.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now and will come back to you shortly.",
+    "Could you send your account number so I can find the right record?",
+    "Sorry for the trouble. Here is what we will do next: ...",
+    "Good, that is now sorted. Is there anything else you need from us today?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "What are your fees? Every charge is listed at [your fee page] and shown on the order screen before you trade.",
+    "Do you give investment advice? No. We are execution only. If you are unsure whether an investment is right for you, consider independent advice.",
+    "If I start an application, do I have to fund the account? No. You can complete the application and decide later whether to deposit.",
+    "How long until I can trade? Accounts are usually approved [within 1 working day] once your identity is verified. You can then fund it and place orders."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our dealing team is offline now. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Client agreement renewal coming up",
+  "body": {
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour client agreement with {company} renews on {renewal_date}.\n\nIf you want to change the scope, the contacts we hold or anything else before then, reply to this email and we will arrange it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. Thank you for investing with us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for feedback",
+  "body": {
+   "subject": "How did we do?",
+   "body": "Hello {name},\n\nWould you take a minute to tell us how opening and using your account went? Honest feedback, good or bad, helps us improve and helps other self-directed investors decide whether we are right for them.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after Account opening",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for opening your account with us. We hope it went as you expected.\n\nIf anything was not right, reply to this email and we will look at it straight away.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in our words",
+  "body": {
+   "subject": "Buy shares and funds with costs shown up front",
+   "body": "Hello {name},\n\nThank you for your interest in {company}. We are for investors who want to run their own portfolio. Capital is at risk.\n\nHere is what we offer:\n- Costs shown before each order: commission and currency charges on the order screen.\n- The markets you want: shares, funds and bonds on [your exchanges].\n- Real people to talk to: call or chat with our dealing team during [your hours].\n\nYou can open an account online in a few steps. Reply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new Client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nWelcome to {company}. Your trading account is open. You can fund it and place orders once you are ready, and every charge is shown on the order screen before you confirm.\n\nPlease keep your login private. We will never ask for your password or one-time codes by email, text or phone.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed Client",
+  "body": {
+   "subject": "It has been a while, from {company}",
+   "body": "Hello {name},\n\nIt has been a while since you last used your trading account. Your account is still open, and we have added new markets and tools since you last logged in.\n\nIf it would help to talk, reply and we will set up a short call.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you for opening your account, {name}. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a prospect",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} helps self-directed investors with low-cost access to shares, funds and bonds.\n\nWould a short call this week be useful? If not, no reply is needed.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Prospect follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nI am following up on my last note about low-cost access to shares, funds and bonds. If now is not the right time, reply and I will check back later in the year.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "finance",
+  "kind": "sms",
+  "key": "instalment",
+  "title": "Instalment reminder",
+  "body": {
+   "body": "{company}: your account fee instalment of {amount} is due on {due_date}. Please make sure funds are in place."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly investor update",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is this month's investor update from {company}: {news}.\n\nCapital is at risk and past performance does not predict future returns. Reply if you would like to discuss any of it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Time-limited offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis runs until {end_date}. Capital is at risk. Full terms are on our website.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Account status update",
+  "body": {
+   "body": "{company}: weekly update on your account: {summary}. Reply with any questions."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Charges illustration follow-up",
+  "body": {
+   "subject": "Any questions about your charges illustration?",
+   "body": "Hello {name},\n\nI wanted to check whether you or your colleagues have questions about charges illustration {quote_no}.\n\nIf the scope needs to change to fit what you need, tell me and I will revise it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Charges illustration sent",
+  "body": {
+   "subject": "Your charges illustration from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Charges illustration {quote_no} for {total} is attached and is valid until {valid_until}.\n\nIt sets out the account and dealing charges for the trading you described. Reply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Call with our dealing team confirmed",
+  "body": {
+   "subject": "Your call with our dealing team is booked for {date}",
+   "body": "Hello {name},\n\nYour call with our dealing team is booked for {date} at {time}. Please have your account number to hand.\n\nAdd it to your calendar with the link below. To change the time, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed call with our dealing team",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had your call with our dealing team booked for {time} today but could not connect with you.\n\nWould you like to book another time? Reply and we will find a slot that works.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. A regular account review is a good moment to check your details and confirm your appropriateness answers are still correct.\n\nPick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Call with our dealing team reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please have your account number to hand.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your call with our dealing team is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: speaking with you at {time} today for your call with our dealing team."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_aml_alerts",
+  "title": "Send: account activity review",
+  "body": {
+   "subject": "A review of activity on your account at {company}",
+   "body": "Hello {name},\n\nWe have reviewed some recent activity on your account as part of our regular checks. The details are below.\n\nAlert reference: {f:alert_ref}\nScenario: {f:scenario}\nOutcome: {f:outcome}\nRaised on: {f:raised}\nAmount: {f:amount}\n\nWe may need more information from you. If we do, we will ask by secure message, never for your password or codes.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_call_recording_consent",
+  "title": "Send: call recording notice",
+  "body": {
+   "subject": "Call recording notice from {company}",
+   "body": "Hello {name},\n\nAs required, we record calls and electronic messages about orders. Here is the record of the notice we gave you.\n\nClient: {f:client}\nChannel: {f:channel}\nRecording notice given: {f:notified}\nGiven on: {f:given_on}\nConsents: {f:consents}\n\nIf you have questions about how we store recordings, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_client_accounts",
+  "title": "Send: account opening details",
+  "body": {
+   "subject": "Your account details from {company}",
+   "body": "Hello {name},\n\nHere are the details of the account you opened with us.\n\nClient: {f:client}\nAccount type: {f:account_type}\nSuitability done: {f:suitability_done}\nOpened on: {f:opened}\nOpening deposit: {f:opening_deposit}\n\nPlease check the account type and opening date. If anything is wrong, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_margin_calls",
+  "title": "Send: margin call",
+  "body": {
+   "subject": "Margin call on your account at {company}",
+   "body": "Hello {name},\n\nYour account has a margin shortfall. The details are below.\n\nClient: {f:client}\nMet: {f:met}\nDeadline: {f:deadline}\nShortfall: {f:shortfall}\n\nPlease add funds or reduce positions before the deadline. If the shortfall is not met we may close positions on your account.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_order_tickets",
+  "title": "Send: order confirmation",
+  "body": {
+   "subject": "Your order details from {company}",
+   "body": "Hello {name},\n\nHere are the details of the order you placed with us.\n\nClient: {f:client}\nTicker: {f:ticker}\nSide: {f:side}\nOrder type: {f:order_type}\nPlaced on: {f:placed}\nQuantity: {f:quantity}\n\nPlease check the ticker, side and quantity. If anything is wrong, contact our dealing team straight away.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_suitability_checks",
+  "title": "Send: appropriateness check result",
+  "body": {
+   "subject": "Your appropriateness check from {company}",
+   "body": "Hello {name},\n\nHere is the result of the appropriateness check for the product below.\n\nClient: {f:client}\nProduct: {f:product}\nPassed: {f:passed}\nScore: {f:score}\n\nIf you did not pass, you can still ask us what this means for you. If your experience has changed, reply and you can take the check again.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_trade_error_corrections",
+  "title": "Send: trade correction notice",
+  "body": {
+   "subject": "A correction to your trade at {company}",
+   "body": "Hello {name},\n\nWe found an error on one of your trades and have corrected it. The details are below.\n\nClient: {f:client}\nOrder: {f:order}\nError: {f:error}\nDetected on: {f:detected}\nCost borne by firm: {f:cost}\n\nAny cost from our error is shown above. If you have questions, reply and the dealing team will explain what happened.\n\n{company}"
+  }
+ }
+]
