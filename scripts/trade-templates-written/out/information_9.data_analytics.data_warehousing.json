@@ -6,7 +6,7 @@
   "title": "Invoice for warehouse work",
   "body": {
    "subject": "Invoice {invoice_no} from {company}",
-   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, covering the warehouse build, data loads and support for this period. It is due on {due_date}.\n\nYou can pay online with the link below. If your finance team needs a PO number on it, reply and we will reissue it.\n\nThank you,\n{company}"
+   "body": "Hello {name},\n\nPlease find invoice {invoice_no} for {total} for the warehouse design and build work this period. It is due on {due_date}.\n\nYou can pay online using the link below. Reply if your finance team needs anything added before they can approve it.\n\n{company}"
   }
  },
  {
@@ -15,8 +15,8 @@
   "key": "receipt",
   "title": "Payment received",
   "body": {
-   "subject": "Payment received, thank you",
-   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\n{company}"
+   "subject": "Thank you for your payment",
+   "body": "Hello {name},\n\nWe have received {amount}, paid on {date}, against invoice {invoice_no}. Your remaining balance is {balance}.\n\nThank you,\n{company}"
   }
  },
  {
@@ -25,8 +25,8 @@
   "key": "reminder_1",
   "title": "Invoice due soon",
   "body": {
-   "subject": "Reminder: invoice {invoice_no} is due",
-   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total} is due on {due_date}. If it is already in your payment run, thank you, and please ignore this note.\n\n{company}"
+   "subject": "Invoice {invoice_no} falls due soon",
+   "body": "Hello {name},\n\nThis is a friendly reminder that invoice {invoice_no} for {total} is due on {due_date}. If payment is already on its way, thank you, and please ignore this email.\n\n{company}"
   }
  },
  {
@@ -35,8 +35,8 @@
   "key": "reminder_2",
   "title": "Invoice overdue",
   "body": {
-   "subject": "Invoice {invoice_no} is now overdue",
-   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please arrange payment today, or reply if something needs fixing, such as a missing PO number or days you want to query.\n\n{company}"
+   "subject": "Overdue: invoice {invoice_no}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date}. It is now {days_overdue} days overdue. Please arrange payment today, or reply and tell us if there is a query on the invoice.\n\n{company}"
   }
  },
  {
@@ -46,7 +46,7 @@
   "title": "Final notice before work pauses",
   "body": {
    "subject": "Final notice: invoice {invoice_no}",
-   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will pause further work, including new models, load changes and warehouse support, and may pass the debt to collection.\n\nPlease reply now if there is a problem we can sort out first.\n\n{company}"
+   "body": "Hello {name},\n\nPayment for invoice {invoice_no} ({total}) has still not arrived. Unless it is paid within 7 days we will pause further work on your warehouse and may pass the debt to collection.\n\nPlease reply straight away if there is an issue we should know about.\n\n{company}"
   }
  },
  {
@@ -56,10 +56,10 @@
   "title": "Warehouse team replies",
   "body": {
    "replies": [
-    "Thanks, I am checking the warehouse tables and last load now.",
-    "Could you send the report or table name where the figure looks wrong?",
-    "Sorry the figures did not match. Here is what we will do next: ...",
-    "The load is fixed and the numbers line up again. Anything else?"
+    "Thanks, I am checking the warehouse loads and tables now.",
+    "Could you send your engagement number, or the report and figure that looks wrong, so I can check?",
+    "Sorry about that. Here is how we will fix the load and correct the figures: ...",
+    "Good, the numbers now line up. Is there anything else in the warehouse to look at?"
    ]
   }
  },
@@ -67,13 +67,13 @@
   "module_key": "chat",
   "kind": "canned",
   "key": "trade_faq",
-  "title": "Questions about data warehousing",
+  "title": "Questions about data warehouses",
   "body": {
    "replies": [
     "Which platform should we use? We recommend one based on your data, skills and budget. [your supported platforms]",
-    "What does it cost? The build is quoted after the review. Platform costs depend on usage.",
+    "What does it cost? The build is quoted after the review. Platform costs depend on how much you use it.",
     "How long does it take? A first version usually takes [your typical timeline].",
-    "Will it slow our live systems? No. Loads are scheduled and reports query the warehouse, not your live systems.",
+    "Will it slow our live systems? No. Loads run on a schedule and reports query the warehouse, not your live systems.",
     "Can we keep our current reports? Yes. They can be pointed at the warehouse."
    ]
   }
@@ -84,7 +84,7 @@
   "key": "auto_reply",
   "title": "Out-of-hours reply",
   "body": {
-   "body": "Thanks for contacting {company}. Our team is offline now and will reply when we open at {open_time}."
+   "body": "{company}: thanks for getting in touch. We are closed now and will reply when we open at {open_time}."
   }
  },
  {
@@ -93,7 +93,7 @@
   "key": "incident",
   "title": "Warehouse issue update",
   "body": {
-   "body": "{company}: we are fixing a load or query problem affecting {service}. Next update by {time}."
+   "body": "{company}: we are fixing an issue affecting {service}. Some reports may be out of date until it is fixed. Next update by {time}."
   }
  },
  {
@@ -103,7 +103,7 @@
   "title": "Warehouse agreement renewal",
   "body": {
    "subject": "Your agreement renews on {renewal_date}",
-   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf you have added systems, users or new reports this year, the warehouse scope and platform costs may need a look. Reply before then and we will check the scope still fits.\n\n{company}"
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf you have added systems, or want new subject areas in the warehouse, reply before then and we will check the scope still fits.\n\n{company}"
   }
  },
  {
@@ -113,7 +113,7 @@
   "title": "Birthday greeting",
   "body": {
    "subject": "Happy birthday from {company}",
-   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. We hope your day is as tidy as a well-built star schema.\n\n{company}"
+   "body": "Hello {name},\n\nWishing you a very happy birthday from everyone at {company}.\n\n{company}"
   }
  },
  {
@@ -122,8 +122,8 @@
   "key": "review_ask",
   "title": "Ask for a review",
   "body": {
-   "subject": "Would you write a short review?",
-   "body": "Hello {name},\n\nIf our warehouse work helped your team, would you take a minute to write a short review? Other finance and data leads read them when choosing who should build their warehouse. It helps a small firm like ours a lot.\n\nThank you,\n{company}"
+   "subject": "How is the warehouse working for you?",
+   "body": "Hello {name},\n\nIf your reports now start from the same numbers, would you take a minute to write a short review of our work?\n\nIt helps other companies with the same problem find us, and it helps a small business a lot.\n\n{company}"
   }
  },
  {
@@ -132,8 +132,8 @@
   "key": "send_personal_data_access_requests",
   "title": "Send: personal data access request",
   "body": {
-   "subject": "Personal data access request from {f:subject_name}",
-   "body": "Hello {name},\n\nHere is the record of this personal data access request:\n\nRequester: {f:subject_name}\nWhat for: {f:request_type}\nDate received: {f:received_on}\nStatus: {f:status}\nForms signed: {f:forms_signed}\nCaptured by: {f:captured_by}\nExpires on: {f:expires_on}\n\nIf anything is not right, reply to this email and we will correct it.\n\n{company}"
+   "subject": "Your personal data access request record",
+   "body": "Hello {name},\n\nHere is the record of the personal data access request we hold:\n\nRequester: {f:subject_name}\nWhat for: {f:request_type}\nDate received: {f:received_on}\nStatus: {f:status}\nForms signed: {f:forms_signed}\nCaptured by: {f:captured_by}\nExpires on: {f:expires_on}\n\nIf any of this is wrong, reply and we will put it right.\n\n{company}"
   }
  },
  {
@@ -143,7 +143,7 @@
   "title": "Send: warehouse credit use",
   "body": {
    "subject": "Warehouse credits used in {f:month}",
-   "body": "Hello {name},\n\nHere is the warehouse credit use for the month:\n\nWarehouse: {f:warehouse}\nMonth: {f:month}\nCredits used: {f:credits_used}\nCredit budget: {f:credit_budget}\n\nIf use is close to budget, reply and we will show you which queries and loads are using the most.\n\n{company}"
+   "body": "Hello {name},\n\nHere is your warehouse credit use for the month:\n\nWarehouse: {f:warehouse}\nMonth: {f:month}\nCredits used: {f:credits_used}\nCredit budget: {f:credit_budget}\n\nIf usage is running close to budget, reply and we can look at which queries and loads use the most.\n\n{company}"
   }
  },
  {
@@ -152,8 +152,8 @@
   "key": "send_warehouse_platform_contracts",
   "title": "Send: warehouse platform contract",
   "body": {
-   "subject": "Your warehouse platform contract details",
-   "body": "Hello {name},\n\nHere is a summary of the warehouse platform contract we hold for you:\n\nProvider: {f:client}\nContract type: {f:contract_type}\nTotal value: {f:total_value}\nEffective from: {f:effective_from}\nEnd date: {f:ends_on}\nNotice period: {f:notice_period}\nSigned copy held: {f:signed_copy}\nService levels: {f:service_levels}\n\nIf anything is not right, reply to this email and we will correct it.\n\n{company}"
+   "subject": "Your warehouse platform contract summary",
+   "body": "Hello {name},\n\nHere is the warehouse platform contract as we have it on file:\n\nProvider: {f:client}\nContract type: {f:contract_type}\nTotal value: {f:total_value}\nEffective from: {f:effective_from}\nEnd date: {f:ends_on}\nNotice period: {f:notice_period}\nSigned copy held: {f:signed_copy}\nService levels: {f:service_levels}\n\nPlease check it against your signed copy and reply if anything differs.\n\n{company}"
   }
  },
  {
@@ -163,7 +163,7 @@
   "title": "Thank you after a warehouse project",
   "body": {
    "subject": "Thank you from {company}",
-   "body": "Hello {name},\n\nThank you for working with us on your warehouse project. We hope every report now starts from the same, trusted numbers.\n\nIf anything is unclear or not working as expected, reply any time.\n\n{company}"
+   "body": "Hello {name},\n\nThank you for choosing us to build your warehouse. We hope your reports now load quickly and agree with each other.\n\nIf a figure ever looks off, reply any time and we will check it.\n\n{company}"
   }
  },
  {
@@ -173,7 +173,7 @@
   "title": "Welcome, in your words",
   "body": {
    "subject": "One home for your data, so every report starts the same",
-   "body": "Hello {name},\n\nWe work with companies whose reports pull from many systems and still do not match. We design and build a warehouse that combines your data and stays fast as it grows.\n\nWhat you get with us:\n- Data from every system combined: ERP, CRM, finance and web data joined in one warehouse.\n- Fast queries: models designed so reports load quickly as data grows.\n- History kept: changes tracked over time so year-on-year comparisons hold.\n- Costs controlled: storage and compute sized and monitored to avoid surprises.\n- Ready for any BI tool: clean tables your reporting tools and analysts can use.\n\nReply any time with a question.\n\n{company}"
+   "body": "Hello {name},\n\nIf your reports pull from many systems and still do not match, a warehouse fixes that. We design and build one that combines your data and stays fast as it grows.\n\nWhat you get with us:\n- Data from every system combined: ERP, CRM, finance and web data joined in one warehouse.\n- Fast queries: models designed so reports load quickly as data grows.\n- History kept: changes tracked over time so year-on-year comparisons hold.\n- Costs controlled: storage and compute sized and monitored to avoid surprises.\n- Ready for any BI tool: clean tables your reporting tools and analysts can use.\n\nReply any time if you have a question.\n\n{company}"
   }
  },
  {
@@ -183,7 +183,7 @@
   "title": "Welcome new client",
   "body": {
    "subject": "Welcome to {company}",
-   "body": "Hello {name},\n\nWelcome to {company}. Your account is ready. Below you will find your onboarding plan, the systems we will load first, the name of your support contact and our status page.\n\nReply to this email with any questions before we start.\n\n{company}"
+   "body": "Hello {name},\n\nWelcome to {company}. Your account is ready, and below are your onboarding plan, your support contact and our status page.\n\nFirst we will list the systems to bring into the warehouse. Reply with any questions.\n\n{company}"
   }
  },
  {
@@ -192,8 +192,8 @@
   "key": "win_back",
   "title": "Win back a past client",
   "body": {
-   "subject": "Do your reports still start from the same numbers?",
-   "body": "Hello {name},\n\nIt has been a while since we last worked together. As new systems and reports get added, warehouses can drift: slow queries, missing history and costs creeping up.\n\nIf you would like a fresh look, reply and we can set up a short call.\n\n{company}"
+   "subject": "Do your reports still match?",
+   "body": "Hello {name},\n\nIt has been a while since we last worked on your warehouse. Here is what is new at {company}.\n\nIf you have added systems since then, or reports have started to disagree again, reply and we can review it with you.\n\n{company}"
   }
  },
  {
@@ -202,7 +202,7 @@
   "key": "thank_you_sms",
   "title": "Thank-you text",
   "body": {
-   "body": "{company}: thank you for working with us on your warehouse project, {name}. Reply here if you need anything."
+   "body": "{company}: thanks for having us build your warehouse, {name}. Reply here if any report looks wrong."
   }
  },
  {
@@ -212,7 +212,7 @@
   "title": "First touch to a lead",
   "body": {
    "subject": "A quick idea for {lead_company}",
-   "body": "Hello {name},\n\nI noticed {reason}. That often means reports pull from different systems and the totals do not agree.\n\n{company} helps businesses like yours with this. Would a short call this week be useful?\n\n{company}"
+   "body": "Hello {name},\n\nI noticed {reason}. When data sits in several systems, the same figure often comes out different in each report.\n\n{company} helps businesses like yours put it in one place. Would a short call this week be useful?\n\n{company}"
   }
  },
  {
@@ -221,8 +221,8 @@
   "key": "follow_up",
   "title": "Lead follow-up",
   "body": {
-   "subject": "Following up on my last note",
-   "body": "Hello {name},\n\nI am following up on my note about bringing your data into one warehouse. If now is not the right time, reply and tell me when to check back.\n\n{company}"
+   "subject": "Following up",
+   "body": "Hello {name},\n\nI wrote last week about getting your reports to start from the same data. If the timing is not right, reply and I will check back later.\n\n{company}"
   }
  },
  {
@@ -231,8 +231,8 @@
   "key": "newsletter",
   "title": "Monthly newsletter",
   "body": {
-   "subject": "News from {company} this month",
-   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf any of it is relevant to your warehouse and you want to talk it through, reply to this email.\n\n{company}"
+   "subject": "This month at {company}",
+   "body": "Hello {name},\n\nHere is our news for the month: {news}.\n\nIf you want to talk about what it means for your warehouse, just reply.\n\n{company}"
   }
  },
  {
@@ -242,7 +242,7 @@
   "title": "Seasonal offer",
   "body": {
    "subject": "{offer_title} at {company}",
-   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply if you would like to talk about how it fits your warehouse.\n\n{company}"
+   "body": "Hello {name},\n\n{offer_text}\n\nThis runs until {end_date}. Reply with any questions.\n\n{company}"
   }
  },
  {
@@ -258,9 +258,9 @@
   "module_key": "projects",
   "kind": "sms",
   "key": "pack_message",
-  "title": "Weekly warehouse project status",
+  "title": "Weekly warehouse status",
   "body": {
-   "body": "{company}: weekly status on your warehouse project: {summary}."
+   "body": "{company}: this week on your warehouse project: {summary}."
   }
  },
  {
@@ -269,8 +269,8 @@
   "key": "quote_follow",
   "title": "Quote follow-up",
   "body": {
-   "subject": "Any questions about quote {quote_no}?",
-   "body": "Hello {name},\n\nI wanted to check whether you had questions about quote {quote_no}. If the scope needs to change, for example loading finance and sales first, or fewer source systems, tell me and I will revise it.\n\n{company}"
+   "subject": "Questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to see if you had any questions on quote {quote_no}. If it would help to start with fewer source systems, let me know and I will adjust it.\n\n{company}"
   }
  },
  {
@@ -279,18 +279,18 @@
   "key": "quote_sent",
   "title": "Quote sent",
   "body": {
-   "subject": "Your quote from {company}",
-   "body": "Hello {name},\n\nThank you for your time on the call. Quote {quote_no} for {total} is attached and sets out the warehouse work we discussed. It is valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}"
+   "subject": "Your warehouse quote from {company}",
+   "body": "Hello {name},\n\nThank you for the review meeting. Your quote {quote_no} for {total} is attached and is valid until {valid_until}. It lists the systems and reports in scope.\n\nReply or click accept to go ahead.\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "confirmed",
-  "title": "Warehouse review booked",
+  "title": "Meeting booked",
   "body": {
-   "subject": "Your warehouse review is booked for {date}",
-   "body": "Hello {name},\n\nYour warehouse review with us is booked for {date} at {time}. Add it to your calendar with the link below. To change the time, use the same link.\n\nIf you can, send a list of the systems and reports you want covered.\n\n{company}"
+   "subject": "Your meeting is booked for {date}",
+   "body": "Hello {name},\n\nWe have booked your meeting for {date} at {time}. Add it to your calendar with the link below, or use the same link to change it.\n\nA list of the systems your reports come from would help.\n\n{company}"
   }
  },
  {
@@ -300,7 +300,7 @@
   "title": "Missed meeting",
   "body": {
    "subject": "We missed you today",
-   "body": "Hello {name},\n\nWe had your warehouse review booked for {time} today but did not see you on the call. Would you like to pick another time? Reply and we will send some options.\n\n{company}"
+   "body": "Hello {name},\n\nWe had our meeting down for {time} today but did not manage to connect. Would you like to book another time?\n\n{company}"
   }
  },
  {
@@ -310,7 +310,7 @@
   "title": "Time to book again",
   "body": {
    "subject": "Time to book your next {service}",
-   "body": "Dear {name},\n\nIt is time to book your next {service}. A short review checks query speed, history and platform costs as your data grows. Choose a time that suits you here: {link}\n\n{company}"
+   "body": "Dear {name},\n\nIt is time to book your next {service}. A regular check keeps loads, costs and models in good order. Book here: {link}\n\n{company}"
   }
  },
  {
@@ -320,7 +320,7 @@
   "title": "Meeting reminder email",
   "body": {
    "subject": "Reminder: {service} on {date}",
-   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. If you can, send a list of the systems and reports you want covered.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+   "body": "Dear {name},\n\nJust a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
   }
  },
  {
@@ -329,7 +329,7 @@
   "key": "reminder_24h",
   "title": "Reminder 24 hours before",
   "body": {
-   "body": "{company}: reminder of your warehouse review tomorrow at {time}. Reply C to confirm or R to rearrange."
+   "body": "{company}: reminder of our meeting tomorrow at {time}. Reply C to confirm or R to rearrange."
   }
  },
  {
@@ -338,7 +338,7 @@
   "key": "reminder_2h",
   "title": "Reminder 2 hours before",
   "body": {
-   "body": "{company}: speak to you at {time} today for your warehouse review."
+   "body": "{company}: see you at {time} today for our meeting."
   }
  }
 ]

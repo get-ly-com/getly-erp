@@ -3,10 +3,10 @@
   "module_key": "accounting",
   "kind": "email",
   "key": "invoice_sent",
-  "title": "Invoice sent",
+  "title": "Cloud usage invoice",
   "body": {
-   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, for your servers. It is due on {due_date}.\n\nYou can pay online with the link below. If a line on it does not match what you expected, reply and we will check it.\n\nThank you,\n{company}",
-   "subject": "Invoice {invoice_no} from {company}"
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached. It covers instance hours, storage and data transfer for the period, and is due on {due_date}.\n\nUsage is split by server and project in your console, so each team can see its own share. You can pay online with the link below.\n\n{company}"
   }
  },
  {
@@ -15,28 +15,28 @@
   "key": "receipt",
   "title": "Payment received",
   "body": {
-   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\n{company}",
-   "subject": "Payment received, thank you"
+   "subject": "We have your payment for {invoice_no}",
+   "body": "Hello {name},\n\n{amount} reached us on {date} and has been applied to invoice {invoice_no}. Your account balance now stands at {balance}.\n\nThanks for paying on time.\n\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "reminder_1",
-  "title": "Payment reminder (friendly)",
+  "title": "Invoice due soon",
   "body": {
-   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\nIf your finance team needs a purchase order number or a copy of the invoice, reply and we will send it.\n\n{company}",
-   "subject": "Reminder: invoice {invoice_no} is due"
+   "subject": "Invoice {invoice_no} falls due on {due_date}",
+   "body": "Hello {name},\n\nJust a note that invoice {invoice_no} for {total} falls due on {due_date}. If your finance team has already sent it, thank you, and you can ignore this.\n\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "reminder_2",
-  "title": "Payment reminder (overdue)",
+  "title": "Invoice overdue",
   "body": {
-   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if something on the invoice is holding up approval so we can sort it out.\n\n{company}",
-   "subject": "Invoice {invoice_no} is now overdue"
+   "subject": "Invoice {invoice_no} is past due",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is {days_overdue} days late. Please arrange payment today. If a line for instance hours or egress looks wrong, reply and we will check it against the meter.\n\n{company}"
   }
  },
  {
@@ -45,21 +45,21 @@
   "key": "reminder_final",
   "title": "Final notice",
   "body": {
-   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will pause access to your servers and may pass the debt to collection.\n\nPlease reply now if there is a problem, and we will try to agree a way forward.\n\n{company}",
-   "subject": "Final notice: invoice {invoice_no}"
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} ({total}) is still unpaid. If it is not paid within 7 days, we will pause further work on your account and may pass the debt to collection.\n\nIf there is a reason you cannot pay, reply today and we will talk it through.\n\n{company}"
   }
  },
  {
   "module_key": "chat",
   "kind": "canned",
   "key": "common",
-  "title": "Saved replies",
+  "title": "Infrastructure support replies",
   "body": {
    "replies": [
-    "Thanks, I am looking into this now.",
-    "Could you send your account ID or the server ID so I can check?",
-    "Sorry for the trouble. Here is what we will do next: ...",
-    "Glad that is sorted. Is there anything else on the cloud I can help with?"
+    "Thanks, I am looking at that server and its zone now.",
+    "Can you send the VM ID and the rough time you first saw the problem?",
+    "Sorry about the outage on your side. Our next step is: ...",
+    "The instance is responding normally again. Is there anything else on your account?"
    ]
   }
  },
@@ -67,13 +67,13 @@
   "module_key": "chat",
   "kind": "canned",
   "key": "trade_faq",
-  "title": "Answers to common questions",
+  "title": "Questions from infrastructure buyers",
   "body": {
    "replies": [
-    "Is there a minimum contract? Terms are [your contract terms]. Pay-as-you-go and committed options are both set out in the quote.",
-    "Can you help move our servers? Yes. We can plan and help with the migration, or give your team guides if they prefer to do it.",
-    "Is there any obligation if I ask? No. You get a quote for your workloads and only pay once you launch servers.",
-    "Which regions do you offer? We have regions in [your regions]. Tell us where your users and data must be and we will confirm the options."
+    "Is there a minimum contract? Our terms are [your contract terms]. The quote sets out pay-as-you-go and committed options side by side.",
+    "Will you help us move our servers across? Yes. We can plan and assist the migration with you, or hand over guides if your team would rather run it.",
+    "Do we pay anything just for a quote? No. We price your workloads first, and billing only starts when you launch servers.",
+    "Where can our data live? We have regions in [your regions]. Tell us where your users are and any data rules you follow, and we will confirm the options."
    ]
   }
  },
@@ -83,26 +83,26 @@
   "key": "auto_reply",
   "title": "Out-of-hours reply",
   "body": {
-   "body": "Thanks for messaging {company}. Our team is offline now and will reply when we open at {open_time}."
+   "body": "{company}: thanks for your message. The office is closed and we will reply from {open_time}. Check our status page for live region health."
   }
  },
  {
   "module_key": "chat",
   "kind": "sms",
   "key": "incident",
-  "title": "Incident update",
+  "title": "Infrastructure incident update",
   "body": {
-   "body": "{company}: we know about an issue affecting {service} and are working on it. Next update by {time}."
+   "body": "{company}: we are working on a fault affecting {service}. Some servers may be impacted. Next update by {time}."
   }
  },
  {
   "module_key": "contracts",
   "kind": "email",
   "key": "renewal_due",
-  "title": "Renewal coming up",
+  "title": "Agreement renewal coming up",
   "body": {
-   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}. If you want to change users, modules or terms, reply before then and we will update it.\n\n{company}",
-   "subject": "Your agreement renews on {renewal_date}"
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour infrastructure agreement with {company} renews on {renewal_date}.\n\nIf your server count, regions or committed spend have changed, reply before then and we will review the terms with you.\n\n{company}"
   }
  },
  {
@@ -111,8 +111,8 @@
   "key": "birthday",
   "title": "Birthday greeting",
   "body": {
-   "body": "Hello {name},\n\nHappy birthday from all of us at {company}. We hope you get a day away from the screen.\n\n{company}",
-   "subject": "Happy birthday from {company}"
+   "subject": "Happy birthday, {name}",
+   "body": "Hello {name},\n\nHappy birthday from everyone at {company}. We hope the pager stays quiet today.\n\n{company}"
   }
  },
  {
@@ -121,68 +121,68 @@
   "key": "review_ask",
   "title": "Ask for a review",
   "body": {
-   "body": "Hello {name},\n\nWould you take a minute to write a short review about running your servers with us? Honest reviews help other teams decide, and they help us a lot.\n\nThank you,\n{company}",
-   "subject": "How did we do?"
+   "subject": "Would you review {company}?",
+   "body": "Hello {name},\n\nIf running your servers with {company} has worked well, a short review would help us a lot. Teams comparing cloud providers trust what other engineers say more than anything we write.\n\nThank you,\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_compute_billing",
-  "title": "Monthly compute usage",
+  "title": "Send: compute billing",
   "body": {
-   "body": "Hello {name},\n\nHere is your compute usage and bill for the month, broken down by instance hours and data out.\n\nAccount: {f:account}\nMonth: {f:month}\nInstance hours: {f:instance_hours}\nEgress GB: {f:egress_gb}\nInvoice amount: {f:invoice_amount}\n\nIf a figure looks higher than expected, reply and we will go through it with you.\n\n{company}",
-   "subject": "Your cloud usage for {f:month}"
+   "subject": "Compute usage for {f:month}",
+   "body": "Hello {name},\n\nHere is your compute usage for the month:\n\nAccount: {f:account}\nMonth: {f:month}\nInstance hours: {f:instance_hours}\nEgress GB: {f:egress_gb}\nInvoice amount: {f:invoice_amount}\n\nIf egress is higher than you expected, check for traffic leaving the region, or reply and we will look at it together.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_customer_data_and_legal_requests",
-  "title": "Data and legal request record",
+  "title": "Send: data or legal request",
   "body": {
-   "body": "Hello {name},\n\nHere is the record we hold for your data or legal request.\n\nRequester: {f:person}\nRecord type: {f:record_type}\nDate given: {f:given_on}\nConsent status: {f:consent_status}\nRecords covered: {f:records_covered}\nChannel: {f:channel}\nReview by: {f:review_by}\n\nIf anything here looks wrong, reply to this email and we will correct it.\n\n{company}",
-   "subject": "Your data request record"
+   "subject": "Your data request with {company}",
+   "body": "Hello {name},\n\nThis is our record of the data or legal request linked to your account:\n\nRequester: {f:person}\nRecord type: {f:record_type}\nDate given: {f:given_on}\nConsent status: {f:consent_status}\nRecords covered: {f:records_covered}\nChannel: {f:channel}\nReview by: {f:review_by}\n\nIf any of these details differ from your own records, reply and we will correct them.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_sla_credit_claims",
-  "title": "Service credit claim",
+  "title": "Send: SLA credit claim",
   "body": {
-   "body": "Hello {name},\n\nHere is where your service credit claim stands.\n\nCustomer: {f:customer_name}\nService: {f:service}\nClaim date: {f:claim_date}\nCredit amount: {f:credit_amount}\nApproved: {f:approved}\n\nIf anything here looks wrong, reply to this email and we will correct it.\n\n{company}",
-   "subject": "Your service credit claim"
+   "subject": "Your SLA credit claim for {f:service}",
+   "body": "Hello {name},\n\nHere is where your service credit claim stands:\n\nCustomer: {f:customer_name}\nService: {f:service}\nClaim date: {f:claim_date}\nCredit amount: {f:credit_amount}\nApproved: {f:approved}\n\nIf you have logs that support the claim further, reply and attach them.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_virtual_machine_inventory",
-  "title": "Server details",
+  "title": "Send: virtual machine details",
   "body": {
-   "body": "Hello {name},\n\nHere are the current details of your virtual machine.\n\nVM ID: {f:vm_id}\nOS: {f:os}\nZone: {f:zone}\nvCPU: {f:vcpu}\nRAM GB: {f:ram_gb}\nDisk GB: {f:disk_gb}\n\nIf anything here looks wrong, reply to this email and we will correct it.\n\n{company}",
-   "subject": "Details for server {f:vm_id}"
+   "subject": "Details for VM {f:vm_id}",
+   "body": "Hello {name},\n\nHere is the current spec of your virtual machine:\n\nVM ID: {f:vm_id}\nOS: {f:os}\nZone: {f:zone}\nvCPU: {f:vcpu}\nRAM GB: {f:ram_gb}\nDisk GB: {f:disk_gb}\n\nIf this is not the size you asked for, reply and we will resize or check it.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "thank_you",
-  "title": "Thank you",
+  "title": "Thank you for launching",
   "body": {
-   "body": "Hello {name},\n\nThank you for running your workloads on our cloud. If anything is not working the way you expected, reply to this email and we will look at it.\n\n{company}",
-   "subject": "Thank you from {company}"
+   "subject": "Thanks for building on {company}",
+   "body": "Hello {name},\n\nThanks for running your workloads on {company}. We hope your first servers came up cleanly.\n\nIf networking, backups or billing are not doing what you expected, reply to this email and an engineer will pick it up.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "trade_welcome",
-  "title": "Welcome, in our words",
+  "title": "Welcome, in your words",
   "body": {
-   "body": "Hello {name},\n\nIf you host apps, databases or test environments, tell us your workloads and we will send a quote with regions, sizes and support included.\n\nWhat you get with us:\n- Servers when you ask: create and resize virtual machines through the portal or API, with no wait for hardware.\n- Bills you can read: usage is shown per server and project, so finance knows what each team spends.\n- Data in the region you choose: pick from [your available regions] to keep data near users and local rules.\n- Private networks and backups: isolate workloads and set backups from the same console.\n\nReply any time with a question.\n\n{company}",
-   "subject": "Servers in minutes, billed for what runs"
+   "subject": "Servers when you need them, billed as they run",
+   "body": "Hello {name},\n\n{company} is for teams hosting apps, databases or test environments who want servers without buying hardware. Tell us your workloads and we will quote regions, sizes and support.\n\nWhat you get with us:\n- Servers on request: create and resize virtual machines from the portal or API.\n- Bills you can read: usage per server and project, so finance sees what each team spends.\n- Data in your chosen region: pick from [your available regions] to stay close to users and local rules.\n- Private networks and backups: isolate workloads and schedule backups from one console.\n\nReply with any question.\n\n{company}"
   }
  },
  {
@@ -191,18 +191,18 @@
   "key": "welcome",
   "title": "Welcome new customer",
   "body": {
-   "body": "Hello {name},\n\nWelcome to {company}. Your account is ready. Below you will find your onboarding plan, your support contact and our status page, so you know where to go if something looks wrong.\n\n{company}",
-   "subject": "Welcome to {company}"
+   "subject": "Your {company} account is live",
+   "body": "Hello {name},\n\nWelcome to {company}. Your account is live.\n\nYou will find your onboarding plan, your support contact and our status page below. A sensible first step is to set up a private network, then launch a small test server inside it.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "win_back",
-  "title": "Win back a lapsed customer",
+  "title": "Win back a former customer",
   "body": {
-   "body": "Hello {name},\n\nIt has been a while since you last used the cloud. We have made changes since then, and your old setup may be easier to pick up than you think. Reply if you would like a quick walk through what is new.\n\n{company}",
-   "subject": "It has been a while, from {company}"
+   "subject": "A lot has changed at {company}",
+   "body": "Hello {name},\n\nIt has been a while since you ran servers with us. We have added regions and features since then, and the reason you moved may no longer apply.\n\nIf you would like a short call to compare, just reply.\n\n{company}"
   }
  },
  {
@@ -211,7 +211,7 @@
   "key": "thank_you_sms",
   "title": "Thank-you text",
   "body": {
-   "body": "{company}: thank you for running your workloads on our cloud, {name}. Reply here if you need anything."
+   "body": "{company}: thanks for launching with us, {name}. Text back if a server gives you trouble."
   }
  },
  {
@@ -220,8 +220,8 @@
   "key": "first_touch",
   "title": "First touch to a lead",
   "body": {
-   "body": "Hello {name},\n\nI noticed {reason}. At {company} we work with teams running their own servers on exactly this. Would a short call this week be useful to see if it fits?\n\n{company}",
-   "subject": "A quick idea for {lead_company}"
+   "subject": "An idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. Growing teams often find their own hardware or a patchwork of hosts gets expensive and hard to track.\n\n{company} gives you servers on demand with usage shown per project. Would a short call this week help?\n\n{company}"
   }
  },
  {
@@ -230,18 +230,18 @@
   "key": "follow_up",
   "title": "Lead follow-up",
   "body": {
-   "body": "Hello {name},\n\nJust following up on my last note. If now is not the right time, reply and I will check back later. If someone else on your team looks after this, I would be glad to know who.\n\n{company}",
-   "subject": "Following up"
+   "subject": "Checking in about your servers",
+   "body": "Hello {name},\n\nI am following up on my note about moving your servers to {company}. If the timing is wrong, tell me when to check back and I will.\n\n{company}"
   }
  },
  {
   "module_key": "marketing",
   "kind": "email",
   "key": "newsletter",
-  "title": "Monthly newsletter",
+  "title": "Monthly infrastructure update",
   "body": {
-   "body": "Hello {name},\n\nHere is what is new in our cloud this month: {news}.\n\nReply if you want help using any of it.\n\n{company}",
-   "subject": "What changed at {company} this month"
+   "subject": "This month at {company}",
+   "body": "Hello {name},\n\nThe main changes at {company} this month: {news}.\n\nIf any of these touch your images, regions or network setup, the details are in our changelog. Reply with questions.\n\n{company}"
   }
  },
  {
@@ -250,8 +250,8 @@
   "key": "offer",
   "title": "Seasonal offer",
   "body": {
-   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Reply if you have questions about how it applies to your account.\n\n{company}",
-   "subject": "{offer_title} at {company}"
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis runs until {end_date}. Reply if you want us to check how it fits your current servers.\n\n{company}"
   }
  },
  {
@@ -260,7 +260,7 @@
   "key": "offer_sms",
   "title": "Offer text",
   "body": {
-   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+   "body": "{company}: {offer_title}, until {end_date}. Reply STOP to opt out."
   }
  },
  {
@@ -269,8 +269,8 @@
   "key": "quote_follow",
   "title": "Quote follow-up",
   "body": {
-   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. If the scope or number of users needs to change, tell me and I will adjust it.\n\n{company}",
-   "subject": "Any questions about quote {quote_no}?"
+   "subject": "Questions on quote {quote_no}?",
+   "body": "Hello {name},\n\nDid quote {quote_no} raise any questions? If your server sizes, regions or storage needs have shifted, send me the new figures and I will rework it.\n\n{company}"
   }
  },
  {
@@ -279,28 +279,28 @@
   "key": "quote_sent",
   "title": "Quote sent",
   "body": {
-   "body": "Hello {name},\n\nThank you for your time. Quote {quote_no} for {total} is attached, based on what we discussed. It is valid until {valid_until}.\n\nReply or click accept to go ahead, or tell me what you would like changed.\n\n{company}",
-   "subject": "Your quote from {company}"
+   "subject": "Your infrastructure quote from {company}",
+   "body": "Hello {name},\n\nThanks for walking us through your workloads. Quote {quote_no} for {total} is attached and is valid until {valid_until}. It is based on the servers, storage and regions we discussed.\n\nReply with questions, or click accept to go ahead.\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "confirmed",
-  "title": "Booking confirmed",
+  "title": "Sizing call booked",
   "body": {
-   "body": "Hello {name},\n\nYour architecture call is booked for {date} at {time}. Add it to your calendar with the link below. To move it, use the same link.\n\nIf colleagues should join, forward this to them.\n\n{company}",
-   "subject": "Your architecture call is booked for {date}"
+   "subject": "Your sizing call is set for {date}",
+   "body": "Hello {name},\n\nYour sizing call with {company} is booked for {date} at {time}. Add it to your calendar with the link below, and use the same link if you need to move it.\n\nA list of your current servers and their specs will help us size things properly.\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "no_show",
-  "title": "Missed booking",
+  "title": "Missed call",
   "body": {
-   "body": "Hello {name},\n\nWe had your architecture call booked for {time} today but could not connect with you. Would you like to pick another time?\n\n{company}",
-   "subject": "Sorry we missed you today"
+   "subject": "Sorry we missed you",
+   "body": "Hello {name},\n\nWe were ready for our call at {time} today but did not manage to connect. Shall we find another slot? Reply and we will send a few times.\n\n{company}"
   }
  },
  {
@@ -309,18 +309,18 @@
   "key": "recall",
   "title": "Time to book again",
   "body": {
-   "body": "Hello {name},\n\nIt is time to book your next {service}. Pick a time that suits your team here: {link}\n\n{company}",
-   "subject": "Time to book your next {service}"
+   "subject": "Time for your next {service}",
+   "body": "Dear {name},\n\nYour next {service} is due. It is a good moment to look at idle servers, reserved capacity and backups. Choose a time here: {link}\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "reminder",
-  "title": "Booking reminder",
+  "title": "Call reminder email",
   "body": {
-   "body": "Hello {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, reply to this email.\n\n{company}",
-   "subject": "Reminder: {service} on {date}"
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nTo change or cancel, reply to this email.\n\n{company}"
   }
  },
  {
@@ -329,7 +329,7 @@
   "key": "reminder_24h",
   "title": "Reminder 24 hours before",
   "body": {
-   "body": "{company}: reminder, your architecture call is tomorrow at {time}. Reply C to confirm or R to rearrange."
+   "body": "{company}: our call is tomorrow at {time}. Reply C to confirm or R to rearrange."
   }
  },
  {
@@ -338,7 +338,7 @@
   "key": "reminder_2h",
   "title": "Reminder 2 hours before",
   "body": {
-   "body": "{company}: talk at {time} today for your architecture call."
+   "body": "{company}: talk at {time} today. The joining link is in your invite."
   }
  },
  {
@@ -347,8 +347,8 @@
   "key": "cancel",
   "title": "Cancellation confirmed",
   "body": {
-   "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. Export anything you need before then. We are sorry to see you go. If you have a moment, reply and tell us why.\n\n{company}",
-   "subject": "Your plan has been cancelled"
+   "subject": "Your plan has been cancelled",
+   "body": "Hello {name},\n\nYour {plan} plan is cancelled and will end on {end_date}. Please take snapshots or copy off any disks and data you want to keep before then.\n\nIf you can spare a minute, reply and tell us why you are leaving.\n\n{company}"
   }
  },
  {
@@ -357,8 +357,8 @@
   "key": "failed",
   "title": "Payment failed",
   "body": {
-   "body": "Hello {name},\n\nYour payment for {plan} did not go through. Please update your card here: {link}\n\nIf your card has changed or your finance team pays by another method, reply and we will help.\n\n{company}",
-   "subject": "We could not take your payment"
+   "subject": "Your payment did not go through",
+   "body": "Hello {name},\n\nWe could not take payment for {plan}. Please update your card here: {link}\n\n{company}"
   }
  },
  {
@@ -367,8 +367,8 @@
   "key": "plan_change",
   "title": "Plan changed",
   "body": {
-   "body": "Hello {name},\n\nYour plan with {company} is now {plan} at {amount}.\n\nThank you for staying with us.\n\n{company}",
-   "subject": "Your {company} plan has changed"
+   "subject": "Your {company} plan is updated",
+   "body": "Hi {name},\n\nYou are now on {plan} at {amount}. If you moved tier, check your quotas for servers and storage in the console.\n\nThanks for staying with us,\n{company}"
   }
  },
  {
@@ -377,8 +377,8 @@
   "key": "renewal",
   "title": "Renewal notice",
   "body": {
-   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. You do not need to do anything. If you want to change it first, reply to this email.\n\n{company}",
-   "subject": "Your plan renews on {renewal_date}"
+   "subject": "Your plan renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. Nothing for you to do.\n\n{company}"
   }
  },
  {
@@ -387,8 +387,8 @@
   "key": "trial_ending",
   "title": "Trial ending",
   "body": {
-   "body": "Hello {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it carries on at {amount}. You do not need to do anything to keep it.\n\nIf you would rather not continue, you can cancel before then.\n\n{company}",
-   "subject": "Your trial ends on {end_date}"
+   "subject": "Your trial ends on {end_date}",
+   "body": "Hi {name},\n\nYour {plan} trial with {company} ends on {end_date}. After that it continues at {amount}, and your servers keep running without any action from you.\n\nIf you do not want to continue, cancel before that date.\n\n{company}"
   }
  },
  {
@@ -397,7 +397,7 @@
   "key": "pack_message",
   "title": "Trial ending text",
   "body": {
-   "body": "{company}: your trial ends in {days} days. Pick a plan to keep your data and setup."
+   "body": "{company}: your trial ends in {days} days. Choose a plan to keep your servers and disks."
   }
  }
 ]

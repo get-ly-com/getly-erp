@@ -3,40 +3,40 @@
   "module_key": "accounting",
   "kind": "email",
   "key": "invoice_sent",
-  "title": "Invoice sent",
+  "title": "Workspace invoice",
   "body": {
-   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, for your workspace. It is due on {due_date}.\n\nYou can pay online with the link below. If a line on it does not match what you expected, reply and we will check it.\n\nThank you,\n{company}",
-   "subject": "Invoice {invoice_no} from {company}"
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nYour invoice {invoice_no} for {total} is ready, due on {due_date}. It covers your workspace plan and any extra seats added this period.\n\nYou can pay online with the link below.\n\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "receipt",
-  "title": "Payment received",
+  "title": "Payment receipt",
   "body": {
-   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\n{company}",
-   "subject": "Payment received, thank you"
+   "subject": "Thanks, payment received",
+   "body": "Hello {name},\n\nWe got your payment of {amount} on {date} for invoice {invoice_no}. Your balance is now {balance}.\n\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "reminder_1",
-  "title": "Payment reminder (friendly)",
+  "title": "Invoice due soon",
   "body": {
-   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\nIf your finance team needs a purchase order number or a copy of the invoice, reply and we will send it.\n\n{company}",
-   "subject": "Reminder: invoice {invoice_no} is due"
+   "subject": "Invoice {invoice_no} is due soon",
+   "body": "Hello {name},\n\nFriendly reminder: invoice {invoice_no} for {total} is due on {due_date}. Already paid? Thank you, and ignore this one.\n\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "reminder_2",
-  "title": "Payment reminder (overdue)",
+  "title": "Invoice overdue",
   "body": {
-   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if something on the invoice is holding up approval so we can sort it out.\n\n{company}",
-   "subject": "Invoice {invoice_no} is now overdue"
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if something on the invoice is wrong.\n\n{company}"
   }
  },
  {
@@ -45,21 +45,21 @@
   "key": "reminder_final",
   "title": "Final notice",
   "body": {
-   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will pause access to your workspace and may pass the debt to collection.\n\nPlease reply now if there is a problem, and we will try to agree a way forward.\n\n{company}",
-   "subject": "Final notice: invoice {invoice_no}"
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will pause further work on your workspace and may pass the debt to collection.\n\nIf you are stuck, reply and talk to us.\n\n{company}"
   }
  },
  {
   "module_key": "chat",
   "kind": "canned",
   "key": "common",
-  "title": "Saved replies",
+  "title": "Workspace support replies",
   "body": {
    "replies": [
-    "Thanks, I am looking into this now.",
-    "Could you send your workspace name so I can check?",
-    "Sorry for the trouble. Here is what we will do next: ...",
-    "Glad that is sorted. Is there anything else on the workspace I can help with?"
+    "Thanks, I am opening your workspace to have a look now.",
+    "Which app or automation is it, and what did you expect to happen?",
+    "Sorry about that. Here is what we will do: ...",
+    "That should be fixed. Anything else you want to build?"
    ]
   }
  },
@@ -67,13 +67,13 @@
   "module_key": "chat",
   "kind": "canned",
   "key": "trade_faq",
-  "title": "Answers to common questions",
+  "title": "Questions from small teams",
   "body": {
    "replies": [
-    "Do we need technical skills? No. If you can use a spreadsheet, you can build an app, and we help with the first one.",
-    "What happens to our spreadsheet? Keep it as a backup if you like. Once the app is live, your team updates the app instead.",
-    "Is there any obligation if I ask? No. Try your workspace and stop at any time before choosing a plan.",
-    "Where is our data stored? The platform runs online. Tell us your country and we will confirm where your data is kept."
+    "Do I need to know how to code? No. If you can use a spreadsheet, you can build an app here, and we help you with the first one.",
+    "What about our spreadsheet? Keep it as a backup if you like. Once the app is live, your team updates the app instead.",
+    "Am I tied in if I try it? No. Try your workspace and stop any time before choosing a plan.",
+    "Where is our data stored? The platform runs online. Tell us your country and we will confirm where your data lives."
    ]
   }
  },
@@ -83,16 +83,16 @@
   "key": "auto_reply",
   "title": "Out-of-hours reply",
   "body": {
-   "body": "Thanks for messaging {company}. Our team is offline now and will reply when we open at {open_time}."
+   "body": "Thanks for writing to {company}. We are offline right now and will get back to you from {open_time}."
   }
  },
  {
   "module_key": "chat",
   "kind": "sms",
   "key": "incident",
-  "title": "Incident update",
+  "title": "Service issue update",
   "body": {
-   "body": "{company}: we know about an issue affecting {service} and are working on it. Next update by {time}."
+   "body": "{company}: something is wrong with {service} and we are on it. Your apps or automations may be slow. Next update by {time}."
   }
  },
  {
@@ -101,8 +101,8 @@
   "key": "renewal_due",
   "title": "Renewal coming up",
   "body": {
-   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}. If you want to change users, modules or terms, reply before then and we will update it.\n\n{company}",
-   "subject": "Your agreement renews on {renewal_date}"
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf your team has grown or you are close to your record limits, reply before then and we will check your plan still fits.\n\n{company}"
   }
  },
  {
@@ -111,8 +111,8 @@
   "key": "birthday",
   "title": "Birthday greeting",
   "body": {
-   "body": "Hello {name},\n\nHappy birthday from all of us at {company}. We hope you get a day away from the screen.\n\n{company}",
-   "subject": "Happy birthday from {company}"
+   "subject": "Happy birthday, {name}",
+   "body": "Hello {name},\n\nHappy birthday from everyone at {company}. Have a good one.\n\n{company}"
   }
  },
  {
@@ -121,38 +121,38 @@
   "key": "review_ask",
   "title": "Ask for a review",
   "body": {
-   "body": "Hello {name},\n\nWould you take a minute to write a short review about building your apps with us? Honest reviews help other teams decide, and they help us a lot.\n\nThank you,\n{company}",
-   "subject": "How did we do?"
+   "subject": "Did you ditch the spreadsheet?",
+   "body": "Hello {name},\n\nIf our platform helped your team move off messy spreadsheets, would you leave a quick review? Other small teams trust people like you more than they trust us.\n\nA sentence about what you built is plenty.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_abuse_and_spam_reports",
-  "title": "Abuse report",
+  "title": "Abuse report notice",
   "body": {
-   "body": "Hello {name},\n\nWe received reports about content or activity in your workspace. Here are the details.\n\nWorkspace: {f:workspace}\nAbuse: {f:abuse}\nReported on: {f:reported_on}\nReports: {f:reports}\nWorkspace suspended: {f:workspace_suspended}\n\nPlease reply so we can look at this together.\n\n{company}",
-   "subject": "Abuse report about your workspace"
+   "subject": "Abuse report on workspace {f:workspace}",
+   "body": "Hello {name},\n\nWe received reports about content in your workspace:\n\nWorkspace: {f:workspace}\nType: {f:abuse}\nReported: {f:reported_on}\nReports: {f:reports}\nWorkspace suspended: {f:workspace_suspended}\n\nPlease check the forms and pages named in the reports. If you think this is a mistake, reply and tell us why.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_automation_runs",
-  "title": "Automation runs",
+  "title": "Automation runs summary",
   "body": {
-   "body": "Hello {name},\n\nHere is how often this automation ran this month and how many runs failed.\n\nWorkspace: {f:workspace}\nAutomation: {f:automation}\nMonth: {f:month}\nRuns: {f:runs}\nFailures: {f:failures}\n\nIf failures are high, reply and we will help find the cause.\n\n{company}",
-   "subject": "Your automation runs for {f:month}"
+   "subject": "Your automation runs for {f:month}",
+   "body": "Hello {name},\n\nHere is how one of your automations ran this month:\n\nWorkspace: {f:workspace}\nAutomation: {f:automation}\nMonth: {f:month}\nRuns: {f:runs}\nFailures: {f:failures}\n\nIf there are failures you cannot explain, reply and we will help you find the step that is breaking.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_form_submissions",
-  "title": "Form submissions",
+  "title": "Form submissions summary",
   "body": {
-   "body": "Hello {name},\n\nHere is how many submissions your form received, and how much spam was blocked.\n\nWorkspace: {f:workspace}\nForm name: {f:form_name}\nSubmissions: {f:submissions}\nSpam blocked: {f:spam_blocked}\n\nIf anything here looks wrong, reply to this email and we will correct it.\n\n{company}",
-   "subject": "Submissions on {f:form_name}"
+   "subject": "Submissions for {f:form_name}",
+   "body": "Hello {name},\n\nHere is the latest on your form:\n\nWorkspace: {f:workspace}\nForm: {f:form_name}\nSubmissions: {f:submissions}\nSpam blocked: {f:spam_blocked}\n\nIf the numbers look off, reply and we will check.\n\n{company}"
   }
  },
  {
@@ -161,8 +161,8 @@
   "key": "send_plan_and_partner_agreements",
   "title": "Agreement summary",
   "body": {
-   "body": "Hello {name},\n\nHere is a summary of your plan or partner agreement with us. Keep it with your records.\n\nParty: {f:party}\nContract: {f:contract}\nTotal value: {f:total_value}\nCommenced: {f:commenced}\nExpiry date: {f:expires_on}\nTermination notice: {f:termination_notice}\nSigned copy held: {f:signed_copy}\nService levels: {f:service_levels}\n\nIf anything here looks wrong, reply to this email and we will correct it.\n\n{company}",
-   "subject": "Your agreement with {company}"
+   "subject": "Your agreement with {company}",
+   "body": "Hello {name},\n\nHere is a summary of your agreement for your records:\n\nParty: {f:party}\nContract: {f:contract}\nTotal value: {f:total_value}\nStarted: {f:commenced}\nExpires: {f:expires_on}\nTermination notice: {f:termination_notice}\nSigned copy held: {f:signed_copy}\nService levels: {f:service_levels}\n\nIf any of this is wrong, reply and we will fix it.\n\n{company}"
   }
  },
  {
@@ -171,8 +171,8 @@
   "key": "send_refund_requests",
   "title": "Refund request update",
   "body": {
-   "body": "Hello {name},\n\nHere is where your refund request stands.\n\nWorkspace: {f:customer}\nDate requested: {f:requested}\nReason: {f:reason}\nPlan or product: {f:plan}\nRefund or credit: {f:refund_amount}\nApproved: {f:approved}\n\nIf anything here looks wrong, reply to this email and we will correct it.\n\n{company}",
-   "subject": "Your refund request"
+   "subject": "Your refund request with {company}",
+   "body": "Hello {name},\n\nHere is where your refund request stands:\n\nWorkspace: {f:customer}\nRequested: {f:requested}\nReason: {f:reason}\nPlan or product: {f:plan}\nRefund or credit: {f:refund_amount}\nApproved: {f:approved}\n\nQuestions about it? Just reply.\n\n{company}"
   }
  },
  {
@@ -181,48 +181,48 @@
   "key": "send_user_data_and_privacy_requests",
   "title": "Privacy request record",
   "body": {
-   "body": "Hello {name},\n\nHere is the record of your data or privacy request.\n\nUser: {f:subject_name}\nConsent type: {f:consent_type}\nDate received: {f:received_on}\nOutcome: {f:outcome}\nPeople covered: {f:people_covered}\nCaptured by: {f:captured_by}\nRenew by: {f:renew_by}\n\nIf anything here looks wrong, reply to this email and we will correct it.\n\n{company}",
-   "subject": "Your privacy request record"
+   "subject": "Your privacy request with {company}",
+   "body": "Hello {name},\n\nHere is the record of your data and privacy request:\n\nUser: {f:subject_name}\nConsent type: {f:consent_type}\nReceived: {f:received_on}\nOutcome: {f:outcome}\nPeople covered: {f:people_covered}\nCaptured by: {f:captured_by}\nRenew by: {f:renew_by}\n\nIf anything here is not right, reply and we will correct it.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_user_support",
-  "title": "Support request update",
+  "title": "Support ticket summary",
   "body": {
-   "body": "Hello {name},\n\nHere is where your support request stands.\n\nWorkspace: {f:customer}\nDate opened: {f:opened}\nCategory: {f:category}\nPriority: {f:priority}\nReplies sent: {f:replies}\nSolved: {f:solved}\n\nReply to this email if you have anything to add.\n\n{company}",
-   "subject": "Update on your support request"
+   "subject": "Your support ticket with {company}",
+   "body": "Hello {name},\n\nHere is the summary of your ticket:\n\nWorkspace: {f:customer}\nOpened: {f:opened}\nCategory: {f:category}\nPriority: {f:priority}\nReplies sent: {f:replies}\nSolved: {f:solved}\n\nStill having trouble? Reply and we will reopen it.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_workspace_plan_limits",
-  "title": "Plan limits",
+  "title": "Plan limits update",
   "body": {
-   "body": "Hello {name},\n\nHere is how your workspace usage compares to the limits on your plan.\n\nWorkspace: {f:workspace}\nPlan: {f:plan}\nRecords used: {f:records_used}\nRecord limit: {f:record_limit}\nAutomation runs: {f:automation_runs}\n\nIf you are close to a limit, reply and we will talk through your options.\n\n{company}",
-   "subject": "How your workspace compares to its plan"
+   "subject": "Your workspace limits on {f:plan}",
+   "body": "Hello {name},\n\nHere is how much of your plan your workspace is using:\n\nWorkspace: {f:workspace}\nPlan: {f:plan}\nRecords used: {f:records_used}\nRecord limit: {f:record_limit}\nAutomation runs: {f:automation_runs}\n\nIf you are getting close to the limit, reply and we will talk through your options.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "thank_you",
-  "title": "Thank you",
+  "title": "Thank you after sign-up",
   "body": {
-   "body": "Hello {name},\n\nThank you for building your apps with us. If anything is not working the way you expected, reply to this email and we will look at it.\n\n{company}",
-   "subject": "Thank you from {company}"
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThanks for building your team's app with us. We hope it already saves you some chasing. If anything is confusing, reply and ask.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "trade_welcome",
-  "title": "Welcome, in our words",
+  "title": "Welcome, in your words",
   "body": {
-   "body": "Hello {name},\n\nIf your team runs the business on shared spreadsheets and forms, tell us what you track and we will help you build your first app, with no code.\n\nWhat you get with us:\n- Built from your spreadsheet: import your sheet and get screens, forms and lists.\n- Works on phones: staff in the field update records from their phone, with photos and signatures.\n- Each person sees what they need: set who can view, add or change records without technical setup.\n- Automations without code: send emails, update records or create tasks when something changes.\n\nReply any time with a question.\n\n{company}",
-   "subject": "Turn your spreadsheet into a working app"
+   "subject": "Turn your spreadsheet into a real app this week",
+   "body": "Hello {name},\n\nRunning the business on shared spreadsheets and forms? Tell us what you track and we will help you build your first app, no code needed.\n\nWhat you get:\n- Start from your sheet: import it and get screens, forms and lists made for you.\n- Works on phones: staff out and about update records with photos and signatures.\n- Everyone sees their part: choose who can view, add or change records, no setup headaches.\n- Automations with no code: send emails, update records or create tasks when something changes.\n\nReply with any question.\n\n{company}"
   }
  },
  {
@@ -231,8 +231,8 @@
   "key": "welcome",
   "title": "Welcome new customer",
   "body": {
-   "body": "Hello {name},\n\nWelcome to {company}. Your account is ready. Below you will find your onboarding plan, your support contact and our status page, so you know where to go if something looks wrong.\n\n{company}",
-   "subject": "Welcome to {company}"
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Your workspace is ready. Below are your getting-started steps, your support contact and our status page.\n\nEasiest first step: import the spreadsheet your team uses most.\n\n{company}"
   }
  },
  {
@@ -241,8 +241,8 @@
   "key": "win_back",
   "title": "Win back a lapsed customer",
   "body": {
-   "body": "Hello {name},\n\nIt has been a while since you last used the workspace. We have made changes since then, and your old setup may be easier to pick up than you think. Reply if you would like a quick walk through what is new.\n\n{company}",
-   "subject": "It has been a while, from {company}"
+   "subject": "Your workspace misses you",
+   "body": "Hello {name},\n\nIt has been a while since you built anything with {company}. We have added new templates and automations since then.\n\nIf the spreadsheets have crept back, reply and we will help you get going again.\n\n{company}"
   }
  },
  {
@@ -251,7 +251,7 @@
   "key": "thank_you_sms",
   "title": "Thank-you text",
   "body": {
-   "body": "{company}: thank you for building your apps with us, {name}. Reply here if you need anything."
+   "body": "{company}: thanks for joining, {name}. Reply here if you get stuck building."
   }
  },
  {
@@ -260,8 +260,8 @@
   "key": "first_touch",
   "title": "First touch to a lead",
   "body": {
-   "body": "Hello {name},\n\nI noticed {reason}. At {company} we work with small teams running on spreadsheets on exactly this. Would a short call this week be useful to see if it fits?\n\n{company}",
-   "subject": "A quick idea for {lead_company}"
+   "subject": "An idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} helps small teams swap shared spreadsheets for simple apps, without code. Would a short call this week help?\n\n{company}"
   }
  },
  {
@@ -270,8 +270,8 @@
   "key": "follow_up",
   "title": "Lead follow-up",
   "body": {
-   "body": "Hello {name},\n\nJust following up on my last note. If now is not the right time, reply and I will check back later. If someone else on your team looks after this, I would be glad to know who.\n\n{company}",
-   "subject": "Following up"
+   "subject": "Just checking in",
+   "body": "Hello {name},\n\nChecking in on my last email. If now is not the right time, reply and I will try again later.\n\n{company}"
   }
  },
  {
@@ -280,8 +280,8 @@
   "key": "newsletter",
   "title": "Monthly newsletter",
   "body": {
-   "body": "Hello {name},\n\nHere is what is new in the workspace this month: {news}.\n\nReply if you want help using any of it.\n\n{company}",
-   "subject": "What changed at {company} this month"
+   "subject": "New this month at {company}",
+   "body": "Hello {name},\n\nHere is what is new in your workspace this month: {news}.\n\nHappy building.\n\n{company}"
   }
  },
  {
@@ -290,8 +290,8 @@
   "key": "offer",
   "title": "Seasonal offer",
   "body": {
-   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Reply if you have questions about how it applies to your account.\n\n{company}",
-   "subject": "{offer_title} at {company}"
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nOffer ends {end_date}.\n\n{company}"
   }
  },
  {
@@ -309,8 +309,8 @@
   "key": "quote_follow",
   "title": "Quote follow-up",
   "body": {
-   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. If the scope or number of users needs to change, tell me and I will adjust it.\n\n{company}",
-   "subject": "Any questions about quote {quote_no}?"
+   "subject": "Questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nAny questions about quote {quote_no}? If you need more or fewer seats, I can change it.\n\n{company}"
   }
  },
  {
@@ -319,28 +319,28 @@
   "key": "quote_sent",
   "title": "Quote sent",
   "body": {
-   "body": "Hello {name},\n\nThank you for your time. Quote {quote_no} for {total} is attached, based on what we discussed. It is valid until {valid_until}.\n\nReply or click accept to go ahead, or tell me what you would like changed.\n\n{company}",
-   "subject": "Your quote from {company}"
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThanks for asking. Quote {quote_no} for {total} is attached and valid until {valid_until}. Reply or click accept to go ahead.\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "confirmed",
-  "title": "Booking confirmed",
+  "title": "Setup call booked",
   "body": {
-   "body": "Hello {name},\n\nYour build session is booked for {date} at {time}. Add it to your calendar with the link below. To move it, use the same link.\n\nIf colleagues should join, forward this to them.\n\n{company}",
-   "subject": "Your build session is booked for {date}"
+   "subject": "Your setup call is booked for {date}",
+   "body": "Hello {name},\n\nYour setup call is booked for {date} at {time}. Add it to your calendar with the link below, or use it to change the time.\n\nHave the spreadsheet you want to turn into an app open and ready.\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "no_show",
-  "title": "Missed booking",
+  "title": "Missed setup call",
   "body": {
-   "body": "Hello {name},\n\nWe had your build session booked for {time} today but could not connect with you. Would you like to pick another time?\n\n{company}",
-   "subject": "Sorry we missed you today"
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had a setup call with you at {time} today but did not catch you. Want to pick another time?\n\n{company}"
   }
  },
  {
@@ -349,18 +349,18 @@
   "key": "recall",
   "title": "Time to book again",
   "body": {
-   "body": "Hello {name},\n\nIt is time to book your next {service}. Pick a time that suits your team here: {link}\n\n{company}",
-   "subject": "Time to book your next {service}"
+   "subject": "Time for your next {service}",
+   "body": "Hello {name},\n\nReady for your next {service}? Book a time here: {link}\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "reminder",
-  "title": "Booking reminder",
+  "title": "Session reminder email",
   "body": {
-   "body": "Hello {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, reply to this email.\n\n{company}",
-   "subject": "Reminder: {service} on {date}"
+   "subject": "Reminder: {service} on {date}",
+   "body": "Hello {name},\n\nJust a reminder of your {service} on {date} at {time}.\n\nNeed to change it? Reply to this email.\n\n{company}"
   }
  },
  {
@@ -369,7 +369,7 @@
   "key": "reminder_24h",
   "title": "Reminder 24 hours before",
   "body": {
-   "body": "{company}: reminder, your build session is tomorrow at {time}. Reply C to confirm or R to rearrange."
+   "body": "{company}: your setup call is tomorrow at {time}. Reply C to confirm or R to rearrange."
   }
  },
  {
@@ -378,7 +378,7 @@
   "key": "reminder_2h",
   "title": "Reminder 2 hours before",
   "body": {
-   "body": "{company}: talk at {time} today for your build session."
+   "body": "{company}: talk at {time} today. Have your spreadsheet handy."
   }
  },
  {
@@ -387,8 +387,8 @@
   "key": "cancel",
   "title": "Cancellation confirmed",
   "body": {
-   "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. Export anything you need before then. We are sorry to see you go. If you have a moment, reply and tell us why.\n\n{company}",
-   "subject": "Your plan has been cancelled"
+   "subject": "Your plan has been cancelled",
+   "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. Export your records before then if you want to keep them.\n\nSorry to see you go. If you have a moment, reply and tell us why.\n\n{company}"
   }
  },
  {
@@ -397,8 +397,8 @@
   "key": "failed",
   "title": "Payment failed",
   "body": {
-   "body": "Hello {name},\n\nYour payment for {plan} did not go through. Please update your card here: {link}\n\nIf your card has changed or your finance team pays by another method, reply and we will help.\n\n{company}",
-   "subject": "We could not take your payment"
+   "subject": "Your payment did not go through",
+   "body": "Hello {name},\n\nWe could not take payment for your {plan} plan. Update your card here so your team keeps access: {link}\n\n{company}"
   }
  },
  {
@@ -407,8 +407,8 @@
   "key": "plan_change",
   "title": "Plan changed",
   "body": {
-   "body": "Hello {name},\n\nYour plan with {company} is now {plan} at {amount}.\n\nThank you for staying with us.\n\n{company}",
-   "subject": "Your {company} plan has changed"
+   "subject": "Your {company} plan has changed",
+   "body": "Hi {name},\n\nYour workspace is now on {plan} at {amount}. The new limits are already in place.\n\nThanks for staying with us.\n\n{company}"
   }
  },
  {
@@ -417,8 +417,8 @@
   "key": "renewal",
   "title": "Renewal notice",
   "body": {
-   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. You do not need to do anything. If you want to change it first, reply to this email.\n\n{company}",
-   "subject": "Your plan renews on {renewal_date}"
+   "subject": "Your plan renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. You do not need to do anything.\n\n{company}"
   }
  },
  {
@@ -427,8 +427,8 @@
   "key": "trial_ending",
   "title": "Trial ending",
   "body": {
-   "body": "Hello {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it carries on at {amount}. You do not need to do anything to keep it.\n\nIf you would rather not continue, you can cancel before then.\n\n{company}",
-   "subject": "Your trial ends on {end_date}"
+   "subject": "Your trial ends on {end_date}",
+   "body": "Hi {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it continues at {amount}, and your apps and records stay put. Nothing to do to keep them.\n\nIf you would rather not continue, cancel before then.\n\n{company}"
   }
  },
  {
@@ -437,7 +437,7 @@
   "key": "pack_message",
   "title": "Trial ending text",
   "body": {
-   "body": "{company}: your trial ends in {days} days. Pick a plan to keep your data and setup."
+   "body": "{company}: your trial ends in {days} days. Pick a plan to keep your workspace and records."
   }
  }
 ]

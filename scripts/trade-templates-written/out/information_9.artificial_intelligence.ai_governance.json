@@ -3,10 +3,10 @@
   "module_key": "accounting",
   "kind": "email",
   "key": "invoice_sent",
-  "title": "Invoice for AI governance work for your company",
+  "title": "Invoice for governance work",
   "body": {
    "subject": "Invoice {invoice_no} from {company}",
-   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, covering AI governance work for your company. It is due on {due_date}.\n\nYou can pay online with the link below. If a line on it does not match what we agreed, reply and we will look at it.\n\nThank you,\n{company}"
+   "body": "Hello {name},\n\nPlease find invoice {invoice_no} for {total}, due on {due_date}. It covers the governance and compliance support in your engagement.\n\nYou can pay online with the link below. Reply if your procurement team needs a PO number on it.\n\n{company}"
   }
  },
  {
@@ -15,51 +15,51 @@
   "key": "receipt",
   "title": "Payment received",
   "body": {
-   "subject": "Payment received, thank you",
-   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\nWork on your AI governance programme carries on as planned.\n\n{company}"
+   "subject": "Thank you, payment received",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}. Thank you.\n\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "reminder_1",
-  "title": "Friendly payment reminder",
+  "title": "Invoice due soon",
   "body": {
    "subject": "Reminder: invoice {invoice_no} is due",
-   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total}, for AI governance work for your company, is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "reminder_2",
-  "title": "Overdue invoice reminder",
+  "title": "Invoice overdue",
   "body": {
-   "subject": "Invoice {invoice_no} is now overdue",
-   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if something on the invoice needs fixing so we can sort it out quickly.\n\n{company}"
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if there is a problem with the invoice.\n\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "reminder_final",
-  "title": "Final notice before work pauses",
+  "title": "Final notice",
   "body": {
    "subject": "Final notice: invoice {invoice_no}",
-   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days, we will pause further governance work and may pass the debt to collection.\n\nIf there is a problem we do not know about, reply now and we will talk it through.\n\n{company}"
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days we will pause further work on your engagement and may pass the debt to collection.\n\nPlease reply now if something needs to be resolved first.\n\n{company}"
   }
  },
  {
   "module_key": "chat",
   "kind": "canned",
   "key": "common",
-  "title": "Quick replies for chat",
+  "title": "Saved replies",
   "body": {
    "replies": [
     "Thanks, I am looking into this now.",
-    "Could you send your engagement reference so I can find it?",
-    "Sorry about that. Here is what we will do next: ...",
-    "Good, that is sorted. Is there anything else on your AI governance programme you need?"
+    "Could you send your engagement number so I can check the file?",
+    "Sorry for the confusion. Here is what we will do: ...",
+    "Glad that is settled. Anything else on the inventory or policies?"
    ]
   }
  },
@@ -91,19 +91,19 @@
   "module_key": "chat",
   "kind": "sms",
   "key": "incident",
-  "title": "Incident update",
+  "title": "Service issue update",
   "body": {
-   "body": "{company}: we are fixing an issue affecting {service}. Your documents and records are not affected. Next update by {time}."
+   "body": "{company}: we are fixing an issue affecting {service}. Next update by {time}."
   }
  },
  {
   "module_key": "contracts",
   "kind": "email",
   "key": "renewal_due",
-  "title": "Agreement renewal coming up",
+  "title": "Engagement renewal coming up",
   "body": {
    "subject": "Your agreement renews on {renewal_date}",
-   "body": "Hello {name},\n\nYour agreement with {company} for your AI governance programme renews on {renewal_date}. If you want to change the scope, the review cycle or the contact details we hold, reply before then and we will update it.\n\n{company}"
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}. If you have added AI tools, entered new markets or had a policy question come up, reply before then and we will update the review plan.\n\n{company}"
   }
  },
  {
@@ -113,7 +113,7 @@
   "title": "Birthday greeting",
   "body": {
    "subject": "Happy birthday from {company}",
-   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. Thank you for working with us.\n\n{company}"
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. No questionnaires today.\n\n{company}"
   }
  },
  {
@@ -122,48 +122,48 @@
   "key": "review_ask",
   "title": "Ask for a review",
   "body": {
-   "subject": "Would you share how it went?",
-   "body": "Hello {name},\n\nWould you take a minute to write a short review of working with {company}? A line on how the inventory and policies have helped with clients and auditors is plenty. Other teams weighing up an AI project read these, and it helps a small business like ours a lot.\n\nThank you,\n{company}"
+   "subject": "Has the governance work helped?",
+   "body": "Hello {name},\n\nIf the inventory and policies we built have made client questionnaires or audits easier, would you write a short review? It helps other compliance leads choose, and it helps {company} too.\n\nThank you,\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_affected_person_notices_and_opt_outs",
-  "title": "Send: notice and opt-out record",
+  "title": "Send notice and opt-out record",
   "body": {
-   "subject": "Your AI notice and opt-out record from {company}",
-   "body": "Hello {name},\n\nHere is the record we hold of the notice you were given about an AI system, and your choice:\n\nPerson: {f:full_name}\nRecord type: {f:record_type}\nDate given: {f:given_on}\nOutcome: {f:outcome}\nPeople covered: {f:people_covered}\nChannel: {f:channel}\nExpires on: {f:expires_on}\n\nIf you want to change your choice, reply to this email.\n\n{company}"
+   "subject": "Notice and opt-out record from {company}",
+   "body": "Hello {name},\n\nHere is the notice and opt-out record held for this person:\n\nPerson: {f:full_name}\nRecord type: {f:record_type}\nDate given: {f:given_on}\nOutcome: {f:outcome}\nPeople covered: {f:people_covered}\nChannel: {f:channel}\nExpires on: {f:expires_on}\n\nPlease check the record is correct and reply if anything needs updating.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_ai_system_inventory",
-  "title": "Send: AI system inventory entry",
+  "title": "Send AI inventory entry",
   "body": {
-   "subject": "Your AI system inventory entry from {company}",
-   "body": "Hello {name},\n\nHere is the entry for this system in your AI inventory:\n\nSystem: {f:system_name}\nRisk tier: {f:risk_tier}\nOwner: {f:owner}\nModels used: {f:models_used}\n\nIf the owner or the models have changed, reply and we will update the inventory.\n\n{company}"
+   "subject": "AI inventory entry: {f:system_name}",
+   "body": "Hello {name},\n\nHere is the inventory entry for this AI system:\n\nSystem name: {f:system_name}\nRisk tier: {f:risk_tier}\nOwner: {f:owner}\nModels used: {f:models_used}\n\nPlease ask the owner to confirm the details are current. Reply if the system or its models have changed.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_model_impact_assessments",
-  "title": "Send: AI impact assessment",
+  "title": "Send impact assessment summary",
   "body": {
-   "subject": "Your AI impact assessment from {company}",
-   "body": "Hello {name},\n\nHere is a summary of the impact assessment for this AI system:\n\nSystem: {f:system_name}\nRemaining risk: {f:residual_risk}\nAssessment date: {f:assessment_date}\nRisks identified: {f:risks_identified}\n\nThe full assessment is in your pack. Reply if you want to go through it.\n\n{company}"
+   "subject": "Impact assessment: {f:system_name}",
+   "body": "Hello {name},\n\nHere is the summary of the impact assessment for this system:\n\nSystem name: {f:system_name}\nResidual risk: {f:residual_risk}\nAssessment date: {f:assessment_date}\nRisks identified: {f:risks_identified}\n\nResidual risk is the level left after the agreed controls. The full assessment sets out each risk and control. Reply with any questions.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_policy_exceptions",
-  "title": "Send: AI policy exception",
+  "title": "Send policy exception record",
   "body": {
-   "subject": "An AI policy exception from {company}",
-   "body": "Hello {name},\n\nHere are the details of an approved exception to your AI policy:\n\nSystem: {f:system_name}\nException: {f:exception}\nApproved by: {f:approved_by}\nDuration (days): {f:duration_days}\n\nWe will remind you before the exception runs out.\n\n{company}"
+   "subject": "Policy exception: {f:system_name}",
+   "body": "Hello {name},\n\nHere is the record of the approved policy exception:\n\nSystem name: {f:system_name}\nException: {f:exception}\nApproved by: {f:approved_by}\nDuration days: {f:duration_days}\n\nPlease note when the exception runs out, and reply if it needs reviewing before then.\n\n{company}"
   }
  },
  {
@@ -173,7 +173,7 @@
   "title": "Thank you after an engagement",
   "body": {
    "subject": "Thank you from {company}",
-   "body": "Hello {name},\n\nThank you for working with us on your AI governance. Your inventory, risk ratings and policies are in the final pack. If anything is not working the way you expected, reply and we will look at it.\n\n{company}"
+   "body": "Hello {name},\n\nThank you for your engagement with us. We hope your team finds the inventory and policies easy to keep up. If anything is unclear, reply any time.\n\n{company}"
   }
  },
  {
@@ -183,7 +183,7 @@
   "title": "Welcome, in your words",
   "body": {
    "subject": "Clear AI rules your clients and auditors can check",
-   "body": "Hello {name},\n\nFor leadership, legal and compliance leads at companies using AI in products or daily work. We map what you use, rate the risk and write the policies in plain language.\n\nWhat you get with us:\n- A full AI inventory: Every AI tool and feature in use, who owns it and what data it touches.\n- Risk ratings that make sense: Each use case rated against the rules that apply in [your markets], with reasons.\n- Policies staff will read: Short, practical policies for acceptable use, approval and incident handling.\n- Answers for client questionnaires: Reusable answers so sales is not stuck on every AI and security questionnaire.\n- An owner and a routine: A light review cycle so the inventory and policies stay current.\n\nReply any time with a question.\n\n{company}"
+   "body": "Hello {name},\n\nWe work with leadership, legal and compliance leads at companies using AI in products or day-to-day work. We map what you use, rate the risk and write the policies in plain language.\n\nWhat you get with us:\n- A full AI inventory: every AI tool and feature in use, who owns it and what data it touches.\n- Risk ratings that make sense: each use case rated against the rules that apply in [your markets], with reasons.\n- Policies staff will read: short policies for acceptable use, approval and incident handling.\n- Answers for client questionnaires: reusable responses for AI and security questionnaires.\n- An owner and a routine: a light review cycle so it all stays current.\n\nReply any time with a question.\n\n{company}"
   }
  },
  {
@@ -193,7 +193,7 @@
   "title": "Welcome new client",
   "body": {
    "subject": "Welcome to {company}",
-   "body": "Hello {name},\n\nWelcome to {company}. Your account is ready. First we list every AI tool and feature your company uses, with an owner for each. You will also find your onboarding plan, your support contact and our status page.\n\n{company}"
+   "body": "Hello {name},\n\nWelcome to {company}. Your account is ready. Below are your engagement plan, your contact here and our status page.\n\nWe will start by listing the AI tools and features your teams already use. Reply with any questions before kick-off.\n\n{company}"
   }
  },
  {
@@ -202,8 +202,8 @@
   "key": "win_back",
   "title": "Win back a past client",
   "body": {
-   "subject": "Checking in from {company}",
-   "body": "Hello {name},\n\nIt has been a while since we last worked together on your AI governance programme. Since then the rules on AI have moved on in several markets, and your inventory may need a refresh. If it would help to talk it through, reply and we will set up a short call.\n\n{company}"
+   "subject": "Is your AI inventory still current?",
+   "body": "Hello {name},\n\nIt has been a while since our last engagement. Most companies have added AI tools since then, and the rules keep moving.\n\nIf you would like a check that your inventory and policies are still up to date, reply and we can set up a short call.\n\n{company}"
   }
  },
  {
@@ -212,17 +212,17 @@
   "key": "thank_you_sms",
   "title": "Thank-you text",
   "body": {
-   "body": "{company}: thanks, {name}. Your governance pack is ready. Reply here if you need anything."
+   "body": "{company}: thank you for your engagement, {name}. Reply here with any questions."
   }
  },
  {
   "module_key": "discovery",
   "kind": "email",
   "key": "first_touch",
-  "title": "First note to a lead",
+  "title": "First touch to a lead",
   "body": {
    "subject": "A quick idea for {lead_company}",
-   "body": "Hello {name},\n\nI noticed {reason}. {company} maps the AI a company uses, rates the risk and writes clear policies that clients and auditors can check. Would a 20-minute call this week be useful to see if it fits?\n\n{company}"
+   "body": "Hello {name},\n\nI noticed {reason}. Companies at that point often get AI questions from clients and auditors before they have a clear inventory or policy.\n\n{company} maps what you use and writes the rules in plain language. Would a short call this week be useful?\n\n{company}"
   }
  },
  {
@@ -231,8 +231,8 @@
   "key": "follow_up",
   "title": "Lead follow-up",
   "body": {
-   "subject": "Following up",
-   "body": "Hello {name},\n\nFollowing up on my last note about clear AI rules your clients and auditors can check. If now is not the right time, reply and I will check back later in the quarter.\n\n{company}"
+   "subject": "Following up on AI governance",
+   "body": "Hello {name},\n\nFollowing up on my note about mapping your AI use and policies. If now is not the right time, reply and I will check back later.\n\n{company}"
   }
  },
  {
@@ -242,7 +242,7 @@
   "title": "Monthly newsletter",
   "body": {
    "subject": "News from {company} this month",
-   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf any of it is relevant to your AI policies or inventory, reply and we can talk about it.\n\n{company}"
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nReply if you would like to talk about how it affects your policies.\n\n{company}"
   }
  },
  {
@@ -252,7 +252,7 @@
   "title": "Seasonal offer",
   "body": {
    "subject": "{offer_title} at {company}",
-   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply if you would like to book an inventory refresh or policy review.\n\n{company}"
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}.\n\n{company}"
   }
  },
  {
@@ -268,9 +268,9 @@
   "module_key": "projects",
   "kind": "sms",
   "key": "pack_message",
-  "title": "Weekly status text",
+  "title": "Weekly status report",
   "body": {
-   "body": "{company}: this week's governance update: {summary}."
+   "body": "{company}: weekly status on your engagement: {summary}."
   }
  },
  {
@@ -279,8 +279,8 @@
   "key": "quote_follow",
   "title": "Quote follow-up",
   "body": {
-   "subject": "Any questions about your quote?",
-   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no} for AI governance support for your company. If the scope or phasing needs to change, tell me and I will adjust it.\n\n{company}"
+   "subject": "Any questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had questions about quote {quote_no}. We can start with the inventory and risk ratings and add policies later if that fits better.\n\n{company}"
   }
  },
  {
@@ -290,27 +290,27 @@
   "title": "Quote sent",
   "body": {
    "subject": "Your quote from {company}",
-   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached, for AI governance support for your company. It is valid until {valid_until}.\n\nReply or click accept to go ahead, or send us your questions first.\n\n{company}"
+   "body": "Hello {name},\n\nThank you for the kick-off conversation. Quote {quote_no} for {total} is attached and valid until {valid_until}. It sets out the scope and what you will receive.\n\nReply or click accept to go ahead.\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "confirmed",
-  "title": "Governance session confirmed",
+  "title": "Session confirmed",
   "body": {
-   "subject": "Your governance session is booked for {date}",
-   "body": "Hello {name},\n\nYour governance session with {company} is booked for {date} at {time}. It helps if someone from leadership, legal or compliance, and the main AI tool owners can join.\n\nAdd it to your calendar with the link below. To move it, use the same link.\n\n{company}"
+   "subject": "Your session is booked for {date}",
+   "body": "Hello {name},\n\nYour session with {company} is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "no_show",
-  "title": "Missed governance session",
+  "title": "Missed session",
   "body": {
    "subject": "We missed you today",
-   "body": "Hello {name},\n\nWe had your governance session booked for {time} today but could not reach you. Would you like to pick another time? Reply and we will send some options.\n\n{company}"
+   "body": "Hello {name},\n\nWe had you booked for {time} today. Would you like to book another time?\n\n{company}"
   }
  },
  {
@@ -320,17 +320,17 @@
   "title": "Time to book again",
   "body": {
    "subject": "Time to book your next {service}",
-   "body": "Dear {name},\n\nIt is time for your next {service}. We will update your AI inventory and check whether any risk ratings or policies need changing. Pick a time that suits you here: {link}\n\n{company}"
+   "body": "Hello {name},\n\nYour next {service} is due. New tools and changing rules mean the inventory needs a regular look. Book here: {link}\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "reminder",
-  "title": "Reminder email",
+  "title": "Session reminder email",
   "body": {
    "subject": "Reminder: {service} on {date}",
-   "body": "Dear {name},\n\nA reminder of your {service} with us on {date} at {time}. It helps if someone from leadership, legal or compliance, and the main AI tool owners can join.\n\nIf you need to move or cancel it, reply to this email.\n\n{company}"
+   "body": "Hello {name},\n\nThis is a reminder of your {service} on {date} at {time}. It helps if the owners of the AI systems we will discuss can attend.\n\nTo change or cancel, reply to this email.\n\n{company}"
   }
  },
  {
@@ -339,7 +339,7 @@
   "key": "reminder_24h",
   "title": "Reminder 24 hours before",
   "body": {
-   "body": "{company}: your governance session is tomorrow at {time}. Reply C to confirm or R to rearrange."
+   "body": "{company}: your session with us is tomorrow at {time}. Reply C to confirm or R to rearrange."
   }
  },
  {
@@ -348,7 +348,7 @@
   "key": "reminder_2h",
   "title": "Reminder 2 hours before",
   "body": {
-   "body": "{company}: see you at {time} today for your governance session."
+   "body": "{company}: speak to you at {time} today."
   }
  }
 ]

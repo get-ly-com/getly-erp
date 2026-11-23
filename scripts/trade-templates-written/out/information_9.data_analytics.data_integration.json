@@ -6,7 +6,7 @@
   "title": "Invoice for integration work",
   "body": {
    "subject": "Invoice {invoice_no} from {company}",
-   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, covering the integration build, connector costs and support for this period. It is due on {due_date}.\n\nYou can pay online with the link below. If your finance team needs a PO number on it, reply and we will reissue it.\n\nThank you,\n{company}"
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total} for the integration work this period. It is due on {due_date}.\n\nPay online with the link below. If you want each integration shown as its own line, reply and we will reissue it.\n\n{company}"
   }
  },
  {
@@ -15,8 +15,8 @@
   "key": "receipt",
   "title": "Payment received",
   "body": {
-   "subject": "Payment received, thank you",
-   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\n{company}"
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. {amount} arrived on {date} against invoice {invoice_no}. Your balance is now {balance}.\n\n{company}"
   }
  },
  {
@@ -25,8 +25,8 @@
   "key": "reminder_1",
   "title": "Invoice due soon",
   "body": {
-   "subject": "Reminder: invoice {invoice_no} is due",
-   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total} is due on {due_date}. If it is already in your payment run, thank you, and please ignore this note.\n\n{company}"
+   "subject": "Reminder: invoice {invoice_no}",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have paid already, thank you, and please ignore this.\n\n{company}"
   }
  },
  {
@@ -35,8 +35,8 @@
   "key": "reminder_2",
   "title": "Invoice overdue",
   "body": {
-   "subject": "Invoice {invoice_no} is now overdue",
-   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please arrange payment today, or reply if something needs fixing, such as a missing PO number or a connector line you want to query.\n\n{company}"
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is {days_overdue} days overdue. Please pay today, or reply if there is a problem with the invoice.\n\n{company}"
   }
  },
  {
@@ -46,7 +46,7 @@
   "title": "Final notice before work pauses",
   "body": {
    "subject": "Final notice: invoice {invoice_no}",
-   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will pause further work, including new integrations, mapping changes and sync support, and may pass the debt to collection.\n\nPlease reply now if there is a problem we can sort out first.\n\n{company}"
+   "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days we will pause further integration work and may pass the debt to collection.\n\nReply now if something needs sorting out first.\n\n{company}"
   }
  },
  {
@@ -56,10 +56,10 @@
   "title": "Integration team replies",
   "body": {
    "replies": [
-    "Thanks, I am checking the sync log for that record now.",
-    "Could you send the order, invoice or customer number that did not come through?",
-    "Sorry the sync failed. Here is what we will do next: ...",
-    "The record has synced and the systems match again. Anything else?"
+    "Thanks, I am checking the sync logs now.",
+    "Could you send your engagement number, or the order or record number that did not come through?",
+    "Sorry about the failed sync. Here is what we will do to fix it and resend the records: ...",
+    "Good, the records are flowing again. Anything else not matching between systems?"
    ]
   }
  },
@@ -67,7 +67,7 @@
   "module_key": "chat",
   "kind": "canned",
   "key": "trade_faq",
-  "title": "Questions about integration",
+  "title": "Questions about integrations",
   "body": {
    "replies": [
     "Which systems can you connect? [your supported systems]. Most systems with an API or file export can be linked.",
@@ -84,7 +84,7 @@
   "key": "auto_reply",
   "title": "Out-of-hours reply",
   "body": {
-   "body": "Thanks for contacting {company}. Our team is offline now and will reply when we open at {open_time}."
+   "body": "{company}: thanks for your message. We are closed now and will reply when we open at {open_time}."
   }
  },
  {
@@ -93,17 +93,17 @@
   "key": "incident",
   "title": "Sync issue update",
   "body": {
-   "body": "{company}: we are fixing a sync problem affecting {service}. Next update by {time}."
+   "body": "{company}: we are fixing a sync problem affecting {service}. Records are queued, not lost. Next update by {time}."
   }
  },
  {
   "module_key": "contracts",
   "kind": "email",
   "key": "renewal_due",
-  "title": "Integration support renewal",
+  "title": "Integration agreement renewal",
   "body": {
    "subject": "Your agreement renews on {renewal_date}",
-   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf you have added a shop, marketplace or new system this year, the integrations may need to change. Reply before then and we will check the scope still fits.\n\n{company}"
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf you have added a sales channel, changed a system or plan an upgrade, reply before then so we can include it.\n\n{company}"
   }
  },
  {
@@ -113,7 +113,7 @@
   "title": "Birthday greeting",
   "body": {
    "subject": "Happy birthday from {company}",
-   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. We hope everything in your day stays in sync.\n\n{company}"
+   "body": "Hello {name},\n\nHappy birthday from the team at {company}. We hope your day is in sync.\n\n{company}"
   }
  },
  {
@@ -122,8 +122,8 @@
   "key": "review_ask",
   "title": "Ask for a review",
   "body": {
-   "subject": "Would you write a short review?",
-   "body": "Hello {name},\n\nIf our integration work helped your team, would you take a minute to write a short review? Other business owners read them when choosing who should connect their systems. It helps a small firm like ours a lot.\n\nThank you,\n{company}"
+   "subject": "Has entering data once helped?",
+   "body": "Hello {name},\n\nIf your orders, stock and invoices now move between systems without retyping, would you write a short review of our work?\n\nIt helps other businesses with the same headache find us. It means a lot to a small firm.\n\n{company}"
   }
  },
  {
@@ -133,7 +133,7 @@
   "title": "Send: connector licence",
   "body": {
    "subject": "Your {f:connector} connector licence",
-   "body": "Hello {name},\n\nHere are the details of your connector licence:\n\nConnector: {f:connector}\nRenewal date: {f:renewal_date}\nInstances: {f:instances}\nAnnual cost: {f:annual_cost}\n\nIf you no longer need some instances, reply before the renewal date and we will adjust it.\n\n{company}"
+   "body": "Hello {name},\n\nHere are the connector licence details we hold for you:\n\nConnector: {f:connector}\nInstances: {f:instances}\nAnnual cost: {f:annual_cost}\nRenewal date: {f:renewal_date}\n\nIf the number of instances has changed, reply before the renewal date and we will update it.\n\n{company}"
   }
  },
  {
@@ -142,8 +142,8 @@
   "key": "send_interface_change_approvals",
   "title": "Send: interface change approval",
   "body": {
-   "subject": "Interface change approved: {f:interface}",
-   "body": "Hello {name},\n\nHere is the interface change we have approved:\n\nInterface: {f:interface}\nType: {f:type}\nChange date: {f:change_date}\nFields changed: {f:fields_changed}\nRegression tested: {f:regression_tested}\n\nIf the change date clashes with a busy period for you, reply and we will move it.\n\n{company}"
+   "subject": "Interface change: {f:interface}",
+   "body": "Hello {name},\n\nHere is the interface change we have recorded for approval:\n\nInterface: {f:interface}\nType: {f:type}\nChange date: {f:change_date}\nFields changed: {f:fields_changed}\nRegression tested: {f:regression_tested}\n\nPlease check the fields listed are the ones you expect to change. Reply if anything is not right.\n\n{company}"
   }
  },
  {
@@ -152,8 +152,8 @@
   "key": "send_partner_data_processing_records",
   "title": "Send: partner data processing record",
   "body": {
-   "subject": "Data processing record for {f:full_name}",
-   "body": "Hello {name},\n\nHere is the partner data processing record we hold:\n\nPartner: {f:full_name}\nConsent type: {f:consent_type}\nDate received: {f:received_on}\nStatus: {f:status}\nRecords covered: {f:records_covered}\nChannel: {f:channel}\nRenew by: {f:renew_by}\n\nIf anything is not right, reply to this email and we will correct it.\n\n{company}"
+   "subject": "Partner data processing record",
+   "body": "Hello {name},\n\nHere is the partner data processing record we hold:\n\nPartner: {f:full_name}\nConsent type: {f:consent_type}\nDate received: {f:received_on}\nStatus: {f:status}\nRecords covered: {f:records_covered}\nChannel: {f:channel}\nRenew by: {f:renew_by}\n\nIf any detail is wrong, reply and we will correct it.\n\n{company}"
   }
  },
  {
@@ -162,18 +162,18 @@
   "key": "send_partner_onboarding",
   "title": "Send: trading partner onboarding",
   "body": {
-   "subject": "Onboarding status for {f:partner}",
-   "body": "Hello {name},\n\nHere is where onboarding stands for this trading partner:\n\nPartner: {f:partner}\nStart date: {f:started}\nProtocol: {f:protocol}\nMessage types: {f:message_types}\nTesting complete: {f:tested}\nGo live date: {f:live}\n\nIf the partner needs other message types, reply before go-live so we can add them.\n\n{company}"
+   "subject": "Onboarding {f:partner}",
+   "body": "Hello {name},\n\nHere is where onboarding stands for your trading partner:\n\nPartner: {f:partner}\nStart date: {f:started}\nProtocol: {f:protocol}\nMessage types: {f:message_types}\nTesting complete: {f:tested}\nGo live date: {f:live}\n\nIf the message types or go-live date need to change, reply and we will update the plan.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "thank_you",
-  "title": "Thank you after an integration project",
+  "title": "Thank you after an integration",
   "body": {
    "subject": "Thank you from {company}",
-   "body": "Hello {name},\n\nThank you for working with us on your integration project. We hope orders, stock and invoices now flow between your systems without retyping.\n\nIf anything is unclear or not working as expected, reply any time.\n\n{company}"
+   "body": "Hello {name},\n\nThank you for having us connect your systems. We hope your team is spending less time copying data from one screen to another.\n\nIf a record ever goes missing between systems, reply any time and we will trace it.\n\n{company}"
   }
  },
  {
@@ -183,7 +183,7 @@
   "title": "Welcome, in your words",
   "body": {
    "subject": "Orders, stock and invoices in sync across every system",
-   "body": "Hello {name},\n\nWe work with businesses whose online shop, ERP, CRM and accounting do not talk to each other. We connect them so data is entered once and appears everywhere it is needed.\n\nWhat you get with us:\n- Orders flow on their own: online and marketplace orders pushed into your ERP and accounting.\n- Stock levels kept in line: stock synced across your shop, marketplaces and warehouse.\n- Customers and prices that match: one update reaches every system.\n- Errors flagged, not lost: failed syncs logged and alerted so nothing disappears.\n- Built to survive upgrades: integrations maintained when a connected system changes.\n\nReply any time with a question.\n\n{company}"
+   "body": "Hello {name},\n\nIf your online shop, ERP, CRM and accounting do not talk to each other, we connect them. Data is entered once and appears everywhere it is needed.\n\nWhat you get with us:\n- Orders flow automatically: online and marketplace orders pushed into your ERP and accounting.\n- Stock levels kept in line: stock synced across your shop, marketplaces and warehouse.\n- Customers and prices kept matching: one update to a customer or price reaches every system.\n- Errors flagged, not lost: failed syncs logged and alerted so nothing disappears.\n- Built to survive upgrades: integrations maintained when a connected system changes.\n\nReply any time if you have a question.\n\n{company}"
   }
  },
  {
@@ -193,7 +193,7 @@
   "title": "Welcome new client",
   "body": {
    "subject": "Welcome to {company}",
-   "body": "Hello {name},\n\nWelcome to {company}. Your account is ready. Below you will find your onboarding plan, the first systems and data we will connect, the name of your support contact and our status page.\n\nReply to this email with any questions before we start.\n\n{company}"
+   "body": "Hello {name},\n\nWelcome to {company}. Your account is ready. Below are your onboarding plan, your support contact and our status page, where you can see if a sync is delayed.\n\nWe start by mapping which data moves between which systems. Reply with any questions.\n\n{company}"
   }
  },
  {
@@ -202,8 +202,8 @@
   "key": "win_back",
   "title": "Win back a past client",
   "body": {
-   "subject": "Are your systems still talking to each other?",
-   "body": "Hello {name},\n\nIt has been a while since we last worked together. System upgrades, new marketplaces and changed fields can quietly break an integration, and staff end up retyping data again.\n\nIf you would like a fresh look, reply and we can set up a short call.\n\n{company}"
+   "subject": "Still retyping data anywhere?",
+   "body": "Hello {name},\n\nIt has been a while since your last project with us. Here is what is new at {company}.\n\nIf you have added a system or a sales channel and someone is copying data by hand again, reply and we can look at connecting it.\n\n{company}"
   }
  },
  {
@@ -212,7 +212,7 @@
   "key": "thank_you_sms",
   "title": "Thank-you text",
   "body": {
-   "body": "{company}: thank you for working with us on your integration project, {name}. Reply here if you need anything."
+   "body": "{company}: thanks for letting us connect your systems, {name}. Reply here if anything stops syncing."
   }
  },
  {
@@ -222,7 +222,7 @@
   "title": "First touch to a lead",
   "body": {
    "subject": "A quick idea for {lead_company}",
-   "body": "Hello {name},\n\nI noticed {reason}. That often means staff retype orders or stock between systems.\n\n{company} helps businesses like yours with this. Would a short call this week be useful?\n\n{company}"
+   "body": "Hello {name},\n\nI noticed {reason}. Businesses in that position often have someone retyping orders or stock figures between systems.\n\n{company} connects those systems so data is entered once. Would a short call this week be useful?\n\n{company}"
   }
  },
  {
@@ -231,8 +231,8 @@
   "key": "follow_up",
   "title": "Lead follow-up",
   "body": {
-   "subject": "Following up on my last note",
-   "body": "Hello {name},\n\nI am following up on my note about connecting your shop, ERP and accounting. If now is not the right time, reply and tell me when to check back.\n\n{company}"
+   "subject": "Following up on connecting your systems",
+   "body": "Hello {name},\n\nJust following up on my note about connecting your systems. If now is not the right time, reply and I will check back later.\n\n{company}"
   }
  },
  {
@@ -242,7 +242,7 @@
   "title": "Monthly newsletter",
   "body": {
    "subject": "News from {company} this month",
-   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf any of it is relevant to your integrations and you want to talk it through, reply to this email.\n\n{company}"
+   "body": "Hello {name},\n\nWhat is new at {company} this month: {news}.\n\nIf it affects a system you use, reply and we can talk about it.\n\n{company}"
   }
  },
  {
@@ -252,7 +252,7 @@
   "title": "Seasonal offer",
   "body": {
    "subject": "{offer_title} at {company}",
-   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply if you would like to talk about how it fits your integrations.\n\n{company}"
+   "body": "Hello {name},\n\n{offer_text}\n\nOffer ends {end_date}. Reply if you would like to discuss which integration it could apply to.\n\n{company}"
   }
  },
  {
@@ -268,9 +268,9 @@
   "module_key": "projects",
   "kind": "sms",
   "key": "pack_message",
-  "title": "Weekly integration project status",
+  "title": "Weekly integration status",
   "body": {
-   "body": "{company}: weekly status on your integration project: {summary}."
+   "body": "{company}: weekly status on your integrations: {summary}."
   }
  },
  {
@@ -280,7 +280,7 @@
   "title": "Quote follow-up",
   "body": {
    "subject": "Any questions about quote {quote_no}?",
-   "body": "Hello {name},\n\nI wanted to check whether you had questions about quote {quote_no}. If the scope needs to change, for example connecting orders first and stock later, tell me and I will revise it.\n\n{company}"
+   "body": "Hello {name},\n\nI wanted to check whether you had questions about quote {quote_no}. If you would like to start with one connection, such as shop to accounting, I can split it up.\n\n{company}"
   }
  },
  {
@@ -289,28 +289,28 @@
   "key": "quote_sent",
   "title": "Quote sent",
   "body": {
-   "subject": "Your quote from {company}",
-   "body": "Hello {name},\n\nThank you for your time on the call. Quote {quote_no} for {total} is attached and sets out the integration work we discussed. It is valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}"
+   "subject": "Your integration quote from {company}",
+   "body": "Hello {name},\n\nThank you for walking us through your systems. Quote {quote_no} for {total} is attached and lists each integration we mapped. It is valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "confirmed",
-  "title": "Integration review booked",
+  "title": "Mapping session booked",
   "body": {
-   "subject": "Your integration review is booked for {date}",
-   "body": "Hello {name},\n\nYour integration review with us is booked for {date} at {time}. Add it to your calendar with the link below. To change the time, use the same link.\n\nIf you can, list the systems involved and the data that is retyped today.\n\n{company}"
+   "subject": "Your session is booked for {date}",
+   "body": "Hello {name},\n\nYour mapping session is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\nIt helps to have someone on the call who knows each system.\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "no_show",
-  "title": "Missed meeting",
+  "title": "Missed session",
   "body": {
    "subject": "We missed you today",
-   "body": "Hello {name},\n\nWe had your integration review booked for {time} today but did not see you on the call. Would you like to pick another time? Reply and we will send some options.\n\n{company}"
+   "body": "Hello {name},\n\nWe had our session booked for {time} today but did not see you. Would you like to book another time?\n\n{company}"
   }
  },
  {
@@ -320,17 +320,17 @@
   "title": "Time to book again",
   "body": {
    "subject": "Time to book your next {service}",
-   "body": "Dear {name},\n\nIt is time to book your next {service}. A short review checks failed syncs and upcoming system upgrades. Choose a time that suits you here: {link}\n\n{company}"
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Connected systems get upgraded, and a check now avoids broken syncs later. Book a time here: {link}\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "reminder",
-  "title": "Meeting reminder email",
+  "title": "Session reminder email",
   "body": {
    "subject": "Reminder: {service} on {date}",
-   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. If you can, list the systems involved and the data that is retyped today.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+   "body": "Dear {name},\n\nA reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
   }
  },
  {
@@ -339,7 +339,7 @@
   "key": "reminder_24h",
   "title": "Reminder 24 hours before",
   "body": {
-   "body": "{company}: reminder of your integration review tomorrow at {time}. Reply C to confirm or R to rearrange."
+   "body": "{company}: your session with us is tomorrow at {time}. Reply C to confirm or R to rearrange."
   }
  },
  {
@@ -348,7 +348,7 @@
   "key": "reminder_2h",
   "title": "Reminder 2 hours before",
   "body": {
-   "body": "{company}: speak to you at {time} today for your integration review."
+   "body": "{company}: we will see you at {time} today."
   }
  }
 ]

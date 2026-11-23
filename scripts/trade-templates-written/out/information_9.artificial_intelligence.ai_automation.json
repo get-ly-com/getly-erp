@@ -3,10 +3,10 @@
   "module_key": "accounting",
   "kind": "email",
   "key": "invoice_sent",
-  "title": "Invoice for your process automation work",
+  "title": "Invoice for automation work",
   "body": {
    "subject": "Invoice {invoice_no} from {company}",
-   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, covering your process automation work. It is due on {due_date}.\n\nYou can pay online with the link below. If a line on it does not match what we agreed, reply and we will look at it.\n\nThank you,\n{company}"
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached, due on {due_date}. It covers the process review, automation build and support in our agreement.\n\nYou can pay online with the link below. Reply if your accounts team needs a PO number on it.\n\n{company}"
   }
  },
  {
@@ -16,50 +16,50 @@
   "title": "Payment received",
   "body": {
    "subject": "Payment received, thank you",
-   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\nWork on your process automations carries on as planned.\n\n{company}"
+   "body": "Hello {name},\n\nThank you. {amount} reached us on {date} against invoice {invoice_no}. Your balance is now {balance}.\n\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "reminder_1",
-  "title": "Friendly payment reminder",
+  "title": "Invoice due soon",
   "body": {
    "subject": "Reminder: invoice {invoice_no} is due",
-   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total}, for your process automation work, is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} is due on {due_date}. If it is already in your payment run, thank you, and please ignore this.\n\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "reminder_2",
-  "title": "Overdue invoice reminder",
+  "title": "Invoice overdue",
   "body": {
    "subject": "Invoice {invoice_no} is now overdue",
-   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if something on the invoice needs fixing so we can sort it out quickly.\n\n{company}"
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is {days_overdue} days overdue. Please pay today, or reply if something on the invoice is not right.\n\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "reminder_final",
-  "title": "Final notice before work pauses",
+  "title": "Final notice",
   "body": {
    "subject": "Final notice: invoice {invoice_no}",
-   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days, we will pause your automations and further build work and may pass the debt to collection.\n\nIf there is a problem we do not know about, reply now and we will talk it through.\n\n{company}"
+   "body": "Hello {name},\n\nInvoice {invoice_no} ({total}) is still unpaid. Unless it is paid within 7 days we will pause further work on your automations and may pass the debt to collection.\n\nReply now if there is a problem to sort out first.\n\n{company}"
   }
  },
  {
   "module_key": "chat",
   "kind": "canned",
   "key": "common",
-  "title": "Quick replies for chat",
+  "title": "Saved replies",
   "body": {
    "replies": [
-    "Thanks, I am looking into this now.",
-    "Could you send your account reference or process name so I can find it?",
-    "Sorry about that. Here is what we will do next: ...",
-    "Good, that is sorted. Is there anything else on your process automations you need?"
+    "Thanks, I am looking at the automation now.",
+    "Could you send your subscription number and the document or request that got stuck?",
+    "Sorry for the hold-up. Here is what we will do: ...",
+    "Good, it is flowing again. Anything else?"
    ]
   }
  },
@@ -72,7 +72,7 @@
    "replies": [
     "Do we have to change our software? Usually not. We connect to what you already run where it allows. [your supported systems]",
     "What does a review cost? [your review price]. Build work is quoted per process after the review.",
-    "Who looks after the automations? We can support them on [your support plan], or train your staff to own them.",
+    "Who maintains the automations? We can support them on [your support plan], or train your staff to own them.",
     "Is our data used to train AI models? We choose providers and settings where your data is not used for training, where the provider offers that. [your data policy]",
     "How fast is the first automation? Typically [your typical timeline] after the review, depending on system access."
    ]
@@ -84,16 +84,16 @@
   "key": "auto_reply",
   "title": "Out-of-hours reply",
   "body": {
-   "body": "Thanks for your message to {company}. We are closed now and will reply when we open at {open_time}."
+   "body": "Thanks for contacting {company}. We are offline now and will reply when we open at {open_time}."
   }
  },
  {
   "module_key": "chat",
   "kind": "sms",
   "key": "incident",
-  "title": "Incident update",
+  "title": "Automation incident update",
   "body": {
-   "body": "{company}: we are fixing an issue affecting {service}. Items waiting will be processed once it is fixed, so nothing is lost. Next update by {time}."
+   "body": "{company}: we are fixing an issue affecting {service}. Items may queue for a person to check. Next update by {time}."
   }
  },
  {
@@ -103,7 +103,7 @@
   "title": "Agreement renewal coming up",
   "body": {
    "subject": "Your agreement renews on {renewal_date}",
-   "body": "Hello {name},\n\nYour agreement with {company} for your process automations renews on {renewal_date}. If you want to change the scope, the processes automated, who handles exceptions or the contact details we hold, reply before then and we will update it.\n\n{company}"
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}. If there are more processes you want automated, or one you no longer need, reply before then and we will update the scope.\n\n{company}"
   }
  },
  {
@@ -113,7 +113,7 @@
   "title": "Birthday greeting",
   "body": {
    "subject": "Happy birthday from {company}",
-   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. Thank you for working with us.\n\n{company}"
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. We hope the paperwork takes care of itself today.\n\n{company}"
   }
  },
  {
@@ -122,68 +122,68 @@
   "key": "review_ask",
   "title": "Ask for a review",
   "body": {
-   "subject": "Would you share how it went?",
-   "body": "Hello {name},\n\nWould you take a minute to write a short review of working with {company}? A line on the hours the automations have saved your team, and how the work went, is plenty. Other teams weighing up an AI project read these, and it helps a small business like ours a lot.\n\nThank you,\n{company}"
+   "subject": "Has the automation saved your team time?",
+   "body": "Hello {name},\n\nIf your team is spending less time re-keying invoices and forms, would you write a short review? It helps other finance and operations teams decide, and it helps {company} too.\n\nThank you,\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_automation_exceptions",
-  "title": "Send: automation exception",
+  "title": "Send exception summary",
   "body": {
-   "subject": "An automation exception from {company}",
-   "body": "Hello {name},\n\nThese items could not be processed automatically and went to a person. Here are the details:\n\nProcess: {f:process}\nCause: {f:cause}\nDate: {f:exception_date}\nItems: {f:items}\nHandled by a person: {f:handled_by_human}\n\nIf this cause keeps coming up, reply and we will change the flow to handle it.\n\n{company}"
+   "subject": "Automation exception from {company}",
+   "body": "Hello {name},\n\nThe automation passed some items to a person. Here are the details:\n\nProcess: {f:process}\nCause: {f:cause}\nException date: {f:exception_date}\nItems: {f:items}\nHandled by human: {f:handled_by_human}\n\nIf this cause keeps appearing, reply and we will look at fixing it at the source.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_automation_service_contracts",
-  "title": "Send: automation service contract",
+  "title": "Send service contract details",
   "body": {
-   "subject": "Your automation service contract with {company}",
-   "body": "Hello {name},\n\nHere is a summary of your automation service contract as we hold it on file:\n\nClient: {f:client}\nContract type: {f:contract_type}\nContract value: {f:contract_value}\nStart date: {f:starts_on}\nRenewal date: {f:renewal_date}\nBreak notice: {f:break_notice}\nSigned copy held: {f:signed_copy}\nKey terms: {f:key_terms}\n\nIf any of this looks wrong, reply and we will correct it.\n\n{company}"
+   "subject": "Your service contract details from {company}",
+   "body": "Hello {name},\n\nHere is a summary of your automation service contract with us:\n\nClient: {f:client}\nContract type: {f:contract_type}\nContract value: {f:contract_value}\nStart date: {f:starts_on}\nRenewal date: {f:renewal_date}\nBreak notice: {f:break_notice}\nSigned copy held: {f:signed_copy}\nKey terms: {f:key_terms}\n\nPlease check it against your signed copy and reply if anything differs.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_document_extraction_runs",
-  "title": "Send: document reading run",
+  "title": "Send document run summary",
   "body": {
-   "subject": "Your document reading run from {company}",
-   "body": "Hello {name},\n\nHere is how the latest batch of documents went through the automation:\n\nDocument type: {f:document_type}\nRun date: {f:run_date}\nDocuments: {f:documents}\nProcessed with no manual touch (%): {f:straight_through_percent}\n\nIf any of this looks wrong, reply and we will correct it.\n\n{company}"
+   "subject": "Document run results from {company}",
+   "body": "Hello {name},\n\nHere are the results of this document run:\n\nDocument type: {f:document_type}\nRun date: {f:run_date}\nDocuments: {f:documents}\nStraight through (%): {f:straight_through_percent}\n\nStraight through means the document was read and posted with no one needing to touch it. The rest went to your team to check.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_hours_saved_tracking",
-  "title": "Send: hours saved report",
+  "title": "Send hours saved summary",
   "body": {
-   "subject": "Hours your automation saved this month, from {company}",
-   "body": "Hello {name},\n\nHere is how much staff time your automation saved this month:\n\nClient: {f:client}\nProcess: {f:process}\nMonth: {f:month}\nHours saved: {f:hours_saved}\n\nIf your team's own count is different, reply and we will check the figures together.\n\n{company}"
+   "subject": "Hours saved in {f:month}",
+   "body": "Hello {name},\n\nHere is the time your automation saved this month:\n\nClient: {f:client}\nProcess: {f:process}\nMonth: {f:month}\nHours saved: {f:hours_saved}\n\nIf your team's own sense of the time saved is different, reply and we will compare how we measure it.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_process_automation_candidates",
-  "title": "Send: process automation shortlist",
+  "title": "Send automation candidate",
   "body": {
-   "subject": "A process worth automating, from {company}",
-   "body": "Hello {name},\n\nFrom our review, here is a process we scored for automation:\n\nProcess: {f:process_name}\nMonthly volume: {f:monthly_volume}\nMinutes per item: {f:handle_minutes}\nAutomation score: {f:automation_score}\nSelected: {f:selected}\n\nReply if you want to talk through the score or move this process up the list.\n\n{company}"
+   "subject": "Automation candidate: {f:process_name}",
+   "body": "Hello {name},\n\nHere is how this process scored in our review:\n\nProcess name: {f:process_name}\nMonthly volume: {f:monthly_volume}\nHandle minutes: {f:handle_minutes}\nAutomation score: {f:automation_score}\nSelected: {f:selected}\n\nReply if the volume or handling time does not match what your team sees.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "thank_you",
-  "title": "Thank you after go-live",
+  "title": "Thank you after subscribing",
   "body": {
    "subject": "Thank you from {company}",
-   "body": "Hello {name},\n\nThank you for automating your processes with us. If an item gets stuck or a field is read wrongly, send it to us and we will fix the flow. If anything is not working the way you expected, reply and we will look at it.\n\n{company}"
+   "body": "Hello {name},\n\nThank you for your subscription. We hope your invoices and forms are moving through without the re-keying. If anything gets stuck, reply and we will look at it.\n\n{company}"
   }
  },
  {
@@ -193,7 +193,7 @@
   "title": "Welcome, in your words",
   "body": {
    "subject": "Stop paying people to copy data between systems",
-   "body": "Hello {name},\n\nFor finance, operations and admin teams who re-key invoices, orders and forms every day. We review your processes and show where automation pays back first, without replacing the tools you like.\n\nWhat you get with us:\n- Documents read for you: Invoices, purchase orders and forms are read with AI and the fields pushed into your system for a quick check.\n- Approvals that chase themselves: Requests go to the right person with reminders, so nothing waits in an inbox.\n- Exceptions flagged, not hidden: When the AI is unsure, the item goes to a person with the reason shown.\n- Flows you can see and change: You get a map of each automation and who owns it, so it never becomes a black box.\n\nReply any time with a question.\n\n{company}"
+   "body": "Hello {name},\n\nWe work with finance, operations and admin teams who re-key invoices, orders and forms every day. We review your processes and show where automation pays back first, without replacing the tools you like.\n\nWhat you get with us:\n- Documents read for you: invoices, purchase orders and forms read with AI and the fields pushed into your system for a quick check.\n- Approvals that chase themselves: requests go to the right person, with reminders.\n- Exceptions flagged, not hidden: when the AI is unsure, the item goes to a person with the reason shown.\n- Flows you can see and change: a map of each automation and who owns it.\n\nReply any time with a question.\n\n{company}"
   }
  },
  {
@@ -203,7 +203,7 @@
   "title": "Welcome new customer",
   "body": {
    "subject": "Welcome to {company}",
-   "body": "Hello {name},\n\nWelcome to {company}. Your account is ready. First we map the processes your team repeats every day and pick the one that pays back first. You will also find your onboarding plan, your support contact and our status page.\n\n{company}"
+   "body": "Hello {name},\n\nWelcome to {company}. Your account is ready. Below are your onboarding plan, your support contact and our status page.\n\nWe will start with the process review, so please let us know who handles your invoices and forms today. Reply with any questions.\n\n{company}"
   }
  },
  {
@@ -212,8 +212,8 @@
   "key": "win_back",
   "title": "Win back a past customer",
   "body": {
-   "subject": "Checking in from {company}",
-   "body": "Hello {name},\n\nIt has been a while since we last worked together on your process automations. Since then we have improved document reading and the way exceptions are routed to staff. If it would help to talk it through, reply and we will set up a short call.\n\n{company}"
+   "subject": "Back to re-keying invoices?",
+   "body": "Hello {name},\n\nIt has been a while since your subscription with {company} ended. If your team is copying data between systems by hand again, we would be glad to review your processes afresh.\n\nReply and we can set up a short call.\n\n{company}"
   }
  },
  {
@@ -222,17 +222,17 @@
   "key": "thank_you_sms",
   "title": "Thank-you text",
   "body": {
-   "body": "{company}: thanks, {name}. Your automation is live. Reply here if you need anything."
+   "body": "{company}: thanks for subscribing, {name}. Reply here if a document or approval gets stuck."
   }
  },
  {
   "module_key": "discovery",
   "kind": "email",
   "key": "first_touch",
-  "title": "First note to a lead",
+  "title": "First touch to a lead",
   "body": {
    "subject": "A quick idea for {lead_company}",
-   "body": "Hello {name},\n\nI noticed {reason}. {company} automates the copying of invoices, orders and forms between systems, without replacing the tools a team already uses. Would a 20-minute call this week be useful to see if it fits?\n\n{company}"
+   "body": "Hello {name},\n\nI noticed {reason}. Teams like yours often spend hours each week typing invoices and forms into one system from another.\n\n{company} automates that and flags the unsure cases to a person. Would a short call this week be useful?\n\n{company}"
   }
  },
  {
@@ -241,8 +241,8 @@
   "key": "follow_up",
   "title": "Lead follow-up",
   "body": {
-   "subject": "Following up",
-   "body": "Hello {name},\n\nFollowing up on my last note about automating the data entry your team does every day. If now is not the right time, reply and I will check back later in the quarter.\n\n{company}"
+   "subject": "Following up on your manual data entry",
+   "body": "Hello {name},\n\nI am following up on my note about automating your invoice and form handling. If now is not the time, reply and tell me when to check back.\n\n{company}"
   }
  },
  {
@@ -252,7 +252,7 @@
   "title": "Monthly newsletter",
   "body": {
    "subject": "News from {company} this month",
-   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf any of it is relevant to your processes or automations, reply and we can talk about it.\n\n{company}"
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nReply if you would like any of it added to your automations.\n\n{company}"
   }
  },
  {
@@ -262,7 +262,7 @@
   "title": "Seasonal offer",
   "body": {
    "subject": "{offer_title} at {company}",
-   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply if you would like to automate another process.\n\n{company}"
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}.\n\n{company}"
   }
  },
  {
@@ -280,8 +280,8 @@
   "key": "quote_follow",
   "title": "Quote follow-up",
   "body": {
-   "subject": "Any questions about your quote?",
-   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no} for automating your processes. If the scope or phasing needs to change, tell me and I will adjust it.\n\n{company}"
+   "subject": "Any questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to see if you had any questions about quote {quote_no}. We can start with the one process that pays back fastest and add others later.\n\n{company}"
   }
  },
  {
@@ -291,27 +291,27 @@
   "title": "Quote sent",
   "body": {
    "subject": "Your quote from {company}",
-   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached, for automating your processes. It is valid until {valid_until}.\n\nReply or click accept to go ahead, or send us your questions first.\n\n{company}"
+   "body": "Hello {name},\n\nThank you for walking us through your processes. Quote {quote_no} for {total} is attached and valid until {valid_until}. It lists the processes we will automate and how exceptions will reach your team.\n\nReply or click accept to go ahead.\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "confirmed",
-  "title": "Process review confirmed",
+  "title": "Call confirmed",
   "body": {
-   "subject": "Your process review is booked for {date}",
-   "body": "Hello {name},\n\nYour process review with {company} is booked for {date} at {time}. Please bring someone who does the process every day, and a few real examples of the documents involved.\n\nAdd it to your calendar with the link below. To move it, use the same link.\n\n{company}"
+   "subject": "Your call is booked for {date}",
+   "body": "Hello {name},\n\nYour call with {company} is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "no_show",
-  "title": "Missed process review",
+  "title": "Missed call",
   "body": {
    "subject": "We missed you today",
-   "body": "Hello {name},\n\nWe had your process review booked for {time} today but could not reach you. Would you like to pick another time? Reply and we will send some options.\n\n{company}"
+   "body": "Hello {name},\n\nWe had a call booked with you at {time} today. Would you like to pick another time?\n\n{company}"
   }
  },
  {
@@ -321,17 +321,17 @@
   "title": "Time to book again",
   "body": {
    "subject": "Time to book your next {service}",
-   "body": "Dear {name},\n\nIt is time for your next {service}. We will look at exceptions and hours saved since the last review and pick the next process. Pick a time that suits you here: {link}\n\n{company}"
+   "body": "Hello {name},\n\nIt is time for your next {service}. Processes and suppliers change, so a regular check keeps the automations accurate. Book here: {link}\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "reminder",
-  "title": "Reminder email",
+  "title": "Call reminder email",
   "body": {
    "subject": "Reminder: {service} on {date}",
-   "body": "Dear {name},\n\nA reminder of your {service} with us on {date} at {time}. Please bring someone who does the process every day, and a few real examples of the documents involved.\n\nIf you need to move or cancel it, reply to this email.\n\n{company}"
+   "body": "Hello {name},\n\nA reminder of your {service} on {date} at {time}. If your team has examples of documents that needed fixing by hand, bring a few along.\n\nTo change or cancel, reply to this email.\n\n{company}"
   }
  },
  {
@@ -340,7 +340,7 @@
   "key": "reminder_24h",
   "title": "Reminder 24 hours before",
   "body": {
-   "body": "{company}: your process review is tomorrow at {time}. Reply C to confirm or R to rearrange."
+   "body": "{company}: your call with us is tomorrow at {time}. Reply C to confirm or R to rearrange."
   }
  },
  {
@@ -349,7 +349,7 @@
   "key": "reminder_2h",
   "title": "Reminder 2 hours before",
   "body": {
-   "body": "{company}: see you at {time} today for your process review."
+   "body": "{company}: speak to you at {time} today."
   }
  },
  {
@@ -359,7 +359,7 @@
   "title": "Cancellation confirmed",
   "body": {
    "subject": "Your plan has been cancelled",
-   "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. Your automations run until then. We will hand over the flow maps so your team knows what changes. If you have a moment, reply and tell us why you are leaving. It helps us improve.\n\n{company}"
+   "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. Automations will stop running after that date. If you have a moment, reply and tell us why you are leaving.\n\n{company}"
   }
  },
  {
@@ -369,7 +369,7 @@
   "title": "Payment failed",
   "body": {
    "subject": "We could not take your payment",
-   "body": "Hello {name},\n\nYour payment for {plan} did not go through. Please update your card here so your automations keeps running: {link}\n\n{company}"
+   "body": "Hello {name},\n\nYour payment for {plan} did not go through. Please update your card here: {link}\n\n{company}"
   }
  },
  {
@@ -379,7 +379,7 @@
   "title": "Plan changed",
   "body": {
    "subject": "Your {company} plan has changed",
-   "body": "Hi {name},\n\nYour plan with {company} is now {plan} at {amount}. The processes and volumes covered follow the new plan from today.\n\nThank you for staying with us.\n\n{company}"
+   "body": "Hello {name},\n\nYour plan with {company} is now {plan} at {amount}. Thank you for staying with us.\n\n{company}"
   }
  },
  {
@@ -389,7 +389,7 @@
   "title": "Renewal notice",
   "body": {
    "subject": "Your plan renews on {renewal_date}",
-   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. You do not need to do anything. Reply before then if you want to change it.\n\n{company}"
+   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. No action needed.\n\n{company}"
   }
  },
  {
@@ -399,7 +399,7 @@
   "title": "Trial ending",
   "body": {
    "subject": "Your trial ends on {end_date}",
-   "body": "Hi {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it carries on at {amount}, and you do not need to do anything to keep it.\n\nDuring the trial, watch the exceptions queue so you can see what the automation handles and what it passes to staff. If you would rather not continue, you can cancel before then.\n\n{company}"
+   "body": "Hello {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it continues at {amount}, and you do not need to do anything to keep it.\n\nIf you would rather not continue, cancel before then.\n\n{company}"
   }
  },
  {
@@ -408,7 +408,7 @@
   "key": "pack_message",
   "title": "Trial ending text",
   "body": {
-   "body": "{company}: your automation trial ends in {days} days. Pick a plan to keep your automations running."
+   "body": "{company}: your trial ends in {days} days. Pick a plan to keep your automations and data."
   }
  }
 ]

@@ -3,50 +3,50 @@
   "module_key": "accounting",
   "kind": "email",
   "key": "invoice_sent",
-  "title": "Invoice for actuarial work",
+  "title": "Fee invoice sent",
   "body": {
    "subject": "Invoice {invoice_no} from {company}",
-   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, for the actuarial work set out in our engagement letter. It is due on {due_date}.\n\nYou can pay online with the link below. If you need a purchase order number added, reply and we will reissue it.\n\nThank you,\n{company}"
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached, due on {due_date}. It covers the actuarial work set out in our engagement letter.\n\nYou can pay online with the link below. If you need a purchase order number on it, or a line does not match the scope, reply and we will sort it out.\n\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "receipt",
-  "title": "Payment received",
+  "title": "Payment receipt",
   "body": {
    "subject": "Payment received, thank you",
-   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\n{company}"
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your account balance is now {balance}.\n\nPlease pass this to your finance team for their records.\n\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "reminder_1",
-  "title": "Friendly payment reminder",
+  "title": "Payment reminder (friendly)",
   "body": {
    "subject": "Reminder: invoice {invoice_no} is due",
-   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf it has already gone through your payment run, thank you, and please ignore this.\n\n{company}"
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf it is already in your payment run, thank you, and please ignore this.\n\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "reminder_2",
-  "title": "Invoice overdue",
+  "title": "Payment reminder (overdue)",
   "body": {
    "subject": "Invoice {invoice_no} is now overdue",
-   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please arrange payment today, or reply if it is held up in approval or there is a query on the fee.\n\n{company}"
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease arrange payment today. If there is a query on the work billed, reply and we will go through it.\n\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "reminder_final",
-  "title": "Final payment notice",
+  "title": "Final notice",
   "body": {
    "subject": "Final notice: invoice {invoice_no}",
-   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will pause further work on the engagement and may pass the debt to collection.\n\nPlease reply now if there is a problem we can help resolve.\n\n{company}"
+   "body": "Hello {name},\n\nWe have still not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days we will pause further work and may pass the debt to collection. If something is holding it up, reply now so we can resolve it.\n\n{company}"
   }
  },
  {
@@ -56,10 +56,10 @@
   "title": "Saved replies",
   "body": {
    "replies": [
-    "Thanks, I am checking this with the engagement team now.",
-    "Could you send your engagement number so I can find the file?",
-    "Sorry for the delay. Here is where the work stands and what happens next: ...",
-    "Glad that is sorted. Is there anything else on the engagement?"
+    "Thanks, I am looking into this now and will come back to you shortly.",
+    "Could you send your engagement number so I can check?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Glad that is sorted. Anything else on the project?"
    ]
   }
  },
@@ -67,13 +67,13 @@
   "module_key": "chat",
   "kind": "canned",
   "key": "trade_faq",
-  "title": "Client questions answered",
+  "title": "Answers to common actuarial questions",
   "body": {
    "replies": [
-    "What does a project cost? It depends on scope and data quality. We send a fixed or capped fee proposal after the scoping call.",
-    "How long does it take? It depends on the work. We agree a timeline in the scope before we start.",
+    "What does a project cost? Fees depend on scope and data quality. We send a fixed or capped proposal after the scoping call.",
+    "How long does it take? It depends on the work. We agree a timeline in the scope.",
     "Who signs the report? The responsible actuary, who holds [your qualifications].",
-    "Do you work with smaller firms? Yes. We work with [your client types].",
+    "Do you work with smaller firms? Yes, [your client types].",
     "How do you protect our data? [Your data security arrangements]."
    ]
   }
@@ -84,17 +84,17 @@
   "key": "auto_reply",
   "title": "Out-of-hours reply",
   "body": {
-   "body": "{company}: thanks for your message. Our actuaries are out of the office now and will reply when we open at {open_time}."
+   "body": "{company}: thanks for your message. Our office is closed now. We will reply when we open at {open_time}."
   }
  },
  {
   "module_key": "contracts",
   "kind": "email",
   "key": "renewal_due",
-  "title": "Agreement renewal coming up",
+  "title": "Retainer renewal coming up",
   "body": {
-   "subject": "Your agreement renews on {renewal_date}",
-   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}. If the scope, reporting dates or contacts need to change for the coming year, reply before then and we will update it.\n\n{company}"
+   "subject": "Your agreement with us renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour actuarial services agreement with {company} renews on {renewal_date}.\n\nIf you expect changes in scope, such as a new valuation cycle, IFRS 17 work or a capital review, reply before then and we will update the terms with you.\n\n{company}"
   }
  },
  {
@@ -111,10 +111,10 @@
   "module_key": "crm",
   "kind": "email",
   "key": "review_ask",
-  "title": "Ask for a testimonial",
+  "title": "Ask for a review",
   "body": {
-   "subject": "How did the engagement go?",
-   "body": "Hello {name},\n\nWould you take a minute to say what it was like working with {company}? A short testimonial helps other finance and risk teams decide, and it means a lot to a small firm.\n\nThank you,\n{company}"
+   "subject": "Would you review {company}?",
+   "body": "Hello {name},\n\nWould you take a minute to write a short review of {company}? Finance and risk leaders choosing an actuarial adviser like to hear how we scoped and delivered the work.\n\nThank you, it helps a small firm a lot.\n\n{company}"
   }
  },
  {
@@ -123,18 +123,18 @@
   "key": "send_actuarial_engagement_terms",
   "title": "Send: engagement letter summary",
   "body": {
-   "subject": "Your engagement terms from {company}",
-   "body": "Hello {name},\n\nHere is a summary of the engagement letter we agreed:\n\nClient: {f:client}\nWork: {f:work}\nReliance and liability limits: {f:reliance_limits}\nSigned on: {f:signed_on}\nFee: {f:fee}\n\nPlease check the scope and reliance terms. If anything differs from what you expected, reply before work starts.\n\n{company}"
+   "subject": "Your engagement terms with {company}",
+   "body": "Hello {name},\n\nHere is a summary of the engagement letter:\n\nClient: {f:client}\nWork: {f:work}\nReliance and liability limits: {f:reliance_limits}\nSigned on: {f:signed_on}\nFee: {f:fee}\n\nThe signed letter governs the work. If this summary differs from your copy, reply and we will check.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_client_data_processing",
-  "title": "Send: data processing agreement",
+  "title": "Send: data processing agreement details",
   "body": {
-   "subject": "Your data processing agreement from {company}",
-   "body": "Hello {name},\n\nHere are the details of how we process your data on this engagement:\n\nClient: {f:client}\nData: {f:data}\nPseudonymised: {f:pseudonymised}\nDPA signed on: {f:dpa_signed}\nAgreements: {f:records}\n\nIf any of this is wrong, or your data protection officer needs more detail, reply and we will help.\n\n{company}"
+   "subject": "Your data processing agreement",
+   "body": "Hello {name},\n\nHere are the details of the data processing agreement for this work:\n\nClient: {f:client}\nData: {f:data}\nPseudonymised: {f:pseudonymised}\nDPA signed on: {f:dpa_signed}\nAgreements: {f:records}\n\nPlease send data only through the agreed secure route. Reply if anything here is wrong.\n\n{company}"
   }
  },
  {
@@ -143,8 +143,8 @@
   "key": "send_cpd_records",
   "title": "Send: CPD record",
   "body": {
-   "subject": "Your CPD record from {company}",
-   "body": "Hello {name},\n\nHere is the CPD record we hold:\n\nActuary: {f:actuary}\nTopic: {f:topic}\nCompleted on: {f:completed}\nHours: {f:hours}\n\nIf the hours or topic are not right, reply and we will correct the record.\n\n{company}"
+   "subject": "CPD record for {f:actuary}",
+   "body": "Hello {name},\n\nHere is the CPD record we hold:\n\nActuary: {f:actuary}\nTopic: {f:topic}\nCompleted on: {f:completed}\nHours: {f:hours}\n\nIf the hours or topic are wrong, reply and we will update the record.\n\n{company}"
   }
  },
  {
@@ -153,8 +153,8 @@
   "key": "send_experience_studies",
   "title": "Send: experience study summary",
   "body": {
-   "subject": "Your experience study from {company}",
-   "body": "Hello {name},\n\nHere is a summary of the experience study we completed:\n\nClient: {f:client}\nStudy: {f:study}\nCompleted on: {f:completed}\nLives studied: {f:lives_studied}\n\nThe full report sets out the method and assumptions. Reply if you would like us to walk your team through it.\n\n{company}"
+   "subject": "Your experience study: {f:study}",
+   "body": "Hello {name},\n\nThe experience study is complete. Here is a summary:\n\nClient: {f:client}\nStudy: {f:study}\nCompleted on: {f:completed}\nLives studied: {f:lives_studied}\n\nThe full report follows separately. Reply if you would like to go through the findings on a call.\n\n{company}"
   }
  },
  {
@@ -163,8 +163,8 @@
   "key": "send_pension_valuations",
   "title": "Send: pension valuation summary",
   "body": {
-   "subject": "Your scheme valuation summary from {company}",
-   "body": "Hello {name},\n\nHere are the headline results of the scheme valuation:\n\nScheme: {f:scheme}\nValued on: {f:valued}\nLiabilities: {f:liabilities}\nAssets: {f:assets}\nFunding level %: {f:funding_level_pct}\n\nThe full report explains the assumptions behind these figures. Reply if the trustees would like a meeting to go through it.\n\n{company}"
+   "subject": "Valuation results for {f:scheme}",
+   "body": "Hello {name},\n\nHere are the headline results of the scheme valuation:\n\nScheme: {f:scheme}\nValued on: {f:valued}\nLiabilities: {f:liabilities}\nAssets: {f:assets}\nFunding level %: {f:funding_level_pct}\n\nThe full report and assumptions follow separately. Reply if you would like us to present the results to the trustees.\n\n{company}"
   }
  },
  {
@@ -173,8 +173,8 @@
   "key": "send_pricing_studies",
   "title": "Send: pricing study summary",
   "body": {
-   "subject": "Your pricing study from {company}",
-   "body": "Hello {name},\n\nHere is a summary of the pricing study we delivered:\n\nClient: {f:client}\nLine of business: {f:line_of_business}\nDelivered on: {f:delivered}\nRate change %: {f:rate_change_pct}\n\nReply if you would like to discuss the indicated rate change before it goes to your pricing committee.\n\n{company}"
+   "subject": "Pricing study results",
+   "body": "Hello {name},\n\nThe pricing study has been delivered. Here is the summary:\n\nClient: {f:client}\nLine of business: {f:line_of_business}\nDelivered on: {f:delivered}\nRate change %: {f:rate_change_pct}\n\nThe report explains the method and data limits. Reply with any questions before you take it to committee.\n\n{company}"
   }
  },
  {
@@ -184,7 +184,7 @@
   "title": "Thank you after an engagement",
   "body": {
    "subject": "Thank you from {company}",
-   "body": "Hello {name},\n\nThank you for working with {company} on this engagement. We hope the report and the way we ran the work were what you expected.\n\nIf the board or regulator comes back with questions, reply any time and we will help.\n\n{company}"
+   "body": "Hello {name},\n\nThank you for working with us on this engagement. We hope the report and board summary gave you what you needed.\n\nIf anything was not as you expected, reply any time and we will look at it.\n\n{company}"
   }
  },
  {
@@ -194,7 +194,7 @@
   "title": "Welcome, in your words",
   "body": {
    "subject": "Numbers your board and regulator can rely on",
-   "body": "Hello {name},\n\nWe work with CFOs, chief risk officers and HR leaders at insurers, MGAs, pension schemes and employers. Share your project outline and we will send a clear scope and fee proposal. There is no obligation.\n\nWhat you get with us:\n- Scope agreed up front: deliverables, data and deadlines fixed before work starts.\n- Methods explained for the board: a short summary alongside the technical report, written for directors.\n- Data checked early: we flag gaps in claims or member data at the start, not the end.\n- Work we cover: reserving, pricing, capital modelling, IFRS 17 and employee benefit valuations, as in [your service list].\n\nReply any time with a question.\n\n{company}"
+   "body": "Hello {name},\n\nWe work with CFOs, chief risk officers and HR leaders at insurers, MGAs, pension schemes and employers. Share your project outline and we will send a clear scope and fee proposal. There is no obligation.\n\nWhat we do for you:\n- Scope agreed up front: deliverables, data and deadlines fixed before work starts.\n- Methods explained for the board: short summaries alongside the technical report, written for directors.\n- Data checks early: we flag gaps in claims or member data at the start, not the end.\n- Work we cover: reserving, pricing, capital modelling, IFRS 17 and employee benefit valuations, as [your service list].\n\nReply any time with a question.\n\n{company}"
   }
  },
  {
@@ -204,17 +204,17 @@
   "title": "Welcome new client",
   "body": {
    "subject": "Welcome to {company}",
-   "body": "Dear {name},\n\nThank you for choosing {company}. Your signed engagement letter and our data request are attached. Please send the data in the format listed so we can start on time.\n\nIf you have a question about the work, reply to this email or call {phone}.\n\n{company}"
+   "body": "Dear {name},\n\nThank you for choosing {company}. Your engagement letter and data request list are attached.\n\nIf you have questions about the scope or the data, reply to this email or call {phone}.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "win_back",
-  "title": "Check in with a past client",
+  "title": "Win back a former client",
   "body": {
-   "subject": "Any actuarial work coming up?",
-   "body": "Hello {name},\n\nIt has been a while since our last engagement together. If you have a valuation, reserving review or pricing study coming up, we would be glad to help again.\n\nReply and we can arrange a short scoping call.\n\n{company}"
+   "subject": "Your next actuarial review, {name}?",
+   "body": "Hello {name},\n\nIt has been a while since our last engagement together. If a valuation, reserving review or pricing study is coming up, we would be glad to scope it with you.\n\nJust reply to this email.\n\n{company}"
   }
  },
  {
@@ -223,17 +223,17 @@
   "key": "thank_you_sms",
   "title": "Thank-you text",
   "body": {
-   "body": "{company}: thank you for the engagement, {name}. Reply here if any questions come up on the report."
+   "body": "{company}: thanks for working with us on the engagement, {name}. Reply here if you need anything."
   }
  },
  {
   "module_key": "discovery",
   "kind": "email",
   "key": "first_touch",
-  "title": "First note to a lead",
+  "title": "First touch to a lead",
   "body": {
    "subject": "Actuarial support for {lead_company}",
-   "body": "Hello {name},\n\nI noticed {reason}. {company} helps insurers, schemes and employers with reserving, pricing and valuations, explained in plain terms for the board.\n\nWould a short call this week be useful?\n\n{company}"
+   "body": "Hello {name},\n\nI noticed {reason}. {company} carries out reserving, pricing and valuation work, with a board summary alongside every technical report.\n\nWould a short call this week be useful?\n\n{company}"
   }
  },
  {
@@ -242,8 +242,8 @@
   "key": "follow_up",
   "title": "Lead follow-up",
   "body": {
-   "subject": "Following up",
-   "body": "Hello {name},\n\nJust following up on my last note. If now is not the right time, reply and I will check back after your next reporting date.\n\n{company}"
+   "subject": "Following up on actuarial support",
+   "body": "Hello {name},\n\nFollowing up on my last note. If now is not the right time, reply with when your next valuation or review is due and I will check back then.\n\n{company}"
   }
  },
  {
@@ -252,8 +252,8 @@
   "key": "newsletter",
   "title": "Monthly newsletter",
   "body": {
-   "subject": "Actuarial update from {company}",
-   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf any of it affects your next valuation or reporting cycle, reply and we can talk it through.\n\n{company}"
+   "subject": "Actuarial notes from {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf you would like to discuss what this means for your book or scheme, reply to this email.\n\n{company}"
   }
  },
  {
@@ -263,7 +263,7 @@
   "title": "Seasonal offer",
   "body": {
    "subject": "{offer_title} at {company}",
-   "body": "Hello {name},\n\n{offer_text}\n\nThis applies to engagements agreed before {end_date}. Reply if you would like a scoping call.\n\n{company}"
+   "body": "Hello {name},\n\n{offer_text}\n\nThis ends on {end_date}. Reply if you would like a scoping call.\n\n{company}"
   }
  },
  {
@@ -281,7 +281,7 @@
   "key": "pack_message",
   "title": "Weekly status report",
   "body": {
-   "body": "{company}: weekly status on your engagement: {summary}."
+   "body": "{company}: weekly engagement status: {summary}. Reply with any questions."
   }
  },
  {
@@ -291,17 +291,17 @@
   "title": "Proposal follow-up",
   "body": {
    "subject": "Any questions about proposal {quote_no}?",
-   "body": "Hello {name},\n\nI wanted to check whether you had any questions about our fee proposal {quote_no}. If the scope or timing needs adjusting to fit your reporting dates, tell me and I will revise it.\n\n{company}"
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about proposal {quote_no}. We can adjust the scope, phasing or deliverables if that suits your timetable better.\n\n{company}"
   }
  },
  {
   "module_key": "revenue",
   "kind": "email",
   "key": "quote_sent",
-  "title": "Fee proposal sent",
+  "title": "Proposal sent",
   "body": {
-   "subject": "Your fee proposal from {company}",
-   "body": "Hello {name},\n\nThank you for the scoping call. Our proposal {quote_no} for {total} is attached and is valid until {valid_until}. It sets out the scope, data we need and deliverables.\n\nReply or click accept to go ahead.\n\n{company}"
+   "subject": "Your proposal from {company}",
+   "body": "Hello {name},\n\nThank you for the scoping call. Proposal {quote_no} for {total} is attached and is valid until {valid_until}. It sets out the deliverables, data needed and timeline.\n\nReply or click accept to go ahead.\n\n{company}"
   }
  },
  {
@@ -310,8 +310,8 @@
   "key": "confirmed",
   "title": "Meeting confirmed",
   "body": {
-   "subject": "Your meeting is booked for {date}",
-   "body": "Hello {name},\n\nYour meeting with {company} is booked for {date} at {time}. Add it to your calendar with the link below. Use the same link if you need to change it.\n\n{company}"
+   "subject": "Our meeting is booked for {date}",
+   "body": "Hello {name},\n\nOur meeting is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
   }
  },
  {
@@ -321,7 +321,7 @@
   "title": "Missed meeting",
   "body": {
    "subject": "Sorry we missed you today",
-   "body": "Hello {name},\n\nWe had a meeting booked with you for {time} today but did not manage to connect. Would you like to pick another time?\n\n{company}"
+   "body": "Hello {name},\n\nWe had a meeting booked for {time} today but did not manage to connect. Would you like to set another time?\n\n{company}"
   }
  },
  {
@@ -331,17 +331,17 @@
   "title": "Time to book again",
   "body": {
    "subject": "Time to book your next {service}",
-   "body": "Dear {name},\n\nIt is time to plan your next {service}. Book a time for a scoping call here: {link}\n\n{company}"
+   "body": "Dear {name},\n\nIt is time for your next {service}. Book a time that suits you here: {link}\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "reminder",
-  "title": "Meeting reminder email",
+  "title": "Appointment reminder email",
   "body": {
    "subject": "Reminder: {service} on {date}",
-   "body": "Dear {name},\n\nThis is a reminder of your {service} with {company} on {date} at {time}.\n\nIf you need to change or cancel it, please reply to this email.\n\n{company}"
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
   }
  },
  {
@@ -350,7 +350,7 @@
   "key": "reminder_24h",
   "title": "Reminder 24 hours before",
   "body": {
-   "body": "{company}: reminder of your meeting with our actuaries tomorrow at {time}. Reply C to confirm or R to rearrange."
+   "body": "{company}: reminder of our meeting tomorrow at {time}. Reply C to confirm or R to rearrange."
   }
  },
  {
@@ -368,7 +368,7 @@
   "key": "renewal_sms",
   "title": "Renewal reminder",
   "body": {
-   "body": "{company}: your agreement renews on {renewal_date}. Reply if the scope or dates need to change."
+   "body": "{company}: your agreement with us renews on {renewal_date}. Reply if the scope of work has changed."
   }
  }
 ]

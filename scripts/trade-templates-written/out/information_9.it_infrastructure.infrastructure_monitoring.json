@@ -6,7 +6,7 @@
   "title": "Invoice sent",
   "body": {
    "subject": "Invoice {invoice_no} from {company}",
-   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, due on {due_date}. It covers monitoring for this period and any setup work listed.\n\nYou can pay online with the link below. If a line does not match your monitoring contract, reply and we will check it.\n\nThank you,\n{company}"
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached and due on {due_date}. It covers your monitoring service and any setup or tuning work listed on it.\n\nYou can pay online with the link below. If the number of monitored hosts looks wrong, reply and we will check it.\n\n{company}"
   }
  },
  {
@@ -15,8 +15,8 @@
   "key": "receipt",
   "title": "Payment received",
   "body": {
-   "subject": "Payment received, thank you",
-   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. The balance on your account is now {balance}.\n\nKeep this email for your accounts team.\n\n{company}"
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\nPlease keep this email for your records.\n\n{company}"
   }
  },
  {
@@ -26,7 +26,7 @@
   "title": "Payment reminder (friendly)",
   "body": {
    "subject": "Reminder: invoice {invoice_no} is due",
-   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total} is due on {due_date}. It covers monitoring for this period and any setup work listed.\n\nIf your accounts team has already paid it, thank you, and please ignore this.\n\n{company}"
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this.\n\n{company}"
   }
  },
  {
@@ -36,7 +36,7 @@
   "title": "Invoice overdue",
   "body": {
    "subject": "Invoice {invoice_no} is now overdue",
-   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease arrange payment today. If something on the invoice needs fixing, such as a missing PO number or a device count you want to query, reply and we will sort it before we chase again.\n\n{company}"
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today. If there is a problem with the invoice, reply and tell us so we can sort it out.\n\n{company}"
   }
  },
  {
@@ -46,7 +46,7 @@
   "title": "Final notice",
   "body": {
    "subject": "Final notice: invoice {invoice_no}",
-   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause setup work and alert tuning and may pass the debt to collection. If there is a problem we do not know about, reply now so we can deal with it first.\n\n{company}"
+   "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause further work on your monitoring and may pass the debt to collection. Please pay or reply today.\n\n{company}"
   }
  },
  {
@@ -56,10 +56,10 @@
   "title": "Saved replies",
   "body": {
    "replies": [
-    "Thanks, I am looking into this now and will come back to you shortly.",
-    "Could you send the host name or alert ID so I can check?",
-    "Sorry for the trouble. Here is what we will do: ...",
-    "Good, that is sorted. Is there anything else on your account I can help with?"
+    "Thanks, I am looking at the dashboards now and will come back to you shortly.",
+    "Could you send me the host or service name and the time the alert fired?",
+    "Sorry for the noise. Here is what we will do: ...",
+    "Good, that alert is cleared and tuned. Is anything else firing that should not be?"
    ]
   }
  },
@@ -70,7 +70,7 @@
   "title": "Answers to common questions",
   "body": {
    "replies": [
-    "Do we have to replace our current tools? Not always. We build on what you have if it is fit, and only suggest a change when it saves you time.",
+    "Do we have to replace our current tools? Not always. We can build on what you have if it is fit, and only suggest a change when it saves you time.",
     "Can you watch our systems out of hours? That depends on [your support hours]. We can also hand alerts to your own on-call team.",
     "Is there any obligation if I ask? No. You get a review of your monitoring gaps and decide whether to fix them with us.",
     "Which areas do you cover? We monitor systems in [your service area] and in the cloud. Tell us where your systems run and we will confirm."
@@ -83,7 +83,7 @@
   "key": "auto_reply",
   "title": "Out-of-hours reply",
   "body": {
-   "body": "{company}: thanks for your message. Our monitoring team is closed now and will reply when we open at {open_time}."
+   "body": "{company}: thanks for your message. We are closed now and will reply when we open at {open_time}."
   }
  },
  {
@@ -92,7 +92,7 @@
   "key": "incident",
   "title": "Incident update",
   "body": {
-   "body": "{company}: we are working on an issue affecting {service}. Next update by {time}."
+   "body": "{company}: we are looking into an alert affecting {service}. Next update by {time}."
   }
  },
  {
@@ -101,17 +101,17 @@
   "key": "pack_message",
   "title": "Ticket resolved",
   "body": {
-   "body": "{company}: ticket {ref} is resolved. If the problem comes back, reply here and we will reopen it."
+   "body": "{company}: ticket {ref} is resolved and the alert has cleared. Reply if it fires again."
   }
  },
  {
   "module_key": "contracts",
   "kind": "email",
   "key": "renewal_due",
-  "title": "Monitoring contract renewal coming up",
+  "title": "Monitoring renewal coming up",
   "body": {
-   "subject": "Your monitoring contract renews on {renewal_date}",
-   "body": "Hello {name},\n\nYour monitoring contract with {company} renews on {renewal_date}.\n\nIf you want to change anything before then, such as adding hosts, cloud services or out-of-hours alert cover, reply to this email and we will go through it with you.\n\n{company}"
+   "subject": "Your monitoring service renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour monitoring agreement with {company} renews on {renewal_date}.\n\nIf you have added servers, sites or cloud services, reply before then so we can make sure they are covered.\n\n{company}"
   }
  },
  {
@@ -121,7 +121,7 @@
   "title": "Birthday greeting",
   "body": {
    "subject": "Happy birthday from {company}",
-   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. We hope you get a quiet day with nothing to fix.\n\n{company}"
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday.\n\n{company}"
   }
  },
  {
@@ -130,18 +130,18 @@
   "key": "review_ask",
   "title": "Ask for a review",
   "body": {
-   "subject": "How has {company} been for you?",
-   "body": "Hello {name},\n\nWould you take two minutes to write a short review of {company}? Tell other IT teams how the monitoring setup went for you.\n\nHonest reviews help a small business a lot, and they show us what to improve.\n\n{company}"
+   "subject": "How is your monitoring working?",
+   "body": "Hello {name},\n\nWould you take a minute to write a short review of the monitoring we set up for you? Other IT teams read them when choosing who to trust, and it helps us a lot.\n\nThank you,\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_monitoring_service_contracts",
-  "title": "Send: monitoring contract",
+  "title": "Send: monitoring agreement",
   "body": {
-   "subject": "Your monitoring contract with {company}",
-   "body": "Hello {name},\n\nHere is a summary of your monitoring contract:\n\nClient: {f:party}\nContract type: {f:contract_type}\nContract value: {f:contract_value}\nStart date: {f:starts_on}\nEnd date: {f:ends_on}\nNotice period: {f:notice_period}\nSigned copy held: {f:signed_copy}\nService levels: {f:service_levels}\n\nPlease check this against your signed copy. If anything differs, reply and we will correct it.\n\n{company}"
+   "subject": "Your monitoring service agreement",
+   "body": "Hello {name},\n\nHere is a summary of your monitoring service agreement:\n\nClient: {f:party}\nContract type: {f:contract_type}\nContract value: {f:contract_value}\nStart date: {f:starts_on}\nEnd date: {f:ends_on}\nNotice period: {f:notice_period}\nSigned copy held: {f:signed_copy}\nService levels: {f:service_levels}\n\nIf any of this does not match your signed copy, reply and we will check it.\n\n{company}"
   }
  },
  {
@@ -151,7 +151,7 @@
   "title": "Thank you after setup",
   "body": {
    "subject": "Thank you from {company}",
-   "body": "Hello {name},\n\nThank you for choosing us to watch your systems. Your dashboards are live and alerts now go to the right people.\n\nIf anything was not as you expected, reply to this email and we will look at it.\n\n{company}"
+   "body": "Hello {name},\n\nThank you for choosing us for your monitoring. We hope the alerts are fewer and more useful already.\n\nIf an alert seems noisy or something was missed, reply any time and we will tune it.\n\n{company}"
   }
  },
  {
@@ -161,27 +161,27 @@
   "title": "Welcome, in your words",
   "body": {
    "subject": "Hear about outages before your users call you",
-   "body": "Hello {name},\n\nWe work with IT and operations teams buried in alerts or blind to failures. We review your current monitoring and set up alerts that point to the cause.\n\nWhat you get with us:\n- Fewer alerts, each one useful: thresholds and grouping are tuned so one incident sends one alert, not fifty.\n- Servers, network and cloud in one view: hosts, switches, links and cloud services on one dashboard.\n- Alerts routed to whoever is on call: rotas and escalation make sure someone owns each alert, day or night.\n- Trends before they become outages: disk, memory and capacity trends warn you weeks ahead.\n\nReply any time with a question.\n\n{company}"
+   "body": "Hello {name},\n\nWe work with IT and operations teams who are buried in alerts or blind to failures. We review your current monitoring and set up alerts that point to the cause.\n\nWhat you get with us:\n- Fewer alerts, each one useful: thresholds and grouping are tuned so one incident sends one alert, not fifty.\n- Servers, network and cloud in one view: hosts, switches, links and cloud services on one dashboard instead of five tools.\n- Alerts routed to whoever is on call: rotas and escalation make sure someone owns each alert, day or night.\n- Trends before they become outages: disk, memory and capacity trends warn you weeks ahead.\n\nReply any time if you have a question.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "welcome",
-  "title": "Welcome new Client",
+  "title": "Welcome new client",
   "body": {
    "subject": "Welcome to {company}",
-   "body": "Hello {name},\n\nWelcome to {company}. Your account is set up. Your onboarding plan starts with a review of what you monitor today, and we will share your dashboard and status page links.\n\nSave our support contact somewhere your team can find it.\n\n{company}"
+   "body": "Hello {name},\n\nWelcome to {company}. Your account is ready.\n\nNext we will send your onboarding plan, which starts with a list of what you monitor today and who should get alerts, plus your support contact and our status page.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "win_back",
-  "title": "Win back a lapsed Client",
+  "title": "Win back a lapsed client",
   "body": {
-   "subject": "It has been a while, {name}",
-   "body": "Hello {name},\n\nIt has been a while since we worked together. If you are drowning in alerts again, or found out about an outage from your users, we can review your monitoring.\n\nIf something put you off last time, reply and tell us. We read every answer.\n\n{company}"
+   "subject": "Are your alerts still telling you the truth?",
+   "body": "Hello {name},\n\nIt has been a while since we last worked on your monitoring. Systems change, and alerts that were tuned a year ago can drift into noise or go quiet.\n\nIf you would like a fresh review, reply and we will set one up.\n\n{company}"
   }
  },
  {
@@ -190,7 +190,7 @@
   "key": "thank_you_sms",
   "title": "Thank-you text",
   "body": {
-   "body": "{company}: thanks, {name}. Your monitoring is live and alerts are routed. Reply here if you need anything."
+   "body": "{company}: thanks, {name}. Your monitoring work is complete. Reply here if an alert does not look right."
   }
  },
  {
@@ -199,8 +199,8 @@
   "key": "first_touch",
   "title": "First touch to a lead",
   "body": {
-   "subject": "A quick idea for {lead_company}",
-   "body": "Hello {name},\n\nI noticed {reason}. {company} sets up monitoring for servers, networks and cloud services, with alerts that point to the cause.\n\nWould a short call this week be useful? If it is not a priority right now, just say so.\n\n{company}"
+   "subject": "Monitoring at {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} sets up monitoring that warns you before users notice, with alerts that point to the cause.\n\nWould a short call this week be useful?\n\n{company}"
   }
  },
  {
@@ -209,8 +209,8 @@
   "key": "follow_up",
   "title": "Lead follow-up",
   "body": {
-   "subject": "Following up on my last note",
-   "body": "Hello {name},\n\nFollowing up on my last email about your monitoring and alerting. If now is not the right time, reply and I will check back in a few months.\n\n{company}"
+   "subject": "Following up",
+   "body": "Hello {name},\n\nJust following up on my last note about your monitoring. If now is not the right time, reply and I will check back later.\n\n{company}"
   }
  },
  {
@@ -219,7 +219,7 @@
   "key": "arrived",
   "title": "Engineer arrived",
   "body": {
-   "body": "{company}: {technician} has arrived on site for your site visit."
+   "body": "{company}: {technician} has arrived on site."
   }
  },
  {
@@ -228,7 +228,7 @@
   "key": "done",
   "title": "Job done, rate us",
   "body": {
-   "body": "{company}: your site visit is finished. Thank you, {name}. How did we do? {link}"
+   "body": "{company}: today's monitoring work is done. Thank you, {name}. How did we do? {link}"
   }
  },
  {
@@ -237,7 +237,7 @@
   "key": "on_way",
   "title": "Engineer on the way",
   "body": {
-   "body": "{company}: {technician} is on the way for your site visit and should arrive around {eta}."
+   "body": "{company}: {technician} is on the way and should arrive around {eta}."
   }
  },
  {
@@ -246,8 +246,8 @@
   "key": "newsletter",
   "title": "Monthly newsletter",
   "body": {
-   "subject": "What is new at {company} this month",
-   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf an alert keeps firing for no reason, reply and we will tune it.\n\n{company}"
+   "subject": "Monitoring news from {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf an alert keeps waking someone up for no reason, reply and we will look at it.\n\n{company}"
   }
  },
  {
@@ -257,7 +257,7 @@
   "title": "Seasonal offer",
   "body": {
    "subject": "{offer_title} at {company}",
-   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends on {end_date}. Reply to this email to book a monitoring review.\n\n{company}"
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply to this email to find out more.\n\n{company}"
   }
  },
  {
@@ -276,7 +276,7 @@
   "title": "Quote follow-up",
   "body": {
    "subject": "Any questions about quote {quote_no}?",
-   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. We can change what is monitored or out-of-hours cover.\n\n{company}"
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}.\n\nWe can change which systems are covered or the hours we watch them so it fits what you need.\n\n{company}"
   }
  },
  {
@@ -285,18 +285,18 @@
   "key": "quote_sent",
   "title": "Quote sent",
   "body": {
-   "subject": "Your quote from {company}",
-   "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} is attached and is valid until {valid_until}. It lists the systems covered and how alerts are routed.\n\nReply or click accept to go ahead.\n\n{company}"
+   "subject": "Your monitoring quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nIt lists the systems we will monitor and how alerts will reach your team. Reply or click accept to go ahead.\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "confirmed",
-  "title": "Booking confirmed",
+  "title": "Session confirmed",
   "body": {
-   "subject": "Your monitoring review is booked for {date}",
-   "body": "Hello {name},\n\nYour monitoring review is booked for {date} at {time}. Please have a list of your key systems ready.\n\nAdd it to your calendar with the link below. To change the time, use the same link.\n\n{company}"
+   "subject": "Your session is booked for {date}",
+   "body": "Hello {name},\n\nYour monitoring session is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
   }
  },
  {
@@ -305,8 +305,8 @@
   "key": "no_show",
   "title": "Missed booking",
   "body": {
-   "subject": "Sorry we missed you today",
-   "body": "Hello {name},\n\nWe had your monitoring review booked for {time} today, but could not reach you. Would you like to pick another time? Reply and we will set it up.\n\n{company}"
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had you booked for {time} today but could not reach you. Would you like to book another time?\n\n{company}"
   }
  },
  {
@@ -316,7 +316,7 @@
   "title": "Time to book again",
   "body": {
    "subject": "Time to book your next {service}",
-   "body": "Hello {name},\n\nIt is time to book your next {service}. A review checks alerts still match your systems and trims noise.\n\nPick a time that suits you here: {link}\n\n{company}"
+   "body": "Dear {name},\n\nIt is time to book your next {service}, so we can review alert noise and capacity trends with you. Pick a time here: {link}\n\n{company}"
   }
  },
  {
@@ -326,7 +326,7 @@
   "title": "Appointment reminder email",
   "body": {
    "subject": "Reminder: {service} on {date}",
-   "body": "Hello {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please have a list of your key systems ready.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
   }
  },
  {
@@ -335,7 +335,7 @@
   "key": "reminder_24h",
   "title": "Reminder 24 hours before",
   "body": {
-   "body": "{company}: reminder, your monitoring review is tomorrow at {time}. Reply C to confirm or R to rearrange."
+   "body": "{company}: your monitoring session is tomorrow at {time}. Reply C to confirm or R to rearrange."
   }
  },
  {
@@ -344,7 +344,7 @@
   "key": "reminder_2h",
   "title": "Reminder 2 hours before",
   "body": {
-   "body": "{company}: we will speak to you at {time} today for your monitoring review."
+   "body": "{company}: speak to you at {time} today."
   }
  },
  {
@@ -353,8 +353,8 @@
   "key": "cancel",
   "title": "Cancellation confirmed",
   "body": {
-   "subject": "Your {plan} plan has been cancelled",
-   "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. Before then, we will export your dashboards, alert rules and history.\n\nIf you have a moment, reply and tell us why you are leaving. It helps us improve.\n\n{company}"
+   "subject": "Your plan has been cancelled",
+   "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}.\n\nWe are sorry to see you go. If you have a moment, reply and tell us why.\n\n{company}"
   }
  },
  {
@@ -364,7 +364,7 @@
   "title": "Payment failed",
   "body": {
    "subject": "We could not take your payment",
-   "body": "Hello {name},\n\nYour payment for the {plan} plan did not go through. Please update your card here: {link}\n\nIf you need help updating it, reply to this email.\n\n{company}"
+   "body": "Hello {name},\n\nYour payment for the {plan} plan did not go through. Please update your card here: {link}\n\n{company}"
   }
  },
  {
@@ -374,7 +374,7 @@
   "title": "Plan changed",
   "body": {
    "subject": "Your {company} plan has changed",
-   "body": "Hello {name},\n\nYour plan with {company} is now {plan} at {amount}. If this is not the change you expected, reply and we will check it.\n\nThank you for staying with us.\n\n{company}"
+   "body": "Hi {name},\n\nYour monitoring plan with {company} is now {plan} at {amount}.\n\nThank you for staying with us.\n\n{company}"
   }
  },
  {
@@ -384,7 +384,7 @@
   "title": "Renewal notice",
   "body": {
    "subject": "Your plan renews on {renewal_date}",
-   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. You do not need to do anything.\n\nIf you have added systems, reply and we will check your plan covers them.\n\n{company}"
+   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. No action needed.\n\n{company}"
   }
  },
  {
@@ -394,7 +394,7 @@
   "title": "Trial ending",
   "body": {
    "subject": "Your trial ends on {end_date}",
-   "body": "Hello {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it carries on at {amount}, and you do not need to do anything to keep it.\n\nIf you have questions about what the plan covers, reply to this email. If you would rather not continue, you can cancel before then.\n\n{company}"
+   "body": "Hi {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it carries on at {amount}. You do not need to do anything to keep it.\n\nIf you would rather not continue, you can cancel before then.\n\n{company}"
   }
  }
 ]

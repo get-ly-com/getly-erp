@@ -3,10 +3,10 @@
   "module_key": "accounting",
   "kind": "email",
   "key": "invoice_sent",
-  "title": "Invoice for security testing of your AI systems",
+  "title": "Invoice for security testing",
   "body": {
    "subject": "Invoice {invoice_no} from {company}",
-   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, covering security testing of your AI systems. It is due on {due_date}.\n\nYou can pay online with the link below. If a line on it does not match what we agreed, reply and we will look at it.\n\nThank you,\n{company}"
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached. It covers the AI security testing and monitoring in our agreement and is due on {due_date}.\n\nYou can pay online with the link below. Reply if you need a PO number added.\n\n{company}"
   }
  },
  {
@@ -16,50 +16,50 @@
   "title": "Payment received",
   "body": {
    "subject": "Payment received, thank you",
-   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\nWork on the security of your AI systems carries on as planned.\n\n{company}"
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.\n\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "reminder_1",
-  "title": "Friendly payment reminder",
+  "title": "Invoice due soon",
   "body": {
    "subject": "Reminder: invoice {invoice_no} is due",
-   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total}, for security testing of your AI systems, is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If it has been paid, thank you, and please ignore this.\n\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "reminder_2",
-  "title": "Overdue invoice reminder",
+  "title": "Invoice overdue",
   "body": {
    "subject": "Invoice {invoice_no} is now overdue",
-   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if something on the invoice needs fixing so we can sort it out quickly.\n\n{company}"
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is {days_overdue} days overdue. Please pay today, or reply if the scope on it does not match what we agreed.\n\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "reminder_final",
-  "title": "Final notice before work pauses",
+  "title": "Final notice",
   "body": {
    "subject": "Final notice: invoice {invoice_no}",
-   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days, we will pause testing and detection work and may pass the debt to collection.\n\nIf there is a problem we do not know about, reply now and we will talk it through.\n\n{company}"
+   "body": "Hello {name},\n\nInvoice {invoice_no} ({total}) remains unpaid. Unless it is paid within 7 days we will pause further work and may pass the debt to collection.\n\nPlease reply now if there is a problem to sort out first.\n\n{company}"
   }
  },
  {
   "module_key": "chat",
   "kind": "canned",
   "key": "common",
-  "title": "Quick replies for chat",
+  "title": "Saved replies",
   "body": {
    "replies": [
     "Thanks, I am looking into this now.",
-    "Could you send your engagement or ticket reference so I can find it?",
-    "Sorry about that. Here is what we will do next: ...",
-    "Good, that is sorted. Is there anything else on the security of your AI systems you need?"
+    "Could you send your ticket or alert reference so I can check it?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Good, that is closed. Anything else you want us to look at?"
    ]
   }
  },
@@ -72,8 +72,8 @@
    "replies": [
     "Will testing disrupt our live service? We agree test windows and limits in advance and can test a staging copy instead.",
     "Do you sign an NDA? Yes, before any technical detail is shared.",
-    "What does a review cost? It depends on the number of systems and the depth of testing. [your typical range] after scoping.",
-    "We only use a vendor's chatbot. Is that in scope? Yes. Your setup, data connections and prompts can be tested within the vendor's terms.",
+    "What does a review cost? It depends on the number of systems and depth of testing. [your typical range] after scoping.",
+    "We only use a vendor's chatbot. Is that in scope? Yes. Your configuration, data connections and prompts can be tested within the vendor's terms.",
     "How soon can you start? Usually within [your typical lead time] of signed scope."
    ]
   }
@@ -84,16 +84,16 @@
   "key": "auto_reply",
   "title": "Out-of-hours reply",
   "body": {
-   "body": "Thanks for your message to {company}. We are closed now and will reply when we open at {open_time}."
+   "body": "Thanks for contacting {company}. Our office is closed now and we will reply when we open at {open_time}."
   }
  },
  {
   "module_key": "chat",
   "kind": "sms",
   "key": "incident",
-  "title": "Incident update",
+  "title": "Security incident update",
   "body": {
-   "body": "{company}: we are fixing an issue affecting {service}. We will tell you at once if any of your data is involved. Next update by {time}."
+   "body": "{company}: we are working on an issue affecting {service}. Next update by {time}."
   }
  },
  {
@@ -112,7 +112,7 @@
   "title": "Agreement renewal coming up",
   "body": {
    "subject": "Your agreement renews on {renewal_date}",
-   "body": "Hello {name},\n\nYour agreement with {company} for the security of your AI systems renews on {renewal_date}. If you want to change the scope, the systems in scope, the detection service or the contact details we hold, reply before then and we will update it.\n\n{company}"
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}. If you have launched new AI features or connected new data since our last test, reply before then and we will update the scope.\n\n{company}"
   }
  },
  {
@@ -122,7 +122,7 @@
   "title": "Birthday greeting",
   "body": {
    "subject": "Happy birthday from {company}",
-   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. Thank you for working with us.\n\n{company}"
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. We hope it is a quiet day for alerts.\n\n{company}"
   }
  },
  {
@@ -131,58 +131,58 @@
   "key": "review_ask",
   "title": "Ask for a review",
   "body": {
-   "subject": "Would you share how it went?",
-   "body": "Hello {name},\n\nWould you take a minute to write a short review of working with {company}? A line on how the testing went and how useful the findings were is plenty. Other teams weighing up an AI project read these, and it helps a small business like ours a lot.\n\nThank you,\n{company}"
+   "subject": "Did our testing help?",
+   "body": "Hello {name},\n\nIf our testing found issues you were glad to close, would you write a short review? Security teams rely on peers when choosing who to let near their systems.\n\nThank you,\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_anomaly_detection_alerts",
-  "title": "Send: anomaly alert",
+  "title": "Send anomaly alert",
   "body": {
-   "subject": "An anomaly alert from {company}",
-   "body": "Hello {name},\n\nOur detection flagged unusual activity. Here are the details:\n\nAlert ID: {f:alert_id}\nEntity: {f:entity}\nAnomaly score: {f:anomaly_score}\nConfirmed threat: {f:confirmed_threat}\n\nIf you recognise this activity as normal, reply and we will tune the detection.\n\n{company}"
+   "subject": "Anomaly alert {f:alert_id}",
+   "body": "Hello {name},\n\nHere are the details of this anomaly alert:\n\nAlert ID: {f:alert_id}\nEntity: {f:entity}\nAnomaly score: {f:anomaly_score}\nConfirmed threat: {f:confirmed_threat}\n\nReply if you have information about this activity that would help us assess it.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_customer_detection_service_contracts",
-  "title": "Send: detection service contract",
+  "title": "Send detection contract details",
   "body": {
-   "subject": "Your detection service contract with {company}",
-   "body": "Hello {name},\n\nHere is a summary of your detection service contract as we hold it on file:\n\nCustomer: {f:party}\nAgreement type: {f:agreement_type}\nAnnual value: {f:annual_value}\nStart date: {f:starts_on}\nEnd date: {f:ends_on}\nBreak notice: {f:break_notice}\nSigned copy held: {f:signed_copy}\nSLA terms: {f:sla_terms}\n\nIf any of this looks wrong, reply and we will correct it.\n\n{company}"
+   "subject": "Your detection contract details from {company}",
+   "body": "Hello {name},\n\nHere is a summary of your detection service contract with us:\n\nCustomer: {f:party}\nAgreement type: {f:agreement_type}\nAnnual value: {f:annual_value}\nStart date: {f:starts_on}\nEnd date: {f:ends_on}\nBreak notice: {f:break_notice}\nSigned copy held: {f:signed_copy}\nSLA terms: {f:sla_terms}\n\nPlease check it against your signed copy and reply if anything differs.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_customer_telemetry_processing_records",
-  "title": "Send: telemetry processing record",
+  "title": "Send telemetry processing record",
   "body": {
-   "subject": "Your telemetry processing record from {company}",
-   "body": "Hello {name},\n\nHere is the record of the security telemetry we process for you:\n\nCustomer: {f:person}\nUsed for: {f:request_type}\nDate received: {f:received_on}\nStatus: {f:status}\nRecords covered: {f:records_covered}\nChannel: {f:channel}\nExpires on: {f:expires_on}\n\nIf any of this looks wrong, reply and we will correct it.\n\n{company}"
+   "subject": "Your telemetry processing record",
+   "body": "Hello {name},\n\nHere is our record of the telemetry we process for you:\n\nCustomer: {f:person}\nWhat for: {f:request_type}\nDate received: {f:received_on}\nStatus: {f:status}\nRecords covered: {f:records_covered}\nChannel: {f:channel}\nExpires on: {f:expires_on}\n\nPlease check it is correct and reply if anything needs changing.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_missed_detection_escalations",
-  "title": "Send: missed detection report",
+  "title": "Send missed detection report",
   "body": {
-   "subject": "A missed detection report from {company}",
-   "body": "Hello {name},\n\nOur detection missed an attack on your systems. Here is what happened and what we have done:\n\nCustomer: {f:customer}\nDate raised: {f:raised}\nAttack type: {f:attack}\nImpact: {f:impact}\nService credit: {f:credit}\nModel retrained: {f:model_retrained}\n\nWe are sorry this got through. Reply if you want to go through it on a call.\n\n{company}"
+   "subject": "Missed detection report from {company}",
+   "body": "Hello {name},\n\nHere are the details of the missed detection you raised:\n\nCustomer: {f:customer}\nDate raised: {f:raised}\nAttack type: {f:attack}\nCustomer impact: {f:impact}\nService credit: {f:credit}\nModel retrained: {f:model_retrained}\n\nWe are sorry this was missed. Reply if you have more detail that would help us improve detection.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_threat_model_updates",
-  "title": "Send: threat model update",
+  "title": "Send threat model update",
   "body": {
-   "subject": "Your threat model update from {company}",
-   "body": "Hello {name},\n\nWe have reviewed the threat model for this system. Here is a summary:\n\nSystem: {f:system}\nReviewed on: {f:reviewed_on}\nThreats listed: {f:threats_listed}\nControls mapped: {f:controls_mapped}\n\nThe full threat model is in your shared folder.\n\n{company}"
+   "subject": "Threat model update: {f:system}",
+   "body": "Hello {name},\n\nWe have updated the threat model for this system:\n\nSystem: {f:system}\nReviewed on: {f:reviewed_on}\nThreats listed: {f:threats_listed}\nControls mapped: {f:controls_mapped}\n\nThe full document lists each threat and its control. Reply if the system has changed since this review.\n\n{company}"
   }
  },
  {
@@ -192,7 +192,7 @@
   "title": "Thank you after an engagement",
   "body": {
    "subject": "Thank you from {company}",
-   "body": "Hello {name},\n\nThank you for having us test your AI systems. Your report lists each finding and how to close it. If anything is not working the way you expected, reply and we will look at it.\n\n{company}"
+   "body": "Hello {name},\n\nThank you for trusting us to test your AI systems. We hope the report is clear and the fixes are manageable. If any finding needs more explanation, reply any time.\n\n{company}"
   }
  },
  {
@@ -202,7 +202,7 @@
   "title": "Welcome, in your words",
   "body": {
    "subject": "Make sure your AI tools cannot be tricked into leaking data",
-   "body": "Hello {name},\n\nFor companies that have put a chatbot, AI agent or model in front of staff or customers. We test it the way an attacker would and give you fixes ranked by risk.\n\nWhat you get with us:\n- Prompt injection testing: We try direct and hidden instructions to make your AI break its rules or reveal data.\n- Data leakage checks: We test whether the system exposes other users' data, system prompts or internal documents.\n- Access and permission review: We check what your AI agents can read and change, and cut it back to what the task needs.\n- Shadow AI discovery: We find which AI tools staff actually use and what data goes to them.\n- Fixes ranked by risk: A written report with each finding, how we found it and how to close it.\n\nReply any time with a question.\n\n{company}"
+   "body": "Hello {name},\n\nWe work with companies that have put a chatbot, AI agent or model in front of staff or customers. We test it the way an attacker would and give you fixes ranked by risk.\n\nWhat you get with us:\n- Prompt injection testing: direct and hidden instructions to make your AI break its rules or reveal data.\n- Data leakage checks: whether it exposes other users' data, system prompts or internal documents.\n- Access review: what your agents can read and change, cut back to what the task needs.\n- Shadow AI discovery: which AI tools staff actually use and what data goes to them.\n- Fixes ranked by risk: a written report with each finding and how to close it.\n\nReply any time with a question.\n\n{company}"
   }
  },
  {
@@ -212,7 +212,7 @@
   "title": "Welcome new client",
   "body": {
    "subject": "Welcome to {company}",
-   "body": "Hello {name},\n\nWelcome to {company}. Your account is ready. First we agree the scope, test windows and limits in writing, and sign the NDA. You will also find your onboarding plan, your support contact and our status page.\n\n{company}"
+   "body": "Hello {name},\n\nWelcome to {company}. Your account is ready. Below are your onboarding plan, your contact here and our status page.\n\nBefore testing starts we will agree the scope, test windows and NDA. Reply with any questions.\n\n{company}"
   }
  },
  {
@@ -221,8 +221,8 @@
   "key": "win_back",
   "title": "Win back a past client",
   "body": {
-   "subject": "Checking in from {company}",
-   "body": "Hello {name},\n\nIt has been a while since we last worked together on the security of your AI systems. Since then new ways to attack chatbots and AI agents have appeared, so a retest may be worth it. If it would help to talk it through, reply and we will set up a short call.\n\n{company}"
+   "subject": "Time to retest your AI systems?",
+   "body": "Hello {name},\n\nIt has been a while since we last tested your AI systems. New features, prompts and data connections can open new gaps.\n\nIf you would like a fresh test, reply and we can set up a short scoping call.\n\n{company}"
   }
  },
  {
@@ -231,17 +231,17 @@
   "key": "thank_you_sms",
   "title": "Thank-you text",
   "body": {
-   "body": "{company}: thanks, {name}. Your test report is ready. Reply here if you need anything."
+   "body": "{company}: thank you for working with us, {name}. Reply here with any questions on the findings."
   }
  },
  {
   "module_key": "discovery",
   "kind": "email",
   "key": "first_touch",
-  "title": "First note to a lead",
+  "title": "First touch to a lead",
   "body": {
    "subject": "A quick idea for {lead_company}",
-   "body": "Hello {name},\n\nI noticed {reason}. {company} tests chatbots, AI agents and models the way an attacker would, and ranks the fixes by risk. Would a 20-minute call this week be useful to see if it fits?\n\n{company}"
+   "body": "Hello {name},\n\nI noticed {reason}. AI tools in front of staff or customers can often be talked into revealing data or breaking their rules.\n\n{company} tests for that the way an attacker would. Would a short call this week be useful?\n\n{company}"
   }
  },
  {
@@ -250,8 +250,8 @@
   "key": "follow_up",
   "title": "Lead follow-up",
   "body": {
-   "subject": "Following up",
-   "body": "Hello {name},\n\nFollowing up on my last note about testing your AI tools before an attacker does. If now is not the right time, reply and I will check back later in the quarter.\n\n{company}"
+   "subject": "Following up on AI security testing",
+   "body": "Hello {name},\n\nFollowing up on my note about testing your AI tools for data leaks and prompt injection. If now is not the time, reply and tell me when to check back.\n\n{company}"
   }
  },
  {
@@ -260,16 +260,16 @@
   "key": "arrived",
   "title": "Tester arrived",
   "body": {
-   "body": "{company}: {technician} has arrived on site for your security test."
+   "body": "{company}: {technician} has arrived on site for your test."
   }
  },
  {
   "module_key": "field",
   "kind": "sms",
   "key": "done",
-  "title": "Test visit done, rate us",
+  "title": "Test done, rate us",
   "body": {
-   "body": "{company}: today's on-site testing is done. Thank you, {name}. How did we do? {link}"
+   "body": "{company}: testing is complete. Thank you, {name}. How did we do? {link}"
   }
  },
  {
@@ -278,7 +278,7 @@
   "key": "on_way",
   "title": "Tester on the way",
   "body": {
-   "body": "{company}: {technician} is on the way for your security test and should arrive around {eta}."
+   "body": "{company}: {technician} is on the way and should arrive around {eta}."
   }
  },
  {
@@ -288,7 +288,7 @@
   "title": "Monthly newsletter",
   "body": {
    "subject": "News from {company} this month",
-   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf any of it is relevant to your AI systems or their security, reply and we can talk about it.\n\n{company}"
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nReply if you want to talk through what it means for your systems.\n\n{company}"
   }
  },
  {
@@ -298,7 +298,7 @@
   "title": "Seasonal offer",
   "body": {
    "subject": "{offer_title} at {company}",
-   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply if you would like to book a retest or add a system to scope.\n\n{company}"
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}.\n\n{company}"
   }
  },
  {
@@ -316,8 +316,8 @@
   "key": "quote_follow",
   "title": "Quote follow-up",
   "body": {
-   "subject": "Any questions about your quote?",
-   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no} for security testing of your AI systems. If the scope or phasing needs to change, tell me and I will adjust it.\n\n{company}"
+   "subject": "Any questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had questions about quote {quote_no}. We can focus on your highest-risk system first if you want to start smaller.\n\n{company}"
   }
  },
  {
@@ -327,27 +327,27 @@
   "title": "Quote sent",
   "body": {
    "subject": "Your quote from {company}",
-   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached, for security testing of your AI systems. It is valid until {valid_until}.\n\nReply or click accept to go ahead, or send us your questions first.\n\n{company}"
+   "body": "Hello {name},\n\nThank you for the scoping call. Quote {quote_no} for {total} is attached and valid until {valid_until}. It lists the systems in scope, the tests we will run and what the report will cover.\n\nReply or click accept to go ahead.\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "confirmed",
-  "title": "Security review confirmed",
+  "title": "Test session confirmed",
   "body": {
-   "subject": "Your security review is booked for {date}",
-   "body": "Hello {name},\n\nYour security review with {company} is booked for {date} at {time}. Please have someone available who can approve test steps and contact the system owner if needed.\n\nAdd it to your calendar with the link below. To move it, use the same link.\n\n{company}"
+   "subject": "Your session is booked for {date}",
+   "body": "Hello {name},\n\nYour session with {company} is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "no_show",
-  "title": "Missed security review",
+  "title": "Missed session",
   "body": {
    "subject": "We missed you today",
-   "body": "Hello {name},\n\nWe had your security review booked for {time} today but could not reach you. Would you like to pick another time? Reply and we will send some options.\n\n{company}"
+   "body": "Hello {name},\n\nWe had you booked for {time} today. Would you like to book another time?\n\n{company}"
   }
  },
  {
@@ -357,17 +357,17 @@
   "title": "Time to book again",
   "body": {
    "subject": "Time to book your next {service}",
-   "body": "Dear {name},\n\nIt is time for your next {service}. We will retest the findings from last time and check any new AI features you have added. Pick a time that suits you here: {link}\n\n{company}"
+   "body": "Hello {name},\n\nIt is time for your next {service}. New features and data connections can bring new risks, so regular testing matters. Book here: {link}\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "reminder",
-  "title": "Reminder email",
+  "title": "Session reminder email",
   "body": {
    "subject": "Reminder: {service} on {date}",
-   "body": "Dear {name},\n\nA reminder of your {service} with us on {date} at {time}. Please have someone available who can approve test steps and contact the system owner if needed.\n\nIf you need to move or cancel it, reply to this email.\n\n{company}"
+   "body": "Hello {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please make sure the agreed test accounts and access are ready.\n\nTo change or cancel, reply to this email.\n\n{company}"
   }
  },
  {
@@ -376,7 +376,7 @@
   "key": "reminder_24h",
   "title": "Reminder 24 hours before",
   "body": {
-   "body": "{company}: your security review is tomorrow at {time}. Reply C to confirm or R to rearrange."
+   "body": "{company}: your session with us is tomorrow at {time}. Reply C to confirm or R to rearrange."
   }
  },
  {
@@ -385,7 +385,7 @@
   "key": "reminder_2h",
   "title": "Reminder 2 hours before",
   "body": {
-   "body": "{company}: see you at {time} today for your security review."
+   "body": "{company}: speak to you at {time} today."
   }
  },
  {
@@ -395,7 +395,7 @@
   "title": "Cancellation confirmed",
   "body": {
    "subject": "Your plan has been cancelled",
-   "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. Detection and support run until then. Your reports stay with you. If you have a moment, reply and tell us why you are leaving. It helps us improve.\n\n{company}"
+   "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. We are sorry to see you go. If you have a moment, reply and tell us why.\n\n{company}"
   }
  },
  {
@@ -405,7 +405,7 @@
   "title": "Payment failed",
   "body": {
    "subject": "We could not take your payment",
-   "body": "Hello {name},\n\nYour payment for {plan} did not go through. Please update your card here so your detection service keeps running: {link}\n\n{company}"
+   "body": "Hello {name},\n\nYour payment for {plan} did not go through. Please update your card here: {link}\n\n{company}"
   }
  },
  {
@@ -415,7 +415,7 @@
   "title": "Plan changed",
   "body": {
    "subject": "Your {company} plan has changed",
-   "body": "Hi {name},\n\nYour plan with {company} is now {plan} at {amount}. The systems monitored follow the new plan from today.\n\nThank you for staying with us.\n\n{company}"
+   "body": "Hello {name},\n\nYour plan with {company} is now {plan} at {amount}. Thank you for staying with us.\n\n{company}"
   }
  },
  {
@@ -425,7 +425,7 @@
   "title": "Renewal notice",
   "body": {
    "subject": "Your plan renews on {renewal_date}",
-   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. You do not need to do anything. Reply before then if you want to change it.\n\n{company}"
+   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. No action is needed.\n\n{company}"
   }
  },
  {
@@ -435,7 +435,7 @@
   "title": "Trial ending",
   "body": {
    "subject": "Your trial ends on {end_date}",
-   "body": "Hi {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it carries on at {amount}, and you do not need to do anything to keep it.\n\nDuring the trial, review the alerts with us so you can judge which ones matter. If you would rather not continue, you can cancel before then.\n\n{company}"
+   "body": "Hello {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it continues at {amount}; you do not need to do anything to keep it.\n\nIf you would rather not continue, cancel before then.\n\n{company}"
   }
  }
 ]

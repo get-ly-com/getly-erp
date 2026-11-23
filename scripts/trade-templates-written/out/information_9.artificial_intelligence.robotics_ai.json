@@ -3,10 +3,10 @@
   "module_key": "accounting",
   "kind": "email",
   "key": "invoice_sent",
-  "title": "Invoice for your robot cell, integration and support",
+  "title": "Invoice for robot cell work",
   "body": {
    "subject": "Invoice {invoice_no} from {company}",
-   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, covering your robot cell, integration and support. It is due on {due_date}.\n\nYou can pay online with the link below. If a line on it does not match what we agreed, reply and we will look at it.\n\nThank you,\n{company}"
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached. It covers the robot cell, integration and service work in our agreement, and is due on {due_date}.\n\nYou can pay online with the link below. Reply if your plant needs a PO number on it.\n\n{company}"
   }
  },
  {
@@ -16,50 +16,50 @@
   "title": "Payment received",
   "body": {
    "subject": "Payment received, thank you",
-   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\nWork on your robot cell carries on as planned.\n\n{company}"
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.\n\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "reminder_1",
-  "title": "Friendly payment reminder",
+  "title": "Invoice due soon",
   "body": {
    "subject": "Reminder: invoice {invoice_no} is due",
-   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total}, for your robot cell, integration and support, is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"
+   "body": "Hello {name},\n\nJust a reminder that invoice {invoice_no} for {total} is due on {due_date}. If it is already paid, thank you, and please ignore this.\n\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "reminder_2",
-  "title": "Overdue invoice reminder",
+  "title": "Invoice overdue",
   "body": {
-   "subject": "Invoice {invoice_no} is now overdue",
-   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if something on the invoice needs fixing so we can sort it out quickly.\n\n{company}"
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if the equipment or service visits on it do not match your records.\n\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "reminder_final",
-  "title": "Final notice before work pauses",
+  "title": "Final notice",
   "body": {
    "subject": "Final notice: invoice {invoice_no}",
-   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days, we will pause service visits and further work on your robot cell and may pass the debt to collection.\n\nIf there is a problem we do not know about, reply now and we will talk it through.\n\n{company}"
+   "body": "Hello {name},\n\nWe have still not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days we will pause further work, including service visits, and may pass the debt to collection.\n\nPlease reply now if there is a problem to resolve first.\n\n{company}"
   }
  },
  {
   "module_key": "chat",
   "kind": "canned",
   "key": "common",
-  "title": "Quick replies for chat",
+  "title": "Saved replies",
   "body": {
    "replies": [
-    "Thanks, I am looking into this now.",
-    "Could you send your account reference or robot serial so I can find it?",
-    "Sorry about that. Here is what we will do next: ...",
-    "Good, that is sorted. Is there anything else on your robot cell you need?"
+    "Thanks, I am looking into the cell now.",
+    "Could you send your subscription number, the robot serial and the fault code on the screen?",
+    "Sorry for the downtime. Here is what we will do: ...",
+    "Good, the cell is running again. Anything else on the line?"
    ]
   }
  },
@@ -70,8 +70,8 @@
   "title": "Answers to common questions",
   "body": {
    "replies": [
-    "Is our task suitable for a robot? The site assessment answers that. Some tasks are better left to people, and we will tell you.",
-    "What does a cell cost? It depends on the robot, tooling and integration. [your typical range] after the assessment.",
+    "Is our task suitable for a robot? The assessment answers that. Some tasks are better left to people, and we will tell you.",
+    "What does a cell cost? It depends on the robot, tooling and integration. [your typical range] after assessment.",
     "How long does installation take? Usually [your typical timeline] from order, depending on hardware lead times.",
     "Can staff work near the robot? With the right safety design, yes. Collaborative options are assessed for your task.",
     "Which areas do you cover? [your service area]."
@@ -84,16 +84,16 @@
   "key": "auto_reply",
   "title": "Out-of-hours reply",
   "body": {
-   "body": "Thanks for your message to {company}. We are closed now and will reply when we open at {open_time}."
+   "body": "Thanks for contacting {company}. We are closed now and will reply when we open at {open_time}."
   }
  },
  {
   "module_key": "chat",
   "kind": "sms",
   "key": "incident",
-  "title": "Incident update",
+  "title": "Robot incident update",
   "body": {
-   "body": "{company}: we are fixing an issue affecting {service}. If a robot has stopped, keep the area clear until we confirm it is safe. Next update by {time}."
+   "body": "{company}: we are working on a fault affecting {service}. Next update by {time}."
   }
  },
  {
@@ -103,7 +103,7 @@
   "title": "Agreement renewal coming up",
   "body": {
    "subject": "Your agreement renews on {renewal_date}",
-   "body": "Hello {name},\n\nYour agreement with {company} for your robot cell renews on {renewal_date}. If you want to change the scope, the robots and sites covered, service visits or the contact details we hold, reply before then and we will update it.\n\n{company}"
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}. If you have new parts, more shifts or another cell in mind, reply before then and we will review the cover.\n\n{company}"
   }
  },
  {
@@ -113,7 +113,7 @@
   "title": "Birthday greeting",
   "body": {
    "subject": "Happy birthday from {company}",
-   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. Thank you for working with us.\n\n{company}"
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. We hope the robots do the heavy lifting today.\n\n{company}"
   }
  },
  {
@@ -122,38 +122,38 @@
   "key": "review_ask",
   "title": "Ask for a review",
   "body": {
-   "subject": "Would you share how it went?",
-   "body": "Hello {name},\n\nWould you take a minute to write a short review of working with {company}? A line on how the robot cell is running on your floor, and how the install went, is plenty. Other teams weighing up an AI project read these, and it helps a small business like ours a lot.\n\nThank you,\n{company}"
+   "subject": "How is the robot cell working for you?",
+   "body": "Hello {name},\n\nIf the cell has taken heavy or repetitive work off your people, would you write a short review? Other plant managers want to hear from someone running one day to day.\n\nThank you,\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_robot_fleet_lease_and_service_contracts",
-  "title": "Send: robot lease and service contract",
+  "title": "Send lease and service contract details",
   "body": {
-   "subject": "Your robot lease and service contract with {company}",
-   "body": "Hello {name},\n\nHere is a summary of your robot lease and service contract as we hold it on file:\n\nCustomer: {f:party}\nContract type: {f:contract_type}\nContract value: {f:contract_value}\nStarted: {f:commenced}\nRenewal date: {f:renewal_date}\nTermination notice: {f:termination_notice}\nLegal reviewed: {f:legal_reviewed}\nKey terms: {f:key_terms}\n\nIf any of this looks wrong, reply and we will correct it.\n\n{company}"
+   "subject": "Your robot contract details from {company}",
+   "body": "Hello {name},\n\nHere is a summary of your robot lease and service contract with us:\n\nCustomer: {f:party}\nContract type: {f:contract_type}\nContract value: {f:contract_value}\nCommenced: {f:commenced}\nRenewal date: {f:renewal_date}\nTermination notice: {f:termination_notice}\nLegal reviewed: {f:legal_reviewed}\nKey terms: {f:key_terms}\n\nPlease check it against your signed copy and reply if anything differs.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_warranty_rma",
-  "title": "Send: robot warranty and return",
+  "title": "Send warranty and return details",
   "body": {
-   "subject": "Your robot fault report from {company}",
-   "body": "Hello {name},\n\nHere is where your robot fault report and return stand:\n\nCustomer site: {f:customer}\nRobot serial: {f:robot}\nDate reported: {f:reported}\nFault: {f:fault}\nParts cost: {f:parts_cost}\nUnder warranty: {f:under_warranty}\n\nIf the fault comes back after the repair, reply to this email with the robot serial.\n\n{company}"
+   "subject": "Robot repair details from {company}",
+   "body": "Hello {name},\n\nHere are the details of the reported robot fault and repair:\n\nCustomer site: {f:customer}\nRobot serial: {f:robot}\nDate reported: {f:reported}\nFault: {f:fault}\nParts cost: {f:parts_cost}\nUnder warranty: {f:under_warranty}\n\nPlease check the serial number matches the robot on your floor. Reply if anything is wrong.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "thank_you",
-  "title": "Thank you after installation",
+  "title": "Thank you after subscribing",
   "body": {
    "subject": "Thank you from {company}",
-   "body": "Hello {name},\n\nThank you for choosing us for your robot cell. If it faults or slows down, send us the robot serial and what happened. If anything is not working the way you expected, reply and we will look at it.\n\n{company}"
+   "body": "Hello {name},\n\nThank you for your subscription. We hope the cell is running well on your floor. If your operators see faults they cannot clear, reply and we will help.\n\n{company}"
   }
  },
  {
@@ -162,8 +162,8 @@
   "key": "trade_welcome",
   "title": "Welcome, in your words",
   "body": {
-   "subject": "Free your people from repetitive, heavy tasks",
-   "body": "Hello {name},\n\nFor production and warehouse managers short of staff for picking, packing and machine tending. We assess the task on your site and propose a robot cell sized to your space and volumes.\n\nWhat you get with us:\n- Vision-guided picking: Cameras and AI let robots pick mixed or randomly placed items, not just fixed positions.\n- Cells sized to your floor: Layouts designed around your space, safety zones and material flow.\n- Connected to your systems: Robots receive orders and report counts through your WMS, MES or ERP.\n- Safety designed in: Guarding, sensors and risk assessment planned to [your local safety standards].\n- Training and support: Your operators trained to run the cell, clear faults and handle changeovers.\n\nReply any time with a question.\n\n{company}"
+   "subject": "Take repetitive, heavy tasks off your people",
+   "body": "Hello {name},\n\nWe work with production and warehouse managers short of staff for picking, packing and machine tending. We assess the task on your site and propose a robot cell sized to your space and volumes.\n\nWhat you get with us:\n- Vision-guided picking: cameras and AI let robots pick mixed or randomly placed items.\n- Cells sized to your floor: layouts designed around your space, safety zones and material flow.\n- Connected to your systems: robots receive orders and report counts through your WMS, MES or ERP.\n- Safety designed in: guarding, sensors and risk assessment planned to [your local safety standards].\n- Training and support: your operators trained to run the cell, clear faults and change over.\n\nReply any time with a question.\n\n{company}"
   }
  },
  {
@@ -173,7 +173,7 @@
   "title": "Welcome new customer",
   "body": {
    "subject": "Welcome to {company}",
-   "body": "Hello {name},\n\nWelcome to {company}. Your account is ready. First we visit your site to watch the task and measure the space. You will also find your onboarding plan, your support contact and our status page.\n\n{company}"
+   "body": "Hello {name},\n\nWelcome to {company}. Your account is ready. Below are your onboarding plan, your support contact and our status page.\n\nThe first step is a site assessment of the task and the floor space. Reply with any questions.\n\n{company}"
   }
  },
  {
@@ -182,8 +182,8 @@
   "key": "win_back",
   "title": "Win back a past customer",
   "body": {
-   "subject": "Checking in from {company}",
-   "body": "Hello {name},\n\nIt has been a while since we last worked together on your robot cell. Since then we have done more work on vision-guided picking for mixed items. If it would help to talk it through, reply and we will set up a short call.\n\n{company}"
+   "subject": "Short of hands on the line again?",
+   "body": "Hello {name},\n\nIt has been a while since your subscription with {company} ended. If picking, packing or machine tending is stretching your team again, we can take a fresh look at your site.\n\nReply and we will set up a short call.\n\n{company}"
   }
  },
  {
@@ -192,17 +192,17 @@
   "key": "thank_you_sms",
   "title": "Thank-you text",
   "body": {
-   "body": "{company}: thanks, {name}. Your robot cell is running. Reply here if you need anything."
+   "body": "{company}: thanks for subscribing, {name}. Reply here if the cell shows a fault you cannot clear."
   }
  },
  {
   "module_key": "discovery",
   "kind": "email",
   "key": "first_touch",
-  "title": "First note to a lead",
+  "title": "First touch to a lead",
   "body": {
    "subject": "A quick idea for {lead_company}",
-   "body": "Hello {name},\n\nI noticed {reason}. {company} designs robot cells for picking, packing and machine tending, sized to your floor and volumes. Would a 20-minute call this week be useful to see if it fits?\n\n{company}"
+   "body": "Hello {name},\n\nI noticed {reason}. Sites like yours often struggle to staff picking, packing or machine tending.\n\n{company} designs robot cells for those tasks, starting with an assessment on site. Would a short call this week be useful?\n\n{company}"
   }
  },
  {
@@ -211,8 +211,8 @@
   "key": "follow_up",
   "title": "Lead follow-up",
   "body": {
-   "subject": "Following up",
-   "body": "Hello {name},\n\nFollowing up on my last note about a robot cell for your picking, packing or machine tending. If now is not the right time, reply and I will check back later in the quarter.\n\n{company}"
+   "subject": "Following up on a robot cell",
+   "body": "Hello {name},\n\nFollowing up on my note about automating a task on your floor. If the timing is not right, reply and tell me when to check back.\n\n{company}"
   }
  },
  {
@@ -222,7 +222,7 @@
   "title": "Monthly newsletter",
   "body": {
    "subject": "News from {company} this month",
-   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf any of it is relevant to your robots or your production floor, reply and we can talk about it.\n\n{company}"
+   "body": "Hello {name},\n\nThis month at {company}: {news}.\n\nReply if any of it could help your cell or your line.\n\n{company}"
   }
  },
  {
@@ -232,7 +232,7 @@
   "title": "Seasonal offer",
   "body": {
    "subject": "{offer_title} at {company}",
-   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply if you would like to add a cell, book operator training or a service visit.\n\n{company}"
+   "body": "Hello {name},\n\n{offer_text}\n\nOffer ends {end_date}.\n\n{company}"
   }
  },
  {
@@ -250,8 +250,8 @@
   "key": "quote_follow",
   "title": "Quote follow-up",
   "body": {
-   "subject": "Any questions about your quote?",
-   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no} for your robot cell. If the scope or phasing needs to change, tell me and I will adjust it.\n\n{company}"
+   "subject": "Any questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check if you had any questions about quote {quote_no}. We can look at different robots or tooling if that suits your budget or space better.\n\n{company}"
   }
  },
  {
@@ -261,27 +261,27 @@
   "title": "Quote sent",
   "body": {
    "subject": "Your quote from {company}",
-   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached, for your robot cell. It is valid until {valid_until}.\n\nReply or click accept to go ahead, or send us your questions first.\n\n{company}"
+   "body": "Hello {name},\n\nThank you for showing us the task. Quote {quote_no} for {total} is attached and valid until {valid_until}. It covers the robot, tooling, safety design and integration we discussed.\n\nReply or click accept to go ahead.\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "confirmed",
-  "title": "Site assessment confirmed",
+  "title": "Visit confirmed",
   "body": {
-   "subject": "Your site assessment is booked for {date}",
-   "body": "Hello {name},\n\nYour site assessment with {company} is booked for {date} at {time}. Please have someone who knows the task and the floor available, and tell us about any site safety induction.\n\nAdd it to your calendar with the link below. To move it, use the same link.\n\n{company}"
+   "subject": "Your visit is booked for {date}",
+   "body": "Hello {name},\n\nOur visit to your site is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "no_show",
-  "title": "Missed site assessment",
+  "title": "Missed visit",
   "body": {
    "subject": "We missed you today",
-   "body": "Hello {name},\n\nWe had your site assessment booked for {time} today but could not reach you. Would you like to pick another time? Reply and we will send some options.\n\n{company}"
+   "body": "Hello {name},\n\nWe arrived for our {time} appointment today but could not meet you. Would you like to arrange another time?\n\n{company}"
   }
  },
  {
@@ -291,17 +291,17 @@
   "title": "Time to book again",
   "body": {
    "subject": "Time to book your next {service}",
-   "body": "Dear {name},\n\nIt is time for your next {service}. We will check the robots, safety devices and pick rates, and agree any changes. Pick a time that suits you here: {link}\n\n{company}"
+   "body": "Hello {name},\n\nYour next {service} is due. Regular checks keep the cell safe and running. Book a time here: {link}\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "reminder",
-  "title": "Reminder email",
+  "title": "Visit reminder email",
   "body": {
    "subject": "Reminder: {service} on {date}",
-   "body": "Dear {name},\n\nA reminder of your {service} with us on {date} at {time}. Please have someone who knows the task and the floor available, and tell us about any site safety induction.\n\nIf you need to move or cancel it, reply to this email.\n\n{company}"
+   "body": "Hello {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please make sure we can access the cell and that an operator is available.\n\nTo change or cancel, reply to this email.\n\n{company}"
   }
  },
  {
@@ -310,7 +310,7 @@
   "key": "reminder_24h",
   "title": "Reminder 24 hours before",
   "body": {
-   "body": "{company}: your site assessment is tomorrow at {time}. Reply C to confirm or R to rearrange."
+   "body": "{company}: our visit is tomorrow at {time}. Reply C to confirm or R to rearrange."
   }
  },
  {
@@ -319,7 +319,7 @@
   "key": "reminder_2h",
   "title": "Reminder 2 hours before",
   "body": {
-   "body": "{company}: see you at {time} today for your site assessment."
+   "body": "{company}: see you on site at {time} today."
   }
  },
  {
@@ -329,7 +329,7 @@
   "title": "Cancellation confirmed",
   "body": {
    "subject": "Your plan has been cancelled",
-   "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. Service cover runs until then. Leased equipment is handled as set out in your contract. If you have a moment, reply and tell us why you are leaving. It helps us improve.\n\n{company}"
+   "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. We are sorry to see you go. If you have a moment, reply and tell us why.\n\n{company}"
   }
  },
  {
@@ -339,7 +339,7 @@
   "title": "Payment failed",
   "body": {
    "subject": "We could not take your payment",
-   "body": "Hello {name},\n\nYour payment for {plan} did not go through. Please update your card here so your robot service cover keeps running: {link}\n\n{company}"
+   "body": "Hello {name},\n\nYour payment for {plan} did not go through. Please update your card here: {link}\n\n{company}"
   }
  },
  {
@@ -349,7 +349,7 @@
   "title": "Plan changed",
   "body": {
    "subject": "Your {company} plan has changed",
-   "body": "Hi {name},\n\nYour plan with {company} is now {plan} at {amount}. Service visits and cover follow the new plan from today.\n\nThank you for staying with us.\n\n{company}"
+   "body": "Hello {name},\n\nYour plan with {company} is now {plan} at {amount}. Thank you for staying with us.\n\n{company}"
   }
  },
  {
@@ -359,7 +359,7 @@
   "title": "Renewal notice",
   "body": {
    "subject": "Your plan renews on {renewal_date}",
-   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. You do not need to do anything. Reply before then if you want to change it.\n\n{company}"
+   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. No action needed.\n\n{company}"
   }
  },
  {
@@ -369,7 +369,7 @@
   "title": "Trial ending",
   "body": {
    "subject": "Your trial ends on {end_date}",
-   "body": "Hi {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it carries on at {amount}, and you do not need to do anything to keep it.\n\nDuring the trial, track pick rates and faults so you can judge the cell on your own volumes. If you would rather not continue, you can cancel before then.\n\n{company}"
+   "body": "Hello {name},\n\nYour {plan} trial with {company} ends on {end_date}. It then continues at {amount}, and you do not need to do anything to keep it.\n\nIf you would rather not continue, cancel before then.\n\n{company}"
   }
  },
  {
@@ -378,7 +378,7 @@
   "key": "pack_message",
   "title": "Trial ending text",
   "body": {
-   "body": "{company}: your robot trial ends in {days} days. Pick a plan to keep service cover on your cell."
+   "body": "{company}: your trial ends in {days} days. Pick a plan to keep your cell data."
   }
  }
 ]

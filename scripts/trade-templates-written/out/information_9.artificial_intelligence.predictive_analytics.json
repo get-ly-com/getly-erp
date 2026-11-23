@@ -3,10 +3,10 @@
   "module_key": "accounting",
   "kind": "email",
   "key": "invoice_sent",
-  "title": "Invoice for your forecasting service",
+  "title": "Invoice for forecasting work",
   "body": {
    "subject": "Invoice {invoice_no} from {company}",
-   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, covering your forecasting service. It is due on {due_date}.\n\nYou can pay online with the link below. If a line on it does not match what we agreed, reply and we will look at it.\n\nThank you,\n{company}"
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, due on {due_date}. It covers the forecasting and scoring work in our agreement.\n\nYou can pay online with the link below. If your finance team needs a PO number on it, reply and we will reissue it.\n\n{company}"
   }
  },
  {
@@ -15,51 +15,51 @@
   "key": "receipt",
   "title": "Payment received",
   "body": {
-   "subject": "Payment received, thank you",
-   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\nWork on your forecasts carries on as planned.\n\n{company}"
+   "subject": "Thank you, payment received",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}. Thank you.\n\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "reminder_1",
-  "title": "Friendly payment reminder",
+  "title": "Invoice due soon",
   "body": {
    "subject": "Reminder: invoice {invoice_no} is due",
-   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total}, for your forecasting service, is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have paid, thank you, and please ignore this.\n\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "reminder_2",
-  "title": "Overdue invoice reminder",
+  "title": "Invoice overdue",
   "body": {
-   "subject": "Invoice {invoice_no} is now overdue",
-   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if something on the invoice needs fixing so we can sort it out quickly.\n\n{company}"
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if there is a problem with the invoice.\n\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "reminder_final",
-  "title": "Final notice before work pauses",
+  "title": "Final notice",
   "body": {
    "subject": "Final notice: invoice {invoice_no}",
-   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days, we will pause forecast runs and further model work and may pass the debt to collection.\n\nIf there is a problem we do not know about, reply now and we will talk it through.\n\n{company}"
+   "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days we will pause further work, including scheduled forecast runs, and may pass the debt to collection.\n\nReply now if something needs to be fixed first.\n\n{company}"
   }
  },
  {
   "module_key": "chat",
   "kind": "canned",
   "key": "common",
-  "title": "Quick replies for chat",
+  "title": "Saved replies",
   "body": {
    "replies": [
-    "Thanks, I am looking into this now.",
-    "Could you send your account or project reference so I can find it?",
-    "Sorry about that. Here is what we will do next: ...",
-    "Good, that is sorted. Is there anything else on your forecasts you need?"
+    "Thanks, I am checking the forecast now.",
+    "Could you send your subscription number and the item, store or week that looks off?",
+    "Sorry about that. Here is what we will do: ...",
+    "Good, the numbers are back in line. Anything else?"
    ]
   }
  },
@@ -71,7 +71,7 @@
   "body": {
    "replies": [
     "How much history do we need? Ideally [your guideline]. The back-test shows what is possible with what you have.",
-    "Can it handle new products? Yes, using similar items and launch patterns, with wider ranges until history builds up.",
+    "Can it handle new products? Yes, using similar items and launch patterns, with wider ranges until history builds.",
     "What does it cost? [your pricing model]. We quote after the review.",
     "Does it connect to our ERP? [your supported systems]. Exports and imports work where there is no direct link.",
     "Will the forecast always be right? No forecast is. We show the expected range and track accuracy openly."
@@ -84,16 +84,16 @@
   "key": "auto_reply",
   "title": "Out-of-hours reply",
   "body": {
-   "body": "Thanks for your message to {company}. We are closed now and will reply when we open at {open_time}."
+   "body": "Thanks for your message to {company}. We are closed right now and will reply when we open at {open_time}."
   }
  },
  {
   "module_key": "chat",
   "kind": "sms",
   "key": "incident",
-  "title": "Incident update",
+  "title": "Forecast incident update",
   "body": {
-   "body": "{company}: we are fixing an issue affecting {service}. Your last forecast is still valid, and the next run will follow once it is fixed. Next update by {time}."
+   "body": "{company}: we are fixing an issue affecting {service}. Today's forecast may be late. Next update by {time}."
   }
  },
  {
@@ -103,7 +103,7 @@
   "title": "Agreement renewal coming up",
   "body": {
    "subject": "Your agreement renews on {renewal_date}",
-   "body": "Hello {name},\n\nYour agreement with {company} for your forecasts renews on {renewal_date}. If you want to change the scope, the items, locations or cash lines forecast or the contact details we hold, reply before then and we will update it.\n\n{company}"
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}. If you have new stores, product lines or a cash forecast to add, reply before then and we will check the scope.\n\n{company}"
   }
  },
  {
@@ -113,7 +113,7 @@
   "title": "Birthday greeting",
   "body": {
    "subject": "Happy birthday from {company}",
-   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. Thank you for working with us.\n\n{company}"
+   "body": "Hello {name},\n\nAll of us at {company} wish you a happy birthday. Our forecast for today: good.\n\n{company}"
   }
  },
  {
@@ -122,68 +122,68 @@
   "key": "review_ask",
   "title": "Ask for a review",
   "body": {
-   "subject": "Would you share how it went?",
-   "body": "Hello {name},\n\nWould you take a minute to write a short review of working with {company}? A line on whether the forecasts have helped you plan stock, staff or cash is plenty. Other teams weighing up an AI project read these, and it helps a small business like ours a lot.\n\nThank you,\n{company}"
+   "subject": "Have the forecasts helped your planning?",
+   "body": "Hello {name},\n\nIf our forecasts have made ordering, staffing or cash planning easier, would you write a short review? Planners trust other planners, and it helps {company} a great deal.\n\nThank you,\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_business_impact_tracking",
-  "title": "Send: business impact report",
+  "title": "Send impact summary",
   "body": {
-   "subject": "What your forecasts delivered this quarter, from {company}",
-   "body": "Hello {name},\n\nHere is the value we have tracked from your forecasts this quarter:\n\nClient: {f:client}\nUse case: {f:use_case}\nQuarter: {f:quarter}\nValue realised: {f:value_realised}\n\nIf your own figures tell a different story, reply and we will compare notes.\n\n{company}"
+   "subject": "Your results for {f:quarter}",
+   "body": "Hello {name},\n\nHere is the value we have tracked from your forecasts this quarter:\n\nClient: {f:client}\nUse case: {f:use_case}\nQuarter: {f:quarter}\nValue realised: {f:value_realised}\n\nIf your own figures show something different, reply and we will compare methods.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_client_analytics_contracts",
-  "title": "Send: analytics contract",
+  "title": "Send contract details",
   "body": {
-   "subject": "Your analytics contract with {company}",
-   "body": "Hello {name},\n\nHere is a summary of your analytics contract as we hold it on file:\n\nClient: {f:client}\nContract: {f:contract}\nContract value: {f:contract_value}\nEffective from: {f:effective_from}\nExpiry date: {f:expires_on}\nTermination notice: {f:termination_notice}\nLegal reviewed: {f:legal_reviewed}\nSLA terms: {f:sla_terms}\n\nIf any of this looks wrong, reply and we will correct it.\n\n{company}"
+   "subject": "Your contract details from {company}",
+   "body": "Hello {name},\n\nHere is a summary of your analytics contract with us:\n\nClient: {f:client}\nContract: {f:contract}\nContract value: {f:contract_value}\nEffective from: {f:effective_from}\nExpiry date: {f:expires_on}\nTermination notice: {f:termination_notice}\nLegal reviewed: {f:legal_reviewed}\nSLA terms: {f:sla_terms}\n\nPlease check it against your signed copy and reply if anything differs.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_client_data_use_permissions",
-  "title": "Send: data use permission",
+  "title": "Send data use permission",
   "body": {
-   "subject": "Your data use permission record from {company}",
-   "body": "Hello {name},\n\nHere is the permission we hold to use your data for forecasting:\n\nClient: {f:subject_name}\nUsed for: {f:request_type}\nDate signed: {f:signed_on}\nOutcome: {f:outcome}\nRecords covered: {f:records_covered}\nCaptured by: {f:captured_by}\nReview by: {f:review_by}\n\nIf you want to change what we may use, reply to this email.\n\n{company}"
+   "subject": "Your data use permission from {company}",
+   "body": "Hello {name},\n\nHere is the permission we hold for using your data:\n\nClient: {f:subject_name}\nWhat for: {f:request_type}\nDate signed: {f:signed_on}\nOutcome: {f:outcome}\nRecords covered: {f:records_covered}\nCaptured by: {f:captured_by}\nReview by: {f:review_by}\n\nPlease check it is correct and reply if anything needs to change.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_forecast_models",
-  "title": "Send: forecast model summary",
+  "title": "Send forecast model summary",
   "body": {
-   "subject": "Your forecast model summary from {company}",
-   "body": "Hello {name},\n\nHere is a summary of the forecast model we run for you. MAPE is the average forecast error, so lower is better.\n\nModel: {f:model_name}\nForecasting: {f:target}\nHorizon (days): {f:horizon_days}\nMAPE (%): {f:mape_percent}\n\nIf any of this looks wrong, reply and we will correct it.\n\n{company}"
+   "subject": "Your forecast model {f:model_name}",
+   "body": "Hello {name},\n\nHere is a summary of your forecast model:\n\nModel name: {f:model_name}\nTarget: {f:target}\nHorizon days: {f:horizon_days}\nMAPE (%): {f:mape_percent}\n\nMAPE is the average forecast error as a percentage; lower is better. Reply if you want to talk through what it means for your planning.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_scoring_jobs",
-  "title": "Send: scoring run",
+  "title": "Send scoring run summary",
   "body": {
-   "subject": "Your latest scoring run from {company}",
-   "body": "Hello {name},\n\nHere is a summary of the latest scoring run on your records:\n\nModel: {f:model_name}\nRun date: {f:run_date}\nRecords scored: {f:records_scored}\nHigh-risk records: {f:high_risk_records}\n\nThe high-risk records are in your dashboard. Reply if you want us to walk through them.\n\n{company}"
+   "subject": "Scoring run results from {company}",
+   "body": "Hello {name},\n\nHere are the results of the latest scoring run:\n\nModel name: {f:model_name}\nRun date: {f:run_date}\nRecords scored: {f:records_scored}\nHigh risk records: {f:high_risk_records}\n\nThe high risk records are ready for your team to review. Reply if the count looks unusual.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "thank_you",
-  "title": "Thank you after going live",
+  "title": "Thank you after subscribing",
   "body": {
    "subject": "Thank you from {company}",
-   "body": "Hello {name},\n\nThank you for planning with our forecasts. If a forecast looks off, send us the item or week and we will show what drove it. If anything is not working the way you expected, reply and we will look at it.\n\n{company}"
+   "body": "Hello {name},\n\nThank you for your subscription. We hope the forecasts are reaching your planning sheet on time. If a number looks wrong, reply and we will check it.\n\n{company}"
   }
  },
  {
@@ -193,7 +193,7 @@
   "title": "Welcome, in your words",
   "body": {
    "subject": "Plan stock, staff and cash with forecasts you can check",
-   "body": "Hello {name},\n\nFor owners, planners and finance leads who plan from last year's numbers and a guess. We forecast demand and cash using your history plus seasonality, promotions and outside signals.\n\nWhat you get with us:\n- Item and location forecasts: Demand by product, store or region, so you order what will actually sell.\n- Seasons and promotions built in: Holidays, price changes and campaigns included in the model, not adjusted by hand.\n- Cash flow ahead of time: Expected money in and out by week, so you see tight spots early.\n- A range, not a single guess: Each forecast shows a likely range so you can plan for upside and downside.\n- Fed straight into planning: Results sent to your ERP or planning sheet on a schedule.\n\nReply any time with a question.\n\n{company}"
+   "body": "Hello {name},\n\nWe work with owners, planners and finance leads who plan from last year's numbers and a guess. We forecast demand and cash using your history plus seasonality, promotions and outside signals.\n\nWhat you get with us:\n- Item and location forecasts: demand by product, store or region.\n- Seasonality and promotions built in: holidays, price changes and campaigns in the model, not adjusted by hand.\n- Cash flow ahead of time: expected inflows and outflows by week, so you see tight spots early.\n- A range, not a single guess: each forecast shows a likely range.\n- Fed into planning: results sent to your ERP or planning sheet on a schedule.\n\nReply any time with a question.\n\n{company}"
   }
  },
  {
@@ -203,7 +203,7 @@
   "title": "Welcome new customer",
   "body": {
    "subject": "Welcome to {company}",
-   "body": "Hello {name},\n\nWelcome to {company}. Your account is ready. First we pull your sales history and run a back-test so you can see how the forecast would have done last year. You will also find your onboarding plan, your support contact and our status page.\n\n{company}"
+   "body": "Hello {name},\n\nWelcome to {company}. Your account is ready. Below are your onboarding plan, your support contact and our status page.\n\nWe will start by collecting your sales history and running a back-test. Reply with any questions.\n\n{company}"
   }
  },
  {
@@ -212,8 +212,8 @@
   "key": "win_back",
   "title": "Win back a past customer",
   "body": {
-   "subject": "Checking in from {company}",
-   "body": "Hello {name},\n\nIt has been a while since we last worked together on your forecasts. Since then we have improved forecasts for new products and added clearer forecast ranges. If it would help to talk it through, reply and we will set up a short call.\n\n{company}"
+   "subject": "Planning from last year again?",
+   "body": "Hello {name},\n\nIt has been a while since your subscription with {company} ended. If your team is back to planning from last year's numbers, we can run a fresh back-test on your latest history.\n\nReply and we will set up a short call.\n\n{company}"
   }
  },
  {
@@ -222,17 +222,17 @@
   "key": "thank_you_sms",
   "title": "Thank-you text",
   "body": {
-   "body": "{company}: thanks, {name}. Your first forecast is ready. Reply here if you need anything."
+   "body": "{company}: thank you for subscribing, {name}. Reply here if a forecast looks off."
   }
  },
  {
   "module_key": "discovery",
   "kind": "email",
   "key": "first_touch",
-  "title": "First note to a lead",
+  "title": "First touch to a lead",
   "body": {
    "subject": "A quick idea for {lead_company}",
-   "body": "Hello {name},\n\nI noticed {reason}. {company} forecasts demand and cash from your own history, seasonality and promotions, and sends the results into your planning. Would a 20-minute call this week be useful to see if it fits?\n\n{company}"
+   "body": "Hello {name},\n\nI noticed {reason}. Businesses at that point often over-order some lines and run out of others.\n\n{company} forecasts demand and cash from your own history. Would a short call this week be useful?\n\n{company}"
   }
  },
  {
@@ -241,8 +241,8 @@
   "key": "follow_up",
   "title": "Lead follow-up",
   "body": {
-   "subject": "Following up",
-   "body": "Hello {name},\n\nFollowing up on my last note about forecasting your demand and cash. If now is not the right time, reply and I will check back later in the quarter.\n\n{company}"
+   "subject": "Following up on forecasting",
+   "body": "Hello {name},\n\nFollowing up on my note about forecasting from your own history. If now is not right, reply and I will check back later.\n\n{company}"
   }
  },
  {
@@ -252,7 +252,7 @@
   "title": "Monthly newsletter",
   "body": {
    "subject": "News from {company} this month",
-   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf any of it is relevant to your forecasts or your planning, reply and we can talk about it.\n\n{company}"
+   "body": "Hello {name},\n\nWhat is new at {company} this month: {news}.\n\nReply if you would like any of it in your forecasts.\n\n{company}"
   }
  },
  {
@@ -262,7 +262,7 @@
   "title": "Seasonal offer",
   "body": {
    "subject": "{offer_title} at {company}",
-   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply if you would like to add items, locations or a cash forecast.\n\n{company}"
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}.\n\n{company}"
   }
  },
  {
@@ -280,8 +280,8 @@
   "key": "quote_follow",
   "title": "Quote follow-up",
   "body": {
-   "subject": "Any questions about your quote?",
-   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no} for forecasting your demand and cash. If the scope or phasing needs to change, tell me and I will adjust it.\n\n{company}"
+   "subject": "Questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nChecking whether you had questions about quote {quote_no}. We can start with one forecast, such as demand or cash, and add the other later.\n\n{company}"
   }
  },
  {
@@ -291,27 +291,27 @@
   "title": "Quote sent",
   "body": {
    "subject": "Your quote from {company}",
-   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached, for forecasting your demand and cash. It is valid until {valid_until}.\n\nReply or click accept to go ahead, or send us your questions first.\n\n{company}"
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached and valid until {valid_until}. It covers the forecasts we discussed, the data we need and how accuracy will be tracked.\n\nReply or click accept to go ahead.\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "confirmed",
-  "title": "Forecast review confirmed",
+  "title": "Call confirmed",
   "body": {
-   "subject": "Your forecast review is booked for {date}",
-   "body": "Hello {name},\n\nYour forecast review with {company} is booked for {date} at {time}. Please bring the people who plan stock or cash so we can go through the forecast together.\n\nAdd it to your calendar with the link below. To move it, use the same link.\n\n{company}"
+   "subject": "Your call is booked for {date}",
+   "body": "Hello {name},\n\nYour call with {company} is booked for {date} at {time}. Add it to your calendar with the link below. Use the same link to change it.\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "no_show",
-  "title": "Missed forecast review",
+  "title": "Missed call",
   "body": {
    "subject": "We missed you today",
-   "body": "Hello {name},\n\nWe had your forecast review booked for {time} today but could not reach you. Would you like to pick another time? Reply and we will send some options.\n\n{company}"
+   "body": "Hello {name},\n\nWe had a call booked for {time} today. Would you like to book another time?\n\n{company}"
   }
  },
  {
@@ -321,17 +321,17 @@
   "title": "Time to book again",
   "body": {
    "subject": "Time to book your next {service}",
-   "body": "Dear {name},\n\nIt is time for your next {service}. We will compare recent forecasts with what actually happened and tune the model. Pick a time that suits you here: {link}\n\n{company}"
+   "body": "Hello {name},\n\nYour next {service} is due. A regular review keeps the forecast in line with how your business is changing. Book here: {link}\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "reminder",
-  "title": "Reminder email",
+  "title": "Call reminder email",
   "body": {
    "subject": "Reminder: {service} on {date}",
-   "body": "Dear {name},\n\nA reminder of your {service} with us on {date} at {time}. Please bring the people who plan stock or cash so we can go through the forecast together.\n\nIf you need to move or cancel it, reply to this email.\n\n{company}"
+   "body": "Hello {name},\n\nA reminder of your {service} on {date} at {time}. If there are weeks or items where the forecast missed, note them and we will go through them.\n\nTo change or cancel, reply to this email.\n\n{company}"
   }
  },
  {
@@ -340,7 +340,7 @@
   "key": "reminder_24h",
   "title": "Reminder 24 hours before",
   "body": {
-   "body": "{company}: your forecast review is tomorrow at {time}. Reply C to confirm or R to rearrange."
+   "body": "{company}: your call with us is tomorrow at {time}. Reply C to confirm or R to rearrange."
   }
  },
  {
@@ -349,7 +349,7 @@
   "key": "reminder_2h",
   "title": "Reminder 2 hours before",
   "body": {
-   "body": "{company}: see you at {time} today for your forecast review."
+   "body": "{company}: speak to you at {time} today."
   }
  },
  {
@@ -359,7 +359,7 @@
   "title": "Cancellation confirmed",
   "body": {
    "subject": "Your plan has been cancelled",
-   "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. Forecasts keep running until then. We can export your forecast history if you ask. If you have a moment, reply and tell us why you are leaving. It helps us improve.\n\n{company}"
+   "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. Forecasts stop after that date. We are sorry to see you go; reply and tell us why if you have a moment.\n\n{company}"
   }
  },
  {
@@ -369,7 +369,7 @@
   "title": "Payment failed",
   "body": {
    "subject": "We could not take your payment",
-   "body": "Hello {name},\n\nYour payment for {plan} did not go through. Please update your card here so your forecasting keeps running: {link}\n\n{company}"
+   "body": "Hello {name},\n\nYour payment for {plan} did not go through. Please update your card here: {link}\n\n{company}"
   }
  },
  {
@@ -379,7 +379,7 @@
   "title": "Plan changed",
   "body": {
    "subject": "Your {company} plan has changed",
-   "body": "Hi {name},\n\nYour plan with {company} is now {plan} at {amount}. The items and locations forecast follow the new plan from today.\n\nThank you for staying with us.\n\n{company}"
+   "body": "Hello {name},\n\nYour plan with {company} is now {plan} at {amount}. Thanks for staying with us.\n\n{company}"
   }
  },
  {
@@ -389,7 +389,7 @@
   "title": "Renewal notice",
   "body": {
    "subject": "Your plan renews on {renewal_date}",
-   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. You do not need to do anything. Reply before then if you want to change it.\n\n{company}"
+   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. You do not need to do anything.\n\n{company}"
   }
  },
  {
@@ -399,7 +399,7 @@
   "title": "Trial ending",
   "body": {
    "subject": "Your trial ends on {end_date}",
-   "body": "Hi {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it carries on at {amount}, and you do not need to do anything to keep it.\n\nDuring the trial, compare our forecasts with your current plan each week. If you would rather not continue, you can cancel before then.\n\n{company}"
+   "body": "Hello {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it carries on at {amount}; you do not need to do anything to keep it.\n\nIf you would rather stop, cancel before then.\n\n{company}"
   }
  },
  {
@@ -408,7 +408,7 @@
   "key": "pack_message",
   "title": "Trial ending text",
   "body": {
-   "body": "{company}: your forecasting trial ends in {days} days. Pick a plan to keep your forecasts running and your history."
+   "body": "{company}: your trial ends in {days} days. Pick a plan to keep your forecasts and history."
   }
  }
 ]

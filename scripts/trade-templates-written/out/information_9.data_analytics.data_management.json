@@ -3,10 +3,10 @@
   "module_key": "accounting",
   "kind": "email",
   "key": "invoice_sent",
-  "title": "Invoice for data clean-up",
+  "title": "Invoice for data clean-up work",
   "body": {
    "subject": "Invoice {invoice_no} from {company}",
-   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, covering the data clean-up, matching and support for this period. It is due on {due_date}.\n\nYou can pay online with the link below. If your finance team needs a PO number on it, reply and we will reissue it.\n\nThank you,\n{company}"
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for the data clean-up and master data work this period. It is due on {due_date}.\n\nYou can pay online with the link below.\n\nThank you,\n{company}"
   }
  },
  {
@@ -15,8 +15,8 @@
   "key": "receipt",
   "title": "Payment received",
   "body": {
-   "subject": "Payment received, thank you",
-   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\n{company}"
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.\n\n{company}"
   }
  },
  {
@@ -26,7 +26,7 @@
   "title": "Invoice due soon",
   "body": {
    "subject": "Reminder: invoice {invoice_no} is due",
-   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total} is due on {due_date}. If it is already in your payment run, thank you, and please ignore this note.\n\n{company}"
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you, and please ignore this note.\n\n{company}"
   }
  },
  {
@@ -36,7 +36,7 @@
   "title": "Invoice overdue",
   "body": {
    "subject": "Invoice {invoice_no} is now overdue",
-   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please arrange payment today, or reply if something needs fixing, such as a missing PO number or a record volume you want to query.\n\n{company}"
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if there is a query on the invoice.\n\n{company}"
   }
  },
  {
@@ -46,7 +46,7 @@
   "title": "Final notice before work pauses",
   "body": {
    "subject": "Final notice: invoice {invoice_no}",
-   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will pause further work, including cleansing runs, merges and data quality checks, and may pass the debt to collection.\n\nPlease reply now if there is a problem we can sort out first.\n\n{company}"
+   "body": "Hello {name},\n\nInvoice {invoice_no} ({total}) is still unpaid. Unless it is paid within 7 days we will pause further work, including scheduled health checks, and may pass the debt to collection.\n\nReply now if there is a problem we should know about.\n\n{company}"
   }
  },
  {
@@ -56,10 +56,10 @@
   "title": "Data team replies",
   "body": {
    "replies": [
-    "Thanks, I am checking that record and its history now.",
-    "Could you send the customer, product or supplier code you mean?",
-    "Sorry that record was merged wrongly. Here is what we will do next: ...",
-    "The record is fixed and the change is logged. Anything else?"
+    "Thanks, I am checking that record now.",
+    "Could you send your engagement number, or the customer, supplier or product code in question?",
+    "Sorry about that. Here is how we will correct the record: ...",
+    "Good, the record is fixed. Any other duplicates or gaps you have spotted?"
    ]
   }
  },
@@ -84,26 +84,26 @@
   "key": "auto_reply",
   "title": "Out-of-hours reply",
   "body": {
-   "body": "Thanks for contacting {company}. Our team is offline now and will reply when we open at {open_time}."
+   "body": "Thanks for your message to {company}. We are closed now and will reply when we open at {open_time}."
   }
  },
  {
   "module_key": "chat",
   "kind": "sms",
   "key": "incident",
-  "title": "Data issue update",
+  "title": "Issue update",
   "body": {
-   "body": "{company}: we are fixing a data quality problem affecting {service}. Next update by {time}."
+   "body": "{company}: we are fixing an issue affecting {service}. Next update by {time}."
   }
  },
  {
   "module_key": "contracts",
   "kind": "email",
   "key": "renewal_due",
-  "title": "Data management renewal",
+  "title": "Data agreement renewal",
   "body": {
    "subject": "Your agreement renews on {renewal_date}",
-   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf you have added systems or your record volumes have grown this year, the checks and support may need to change. Reply before then and we will check the scope still fits.\n\n{company}"
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf you have added systems, product lines or record types, reply before then so we can include them in the health checks.\n\n{company}"
   }
  },
  {
@@ -113,7 +113,7 @@
   "title": "Birthday greeting",
   "body": {
    "subject": "Happy birthday from {company}",
-   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. We hope your day has no duplicates in it.\n\n{company}"
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. We have it on record.\n\n{company}"
   }
  },
  {
@@ -122,8 +122,8 @@
   "key": "review_ask",
   "title": "Ask for a review",
   "body": {
-   "subject": "Would you write a short review?",
-   "body": "Hello {name},\n\nIf our data clean-up work helped your team, would you take a minute to write a short review? Other companies read them when deciding who should clean up their records. It helps a small firm like ours a lot.\n\nThank you,\n{company}"
+   "subject": "Is your data cleaner now?",
+   "body": "Hello {name},\n\nIf your team now finds one record per customer instead of three, would you write a short review of our work?\n\nIt helps others with messy data find us, and it helps a small business a lot.\n\n{company}"
   }
  },
  {
@@ -132,7 +132,7 @@
   "key": "send_data_cleansing_runs",
   "title": "Send: data cleansing run",
   "body": {
-   "subject": "Cleansing run results for {f:dataset}",
+   "subject": "Cleansing run on {f:dataset}",
    "body": "Hello {name},\n\nHere are the results of the latest cleansing run:\n\nDataset: {f:dataset}\nRun date: {f:run_date}\nRecords fixed: {f:records_fixed}\nRecords rejected: {f:records_rejected}\n\nRejected records need a decision from your team. Reply and we will send the list.\n\n{company}"
   }
  },
@@ -142,8 +142,8 @@
   "key": "send_storage_and_archive_contracts",
   "title": "Send: storage and archive contract",
   "body": {
-   "subject": "Your storage and archive contract details",
-   "body": "Hello {name},\n\nHere is a summary of the storage and archive contract we hold for you:\n\nProvider: {f:party}\nAgreement type: {f:agreement_type}\nAnnual value: {f:annual_value}\nStart date: {f:starts_on}\nRenewal date: {f:renewal_date}\nTermination notice: {f:termination_notice}\nSigned copy held: {f:signed_copy}\nSLA terms: {f:sla_terms}\n\nIf anything is not right, reply to this email and we will correct it.\n\n{company}"
+   "subject": "Your storage and archive contract",
+   "body": "Hello {name},\n\nHere is the storage and archive contract as we have it recorded:\n\nProvider: {f:party}\nAgreement type: {f:agreement_type}\nAnnual value: {f:annual_value}\nStart date: {f:starts_on}\nRenewal date: {f:renewal_date}\nTermination notice: {f:termination_notice}\nSigned copy held: {f:signed_copy}\nSLA terms: {f:sla_terms}\n\nIf anything differs from your copy, reply and we will update our record.\n\n{company}"
   }
  },
  {
@@ -152,18 +152,18 @@
   "key": "send_subject_access_and_erasure",
   "title": "Send: access or erasure request",
   "body": {
-   "subject": "Access or erasure request {f:request_ref}",
-   "body": "Hello {name},\n\nHere is the record of this access or erasure request:\n\nRequest reference: {f:request_ref}\nType: {f:type}\nReceived on: {f:received_on}\nRecords found: {f:records_found}\nCompleted in time: {f:completed_in_time}\n\nIf anything is not right, reply to this email and we will correct it.\n\n{company}"
+   "subject": "Request {f:request_ref}",
+   "body": "Hello {name},\n\nHere is the record of the access or erasure request we handled:\n\nRequest reference: {f:request_ref}\nType: {f:type}\nReceived on: {f:received_on}\nRecords found: {f:records_found}\nCompleted in time: {f:completed_in_time}\n\nPlease keep this for your records. If any detail is wrong, reply and we will correct it.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "thank_you",
-  "title": "Thank you after a data clean-up",
+  "title": "Thank you after a clean-up",
   "body": {
    "subject": "Thank you from {company}",
-   "body": "Hello {name},\n\nThank you for working with us on your data clean-up. We hope your customer, product and supplier records are now clean and trusted.\n\nIf anything is unclear or not working as expected, reply any time.\n\n{company}"
+   "body": "Hello {name},\n\nThank you for working with us on your data clean-up. We hope your team now trusts the customer, product and supplier records they see.\n\nIf duplicates start to creep back, reply any time.\n\n{company}"
   }
  },
  {
@@ -173,7 +173,7 @@
   "title": "Welcome, in your words",
   "body": {
    "subject": "Fix duplicate customers and messy product data for good",
-   "body": "Hello {name},\n\nWe work with companies whose records are full of duplicates, gaps and old entries. We clean the data, set up master records and put simple rules in place to keep it clean.\n\nWhat you get with us:\n- Duplicates found and merged: customers, suppliers and products matched and merged with your approval.\n- Gaps filled: missing fields found and filled from your sources, or flagged for staff.\n- Master records: one trusted record for each customer, product and supplier, shared across systems.\n- Entry rules: checks so new records go in correctly.\n- Regular health checks: scheduled reports on data quality over time.\n\nReply any time with a question.\n\n{company}"
+   "body": "Hello {name},\n\nIf your records are full of duplicates, gaps and outdated entries, we can help. We clean the data, set up master records and put simple rules in place to keep it clean.\n\nWhat you get with us:\n- Duplicates found and merged: customers, suppliers and products matched and merged with your approval.\n- Gaps filled: missing fields found and filled from your sources, or flagged for staff.\n- Master records: one trusted record for each customer, product and supplier, shared across systems.\n- Entry rules: validation rules so new records go in correctly.\n- Regular health checks: scheduled checks that report data quality over time.\n\nReply any time if you have a question.\n\n{company}"
   }
  },
  {
@@ -183,7 +183,7 @@
   "title": "Welcome new client",
   "body": {
    "subject": "Welcome to {company}",
-   "body": "Hello {name},\n\nWelcome to {company}. Your account is ready. Below you will find your onboarding plan, the records we will clean first, the name of your support contact and our status page.\n\nReply to this email with any questions before we start.\n\n{company}"
+   "body": "Hello {name},\n\nWelcome to {company}. Your account is ready. Below are your onboarding plan, your support contact and our status page.\n\nWe will start with a quality check on your main records so you can see the size of the job. Reply with any questions.\n\n{company}"
   }
  },
  {
@@ -192,8 +192,8 @@
   "key": "win_back",
   "title": "Win back a past client",
   "body": {
-   "subject": "Are duplicates creeping back into your records?",
-   "body": "Hello {name},\n\nIt has been a while since we last worked together. Without regular checks, duplicates, gaps and old entries build up again as staff add new records.\n\nIf you would like a fresh look, reply and we can set up a short call.\n\n{company}"
+   "subject": "Are duplicates creeping back?",
+   "body": "Hello {name},\n\nIt has been a while since your last clean-up with us. Here is what is new at {company}.\n\nNew staff, imports and systems all let duplicates and gaps back in. If you want a fresh health check, reply and we can arrange it.\n\n{company}"
   }
  },
  {
@@ -202,7 +202,7 @@
   "key": "thank_you_sms",
   "title": "Thank-you text",
   "body": {
-   "body": "{company}: thank you for working with us on your data clean-up, {name}. Reply here if you need anything."
+   "body": "{company}: thanks for trusting us with your records, {name}. Reply here if anything looks wrong."
   }
  },
  {
@@ -212,7 +212,7 @@
   "title": "First touch to a lead",
   "body": {
    "subject": "A quick idea for {lead_company}",
-   "body": "Hello {name},\n\nI noticed {reason}. That often means duplicate customers, gaps and old entries in your records.\n\n{company} helps businesses like yours with this. Would a short call this week be useful?\n\n{company}"
+   "body": "Hello {name},\n\nI noticed {reason}. That often comes with the same customer or product stored several times.\n\n{company} helps businesses like yours clean records and keep them clean. Would a short call this week be useful?\n\n{company}"
   }
  },
  {
@@ -221,8 +221,8 @@
   "key": "follow_up",
   "title": "Lead follow-up",
   "body": {
-   "subject": "Following up on my last note",
-   "body": "Hello {name},\n\nI am following up on my note about cleaning up your customer and product records. If now is not the right time, reply and tell me when to check back.\n\n{company}"
+   "subject": "Following up on my note",
+   "body": "Hello {name},\n\nJust following up on my note about cleaning up your records. If now is not the right time, reply and I will check back later.\n\n{company}"
   }
  },
  {
@@ -232,7 +232,7 @@
   "title": "Monthly newsletter",
   "body": {
    "subject": "News from {company} this month",
-   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf any of it is relevant to your data quality and you want to talk it through, reply to this email.\n\n{company}"
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf you want to talk about your own data quality, reply to this email.\n\n{company}"
   }
  },
  {
@@ -242,7 +242,7 @@
   "title": "Seasonal offer",
   "body": {
    "subject": "{offer_title} at {company}",
-   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply if you would like to talk about how it fits your data quality.\n\n{company}"
+   "body": "Hello {name},\n\n{offer_text}\n\nOffer ends {end_date}. Reply if you would like to know more.\n\n{company}"
   }
  },
  {
@@ -258,7 +258,7 @@
   "module_key": "projects",
   "kind": "sms",
   "key": "pack_message",
-  "title": "Weekly data clean-up status",
+  "title": "Weekly clean-up status",
   "body": {
    "body": "{company}: weekly status on your data clean-up: {summary}."
   }
@@ -270,7 +270,7 @@
   "title": "Quote follow-up",
   "body": {
    "subject": "Any questions about quote {quote_no}?",
-   "body": "Hello {name},\n\nI wanted to check whether you had questions about quote {quote_no}. If the scope needs to change, for example customers first, or one system only, tell me and I will revise it.\n\n{company}"
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. If you would rather start with one record type, such as customers, I can adjust it.\n\n{company}"
   }
  },
  {
@@ -280,17 +280,17 @@
   "title": "Quote sent",
   "body": {
    "subject": "Your quote from {company}",
-   "body": "Hello {name},\n\nThank you for your time on the call. Quote {quote_no} for {total} is attached and sets out the data clean-up work we discussed. It is valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}"
+   "body": "Hello {name},\n\nThank you for your time. Quote {quote_no} for {total} is attached and is valid until {valid_until}. It lists the systems and record types in scope.\n\nReply or click accept to go ahead.\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "confirmed",
-  "title": "Data quality review booked",
+  "title": "Meeting booked",
   "body": {
-   "subject": "Your data quality review is booked for {date}",
-   "body": "Hello {name},\n\nYour data quality review with us is booked for {date} at {time}. Add it to your calendar with the link below. To change the time, use the same link.\n\nIf you can, send a sample of the records that cause the most trouble.\n\n{company}"
+   "subject": "Your meeting is booked for {date}",
+   "body": "Hello {name},\n\nYour meeting with us is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\nA few examples of duplicate or messy records would help us prepare.\n\n{company}"
   }
  },
  {
@@ -300,7 +300,7 @@
   "title": "Missed meeting",
   "body": {
    "subject": "We missed you today",
-   "body": "Hello {name},\n\nWe had your data quality review booked for {time} today but did not see you on the call. Would you like to pick another time? Reply and we will send some options.\n\n{company}"
+   "body": "Hello {name},\n\nWe had you booked for {time} today but did not see you. Would you like to book another time?\n\n{company}"
   }
  },
  {
@@ -310,7 +310,7 @@
   "title": "Time to book again",
   "body": {
    "subject": "Time to book your next {service}",
-   "body": "Dear {name},\n\nIt is time to book your next {service}. A regular health check stops duplicates and gaps building up again. Choose a time that suits you here: {link}\n\n{company}"
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Regular checks catch duplicates and gaps before they spread. Book a time here: {link}\n\n{company}"
   }
  },
  {
@@ -320,7 +320,7 @@
   "title": "Meeting reminder email",
   "body": {
    "subject": "Reminder: {service} on {date}",
-   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. If you can, send a sample of the records that cause the most trouble.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
   }
  },
  {
@@ -329,7 +329,7 @@
   "key": "reminder_24h",
   "title": "Reminder 24 hours before",
   "body": {
-   "body": "{company}: reminder of your data quality review tomorrow at {time}. Reply C to confirm or R to rearrange."
+   "body": "{company}: your meeting with us is tomorrow at {time}. Reply C to confirm or R to rearrange."
   }
  },
  {
@@ -338,7 +338,7 @@
   "key": "reminder_2h",
   "title": "Reminder 2 hours before",
   "body": {
-   "body": "{company}: speak to you at {time} today for your data quality review."
+   "body": "{company}: see you at {time} today."
   }
  }
 ]

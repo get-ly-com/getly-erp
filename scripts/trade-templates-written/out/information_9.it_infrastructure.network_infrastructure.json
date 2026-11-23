@@ -181,7 +181,7 @@
   "title": "Thank you after the install",
   "body": {
    "subject": "Thank you from {company}",
-   "body": "Hello {name},\n\nThank you for choosing us for your network work. We hope the new cabling and Wi-Fi are doing what you needed.\n\nYour drawings and test results are in your account. If anything is slow or dropping out, reply any time and we will look at it.\n\n{company}"
+   "body": "Hello {name},\n\nThank you for choosing us for your network work. We hope the new cabling and Wi-Fi are doing what you needed.\n\nIf anything is slow or dropping out, reply any time and we will look at it.\n\n{company}"
   }
  },
  {
@@ -220,7 +220,7 @@
   "key": "thank_you_sms",
   "title": "Thank-you text",
   "body": {
-   "body": "{company}: thanks, {name}. Your network work is complete and the test results are in your account. Reply here if anything drops out."
+   "body": "{company}: thanks, {name}. Your network work is complete. Reply here if anything drops out."
   }
  },
  {

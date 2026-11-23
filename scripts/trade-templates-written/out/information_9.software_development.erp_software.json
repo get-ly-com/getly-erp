@@ -3,40 +3,40 @@
   "module_key": "accounting",
   "kind": "email",
   "key": "invoice_sent",
-  "title": "Invoice sent",
+  "title": "ERP invoice",
   "body": {
-   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, for your ERP. It is due on {due_date}.\n\nYou can pay online with the link below. If a line on it does not match what you expected, reply and we will check it.\n\nThank you,\n{company}",
-   "subject": "Invoice {invoice_no} from {company}"
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached. It covers your ERP licences and any implementation work completed in this period, and is due on {due_date}.\n\nYou can pay online with the link below. If a line does not match what was agreed for your rollout, reply and we will check it.\n\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "receipt",
-  "title": "Payment received",
+  "title": "Payment receipt",
   "body": {
-   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\n{company}",
-   "subject": "Payment received, thank you"
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. The balance on your account is now {balance}.\n\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "reminder_1",
-  "title": "Payment reminder (friendly)",
+  "title": "Invoice due soon",
   "body": {
-   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\nIf your finance team needs a purchase order number or a copy of the invoice, reply and we will send it.\n\n{company}",
-   "subject": "Reminder: invoice {invoice_no} is due"
+   "subject": "Invoice {invoice_no} falls due on {due_date}",
+   "body": "Hello {name},\n\nJust a note that invoice {invoice_no} for {total} falls due on {due_date}. If your finance team has already paid it, thank you, and you can ignore this.\n\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "reminder_2",
-  "title": "Payment reminder (overdue)",
+  "title": "Invoice overdue",
   "body": {
-   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if something on the invoice is holding up approval so we can sort it out.\n\n{company}",
-   "subject": "Invoice {invoice_no} is now overdue"
+   "subject": "Invoice {invoice_no} is past due",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days late. Please arrange payment today. If it is held up because of a query on the licences or project days, reply and tell us what needs checking.\n\n{company}"
   }
  },
  {
@@ -45,21 +45,21 @@
   "key": "reminder_final",
   "title": "Final notice",
   "body": {
-   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will pause access to your ERP and may pass the debt to collection.\n\nPlease reply now if there is a problem, and we will try to agree a way forward.\n\n{company}",
-   "subject": "Final notice: invoice {invoice_no}"
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} ({total}) is still unpaid. Unless it is paid within 7 days we will pause further work on your implementation and may pass the debt to collection.\n\nIf there is a reason payment is stuck, reply now and we will talk it through.\n\n{company}"
   }
  },
  {
   "module_key": "chat",
   "kind": "canned",
   "key": "common",
-  "title": "Saved replies",
+  "title": "ERP support replies",
   "body": {
    "replies": [
-    "Thanks, I am looking into this now.",
-    "Could you send your company name or support case number so I can check?",
-    "Sorry for the trouble. Here is what we will do next: ...",
-    "Glad that is sorted. Is there anything else on the ERP I can help with?"
+    "Thanks, I am looking at your system now and will come back to you shortly.",
+    "Could you send your subscription number and the screen or document number where you saw the problem?",
+    "Sorry this has held up your team. Here is what we will do next: ...",
+    "Good, that posting looks right now. Is there anything else in the system I can check for you?"
    ]
   }
  },
@@ -67,13 +67,13 @@
   "module_key": "chat",
   "kind": "canned",
   "key": "trade_faq",
-  "title": "Answers to common questions",
+  "title": "Questions from businesses moving to ERP",
   "body": {
    "replies": [
-    "How long does it take to go live? It depends on the modules and your data. After the demo we give a phased plan, usually [your usual timeline] for the first phase.",
-    "Can we bring our current data? Yes. Customers, products, stock and open balances are imported and checked with you before go-live.",
-    "Is there any obligation if I ask? No. You watch an order run from quote to cash in the demo and decide afterwards.",
-    "Which countries do you cover? Demos run online for businesses in [your service area]. Tell us your country so we show the right tax setup."
+    "How long before we are live? That depends on the modules and how clean your data is. After the demo we give a phased plan, usually [your usual timeline] for the first phase.",
+    "Can we bring our existing data across? Yes. Customers, suppliers, products, stock and opening balances are loaded and checked with you before go-live.",
+    "Do we have to commit if we book a demo? No. We walk an order from quote through to cash with you, and you decide afterwards.",
+    "Where do you work? Demos are online for businesses in [your service area]. Tell us your country so we show the right tax setup."
    ]
   }
  },
@@ -83,26 +83,26 @@
   "key": "auto_reply",
   "title": "Out-of-hours reply",
   "body": {
-   "body": "Thanks for messaging {company}. Our team is offline now and will reply when we open at {open_time}."
+   "body": "Thanks for contacting {company}. Our ERP support desk is closed now and will reply when we are back at {open_time}."
   }
  },
  {
   "module_key": "chat",
   "kind": "sms",
   "key": "incident",
-  "title": "Incident update",
+  "title": "System incident update",
   "body": {
-   "body": "{company}: we know about an issue affecting {service} and are working on it. Next update by {time}."
+   "body": "{company}: we are working on a problem affecting {service}. Postings may be delayed. Next update by {time}."
   }
  },
  {
   "module_key": "contracts",
   "kind": "email",
   "key": "renewal_due",
-  "title": "Renewal coming up",
+  "title": "Licence agreement renewal",
   "body": {
-   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}. If you want to change users, modules or terms, reply before then and we will update it.\n\n{company}",
-   "subject": "Your agreement renews on {renewal_date}"
+   "subject": "Your ERP agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf you have added sites, users or new areas of the business since you signed, reply before then and we will check your licences still cover them.\n\n{company}"
   }
  },
  {
@@ -111,8 +111,8 @@
   "key": "birthday",
   "title": "Birthday greeting",
   "body": {
-   "body": "Hello {name},\n\nHappy birthday from all of us at {company}. We hope you get a day away from the screen.\n\n{company}",
-   "subject": "Happy birthday from {company}"
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from all of us at {company}. We hope the day is a quiet one for month end.\n\n{company}"
   }
  },
  {
@@ -121,128 +121,128 @@
   "key": "review_ask",
   "title": "Ask for a review",
   "body": {
-   "body": "Hello {name},\n\nWould you take a minute to write a short review about your ERP rollout and support? Honest reviews help other teams decide, and they help us a lot.\n\nThank you,\n{company}",
-   "subject": "How did we do?"
+   "subject": "Would you share how the rollout went?",
+   "body": "Hello {name},\n\nNow your team has been working in the system for a while, would you write a short review of {company}? Businesses choosing an ERP partner want to hear from people who have been through a go-live, and your view would help them.\n\nThank you,\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_chart_of_accounts_mapping",
-  "title": "Chart of accounts mapping",
+  "title": "Send: chart of accounts mapping",
   "body": {
-   "body": "Hello {name},\n\nHere is how your old accounts map to the new ERP chart of accounts.\n\nClient: {f:client}\nLegacy accounts: {f:legacy_accounts}\nMapped accounts: {f:mapped_accounts}\nSigned off: {f:signed_off}\n\nPlease check it with your finance lead. Nothing moves to live until it is signed off.\n\n{company}",
-   "subject": "Your chart of accounts mapping"
+   "subject": "Your chart of accounts mapping",
+   "body": "Hello {name},\n\nHere is where your chart of accounts mapping stands:\n\nClient: {f:client}\nLegacy accounts: {f:legacy_accounts}\nMapped accounts: {f:mapped_accounts}\nSigned off: {f:signed_off}\n\nPlease ask your accountant to look over any accounts still unmapped. Once it is signed off, we use it for the opening balances.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_customer_data_processing_records",
-  "title": "Data processing record",
+  "title": "Send: data processing record",
   "body": {
-   "body": "Hello {name},\n\nHere is the record we hold about how we process your data.\n\nCustomer: {f:subject_name}\nWhat for: {f:request_type}\nDate given: {f:given_on}\nOutcome: {f:outcome}\nForms signed: {f:forms_signed}\nChannel: {f:channel}\nRenew by: {f:renew_by}\n\nIf anything here looks wrong, reply to this email and we will correct it.\n\n{company}",
-   "subject": "Your data processing record"
+   "subject": "Your data processing record with {company}",
+   "body": "Hello {name},\n\nHere is our record of the data processing request or consent you gave us:\n\nCustomer: {f:subject_name}\nWhat for: {f:request_type}\nDate given: {f:given_on}\nOutcome: {f:outcome}\nForms signed: {f:forms_signed}\nChannel: {f:channel}\nRenew by: {f:renew_by}\n\nIf any of this differs from your own records, reply and we will correct it.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_customisation_requests",
-  "title": "Customisation request",
+  "title": "Send: customisation request",
   "body": {
-   "body": "Hello {name},\n\nHere is where your customisation request stands, with our effort estimate.\n\nRequest number: {f:request_number}\nModule: {f:module}\nStatus: {f:status}\nEffort days: {f:effort_days}\n\nReply if the scope has changed so we can update the estimate.\n\n{company}",
-   "subject": "Your customisation request {f:request_number}"
+   "subject": "Customisation request {f:request_number}",
+   "body": "Hello {name},\n\nHere is an update on your customisation request:\n\nRequest number: {f:request_number}\nModule: {f:module}\nStatus: {f:status}\nEffort days: {f:effort_days}\n\nIf the scope has changed since you raised it, tell us before work starts so the estimate stays accurate.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_data_migration_loads",
-  "title": "Data migration load",
+  "title": "Send: data migration load",
   "body": {
-   "body": "Hello {name},\n\nHere are the results of the latest data load into your ERP.\n\nClient: {f:client}\nEntity: {f:entity}\nRecords loaded: {f:records_loaded}\nErrors: {f:errors}\n\nIf there are errors, we will go through them with you before the next load.\n\n{company}",
-   "subject": "Your data migration load results"
+   "subject": "Data load results for {f:entity}",
+   "body": "Hello {name},\n\nThe latest data load has finished. Here are the results:\n\nClient: {f:client}\nEntity: {f:entity}\nRecords loaded: {f:records_loaded}\nErrors: {f:errors}\n\nThe error file lists each rejected record. Please fix them in your source data and send it back, and we will reload.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_erp_module_rollout",
-  "title": "Module rollout update",
+  "title": "Send: module rollout",
   "body": {
-   "body": "Hello {name},\n\nHere is where the rollout of your new ERP module stands, including go-live and training.\n\nClient: {f:client}\nModule: {f:module}\nGo live date: {f:go_live_date}\nUsers trained: {f:users_trained}\n\nReply if anyone still needs training before go-live.\n\n{company}",
-   "subject": "Your {f:module} rollout"
+   "subject": "Rollout plan for {f:module}",
+   "body": "Hello {name},\n\nHere are the details for the next module going live:\n\nClient: {f:client}\nModule: {f:module}\nGo live date: {f:go_live_date}\nUsers trained: {f:users_trained}\n\nIf anyone who will use this module has not been trained yet, let us know so we can book them in before go-live.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_hypercare_issues",
-  "title": "Hypercare issue update",
+  "title": "Send: hypercare issue",
   "body": {
-   "body": "Hello {name},\n\nHere is the latest on the issue you raised after go-live.\n\nIssue reference: {f:issue_ref}\nPriority: {f:priority}\nRaised on: {f:raised_on}\nUsers affected: {f:users_affected}\nResolved: {f:resolved}\n\nReply if it is affecting more users than listed here.\n\n{company}",
-   "subject": "Update on issue {f:issue_ref}"
+   "subject": "Hypercare issue {f:issue_ref}",
+   "body": "Hello {name},\n\nHere is the latest on the issue your team raised after go-live:\n\nIssue reference: {f:issue_ref}\nPriority: {f:priority}\nRaised on: {f:raised_on}\nUsers affected: {f:users_affected}\nResolved: {f:resolved}\n\nIf it comes back, or other users start seeing it, reply with the issue reference.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_implementation_and_licence_contracts",
-  "title": "Contract summary",
+  "title": "Send: implementation and licence contract",
   "body": {
-   "body": "Hello {name},\n\nHere is a summary of your implementation and licence contract with us. Keep it with your records.\n\nCustomer: {f:party}\nContract: {f:contract}\nContract value: {f:contract_value}\nEffective from: {f:effective_from}\nEnd date: {f:ends_on}\nTermination notice: {f:termination_notice}\nLegal reviewed: {f:legal_reviewed}\nService levels: {f:service_levels}\n\nIf anything here looks wrong, reply to this email and we will correct it.\n\n{company}",
-   "subject": "Your ERP contract summary"
+   "subject": "Summary of your contract with {company}",
+   "body": "Hello {name},\n\nHere is a summary of your implementation and licence contract:\n\nCustomer: {f:party}\nContract: {f:contract}\nContract value: {f:contract_value}\nEffective from: {f:effective_from}\nEnd date: {f:ends_on}\nTermination notice: {f:termination_notice}\nLegal reviewed: {f:legal_reviewed}\nService levels: {f:service_levels}\n\nThe signed contract is what applies. If this summary does not match it, reply and we will fix our records.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_uat_sign_offs",
-  "title": "Testing sign-off",
+  "title": "Send: UAT sign-off",
   "body": {
-   "body": "Hello {name},\n\nUser acceptance testing for this area is complete. Here is the sign-off record.\n\nProcess area: {f:process_area}\nModule: {f:module}\nSign-off date: {f:sign_off_date}\nTest scripts passed: {f:test_scripts_passed}\nBusiness owner signed: {f:business_owner_signed}\n\nIf anything here looks wrong, reply to this email and we will correct it.\n\n{company}",
-   "subject": "User testing sign-off: {f:process_area}"
+   "subject": "Testing sign-off for {f:process_area}",
+   "body": "Hello {name},\n\nHere is the user acceptance testing record for this process:\n\nProcess area: {f:process_area}\nModule: {f:module}\nSign-off date: {f:sign_off_date}\nTest scripts passed: {f:test_scripts_passed}\nBusiness owner signed: {f:business_owner_signed}\n\nIf the business owner has not signed yet, please ask them to do so. We move to go-live only after sign-off.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "thank_you",
-  "title": "Thank you",
+  "title": "Thank you for choosing us",
   "body": {
-   "body": "Hello {name},\n\nThank you for running your business on our ERP. If anything is not working the way you expected, reply to this email and we will look at it.\n\n{company}",
-   "subject": "Thank you from {company}"
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for choosing {company} for your ERP. We hope the first weeks in the new system have gone as planned.\n\nIf an order, stock count or posting is not behaving as you expect, reply to this email and we will look at it.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "trade_welcome",
-  "title": "Welcome, in our words",
+  "title": "Welcome, in your words",
   "body": {
-   "body": "Hello {name},\n\nWe help product businesses that are juggling spreadsheets, an accounting package and separate stock tools. Our demo runs on your own products and order flow.\n\nWhat you get with us:\n- Orders flow without rekeying: one sales order drives picking, delivery and the invoice.\n- Stock you can trust: live stock by location, with reorder points that raise purchase orders.\n- Finance updated as work happens: sales, purchases and stock values post to the ledger automatically.\n- Rolled out in phases: start with the area causing most pain and add modules when you are ready.\n\nReply any time with a question.\n\n{company}",
-   "subject": "Orders, stock and accounts in one system"
+   "subject": "Orders, stock and accounts in one system",
+   "body": "Hello {name},\n\nWe work with product businesses that are tired of juggling spreadsheets, an accounting package and a separate stock tool. In the demo we use your own products and order flow.\n\nWhat you get with us:\n- No rekeying: one sales order drives picking, delivery and the invoice.\n- Stock you can trust: live stock by location, with reorder points that raise purchase orders.\n- Finance kept current: sales, purchases and stock values post to the ledger as work happens.\n- A phased rollout: start where it hurts most, then add modules when you are ready.\n\nReply any time with a question.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "welcome",
-  "title": "Welcome new customer",
+  "title": "Welcome new client",
   "body": {
-   "body": "Hello {name},\n\nWelcome to {company}. Your account is ready. Below you will find your onboarding plan, your support contact and our status page, so you know where to go if something looks wrong.\n\n{company}",
-   "subject": "Welcome to {company}"
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Your system is set up and ready for your team.\n\nBelow are your implementation plan, your named support contact and our status page. The first step is to send us your current customer, supplier and product lists so we can start the data load.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "win_back",
-  "title": "Win back a lapsed customer",
+  "title": "Win back a former client",
   "body": {
-   "body": "Hello {name},\n\nIt has been a while since you last used the ERP. We have made changes since then, and your old setup may be easier to pick up than you think. Reply if you would like a quick walk through what is new.\n\n{company}",
-   "subject": "It has been a while, from {company}"
+   "subject": "A lot has changed at {company}",
+   "body": "Hello {name},\n\nIt has been some time since you ran your business on {company}. We have added modules and improved the ones you used, so what was missing before may be there now.\n\nIf you would like a short call to see what has changed, just reply.\n\n{company}"
   }
  },
  {
@@ -251,7 +251,7 @@
   "key": "thank_you_sms",
   "title": "Thank-you text",
   "body": {
-   "body": "{company}: thank you for running your business on our ERP, {name}. Reply here if you need anything."
+   "body": "{company}: thank you for choosing us for your ERP, {name}. Reply here if your team needs a hand."
   }
  },
  {
@@ -260,8 +260,8 @@
   "key": "first_touch",
   "title": "First touch to a lead",
   "body": {
-   "body": "Hello {name},\n\nI noticed {reason}. At {company} we work with product businesses on exactly this. Would a short call this week be useful to see if it fits?\n\n{company}",
-   "subject": "A quick idea for {lead_company}"
+   "subject": "Orders and stock at {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. Businesses at that point often find orders, stock and accounts living in three places, with someone rekeying between them.\n\n{company} puts them in one system. Would a short call this week be useful?\n\n{company}"
   }
  },
  {
@@ -270,18 +270,18 @@
   "key": "follow_up",
   "title": "Lead follow-up",
   "body": {
-   "body": "Hello {name},\n\nJust following up on my last note. If now is not the right time, reply and I will check back later. If someone else on your team looks after this, I would be glad to know who.\n\n{company}",
-   "subject": "Following up"
+   "subject": "Following up on one system for orders and stock",
+   "body": "Hello {name},\n\nI wrote last week about bringing your orders, stock and accounts into one system. If the timing is wrong, perhaps with year end coming, reply and tell me when to get back in touch.\n\n{company}"
   }
  },
  {
   "module_key": "marketing",
   "kind": "email",
   "key": "newsletter",
-  "title": "Monthly newsletter",
+  "title": "Monthly ERP update",
   "body": {
-   "body": "Hello {name},\n\nHere is what is new in the ERP this month: {news}.\n\nReply if you want help using any of it.\n\n{company}",
-   "subject": "What changed at {company} this month"
+   "subject": "New in your ERP this month",
+   "body": "Hello {name},\n\nHere is what has changed in {company} this month: {news}.\n\nIf any of it affects how your team posts orders or runs month end, reply and we can walk you through it.\n\n{company}"
   }
  },
  {
@@ -290,8 +290,8 @@
   "key": "offer",
   "title": "Seasonal offer",
   "body": {
-   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Reply if you have questions about how it applies to your account.\n\n{company}",
-   "subject": "{offer_title} at {company}"
+   "subject": "{offer_title} from {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis runs until {end_date}. Reply if you want to know how it applies to your modules or user count.\n\n{company}"
   }
  },
  {
@@ -309,8 +309,8 @@
   "key": "quote_follow",
   "title": "Quote follow-up",
   "body": {
-   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. If the scope or number of users needs to change, tell me and I will adjust it.\n\n{company}",
-   "subject": "Any questions about quote {quote_no}?"
+   "subject": "Questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to see if you had any questions on quote {quote_no}. If you want to start with fewer modules or change the number of users, tell me and I will revise it.\n\n{company}"
   }
  },
  {
@@ -319,28 +319,28 @@
   "key": "quote_sent",
   "title": "Quote sent",
   "body": {
-   "body": "Hello {name},\n\nThank you for your time. Quote {quote_no} for {total} is attached, based on what we discussed. It is valid until {valid_until}.\n\nReply or click accept to go ahead, or tell me what you would like changed.\n\n{company}",
-   "subject": "Your quote from {company}"
+   "subject": "Your ERP quote from {company}",
+   "body": "Hello {name},\n\nThank you for your time on the call. Quote {quote_no} for {total} is attached, covering the modules, users and implementation we discussed. It is valid until {valid_until}.\n\nReply with questions, or click accept to go ahead.\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "confirmed",
-  "title": "Booking confirmed",
+  "title": "Demo booked",
   "body": {
-   "body": "Hello {name},\n\nYour ERP demo is booked for {date} at {time}. Add it to your calendar with the link below. To move it, use the same link.\n\nIf colleagues should join, forward this to them.\n\n{company}",
-   "subject": "Your ERP demo is booked for {date}"
+   "subject": "Your ERP demo is booked for {date}",
+   "body": "Hello {name},\n\nYour demo with {company} is booked for {date} at {time}. Add it to your calendar with the link below, and use the same link if you need to move it.\n\nIf you can, bring a recent sales order and a list of a few products so we can run them through the system.\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "no_show",
-  "title": "Missed booking",
+  "title": "Missed demo",
   "body": {
-   "body": "Hello {name},\n\nWe had your ERP demo booked for {time} today but could not connect with you. Would you like to pick another time?\n\n{company}",
-   "subject": "Sorry we missed you today"
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had your demo booked for {time} today but you were not able to join. Shall we find another time? Reply and I will send some options.\n\n{company}"
   }
  },
  {
@@ -349,18 +349,18 @@
   "key": "recall",
   "title": "Time to book again",
   "body": {
-   "body": "Hello {name},\n\nIt is time to book your next {service}. Pick a time that suits your team here: {link}\n\n{company}",
-   "subject": "Time to book your next {service}"
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. It is a good moment to look at new modules, user numbers and any processes still done outside the system. Choose a time here: {link}\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "reminder",
-  "title": "Booking reminder",
+  "title": "Session reminder email",
   "body": {
-   "body": "Hello {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, reply to this email.\n\n{company}",
-   "subject": "Reminder: {service} on {date}"
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel it, reply to this email.\n\n{company}"
   }
  },
  {
@@ -369,7 +369,7 @@
   "key": "reminder_24h",
   "title": "Reminder 24 hours before",
   "body": {
-   "body": "{company}: reminder, your ERP demo is tomorrow at {time}. Reply C to confirm or R to rearrange."
+   "body": "{company}: your ERP session with us is tomorrow at {time}. Reply C to confirm or R to rearrange."
   }
  },
  {
@@ -378,7 +378,7 @@
   "key": "reminder_2h",
   "title": "Reminder 2 hours before",
   "body": {
-   "body": "{company}: talk at {time} today for your ERP demo."
+   "body": "{company}: we will see you online at {time} today. The joining link is in your invite."
   }
  },
  {
@@ -387,8 +387,8 @@
   "key": "cancel",
   "title": "Cancellation confirmed",
   "body": {
-   "body": "Hello {name},\n\nYour {plan} licence ends on {end_date}. Export anything you need before then. We are sorry to see you go. If you have a moment, reply and tell us why.\n\n{company}",
-   "subject": "Your licence has been cancelled"
+   "subject": "Your plan has been cancelled",
+   "body": "Hello {name},\n\nYour {plan} plan is cancelled and ends on {end_date}. Please export any ledgers, stock records and documents you need to keep before then.\n\nIf you have a moment, reply and tell us why you are leaving.\n\n{company}"
   }
  },
  {
@@ -397,8 +397,8 @@
   "key": "failed",
   "title": "Payment failed",
   "body": {
-   "body": "Hello {name},\n\nYour payment for {plan} did not go through. Please update your card here: {link}\n\nIf your card has changed or your finance team pays by another method, reply and we will help.\n\n{company}",
-   "subject": "We could not take your payment"
+   "subject": "Your payment did not go through",
+   "body": "Hello {name},\n\nWe could not take your payment for {plan}. Please update your card here so your users keep access: {link}\n\n{company}"
   }
  },
  {
@@ -407,8 +407,8 @@
   "key": "plan_change",
   "title": "Plan changed",
   "body": {
-   "body": "Hello {name},\n\nYour licence with {company} is now {plan} at {amount}.\n\nThank you for staying with us.\n\n{company}",
-   "subject": "Your {company} licence has changed"
+   "subject": "Your {company} plan has changed",
+   "body": "Hi {name},\n\nYour plan with {company} is now {plan} at {amount}. If this changes your modules or user count, check user access in settings.\n\nThank you for staying with us,\n{company}"
   }
  },
  {
@@ -417,8 +417,8 @@
   "key": "renewal",
   "title": "Renewal notice",
   "body": {
-   "body": "Hello {name},\n\nYour {plan} licence renews on {renewal_date} for {amount}. You do not need to do anything. If you want to change it first, reply to this email.\n\n{company}",
-   "subject": "Your licence renews on {renewal_date}"
+   "subject": "Your plan renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. There is nothing you need to do.\n\n{company}"
   }
  },
  {
@@ -427,8 +427,8 @@
   "key": "trial_ending",
   "title": "Trial ending",
   "body": {
-   "body": "Hello {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it carries on at {amount}. You do not need to do anything to keep it.\n\nIf you would rather not continue, you can cancel before then.\n\n{company}",
-   "subject": "Your trial ends on {end_date}"
+   "subject": "Your ERP trial ends on {end_date}",
+   "body": "Hi {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it continues at {amount}, and your test orders and stock stay in place.\n\nIf you would rather not continue, you can cancel before then.\n\n{company}"
   }
  },
  {
@@ -437,7 +437,7 @@
   "key": "pack_message",
   "title": "Trial ending text",
   "body": {
-   "body": "{company}: your trial ends in {days} days. Pick a licence to keep your data and setup."
+   "body": "{company}: your ERP trial ends in {days} days. Pick a plan to keep your orders, stock and ledger data."
   }
  }
 ]

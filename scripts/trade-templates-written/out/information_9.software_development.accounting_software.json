@@ -3,40 +3,40 @@
   "module_key": "accounting",
   "kind": "email",
   "key": "invoice_sent",
-  "title": "Invoice sent",
+  "title": "Subscription invoice",
   "body": {
-   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, for your accounting software. It is due on {due_date}.\n\nYou can pay online with the link below. If a line on it does not match what you expected, reply and we will check it.\n\nThank you,\n{company}",
-   "subject": "Invoice {invoice_no} from {company}"
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nYour invoice {invoice_no} for {total} is attached. It covers your accounting software subscription and any extra users or entities on your plan, and it is due on {due_date}.\n\nYou can pay by card or transfer using the link below. Your accountant can also see a copy under Billing in your company file.\n\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "receipt",
-  "title": "Payment received",
+  "title": "Payment receipt",
   "body": {
-   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\n{company}",
-   "subject": "Payment received, thank you"
+   "subject": "We have your payment for {invoice_no}",
+   "body": "Hello {name},\n\nThanks for paying. We received {amount} on {date} for invoice {invoice_no}, and your balance with us is now {balance}.\n\nKeep this email for your own books, or download the receipt from Billing.\n\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "reminder_1",
-  "title": "Payment reminder (friendly)",
+  "title": "Invoice due soon",
   "body": {
-   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\nIf your finance team needs a purchase order number or a copy of the invoice, reply and we will send it.\n\n{company}",
-   "subject": "Reminder: invoice {invoice_no} is due"
+   "subject": "Invoice {invoice_no} falls due on {due_date}",
+   "body": "Hello {name},\n\nJust a note that invoice {invoice_no} for {total} is due on {due_date}. If it is already in your payment run, thank you, and you can ignore this.\n\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "reminder_2",
-  "title": "Payment reminder (overdue)",
+  "title": "Invoice overdue",
   "body": {
-   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if something on the invoice is holding up approval so we can sort it out.\n\n{company}",
-   "subject": "Invoice {invoice_no} is now overdue"
+   "subject": "Invoice {invoice_no} is past due",
+   "body": "Hello {name},\n\nWe still show invoice {invoice_no} for {total} as unpaid. It was due on {due_date}, so it is now {days_overdue} days late.\n\nPlease settle it today. If your finance team has a query on the invoice, reply and we will look at it straight away.\n\n{company}"
   }
  },
  {
@@ -45,21 +45,21 @@
   "key": "reminder_final",
   "title": "Final notice",
   "body": {
-   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will pause access to your accounting software and may pass the debt to collection.\n\nPlease reply now if there is a problem, and we will try to agree a way forward.\n\n{company}",
-   "subject": "Final notice: invoice {invoice_no}"
+   "subject": "Final notice on invoice {invoice_no}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} ({total}) remains unpaid after our earlier reminders. If we do not receive payment within 7 days, we will pause further work on your account and may pass the debt to collection.\n\nIf there is a reason you cannot pay, please reply now and tell us.\n\n{company}"
   }
  },
  {
   "module_key": "chat",
   "kind": "canned",
   "key": "common",
-  "title": "Saved replies",
+  "title": "Support desk replies",
   "body": {
    "replies": [
-    "Thanks, I am looking into this now.",
-    "Could you send your company name or the invoice in question so I can check?",
-    "Sorry for the trouble. Here is what we will do next: ...",
-    "Glad that is sorted. Is there anything else on the software I can help with?"
+    "Thanks, I am opening your company file now to take a look.",
+    "Which company file is this in, and roughly when did you first notice it?",
+    "Sorry this has held up your bookkeeping. Here is the plan from our side: ...",
+    "Your ledger looks right again now. Is there anything else on the books today?"
    ]
   }
  },
@@ -67,13 +67,13 @@
   "module_key": "chat",
   "kind": "canned",
   "key": "trade_faq",
-  "title": "Answers to common questions",
+  "title": "Questions from finance teams",
   "body": {
    "replies": [
-    "Can we bring our history across? Yes. We import opening balances and, where possible, past transactions from [your supported systems].",
-    "Can our accountant use it? Yes. Your accountant can have their own login to review and adjust entries.",
-    "Is there any obligation if I ask? No. You see the demo with your own chart of accounts and decide afterwards.",
-    "Which countries do you cover? Demos run online. Tell us your country so we can show the tax and reporting setup that applies to you."
+    "Can we bring our old figures over? Yes. We load your opening balances and, where the old system allows, past transactions from [your supported systems].",
+    "Can our accountant get in? Yes. Your accountant gets their own login and can review or post adjustments.",
+    "Do we have to commit if we book a demo? No. We walk through it using your chart of accounts, and you decide later.",
+    "Do you cover our country? Demos are online. Tell us where you file so we show the tax and reporting setup for that country."
    ]
   }
  },
@@ -83,26 +83,26 @@
   "key": "auto_reply",
   "title": "Out-of-hours reply",
   "body": {
-   "body": "Thanks for messaging {company}. Our team is offline now and will reply when we open at {open_time}."
+   "body": "Thanks for writing to {company}. Our support desk is closed now and we will answer when we open at {open_time}."
   }
  },
  {
   "module_key": "chat",
   "kind": "sms",
   "key": "incident",
-  "title": "Incident update",
+  "title": "Service incident text",
   "body": {
-   "body": "{company}: we know about an issue affecting {service} and are working on it. Next update by {time}."
+   "body": "{company}: we are working on a problem with {service}. Your ledger data is not lost. Next update by {time}."
   }
  },
  {
   "module_key": "contracts",
   "kind": "email",
   "key": "renewal_due",
-  "title": "Renewal coming up",
+  "title": "Subscription renewal coming",
   "body": {
-   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}. If you want to change users, modules or terms, reply before then and we will update it.\n\n{company}",
-   "subject": "Your agreement renews on {renewal_date}"
+   "subject": "Your {company} agreement renews {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} comes up for renewal on {renewal_date}.\n\nIf you have added entities, users or a new accountant since you signed, reply before then and we will check your plan still covers them.\n\n{company}"
   }
  },
  {
@@ -111,8 +111,8 @@
   "key": "birthday",
   "title": "Birthday greeting",
   "body": {
-   "body": "Hello {name},\n\nHappy birthday from all of us at {company}. We hope you get a day away from the screen.\n\n{company}",
-   "subject": "Happy birthday from {company}"
+   "subject": "Happy birthday, {name}",
+   "body": "Hello {name},\n\nHappy birthday from all of us at {company}. We hope the books can wait for a day.\n\n{company}"
   }
  },
  {
@@ -121,118 +121,118 @@
   "key": "review_ask",
   "title": "Ask for a review",
   "body": {
-   "body": "Hello {name},\n\nWould you take a minute to write a short review about keeping your books in our software? Honest reviews help other teams decide, and they help us a lot.\n\nThank you,\n{company}",
-   "subject": "How did we do?"
+   "subject": "Has {company} made month end easier?",
+   "body": "Hello {name},\n\nIf our software has cut the time you spend on reconciling and reporting, would you leave a short review? Bookkeepers and finance managers read them before they switch systems, and an honest one from you helps them choose.\n\nThank you,\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_bank_feed_and_data_access_consents",
-  "title": "Bank feed consent record",
+  "title": "Send: bank data consent record",
   "body": {
-   "body": "Hello {name},\n\nHere is the record of the consent you gave for us to read your bank data through the feed. Please note the expiry date, as the feed stops if consent lapses.\n\nCustomer: {f:person}\nWhat for: {f:request_type}\nDate signed: {f:signed_on}\nOutcome: {f:outcome}\nPeople covered: {f:people_covered}\nMethod: {f:method}\nExpires on: {f:expires_on}\n\nTo renew or withdraw consent, reply to this email.\n\n{company}",
-   "subject": "Your bank feed consent record"
+   "subject": "Your bank data consent with {company}",
+   "body": "Hello {name},\n\nThis is our record of the consent you gave for us to read your bank data:\n\nCustomer: {f:person}\nWhat for: {f:request_type}\nDate signed: {f:signed_on}\nOutcome: {f:outcome}\nPeople covered: {f:people_covered}\nMethod: {f:method}\nExpires on: {f:expires_on}\n\nWhen the consent expires, the bank feed stops until it is renewed. Reply if any detail is wrong.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_bank_feed_connections",
-  "title": "Bank feed status",
+  "title": "Send: bank feed status",
   "body": {
-   "body": "Hello {name},\n\nHere is where your bank feed connection stands. Once accounts are connected, transactions come into the software for you to match.\n\nClient: {f:client}\nBank: {f:bank}\nFeed status: {f:feed_status}\nAccounts connected: {f:accounts_connected}\n\nIf anything here looks wrong, reply to this email and we will correct it.\n\n{company}",
-   "subject": "Your bank feed status"
+   "subject": "Status of your bank feed with {company}",
+   "body": "Hello {name},\n\nHere is where your bank feed stands:\n\nClient: {f:client}\nBank: {f:bank}\nFeed status: {f:feed_status}\nAccounts connected: {f:accounts_connected}\n\nIf an account you use is missing, reply with the bank and the last four digits of the account and we will add it.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_ledger_conversion_jobs",
-  "title": "Ledger conversion summary",
+  "title": "Send: ledger conversion result",
   "body": {
-   "body": "Hello {name},\n\nWe have converted your ledger from your old system. Here is the summary, including whether the trial balance matches.\n\nClient: {f:client}\nSource system: {f:source_system}\nTransactions converted: {f:transactions_converted}\nTrial balance matched: {f:trial_balance_matched}\n\nPlease check the figures against your old system and reply with anything that does not agree.\n\n{company}",
-   "subject": "Your books have been moved across"
+   "subject": "Your ledger conversion is done",
+   "body": "Hello {name},\n\nWe have finished moving your ledger across. The results:\n\nClient: {f:client}\nSource system: {f:source_system}\nTransactions converted: {f:transactions_converted}\nTrial balance matched: {f:trial_balance_matched}\n\nPlease compare the trial balance with your old system before you post anything new. Reply if a figure does not agree.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_subscription_and_accountant_agreements",
-  "title": "Agreement summary",
+  "title": "Send: agreement summary",
   "body": {
-   "body": "Hello {name},\n\nHere is a summary of your agreement with us. Keep it with your records.\n\nParty: {f:party}\nContract type: {f:contract_type}\nContract value: {f:contract_value}\nStart date: {f:starts_on}\nEnd date: {f:ends_on}\nNotice period: {f:notice_period}\nLegal reviewed: {f:legal_reviewed}\nService levels: {f:service_levels}\n\nIf anything here looks wrong, reply to this email and we will correct it.\n\n{company}",
-   "subject": "Your agreement with {company}"
+   "subject": "Summary of your agreement with {company}",
+   "body": "Hello {name},\n\nHere is a summary of your agreement with us:\n\nParty: {f:party}\nContract type: {f:contract_type}\nContract value: {f:contract_value}\nStart date: {f:starts_on}\nEnd date: {f:ends_on}\nNotice period: {f:notice_period}\nLegal reviewed: {f:legal_reviewed}\nService levels: {f:service_levels}\n\nThe signed agreement is the version that counts. Reply if this summary differs from your copy.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_subscription_refunds",
-  "title": "Refund request update",
+  "title": "Send: refund request update",
   "body": {
-   "body": "Hello {name},\n\nHere is where your subscription refund request stands.\n\nSubscriber: {f:customer}\nDate requested: {f:requested}\nReason: {f:reason}\nPlan or product: {f:plan}\nRefund or credit: {f:refund_amount}\nApproved: {f:approved}\n\nIf anything here looks wrong, reply to this email and we will correct it.\n\n{company}",
-   "subject": "Your subscription refund"
+   "subject": "Update on your refund request",
+   "body": "Hello {name},\n\nHere is where your refund or credit request stands:\n\nSubscriber: {f:customer}\nDate requested: {f:requested}\nReason: {f:reason}\nPlan or product: {f:plan}\nRefund or credit: {f:refund_amount}\nApproved: {f:approved}\n\nAny credit will show on your next invoice. Reply if you have questions.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_support_cases",
-  "title": "Support case update",
+  "title": "Send: support case summary",
   "body": {
-   "body": "Hello {name},\n\nHere is where your support case stands. Your accountant can be copied in if that helps.\n\nSubscriber or practice: {f:customer}\nDate opened: {f:opened}\nCategory: {f:category}\nPriority: {f:priority}\nReplies sent: {f:replies}\nSolved: {f:solved}\n\nReply to this email if you have anything to add to the case.\n\n{company}",
-   "subject": "Update on your support case"
+   "subject": "Your support case with {company}",
+   "body": "Hello {name},\n\nHere is a summary of your support case:\n\nSubscriber or practice: {f:customer}\nDate opened: {f:opened}\nCategory: {f:category}\nPriority: {f:priority}\nReplies sent: {f:replies}\nSolved: {f:solved}\n\nIf the problem comes back, reply to this email and the case reopens with its history.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_year_end_close_support",
-  "title": "Year end close summary",
+  "title": "Send: year end close record",
   "body": {
-   "body": "Hello {name},\n\nYour year end close is done. Here is the summary for your records and for your accountant.\n\nClient: {f:client}\nFinancial year: {f:financial_year}\nClosed on: {f:closed_on}\nAdjusting entries: {f:adjusting_entries}\n\nIf anything here looks wrong, reply to this email and we will correct it.\n\n{company}",
-   "subject": "Your year end close summary"
+   "subject": "Your year end close with {company}",
+   "body": "Hello {name},\n\nHere is the record of your year end close:\n\nClient: {f:client}\nFinancial year: {f:financial_year}\nClosed on: {f:closed_on}\nAdjusting entries: {f:adjusting_entries}\n\nThe closed period is now locked. If your accountant needs a late adjustment, reply and we will explain how to reopen it.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "thank_you",
-  "title": "Thank you",
+  "title": "Thank you for subscribing",
   "body": {
-   "body": "Hello {name},\n\nThank you for keeping your books with us. If anything is not working the way you expected, reply to this email and we will look at it.\n\n{company}",
-   "subject": "Thank you from {company}"
+   "subject": "Thanks for choosing {company}",
+   "body": "Hello {name},\n\nThank you for moving your books onto {company}. If anything in your first month end does not go as you expected, reply and tell us.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "trade_welcome",
-  "title": "Welcome, in our words",
+  "title": "Welcome, in your words",
   "body": {
-   "body": "Hello {name},\n\nWe work with finance teams and bookkeepers at small and mid-size businesses. Book a demo set up with your own chart of accounts and typical transactions.\n\nWhat you get with us:\n- Bank lines matched for you: bank feeds bring in transactions and suggest matches, so reconciling is review, not typing.\n- Invoices out the day the work is done: create and send invoices, with reminders for late payers.\n- Reports the owner can read: profit, cash and aged debt update as you post.\n- Tax and audit trail kept: every change is logged, and tax summaries follow [your local tax rules].\n\nReply any time with a question.\n\n{company}",
-   "subject": "Close your books each month without the chase"
+   "subject": "Close your books each month without the spreadsheet chase",
+   "body": "Hello {name},\n\nWe build accounting software for finance teams and bookkeepers in small and mid-size businesses. Book a demo and we set it up with your own chart of accounts and typical transactions.\n\nWhat you get:\n- Bank lines matched for you: feeds pull in transactions and suggest matches, so you review rather than type.\n- Invoices out the day work is done: raise them from orders or timesheets, with reminders to late payers.\n- Reports an owner can read: profit, cash and aged debt update as you post.\n- A full audit trail: every change is logged, and tax summaries follow [your local tax rules].\n\nReply with any question.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "welcome",
-  "title": "Welcome new customer",
+  "title": "Welcome new subscriber",
   "body": {
-   "body": "Hello {name},\n\nWelcome to {company}. Your account is ready. Below you will find your onboarding plan, your support contact and our status page, so you know where to go if something looks wrong.\n\n{company}",
-   "subject": "Welcome to {company}"
+   "subject": "Your {company} company file is ready",
+   "body": "Hello {name},\n\nWelcome to {company}. Your company file is set up. Below you will find your onboarding plan, the name of your support contact and our status page.\n\nA good first step is connecting your bank feed so transactions start coming in.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "win_back",
-  "title": "Win back a lapsed customer",
+  "title": "Win back a former subscriber",
   "body": {
-   "body": "Hello {name},\n\nIt has been a while since you last used the software. We have made changes since then, and your old setup may be easier to pick up than you think. Reply if you would like a quick walk through what is new.\n\n{company}",
-   "subject": "It has been a while, from {company}"
+   "subject": "Your books, back on {company}?",
+   "body": "Hello {name},\n\nIt has been a while since you used {company}. We have kept improving bank matching and reporting since then, and the details are below.\n\nIf you would like to look again, reply and we will set up a fresh demo.\n\n{company}"
   }
  },
  {
@@ -241,17 +241,17 @@
   "key": "thank_you_sms",
   "title": "Thank-you text",
   "body": {
-   "body": "{company}: thank you for keeping your books with us, {name}. Reply here if you need anything."
+   "body": "{company}: thanks for subscribing, {name}. Reply here if you get stuck setting up your books."
   }
  },
  {
   "module_key": "discovery",
   "kind": "email",
   "key": "first_touch",
-  "title": "First touch to a lead",
+  "title": "First note to a lead",
   "body": {
-   "body": "Hello {name},\n\nI noticed {reason}. At {company} we work with finance teams and bookkeepers on exactly this. Would a short call this week be useful to see if it fits?\n\n{company}",
-   "subject": "A quick idea for {lead_company}"
+   "subject": "An idea for the books at {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} makes accounting software that takes much of the manual work out of reconciling and month end.\n\nWould a short call this week be useful?\n\n{company}"
   }
  },
  {
@@ -260,18 +260,18 @@
   "key": "follow_up",
   "title": "Lead follow-up",
   "body": {
-   "body": "Hello {name},\n\nJust following up on my last note. If now is not the right time, reply and I will check back later. If someone else on your team looks after this, I would be glad to know who.\n\n{company}",
-   "subject": "Following up"
+   "subject": "Still worth a look at your month end?",
+   "body": "Hello {name},\n\nFollowing up on my note about your bookkeeping. If now is a busy period, reply with a better month and I will get back in touch then.\n\n{company}"
   }
  },
  {
   "module_key": "marketing",
   "kind": "email",
   "key": "newsletter",
-  "title": "Monthly newsletter",
+  "title": "Monthly product news",
   "body": {
-   "body": "Hello {name},\n\nHere is what is new in the software this month: {news}.\n\nReply if you want help using any of it.\n\n{company}",
-   "subject": "What changed at {company} this month"
+   "subject": "What is new in {company} this month",
+   "body": "Hello {name},\n\nHere is what changed in {company} this month: {news}.\n\nReply if you want help switching on anything new in your company file.\n\n{company}"
   }
  },
  {
@@ -280,8 +280,8 @@
   "key": "offer",
   "title": "Seasonal offer",
   "body": {
-   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Reply if you have questions about how it applies to your account.\n\n{company}",
-   "subject": "{offer_title} at {company}"
+   "subject": "{offer_title} from {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis runs until {end_date}. Reply if you want to talk it through.\n\n{company}"
   }
  },
  {
@@ -299,8 +299,8 @@
   "key": "quote_follow",
   "title": "Quote follow-up",
   "body": {
-   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. If the scope or number of users needs to change, tell me and I will adjust it.\n\n{company}",
-   "subject": "Any questions about quote {quote_no}?"
+   "subject": "Questions on quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to see if quote {quote_no} raised any questions. If you need more users, entities or a different setup, I can revise it.\n\n{company}"
   }
  },
  {
@@ -309,28 +309,28 @@
   "key": "quote_sent",
   "title": "Quote sent",
   "body": {
-   "body": "Hello {name},\n\nThank you for your time. Quote {quote_no} for {total} is attached, based on what we discussed. It is valid until {valid_until}.\n\nReply or click accept to go ahead, or tell me what you would like changed.\n\n{company}",
-   "subject": "Your quote from {company}"
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThanks for your interest. Quote {quote_no} for {total} is attached and stays valid until {valid_until}. It lists the users and entities we priced for.\n\nReply or click accept when you want to go ahead.\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "confirmed",
-  "title": "Booking confirmed",
+  "title": "Demo booked",
   "body": {
-   "body": "Hello {name},\n\nYour accounting demo is booked for {date} at {time}. Add it to your calendar with the link below. To move it, use the same link.\n\nIf colleagues should join, forward this to them.\n\n{company}",
-   "subject": "Your accounting demo is booked for {date}"
+   "subject": "Your demo is booked for {date}",
+   "body": "Hello {name},\n\nYour accounting software demo is booked for {date} at {time}. Use the link below to add it to your calendar or move it.\n\nIf you can, send a copy of your chart of accounts beforehand so we can use it.\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "no_show",
-  "title": "Missed booking",
+  "title": "Missed demo",
   "body": {
-   "body": "Hello {name},\n\nWe had your accounting demo booked for {time} today but could not connect with you. Would you like to pick another time?\n\n{company}",
-   "subject": "Sorry we missed you today"
+   "subject": "Sorry we missed you today",
+   "body": "Hello {name},\n\nWe were ready for your demo at {time} today but did not see you join. Month end gets in the way sometimes. Would you like to pick another time?\n\n{company}"
   }
  },
  {
@@ -339,27 +339,27 @@
   "key": "recall",
   "title": "Time to book again",
   "body": {
-   "body": "Hello {name},\n\nIt is time to book your next {service}. Pick a time that suits your team here: {link}\n\n{company}",
-   "subject": "Time to book your next {service}"
+   "subject": "Time to book your next {service}",
+   "body": "Hello {name},\n\nIt is time for your next {service}. You can pick a slot that suits you here: {link}\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "reminder",
-  "title": "Booking reminder",
+  "title": "Session reminder email",
   "body": {
-   "body": "Hello {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, reply to this email.\n\n{company}",
-   "subject": "Reminder: {service} on {date}"
+   "subject": "Reminder: {service} on {date}",
+   "body": "Hello {name},\n\nA reminder of your {service} with us on {date} at {time}.\n\nIf you need to move it, reply to this email.\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "sms",
   "key": "reminder_24h",
-  "title": "Reminder 24 hours before",
+  "title": "Reminder a day before",
   "body": {
-   "body": "{company}: reminder, your accounting demo is tomorrow at {time}. Reply C to confirm or R to rearrange."
+   "body": "{company}: your session with us is tomorrow at {time}. Reply C to confirm or R to rearrange."
   }
  },
  {
@@ -368,7 +368,7 @@
   "key": "reminder_2h",
   "title": "Reminder 2 hours before",
   "body": {
-   "body": "{company}: talk at {time} today for your accounting demo."
+   "body": "{company}: talk to you at {time} today. Have your company file open if you can."
   }
  },
  {
@@ -377,8 +377,8 @@
   "key": "cancel",
   "title": "Cancellation confirmed",
   "body": {
-   "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. Export anything you need before then. We are sorry to see you go. If you have a moment, reply and tell us why.\n\n{company}",
-   "subject": "Your plan has been cancelled"
+   "subject": "Your {plan} plan has been cancelled",
+   "body": "Hello {name},\n\nWe have cancelled your {plan} plan, which ends on {end_date}. Please export any reports and records you need before then.\n\nIf you have a moment, reply and tell us why you are leaving.\n\n{company}"
   }
  },
  {
@@ -387,8 +387,8 @@
   "key": "failed",
   "title": "Payment failed",
   "body": {
-   "body": "Hello {name},\n\nYour payment for {plan} did not go through. Please update your card here: {link}\n\nIf your card has changed or your finance team pays by another method, reply and we will help.\n\n{company}",
-   "subject": "We could not take your payment"
+   "subject": "Your payment for {plan} did not go through",
+   "body": "Hello {name},\n\nWe could not take payment for your {plan} plan. Please update your card here so your company file stays open: {link}\n\n{company}"
   }
  },
  {
@@ -397,8 +397,8 @@
   "key": "plan_change",
   "title": "Plan changed",
   "body": {
-   "body": "Hello {name},\n\nYour plan with {company} is now {plan} at {amount}.\n\nThank you for staying with us.\n\n{company}",
-   "subject": "Your {company} plan has changed"
+   "subject": "Your {company} plan is now {plan}",
+   "body": "Hello {name},\n\nYour plan has changed to {plan} at {amount}. Your company file and history stay exactly as they were.\n\n{company}"
   }
  },
  {
@@ -407,8 +407,8 @@
   "key": "renewal",
   "title": "Renewal notice",
   "body": {
-   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. You do not need to do anything. If you want to change it first, reply to this email.\n\n{company}",
-   "subject": "Your plan renews on {renewal_date}"
+   "subject": "Your {plan} plan renews {renewal_date}",
+   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. You do not need to do anything.\n\n{company}"
   }
  },
  {
@@ -417,8 +417,8 @@
   "key": "trial_ending",
   "title": "Trial ending",
   "body": {
-   "body": "Hello {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it carries on at {amount}. You do not need to do anything to keep it.\n\nIf you would rather not continue, you can cancel before then.\n\n{company}",
-   "subject": "Your trial ends on {end_date}"
+   "subject": "Your trial ends on {end_date}",
+   "body": "Hello {name},\n\nYour trial of {plan} ends on {end_date}. After that it continues at {amount}, and the transactions you have entered stay in place.\n\nIf you would rather stop, cancel before that date.\n\n{company}"
   }
  },
  {
@@ -427,7 +427,7 @@
   "key": "pack_message",
   "title": "Trial ending text",
   "body": {
-   "body": "{company}: your trial ends in {days} days. Pick a plan to keep your data and setup."
+   "body": "{company}: your trial ends in {days} days. Choose a plan to keep your company file."
   }
  }
 ]

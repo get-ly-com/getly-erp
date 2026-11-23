@@ -3,10 +3,10 @@
   "module_key": "accounting",
   "kind": "email",
   "key": "invoice_sent",
-  "title": "Invoice for building and running your AI agent",
+  "title": "Invoice for agent work",
   "body": {
    "subject": "Invoice {invoice_no} from {company}",
-   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, covering building and running your AI agent. It is due on {due_date}.\n\nYou can pay online with the link below. If a line on it does not match what we agreed, reply and we will look at it.\n\nThank you,\n{company}"
+   "body": "Hello {name},\n\nPlease find invoice {invoice_no} for {total}, due on {due_date}. It covers the agent build and running costs in our agreement.\n\nYou can pay online with the link below. Reply if you need a PO number added.\n\n{company}"
   }
  },
  {
@@ -15,51 +15,51 @@
   "key": "receipt",
   "title": "Payment received",
   "body": {
-   "subject": "Payment received, thank you",
-   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\nWork on your AI agent carries on as planned.\n\n{company}"
+   "subject": "Thank you, payment received",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}. Thank you.\n\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "reminder_1",
-  "title": "Friendly payment reminder",
+  "title": "Invoice due soon",
   "body": {
    "subject": "Reminder: invoice {invoice_no} is due",
-   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total}, for building and running your AI agent, is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "reminder_2",
-  "title": "Overdue invoice reminder",
+  "title": "Invoice overdue",
   "body": {
-   "subject": "Invoice {invoice_no} is now overdue",
-   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if something on the invoice needs fixing so we can sort it out quickly.\n\n{company}"
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if the run counts or costs on it look wrong.\n\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "reminder_final",
-  "title": "Final notice before work pauses",
+  "title": "Final notice",
   "body": {
    "subject": "Final notice: invoice {invoice_no}",
-   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days, we will pause your agent and further build work and may pass the debt to collection.\n\nIf there is a problem we do not know about, reply now and we will talk it through.\n\n{company}"
+   "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days we will pause further work on your agents and may pass the debt to collection.\n\nReply now if there is a problem we should fix first.\n\n{company}"
   }
  },
  {
   "module_key": "chat",
   "kind": "canned",
   "key": "common",
-  "title": "Quick replies for chat",
+  "title": "Saved replies",
   "body": {
    "replies": [
-    "Thanks, I am looking into this now.",
-    "Could you send your account reference or agent run ID so I can find it?",
-    "Sorry about that. Here is what we will do next: ...",
-    "Good, that is sorted. Is there anything else on your AI agent you need?"
+    "Thanks, I am going through the agent's run log now.",
+    "Could you send your subscription number and the run ID, so I can see exactly what the agent did?",
+    "Sorry the agent got that wrong. Here is what we will do: ...",
+    "Good, that is fixed. Anything else the agent should handle differently?"
    ]
   }
  },
@@ -72,7 +72,7 @@
    "replies": [
     "What does an agent project cost? It depends on the task and the systems involved. We quote a fixed first milestone after the scoping call. [your typical starting range]",
     "Will the agent see our customer data? Only what the task needs. We use scoped accounts and keys, and you can revoke access at any time.",
-    "What if the agent gets something wrong? Risky steps can wait for a person to approve, and every action is logged so mistakes are visible and can be corrected.",
+    "What if the agent gets something wrong? Risky steps can require human approval, and every action is logged so mistakes are visible and can be corrected.",
     "Which AI models do you use? We pick the model for the task and your data rules. [your model and hosting options]",
     "How long until something is live? A first task is usually live in [your typical timeline], depending on access to your systems."
    ]
@@ -84,16 +84,16 @@
   "key": "auto_reply",
   "title": "Out-of-hours reply",
   "body": {
-   "body": "Thanks for your message to {company}. We are closed now and will reply when we open at {open_time}."
+   "body": "Thanks for writing to {company}. Our team is offline now and will reply when we open at {open_time}."
   }
  },
  {
   "module_key": "chat",
   "kind": "sms",
   "key": "incident",
-  "title": "Incident update",
+  "title": "Agent incident update",
   "body": {
-   "body": "{company}: we are fixing an issue affecting {service}. Your agent is paused, and tasks will be picked up once it is fixed. Next update by {time}."
+   "body": "{company}: we are fixing an issue affecting {service}. Agent tasks may wait for a person. Next update by {time}."
   }
  },
  {
@@ -103,7 +103,7 @@
   "title": "Agreement renewal coming up",
   "body": {
    "subject": "Your agreement renews on {renewal_date}",
-   "body": "Hello {name},\n\nYour agreement with {company} for your AI agent renews on {renewal_date}. If you want to change the scope, the tasks your agent handles, who approves its risky steps or the contact details we hold, reply before then and we will update it.\n\n{company}"
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}. If you want the agent to take on another task, or a step changed to need approval, reply before then and we will update the scope.\n\n{company}"
   }
  },
  {
@@ -113,7 +113,7 @@
   "title": "Birthday greeting",
   "body": {
    "subject": "Happy birthday from {company}",
-   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. Thank you for working with us.\n\n{company}"
+   "body": "Hello {name},\n\nHappy birthday from all of us at {company}. We hope the agents leave you with fewer tickets today.\n\n{company}"
   }
  },
  {
@@ -122,68 +122,68 @@
   "key": "review_ask",
   "title": "Ask for a review",
   "body": {
-   "subject": "Would you share how it went?",
-   "body": "Hello {name},\n\nWould you take a minute to write a short review of working with {company}? A line on what the agent now handles for your team, and how the build went, is plenty. Other teams weighing up an AI project read these, and it helps a small business like ours a lot.\n\nThank you,\n{company}"
+   "subject": "Has the agent taken work off your team?",
+   "body": "Hello {name},\n\nIf the agent has taken repetitive tasks off your team, would you write a short review? Teams thinking about agents want to hear from people who use one every day.\n\nThank you,\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_agent_cost_tracking",
-  "title": "Send: agent running costs",
+  "title": "Send agent cost summary",
   "body": {
-   "subject": "Your agent running costs from {company}",
-   "body": "Hello {name},\n\nHere is what your agent cost to run this month:\n\nAgent: {f:agent_name}\nMonth: {f:month}\nRuns: {f:runs}\nTokens: {f:tokens}\nCost: {f:cost}\n\nIf the cost looks higher than expected, reply and we will show you which runs drove it.\n\n{company}"
+   "subject": "Your agent costs for {f:month}",
+   "body": "Hello {name},\n\nHere are the running costs for your agent this month:\n\nAgent name: {f:agent_name}\nMonth: {f:month}\nRuns: {f:runs}\nTokens: {f:tokens}\nCost: {f:cost}\n\nIf the cost per run looks higher than you expect, reply and we will check where the tokens went.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_agent_task_runs",
-  "title": "Send: agent run summary",
+  "title": "Send agent run details",
   "body": {
-   "subject": "Your agent run summary from {company}",
-   "body": "Hello {name},\n\nHere is a summary of one of your agent's runs:\n\nAgent: {f:agent_name}\nRun ID: {f:run_id}\nOutcome: {f:outcome}\nSteps: {f:steps}\nTool calls: {f:tool_calls}\n\nIf the outcome is not what you expected, reply with the run ID and we will go through the log.\n\n{company}"
+   "subject": "Agent run {f:run_id} from {company}",
+   "body": "Hello {name},\n\nHere is what happened on this agent run:\n\nAgent name: {f:agent_name}\nRun ID: {f:run_id}\nOutcome: {f:outcome}\nSteps: {f:steps}\nTool calls: {f:tool_calls}\n\nThe full log of what the agent read and changed is available on request. Reply if the outcome is not what you expected.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_customer_agent_deployment_contracts",
-  "title": "Send: agent deployment contract",
+  "title": "Send deployment contract details",
   "body": {
-   "subject": "Your agent deployment contract with {company}",
-   "body": "Hello {name},\n\nHere is a summary of your agent deployment contract as we hold it on file:\n\nCustomer: {f:counterparty}\nContract type: {f:contract_type}\nTotal value: {f:total_value}\nStarted: {f:commenced}\nEnd date: {f:ends_on}\nNotice period: {f:notice_period}\nSigned copy held: {f:signed_copy}\nSLA terms: {f:sla_terms}\n\nIf any of this looks wrong, reply and we will correct it.\n\n{company}"
+   "subject": "Your agent contract details from {company}",
+   "body": "Hello {name},\n\nHere is a summary of your agent deployment contract with us:\n\nCustomer: {f:counterparty}\nContract type: {f:contract_type}\nTotal value: {f:total_value}\nCommenced: {f:commenced}\nEnd date: {f:ends_on}\nNotice period: {f:notice_period}\nSigned copy held: {f:signed_copy}\nSLA terms: {f:sla_terms}\n\nPlease check it against your signed copy and reply if anything differs.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_human_escalations",
-  "title": "Send: agent handover to staff",
+  "title": "Send escalation summary",
   "body": {
-   "subject": "An agent run your team picked up, from {company}",
-   "body": "Hello {name},\n\nYour agent handed this run to a person. Here is what happened:\n\nRun ID: {f:run_id}\nReason: {f:reason}\nResolved by: {f:resolved_by}\nMinutes to resolve: {f:minutes_to_resolve}\n\nIf this kind of handover keeps happening, reply and we will look at teaching the agent to handle it.\n\n{company}"
+   "subject": "Escalation on run {f:run_id}",
+   "body": "Hello {name},\n\nThe agent handed this run to a person. Here is the summary:\n\nRun ID: {f:run_id}\nReason: {f:reason}\nResolved by: {f:resolved_by}\nMinutes to resolve: {f:minutes_to_resolve}\n\nIf the same reason keeps coming up, reply and we will look at whether the agent's rules need changing.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_user_data_and_agent_action_consents",
-  "title": "Send: data and agent action consent",
+  "title": "Send consent record",
   "body": {
    "subject": "Your consent record from {company}",
-   "body": "Hello {name},\n\nHere is the consent we hold for your data and for actions the agent may take for you:\n\nUser: {f:person}\nRecord type: {f:record_type}\nDate signed: {f:signed_on}\nOutcome: {f:outcome}\nRecords covered: {f:records_covered}\nChannel: {f:channel}\nExpires on: {f:expires_on}\n\nIf you want to change or withdraw this consent, reply to this email.\n\n{company}"
+   "body": "Hello {name},\n\nHere is the consent record we hold for agent access and actions:\n\nUser: {f:person}\nRecord type: {f:record_type}\nDate signed: {f:signed_on}\nOutcome: {f:outcome}\nRecords covered: {f:records_covered}\nChannel: {f:channel}\nExpires on: {f:expires_on}\n\nPlease check it is correct and reply if anything needs changing.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "thank_you",
-  "title": "Thank you after agent go-live",
+  "title": "Thank you after subscribing",
   "body": {
    "subject": "Thank you from {company}",
-   "body": "Hello {name},\n\nThank you for putting your agent to work with us. Every run is logged, so if it does something unexpected, send us the run ID and we will look at it. If anything is not working the way you expected, reply and we will look at it.\n\n{company}"
+   "body": "Hello {name},\n\nThank you for your subscription. We hope the agent is handling its task well. If it does something unexpected, send us the run ID and we will look at the log.\n\n{company}"
   }
  },
  {
@@ -192,8 +192,8 @@
   "key": "trade_welcome",
   "title": "Welcome, in your words",
   "body": {
-   "subject": "Hand repetitive tasks to an agent your team can trust",
-   "body": "Hello {name},\n\nFor operations and support teams buried in the same tickets, emails and data entry. We build one agent around one real task first, so you see it work before you commit to more.\n\nWhat you get with us:\n- Agents that work in your tools: We connect to the systems you already use, such as your helpdesk, CRM or shared inbox, through their own access controls.\n- A person approves the risky steps: Refunds, outbound emails and deletions can wait for a click from your staff.\n- Every action written down: Each run logs what the agent read, decided and changed, so you can check and correct it.\n- One task first, then more: We prove value on a single workflow before adding more, so cost and risk stay small.\n\nReply any time with a question.\n\n{company}"
+   "subject": "Hand the repetitive tasks to an agent your team can trust",
+   "body": "Hello {name},\n\nWe work with operations and support teams buried in the same tickets, emails and data entry. We scope one agent around one real task first, so you see it work before you commit to more.\n\nWhat you get with us:\n- Agents inside your tools: we connect to your helpdesk, CRM or shared inbox through their own access controls.\n- A person approves risky steps: refunds, outbound emails and deletions can wait for a click from your staff.\n- Every action written down: each run logs what the agent read, decided and changed.\n- One task first, then grow: we prove value on a single workflow before adding more.\n\nReply any time with a question.\n\n{company}"
   }
  },
  {
@@ -203,7 +203,7 @@
   "title": "Welcome new customer",
   "body": {
    "subject": "Welcome to {company}",
-   "body": "Hello {name},\n\nWelcome to {company}. Your account is ready. First we pick one real task for your agent and agree which steps need a person to approve. You will also find your onboarding plan, your support contact and our status page.\n\n{company}"
+   "body": "Hello {name},\n\nWelcome to {company}. Your account is ready. Below are your onboarding plan, your support contact and our status page.\n\nFirst we will agree the one task the agent will start with and which steps need your approval. Reply with any questions.\n\n{company}"
   }
  },
  {
@@ -212,8 +212,8 @@
   "key": "win_back",
   "title": "Win back a past customer",
   "body": {
-   "subject": "Checking in from {company}",
-   "body": "Hello {name},\n\nIt has been a while since we last worked together on your AI agent. Since then we have added finer approval steps and clearer run logs. If it would help to talk it through, reply and we will set up a short call.\n\n{company}"
+   "subject": "The same tasks still piling up?",
+   "body": "Hello {name},\n\nIt has been a while since your subscription with {company} ended. If your team is back to handling the same tickets and data entry by hand, we would be glad to look at it again.\n\nReply and we can set up a short call.\n\n{company}"
   }
  },
  {
@@ -222,17 +222,17 @@
   "key": "thank_you_sms",
   "title": "Thank-you text",
   "body": {
-   "body": "{company}: thanks, {name}. Your agent is live. Reply here if you need anything."
+   "body": "{company}: thanks for subscribing, {name}. Reply here with a run ID if the agent does anything odd."
   }
  },
  {
   "module_key": "discovery",
   "kind": "email",
   "key": "first_touch",
-  "title": "First note to a lead",
+  "title": "First touch to a lead",
   "body": {
    "subject": "A quick idea for {lead_company}",
-   "body": "Hello {name},\n\nI noticed {reason}. {company} builds AI agents that take repetitive tasks off support and operations teams, with a person approving the risky steps. Would a 20-minute call this week be useful to see if it fits?\n\n{company}"
+   "body": "Hello {name},\n\nI noticed {reason}. Teams in that spot often lose hours to the same tickets and copy-paste work every week.\n\n{company} builds agents that handle one task at a time, with a person approving the risky steps. Would a short call this week help?\n\n{company}"
   }
  },
  {
@@ -241,8 +241,8 @@
   "key": "follow_up",
   "title": "Lead follow-up",
   "body": {
-   "subject": "Following up",
-   "body": "Hello {name},\n\nFollowing up on my last note about handing one repetitive task to an AI agent. If now is not the right time, reply and I will check back later in the quarter.\n\n{company}"
+   "subject": "Following up on an agent for your team",
+   "body": "Hello {name},\n\nFollowing up on my last note about handing one repetitive task to an agent. If now is not the time, reply and tell me when to check back.\n\n{company}"
   }
  },
  {
@@ -252,7 +252,7 @@
   "title": "Monthly newsletter",
   "body": {
    "subject": "News from {company} this month",
-   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf any of it is relevant to your agent or the tasks it handles, reply and we can talk about it.\n\n{company}"
+   "body": "Hello {name},\n\nThis month at {company}: {news}.\n\nReply if you would like any of it added to your agents.\n\n{company}"
   }
  },
  {
@@ -262,7 +262,7 @@
   "title": "Seasonal offer",
   "body": {
    "subject": "{offer_title} at {company}",
-   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply if you would like to give your agent another task.\n\n{company}"
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}.\n\n{company}"
   }
  },
  {
@@ -280,8 +280,8 @@
   "key": "quote_follow",
   "title": "Quote follow-up",
   "body": {
-   "subject": "Any questions about your quote?",
-   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no} for building your AI agent. If the scope or phasing needs to change, tell me and I will adjust it.\n\n{company}"
+   "subject": "Questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had questions about quote {quote_no}. If you would like to start with a smaller first task, we can change the scope.\n\n{company}"
   }
  },
  {
@@ -291,27 +291,27 @@
   "title": "Quote sent",
   "body": {
    "subject": "Your quote from {company}",
-   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached, for building your AI agent. It is valid until {valid_until}.\n\nReply or click accept to go ahead, or send us your questions first.\n\n{company}"
+   "body": "Hello {name},\n\nThank you for the scoping call. Quote {quote_no} for {total} is attached and valid until {valid_until}. It sets out the task, the systems the agent will use and which steps need human approval.\n\nReply or click accept to go ahead.\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "confirmed",
-  "title": "Scoping call confirmed",
+  "title": "Call confirmed",
   "body": {
-   "subject": "Your scoping call is booked for {date}",
-   "body": "Hello {name},\n\nYour scoping call with {company} is booked for {date} at {time}. Please bring an example of the task from start to finish, and the systems the agent would need to use.\n\nAdd it to your calendar with the link below. To move it, use the same link.\n\n{company}"
+   "subject": "Your call is booked for {date}",
+   "body": "Hello {name},\n\nYour call with {company} is booked for {date} at {time}. Add it to your calendar with the link below, or use it to change the time.\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "no_show",
-  "title": "Missed scoping call",
+  "title": "Missed call",
   "body": {
    "subject": "We missed you today",
-   "body": "Hello {name},\n\nWe had your scoping call booked for {time} today but could not reach you. Would you like to pick another time? Reply and we will send some options.\n\n{company}"
+   "body": "Hello {name},\n\nWe were due to speak at {time} today but did not see you join. Would you like to book another time?\n\n{company}"
   }
  },
  {
@@ -321,17 +321,17 @@
   "title": "Time to book again",
   "body": {
    "subject": "Time to book your next {service}",
-   "body": "Dear {name},\n\nIt is time for your next {service}. We will go through the agent's run logs and escalations and agree what to change. Pick a time that suits you here: {link}\n\n{company}"
+   "body": "Hello {name},\n\nYour next {service} is due. Your tools and processes change, so a regular review keeps the agent doing the right thing. Book here: {link}\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "reminder",
-  "title": "Reminder email",
+  "title": "Call reminder email",
   "body": {
    "subject": "Reminder: {service} on {date}",
-   "body": "Dear {name},\n\nA reminder of your {service} with us on {date} at {time}. Please bring an example of the task from start to finish, and the systems the agent would need to use.\n\nIf you need to move or cancel it, reply to this email.\n\n{company}"
+   "body": "Hello {name},\n\nA reminder of your {service} on {date} at {time}. If you have run IDs for tasks that went wrong, bring them along.\n\nTo change or cancel, reply to this email.\n\n{company}"
   }
  },
  {
@@ -340,7 +340,7 @@
   "key": "reminder_24h",
   "title": "Reminder 24 hours before",
   "body": {
-   "body": "{company}: your scoping call is tomorrow at {time}. Reply C to confirm or R to rearrange."
+   "body": "{company}: your call with us is tomorrow at {time}. Reply C to confirm or R to rearrange."
   }
  },
  {
@@ -349,7 +349,7 @@
   "key": "reminder_2h",
   "title": "Reminder 2 hours before",
   "body": {
-   "body": "{company}: see you at {time} today for your scoping call."
+   "body": "{company}: talk to you at {time} today."
   }
  },
  {
@@ -359,7 +359,7 @@
   "title": "Cancellation confirmed",
   "body": {
    "subject": "Your plan has been cancelled",
-   "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. Your agent runs until then, and we will remove its access to your systems afterwards. If you have a moment, reply and tell us why you are leaving. It helps us improve.\n\n{company}"
+   "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. Your agents will stop running after that date. If you have a moment, reply and tell us why you are leaving.\n\n{company}"
   }
  },
  {
@@ -369,7 +369,7 @@
   "title": "Payment failed",
   "body": {
    "subject": "We could not take your payment",
-   "body": "Hello {name},\n\nYour payment for {plan} did not go through. Please update your card here so your agent keeps running: {link}\n\n{company}"
+   "body": "Hello {name},\n\nYour payment for {plan} did not go through. Please update your card here: {link}\n\n{company}"
   }
  },
  {
@@ -379,7 +379,7 @@
   "title": "Plan changed",
   "body": {
    "subject": "Your {company} plan has changed",
-   "body": "Hi {name},\n\nYour plan with {company} is now {plan} at {amount}. Run limits and the tasks your agent handles follow the new plan from today.\n\nThank you for staying with us.\n\n{company}"
+   "body": "Hello {name},\n\nYour plan with {company} is now {plan} at {amount}. Thank you for staying with us.\n\n{company}"
   }
  },
  {
@@ -389,7 +389,7 @@
   "title": "Renewal notice",
   "body": {
    "subject": "Your plan renews on {renewal_date}",
-   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. You do not need to do anything. Reply before then if you want to change it.\n\n{company}"
+   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. You do not need to do anything.\n\n{company}"
   }
  },
  {
@@ -399,7 +399,7 @@
   "title": "Trial ending",
   "body": {
    "subject": "Your trial ends on {end_date}",
-   "body": "Hi {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it carries on at {amount}, and you do not need to do anything to keep it.\n\nDuring the trial, check the run logs so you can see what the agent read, decided and changed. If you would rather not continue, you can cancel before then.\n\n{company}"
+   "body": "Hello {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it carries on at {amount}, with nothing for you to do.\n\nIf you would rather not continue, cancel before then.\n\n{company}"
   }
  },
  {
@@ -408,7 +408,7 @@
   "key": "pack_message",
   "title": "Trial ending text",
   "body": {
-   "body": "{company}: your agent trial ends in {days} days. Pick a plan to keep your agent running and its run history."
+   "body": "{company}: your agent trial ends in {days} days. Pick a plan to keep your agents and run logs."
   }
  }
 ]

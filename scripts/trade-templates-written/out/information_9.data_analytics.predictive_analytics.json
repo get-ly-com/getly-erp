@@ -3,10 +3,10 @@
   "module_key": "accounting",
   "kind": "email",
   "key": "invoice_sent",
-  "title": "Invoice for prediction work",
+  "title": "Invoice for modelling and scoring",
   "body": {
    "subject": "Invoice {invoice_no} from {company}",
-   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, covering the model work, scoring runs and support for this period. It is due on {due_date}.\n\nYou can pay online with the link below. If your finance team needs a PO number on it, reply and we will reissue it.\n\nThank you,\n{company}"
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for the modelling and scoring work this period. It is due on {due_date}.\n\nYou can pay online using the link below.\n\nThank you,\n{company}"
   }
  },
  {
@@ -16,7 +16,7 @@
   "title": "Payment received",
   "body": {
    "subject": "Payment received, thank you",
-   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\n{company}"
+   "body": "Hello {name},\n\nWe received your payment of {amount} on {date} for invoice {invoice_no}. Your balance is now {balance}.\n\n{company}"
   }
  },
  {
@@ -26,7 +26,7 @@
   "title": "Invoice due soon",
   "body": {
    "subject": "Reminder: invoice {invoice_no} is due",
-   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total} is due on {due_date}. If it is already in your payment run, thank you, and please ignore this note.\n\n{company}"
+   "body": "Hello {name},\n\nThis is a quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"
   }
  },
  {
@@ -35,8 +35,8 @@
   "key": "reminder_2",
   "title": "Invoice overdue",
   "body": {
-   "subject": "Invoice {invoice_no} is now overdue",
-   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please arrange payment today, or reply if something needs fixing, such as a missing PO number or a scoring charge you want to query.\n\n{company}"
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if something on it needs correcting.\n\n{company}"
   }
  },
  {
@@ -46,20 +46,20 @@
   "title": "Final notice before work pauses",
   "body": {
    "subject": "Final notice: invoice {invoice_no}",
-   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will pause further work, including scoring runs, model updates and support, and may pass the debt to collection.\n\nPlease reply now if there is a problem we can sort out first.\n\n{company}"
+   "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days we will pause further work, including scheduled scoring runs, and may pass the debt to collection.\n\nPlease reply now if there is a problem we can resolve.\n\n{company}"
   }
  },
  {
   "module_key": "chat",
   "kind": "canned",
   "key": "common",
-  "title": "Prediction team replies",
+  "title": "Modelling team replies",
   "body": {
    "replies": [
-    "Thanks, I am checking the model and the latest scores now.",
-    "Could you send the customer, invoice or asset ID whose score looks odd?",
-    "Sorry the scores did not arrive as planned. Here is what we will do next: ...",
-    "The scores are updated in your system again. Anything else?"
+    "Thanks, I am checking the scores and the model run now.",
+    "Could you send your engagement number, or the customer or record whose score looks wrong?",
+    "Sorry about that. Here is what we will do to correct the scores: ...",
+    "Good, the scores are updated. Anything else your team wants to check?"
    ]
   }
  },
@@ -67,14 +67,14 @@
   "module_key": "chat",
   "kind": "canned",
   "key": "trade_faq",
-  "title": "Questions about predictions",
+  "title": "Questions about predictive models",
   "body": {
    "replies": [
-    "How accurate are the predictions? It depends on your data. The pilot measures it on your history before you go live.",
+    "How accurate are the predictions? It depends on your data. The pilot measures it on your own history before you go live.",
     "What data do you need? Usually [your typical history requirement] of the relevant records.",
     "What does it cost? [your pilot price]. Ongoing scoring is [your pricing].",
     "Does it connect to our CRM? [your supported systems].",
-    "Who acts on the scores? Your team. We help design the follow-up routine."
+    "Who acts on the scores? Your team does. We help you design the follow-up routine."
    ]
   }
  },
@@ -84,7 +84,7 @@
   "key": "auto_reply",
   "title": "Out-of-hours reply",
   "body": {
-   "body": "Thanks for contacting {company}. Our team is offline now and will reply when we open at {open_time}."
+   "body": "Thanks for contacting {company}. We are offline now and will reply when we open at {open_time}."
   }
  },
  {
@@ -93,7 +93,7 @@
   "key": "incident",
   "title": "Scoring issue update",
   "body": {
-   "body": "{company}: we are fixing a scoring problem affecting {service}. Next update by {time}."
+   "body": "{company}: we are fixing an issue affecting {service}. Scores may not refresh until it is fixed. Next update by {time}."
   }
  },
  {
@@ -103,7 +103,7 @@
   "title": "Scoring agreement renewal",
   "body": {
    "subject": "Your agreement renews on {renewal_date}",
-   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf you want scores for new use cases, or your data has changed this year, the scope may need to change. Reply before then and we will check the scope still fits.\n\n{company}"
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf you want to add a new prediction, change how often scores refresh or retire a model, reply before then and we will update the scope.\n\n{company}"
   }
  },
  {
@@ -113,7 +113,7 @@
   "title": "Birthday greeting",
   "body": {
    "subject": "Happy birthday from {company}",
-   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. We predict a good day for you.\n\n{company}"
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. This one we predicted.\n\n{company}"
   }
  },
  {
@@ -122,8 +122,8 @@
   "key": "review_ask",
   "title": "Ask for a review",
   "body": {
-   "subject": "Would you write a short review?",
-   "body": "Hello {name},\n\nIf our prediction work helped your team, would you take a minute to write a short review? Other managers read them when deciding whether to trust predictions in their work. It helps a small firm like ours a lot.\n\nThank you,\n{company}"
+   "subject": "Have the scores helped your team?",
+   "body": "Hello {name},\n\nIf the risk scores have helped your team act earlier, would you take a minute to write a short review?\n\nOther managers read these when deciding whether predictions are worth trying. It helps a small business a lot.\n\n{company}"
   }
  },
  {
@@ -132,18 +132,18 @@
   "key": "send_bias_and_fairness_checks",
   "title": "Send: bias and fairness check",
   "body": {
-   "subject": "Fairness check result for {f:model}",
-   "body": "Hello {name},\n\nHere is the result of the latest bias and fairness check:\n\nModel: {f:model}\nAttribute: {f:attribute}\nCheck date: {f:check_date}\nDisparity (%): {f:disparity_pct}\nAcceptable: {f:acceptable}\n\nIf the result is not acceptable, we will explain the cause and the fix before the model is used again. If anything is not right, reply to this email and we will correct it.\n\n{company}"
+   "subject": "Fairness check on {f:model}",
+   "body": "Hello {name},\n\nHere is the result of the bias and fairness check on your model:\n\nModel: {f:model}\nAttribute: {f:attribute}\nCheck date: {f:check_date}\nDisparity (%): {f:disparity_pct}\nAcceptable: {f:acceptable}\n\nIf you have questions about what the result means, reply and we will talk you through it.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_client_model_contracts",
-  "title": "Send: model service contract",
+  "title": "Send: model contract",
   "body": {
-   "subject": "Your model service contract with {company}",
-   "body": "Hello {name},\n\nHere is a summary of the model service contract we hold for you:\n\nClient: {f:counterparty}\nAgreement type: {f:agreement_type}\nAnnual value: {f:annual_value}\nCommenced: {f:commenced}\nEnd date: {f:ends_on}\nNotice period: {f:notice_period}\nLegal reviewed: {f:legal_reviewed}\nSLA terms: {f:sla_terms}\n\nIf anything is not right, reply to this email and we will correct it.\n\n{company}"
+   "subject": "Your model contract summary",
+   "body": "Hello {name},\n\nHere is the model contract as we have it on file:\n\nClient: {f:counterparty}\nAgreement type: {f:agreement_type}\nAnnual value: {f:annual_value}\nCommenced: {f:commenced}\nEnd date: {f:ends_on}\nNotice period: {f:notice_period}\nLegal reviewed: {f:legal_reviewed}\nSLA terms: {f:sla_terms}\n\nIf anything differs from your signed copy, reply and we will correct our record.\n\n{company}"
   }
  },
  {
@@ -152,8 +152,8 @@
   "key": "send_prediction_use_cases",
   "title": "Send: prediction use case",
   "body": {
-   "subject": "Prediction use case: {f:use_case}",
-   "body": "Hello {name},\n\nHere is the prediction use case we have recorded:\n\nUse case: {f:use_case}\nTarget variable: {f:target_variable}\nBusiness owner: {f:business_owner}\nStatus: {f:status}\nTraining rows: {f:training_rows}\n\nIf the target is not what the business wants to predict, reply now before we train the model.\n\n{company}"
+   "subject": "Use case: {f:use_case}",
+   "body": "Hello {name},\n\nHere is the prediction use case we have logged:\n\nUse case: {f:use_case}\nTarget variable: {f:target_variable}\nBusiness owner: {f:business_owner}\nStatus: {f:status}\nTraining rows: {f:training_rows}\n\nPlease check that the target is what your team wants to predict. Reply if anything is not right.\n\n{company}"
   }
  },
  {
@@ -162,28 +162,28 @@
   "key": "send_scoring_batches",
   "title": "Send: scoring batch",
   "body": {
-   "subject": "Scoring batch from {f:model_name} is ready",
-   "body": "Hello {name},\n\nA new scoring batch has run:\n\nModel name: {f:model_name}\nExported to: {f:exported_to}\nBatch date: {f:batch_date}\nRecords scored: {f:records_scored}\n\nIf the record count looks wrong or the scores are not showing in your system, reply and we will check it.\n\n{company}"
+   "subject": "Scoring batch for {f:model_name}",
+   "body": "Hello {name},\n\nA new batch of scores has been produced:\n\nModel name: {f:model_name}\nBatch date: {f:batch_date}\nRecords scored: {f:records_scored}\nExported to: {f:exported_to}\n\nIf the record count looks wrong or the scores did not arrive, reply and we will check the run.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_scoring_data_use_consents",
-  "title": "Send: scoring data consent",
+  "title": "Send: scoring data use consent",
   "body": {
    "subject": "Data use consent for scoring",
-   "body": "Hello {name},\n\nHere is the data use consent we hold for scoring:\n\nData source: {f:full_name}\nConsent type: {f:consent_type}\nDate received: {f:received_on}\nOutcome: {f:outcome}\nForms signed: {f:forms_signed}\nCaptured by: {f:captured_by}\nReview by: {f:review_by}\n\nIf anything is not right, reply to this email and we will correct it.\n\n{company}"
+   "body": "Hello {name},\n\nHere is the data use consent we hold for the scoring work:\n\nData source: {f:full_name}\nConsent type: {f:consent_type}\nDate received: {f:received_on}\nOutcome: {f:outcome}\nForms signed: {f:forms_signed}\nCaptured by: {f:captured_by}\nReview by: {f:review_by}\n\nIf any detail is wrong, reply and we will put it right.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "thank_you",
-  "title": "Thank you after a prediction project",
+  "title": "Thank you after a pilot",
   "body": {
    "subject": "Thank you from {company}",
-   "body": "Hello {name},\n\nThank you for working with us on your prediction project. We hope the scores help your team act before problems happen.\n\nIf anything is unclear or not working as expected, reply any time.\n\n{company}"
+   "body": "Hello {name},\n\nThank you for working with us on your predictions. We hope your team is using the scores to act before problems land.\n\nIf a score ever looks odd, reply any time and we will look at it.\n\n{company}"
   }
  },
  {
@@ -192,8 +192,8 @@
   "key": "trade_welcome",
   "title": "Welcome, in your words",
   "body": {
-   "subject": "Know which customers will leave and which invoices run late",
-   "body": "Hello {name},\n\nWe work with sales, finance and service managers who react after the damage is done. We score your customers, invoices or assets by risk so your team can act early.\n\nWhat you get with us:\n- Churn risk scores: customers ranked by likelihood to leave, with the main reasons.\n- Payment risk on invoices: invoices flagged by risk of paying late, so credit control calls first.\n- Lead scores: leads ranked by likelihood to buy, so sales spends time well.\n- Equipment failure warnings: service or sensor history used to flag assets likely to fail.\n- Scores inside your systems: risk shown in your CRM or ERP, updated on schedule.\n\nReply any time with a question.\n\n{company}"
+   "subject": "Know which customers will leave and which invoices will be late",
+   "body": "Hello {name},\n\nToo often sales, finance and service teams find out after the damage is done. We score your customers, invoices or assets by risk so your team can act early.\n\nWhat you get with us:\n- Churn risk scores: customers ranked by how likely they are to leave, with the main reasons.\n- Payment risk on invoices: invoices flagged by risk of late payment, so credit control calls first.\n- Lead conversion scores: leads ranked by how likely they are to buy, so sales spends time well.\n- Failure warnings for equipment: service or sensor history used to flag assets likely to fail.\n- Scores inside your systems: risk shown in your CRM or ERP, updated on schedule.\n\nReply any time if you have a question.\n\n{company}"
   }
  },
  {
@@ -203,7 +203,7 @@
   "title": "Welcome new client",
   "body": {
    "subject": "Welcome to {company}",
-   "body": "Hello {name},\n\nWelcome to {company}. Your account is ready. Below you will find your onboarding plan, the use case and data we will start with, the name of your support contact and our status page.\n\nReply to this email with any questions before we start.\n\n{company}"
+   "body": "Hello {name},\n\nWelcome to {company}. Your account is ready. Below are your onboarding plan, your support contact and our status page.\n\nFirst we agree what you want to predict and check how much history you hold. Reply with any questions.\n\n{company}"
   }
  },
  {
@@ -212,8 +212,8 @@
   "key": "win_back",
   "title": "Win back a past client",
   "body": {
-   "subject": "Are your risk scores still accurate?",
-   "body": "Hello {name},\n\nIt has been a while since we last worked together. Models lose accuracy as customers, prices and markets change, and a score that worked last year can mislead today.\n\nIf you would like a fresh look, reply and we can set up a short call.\n\n{company}"
+   "subject": "Is your model still on target?",
+   "body": "Hello {name},\n\nIt has been a while since we last worked together. Here is what is new at {company}.\n\nCustomer behaviour shifts over time, and models can lose accuracy. If you want us to check yours, or try a new prediction, reply and we can set up a call.\n\n{company}"
   }
  },
  {
@@ -222,7 +222,7 @@
   "key": "thank_you_sms",
   "title": "Thank-you text",
   "body": {
-   "body": "{company}: thank you for working with us on your prediction project, {name}. Reply here if you need anything."
+   "body": "{company}: thanks for working with us on your predictions, {name}. Reply here if any score needs checking."
   }
  },
  {
@@ -232,7 +232,7 @@
   "title": "First touch to a lead",
   "body": {
    "subject": "A quick idea for {lead_company}",
-   "body": "Hello {name},\n\nI noticed {reason}. That often means teams react after customers leave or invoices go overdue.\n\n{company} helps businesses like yours with this. Would a short call this week be useful?\n\n{company}"
+   "body": "Hello {name},\n\nI noticed {reason}. Your own history can often show early which customers or invoices need attention.\n\n{company} helps businesses like yours act sooner. Would a short call this week be useful?\n\n{company}"
   }
  },
  {
@@ -241,8 +241,8 @@
   "key": "follow_up",
   "title": "Lead follow-up",
   "body": {
-   "subject": "Following up on my last note",
-   "body": "Hello {name},\n\nI am following up on my note about scoring customers or invoices by risk. If now is not the right time, reply and tell me when to check back.\n\n{company}"
+   "subject": "Following up on my note",
+   "body": "Hello {name},\n\nI am following up on my note about predicting risk from your own data. If the timing is wrong, reply and I will check back later.\n\n{company}"
   }
  },
  {
@@ -252,7 +252,7 @@
   "title": "Monthly newsletter",
   "body": {
    "subject": "News from {company} this month",
-   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf any of it is relevant to your prediction work and you want to talk it through, reply to this email.\n\n{company}"
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf you want to talk about how it applies to your scores, reply to this email.\n\n{company}"
   }
  },
  {
@@ -262,7 +262,7 @@
   "title": "Seasonal offer",
   "body": {
    "subject": "{offer_title} at {company}",
-   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply if you would like to talk about how it fits your prediction work.\n\n{company}"
+   "body": "Hello {name},\n\n{offer_text}\n\nOffer ends {end_date}. Reply if you would like to discuss it.\n\n{company}"
   }
  },
  {
@@ -278,7 +278,7 @@
   "module_key": "projects",
   "kind": "sms",
   "key": "pack_message",
-  "title": "Weekly prediction project status",
+  "title": "Weekly model status",
   "body": {
    "body": "{company}: weekly status on your prediction project: {summary}."
   }
@@ -290,7 +290,7 @@
   "title": "Quote follow-up",
   "body": {
    "subject": "Any questions about quote {quote_no}?",
-   "body": "Hello {name},\n\nI wanted to check whether you had questions about quote {quote_no}. If the scope needs to change, for example one use case in a pilot first, tell me and I will revise it.\n\n{company}"
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. If you would rather pilot one prediction first, tell me and I will adjust it.\n\n{company}"
   }
  },
  {
@@ -300,17 +300,17 @@
   "title": "Quote sent",
   "body": {
    "subject": "Your quote from {company}",
-   "body": "Hello {name},\n\nThank you for your time on the call. Quote {quote_no} for {total} is attached and sets out the prediction work we discussed. It is valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}"
+   "body": "Hello {name},\n\nThank you for your time. Quote {quote_no} for {total} is attached and is valid until {valid_until}. It sets out what we will predict and how the scores reach your team.\n\nReply or click accept to go ahead.\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "confirmed",
-  "title": "Model review booked",
+  "title": "Meeting booked",
   "body": {
-   "subject": "Your model review is booked for {date}",
-   "body": "Hello {name},\n\nYour model review with us is booked for {date} at {time}. Add it to your calendar with the link below. To change the time, use the same link.\n\nIf you can, tell us which decision the scores should help with.\n\n{company}"
+   "subject": "Your meeting is booked for {date}",
+   "body": "Hello {name},\n\nYour meeting with us is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\nPlease bring the person who will act on the scores.\n\n{company}"
   }
  },
  {
@@ -320,7 +320,7 @@
   "title": "Missed meeting",
   "body": {
    "subject": "We missed you today",
-   "body": "Hello {name},\n\nWe had your model review booked for {time} today but did not see you on the call. Would you like to pick another time? Reply and we will send some options.\n\n{company}"
+   "body": "Hello {name},\n\nWe had you booked for {time} today but did not see you. Would you like to book another time?\n\n{company}"
   }
  },
  {
@@ -330,7 +330,7 @@
   "title": "Time to book again",
   "body": {
    "subject": "Time to book your next {service}",
-   "body": "Dear {name},\n\nIt is time to book your next {service}. A short review checks model accuracy against your latest results. Choose a time that suits you here: {link}\n\n{company}"
+   "body": "Dear {name},\n\nIt is time to book your next {service}. A regular check tells you whether the model is still as accurate as when it went live. Book a time here: {link}\n\n{company}"
   }
  },
  {
@@ -340,7 +340,7 @@
   "title": "Meeting reminder email",
   "body": {
    "subject": "Reminder: {service} on {date}",
-   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. If you can, tell us which decision the scores should help with.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
   }
  },
  {
@@ -349,7 +349,7 @@
   "key": "reminder_24h",
   "title": "Reminder 24 hours before",
   "body": {
-   "body": "{company}: reminder of your model review tomorrow at {time}. Reply C to confirm or R to rearrange."
+   "body": "{company}: your meeting with us is tomorrow at {time}. Reply C to confirm or R to rearrange."
   }
  },
  {
@@ -358,7 +358,7 @@
   "key": "reminder_2h",
   "title": "Reminder 2 hours before",
   "body": {
-   "body": "{company}: speak to you at {time} today for your model review."
+   "body": "{company}: talk to you at {time} today."
   }
  }
 ]

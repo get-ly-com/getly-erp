@@ -3,10 +3,10 @@
   "module_key": "accounting",
   "kind": "email",
   "key": "invoice_sent",
-  "title": "Invoice for your camera detection service",
+  "title": "Invoice for vision work",
   "body": {
    "subject": "Invoice {invoice_no} from {company}",
-   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, covering your camera detection service. It is due on {due_date}.\n\nYou can pay online with the link below. If a line on it does not match what we agreed, reply and we will look at it.\n\nThank you,\n{company}"
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached. It covers the camera setup, model work and monitoring in our agreement, and is due on {due_date}.\n\nPay online with the link below. Reply if your site needs a PO number on it.\n\n{company}"
   }
  },
  {
@@ -16,50 +16,50 @@
   "title": "Payment received",
   "body": {
    "subject": "Payment received, thank you",
-   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\nWork on your camera detection carries on as planned.\n\n{company}"
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Thank you. Your balance is now {balance}.\n\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "reminder_1",
-  "title": "Friendly payment reminder",
+  "title": "Invoice due soon",
   "body": {
-   "subject": "Reminder: invoice {invoice_no} is due",
-   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total}, for your camera detection service, is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"
+   "subject": "Invoice {invoice_no} is due soon",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If it has been paid, thank you, and please ignore this.\n\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "reminder_2",
-  "title": "Overdue invoice reminder",
+  "title": "Invoice overdue",
   "body": {
    "subject": "Invoice {invoice_no} is now overdue",
-   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if something on the invoice needs fixing so we can sort it out quickly.\n\n{company}"
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if the cameras or sites listed on it are not right.\n\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "reminder_final",
-  "title": "Final notice before work pauses",
+  "title": "Final notice",
   "body": {
    "subject": "Final notice: invoice {invoice_no}",
-   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days, we will pause camera detection and further model work and may pass the debt to collection.\n\nIf there is a problem we do not know about, reply now and we will talk it through.\n\n{company}"
+   "body": "Hello {name},\n\nInvoice {invoice_no} ({total}) remains unpaid. Unless it is paid within 7 days we will pause further work, including model updates for your cameras, and may pass the debt to collection.\n\nPlease reply now if something needs fixing first.\n\n{company}"
   }
  },
  {
   "module_key": "chat",
   "kind": "canned",
   "key": "common",
-  "title": "Quick replies for chat",
+  "title": "Saved replies",
   "body": {
    "replies": [
-    "Thanks, I am looking into this now.",
-    "Could you send your account, site or project reference so I can find it?",
-    "Sorry about that. Here is what we will do next: ...",
-    "Good, that is sorted. Is there anything else on your camera detection you need?"
+    "Thanks, I am checking the camera and model logs now.",
+    "Could you send your subscription number and the camera name, with the time you saw the problem?",
+    "Sorry about that. Here is what we will do: ...",
+    "Good, detection is back to normal. Anything else on site?"
    ]
   }
  },
@@ -84,16 +84,16 @@
   "key": "auto_reply",
   "title": "Out-of-hours reply",
   "body": {
-   "body": "Thanks for your message to {company}. We are closed now and will reply when we open at {open_time}."
+   "body": "Thanks for contacting {company}. We are closed now and will reply when we open at {open_time}."
   }
  },
  {
   "module_key": "chat",
   "kind": "sms",
   "key": "incident",
-  "title": "Incident update",
+  "title": "Camera incident update",
   "body": {
-   "body": "{company}: we are fixing an issue affecting {service}. Footage is still recorded locally where your setup allows. Next update by {time}."
+   "body": "{company}: we are fixing an issue affecting {service}. Some detections may be missed. Next update by {time}."
   }
  },
  {
@@ -103,7 +103,7 @@
   "title": "Agreement renewal coming up",
   "body": {
    "subject": "Your agreement renews on {renewal_date}",
-   "body": "Hello {name},\n\nYour agreement with {company} for your camera detection renews on {renewal_date}. If you want to change the scope, the cameras and sites covered, what is detected or the contact details we hold, reply before then and we will update it.\n\n{company}"
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}. If you have added lines, moved cameras or want new defect types detected, reply before then and we will update the scope.\n\n{company}"
   }
  },
  {
@@ -113,7 +113,7 @@
   "title": "Birthday greeting",
   "body": {
    "subject": "Happy birthday from {company}",
-   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. Thank you for working with us.\n\n{company}"
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. We hope the line runs smoothly while you celebrate.\n\n{company}"
   }
  },
  {
@@ -122,58 +122,58 @@
   "key": "review_ask",
   "title": "Ask for a review",
   "body": {
-   "subject": "Would you share how it went?",
-   "body": "Hello {name},\n\nWould you take a minute to write a short review of working with {company}? A line on how the detection is working on your line or site is plenty. Other teams weighing up an AI project read these, and it helps a small business like ours a lot.\n\nThank you,\n{company}"
+   "subject": "Would you share how detection is going?",
+   "body": "Hello {name},\n\nIf our cameras and models are catching what your team used to miss, would you write a short review? Other site managers trust results from people on the floor.\n\nThank you,\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_camera_site_and_client_contracts",
-  "title": "Send: camera site contract",
+  "title": "Send site contract details",
   "body": {
-   "subject": "Your camera site contract with {company}",
-   "body": "Hello {name},\n\nHere is a summary of your camera site contract as we hold it on file:\n\nClient: {f:party}\nAgreement type: {f:agreement_type}\nTotal value: {f:total_value}\nStarted: {f:commenced}\nExpiry date: {f:expires_on}\nNotice period: {f:notice_period}\nSigned copy held: {f:signed_copy}\nSLA terms: {f:sla_terms}\n\nIf any of this looks wrong, reply and we will correct it.\n\n{company}"
+   "subject": "Your site contract details from {company}",
+   "body": "Hello {name},\n\nHere is a summary of your camera site contract with us:\n\nClient: {f:party}\nAgreement type: {f:agreement_type}\nTotal value: {f:total_value}\nCommenced: {f:commenced}\nExpiry date: {f:expires_on}\nNotice period: {f:notice_period}\nSigned copy held: {f:signed_copy}\nSLA terms: {f:sla_terms}\n\nPlease check it against your signed copy and reply if anything differs.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_camera_site_deployments",
-  "title": "Send: camera site installation",
+  "title": "Send site deployment details",
   "body": {
-   "subject": "Your camera installation details from {company}",
-   "body": "Hello {name},\n\nHere are the details of the camera installation at your site:\n\nSite: {f:site}\nEdge device: {f:edge_device}\nInstalled on: {f:installed_on}\nCameras: {f:cameras}\nResolution (MP): {f:resolution_mp}\n\nIf a camera has been moved or replaced since, reply and we will update our records.\n\n{company}"
+   "subject": "Your camera setup at {f:site}",
+   "body": "Hello {name},\n\nHere is what we have installed at your site:\n\nSite: {f:site}\nEdge device: {f:edge_device}\nInstalled on: {f:installed_on}\nCameras: {f:cameras}\nResolution MP: {f:resolution_mp}\n\nPlease keep this for your records. If a camera is moved or replaced, reply so we can recheck the model.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_image_labelling_batches",
-  "title": "Send: image labelling batch",
+  "title": "Send labelling batch summary",
   "body": {
    "subject": "Your image labelling batch from {company}",
-   "body": "Hello {name},\n\nHere is a summary of the latest batch of your images we labelled for training:\n\nBatch ID: {f:batch_id}\nLabel type: {f:label_type}\nImages: {f:images}\nRejected: {f:rejected}\n\nIf any of this looks wrong, reply and we will correct it.\n\n{company}"
+   "body": "Hello {name},\n\nHere is the summary for this batch of labelled images:\n\nBatch ID: {f:batch_id}\nLabel type: {f:label_type}\nImages: {f:images}\nRejected: {f:rejected}\n\nRejected images were too blurred, dark or unclear to label. If many were rejected, reply and we can look at lighting or camera position together.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_privacy_impact_for_cameras",
-  "title": "Send: camera privacy assessment",
+  "title": "Send camera privacy assessment",
   "body": {
    "subject": "Your camera privacy assessment from {company}",
-   "body": "Hello {name},\n\nHere is a summary of the privacy assessment for the cameras at your site:\n\nSite: {f:site}\nProcessing: {f:processing}\nAssessed on: {f:assessed_on}\nCameras: {f:cameras}\nSignage in place: {f:signage_in_place}\n\nIf anything on site has changed, reply and we will review the assessment.\n\n{company}"
+   "body": "Hello {name},\n\nHere is the privacy assessment for cameras at your site:\n\nSite: {f:site}\nProcessing: {f:processing}\nAssessed on: {f:assessed_on}\nCameras: {f:cameras}\nSignage in place: {f:signage_in_place}\n\nPlease check it matches what is on site, and reply if anything has changed.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "thank_you",
-  "title": "Thank you after going live",
+  "title": "Thank you after subscribing",
   "body": {
    "subject": "Thank you from {company}",
-   "body": "Hello {name},\n\nThank you for putting camera detection to work on your site with us. If it misses a defect or flags a good part, send us the photo and we will retrain on it. If anything is not working the way you expected, reply and we will look at it.\n\n{company}"
+   "body": "Hello {name},\n\nThank you for your subscription. We hope detection is working well on your line. If you spot a missed defect or a false alert, send us the photo and we will look at it.\n\n{company}"
   }
  },
  {
@@ -183,7 +183,7 @@
   "title": "Welcome, in your words",
   "body": {
    "subject": "Catch defects and errors your team cannot see in time",
-   "body": "Hello {name},\n\nFor production, warehouse and site managers who rely on people watching lines, shelves or yards. We run a pilot on one camera view so you see detection working on your own footage first.\n\nWhat you get with us:\n- Defects caught at line speed: Models trained on your parts flag faults as they pass, with a photo for each reject.\n- Counts and labels read for you: Items, pallets, barcodes and printed text read from camera feeds into your records.\n- Safety alerts as they happen: Missing PPE, people in restricted zones or blocked exits flagged to supervisors.\n- Works with your cameras: We use existing IP cameras where image quality allows, or advise on new ones.\n- Footage can stay on site: Processing can run on a local device so video does not leave your premises.\n\nReply any time with a question.\n\n{company}"
+   "body": "Hello {name},\n\nWe work with production, warehouse and site managers who rely on people watching lines, shelves or yards. We run a pilot on one camera view so you see detection on your own footage first.\n\nWhat you get with us:\n- Defects caught at line speed: models trained on your parts flag faults, with a photo for each reject.\n- Counts and labels read: items, pallets, barcodes and printed text read from camera feeds into your records.\n- Safety alerts: missing PPE, people in restricted zones or blocked exits flagged to supervisors.\n- Your cameras: we use existing IP cameras where image quality allows, or advise on new ones.\n- Footage can stay on site: processing can run on a local device.\n\nReply any time with a question.\n\n{company}"
   }
  },
  {
@@ -193,7 +193,7 @@
   "title": "Welcome new customer",
   "body": {
    "subject": "Welcome to {company}",
-   "body": "Hello {name},\n\nWelcome to {company}. Your account is ready. First we look at your camera views and collect footage for the pilot. You will also find your onboarding plan, your support contact and our status page.\n\n{company}"
+   "body": "Hello {name},\n\nWelcome to {company}. Your account is ready. Below are your onboarding plan, your support contact and our status page.\n\nWe will start by agreeing which camera view to pilot and getting sample footage. Reply with any questions.\n\n{company}"
   }
  },
  {
@@ -202,8 +202,8 @@
   "key": "win_back",
   "title": "Win back a past customer",
   "body": {
-   "subject": "Checking in from {company}",
-   "body": "Hello {name},\n\nIt has been a while since we last worked together on your camera detection. Since then we have improved detection in poor lighting and added more on-site processing options. If it would help to talk it through, reply and we will set up a short call.\n\n{company}"
+   "subject": "Still checking the line by eye?",
+   "body": "Hello {name},\n\nIt has been a while since your subscription with {company} ended. If your team is back to checking parts or counts by eye, we would be glad to run a fresh look at your footage.\n\nReply and we can set up a short call.\n\n{company}"
   }
  },
  {
@@ -212,17 +212,17 @@
   "key": "thank_you_sms",
   "title": "Thank-you text",
   "body": {
-   "body": "{company}: thanks, {name}. Your cameras are now detecting. Reply here if you need anything."
+   "body": "{company}: thanks for subscribing, {name}. Reply here if a camera misses something."
   }
  },
  {
   "module_key": "discovery",
   "kind": "email",
   "key": "first_touch",
-  "title": "First note to a lead",
+  "title": "First touch to a lead",
   "body": {
    "subject": "A quick idea for {lead_company}",
-   "body": "Hello {name},\n\nI noticed {reason}. {company} uses your cameras to catch defects, count items and flag safety risks as they happen. Would a 20-minute call this week be useful to see if it fits?\n\n{company}"
+   "body": "Hello {name},\n\nI noticed {reason}. Sites like yours often rely on people watching lines or shelves, and things get missed at speed.\n\n{company} sets up camera-based checks, starting with one view. Would a short call this week be useful?\n\n{company}"
   }
  },
  {
@@ -231,8 +231,8 @@
   "key": "follow_up",
   "title": "Lead follow-up",
   "body": {
-   "subject": "Following up",
-   "body": "Hello {name},\n\nFollowing up on my last note about using your cameras to catch defects and errors in time. If now is not the right time, reply and I will check back later in the quarter.\n\n{company}"
+   "subject": "Following up on camera checks",
+   "body": "Hello {name},\n\nFollowing up on my note about catching defects with cameras. If now is not a good time, reply and I will check back later.\n\n{company}"
   }
  },
  {
@@ -242,7 +242,7 @@
   "title": "Monthly newsletter",
   "body": {
    "subject": "News from {company} this month",
-   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf any of it is relevant to your cameras, lines or sites, reply and we can talk about it.\n\n{company}"
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nReply if you want any of it on your cameras.\n\n{company}"
   }
  },
  {
@@ -252,7 +252,7 @@
   "title": "Seasonal offer",
   "body": {
    "subject": "{offer_title} at {company}",
-   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply if you would like to add a camera, a line or a new detection.\n\n{company}"
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}.\n\n{company}"
   }
  },
  {
@@ -270,8 +270,8 @@
   "key": "quote_follow",
   "title": "Quote follow-up",
   "body": {
-   "subject": "Any questions about your quote?",
-   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no} for camera detection on your line or site. If the scope or phasing needs to change, tell me and I will adjust it.\n\n{company}"
+   "subject": "Any questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had questions about quote {quote_no}. We can adjust the number of cameras or lines if you want to start smaller.\n\n{company}"
   }
  },
  {
@@ -281,27 +281,27 @@
   "title": "Quote sent",
   "body": {
    "subject": "Your quote from {company}",
-   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached, for camera detection on your line or site. It is valid until {valid_until}.\n\nReply or click accept to go ahead, or send us your questions first.\n\n{company}"
+   "body": "Hello {name},\n\nThank you for the site details. Quote {quote_no} for {total} is attached and valid until {valid_until}. It lists the cameras, what we will detect and how we will measure accuracy on your footage.\n\nReply or click accept to go ahead.\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "confirmed",
-  "title": "Site review confirmed",
+  "title": "Visit or call confirmed",
   "body": {
-   "subject": "Your site review is booked for {date}",
-   "body": "Hello {name},\n\nYour site review with {company} is booked for {date} at {time}. Please make sure someone who knows the line or area can walk us round, and that we can see the camera feeds.\n\nAdd it to your calendar with the link below. To move it, use the same link.\n\n{company}"
+   "subject": "Your booking is confirmed for {date}",
+   "body": "Hello {name},\n\nYour site visit or call with {company} is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "no_show",
-  "title": "Missed site review",
+  "title": "Missed booking",
   "body": {
    "subject": "We missed you today",
-   "body": "Hello {name},\n\nWe had your site review booked for {time} today but could not reach you. Would you like to pick another time? Reply and we will send some options.\n\n{company}"
+   "body": "Hello {name},\n\nWe were booked to meet at {time} today but could not reach you. Would you like to arrange another time?\n\n{company}"
   }
  },
  {
@@ -311,17 +311,17 @@
   "title": "Time to book again",
   "body": {
    "subject": "Time to book your next {service}",
-   "body": "Dear {name},\n\nIt is time for your next {service}. We will check detection accuracy against recent footage and adjust for any changes on site. Pick a time that suits you here: {link}\n\n{company}"
+   "body": "Hello {name},\n\nIt is time for your next {service}. Lighting, parts and camera positions change, so a regular check keeps detection accurate. Book here: {link}\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "reminder",
-  "title": "Reminder email",
+  "title": "Booking reminder email",
   "body": {
    "subject": "Reminder: {service} on {date}",
-   "body": "Dear {name},\n\nA reminder of your {service} with us on {date} at {time}. Please make sure someone who knows the line or area can walk us round, and that we can see the camera feeds.\n\nIf you need to move or cancel it, reply to this email.\n\n{company}"
+   "body": "Hello {name},\n\nThis is a reminder of your {service} on {date} at {time}. If we are visiting, please make sure we can get to the camera locations.\n\nTo change or cancel, reply to this email.\n\n{company}"
   }
  },
  {
@@ -330,7 +330,7 @@
   "key": "reminder_24h",
   "title": "Reminder 24 hours before",
   "body": {
-   "body": "{company}: your site review is tomorrow at {time}. Reply C to confirm or R to rearrange."
+   "body": "{company}: your booking with us is tomorrow at {time}. Reply C to confirm or R to rearrange."
   }
  },
  {
@@ -339,7 +339,7 @@
   "key": "reminder_2h",
   "title": "Reminder 2 hours before",
   "body": {
-   "body": "{company}: see you at {time} today for your site review."
+   "body": "{company}: see you at {time} today."
   }
  },
  {
@@ -349,7 +349,7 @@
   "title": "Cancellation confirmed",
   "body": {
    "subject": "Your plan has been cancelled",
-   "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. Detection runs until then. Any on-site devices we supplied will be collected as agreed in your contract. If you have a moment, reply and tell us why you are leaving. It helps us improve.\n\n{company}"
+   "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. Detection on your cameras stops after that date. If you have a moment, reply and tell us why you are leaving.\n\n{company}"
   }
  },
  {
@@ -359,7 +359,7 @@
   "title": "Payment failed",
   "body": {
    "subject": "We could not take your payment",
-   "body": "Hello {name},\n\nYour payment for {plan} did not go through. Please update your card here so your camera detection keeps running: {link}\n\n{company}"
+   "body": "Hello {name},\n\nYour payment for {plan} did not go through. Please update your card here: {link}\n\n{company}"
   }
  },
  {
@@ -369,7 +369,7 @@
   "title": "Plan changed",
   "body": {
    "subject": "Your {company} plan has changed",
-   "body": "Hi {name},\n\nYour plan with {company} is now {plan} at {amount}. The cameras and detections covered follow the new plan from today.\n\nThank you for staying with us.\n\n{company}"
+   "body": "Hello {name},\n\nYour plan with {company} is now {plan} at {amount}. Thank you for staying with us.\n\n{company}"
   }
  },
  {
@@ -379,7 +379,7 @@
   "title": "Renewal notice",
   "body": {
    "subject": "Your plan renews on {renewal_date}",
-   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. You do not need to do anything. Reply before then if you want to change it.\n\n{company}"
+   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. No action is needed.\n\n{company}"
   }
  },
  {
@@ -389,7 +389,7 @@
   "title": "Trial ending",
   "body": {
    "subject": "Your trial ends on {end_date}",
-   "body": "Hi {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it carries on at {amount}, and you do not need to do anything to keep it.\n\nDuring the trial, check the flagged photos each day so you can judge accuracy on your own footage. If you would rather not continue, you can cancel before then.\n\n{company}"
+   "body": "Hello {name},\n\nYour {plan} trial with {company} ends on {end_date}. After that it continues at {amount}; you do not need to do anything to keep it.\n\nIf you would rather not continue, cancel before then.\n\n{company}"
   }
  },
  {
@@ -398,7 +398,7 @@
   "key": "pack_message",
   "title": "Trial ending text",
   "body": {
-   "body": "{company}: your camera pilot ends in {days} days. Pick a plan to keep detection running and your footage settings."
+   "body": "{company}: your trial ends in {days} days. Pick a plan to keep your camera models and data."
   }
  }
 ]

@@ -6,7 +6,7 @@
   "title": "Invoice for governance work",
   "body": {
    "subject": "Invoice {invoice_no} from {company}",
-   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, covering the governance set-up, workshops and support for this period. It is due on {due_date}.\n\nYou can pay online with the link below. If your finance team needs a PO number on it, reply and we will reissue it.\n\nThank you,\n{company}"
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for this period's governance work, including owner workshops, definitions and policy drafting. It is due on {due_date}.\n\nYou can pay online with the link below.\n\nThank you,\n{company}"
   }
  },
  {
@@ -16,7 +16,7 @@
   "title": "Payment received",
   "body": {
    "subject": "Payment received, thank you",
-   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\n{company}"
+   "body": "Hello {name},\n\nWe received {amount} on {date} for invoice {invoice_no}. Your balance is now {balance}.\n\nThank you,\n{company}"
   }
  },
  {
@@ -26,7 +26,7 @@
   "title": "Invoice due soon",
   "body": {
    "subject": "Reminder: invoice {invoice_no} is due",
-   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total} is due on {due_date}. If it is already in your payment run, thank you, and please ignore this note.\n\n{company}"
+   "body": "Hello {name},\n\nA gentle reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you, and please disregard this.\n\n{company}"
   }
  },
  {
@@ -36,7 +36,7 @@
   "title": "Invoice overdue",
   "body": {
    "subject": "Invoice {invoice_no} is now overdue",
-   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please arrange payment today, or reply if something needs fixing, such as a missing PO number or workshop days you want to query.\n\n{company}"
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay it today, or reply if you need anything from us first.\n\n{company}"
   }
  },
  {
@@ -46,7 +46,7 @@
   "title": "Final notice before work pauses",
   "body": {
    "subject": "Final notice: invoice {invoice_no}",
-   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will pause further work, including workshops, policy updates and governance reviews, and may pass the debt to collection.\n\nPlease reply now if there is a problem we can sort out first.\n\n{company}"
+   "body": "Hello {name},\n\nInvoice {invoice_no} ({total}) remains unpaid. Unless it is paid within 7 days we will pause further governance work, including scheduled reviews, and may pass the debt to collection.\n\nIf there is a problem, reply now and we will talk it through.\n\n{company}"
   }
  },
  {
@@ -56,10 +56,10 @@
   "title": "Governance team replies",
   "body": {
    "replies": [
-    "Thanks, I am checking the glossary and the owner for that data now.",
-    "Could you send the field or report name, and who raised the question?",
-    "Sorry this has caused a dispute. Here is what we will do next: ...",
-    "Good, the definition is agreed and recorded. Anything else?"
+    "Thanks, I am checking the definition and who owns that data now.",
+    "Could you send your engagement number, or the figure or field in question, so I can check?",
+    "Sorry for the confusion. Here is what we will do, and who will decide: ...",
+    "Good, that is agreed and written down. Anything else to raise with the data owners?"
    ]
   }
  },
@@ -71,7 +71,7 @@
   "body": {
    "replies": [
     "Will this slow our teams down? We keep it light. The aim is fewer disputes and less rework.",
-    "Do we need a governance tool? Not at first. We start with what you have and add a catalogue tool later if it helps.",
+    "Do we need a governance tool? Not at first. We start with what you have and can add a catalogue tool later.",
     "What does it cost? [your pricing].",
     "How long does it take? Usually [your typical timeline] to set up the basics.",
     "Does this help with privacy rules? Yes, it supports them, alongside your legal or privacy adviser."
@@ -84,16 +84,16 @@
   "key": "auto_reply",
   "title": "Out-of-hours reply",
   "body": {
-   "body": "Thanks for contacting {company}. Our team is offline now and will reply when we open at {open_time}."
+   "body": "Thanks for your message to {company}. We are out of the office and will reply when we open at {open_time}."
   }
  },
  {
   "module_key": "chat",
   "kind": "sms",
   "key": "incident",
-  "title": "Data issue update",
+  "title": "Issue update",
   "body": {
-   "body": "{company}: we are fixing a data quality or access problem affecting {service}. Next update by {time}."
+   "body": "{company}: we are looking into an issue affecting {service}. Next update by {time}."
   }
  },
  {
@@ -103,7 +103,7 @@
   "title": "Governance agreement renewal",
   "body": {
    "subject": "Your agreement renews on {renewal_date}",
-   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf you have new teams, systems or privacy duties this year, the owners and rules may need to change. Reply before then and we will check the scope still fits.\n\n{company}"
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf you have new data areas, owners or policies to cover this year, reply before then and we will adjust the plan.\n\n{company}"
   }
  },
  {
@@ -113,7 +113,7 @@
   "title": "Birthday greeting",
   "body": {
    "subject": "Happy birthday from {company}",
-   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. We hope nobody asks you to define \"active customer\" today.\n\n{company}"
+   "body": "Hello {name},\n\nAll of us at {company} wish you a happy birthday. We hope it is a day free of definition debates.\n\n{company}"
   }
  },
  {
@@ -122,8 +122,8 @@
   "key": "review_ask",
   "title": "Ask for a review",
   "body": {
-   "subject": "Would you write a short review?",
-   "body": "Hello {name},\n\nIf our data governance work helped your team, would you take a minute to write a short review? Other leaders read them when deciding how to set up data ownership. It helps a small firm like ours a lot.\n\nThank you,\n{company}"
+   "subject": "Could you share a short review?",
+   "body": "Hello {name},\n\nIf your teams now argue less about whose numbers are right, would you write a few lines about working with us?\n\nIt helps other companies decide, and it helps a small firm like ours a lot.\n\n{company}"
   }
  },
  {
@@ -133,17 +133,17 @@
   "title": "Send: data access approval",
   "body": {
    "subject": "Data access approval for {f:dataset}",
-   "body": "Hello {name},\n\nHere is the data access approval we have recorded:\n\nRequester: {f:requester}\nDataset: {f:dataset}\nDays granted: {f:days_granted}\nApproved: {f:approved}\n\nAccess ends when the granted days run out. If more time is needed, the data owner must approve it again. If anything is not right, reply to this email and we will correct it.\n\n{company}"
+   "body": "Hello {name},\n\nHere is the data access approval we have recorded:\n\nRequester: {f:requester}\nDataset: {f:dataset}\nDays granted: {f:days_granted}\nApproved: {f:approved}\n\nAccess should match these details. If anything is wrong, reply and we will correct the record.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "thank_you",
-  "title": "Thank you after a governance programme",
+  "title": "Thank you after a governance project",
   "body": {
    "subject": "Thank you from {company}",
-   "body": "Hello {name},\n\nThank you for working with us on your governance programme. We hope your teams now agree on the numbers and know who owns each area.\n\nIf anything is unclear or not working as expected, reply any time.\n\n{company}"
+   "body": "Hello {name},\n\nThank you for working with us to set up your data owners and definitions. We hope the glossary and review routine are proving useful.\n\nIf a question comes up that the rules do not answer, reply any time.\n\n{company}"
   }
  },
  {
@@ -153,7 +153,7 @@
   "title": "Welcome, in your words",
   "body": {
    "subject": "End the arguments about whose numbers are right",
-   "body": "Hello {name},\n\nWe work with companies where teams define the same figures differently and nobody owns the data. We set up owners, definitions and rules that fit your size, without heavy bureaucracy.\n\nWhat you get with us:\n- Named data owners: each key data area has an owner who decides on rules and fixes.\n- A shared glossary: agreed definitions for your key figures and fields.\n- Quality rules and checks: rules for completeness and accuracy, checked automatically where possible.\n- Access policies: who may see and change which data, written down and applied.\n- A light routine: short regular reviews so governance stays alive.\n\nReply any time with a question.\n\n{company}"
+   "body": "Hello {name},\n\nWhen teams define the same figure differently and nobody owns the data, meetings turn into arguments. We set up owners, definitions and rules that fit your size, without heavy bureaucracy.\n\nWhat you get with us:\n- Named data owners: each key data area has an owner who decides on rules and fixes.\n- A shared glossary: agreed definitions for your key figures and fields.\n- Quality rules and checks: rules for completeness and accuracy, checked automatically where possible.\n- Access policies: who may see and change which data, written down and applied.\n- A light routine: short regular reviews so governance keeps going.\n\nReply any time if you have a question.\n\n{company}"
   }
  },
  {
@@ -163,7 +163,7 @@
   "title": "Welcome new client",
   "body": {
    "subject": "Welcome to {company}",
-   "body": "Hello {name},\n\nWelcome to {company}. Your account is ready. Below you will find your onboarding plan, the data areas we will cover first, the name of your support contact and our status page.\n\nReply to this email with any questions before we start.\n\n{company}"
+   "body": "Hello {name},\n\nWelcome to {company}. Your account is ready. You will find your onboarding plan, your support contact and our status page below.\n\nWe usually begin by agreeing which data areas matter most and who should own them. Reply with any questions.\n\n{company}"
   }
  },
  {
@@ -172,8 +172,8 @@
   "key": "win_back",
   "title": "Win back a past client",
   "body": {
-   "subject": "Are your data owners and rules still working?",
-   "body": "Hello {name},\n\nIt has been a while since we last worked together. Governance fades if nobody tends it. People move on, owners change and definitions start to split again.\n\nIf you would like a fresh look, reply and we can set up a short call.\n\n{company}"
+   "subject": "Are the definitions still holding?",
+   "body": "Hello {name},\n\nIt has been a while since we worked together. Here is what is new at {company}.\n\nTeams change and new systems arrive, and definitions can drift. If the old arguments are coming back, reply and we can review your rules with you.\n\n{company}"
   }
  },
  {
@@ -182,7 +182,7 @@
   "key": "thank_you_sms",
   "title": "Thank-you text",
   "body": {
-   "body": "{company}: thank you for working with us on your governance programme, {name}. Reply here if you need anything."
+   "body": "{company}: thank you for working with us on your data governance, {name}. Reply here with any questions."
   }
  },
  {
@@ -192,7 +192,7 @@
   "title": "First touch to a lead",
   "body": {
    "subject": "A quick idea for {lead_company}",
-   "body": "Hello {name},\n\nI noticed {reason}. That often means teams define the same figures differently and nobody owns the fix.\n\n{company} helps businesses like yours with this. Would a short call this week be useful?\n\n{company}"
+   "body": "Hello {name},\n\nI noticed {reason}. That often means two teams report the same figure in different ways.\n\n{company} helps businesses like yours agree who owns the data and what each figure means. Would a short call this week be useful?\n\n{company}"
   }
  },
  {
@@ -202,7 +202,7 @@
   "title": "Lead follow-up",
   "body": {
    "subject": "Following up on my last note",
-   "body": "Hello {name},\n\nI am following up on my note about agreeing data owners and definitions. If now is not the right time, reply and tell me when to check back.\n\n{company}"
+   "body": "Hello {name},\n\nA short follow-up to my note about data owners and shared definitions. If now is not the right time, reply and I will check back later.\n\n{company}"
   }
  },
  {
@@ -212,7 +212,7 @@
   "title": "Monthly newsletter",
   "body": {
    "subject": "News from {company} this month",
-   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf any of it is relevant to your data governance and you want to talk it through, reply to this email.\n\n{company}"
+   "body": "Hello {name},\n\nThis month at {company}: {news}.\n\nIf it raises a question about your own data rules, reply and we can discuss it.\n\n{company}"
   }
  },
  {
@@ -222,7 +222,7 @@
   "title": "Seasonal offer",
   "body": {
    "subject": "{offer_title} at {company}",
-   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply if you would like to talk about how it fits your data governance.\n\n{company}"
+   "body": "Hello {name},\n\n{offer_text}\n\nOffer ends {end_date}. Reply if you would like to talk it over.\n\n{company}"
   }
  },
  {
@@ -238,7 +238,7 @@
   "module_key": "projects",
   "kind": "sms",
   "key": "pack_message",
-  "title": "Weekly governance programme status",
+  "title": "Weekly governance status",
   "body": {
    "body": "{company}: weekly status on your governance programme: {summary}."
   }
@@ -249,8 +249,8 @@
   "key": "quote_follow",
   "title": "Quote follow-up",
   "body": {
-   "subject": "Any questions about quote {quote_no}?",
-   "body": "Hello {name},\n\nI wanted to check whether you had questions about quote {quote_no}. If the scope needs to change, for example starting with customer data only, or fewer workshops, tell me and I will revise it.\n\n{company}"
+   "subject": "Any questions about your quote?",
+   "body": "Hello {name},\n\nI wanted to check whether you had questions about quote {quote_no}. If you would prefer to start with one data area, such as customers or finance, I can adjust it.\n\n{company}"
   }
  },
  {
@@ -260,27 +260,27 @@
   "title": "Quote sent",
   "body": {
    "subject": "Your quote from {company}",
-   "body": "Hello {name},\n\nThank you for your time on the call. Quote {quote_no} for {total} is attached and sets out the data governance work we discussed. It is valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}"
+   "body": "Hello {name},\n\nThank you for your time. Quote {quote_no} for {total} is attached and is valid until {valid_until}. It sets out the data areas, workshops and policies in scope.\n\nReply or click accept to go ahead.\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "confirmed",
-  "title": "Governance review booked",
+  "title": "Workshop booked",
   "body": {
-   "subject": "Your governance review is booked for {date}",
-   "body": "Hello {name},\n\nYour governance review with us is booked for {date} at {time}. Add it to your calendar with the link below. To change the time, use the same link.\n\nPlease bring a few examples of figures your teams disagree on.\n\n{company}"
+   "subject": "Your workshop is booked for {date}",
+   "body": "Hello {name},\n\nYour workshop is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\nPlease invite the people who own or use the data we will discuss.\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "no_show",
-  "title": "Missed meeting",
+  "title": "Missed workshop",
   "body": {
    "subject": "We missed you today",
-   "body": "Hello {name},\n\nWe had your governance review booked for {time} today but did not see you on the call. Would you like to pick another time? Reply and we will send some options.\n\n{company}"
+   "body": "Hello {name},\n\nWe had you booked for {time} today but did not see you. Would you like to book another time?\n\n{company}"
   }
  },
  {
@@ -290,17 +290,17 @@
   "title": "Time to book again",
   "body": {
    "subject": "Time to book your next {service}",
-   "body": "Dear {name},\n\nIt is time to book your next {service}. A short review keeps owners, definitions and access rules up to date. Choose a time that suits you here: {link}\n\n{company}"
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Regular reviews keep owners, definitions and access rules current. Book a time that suits you here: {link}\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "reminder",
-  "title": "Meeting reminder email",
+  "title": "Workshop reminder email",
   "body": {
    "subject": "Reminder: {service} on {date}",
-   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please bring a few examples of figures your teams disagree on.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
   }
  },
  {
@@ -309,7 +309,7 @@
   "key": "reminder_24h",
   "title": "Reminder 24 hours before",
   "body": {
-   "body": "{company}: reminder of your governance review tomorrow at {time}. Reply C to confirm or R to rearrange."
+   "body": "{company}: your workshop with us is tomorrow at {time}. Reply C to confirm or R to rearrange."
   }
  },
  {
@@ -318,7 +318,7 @@
   "key": "reminder_2h",
   "title": "Reminder 2 hours before",
   "body": {
-   "body": "{company}: speak to you at {time} today for your governance review."
+   "body": "{company}: see you at {time} today for the workshop."
   }
  }
 ]

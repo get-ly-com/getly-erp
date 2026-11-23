@@ -3,10 +3,10 @@
   "module_key": "accounting",
   "kind": "email",
   "key": "invoice_sent",
-  "title": "Invoice for chart design",
+  "title": "Invoice for chart and design work",
   "body": {
    "subject": "Invoice {invoice_no} from {company}",
-   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, covering the chart design, revisions and files delivered for this period. It is due on {due_date}.\n\nYou can pay online with the link below. If your finance team needs a PO number on it, reply and we will reissue it.\n\nThank you,\n{company}"
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for the chart and graphics work we delivered. It is due on {due_date}.\n\nYou can pay online with the link below.\n\nThank you,\n{company}"
   }
  },
  {
@@ -15,8 +15,8 @@
   "key": "receipt",
   "title": "Payment received",
   "body": {
-   "subject": "Payment received, thank you",
-   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\n{company}"
+   "subject": "Thanks, payment received",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance now stands at {balance}.\n\n{company}"
   }
  },
  {
@@ -26,7 +26,7 @@
   "title": "Invoice due soon",
   "body": {
    "subject": "Reminder: invoice {invoice_no} is due",
-   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total} is due on {due_date}. If it is already in your payment run, thank you, and please ignore this note.\n\n{company}"
+   "body": "Hello {name},\n\nA friendly reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"
   }
  },
  {
@@ -36,7 +36,7 @@
   "title": "Invoice overdue",
   "body": {
    "subject": "Invoice {invoice_no} is now overdue",
-   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please arrange payment today, or reply if something needs fixing, such as a missing PO number or a revision round you want to query.\n\n{company}"
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if there is a problem with the invoice.\n\n{company}"
   }
  },
  {
@@ -46,7 +46,7 @@
   "title": "Final notice before work pauses",
   "body": {
    "subject": "Final notice: invoice {invoice_no}",
-   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will pause further work, including new charts, revisions and file delivery, and may pass the debt to collection.\n\nPlease reply now if there is a problem we can sort out first.\n\n{company}"
+   "body": "Hello {name},\n\nInvoice {invoice_no} ({total}) is still unpaid. Unless it is paid within 7 days we will pause further design work and may pass the debt to collection.\n\nIf there is an issue, reply now so we can try to resolve it.\n\n{company}"
   }
  },
  {
@@ -56,10 +56,10 @@
   "title": "Design team replies",
   "body": {
    "replies": [
-    "Thanks, I am checking the chart and the source data now.",
-    "Could you send the file name and the page or chart you mean?",
-    "Sorry that chart was not right. Here is what we will do next: ...",
-    "Good, the revised files are with you. Anything else to change?"
+    "Thanks, I am looking at the chart now.",
+    "Could you send your engagement number, or a screenshot of the chart you mean?",
+    "Sorry about that. Here is what we will change on the chart: ...",
+    "Good, the new version is with you. Anything else you want adjusted?"
    ]
   }
  },
@@ -84,16 +84,16 @@
   "key": "auto_reply",
   "title": "Out-of-hours reply",
   "body": {
-   "body": "Thanks for contacting {company}. Our team is offline now and will reply when we open at {open_time}."
+   "body": "Thanks for writing to {company}. The studio is closed now and we will reply when we open at {open_time}."
   }
  },
  {
   "module_key": "chat",
   "kind": "sms",
   "key": "incident",
-  "title": "Interactive graphic issue update",
+  "title": "Issue update",
   "body": {
-   "body": "{company}: we are fixing a display problem affecting {service}. Next update by {time}."
+   "body": "{company}: we are fixing an issue affecting {service}. Some charts may not load. Next update by {time}."
   }
  },
  {
@@ -103,7 +103,7 @@
   "title": "Design agreement renewal",
   "body": {
    "subject": "Your agreement renews on {renewal_date}",
-   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf you have new reports, a brand refresh or new audiences this year, the scope may need to change. Reply before then and we will check the scope still fits.\n\n{company}"
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf you have reports, decks or web graphics coming up that need a different level of support, reply before then and we will adjust it.\n\n{company}"
   }
  },
  {
@@ -113,7 +113,7 @@
   "title": "Birthday greeting",
   "body": {
    "subject": "Happy birthday from {company}",
-   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. We hope your day has no 3D pie charts in it.\n\n{company}"
+   "body": "Hello {name},\n\nEveryone in the studio at {company} wishes you a happy birthday.\n\n{company}"
   }
  },
  {
@@ -122,18 +122,18 @@
   "key": "review_ask",
   "title": "Ask for a review",
   "body": {
-   "subject": "Would you write a short review?",
-   "body": "Hello {name},\n\nIf our chart and graphics work helped your team, would you take a minute to write a short review? Other teams read them when choosing who should design their charts. It helps a small firm like ours a lot.\n\nThank you,\n{company}"
+   "subject": "Did the charts land well?",
+   "body": "Hello {name},\n\nIf the charts we made helped your board, clients or readers understand the numbers, would you write a short review?\n\nIt helps others choose a designer they can trust with their data, and it helps a small studio a lot.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_client_dashboard_contracts",
-  "title": "Send: dashboard design contract",
+  "title": "Send: client dashboard contract",
   "body": {
-   "subject": "Your dashboard design contract with {company}",
-   "body": "Hello {name},\n\nHere is a summary of the dashboard design contract we hold for you:\n\nClient: {f:party}\nContract: {f:contract}\nAnnual value: {f:annual_value}\nEffective from: {f:effective_from}\nExpiry date: {f:expires_on}\nBreak notice: {f:break_notice}\nSigned copy held: {f:signed_copy}\nSLA terms: {f:sla_terms}\n\nIf anything is not right, reply to this email and we will correct it.\n\n{company}"
+   "subject": "Your dashboard contract summary",
+   "body": "Hello {name},\n\nHere is the dashboard contract as recorded on our side:\n\nClient: {f:party}\nContract: {f:contract}\nAnnual value: {f:annual_value}\nEffective from: {f:effective_from}\nExpiry date: {f:expires_on}\nBreak notice: {f:break_notice}\nSigned copy held: {f:signed_copy}\nSLA terms: {f:sla_terms}\n\nIf anything differs from your signed copy, reply and we will fix our record.\n\n{company}"
   }
  },
  {
@@ -142,28 +142,28 @@
   "key": "send_data_use_permissions",
   "title": "Send: data use permission",
   "body": {
-   "subject": "Data use permission on file",
-   "body": "Hello {name},\n\nHere is the data use permission we hold, which lets us use your data in the charts we design:\n\nClient: {f:subject_name}\nRecord type: {f:record_type}\nDate signed: {f:signed_on}\nStatus: {f:status}\nPeople covered: {f:people_covered}\nMethod: {f:method}\nExpires on: {f:expires_on}\n\nIf anything is not right, reply to this email and we will correct it.\n\n{company}"
+   "subject": "Your data use permission record",
+   "body": "Hello {name},\n\nHere is the data use permission we hold for the work we do with your data:\n\nClient: {f:subject_name}\nRecord type: {f:record_type}\nDate signed: {f:signed_on}\nStatus: {f:status}\nPeople covered: {f:people_covered}\nMethod: {f:method}\nExpires on: {f:expires_on}\n\nIf any of this is wrong, reply and we will correct it.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_visual_design_requests",
-  "title": "Send: chart design request",
+  "title": "Send: design brief",
   "body": {
-   "subject": "Your design request {f:request_number}",
-   "body": "Hello {name},\n\nThank you for your brief. This is the design request we have logged:\n\nRequest number: {f:request_number}\nAudience: {f:audience}\nFormat: {f:format}\nDue date: {f:due_date}\nCharts: {f:charts}\n\nIf the audience or format is not right, reply now so the first drafts fit.\n\n{company}"
+   "subject": "Your design brief {f:request_number}",
+   "body": "Hello {name},\n\nHere is the design brief we logged for you:\n\nRequest number: {f:request_number}\nAudience: {f:audience}\nFormat: {f:format}\nCharts: {f:charts}\nDue date: {f:due_date}\n\nPlease check the audience and format are right, as they shape every chart. Reply if anything needs changing.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "thank_you",
-  "title": "Thank you after a visual design project",
+  "title": "Thank you after a project",
   "body": {
    "subject": "Thank you from {company}",
-   "body": "Hello {name},\n\nThank you for working with us on your visual design project. We hope the charts made your numbers clear to the people who needed to read them.\n\nIf anything is unclear or not working as expected, reply any time.\n\n{company}"
+   "body": "Hello {name},\n\nThank you for trusting us with your charts. We hope they made your point clearly to the people who needed to see it.\n\nIf you need a small change or another format, reply any time.\n\n{company}"
   }
  },
  {
@@ -172,8 +172,8 @@
   "key": "trade_welcome",
   "title": "Welcome, in your words",
   "body": {
-   "subject": "Turn dense numbers into charts people understand",
-   "body": "Hello {name},\n\nWe work with teams presenting data to boards, investors, clients or the public. We design charts and interactive graphics that are accurate, readable and on brand.\n\nWhat you get with us:\n- Charts matched to the message: the right chart for each point, not the software default.\n- Accurate by design: scales, labels and sources checked so nothing misleads.\n- Readable for everyone: colours and text chosen for contrast and colour-blind readers.\n- Interactive where it helps: web graphics that work on phones and load quickly.\n- A reusable style guide: chart templates in your brand for your team.\n\nReply any time with a question.\n\n{company}"
+   "subject": "Turn dense numbers into charts people actually understand",
+   "body": "Hello {name},\n\nIf you present data to boards, investors, clients or the public, we design charts and interactive graphics that are accurate, readable and on brand.\n\nWhat you get with us:\n- Charts matched to the message: the right chart type for each point, not the software default.\n- Accurate by design: scales, labels and sources checked so nothing misleads.\n- Readable for everyone: colours and text designed for contrast and colour-blind readers.\n- Interactive where it helps: web graphics that work on phones and load quickly.\n- A reusable style guide: chart templates in your brand for your team to reuse.\n\nReply any time if you have a question.\n\n{company}"
   }
  },
  {
@@ -183,7 +183,7 @@
   "title": "Welcome new client",
   "body": {
    "subject": "Welcome to {company}",
-   "body": "Hello {name},\n\nWelcome to {company}. Your account is ready. Below you will find your onboarding plan, how to send us data and briefs, the name of your support contact and our status page.\n\nReply to this email with any questions before we start.\n\n{company}"
+   "body": "Hello {name},\n\nWelcome to {company}. Your account is ready. Below are your onboarding plan, your support contact and our status page.\n\nTo start, send us your brand guidelines and the data or draft you want to present. Reply with any questions.\n\n{company}"
   }
  },
  {
@@ -192,8 +192,8 @@
   "key": "win_back",
   "title": "Win back a past client",
   "body": {
-   "subject": "Got a report or deck coming up?",
-   "body": "Hello {name},\n\nIt has been a while since we last worked together. Annual reports, board packs and investor decks tend to come round again, and dense numbers still need clear charts.\n\nIf you would like a fresh look, reply and we can set up a short call.\n\n{company}"
+   "subject": "Another report or deck coming up?",
+   "body": "Hello {name},\n\nIt has been a while since we last made charts for you. Here is what is new at {company}.\n\nIf you have an annual report, board pack or investor deck coming up, reply and we can plan the graphics in good time.\n\n{company}"
   }
  },
  {
@@ -202,7 +202,7 @@
   "key": "thank_you_sms",
   "title": "Thank-you text",
   "body": {
-   "body": "{company}: thank you for working with us on your visual design project, {name}. Reply here if you need anything."
+   "body": "{company}: thank you for working with us on your charts, {name}. Reply here if you need any changes."
   }
  },
  {
@@ -212,7 +212,7 @@
   "title": "First touch to a lead",
   "body": {
    "subject": "A quick idea for {lead_company}",
-   "body": "Hello {name},\n\nI noticed {reason}. Reports like that often carry charts that are hard to read or easy to misread.\n\n{company} helps businesses like yours with this. Would a short call this week be useful?\n\n{company}"
+   "body": "Hello {name},\n\nI noticed {reason}. Strong numbers can get lost in default charts.\n\n{company} designs charts that make the point clearly. Would a short call this week be useful?\n\n{company}"
   }
  },
  {
@@ -221,8 +221,8 @@
   "key": "follow_up",
   "title": "Lead follow-up",
   "body": {
-   "subject": "Following up on my last note",
-   "body": "Hello {name},\n\nI am following up on my note about clearer charts for your reports. If now is not the right time, reply and tell me when to check back.\n\n{company}"
+   "subject": "Following up",
+   "body": "Hello {name},\n\nJust following up on my note about your charts and graphics. If now is not the right time, reply and I will check back later.\n\n{company}"
   }
  },
  {
@@ -232,7 +232,7 @@
   "title": "Monthly newsletter",
   "body": {
    "subject": "News from {company} this month",
-   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf any of it is relevant to your next report or deck and you want to talk it through, reply to this email.\n\n{company}"
+   "body": "Hello {name},\n\nHere is what is new in the studio this month: {news}.\n\nIf you want our view on a chart you are working on, reply and send it over.\n\n{company}"
   }
  },
  {
@@ -242,7 +242,7 @@
   "title": "Seasonal offer",
   "body": {
    "subject": "{offer_title} at {company}",
-   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply if you would like to talk about how it fits your next report or deck.\n\n{company}"
+   "body": "Hello {name},\n\n{offer_text}\n\nOffer ends {end_date}. Reply if you have a project in mind.\n\n{company}"
   }
  },
  {
@@ -258,9 +258,9 @@
   "module_key": "projects",
   "kind": "sms",
   "key": "pack_message",
-  "title": "Weekly visual design project status",
+  "title": "Weekly project status",
   "body": {
-   "body": "{company}: weekly status on your visual design project: {summary}."
+   "body": "{company}: weekly status on your design project: {summary}."
   }
  },
  {
@@ -270,7 +270,7 @@
   "title": "Quote follow-up",
   "body": {
    "subject": "Any questions about quote {quote_no}?",
-   "body": "Hello {name},\n\nI wanted to check whether you had questions about quote {quote_no}. If the scope needs to change, for example fewer charts, or static files instead of interactive ones, tell me and I will revise it.\n\n{company}"
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. If you need fewer charts or a different format, tell me and I will adjust it.\n\n{company}"
   }
  },
  {
@@ -280,27 +280,27 @@
   "title": "Quote sent",
   "body": {
    "subject": "Your quote from {company}",
-   "body": "Hello {name},\n\nThank you for your time on the call. Quote {quote_no} for {total} is attached and sets out the chart and graphics work we discussed. It is valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}"
+   "body": "Hello {name},\n\nThank you for the brief. Quote {quote_no} for {total} is attached and is valid until {valid_until}. It lists the charts and formats we will deliver.\n\nReply or click accept to go ahead.\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "confirmed",
-  "title": "Design review booked",
+  "title": "Briefing booked",
   "body": {
-   "subject": "Your design review is booked for {date}",
-   "body": "Hello {name},\n\nYour design review with us is booked for {date} at {time}. Add it to your calendar with the link below. To change the time, use the same link.\n\nPlease send the data and an example of who will read the charts.\n\n{company}"
+   "subject": "Your briefing is booked for {date}",
+   "body": "Hello {name},\n\nYour briefing with us is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\nIf you have a draft or sample of the data, please share it before we meet.\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "no_show",
-  "title": "Missed meeting",
+  "title": "Missed briefing",
   "body": {
    "subject": "We missed you today",
-   "body": "Hello {name},\n\nWe had your design review booked for {time} today but did not see you on the call. Would you like to pick another time? Reply and we will send some options.\n\n{company}"
+   "body": "Hello {name},\n\nWe had you booked for {time} today but did not see you. Would you like to book another time?\n\n{company}"
   }
  },
  {
@@ -310,17 +310,17 @@
   "title": "Time to book again",
   "body": {
    "subject": "Time to book your next {service}",
-   "body": "Dear {name},\n\nIt is time to book your next {service}. If a new report or deck is coming up, now is a good time to plan the charts. Choose a time that suits you here: {link}\n\n{company}"
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Book a time that suits you here: {link}\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "reminder",
-  "title": "Meeting reminder email",
+  "title": "Briefing reminder email",
   "body": {
    "subject": "Reminder: {service} on {date}",
-   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please send the data and an example of who will read the charts.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
   }
  },
  {
@@ -329,7 +329,7 @@
   "key": "reminder_24h",
   "title": "Reminder 24 hours before",
   "body": {
-   "body": "{company}: reminder of your design review tomorrow at {time}. Reply C to confirm or R to rearrange."
+   "body": "{company}: your briefing with us is tomorrow at {time}. Reply C to confirm or R to rearrange."
   }
  },
  {
@@ -338,7 +338,7 @@
   "key": "reminder_2h",
   "title": "Reminder 2 hours before",
   "body": {
-   "body": "{company}: speak to you at {time} today for your design review."
+   "body": "{company}: see you at {time} today for your briefing."
   }
  }
 ]
