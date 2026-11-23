@@ -1,0 +1,393 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for operations work",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for the operations work this period, including site days and improvement workshops. It is due on {due_date}.\n\nYou can pay online with the link below. If your site needs a purchase order on it, reply and we will add it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe received {amount} on {date} for invoice {invoice_no}. Your balance with us is now {balance}.\n\nThank you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf it is already with accounts payable, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today. If the site days on the invoice do not match your records, reply and we will check them.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} ({total}) is still unpaid.\n\nUnless it is paid within 7 days we will pause further work at your site and may pass the debt to collection. Please reply now if there is a problem.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now.",
+    "Could you send your engagement number so I can check the right site file?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Good, that is sorted. Anything else from the floor this week?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Will this disrupt production? We plan site reviews and changes around your shifts and schedule.",
+    "Do you use lean methods? Yes, adapted to your operation and explained without jargon.",
+    "What does an operations review cost? [Your fee basis: per site visit, per day or fixed project fee], agreed in writing first.",
+    "Do you travel to sites? We work across [your area]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. We are closed now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Support agreement renewal",
+  "body": {
+   "subject": "Your operations support renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour operations support agreement with {company} renews on {renewal_date}.\n\nIf you want to change the site days or the areas we cover, reply before then.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. We hope the line runs smoothly today.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How did our work on the floor go?",
+   "body": "Hello {name},\n\nWould you take a minute to write a short review of working with {company}?\n\nOther operations managers read these when choosing support, and an honest word from you helps us a lot.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_capacity_analysis",
+  "title": "Send: capacity analysis",
+  "body": {
+   "subject": "Capacity analysis: {f:resource}",
+   "body": "Hello {name},\n\nHere is the capacity picture for one of your resources:\n\nResource: {f:resource}\nAvailable hours: {f:available_hours}\nDemand hours: {f:demand_hours}\nUtilisation percent: {f:utilisation_pct}\n\nIf the demand figure looks off against your order book, reply and we will recheck it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_change_requests",
+  "title": "Send: change request",
+  "body": {
+   "subject": "Change request on your project",
+   "body": "Hello {name},\n\nHere is the change request we discussed:\n\nRequested by: {f:requested_by}\nChange requested: {f:request}\nDecision: {f:decision}\nEffect on fees: {f:fee_impact}\nEffect on days: {f:days_impact}\n\nReply to confirm, or tell us what to adjust before we go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_gainshare_agreements",
+  "title": "Send: fee and gainshare terms",
+  "body": {
+   "subject": "Your fee and gainshare terms",
+   "body": "Hello {name},\n\nHere are the commercial terms for our operations work:\n\nClient: {f:client}\nFee basis: {f:basis}\nCommitted fee: {f:fee}\nGainshare split and baseline: {f:gainshare_terms}\nBaseline agreed in writing: {f:baseline_agreed}\nSigned on: {f:signed_on}\n\nPlease check these against your signed copy and reply if anything differs.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_lean_belts",
+  "title": "Send: lean certification",
+  "body": {
+   "subject": "Lean certification for {f:consultant}",
+   "body": "Hello {name},\n\nHere are the lean and six sigma credentials of the consultant on your site:\n\nConsultant: {f:consultant}\nBelt: {f:belt}\nCertifying body: {f:certifying_body}\nCertified on: {f:certified_on}\nProjects completed: {f:projects_completed}\n\nReply if you need a copy of the certificate.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_lean_improvements",
+  "title": "Send: improvement made",
+  "body": {
+   "subject": "Improvement in place: {f:improvement}",
+   "body": "Hello {name},\n\nHere is an improvement your team put in place:\n\nImprovement: {f:improvement}\nWaste removed: {f:waste_type}\nImplemented on: {f:implemented_on}\nEstimated annual saving: {f:annual_saving}\n\nPlease pass on our thanks to the team on the floor.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_process_maps",
+  "title": "Send: process map",
+  "body": {
+   "subject": "Process map: {f:process_name}",
+   "body": "Hello {name},\n\nHere is the summary of the process we mapped with your team:\n\nProcess: {f:process_name}\nSteps: {f:steps}\nHandoffs: {f:handoffs}\nCycle time in hours: {f:cycle_time_hours}\nPain points: {f:pain_points}\n\nIf we have missed a step, reply and we will add it before the next workshop.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_savings_validation",
+  "title": "Send: savings check",
+  "body": {
+   "subject": "Savings checked: {f:workstream}",
+   "body": "Hello {name},\n\nHere is the savings check for one workstream:\n\nWorkstream: {f:workstream}\nBaseline cost: {f:baseline}\nNew cost: {f:new_cost}\nChecked on: {f:validated_on}\nSigned off by you: {f:signed_off}\n\nIf your finance team sees different figures, reply and we will go through them together.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_time_studies",
+  "title": "Send: time study",
+  "body": {
+   "subject": "Time study: {f:activity}",
+   "body": "Hello {name},\n\nHere are the results of the time study:\n\nActivity: {f:activity}\nObservations: {f:observations}\nAverage seconds: {f:average_seconds}\nValue adding: {f:value_add}\n\nWe will use this in the next layout and flow session with your team.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after the project",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for having us on your floor. We hope the changes are cutting the waiting and the overtime.\n\nIf anything slips back, reply any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "On-time delivery without overtime every week",
+   "body": "Hello {name},\n\nWe work with operations managers in manufacturing, warehousing and service delivery. We walk your floor, find the bottlenecks and fix them with your team.\n\nWhat you get with us:\n- Bottlenecks found on the floor: we observe and time the work, not just read reports.\n- Layout and flow: changes to layout, batching and handoffs that cut waiting.\n- Daily management: short daily boards so teams spot problems early.\n- Results tracked: we agree measures up front and track them together.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nThank you for instructing {company}. Our engagement letter, fees and the consultants coming to your site are attached.\n\nNext, we will agree dates for the first floor walk and any site safety induction we need.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past client",
+  "body": {
+   "subject": "How is the floor running?",
+   "body": "Hello {name},\n\nIt has been a while since we worked on your site. We would like to hear whether the improvements have held.\n\nIf volumes have changed or new bottlenecks have appeared, reply and we can talk.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you for having us on site, {name}. Reply here if anything on the floor needs another look."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a prospect",
+  "body": {
+   "subject": "A thought for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} helps operations teams find bottlenecks on the floor and fix them without adding overtime.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Prospect follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nFollowing up on my last note. If you are in a busy period, reply and I will check back when things settle.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "Operations notes from {company}",
+   "body": "Hello {name},\n\nThis month at {company}: {news}.\n\nIf any of it applies to your site, reply and we will talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} from {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nAvailable until {end_date}. Reply to find out more.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Until {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "deadline",
+  "title": "Deadline reminder",
+  "body": {
+   "body": "{company}: we need {document} from you by {date} to keep the site work on schedule."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Weekly status text",
+  "body": {
+   "body": "{company}: this week on your site: {summary}."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Proposal follow-up",
+  "body": {
+   "subject": "Any questions on proposal {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check if you had questions on proposal {quote_no}.\n\nWe can change the number of site days or the areas covered. Reply and we will adjust it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Proposal sent",
+  "body": {
+   "subject": "Your proposal from {company}",
+   "body": "Hello {name},\n\nThank you for showing us around. Proposal {quote_no} for {total} is attached and is valid until {valid_until}.\n\nIt sets out the site days, the areas we will look at and how we will measure results. Reply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Site visit booked",
+  "body": {
+   "subject": "Your site visit is booked for {date}",
+   "body": "Hello {name},\n\nOur site visit is booked for {date} at {time}.\n\nAdd it to your calendar with the link below. Use the same link to change it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed visit",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe were booked to meet at {time} today. Would you like to rearrange?\n\nReply and we will offer another day.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service} to check the improvements are holding.\n\nPick a time here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Visit reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} on {date} at {time}. Please let the shift leads know we are coming.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: we are on site tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you on site at {time} today."
+  }
+ }
+]

@@ -1,0 +1,434 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for workplace services",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached and due on {due_date}. It covers the workplace review, booking support or moves listed on it.\n\nYou can pay online with the link below.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} for invoice {invoice_no}.\n\nYour balance is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today, or reply if your finance team needs a purchase order number added.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} ({total}) is still unpaid.\n\nIf it is not paid within 7 days, we will pause further work and may pass the debt to collection. Please pay now or reply today.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "sms",
+  "key": "rent_due",
+  "title": "Payment due for a workplace",
+  "body": {
+   "body": "{company}: payment of {amount} for {property} is due on {due_date}. Thank you."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now.",
+    "Could you send your booking reference or your office location so I can check?",
+    "Sorry for the trouble with this. Here is what we will do: ...",
+    "Glad that is sorted. Anything else about the office we can help with?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "How long does a workplace review take? Usually [your typical review length].",
+    "Do you install sensors? Sensors are optional. We can also use badge data or staff surveys.",
+    "What does it cost? Reviews are priced at [your review price], depending on the size of the site.",
+    "Will staff be disturbed? The study is light and mostly runs in the background.",
+    "Can you run the office moves too? Yes. Moves are quoted separately."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "Thanks for your message to {company}. We are closed now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Contract renewal",
+  "body": {
+   "subject": "Your workplace services agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour workplace services agreement with {company} renews on {renewal_date}.\n\nIf your headcount, office days or floors have changed, reply before then and we will review the agreement with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How is the office working now?",
+   "body": "Hello {name},\n\nWould you take a minute to write a short review of the workplace work {company} did for your team? HR and operations leads read these when planning their own office changes.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_desk_booking",
+  "title": "Send: desk booking",
+  "body": {
+   "subject": "Your desk booking from {company}",
+   "body": "Hello {name},\n\nHere are the details of your desk booking:\n\nEmployee: {f:employee}\nNeighbourhood: {f:neighbourhood}\nDesk: {f:desk_type}\nDays booked: {f:days}\n\nIf you need a different desk or day, reply and we will change it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_meeting_room_bookings",
+  "title": "Send: meeting room booking",
+  "body": {
+   "subject": "Your meeting room booking from {company}",
+   "body": "Hello {name},\n\nHere are the details of your meeting room booking:\n\nOrganiser: {f:organiser}\nDate: {f:booked_for}\nRoom: {f:room}\nAttendees: {f:attendees}\nCatering ordered: {f:catering}\nNo show: {f:no_show}\n\nIf anything needs changing, reply and we will update the booking.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_moves_and_changes",
+  "title": "Send: move details",
+  "body": {
+   "subject": "Your team move details from {company}",
+   "body": "Hello {name},\n\nHere are the details of the planned move or change:\n\nTeam: {f:team}\nType: {f:move_type}\nMove date: {f:move_date}\nPeople moved: {f:people_moved}\n\nIf any detail is wrong, reply before the move date so we can adjust the plan.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_occupancy_and_booking_data_notices",
+  "title": "Send: occupancy data notice",
+  "body": {
+   "subject": "Your occupancy data notice from {company}",
+   "body": "Hello {name},\n\nHere is the record of your occupancy and booking data notice:\n\nEmployee: {f:subject_name}\nConsent type: {f:consent_type}\nDate signed: {f:signed_on}\nOutcome: {f:outcome}\nForms signed: {f:forms_signed}\nMethod: {f:method}\nReview by: {f:review_by}\n\nIf any detail is wrong, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_workplace_dse_assessments",
+  "title": "Send: DSE assessment",
+  "body": {
+   "subject": "Your DSE assessment from {company}",
+   "body": "Hello {name},\n\nHere is the result of your display screen equipment (DSE) assessment:\n\nEmployee: {f:employee}\nDate: {f:assessed_on}\nRisk score: {f:score}\nEquipment needed: {f:equipment_needed}\n\nIf something has changed at your desk since, reply and we will look again.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_workplace_experience_survey",
+  "title": "Send: workplace survey results",
+  "body": {
+   "subject": "Workplace survey results from {company}",
+   "body": "Hello {name},\n\nHere is a summary of your workplace experience survey:\n\nLocation: {f:location}\nMain theme: {f:theme}\nSatisfaction score: {f:score}\nResponses: {f:responses}\n\nIf you want to go through the findings, reply and we will set up a call.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_workplace_service_contracts",
+  "title": "Send: service contract summary",
+  "body": {
+   "subject": "Workplace service contract summary",
+   "body": "Hello {name},\n\nHere is a summary of the workplace service contract:\n\nSupplier: {f:counterparty}\nContract: {f:contract}\nTotal value: {f:total_value}\nCommenced: {f:commenced}\nExpiry date: {f:expires_on}\nBreak notice: {f:break_notice}\nAuto renews: {f:auto_renews}\nService levels: {f:service_levels}\n\nIf this does not match your copy, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a project",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for working with us on your office. We hope the new set-up suits how your team works.\n\nIf anything is not working, reply and we will look at it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "An office sized to how your team actually works",
+   "body": "Hello {name},\n\nWe work with HR and operations leads who have hybrid teams and half-empty floors. Book a review and you get occupancy findings and a practical plan for desks, rooms and moves.\n\nWhat you get with us:\n- Real occupancy data: desk and room use measured over [your study period].\n- A layout plan: neighbourhoods, quiet zones and meeting rooms set to team needs.\n- Desk and room booking: booking rules and tools set up so people find space quickly.\n- Moves handled: team moves planned and run out of hours.\n- Space cost clarity: see the cost per desk and where to consolidate.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new member",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nWelcome to {company}. Attached is how to book a desk or meeting room, how to invite a guest and how to report a problem in the office.\n\nFor anything urgent, call {phone}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed member",
+  "body": {
+   "subject": "Has your office changed again?",
+   "body": "Hello {name},\n\nIt has been a while since we last worked with you. If office days, headcount or space needs have shifted, a fresh look at occupancy can help.\n\nReply and we will set up a short call.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "Thanks for working with {company}, {name}. Reply here if anything in the office needs attention."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "Office space at {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} measures how offices are really used and plans desks, rooms and moves to match.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on your office space",
+   "body": "Hello {name},\n\nI am following up on my last note about your office. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "Workplace news from {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf you would like to talk through any of it for your office, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} from {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Reply to book it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. If you want to change the scope, for example adding moves, we can revise it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your workplace quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached, with what the review and any moves cover. It is valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "Your booking is confirmed for {date}",
+   "body": "Hello {name},\n\nYour booking is confirmed for {date} at {time}.\n\nAdd it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed booking",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nYou had a booking at {time} today that was not used. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Choose a time here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Booking reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nTo change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your booking is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: your booking starts at {time} today."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "cancel",
+  "title": "Membership cancelled",
+  "body": {
+   "subject": "Your plan has been cancelled",
+   "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. We are sorry to see you go. If you have a moment, reply and tell us why.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "failed",
+  "title": "Payment failed",
+  "body": {
+   "subject": "We could not take your payment",
+   "body": "Hello {name},\n\nYour payment for the {plan} plan did not go through. Please update your card here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "plan_change",
+  "title": "Plan changed",
+  "body": {
+   "subject": "Your {company} plan has changed",
+   "body": "Hi {name},\n\nYour plan with {company} is now {plan} at {amount}.\n\nThank you for staying with us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "renewal",
+  "title": "Renewal notice",
+  "body": {
+   "subject": "Your plan renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. You do not need to do anything.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "trial_ending",
+  "title": "Trial ending",
+  "body": {
+   "subject": "Your trial ends on {end_date}",
+   "body": "Hi {name},\n\nYour trial of the {plan} plan with {company} ends on {end_date}. After that it carries on at {amount}, and you do not need to do anything to keep it.\n\nIf you would rather not continue, you can cancel before then.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Guest arrived",
+  "body": {
+   "body": "{company}: your guest {guest} has arrived at reception."
+  }
+ }
+]

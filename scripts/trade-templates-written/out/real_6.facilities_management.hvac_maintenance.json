@@ -1,0 +1,351 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for HVAC work",
+  "body": {
+   "subject": "HVAC invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for the service and repair work on your heating and air conditioning units. It is due on {due_date}.\n\nYou can pay online with the link below. Unit reports for each visit are in your portal.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nWe received {amount} on {date} for invoice {invoice_no}.\n\nYour balance is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total}, for recent HVAC work, is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today. If a callout or part on the invoice needs explaining, reply and we will send the engineer's report.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} ({total}) is still unpaid.\n\nUnless it is paid within 7 days, we will pause further work and may pass the debt to collection. Please pay now or reply today if there is a problem.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "sms",
+  "key": "rent_due",
+  "title": "Payment due for a site",
+  "body": {
+   "body": "{company}: payment of {amount} for HVAC work at {property} is due on {due_date}. Thank you."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this with our engineers now.",
+    "Could you send your job number so I can check?",
+    "Sorry the unit is still giving trouble. Here is what we will do: ...",
+    "Good to hear it is running again. Anything else we can help with?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "How often should units be serviced? Most commercial units need a service [your recommended frequency], depending on how hard they work.",
+    "What does a service visit cost? Visits start at [your visit price], depending on how many units you have.",
+    "Do you work on all brands? We service [your brands covered]. Tell us what you have and we will confirm.",
+    "Are your engineers certified to handle refrigerants? Yes. Our engineers hold [your qualifications].",
+    "Can you come outside opening hours? Yes. Visits can be booked for [your out-of-hours times]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "Thanks for contacting {company}. We are closed now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Service contract renewal",
+  "body": {
+   "subject": "Your HVAC service contract renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour HVAC service contract with {company} renews on {renewal_date}.\n\nIf you have added or replaced units, or want to change the service frequency, reply before then and we will update the unit list.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How did our engineers do?",
+   "body": "Hello {name},\n\nWould you take a minute to write a short review of the HVAC service you get from {company}? Other businesses read these when choosing an engineer, and it helps our team a lot.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_breakdown_callouts",
+  "title": "Send: breakdown callout record",
+  "body": {
+   "subject": "Breakdown callout details from {company}",
+   "body": "Hello {name},\n\nHere are the details of the breakdown callout:\n\nClient or site: {f:client}\nDate reported: {f:reported}\nUnit: {f:unit}\nFault: {f:fault}\nResponse (hours): {f:response_hours}\nFixed first visit: {f:fixed_first_visit}\n\nIf any of this does not match what you saw, reply and we will check the job sheet.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a job",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for calling us out. The unit report from this visit is in your portal.\n\nIf the unit is not running as it should, reply and we will send an engineer back.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Comfortable rooms all year, without the breakdown call",
+   "body": "Hello {name},\n\nWe look after air conditioning and heating for businesses that need it to stay open. Book a service visit and you get a report on every unit, plus a quote for a planned contract if you want one.\n\nWhat you get with us:\n- Fewer breakdowns: filters, coils, drains and refrigerant checked at each visit.\n- Clean air for staff: filter changes and duct checks at [your service frequency].\n- Lower running costs: clean, balanced units use less power.\n- A report for every unit: condition, readings and photos sent after each visit.\n- Priority callouts: contract customers get [your priority response time].\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new customer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nWelcome to {company}. Attached is the list of units we will look after, your service schedule and how to report a fault.\n\nIf a unit breaks down, call {phone} at any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed customer",
+  "body": {
+   "subject": "Are your units due a service?",
+   "body": "Hello {name},\n\nIt has been a while since our last job on your heating and cooling units. A service before the hot or cold season helps avoid breakdowns when you need the units most.\n\nReply and we will book a visit.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "Thanks for the job, {name}. Your unit report is in the portal. Reply to {company} here if anything is not right."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "Air conditioning and heating at {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} services and repairs heating and air conditioning for businesses like yours, with a report on every unit after each visit.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on your HVAC units",
+   "body": "Hello {name},\n\nI am following up on my last note about servicing your units. If now is not the right time, reply and I will check back before the next season.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "arrived",
+  "title": "Engineer arrived",
+  "body": {
+   "body": "{company}: {technician} has arrived to work on your units."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "done",
+  "title": "Job done, rate us",
+  "body": {
+   "body": "{company}: the job is done and your unit report is on the way. Thank you, {name}. How did we do? {link}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "on_way",
+  "title": "Engineer on the way",
+  "body": {
+   "body": "{company}: {technician} is on the way and should arrive around {eta}."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Quote follow-up text",
+  "body": {
+   "body": "{company}: did you get a chance to look at our quote for {job}? Reply with any questions."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "HVAC news from {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf your units are due a service before the season changes, reply and we will book it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} from {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Reply to book your units in.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no} for your units. If you want the scope changed, tell us and we will revise it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your HVAC quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached, with the units and work it covers. It is valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Job booked",
+  "body": {
+   "subject": "Your HVAC job is booked for {date}",
+   "body": "Hello {name},\n\nYour job is booked for {date} at {time}. Please make sure our engineer can reach the units, including any on the roof or in plant rooms.\n\nAdd it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed visit",
+  "body": {
+   "subject": "We could not reach your units today",
+   "body": "Hello {name},\n\nOur engineer was booked for {time} today but could not get access. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Service due",
+  "body": {
+   "subject": "Your units are due a {service}",
+   "body": "Dear {name},\n\nYour units are due their next {service}. Book a time here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Visit reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Some units may be switched off for a short time while we work.\n\nTo change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your HVAC job is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: our engineer will be with you at {time} today."
+  }
+ }
+]

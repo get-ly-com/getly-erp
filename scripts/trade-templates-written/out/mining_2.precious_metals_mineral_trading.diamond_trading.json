@@ -1,0 +1,393 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for diamonds",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for the stones you bought from us. It is due on {due_date}.\n\nYou can pay online with the link below. Please quote the invoice number with your payment.\n\nThank you for buying from {company}."
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Diamond payment received",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\nPlease keep this with your parcel papers.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Diamond invoice due soon",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Diamond invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today. If the stones or carats on the invoice do not match what you received, reply and we will check.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on diamond invoice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}).\n\nIf it is not paid within 7 days, we will pause further supply to you and may pass the debt to collection.\n\nIf there is a problem, reply today.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Diamond desk replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now.",
+    "Could you send the parcel or invoice number so I can check?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Good, that is sorted. Anything else I can find for you?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Diamond buyer questions",
+  "body": {
+   "replies": [
+    "Do you supply certified stones? Yes, with [your lab reports].",
+    "Do you work on memo? [your memo terms].",
+    "How do you ship? Insured, with [your carrier].",
+    "Is there a minimum parcel order? [your minimum]. Single stones can be sourced on request."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our office is closed and we will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Memo agreement renewal",
+  "body": {
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour consignment and memo agreement with {company} renews on {renewal_date}.\n\nIf you want to change anything before then, reply and we will discuss it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday note",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. Thank you for buying your stones with us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How did your parcel measure up?",
+   "body": "Hello {name},\n\nWould you take a minute to review your experience buying diamonds from {company}? Jewellers and dealers read these before they work with a new supplier, and it helps us a lot.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_consignment_and_memo_agreements",
+  "title": "Send: consignment and memo agreement",
+  "body": {
+   "subject": "Your memo agreement with {company}",
+   "body": "Hello {name},\n\nHere is a summary of your consignment and memo agreement with us:\n\nClient: {f:client}\nContract type: {f:contract_type}\nContract value: {f:contract_value}\nEffective from: {f:effective_from}\nExpiry date: {f:expires_on}\nScope and service levels: {f:key_terms}\nNotice period: {f:notice}\nExecuted copy held: {f:signed}\n\nThe signed agreement is the full record. If this summary does not match it, reply and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_customer_kyc_aml",
+  "title": "Send: account checks summary",
+  "body": {
+   "subject": "Your account checks with {company}",
+   "body": "Hello {name},\n\nHere is the summary of the identity, sanctions and anti-money laundering checks on your account:\n\nClient: {f:client}\nDate reviewed: {f:reviewed}\nRisk score: {f:risk_score}\nSanctions clear: {f:sanctions_clear}\n\nIf any of your details have changed, reply with the up-to-date information.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_diamond_sale",
+  "title": "Send: diamond sale record",
+  "body": {
+   "subject": "Your diamond purchase from {company}",
+   "body": "Hello {name},\n\nHere is the record of the diamonds you bought from us:\n\nCustomer: {f:customer}\nKP or SoW reference: {f:kp_or_sow_ref}\nCarats: {f:carats}\nPrice per carat: {f:price_per_carat}\n\nPlease check the carats and price per carat against your invoice. Keep the KP or System of Warranties reference with your stock records.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_kimberley_process_import_export",
+  "title": "Send: Kimberley Process certificate",
+  "body": {
+   "subject": "Kimberley Process certificate for your parcel",
+   "body": "Hello {name},\n\nHere are the Kimberley Process details for your rough parcel:\n\nParcel: {f:parcel}\nKP certificate number: {f:kp_certificate}\nCountry: {f:country}\nDate verified: {f:verified}\nCarats: {f:carats}\n\nPlease check the certificate number and carats against the papers that travel with the parcel. Reply if anything differs.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_memo_out",
+  "title": "Send: memo out record",
+  "body": {
+   "subject": "Stones out on memo from {company}",
+   "body": "Hello {name},\n\nHere is the record of the stones you have from us on memo:\n\nCustomer: {f:customer}\nDue back: {f:due_back}\nStones: {f:stones}\nCarats: {f:carats}\n\nPlease count the stones and check the carats on arrival. If anything is different, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a sale",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for buying your stones from us. We hope the parcel matched what you asked for.\n\nIf anything was not right, reply any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome to diamond buyers",
+  "body": {
+   "subject": "Diamonds matched to your list, with papers to match",
+   "body": "Hello {name},\n\nWe supply polished and rough parcels to jewellers and dealers. Tell us the shapes, sizes and grades you need and we will put together matching parcels.\n\nWhat you get with us:\n- Parcels matched to your list: shape, size, colour and clarity as asked.\n- Certificates included: grading reports from [your labs].\n- Kimberley Process papers: origin papers for rough parcels.\n- Memo terms: ask about [your memo terms].\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome a new buyer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Your account is open. Stones we send come with their grading reports, and rough parcels come with their Kimberley Process papers.\n\nReply with your wish list when you are ready.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a quiet buyer",
+  "body": {
+   "subject": "Looking for stones, {name}?",
+   "body": "Hello {name},\n\nIt has been a while since your last parcel. If you have shapes or sizes you are looking for, send us your list and we will see what we can match.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Stones ready to collect",
+  "body": {
+   "body": "{company}: your stones are ready to collect. Please bring photo ID."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for your purchase, {name}. Reply here if you need anything on your stones."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a prospect",
+  "body": {
+   "subject": "Diamond supply for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} supplies certified polished and rough diamonds to jewellers and dealers, matched to the list you send us.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Follow up a prospect",
+  "body": {
+   "subject": "Following up on diamond supply",
+   "body": "Hello {name},\n\nI am following up on my note about diamond supply. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "ecommerce",
+  "kind": "email",
+  "key": "abandoned",
+  "title": "Unfinished online order",
+  "body": {
+   "subject": "Your stones are still in your basket",
+   "body": "Hello {name},\n\nThe stones you picked are saved in your basket. Complete your order here: {basket_link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "ecommerce",
+  "kind": "email",
+  "key": "order_confirm",
+  "title": "Online order confirmed",
+  "body": {
+   "subject": "Your order {order_no} is confirmed",
+   "body": "Hello {name},\n\nThank you for your order. We will email you when your stones are dispatched.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "ecommerce",
+  "kind": "email",
+  "key": "shipped",
+  "title": "Stones dispatched",
+  "body": {
+   "subject": "Your stones {order_no} are on their way",
+   "body": "Hello {name},\n\nYour order {order_no} has been dispatched. Track it here: {tracking_link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "governance",
+  "kind": "sms",
+  "key": "alert",
+  "title": "Safety alert to staff",
+  "body": {
+   "body": "{company} SAFETY: {message}. Follow your supervisor's instructions."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly update",
+  "body": {
+   "subject": "This month at {company}",
+   "body": "Hello {name},\n\nHere is what is new with us this month: {news}.\n\nSend us your list any time and we will match it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Offer to buyers",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply to take it up.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Follow up a diamond quote",
+  "body": {
+   "subject": "Any questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had questions about quote {quote_no}. If you would like different shapes, sizes or grades, tell us and we will rework it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Send a diamond quote",
+  "body": {
+   "subject": "Your diamond quote from {company}",
+   "body": "Hello {name},\n\nThank you for your list. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Viewing booked",
+  "body": {
+   "subject": "Your viewing is booked for {date}",
+   "body": "Hello {name},\n\nYour viewing with us is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed viewing",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had you booked to view stones at {time} today. Would you like another time? Reply and we will set it up.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Pick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Viewing reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} with us on {date} at {time}.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder the day before",
+  "body": {
+   "body": "{company}: reminder of your viewing tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder on the day",
+  "body": {
+   "body": "{company}: see you at {time} today for your viewing."
+  }
+ }
+]

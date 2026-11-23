@@ -1,0 +1,365 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached, due on {due_date}.\n\nYou can pay online with the link below.\n\nThank you for standing with {company}."
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.\n\nKeep this email for your records.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today. If something is wrong with the invoice, reply and we will put it right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause further work and may pass the debt to collection.\n\nIf you are struggling to pay, reply now and talk to us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks for getting in touch. I am looking into this now.",
+    "Could you send your membership number so I can find your record?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Glad that is sorted. Is there anything else at work you need help with?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "How much are union subs? They depend on your pay. See [your link] or ask your organiser.",
+    "Will my employer know I have joined? Not from us. Your details are kept confidential.",
+    "Can you help with a problem I already have? Some support only covers issues that start after you join. Your organiser will explain what applies.",
+    "Can I join if I am part-time or on a temporary contract? Yes, if you work in [your occupations].",
+    "Do I have to strike? Members vote on any action. We explain your rights and options first."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "Thanks for contacting {company}. The office is closed and we will reply when we open at {open_time}. If it is about a meeting at work, contact your rep."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Agreement renewal coming up",
+  "body": {
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf anything needs to change before then, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. Thank you for being a member.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for feedback",
+  "body": {
+   "subject": "How did your union do?",
+   "body": "Hello {name},\n\nWould you take a minute to tell your workmates what being in {company} has been like for you?\n\nHearing it from a colleague helps people decide to join.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_checkoff_data_consent",
+  "title": "Send: check off and data consent",
+  "body": {
+   "subject": "Your check off and data consent record",
+   "body": "Hello {name},\n\nHere is the consent we hold for your membership data and paying subs through your pay:\n\nMember: {f:member}\nConsent: {f:consent_type}\nEmployer: {f:employer}\nConsented on: {f:consented_on}\nMembers: {f:members}\nWithdrawn on: {f:withdrawn_on}\n\nTo change it, or if anything is wrong, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_grievance_cases",
+  "title": "Send: grievance case details",
+  "body": {
+   "subject": "Your grievance case with {company}",
+   "body": "Hello {name},\n\nHere is where your grievance stands:\n\nEmployer: {f:employer}\nStage: {f:stage}\nRaised on: {f:raised_on}\nMembers affected: {f:members_affected}\nGrievance: {f:grievance}\n\nIf any of this is wrong, reply to this email and your rep will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_legal_assistance",
+  "title": "Send: legal assistance case",
+  "body": {
+   "subject": "Your legal assistance case with {company}",
+   "body": "Hello {name},\n\nHere are the details of your legal assistance case:\n\nMember: {f:member}\nClaim: {f:claim}\nOpened on: {f:opened}\nCompensation won: {f:compensation}\nOutcome: {f:outcome}\n\nIf anything is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_member_dues_collection",
+  "title": "Send: union subs record",
+  "body": {
+   "subject": "Your union subs record from {company}",
+   "body": "Hello {name},\n\nHere is the record of your union subs:\n\nPeriod: {f:period}\nMethod: {f:method}\nPaid on: {f:paid_on}\nAmount: {f:amount}\nIn arrears: {f:arrears}\n\nIf this does not match your payslip or bank statement, reply to this email and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_recognition_agreements",
+  "title": "Send: recognition agreement",
+  "body": {
+   "subject": "Recognition agreement details from {company}",
+   "body": "Hello {name},\n\nHere is a summary of the recognition and facilities agreement:\n\nEmployer: {f:employer}\nAgreement type: {f:agreement_type}\nBargaining unit: {f:bargaining_unit}\nMembers covered: {f:members_covered}\nFacility time hours: {f:facility_hours}\nSigned on: {f:signed_on}\n\nIf this does not match what was signed, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_union_membership",
+  "title": "Send: union membership record",
+  "body": {
+   "subject": "Your membership record with {company}",
+   "body": "Hello {name},\n\nHere is the membership record we hold for you:\n\nMember: {f:member}\nWorkplace: {f:workplace}\nJoined on: {f:joined_on}\nMonthly subscription: {f:monthly_subscription}\nShop steward: {f:shop_steward}\n\nIf you have changed job or anything is wrong, reply to this email and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a meeting or course",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for coming along. We hope it helped.\n\nIf anything did not go as you expected, reply and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Someone in your corner when work goes wrong",
+   "body": "Hello {name},\n\n{company} is for people working in [your occupations]. Ask about joining and an organiser will give you a confidential call.\n\nWhat members get:\n- A rep at meetings: a trained rep can come with you to grievance and disciplinary meetings.\n- Legal help on work issues: access to [your legal support] for work-related problems, within our rules.\n- A say in pay talks: members vote on claims and offers at [your employer / sector].\n- Training and advice: courses and guidance on your rights at work in [your country].\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new member",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. You are now a member.\n\nFind out who your workplace rep is, and keep this email so you know how to reach us. You can choose how you hear from us at any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed member",
+  "body": {
+   "subject": "Your union membership has lapsed",
+   "body": "Hello {name},\n\nYour membership of {company} has lapsed. Here is what we have been working on at your workplace and across the sector since.\n\nIf you would like to rejoin, reply and an organiser will get in touch.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Member update",
+  "body": {
+   "body": "{company}: thanks to members like you, {impact} this month."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Member thank you",
+  "body": {
+   "body": "{company}: thank you {name}. Every member makes us stronger at the table."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to an employer",
+  "body": {
+   "subject": "A note for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} represents staff in your sector and works with employers on pay, conditions and training.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Follow-up",
+  "body": {
+   "subject": "Following up from {company}",
+   "body": "Hello {name},\n\nI am following up on my last note. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly member news",
+  "body": {
+   "subject": "Member news from {company}",
+   "body": "Hello {name},\n\nHere is what is new for members this month: {news}.\n\nPass it on to colleagues who are thinking about joining.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Member offer",
+  "body": {
+   "subject": "{offer_title} for {company} members",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Member offer text",
+  "body": {
+   "body": "{company}: {offer_title} for members. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. I can adjust it if what you need has changed.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Meeting confirmed",
+  "body": {
+   "subject": "Your meeting is booked for {date}",
+   "body": "Hello {name},\n\nYour meeting with {company} is booked for {date} at {time}.\n\nAdd it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed meeting",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had you booked for {time} today. Would you like to book another time to talk?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Hello {name},\n\nIt is time to book your next {service}. Choose a time that works around your shifts here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Meeting reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Hello {name},\n\nA reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your meeting is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today."
+  }
+ }
+]

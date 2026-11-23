@@ -1,0 +1,370 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for your flights",
+  "body": {
+   "subject": "Your {company} invoice {invoice_no}",
+   "body": "Hello {name},\n\nAttached is invoice {invoice_no} for {total}, covering the flights or partnership work listed on it. It is due on {due_date}.\n\nYou can pay online with the link below. If your hotel or travel team pays from a central account, forward it or tell us who to bill.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Thank you, your payment is in",
+   "body": "Hello {name},\n\nWe received {amount} on {date} for invoice {invoice_no}. Your account balance is now {balance}.\n\nThank you for flying with us. This email is your receipt."
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Invoice {invoice_no} is due soon",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this."
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today. If a flight on it looks wrong, reply and we will check the trip records."
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice for invoice {invoice_no}",
+   "body": "Hello {name},\n\nPayment for invoice {invoice_no} ({total}) has still not reached us.\n\nUnless it is paid within 7 days, we will pause further work and may pass the debt to collection. Please pay or contact us now.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking your flight details now.",
+    "Could you send your charter number so I can find the booking?",
+    "Sorry for the trouble with your flight. Here is what we will do: ...",
+    "Glad that is sorted. Anything else before you fly?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "When will flights start? That depends on approvals in your region. We will not promise a date we cannot keep.",
+    "Do we need a landing pad? Not always. A nearby vertiport may serve you, and we check this during the review.",
+    "What does a flying taxi partnership cost? It depends on scope, guest numbers and timeline. After a short call we send a written quote. Typical starting points: [your pricing guide].",
+    "How quickly will you reply? We reply [within 1 working day]. We cover [your area or regions served] and can meet in person or online."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our booking desk is closed and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Partnership renewal",
+  "body": {
+   "subject": "Your partnership renews {renewal_date}",
+   "body": "Hello {name},\n\nYour partnership with {company} renews on {renewal_date}.\n\nWant to change guest packages, routes or your corporate account? Reply before then and we will update it."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from all of us at {company}. We hope your day is free of traffic."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How was your flight?",
+   "body": "Hello {name},\n\nWould you take a minute to review your flight with {company}? First-time flyers read reviews before they book.\n\nThank you."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_passenger_security_screening",
+  "title": "Send: passenger security screening",
+  "body": {
+   "subject": "Your security screening record",
+   "body": "Hello {name},\n\nHere is the security screening record for your flight:\n\nPassenger: {f:passenger}\nBags screened: {f:bags}\nID checked: {f:id_checked}\nCleared: {f:cleared}\n\nIf any detail is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_passenger_trips",
+  "title": "Send: passenger trip",
+  "body": {
+   "subject": "Your trip details from {company}",
+   "body": "Hello {name},\n\nHere are the details of your trip with us:\n\nPassenger: {f:passenger}\nRoute: {f:route}\nTrip date: {f:trip_date}\nFare: {f:fare}\n\nIf anything does not look right, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_pilot_duty_hours",
+  "title": "Send: pilot duty hours",
+  "body": {
+   "subject": "Your duty hours record from {company}",
+   "body": "Hello {name},\n\nHere is the duty record we hold for you:\n\nPilot: {f:pilot}\nDuty date: {f:duty_date}\nFlight hours: {f:flight_hours}\nRest hours: {f:rest_hours}\n\nPlease check it against your own log. If anything differs, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a charter",
+  "body": {
+   "subject": "Thank you for flying with {company}",
+   "body": "Hello {name},\n\nThank you for your charter with us. We hope the flight was smooth and on time.\n\nIf anything was not as you expected, reply and tell us."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Offer your guests a flight instead of a traffic jam",
+   "body": "Hello {name},\n\nWe work with hotels, resorts, event venues and corporate travel managers. Register interest in early flying taxi routes and partnerships.\n\nWhat you get with us:\n- Early route planning: we look at your location for a landing site or nearby vertiport.\n- Partner launch options: booking links, guest packages or corporate accounts.\n- An honest timeline: we share where approval and launch stand in [your region].\n- Priority updates: you hear first when service near you opens.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Your onboarding plan is attached, with your account contact for bookings and flight days."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past client",
+  "body": {
+   "subject": "Ready to fly again with {company}?",
+   "body": "Hello {name},\n\nIt has been a while since your last charter with us. We have news on routes and service since then.\n\nReply if you would like to plan your next flight."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Flight brief",
+  "body": {
+   "body": "{company}: your charter {order_no} departs {date} {time} from {airport}. Please have passports and bags ready by {cutoff}."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for flying with us, {name}. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "Flying taxis for {lead_company} guests",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} works with hotels, venues and travel teams on early flying taxi routes.\n\nWould a short call this week be useful?"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on flying taxi routes",
+   "body": "Hello {name},\n\nFollowing up on my note about flying taxi routes for your guests. If now is not the right time, reply and I will check back later."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "arrived",
+  "title": "Ground crew arrived",
+  "body": {
+   "body": "{company}: {technician} from our ground crew has arrived for your job."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "done",
+  "title": "Job done, rate us",
+  "body": {
+   "body": "{company}: our work at your site is done. Thank you, {name}. How did we do? {link}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "on_way",
+  "title": "Ground crew on the way",
+  "body": {
+   "body": "{company}: {technician} from our ground crew is on the way and should arrive around {eta}."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "Flying taxi news from {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nReply if you have questions about routes near you."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Reply if you would like to book a flight."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "update",
+  "title": "Weekly trip update",
+  "body": {
+   "body": "{company}: this week on your trips: {summary}."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. We can change the routes, flights or guest packages to fit what you need."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your flight quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached and valid until {valid_until}.\n\nReply or click accept to go ahead."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Charter confirmed",
+  "body": {
+   "subject": "Your charter is booked for {date}",
+   "body": "Hello {name},\n\nYour charter with {company} is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed flight",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had you booked to fly at {time} today but did not see you. Would you like to book another time?"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Choose a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Flight reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your charter is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today for your flight."
+  }
+ }
+]

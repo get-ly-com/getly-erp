@@ -1,0 +1,383 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for refining charges",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for the refining of your gold lot. It is due on {due_date}.\n\nYou can pay online with the link below. Please quote the invoice number so we can match it to your lot.\n\nThank you for refining with {company}."
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Refining payment received",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your account balance is now {balance}.\n\nPlease keep this with your lot paperwork.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Refining invoice due soon",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nThis is a reminder that refining invoice {invoice_no} for {total} is due on {due_date}.\n\nIf you have already paid it, thank you, and please ignore this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Refining invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nRefining invoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today. If you think the charges do not match your agreed terms or the outturn, reply and we will check them with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on refining invoice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have still not received payment for refining invoice {invoice_no} ({total}).\n\nIf it is not paid within 7 days, we will pause further work on your lots and may pass the debt to a collection agency.\n\nIf there is a problem, reply to this email today.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Refinery desk replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this with the refinery now.",
+    "Could you send your lot number so I can find it?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Good, that is sorted. Is there anything else about your lot?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Gold depositor questions",
+  "body": {
+   "replies": [
+    "What gold do you accept? [your accepted materials], such as dore, scrap jewellery or sweeps.",
+    "How is gold assayed? By [your methods]. Split samples are kept so you can send one to an umpire lab.",
+    "How fast is settlement? [your settlement time], paid in metal or cash as agreed.",
+    "What checks are needed? KYC and origin checks under [your rules] before we accept a lot."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Refinery closed reply",
+  "body": {
+   "body": "{company}: thanks for your message. The refinery office is closed and we will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Refining agreement renewal",
+  "body": {
+   "subject": "Your refining agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour refining agreement with {company} renews on {renewal_date}.\n\nIf you expect your volumes or materials to change, or want to review the terms, reply before then and we will talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday note to a depositor",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at the refinery wishes you a happy birthday. Thank you for sending your gold to us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask a depositor for a review",
+  "body": {
+   "subject": "How did we handle your gold?",
+   "body": "Hello {name},\n\nWould you take a minute to write a short review of how we handled your gold, from receipt to settlement? Mines and jewellers read these before choosing a refiner, and it helps us a lot.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_dore_receipt",
+  "title": "Send: dore receipt",
+  "body": {
+   "subject": "We have received your dore at {company}",
+   "body": "Hello {name},\n\nYour dore has arrived and been booked in. Here is the receipt record:\n\nDepositor: {f:depositor}\nOrigin mine: {f:origin_mine}\nDate received: {f:received}\nGross weight (g): {f:gross_weight_g}\nBars: {f:bars}\n\nPlease check the bar count and gross weight against your shipping papers. If anything differs, reply to this email before assay.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_refining_and_tolling_agreements",
+  "title": "Send: refining and tolling agreement",
+  "body": {
+   "subject": "Your refining agreement with {company}",
+   "body": "Hello {name},\n\nHere is a summary of your refining and tolling agreement with us:\n\nDepositor: {f:depositor}\nContract type: {f:contract_type}\nAnnual value: {f:annual_value}\nEffective from: {f:effective_from}\nRenewal due: {f:renewal_due}\nScope and service levels: {f:key_terms}\nNotice period: {f:notice}\nRefining charge per oz: {f:refining_charge}\n\nThe signed agreement is the full record. If this summary does not match it, reply and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_refining_customer_claims",
+  "title": "Send: outturn claim update",
+  "body": {
+   "subject": "Your outturn claim with {company}",
+   "body": "Hello {name},\n\nHere is where your claim on the outturn of your lot stands:\n\nLot: {f:lot}\nCustomer: {f:customer}\nReason: {f:reason}\nDate: {f:dated}\nOunces disputed: {f:ounces_disputed}\nSettled: {f:settled}\n\nIf you have assay results or papers that support your claim, reply with them attached.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_supply_chain_due_diligence",
+  "title": "Send: supply chain check summary",
+  "body": {
+   "subject": "Your supply chain check with {company}",
+   "body": "Hello {name},\n\nHere is the summary of our due diligence on the source of your gold:\n\nSupplier: {f:supplier}\nOrigin: {f:origin}\nDate reviewed: {f:reviewed}\nRisk score: {f:risk_score}\nFrom conflict-affected area: {f:cahra}\n\nIf any of this is out of date, reply with the current details and supporting papers.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after settlement",
+  "body": {
+   "subject": "Thank you for refining with {company}",
+   "body": "Hello {name},\n\nThank you for sending your gold to us. We hope the assay and settlement went as you expected.\n\nIf anything was not right with the lot, reply any time and we will look into it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome to gold depositors",
+  "body": {
+   "subject": "Fair assay and fast settlement on every lot",
+   "body": "Hello {name},\n\nWe refine gold for mines, recyclers and jewellers. Ask for our terms and we will put the assay method, charges and settlement time in writing.\n\nWhat you get with us:\n- Charges in writing: treatment and refining charges stated before you send.\n- Witness the assay: attend yourself or appoint a witness.\n- Settlement in metal or cash: within [your settlement time].\n- Origin checks: carried out under [your standards].\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome a new depositor",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Your depositor account is open. Every lot you send gets a receipt record, and the outturn comes with its assay certificate.\n\nReply when you are ready to send your first lot.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a quiet depositor",
+  "body": {
+   "subject": "It has been a while, {name}",
+   "body": "Hello {name},\n\nWe have not received a lot from you for some time. Your account is still open and we can send you current terms whenever you have gold to refine.\n\nReply and we will get them over.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Refined gold ready to collect",
+  "body": {
+   "body": "{company}: your refined gold is ready to collect. Please bring photo ID."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text after settlement",
+  "body": {
+   "body": "{company}: thanks for refining with us, {name}. Reply here if you have any question about your lot."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a prospect",
+  "body": {
+   "subject": "Gold refining for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} refines gold for mines, recyclers and jewellers, with charges and settlement terms set out in writing.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Follow up a prospect",
+  "body": {
+   "subject": "Following up on gold refining",
+   "body": "Hello {name},\n\nI am following up on my note about refining your gold. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "ecommerce",
+  "kind": "email",
+  "key": "abandoned",
+  "title": "Unfinished online order",
+  "body": {
+   "subject": "Your order with {company} is saved",
+   "body": "Hello {name},\n\nYou left items in your basket. It is saved here: {basket_link}\n\nComplete it when you are ready.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "ecommerce",
+  "kind": "email",
+  "key": "order_confirm",
+  "title": "Online order confirmed",
+  "body": {
+   "subject": "Your order {order_no} is confirmed",
+   "body": "Hello {name},\n\nThank you for your order. We will email you when it is dispatched.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "ecommerce",
+  "kind": "email",
+  "key": "shipped",
+  "title": "Order dispatched",
+  "body": {
+   "subject": "Your order {order_no} is on its way",
+   "body": "Hello {name},\n\nYour order {order_no} has been dispatched. You can track it here: {tracking_link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "governance",
+  "kind": "sms",
+  "key": "alert",
+  "title": "Safety alert to refinery staff",
+  "body": {
+   "body": "{company} SAFETY: {message}. Follow your supervisor's instructions."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly depositor update",
+  "body": {
+   "subject": "This month at {company}",
+   "body": "Hello {name},\n\nHere is what is new at the refinery this month: {news}.\n\nReply any time if you would like to discuss your next lot.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Offer to depositors",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply to take it up.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text to depositors",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Follow up refining terms",
+  "body": {
+   "subject": "Any questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had questions about our refining quote {quote_no}. If your material or volumes differ from what we assumed, tell us and we will revise it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Send refining terms",
+  "body": {
+   "subject": "Your refining quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Your refining quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nTo go ahead, reply or click accept before then.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Delivery or visit booked",
+  "body": {
+   "subject": "Your refinery booking is set for {date}",
+   "body": "Hello {name},\n\nYour booking at the refinery is set for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed refinery booking",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had you booked at the refinery for {time} today. Would you like another time? Reply and we will arrange it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service} with us. Choose a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Booking reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} at the refinery on {date} at {time}.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder the day before",
+  "body": {
+   "body": "{company}: reminder of your refinery booking tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder on the day",
+  "body": {
+   "body": "{company}: we expect you at the refinery at {time} today."
+  }
+ }
+]

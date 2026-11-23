@@ -1,0 +1,451 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Villa invoice",
+  "body": {
+   "subject": "Invoice {invoice_no} for your villa",
+   "body": "Hello {name},\n\nPlease find invoice {invoice_no} for {total}, due on {due_date}.\n\nYou can pay online with the link below. If a line on it does not match your villa lease or the services we arranged, reply and we will go through it.\n\nWith thanks,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Villa payment receipt",
+  "body": {
+   "subject": "Payment received for your villa",
+   "body": "Hello {name},\n\nWe have received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\nPlease keep this receipt with your villa lease papers.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Friendly payment reminder",
+  "body": {
+   "subject": "Invoice {invoice_no} due {due_date}",
+   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf you have already paid, thank you, please ignore this note. If you have a question about the charges, reply and we will help.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Overdue villa invoice",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease arrange payment today. If there is a problem with the invoice, reply and tell us so we can resolve it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice for invoice {invoice_no}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} ({total}) is still unpaid after our earlier reminders.\n\nIf we do not receive payment within 7 days, we will pause further work on the villa and may pass the debt to collection. Please pay now or reply today to talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "sms",
+  "key": "rent_due",
+  "title": "Villa rent reminder",
+  "body": {
+   "body": "{company}: rent of {amount} for {property} is due on {due_date}. Thank you."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thank you, I am checking this for you now.",
+    "Could you send your villa number or lease reference so I can look it up?",
+    "Sorry for the trouble at the villa. Here is what we will do: ...",
+    "Glad that is sorted. Is there anything else you need for the villa?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Villa buyer and tenant questions",
+  "body": {
+   "replies": [
+    "What do your villas cost? Prices are [your price range].",
+    "Can foreigners buy a villa? It depends on [your local ownership rules]. We can explain them for your case.",
+    "Can I rent out the villa? Letting is allowed under [your rental rules].",
+    "Who looks after the pool and garden? We can arrange [your maintenance services].",
+    "Can I view from abroad? Yes, we run live video tours of the villa."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "Thanks for contacting {company}. Our office is closed and we will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Villa lease renewal",
+  "body": {
+   "subject": "Your villa lease renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour villa lease with {company} renews on {renewal_date}.\n\nIf you would like to change anything before then, such as the term, the payment schedule or furnishing, please reply and we will discuss it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nWishing you a very happy birthday from everyone at {company}. We hope you spend it well, perhaps out in the garden.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How was your villa search with us?",
+   "body": "Hello {name},\n\nWould you take a minute to write a short review of {company}? A few honest words about the viewings, the paperwork and the handover help other families choose a villa with confidence.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_handover_inventory",
+  "title": "Send: villa handover inventory",
+  "body": {
+   "subject": "Handover inventory for your villa",
+   "body": "Hello {name},\n\nHere is the handover record for your villa:\n\nVilla number: {f:villa_no}\nInventory items: {f:items}\nKeys handed over: {f:keys}\nElectricity meter reading: {f:meter_reading}\n\nPlease check it against what you found on the day. If anything is missing or wrong, reply and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_tenant_id_and_data_consents",
+  "title": "Send: tenant ID and data consent",
+  "body": {
+   "subject": "Your ID and data consent record",
+   "body": "Hello {name},\n\nThis is our record of your ID documents and data consent:\n\nTenant: {f:person}\nRecord type: {f:record_type}\nDate signed: {f:signed_on}\nStatus: {f:status}\nForms signed: {f:forms_signed}\nMethod: {f:method}\nReview by: {f:review_by}\n\nIf you want to change your consent or something here is wrong, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_viewing_appointments",
+  "title": "Send: villa viewing details",
+  "body": {
+   "subject": "Your villa viewing with {company}",
+   "body": "Hello {name},\n\nHere are the details of your villa viewing:\n\nProspective tenant or buyer: {f:applicant}\nViewing date: {f:viewing}\nProperty or unit: {f:property}\nViewing type: {f:type}\nPeople attending: {f:party}\nApplication or offer made: {f:offer}\n\nIf you would like to move the viewing or switch to a video tour, reply and we will arrange it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_villa_deposits",
+  "title": "Send: security deposit",
+  "body": {
+   "subject": "Your villa security deposit",
+   "body": "Hello {name},\n\nHere are the details of the security deposit for your villa:\n\nTenant: {f:tenant}\nDeposit: {f:deposit}\nRefunded: {f:refunded}\nRegistered with scheme: {f:registered}\n\nIf any of this does not match your records, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_villa_lease",
+  "title": "Send: villa lease summary",
+  "body": {
+   "subject": "Summary of your villa lease",
+   "body": "Hello {name},\n\nHere is a summary of your villa lease:\n\nVilla number: {f:villa_no}\nStart date: {f:start_date}\nAnnual rent: {f:annual_rent}\nPost-dated cheques: {f:cheques}\nFurnished: {f:furnished}\n\nThe signed lease is the full record. If anything here looks wrong, reply and we will put it right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_villa_service_contracts",
+  "title": "Send: villa service contracts",
+  "body": {
+   "subject": "Service contract details for your villa",
+   "body": "Hello {name},\n\nHere are the details of the service contract for the villa:\n\nContractor: {f:party}\nContract type: {f:contract_type}\nAnnual value: {f:annual_value}\nStart date: {f:starts_on}\nEnd date: {f:ends_on}\nTermination notice: {f:termination_notice}\nSigned copy held: {f:signed_copy}\nSLA terms: {f:sla_terms}\n\nIf anything is not right, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after handover",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for choosing your villa with {company}. We hope the handover went well and the villa is everything you hoped for.\n\nIf anything needs attention, from the pool pump to a sticking door, reply any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome to a villa enquiry",
+  "body": {
+   "subject": "Space, privacy and a pool of your own",
+   "body": "Hello {name},\n\nThank you for your interest. We help families and buyers find private villas with room to live outdoors. Send us your brief and we will book in-person or video viewings.\n\nWhat you get with us:\n- Full details: plot size, layout and upkeep costs listed.\n- Virtual tours: live video viewings if you are overseas.\n- Sale or rental: options under [your tenure options].\n- Running costs: pool, garden and service costs explained.\n- Local guidance: help with [your buying process].\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new villa client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nWelcome to {company}. Attached you will find your lease pack, your deposit details and how to report a repair at the villa.\n\nFor an emergency, call {phone} at any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past villa client",
+  "body": {
+   "subject": "Thinking about a villa again?",
+   "body": "Hello {name},\n\nIt has been a while since you last leased or bought through us. We have new villas on our books, and if you are planning a move, send us your brief and we will shortlist the ones that fit.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you, {name}. We hope you enjoy the villa. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a lead",
+  "body": {
+   "subject": "Villas for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} finds and manages villas, including family homes for senior staff moving to the area.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up about villas",
+   "body": "Hello {name},\n\nI am following up on my last note about villa housing. If the timing is not right, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "arrived",
+  "title": "Contractor arrived",
+  "body": {
+   "body": "{company}: {technician} has arrived at the villa for your job."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "done",
+  "title": "Villa job done, rate us",
+  "body": {
+   "body": "{company}: the job at your villa is done. Thank you, {name}. How did we do? {link}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "on_way",
+  "title": "Contractor on the way",
+  "body": {
+   "body": "{company}: {technician} is on the way to the villa and should arrive around {eta}."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Villa repair booked",
+  "body": {
+   "body": "{company}: a contractor will attend {property} on {date} for {issue}."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly villa newsletter",
+  "body": {
+   "subject": "Villa news from {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf you are thinking of selling, letting or moving to a different villa, reply and we can talk.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Villa offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends on {end_date}. Reply to arrange a viewing.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Villa offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply to book a viewing. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Follow up a villa quote",
+  "body": {
+   "subject": "Questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to see whether you had any questions about quote {quote_no}. If you need a different term, furnishing or service level, tell us and we will adjust it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Villa quote sent",
+  "body": {
+   "subject": "Your villa quote from {company}",
+   "body": "Hello {name},\n\nThank you for your enquiry. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to go ahead, and we will send the next steps.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Viewing confirmed",
+  "body": {
+   "subject": "Your villa viewing is booked for {date}",
+   "body": "Hello {name},\n\nYour villa viewing is booked for {date} at {time}.\n\nAdd it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed viewing",
+  "body": {
+   "subject": "Sorry we missed you today",
+   "body": "Hello {name},\n\nWe were expecting you at the villa at {time} today. Would you like to book another time, or see it by video instead?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book the next {service} at your villa. Pick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder that your {service} is booked for {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Viewing reminder, day before",
+  "body": {
+   "body": "{company}: your villa viewing is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Viewing reminder, 2 hours before",
+  "body": {
+   "body": "{company}: see you at the villa at {time} today."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "cancel",
+  "title": "Service plan cancelled",
+  "body": {
+   "subject": "Your {plan} has been cancelled",
+   "body": "Hello {name},\n\nYour {plan} for the villa ends on {end_date}. We are sorry to see it go. If you have a moment, reply and tell us why.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "failed",
+  "title": "Payment failed",
+  "body": {
+   "subject": "We could not take your payment",
+   "body": "Hello {name},\n\nYour payment for {plan} did not go through. Please update your card here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "plan_change",
+  "title": "Plan changed",
+  "body": {
+   "subject": "Your {company} plan has changed",
+   "body": "Hi {name},\n\nYour villa plan with {company} is now {plan} at {amount}.\n\nThank you for staying with us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "renewal",
+  "title": "Plan renewal notice",
+  "body": {
+   "subject": "Your {plan} renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour {plan} for the villa renews on {renewal_date} for {amount}. No action is needed.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "trial_ending",
+  "title": "Trial ending",
+  "body": {
+   "subject": "Your trial ends on {end_date}",
+   "body": "Hi {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it continues at {amount}, and you do not need to do anything to keep it.\n\nIf you would rather not continue, you can cancel before then.\n\n{company}"
+  }
+ }
+]

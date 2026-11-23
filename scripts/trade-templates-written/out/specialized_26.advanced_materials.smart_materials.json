@@ -1,0 +1,333 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for your project",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nPlease find invoice {invoice_no} for {total}, due on {due_date}. It covers the consultation, prototype work or materials on this stage of your project.\n\nYou can pay online with the link below.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Thank you, payment received",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no}",
+   "body": "Hello {name},\n\nA friendly reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf it is already paid, thank you, and please ignore this."
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today, or reply if anything on the invoice needs explaining."
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} ({total}) is still unpaid.\n\nUnless it is paid within 7 days, we will pause further work on your project and may pass the debt to collection. Please pay or contact us now.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this with our materials team now.",
+    "Could you send your project name or reference so I can find the file?",
+    "Sorry the prototype did not respond as expected. Here is what we will do: ...",
+    "Good, that is sorted. Anything else on your project?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Is this ready for mass production? Some smart materials are and some are not yet. We tell you honestly which group yours is in.",
+    "Will you sign an NDA? Yes. We can sign one before you share any details of your product.",
+    "What does a smart materials consultation cost? It depends on scope, volumes and timeline. After a short call we send a written quote. Typical starting points: [your pricing guide].",
+    "How quickly will we hear back? We reply [within 1 working day]. We serve [your area or regions served] and can meet in person or online."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. We are closed now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Agreement renewal",
+  "body": {
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour development agreement with {company} renews on {renewal_date}.\n\nIf the scope of your project has moved on, reply before then and we will update it."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for working with us, {name}. Reply here if you have any questions."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How was working with us?",
+   "body": "Hello {name},\n\nWould you take a minute to write a short review of {company}? A few lines on how we helped turn your idea into a working material would help other product teams.\n\nIt matters a lot to a small specialist like us."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_development_nda_agreements",
+  "title": "Send: development and NDA agreement",
+  "body": {
+   "subject": "Your development and NDA agreement with {company}",
+   "body": "Hello {name},\n\nHere is our summary of the agreement in place between us:\n\nDevice maker or OEM: {f:customer}\nAgreement: {f:agreement}\nTarget application: {f:application}\nValue: {f:value}\nEnds on: {f:end_on}\nSigned: {f:signed}\n\nPlease check it against your signed copy. If anything is not right, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_development_projects",
+  "title": "Send: development project summary",
+  "body": {
+   "subject": "Your development project with {company}",
+   "body": "Hello {name},\n\nHere is where your development project stands with us:\n\nCustomer: {f:customer}\nApplication: {f:application}\nDue date: {f:due_date}\nPrototype units: {f:prototype_units}\n\nIf anything has changed on your side, reply to this email and we will update the plan.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after project stage",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for working with us on this stage. We hope the prototypes and results were what you needed.\n\nIf anything is unclear, reply any time."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Make your product sense, move or repair itself",
+   "body": "Hello {name},\n\nWe help product teams work with shape-memory alloys, piezoelectrics, electrochromic films and self-healing coatings. Book a consultation to test your idea.\n\nWhat you get with us:\n- From idea to shortlist: we match the function you need (actuate, sense, change colour, heal) to real materials.\n- Lifetime and cost checked: we look at cycle life, temperature range and price per part.\n- Prototype support: we help build a test part so you can see the effect in your product.\n- A supply path: we point you to samples and volume options you can actually order.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Your project plan is attached, with your main contact and who to talk to about materials and prototypes."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed client",
+  "body": {
+   "subject": "A new idea to test, {name}?",
+   "body": "Hello {name},\n\nIt has been a while since we last worked together at {company}. We have looked at new materials and applications since then.\n\nIf there is a product idea you want to test, reply and we can set up a call."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "An idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} helps product teams find smart materials that sense, move or self-repair.\n\nWould a short call this week be useful?"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nJust following up on my last note. If now is not the right time for your project, reply and I will check back later."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nReply if any of it could fit your product."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nOffer ends {end_date}. Reply to book a time."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "update",
+  "title": "Weekly project update",
+  "body": {
+   "body": "{company}: this week on your prototype batch: {summary}."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. We can change the scope or split it into stages if that works better."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for telling us about your idea. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to go ahead."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Consultation confirmed",
+  "body": {
+   "subject": "Your consultation is booked for {date}",
+   "body": "Hello {name},\n\nYour consultation is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed consultation",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had your consultation booked for {time} today. Would you like to book another time?"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Book a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your consultation is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: speak to you at {time} today for your consultation."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Certificate sent",
+  "body": {
+   "body": "{company}: the certificate of analysis for lot {lot} is attached."
+  }
+ }
+]

@@ -1,0 +1,413 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for procurement work",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for the procurement work this period, such as spend analysis, tenders and supplier negotiations, as agreed in our fee terms. It is due on {due_date}.\n\nYou can pay online with the link below.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe received {amount} on {date} for invoice {invoice_no}. Your balance with us is now {balance}.\n\nThank you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf it is already in your payment run, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today. If there is a query on the invoice or the savings it is based on, reply and we will go through it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} ({total}) is still unpaid.\n\nUnless it is paid within 7 days we will pause further procurement work and may pass the debt to collection. Please reply now if something is wrong.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now.",
+    "Could you send your engagement number so I can check the right category file?",
+    "Sorry for the confusion. Here is what we will do: ...",
+    "Good, that is sorted. Anything else on your suppliers?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "How are you paid? [Your fee basis, fixed or shared savings], agreed in writing before we start.",
+    "Will we lose good suppliers? Not unless you choose to. We invite your current suppliers to every tender.",
+    "Which categories do you cover? [Your categories].",
+    "Is our spend data kept confidential? Yes, under a non-disclosure agreement."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. We are closed now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Agreement renewal",
+  "body": {
+   "subject": "Your procurement agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour procurement support agreement with {company} renews on {renewal_date}.\n\nIf you want to add or drop spend categories, reply before then and we will update the scope.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nAll of us at {company} wish you a happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "Would you review our procurement work?",
+   "body": "Hello {name},\n\nWould you take a minute to write a short review of working with {company}?\n\nFinance and operations leaders read these when choosing a procurement adviser, and an honest word from you helps us a lot.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_bidder_confidentiality",
+  "title": "Send: bidder confidentiality record",
+  "body": {
+   "subject": "Bidder confidentiality: {f:sourcing_event}",
+   "body": "Hello {name},\n\nHere is our record of how tender data was protected for this event:\n\nSourcing event: {f:sourcing_event}\nBidder: {f:bidder}\nNDA signed: {f:nda_signed}\nEthical wall in place: {f:ethical_wall}\nBidders with access: {f:bidders}\nData room access removed on: {f:access_revoked_on}\n\nKeep this with your tender file. Reply if anything is missing.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_category_strategies",
+  "title": "Send: category strategy",
+  "body": {
+   "subject": "Category strategy: {f:category}",
+   "body": "Hello {name},\n\nHere is the strategy for one of your spend categories:\n\nClient: {f:client}\nCategory: {f:category}\nAddressable spend: {f:addressable_spend}\nApproach: {f:approach}\nApproved on: {f:approved}\n\nReply if the approach needs to change before we go to market.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_cips_qualifications",
+  "title": "Send: consultant qualifications",
+  "body": {
+   "subject": "Qualifications for {f:consultant}",
+   "body": "Hello {name},\n\nHere are the procurement qualifications of the consultant on your project:\n\nConsultant: {f:consultant}\nCIPS qualification: {f:level}\nAnnual ethics test done: {f:ethics_test_done}\nCPD completed on: {f:completed_on}\nCPD hours: {f:hours}\n\nReply if you need a copy for your supplier file.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_confidentiality_agreements",
+  "title": "Send: confidentiality agreement",
+  "body": {
+   "subject": "Your NDA with {company}",
+   "body": "Hello {name},\n\nHere are the details of the non-disclosure agreement covering your spend and supplier data:\n\nCounterparty: {f:counterparty}\nScope: {f:scope}\nData returned at the end: {f:data_returned}\nSigned on: {f:signed_on}\nTerm in months: {f:term_months}\n\nReply if anything differs from your copy.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_contract_awards",
+  "title": "Send: contract award",
+  "body": {
+   "subject": "Contract awarded: {f:category}",
+   "body": "Hello {name},\n\nHere are the details of the contract award:\n\nCategory: {f:category}\nSupplier awarded: {f:supplier}\nAwarded on: {f:awarded_on}\nContract value: {f:contract_value}\nTerm in months: {f:term_months}\n\nWe have logged the renewal date so it does not roll over unseen.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_fee_and_gainshare_terms",
+  "title": "Send: fee and savings share terms",
+  "body": {
+   "subject": "Your fee and savings share terms",
+   "body": "Hello {name},\n\nHere are the commercial terms for our procurement work:\n\nClient: {f:client}\nCommercial model: {f:model}\nSavings share terms: {f:savings_share}\nSavings checked by your finance team: {f:validation_by_finance}\nFee cap: {f:fee_cap}\nSigned on: {f:signed_on}\n\nPlease check these against your signed copy and reply if anything differs.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_savings_tracker",
+  "title": "Send: savings update",
+  "body": {
+   "subject": "Savings update: {f:category}",
+   "body": "Hello {name},\n\nHere is the latest on savings in one category:\n\nCategory: {f:category}\nSavings type: {f:savings_type}\nSaving value: {f:saving_value}\nChecked by finance: {f:validated_by_finance}\n\nIf your finance team has not yet signed this off, reply and we will send the workings.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_sourcing_events",
+  "title": "Send: tender details",
+  "body": {
+   "subject": "Tender: {f:event_name}",
+   "body": "Hello {name},\n\nHere are the details of the tender we are running for you:\n\nEvent: {f:event_name}\nType: {f:event_type}\nBaseline spend: {f:baseline_spend}\nBidders invited: {f:bidders}\nClose date: {f:close_date}\n\nWe will send the comparison once bids close.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_spend_cube",
+  "title": "Send: spend analysis",
+  "body": {
+   "subject": "Spend analysis: {f:category}",
+   "body": "Hello {name},\n\nHere is what your spend looks like in one category:\n\nCategory: {f:category}\nAnnual spend: {f:annual_spend}\nNumber of suppliers: {f:supplier_count}\nPercent under contract: {f:contracted_pct}\n\nWe will use this to agree where to act first.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_supplier_scorecards",
+  "title": "Send: supplier scorecard",
+  "body": {
+   "subject": "Supplier scorecard: {f:supplier}",
+   "body": "Hello {name},\n\nHere is the scorecard for one of your suppliers:\n\nSupplier: {f:supplier}\nPeriod: {f:period}\nQuality score: {f:quality_score}\nDelivery score: {f:delivery_score}\nCost score: {f:cost_score}\n\nReply if you want to raise any of this at the next supplier review.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after the project",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for working with us on your procurement. We hope the new contracts are already showing in your costs.\n\nIf a supplier issue comes up, reply any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Pay less for what you buy and keep good suppliers",
+   "body": "Hello {name},\n\nWe work with finance and operations leaders who suspect they are overpaying or relying on too few suppliers. We review your spend and run the tenders.\n\nWhat you get with us:\n- Spend analysis: your spend sorted by category and supplier to show where to act.\n- Tenders run for you: specifications, invites and comparison handled end to end.\n- Supplier risk mapped: single points of failure found, with backup options.\n- Contracts tracked: renewal dates and terms logged so nothing rolls over unseen.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nThank you for instructing {company}. Our engagement letter, fee terms and the team working with you are attached.\n\nNext, we will ask for a year of supplier payments and your contract list so we can start the spend analysis.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past client",
+  "body": {
+   "subject": "Any contracts coming up for renewal?",
+   "body": "Hello {name},\n\nIt has been a while since we last worked on your procurement. Some of the contracts we set up may be nearing renewal.\n\nIf you want a fresh look at any category, reply and we can talk.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you for the procurement project, {name}. Reply here if a supplier question comes up."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a prospect",
+  "body": {
+   "subject": "A thought for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} helps companies review their spend and run tenders without losing the suppliers they rely on.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Prospect follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nFollowing up on my last note. If the timing is wrong, reply and I will check back before your next big contract renewal.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "Procurement notes from {company}",
+   "body": "Hello {name},\n\nThis month at {company}: {news}.\n\nIf any of it affects your suppliers or costs, reply and we will talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} from {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nAvailable until {end_date}. Reply to find out more.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Until {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "deadline",
+  "title": "Deadline reminder",
+  "body": {
+   "body": "{company}: we need {document} from you by {date} to keep the tender on schedule."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Weekly status text",
+  "body": {
+   "body": "{company}: this week on your procurement project: {summary}."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Proposal follow-up",
+  "body": {
+   "subject": "Any questions on proposal {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check if you had questions on proposal {quote_no}.\n\nWe can change the categories in scope or the fee model. Reply and we will adjust it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Proposal sent",
+  "body": {
+   "subject": "Your proposal from {company}",
+   "body": "Hello {name},\n\nThank you for your time. Proposal {quote_no} for {total} is attached and is valid until {valid_until}.\n\nIt sets out the categories, the tenders we will run and how fees work. Reply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Meeting booked",
+  "body": {
+   "subject": "Your meeting is booked for {date}",
+   "body": "Hello {name},\n\nYour procurement meeting is booked for {date} at {time}.\n\nAdd it to your calendar with the link below. Use the same link to change it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed meeting",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had a meeting booked with you at {time} today. Would you like to rebook?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service} and look at upcoming renewals.\n\nPick a time here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Meeting reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your procurement meeting is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: speak at {time} today."
+  }
+ }
+]

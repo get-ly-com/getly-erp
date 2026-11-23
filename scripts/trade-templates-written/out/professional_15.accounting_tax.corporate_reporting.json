@@ -1,0 +1,393 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Reporting fee invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} for reporting work",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for the financial reporting work in our engagement letter. It is due on {due_date}.\n\nYou can pay online with the link below. If it needs a purchase order number, reply and we will reissue it.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Reporting fee payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\nPlease keep this email for your records.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Reporting fee due soon",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} for our reporting work is due on {due_date}.\n\nIf your accounts payable team has already paid it, thank you, and please ignore this note.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Reporting fee overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease arrange payment today. If the invoice is held up for approval or a query, reply and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on reporting fees",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days we will pause further work and may pass the debt to collection. If there is a problem, please reply now so we can resolve it before your reporting deadline.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies for finance teams",
+  "body": {
+   "replies": [
+    "Thanks, I am looking at this in the reporting file now.",
+    "Could you send the entity name or engagement number so I can check?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Good, that note is closed. Anything else before sign-off?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Questions finance teams ask",
+  "body": {
+   "replies": [
+    "Which frameworks do you prepare under? We work with [your frameworks].",
+    "Can you work alongside our auditors? Yes. We prepare the file and your auditors stay independent.",
+    "How early should we start? Ideally [your lead time] before your year-end. Tell us your deadline.",
+    "Is our data kept confidential? We work under a confidentiality agreement and [your data handling terms]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "Thanks for contacting {company}. We are closed now. The reporting team will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Reporting engagement renewal",
+  "body": {
+   "subject": "Your reporting engagement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour reporting engagement with {company} renews on {renewal_date}.\n\nIf you have new entities, an acquisition or new standards coming in, reply before then so we can plan the year's work.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from everyone at {company}. We hope it falls well away from your close.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask a client for a review",
+  "body": {
+   "subject": "How did this reporting cycle go?",
+   "body": "Hello {name},\n\nWould you take a minute to write a short review about working with {company} on your financial statements? Other finance teams read these, and your comments help us improve the next cycle.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_accounting_judgements",
+  "title": "Send: accounting judgement memo",
+  "body": {
+   "subject": "Accounting judgement memo from {company}",
+   "body": "Hello {name},\n\nHere is the summary of our memo on this accounting judgement:\n\nArea: {f:area}\nStandard: {f:standard}\nAuditor agreed: {f:auditor_agreed}\nMemo date: {f:memo_date}\nImpact: {f:impact}\n\nThe full memo is on file. Reply if you would like to go through it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_consolidation_entries",
+  "title": "Send: consolidation entry",
+  "body": {
+   "subject": "Consolidation entry for your group",
+   "body": "Hello {name},\n\nHere is a consolidation entry in this period's group accounts:\n\nEntity: {f:entity}\nEntry type: {f:entry_type}\nPosted: {f:posted}\nAmount: {f:amount}\n\nIf it does not match the entity's figures, reply and we will reconcile it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_disclosure_checklist",
+  "title": "Send: disclosure checklist",
+  "body": {
+   "subject": "Disclosure checklist progress",
+   "body": "Hello {name},\n\nHere is where the disclosure checklist stands:\n\nStandard: {f:standard}\nReviewer: {f:reviewer}\nDisclosures required: {f:disclosures_required}\nDisclosures complete: {f:disclosures_complete}\n\nWe will send any open points to you separately.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_filing_agent_agreements",
+  "title": "Send: filing agent agreement",
+  "body": {
+   "subject": "Filing agent agreement details",
+   "body": "Hello {name},\n\nHere are the details of this filing agent agreement:\n\nSupplier: {f:supplier}\nService: {f:service}\nTurnaround days: {f:turnaround_days}\nRenewal date: {f:renewal_on}\nAnnual cost: {f:annual_cost}\n\nIf any of this has changed, reply and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_internal_control_testing",
+  "title": "Send: control test result",
+  "body": {
+   "subject": "Internal control test result",
+   "body": "Hello {name},\n\nHere is the result of our test of this control:\n\nControl: {f:control}\nEffective: {f:effective}\nTested on: {f:tested_on}\nSamples tested: {f:samples}\nExceptions: {f:exceptions}\n\nIf there were exceptions, we will go through them with the control owner.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_kpi_reporting",
+  "title": "Send: KPI figures",
+  "body": {
+   "subject": "KPI figures for your annual report",
+   "body": "Hello {name},\n\nHere are the figures for this KPI in the report:\n\nKPI: {f:kpi}\nAssured: {f:assured}\nCurrent year: {f:current_year}\nPrior year: {f:prior_year}\n\nPlease check them against your management data and reply with any changes.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_reporting_calendar",
+  "title": "Send: reporting calendar",
+  "body": {
+   "subject": "Reporting calendar update",
+   "body": "Hello {name},\n\nHere is the status of this report in the calendar:\n\nReport: {f:report}\nSigned off: {f:signed_off}\nDeadline: {f:deadline}\nPages: {f:pages}\n\nIf the deadline has moved, tell us so we can replan.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_results_insider_list",
+  "title": "Send: insider list record",
+  "body": {
+   "subject": "Insider list entry for your results",
+   "body": "Hello {name},\n\nHere is the insider list record for this announcement:\n\nAnnouncement: {f:announcement}\nPerson with access: {f:person}\nAdded on: {f:added_on}\nAcknowledged insider duties: {f:acknowledged}\nReleased to market on: {f:released_on}\nInsiders: {f:insiders}\n\nPlease keep this confidential. If someone is missing from the list, reply straight away.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after sign-off",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you to you and your team for your help getting the statements signed off. We know the close is a busy time.\n\nIf anything comes up after publication, reply any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Statements ready for the board and auditors",
+   "body": "Hello {name},\n\nWe help finance teams prepare annual reports, consolidations and interim statements. We draft, tie out and update disclosures so your team can focus on the close.\n\nWhat you get with us:\n- Draft statements from your trial balance: your ledger mapped to statements and notes, with a clear audit trail.\n- Consolidation handled: intercompany eliminations and currency translation prepared and documented.\n- Disclosures kept current: notes checked against [your reporting frameworks], with new requirements flagged.\n- An auditor-ready file: workings cross-referenced so audit queries are quick to answer.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome a new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nThank you for engaging {company} on your financial reporting. Our engagement letter, fees and the reporting team are attached.\n\nOnce it is signed, we will agree the reporting calendar with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a former client",
+  "body": {
+   "subject": "Planning your next reporting cycle?",
+   "body": "Hello {name},\n\nIt has been a while since we last worked on your statements. If your next year-end or interim is coming up, we would be glad to help again.\n\nReply and we can arrange a call.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you for working with us on your statements, {name}. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} helps finance teams like yours prepare annual reports and consolidations.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on my note",
+   "body": "Hello {name},\n\nI am following up on my last note about your reporting. If now is not the right time, reply and I will check back before your year-end.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly update",
+  "body": {
+   "subject": "Reporting news from {company}",
+   "body": "Hello {name},\n\nHere is this month's reporting update from {company}: {news}.\n\nIf any of it affects your next statements, reply and we will talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply if you would like to know more.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "deadline",
+  "title": "Deadline reminder",
+  "body": {
+   "body": "{company}: we need {document} from you by {date} to keep the reporting calendar on track."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Information request",
+  "body": {
+   "body": "{company}: to finish the statements we still need {document}. Please upload it by {date}."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Proposal follow-up",
+  "body": {
+   "subject": "Any questions about your proposal?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about proposal {quote_no}. If the scope or timetable needs to change, tell me and I will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Proposal sent",
+  "body": {
+   "subject": "Your reporting proposal from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Proposal {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to go ahead, and we will send the engagement letter.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Meeting booked",
+  "body": {
+   "subject": "Your meeting is booked for {date}",
+   "body": "Hello {name},\n\nYour reporting meeting with {company} is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed meeting",
+  "body": {
+   "subject": "Sorry we missed you today",
+   "body": "Hello {name},\n\nWe had a meeting booked with you at {time} today. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Choose a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Meeting reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} with us on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your reporting meeting is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: speak to you at {time} today about the statements."
+  }
+ }
+]

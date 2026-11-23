@@ -1,0 +1,413 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for compute time",
+  "body": {
+   "subject": "Invoice {invoice_no} for your cluster use",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached. It lists the core hours, storage and support for the period, and is due on {due_date}.\n\nPay online with the link below. If costs should be split across projects or grants, tell us and we will rebill.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Payment received: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. The balance on your account is now {balance}.\n\nThank you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Invoice {invoice_no} is due soon",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf finance has already paid it, thank you, and please ignore this."
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Overdue: invoice {invoice_no}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date}. It is now {days_overdue} days overdue.\n\nPlease pay today. If the core hours or storage on it do not match your usage reports, reply and we will check."
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause further work and may pass the debt to collection. Please pay or contact us now.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking the cluster logs for this now.",
+    "Could you send your subscription number or the job ID so I can look?",
+    "Sorry about that. Here is what we will do: ...",
+    "Good, that is sorted. Anything else with your jobs or storage?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Can we use our own licences? Usually yes. Tell us which solvers you run and we check licence server and node-lock needs.",
+    "Where is our data held? In [your data centre locations]. We explain access controls and how data is deleted when the contract ends.",
+    "What does compute capacity cost? It depends on scope, workloads and timeline. After a short call we send a written quote. Typical starting points: [your pricing guide].",
+    "How soon will you reply? We reply [within 1 working day]. We serve [your area or regions served], in person or online."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our support desk is closed and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Renewal coming up",
+  "body": {
+   "subject": "Your compute agreement renews {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf you need more or fewer core hours, more storage or a different tier, reply before then and we will adjust it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from everyone at {company}. We hope your jobs run clean today.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How has our cluster worked for you?",
+   "body": "Hello {name},\n\nWould you spend a minute writing a short review of {company}? Other research and engineering teams choosing compute find it useful, and it helps us a lot.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_cluster_allocations",
+  "title": "Send: cluster allocation",
+  "body": {
+   "subject": "Your core hour allocation and usage",
+   "body": "Hello {name},\n\nHere is your project's allocation and usage so far:\n\nProject: {f:project}\nPeriod end: {f:period_end}\nCore hours allocated: {f:core_hours_allocated}\nCore hours used: {f:core_hours_used}\n\nIf these figures do not match your own records, reply and we will check.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_job_scheduling",
+  "title": "Send: job details",
+  "body": {
+   "subject": "Details of your submitted job",
+   "body": "Hello {name},\n\nHere are the details of your job on our cluster:\n\nJob ID: {f:job_id}\nQueue: {f:queue}\nSubmitted on: {f:submitted_on}\nNodes requested: {f:nodes_requested}\n\nIf anything looks wrong, reply with the job ID and we will look into it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_storage_quotas",
+  "title": "Send: storage quota",
+  "body": {
+   "subject": "Your project storage use",
+   "body": "Hello {name},\n\nHere is your project's storage use:\n\nProject: {f:project}\nChecked on: {f:checked_on}\nUsed (TB): {f:used_tb}\nQuota (TB): {f:quota_tb}\n\nIf you need more space or the figures look off, reply and we will help.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_user_service_agreements",
+  "title": "Send: service agreement and SLA",
+  "body": {
+   "subject": "Your compute service agreement",
+   "body": "Hello {name},\n\nHere is a summary of your service agreement:\n\nProject or customer: {f:project}\nService tier: {f:tier}\nCore hours: {f:core_hours}\nValue: {f:value}\nEnd on: {f:end_on}\n\nIf any of this does not match what you signed, reply and we will put it right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_user_support_tickets",
+  "title": "Send: support ticket",
+  "body": {
+   "subject": "Your cluster support ticket",
+   "body": "Hello {name},\n\nHere is the record of your support ticket:\n\nUser: {f:user}\nTopic: {f:topic}\nOpened on: {f:opened}\nHours to resolve: {f:hours_to_resolve}\nResolved: {f:resolved}\n\nIf the problem is back or this is not right, reply and we will reopen it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after subscription",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for your subscription. We hope your jobs ran as you needed.\n\nIf anything got in the way, reply and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Run your heaviest jobs without the queue",
+   "body": "Hello {name},\n\nIf your engineering, research or data team needs cluster time for simulation or training, tell us your workloads and we will size the capacity.\n\nWhat you get:\n- Capacity sized to the job: we check the cores, memory, interconnect and storage your code really uses before we quote.\n- Your stack ready: schedulers, MPI, CUDA and your licensed solvers set up so jobs run on day one.\n- Predictable spend: reserved blocks or burst hours agreed up front, with usage reports per project.\n- Data moved for you: fast transfer or shipped drives for large data sets, stored close to the compute.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new customer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Your onboarding plan is attached, with your login steps and who to contact for accounts, jobs and billing.\n\nReply here if you get stuck.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed customer",
+  "body": {
+   "subject": "Need cluster time again?",
+   "body": "Hello {name},\n\nIt has been a while since your last subscription with {company}. Our hardware and software stack have moved on since then.\n\nIf you have a new project coming up, reply and we can size it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for your subscription, {name}. Reply here if you need help with jobs or storage."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "Compute capacity for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} gives engineering and research teams cluster time sized to their real workloads.\n\nWould a short call this week be useful?"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on cluster capacity",
+   "body": "Hello {name},\n\nFollowing up on my last note about compute capacity. If now is not a good time, reply and I will check back later."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "Cluster news from {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nQuestions about how it affects your jobs? Just reply.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply if you want help working out how many hours you need.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "update",
+  "title": "Weekly update",
+  "body": {
+   "body": "{company}: this week on your compute project: {summary}."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions on quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check if you had questions about quote {quote_no}. We can change the core hours, storage or service tier to fit your workload.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your compute quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached and valid until {valid_until}. It sets out the capacity, storage and support we sized for your jobs.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "Your session is booked for {date}",
+   "body": "Hello {name},\n\nYour session with {company} is booked for {date} at {time}.\n\nAdd it to your calendar with the link below. Use the same link to change it."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed booking",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe were due to meet at {time} today. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time for your next {service}, a good moment to review usage and plan capacity for what is coming.\n\nBook a time here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} on {date} at {time}.\n\nIt helps to have your recent job sizes and storage needs to hand. To change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your session is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: speak to you at {time} today."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "cancel",
+  "title": "Cancellation confirmed",
+  "body": {
+   "subject": "Your plan has been cancelled",
+   "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}.\n\nSorry to see you go. If you have a moment, reply and tell us why.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "failed",
+  "title": "Payment failed",
+  "body": {
+   "subject": "We could not take your payment",
+   "body": "Hello {name},\n\nYour payment for {plan} did not go through. Please update your card here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "plan_change",
+  "title": "Plan changed",
+  "body": {
+   "subject": "Your {company} plan has changed",
+   "body": "Hi {name},\n\nYour plan with {company} is now {plan} at {amount}.\n\nThanks for staying with us. Reply if this is not the change you asked for."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "renewal",
+  "title": "Renewal notice",
+  "body": {
+   "subject": "Your plan renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. No action needed.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "trial_ending",
+  "title": "Trial ending",
+  "body": {
+   "subject": "Your cluster trial ends on {end_date}",
+   "body": "Hi {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it carries on at {amount}, and you do not need to do anything to keep it.\n\nIf you would rather stop, cancel before then."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Trial ending",
+  "body": {
+   "body": "{company}: your trial ends in {days} days. Pick a plan to keep your data."
+  }
+ }
+]

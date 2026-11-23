@@ -1,0 +1,421 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Warehouse invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} for your warehouse space",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} for your warehouse space is attached. It is due on {due_date}.\n\nYou can pay online with the link below.\n\nThank you for storing with {company}."
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received for your space",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance for your warehouse space is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Invoice due soon",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} for your warehouse space is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today, or reply if something on the invoice looks wrong.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}) for your warehouse space.\n\nUnless it is paid within 7 days we will pause further work and may pass the debt to collection. Reply now if there is a problem.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "sms",
+  "key": "rent_due",
+  "title": "Rent reminder",
+  "body": {
+   "body": "{company}: rent of {amount} for your space at {property} is due on {due_date}. Thank you."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies for warehouse tenants",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this for you now.",
+    "Could you send your lease reference or bay number so I can check?",
+    "Sorry for the trouble at the warehouse. Here is what we will do: ...",
+    "Glad that is sorted. Anything else for your space?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Warehouse space questions",
+  "body": {
+   "replies": [
+    "What is the shortest term? Our terms start at [your minimum term].",
+    "Can I store any goods? Most goods, yes. Hazardous or chilled goods follow [your rules]. Tell us what you need to store.",
+    "Is insurance included? Building insurance is covered. Your stock needs your own cover.",
+    "How quickly can I start? Space can often be ready in [your lead time].",
+    "Can you handle goods for me? We offer [your handling services] if you need them."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "Thanks for your message to {company}. The warehouse office is closed now and we will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Agreement renewal coming up",
+  "body": {
+   "subject": "Your warehouse agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement for warehouse space with {company} renews on {renewal_date}.\n\nIf your stock levels have changed and you need more or less space, reply before then.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from all of us at the warehouse. We hope you have a good day.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How is your warehouse space working?",
+   "body": "Hello {name},\n\nWould you take a minute to write a short review of storing with {company}? It helps other businesses looking for space, and it helps us a lot.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_landlord_service_contracts",
+  "title": "Send: landlord service contracts",
+  "body": {
+   "subject": "Service contract details from {company}",
+   "body": "Hello {name},\n\nHere are the details we hold for this warehouse service contract:\n\nContractor: {f:counterparty}\nAgreement type: {f:agreement_type}\nAnnual value: {f:annual_value}\nEffective from: {f:effective_from}\nRenewal date: {f:renewal_date}\nBreak notice: {f:break_notice}\nLegal reviewed: {f:legal_reviewed}\nSLA terms: {f:sla_terms}\n\nIf anything does not match your copy, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_tenant_fit_out_approvals",
+  "title": "Send: fit-out approval",
+  "body": {
+   "subject": "Your fit-out approval from {company}",
+   "body": "Hello {name},\n\nHere is the record of the fit-out works approved for your warehouse space:\n\nTenant: {f:tenant}\nWorks: {f:works}\nWorks value: {f:works_value}\nLicence for alterations: {f:licence_issued}\n\nPlease check the works listed match your plans. If not, reply before you start.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_warehouse_lease_schedule",
+  "title": "Send: warehouse lease schedule",
+  "body": {
+   "subject": "Your warehouse lease schedule from {company}",
+   "body": "Hello {name},\n\nHere is the lease schedule we hold for your warehouse space:\n\nTenant: {f:tenant}\nExpiry date: {f:expiry}\nAnnual rent: {f:annual_rent}\nArea (sqm): {f:area_sqm}\n\nIf anything does not match your lease, reply and we will put it right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after moving in",
+  "body": {
+   "subject": "Thank you for storing with us",
+   "body": "Hello {name},\n\nThank you for taking warehouse space with {company}. We hope your goods went in smoothly.\n\nIf anything about the space or access is not right, reply any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Warehouse space that fits your stock",
+   "body": "Hello {name},\n\nOur warehouse is for businesses whose stock has outgrown the back room. Tell us your pallet count and term and we will quote for a bay, a section or a whole unit.\n\nWhat you get with us:\n- Rent only what you use: take [your space units] and add more as stock grows.\n- Racking ready: pallet racking, shelving or floor space, depending on your goods.\n- Clear access: dock or level-access loading, with access hours of [your access hours].\n- Costs in one place: rent, rates, utilities and [your add-on services] listed in the quote.\n- Secure storage: CCTV, alarms and [your security measures] on site.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new warehouse tenant",
+  "body": {
+   "subject": "Welcome to the warehouse",
+   "body": "Dear {name},\n\nWelcome to {company}. Your tenancy pack is attached, with deposit protection details and how to report a repair or access problem.\n\nFor emergencies at the warehouse call {phone} at any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a former tenant",
+  "body": {
+   "subject": "Warehouse space if you need it again",
+   "body": "Hello {name},\n\nIt has been a while since you stored with us. We have space available again and a few changes on site.\n\nIf your stock is building up, reply and we will quote for what you need.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for storing with us, {name}. Reply here if you need anything at the warehouse."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a business lead",
+  "body": {
+   "subject": "Warehouse space for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} lets warehouse space to businesses like yours, from a few bays to a whole unit.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on warehouse space",
+   "body": "Hello {name},\n\nFollowing up on my last note about warehouse space. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "arrived",
+  "title": "Contractor arrived",
+  "body": {
+   "body": "{company}: {technician} has arrived at the warehouse for your job."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "done",
+  "title": "Repair done, rate us",
+  "body": {
+   "body": "{company}: the job at your space is done. Thank you, {name}. How did we do? {link}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "on_way",
+  "title": "Contractor on the way",
+  "body": {
+   "body": "{company}: {technician} is on the way to the warehouse and should arrive around {eta}."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Repair booked",
+  "body": {
+   "body": "{company}: a contractor will attend {property} on {date} for {issue}."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "Warehouse news this month",
+   "body": "Hello {name},\n\nHere is what is new at the warehouse this month: {news}.\n\nReply if you have any questions.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Space offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply if you would like a quote.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about your storage quote?",
+   "body": "Hello {name},\n\nI wanted to check whether you had questions about quote {quote_no}. We can change the space or term if your stock plans have moved.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Storage quote sent",
+  "body": {
+   "subject": "Your warehouse quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Warehouse viewing confirmed",
+  "body": {
+   "subject": "Your warehouse viewing is booked for {date}",
+   "body": "Hello {name},\n\nYour warehouse viewing is booked for {date} at {time}. Please report to the site office when you arrive.\n\nAdd it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed viewing",
+  "body": {
+   "subject": "We missed you at the warehouse today",
+   "body": "Hello {name},\n\nWe had you booked to view the warehouse at {time} today. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service} at the warehouse. Choose a time here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} at the warehouse on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Viewing reminder 24 hours before",
+  "body": {
+   "body": "{company}: your warehouse viewing is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Viewing reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at the warehouse at {time} today."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "cancel",
+  "title": "Plan cancelled",
+  "body": {
+   "subject": "Your {plan} plan has been cancelled",
+   "body": "Hello {name},\n\nYour {plan} plan with {company} ends on {end_date}.\n\nWe are sorry to see it go. If you have a moment, reply and tell us why.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "failed",
+  "title": "Payment failed",
+  "body": {
+   "subject": "We could not take your payment",
+   "body": "Hello {name},\n\nYour payment for the {plan} storage plan did not go through. Please update your card here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "plan_change",
+  "title": "Plan changed",
+  "body": {
+   "subject": "Your {company} plan has changed",
+   "body": "Hi {name},\n\nYour storage plan with {company} is now {plan} at {amount}.\n\nThank you for staying with us."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "renewal",
+  "title": "Plan renewal notice",
+  "body": {
+   "subject": "Your plan renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour {plan} storage plan renews on {renewal_date} for {amount}. No action needed.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "trial_ending",
+  "title": "Trial ending",
+  "body": {
+   "subject": "Your trial ends on {end_date}",
+   "body": "Hi {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it carries on at {amount}, and you do not need to do anything to keep it.\n\nIf you would rather not continue, you can cancel before then.\n\n{company}"
+  }
+ }
+]

@@ -1,0 +1,375 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Membership invoice sent",
+  "body": {
+   "subject": "Your chamber invoice {invoice_no}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached, due on {due_date}.\n\nYou can pay online with the link below.\n\nThank you for being a member of {company} and part of the local business community."
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Thank you, payment received",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance with the chamber is now {balance}.\n\nPlease keep this email for your business records.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Invoice {invoice_no} is due soon",
+   "body": "Hello {name},\n\nJust a reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today. If there is a problem with the invoice, reply and we will look at it with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have still not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause further work for your business and may pass the debt to collection.\n\nIf you are having difficulty, reply now and we can talk.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks for getting in touch. I am looking into it now.",
+    "Could you send your membership or document number so I can check?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Glad we could sort that out. Anything else the chamber can help with?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "How much does membership cost? It depends on the size of your business. Current rates are in the membership pack and at [your link].",
+    "Is it worth it for a very small business? Tell us what you need and we will say honestly which benefits you would use.",
+    "Can I come to an event before joining? Yes. The membership pack includes a guest place.",
+    "Can you help us export? Yes, through [your export services].",
+    "Can I cancel? Membership runs for [your term]. Our terms are at [your link]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "Thanks for contacting {company}. The chamber office is closed and we will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Membership renewal coming up",
+  "body": {
+   "subject": "Your chamber membership renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour business's membership of {company} renews on {renewal_date}.\n\nIf your business size, address or main contact has changed, reply before then and we will update your record.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from the chamber",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. Thank you for all you do for local business.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "Would you recommend the chamber?",
+   "body": "Hello {name},\n\nCould you take a minute to tell other local business owners what being a member of {company} has meant for you?\n\nA short review helps a business like yours decide whether to join.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_ata_carnets",
+  "title": "Send: ATA carnet details",
+  "body": {
+   "subject": "Your ATA carnet details from {company}",
+   "body": "Hello {name},\n\nHere are the details of the ATA carnet we issued:\n\nHolder: {f:holder}\nCarnet reference: {f:carnet_ref}\nPurpose: {f:purpose}\nGoods value: {f:goods_value}\nExpires on: {f:expires}\nDischarged on return: {f:discharged}\n\nPlease check these before you travel. If anything is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_certificates_of_origin",
+  "title": "Send: certificate of origin",
+  "body": {
+   "subject": "Your certificate of origin from {company}",
+   "body": "Hello {name},\n\nHere are the details of your certificate of origin:\n\nCertificate number: {f:certificate_number}\nExporter: {f:exporter}\nDestination country: {f:destination_country}\nIssued on: {f:issued_on}\nInvoice value: {f:invoice_value}\n\nIf anything does not match your shipping documents, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_directory_listings",
+  "title": "Send: directory listing",
+  "body": {
+   "subject": "Your listing in the {company} directory",
+   "body": "Hello {name},\n\nHere is how your business appears in our member directory:\n\nMember: {f:member}\nSector: {f:sector}\nListed on: {f:listed}\nEmployees: {f:employees}\nPremium listing: {f:premium}\n\nIf anything needs changing, reply to this email and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_event_sponsor_contracts",
+  "title": "Send: event or sponsor agreement",
+  "body": {
+   "subject": "Your event agreement with {company}",
+   "body": "Hello {name},\n\nHere is a summary of our agreement for the event:\n\nSponsor, venue or partner: {f:party}\nAgreement type: {f:agreement_type}\nValue: {f:contract_value}\nBenefits package: {f:benefits}\nEvent date: {f:event_date}\n\nIf this does not match what we agreed, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_member_data_consent",
+  "title": "Send: contact consent record",
+  "body": {
+   "subject": "How {company} may contact your business",
+   "body": "Hello {name},\n\nHere is the consent we hold for contacting your business:\n\nMember business: {f:member}\nPurpose: {f:purpose}\nChannel: {f:channel}\nConsented on: {f:consented_on}\nContacts: {f:contacts}\n\nTo change it, or if anything is wrong, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_member_dues",
+  "title": "Send: membership dues",
+  "body": {
+   "subject": "Your membership dues with {company}",
+   "body": "Hello {name},\n\nHere is the record of your membership dues:\n\nMembership category: {f:category}\nPaid on: {f:paid_on}\nMembership year: {f:membership_year}\nDues amount: {f:dues_amount}\n\nIf anything is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_trade_mediations",
+  "title": "Send: dispute mediation details",
+  "body": {
+   "subject": "Your mediation case with {company}",
+   "body": "Hello {name},\n\nHere are the details we hold for the business dispute mediation:\n\nParties: {f:parties}\nDispute: {f:dispute}\nOpened on: {f:opened}\nAmount in dispute: {f:amount_in_dispute}\nSettled: {f:settled}\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after an event",
+  "body": {
+   "subject": "Thanks for coming along",
+   "body": "Hello {name},\n\nThank you for joining us. We hope you met people worth staying in touch with.\n\nIf anything could have been better, reply and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Meet local businesses that buy from you and back you",
+   "body": "Hello {name},\n\n{company} is for owners and managers of businesses in [your area]. Ask for the membership pack and a guest place at our next event.\n\nWhat members get:\n- Introductions that lead somewhere: regular events and direct introductions to members in [your sectors].\n- Trade documents: certificates of origin and export paperwork through [your chamber service].\n- Answers on rules: helplines and briefings on employment, tax and trade changes.\n- A voice with decision makers: we put members' concerns to [your council / government] on issues like [your issue].\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new member business",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Your business is now a member.\n\nLook out for our next networking event, and tell us how you would like to hear about events, briefings and trade documents.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed member",
+  "body": {
+   "subject": "We would like you back at the chamber",
+   "body": "Hello {name},\n\nIt has been a while since your business was a member of {company}. Here is what is new, from events to export support.\n\nIf you would like to rejoin, reply and we will send the current pack.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Member update",
+  "body": {
+   "body": "{company}: thanks to member businesses like yours, {impact} this month."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Member thank you",
+  "body": {
+   "body": "{company}: thank you {name} for backing local business through the chamber."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a local business",
+  "body": {
+   "subject": "An idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} helps local businesses like yours with introductions, export paperwork and advice on rule changes.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Local business follow-up",
+  "body": {
+   "subject": "Following up from the chamber",
+   "body": "Hello {name},\n\nI am following up on my last note. If now is not a good time, reply and I will get back in touch later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly chamber news",
+  "body": {
+   "subject": "Chamber news for {name}",
+   "body": "Hello {name},\n\nHere is what is happening at {company} this month: {news}.\n\nWe hope to see you at the next event.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Member offer",
+  "body": {
+   "subject": "{offer_title} from {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Member offer text",
+  "body": {
+   "body": "{company}: {offer_title} for chamber members. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. I am happy to adjust it to fit what your business needs.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "You are booked for {date}",
+   "body": "Hello {name},\n\nYour booking with {company} is confirmed for {date} at {time}.\n\nAdd it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed booking",
+  "body": {
+   "subject": "Sorry we missed you",
+   "body": "Hello {name},\n\nWe had you booked for {time} today. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Hello {name},\n\nIt is time to book your next {service}. Choose a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Booking reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Hello {name},\n\nA reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder that you are booked in tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today."
+  }
+ }
+]

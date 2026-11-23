@@ -1,0 +1,365 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nPlease find invoice {invoice_no} for {total}, due on {due_date}.\n\nIt covers [what was agreed, such as logistics support or a sponsored response]. You can pay online with the link below.\n\nThank you for standing behind our response teams.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe received {amount} on {date} for invoice {invoice_no}. Your balance is now {balance}.\n\nThank you. If your finance team needs anything else for their records, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nJust a reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf it is already paid, thank you, and you can ignore this note.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date}. It is now {days_overdue} days overdue.\n\nPlease arrange payment today, or reply if there is a query on the invoice so we can resolve it quickly.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} ({total}) is still unpaid.\n\nUnless it is paid within 7 days, we will pause further work under this arrangement and may pass the debt to collection. Please reply if something is holding up payment and we will try to find a way through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thank you for writing. I am checking this for you now.",
+    "Could you send the email address you gave with your gift, or your donation reference? Then I can find it.",
+    "I am sorry for the confusion. Here is what we will do: ...",
+    "That is now sorted. Is there anything else you would like to know about the response?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "How quickly does my money reach the field? Funds are released to the response [within your timeframe]. Our update emails show when supplies arrive.",
+    "Can I choose where my gift goes? This appeal funds the [crisis] response. For our other work, see [your link].",
+    "Is my gift tax-deductible? It may be, depending on where you live. We send a receipt for [your tax scheme].",
+    "Can I send supplies instead of money? Money is usually faster and cheaper to turn into aid on the ground. If we need specific items, we list them at [your link].",
+    "Will you keep asking me for more? You will get updates on the response. You can opt out of appeals at any time."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "Thanks for contacting {company}. Our supporter team is offline now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Renewal coming up",
+  "body": {
+   "subject": "Your agreement with {company} renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} is due to renew on {renewal_date}.\n\nIf you want to change anything first, such as which response it supports or how we report to you, reply to this email before that date.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday, {name}",
+   "body": "Hello {name},\n\nHappy birthday from all of us at {company}, in the office and in the field. Thank you for being there for families in crisis.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "Would you share why you gave?",
+   "body": "Hello {name},\n\nWhen a crisis hits, people look for an organisation they can trust. A few words from you about why you gave to {company} can help them decide.\n\nIf you have a minute, you can leave a review here: [your review link].\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a donation",
+  "body": {
+   "subject": "Your gift is on its way to the response",
+   "body": "Hello {name},\n\nThank you for your donation to {company}. It goes to our teams responding in [crisis location], and we will send you an update on what it delivered.\n\nIf anything about your gift was not as you expected, reply any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Get water, food and shelter to families in [crisis location]",
+   "body": "Hello {name},\n\nYour gift goes to the [your organisation] response team already working there. You will hear back on what it delivered.\n\nWhat you get with us:\n- Teams already in place: our staff and local partners in [crisis location] are distributing [your aid] now.\n- Updates from the field: short reports on what was delivered and where, as it happens.\n- Open accounts: our spending on this response is published at [your link].\n- Unspent funds go to the next need: if this appeal is over-funded, we tell you and explain how the rest is used.\n\nReply any time if you have a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new supporter",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nThank you for joining {company}. When a disaster strikes, supporters like you are how our teams get there quickly.\n\nWe will send you short updates from the field on what your gift is doing. If you would prefer fewer emails, or only emergency appeals, reply and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed supporter",
+  "body": {
+   "subject": "Our teams are still out there",
+   "body": "Hello {name},\n\nIt has been a while since your last gift to {company}. In that time our teams have kept responding where they are needed.\n\n[One short update from a recent response.]\n\nIf you are able to give again, it will help us reach the next family faster: [your donation link].\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Impact update",
+  "body": {
+   "body": "{company}: because of supporters like you, {impact} this month. Thank you."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Donation thank you",
+  "body": {
+   "body": "{company}: thank you {name}. Your gift is going to our teams in the field now."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "Emergency response partnership for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} works with companies that want to help when emergencies hit, through response funds, staff giving or in-kind logistics support.\n\nWould a short call this week be useful to see what might fit {lead_company}?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on emergency response support",
+   "body": "Hello {name},\n\nI wanted to follow up on my last note. If now is not a good time, just reply and I will get back in touch later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "This month from the field",
+   "body": "Hello {name},\n\nHere is what our teams at {company} did this month: {news}.\n\nThank you for keeping them going.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Emergency appeal",
+  "body": {
+   "subject": "{offer_title}: {company} emergency appeal",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis appeal is open until {end_date}. Every gift goes to the response.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Appeal text",
+  "body": {
+   "body": "{company}: {offer_title}. Appeal open until {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Proposal follow-up",
+  "body": {
+   "subject": "Questions about proposal {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to see if you had any questions on proposal {quote_no}. We can adjust the scope, location or reporting so it works for your organisation.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Proposal sent",
+  "body": {
+   "subject": "Response proposal {quote_no} from {company}",
+   "body": "Hello {name},\n\nThank you for your interest. Proposal {quote_no} for {total} is attached and is valid until {valid_until}.\n\nIt sets out the activities, the people reached and how we will report back. Reply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "Confirmed: {date} at {time}",
+   "body": "Hello {name},\n\nYou are booked in with {company} on {date} at {time}. Use the link below to add it to your calendar or to change it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed booking",
+  "body": {
+   "subject": "Sorry we missed you",
+   "body": "Hello {name},\n\nWe had you booked for {time} today but did not manage to connect. Would you like to set another time? Reply and we will arrange it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Book your next {service}",
+   "body": "Dear {name},\n\nIt is time to arrange your next {service} with us. Choose a time here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Booking reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} with {company} on {date} at {time}.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder of your booking tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: we will see you at {time} today."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_beneficiary_data_protection",
+  "title": "Send: beneficiary data and consent",
+  "body": {
+   "subject": "Household data and consent record from {company}",
+   "body": "Hello {name},\n\nHere is the data and consent record we hold for this household:\n\nHousehold reference: {f:household}\nData collected: {f:data_collected}\nInformed consent given: {f:consent_given}\nShared with: {f:shared_with}\nHousehold members: {f:households}\nConsented on: {f:consented_on}\n\nIf anything here is wrong or consent has changed, reply and we will update the record.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_cash_transfer_payments",
+  "title": "Send: cash transfer payment",
+  "body": {
+   "subject": "Cash transfer payment record from {company}",
+   "body": "Hello {name},\n\nHere are the details of the cash transfer:\n\nHousehold ID: {f:household_id}\nDelivery: {f:delivery}\nPaid on: {f:paid_on}\nAmount: {f:amount}\nPost distribution verified: {f:verified}\n\nIf the amount or date does not match what was received, reply to this email and our team will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_donor_grant_agreements",
+  "title": "Send: donor grant agreement",
+  "body": {
+   "subject": "Grant agreement summary from {company}",
+   "body": "Hello {name},\n\nHere is our summary of the grant agreement:\n\nDonor: {f:donor}\nAward reference: {f:award_reference}\nGrant value: {f:grant_value}\nModality: {f:modality}\nReport due: {f:reporting_due}\nEnd date: {f:ends_on}\n\nPlease check this against your award letter. If anything differs, reply and we will correct our records.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_needs_assessments",
+  "title": "Send: needs assessment",
+  "body": {
+   "subject": "Needs assessment summary from {company}",
+   "body": "Hello {name},\n\nHere is the summary of our needs assessment:\n\nSite: {f:site}\nPriority need: {f:priority_need}\nAccess: {f:access}\nAssessed on: {f:assessed_on}\nHouseholds: {f:households}\n\nIf your own data shows something different for this site, reply and we will compare notes.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_psea_cases",
+  "title": "Send: PSEA case record",
+  "body": {
+   "subject": "PSEA case record from {company}",
+   "body": "Hello {name},\n\nHere is the PSEA case record as we have logged it:\n\nCase type: {f:allegation_type}\nReported on: {f:reported_on}\nInvestigation days: {f:investigation_days}\nSurvivor referred: {f:survivor_referred}\nDonor notified: {f:donor_notified}\n\nThis is confidential. Please do not forward it. If anything is wrong, reply to our safeguarding focal point.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_relief_distributions",
+  "title": "Send: relief distribution",
+  "body": {
+   "subject": "Relief distribution report from {company}",
+   "body": "Hello {name},\n\nHere is the record of the relief distribution:\n\nDistribution point: {f:distribution_point}\nKit type: {f:kit_type}\nDate: {f:date}\nKits distributed: {f:kits_distributed}\nBeneficiaries: {f:beneficiaries}\n\nIf any figure does not match your records, reply and we will check it with the field team.\n\n{company}"
+  }
+ }
+]

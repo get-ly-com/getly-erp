@@ -1,0 +1,423 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for your digital human",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached. It covers the avatar build, licence or usage listed on it, and payment is due by {due_date}.\n\nYou can pay online with the link below. If your finance team pays, please forward this to them.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nWe received {amount} on {date} for invoice {invoice_no}. Your balance is now {balance}.\n\nNothing more to do. Your digital human keeps running as normal.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Invoice due soon",
+  "body": {
+   "subject": "Invoice {invoice_no} is due {due_date}",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today, or reply if the sessions, render hours or licence on it look wrong.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause further work and may pass the debt to collection. Please pay or contact us now.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this with our build team now.",
+    "Could you send your account or licence number so I can check?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Good, that is sorted. Anything else about your digital human?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Will customers know they are talking to AI? They should. We recommend clear disclosure.",
+    "Can it give wrong answers? It can. We limit it to your own content and route unclear questions to your staff.",
+    "What does a digital human demo cost? It depends on the use case, languages and expected volumes. After a short call we send a written quote. Typical starting points: [your pricing guide].",
+    "How quickly do you reply? We reply [within 1 working day]. We work with teams in [your area or regions served], in person or online."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our team is offline now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Licence renewal",
+  "body": {
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour digital human agreement with {company} renews on {renewal_date}.\n\nIf you want to change languages, content sources or expected volumes, reply before then and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company}, the real people included, wishes you a happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How is your digital human working?",
+   "body": "Hello {name},\n\nWould you take a minute to write a short review of {company}? Hearing how the digital human works with your customers or staff helps other teams decide.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_avatar_builds",
+  "title": "Send: avatar build details",
+  "body": {
+   "subject": "Your avatar build details from {company}",
+   "body": "Hello {name},\n\nHere are the details of your avatar build:\n\nClient: {f:client}\nAvatar type: {f:avatar_type}\nDelivered on: {f:delivered_on}\nRender hours: {f:render_hours}\n\nIf anything is not right, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_client_licence_slas",
+  "title": "Send: licence and SLA details",
+  "body": {
+   "subject": "Your licence and SLA from {company}",
+   "body": "Hello {name},\n\nHere are the details of your licence and service level agreement:\n\nClient: {f:client}\nLicence: {f:licence}\nValue: {f:value}\nTerm (months): {f:term_months}\nSigned: {f:signed}\n\nIf anything is not right, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_content_moderation",
+  "title": "Send: content moderation summary",
+  "body": {
+   "subject": "Content moderation summary from {company}",
+   "body": "Hello {name},\n\nHere is the content moderation summary for your digital human:\n\nClient: {f:client}\nContent category: {f:category}\nFlags raised: {f:flags_raised}\nReviewed: {f:reviewed}\n\nIf you have questions about any flag, reply and we will go through it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_conversation_sessions",
+  "title": "Send: conversation usage",
+  "body": {
+   "subject": "Your conversation usage from {company}",
+   "body": "Hello {name},\n\nHere is the conversation usage for your digital human:\n\nClient: {f:client}\nMonth: {f:month}\nSessions: {f:sessions}\nAverage length (minutes): {f:avg_duration_min}\n\nIf these numbers do not match what you see, reply and we will check.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_deepfake_misuse_reports",
+  "title": "Send: misuse and impersonation report",
+  "body": {
+   "subject": "Misuse and impersonation report from {company}",
+   "body": "Hello {name},\n\nHere are the details of the misuse and impersonation report:\n\nReported by: {f:reporter}\nReport category: {f:category}\nCases: {f:cases}\nTakedown done: {f:takedown_done}\n\nIf anything is not right, or you have more to report, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_voice_and_likeness_consents",
+  "title": "Send: voice and likeness consent",
+  "body": {
+   "subject": "Voice and likeness consent from {company}",
+   "body": "Hello {name},\n\nHere is the voice and likeness consent we hold:\n\nTalent: {f:talent}\nUsage scope: {f:usage_scope}\nSigned on: {f:signed_on}\nLicence term (months): {f:licence_term_months}\n\nIf anything here is wrong, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after launch",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for working with {company}. We hope your digital human is answering the way your team expected.\n\nIf an answer, voice or look needs changing, reply any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "A face for your service that is there around the clock",
+   "body": "Hello {name},\n\nWe work with customer service, retail, healthcare front desks and training teams. Book a demo of an AI digital human for your use case.\n\nWhat you get:\n- Speaks your brand: look, voice and answers set to your brand and policies.\n- Multiple languages: serve customers in [your supported languages].\n- Knows your content: connected to your FAQs and documents, with controls on answers.\n- Hand-off to people: passes to staff when a question needs a human.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome a new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Your onboarding plan is attached, with the build steps and who to contact on our team.\n\nTo get started, send us the FAQs and documents your digital human should answer from.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past client",
+  "body": {
+   "subject": "A new look at digital humans?",
+   "body": "Hello {name},\n\nIt has been a while since we last worked together. Here is what is new at {company} in voices, languages and answer controls.\n\nIf you have a new use case in mind, reply and we can talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you for working with us, {name}. Reply here if you need anything for your digital human."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a lead",
+  "body": {
+   "subject": "A digital human for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} builds AI digital humans that answer from your own content and hand off to staff when needed.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on a digital human demo",
+   "body": "Hello {name},\n\nJust following up on my last note about a digital human demo. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "Digital human news from {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nReply if you want to know how any of it fits your setup.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply if you would like to book a demo.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "update",
+  "title": "Weekly update",
+  "body": {
+   "body": "{company}: this week on your digital human build: {summary}."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about your quote?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. We can adjust languages, volumes or features to fit what you need.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your digital human quote",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached and is valid until {valid_until}. It sets out the build, licence and support included.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Demo booked",
+  "body": {
+   "subject": "Your demo with {company} is on {date}",
+   "body": "Hello {name},\n\nYour demo is booked for {date} at {time}. Add it to your calendar with the link below, and use the same link to change it.\n\nIf you can, bring a few real questions your customers ask.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed demo",
+  "body": {
+   "subject": "Sorry we missed you today",
+   "body": "Hello {name},\n\nWe had a demo booked with you at {time} today but did not connect. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}, so your digital human stays up to date with your content. Choose a time here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Meeting reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder, your demo is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: speak to you at {time} today."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "cancel",
+  "title": "Cancellation confirmed",
+  "body": {
+   "subject": "Your plan has been cancelled",
+   "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. We are sorry to see you go. If you have a moment, reply and tell us why.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "failed",
+  "title": "Payment failed",
+  "body": {
+   "subject": "We could not take your payment",
+   "body": "Hello {name},\n\nYour payment for the {plan} plan did not go through. Please update your card here: {link}\n\nIf you think this is a mistake, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "plan_change",
+  "title": "Plan changed",
+  "body": {
+   "subject": "Your {company} plan has changed",
+   "body": "Hi {name},\n\nYour digital human plan with {company} is now {plan} at {amount}.\n\nThank you for staying with us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "renewal",
+  "title": "Renewal notice",
+  "body": {
+   "subject": "Your plan renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. You do not need to do anything.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "trial_ending",
+  "title": "Trial ending",
+  "body": {
+   "subject": "Your trial ends on {end_date}",
+   "body": "Hi {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it carries on at {amount}, and your digital human keeps running without you doing anything.\n\nIf you would rather not continue, you can cancel before then.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Trial ending text",
+  "body": {
+   "body": "{company}: your trial ends in {days} days. Pick a plan to keep your digital human and its data."
+  }
+ }
+]

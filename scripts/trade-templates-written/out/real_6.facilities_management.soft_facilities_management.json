@@ -1,0 +1,401 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for site services",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached and due on {due_date}. It covers the reception, cleaning, post and catering services on your site for the period shown.\n\nYou can pay online with the link below.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Thank you for your payment",
+   "body": "Hello {name},\n\nWe received {amount} on {date} for invoice {invoice_no}. Thank you.\n\nYour balance is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Invoice {invoice_no} due {due_date}",
+   "body": "Hello {name},\n\nJust a reminder that invoice {invoice_no} for {total} for your site services is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this note.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is past due",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today. If the hours or services on it look wrong, reply and our site supervisor will check the timesheets.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice for invoice {invoice_no}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} ({total}) is still unpaid.\n\nIf we do not receive payment within 7 days, we will pause further work and may pass the debt to collection. Please pay now or reply today so we can resolve it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "sms",
+  "key": "rent_due",
+  "title": "Payment due for a site",
+  "body": {
+   "body": "{company}: payment of {amount} for services at {property} is due on {due_date}. Thank you."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this with the site team now.",
+    "Could you send the site name or contract number so I can check?",
+    "Sorry about that. Here is what we will do on site: ...",
+    "Glad that is sorted. Is there anything else the team can help with?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Can we choose only some services? Yes. Pick the services you need, such as reception or cleaning, and add others later.",
+    "What happens if a staff member is off sick? We send cover from [your relief team] so the service carries on.",
+    "How do you price? On staff hours and supplies. The figure is fixed in the proposal.",
+    "Can staff wear our branding? Uniforms can follow [your uniform options].",
+    "How long is the contract? Contracts run for [your contract terms]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "Thanks for contacting {company}. Our office is closed and we will reply when we open at {open_time}. Your on-site supervisor can help with anything urgent today."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Contract renewal",
+  "body": {
+   "subject": "Your site services contract renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour site services contract with {company} renews on {renewal_date}.\n\nIf you want to change service hours, add a service or adjust staffing, reply before then and we will update the contract.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from the {company} team",
+   "body": "Hello {name},\n\nThe whole on-site team at {company} wishes you a very happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How are our site services working for you?",
+   "body": "Hello {name},\n\nWould you take a minute to review the reception, cleaning and support services {company} runs on your site? Other office managers read these reviews, and your words help our team.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_client_service_contracts",
+  "title": "Send: service contract summary",
+  "body": {
+   "subject": "Your service contract summary from {company}",
+   "body": "Hello {name},\n\nHere is a summary of your service contract with us:\n\nClient: {f:party}\nContract: {f:contract}\nContract value: {f:contract_value}\nCommenced: {f:commenced}\nRenewal date: {f:renewal_date}\nBreak notice: {f:break_notice}\nSigned copy held: {f:signed_copy}\nSLA terms: {f:sla_terms}\n\nIf any detail does not match your copy, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a service",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for having our team on your site. We hope the service went as you expected.\n\nIf anything was not right, reply and your supervisor will put it right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "A building that welcomes people and runs smoothly every day",
+   "body": "Hello {name},\n\nWe work with office and building managers who want the daily services handled. Tell us your site and the services you need, and we will send one proposal for reception, cleaning, post and catering.\n\nWhat you get with us:\n- Front of house covered: reception and visitor sign-in staffed for [your service hours], including breaks.\n- Post and deliveries handled: incoming parcels logged and taken to desks.\n- Waste and recycling sorted: bins collected and recycling separated on a set schedule.\n- Kitchen and catering: supplies stocked and catering arranged for meetings.\n- One supervisor on site: a named contact who manages all daily staff.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nWelcome to {company}. Our team will now run the daily services on your site.\n\nAttached you will find your service schedule, your supervisor's name and how to raise a request. For anything urgent, call {phone} at any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed client",
+  "body": {
+   "subject": "Could we help on your site again?",
+   "body": "Hello {name},\n\nIt has been a while since our team worked on your site. If reception cover, cleaning or post handling has become a headache again, we would be glad to help.\n\nReply and we will send a fresh proposal.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "Thanks for having the {company} team on site, {name}. Reply here if anything needs attention."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "Daily site services for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} runs reception, cleaning, post and catering for buildings like yours, with one supervisor managing it all.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on your site services",
+   "body": "Hello {name},\n\nI am following up on my last note about services on your site. If now is not a good time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "arrived",
+  "title": "Team member arrived",
+  "body": {
+   "body": "{company}: {technician} has arrived on site and is starting the service."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "done",
+  "title": "Service done, rate us",
+  "body": {
+   "body": "{company}: today's service is complete. Thank you, {name}. How did we do? {link}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "on_way",
+  "title": "Team member on the way",
+  "body": {
+   "body": "{company}: {technician} is on the way and should be on site around {eta}."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Visit done",
+  "body": {
+   "body": "{company}: today's cleaning at {site} is finished. Photos and notes are in your portal."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "Site services news from {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf you would like any of it on your site, tell your supervisor or reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} from {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply and we will add it to your service schedule.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title} for your site. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. If you want to change the hours or services in it, tell us and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your site services quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached, showing each service and the staff hours behind it. It is valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Service booked",
+  "body": {
+   "subject": "Your service is booked for {date}",
+   "body": "Hello {name},\n\nYour service is booked for {date} at {time}. Our team will report to reception when they arrive.\n\nAdd it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed service",
+  "body": {
+   "subject": "We could not start the service today",
+   "body": "Hello {name},\n\nOur team was booked for {time} today but could not get access to the site. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Service due again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nYour next {service} is due. Book a time that suits your site here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Service reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nTo change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your service is booked for tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: our team will be with you at {time} today."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "cancel",
+  "title": "Plan cancelled",
+  "body": {
+   "subject": "Your services plan has been cancelled",
+   "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. We are sorry to leave your site. If you have a moment, reply and tell us why.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "failed",
+  "title": "Payment failed",
+  "body": {
+   "subject": "Your services payment failed",
+   "body": "Hello {name},\n\nYour payment for the {plan} plan did not go through. Please update your card here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "plan_change",
+  "title": "Plan changed",
+  "body": {
+   "subject": "Your {company} services plan has changed",
+   "body": "Hi {name},\n\nYour services plan with {company} is now {plan} at {amount}.\n\nThank you for staying with us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "renewal",
+  "title": "Renewal notice",
+  "body": {
+   "subject": "Your services plan renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. You do not need to do anything.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "trial_ending",
+  "title": "Trial ending",
+  "body": {
+   "subject": "Your trial ends on {end_date}",
+   "body": "Hi {name},\n\nYour trial of the {plan} plan with {company} ends on {end_date}. After that it carries on at {amount} with no action needed from you.\n\nIf you would rather not continue, you can cancel before then.\n\n{company}"
+  }
+ }
+]

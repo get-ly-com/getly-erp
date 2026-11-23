@@ -1,0 +1,370 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for your feasibility work",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nAttached is invoice {invoice_no} for {total}. It covers the site study, airspace and permit work listed on it, and is due on {due_date}.\n\nYou can pay online with the link below. If a council department or property fund pays, forward it or tell us who to bill.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "We have received your payment",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.\n\nPlease keep this email for your project file."
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Invoice {invoice_no} due on {due_date}",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf it is already approved for payment, thank you, and please ignore this."
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} has passed its due date",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today. If it is waiting on a sign-off, or a line does not match the study, reply and we will help."
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause further work on your site study and may pass the debt to collection. Please pay or contact us now.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this with the consultant on your site now.",
+    "Could you send your project reference or the site address so I can find it?",
+    "Sorry for the delay on this. Here is what we will do: ...",
+    "Good, that is settled. Anything else on the site or the permits?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Is our roof suitable? It depends on the structure and the airspace. We check both in the study.",
+    "How long does approval take? It varies widely. We give you a realistic range for your location.",
+    "What does an air mobility consultation cost? It depends on scope, sites and timeline. After a short call we send a written quote. Typical starting points: [your pricing guide].",
+    "How quickly will you reply? We reply [within 1 working day]. We cover [your area or regions served] and can meet at your site or online."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for getting in touch. We are closed now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Agreement renewal",
+  "body": {
+   "subject": "Your agreement renews {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} for your vertiport or hub project renews on {renewal_date}.\n\nNew sites, a change of scope or a next phase? Reply before then and we will update it."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. We hope you get a day away from planning documents."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How did the site study go?",
+   "body": "Hello {name},\n\nWould you take a minute to review your work with {company}? Planners and property owners read reviews when choosing who to trust with a vertiport study.\n\nThank you."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_airspace_slot_bookings",
+  "title": "Send: airspace slot bookings",
+  "body": {
+   "subject": "Airspace slot bookings from {company}",
+   "body": "Hello {name},\n\nHere are the airspace slot bookings we hold for you:\n\nOperator: {f:operator}\nCorridor: {f:corridor}\nSlot date: {f:slot_date}\nSlots booked: {f:slots_booked}\n\nPlease check these against your flight plan. If anything differs, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_route_approvals",
+  "title": "Send: route approvals",
+  "body": {
+   "subject": "Route approval details from {company}",
+   "body": "Hello {name},\n\nHere is where your route approval stands:\n\nRoute: {f:route}\nAuthority: {f:authority}\nDistance (km): {f:distance_km}\nApproved: {f:approved}\n\nIf any of this does not match what you have from the authority, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_vertiport_operator_agreements",
+  "title": "Send: vertiport and operator agreement",
+  "body": {
+   "subject": "Vertiport agreement details from {company}",
+   "body": "Hello {name},\n\nHere are the main terms we hold for the vertiport and operator agreement:\n\nOperator: {f:operator}\nVertiport: {f:vertiport}\nAnnual landing fees: {f:landing_fees}\nSlots per day: {f:slots}\nTerm end: {f:term_end}\n\nPlease check them against your signed copy. If anything differs, reply and we will correct our record.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a project",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for working with us on your site. We hope the study gave you what you need for the next decision.\n\nIf anything is unclear, reply any time."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Get your site ready for urban air traffic",
+   "body": "Hello {name},\n\nWe work with city planners, airports and property owners considering vertiports or drone delivery hubs. Book a consultation on feasibility.\n\nWhat you get with us:\n- Site feasibility: airspace, noise, structure and access checked for your site.\n- Business case: demand and revenue scenarios with clear assumptions.\n- Rules and permits: what applies in [your jurisdiction] and who to talk to.\n- Operator matching: introductions to operators looking for sites.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Your onboarding plan is attached, with your lead consultant and who to contact for site access.\n\nWe will be in touch to book the first site visit."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past client",
+  "body": {
+   "subject": "An update on air mobility for your site",
+   "body": "Hello {name},\n\nIt has been a while since we last worked on your site. Rules, operators and aircraft have moved on, and {company} has new work to share.\n\nIf you want to look at it again, reply and we will set up a call."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Flight brief",
+  "body": {
+   "body": "{company}: flight {order_no} departs {date} {time} from {airport}. Passports and bags by {cutoff}."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for your time today, {name}. Reply here if you have questions about your site."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A vertiport idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} checks whether sites can host vertiports or drone delivery hubs, from airspace to permits.\n\nWould a short call this week be useful?"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on your site",
+   "body": "Hello {name},\n\nFollowing up on my note about air mobility for your site. If now is not the right time, reply and I will check back later."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "arrived",
+  "title": "Surveyor arrived",
+  "body": {
+   "body": "{company}: {technician} has arrived for your site survey."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "done",
+  "title": "Survey done, rate us",
+  "body": {
+   "body": "{company}: your site survey is done. Thank you, {name}. How did we do? {link}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "on_way",
+  "title": "Surveyor on the way",
+  "body": {
+   "body": "{company}: {technician} is on the way to your site and should arrive around {eta}."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "Air mobility news from {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nReply if you want to talk about what it means for your site."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Reply if you would like to book a consultation."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "update",
+  "title": "Weekly project update",
+  "body": {
+   "body": "{company}: this week on your site study: {summary}."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. We can adjust the sites, studies or phases it covers to fit your plans."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your consultation quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached and valid until {valid_until}. It sets out the studies we would run on your site.\n\nReply or click accept to go ahead."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Consultation confirmed",
+  "body": {
+   "subject": "Your consultation is booked for {date}",
+   "body": "Hello {name},\n\nYour consultation with {company} is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed consultation",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had a consultation booked with you at {time} today. Would you like to choose another time?"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service} for your site. Choose a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Consultation reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your consultation is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: we will see you at {time} today."
+  }
+ }
+]

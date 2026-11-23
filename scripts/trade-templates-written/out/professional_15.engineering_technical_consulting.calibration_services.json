@@ -1,0 +1,363 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Calibration invoice sent",
+  "body": {
+   "subject": "Calibration invoice {invoice_no}",
+   "body": "Hello {name},\n\nPlease find invoice {invoice_no} for {total} for the calibration of your instruments. It is due on {due_date}.\n\nYou can pay online with the link below. Your calibration certificates are sent separately.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against calibration invoice {invoice_no}. Your balance is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA reminder that calibration invoice {invoice_no} for {total} is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today, or reply if there is a query about the instruments listed.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have not received payment for calibration invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause further calibration work for you and may pass the debt to collection.\n\nIf there is a problem, please reply now.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking with the lab now.",
+    "Could you send the instrument asset tag or certificate number so I can check?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Good, that is sorted. Anything else due for calibration?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "Thanks for contacting {company}. The lab is closed now. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Contract renewal coming up",
+  "body": {
+   "subject": "Your calibration contract renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour calibration contract with {company} renews on {renewal_date}.\n\nIf you have added or retired instruments, reply before then and we will update your recall list.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone in the lab at {company} wishes you a happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How was your calibration with us?",
+   "body": "Hello {name},\n\nWould you take a minute to review {company}?\n\nA few words about turnaround, our technicians and how your auditor found the certificates helps other quality managers choose a lab. Thank you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after calibration",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for sending your instruments to {company}. Your certificates show the results, uncertainty and traceability for each one.\n\nIf you have a question about any result, reply any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nThank you for choosing {company}. Attached are our terms, fees and your contact in the lab.\n\nPlease send your instrument list with asset tags and due dates so we can set up your recall schedule.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed client",
+  "body": {
+   "subject": "Instruments due for calibration?",
+   "body": "Hello {name},\n\nIt has been a while since we last calibrated for you. If any gauges, scales or test equipment are coming due, we would be glad to take them on again.\n\nSend your list and we will quote.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for your calibration work with us, {name}. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "Calibration for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} calibrates gauges, scales and test equipment, on site or in our lab.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on calibration",
+   "body": "Hello {name},\n\nI am following up on my last note about calibration. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "News from the lab at {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf instruments are coming due, reply and we will book them in.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nAvailable until {end_date}. Reply with your instrument list to book.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "deadline",
+  "title": "Information needed",
+  "body": {
+   "body": "{company}: we need {document} from you by {date} to calibrate your instruments on time."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Document issue",
+  "body": {
+   "body": "{company}: revision {rev} of {drawing} is issued for {purpose}."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about calibration quote {quote_no}.\n\nIf instruments need adding, or you would prefer on-site or lab work, we can adjust it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your calibration quote from {company}",
+   "body": "Hello {name},\n\nThank you for your instrument list. Your quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to go ahead, and we will book the work.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Calibration booked",
+  "body": {
+   "subject": "Your calibration is booked for {date}",
+   "body": "Hello {name},\n\nYour calibration is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\nPlease have the instruments clean and available.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed calibration visit",
+  "body": {
+   "subject": "We could not calibrate today",
+   "body": "Hello {name},\n\nOur technician was booked for {time} today but the instruments were not available. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Calibration due again",
+  "body": {
+   "subject": "Your next {service} is due",
+   "body": "Dear {name},\n\nYour next {service} is coming due. Book a time here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Calibration reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nPlease have the instruments and their asset tags ready. If you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your calibration visit is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: our technician will be with you at {time} today."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Are you accredited? Our accreditation is [your accreditation and scope].",
+    "How long does it take? On-site visits are booked with you. Lab turnaround is [your turnaround].",
+    "Which instruments do you cover? We calibrate [your instrument types].",
+    "What if an instrument fails? We report it with the results and can quote for adjustment or repair."
+   ]
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_accreditation_scope",
+  "title": "Send: accreditation scope",
+  "body": {
+   "subject": "Our accreditation scope details",
+   "body": "Hello {name},\n\nHere are the details of our accreditation scope, as you asked:\n\nAccreditation body: {f:body}\nExpires on: {f:expires}\nLast assessment: {f:last_assessment}\nCMC changes approved: {f:cmc_changes}\nParameters in scope: {f:parameters}\n\nIf your auditor needs the full schedule, reply and we will send it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_calibration_contracts",
+  "title": "Send: calibration contract and SLA",
+  "body": {
+   "subject": "Your calibration contract summary",
+   "body": "Hello {name},\n\nHere is a summary of your calibration contract:\n\nClient: {f:client}\nService: {f:service}\nTurnaround days: {f:turnaround_days}\nUKAS accredited certificates: {f:ukas}\nRenewal date: {f:renewal_on}\nAnnual value: {f:annual_value}\n\nPlease check it against your copy. Reply if anything differs.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_customer_instrument_custody",
+  "title": "Send: instrument custody record",
+  "body": {
+   "subject": "Your instruments in our lab",
+   "body": "Hello {name},\n\nHere is the custody record for your instruments:\n\nCustomer asset tag: {f:asset_tag}\nClient: {f:client}\nReceived on: {f:received_on}\nCondition on receipt: {f:condition}\nDespatched on: {f:despatched_on}\nInstruments: {f:instruments}\n\nIf the condition on receipt is not what you expected, reply and we will look into it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_instrument_bookings",
+  "title": "Send: calibration booking",
+  "body": {
+   "subject": "Your calibration booking details",
+   "body": "Hello {name},\n\nHere are the details of your calibration booking:\n\nClient: {f:client}\nBooked for: {f:booked_for}\nService: {f:service}\nInstruments: {f:instruments}\nFee quoted: {f:fee}\n\nPlease have the instruments listed ready. Reply if anything needs changing.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_technician_authorisation",
+  "title": "Send: technician authorisation",
+  "body": {
+   "subject": "Technician authorisation details",
+   "body": "Hello {name},\n\nHere are the authorisation details for the technician calibrating your instruments:\n\nTechnician: {f:technician}\nDiscipline: {f:discipline}\nAuthorised: {f:authorised}\nSupervised calibrations: {f:supervised_cals}\n\nReply if your auditor needs further evidence.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Instruments calibrated on time, certificates accepted",
+   "body": "Hello {name},\n\nWe work with quality and maintenance managers whose gauges, scales and test equipment are due for calibration. Send your list and we will quote, with on-site visits to cut downtime.\n\nWhat you get with us:\n- On site where possible: we calibrate [your on-site instrument types] at your site to limit downtime.\n- Traceable certificates: each one shows results, uncertainty and traceability under [your accreditation].\n- Due dates tracked for you: we remind you before each instrument falls due.\n- Out-of-tolerance flagged at once: you hear the same day if an instrument fails, so you can assess affected work.\n\nReply any time if you have a question.\n\n{company}"
+  }
+ }
+]

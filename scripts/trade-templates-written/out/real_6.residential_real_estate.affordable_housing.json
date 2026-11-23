@@ -1,0 +1,434 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice to a resident",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached. It is due on {due_date}.\n\nYou can pay online with the link below. If you are finding it hard to pay, or something on it looks wrong, reply and our team will talk it through with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Thank you, we have your payment",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.\n\nPlease keep this for your records.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Friendly reminder",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf you have already paid, thank you and please ignore this. If money is tight right now, reply early and we will talk about your options.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Overdue reminder",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today if you can. If there is a problem with the invoice, or you need help, reply and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we may pass the debt to collection. Please pay now, or contact us today so we can understand what is happening.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Instalment due",
+  "body": {
+   "body": "{company}: instalment {n} for unit {unit} ({amount}) is due on {due_date}. Reply if you have a question."
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "sms",
+  "key": "rent_due",
+  "title": "Rent reminder",
+  "body": {
+   "body": "{company}: your rent of {amount} for {property} is due on {due_date}. If you are struggling to pay, reply and talk to us."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks for getting in touch. I am looking into this now.",
+    "Could you send your tenancy or application reference so I can check?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Glad that is sorted. Is there anything else we can help with?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Applicant questions",
+  "body": {
+   "replies": [
+    "Who can apply? It depends on [your eligibility rules], such as household income and local connection.",
+    "How long is the wait? Waiting times vary by area and the size of home you need.",
+    "What will I pay each month? It depends on the home. We share the figures when homes are released.",
+    "Can I part-buy and increase my share later? Shared ownership may allow this under [your scheme rules].",
+    "Can I keep a pet? Pets follow [your pet policy]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "Thanks for contacting {company}. We are closed now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Agreement renewal",
+  "body": {
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf your household or circumstances have changed, or you would like to change anything, please reply before then.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How did we do?",
+   "body": "Hello {name},\n\nWould you take a minute to share your experience of applying for a home with {company}? Honest feedback helps other families know what to expect, and helps us make the process clearer.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_damp_and_mould_cases",
+  "title": "Send: damp and mould case",
+  "body": {
+   "subject": "Update on your damp and mould report",
+   "body": "Hello {name},\n\nHere are the details of the damp and mould case for your home:\n\nHome: {f:home}\nSeverity: {f:severity}\nReported on: {f:reported_on}\nDays to fix: {f:days_to_fix}\nResolved: {f:resolved}\n\nIf the problem comes back or anything here is wrong, reply and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_eligibility_assessment",
+  "title": "Send: eligibility assessment",
+  "body": {
+   "subject": "Your eligibility assessment",
+   "body": "Hello {name},\n\nHere is the result of your eligibility assessment:\n\nApplicant: {f:applicant}\nPriority band: {f:band}\nHousehold income: {f:household_income}\nHousehold size: {f:household_size}\nEligible: {f:eligible}\n\nIf your income or household has changed, or a detail is wrong, reply so we can review it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_housing_allocations",
+  "title": "Send: housing offer",
+  "body": {
+   "subject": "Details of your housing offer",
+   "body": "Hello {name},\n\nHere are the details of the home we have allocated to you:\n\nUnit number: {f:unit_no}\nScheme: {f:scheme}\nOffer date: {f:offer_date}\nBedrooms: {f:bedrooms}\n\nPlease reply to let us know whether you want to go ahead, or if anything here is not right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_rent_subsidy_tracking",
+  "title": "Send: rent subsidy",
+  "body": {
+   "subject": "Your rent subsidy details",
+   "body": "Hello {name},\n\nHere are the rent subsidy details on your tenancy:\n\nTenant: {f:tenant}\nSource: {f:source}\nSubsidy received: {f:subsidy}\nMarket rent: {f:market_rent}\n\nIf anything does not match your records, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_repair_appointments",
+  "title": "Send: repair appointment",
+  "body": {
+   "subject": "Your repair appointment",
+   "body": "Hello {name},\n\nHere are the details of your repair appointment:\n\nTenant: {f:tenant}\nAppointment date: {f:appointment}\nRepair: {f:repair}\nSlot: {f:slot}\nVisits booked: {f:visits}\nFixed first visit: {f:first_time_fix}\n\nIf you cannot be home for this slot, reply and we will rearrange it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_shared_ownership_staircasing",
+  "title": "Send: staircasing record",
+  "body": {
+   "subject": "Your shared ownership staircasing",
+   "body": "Hello {name},\n\nHere are the details of your staircasing purchase:\n\nOwner: {f:owner}\nCompletion date: {f:completion_date}\nShare purchased (%): {f:share_bought_pct}\nValuation: {f:valuation}\n\nIf anything does not match your completion papers, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_tenant_data_and_support_consents",
+  "title": "Send: data and support consent",
+  "body": {
+   "subject": "Your data and support consent",
+   "body": "Hello {name},\n\nThis is our record of the consent you gave for us to hold your data and arrange support:\n\nTenant: {f:person}\nConsent type: {f:consent_type}\nDate given: {f:given_on}\nConsent status: {f:consent_status}\nPeople covered: {f:people_covered}\nChannel: {f:channel}\nReview by: {f:review_by}\n\nTo change or withdraw your consent, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after moving in",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for working through the application with us. We hope your new home is right for you and your family.\n\nIf anything is not as expected, reply any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome to an applicant",
+  "body": {
+   "subject": "A home you can afford, with the rules explained",
+   "body": "Hello {name},\n\nThanks for getting in touch. We help people and families who are priced out of the open market. Send us a few details and we will tell you which affordable rent or part-buy schemes you may qualify for.\n\nWhat you get with us:\n- Eligibility explained: the rules for [your schemes] in plain words.\n- One list of documents: know what to prepare before you apply.\n- Release alerts: hear when homes in [your area] become available.\n- Real monthly costs: rent, service charge and any mortgage shown together.\n- Help with the application: our team answers questions as you go.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new resident",
+  "body": {
+   "subject": "Welcome to your new home",
+   "body": "Dear {name},\n\nWelcome to {company}. Attached are your tenancy pack, your deposit protection details and how to report a repair.\n\nFor an emergency, call {phone} at any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Reconnect with a past applicant",
+  "body": {
+   "subject": "Are you still looking for a home?",
+   "body": "Hello {name},\n\nIt has been a while since we last heard from you. New homes have been released since then, and if you are still looking, reply and we will check which schemes you may qualify for now.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you, {name}. We hope you settle in well. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a partner",
+  "body": {
+   "subject": "Affordable homes and {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} provides affordable rent and shared ownership homes, and we work with local organisations to help people find a home they can afford.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Partner follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nJust following up on my last note. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly residents newsletter",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf you have a repair to report or a question about your home, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Home release notice",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis closes on {end_date}. Reply if you would like to apply.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Release text",
+  "body": {
+   "body": "{company}: {offer_title}. Closes {end_date}. Reply to find out more. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Cost breakdown follow-up",
+  "body": {
+   "subject": "Questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. If any of the costs are unclear, reply and we will explain them.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Cost breakdown sent",
+  "body": {
+   "subject": "Your cost breakdown from {company}",
+   "body": "Hello {name},\n\nThank you for your interest. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to go ahead, and we will explain the next steps.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Appointment confirmed",
+  "body": {
+   "subject": "Your appointment is booked for {date}",
+   "body": "Hello {name},\n\nYour appointment with {company} is booked for {date} at {time}.\n\nAdd it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed appointment",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had you booked for {time} today but did not see you. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Choose a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder, day before",
+  "body": {
+   "body": "{company}: reminder, your appointment is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder, 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "cancel",
+  "title": "Plan cancelled",
+  "body": {
+   "subject": "Your {plan} has been cancelled",
+   "body": "Hello {name},\n\nYour {plan} ends on {end_date}. If you have a moment, reply and tell us why.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "failed",
+  "title": "Payment failed",
+  "body": {
+   "subject": "We could not take your payment",
+   "body": "Hello {name},\n\nYour payment for {plan} did not go through. Please update your card here: {link}\n\nIf you need help, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "plan_change",
+  "title": "Plan changed",
+  "body": {
+   "subject": "Your {company} plan has changed",
+   "body": "Hi {name},\n\nYour plan with {company} is now {plan} at {amount}.\n\nThank you for staying with us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "renewal",
+  "title": "Renewal notice",
+  "body": {
+   "subject": "Your {plan} renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour {plan} renews on {renewal_date} for {amount}. You do not need to do anything.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "trial_ending",
+  "title": "Trial ending",
+  "body": {
+   "subject": "Your trial ends on {end_date}",
+   "body": "Hi {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it carries on at {amount}, and you do not need to do anything to keep it.\n\nIf you would rather not continue, you can cancel before then.\n\n{company}"
+  }
+ }
+]

@@ -1,0 +1,343 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for fuel supply",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} covers your recent fuel deliveries. It is due on {due_date}.\n\nYou can pay online with the link below. Reply if you need the delivery notes or site names added for your accounts team.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your account balance is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total} for your fuel deliveries is due on {due_date}. If you have already paid, thank you and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if a delivery or volume on it looks wrong.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have still not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days we will pause further work on your account and may pass the debt to collection.\n\nPlease reply now if there is a problem.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Usage alert",
+  "body": {
+   "body": "{company}: your fuel use this month is {pct}% above normal. Check tanks and lines for faults or leaks."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this with our supply team now.",
+    "Could you send your supply or delivery number so I can check?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Glad that is sorted. Anything else on your deliveries?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Will this fuel void our engine warranty? Check your manufacturer's list of approved fuels. We share the fuel specs so you can confirm.",
+    "What volumes do you supply? From [your minimum delivery] up to bulk supply contracts.",
+    "What does a fuel supply cost? It depends on blend, volumes and contract length. After a short call we send a written quote for your sites. Typical starting points: [your pricing guide].",
+    "How quickly will we hear back? We reply [within 1 working day]. We deliver across [your area or regions served] and can meet in person or online."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "Thanks for your message to {company}. Our office is closed now. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Supply contract renewal",
+  "body": {
+   "subject": "Your supply contract renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour fuel supply agreement with {company} renews on {renewal_date}. If your volumes, blends or delivery sites are changing, reply before then and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company}, from the plant to the drivers, wishes you a happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How are our deliveries working for you?",
+   "body": "Hello {name},\n\nWould you take a minute to say how switching fuel with {company} has gone? A short review helps other fleets and sites decide, and it helps a smaller supplier a lot.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_feedstock_receipts",
+  "title": "Send: feedstock receipt details",
+  "body": {
+   "subject": "Your feedstock receipt from {company}",
+   "body": "Hello {name},\n\nHere are the details of the feedstock we received from you:\n\nSupplier: {f:supplier}\nFeedstock: {f:feedstock}\nTonnes received: {f:tonnes_received}\nMoisture (%): {f:moisture}\n\nIf any figure is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_offtake_agreements",
+  "title": "Send: offtake agreement details",
+  "body": {
+   "subject": "Your offtake agreement details",
+   "body": "Hello {name},\n\nHere are the details of your offtake agreement with us:\n\nBuyer: {f:buyer}\nVolume (m3): {f:volume_cubic_metres}\nPrice: {f:price}\nTerm end: {f:term_end}\nSigned: {f:signed}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_sustainability_certificates",
+  "title": "Send: sustainability certificate details",
+  "body": {
+   "subject": "Your sustainability certificate details",
+   "body": "Hello {name},\n\nHere are the details of the sustainability certificate for your fuel:\n\nCertificate ID: {f:certificate_id}\nScheme: {f:scheme}\nIssued on: {f:issued_on}\nVolume certified (m3): {f:volume_certified_m}\n\nKeep this for your carbon reporting. If anything is wrong, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a delivery",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for your fuel order. We hope the delivery and paperwork were what you expected. If not, reply any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Lower-carbon fuel without changing your engines",
+   "body": "Hello {name},\n\nWe supply fleet managers, plant operators and fuel distributors switching to biodiesel, HVO or bio-ethanol blends. Ask for a supply quote for your volumes to get started.\n\nWhat you get with us:\n- Drop-in options: we explain which blends your engines and equipment can take without changes.\n- Paperwork for your reports: proof of sustainability and origin documents with each delivery.\n- Delivery to your tanks: scheduled or on-demand deliveries across [your delivery area].\n- Price options: fixed or index-linked pricing so you can budget.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new offtaker",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company} as an offtaker. Your onboarding plan and the people to contact for deliveries and documents are attached. Reply with any questions before your first lift.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed offtaker",
+  "body": {
+   "subject": "It has been a while, {name}",
+   "body": "Hello {name},\n\nIt has been a while since your last fuel supply with {company}. Here is what is new in our blends and delivery options. Reply if you would like a fresh quote.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for your fuel order, {name}. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "Lower-carbon fuel for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} supplies biodiesel, HVO and bio-ethanol blends with the sustainability paperwork for your reports. Would a short call this week help you see what your fleet or site could switch to?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on fuel supply",
+   "body": "Hello {name},\n\nI am following up on my note about lower-carbon fuel. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "Fuel news from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nReply if you want to talk about your next deliveries.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply to book a delivery.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "update",
+  "title": "Weekly plant update",
+  "body": {
+   "body": "{company}: this week at the plant: {summary}."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had questions about quote {quote_no}. We can change the blend, volumes or delivery pattern to fit what you need.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your fuel supply quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Your fuel supply quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Delivery booked",
+  "body": {
+   "subject": "Your fuel delivery is booked for {date}",
+   "body": "Hello {name},\n\nYour fuel delivery is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\nPlease make sure the tank is accessible for our driver.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed delivery slot",
+  "body": {
+   "subject": "About your delivery today",
+   "body": "Hello {name},\n\nWe had a delivery booked with you for {time} today and missed you. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Pick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Delivery reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your fuel delivery is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: our driver is due with you at {time} today."
+  }
+ }
+]

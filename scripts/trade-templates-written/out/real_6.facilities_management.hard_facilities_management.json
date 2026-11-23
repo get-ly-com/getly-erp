@@ -1,0 +1,391 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for planned and reactive maintenance",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached, due on {due_date}. It lists the planned maintenance tasks and any reactive callouts for the period.\n\nYou can pay online with the link below. Service records and certificates for this work are in your portal.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "We have received your payment",
+   "body": "Hello {name},\n\nThank you. {amount} reached us on {date} against invoice {invoice_no}.\n\nYour account balance is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Invoice {invoice_no} falls due on {due_date}",
+   "body": "Hello {name},\n\nThis is a reminder that invoice {invoice_no} for {total}, covering maintenance of your plant and building systems, is due on {due_date}.\n\nIf it is already paid, thank you, and please disregard this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Overdue: invoice {invoice_no}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date}. It is now {days_overdue} days overdue.\n\nPlease pay today. If your purchase order or cost code is missing from the invoice, reply and we will reissue it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice on invoice {invoice_no}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} ({total}) remains unpaid.\n\nUnless it is paid within 7 days, we will pause further work on your contract and may pass the debt to collection. Please pay now or call us today if there is a dispute.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "sms",
+  "key": "rent_due",
+  "title": "Payment due for a site",
+  "body": {
+   "body": "{company}: {amount} for {property} is due on {due_date}. Thank you."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now.",
+    "Could you send the job number or the asset reference so I can check the record?",
+    "Sorry this plant item is giving you trouble. Here is what we will do: ...",
+    "Good, that is back in service. Is there anything else on site we should look at?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Can you take over mid-contract? Yes. We plan the handover with your current providers so no tests are missed.",
+    "Do you use subcontractors? Specialist work such as [your specialist trades] may be subcontracted. We manage it and keep the records.",
+    "What does it cost? It depends on the assets on site and the scope. The price is fixed in our proposal.",
+    "Which regions do you cover? We cover sites across [your service area].",
+    "How are your engineers qualified? Our engineers hold [your qualifications]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "Thanks for your message to {company}. Our office opens at {open_time} and we will reply then. For a breakdown or safety issue, call our reactive line."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Contract renewal",
+  "body": {
+   "subject": "Your hard FM contract renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour maintenance contract with {company} renews on {renewal_date}.\n\nIf assets have been added or removed, or you want to change the planned maintenance schedule, reply before then and we will update the asset register and the contract.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday, {name}",
+   "body": "Hello {name},\n\nThe engineering team at {company} wishes you a happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "Would you review our engineering service?",
+   "body": "Hello {name},\n\nIf you have a minute, would you write a short review of how {company} maintains your building systems? Facilities managers read these when choosing a contractor, so it makes a real difference.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a job",
+  "body": {
+   "subject": "Thanks from {company}",
+   "body": "Hello {name},\n\nThank you for the job. The service record has been updated and any certificates are in your portal.\n\nIf something is not working as it should, reply and we will send an engineer back.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Every system in your building tested, logged and running",
+   "body": "Hello {name},\n\nWe work with property and facilities managers who are responsible for plant and compliance. Book an audit and you get one schedule for electrical, mechanical, fire and water systems.\n\nWhat you get with us:\n- An asset register: every plant item recorded with location, condition and service dates.\n- Planned maintenance on schedule: tests and services done to [your maintenance standard].\n- Certificates in one place: fire, electrical, water and gas records stored and shared with you.\n- Reactive cover: breakdowns handled at [your response times].\n- Lifecycle planning: replacement forecasts so capital spend does not catch you out.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nWelcome to {company}. We are now responsible for maintaining the plant and building systems on your site.\n\nAttached are your asset register, the planned maintenance schedule and how to report a fault. For a breakdown or safety issue, call {phone} at any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed client",
+  "body": {
+   "subject": "Are your building systems still on schedule?",
+   "body": "Hello {name},\n\nIt has been a while since we last maintained your site. Statutory tests and services come round quickly, and gaps in the records are hard to explain to an insurer.\n\nIf you would like us to audit the site again, reply and we will book it in.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "Thanks for the job, {name}. The service record is updated. Reply to {company} here if anything is not right."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "Plant and compliance at {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} maintains electrical, mechanical, fire and water systems for sites like yours, with every test logged and every certificate in one place.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on maintenance at your site",
+   "body": "Hello {name},\n\nI am following up on my earlier note. If now is not the right time to review your maintenance contract, reply and tell me when to check back.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "arrived",
+  "title": "Engineer arrived",
+  "body": {
+   "body": "{company}: {technician} has arrived on site and is signing in for the job."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "done",
+  "title": "Job done, rate us",
+  "body": {
+   "body": "{company}: the job is complete and the service record is updated. Thank you, {name}. How did we do? {link}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "on_way",
+  "title": "Engineer on the way",
+  "body": {
+   "body": "{company}: {technician} is on the way to your site and should arrive around {eta}."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Visit done",
+  "body": {
+   "body": "{company}: the maintenance visit at {site} is finished. Test results and notes are in your portal."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "Engineering and compliance news from {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf any of this affects the systems on your site, reply and we will talk you through it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} from {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Reply and we will schedule it around your planned maintenance.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title} for your site. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions on quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. If you need the asset list or scope adjusted, tell us and we will revise it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your maintenance quote from {company}",
+   "body": "Hello {name},\n\nThank you for the chance to quote. Quote {quote_no} for {total} is attached, with the assets and tasks it covers. It is valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Visit confirmed",
+  "body": {
+   "subject": "Engineer visit booked for {date}",
+   "body": "Hello {name},\n\nOur engineer is booked to attend on {date} at {time}. Please arrange access to the plant rooms and any isolations needed.\n\nAdd it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed visit",
+  "body": {
+   "subject": "We could not complete today's visit",
+   "body": "Hello {name},\n\nOur engineer was booked for {time} today but could not get access to site. Would you like to book another time so the work stays on schedule?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Planned task due",
+  "body": {
+   "subject": "{service} due at your site",
+   "body": "Dear {name},\n\nYour next {service} is due. Book a time that works for your site here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Visit reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. If it needs a shutdown or isolation, please let your occupants know in advance.\n\nTo change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your engineer visit is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: our engineer will be on site at {time} today."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "cancel",
+  "title": "Plan cancelled",
+  "body": {
+   "subject": "Your maintenance plan is cancelled",
+   "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. If you have a moment, reply and tell us why you are leaving.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "failed",
+  "title": "Payment failed",
+  "body": {
+   "subject": "Your plan payment did not go through",
+   "body": "Hello {name},\n\nWe could not take your payment for the {plan} plan. Please update your card here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "plan_change",
+  "title": "Plan changed",
+  "body": {
+   "subject": "Your {company} plan has been updated",
+   "body": "Hi {name},\n\nYour maintenance plan with {company} is now {plan} at {amount}.\n\nThank you for staying with us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "renewal",
+  "title": "Renewal notice",
+  "body": {
+   "subject": "Your plan renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. There is nothing you need to do.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "trial_ending",
+  "title": "Trial ending",
+  "body": {
+   "subject": "Your trial ends on {end_date}",
+   "body": "Hi {name},\n\nYour trial of the {plan} plan with {company} ends on {end_date}. After that it continues at {amount}, and you do not need to do anything to keep it.\n\nIf you would rather not continue, you can cancel before then.\n\n{company}"
+  }
+ }
+]

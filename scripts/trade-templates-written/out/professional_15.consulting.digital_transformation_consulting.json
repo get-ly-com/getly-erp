@@ -1,0 +1,413 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for transformation work",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for this stage of your digital programme, such as process mapping, tool selection or rollout support. It is due on {due_date}.\n\nYou can pay online with the link below.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe received {amount} on {date} for invoice {invoice_no}. Your balance with us is now {balance}.\n\nThank you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf it is already approved for payment, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today. If the invoice does not match the milestone you expected, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} ({total}) is still unpaid.\n\nUnless it is paid within 7 days we will pause further work on the programme and may pass the debt to collection. Please reply now if something is wrong.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now.",
+    "Could you send your engagement number so I can check the right programme?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Good, that is sorted. Anything else on the rollout?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Do you sell software? [Your position on vendor partnerships]. We tell you openly before any recommendation.",
+    "How long does an assessment take? Usually [your timeline], depending on the size of the business.",
+    "Will this disrupt operations? We plan changes in phases to limit disruption to your team.",
+    "Can you manage the rollout? Yes, or we can support your internal team to run it."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. We are closed now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Programme support renewal",
+  "body": {
+   "subject": "Your programme support renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour digital programme support with {company} renews on {renewal_date}.\n\nIf the roadmap has moved on and you need different support, reply before then.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. No spreadsheets today.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "Would you review our work?",
+   "body": "Hello {name},\n\nWould you take a minute to write a short review of working with {company}?\n\nOther leaders planning a move off spreadsheets read these, and an honest word from you helps us a lot.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_adoption_tracking",
+  "title": "Send: adoption figures",
+  "body": {
+   "subject": "Adoption update: {f:tool}",
+   "body": "Hello {name},\n\nHere is how the team is taking up one of the new tools:\n\nTool: {f:tool}\nMeasured on: {f:measured_on}\nLicensed users: {f:licensed_users}\nActive users: {f:active_users}\n\nIf use is low in one team, we can plan a follow-up session with them.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_benefits_tracking",
+  "title": "Send: benefit realised",
+  "body": {
+   "subject": "Benefit update: {f:initiative}",
+   "body": "Hello {name},\n\nHere is the latest on a benefit from the programme:\n\nInitiative: {f:initiative}\nBenefit type: {f:benefit}\nValue realised: {f:value}\nMeasured on: {f:measured_on}\nChecked by finance: {f:validated}\n\nReply if your finance team sees a different figure.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_change_champions",
+  "title": "Send: champion activity",
+  "body": {
+   "subject": "Change champion update: {f:champion}",
+   "body": "Hello {name},\n\nHere is what one of your change champions has done so far:\n\nChampion: {f:champion}\nDepartment: {f:department}\nSessions run: {f:sessions_run}\nPeople trained: {f:people_trained}\n\nPlease pass on our thanks. Champions make the biggest difference to adoption.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_change_requests",
+  "title": "Send: change request",
+  "body": {
+   "subject": "Change request on your programme",
+   "body": "Hello {name},\n\nHere is the change request for the programme:\n\nRequested by: {f:requested_by}\nChange requested: {f:request}\nDecision: {f:decision}\nEffect on fees: {f:fee_impact}\nEffect on days: {f:days_impact}\n\nReply to approve, or tell us what to change.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_confidentiality_agreements",
+  "title": "Send: confidentiality agreement",
+  "body": {
+   "subject": "Your confidentiality agreement with {company}",
+   "body": "Hello {name},\n\nHere are the details of the confidentiality agreement covering your systems and process data:\n\nCounterparty: {f:counterparty}\nScope: {f:scope}\nData returned at the end: {f:data_returned}\nSigned on: {f:signed_on}\nTerm in months: {f:term_months}\n\nReply if anything differs from your copy.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_consultant_certifications",
+  "title": "Send: consultant certification",
+  "body": {
+   "subject": "Certification for {f:consultant}",
+   "body": "Hello {name},\n\nHere are the platform credentials of the consultant on your programme:\n\nConsultant: {f:consultant}\nPlatform: {f:platform}\nCertification: {f:certification}\nExpires on: {f:expires_on}\nExam cost: {f:exam_cost}\n\nReply if you need a copy of the certificate.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_digital_maturity",
+  "title": "Send: maturity assessment",
+  "body": {
+   "subject": "Digital maturity: {f:capability}",
+   "body": "Hello {name},\n\nHere is where one capability stands today:\n\nCapability: {f:capability}\nCurrent level: {f:current_level}\nTarget level: {f:target_level}\nGap: {f:gap_notes}\n\nWe will use this to set the order of the roadmap.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_initiative_roadmap",
+  "title": "Send: roadmap item",
+  "body": {
+   "subject": "Roadmap: {f:initiative}",
+   "body": "Hello {name},\n\nHere is one item from your roadmap:\n\nInitiative: {f:initiative}\nQuarter: {f:quarter}\nBudget: {f:budget}\nStatus: {f:status}\n\nReply if the timing needs to move around other work.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_migration_dpias",
+  "title": "Send: data migration assessment",
+  "body": {
+   "subject": "Data protection check: {f:system}",
+   "body": "Hello {name},\n\nHere is the data protection impact assessment for a system we are migrating:\n\nSystem migrated: {f:system}\nPersonal data types: {f:personal_data}\nRecords migrated: {f:records_migrated}\nAssessed on: {f:assessed_on}\nDPIA outcome: {f:dpia_outcome}\nSigned off by your DPO: {f:dpo_signed_off}\n\nKeep this with your data protection records.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_programme_contracts",
+  "title": "Send: programme contract terms",
+  "body": {
+   "subject": "Your programme contract with {company}",
+   "body": "Hello {name},\n\nHere are the main terms of your programme contract:\n\nClient: {f:client}\nContract: {f:contract}\nContract value: {f:contract_value}\nMilestone payments: {f:milestone_payments}\nService credits apply: {f:service_credits}\nRenewal date: {f:renewal_on}\n\nPlease check these against your signed copy and reply if anything differs.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after the programme",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for working with us on your digital programme. We hope the team is spending less time re-keying data.\n\nIf adoption dips or a new need comes up, reply any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Stop running the company on spreadsheets",
+   "body": "Hello {name},\n\nWe work with operations and finance leaders whose teams re-key data between systems every day. We map your processes and plan a realistic move to connected tools.\n\nWhat you get with us:\n- Process map first: we document how work really flows before choosing any tool.\n- Vendor-neutral advice: options compared against your needs, not a sales target.\n- A phased roadmap: changes in stages the team can absorb.\n- Adoption support: training and follow-up so new tools are used.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nThank you for instructing {company}. Our engagement letter, fees and the team working with you are attached.\n\nNext, we will book process mapping sessions with the people who do the work day to day.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past client",
+  "body": {
+   "subject": "How are the new tools working?",
+   "body": "Hello {name},\n\nIt has been a while since we finished the last phase together. We would like to hear how the tools are being used.\n\nIf you are ready for the next stage of the roadmap, reply and we can talk.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you for the programme, {name}. Reply here if the team needs help with the new tools."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a prospect",
+  "body": {
+   "subject": "A thought for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} helps teams stop re-keying data by mapping how work flows and planning a move to connected tools.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Prospect follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nFollowing up on my last note. If the timing is wrong, reply and I will check back next quarter.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "Digital notes from {company}",
+   "body": "Hello {name},\n\nThis month at {company}: {news}.\n\nIf any of it fits your roadmap, reply and we will talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} from {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nAvailable until {end_date}. Reply to find out more.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Until {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "deadline",
+  "title": "Deadline reminder",
+  "body": {
+   "body": "{company}: we need {document} from you by {date} to keep the rollout on schedule."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Weekly status text",
+  "body": {
+   "body": "{company}: this week on your digital programme: {summary}."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Proposal follow-up",
+  "body": {
+   "subject": "Any questions on proposal {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check if you had questions on proposal {quote_no}.\n\nWe can change the phases or what is in scope. Reply and we will adjust it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Proposal sent",
+  "body": {
+   "subject": "Your proposal from {company}",
+   "body": "Hello {name},\n\nThank you for your time. Proposal {quote_no} for {total} is attached and is valid until {valid_until}.\n\nIt sets out the phases, deliverables and team. Reply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Session booked",
+  "body": {
+   "subject": "Your session is booked for {date}",
+   "body": "Hello {name},\n\nYour session is booked for {date} at {time}.\n\nAdd it to your calendar with the link below. Use the same link to change it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed session",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had a session booked with you at {time} today. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service} and review progress on the roadmap.\n\nPick a time here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Session reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your programme session is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today."
+  }
+ }
+]

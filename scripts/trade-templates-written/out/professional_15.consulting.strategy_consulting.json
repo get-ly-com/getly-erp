@@ -1,0 +1,403 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for strategy work",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for the strategy work in this stage, as set out in our engagement letter. It is due on {due_date}.\n\nYou can pay online with the link below. If your finance team needs a purchase order on it, reply and we will reissue it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Payment received: invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} for invoice {invoice_no}. Your balance with us is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Invoice {invoice_no} falls due on {due_date}",
+   "body": "Hello {name},\n\nJust a note that invoice {invoice_no} for {total} falls due on {due_date}.\n\nIf payment is already on its way, thank you and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no}: {days_overdue} days overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease arrange payment today. If you have a query about the invoice, reply and we will deal with it straight away.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} ({total}) is still unpaid.\n\nUnless it is paid within 7 days we will pause further work on the strategy project and may pass the debt to collection. If something is holding it up, please reply now so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this now.",
+    "Could you send me the engagement number so I look at the right project?",
+    "Sorry for the confusion. Here is what we will do: ...",
+    "Good, that is settled. Anything else before the next workshop?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "How long does a strategy project take? Typically [your timeline], from the first interviews to a plan your team signs off.",
+    "Do you do market research? Yes. We size markets and profile competitors as part of testing each option.",
+    "What does strategy work cost? [Your fee basis: fixed project fee or per workshop], agreed in writing before we start.",
+    "Do you stay for delivery? If you want us to, we offer quarterly check-ins on progress against the plan."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for getting in touch. We are out of the office and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Quarterly support renewal",
+  "body": {
+   "subject": "Your strategy support renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour ongoing strategy support with {company} renews on {renewal_date}.\n\nIf your priorities have shifted and you want to change what the check-ins cover, reply before then.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday, {name}",
+   "body": "Hello {name},\n\nAll of us at {company} wish you a very happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "A short review of our strategy work?",
+   "body": "Hello {name},\n\nNow the plan is signed off, would you write a few lines about working with {company}?\n\nBoards choosing a strategy adviser read these closely. A frank review from you would help us a great deal.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_clean_team_protocols",
+  "title": "Send: clean team protocol",
+  "body": {
+   "subject": "Clean team protocol for {f:project_codename}",
+   "body": "Hello {name},\n\nHere is our record of the clean team and data room arrangements:\n\nProject codename: {f:project_codename}\nData room: {f:data_room}\nClean team members: {f:clean_team_members}\nCompetitively sensitive data held: {f:competitively_sensitive}\nProtocol signed on: {f:protocol_signed_on}\nData destroyed on: {f:destroyed_on}\n\nPlease check this against your counsel's copy and reply if anything differs.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_competitor_profiles",
+  "title": "Send: competitor profile",
+  "body": {
+   "subject": "Competitor profile: {f:competitor}",
+   "body": "Hello {name},\n\nHere is the summary of our competitor profile:\n\nCompetitor: {f:competitor}\nThreat level: {f:threat_level}\nRevenue estimate: {f:revenue_estimate}\nMarket share percent: {f:market_share_pct}\nStrengths: {f:strengths}\n\nThese are estimates from the sources we used. If your team knows something different, reply and we will update the profile.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_confidentiality_agreements",
+  "title": "Send: NDA details",
+  "body": {
+   "subject": "Your NDA with {company}",
+   "body": "Hello {name},\n\nHere are the terms of the non-disclosure agreement covering the strategy work:\n\nCounterparty: {f:counterparty}\nScope: {f:scope}\nData returned at the end: {f:data_returned}\nSigned on: {f:signed_on}\nTerm in months: {f:term_months}\n\nPlease check these against your copy and reply if anything differs.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_engagement_letters",
+  "title": "Send: engagement letter terms",
+  "body": {
+   "subject": "Your engagement letter with {company}",
+   "body": "Hello {name},\n\nHere are the main terms of our engagement letter:\n\nClient: {f:client}\nType of work: {f:case_type}\nBase fee: {f:fee}\nSuccess fee terms: {f:success_fee_terms}\nLiability cap agreed: {f:liability_cap}\nSigned on: {f:signed_on}\n\nPlease check these against your signed copy and reply if anything differs.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_expert_calls",
+  "title": "Send: expert call record",
+  "body": {
+   "subject": "Expert call on {f:topic}",
+   "body": "Hello {name},\n\nHere is our record of the expert call held for your project:\n\nExpert: {f:expert}\nNetwork: {f:network}\nCompliance cleared: {f:compliance_cleared}\nTopic: {f:topic}\nLength in minutes: {f:minutes}\n\nWe will fold what we learned into the option analysis. Reply if you want the call notes.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_market_sizing",
+  "title": "Send: market sizing",
+  "body": {
+   "subject": "Market sizing: {f:segment}, {f:region}",
+   "body": "Hello {name},\n\nHere is our market sizing for one of the segments we are testing:\n\nSegment: {f:segment}\nRegion: {f:region}\nSource: {f:source}\nMarket size: {f:market_size}\nGrowth rate percent: {f:growth_rate_pct}\n\nIf your own sales data points another way, reply and we will look at it together.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_steerco_meetings",
+  "title": "Send: steering committee note",
+  "body": {
+   "subject": "Steering committee held on {f:held_on}",
+   "body": "Hello {name},\n\nHere is our note of the steering committee:\n\nClient: {f:client}\nHeld on: {f:held_on}\nExecutives present: {f:attendees}\nMain decision: {f:decision}\nAll decisions taken: {f:decisions}\nActions agreed: {f:actions}\n\nIf we have recorded anything wrongly, reply before the next meeting.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_strategic_options",
+  "title": "Send: strategic option",
+  "body": {
+   "subject": "Strategic option: {f:option}",
+   "body": "Hello {name},\n\nHere is where one of the strategic options stands:\n\nOption: {f:option}\nInvestment required: {f:investment_required}\nNPV estimate: {f:npv_estimate}\nMain risk: {f:risk}\nRecommended: {f:recommended}\n\nWe will walk the board through all options together. Reply with any questions before then.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_workshop_sessions",
+  "title": "Send: workshop summary",
+  "body": {
+   "subject": "Summary of {f:workshop_title}",
+   "body": "Hello {name},\n\nThank you for the workshop. Here is the summary:\n\nWorkshop: {f:workshop_title}\nDate: {f:date}\nParticipants: {f:participants}\nDecisions made: {f:decisions_made}\n\nIf a decision is not as you remember it, reply and we will correct the record.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after the project",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for the work on your strategy. We hope the plan gives your team a clear direction.\n\nIf questions come up as you put it into action, reply any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "A strategy your whole team can say in one sentence",
+   "body": "Hello {name},\n\nWe work with owners and boards deciding where to grow next: new markets, new products or acquisitions. We test the options with real data and agree a plan.\n\nWhat you get with us:\n- Options tested with data: market size, competitors and your strengths checked for each route.\n- Choices made plain: what you will do and what you will stop doing.\n- A plan tied to budget: initiatives with owners, timing and money.\n- Quarterly check-ins: progress reviewed and the plan adjusted.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nThank you for instructing {company} on your strategy work. Our engagement letter, fees and the names of the team are attached.\n\nNext, we will send a list of the people we would like to interview and the data we need to start.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past client",
+  "body": {
+   "subject": "How is the strategy holding up?",
+   "body": "Hello {name},\n\nIt has been a while since we built your plan together. Markets move, and we would like to hear how it is going.\n\nIf you are weighing a new market, product or deal, reply and we can talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you for the strategy project, {name}. Reply here if questions come up as you roll out the plan."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a prospect",
+  "body": {
+   "subject": "An idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} helps owners and boards test growth options like this with real data before committing money.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Prospect follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nA quick follow-up on my last note. If the timing is not right, reply and I will get back in touch later in the year.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "Strategy notes from {company}",
+   "body": "Hello {name},\n\nThis month at {company}: {news}.\n\nIf any of it touches a decision your board is facing, reply and we can talk.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} from {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nAvailable until {end_date}. Reply to find out more.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}, until {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "deadline",
+  "title": "Deadline reminder",
+  "body": {
+   "body": "{company}: please send {document} by {date} so the strategy work stays on track."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Weekly status text",
+  "body": {
+   "body": "{company}: this week on your strategy project: {summary}."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Proposal follow-up",
+  "body": {
+   "subject": "Questions on proposal {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to see whether you or the board have questions on proposal {quote_no}.\n\nWe can change the scope or the number of workshops to fit. Reply and we will talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Proposal sent",
+  "body": {
+   "subject": "Your strategy proposal from {company}",
+   "body": "Hello {name},\n\nThank you for your time. Proposal {quote_no} for {total} is attached and is valid until {valid_until}.\n\nIt covers the questions we will answer, the stages and the team. Reply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Workshop booked",
+  "body": {
+   "subject": "Your session is booked for {date}",
+   "body": "Hello {name},\n\nYour session is booked for {date} at {time}.\n\nAdd it to your calendar with the link below. Use the same link if you need to move it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed session",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe were due to meet at {time} today. Shall we find another time?\n\nReply and we will offer some slots.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time for your next {service} to review progress on the plan.\n\nChoose a time here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Session reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to move or cancel it, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your strategy session is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: looking forward to seeing you at {time} today."
+  }
+ }
+]

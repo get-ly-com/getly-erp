@@ -1,0 +1,373 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for research work",
+  "body": {
+   "subject": "Invoice {invoice_no} for your research project",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} covers the research work completed on your project to date. It is due on {due_date}.\n\nYou can pay online with the link below. If you need it split for a grant claim or a PO added, reply and we will reissue it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} for your research project is due on {due_date}.\n\nIf it has already been paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today, or reply if the invoice does not match the agreed work plan.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days we will pause further research work and may pass the debt to collection. Reply today if there is a problem we should know about.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking with the project engineers now.",
+    "Could you send the project name or order number so I can check?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Good, that is sorted. Anything else on the project?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Who owns the results? That is set in the contract, normally [your IP terms].",
+    "Can you help with grant funding? We can help with [your grant support].",
+    "How long do projects run? From weeks to months, depending on the scope.",
+    "Will you sign an NDA? Yes, before any detailed discussion."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. We are closed now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Research agreement renewal",
+  "body": {
+   "subject": "Your research agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour research agreement with {company} renews on {renewal_date}.\n\nIf the work plan, trials or IP terms need to change, reply before then and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company}, from the lab to the pilot plant, wishes you a happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "Did our research help your production?",
+   "body": "Hello {name},\n\nWould you write a short review of {company}? Other manufacturers want to know whether the results were something their team could actually apply.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_grant_claims",
+  "title": "Send: grant claim",
+  "body": {
+   "subject": "Grant claim details from {company}",
+   "body": "Hello {name},\n\nHere are the details of the grant claim for your project:\n\nFunder: {f:funder}\nPeriod: {f:period}\nApproved: {f:approved}\nAmount claimed: {f:claimed}\n\nIf anything does not match your records, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_patent_filings",
+  "title": "Send: patent filing",
+  "body": {
+   "subject": "Patent filing details from {company}",
+   "body": "Hello {name},\n\nHere are the details of the patent filing from your project:\n\nTitle: {f:title}\nStatus: {f:status}\nFiled on: {f:filed_on}\nCountries: {f:countries}\n\nReply if anything is not right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_pilot_batch_retention",
+  "title": "Send: pilot batch trace",
+  "body": {
+   "subject": "Pilot batch and retained samples from {company}",
+   "body": "Hello {name},\n\nHere is the trace record for your pilot batch:\n\nBatch: {f:batch}\nRaw material lots used: {f:raw_material_lots}\nSamples retained: {f:samples_retained}\nSent to sponsor: {f:sent_to_sponsor}\nRetain until: {f:retain_until}\n\nIf you need more retained samples sent, reply and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_pilot_emissions_waste",
+  "title": "Send: pilot plant emissions and waste",
+  "body": {
+   "subject": "Pilot trial emissions and waste record",
+   "body": "Hello {name},\n\nHere is the emissions and waste record for your pilot trial:\n\nTrial: {f:trial}\nStream: {f:stream}\nDisposal route: {f:route}\nWithin permit or consent limit: {f:consent_limit_met}\nRecorded on: {f:recorded_on}\nQuantity kg: {f:kg}\n\nReply if you have a question about it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_pilot_plant_competence",
+  "title": "Send: pilot plant operator competence",
+  "body": {
+   "subject": "Pilot plant operator record from {company}",
+   "body": "Hello {name},\n\nHere is the competence record for the operator on your trial:\n\nOperator: {f:operator}\nUnit: {f:unit}\nAuthorised permit issuer: {f:permit_issuer}\nSigned off on: {f:signed_off_on}\nSupervised runs: {f:supervised_runs}\n\nReply if you need anything else for your file.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_research_contracts",
+  "title": "Send: research contract and IP terms",
+  "body": {
+   "subject": "Your research contract and IP terms",
+   "body": "Hello {name},\n\nHere is a summary of your research contract:\n\nIndustrial sponsor: {f:sponsor}\nAgreement: {f:agreement}\nForeground IP owner: {f:ip_owner}\nSigned on: {f:signed_on}\nValue: {f:value}\n\nIf any of this is wrong, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a project",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for working with us on this project. We hope the results are ones your team can take onto the production line.\n\nIf you have questions about the report or the trial data, reply any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Solve the technical problem holding your production back",
+   "body": "Hello {name},\n\nWe work with manufacturers who have a process, material or product problem their own team cannot crack. We research it with you and hand over results you can apply.\n\nWhat you can expect:\n- Projects framed around a production outcome.\n- Trials on your own equipment where it matters.\n- IP ownership agreed before work starts.\n- Help identifying [your research grant schemes].\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nThank you for choosing {company}. Our research agreement, fees and the team working on your project are attached.\n\nWe will be in touch to agree the work plan and the first trial.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed client",
+  "body": {
+   "subject": "A new problem on the production line?",
+   "body": "Hello {name},\n\nIt has been a while since our last project together. If a process, material or product problem is slowing your team down, we would be glad to look at it.\n\nReply with a short outline and we will suggest how to approach it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Results ready",
+  "body": {
+   "body": "{company}: your research results are ready. View them securely here: {link}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for working with us on your project, {name}. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} runs applied research with manufacturers on process, material and product problems, with IP terms agreed up front.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nFollowing up on my last note about industrial research. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "Research news from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nReply if you would like to talk about how it could apply to your plant.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Reply with your problem and we will send a proposal.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "deadline",
+  "title": "Deadline reminder",
+  "body": {
+   "body": "{company}: we need {document} from you by {date} to keep your project on schedule."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Proposal follow-up",
+  "body": {
+   "subject": "Any questions about your proposal?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about proposal {quote_no}. If the scope, trials or timeline need changing, tell me and I will adjust it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Proposal sent",
+  "body": {
+   "subject": "Your research proposal from {company}",
+   "body": "Hello {name},\n\nThank you for the outline. Proposal {quote_no} for {total} is attached and is valid until {valid_until}. It sets out the work plan, trials and IP terms.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Meeting booked",
+  "body": {
+   "subject": "Your meeting is booked for {date}",
+   "body": "Hello {name},\n\nOur meeting is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed meeting",
+  "body": {
+   "subject": "Sorry we missed you today",
+   "body": "Hello {name},\n\nWe had a meeting booked for {time} today. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nYour next {service} is coming up. Book a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder, our meeting is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today."
+  }
+ }
+]

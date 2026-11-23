@@ -1,0 +1,353 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for your equipment and support",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached. It covers the assessment, devices or support listed on it, and payment is due by {due_date}.\n\nYou can pay online with the link below. If a funder or care team pays for you, please forward this to them or tell us where to send it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nWe received {amount} on {date} for invoice {invoice_no}. Your balance is now {balance}.\n\nThere is nothing more you need to do.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Invoice due soon",
+  "body": {
+   "subject": "Invoice {invoice_no} is due {due_date}",
+   "body": "Hello {name},\n\nA gentle reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf it has already been paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today, or reply if there is a problem with the invoice or your funding.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause further work and may pass the debt to collection. Please pay or contact us now so we can find a way forward.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this for you now.",
+    "Could you send your reference number, or the name of the person the device is for, so I can check?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Good, that is sorted. Is there anything else we can help with?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Is the assessment free? See [your assessment fee]. We always tell you any cost before you book.",
+    "Do you visit people at home? Yes, in [your area served].",
+    "What does an assessment cost? It depends on the needs, the devices to try and the visits required. After a short call we send a written quote. Typical starting points: [your pricing guide].",
+    "How quickly do you reply? We reply [within 1 working day]. We work in [your area or regions served] and can meet at home, at work or online."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. We are closed now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Support agreement renewal",
+  "body": {
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour support agreement with {company} renews on {renewal_date}.\n\nIf your needs or your equipment have changed, reply before then and we will update it with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a very happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How is your new equipment working?",
+   "body": "Hello {name},\n\nWould you take a minute to write a short review of {company}? Hearing how the assessment and your device worked for you helps other people and families choose.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_client_consent_data_sharing",
+  "title": "Send: consent and data sharing record",
+  "body": {
+   "subject": "Your consent and data sharing record from {company}",
+   "body": "Hello {name},\n\nHere is the consent we hold for sharing information about your care:\n\nClient: {f:client}\nConsent: {f:consent}\nCarer or advocate: {f:advocate}\nAgencies shared with: {f:agencies}\nGiven on: {f:given_on}\n\nIf anything here is wrong, or you want to change your consent, reply and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_device_fittings",
+  "title": "Send: device fitting details",
+  "body": {
+   "subject": "Your device fitting from {company}",
+   "body": "Hello {name},\n\nHere are the details of your device fitting:\n\nClient: {f:client}\nDevice: {f:device}\nFitted on: {f:fitted_on}\nDevice cost: {f:device_cost}\n\nIf anything is not right, or the device needs adjusting, reply and we will help.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_funding_approvals",
+  "title": "Send: funding approval details",
+  "body": {
+   "subject": "Your funding approval from {company}",
+   "body": "Hello {name},\n\nHere are the details of your funding approval:\n\nClient: {f:client}\nFunder: {f:funder}\nAmount: {f:amount}\nApproved: {f:approved}\n\nIf this does not match the letter from your funder, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_needs_assessments",
+  "title": "Send: needs assessment details",
+  "body": {
+   "subject": "Your needs assessment from {company}",
+   "body": "Hello {name},\n\nHere are the details of your needs assessment:\n\nClient: {f:client}\nNeed: {f:need}\nAssessed on: {f:assessed_on}\nAssessment score: {f:assessment_score}\n\nIf anything is not right, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after your visit",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for working with us. We hope your device is set up the way you need it.\n\nIf anything is not right, or your needs change, reply any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Technology that makes daily life easier for you",
+   "body": "Hello {name},\n\nWe work with people with disabilities, their families and care teams. Book an assessment and try devices before you buy.\n\nWhat you get:\n- Try before you buy: test devices at home, at work or in our space.\n- Set up for you: we set up and adjust the device to your needs.\n- Funding guidance: we explain funding options in [your area] and help with paperwork.\n- Ongoing support: follow-up visits and help when things change.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome a new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Your onboarding plan is attached, with what happens at your assessment and who to contact on our team.\n\nA family member, carer or advocate is welcome to join you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past client",
+  "body": {
+   "subject": "Has anything changed for you?",
+   "body": "Hello {name},\n\nIt has been a while since we last worked together. Needs change, and there may be new devices that could help.\n\nHere is what is new at {company}. If a review would be useful, reply and we can arrange one.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you for working with us, {name}. Reply here if you need any help with your device."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a lead",
+  "body": {
+   "subject": "Assistive technology for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} assesses needs, lets people try devices first and sets them up properly.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on my note",
+   "body": "Hello {name},\n\nJust following up on my last note about assessments and device trials. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf you would like to try any of it, reply and we can arrange a time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply if you would like to book.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "update",
+  "title": "Weekly update",
+  "body": {
+   "body": "{company}: this week on your equipment and support: {summary}."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about your quote?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. We can adjust it to fit your needs or your funding.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached and is valid until {valid_until}. It lists the devices, setup and support included.\n\nIf a funder needs a copy, you can forward it to them. Reply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Assessment booked",
+  "body": {
+   "subject": "Your assessment is booked for {date}",
+   "body": "Hello {name},\n\nYour assessment is booked for {date} at {time}. Add it to your calendar with the link below, and use the same link to change it.\n\nIf you need any access arrangements, just reply and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed visit",
+  "body": {
+   "subject": "Sorry we missed you today",
+   "body": "Hello {name},\n\nWe had you booked for {time} today but did not manage to see you. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}, to check your device still suits you. Choose a time here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Visit reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder of your visit tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Equipment ready to send",
+  "body": {
+   "body": "{company}: your equipment order {order_no} is ready to ship on {date}."
+  }
+ }
+]

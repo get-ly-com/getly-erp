@@ -1,0 +1,421 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Industrial unit invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} for your industrial unit",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} for your industrial unit is attached. It is due on {due_date}.\n\nYou can pay online with the link below.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no} for your unit. Your balance is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Invoice due soon",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} for your industrial unit is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today, or reply if there is a problem with the invoice.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice to tenant",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}) for your industrial unit.\n\nUnless it is paid within 7 days we will pause further work and may pass the debt to collection. Reply now if there is an issue we should know about.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "sms",
+  "key": "rent_due",
+  "title": "Rent reminder",
+  "body": {
+   "body": "{company}: rent of {amount} for your industrial unit at {property} is due on {due_date}. Thank you."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies for tenants",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this for your unit now.",
+    "Could you send your lease reference or unit number so I can check?",
+    "Sorry for the trouble at the site. Here is what we will do: ...",
+    "Good, that is sorted. Anything else at the unit?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Industrial unit questions",
+  "body": {
+   "replies": [
+    "What power is available? It varies by site. We list the current supply on each site sheet and can ask the landlord about upgrades.",
+    "Can I run heavy machinery? Floor loading is listed for each unit. Send us your machine weights and we will check.",
+    "What does it cost? Rent or price depends on size and spec. Current ranges are [your price range].",
+    "How long is the lease? Typical terms are [your lease terms]. Break options can be discussed.",
+    "Do you cover my area? We currently have sites in [your area]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "Thanks for your message to {company}. We are closed now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Lease renewal coming up",
+  "body": {
+   "subject": "Your unit agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement for your industrial unit with {company} renews on {renewal_date}.\n\nIf your production needs have changed, reply before then and we will talk through the options.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from all of us at {company}. We hope you get a good day off the shop floor.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask a tenant for a review",
+  "body": {
+   "subject": "How did we do finding your unit?",
+   "body": "Hello {name},\n\nWould you take a minute to write a short review of your experience with {company}? Other manufacturers and trade firms read them when looking for a unit.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_dilapidations_industrial",
+  "title": "Send: dilapidations",
+  "body": {
+   "subject": "Your dilapidations details from {company}",
+   "body": "Hello {name},\n\nHere are the dilapidations details we hold for your unit:\n\nTenant: {f:tenant}\nStatus: {f:status}\nServed on: {f:served_on}\nSchedule value: {f:schedule_value}\n\nIf anything here does not match your records, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_floor_load_and_racking_approvals",
+  "title": "Send: floor load and racking approval",
+  "body": {
+   "subject": "Your floor load and racking approval from {company}",
+   "body": "Hello {name},\n\nHere is the floor load and racking approval for your unit:\n\nTenant: {f:tenant}\nFloor load kN per sqm: {f:floor_load_kn}\nRacking height m: {f:racking_height_m}\nApproved: {f:approved}\n\nPlease keep this with your site records. If a figure is wrong, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_industrial_lease_and_service_contracts",
+  "title": "Send: lease and service contracts",
+  "body": {
+   "subject": "Lease and service contract details from {company}",
+   "body": "Hello {name},\n\nHere are the details we hold for this lease or service contract:\n\nTenant or contractor: {f:client}\nAgreement type: {f:agreement_type}\nAnnual value: {f:annual_value}\nStart date: {f:starts_on}\nExpiry date: {f:expires_on}\nNotice period: {f:notice_period}\nAuto renews: {f:auto_renews}\nKey terms: {f:key_terms}\n\nIf anything does not match your copy, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after moving in",
+  "body": {
+   "subject": "Thank you for taking the unit",
+   "body": "Hello {name},\n\nThank you for taking your industrial unit with {company}. We hope the move and machine install went to plan.\n\nIf anything about the unit is not right, reply any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "An industrial unit that fits your machines",
+   "body": "Hello {name},\n\nWe find units for manufacturers and trade businesses that need real power, height and yard space. Send us your specs and we will send sites that meet them before you travel to see any.\n\nWhat you get with us:\n- Specs that answer your questions: each site sheet states power supply, eaves height, floor loading, door sizes and yard depth.\n- Only sites that fit: we filter out units that fail your must-haves, so you view fewer and better.\n- Lease or buy: where the owner allows, see [your tenure options] side by side.\n- Planning use made clear: we confirm the permitted use for your process before you view.\n- Fit-out help: mezzanines, cranes and extraction can be discussed with the landlord under [your fit-out terms].\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new tenant",
+  "body": {
+   "subject": "Welcome to your new unit",
+   "body": "Dear {name},\n\nWelcome to {company}. Your tenancy pack is attached, with deposit protection details and how to report a repair at the unit or yard.\n\nFor emergencies on site call {phone} at any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a former tenant",
+  "body": {
+   "subject": "Industrial units if you need space again",
+   "body": "Hello {name},\n\nIt has been a while since you leased a unit through us. We have new sites on our books since then.\n\nIf you are planning to expand or move, send us your specs and we will see what fits.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for taking your unit with us, {name}. Reply here if you need anything on site."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a business lead",
+  "body": {
+   "subject": "Industrial space for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} finds industrial units for firms like yours, matched to power, height and yard needs.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on industrial units",
+   "body": "Hello {name},\n\nFollowing up on my last note about industrial units. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "arrived",
+  "title": "Contractor arrived on site",
+  "body": {
+   "body": "{company}: {technician} has arrived on site for your job."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "done",
+  "title": "Repair done, rate us",
+  "body": {
+   "body": "{company}: the job at your unit is done. Thank you, {name}. How did we do? {link}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "on_way",
+  "title": "Contractor on the way",
+  "body": {
+   "body": "{company}: {technician} is on the way to your unit and should arrive around {eta}."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Repair booked",
+  "body": {
+   "body": "{company}: a contractor will attend {property} on {date} for {issue}."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "Industrial news from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nReply if you have any questions.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Industrial unit offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply if you want the site sheets.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Terms follow-up",
+  "body": {
+   "subject": "Any questions about your unit terms?",
+   "body": "Hello {name},\n\nI wanted to check whether you had questions about quote {quote_no}. We can look at other sites or terms if the spec or timing does not fit.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Unit terms sent",
+  "body": {
+   "subject": "Your industrial unit terms from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Site viewing confirmed",
+  "body": {
+   "subject": "Your site viewing is booked for {date}",
+   "body": "Hello {name},\n\nYour site viewing is booked for {date} at {time}.\n\nAdd it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed viewing",
+  "body": {
+   "subject": "We missed you at the site today",
+   "body": "Hello {name},\n\nWe had you booked to view the site at {time} today. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service} at your unit. Choose a time that fits around production here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} at the unit on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Viewing reminder 24 hours before",
+  "body": {
+   "body": "{company}: your site viewing is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Viewing reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you on site at {time} today."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "cancel",
+  "title": "Plan cancelled",
+  "body": {
+   "subject": "Your {plan} plan has been cancelled",
+   "body": "Hello {name},\n\nYour {plan} plan with {company} ends on {end_date}.\n\nWe are sorry to see it go. If you have a moment, reply and tell us why.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "failed",
+  "title": "Payment failed",
+  "body": {
+   "subject": "We could not take your payment",
+   "body": "Hello {name},\n\nYour payment for the {plan} plan for your unit did not go through. Please update your card here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "plan_change",
+  "title": "Plan changed",
+  "body": {
+   "subject": "Your {company} plan has changed",
+   "body": "Hi {name},\n\nYour plan for your industrial unit is now {plan} at {amount}.\n\nThank you for staying with {company}."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "renewal",
+  "title": "Plan renewal notice",
+  "body": {
+   "subject": "Your plan renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour {plan} plan for your unit renews on {renewal_date} for {amount}. No action needed.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "trial_ending",
+  "title": "Trial ending",
+  "body": {
+   "subject": "Your trial ends on {end_date}",
+   "body": "Hi {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it carries on at {amount}, and you do not need to do anything to keep it.\n\nIf you would rather not continue, you can cancel before then.\n\n{company}"
+  }
+ }
+]

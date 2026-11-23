@@ -1,0 +1,393 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for risk work",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for the risk work this period, such as register reviews, control testing or continuity exercises. It is due on {due_date}.\n\nYou can pay online with the link below.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe received {amount} on {date} for invoice {invoice_no}. Your balance with us is now {balance}.\n\nThank you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf it has already been paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today, or reply if there is a query on the invoice.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days we will pause further risk work and may pass the debt to collection. Please reply now if something is wrong.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now.",
+    "Could you send your engagement number so I can check the right file?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Good, that is sorted. Anything else on the risk register?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Is this insurance advice? No. We help you manage risk. Insurance stays with your broker.",
+    "How long does a risk review take? Typically [your timeline], depending on how many sites and processes are in scope.",
+    "Do you cover cyber risk? We cover [your scope].",
+    "What does a risk review cost? [Your fee basis], agreed in writing once we know the scope."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. We are closed now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Agreement renewal",
+  "body": {
+   "subject": "Your risk support renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour risk support agreement with {company} renews on {renewal_date}.\n\nIf your sites, suppliers or lender requirements have changed, reply before then and we will adjust the scope.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy and uneventful birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "Would you review our risk work?",
+   "body": "Hello {name},\n\nWould you take a minute to write a short review of working with {company}?\n\nBoards and managers choosing a risk adviser read these, and an honest word from you helps us a lot.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_business_continuity_tests",
+  "title": "Send: continuity test result",
+  "body": {
+   "subject": "Continuity test: {f:scenario}",
+   "body": "Hello {name},\n\nHere is the result of the continuity exercise:\n\nScenario: {f:scenario}\nTest date: {f:test_date}\nRecovery time in hours: {f:recovery_time_hours}\nTarget met: {f:target_met}\nLessons: {f:lessons}\n\nWe will update the plan with these lessons. Reply if your team noted anything else.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_client_data_handling",
+  "title": "Send: data handling record",
+  "body": {
+   "subject": "How we handled your data",
+   "body": "Hello {name},\n\nHere is our record of a dataset you shared with us:\n\nClient: {f:client}\nDataset: {f:dataset}\nContains personal data: {f:contains_personal_data}\nTransfer method: {f:transfer_method}\nRecords: {f:records}\nDeleted on: {f:deleted_on}\n\nKeep this for your own data records. Reply if anything differs.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_confidentiality_agreements",
+  "title": "Send: confidentiality agreement",
+  "body": {
+   "subject": "Your confidentiality agreement with {company}",
+   "body": "Hello {name},\n\nHere are the details of the confidentiality agreement covering the risk work:\n\nCounterparty: {f:counterparty}\nScope: {f:scope}\nData returned at the end: {f:data_returned}\nSigned on: {f:signed_on}\nTerm in months: {f:term_months}\n\nReply if anything differs from your copy.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_control_testing",
+  "title": "Send: control test result",
+  "body": {
+   "subject": "Control test: {f:control}",
+   "body": "Hello {name},\n\nHere is the result of a control we tested:\n\nControl: {f:control}\nSamples tested: {f:samples_tested}\nExceptions: {f:exceptions}\nRating: {f:rating}\n\nWe will agree any fixes with the control owner. Reply with questions.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_engagement_letters",
+  "title": "Send: engagement letter terms",
+  "body": {
+   "subject": "Your engagement letter with {company}",
+   "body": "Hello {name},\n\nHere are the main terms of our engagement letter:\n\nClient: {f:client}\nService: {f:service}\nFee: {f:fee}\nThird-party reliance allowed: {f:third_party_reliance}\nLiability cap: {f:liability_cap}\nSigned on: {f:signed_on}\n\nPlease check these against your signed copy and reply if anything differs.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_loss_events",
+  "title": "Send: loss event record",
+  "body": {
+   "subject": "Loss event logged: {f:event}",
+   "body": "Hello {name},\n\nHere is the loss event we logged in your register:\n\nEvent: {f:event}\nCategory: {f:category}\nOccurred on: {f:occurred_on}\nGross loss: {f:gross_loss}\nRecovered: {f:recovered}\n\nIf the figures change, reply and we will update the entry.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_practitioner_certifications",
+  "title": "Send: consultant credentials",
+  "body": {
+   "subject": "Credentials for {f:consultant}",
+   "body": "Hello {name},\n\nHere are the credentials of the consultant on your risk work:\n\nConsultant: {f:consultant}\nCredential: {f:credential}\nIn good standing: {f:in_good_standing}\nCPE hours logged: {f:cpe_hours}\nExpires on: {f:expires}\n\nReply if a client or lender asks for a copy.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_working_paper_custody",
+  "title": "Send: evidence record",
+  "body": {
+   "subject": "Evidence held for {f:engagement}",
+   "body": "Hello {name},\n\nHere is our record of the evidence we hold for the engagement:\n\nEngagement: {f:engagement}\nEvidence: {f:evidence}\nObtained from: {f:obtained_from}\nItems: {f:items}\nStored in: {f:stored_in}\nArchived on: {f:archived_on}\n\nReply if you need a copy of anything listed.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after the work",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for working with us on your risk management. We hope the register and plans give your board more confidence.\n\nIf something changes, reply any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Know your biggest risks and have a plan for each",
+   "body": "Hello {name},\n\nWe work with boards and managers asked by lenders, clients or insurers to show how risk is managed. We build a register and plans you will actually use.\n\nWhat you get with us:\n- A register that is used: top risks ranked with owners and review dates.\n- Continuity plans tested: walk-through exercises so plans work under pressure.\n- Controls that fit your size: practical checks, not a large-company manual.\n- Answers for questionnaires: evidence ready for client and lender reviews.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nThank you for instructing {company}. Our engagement letter, fees and the team working with you are attached.\n\nNext, we will book short interviews with the people who own your main risks.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past client",
+  "body": {
+   "subject": "Is your risk register still current?",
+   "body": "Hello {name},\n\nIt has been a while since we last reviewed your risks together. Plans go stale as the business changes.\n\nIf a lender review, client audit or new site is coming up, reply and we can talk.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you for the risk work, {name}. Reply here if anything needs a second look."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a prospect",
+  "body": {
+   "subject": "A thought for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} helps boards and managers build a risk register and continuity plans they can show to lenders and clients.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Prospect follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nFollowing up on my last note. If the timing is wrong, reply and I will check back before your next audit or review.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "Risk notes from {company}",
+   "body": "Hello {name},\n\nThis month at {company}: {news}.\n\nIf any of it touches your top risks, reply and we will talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} from {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nAvailable until {end_date}. Reply to find out more.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Until {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "deadline",
+  "title": "Deadline reminder",
+  "body": {
+   "body": "{company}: we need {document} from you by {date} to finish the risk review on time."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Weekly status text",
+  "body": {
+   "body": "{company}: this week on your risk review: {summary}."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Proposal follow-up",
+  "body": {
+   "subject": "Any questions on proposal {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check if you had questions on proposal {quote_no}.\n\nWe can change the sites or processes in scope. Reply and we will adjust it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Proposal sent",
+  "body": {
+   "subject": "Your proposal from {company}",
+   "body": "Hello {name},\n\nThank you for your time. Proposal {quote_no} for {total} is attached and is valid until {valid_until}.\n\nIt sets out the scope, the deliverables and the timeline. Reply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Session booked",
+  "body": {
+   "subject": "Your session is booked for {date}",
+   "body": "Hello {name},\n\nYour risk session is booked for {date} at {time}.\n\nAdd it to your calendar with the link below. Use the same link to change it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed session",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had a session booked with you at {time} today. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service} so the register and plans stay current.\n\nPick a time here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Session reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your risk session is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today for your risk session."
+  }
+ }
+]

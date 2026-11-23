@@ -1,0 +1,363 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for your climate risk work",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached. It covers the assessment and advisory work listed on it, and payment is due by {due_date}.\n\nYou can pay online with the link below. If your finance or grants team handles payment, please forward this to them.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nWe received {amount} on {date} for invoice {invoice_no}. Your balance is now {balance}.\n\nThere is nothing more you need to do. Work on your adaptation plan carries on as agreed.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Invoice due soon",
+  "body": {
+   "subject": "Invoice {invoice_no} is due {due_date}",
+   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf it has already been paid, thank you, and please ignore this note.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nCould you arrange payment today? If something on the invoice does not match the scope we agreed, reply and we will look at it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause further work on your engagement and may pass the debt to collection. Please pay or contact us now so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this with the project team now.",
+    "Could you send your engagement number or the site name so I can find it?",
+    "Sorry for the trouble. Here is what we will do next: ...",
+    "Good, that is sorted. Is there anything else on your sites or plan?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "How accurate are your climate projections? They are scenarios, not certainties, and we explain the range of uncertainty in each report.",
+    "Do you build the flood defences or cooling works? We can recommend contractors, or [your delivery services].",
+    "What does a climate risk assessment cost? It depends on the number of sites, the hazards and the timeline. After a short call we send a written quote. Typical starting points: [your pricing guide].",
+    "How quickly do you reply? We reply [within 1 working day]. We work across [your area or regions served] and can meet on site or online."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our office is closed now and we will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Advisory agreement renewal",
+  "body": {
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour climate advisory agreement with {company} renews on {renewal_date}.\n\nIf your sites, hazards or reporting needs have changed, reply before then and we will update the scope with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone on the {company} team wishes you a happy birthday. We hope you get a proper break from risk registers today.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How did our assessment work for you?",
+   "body": "Hello {name},\n\nWould you take a minute to say how our climate risk work went for your organisation? A short review helps other operations and property managers decide if we are the right fit.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_community_consultations",
+  "title": "Send: community consultation record",
+  "body": {
+   "subject": "Community consultation record from {company}",
+   "body": "Hello {name},\n\nHere is our record of the community consultation:\n\nCommunity: {f:community}\nParticipants: {f:participants}\nWomen participants: {f:women_participants}\nConcerns raised: {f:concerns}\n\nIf any of this does not match what you heard on the day, reply and we will correct the record.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_community_photo_data_consent",
+  "title": "Send: data and photo consent record",
+  "body": {
+   "subject": "Your data and photo consent record from {company}",
+   "body": "Hello {name},\n\nHere is the consent we hold for using community data and photos:\n\nPerson or group: {f:person}\nConsent given: {f:consent}\nPeople covered: {f:people}\nGiven on: {f:given_on}\n\nIf any of this is wrong, or you want to change the consent, reply and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_early_warning_alerts",
+  "title": "Send: early warning alert record",
+  "body": {
+   "subject": "Early warning alert record from {company}",
+   "body": "Hello {name},\n\nHere is the record of the early warning alert:\n\nArea: {f:area}\nHazard: {f:hazard}\nIssued on: {f:issued_on}\nPeople alerted: {f:people_alerted}\n\nPlease check the figures against your own list and reply if anything differs.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_funding_tracker",
+  "title": "Send: adaptation funding summary",
+  "body": {
+   "subject": "Adaptation funding summary from {company}",
+   "body": "Hello {name},\n\nHere is where your adaptation funding stands:\n\nFunder: {f:funder}\nProgramme: {f:programme}\nApproved on: {f:approved}\nAmount: {f:amount}\nDisbursed so far: {f:disbursed}\n\nIf this does not match the funder's letters, reply and we will reconcile it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_works_consultancy_contracts",
+  "title": "Send: works contract details",
+  "body": {
+   "subject": "Works and consultancy contract from {company}",
+   "body": "Hello {name},\n\nHere are the details of the works and consultancy contract:\n\nContractor: {f:contractor}\nContract: {f:contract}\nValue: {f:value}\nCompletion due: {f:completion_on}\nSigned: {f:signed}\n\nIf anything here is not right, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after the engagement",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for working with us on your climate risk assessment. We hope the findings and priority actions give your team a clear next step.\n\nIf anything in the report is unclear, reply any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Know which of your sites are at risk and what to do",
+   "body": "Hello {name},\n\nWe work with operations, property and risk managers. Book an assessment of flood, heat and storm risk across your sites.\n\nWhat you get:\n- Site-level risk: hazards mapped for each address.\n- Priority actions: a ranked list of fixes with rough costs.\n- Supply chain view: key supplier locations checked for exposure.\n- Disclosure ready: outputs your reporting team can use.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome a new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Attached is your onboarding plan, with the steps for your assessment and the people to contact on our team.\n\nIf you can, send us your site list early so we can start the hazard mapping.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past client",
+  "body": {
+   "subject": "Has your climate risk picture changed?",
+   "body": "Hello {name},\n\nIt has been a while since we last worked on your sites. Hazards, sites and reporting rules change, and an older assessment can go out of date.\n\nHere is what is new at {company}. If a refresh would help, reply and we can talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you for working with us on your climate risk assessment, {name}. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a lead",
+  "body": {
+   "subject": "Climate risk at {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} helps organisations see which sites face flood, heat or storm risk and what to fix first.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on climate risk",
+   "body": "Hello {name},\n\nJust following up on my last note about your sites' exposure to flood, heat and storms. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "Climate adaptation news from {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf any of it raises questions about your own sites, just reply.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply if you would like to book a call about your sites.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Weekly status report",
+  "body": {
+   "body": "{company}: weekly status on your climate assessment: {summary}."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "update",
+  "title": "Weekly update",
+  "body": {
+   "body": "{company}: this week on your adaptation work: {summary}."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about your assessment quote?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. We can adjust the number of sites or hazards covered to fit what you need.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your climate risk assessment quote",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached and is valid until {valid_until}. It sets out the sites, hazards and outputs we would cover.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Meeting booked",
+  "body": {
+   "subject": "Your meeting with {company} is on {date}",
+   "body": "Hello {name},\n\nYour meeting with us is booked for {date} at {time}. Add it to your calendar with the link below, and use the same link if you need to change it.\n\nIf you have a site list or past flood records, please bring them.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed meeting",
+  "body": {
+   "subject": "Sorry we missed you today",
+   "body": "Hello {name},\n\nWe had a meeting booked with you at {time} today but did not manage to connect. Would you like to pick another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}, so your risk picture stays current. Choose a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Meeting reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your climate risk meeting is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: speak to you at {time} today about your sites."
+  }
+ }
+]

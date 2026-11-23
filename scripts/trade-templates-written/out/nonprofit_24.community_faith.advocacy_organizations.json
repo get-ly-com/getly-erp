@@ -1,0 +1,345 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached and is due on {due_date}.\n\nYou can pay online with the link below. If anything on it needs explaining, reply and our finance lead will help.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} for invoice {invoice_no}. Your balance is now {balance}.\n\nPlease keep this email for your records.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today, or reply if there is a problem with the invoice.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days, we will pause further work and may pass the debt to collection.\n\nIf there is a reason for the delay, reply and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks for writing to us. I am looking into this now.",
+    "Could you send me your supporter or donation reference so I can check?",
+    "Sorry about that. Here is what we will do: ...",
+    "Glad that is sorted. Anything else I can help with?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common supporter questions",
+  "body": {
+   "replies": [
+    "Is this party political? We are [non-partisan / your stance]. We work with anyone willing to act on [your issue].",
+    "What will you do with my details? We use them to send you campaign actions and updates. We never sell or share them.",
+    "Do I have to donate? No. Donations help, but taking action is always free.",
+    "How often will you email me? Only when there is an action to take or a result to share, usually [your frequency].",
+    "Can I leave the campaign? Yes. Unsubscribe from any email in one click."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our campaign team is offline now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Agreement renewal coming up",
+  "body": {
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf you would like to change anything before then, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from all of us at {company}. Thank you for standing with the campaign.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask supporters to spread the word",
+  "body": {
+   "subject": "Would you tell a friend about {company}?",
+   "body": "Hello {name},\n\nCampaigns win when more people join in. Would you take a minute to tell others why you support {company}? A few words from you carry more weight than anything we can say.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_canvassing_sessions",
+  "title": "Send: canvassing session",
+  "body": {
+   "subject": "Your canvassing session report",
+   "body": "Hello {name},\n\nThank you for getting out there. Here is the record from the session:\n\nArea: {f:area}\nSession date: {f:session}\nVolunteers out: {f:volunteers}\nPeople contacted: {f:contacts}\nPledges signed: {f:pledges}\n\nIf any numbers are wrong, reply and we will update them.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_policy_briefings",
+  "title": "Send: policy briefing",
+  "body": {
+   "subject": "Policy briefing from {company}",
+   "body": "Hello {name},\n\nHere are the details of our policy briefing:\n\nTitle: {f:title}\nAudience: {f:audience}\nPublished on: {f:published}\nPages: {f:pages}\nPeer reviewed: {f:peer_reviewed}\n\nIf anything is not right, reply and our policy team will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_stakeholder_meetings",
+  "title": "Send: meeting record",
+  "body": {
+   "subject": "Record of your meeting with {f:official}",
+   "body": "Hello {name},\n\nHere is our record of the meeting:\n\nOfficial: {f:official}\nOffice: {f:office}\nMeeting date: {f:meeting_date}\nAsks made: {f:asks_made}\nOutcome: {f:outcome}\n\nIf your notes differ, reply and we will update the record.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_supporter_campaign_consent",
+  "title": "Send: supporter consent",
+  "body": {
+   "subject": "Your data and campaign consent with {company}",
+   "body": "Hello {name},\n\nThis is the consent and data we hold for you:\n\nSupporter: {f:supporter}\nWhere you joined: {f:source}\nChannel: {f:channel}\nPolitical opinion data held: {f:political_opinion_data}\nConsented on: {f:consented_on}\nSupporters covered: {f:supporters}\n\nYou can change or withdraw your consent at any time by replying.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a donation",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for your donation. It pays for the research, briefings and organising that keep pressure on the people who can make this change.\n\nIf anything was not as you expected, reply any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Make [your issue] impossible for decision makers to ignore",
+   "body": "Hello {name},\n\nThis campaign is for people in [your area] who want change, not just outrage. Join us and get one clear action at a time.\n\nWhat you get:\n- One clear ask: We are asking [your decision maker] to [your specific change]. Every action points at that.\n- Actions that take minutes: Ready-written emails, meeting dates and consultation replies you can adapt in your own words.\n- Reports back: When a council, minister or company responds, we tell you what they said.\n- Local groups: Meet others in [your area] working on the same issue.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new donor",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nThank you for backing {company}. We will show you what your gift makes possible in the campaign.\n\nYou can change how you hear from us at any time by replying to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Reconnect with a lapsed donor",
+  "body": {
+   "subject": "The campaign still needs you",
+   "body": "Hello {name},\n\nIt has been a while since your last donation. Here is what has changed in the campaign since then, and where we are pushing next.\n\nWe would be glad to have you back with us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Impact update",
+  "body": {
+   "body": "{company}: thanks to supporters like you, {impact} this month. Thank you for acting."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Donation thank you",
+  "body": {
+   "body": "{company}: thank you {name} for your gift. It keeps the campaign going."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First contact with an ally",
+  "body": {
+   "subject": "Working together, {lead_company}?",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} campaigns on this issue, and organisations like yours can add real weight to the case.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Ally follow-up",
+  "body": {
+   "subject": "Following up from {company}",
+   "body": "Hello {name},\n\nI am following up on my last note. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly campaign update",
+  "body": {
+   "subject": "Campaign update from {company}",
+   "body": "Hello {name},\n\nHere is where the campaign stands this month: {news}.\n\nThank you for being part of it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Campaign push or appeal",
+  "body": {
+   "subject": "{offer_title}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis runs until {end_date}. Reply if you have a question or want to help more.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Campaign action text",
+  "body": {
+   "body": "{company}: {offer_title}. Until {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Proposal follow-up",
+  "body": {
+   "subject": "Any questions about our proposal?",
+   "body": "Hello {name},\n\nI wanted to check whether you have any questions about proposal {quote_no}. We are happy to adjust it to fit what you need.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Proposal sent",
+  "body": {
+   "subject": "Your proposal from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Proposal {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Meeting or action booked",
+  "body": {
+   "subject": "You are booked in for {date}",
+   "body": "Hello {name},\n\nYou are booked in with {company} for {date} at {time}. Add it to your calendar with the link below.\n\nTo change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed session",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had you down for {time} today and hope all is well. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Join the next {service}",
+   "body": "Dear {name},\n\nIt is time to sign up for the next {service}. Pick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder that you are booked for {service} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: see you tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today. Thank you for showing up."
+  }
+ }
+]

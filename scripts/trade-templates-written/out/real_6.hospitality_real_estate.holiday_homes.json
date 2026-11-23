@@ -1,0 +1,384 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for your holiday home",
+  "body": {
+   "subject": "Invoice {invoice_no} for your holiday",
+   "body": "Hello {name},\n\nThank you for booking one of our holiday homes. Invoice {invoice_no} for {total} is attached and is due on {due_date}.\n\nYou can pay online with the link below.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Payment received for your holiday",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}.\n\nThe balance left to pay is {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Balance reminder (friendly)",
+  "body": {
+   "subject": "Your holiday balance is due on {due_date}",
+   "body": "Hello {name},\n\nA friendly reminder that invoice {invoice_no} for {total} for your holiday home is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Balance reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today, or reply if something is wrong with the invoice.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause further work and may pass the debt to collection. Please reply if there is a problem.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "sms",
+  "key": "rent_due",
+  "title": "Rent reminder",
+  "body": {
+   "body": "{company}: rent of {amount} for {property} is due on {due_date}. Thank you."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now.",
+    "Could you send your booking reference or the name of the house so I can check?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Glad that is sorted. Anything else before your holiday?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Questions guests ask",
+  "body": {
+   "replies": [
+    "Are pets allowed? Some of our homes accept pets under [your pet policy].",
+    "What is the cancellation policy? Cancellations follow [your cancellation terms].",
+    "Is there a minimum stay? Minimum stays are [your minimum nights], and longer in peak season.",
+    "What should we bring? Linen and towels are [your linen policy]. We send a packing list before you arrive.",
+    "Is there a deposit? A security deposit of [your deposit] may apply."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "Thanks for your message to {company}. We are offline now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Agreement renewal",
+  "body": {
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf you would like to change anything before then, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. Perhaps this is the year for a celebration break with the whole family.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How was the house?",
+   "body": "Hello {name},\n\nWe hope you enjoyed your holiday. Would you take a minute to review the house?\n\nFamilies planning a trip read reviews closely, and a few honest lines from you help them choose.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_damage_and_breakage_claims",
+  "title": "Send: damage and breakage claim",
+  "body": {
+   "subject": "Breakage claim after your stay",
+   "body": "Hello {name},\n\nWhen we checked the house after your stay we found a breakage. Here are the details:\n\nGuest: {f:guest}\nItem: {f:item}\nClaim value: {f:claim_value}\nRecovered from deposit: {f:recovered}\n\nIf you think anything here is wrong, reply to this email and we will look at it again.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_guest_booking_data_consents",
+  "title": "Send: booking data consent",
+  "body": {
+   "subject": "Your booking data consent record",
+   "body": "Hello {name},\n\nHere is the consent record we hold for your booking:\n\nGuest: {f:full_name}\nConsent type: {f:consent_type}\nDate signed: {f:signed_on}\nConsent status: {f:consent_status}\nRecords covered: {f:records_covered}\nCaptured by: {f:captured_by}\nExpires on: {f:expires_on}\n\nIf anything is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_key_and_lockbox_handover",
+  "title": "Send: key and lockbox handover",
+  "body": {
+   "subject": "Keys for your holiday home",
+   "body": "Hello {name},\n\nHere are the key details for your stay:\n\nGuest: {f:guest}\nHow you get in: {f:method}\nKeys issued: {f:keys}\nReturned: {f:returned}\n\nIf anything here does not match what you have, reply and we will sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_owner_and_cleaner_agreements",
+  "title": "Send: owner and cleaner agreement",
+  "body": {
+   "subject": "Your agreement details from {company}",
+   "body": "Hello {name},\n\nHere is a summary of your agreement with us:\n\nParty: {f:counterparty}\nContract type: {f:contract_type}\nAnnual value: {f:annual_value}\nStart date: {f:starts_on}\nEnd date: {f:ends_on}\nNotice period: {f:notice_period}\nLegal reviewed: {f:legal_reviewed}\nService terms: {f:sla_terms}\n\nPlease check it against your signed copy and reply if anything does not match.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a stay",
+  "body": {
+   "subject": "Thank you for your holiday with us",
+   "body": "Hello {name},\n\nThank you for staying in one of our holiday homes. We hope everyone had room to spread out and the house was all you expected.\n\nIf anything was not right, reply any time and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "A holiday home where everyone has room",
+   "body": "Hello {name},\n\nOur homes are for families and friends who want space, a kitchen and a garden, not two cramped hotel rooms. Send us your dates and we will confirm the total price, with no hidden extras.\n\nWhat you get with us:\n- Real bedroom counts: each home lists proper bedrooms and beds, with photos of every room.\n- One total price: cleaning, linen and [your included extras] shown before you book.\n- Easy arrival: self check-in or a local host, with instructions sent [before arrival].\n- A kitchen you can cook in: full kitchens with the basics, so meals out are a choice.\n- Local help: a contact for anything that goes wrong during your stay.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new guest",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nWelcome to {company}. Your house guide, arrival instructions and how to report anything that needs fixing are attached.\n\nFor emergencies during your stay, call {phone} at any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past guest",
+  "body": {
+   "subject": "Ready for another family holiday?",
+   "body": "Hello {name},\n\nIt has been a while since your last holiday with us. Here is what is new, including homes you may not have seen yet.\n\nSend us your dates and group size and we will suggest a house.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for staying with us, {name}. Hope the trip home is easy. Reply here if you left anything at the house."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "Holiday homes for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} lets whole holiday homes for families, friends and groups, with one total price shown before booking.\n\nWould a short call this week help?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on your holiday plans",
+   "body": "Hello {name},\n\nJust following up on my last note about a holiday home. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "ecommerce",
+  "kind": "email",
+  "key": "abandoned",
+  "title": "Unfinished booking",
+  "body": {
+   "subject": "Your holiday home booking is not finished",
+   "body": "Hello {name},\n\nYou started booking a holiday home but did not finish. Your dates and choices are saved, and you can complete the booking here: {basket_link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "ecommerce",
+  "kind": "email",
+  "key": "order_confirm",
+  "title": "Online booking confirmed",
+  "body": {
+   "subject": "Your holiday home booking {order_no}",
+   "body": "Hello {name},\n\nThank you for booking. Your holiday home booking {order_no} is confirmed.\n\nWe will send arrival instructions and a packing list before you travel.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "ecommerce",
+  "kind": "email",
+  "key": "shipped",
+  "title": "Arrival instructions sent",
+  "body": {
+   "subject": "Arrival instructions for booking {order_no}",
+   "body": "Hello {name},\n\nYour arrival instructions for booking {order_no} are ready. You can view them here: {tracking_link}\n\nReply if you have any questions before you set off.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new with our holiday homes this month: {news}.\n\nSee you soon.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends on {end_date}. Reply with your dates and group size and we will check which houses are free.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about your holiday quote?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}.\n\nIf you would like a different house or different dates, tell me and I will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your holiday home quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to book the house.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "Your holiday home is booked for {date}",
+   "body": "Hello {name},\n\nYour holiday home is booked, with arrival on {date} at {time}. Add it to your calendar with the link below.\n\nTo change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed arrival",
+  "body": {
+   "subject": "Are you on your way?",
+   "body": "Hello {name},\n\nWe expected you at the house at {time} today but have not heard from you. Would you like to change your arrival?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to plan your next {service}. Pick dates that suit you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Pre-arrival",
+  "body": {
+   "body": "{company}: we look forward to welcoming you to the house on {date}. Check-in from {time}. Reply with your arrival time."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your holiday home stay starts tomorrow, check-in at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at the house at {time} today."
+  }
+ }
+]

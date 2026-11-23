@@ -1,0 +1,394 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for your apartment stay",
+  "body": {
+   "subject": "Invoice {invoice_no} for your apartment",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} for your apartment stay is attached and is due on {due_date}.\n\nYou can pay online with the link below. If your company is paying, feel free to forward this to them.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no} for your apartment.\n\nYour balance is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} for your apartment is due on {due_date}.\n\nIf you or your company have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today, or reply if the invoice needs to go to someone else in your company or something on it is wrong.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}) for your apartment stay.\n\nUnless it is paid within 7 days, we will pause further work and may pass the debt to collection. If there is a problem, please reply now.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "sms",
+  "key": "rent_due",
+  "title": "Apartment rent reminder",
+  "body": {
+   "body": "{company}: rent of {amount} for your apartment at {property} is due on {due_date}. Thank you."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now.",
+    "Could you send your booking reference or apartment number so I can check?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Glad that is sorted. Is there anything else you need in the apartment?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Questions guests ask",
+  "body": {
+   "replies": [
+    "What is the minimum stay? Stays start from [your minimum nights].",
+    "Are bills included? Yes. Utilities and Wi-Fi are included in the price.",
+    "Can my company pay directly? Yes, with [your invoicing terms].",
+    "Is there parking? Parking is [your parking options].",
+    "Can I extend my stay? Yes, as long as the apartment is free. Tell us your new dates and we will check."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "Thanks for your message to {company}. The guest team is offline now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Stay agreement renewal",
+  "body": {
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} for your apartment renews on {renewal_date}.\n\nIf your dates, team size or apartment needs have changed, reply before then and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. We hope you get some time to enjoy it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How was your apartment?",
+   "body": "Hello {name},\n\nThank you for staying with {company}. Would you take a minute to review your apartment?\n\nPeople planning a long stay rely on honest reviews, and yours helps us too.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_corporate_stay_contracts",
+  "title": "Send: corporate stay contract",
+  "body": {
+   "subject": "Your corporate stay contract with {company}",
+   "body": "Hello {name},\n\nHere is a summary of your company's stay contract with us:\n\nCompany: {f:company}\nStart date: {f:start_date}\nNights contracted: {f:nights}\nNightly rate: {f:nightly_rate}\n\nPlease check this against your copy. If anything is not right, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_guest_data_and_id_consents",
+  "title": "Send: guest data and ID consent",
+  "body": {
+   "subject": "Your data and ID consent record",
+   "body": "Hello {name},\n\nHere is the record we hold of your data and ID consent for your stay:\n\nGuest: {f:person}\nWhat for: {f:request_type}\nDate received: {f:received_on}\nOutcome: {f:outcome}\nRecords covered: {f:records_covered}\nChannel: {f:channel}\nReview by: {f:review_by}\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_guest_registration",
+  "title": "Send: guest registration and ID",
+  "body": {
+   "subject": "Your guest registration details",
+   "body": "Hello {name},\n\nHere are the registration details we hold for your stay:\n\nGuest: {f:guest}\nNationality: {f:nationality}\nNights: {f:nights}\nID checked: {f:id_checked}\n\nPlease check them. If anything is wrong, reply and we will update the record.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_guest_reservations",
+  "title": "Send: reservation details",
+  "body": {
+   "subject": "Your apartment reservation details",
+   "body": "Hello {name},\n\nHere are the details of your apartment reservation:\n\nGuest: {f:guest}\nArrival: {f:arrival}\nDeparture: {f:departure}\nBooked through: {f:channel}\nNights: {f:nights}\nNightly rate: {f:rate}\n\nIf any of this is not right, reply to this email and we will fix it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_long_stay_utilities",
+  "title": "Send: long stay utilities",
+  "body": {
+   "subject": "Utility details for your apartment",
+   "body": "Hello {name},\n\nHere are the utility details for your long stay:\n\nGuest: {f:guest}\nUtility: {f:utility}\nMonth: {f:month}\nUtility charge: {f:utility_charge}\n\nIf anything looks wrong, reply to this email and we will check the reading.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a stay",
+  "body": {
+   "subject": "Thank you for staying with {company}",
+   "body": "Hello {name},\n\nThank you for making one of our apartments your home for a while. We hope the kitchen, the desk and the cleaning all worked for you.\n\nIf anything fell short, reply any time and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Feel at home on a long stay, not in a hotel room",
+   "body": "Hello {name},\n\nWe host business travellers, relocating families and project teams. Ask us for a quote for a furnished apartment with a kitchen and regular cleaning, priced better for longer stays.\n\nWhat you get with us:\n- A real kitchen: cook your own meals with a fully equipped kitchen.\n- Space to work: a desk and fast Wi-Fi in every apartment.\n- Cleaning and linen: housekeeping at [your cleaning frequency].\n- Lower rates for longer stays: weekly and monthly rates under [your rate terms].\n- Company billing: one invoice for teams and travellers.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new guest",
+  "body": {
+   "subject": "Welcome to your apartment",
+   "body": "Dear {name},\n\nWelcome to {company}. Your apartment guide, house rules and how to report anything that needs fixing are attached.\n\nFor emergencies during your stay, call {phone} at any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past guest",
+  "body": {
+   "subject": "Coming back to the city?",
+   "body": "Hello {name},\n\nIt has been a while since your last stay with us. Here is what is new at our apartments, and we would like to host you again.\n\nIf you have another trip or project coming up, send us the dates.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for staying with us, {name}. Reply here if you need anything after checkout."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a company",
+  "body": {
+   "subject": "Apartments for {lead_company} teams",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} provides furnished apartments for staff on longer trips and projects, with one invoice for the whole team.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on team stays",
+   "body": "Hello {name},\n\nJust following up on my last note about apartments for your team. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "ecommerce",
+  "kind": "email",
+  "key": "abandoned",
+  "title": "Unfinished booking",
+  "body": {
+   "subject": "Your apartment booking is not finished",
+   "body": "Hello {name},\n\nYou started booking an apartment but did not finish. Your choices are saved, and you can complete the booking here: {basket_link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "ecommerce",
+  "kind": "email",
+  "key": "order_confirm",
+  "title": "Online booking confirmed",
+  "body": {
+   "subject": "Your apartment booking {order_no} is confirmed",
+   "body": "Hello {name},\n\nThank you. Your apartment booking {order_no} is confirmed.\n\nWe will send your arrival and key details before you arrive.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "ecommerce",
+  "kind": "email",
+  "key": "shipped",
+  "title": "Arrival details sent",
+  "body": {
+   "subject": "Your arrival details for booking {order_no}",
+   "body": "Hello {name},\n\nYour arrival details for booking {order_no} are ready. You can view them here: {tracking_link}\n\nReply if your travel plans change.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at our apartments this month: {news}.\n\nSee you on your next trip.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends on {end_date}. Reply with your dates and we will check which apartments are free.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about your apartment quote?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}.\n\nIf you need different dates, more apartments or a longer stay, tell me and I will adjust it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your apartment quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to book the apartment.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "Your apartment is booked for {date}",
+   "body": "Hello {name},\n\nYour apartment is booked, with arrival on {date} at {time}. Add it to your calendar with the link below.\n\nTo change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed arrival",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe expected you at {time} today but did not see you. Are your plans still the same, or would you like to change your arrival?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service} with us. Choose dates that suit you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Pre-arrival",
+  "body": {
+   "body": "{company}: we look forward to welcoming you to your apartment on {date}. Check-in from {time}. Reply with your arrival time."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your apartment stay starts tomorrow, arrival at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at your apartment at {time} today."
+  }
+ }
+]

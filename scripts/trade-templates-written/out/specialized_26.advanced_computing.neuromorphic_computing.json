@@ -1,0 +1,383 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for neuromorphic study",
+  "body": {
+   "subject": "{company}: invoice {invoice_no}",
+   "body": "Hello {name},\n\nAttached is invoice {invoice_no} for {total}, covering the feasibility work and any dev board time listed on it. Payment is due on {due_date}.\n\nUse the link below to pay online. If your engineering budget is billed through another entity, let us know and we will reissue it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Thanks, invoice {invoice_no} is paid",
+   "body": "Hello {name},\n\nWe have {amount} from you, received on {date}, against invoice {invoice_no}. Your remaining balance is {balance}.\n\nThanks for sorting it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} due {due_date}",
+   "body": "Hello {name},\n\nJust a reminder that invoice {invoice_no} for {total} falls due on {due_date}.\n\nIf you have paid already, thank you, and you can ignore this note."
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is {days_overdue} days late",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay it today. If something on it does not match the study work we agreed, reply and we will look at it together."
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice on invoice {invoice_no}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} ({total}) is still unpaid.\n\nIf it is not paid within 7 days, we will pause further work on your study and may pass the debt to collection. Please pay or get in touch today.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this with the engineer on your study.",
+    "Could you send your subscription number or the board serial so I can find it?",
+    "Sorry for the hassle. Here is what we will do: ...",
+    "Great, that is fixed. Anything else on the model or the boards?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Is neuromorphic ready for production? For some tasks yes, for many it is still research. The study gives you an honest answer for yours.",
+    "What data do you need from us? A representative sample of your sensor data, plus your current model if you have one. We sign an NDA first.",
+    "What does a feasibility study cost? It depends on scope, data volume and timeline. After a short call we send a written quote. Typical starting points: [your pricing guide].",
+    "When will we hear back? We reply [within 1 working day]. We work with teams in [your area or regions served], in person or online."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. We are out of the lab now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Renewal coming up",
+  "body": {
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf you want to change the scope, the boards on loan or your contacts before then, just reply.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday, {name}",
+   "body": "Hello {name},\n\nHappy birthday from the team at {company}. We hope the day is a good one.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "Would you review our study?",
+   "body": "Hello {name},\n\nIf the feasibility study helped your team decide, would you write a short review of {company}? Engineers weighing neuromorphic hardware trust other engineers, and it helps a small team like ours.\n\nThanks,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_dev_board_loan_custody",
+  "title": "Send: dev board and silicon loan",
+  "body": {
+   "subject": "Dev boards on loan from {company}",
+   "body": "Hello {name},\n\nHere is our record of the dev boards and silicon you have on loan:\n\nBoard serial: {f:board}\nBorrower: {f:borrower}\nOut on: {f:out_on}\nReturn due: {f:return_due}\nBoards: {f:boards}\nReturned: {f:returned}\n\nIf any of this does not match what is on your bench, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_research_partnerships",
+  "title": "Send: research partnership",
+  "body": {
+   "subject": "Your research partnership with {company}",
+   "body": "Hello {name},\n\nHere is a summary of our research partnership:\n\nPartner: {f:partner}\nProject: {f:project}\nReturn due: {f:return_due}\nDev boards loaned: {f:dev_boards_loaned}\n\nIf anything is out of date, reply and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after subscription",
+  "body": {
+   "subject": "Thanks for working with {company}",
+   "body": "Hello {name},\n\nThank you for your subscription. We hope the results and the boards were what you needed.\n\nIf anything fell short, reply and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Does neuromorphic hardware fit your product?",
+   "body": "Hello {name},\n\nIf you build always-on sensors, wearables or robots on a tight power budget, a short study tells you whether neuromorphic is worth it before you commit engineers.\n\nWhat you get:\n- A clear go or no-go: we set power, latency and accuracy targets first, then test against them.\n- Your model, converted: we port or retrain your network as a spiking model and compare it with your current one.\n- Hardware compared: chip availability, dev kits and supply, so you know what you can actually buy.\n- Event sensors tested: if event cameras or audio sensors suit the task, we try them on your data.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new customer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Attached is your onboarding plan, with who to contact about data, boards and billing.\n\nReply here if anything is missing.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed customer",
+  "body": {
+   "subject": "New neuromorphic options since we last spoke",
+   "body": "Hello {name},\n\nIt has been a while since your last subscription. New chips and dev kits have come out, and a task that was not ready before may be worth another look.\n\nReply if you would like a short catch-up.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for your subscription, {name}. Reply here if you need anything for the study."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "Low-power AI for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} runs short studies that show whether neuromorphic hardware can cut power and latency for products like yours.\n\nWould a short call this week be useful?"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on low-power AI",
+   "body": "Hello {name},\n\nFollowing up on my note about a neuromorphic feasibility study. If the timing is wrong, reply and I will check back later."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "This month at {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf any of it fits a product you are working on, reply and we can talk.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Reply if you want to see how it fits your power budget.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "update",
+  "title": "Weekly update",
+  "body": {
+   "body": "{company}: this week on your neuromorphic study: {summary}."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "About quote {quote_no}",
+   "body": "Hello {name},\n\nDid you have any questions about quote {quote_no}? We can change the targets, the data set or the boards included to suit your project.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your feasibility study quote",
+   "body": "Hello {name},\n\nThanks for asking. Quote {quote_no} for {total} is attached and valid until {valid_until}. It covers the targets, the model work and the hardware we would test.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "Booked: your session on {date}",
+   "body": "Hello {name},\n\nYour session with {company} is booked for {date} at {time}.\n\nAdd it to your calendar with the link below. The same link lets you change it."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed booking",
+  "body": {
+   "subject": "Sorry we missed you",
+   "body": "Hello {name},\n\nWe had you down for {time} today and did not manage to connect. Would you like to pick another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time for your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}, so we can check your results against the latest chips and tools.\n\nChoose a time here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you can, bring a sample of your sensor data. To change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your session is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: talk to you at {time} today."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "cancel",
+  "title": "Cancellation confirmed",
+  "body": {
+   "subject": "Your plan is cancelled",
+   "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. We are sorry to see you go.\n\nIf you have a moment, reply and tell us why.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "failed",
+  "title": "Payment failed",
+  "body": {
+   "subject": "Your payment for {plan} failed",
+   "body": "Hello {name},\n\nWe could not take your payment for {plan}. Please update your card here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "plan_change",
+  "title": "Plan changed",
+  "body": {
+   "subject": "Your {company} plan has changed",
+   "body": "Hi {name},\n\nYou are now on {plan} with {company}, at {amount}.\n\nThanks for staying with us. Reply if this is not what you expected."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "renewal",
+  "title": "Renewal notice",
+  "body": {
+   "subject": "{plan} renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. There is nothing you need to do.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "trial_ending",
+  "title": "Trial ending",
+  "body": {
+   "subject": "Your trial ends on {end_date}",
+   "body": "Hi {name},\n\nYour {plan} trial with {company} ends on {end_date}. It then continues at {amount}, with nothing for you to do.\n\nIf you do not want to continue, cancel before that date."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Trial ending",
+  "body": {
+   "body": "{company}: your trial ends in {days} days. Pick a plan to keep your data."
+  }
+ }
+]
