@@ -189,7 +189,7 @@ function StrategicReview() {
               <tbody>{r.kpis.map((k) => (
                 <tr key={k.name}><td>{k.view}</td><td>{k.name}</td>
                   <td className="num">{k.unit === base ? m(k.value) : `${k.value}${k.unit === '%' ? '%' : ` ${k.unit}`}`}</td>
-                  <td className="num">{k.line === null ? '—' : `${k.line}${k.unit === '%' ? '%' : ''}`}</td>
+                  <td className="num">{k.line === null ? '—' : k.unit === '%' ? `${k.line}%` : k.unit === base ? m(k.line) : `${k.line} ${k.unit}`}</td>
                   <td><span className={`${d.status} ${d[k.status]}`}>{k.status === 'good' ? 'On track' : k.status === 'act' ? 'Act' : 'Watch'}</span></td></tr>
               ))}</tbody>
             </table></div>
