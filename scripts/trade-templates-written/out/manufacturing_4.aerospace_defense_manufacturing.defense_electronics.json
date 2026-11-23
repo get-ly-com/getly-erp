@@ -3,10 +3,10 @@
   "module_key": "accounting",
   "kind": "email",
   "key": "invoice_sent",
-  "title": "Invoice for defence electronics work",
+  "title": "Invoice for defence electronics",
   "body": {
    "subject": "Invoice {invoice_no} from {company}",
-   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for the defence electronics work we completed for you. It is due on {due_date}.\n\nYou can pay online with the link below. Please quote the invoice number and the contract or purchase order number on your remittance so your payment is matched quickly.\n\n{company}"
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for the boards, modules or enclosures we delivered under your contract. It is due on {due_date}.\n\nYou can pay online with the link below. Please quote your contract or PO number with the payment.\n\n{company}"
   }
  },
  {
@@ -16,7 +16,7 @@
   "title": "Payment received",
   "body": {
    "subject": "Payment received for invoice {invoice_no}",
-   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. The balance on your account for defence electronics is now {balance}.\n\nThank you,\n{company}"
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.\n\nThank you,\n{company}"
   }
  },
  {
@@ -26,7 +26,7 @@
   "title": "Invoice due soon",
   "body": {
    "subject": "Invoice {invoice_no} is due on {due_date}",
-   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} for your defence electronics is due on {due_date}.\n\nIf your accounts payable team has already paid it, thank you, and please ignore this note.\n\n{company}"
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf it has already been processed, thank you, and please ignore this.\n\n{company}"
   }
  },
  {
@@ -36,30 +36,30 @@
   "title": "Invoice overdue",
   "body": {
    "subject": "Invoice {invoice_no} is overdue",
-   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease arrange payment today. If the invoice does not match the contract milestone or deliverable you accepted, reply and tell us which line is wrong so we can correct it.\n\n{company}"
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today, or reply if the deliverables billed do not match your contract line.\n\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "reminder_final",
-  "title": "Final notice on invoice",
+  "title": "Final notice",
   "body": {
    "subject": "Final notice: invoice {invoice_no}",
-   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will hold further builds and deliveries on your account and may pass the debt to collection.\n\nIf something is holding the payment up, reply today so we can talk it through.\n\n{company}"
+   "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause further work and may pass the debt to collection.\n\nIf there is a problem, reply today.\n\n{company}"
   }
  },
  {
   "module_key": "chat",
   "kind": "canned",
   "key": "common",
-  "title": "Defence electronics replies",
+  "title": "Defence programme replies",
   "body": {
    "replies": [
-    "Thanks, I am checking this with our programme team now.",
-    "Could you send the contract or purchase order number so I can find the right record?",
-    "Sorry this has caused a problem. Here is what we will do: ...",
-    "Good, that is closed out on our side. Is there anything else on your defence electronics?"
+    "Thanks, I am checking this with the programme team now.",
+    "Could you send the contract or PO number and the unit serial so I can find it? Please do not include controlled data here.",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Good, that is closed on our side. Anything else on the programme?"
    ]
   }
  },
@@ -72,8 +72,8 @@
    "replies": [
     "Can we send controlled drawings through this form? No. Send only a general description here. We arrange a secure transfer once we agree an NDA.",
     "Do you support low-rate initial production? Yes. Tell us the volumes for prototypes, early production and full rate.",
-    "How fast will I hear back? We reply [within 2 working days]. If a contract milestone is at risk, say so in the message and we look at it first.",
-    "Does sending the form commit me to an order? No. It only asks for a price and lead time. Nothing is built or shipped until you approve a written quote."
+    "How fast will I hear back about defence electronics? We reply [within 2 working days]. If a contract milestone is at risk, say so in the message and we look at it first.",
+    "Does the form commit me to an order? No. It only asks for a price and lead time. Nothing is built or shipped until you approve a written quote."
    ]
   }
  },
@@ -83,17 +83,17 @@
   "key": "auto_reply",
   "title": "Out-of-hours reply",
   "body": {
-   "body": "{company}: thanks for your message. Our programme office is closed now and we will reply when we open at {open_time}."
+   "body": "{company}: thanks for your message. We are closed now and will reply when we open at {open_time}."
   }
  },
  {
   "module_key": "contracts",
   "kind": "email",
   "key": "renewal_due",
-  "title": "Agreement renewal",
+  "title": "Contract renewal",
   "body": {
-   "subject": "Your agreement with {company} renews on {renewal_date}",
-   "body": "Hello {name},\n\nYour supply contract with {company} renews on {renewal_date}.\n\nIf you expect changes to volumes, standards or scope before then, reply and we will set up a review with our programme team.\n\n{company}"
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf volumes, support terms or security conditions need to change, reply before then and we will review them with you.\n\n{company}"
   }
  },
  {
@@ -103,27 +103,27 @@
   "title": "Birthday greeting",
   "body": {
    "subject": "Happy birthday from {company}",
-   "body": "Hello {name},\n\nEveryone in our programme team at {company} wishes you a happy birthday.\n\n{company}"
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "review_ask",
-  "title": "Ask for feedback",
+  "title": "Ask for supplier feedback",
   "body": {
-   "subject": "How did your defence electronics order go?",
-   "body": "Hello {name},\n\nNow your boards and modules have been delivered and accepted, would you tell others what it was like working with {company}? A short review helps other primes and integrators judge us fairly.\n\nThank you,\n{company}"
+   "subject": "How have we performed as a supplier?",
+   "body": "Hello {name},\n\nWould you take a minute to give us feedback on our quality, delivery and communication on your programme? We use it to improve and, with your permission, to show other primes how we work.\n\nThank you,\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_defence_prime_and_mod_contracts",
-  "title": "Send: defence prime and ministry contracts",
+  "title": "Send: defence prime and MOD contracts",
   "body": {
-   "subject": "Your defence contract summary from {company}",
-   "body": "Hello {name},\n\nHere is our summary of the defence contract we hold with you:\n\nMinistry or prime: {f:customer}\nContract type: {f:contract_type}\nAnnual value: {f:annual_value}\nEffective from: {f:effective_from}\nRenewal due: {f:renewal_due}\nScope and service levels: {f:key_terms}\nNotice period: {f:notice}\nContract security conditions: {f:dpcs_ref}\n\nPlease check it against your copy and reply if anything differs.\n\n{company}"
+   "subject": "Your contract summary from {company}",
+   "body": "Hello {name},\n\nHere is our summary of the contract we hold with you:\n\nMinistry or prime: {f:customer}\nContract type: {f:contract_type}\nAnnual value: {f:annual_value}\nEffective from: {f:effective_from}\nRenewal due: {f:renewal_due}\nScope and service levels: {f:key_terms}\nNotice period: {f:notice}\nContract security conditions: {f:dpcs_ref}\n\nPlease check it against your copy and reply if anything differs.\n\n{company}"
   }
  },
  {
@@ -132,8 +132,8 @@
   "key": "send_defence_repairs",
   "title": "Send: field returns and repairs",
   "body": {
-   "subject": "Field return record from {company}",
-   "body": "Hello {name},\n\nHere is the record of the unit returned from the field for repair:\n\nProduct or serial: {f:item}\nCustomer: {f:customer}\nReason: {f:reason}\nDate returned: {f:returned}\nUnits returned: {f:units_returned}\nCredit or cost: {f:credit_value}\n\nIf the reported fault differs from your own records, reply and we will update it.\n\n{company}"
+   "subject": "Your field return record from {company}",
+   "body": "Hello {name},\n\nHere is the record of the unit returned from the field:\n\nProduct or serial: {f:item}\nCustomer: {f:customer}\nReason: {f:reason}\nDate: {f:returned}\nUnits returned: {f:units_returned}\nCredit or cost: {f:credit_value}\n\nIf the serial or reason does not match your return note, reply and we will correct it.\n\n{company}"
   }
  },
  {
@@ -142,8 +142,8 @@
   "key": "send_security_clearances",
   "title": "Send: personnel security clearances",
   "body": {
-   "subject": "Security clearance record from {company}",
-   "body": "Hello {name},\n\nHere is the clearance record we hold for this member of staff working on your programme:\n\nEmployee: {f:employee}\nLevel: {f:level}\nDate granted: {f:granted}\nReview due: {f:review_due}\nProgrammes briefed: {f:programmes}\n\nIf your security officer needs anything further, reply and we will arrange it through the proper channel.\n\n{company}"
+   "subject": "Clearance record from {company}",
+   "body": "Hello {name},\n\nHere is the security clearance record for the team member on your programme:\n\nEmployee: {f:employee}\nLevel: {f:level}\nDate granted: {f:granted}\nReview due: {f:review_due}\nProgrammes briefed: {f:programmes}\n\nIf anything differs from your records, reply and we will check it.\n\n{company}"
   }
  },
  {
@@ -153,7 +153,7 @@
   "title": "Thank you after delivery",
   "body": {
    "subject": "Thank you from {company}",
-   "body": "Hello {name},\n\nThank you for trusting us with your defence electronics. We hope the delivery met everything you expected.\n\nIf anything comes up in service that traces back to our work, reply here and our programme team will pick it up.\n\n{company}"
+   "body": "Hello {name},\n\nThank you for your order. We hope the delivery and its paperwork passed your acceptance checks cleanly.\n\nIf anything needs attention, reply here.\n\n{company}"
   }
  },
  {
@@ -162,8 +162,8 @@
   "key": "trade_welcome",
   "title": "Welcome, in your words",
   "body": {
-   "subject": "Defence electronics built to spec, with records auditors accept",
-   "body": "Hello {name},\n\nWe build rugged boards, modules and enclosures for defence primes and integrators. Send your requirement and get a quote under proper confidentiality.\n\nWhat you get with us:\n- Controlled data handled properly: drawings and technical data stay on [your controlled systems], with access limited to named staff.\n- Built to survive: conformal coating, potting and ruggedising are planned into the build, not added later.\n- Long-life support: we plan for spares and rebuilds over the programme life, with component stock agreed up front.\n- Counterfeit risk managed: components come from authorised sources, with origin records kept.\n\nReply any time with a question.\n\n{company}"
+   "subject": "Defence electronics with records your auditors accept",
+   "body": "Hello {name},\n\nWe build rugged boards, modules and enclosures for defence primes and integrators. Send your requirement and get a quote under proper confidentiality.\n\nWhat you get with us:\n- Controlled data handled properly: drawings and technical data stay on [your controlled systems], with access limited to named staff.\n- Built to survive: conformal coating, potting and ruggedising are planned into the build, not added later.\n- Long-life support: we plan spares and rebuilds over the programme life, with a component stock strategy agreed up front.\n- Counterfeit risk managed: components come from authorised sources, with origin records kept.\n\nReply any time with a question.\n\n{company}"
   }
  },
  {
@@ -173,7 +173,7 @@
   "title": "Welcome new customer",
   "body": {
    "subject": "Welcome to {company}",
-   "body": "Hello {name},\n\nThank you for placing your first order for defence electronics with {company}. Your programme manager will confirm the schedule with you, and each delivery comes with certificates of conformity, test results and component origin records.\n\nReply here if anyone else on your side should be copied in.\n\n{company}"
+   "body": "Hello {name},\n\nThank you for your first order with {company}. Your programme manager will confirm lead times, and every delivery comes with its build records and certificate of conformity.\n\nWe will contact you separately to set up secure transfer of any controlled data.\n\n{company}"
   }
  },
  {
@@ -182,8 +182,8 @@
   "key": "win_back",
   "title": "Win back a past customer",
   "body": {
-   "subject": "Any defence electronics work coming up at your end?",
-   "body": "Hello {name},\n\nIt has been a while since we last worked together. If you have a new board, a production lot or a spares and rebuild order coming up, we would be glad to look at it.\n\nReply with a line about the work and we will set up a call.\n\n{company}"
+   "subject": "Any new programmes coming up?",
+   "body": "Hello {name},\n\nIt has been a while since your last order. If you have a new programme, a production ramp or units needing rebuilds, reply with a general description and we will arrange a proper discussion.\n\n{company}"
   }
  },
  {
@@ -192,7 +192,7 @@
   "key": "thank_you_sms",
   "title": "Thank-you text",
   "body": {
-   "body": "{company}: thank you for your defence electronics order, {name}. Reply here if anything needs our attention."
+   "body": "{company}: thanks for your order, {name}. Reply here if you need anything."
   }
  },
  {
@@ -201,8 +201,8 @@
   "key": "first_touch",
   "title": "First touch to a lead",
   "body": {
-   "subject": "{lead_company} and rugged electronics build",
-   "body": "Hello {name},\n\nI noticed {reason}. {company} builds rugged boards, modules and enclosures for defence primes, with controlled data handled properly and components from authorised sources.\n\nWould a short call this week help to see if we are a fit for your plans?\n\n{company}"
+   "subject": "Rugged electronics for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} builds rugged boards, modules and enclosures for defence programmes, with controlled data handled properly.\n\nWould a short call this week be useful?\n\n{company}"
   }
  },
  {
@@ -211,18 +211,18 @@
   "key": "follow_up",
   "title": "Lead follow-up",
   "body": {
-   "subject": "Following up on rugged electronics build",
-   "body": "Hello {name},\n\nFollowing up on my last note about rugged electronics build. If the timing is wrong for you, reply and I will check back later.\n\n{company}"
+   "subject": "Following up",
+   "body": "Hello {name},\n\nFollowing up on my last note. If now is not the right time, reply and I will check back later.\n\n{company}"
   }
  },
  {
   "module_key": "marketing",
   "kind": "email",
   "key": "newsletter",
-  "title": "Monthly update",
+  "title": "Monthly news",
   "body": {
-   "subject": "This month at {company}",
-   "body": "Hello {name},\n\nHere is what is new at our production floor this month: {news}.\n\nIf any of it affects your defence electronics, our programme team can take you through it.\n\n{company}"
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nReply if you would like to know more.\n\n{company}"
   }
  },
  {
@@ -232,7 +232,7 @@
   "title": "Capacity notice",
   "body": {
    "subject": "{offer_title} at {company}",
-   "body": "Hello {name},\n\n{offer_text}\n\nThis applies until {end_date}. Reply if you would like to discuss it for your defence electronics.\n\n{company}"
+   "body": "Hello {name},\n\n{offer_text}\n\nThis runs until {end_date}.\n\n{company}"
   }
  },
  {
@@ -251,7 +251,7 @@
   "title": "Quote follow-up",
   "body": {
    "subject": "Questions on quote {quote_no}?",
-   "body": "Hello {name},\n\nI wanted to check whether you have questions on quote {quote_no} for your defence electronics. If the quantity, specification or delivery date needs to change, tell me and we will revise it.\n\n{company}"
+   "body": "Hello {name},\n\nI wanted to check whether you have questions on quote {quote_no}. If volumes or delivery phasing have changed, tell me and I will revise it.\n\n{company}"
   }
  },
  {
@@ -260,8 +260,8 @@
   "key": "quote_sent",
   "title": "Quote sent",
   "body": {
-   "subject": "Your defence electronics quote from {company}",
-   "body": "Hello {name},\n\nThank you for the enquiry. Quote {quote_no} for {total} is attached, with the requirement, volumes and assumptions we priced against. It is valid until {valid_until}.\n\nReply or click accept to go ahead, or send questions on any line.\n\n{company}"
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for the request. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}"
   }
  },
  {
@@ -270,8 +270,8 @@
   "key": "confirmed",
   "title": "Meeting confirmed",
   "body": {
-   "subject": "Your meeting with {company} is booked for {date}",
-   "body": "Hello {name},\n\nYour programme review with our programme team is booked for {date} at {time}. Add it to your calendar with the link below. Use the same link if you need to change it.\n\n{company}"
+   "subject": "Your meeting with {company} is on {date}",
+   "body": "Hello {name},\n\nYour meeting with us is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
   }
  },
  {
@@ -281,17 +281,17 @@
   "title": "Missed meeting",
   "body": {
    "subject": "We missed you today",
-   "body": "Hello {name},\n\nWe had you booked for {time} today but could not connect. Would you like to pick another time to go through your defence electronics?\n\n{company}"
+   "body": "Hello {name},\n\nWe had you booked for {time} today. Would you like to book another time?\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "recall",
-  "title": "Time to book the next review",
+  "title": "Time to book again",
   "body": {
    "subject": "Time to book your next {service}",
-   "body": "Dear {name},\n\nIt is time to book your next {service} with us, so we can keep your defence electronics on plan. Pick a time that suits your team here: {link}\n\n{company}"
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Pick a time that suits you here: {link}\n\n{company}"
   }
  },
  {
@@ -301,7 +301,7 @@
   "title": "Meeting reminder email",
   "body": {
    "subject": "Reminder: {service} on {date}",
-   "body": "Dear {name},\n\nA reminder of your {service} with us on {date} at {time}.\n\nIf you need to move it or change who attends from your side, reply to this email.\n\n{company}"
+   "body": "Dear {name},\n\nA reminder of your {service} with us on {date} at {time}.\n\nIf you need to change it or who attends, please reply to this email.\n\n{company}"
   }
  },
  {
@@ -310,7 +310,7 @@
   "key": "reminder_24h",
   "title": "Reminder 24 hours before",
   "body": {
-   "body": "{company}: your programme review is tomorrow at {time}. Reply C to confirm or R to rearrange."
+   "body": "{company}: your meeting is tomorrow at {time}. Reply C to confirm or R to rearrange."
   }
  },
  {
@@ -319,7 +319,7 @@
   "key": "reminder_2h",
   "title": "Reminder 2 hours before",
   "body": {
-   "body": "{company}: see you at {time} today for your programme review."
+   "body": "{company}: see you at {time} today."
   }
  },
  {
@@ -328,7 +328,7 @@
   "key": "dispatch",
   "title": "Dispatch notice",
   "body": {
-   "body": "{company}: your order {order_no} of defence electronics left our site today. Expected delivery {eta}."
+   "body": "{company}: your order {order_no} left our site today. Expected delivery {eta}."
   }
  },
  {
@@ -337,7 +337,7 @@
   "key": "pack_message",
   "title": "Ready to ship",
   "body": {
-   "body": "{company}: order {order_no} is packed with certificates of conformity, test results and component origin records and ready to ship on {date}."
+   "body": "{company}: order {order_no} is packed and ready to ship on {date}."
   }
  }
 ]

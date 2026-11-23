@@ -1,0 +1,374 @@
+[
+ {
+  "key": "invoice_sent",
+  "body": {
+   "body": "Hello {name},\n\nPlease find invoice {invoice_no} for {total}, due on {due_date}.\nYou can pay online with the link below.\n\nThank you for choosing {company}.",
+   "subject": "Invoice {invoice_no} from {company}"
+  },
+  "kind": "email",
+  "title": "Invoice sent",
+  "module_key": "accounting"
+ },
+ {
+  "key": "receipt",
+  "body": {
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.",
+   "subject": "Thank you, payment received"
+  },
+  "kind": "email",
+  "title": "Payment receipt",
+  "module_key": "accounting"
+ },
+ {
+  "key": "reminder_1",
+  "body": {
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you and please ignore this.",
+   "subject": "Reminder: invoice {invoice_no} is due"
+  },
+  "kind": "email",
+  "title": "Payment reminder (friendly)",
+  "module_key": "accounting"
+ },
+ {
+  "key": "reminder_2",
+  "body": {
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today or reply if there is a problem with the invoice.",
+   "subject": "Invoice {invoice_no} is now overdue"
+  },
+  "kind": "email",
+  "title": "Payment reminder (overdue)",
+  "module_key": "accounting"
+ },
+ {
+  "key": "reminder_final",
+  "body": {
+   "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days we will pause further work and may pass the debt to collection.",
+   "subject": "Final notice: invoice {invoice_no}"
+  },
+  "kind": "email",
+  "title": "Final notice",
+  "module_key": "accounting"
+ },
+ {
+  "key": "common",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now.",
+    "Could you send your policy number so I can check?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Glad that is sorted. Anything else?"
+   ]
+  },
+  "kind": "canned",
+  "title": "Saved replies",
+  "module_key": "chat"
+ },
+ {
+  "key": "trade_faq",
+  "body": {
+   "replies": [
+    "How is takaful different? Participants contribute to a shared fund to help each other. We explain the model used by each plan.",
+    "Is the surplus guaranteed? No. Any surplus depends on claims and the fund rules. We show you the plan wording.",
+    "Who approves the plans? [Your Shariah board details].",
+    "Can my business use takaful? Yes, general takaful plans are available for [your business cover types].",
+    "Are you licensed? [Your licence or regulatory details]."
+   ]
+  },
+  "kind": "canned",
+  "title": "Answers to common questions",
+  "module_key": "chat"
+ },
+ {
+  "key": "auto_reply",
+  "body": {
+   "body": "Thanks for your message to {company}. We are closed now and will reply when we open at {open_time}."
+  },
+  "kind": "sms",
+  "title": "Out-of-hours reply",
+  "module_key": "chat"
+ },
+ {
+  "key": "pack_message",
+  "body": {
+   "body": "{company}: your claim {ref} is now {status}."
+  },
+  "kind": "sms",
+  "title": "Claim update",
+  "module_key": "chat"
+ },
+ {
+  "key": "renewal_due",
+  "body": {
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}. Reply if you would like to change anything before then.",
+   "subject": "Your agreement renews on {renewal_date}"
+  },
+  "kind": "email",
+  "title": "Renewal coming up",
+  "module_key": "contracts"
+ },
+ {
+  "key": "birthday",
+  "body": {
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday.",
+   "subject": "Happy birthday from {company}"
+  },
+  "kind": "email",
+  "title": "Birthday greeting",
+  "module_key": "crm"
+ },
+ {
+  "key": "review_ask",
+  "body": {
+   "body": "Hello {name},\n\nWould you take a minute to tell others about your experience with {company}? It helps a small business a lot.",
+   "subject": "How did we do?"
+  },
+  "kind": "email",
+  "title": "Ask for a review",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_contribution_refunds",
+  "body": {
+   "body": "Hello {name},\n\nHere are the details of your contribution refunds with us:\n\nParticipant: {f:participant}\nCertificate: {f:certificate}\nReason: {f:reason}\nRefunded on: {f:refunded}\nRefund: {f:amount}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+   "subject": "Your contribution refunds details from {company}"
+  },
+  "kind": "email",
+  "title": "Send: contribution refunds",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_participant_health_consent",
+  "body": {
+   "body": "Hello {name},\n\nHere are the details of your participant health data consent with us:\n\nParticipant: {f:participant}\nConsent: {f:consent}\nGiven on: {f:given_on}\nWithdrawn: {f:withdrawn}\nConsents: {f:consents}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+   "subject": "Your participant health data consent details from {company}"
+  },
+  "kind": "email",
+  "title": "Send: participant health data consent",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_retakaful_cessions",
+  "body": {
+   "body": "Hello {name},\n\nHere are the details of your retakaful cessions with us:\n\nRetakaful operator: {f:retakaful_operator}\nCeded on: {f:ceded}\nCeded contribution: {f:ceded_contribution}\nShare %: {f:share_pct}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+   "subject": "Your retakaful cessions details from {company}"
+  },
+  "kind": "email",
+  "title": "Send: retakaful cessions",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_surplus_distribution",
+  "body": {
+   "body": "Hello {name},\n\nHere are the details of your surplus distribution with us:\n\nParticipant: {f:participant}\nPaid: {f:paid}\nYear: {f:year}\nSurplus share: {f:surplus}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+   "subject": "Your surplus distribution details from {company}"
+  },
+  "kind": "email",
+  "title": "Send: surplus distribution",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_takaful_certificates",
+  "body": {
+   "body": "Hello {name},\n\nHere are the details of your takaful certificates with us:\n\nParticipant: {f:participant}\nCover: {f:cover}\nIssued on: {f:issued}\nContribution: {f:contribution}\nWakala fee %: {f:wakala_fee_pct}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+   "subject": "Your takaful certificates details from {company}"
+  },
+  "kind": "email",
+  "title": "Send: takaful certificates",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_takaful_claims",
+  "body": {
+   "body": "Hello {name},\n\nHere are the details of your takaful claims with us:\n\nParticipant: {f:participant}\nApproved: {f:approved}\nClaimed on: {f:claimed}\nClaim amount: {f:claim_amount}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+   "subject": "Your takaful claims details from {company}"
+  },
+  "kind": "email",
+  "title": "Send: takaful claims",
+  "module_key": "crm"
+ },
+ {
+  "key": "thank_you",
+  "body": {
+   "body": "Hello {name},\n\nThank you for your policy. We hope everything was as you expected. Reply any time if not.",
+   "subject": "Thank you from {company}"
+  },
+  "kind": "email",
+  "title": "Thank you after Policy",
+  "module_key": "crm"
+ },
+ {
+  "key": "trade_welcome",
+  "body": {
+   "body": "Hello {name},\n\nFor families and businesses looking for takaful instead of conventional insurance. Tell us what you want to protect and we explain the plans available. No obligation.\n\nWhat you get with us:\n- How your contribution is used: Wakalah or mudarabah fees and the participants' risk fund set out in plain words.\n- Surplus sharing: How any surplus is handled under the operator's rules, as written in the plan.\n- Shariah governance: Who reviews the plan: [your Shariah board details].\n- Family and general plans: Family takaful, motor, home and business cover compared in one conversation.\n\nReply any time if you have a question.\n\n{company}",
+   "subject": "Protection that fits your faith and your family"
+  },
+  "kind": "email",
+  "title": "Welcome, in your words",
+  "module_key": "crm"
+ },
+ {
+  "key": "welcome",
+  "body": {
+   "body": "Dear {name},\n\nThank you for choosing {company}. Your policy schedule and wording are attached. To make a claim, reply to this email or call {phone}.",
+   "subject": "Welcome to {company}"
+  },
+  "kind": "email",
+  "title": "Welcome new Policyholder",
+  "module_key": "crm"
+ },
+ {
+  "key": "win_back",
+  "body": {
+   "body": "Hello {name},\n\nIt has been a while since your last policy. Here is what is new, and we would love to see you again.",
+   "subject": "We miss you at {company}"
+  },
+  "kind": "email",
+  "title": "Win back a lapsed Policyholder",
+  "module_key": "crm"
+ },
+ {
+  "key": "thank_you_sms",
+  "body": {
+   "body": "Thanks for your policy with {company}, {name}. Reply here if you need anything."
+  },
+  "kind": "sms",
+  "title": "Thank-you text",
+  "module_key": "crm"
+ },
+ {
+  "key": "first_touch",
+  "body": {
+   "body": "Hello {name},\n\nI noticed {reason}. {company} helps businesses like yours with this. Would a short call this week be useful?",
+   "subject": "A quick idea for {lead_company}"
+  },
+  "kind": "email",
+  "title": "First touch to a lead",
+  "module_key": "discovery"
+ },
+ {
+  "key": "follow_up",
+  "body": {
+   "body": "Hello {name},\n\nJust following up on my last note. If now is not the right time, reply and I will check back later.",
+   "subject": "Following up"
+  },
+  "kind": "email",
+  "title": "Lead follow-up",
+  "module_key": "discovery"
+ },
+ {
+  "key": "newsletter",
+  "body": {
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nSee you soon.",
+   "subject": "News from {company} this month"
+  },
+  "kind": "email",
+  "title": "Monthly newsletter",
+  "module_key": "marketing"
+ },
+ {
+  "key": "offer",
+  "body": {
+   "body": "Hello {name},\n\n{offer_text}\n\nOffer ends {end_date}.",
+   "subject": "{offer_title} at {company}"
+  },
+  "kind": "email",
+  "title": "Seasonal offer",
+  "module_key": "marketing"
+ },
+ {
+  "key": "offer_sms",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  },
+  "kind": "sms",
+  "title": "Offer text",
+  "module_key": "marketing"
+ },
+ {
+  "key": "quote_follow",
+  "body": {
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. Happy to adjust it to fit what you need.",
+   "subject": "Any questions about your quote?"
+  },
+  "kind": "email",
+  "title": "Quote follow-up",
+  "module_key": "revenue"
+ },
+ {
+  "key": "quote_sent",
+  "body": {
+   "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} is attached and is valid until {valid_until}. Reply or click accept to go ahead.",
+   "subject": "Your quote from {company}"
+  },
+  "kind": "email",
+  "title": "Quote sent",
+  "module_key": "revenue"
+ },
+ {
+  "key": "confirmed",
+  "body": {
+   "body": "Hello {name},\n\nYour policy is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.",
+   "subject": "Your policy is booked for {date}"
+  },
+  "kind": "email",
+  "title": "Booking confirmed",
+  "module_key": "scheduler"
+ },
+ {
+  "key": "no_show",
+  "body": {
+   "body": "Hello {name},\n\nWe had you booked for {time} today. Would you like to book another time?",
+   "subject": "We missed you today"
+  },
+  "kind": "email",
+  "title": "Missed booking",
+  "module_key": "scheduler"
+ },
+ {
+  "key": "recall",
+  "body": {
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Book a time that suits you here: {link}\n\n{company}",
+   "subject": "Time to book your next {service}"
+  },
+  "kind": "email",
+  "title": "Time to book again",
+  "module_key": "scheduler"
+ },
+ {
+  "key": "reminder",
+  "body": {
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}",
+   "subject": "Reminder: {service} on {date}"
+  },
+  "kind": "email",
+  "title": "Appointment reminder email",
+  "module_key": "scheduler"
+ },
+ {
+  "key": "reminder_24h",
+  "body": {
+   "body": "Reminder: your policy with {company} is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  },
+  "kind": "sms",
+  "title": "Reminder 24 hours before",
+  "module_key": "scheduler"
+ },
+ {
+  "key": "reminder_2h",
+  "body": {
+   "body": "See you at {time} today at {company}."
+  },
+  "kind": "sms",
+  "title": "Reminder 2 hours before",
+  "module_key": "scheduler"
+ },
+ {
+  "key": "renewal_sms",
+  "body": {
+   "body": "{company}: your policy renews on {renewal_date}. Reply if anything has changed."
+  },
+  "kind": "sms",
+  "title": "Renewal reminder",
+  "module_key": "subscriptions"
+ }
+]

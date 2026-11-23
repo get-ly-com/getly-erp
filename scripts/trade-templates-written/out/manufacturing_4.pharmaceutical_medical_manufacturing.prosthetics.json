@@ -1,0 +1,384 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for your prosthesis",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for your prosthesis, fittings or adjustments. It is due on {due_date}.\n\nYou can pay online with the link below. If your funder or insurer is paying part of it, reply and we will help.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Thank you, payment received",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Invoice due soon",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nA gentle reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today, or reply if there is a problem with the invoice or your funding.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause further work and may pass the debt to collection.\n\nIf you are having difficulty, please reply today so we can talk.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Patient replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this with your prosthetist now.",
+    "Could you send your patient reference so I can find your notes?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Good, that is sorted. Is there anything else about your limb?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Patient questions",
+  "body": {
+   "replies": [
+    "Will my insurance cover it? It depends on your provider. We help you check [your funding options].",
+    "Can I bring a family member? Yes. You are welcome to bring someone with you.",
+    "What records do I get with my prosthesis? The records described in [your quality documents], including fitting notes and component details. We hold [your certifications and registrations].",
+    "How long from consultation to fitting? Usually [your lead time], depending on your needs, test fittings and any funding approvals.",
+    "Do you see patients from outside our area? We see patients from [your service area]. Ask us about travel and follow-up visits."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. The clinic is closed now. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Care plan renewal",
+  "body": {
+   "subject": "Your plan renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour care or service agreement with {company} renews on {renewal_date}.\n\nIf your needs have changed, reply before then and we will talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday note",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a very happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How has your care been with us?",
+   "body": "Hello {name},\n\nWould you take a minute to share your experience with {company}? Hearing from other patients helps people facing limb loss choose where to go.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_gait_and_follow_up",
+  "title": "Send: gait and follow-up notes",
+  "body": {
+   "subject": "Your follow-up notes from {company}",
+   "body": "Hello {name},\n\nHere are the notes from your gait review and follow-up:\n\nPatient reference: {f:patient_ref}\nWalk test (m): {f:walk_test_m}\nWear hours per day: {f:wear_hours_per_day}\nIssues: {f:issues}\n\nIf anything is not right, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_nhs_and_insurer_service_contracts",
+  "title": "Send: NHS and insurer service contract",
+  "body": {
+   "subject": "Your service contract summary",
+   "body": "Hello {name},\n\nHere is the summary of the service contract we hold with you:\n\nCommissioner or payer: {f:commissioner}\nContract type: {f:contract_type}\nContract value: {f:contract_value}\nEffective from: {f:effective_from}\nRenewal due: {f:renewal_due}\nKey terms and service levels: {f:key_terms}\nNotice period: {f:notice}\nSigned by both parties: {f:signed}\n\nIf this differs from your copy, reply and we will check.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_patient_casting_and_scan",
+  "title": "Send: casting and scan details",
+  "body": {
+   "subject": "Your scan details from {company}",
+   "body": "Hello {name},\n\nHere are the details from your casting or scan:\n\nPatient reference: {f:patient_ref}\nLimb: {f:limb}\nScan date: {f:scan_date}\nResidual limb length (cm): {f:residual_limb_length_cm}\n\nIf anything looks wrong, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_patient_consent",
+  "title": "Send: consent and prescription",
+  "body": {
+   "subject": "Your consent and prescription details",
+   "body": "Hello {name},\n\nHere are the details of your consent and prescription:\n\nPrescribing clinician: {f:prescriber}\nDevice: {f:device}\nFunding: {f:funding}\nConsent date: {f:consent_date}\nActivity K level: {f:k_level}\nConsent signed: {f:consented}\n\nIf anything is not right, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_patient_record_and_data_requests",
+  "title": "Send: record request update",
+  "body": {
+   "subject": "Update on your record request",
+   "body": "Hello {name},\n\nHere is where your request for your records stands:\n\nPatient: {f:patient}\nRequest type: {f:request_type}\nReceived: {f:received_on}\nRespond by: {f:respond_by}\nDays to close: {f:days_to_close}\nIdentity verified: {f:identity_checked}\nClosed: {f:closed}\nOutcome: {f:outcome}\n\nIf anything is wrong, reply and we will put it right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_prosthetic_adjustments",
+  "title": "Send: refit and repair details",
+  "body": {
+   "subject": "Your refit or repair details",
+   "body": "Hello {name},\n\nHere are the details of your refit or warranty repair:\n\nProduct or serial: {f:item}\nCustomer: {f:customer}\nReason: {f:reason}\nDate: {f:returned}\nRepairs: {f:repairs}\nCredit or cost: {f:credit_value}\n\nIf anything is not right, reply and we will sort it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_socket_fittings",
+  "title": "Send: socket fitting notes",
+  "body": {
+   "subject": "Your socket fitting notes",
+   "body": "Hello {name},\n\nHere are the notes from your socket fitting:\n\nPatient reference: {f:patient_ref}\nSocket type: {f:socket_type}\nFitting number: {f:fitting_no}\nComfort score: {f:comfort_score}\nAdjustments: {f:adjustments}\n\nIf the socket still feels wrong, reply and we will book you in.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a fitting",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for coming in. We hope your new limb is settling in well. If anything feels uncomfortable, reply and we will see you again.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "A prosthesis that fits the life you want to live",
+   "body": "Hello {name},\n\nWe care for people with limb loss, their families and referring clinicians. Book a consultation to talk through options, fittings and follow-up care.\n\nWhat you get with us:\n- A first consultation about your goals, daily life and options.\n- Sockets made and adjusted for your residual limb.\n- Test sockets and adjustments before the final limb.\n- Reviews and adjustments as your needs change.\n- Help with [your funding and insurance options].\n\nReply with any question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new patient",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for choosing {company}. Your prosthetist will explain the timeline with you, and every component we fit is recorded with its batch and quality certificate.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Check in with a past patient",
+  "body": {
+   "subject": "How is your limb fitting?",
+   "body": "Hello {name},\n\nIt has been a while since we saw you. If your socket feels different or your activity has changed, reply and we will book a review.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you for coming in, {name}. Reply here if you have any questions about your limb."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a referrer",
+  "body": {
+   "subject": "Prosthetic care for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} fits and follows up prosthetic limbs for patients referred to us. Would a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Referrer follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nFollowing up on my last note about prosthetic care for your patients. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly update",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nThis month at {company}: {news}.\n\nReply if you want to ask your prosthetist about any of it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Clinic offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis ends {end_date}. Reply to ask a question or book.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Questions about your quote?",
+   "body": "Hello {name},\n\nI wanted to check whether you have questions about quote {quote_no}. We can talk through the options and adjust it to what you need.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to go ahead, or ask us anything about funding.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Order confirmed",
+  "body": {
+   "body": "{company}: we confirm order {order_no} for your prosthesis. Planned completion {date}."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Appointment confirmed",
+  "body": {
+   "subject": "Your appointment is booked for {date}",
+   "body": "Hello {name},\n\nYour appointment is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed appointment",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had you booked for {time} today. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Choose a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder a day before",
+  "body": {
+   "body": "{company}: your appointment is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "dispatch",
+  "title": "Dispatch notice",
+  "body": {
+   "body": "{company}: your order {order_no} has been sent out today. Expected delivery {eta}."
+  }
+ }
+]

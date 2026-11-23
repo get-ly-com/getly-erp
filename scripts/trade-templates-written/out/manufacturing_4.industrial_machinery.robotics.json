@@ -1,0 +1,344 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for robot cell",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for your robot cell milestone, parts or support. It is due on {due_date}.\n\nPay online with the link below.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Robotics payment received",
+  "body": {
+   "subject": "Payment received for {invoice_no}",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Robotics invoice due soon",
+  "body": {
+   "subject": "Invoice {invoice_no} due on {due_date}",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf it has been paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Robotics invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is {days_overdue} days overdue.\n\nPlease pay today, or reply if it is waiting on a sign-off or there is a question about it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} ({total}) is still unpaid.\n\nUnless it is paid within 7 days, we will pause further work and may pass the debt to collection.\n\nReply today if there is a problem.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Robotics support replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking with our robot engineers now.",
+    "Could you send the cell number and any alarm code on the teach pendant?",
+    "Sorry the cell has stopped. Here is what we will do: ...",
+    "Good, glad the cell is running again. Anything else?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Robot cell questions",
+  "body": {
+   "replies": [
+    "What does a robot cell cost? It depends on the task, robot size and tooling. You get an estimate after the assessment. Typical range: [your price range].",
+    "How long until it runs? Projects usually take [your project time] from order to handover.",
+    "Do we need robot programmers? No. We train your team to run and adjust the cell for daily work.",
+    "What does the assessment cost? [Your assessment terms].",
+    "What support do we get? [Your support terms], remote access and site visits in [your service area]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. We are closed now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Support contract renewal",
+  "body": {
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf you have added cells, new parts or extra shifts, reply before then so we can update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Review of our robot cell",
+  "body": {
+   "subject": "How is the cell working for you?",
+   "body": "Hello {name},\n\nWould you write a short review of {company}? Other plants want to hear how the assessment, install and training went.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_customer_cell_commissioning",
+  "title": "Send: cell commissioning record",
+  "body": {
+   "subject": "Commissioning record for cell {f:cell_no}",
+   "body": "Hello {name},\n\nHere is the commissioning record for your robot cell:\n\nCustomer: {f:customer}\nCell number: {f:cell_no}\nCycle time (s): {f:cycle_time_s}\nSigned off: {f:signed_off}\n\nIf the cycle time or any detail is wrong, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_integrator_and_end_user_contracts",
+  "title": "Send: integrator or end user contract",
+  "body": {
+   "subject": "Your contract details from {company}",
+   "body": "Hello {name},\n\nHere is a summary of your contract with us:\n\nCustomer or integrator: {f:customer}\nContract type: {f:contract_type}\nAnnual value: {f:annual_value}\nStart date: {f:starts_on}\nExpiry date: {f:expires_on}\nScope and service levels: {f:key_terms}\nNotice period: {f:notice}\nSigned by both parties: {f:signed}\n\nPlease check it against your copy and reply if anything differs.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_warranty_claims",
+  "title": "Send: robot warranty claim",
+  "body": {
+   "subject": "Warranty claim update for {f:serial}",
+   "body": "Hello {name},\n\nHere is the status of your warranty claim:\n\nSerial: {f:serial}\nComponent: {f:component}\nDecision: {f:decision}\nClaim date: {f:claim_date}\nClaim value: {f:claim_value}\nRoot cause: {f:root_cause}\n\nReply if you want our engineer to walk you through it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after handover",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for choosing us for your robot cell. We hope it is taking the load off your team.\n\nIf anything is not right, reply any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Automate the job your team hates doing",
+   "body": "Hello {name},\n\nWe work with plants that have repetitive, heavy or hard-to-staff tasks. Book an assessment and see whether a robot cell fits, with a cycle time estimate before you commit.\n\nWhat you get with us:\n- Honest fit check: we tell you if a task is not a good fit for a robot.\n- Cycle time simulated: see the cycle time with your parts before ordering.\n- Built for changeovers: your team can switch parts without us.\n- Safety in the design: guarding, scanners and risk assessment are part of the cell.\n- Your team trained: operators and maintenance learn to run, recover and adjust the cell.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new customer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for your first order with {company}. Your project lead will confirm the timeline and the documents that come with your cell.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a plant",
+  "body": {
+   "subject": "Another task worth automating?",
+   "body": "Hello {name},\n\nIt has been a while since your last project with {company}. If another task on the floor is slow or hard to staff, tell us about it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for your order, {name}. Reply here if the cell needs anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a plant",
+  "body": {
+   "subject": "An idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} designs robot cells and checks honestly whether a task suits a robot first.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nFollowing up on my last note. If now is not the time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly robotics news",
+  "body": {
+   "subject": "Robotics news from {company}",
+   "body": "Hello {name},\n\nThis month at {company}: {news}.\n\nReply if any of it could help on your floor.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal robotics offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nOffer ends {end_date}. Reply with the task you want to automate.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nAny questions on quote {quote_no}? If the parts, gripper or cell layout need to change, I will revise it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Robot cell quote sent",
+  "body": {
+   "subject": "Your robot cell quote from {company}",
+   "body": "Hello {name},\n\nThank you for your time on the assessment. Quote {quote_no} for {total} is attached and valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Assessment or visit booked",
+  "body": {
+   "subject": "Booked for {date}",
+   "body": "Hello {name},\n\nYour booking is confirmed for {date} at {time}. Add it to your calendar with the link below, and use it to change the time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed booking",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had you booked for {time} today. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Robot service due",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nYour robot cell is due its next {service}. Book a slot around production here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Visit reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} on {date} at {time}.\n\nIf the cell cannot be stopped then, reply and we will move it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder the day before",
+  "body": {
+   "body": "{company}: your booking is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: our engineer will be with you at {time} today."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "dispatch",
+  "title": "Cell dispatched",
+  "body": {
+   "body": "{company}: your cell for order {order_no} left our workshop today. Expected delivery {eta}."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Cell ready to ship",
+  "body": {
+   "body": "{company}: the cell for order {order_no} is ready to ship on {date}."
+  }
+ }
+]

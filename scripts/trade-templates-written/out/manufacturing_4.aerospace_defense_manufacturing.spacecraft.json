@@ -6,60 +6,60 @@
   "title": "Invoice for spacecraft work",
   "body": {
    "subject": "Invoice {invoice_no} from {company}",
-   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for the spacecraft work we completed for you. It is due on {due_date}.\n\nYou can pay online with the link below. Please quote the invoice number and the programme name or purchase order on your remittance so your payment is matched quickly.\n\n{company}"
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for the build, integration or test work on your spacecraft programme. It is due on {due_date}.\n\nYou can pay online with the link below. Please quote the invoice number and milestone on your remittance.\n\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "receipt",
-  "title": "Payment received",
+  "title": "Milestone payment received",
   "body": {
    "subject": "Payment received for invoice {invoice_no}",
-   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. The balance on your account for spacecraft hardware is now {balance}.\n\nThank you,\n{company}"
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. The balance on your programme is now {balance}.\n\nThank you,\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "reminder_1",
-  "title": "Invoice due soon",
+  "title": "Spacecraft invoice due soon",
   "body": {
    "subject": "Invoice {invoice_no} is due on {due_date}",
-   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} for your spacecraft hardware is due on {due_date}.\n\nIf your accounts payable team has already paid it, thank you, and please ignore this note.\n\n{company}"
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf it has already gone through your finance team, thank you, and please ignore this.\n\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "reminder_2",
-  "title": "Invoice overdue",
+  "title": "Spacecraft invoice overdue",
   "body": {
    "subject": "Invoice {invoice_no} is overdue",
-   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease arrange payment today. If the invoice does not match the milestone or work package you signed off, reply and tell us which line is wrong so we can correct it.\n\n{company}"
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today. If you think the milestone it bills has not been met, reply and tell us what is outstanding.\n\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "reminder_final",
-  "title": "Final notice on invoice",
+  "title": "Final notice",
   "body": {
    "subject": "Final notice: invoice {invoice_no}",
-   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will hold further build and integration work on your account and may pass the debt to collection.\n\nIf something is holding the payment up, reply today so we can talk it through.\n\n{company}"
+   "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause further work and may pass the debt to collection.\n\nIf something is blocking payment, reply today.\n\n{company}"
   }
  },
  {
   "module_key": "chat",
   "kind": "canned",
   "key": "common",
-  "title": "Spacecraft replies",
+  "title": "Spacecraft programme replies",
   "body": {
    "replies": [
-    "Thanks, I am checking this with our spacecraft engineering team now.",
-    "Could you send the programme name or purchase order so I can find the right record?",
-    "Sorry this has caused a problem. Here is what we will do: ...",
-    "Good, that is closed out on our side. Is there anything else on your spacecraft hardware?"
+    "Thanks, I am checking this with the integration team now.",
+    "Could you send the unit serial or your purchase order number so I can find it?",
+    "Sorry this has caused a problem on your programme. Here is what we will do: ...",
+    "Good, that is closed on our side. Anything else before the next review?"
    ]
   }
  },
@@ -67,13 +67,13 @@
   "module_key": "chat",
   "kind": "canned",
   "key": "trade_faq",
-  "title": "Spacecraft build questions",
+  "title": "Spacecraft work questions",
   "body": {
    "replies": [
     "At what stage should we talk to you? Early is better. Design reviews are where build problems are cheapest to fix.",
     "Can you support crewed or high-reliability missions? Tell us the mission class and we discuss what extra controls apply.",
-    "How fast will I hear back? We reply [within 2 working days]. If an integration date is at risk, say so in the message and we look at it first.",
-    "Does sending the form commit me to an order? No. It only asks for a price and lead time. Nothing is built until you approve a written quote."
+    "How fast will I hear back about spacecraft structures and systems? We reply [within 2 working days]. If an integration date is at risk, say so in the message and we look at it first.",
+    "Does the form commit me to an order? No. It only asks for a price and lead time. Nothing is built or shipped until you approve a written quote."
    ]
   }
  },
@@ -83,7 +83,7 @@
   "key": "auto_reply",
   "title": "Out-of-hours reply",
   "body": {
-   "body": "{company}: thanks for your message. Our programme office is closed now and we will reply when we open at {open_time}."
+   "body": "{company}: thanks for your message. We are closed now and will reply when we open at {open_time}."
   }
  },
  {
@@ -93,7 +93,7 @@
   "title": "Agreement renewal",
   "body": {
    "subject": "Your agreement with {company} renews on {renewal_date}",
-   "body": "Hello {name},\n\nYour programme agreement with {company} renews on {renewal_date}.\n\nIf you expect changes to volumes, standards or scope before then, reply and we will set up a review with our spacecraft engineering team.\n\n{company}"
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf your mission schedule or scope has moved, reply before then and we will review the agreement with you.\n\n{company}"
   }
  },
  {
@@ -103,7 +103,7 @@
   "title": "Birthday greeting",
   "body": {
    "subject": "Happy birthday from {company}",
-   "body": "Hello {name},\n\nEveryone in our spacecraft engineering team at {company} wishes you a happy birthday.\n\n{company}"
+   "body": "Hello {name},\n\nEveryone on the team at {company} wishes you a happy birthday.\n\n{company}"
   }
  },
  {
@@ -112,8 +112,8 @@
   "key": "review_ask",
   "title": "Ask for feedback",
   "body": {
-   "subject": "How did your spacecraft build go?",
-   "body": "Hello {name},\n\nNow your hardware has been delivered and integrated, would you tell others what it was like working with {company}? A short review helps other mission teams judge us fairly.\n\nThank you,\n{company}"
+   "subject": "How was working with us on your mission?",
+   "body": "Hello {name},\n\nNow your hardware has been delivered, would you tell other mission teams what it was like working with {company}? A short, honest review helps a small team like ours.\n\nThank you,\n{company}"
   }
  },
  {
@@ -133,7 +133,7 @@
   "title": "Send: personnel qualifications",
   "body": {
    "subject": "Qualification record from {company}",
-   "body": "Hello {name},\n\nHere is the qualification record we hold for this member of our build and integration team:\n\nEmployee: {f:employee}\nQualification: {f:skill}\nDate issued: {f:issued}\nExpiry: {f:expiry}\nHours logged: {f:hours_logged}\nEye test current: {f:eye_test_ok}\n\nIf you need the supporting certificates for your audit, reply and we will send them.\n\n{company}"
+   "body": "Hello {name},\n\nHere is the qualification record for the team member who worked on your flight hardware:\n\nEmployee: {f:employee}\nQualification: {f:skill}\nDate issued: {f:issued}\nExpiry: {f:expiry}\nHours logged: {f:hours_logged}\nEye test current: {f:eye_test_ok}\n\nReply if you need the certificates for your mission assurance file.\n\n{company}"
   }
  },
  {
@@ -143,7 +143,7 @@
   "title": "Thank you after delivery",
   "body": {
    "subject": "Thank you from {company}",
-   "body": "Hello {name},\n\nThank you for trusting us with your spacecraft hardware. We hope the delivery met everything you expected.\n\nIf anything comes up in service that traces back to our work, reply here and our spacecraft engineering team will pick it up.\n\n{company}"
+   "body": "Hello {name},\n\nThank you for building with us. We hope the hardware and its data pack arrived as you expected.\n\nIf anything comes up during your integration, reply here and the engineer who built it will pick it up.\n\n{company}"
   }
  },
  {
@@ -152,18 +152,18 @@
   "key": "trade_welcome",
   "title": "Welcome, in your words",
   "body": {
-   "subject": "Spacecraft hardware built with you, not just for you",
-   "body": "Hello {name},\n\nWe build, integrate and test spacecraft structures and sub-systems as a small, focused team. Book a technical meeting to scope the work.\n\nWhat you get with us:\n- Engineers in the loop: your engineers talk directly to the people building the hardware.\n- Integration and test support: we assemble, integrate and test sub-systems, so you take delivery of a proven unit.\n- Mass and material discipline: every part is weighed and traced, with records you can roll into your mass budget.\n- Changes handled openly: design changes are assessed for cost and schedule before work goes ahead.\n\nReply any time with a question.\n\n{company}"
+   "subject": "Spacecraft systems built with you, not just for you",
+   "body": "Hello {name},\n\nWe are a small, focused team supporting spacecraft programmes with build, integration and test. Book a technical meeting to scope the work.\n\nWhat you get with us:\n- Engineers in the loop: your engineers talk directly to the people building the hardware.\n- Integration and test support: we can assemble, integrate and test sub-systems, so you take delivery of a proven unit.\n- Mass and material discipline: every part is weighed and traced, with records you can roll into your mass budget.\n- Changes handled openly: design changes are assessed for cost and schedule before work goes ahead.\n\nReply any time with a question.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "welcome",
-  "title": "Welcome new customer",
+  "title": "Welcome new mission customer",
   "body": {
    "subject": "Welcome to {company}",
-   "body": "Hello {name},\n\nThank you for placing your first order for spacecraft hardware with {company}. Your lead engineer will confirm the schedule with you, and each delivery comes with its build log, mass records and data pack.\n\nReply here if anyone else on your side should be copied in.\n\n{company}"
+   "body": "Hello {name},\n\nThank you for your first order with {company}. Your lead engineer will confirm the build schedule and review dates, and every delivery comes with its build records and certificate of conformity.\n\nReply with the names of your engineers who should join our reviews.\n\n{company}"
   }
  },
  {
@@ -172,8 +172,8 @@
   "key": "win_back",
   "title": "Win back a past customer",
   "body": {
-   "subject": "Any spacecraft work coming up at your end?",
-   "body": "Hello {name},\n\nIt has been a while since we last worked together. If you have a new mission, a structure or a sub-system to build coming up, we would be glad to look at it.\n\nReply with a line about the work and we will set up a call.\n\n{company}"
+   "subject": "Any new missions coming up?",
+   "body": "Hello {name},\n\nIt has been a while since we last built for you. If a new mission or a follow-on unit is in planning, we would be glad to join early.\n\nReply with a line about it and we will set up a technical call.\n\n{company}"
   }
  },
  {
@@ -182,7 +182,7 @@
   "key": "thank_you_sms",
   "title": "Thank-you text",
   "body": {
-   "body": "{company}: thank you for your spacecraft hardware order, {name}. Reply here if anything needs our attention."
+   "body": "{company}: thank you for building with us, {name}. Reply here if your team needs anything."
   }
  },
  {
@@ -191,8 +191,8 @@
   "key": "first_touch",
   "title": "First touch to a lead",
   "body": {
-   "subject": "{lead_company} and spacecraft build support",
-   "body": "Hello {name},\n\nI noticed {reason}. {company} builds, integrates and tests spacecraft structures and sub-systems with your engineers in the loop.\n\nWould a short call this week help to see if we are a fit for your plans?\n\n{company}"
+   "subject": "Build and test support for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} builds, integrates and tests spacecraft sub-systems with engineers working directly alongside yours.\n\nWould a short call this week be useful?\n\n{company}"
   }
  },
  {
@@ -201,18 +201,18 @@
   "key": "follow_up",
   "title": "Lead follow-up",
   "body": {
-   "subject": "Following up on spacecraft build support",
-   "body": "Hello {name},\n\nFollowing up on my last note about spacecraft build support. If the timing is wrong for you, reply and I will check back later.\n\n{company}"
+   "subject": "Following up",
+   "body": "Hello {name},\n\nFollowing up on my last note. If your mission is not at the right stage yet, reply and I will check back later.\n\n{company}"
   }
  },
  {
   "module_key": "marketing",
   "kind": "email",
   "key": "newsletter",
-  "title": "Monthly update",
+  "title": "Monthly news",
   "body": {
-   "subject": "This month at {company}",
-   "body": "Hello {name},\n\nHere is what is new at our integration hall this month: {news}.\n\nIf any of it affects your spacecraft hardware, our spacecraft engineering team can take you through it.\n\n{company}"
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new in our integration hall this month: {news}.\n\nReply if any of it would help your mission.\n\n{company}"
   }
  },
  {
@@ -222,7 +222,7 @@
   "title": "Capacity notice",
   "body": {
    "subject": "{offer_title} at {company}",
-   "body": "Hello {name},\n\n{offer_text}\n\nThis applies until {end_date}. Reply if you would like to discuss it for your spacecraft hardware.\n\n{company}"
+   "body": "Hello {name},\n\n{offer_text}\n\nThis runs until {end_date}. Reply if you would like to discuss it.\n\n{company}"
   }
  },
  {
@@ -241,7 +241,7 @@
   "title": "Quote follow-up",
   "body": {
    "subject": "Questions on quote {quote_no}?",
-   "body": "Hello {name},\n\nI wanted to check whether you have questions on quote {quote_no} for your spacecraft hardware. If the quantity, specification or delivery date needs to change, tell me and we will revise it.\n\n{company}"
+   "body": "Hello {name},\n\nI wanted to check whether you have questions on quote {quote_no}. If the requirements or schedule have changed since you asked, tell me and I will revise it.\n\n{company}"
   }
  },
  {
@@ -250,8 +250,8 @@
   "key": "quote_sent",
   "title": "Quote sent",
   "body": {
-   "subject": "Your spacecraft quote from {company}",
-   "body": "Hello {name},\n\nThank you for the enquiry. Quote {quote_no} for {total} is attached, with the scope, test plan and assumptions we priced against. It is valid until {valid_until}.\n\nReply or click accept to go ahead, or send questions on any line.\n\n{company}"
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached, with the scope and assumptions we priced against. It is valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}"
   }
  },
  {
@@ -261,7 +261,7 @@
   "title": "Meeting confirmed",
   "body": {
    "subject": "Your meeting with {company} is booked for {date}",
-   "body": "Hello {name},\n\nYour technical meeting with our spacecraft engineering team is booked for {date} at {time}. Add it to your calendar with the link below. Use the same link if you need to change it.\n\n{company}"
+   "body": "Hello {name},\n\nYour meeting with our engineering team is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
   }
  },
  {
@@ -271,7 +271,7 @@
   "title": "Missed meeting",
   "body": {
    "subject": "We missed you today",
-   "body": "Hello {name},\n\nWe had you booked for {time} today but could not connect. Would you like to pick another time to go through your spacecraft hardware?\n\n{company}"
+   "body": "Hello {name},\n\nWe had you booked for {time} today. Would you like to pick another time?\n\n{company}"
   }
  },
  {
@@ -281,7 +281,7 @@
   "title": "Time to book the next review",
   "body": {
    "subject": "Time to book your next {service}",
-   "body": "Dear {name},\n\nIt is time to book your next {service} with us, so we can keep your spacecraft hardware on plan. Pick a time that suits your team here: {link}\n\n{company}"
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Pick a time that suits your team here: {link}\n\n{company}"
   }
  },
  {
@@ -291,7 +291,7 @@
   "title": "Meeting reminder email",
   "body": {
    "subject": "Reminder: {service} on {date}",
-   "body": "Dear {name},\n\nA reminder of your {service} with us on {date} at {time}.\n\nIf you need to move it or change who attends from your side, reply to this email.\n\n{company}"
+   "body": "Dear {name},\n\nA reminder of your {service} with us on {date} at {time}.\n\nIf you need to move it or change who attends, reply to this email.\n\n{company}"
   }
  },
  {
@@ -300,7 +300,7 @@
   "key": "reminder_24h",
   "title": "Reminder 24 hours before",
   "body": {
-   "body": "{company}: your technical meeting is tomorrow at {time}. Reply C to confirm or R to rearrange."
+   "body": "{company}: your meeting is tomorrow at {time}. Reply C to confirm or R to rearrange."
   }
  },
  {
@@ -309,7 +309,7 @@
   "key": "reminder_2h",
   "title": "Reminder 2 hours before",
   "body": {
-   "body": "{company}: see you at {time} today for your technical meeting."
+   "body": "{company}: see you at {time} today."
   }
  },
  {
@@ -318,7 +318,7 @@
   "key": "dispatch",
   "title": "Dispatch notice",
   "body": {
-   "body": "{company}: your order {order_no} of spacecraft hardware left our site today. Expected delivery {eta}."
+   "body": "{company}: your order {order_no} left our facility today. Expected delivery {eta}."
   }
  },
  {
@@ -327,7 +327,7 @@
   "key": "pack_message",
   "title": "Ready to ship",
   "body": {
-   "body": "{company}: order {order_no} is packed with its build log, mass records and data pack and ready to ship on {date}."
+   "body": "{company}: order {order_no} is packed with its data pack and ready to ship on {date}."
   }
  }
 ]

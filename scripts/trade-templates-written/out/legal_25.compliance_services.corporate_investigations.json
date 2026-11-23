@@ -1,0 +1,364 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for investigation work",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for our investigation work. It is due on {due_date}.\n\nYou can pay online with the link below.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Invoice due soon",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf you have paid it already, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today, or reply if there is a query on the invoice.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} ({total}) is still unpaid.\n\nUnless it is paid within 7 days, we will pause further work on the investigation and may pass the debt to collection.\n\nReply today if there is a problem.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Investigator replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now.",
+    "Could you send your matter reference so I can check the right file?",
+    "Sorry for the delay. Here is what we will do next: ...",
+    "That point is covered. Is there anything else you need before the report?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Questions about investigations",
+  "body": {
+   "replies": [
+    "Will this stay confidential? Yes. We agree who is told what before work starts, and keep the circle small.",
+    "Should our lawyers be involved? Often yes, and sometimes the work should be instructed through them. We will raise this on the first call.",
+    "How long does it take? It depends on the number of people and documents. We give an estimate once the scope is set.",
+    "What does it cost? We quote on scope, often with an estimated range, from [your starting fee]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. We are closed now and will reply when we open at {open_time}. Please do not send sensitive details by text."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Agreement renewal coming up",
+  "body": {
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nReply before then if you would like to change anything.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "Could you review our work?",
+   "body": "Hello {name},\n\nIf our investigation helped you reach a fair decision, would you leave a short review? You do not need to mention the matter. It helps other boards and HR teams choose an investigator.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_background_research",
+  "title": "Send: background research summary",
+  "body": {
+   "subject": "Background research: {f:subject}",
+   "body": "Hello {name},\n\nHere is a summary of the background research:\n\nSubject: {f:subject}\nCompleted: {f:completed}\nSources checked: {f:sources_checked}\nAdverse findings: {f:adverse_findings}\n\nThe full notes and sources are on the file. Please keep this summary within the agreed circle.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_client_instruction_terms",
+  "title": "Send: instruction and terms summary",
+  "body": {
+   "subject": "Your instruction and terms",
+   "body": "Hello {name},\n\nHere is a summary of the terms of your instruction:\n\nClient: {f:client}\nMatter type: {f:matter_type}\nUnder legal privilege: {f:legal_privilege}\nSigned on: {f:signed_on}\nFee: {f:fee}\n\nIf any of this is wrong, reply before we go further.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_data_protection_checks",
+  "title": "Send: lawful basis check",
+  "body": {
+   "subject": "Lawful basis check for your matter",
+   "body": "Hello {name},\n\nBefore we gather personal data, we record the lawful basis. Here is the check for your matter:\n\nMatter: {f:matter}\nBasis: {f:basis}\nApproved: {f:approved}\nSources checked: {f:sources}\n\nIf your counsel has a view on the basis, reply and we will note it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_licensing_compliance",
+  "title": "Send: investigator licence details",
+  "body": {
+   "subject": "Licence details for your investigator",
+   "body": "Hello {name},\n\nHere are the licence details for the investigator on your matter:\n\nInvestigator: {f:investigator}\nLicence reference: {f:licence_ref}\nExpiry date: {f:expiry}\nCPD hours: {f:cpd_hours}\n\nReply if you need a copy of the licence for your records.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_surveillance_logs",
+  "title": "Send: surveillance log",
+  "body": {
+   "subject": "Surveillance log: {f:location}",
+   "body": "Hello {name},\n\nHere is the surveillance log entry:\n\nSubject: {f:subject}\nLocation: {f:location}\nObserved: {f:observed}\nHours: {f:hours}\nObservations: {f:observations}\n\nPhotos and video are held on the file. Please keep this log within the agreed circle.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_witness_statements",
+  "title": "Send: witness statement record",
+  "body": {
+   "subject": "Witness statement: {f:witness}",
+   "body": "Hello {name},\n\nHere is the record of the witness statement:\n\nWitness: {f:witness}\nTaken: {f:taken}\nPages: {f:pages}\nSigned: {f:signed}\n\nIf a detail on this record is wrong, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after an investigation",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for instructing us. We hope the report gave you a clear basis for your decision.\n\nIf questions come up as you act on the findings, reply any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Find out what really happened, quietly and fairly",
+   "body": "Hello {name},\n\nWe work with boards, HR and legal teams facing an allegation. We gather the facts independently so you can decide what to do next.\n\nWhat you get with us:\n- Independence you can show: an investigator with no link to the people involved, working to terms of reference you approve.\n- Evidence kept intact: documents and devices preserved and logged so the record holds up if challenged.\n- Fair interviews: planned and recorded, with people told what to expect and given a chance to respond.\n- A report that separates fact from opinion: clear findings on each allegation, with the evidence behind them.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nThank you for instructing {company}. Our terms, fees and the name of the lead investigator are attached.\n\nPlease tell us who else in your organisation may see updates, so we keep the circle small.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past client",
+  "body": {
+   "subject": "If you need an independent investigator again",
+   "body": "Hello {name},\n\nIt has been a while since we last worked together. If a new allegation or concern comes up, we can help you set the scope quickly and fairly.\n\nReply and we can arrange a confidential call.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you for instructing us, {name}. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "Independent investigations for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. When an allegation comes up, an independent fact-finding process protects both the business and the people involved.\n\n{company} carries out workplace and corporate investigations. Would a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nI am following up on my last note. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nOffer ends {end_date}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "deadline",
+  "title": "Key date reminder",
+  "body": {
+   "body": "{company}: reminder that {event} is on {date}. Call or reply with any questions."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had questions about quote {quote_no}. If the number of allegations or interviews has changed, I can adjust it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your investigation quote from {company}",
+   "body": "Hello {name},\n\nThank you for the call. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Meeting confirmed",
+  "body": {
+   "subject": "Your meeting is booked for {date}",
+   "body": "Hello {name},\n\nYour meeting with our investigator is booked for {date} at {time}. Add it to your calendar with the link below. Use the same link to change it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed meeting",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had a meeting booked with you at {time} today. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Choose a time here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Meeting reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} on {date} at {time}.\n\nTo change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your meeting with our investigator is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today."
+  }
+ }
+]

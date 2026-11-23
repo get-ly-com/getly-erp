@@ -1,0 +1,353 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for privacy work",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for our data privacy work for your business. It is due on {due_date}.\n\nYou can pay online with the link below.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Invoice due soon",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf it is already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today, or reply if something on the invoice is not right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days, we will pause further privacy work for you and may pass the debt to collection.\n\nReply today if there is a problem.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Privacy team replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now.",
+    "Could you send the request reference or the system involved so I can check?",
+    "Sorry for the wait. Here is what we will do next: ...",
+    "That is closed on our side. Is there any other data question we can help with?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Questions about privacy work",
+  "body": {
+   "replies": [
+    "Is this legal advice? We advise on privacy compliance in practice. If a point needs a lawyer, we will say so.",
+    "We had a data breach. Can you help now? Tell us straight away and call [your phone]. Reporting deadlines can be short, so we will put it first.",
+    "What does it cost? A fixed fee for the gap check, from [your starting fee], then you choose what to fix with us.",
+    "Can you act as our data protection officer? Where the rules allow an external DPO, we can discuss it on the call."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. We are closed and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "DPO service renewal coming up",
+  "body": {
+   "subject": "Your privacy service renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf you have added new systems, suppliers or countries this year, reply before then so we can check the scope.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. We promise not to add it to your record of processing.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "Did our privacy work help?",
+   "body": "Hello {name},\n\nIf our work made data protection clearer for your team, would you leave a short review? Other businesses read them when choosing privacy support.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_dpo_service_agreements",
+  "title": "Send: DPO service summary",
+  "body": {
+   "subject": "Your outsourced DPO service",
+   "body": "Hello {name},\n\nHere is a summary of your outsourced DPO service:\n\nClient: {f:client}\nService: {f:service}\nResponse time promised: {f:response_time}\nRenewal date: {f:renewal_date}\nAnnual fee: {f:annual_fee}\n\nIf this does not match your copy of the agreement, reply and we will check.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_records_of_processing",
+  "title": "Send: record of processing entry",
+  "body": {
+   "subject": "Record of processing: {f:processing_activity}",
+   "body": "Hello {name},\n\nHere is the entry in your record of processing:\n\nProcessing activity: {f:processing_activity}\nLawful basis: {f:lawful_basis}\nReviewed: {f:reviewed}\nData subjects: {f:data_subjects}\n\nIf the activity has changed, reply so we can update the record.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_subject_access_requests",
+  "title": "Send: data request status",
+  "body": {
+   "subject": "Data request from {f:requester}",
+   "body": "Hello {name},\n\nHere is the status of this data request:\n\nRequester: {f:requester}\nRequest type: {f:request_type}\nReceived: {f:received}\nCompleted: {f:completed}\nDays to respond: {f:days_to_respond}\n\nIf you need help gathering the data, reply and we will set out the next steps.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_transfer_assessments",
+  "title": "Send: transfer assessment",
+  "body": {
+   "subject": "Transfer assessment: {f:recipient}",
+   "body": "Hello {name},\n\nHere is the assessment for this international data transfer:\n\nRecipient: {f:recipient}\nCountry: {f:country}\nMechanism: {f:mechanism}\nAssessed: {f:assessed}\nRecords transferred: {f:records}\n\nIf the supplier or the data changes, reply so we can review it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for working with us on your data protection. We hope your team now knows where your data is and how to handle requests.\n\nIf a question or an incident comes up, reply any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Handle customer data with confidence, not guesswork",
+   "body": "Hello {name},\n\nWe work with businesses that hold customer or staff data and are not sure they meet the rules. We map your data first, then fix what matters.\n\nWhat you get with us:\n- A map of your personal data: what you hold, where it sits, who sees it and which suppliers receive it.\n- Notices and consent that match reality: privacy notices and cookie consent rewritten to describe what you actually do.\n- A routine for data requests: a simple process and templates to answer access and deletion requests on time.\n- Breach steps ready before you need them: a short plan for what to do, who to tell and how to record an incident.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nThank you for instructing {company}. Our client care letter, fees and the name of your privacy consultant are attached.\n\nTo start the data map, please send a list of the systems and suppliers that hold personal data.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past client",
+  "body": {
+   "subject": "Is your data map still up to date?",
+   "body": "Hello {name},\n\nIt has been a while since we last worked on your data protection. New tools and suppliers can leave notices and records out of date.\n\nIf you would like a fresh check, reply and we can arrange a call.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you for working with us on your data protection, {name}. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A data protection point for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. Changes like that often mean privacy notices and supplier contracts need a second look.\n\n{company} helps businesses map their data and meet the rules. Would a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on data protection",
+   "body": "Hello {name},\n\nI am following up on my last note. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "Privacy update from {company}",
+   "body": "Hello {name},\n\nHere is our privacy update for this month: {news}.\n\nReply if you want to know what it means for your business.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nOffer ends {end_date}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "deadline",
+  "title": "Response deadline",
+  "body": {
+   "body": "{company}: reminder that {event} is due on {date}. Call or reply if you need help in time."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Project update",
+  "body": {
+   "body": "{company}: update on {matter}: {note}."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had questions about quote {quote_no}. If you want to change what is in scope, I can adjust it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your privacy quote from {company}",
+   "body": "Hello {name},\n\nThank you for the call. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Meeting confirmed",
+  "body": {
+   "subject": "Your meeting is booked for {date}",
+   "body": "Hello {name},\n\nYour privacy meeting is booked for {date} at {time}. Add it to your calendar with the link below. Use the same link to change it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed meeting",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had a privacy meeting booked with you at {time} today. Would you like another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time for the next review",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. A regular review keeps your data map and notices current.\n\nBook here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Meeting reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} on {date} at {time}.\n\nTo change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your privacy meeting is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: speak to you at {time} today."
+  }
+ }
+]

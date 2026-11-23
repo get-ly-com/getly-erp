@@ -6,7 +6,7 @@
   "title": "Invoice for analysis work",
   "body": {
    "subject": "Invoice {invoice_no} from {company}",
-   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, covering the analysis, modelling and write-up for this period. It is due on {due_date}.\n\nYou can pay online with the link below. If your finance team needs a PO number on it, reply and we will reissue it.\n\nThank you,\n{company}"
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for the analysis work in this period. It is due on {due_date}.\n\nYou can pay online with the link below. If your accounts team needs a purchase order number on it, reply and we will reissue it.\n\nThank you,\n{company}"
   }
  },
  {
@@ -15,7 +15,7 @@
   "key": "receipt",
   "title": "Payment received",
   "body": {
-   "subject": "Payment received, thank you",
+   "subject": "Payment received for invoice {invoice_no}",
    "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\n{company}"
   }
  },
@@ -26,7 +26,7 @@
   "title": "Invoice due soon",
   "body": {
    "subject": "Reminder: invoice {invoice_no} is due",
-   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total} is due on {due_date}. If it is already in your payment run, thank you, and please ignore this note.\n\n{company}"
+   "body": "Hello {name},\n\nA quick note that invoice {invoice_no} for {total} falls due on {due_date}. If it is already in your payment run, thank you, and you can ignore this.\n\n{company}"
   }
  },
  {
@@ -36,30 +36,30 @@
   "title": "Invoice overdue",
   "body": {
    "subject": "Invoice {invoice_no} is now overdue",
-   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please arrange payment today, or reply if something needs fixing, such as a missing PO number or effort days you want to query.\n\n{company}"
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if something on the invoice does not match the analysis we agreed.\n\n{company}"
   }
  },
  {
   "module_key": "accounting",
   "kind": "email",
   "key": "reminder_final",
-  "title": "Final notice before work pauses",
+  "title": "Final notice on unpaid invoice",
   "body": {
    "subject": "Final notice: invoice {invoice_no}",
-   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will pause further work, including further analysis, model work and findings meetings, and may pass the debt to collection.\n\nPlease reply now if there is a problem we can sort out first.\n\n{company}"
+   "body": "Hello {name},\n\nWe have still not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days we will pause further analysis work and may pass the debt to collection.\n\nIf there is a problem with the invoice, reply now so we can sort it first.\n\n{company}"
   }
  },
  {
   "module_key": "chat",
   "kind": "canned",
   "key": "common",
-  "title": "Data science replies",
+  "title": "Analyst replies",
   "body": {
    "replies": [
-    "Thanks, I am going back through the analysis now.",
-    "Could you send the project name and the finding you want to check?",
-    "Sorry for the confusion in the write-up. Here is what we will do next: ...",
-    "Good, that question is answered. Is there anything else in the findings?"
+    "Thanks, I am looking into the analysis now.",
+    "Could you send your project number or the name of the report so I can check?",
+    "Sorry about that. Here is what we will do to correct the analysis: ...",
+    "Good, that is sorted. Is there another question you want us to look at?"
    ]
   }
  },
@@ -67,14 +67,14 @@
   "module_key": "chat",
   "kind": "canned",
   "key": "trade_faq",
-  "title": "Questions about data science",
+  "title": "Questions about data science projects",
   "body": {
    "replies": [
-    "Do we have enough data? The discovery call answers that before you spend anything.",
-    "What does a project cost? A fixed price per question after discovery. [your typical range]",
-    "Is our data kept confidential? Yes, under NDA, and we can work inside your environment.",
+    "Do we have enough data? We answer that on the discovery call, before you spend anything on the project.",
+    "What does a project cost? A fixed price per business question, set after discovery. [your typical range]",
+    "Is our data kept confidential? Yes. We work under an NDA and can work inside your own environment.",
     "How long does a project take? Usually [your typical timeline].",
-    "Can you train our staff? Yes. We hand over the methods and code with training."
+    "Can you train our staff? Yes. We can hand over the methods and code with training for your team."
    ]
   }
  },
@@ -84,16 +84,16 @@
   "key": "auto_reply",
   "title": "Out-of-hours reply",
   "body": {
-   "body": "Thanks for contacting {company}. Our team is offline now and will reply when we open at {open_time}."
+   "body": "Thanks for your message to {company}. Our analysts are offline now and will reply when we open at {open_time}."
   }
  },
  {
   "module_key": "chat",
   "kind": "sms",
   "key": "incident",
-  "title": "Project issue update",
+  "title": "Analysis issue update",
   "body": {
-   "body": "{company}: we are fixing a problem with a data feed or model affecting {service}. Next update by {time}."
+   "body": "{company}: we are fixing an issue affecting {service}. Results may be delayed. Next update by {time}."
   }
  },
  {
@@ -103,7 +103,7 @@
   "title": "Analysis agreement renewal",
   "body": {
    "subject": "Your agreement renews on {renewal_date}",
-   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf you have new business questions or new data this year, the scope may need to change. Reply before then and we will check the scope still fits.\n\n{company}"
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf the questions you want answered have changed, or you want fewer or more analysis days, reply before then and we will update the scope.\n\n{company}"
   }
  },
  {
@@ -113,7 +113,7 @@
   "title": "Birthday greeting",
   "body": {
    "subject": "Happy birthday from {company}",
-   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. We hope today beats the forecast.\n\n{company}"
+   "body": "Hello {name},\n\nEveryone on the analysis team at {company} wishes you a happy birthday. No data questions today.\n\n{company}"
   }
  },
  {
@@ -122,8 +122,8 @@
   "key": "review_ask",
   "title": "Ask for a review",
   "body": {
-   "subject": "Would you write a short review?",
-   "body": "Hello {name},\n\nIf our analysis work helped your team, would you take a minute to write a short review? Other managers read them when deciding whether to bring in data scientists. It helps a small firm like ours a lot.\n\nThank you,\n{company}"
+   "subject": "Did our analysis help?",
+   "body": "Hello {name},\n\nIf our findings helped you make a decision, would you write a short review? A line on the question we answered and what you did with it is plenty.\n\nOther owners read these when they choose who to trust with their data. It helps a small firm like ours a lot.\n\n{company}"
   }
  },
  {
@@ -132,8 +132,8 @@
   "key": "send_analysis_requests",
   "title": "Send: analysis request",
   "body": {
-   "subject": "Your analysis request: {f:request}",
-   "body": "Hello {name},\n\nThank you for your analysis request. This is what we have logged:\n\nRequest: {f:request}\nDue date: {f:due_date}\nEffort days: {f:effort_days}\nBusiness question: {f:business_question}\n\nIf the question is not quite right, reply now. Getting it right at the start saves days later.\n\n{company}"
+   "subject": "Your analysis request with {company}",
+   "body": "Hello {name},\n\nHere is the analysis request we have logged for you:\n\nRequest: {f:request}\nBusiness question: {f:business_question}\nDue date: {f:due_date}\nEffort days: {f:effort_days}\n\nPlease check the business question reads the way you mean it. If anything is wrong, reply and we will correct it before we start.\n\n{company}"
   }
  },
  {
@@ -142,8 +142,8 @@
   "key": "send_data_licence_agreements",
   "title": "Send: data licence agreement",
   "body": {
-   "subject": "Your data licence agreement with {company}",
-   "body": "Hello {name},\n\nHere is a summary of the data licence agreement we hold:\n\nProvider: {f:client}\nContract type: {f:contract_type}\nAnnual value: {f:annual_value}\nEffective from: {f:effective_from}\nRenewal date: {f:renewal_date}\nBreak notice: {f:break_notice}\nAuto renews: {f:auto_renews}\nService levels: {f:service_levels}\n\nIf anything is not right, reply to this email and we will correct it.\n\n{company}"
+   "subject": "Your data licence agreement summary",
+   "body": "Hello {name},\n\nHere is the summary of the data licence agreement we hold on file:\n\nProvider: {f:client}\nContract type: {f:contract_type}\nAnnual value: {f:annual_value}\nEffective from: {f:effective_from}\nRenewal date: {f:renewal_date}\nBreak notice: {f:break_notice}\nAuto renews: {f:auto_renews}\nService levels: {f:service_levels}\n\nIf any of this differs from your signed copy, reply and we will update our records.\n\n{company}"
   }
  },
  {
@@ -152,18 +152,18 @@
   "key": "send_model_handovers",
   "title": "Send: model handover",
   "body": {
-   "subject": "Handover of model {f:model_name}",
-   "body": "Hello {name},\n\nHere are the handover details for your model:\n\nModel name: {f:model_name}\nHandover date: {f:handover_date}\nFeatures: {f:features}\nDocumentation done: {f:documentation_done}\n\nIf your team has questions about running or retraining it, reply and we will set up a session.\n\n{company}"
+   "subject": "Handover of {f:model_name}",
+   "body": "Hello {name},\n\nHere is the handover record for your model:\n\nModel name: {f:model_name}\nHandover date: {f:handover_date}\nFeatures: {f:features}\nDocumentation done: {f:documentation_done}\n\nPlease check the feature list matches what your team expects to maintain. If anything is missing, reply and we will put it right.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "thank_you",
-  "title": "Thank you after an analysis project",
+  "title": "Thank you after a project",
   "body": {
    "subject": "Thank you from {company}",
-   "body": "Hello {name},\n\nThank you for working with us on your analysis project. We hope the findings gave you clear answers you can act on.\n\nIf anything is unclear or not working as expected, reply any time.\n\n{company}"
+   "body": "Hello {name},\n\nThank you for working with us on your analysis. We hope the findings gave you a clear answer to the question you brought us.\n\nIf a chart or a result is unclear once you start using it, reply any time and we will explain.\n\n{company}"
   }
  },
  {
@@ -173,7 +173,7 @@
   "title": "Welcome, in your words",
   "body": {
    "subject": "Get answers to why, not just what happened",
-   "body": "Hello {name},\n\nWe work with owners and managers who have reports but still cannot explain why customers leave or which prices work. Our data scientists analyse your data and explain the findings in plain language.\n\nWhat you get with us:\n- Answers to specific questions: each project starts from a business question, not a technique.\n- Customer segments: groups of customers by behaviour and value, with what to do for each.\n- Price and promotion analysis: which prices and offers actually changed what people bought.\n- Experiment design: A/B tests set up so you can trust the result.\n- Plain-language findings: a short write-up and a meeting, with charts your team can reuse.\n\nReply any time with a question.\n\n{company}"
+   "body": "Hello {name},\n\nYou have reports, but they do not tell you why customers leave or which prices work. Our data scientists analyse your data and explain what we find in plain language.\n\nWhat you get with us:\n- Answers to specific questions: every project starts from a business question, not a technique.\n- Customer segments: groups of customers by behaviour and value, with what to do for each.\n- Price and promotion analysis: which prices and offers actually changed what people bought.\n- Experiment design: A/B tests set up so you can trust the result.\n- Plain-language findings: a short write-up and a meeting, with charts your team can reuse.\n\nReply any time with a question.\n\n{company}"
   }
  },
  {
@@ -183,7 +183,7 @@
   "title": "Welcome new client",
   "body": {
    "subject": "Welcome to {company}",
-   "body": "Hello {name},\n\nWelcome to {company}. Your account is ready. Below you will find your onboarding plan, the business questions we agreed to start with, the name of your support contact and our status page.\n\nReply to this email with any questions before we start.\n\n{company}"
+   "body": "Hello {name},\n\nWelcome to {company}. Your account is ready. Below are your onboarding plan, your support contact and our status page.\n\nThe first step is agreeing the business question and checking what data you hold. Reply with any questions before we start.\n\n{company}"
   }
  },
  {
@@ -192,8 +192,8 @@
   "key": "win_back",
   "title": "Win back a past client",
   "body": {
-   "subject": "Any new questions your data could answer?",
-   "body": "Hello {name},\n\nIt has been a while since we last worked together. Since our last project you have probably gathered more data, and new questions tend to come up: why customers leave, which offers work, where margin goes.\n\nIf you would like a fresh look, reply and we can set up a short call.\n\n{company}"
+   "subject": "Any new questions for your data?",
+   "body": "Hello {name},\n\nIt has been a while since your last project with us. Here is what is new at {company}.\n\nIf a new question has come up, about customers, prices or a test you want to run, reply and we can talk it through.\n\n{company}"
   }
  },
  {
@@ -202,7 +202,7 @@
   "key": "thank_you_sms",
   "title": "Thank-you text",
   "body": {
-   "body": "{company}: thank you for working with us on your analysis project, {name}. Reply here if you need anything."
+   "body": "{company}: thanks for working with us on your analysis, {name}. Reply here if any finding needs explaining."
   }
  },
  {
@@ -212,7 +212,7 @@
   "title": "First touch to a lead",
   "body": {
    "subject": "A quick idea for {lead_company}",
-   "body": "Hello {name},\n\nI noticed {reason}. Questions like that can often be answered from data you already hold.\n\n{company} helps businesses like yours with this. Would a short call this week be useful?\n\n{company}"
+   "body": "Hello {name},\n\nI noticed {reason}. Often the answer to why is already sitting in the data a business holds.\n\n{company} helps businesses like yours answer that kind of question. Would a short call this week be useful?\n\n{company}"
   }
  },
  {
@@ -221,8 +221,8 @@
   "key": "follow_up",
   "title": "Lead follow-up",
   "body": {
-   "subject": "Following up on my last note",
-   "body": "Hello {name},\n\nI am following up on my note about answering a business question from your data. If now is not the right time, reply and tell me when to check back.\n\n{company}"
+   "subject": "Following up on my note",
+   "body": "Hello {name},\n\nI am following up on my note about the questions your data could answer. If now is not the right time, reply and I will check back later.\n\n{company}"
   }
  },
  {
@@ -232,7 +232,7 @@
   "title": "Monthly newsletter",
   "body": {
    "subject": "News from {company} this month",
-   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf any of it is relevant to your analysis work and you want to talk it through, reply to this email.\n\n{company}"
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf any of it raises a question about your own customers or prices, reply and we can talk it through.\n\n{company}"
   }
  },
  {
@@ -242,7 +242,7 @@
   "title": "Seasonal offer",
   "body": {
    "subject": "{offer_title} at {company}",
-   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply if you would like to talk about how it fits your analysis work.\n\n{company}"
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply if you want to check how it fits a question you have.\n\n{company}"
   }
  },
  {
@@ -258,7 +258,7 @@
   "module_key": "projects",
   "kind": "sms",
   "key": "pack_message",
-  "title": "Weekly analysis project status",
+  "title": "Weekly project status",
   "body": {
    "body": "{company}: weekly status on your analysis project: {summary}."
   }
@@ -270,7 +270,7 @@
   "title": "Quote follow-up",
   "body": {
    "subject": "Any questions about quote {quote_no}?",
-   "body": "Hello {name},\n\nI wanted to check whether you had questions about quote {quote_no}. If the scope needs to change, for example one business question first instead of three, tell me and I will revise it.\n\n{company}"
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. If you would rather start with one business question instead of several, tell me and I will adjust it.\n\n{company}"
   }
  },
  {
@@ -280,17 +280,17 @@
   "title": "Quote sent",
   "body": {
    "subject": "Your quote from {company}",
-   "body": "Hello {name},\n\nThank you for your time on the call. Quote {quote_no} for {total} is attached and sets out the analysis work we discussed. It is valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}"
+   "body": "Hello {name},\n\nThank you for the discovery call. Quote {quote_no} for {total} is attached and sets out the questions we will answer and what you will receive. It is valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "confirmed",
-  "title": "Findings meeting booked",
+  "title": "Meeting booked",
   "body": {
-   "subject": "Your findings meeting is booked for {date}",
-   "body": "Hello {name},\n\nYour findings meeting with us is booked for {date} at {time}. Add it to your calendar with the link below. To change the time, use the same link.\n\nPlease bring the business question you most want answered.\n\n{company}"
+   "subject": "Your meeting is booked for {date}",
+   "body": "Hello {name},\n\nYour meeting with our analysts is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\nIt helps if you bring the question you most want answered.\n\n{company}"
   }
  },
  {
@@ -300,7 +300,7 @@
   "title": "Missed meeting",
   "body": {
    "subject": "We missed you today",
-   "body": "Hello {name},\n\nWe had your findings meeting booked for {time} today but did not see you on the call. Would you like to pick another time? Reply and we will send some options.\n\n{company}"
+   "body": "Hello {name},\n\nWe had you booked for {time} today but did not see you on the call. Would you like to book another time?\n\n{company}"
   }
  },
  {
@@ -310,7 +310,7 @@
   "title": "Time to book again",
   "body": {
    "subject": "Time to book your next {service}",
-   "body": "Dear {name},\n\nIt is time to book your next {service}. A short check-in shows whether the findings still hold with your latest data. Choose a time that suits you here: {link}\n\n{company}"
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Your data has moved on since we last looked, so the findings may have too. Book a time that suits you here: {link}\n\n{company}"
   }
  },
  {
@@ -320,7 +320,7 @@
   "title": "Meeting reminder email",
   "body": {
    "subject": "Reminder: {service} on {date}",
-   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please bring the business question you most want answered.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
   }
  },
  {
@@ -329,7 +329,7 @@
   "key": "reminder_24h",
   "title": "Reminder 24 hours before",
   "body": {
-   "body": "{company}: reminder of your findings meeting tomorrow at {time}. Reply C to confirm or R to rearrange."
+   "body": "{company}: your meeting with our analysts is tomorrow at {time}. Reply C to confirm or R to rearrange."
   }
  },
  {
@@ -338,7 +338,7 @@
   "key": "reminder_2h",
   "title": "Reminder 2 hours before",
   "body": {
-   "body": "{company}: speak to you at {time} today for your findings meeting."
+   "body": "{company}: talk to you at {time} today. Bring your question."
   }
  }
 ]

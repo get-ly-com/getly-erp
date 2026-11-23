@@ -6,7 +6,7 @@
   "title": "Invoice sent",
   "body": {
    "subject": "Invoice {invoice_no} from {company}",
-   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached. It covers threat detection and response for the cloud accounts and workloads listed and is due on {due_date}.\n\nYou can pay online with the link below. If anything on it does not match what we agreed, reply and we will look at it.\n\nThank you,\n{company}"
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached, due on {due_date}. It covers cloud monitoring and response for the accounts and workloads listed.\n\nYou can pay online with the link below. If the accounts listed are not the ones we monitor for you, reply and we will check.\n\nThank you for choosing {company}."
   }
  },
  {
@@ -15,8 +15,8 @@
   "key": "receipt",
   "title": "Payment receipt",
   "body": {
-   "subject": "Payment received for invoice {invoice_no}",
-   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\nKeep this email for your records.\n\n{company}"
+   "subject": "Thank you, payment received",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.\n\nThank you. Monitoring of your cloud accounts continues as normal.\n\n{company}"
   }
  },
  {
@@ -25,8 +25,8 @@
   "key": "reminder_1",
   "title": "Payment reminder (friendly)",
   "body": {
-   "subject": "Reminder: invoice {invoice_no} is due {due_date}",
-   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this. If your finance team needs a PO number or a copy of the invoice, just reply.\n\n{company}"
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf you have already paid, thank you and please ignore this.\n\n{company}"
   }
  },
  {
@@ -36,7 +36,7 @@
   "title": "Payment reminder (overdue)",
   "body": {
    "subject": "Invoice {invoice_no} is now overdue",
-   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease arrange payment today. If there is a problem with the invoice or the cloud monitoring, reply and tell us so we can sort it out.\n\n{company}"
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today, or reply if there is a problem with the invoice so we can fix it.\n\n{company}"
   }
  },
  {
@@ -46,7 +46,7 @@
   "title": "Final notice",
   "body": {
    "subject": "Final notice: invoice {invoice_no}",
-   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}), despite our earlier reminders.\n\nIf it is not paid within 7 days, we will pause cloud monitoring and response and may pass the debt to a collection agency. We would much rather settle this with you directly, so please pay or reply today.\n\n{company}"
+   "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days we will pause further work on your cloud accounts and may pass the debt to collection. Please pay or reply today.\n\n{company}"
   }
  },
  {
@@ -56,10 +56,10 @@
   "title": "Saved replies",
   "body": {
    "replies": [
-    "Thanks, I am looking into this now and will come back to you shortly.",
-    "Could you send me your cloud account name or ticket number so I can check the details?",
-    "Sorry for the trouble. Here is what we will do next: [steps].",
-    "Glad that is sorted. Is there anything else on your side we should look at?"
+    "Thanks, I am checking the alert in your cloud account now.",
+    "Could you send the account ID or ticket number so I can look it up?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Glad that is closed off. Anything else in the cloud we should look at?"
    ]
   }
  },
@@ -70,9 +70,9 @@
   "title": "Answers to common questions",
   "body": {
    "replies": [
-    "How is this different from a configuration check? A check looks at your settings once. We watch activity all the time and respond to threats.",
-    "Will sensors slow our workloads? They are lightweight, and we test the impact during setup.",
-    "What does it cost? It depends on the workloads and accounts we monitor. [your pricing]",
+    "How is this different from a configuration check? A check looks at settings once. We watch activity all the time and respond to threats.",
+    "Will the sensors slow our workloads? They are lightweight, and we test the impact during setup.",
+    "What does it cost? It is priced by the workloads and accounts we monitor. [your pricing]",
     "Who acts during an incident? We follow the agreed playbooks and contact your named people. [your response times]",
     "Do you support Kubernetes? [your supported platforms]."
    ]
@@ -84,7 +84,7 @@
   "key": "auto_reply",
   "title": "Out-of-hours reply",
   "body": {
-   "body": "{company}: thanks for your message. We are closed now and will reply when we open at {open_time}. If you see suspicious activity in your cloud accounts, call our support line."
+   "body": "Thanks for your message to {company}. Our office is closed. We will reply when we open at {open_time}."
   }
  },
  {
@@ -93,7 +93,7 @@
   "key": "incident",
   "title": "Incident update",
   "body": {
-   "body": "{company}: we are working on an issue affecting {service}. Monitoring of your cloud accounts continues. Next update by {time}."
+   "body": "{company}: we are responding to activity affecting {service} in your cloud. Next update by {time}."
   }
  },
  {
@@ -102,7 +102,7 @@
   "key": "pack_message",
   "title": "Ticket resolved",
   "body": {
-   "body": "{company}: ticket {ref} is resolved. The affected workload has been checked. Reply to this message if it comes back."
+   "body": "{company}: cloud ticket {ref} is resolved. Reply if you see it again."
   }
  },
  {
@@ -112,7 +112,7 @@
   "title": "Renewal coming up",
   "body": {
    "subject": "Your cloud security agreement renews on {renewal_date}",
-   "body": "Hello {name},\n\nYour cloud security agreement with {company} renews on {renewal_date}.\n\nThreat detection across your cloud accounts carries on as it is. If you want to change the scope or the contacts before then, reply to this email and we will update it.\n\n{company}"
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf you have added accounts, regions or clusters since we started, reply before then so we can check they are covered.\n\n{company}"
   }
  },
  {
@@ -122,7 +122,7 @@
   "title": "Birthday greeting",
   "body": {
    "subject": "Happy birthday from {company}",
-   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. Thank you for working with us this year.\n\nBest wishes,\n{company}"
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. We hope the alerts stay quiet today.\n\n{company}"
   }
  },
  {
@@ -131,18 +131,18 @@
   "key": "review_ask",
   "title": "Ask for a review",
   "body": {
-   "subject": "Would you review our cloud security service?",
-   "body": "Hello {name},\n\nWould you take a minute to write a short review of {company}? A line on how we handled your alerts or onboarding is enough.\n\nBuyers in security rely on word of mouth, so an honest review from a client helps us a lot. Thank you.\n\n{company}"
+   "subject": "How is cloud monitoring working for you?",
+   "body": "Hello {name},\n\nWould you take a minute to write a short review of {company}? A line on how we handled setup or an alert is plenty.\n\nIt helps other cloud teams decide who to trust.\n\nThank you,\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_cloud_security_service_contracts",
-  "title": "Send: cloud security service contract",
+  "title": "Send: cloud security service contracts",
   "body": {
    "subject": "Your cloud security contract details from {company}",
-   "body": "Hello {name},\n\nHere is a summary of your cloud security service contract with us:\n\nClient: {f:party}\nAgreement type: {f:agreement_type}\nContract value: {f:contract_value}\nCommenced: {f:commenced}\nRenewal date: {f:renewal_date}\nNotice period: {f:notice_period}\nLegal reviewed: {f:legal_reviewed}\nSLA terms: {f:sla_terms}\n\nIf any of this looks wrong, reply to this email and we will correct it.\n\n{company}"
+   "body": "Hello {name},\n\nHere is a summary of your cloud security service contract with us:\n\nClient: {f:party}\nAgreement type: {f:agreement_type}\nContract value: {f:contract_value}\nCommenced: {f:commenced}\nRenewal date: {f:renewal_date}\nNotice period: {f:notice_period}\nLegal reviewed: {f:legal_reviewed}\nSLA terms: {f:sla_terms}\n\nIf anything does not match your copy, reply and we will correct it.\n\n{company}"
   }
  },
  {
@@ -152,37 +152,37 @@
   "title": "Send: cloud workload alerts",
   "body": {
    "subject": "Cloud workload alerts from {company}",
-   "body": "Hello {name},\n\nHere is a summary of alerts our analysts reviewed on one of your cloud workloads:\n\nWorkload: {f:workload}\nCategory: {f:category}\nAlert date: {f:alert_date}\nAlerts: {f:alerts}\n\nIf you need us to take action on any of these, reply and we will follow the agreed playbook.\n\n{company}"
+   "body": "Hello {name},\n\nHere is a summary of alerts on one of your cloud workloads:\n\nWorkload: {f:workload}\nCategory: {f:category}\nAlert date: {f:alert_date}\nAlerts: {f:alerts}\n\nIf this activity was expected, such as a planned deployment, reply and tell us so we can tune the alert.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_compliance_benchmark_scores",
-  "title": "Send: compliance benchmark score",
+  "title": "Send: compliance benchmark scores",
   "body": {
    "subject": "Your cloud benchmark score from {company}",
-   "body": "Hello {name},\n\nHere is your latest score against a cloud security benchmark:\n\nAccount: {f:account}\nBenchmark: {f:benchmark}\nScan date: {f:scan_date}\nScore (%): {f:score_pct}\nReported to client: {f:reported_to_client}\n\nThe failed checks and how to fix them are in your dashboard. If any of this looks wrong, reply to this email and we will correct it.\n\n{company}"
+   "body": "Hello {name},\n\nHere is the latest benchmark result for your cloud account:\n\nAccount: {f:account}\nBenchmark: {f:benchmark}\nScan date: {f:scan_date}\nScore (%): {f:score_pct}\nReported to client: {f:reported_to_client}\n\nReply if you would like us to walk through the failed checks.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "send_cspm_findings",
-  "title": "Send: CSPM finding",
+  "title": "Send: CSPM findings",
   "body": {
-   "subject": "Cloud configuration finding from {company}",
-   "body": "Hello {name},\n\nOur posture scan found cloud resources that do not meet a control:\n\nCloud account: {f:cloud_account}\nControl: {f:control}\nFramework: {f:framework}\nFailed resources: {f:failed_resources}\nFixed: {f:fixed}\n\nWe can help your team fix these, or confirm they are accepted risks.\n\n{company}"
+   "subject": "Cloud configuration findings from {company}",
+   "body": "Hello {name},\n\nHere is a cloud configuration finding from our posture checks:\n\nCloud account: {f:cloud_account}\nControl: {f:control}\nFramework: {f:framework}\nFailed resources: {f:failed_resources}\nFixed: {f:fixed}\n\nIf these resources are being retired or are set up this way on purpose, reply and we will record it.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "thank_you",
-  "title": "Thank you after onboarding",
+  "title": "Thank you after setup",
   "body": {
    "subject": "Thank you from {company}",
-   "body": "Hello {name},\n\nThank you for choosing us for looking after your cloud security. Your accounts and workloads are connected and showing in your dashboard.\n\nIf anything does not look right, or a question comes up later, reply any time.\n\n{company}"
+   "body": "Hello {name},\n\nThank you for trusting us with your cloud. We hope setup went as you expected.\n\nIf an alert or report is unclear, reply and we will explain it.\n\n{company}"
   }
  },
  {
@@ -192,27 +192,27 @@
   "title": "Welcome, in your words",
   "body": {
    "subject": "Know the moment someone misuses your cloud",
-   "body": "Hello {name},\n\nWe work with teams running production workloads, containers and Kubernetes in the cloud. We set up threat detection across your accounts and respond with you when something looks wrong.\n\nWhat you get with us:\n- Detection across every account: logs and runtime signals watched for suspicious behaviour.\n- Container and Kubernetes protection: images scanned, runtime watched and risky clusters hardened.\n- Alerts checked by people: our analysts contact you only when action is needed.\n- Response playbooks: agreed steps to isolate workloads and revoke keys quickly.\n- Regular threat reports: a plain summary each [your reporting cycle] of what we saw and changed.\n\nReply any time with a question.\n\n{company}"
+   "body": "Hello {name},\n\nWe work with teams running production workloads, containers or Kubernetes in the cloud. We set up threat detection across your accounts and respond to suspicious activity with you.\n\nWhat you get with us:\n- Threat detection across accounts: logs and runtime signals watched for suspicious behaviour.\n- Container and Kubernetes protection: images scanned, runtime watched, risky clusters hardened.\n- Alerts checked by people: our analysts contact you only when action is needed.\n- Response playbooks: agreed steps to isolate workloads and revoke keys quickly.\n- Regular threat reports: a plain summary each [your reporting cycle] of what we saw and changed.\n\nReply any time with a question.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "welcome",
-  "title": "Welcome new Client",
+  "title": "Welcome new client",
   "body": {
    "subject": "Welcome to {company}",
-   "body": "Hello {name},\n\nWelcome to {company}. Your account is set up.\n\nBelow you will find your onboarding plan for connecting your cloud accounts, your named support contact and our status page. Our first step is to agree which accounts, clusters and named contacts are in scope.\n\nReply to this email with any questions.\n\n{company}"
+   "body": "Hello {name},\n\nWelcome to {company}. Your account is ready.\n\nAttached is your onboarding plan, starting with read access to your cloud accounts and agreeing who we call during an incident. You will also find your support contact and our status page.\n\n{company}"
   }
  },
  {
   "module_key": "crm",
   "kind": "email",
   "key": "win_back",
-  "title": "Win back a lapsed Client",
+  "title": "Win back a lapsed client",
   "body": {
-   "subject": "Time for a fresh look at your cloud security?",
-   "body": "Hello {name},\n\nIt has been a while since we last worked together. Cloud setups change fast: new accounts, new clusters, new keys. Anything we are not watching is a blind spot.\n\nIf it would help, we can start with a short call to see what has changed on your side.\n\n{company}"
+   "subject": "Is your cloud still watched?",
+   "body": "Hello {name},\n\nIt has been a while since we monitored your cloud.\n\nNew accounts, services and access keys appear quickly, and each one can be missed. If you would like us to look at what is running today, reply and we will set it up.\n\n{company}"
   }
  },
  {
@@ -221,7 +221,7 @@
   "key": "thank_you_sms",
   "title": "Thank-you text",
   "body": {
-   "body": "{company}: thanks, {name}. Your cloud accounts are connected and monitored. Reply here if you need anything."
+   "body": "{company}: thanks, {name}. Your cloud monitoring is set up. Reply here if you need anything."
   }
  },
  {
@@ -231,7 +231,7 @@
   "title": "First touch to a lead",
   "body": {
    "subject": "A quick idea for {lead_company}",
-   "body": "Hello {name},\n\nI noticed {reason}. {company} watches cloud accounts, containers and Kubernetes for threats, and responds with you when something looks wrong.\n\nWould a 20 minute call this week be useful? No slides, just a look at where you are.\n\n{company}"
+   "body": "Hello {name},\n\nI noticed {reason}. {company} watches cloud accounts, containers and Kubernetes for misuse and responds with your team.\n\nWould a short call this week be useful?\n\n{company}"
   }
  },
  {
@@ -241,16 +241,16 @@
   "title": "Lead follow-up",
   "body": {
    "subject": "Following up",
-   "body": "Hello {name},\n\nJust following up on my last note about threat detection for your cloud. If now is not the right time, reply and I will check back in a few months.\n\n{company}"
+   "body": "Hello {name},\n\nJust following up on my note about cloud security. If now is not the right time, reply and I will check back later.\n\n{company}"
   }
  },
  {
   "module_key": "field",
   "kind": "sms",
   "key": "arrived",
-  "title": "Cloud engineer arrived",
+  "title": "Engineer arrived",
   "body": {
-   "body": "{company}: {technician} has joined the call for your cloud onboarding session."
+   "body": "{company}: {technician} has arrived for today's session."
   }
  },
  {
@@ -259,16 +259,16 @@
   "key": "done",
   "title": "Job done, rate us",
   "body": {
-   "body": "{company}: your cloud onboarding session is finished. Thank you, {name}. Your accounts are now monitored. How did we do? {link}"
+   "body": "{company}: today's cloud work is done. Thank you, {name}. How did we do? {link}"
   }
  },
  {
   "module_key": "field",
   "kind": "sms",
   "key": "on_way",
-  "title": "Cloud engineer on the way",
+  "title": "Engineer on the way",
   "body": {
-   "body": "{company}: {technician} is getting ready for your session and should join around {eta}."
+   "body": "{company}: {technician} is on the way and should arrive around {eta}."
   }
  },
  {
@@ -277,8 +277,8 @@
   "key": "newsletter",
   "title": "Monthly newsletter",
   "body": {
-   "subject": "This month from {company}",
-   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nWe also share cloud misconfigurations we are seeing exploited.\n\nIf you want us to look at any of this for your own setup, reply to this email.\n\n{company}"
+   "subject": "Cloud security news from {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nWe also note any cloud provider changes that affect your security settings.\n\n{company}"
   }
  },
  {
@@ -288,7 +288,7 @@
   "title": "Seasonal offer",
   "body": {
    "subject": "{offer_title} at {company}",
-   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply to this email to book a cloud review.\n\n{company}"
+   "body": "Hello {name},\n\n{offer_text}\n\nOffer ends {end_date}. Reply if you would like it for your cloud accounts.\n\n{company}"
   }
  },
  {
@@ -306,8 +306,8 @@
   "key": "quote_follow",
   "title": "Quote follow-up",
   "body": {
-   "subject": "Any questions about quote {quote_no}?",
-   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. We can change the accounts, workloads or response hours covered.\n\nReply here or we can talk it through on a short call.\n\n{company}"
+   "subject": "Any questions about your quote?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}.\n\nWe can change the accounts or workloads covered. Reply with what you need.\n\n{company}"
   }
  },
  {
@@ -317,7 +317,7 @@
   "title": "Quote sent",
   "body": {
    "subject": "Your cloud security quote from {company}",
-   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached. It lists the accounts and workloads we will monitor.\n\nIt is valid until {valid_until}. Reply or click accept to go ahead, and we will confirm a start date.\n\n{company}"
+   "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nIt lists the accounts and workloads we would monitor. Reply or click accept to go ahead.\n\n{company}"
   }
  },
  {
@@ -326,18 +326,18 @@
   "key": "confirmed",
   "title": "Booking confirmed",
   "body": {
-   "subject": "Your cloud onboarding session is booked for {date}",
-   "body": "Hello {name},\n\nYour cloud onboarding session is booked for {date} at {time}. Please have someone with admin access to your cloud accounts on the call.\n\nAdd it to your calendar with the link below. To change the time, use the same link.\n\n{company}"
+   "subject": "Your session is booked for {date}",
+   "body": "Hello {name},\n\nYour session with us is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
   }
  },
  {
   "module_key": "scheduler",
   "kind": "email",
   "key": "no_show",
-  "title": "Missed booking",
+  "title": "Missed session",
   "body": {
-   "subject": "We missed you at {time} today",
-   "body": "Hello {name},\n\nWe had your cloud onboarding session booked for {time} today but could not reach you. Would you like to pick another time? Reply to this email and we will find one.\n\n{company}"
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had a session booked with you for {time} today. Would you like to book another time?\n\n{company}"
   }
  },
  {
@@ -347,7 +347,7 @@
   "title": "Time to book again",
   "body": {
    "subject": "Time to book your next {service}",
-   "body": "Dear {name},\n\nIt is time to book your next {service}. Regular reviews catch new accounts and workloads that are not yet monitored.\n\nChoose a time that suits you here: {link}\n\n{company}"
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Cloud settings drift as teams ship, so a regular review catches what changed.\n\nBook a time that suits you here: {link}\n\n{company}"
   }
  },
  {
@@ -357,7 +357,7 @@
   "title": "Appointment reminder email",
   "body": {
    "subject": "Reminder: {service} on {date}",
-   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please have someone with cloud admin access available.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
   }
  },
  {
@@ -366,7 +366,7 @@
   "key": "reminder_24h",
   "title": "Reminder 24 hours before",
   "body": {
-   "body": "{company}: reminder, your cloud onboarding session is tomorrow at {time}. Reply C to confirm or R to rearrange."
+   "body": "{company}: your cloud session is tomorrow at {time}. Reply C to confirm or R to rearrange."
   }
  },
  {
@@ -375,7 +375,7 @@
   "key": "reminder_2h",
   "title": "Reminder 2 hours before",
   "body": {
-   "body": "{company}: your cloud onboarding session starts at {time} today. Please have your cloud admin ready to join."
+   "body": "{company}: speak to you at {time} today."
   }
  },
  {
@@ -384,8 +384,8 @@
   "key": "cancel",
   "title": "Cancellation confirmed",
   "body": {
-   "subject": "Your cloud security plan has been cancelled",
-   "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. Monitoring of your cloud accounts stops on that date. We will send steps to remove our access.\n\nWe are sorry to see you go. If you have a moment, reply and tell us why.\n\n{company}"
+   "subject": "Your plan has been cancelled",
+   "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. We keep monitoring your accounts until then.\n\nWe are sorry to see you go. If you have a moment, reply and tell us why.\n\n{company}"
   }
  },
  {
@@ -395,7 +395,7 @@
   "title": "Payment failed",
   "body": {
    "subject": "We could not take your payment",
-   "body": "Hello {name},\n\nYour payment for {plan} did not go through. Please update your card here: {link}\n\nMonitoring carries on for now, but please update the card soon so nothing is interrupted.\n\n{company}"
+   "body": "Hello {name},\n\nYour payment for {plan} did not go through. Please update your card here: {link}\n\n{company}"
   }
  },
  {
@@ -405,7 +405,7 @@
   "title": "Plan changed",
   "body": {
    "subject": "Your {company} plan has changed",
-   "body": "Hi {name},\n\nYour plan with {company} is now {plan} at {amount}. The accounts and workloads we monitor are updated to match.\n\nThank you for staying with us.\n\n{company}"
+   "body": "Hi {name},\n\nYour cloud security plan with {company} is now {plan} at {amount}.\n\nThank you for staying with us.\n\n{company}"
   }
  },
  {
@@ -415,7 +415,7 @@
   "title": "Renewal notice",
   "body": {
    "subject": "Your plan renews on {renewal_date}",
-   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. You do not need to do anything. Threat detection and response carry on as normal.\n\n{company}"
+   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. No action is needed.\n\n{company}"
   }
  },
  {
@@ -425,7 +425,7 @@
   "title": "Trial ending",
   "body": {
    "subject": "Your trial ends on {end_date}",
-   "body": "Hi {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it carries on at {amount}, and you do not need to do anything to keep it.\n\nDuring the trial our analysts have been watching the accounts you connected. If you would rather not continue, you can cancel before then.\n\n{company}"
+   "body": "Hi {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it carries on at {amount}, with nothing for you to do.\n\nIf you would rather not continue, you can cancel before then.\n\n{company}"
   }
  }
 ]
