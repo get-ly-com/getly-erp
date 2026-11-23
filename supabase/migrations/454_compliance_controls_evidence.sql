@@ -9,7 +9,7 @@ GRANT USAGE ON SCHEMA compliance TO authenticated;
 -- Compliance test categories and controls
 CREATE TABLE IF NOT EXISTS compliance.tests (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  tenant_id UUID NOT NULL REFERENCES auth.tenants(id) ON DELETE CASCADE,
+  tenant_id UUID NOT NULL REFERENCES public.tenants(id) ON DELETE CASCADE,
   code TEXT NOT NULL,
   name TEXT NOT NULL,
   description TEXT,
@@ -31,7 +31,7 @@ CREATE TABLE IF NOT EXISTS compliance.tests (
 -- Evidence files and test results
 CREATE TABLE IF NOT EXISTS compliance.test_evidence (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  tenant_id UUID NOT NULL REFERENCES auth.tenants(id) ON DELETE CASCADE,
+  tenant_id UUID NOT NULL REFERENCES public.tenants(id) ON DELETE CASCADE,
   test_id UUID NOT NULL REFERENCES compliance.tests(id) ON DELETE CASCADE,
   test_date DATE NOT NULL,
   result TEXT NOT NULL CHECK (result IN ('pass', 'fail', 'partial')),
@@ -51,7 +51,7 @@ CREATE TABLE IF NOT EXISTS compliance.test_evidence (
 -- Compliance audit log for all test executions
 CREATE TABLE IF NOT EXISTS compliance.audit_log (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  tenant_id UUID NOT NULL REFERENCES auth.tenants(id) ON DELETE CASCADE,
+  tenant_id UUID NOT NULL REFERENCES public.tenants(id) ON DELETE CASCADE,
   test_id UUID NOT NULL REFERENCES compliance.tests(id) ON DELETE CASCADE,
   event_type TEXT NOT NULL,
   event_date TIMESTAMP NOT NULL DEFAULT NOW(),

@@ -9,7 +9,7 @@ GRANT USAGE ON SCHEMA payroll TO authenticated;
 -- Tax filing tracking by jurisdiction
 CREATE TABLE IF NOT EXISTS payroll.tax_filings (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  tenant_id UUID NOT NULL REFERENCES auth.tenants(id) ON DELETE CASCADE,
+  tenant_id UUID NOT NULL REFERENCES public.tenants(id) ON DELETE CASCADE,
   jurisdiction TEXT NOT NULL,
   period TEXT NOT NULL,
   tax_type TEXT NOT NULL CHECK (tax_type IN ('income', 'social_security', 'unemployment', 'sales', 'custom')),
@@ -34,7 +34,7 @@ CREATE TABLE IF NOT EXISTS payroll.tax_filings (
 -- Filing checklist items for each filing
 CREATE TABLE IF NOT EXISTS payroll.filing_checklist (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  tenant_id UUID NOT NULL REFERENCES auth.tenants(id) ON DELETE CASCADE,
+  tenant_id UUID NOT NULL REFERENCES public.tenants(id) ON DELETE CASCADE,
   filing_id UUID NOT NULL REFERENCES payroll.tax_filings(id) ON DELETE CASCADE,
   item_name TEXT NOT NULL,
   item_description TEXT,
@@ -48,7 +48,7 @@ CREATE TABLE IF NOT EXISTS payroll.filing_checklist (
 -- Filing calendar with upcoming deadlines
 CREATE TABLE IF NOT EXISTS payroll.filing_calendar (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  tenant_id UUID NOT NULL REFERENCES auth.tenants(id) ON DELETE CASCADE,
+  tenant_id UUID NOT NULL REFERENCES public.tenants(id) ON DELETE CASCADE,
   jurisdiction TEXT NOT NULL,
   tax_type TEXT NOT NULL,
   frequency TEXT NOT NULL CHECK (frequency IN ('monthly', 'quarterly', 'annually', 'semi-annual')),

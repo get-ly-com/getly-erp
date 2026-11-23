@@ -9,7 +9,7 @@ GRANT USAGE ON SCHEMA commerce TO authenticated;
 -- Shop themes table: tenant, colors, fonts, logo_url, currency
 CREATE TABLE IF NOT EXISTS commerce.shop_themes (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  tenant_id UUID NOT NULL REFERENCES auth.tenants(id) ON DELETE CASCADE,
+  tenant_id UUID NOT NULL REFERENCES public.tenants(id) ON DELETE CASCADE,
   name TEXT NOT NULL,
   description TEXT,
   primary_color TEXT NOT NULL DEFAULT '#000000',
@@ -30,7 +30,7 @@ CREATE TABLE IF NOT EXISTS commerce.shop_themes (
 -- Shop settings table: main configuration for the online shop
 CREATE TABLE IF NOT EXISTS commerce.shop_settings (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  tenant_id UUID NOT NULL UNIQUE REFERENCES auth.tenants(id) ON DELETE CASCADE,
+  tenant_id UUID NOT NULL UNIQUE REFERENCES public.tenants(id) ON DELETE CASCADE,
   shop_name TEXT,
   slug TEXT UNIQUE,
   enabled BOOLEAN DEFAULT FALSE,
@@ -57,7 +57,7 @@ CREATE TABLE IF NOT EXISTS commerce.shop_settings (
 -- Shop products: inventory for the online shop
 CREATE TABLE IF NOT EXISTS commerce.shop_products (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  tenant_id UUID NOT NULL REFERENCES auth.tenants(id) ON DELETE CASCADE,
+  tenant_id UUID NOT NULL REFERENCES public.tenants(id) ON DELETE CASCADE,
   stock_item_id UUID REFERENCES inventory.items(id) ON DELETE CASCADE,
   name TEXT NOT NULL,
   slug TEXT NOT NULL,
@@ -80,7 +80,7 @@ CREATE TABLE IF NOT EXISTS commerce.shop_products (
 -- Currency exchange rates for multi-currency pricing
 CREATE TABLE IF NOT EXISTS commerce.currency_rates (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  tenant_id UUID NOT NULL REFERENCES auth.tenants(id) ON DELETE CASCADE,
+  tenant_id UUID NOT NULL REFERENCES public.tenants(id) ON DELETE CASCADE,
   from_currency TEXT NOT NULL,
   to_currency TEXT NOT NULL,
   rate NUMERIC(12, 6) NOT NULL,
