@@ -154,7 +154,7 @@ function APAgingApp() {
           <EmptyState
             icon="accounting"
             title={data.length === 0 ? 'No bills to age' : 'No suppliers match'}
-            line={data.length === 0 ? 'Once you create bills, they'll show here broken down by supplier and payment age.' : 'Try another filter.'}
+            line={data.length === 0 ? 'Once you create bills, they’ll show here broken down by supplier and payment age.' : 'Try another filter.'}
             action={data.length === 0 ? { label: 'Create a bill', href: '/saas/accounting/bills?new=1' } : { label: 'Show all', onClick: () => setView('all') }}
           />
         </div>

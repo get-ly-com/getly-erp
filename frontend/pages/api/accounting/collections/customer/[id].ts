@@ -3,7 +3,7 @@ import { RouteError, sendError, signedIn } from '@/lib/serverDb';
 
 async function rpc<T>(db: any, name: string, args: Record<string, unknown>): Promise<T> {
   const { data, error } = await db.schema('accounting').rpc(name, args);
-  if (error) throw new RouteError(error.message || 'That didn't work', /not found/i.test(error.message) ? 404 : error.code === '42501' ? 403 : 400);
+  if (error) throw new RouteError(error.message || 'That didn’t work', /not found/i.test(error.message) ? 404 : error.code === '42501' ? 403 : 400);
   return data as T;
 }
 
