@@ -1,0 +1,362 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for helicopter flights",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for your helicopter flight with us. It is due on {due_date}.\n\nYou can pay online with the link below. If you pay by bank transfer, please quote the invoice number.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Invoice {invoice_no} is due soon",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total}, for your helicopter flight, is due on {due_date}. If you have already paid, thank you, and please ignore this note.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today, or reply if anything on the invoice looks wrong and we will check it with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days we will hold new flight bookings and may pass the debt to collection.\n\nIf there is a dispute, reply now so we can sort it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking your helicopter flight now.",
+    "Could you send your flight reference so I can look it up?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Glad that is sorted. Anything else on your helicopter flight?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "What if the weather is bad? The pilot makes every safety decision. If we cannot fly, we will [your weather policy].",
+    "Can you land anywhere? Landing needs the owner's permission and must meet aviation rules. We check your site for you.",
+    "How many passengers can you take? It depends on the aircraft and the bags. Tell us your group and we will match an aircraft.",
+    "Do you do filming or survey work? Yes, subject to the permits the job needs. Describe the task and we will plan it.",
+    "How much does it cost? It depends on flying time, positioning and landing fees. Your quote lists each one."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our operations desk is closed now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Agreement renewal coming up",
+  "body": {
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf your flying needs or sites have changed, reply before then and we will go through the terms with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. We hope to fly you somewhere good this year.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How did we do?",
+   "body": "Hello {name},\n\nWould you take a minute to say how your helicopter flight with {company} went? Honest feedback on the flight, the pilot and how we planned the landing sites helps other clients choose and helps us improve.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_landing_site_approvals",
+  "title": "Send: landing site approval",
+  "body": {
+   "subject": "Landing site record: {f:site_name}",
+   "body": "Hello {name},\n\nHere is the landing site record we hold:\n\nSite name: {f:site_name}\nCoordinates: {f:coordinates}\nApproach slope (deg): {f:approach_slope_deg}\nApproved: {f:approved}\nObstacles noted: {f:obstacles_noted}\n\nIf anything on the site has changed, such as new wires, trees or buildings, reply and tell us before the flight.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_offshore_passenger_weights",
+  "title": "Send: offshore passenger weights",
+  "body": {
+   "subject": "Offshore weights for {f:flight_reference}",
+   "body": "Hello {name},\n\nHere are the passenger and freight weights for your offshore flight:\n\nFlight reference: {f:flight_reference}\nPassengers: {f:passengers}\nTotal body weight (kg): {f:total_body_weight_kg}\nFreight (kg): {f:freight_kg}\nHUET certified: {f:huet_certified}\n\nIf any weight or HUET status is wrong, reply before check-in so the load sheet is right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_passenger_data_and_briefing_records",
+  "title": "Send: passenger data and briefing record",
+  "body": {
+   "subject": "Your passenger and briefing record",
+   "body": "Hello {name},\n\nHere is the passenger and briefing record we hold:\n\nPassenger: {f:full_name}\nRecord type: {f:record_type}\nDate given: {f:given_on}\nConsent status: {f:consent_status}\nPeople covered: {f:people_covered}\nChannel: {f:channel}\nExpires on: {f:expires_on}\n\nIf any of this is wrong, or you want to change your consent, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a helicopter flight",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for flying by helicopter with us. We hope everything went as planned. If anything was not right, reply and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Get there by helicopter, from the field next door",
+   "body": "Hello {name},\n\nWe fly executives, event organisers, film crews and site teams who need to skip the roads. Tell us where and when, and we will find a landing site and quote.\n\nWhat you get with us:\n- Landing sites checked for you: we confirm where we can land near your start and end point and arrange permissions.\n- The right aircraft for the job: passenger seats, camera mounts or underslung loads planned for your task.\n- Weather planned in: we tell you the weather limits up front and how a change affects the booking.\n- A safety brief you can follow: passengers get a clear safety and baggage brief before they fly.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for choosing {company}. To book, reply with your pick-up and drop-off points, date, passengers and bags. We will check landing sites and send a quote.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed client",
+  "body": {
+   "subject": "Need a helicopter again?",
+   "body": "Hello {name},\n\nIt has been a while since your last helicopter flight with us. If you have a trip, a shoot or a site job coming up, tell us where and when and we will check landing sites.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Flight brief",
+  "body": {
+   "body": "{company}: flight {order_no} lifts {date} {time} from {airport}. Passengers and bags at the pad by {cutoff} for weighing and the safety brief."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for flying by helicopter with us, {name}. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "Helicopter transfers for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} flies executives, event guests, film crews and site teams by helicopter, with landing sites checked in advance. Would a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nFollowing up on my last note about helicopter flights. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "arrived",
+  "title": "Driver arrived",
+  "body": {
+   "body": "{company}: {technician} has arrived to take you to the helipad."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "done",
+  "title": "Flight done, rate us",
+  "body": {
+   "body": "{company}: your flight is complete. Thank you, {name}. How did we do? {link}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "on_way",
+  "title": "Transfer on the way",
+  "body": {
+   "body": "{company}: your transfer to the helipad is about {eta} away. Driver: {technician}."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nReply if you have a flight in mind.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply with your route and date to book.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nDo you have any questions about quote {quote_no}? If the sites, passengers or date have changed, tell us and we will re-quote.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for your enquiry. Quote {quote_no} for {total} is attached and is valid until {valid_until}. It lists flying time, positioning and landing fees.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "Your helicopter flight is booked for {date}",
+   "body": "Hello {name},\n\nYour helicopter flight is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed flight",
+  "body": {
+   "subject": "We missed you at the helipad today",
+   "body": "Hello {name},\n\nYour helicopter flight was due at {time} today and we could not reach you. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Pick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Booking reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} on {date} at {time}. Please tell us each passenger weight and bag size if you have not already. The pilot will confirm the weather on the day.\n\nTo change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your helicopter flight is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: your helicopter flight is at {time} today. Please arrive in time for the safety brief."
+  }
+ }
+]

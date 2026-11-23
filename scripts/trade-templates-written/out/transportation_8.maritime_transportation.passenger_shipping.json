@@ -1,0 +1,362 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nPlease find invoice {invoice_no} for your vessel charter. The total is {total}, due on {due_date}.\n\nYou can pay online with the link below. Reply if anything on it needs checking.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if something on the invoice is holding it up.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days, we will release your future charter dates and may pass the debt to collection.\n\nIf there is a problem with the invoice, reply now so we can sort it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now.",
+    "Could you send your booking number so I can check?",
+    "Sorry about this. Here is what we will do: ...",
+    "Glad that is sorted. Anything else for your charter?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "How many guests can you take? It depends on the vessel. [your vessel capacities].",
+    "What is included? The vessel, crew and fuel. Catering and extras are listed separately.",
+    "What if the weather is bad? The skipper decides on safety, and [your weather policy] applies.",
+    "What deposit do you need? [your deposit terms].",
+    "Where do you sail? [your waters]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "Thanks for your message to {company}. The office is closed now and we will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Renewal coming up",
+  "body": {
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour charter agreement with {company} renews on {renewal_date}. If your dates or guest numbers are changing, reply before then and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. Thank you for working with us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How did we do?",
+   "body": "Hello {name},\n\nWould you take a minute to write a short review of how your charter went with {company}: the vessel, the crew and how the day ran for your guests? It helps other clients decide, and it helps us improve.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_cabin_allocations",
+  "title": "Send: cabin allocation",
+  "body": {
+   "subject": "Your cabin allocation from {company}",
+   "body": "Hello {name},\n\nHere is the cabin we have allocated for your booking:\n\nBooking reference: {f:booking_reference}\nCabin number: {f:cabin_number}\nCabin class: {f:cabin_class}\nBerths: {f:berths}\n\nReply if you need a change before sailing.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_passenger_data_consents",
+  "title": "Send: passenger data consent",
+  "body": {
+   "subject": "Your passenger consent record at {company}",
+   "body": "Hello {name},\n\nHere is the consent we hold for this passenger:\n\nPassenger: {f:person}\nConsent type: {f:consent_type}\nDate received: {f:received_on}\nStatus: {f:status}\nForms signed: {f:forms_signed}\nChannel: {f:channel}\nReview by: {f:review_by}\n\nReply if you want to change or withdraw it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_refunds_compensation",
+  "title": "Send: refund or compensation",
+  "body": {
+   "subject": "Your refund or compensation from {company}",
+   "body": "Hello {name},\n\nHere is where your refund or compensation stands:\n\nDate received: {f:received}\nPassenger: {f:customer}\nIssue: {f:issue}\nBooking reference: {f:reference}\nRefund or compensation: {f:compensation}\nResolved: {f:resolved}\n\nIf this does not match what you were told, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after the charter",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for taking your guests out with us. If anything about the vessel, the crew or the timings fell short, reply and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "The whole vessel for you and your guests",
+   "body": "Hello {name},\n\nFor event planners, tour operators and companies moving groups by water. Private charters for parties, tours and transfers.\n\nWhat you get with us:\n- Vessels sized to your group: From small boats to larger passenger vessels.\n- Your route, your timing: Pickup and drop-off planned around your event.\n- Catering and setup: Food, drinks and layout arranged with [your partners].\n- A briefed crew: The crew knows your plan before you board.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome a new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for choosing us. Send charter requests through your account or by reply with date, guest numbers and route. Every booking gets a written plan and a crew briefing.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed client",
+  "body": {
+   "subject": "It has been a while, from {company}",
+   "body": "Hello {name},\n\nIt has been a while since your last charter with us. If you have an event or tour coming up, send the date and guest numbers and we will suggest a vessel.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for sailing with us, {name}. Reply here if you need anything after the charter."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} runs private charters for parties, tours and transfers on [your waters]. Would a short call this week help?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nJust following up on my last note. If the timing is wrong, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "arrived",
+  "title": "On board or on site",
+  "body": {
+   "body": "{company}: {technician} and the crew are alongside and ready for boarding."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "done",
+  "title": "Job done, rate us",
+  "body": {
+   "body": "{company}: your guests are safely ashore. Thank you, {name}. How did we do? {link}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "on_way",
+  "title": "On the way",
+  "body": {
+   "body": "{company}: the vessel is about {eta} from the pickup pier. Skipper: {technician}."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Charter update",
+  "body": {
+   "body": "{company}: vessel {vehicle} is under way, ETA {eta}."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is this month's news from {company}: {news}.\n\nReply if you have dates in mind.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply to take it up.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nDid charter quote {quote_no} suit your plans? If the date, route or guest numbers have changed, reply and I will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Charter quote {quote_no} for {total} is attached, valid until {valid_until}. It shows the vessel, crew and any extras. Reply or click accept to hold the date.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "Your charter is booked for {date}",
+   "body": "Hello {name},\n\nYour charter is booked for {date} at {time}. Use the link below to add it to your calendar or to change it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed booking",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had the vessel ready for your group at {time} today and did not see you at the pier. Reply and we will talk about a new date.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Hello {name},\n\nIt is time to book your next {service}. Pick a date that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Hello {name},\n\nA reminder of your {service} on {date} at {time}.\n\nPlease have guests at the pier before boarding. Reply if numbers have changed.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your charter is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: boarding at {time} today. The crew is getting the vessel ready."
+  }
+ }
+]

@@ -1,0 +1,423 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached. It covers the order lines delivered to your account, at your account prices. It is due on {due_date}.\n\nYou can pay online with the link below.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Thank you, payment received",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.\n\nYour statement in the trade portal is now up to date.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Invoice {invoice_no} is due soon",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if something on the invoice looks wrong and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it stays unpaid we will put your account on stop for new orders and may pass the debt to collection.\n\nIf you have paid or there is a problem, reply today so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this on your account now.",
+    "Could you send the order or PO number so I can check?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Glad that is sorted. Anything else on the account?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Do I need an existing account? No. New businesses can apply, and we set up terms after a credit check.",
+    "Is there a minimum order online? [your minimum order value].",
+    "Can I still order by phone? Yes. Phone and email orders show in the same order history.",
+    "Does the portal connect to our purchasing system? [your integration options, e.g. CSV upload or punchout]. We can go through it on a call."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "Thanks for your message to {company}. Our team is offline now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Renewal coming up",
+  "body": {
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour trade agreement with {company} renews on {renewal_date}. If you want to change anything before then, just reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from all of us at {company}. Thank you for the business you place with us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How did we do?",
+   "body": "Hello {name},\n\nHow has ordering through our trade portal worked for your team? A short review helps other buyers decide, and it helps {company} a lot.\n\nThank you."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_account_price_lists",
+  "title": "Send: account price list",
+  "body": {
+   "subject": "Your account price list from {company}",
+   "body": "Hello {name},\n\nHere is the price list set up for your account:\n\nAccount: {f:account}\nTier: {f:tier}\nDiscount (%): {f:discount_pct}\nMinimum order quantity: {f:moq}\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_b_b_privacy_requests",
+  "title": "Send: data or security request",
+  "body": {
+   "subject": "Update on your data or security request",
+   "body": "Hello {name},\n\nHere is where your data or security request stands:\n\nAccount: {f:account}\nRequest: {f:request}\nDays to respond: {f:days}\nClosed: {f:closed}\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_buyer_user_and_marketing_consents",
+  "title": "Send: buyer login and marketing consents",
+  "body": {
+   "subject": "Buyer login and marketing permissions",
+   "body": "Hello {name},\n\nHere is what we hold for this buyer contact on your account:\n\nBuyer contact: {f:subject_name}\nWhat for: {f:request_type}\nDate received: {f:received_on}\nOutcome: {f:outcome}\nRecords covered: {f:records_covered}\nMethod: {f:method}\nRenew by: {f:renew_by}\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_customer_framework_agreements",
+  "title": "Send: framework agreement",
+  "body": {
+   "subject": "Your framework agreement with {company}",
+   "body": "Hello {name},\n\nHere is our summary of the framework agreement on your account:\n\nCustomer: {f:client}\nContract: {f:contract}\nTotal value: {f:total_value}\nStart date: {f:starts_on}\nExpiry date: {f:expires_on}\nBreak notice: {f:break_notice}\nSigned copy held: {f:signed_copy}\nKey terms: {f:key_terms}\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_punchout_and_edi_orders",
+  "title": "Send: punchout or EDI order",
+  "body": {
+   "subject": "Your punchout or EDI order was received",
+   "body": "Hello {name},\n\nWe received an order from your purchasing system. Here is what came through:\n\nAccount: {f:account}\nChannel: {f:channel}\nLines received: {f:lines}\nErrors: {f:errors}\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_purchase_order_intake",
+  "title": "Send: purchase order received",
+  "body": {
+   "subject": "We have your purchase order {f:po_no}",
+   "body": "Hello {name},\n\nThank you for your purchase order. Here is what we logged:\n\nPO number: {f:po_no}\nTerms: {f:terms}\nOrder value: {f:order_value}\nBuyer approval received: {f:approved}\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_quote_requests",
+  "title": "Send: quote request",
+  "body": {
+   "subject": "Your quote request with {company}",
+   "body": "Hello {name},\n\nHere is a summary of your quote request:\n\nAccount: {f:account}\nQuote value: {f:quote_value}\nLines: {f:lines}\nConverted: {f:converted}\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_returns_credit_notes",
+  "title": "Send: return and credit note",
+  "body": {
+   "subject": "Your return and credit note",
+   "body": "Hello {name},\n\nWe have processed your return. Here are the details:\n\nAccount: {f:customer}\nDate returned: {f:returned}\nItem or SKU: {f:item}\nReason: {f:reason}\nRemedy: {f:remedy}\nRefund or credit: {f:refund_amount}\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after an order",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for your order. It is in the system and visible in your order history in the portal. If anything is not right, reply to this email and we will sort it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Reorder your regular stock in minutes, at your prices",
+   "body": "Hello {name},\n\nYour trade portal login is ready. It is built for businesses that buy [your product range] every week or month. You see your negotiated prices and can order on account.\n\nWhat you get with us:\n- Your prices, not list prices: Every product shows your account price and quantity breaks once you log in.\n- Quick reorder: Repeat a past order or upload a list of codes and quantities.\n- Live stock before you order: See stock and expected dates per line, so there are no surprises after checkout.\n- Pay on account: Order against your credit terms and download invoices and statements any time.\n- Several buyers, one account: Add colleagues with their own logins and approval limits.\n\nReply any time if you have a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome a new trade account",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Your trade account is open on {terms} payment terms. Your price list and our order cut-off times are attached, and your login shows your account prices.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed account",
+  "body": {
+   "subject": "We miss you at {company}",
+   "body": "Hello {name},\n\nWe have not had an order from your account for a while. Your login, prices and order history are all still there, so a reorder takes a few minutes. If something stopped you ordering, reply and tell me. I would like to fix it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for your order, {name}. It is in your order history. Reply here with any questions."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} supplies businesses like yours through an online trade portal with account pricing. Would a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nJust following up on my last note. I can set up a trial login with your prices so your buyers can try it. If now is not the right time, reply and I will check back later."
+  }
+ },
+ {
+  "module_key": "ecommerce",
+  "kind": "email",
+  "key": "abandoned",
+  "title": "Left in basket",
+  "body": {
+   "subject": "Your order is saved but not placed",
+   "body": "Hello {name},\n\nYou started an order in the trade portal but did not submit it. Your lines and quantities are saved. Pick up where you left off here: {basket_link}"
+  }
+ },
+ {
+  "module_key": "ecommerce",
+  "kind": "email",
+  "key": "order_confirm",
+  "title": "Order confirmed",
+  "body": {
+   "subject": "Order {order_no} confirmed",
+   "body": "Hello {name},\n\nThank you for your order. We will email you when it is dispatched, and the order is in your portal history now.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "ecommerce",
+  "kind": "email",
+  "key": "shipped",
+  "title": "Order dispatched",
+  "body": {
+   "subject": "Order {order_no} has been dispatched",
+   "body": "Hello {name},\n\nOrder {order_no} has been dispatched. Track the delivery here: {tracking_link}\n\nIf any lines are short or damaged on arrival, reply to this email."
+  }
+ },
+ {
+  "module_key": "ecommerce",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Review request",
+  "body": {
+   "body": "{company}: how did the last delivery go? A quick review helps us: {link}"
+  }
+ },
+ {
+  "module_key": "ecommerce",
+  "kind": "sms",
+  "key": "ready",
+  "title": "Order ready to collect",
+  "body": {
+   "body": "{company}: order {order_no} is ready for collection from our trade counter. Bring this text with you."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nNew lines are already in the portal at your account price.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. It applies to orders placed through the trade portal.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about your quote?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. I can change quantities, lines or delivery to fit your requirement."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached. It shows your account prices and quantity breaks. It is valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "Your delivery is booked for {date}",
+   "body": "Hello {name},\n\nYour delivery is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed booking",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had you booked for your delivery at {time} today but could not reach you. Would you like to book another time?"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Your account prices are ready in the portal. Choose a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your delivery is booked for tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: your delivery is due at {time} today."
+  }
+ }
+]

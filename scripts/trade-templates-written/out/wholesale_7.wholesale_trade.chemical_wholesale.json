@@ -1,0 +1,370 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached. It covers your drum, IBC and bulk deliveries and is due on {due_date}.\n\nYou can pay online with the link below. If a line does not match what was delivered, reply before you pay and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}.\n\nYour account balance is now {balance}. Container deposits are shown separately on your statement.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nA quick note that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf it is already paid, thank you, and please ignore this. If you are waiting on a credit for returned IBCs or a short delivery, tell us and we will sort that first.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is {days_overdue} days overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today, or reply if something on the invoice is wrong. We want to keep your account open so your next delivery is not held up.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}).\n\nIf it is not paid within 7 days, we will put your account on stop and hold further deliveries. We may also pass the debt to collection.\n\nIf there is a problem, reply now and we will talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this now.",
+    "Could you send your order number so I can look it up?",
+    "Sorry about that. Here is what we will do: [what happens next].",
+    "Good, that is sorted. Is there anything else on your account?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Can you supply small quantities? [your minimum order and pack sizes].",
+    "Do you collect empty IBCs? [your container return policy].",
+    "What lead time should I expect? Usually [your lead time] for stocked products.",
+    "Do you give technical support? [your technical support], including help choosing a product."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "Thanks for your message to {company}. The sales office is closed now. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Renewal coming up",
+  "body": {
+   "subject": "Your supply agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour supply agreement with {company} renews on {renewal_date}.\n\nIf you want to change grades, pack sizes or pricing before then, reply to this email and we will go through it with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from all of us at {company}. Thank you for your business this year.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How are we doing as your supplier?",
+   "body": "Hello {name},\n\nCould you take a minute to write a short review of {company}? Other manufacturers and process plants read them when choosing a chemical distributor.\n\nTell us what works and what we could do better. We read every one.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_adr_dispatch",
+  "title": "Send: adr dispatch",
+  "body": {
+   "subject": "Your ADR dispatch details from {company}",
+   "body": "Hello {name},\n\nYour dangerous goods consignment has been dispatched. Here are the details:\n\nConsignee: {f:consignee}\nPacking group: {f:packing_group}\nKilograms: {f:kg}\nDriver ADR certified: {f:driver_adr}\n\nPlease have someone ready to receive it. Reply if anything on the paperwork is wrong.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_precursor_end_user_declarations",
+  "title": "Send: precursor end user declarations",
+  "body": {
+   "subject": "Your end user declaration with {company}",
+   "body": "Hello {name},\n\nSome substances need a signed end user declaration before we can supply. Here is our record for your account:\n\nCustomer: {f:customer}\nSubstance: {f:substance}\nKg sold: {f:kg}\nDeclaration held: {f:declaration}\n\nIf the declaration is missing or out of date, reply and we will send you the form.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_supply_and_distribution_agreements",
+  "title": "Send: supply and distribution agreements",
+  "body": {
+   "subject": "Your supply agreement with {company}",
+   "body": "Hello {name},\n\nHere is a summary of your supply agreement with us:\n\nParty: {f:client}\nContract type: {f:contract_type}\nContract value: {f:contract_value}\nCommenced: {f:commenced}\nEnd date: {f:ends_on}\nTermination notice: {f:termination_notice}\nLegal reviewed: {f:legal_reviewed}\nKey terms: {f:key_terms}\n\nThe signed agreement is what counts. If this summary does not match it, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after order",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for your order. We hope the delivery arrived with the right grade and all its documents.\n\nIf anything was short, damaged or not what you expected, reply to this email and we will put it right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "The right grade, delivered safely, with every document",
+   "body": "Hello {name},\n\nWe supply manufacturers, water treatment, cleaning and process plants. Drums, IBCs or bulk, with safety data sheets on every product.\n\nWhat you get with us:\n- Grade and spec confirmed: we check grade and specification against your requirement before we quote.\n- Documents with every delivery: safety data sheets and, where available, certificates of analysis for each batch.\n- Compliant transport: dangerous goods moved by [your transport arrangements] with the right labels and paperwork.\n- Pack sizes that fit: drums, IBCs or bulk tanker: [your pack sizes].\n\nReply to this email with any question, or ask your rep.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new customer",
+  "body": {
+   "subject": "Your trade account with {company} is open",
+   "body": "Hello {name},\n\nWelcome to {company}. Your trade account is open on {terms} payment terms.\n\nOur price list and order cut-off times are attached. Safety data sheets for every product you buy are available on request.\n\nReply to this email with any questions.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed customer",
+  "body": {
+   "subject": "It has been a while, {name}",
+   "body": "Hello {name},\n\nWe have not had an order from you for a while. Your trade account is still open.\n\nTell us what you need and we will confirm grade, pack size and lead time. If something went wrong last time, tell us. We would like the chance to fix it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for your order, {name}. Anything short or damaged? Reply here and we will sort it."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A supply idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} supplies chemicals to manufacturers and process plants like {lead_company}.\n\nWould a short call this week help? I can send our trade price list first if you prefer.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on my last note",
+   "body": "Hello {name},\n\nJust following up on my last email about supplying your chemicals.\n\nIf now is not the right time, reply and say so, and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "ecommerce",
+  "kind": "sms",
+  "key": "ready",
+  "title": "Order ready to collect",
+  "body": {
+   "body": "{company}: your order {order_no} is ready to collect from the trade counter. Bring this text with you."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "arrived",
+  "title": "Driver arrived",
+  "body": {
+   "body": "{company}: {technician} has arrived with your delivery. Please have someone ready to receive it at the bunded area."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "done",
+  "title": "Visit done, rate us",
+  "body": {
+   "body": "{company}: your delivery is offloaded. Thank you, {name}. How did we do? {link}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "on_way",
+  "title": "Driver on the way",
+  "body": {
+   "body": "{company}: {technician} is on the way with your delivery and should arrive around {eta}."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "This month at {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nNew products and any changes to lead times are below. Reply to this email or speak to your rep to add anything to your next order.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Trade offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Add it to your next order, or reply to this email to reserve stock.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions on quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}.\n\nIf you need a different grade, pack size or quantity, tell me and I will revise it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote {quote_no} from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached. It is valid until {valid_until}.\n\nThe quote is for the grade and specification you gave us. To go ahead, reply to this email or click accept.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Price list update",
+  "body": {
+   "body": "{company}: our new trade price list starts {date}. Place your order before then to buy at current prices."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Delivery slot booked",
+  "body": {
+   "subject": "Your delivery slot is booked for {date}",
+   "body": "Hello {name},\n\nYour delivery slot is booked for {date} at {time}.\n\nAdd it to your calendar with the link below. To change it, use the same link. Please make sure someone trained is there to receive the goods.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed delivery slot",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had your delivery slot booked for {time} today, but there was no one to receive the delivery.\n\nReply to this email and we will book another time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Hello {name},\n\nIt is time to book your next {service}. Booking ahead helps us plan dangerous goods transport.\n\nPick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Booking reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Hello {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nPlease make sure someone trained is there to receive the goods. If you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your delivery slot is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today for your delivery slot."
+  }
+ }
+]

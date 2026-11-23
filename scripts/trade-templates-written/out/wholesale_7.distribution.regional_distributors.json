@@ -1,0 +1,360 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for your order is attached. The total is {total}, due on {due_date}.\n\nYou can pay online with the link below. If a line or a quantity looks wrong, reply before you pay and we will check it against the delivery note.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}.\n\nThe balance on your outlet account is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due soon",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this. If you need a copy of the delivery note or proof of delivery, reply and your rep will send it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today. If something on the invoice is holding it up, such as a short delivery or a price query, reply and tell us so we can sort it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}), despite our earlier reminders.\n\nUnless it is paid within 7 days we will hold deliveries on your route and may pass the debt to collection.\n\nIf there is a problem, reply now and we will talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this now.",
+    "Could you send your order number so I can look it up?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Good, that is sorted. Is there anything else on your account?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "What is your minimum order for delivery? [your minimum order for delivery].",
+    "Which towns do you deliver to? We cover [your delivery area]. Send your address and we will check your route.",
+    "Do you give credit? Yes, after a credit check, on [your terms].",
+    "What if my delivery is short? Tell the driver or message us, and we credit it or bring it on the next route."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. We are closed now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Renewal coming up",
+  "body": {
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf you want to change anything before then, such as terms, volumes or the trade price list, reply and your rep will set up a review.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. Thank you for the work we do together.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How are we doing for you?",
+   "body": "Hello {name},\n\nWould you take a minute to write a short review of {company}? An honest line about our drivers, reps and local stock helps other trade buyers decide.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_principal_and_outlet_agreements",
+  "title": "Send: principal and outlet agreements",
+  "body": {
+   "subject": "Your agreement summary with {company}",
+   "body": "Hello {name},\n\nHere is the summary of the agreement we hold with you:\n\nParty: {f:counterparty}\nAgreement type: {f:agreement_type}\nTotal value: {f:total_value}\nCommenced: {f:commenced}\nExpiry date: {f:expires_on}\nTermination notice: {f:termination_notice}\nSigned copy held: {f:signed_copy}\nService levels: {f:service_levels}\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_van_sales",
+  "title": "Send: van sales",
+  "body": {
+   "subject": "Your van sale from {company}",
+   "body": "Hello {name},\n\nHere is the record of what our van sold to your outlet:\n\nOutlet: {f:outlet}\nPayment: {f:payment}\nSale value: {f:sale_value}\nCases: {f:cases}\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after Order",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for your order. We hope everything arrived complete and as expected.\n\nIf anything is short, damaged or not what you ordered, reply to this email and we will put it right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Local stock, local delivery, a rep who visits",
+   "body": "Hello {name},\n\nWe supply shops, workshops and caterers across [your region]. Order today for delivery [your delivery promise], or collect from our depot.\n\nWhat that means for you:\n- Our vans run [your delivery days] through [your towns], so small top-up orders are worth it.\n- Your rep checks your shelves, suggests an order and brings new lines.\n- Need it now? Collect from [your depot address] during [your opening hours].\n- We carry regional lines the national suppliers do not list.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new Outlet",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Your outlet account is open on {terms} payment terms.\n\nOur trade price list and order cut-off times are attached. Your rep will be in touch to go through your first order.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed Outlet",
+  "body": {
+   "subject": "It has been a while",
+   "body": "Hello {name},\n\nIt has been a while since your last order with us. A lot has changed, including new lines, route changes and promotions in [your region].\n\nIf something put you off, tell us. If you are ready to order again, reply and we will send the current trade price list.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for your order, {name}. Reply here if anything is short or damaged."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. At {company} we work with shops, workshops and caterers in [your region], and this is the kind of thing we help with.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nFollowing up on my last note about delivering to shops and trade customers on local routes across [your region].\n\nIf now is not the right time, reply and say when to check back.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "ecommerce",
+  "kind": "sms",
+  "key": "ready",
+  "title": "Order ready to collect",
+  "body": {
+   "body": "{company}: your order {order_no} is ready to collect. Bring this text or the order number."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "arrived",
+  "title": "Rep arrived",
+  "body": {
+   "body": "{company}: {technician} has arrived for the route delivery."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "done",
+  "title": "Visit done, rate us",
+  "body": {
+   "body": "{company}: the route delivery is done. Thank you, {name}. How did we do? {link}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "on_way",
+  "title": "Rep on the way",
+  "body": {
+   "body": "{company}: {technician} is on the way for the route delivery and should arrive around {eta}."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "This month at {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nAsk your rep if you want stock reserved or a sample of anything new.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Add it to your next order or reply and we will add it for you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}.\n\nIf the volumes, lines or delivery need to change, reply and I will revise it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote {quote_no} from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nTo go ahead, reply or click accept and we will raise the order.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Price update",
+  "body": {
+   "body": "{company}: our new trade price list starts {date}. Order before then at current prices."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "Your depot collection is booked for {date}",
+   "body": "Hello {name},\n\nYour depot collection is booked for {date} at {time}.\n\nAdd it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed booking",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had you booked for {time} today and did not see you.\n\nWould you like to book another time? Reply and we will find one.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service} with your rep.\n\nPick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your depot collection is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today for your depot collection."
+  }
+ }
+]

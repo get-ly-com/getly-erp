@@ -58,7 +58,7 @@ def check(code):
         for t in texts(kind, ob) + [o.get('title') or '']:
             if not isinstance(t, str) or not t.strip(): probs.append(f'{k}: empty text'); continue
             if '—' in t or '–' in t: probs.append(f'{k}: has an em or en dash')
-            low = t.lower()
+            low = PH.sub('', t).lower()  # placeholder names like {f:journey} are not prose
             for w in BANNED:
                 if w in low: probs.append(f'{k}: uses "{w}"')
             if t.count('!') > 1: probs.append(f'{k}: more than one exclamation mark')

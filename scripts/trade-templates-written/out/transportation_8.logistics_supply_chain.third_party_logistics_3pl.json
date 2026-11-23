@@ -1,0 +1,432 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} for your shipment",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} covers storage, picking and dispatch for the period. It is due on {due_date}.\n\nYou can pay online with the link below. If any line does not match your order number or ASN, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your account balance is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total} is due on {due_date}. It covers storage, picking and dispatch for the period.\n\nIf you have already paid, thank you and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today, or reply if something on the invoice needs checking against your order number or ASN.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days we will pause dispatching orders from your stock and may pass the debt to collection. If there is a problem, reply now so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking your stock and orders in our system now and will come back to you.",
+    "Could you send your order number or ASN so I can find it?",
+    "Sorry for the trouble. Here is what we will do next: [steps].",
+    "Glad that is sorted. Is there anything else on your storage and orders I can help with?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Is there a minimum volume? Our minimum is [your minimum volume].",
+    "How long is the contract? [your contract terms].",
+    "Which systems do you connect to? We connect to [your supported platforms], so orders flow in without retyping.",
+    "Can I visit the warehouse? Yes. We encourage every client to visit before signing.",
+    "Where is your warehouse? We are at [your location]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our warehouse team is closed now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Renewal coming up",
+  "body": {
+   "subject": "Your warehousing agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour warehousing agreement with {company} renews on {renewal_date}.\n\nIf your order volumes, SKUs or peak dates have changed, reply before then and we will update the agreement.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone in the warehouse team at {company} wishes you a happy birthday. Thank you for working with us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How did we do with your storage and orders?",
+   "body": "Hello {name},\n\nWould you take a minute to write a short review of how {company} handled your storage and orders? Other brands and online sellers read these when choosing a partner, and it helps us a lot.\n\nThank you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_client_inbound_receipts",
+  "title": "Send: inbound receipt",
+  "body": {
+   "subject": "Goods received against ASN {f:asn_number}",
+   "body": "Hello {name},\n\nWe have received your delivery into the warehouse:\n\nASN number: {f:asn_number}\nReceived date: {f:received_date}\nCartons received: {f:cartons_received}\nPallets: {f:pallets}\nDiscrepancies: {f:discrepancies}\n\nThe stock is now on the system and ready to pick.\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_client_order_picks",
+  "title": "Send: order pick record",
+  "body": {
+   "subject": "Order {f:order_number} picked at {company}",
+   "body": "Hello {name},\n\nHere is the pick record for your order:\n\nOrder number: {f:order_number}\nPicked by: {f:picked_by}\nLines: {f:lines}\nUnits: {f:units}\nPick accuracy checked: {f:pick_accuracy_ok}\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_damaged_stock_claims",
+  "title": "Send: damaged stock claim",
+  "body": {
+   "subject": "Your damaged stock claim with {company}",
+   "body": "Hello {name},\n\nHere are the details of the damaged stock claim:\n\nClient: {f:client}\nCause: {f:cause}\nClaim date: {f:claim_date}\nClaim value: {f:claim_value}\nAccepted: {f:accepted}\n\nPhotos and the damage report are on file if you need them.\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_sla_performance",
+  "title": "Send: weekly service levels",
+  "body": {
+   "subject": "Your weekly service levels from {company}",
+   "body": "Hello {name},\n\nHere is how we did against your service levels this week:\n\nClient: {f:client}\nWeek ending: {f:week_ending}\nOrders due: {f:orders_due}\nOrders on time: {f:orders_on_time}\nErrors: {f:errors}\n\nWe are happy to go through any late or wrong orders with you.\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_storage_billing",
+  "title": "Send: storage billing",
+  "body": {
+   "subject": "Your storage and handling charges for {f:billing_month}",
+   "body": "Hello {name},\n\nHere is how your storage and handling charges were worked out:\n\nClient: {f:client}\nBilling month: {f:billing_month}\nPallet days: {f:pallet_days}\nRate per pallet day: {f:rate_per_pallet_day}\nHandling charges: {f:handling_charges}\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a shipment",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for trusting us with your shipment. We hope it went out picked, packed and on time.\n\nIf anything was not as you expected, reply and we will look into it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Hand over the warehouse, keep control of the service",
+   "body": "Hello {name},\n\nWe work with growing businesses that want to stop running their own warehouse. Shared space, picking and delivery, priced on what you use.\n\nWhat you get with us:\n- Pay per pallet and per order for shared space and staff.\n- Room for peaks, with space and staff that grow with your season.\n- B2B pallets and B2C parcels from one site.\n- Your stock and orders visible online, live.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for choosing {company}. Send us an ASN before each delivery into the warehouse so we can book a dock slot and receive it quickly. You can see your stock and orders online at any time.\n\nEvery shipment gets a tracking link and proof of delivery. Reply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed client",
+  "body": {
+   "subject": "It has been a while, {name}",
+   "body": "Hello {name},\n\nIt has been a while since we last handled storage or orders for you. If your season is coming up, now is a good time to plan space and staff for the peak.\n\nIf you have shipments coming up, reply and we will take a look.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for your shipment, {name}. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} stores, picks and ships for growing businesses, priced per pallet and per order, so you only pay for what you use.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on outsourcing your warehouse",
+   "body": "Hello {name},\n\nJust following up on my last note about outsourcing your warehouse. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "arrived",
+  "title": "Team arrived on site",
+  "body": {
+   "body": "{company}: {technician} has arrived for your site visit."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "done",
+  "title": "Visit done, rate us",
+  "body": {
+   "body": "{company}: your site visit is finished. Thank you, {name}. How did we do? {link}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "on_way",
+  "title": "Driver on the way",
+  "body": {
+   "body": "{company}: your delivery is about {eta} away. Driver: {technician}."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "Warehouse news from {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nReply if any of it affects your storage and orders and we will talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Reply to this email to use it on your next shipment.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. If your order volumes, SKU count or pallet numbers have changed, tell me and I will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your shipment quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached and is valid until {valid_until}. It is based on the pallet and order volumes you gave us.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "Your warehouse visit is booked for {date}",
+   "body": "Hello {name},\n\nYour warehouse visit is booked for {date} at {time}. Add it to your calendar with the link below, and use the same link if you need to change it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed booking",
+  "body": {
+   "subject": "We missed your warehouse visit today",
+   "body": "Hello {name},\n\nWe had your warehouse visit booked for {time} today but could not complete it. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Pick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please bring photo ID for the site gate.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your warehouse visit is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: your warehouse visit is today at {time}. Please report to reception when you arrive."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "cancel",
+  "title": "Cancellation confirmed",
+  "body": {
+   "subject": "Your {plan} service has been cancelled",
+   "body": "Hello {name},\n\nYour {plan} service with us ends on {end_date}. We will agree the last dispatch date and arrange collection of any stock left with us.\n\nIf you have a moment, reply and tell us why you are leaving. It helps us improve.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "failed",
+  "title": "Payment failed",
+  "body": {
+   "subject": "We could not take your {plan} payment",
+   "body": "Hello {name},\n\nYour payment for {plan} did not go through. Please update your card here so your storage and dispatch carries on without a break: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "plan_change",
+  "title": "Plan changed",
+  "body": {
+   "subject": "Your {company} plan has changed",
+   "body": "Hi {name},\n\nYour plan with {company} is now {plan} at {amount}. Your storage and handling rates on future invoices will follow this plan.\n\nThank you for staying with us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "renewal",
+  "title": "Renewal notice",
+  "body": {
+   "subject": "Your {plan} plan renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. You do not need to do anything.\n\nIf your order volumes, SKUs or peak dates have changed, reply and we will review the plan with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "trial_ending",
+  "title": "Trial ending",
+  "body": {
+   "subject": "Your trial ends on {end_date}",
+   "body": "Hi {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it carries on at {amount}, and you do not need to do anything to keep it.\n\nIf you would rather not continue, you can cancel before then.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Receipt confirmed",
+  "body": {
+   "body": "{company}: we received {units} units for {client}. Discrepancies: {issues}. Stock is now available to pick."
+  }
+ }
+]

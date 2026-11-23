@@ -1,0 +1,403 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached. It covers the boxes and services listed on the invoice. It is due on {due_date}.\n\nYou can pay online with the link below.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Thank you, payment received",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.\n\nYour subscription stays active and your next box is on schedule.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Invoice {invoice_no} is due soon",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if something on the invoice looks wrong and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it stays unpaid we will pause your subscription and may pass the debt to a collection agency.\n\nIf you have paid or there is a problem, reply today so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking your subscription now.",
+    "Could you send the email address on your account so I can find your box?",
+    "Sorry about that. Here is what we will do with your box: ...",
+    "Glad that is sorted. Anything else about your subscription?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "How much does it cost? [your subscription price and delivery charge].",
+    "Can I cancel any time? Yes, from your account page. [your cancellation terms].",
+    "What if I do not like something? Tell us and we adjust your future boxes: [your replacement policy].",
+    "When will I be charged? On [your billing day]. We email you before each charge."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "Thanks for your message to {company}. Our team is offline now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Renewal coming up",
+  "body": {
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour subscription plan with {company} renews on {renewal_date}. If you want to change anything before then, just reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from all of us at {company}. Thank you for having us on your doorstep every month.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How did we do?",
+   "body": "Hello {name},\n\nHow are you finding your boxes so far? Your ratings already shape what goes in them. A short review helps other subscribers decide, and it helps {company} a lot.\n\nThank you."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_cancellation_compliance",
+  "title": "Send: cancellation or renewal notice",
+  "body": {
+   "subject": "Notice about your subscription with {company}",
+   "body": "Hello {name},\n\nThis is a record of the notice we sent about your subscription:\n\nSubscriber: {f:subscriber}\nNotice: {f:notice}\nSent on: {f:sent_on}\nAmount: {f:amount}\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_failed_payment_recovery",
+  "title": "Send: payment did not go through",
+  "body": {
+   "subject": "Your subscription payment did not go through",
+   "body": "Hello {name},\n\nWe could not take payment for your subscription. Here is what happened:\n\nSubscriber: {f:subscriber}\nAmount failed: {f:amount}\nRetries: {f:retries}\nRecovered: {f:recovered}\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_refunds",
+  "title": "Send: refund",
+  "body": {
+   "subject": "Your refund from {company}",
+   "body": "Hello {name},\n\nWe have refunded you for the boxes below:\n\nSubscriber: {f:subscriber}\nDate refunded: {f:refunded}\nReason: {f:reason}\nBoxes refunded: {f:boxes}\nRefund amount: {f:refund_amount}\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_skips_pauses_and_churn",
+  "title": "Send: skip, pause or cancel",
+  "body": {
+   "subject": "Your subscription change is done",
+   "body": "Hello {name},\n\nWe have made this change to your subscription:\n\nSubscriber: {f:subscriber}\nAction: {f:action}\nReason: {f:reason}\nMonths active: {f:months_active}\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_subscriber_plans",
+  "title": "Send: subscription plan",
+  "body": {
+   "subject": "Your subscription plan with {company}",
+   "body": "Hello {name},\n\nHere is the plan you are on:\n\nSubscriber: {f:subscriber}\nPlan: {f:plan}\nStart date: {f:start_date}\nMonthly value: {f:monthly_value}\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_subscriber_preference_consents",
+  "title": "Send: box preferences and consents",
+  "body": {
+   "subject": "Your box preferences and consents",
+   "body": "Hello {name},\n\nHere is what we hold about your preferences and permissions:\n\nSubscriber: {f:full_name}\nRecord type: {f:record_type}\nDate received: {f:received_on}\nStatus: {f:status}\nRecords covered: {f:records_covered}\nCaptured by: {f:captured_by}\nExpires on: {f:expires_on}\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a box",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for your latest box. We hope everything in it suits you. Rate the items in your account and we will use that for your next box. If anything is not right, reply to this email and we will sort it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "[Your products] that arrive before you run out",
+   "body": "Hello {name},\n\nWelcome to the box. We send [your products] on a schedule so you never have to remember to reorder. Your [your first-box offer] is on your first box, and you can skip or cancel online whenever you like.\n\nWhat you get with us:\n- Skip or pause in one click: Change your next delivery date from your account up to [your cut-off].\n- Cancel online: No calls and no forms. Cancel from your account page.\n- Matched to you: A short quiz and your ratings shape what goes in each box.\n- A reminder before each box: We email [your reminder time] before charging, so there are no surprises.\n\nReply any time if you have a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome a new subscriber",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Your account is set up with {terms} payment terms. Our price list and box cut-off dates are attached. You can skip, pause or cancel from your account at any time.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a cancelled subscriber",
+  "body": {
+   "subject": "We miss you at {company}",
+   "body": "Hello {name},\n\nYour subscription has been paused or cancelled for a while now. We have changed what goes in the box since then. If you would like to restart, you can do it from your account in a minute, and you can still skip or cancel online whenever you like.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for staying with us, {name}. Reply here if anything in your box is not right."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} runs a subscription and we think it could suit your customers. Would a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nJust following up on my last note. I can send a sample box or plan details if that helps. If now is not the right time, reply and I will check back later."
+  }
+ },
+ {
+  "module_key": "ecommerce",
+  "kind": "email",
+  "key": "abandoned",
+  "title": "Left in basket",
+  "body": {
+   "subject": "Your subscription is not set up yet",
+   "body": "Hello {name},\n\nYou chose a plan but did not finish signing up. Your choices are saved. Pick up where you left off here: {basket_link}"
+  }
+ },
+ {
+  "module_key": "ecommerce",
+  "kind": "email",
+  "key": "order_confirm",
+  "title": "Subscription confirmed",
+  "body": {
+   "subject": "Your subscription {order_no} is confirmed",
+   "body": "Hello {name},\n\nThank you for subscribing. We will email you before each box is charged and again when it ships. You can skip, pause or cancel from your account at any time.\n\nThe {company} team"
+  }
+ },
+ {
+  "module_key": "ecommerce",
+  "kind": "email",
+  "key": "shipped",
+  "title": "Box shipped",
+  "body": {
+   "subject": "Your box is on its way",
+   "body": "Hello {name},\n\nYour box for order {order_no} is on its way. Track it here: {tracking_link}\n\nIf something is missing when it arrives, reply to this email."
+  }
+ },
+ {
+  "module_key": "ecommerce",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Review request",
+  "body": {
+   "body": "{company}: how was this month's box? Rate it here and we will use your ratings for the next one: {link}"
+  }
+ },
+ {
+  "module_key": "ecommerce",
+  "kind": "sms",
+  "key": "ready",
+  "title": "Box ready to collect",
+  "body": {
+   "body": "{company}: your box {order_no} is ready to collect. Show this text when you pick it up."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nYou can change your plan or skip a month from your account.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. It applies to new and existing subscriptions.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about your quote?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. I can change the plan, quantity or delivery frequency so it fits."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached. It shows the plan, box contents and delivery frequency. It is valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "Your box delivery is booked for {date}",
+   "body": "Hello {name},\n\nYour next box delivery is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed booking",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had you booked for your delivery at {time} today but could not reach you. Would you like to book another time?"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Your account shows your plan and options. Choose a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your box arrives tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: your box is due at {time} today."
+  }
+ }
+]

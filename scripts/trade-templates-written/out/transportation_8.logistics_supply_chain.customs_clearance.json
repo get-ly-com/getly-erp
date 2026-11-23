@@ -1,0 +1,364 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} for your customs entry",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} covers our clearance fee and any duties and VAT we paid on your behalf. It is due on {due_date}.\n\nYou can pay online with the link below. If any line does not match your entry number or bill of lading, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your account balance is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total} is due on {due_date}. It covers our clearance fee and any duties and VAT we paid on your behalf.\n\nIf you have already paid, thank you and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today, or reply if something on the invoice needs checking against your entry number or bill of lading.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days we will pause lodging new declarations for you and may pass the debt to collection. If there is a problem, reply now so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking the entry status with customs now and will come back to you.",
+    "Could you send your entry number or bill of lading so I can find it?",
+    "Sorry for the trouble. Here is what we will do next: [steps].",
+    "Glad that is sorted. Is there anything else on your customs entries I can help with?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "How much does clearance cost? Our fee depends on the entry type and the goods. Duties and VAT are set by the authorities. Your quote shows both separately.",
+    "Can you tell me the duty rate? We can share general guidance on the likely code and rate. A binding ruling can only come from the customs authority.",
+    "What happens if customs hold my goods? We find out why they were held and tell you exactly what is needed to release them.",
+    "Do I need an importer number? In most cases yes. We will tell you what applies in [your country] and how to get one.",
+    "Which ports and borders do you cover? We clear goods at [your ports and borders]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our customs team is closed now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Renewal coming up",
+  "body": {
+   "subject": "Your brokerage agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour brokerage agreement with {company} renews on {renewal_date}.\n\nIf your shipping volumes, ports or commodity codes have changed, reply before then and we will update the agreement.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone in the customs team at {company} wishes you a happy birthday. Thank you for working with us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How did we do with your customs entries?",
+   "body": "Hello {name},\n\nWould you take a minute to write a short review of how {company} handled your customs entries? Other importers and exporters read these when choosing a partner, and it helps us a lot.\n\nThank you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_brokerage_service_agreements",
+  "title": "Send: brokerage service agreement",
+  "body": {
+   "subject": "Your brokerage agreement with {company}",
+   "body": "Hello {name},\n\nHere is a summary of your customs brokerage agreement with us:\n\nClient: {f:counterparty}\nContract: {f:contract}\nAnnual value: {f:annual_value}\nStart date: {f:starts_on}\nExpiry date: {f:expires_on}\nTermination notice: {f:termination_notice}\nAuto renews: {f:auto_renews}\nService levels: {f:service_levels}\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_client_data_and_authority_consents",
+  "title": "Send: data and authority consent",
+  "body": {
+   "subject": "Your consent to act with customs, from {company}",
+   "body": "Hello {name},\n\nThis is the consent we hold that lets us act for you with customs and handle your data:\n\nClient: {f:subject_name}\nRecord type: {f:record_type}\nDate received: {f:received_on}\nOutcome: {f:outcome}\nPeople covered: {f:people_covered}\nCaptured by: {f:captured_by}\nRenew by: {f:renew_by}\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_client_powers_of_attorney",
+  "title": "Send: power of attorney",
+  "body": {
+   "subject": "Your customs power of attorney on file at {company}",
+   "body": "Hello {name},\n\nThis is the power of attorney we hold so we can lodge declarations in your name:\n\nImporter: {f:holder_name}\nDocument type: {f:document_type}\nIssued on: {f:issued_on}\nExpires on: {f:expires_on}\nCopies held: {f:copies_held}\nVerified: {f:verified}\n\nPlease send a new one before the expiry date so your entries are not delayed.\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_customs_declarations",
+  "title": "Send: customs declaration",
+  "body": {
+   "subject": "Customs entry {f:entry_number} from {company}",
+   "body": "Hello {name},\n\nHere are the details of the customs declaration we lodged for you:\n\nEntry number: {f:entry_number}\nHS code: {f:hs_code}\nLane: {f:lane}\nCustoms value: {f:customs_value}\nDuty paid: {f:duty_paid}\nVAT paid: {f:vat_paid}\n\nPlease keep this with your import records.\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_duty_drawback_claims",
+  "title": "Send: duty drawback claim",
+  "body": {
+   "subject": "Duty drawback claim {f:claim_number} from {company}",
+   "body": "Hello {name},\n\nHere is where your duty drawback claim stands:\n\nClaim number: {f:claim_number}\nExport entry: {f:export_entry}\nSubmitted on: {f:submitted_on}\nDuty reclaimed: {f:duty_reclaimed}\nApproved: {f:approved}\n\nWe will tell you as soon as customs make a decision.\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a customs entry",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for trusting us with your customs entry. We hope the goods cleared and released as you needed.\n\nIf anything was not as you expected, reply and we will look into it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Your goods cleared, without the paperwork headache",
+   "body": "Hello {name},\n\nWe work with importers and exporters who want declarations right the first time. Tell us what you are shipping and we will tell you what is needed.\n\nWhat you get with us:\n- Commodity codes checked before you ship.\n- A document list for each shipment, so you know what is needed before the goods arrive.\n- Duty and tax estimates up front, so your finance team is not surprised.\n- Declarations lodged by our customs team, [your qualifications].\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new importer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for choosing {company}. Send us your commercial invoice, packing list and transport document for each shipment, and we will tell you if anything else is needed before the goods arrive.\n\nEvery shipment gets a tracking link and proof of delivery. Reply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed importer",
+  "body": {
+   "subject": "It has been a while, {name}",
+   "body": "Hello {name},\n\nIt has been a while since we last handled a customs entry for you. Rules and tariff codes change often, so it is worth a quick check before your next shipment lands.\n\nIf you have shipments coming up, reply and we will take a look.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for your customs entry, {name}. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} prepares and lodges customs declarations for importers and exporters, and checks commodity codes before goods ship.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on your customs clearance",
+   "body": "Hello {name},\n\nJust following up on my last note about your customs clearance. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "on_way",
+  "title": "Driver on the way",
+  "body": {
+   "body": "{company}: your cleared consignment is about {eta} away. Driver: {technician}."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "Customs news from {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nReply if any of it affects your customs entries and we will talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Reply to this email to use it on your next customs entry.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. If your goods, volumes or ports have changed, tell me and I will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your customs entry quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached and is valid until {valid_until}. It shows our clearance fee separately from the duties and taxes set by the authorities.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "Your clearance appointment is booked for {date}",
+   "body": "Hello {name},\n\nYour clearance appointment is booked for {date} at {time}. Add it to your calendar with the link below, and use the same link if you need to change it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed booking",
+  "body": {
+   "subject": "We missed your clearance appointment today",
+   "body": "Hello {name},\n\nWe had your clearance appointment booked for {time} today but could not complete it. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Pick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please have the shipping documents ready.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your clearance appointment is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: your clearance appointment is today at {time}. Please have your shipping documents to hand."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Shipment update",
+  "body": {
+   "body": "{company}: container {container} departed {port}. ETA {eta}. We will start the entry before it arrives."
+  }
+ }
+]

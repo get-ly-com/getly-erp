@@ -1,0 +1,362 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for airport services",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached for your airport service with us. It is due on {due_date}.\n\nYou can pay online with the link below. If you pay by bank transfer, please quote the invoice number.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Invoice {invoice_no} is due soon",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total}, for your airport service, is due on {due_date}. If you have already paid, thank you, and please ignore this note.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today, or reply if anything on the invoice looks wrong and we will check it with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days we will review credit terms on your account and may pass the debt to collection.\n\nIf there is a dispute, reply now so we can sort it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking your airport service now.",
+    "Could you send your flight number or account reference so I can look it up?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Glad that is sorted. Anything else on your airport service?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Do you have slots available? It depends on the season and time of day. Tell us your preferred times and we will check against [your slot coordination process].",
+    "What do airport charges add up to? It depends on aircraft weight, passengers and parking time. We send a charges breakdown for your fleet with the proposal.",
+    "Who handles ground operations? We explain which handlers work at the airport and help you set up agreements with them.",
+    "Do you offer route incentives? Some routes qualify for [your incentive scheme]. We will tell you what applies to your plans.",
+    "Can you take wide-body aircraft? Tell us the type and we will confirm runway, stand and terminal fit."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our airport operations desk is closed now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Agreement renewal coming up",
+  "body": {
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf your schedule, fleet or terminal needs have changed, reply before then and we will go through the terms with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. We look forward to working together this year.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How did we do?",
+   "body": "Hello {name},\n\nWould you take a minute to say how your airport service with {company} went? Honest feedback on slots, turnarounds and how our teams supported your flights helps other airline partners choose and helps us improve.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_airline_and_concession_contracts",
+  "title": "Send: airline and concession contract",
+  "body": {
+   "subject": "Your airport contract summary",
+   "body": "Hello {name},\n\nHere is a summary of your contract with the airport:\n\nCounterparty: {f:party}\nContract type: {f:contract_type}\nAnnual value: {f:annual_value}\nStart date: {f:starts_on}\nExpiry date: {f:expires_on}\nTermination notice: {f:termination_notice}\nLegal reviewed: {f:legal_reviewed}\nSLA terms: {f:sla_terms}\n\nIf anything differs from your copy, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_airside_vehicle_permits",
+  "title": "Send: airside vehicle permit",
+  "body": {
+   "subject": "Airside permit for {f:vehicle_reg}",
+   "body": "Hello {name},\n\nHere are the airside permit details for your vehicle:\n\nVehicle reg: {f:vehicle_reg}\nZone: {f:zone}\nIssued on: {f:issued_on}\nPermit days: {f:permit_days}\nInspected: {f:inspected}\n\nThe permit must be displayed while the vehicle is airside. If any detail is wrong, reply and we will reissue it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_passenger_data_and_cctv_requests",
+  "title": "Send: passenger data and CCTV request",
+  "body": {
+   "subject": "Your data or CCTV request record",
+   "body": "Hello {name},\n\nHere is the record of your data or CCTV request:\n\nRequester: {f:full_name}\nWhat for: {f:request_type}\nDate given: {f:given_on}\nConsent status: {f:consent_status}\nPeople covered: {f:people_covered}\nCaptured by: {f:captured_by}\nReview by: {f:review_by}\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after an airport service",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for operating at our airport. We hope everything went as planned. If anything was not right, reply and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Launch your new route with us",
+   "body": "Hello {name},\n\nWe work with airlines, charter operators and cargo carriers looking at a new service. Tell us your aircraft and schedule and we will send a clear proposal for slots, handling and charges.\n\nWhat you get with us:\n- One contact for the whole route: your account lead brings slots, handling, fuel, security and terminal planning into one conversation.\n- Charges you can model: landing, parking and passenger charges for your aircraft type, so you can run your route numbers.\n- Turnaround planning with the ground team: stand allocation, gate access and turnaround time for your fleet, walked through before your first flight.\n- Route launch support: what we can offer for launches, from local marketing to [your incentive scheme].\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new airline partner",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for choosing {company}. Your account lead will be your contact for slots, charges, handling and terminal planning. Reply with your schedule and fleet to get started.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed airline partner",
+  "body": {
+   "subject": "Planning a return to our airport?",
+   "body": "Hello {name},\n\nIt has been a while since your last airport service with us. If you are planning new routes or seasons, send us the aircraft and schedule and we will set out slots and charges.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Arrival brief",
+  "body": {
+   "body": "{company}: flight {order_no} is planned {date} {time} at {airport}. Final crew, passenger and stand details to ops by {cutoff}."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for operating at our airport, {name}. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A new route for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} works with airlines and cargo carriers to launch and grow routes, with slots, handling and charges set out clearly. Would a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nFollowing up on my last note about a new route at our airport. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "arrived",
+  "title": "Airport team arrived",
+  "body": {
+   "body": "{company}: {technician} from the airport team is at your stand."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "done",
+  "title": "Work done, rate us",
+  "body": {
+   "body": "{company}: the work at your stand is done. Thank you, {name}. How did we do? {link}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "on_way",
+  "title": "Airport team on the way",
+  "body": {
+   "body": "{company}: our airport team is about {eta} away. Contact: {technician}."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nYour account lead can talk you through how this affects your operation.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply to your account lead to discuss it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nDo you have any questions about quote {quote_no}? If your aircraft type or schedule has changed, tell us and we will update the charges.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for your enquiry. Quote {quote_no} for {total} is attached and is valid until {valid_until}. It sets out slots, charges and services for your aircraft type.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "Your airport service is booked for {date}",
+   "body": "Hello {name},\n\nYour airport service is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed meeting",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had you booked for {time} today. Would you like to set another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Pick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Booking reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} on {date} at {time}. Your account lead will have the slot and charges information ready.\n\nTo change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your airport service is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today. Please report to the airport operations office."
+  }
+ }
+]

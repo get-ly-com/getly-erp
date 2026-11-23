@@ -1,0 +1,364 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for your export order is attached. The total is {total}, due on {due_date}.\n\nYou can pay online with the link below. If a line or a quantity looks wrong, reply before you pay and we will check it against the delivery note.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}.\n\nThe balance on your buyer account is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due soon",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this. If you need a copy of the delivery note or proof of delivery, reply and your export manager will send it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today. If something on the invoice is holding it up, such as a short delivery or a price query, reply and tell us so we can sort it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}), despite our earlier reminders.\n\nUnless it is paid within 7 days we will hold loading of further shipments for your account and may pass the debt to collection.\n\nIf there is a problem, reply now and we will talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this now.",
+    "Could you send your export order number so I can look it up?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Good, that is sorted. Is there anything else on your account?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "What is the minimum order? Usually [your minimum, e.g. one pallet or one container]. Ask us about mixed loads.",
+    "Which payment terms do you accept? [your payment terms, e.g. deposit and balance against documents, letter of credit].",
+    "How long until shipment? Typically [your lead time] after the order is confirmed, depending on product and season.",
+    "Can you arrange freight? Yes, on CIF or [your options]. If you have your own forwarder, we work with them.",
+    "Can I see samples first? Yes. [your sample policy]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. We are closed now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Renewal coming up",
+  "body": {
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf you want to change anything before then, such as terms, volumes or the export price list, reply and your export manager will set up a review.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. Thank you for the work we do together.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How are we doing for you?",
+   "body": "Hello {name},\n\nWould you take a minute to write a short review of {company}? An honest line about our documents, loading and product quality helps other trade buyers decide.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_buyer_and_agent_contracts",
+  "title": "Send: buyer and agent contracts",
+  "body": {
+   "subject": "Your contract summary with {company}",
+   "body": "Hello {name},\n\nHere is the summary of the supply contract we hold with you:\n\nParty: {f:party}\nContract: {f:contract}\nAnnual value: {f:annual_value}\nCommenced: {f:commenced}\nRenewal date: {f:renewal_date}\nNotice period: {f:notice_period}\nAuto renews: {f:auto_renews}\nKey terms: {f:key_terms}\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_buyer_quality_claims",
+  "title": "Send: buyer quality claims",
+  "body": {
+   "subject": "Your quality claim on a shipment",
+   "body": "Hello {name},\n\nHere is the quality claim you raised and where it stands:\n\nBuyer: {f:buyer}\nDate raised: {f:raised}\nShipment or container: {f:shipment}\nIssue: {f:issue}\nClaim amount: {f:claim_amount}\nSettled: {f:settled}\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_export_incentive_claims",
+  "title": "Send: export incentive claims",
+  "body": {
+   "subject": "Export incentive claim details",
+   "body": "Hello {name},\n\nHere are the details of the export incentive claim for this shipment:\n\nScheme: {f:scheme}\nShipment: {f:shipment}\nClaim value: {f:claim_value}\nReceived: {f:received}\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_export_licence_checks",
+  "title": "Send: export licence and sanctions checks",
+  "body": {
+   "subject": "Export licence and sanctions check",
+   "body": "Hello {name},\n\nBefore we load, every buyer and destination is checked for licence and sanctions rules. Here is the result:\n\nBuyer: {f:buyer}\nDestination: {f:destination}\nResult: {f:result}\nValue: {f:value}\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_export_orders",
+  "title": "Send: export orders",
+  "body": {
+   "subject": "Your export order with {company}",
+   "body": "Hello {name},\n\nHere are the details of your export order:\n\nBuyer: {f:buyer}\nIncoterm: {f:incoterm}\nDestination: {f:destination}\nOrder value: {f:order_value}\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after Export order",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for your export order. We hope everything arrived complete and as expected.\n\nIf anything is short, damaged or not what you ordered, reply to this email and we will put it right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Containers that arrive with the right papers",
+   "body": "Hello {name},\n\nWe export [your products] from [your country] to importers and buyers. Every quote states the Incoterm and the documents you will receive.\n\nWhat that means for you:\n- We price FOB, CIF or [your Incoterms], so you compare like for like.\n- Commercial invoice, packing list, certificate of origin and [your other documents] are checked against your import rules before loading.\n- Loading photos, plus container and vessel details as soon as it sails.\n- Labels, language and units prepared for your market once you tell us the rules.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new Buyer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Your buyer account is open on {terms} payment terms.\n\nOur export price list and order cut-off times are attached. Your export manager will be in touch to go through your first export order.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed Buyer",
+  "body": {
+   "subject": "It has been a while",
+   "body": "Hello {name},\n\nIt has been a while since your last export order with us. A lot has changed, including crop or production updates, shipping schedules and new lines.\n\nIf something put you off, tell us. If you are ready to order again, reply and we will send the current export price list.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for your export order, {name}. Reply here if anything is short or damaged."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. At {company} we work with importers sourcing [your products] from [your country], and this is the kind of thing we help with.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nFollowing up on my last note about exporting [your products] with clean documents and clear Incoterms.\n\nIf now is not the right time, reply and say when to check back.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "ecommerce",
+  "kind": "sms",
+  "key": "ready",
+  "title": "Order ready to collect",
+  "body": {
+   "body": "{company}: your export order {order_no} is ready to collect. Bring this text or the order number."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "This month at {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nAsk your export manager if you want stock reserved or a sample of anything new.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Add it to your next export order or reply and we will add it for you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quotation {quote_no}.\n\nIf the volumes, lines or delivery need to change, reply and I will revise it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote {quote_no} from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Your quotation {quote_no} for {total} is attached and is valid until {valid_until}.\n\nTo go ahead, reply or click accept and we will raise the export order.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "Your loading is booked for {date}",
+   "body": "Hello {name},\n\nYour loading is booked for {date} at {time}.\n\nAdd it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed booking",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had you booked for {time} today and did not see you.\n\nWould you like to book another time? Reply and we will find one.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service} with your export manager.\n\nPick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your loading is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today for your loading."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Shipment update",
+  "body": {
+   "body": "{company}: container {container} has left {port}. ETA {eta}. We will confirm when it lands."
+  }
+ }
+]

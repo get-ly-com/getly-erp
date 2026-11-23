@@ -1,0 +1,413 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached. It covers your seller fees for the period. It is due on {due_date}.\n\nYou can pay online with the link below.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Thank you, payment received",
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.\n\nThank you, your seller account is up to date.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Invoice {invoice_no} is due soon",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if something on the invoice looks wrong and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it stays unpaid we will pause your listings and may pass the debt to collection.\n\nIf you have paid or there is a problem, reply today so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now.",
+    "Could you send the listing or transaction number so I can check?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Glad that is sorted. Anything else about your listing or purchase?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "What does it cost to sell? [your seller fees]. You see the fee before you list.",
+    "When do I get paid? [your payout timing] after the buyer confirms the item arrived.",
+    "What if there is a dispute? Our team reviews the messages and tracking under [your dispute policy].",
+    "What can I not sell? See [your prohibited items list]. Counterfeit and unsafe items are removed."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "Thanks for your message to {company}. Our team is offline now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Renewal coming up",
+  "body": {
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour seller plan with {company} renews on {renewal_date}. If you want to change anything before then, just reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from all of us at {company}. Thank you for buying and selling with us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How did we do?",
+   "body": "Hello {name},\n\nHow was your last sale or purchase on {company}? A short review helps other members decide, and it helps {company} a lot.\n\nThank you."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_buyer_protection_claims",
+  "title": "Send: buyer protection claim",
+  "body": {
+   "subject": "Your buyer protection claim",
+   "body": "Hello {name},\n\nHere is where your buyer protection claim stands:\n\nBuyer: {f:buyer}\nDate opened: {f:opened}\nSeller: {f:seller}\nReason: {f:reason}\nClaim amount: {f:claim_amount}\nOutcome: {f:outcome}\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_c_c_seller_tax_reporting",
+  "title": "Send: seller tax report",
+  "body": {
+   "subject": "Your seller sales summary for tax",
+   "body": "Hello {name},\n\nHere is the sales summary we hold for your account for tax reporting:\n\nSeller: {f:seller}\nSales count: {f:sales}\nGross value: {f:gross}\nAbove reporting threshold: {f:reportable}\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_escrow_transactions",
+  "title": "Send: payment held",
+  "body": {
+   "subject": "Payment held for your sale",
+   "body": "Hello {name},\n\nHere is the status of the payment we are holding:\n\nTransaction: {f:transaction}\nStatus: {f:status}\nRelease date: {f:release_date}\nAmount held: {f:amount}\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_prohibited_item_removals",
+  "title": "Send: listing removed",
+  "body": {
+   "subject": "We removed your listing {f:listing}",
+   "body": "Hello {name},\n\nWe removed a listing because it breaks our prohibited items rules:\n\nListing: {f:listing}\nCategory: {f:category}\nRemoved on: {f:removed_on}\nAccount strikes: {f:strikes}\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_seller_ratings",
+  "title": "Send: seller rating",
+  "body": {
+   "subject": "Your seller rating on {company}",
+   "body": "Hello {name},\n\nHere is your current seller rating:\n\nSeller: {f:seller}\nBadge: {f:badge}\nAverage rating: {f:rating}\nSales: {f:sales}\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_user_id_verification_consents",
+  "title": "Send: ID verification consent",
+  "body": {
+   "subject": "Your ID check consent with {company}",
+   "body": "Hello {name},\n\nHere is the consent record for your ID check:\n\nUser: {f:full_name}\nConsent type: {f:consent_type}\nDate received: {f:received_on}\nConsent status: {f:consent_status}\nPeople covered: {f:people_covered}\nMethod: {f:method}\nExpires on: {f:expires_on}\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_user_listings",
+  "title": "Send: your listings",
+  "body": {
+   "subject": "Your listings on {company}",
+   "body": "Hello {name},\n\nHere is a summary of your listings:\n\nSeller: {f:seller}\nCategory: {f:category}\nActive listings: {f:listings}\nSeller verified: {f:verified}\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a sale",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for using {company}. We hope the buyer or seller made it easy. If anything is not right, reply to this email and we will sort it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Turn the [item type] you no longer use into money",
+   "body": "Hello {name},\n\nWelcome to {company}. If you are clearing out [item type], you can list in a few minutes from your phone, and you get paid when the buyer confirms.\n\nWhat you get with us:\n- Listings in minutes: Take photos, pick a category and a suggested price, and post.\n- Payments held safely: The buyer pays through the platform and the money is released to you when the item is received: [your payment process].\n- Prepaid shipping labels: Print or show a label code at a drop-off point. No weighing parcels.\n- Buyers who mean it: Messages come from buyers with verified accounts and ratings.\n\nReply any time if you have a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome a new member",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Your account is open on {terms} payment terms. Our fee list and payout times are attached.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed member",
+  "body": {
+   "subject": "We miss you at {company}",
+   "body": "Hello {name},\n\nIt has been a while since you listed or bought anything. Buyers are still searching for things like yours. Listing takes a few minutes from your phone.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for your sale, {name}. Reply here if anything is not right with the buyer or seller."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} is a place for people to sell [item type] to each other. Would a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nJust following up on my last note. I can explain how selling and payouts work if that helps. If now is not the right time, reply and I will check back later."
+  }
+ },
+ {
+  "module_key": "ecommerce",
+  "kind": "email",
+  "key": "abandoned",
+  "title": "Left in basket",
+  "body": {
+   "subject": "The item you wanted is still listed",
+   "body": "Hello {name},\n\nYou added an item to your basket but did not buy it. It is still available for now. Pick up where you left off here: {basket_link}"
+  }
+ },
+ {
+  "module_key": "ecommerce",
+  "kind": "email",
+  "key": "order_confirm",
+  "title": "Purchase confirmed",
+  "body": {
+   "subject": "Your purchase {order_no} is confirmed",
+   "body": "Hello {name},\n\nThank you for your purchase. Your payment is held safely until you confirm the item has arrived. We will tell you when the seller sends it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "ecommerce",
+  "kind": "email",
+  "key": "shipped",
+  "title": "Item sent",
+  "body": {
+   "subject": "The seller has sent your item",
+   "body": "Hello {name},\n\nThe seller has sent your item for purchase {order_no}. Track it here: {tracking_link}\n\nWhen it arrives, check it and confirm in the app so the seller gets paid."
+  }
+ },
+ {
+  "module_key": "ecommerce",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Review request",
+  "body": {
+   "body": "{company}: how did your purchase go? Rate the seller here: {link}"
+  }
+ },
+ {
+  "module_key": "ecommerce",
+  "kind": "sms",
+  "key": "ready",
+  "title": "Item ready to collect",
+  "body": {
+   "body": "{company}: your item for {order_no} is ready to collect. Show this text at pickup."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nList something today from your phone in a few minutes.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. See the offer terms in the app.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about your quote?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. I can explain any of the fees on it."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached. It shows the seller fees. It is valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "Your collection is booked for {date}",
+   "body": "Hello {name},\n\nYour item collection is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed booking",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had you booked for your collection at {time} today but could not reach you. Would you like to book another time?"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Buyers are searching for items like yours. Choose a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder, your collection is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: your collection is at {time} today."
+  }
+ }
+]

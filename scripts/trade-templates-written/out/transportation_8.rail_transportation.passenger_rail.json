@@ -1,38 +1,362 @@
 [
-{"module_key":"accounting","kind":"email","key":"invoice_sent","title":"Invoice for your rail booking","body":{"subject":"Invoice {invoice_no} for your rail booking","body":"Hello {name},\n\nInvoice {invoice_no} for {total} is attached for your rail booking. It is due on {due_date} and lists the fares and any seat reservations.\n\nYou can pay online with the link below.\n\nThank you for travelling with {company}."}},
-{"module_key":"accounting","kind":"email","key":"receipt","title":"Payment received","body":{"subject":"Payment received for your rail booking","body":"Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\n{company}"}},
-{"module_key":"accounting","kind":"email","key":"reminder_1","title":"Friendly payment reminder","body":{"subject":"Invoice {invoice_no} is due soon","body":"Hello {name},\n\nA quick reminder that invoice {invoice_no} for your rail booking ({total}) is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"}},
-{"module_key":"accounting","kind":"email","key":"reminder_2","title":"Overdue payment reminder","body":{"subject":"Invoice {invoice_no} is overdue","body":"Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if a fare or reservation on the invoice looks wrong.\n\n{company}"}},
-{"module_key":"accounting","kind":"email","key":"reminder_final","title":"Final notice before bookings pause","body":{"subject":"Final notice: invoice {invoice_no}","body":"Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will pause new bookings on your account and may pass the debt to collection.\n\nPlease reply now if there is a problem.\n\n{company}"}},
-{"module_key":"chat","kind":"canned","key":"common","title":"Quick replies","body":{"replies":["Thanks, I am checking this for you now.","Could you send your booking reference or trip number so I can find your trip?","Sorry for the trouble on your trip. Here is what we will do: ...","Glad that is sorted. Anything else before you travel?"]}},
-{"module_key":"chat","kind":"canned","key":"trade_faq","title":"Group travel questions","body":{"replies":["How many people count as a group? [your minimum group size].","Can we change the number travelling? Yes, under the terms in your booking confirmation.","Will our seats be together? We reserve seats together where we can and tell you before travel if not.","Is there help for passengers with accessibility needs? Yes. Tell us what you need and we will arrange assistance at the station.","How do we pay for a group booking? [your payment terms]."]}},
-{"module_key":"chat","kind":"sms","key":"auto_reply","title":"Out-of-hours reply","body":{"body":"{company}: thanks for your message. Our bookings team is closed now and will reply when we open at {open_time}."}},
-{"module_key":"contracts","kind":"email","key":"renewal_due","title":"Travel agreement renewal","body":{"subject":"Your travel agreement renews on {renewal_date}","body":"Hello {name},\n\nYour travel agreement with {company} renews on {renewal_date}. If you want to change routes, group sizes or payment terms, reply before then and we will update it.\n\n{company}"}},
-{"module_key":"crm","kind":"email","key":"birthday","title":"Birthday greeting","body":{"subject":"Happy birthday from {company}","body":"Hello {name},\n\nEveryone at {company} wishes you a happy birthday. We hope your next trip with us is a good one.\n\n{company}"}},
-{"module_key":"crm","kind":"email","key":"review_ask","title":"Ask for a review","body":{"subject":"How was your trip with us?","body":"Hello {name},\n\nWould you take a minute to say how your trip with {company} went? A short review helps other travellers choose, and tells us what to fix.\n\nThank you."}},
-{"module_key":"crm","kind":"email","key":"send_delay_repay","title":"Send: delay repay claim","body":{"subject":"Your delay repay claim from {company}","body":"Hello {name},\n\nHere are the details of your delay repay claim:\n\nPassenger: {f:passenger}\nTravel date: {f:journey}\nService: {f:service}\nDelay (minutes): {f:delay_minutes}\nTicket type: {f:ticket_type}\nCompensation paid: {f:refund_amount}\n\nSorry your train was late. If any detail is wrong, reply to this email and we will correct it.\n\n{company}"}},
-{"module_key":"crm","kind":"email","key":"send_franchise_and_access_contracts","title":"Send: franchise or access contract","body":{"subject":"Your franchise or access contract details","body":"Hello {name},\n\nHere is a summary of the franchise or track access contract we hold with you:\n\nCounterparty: {f:client}\nAgreement type: {f:agreement_type}\nAnnual value: {f:annual_value}\nEffective from: {f:effective_from}\nEnd date: {f:ends_on}\nBreak notice: {f:break_notice}\nAuto renews: {f:auto_renews}\nService levels: {f:service_levels}\n\nIf anything does not match your records, reply and we will check it.\n\n{company}"}},
-{"module_key":"crm","kind":"email","key":"send_rail_cctv_and_smartcard_data_requests","title":"Send: CCTV or smartcard data request","body":{"subject":"Your CCTV or smartcard data request","body":"Hello {name},\n\nHere are the details of your request for station CCTV or smartcard trip data:\n\nRequester: {f:full_name}\nWhat for: {f:request_type}\nDate received: {f:received_on}\nConsent status: {f:consent_status}\nRecords covered: {f:records_covered}\nCaptured by: {f:captured_by}\nRenew by: {f:renew_by}\n\nIf anything is not right, reply to this email and we will correct it.\n\n{company}"}},
-{"module_key":"crm","kind":"email","key":"thank_you","title":"Thank you after a trip","body":{"subject":"Thank you for travelling with {company}","body":"Hello {name},\n\nThank you for travelling with us. We hope your train was on time and your seats were as booked. If anything went wrong, reply and tell us.\n\n{company}"}},
-{"module_key":"crm","kind":"email","key":"trade_welcome","title":"Welcome for group travellers","body":{"subject":"Your whole group seated together, on one fare","body":"Hello {name},\n\nWe look after schools, tour operators, clubs and companies travelling by train. Your group gets reserved seats together and one booking to manage.\n\nWhat you get with us:\n- Seats together: reserved seats in the same coach where available.\n- One group fare: one price for the group, under [your group fares].\n- Help at the station: assistance for groups on request.\n- Flexible names: passenger names confirmed closer to travel.\n\nReply any time if you have a question.\n\n{company}"}},
-{"module_key":"crm","kind":"email","key":"welcome","title":"Welcome new passenger account","body":{"subject":"Welcome to {company}","body":"Hello {name},\n\nThank you for opening an account with {company}. You can book trips and seat reservations through your account or by replying to this email. Every booking comes with a confirmation and your ticket details.\n\n{company}"}},
-{"module_key":"crm","kind":"email","key":"win_back","title":"Win back a lapsed traveller","body":{"subject":"It has been a while since your last trip","body":"Hello {name},\n\nIt has been a while since you last travelled with {company}. We have new routes and timetables to share, and we would be glad to have you on board again. Reply if you want help planning a trip.\n\n{company}"}},
-{"module_key":"crm","kind":"sms","key":"thank_you_sms","title":"Thank-you text","body":{"body":"{company}: thanks for travelling with us, {name}. Reply here if anything about your trip was not right."}},
-{"module_key":"discovery","kind":"email","key":"first_touch","title":"First touch to a group lead","body":{"subject":"Group rail travel for {lead_company}","body":"Hello {name},\n\nI noticed {reason}. {company} books group rail travel for organisations like yours, with seats together and one booking to manage. Would a short call this week be useful?\n\n{company}"}},
-{"module_key":"discovery","kind":"email","key":"follow_up","title":"Lead follow-up","body":{"subject":"Following up on group rail travel","body":"Hello {name},\n\nJust following up on my last note about group rail travel. If now is not the right time, reply and I will check back later.\n\n{company}"}},
-{"module_key":"field","kind":"sms","key":"arrived","title":"Staff member at the meeting point","body":{"body":"{company}: {technician} is at the station meeting point for your group."}},
-{"module_key":"field","kind":"sms","key":"done","title":"Trip complete, rate us","body":{"body":"{company}: your trip is complete. Thank you, {name}. How did we do? {link}"}},
-{"module_key":"field","kind":"sms","key":"on_way","title":"Assistance on the way","body":{"body":"{company}: your station assistance is about {eta} away. Staff member: {technician}."}},
-{"module_key":"field","kind":"sms","key":"pack_message","title":"Train running update","body":{"body":"{company}: train {vehicle} is running, expected arrival {eta}."}},
-{"module_key":"marketing","kind":"email","key":"newsletter","title":"Monthly newsletter","body":{"subject":"News from {company} this month","body":"Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nWe hope to see you on board soon.\n\n{company}"}},
-{"module_key":"marketing","kind":"email","key":"offer","title":"Seasonal fare offer","body":{"subject":"{offer_title} at {company}","body":"Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Reply or book through your account to use it.\n\n{company}"}},
-{"module_key":"marketing","kind":"sms","key":"offer_sms","title":"Fare offer text","body":{"body":"{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."}},
-{"module_key":"revenue","kind":"email","key":"quote_follow","title":"Group fare quote follow-up","body":{"subject":"Any questions about your group fare?","body":"Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. If your dates, route or numbers have changed, tell me and I will update it.\n\n{company}"}},
-{"module_key":"revenue","kind":"email","key":"quote_sent","title":"Group fare quote sent","body":{"subject":"Your group fare quote from {company}","body":"Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} is attached and is valid until {valid_until}. Reply or click accept to hold the seats.\n\n{company}"}},
-{"module_key":"scheduler","kind":"email","key":"confirmed","title":"Trip booked","body":{"subject":"Your trip is booked for {date}","body":"Hello {name},\n\nYour trip is booked for {date}, departing at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"}},
-{"module_key":"scheduler","kind":"email","key":"no_show","title":"Missed departure","body":{"subject":"You missed your train today","body":"Hello {name},\n\nYou were booked on the {time} departure today and we did not see you on board. Would you like us to book you on another train?\n\n{company}"}},
-{"module_key":"scheduler","kind":"email","key":"recall","title":"Time to book again","body":{"subject":"Time to book your next {service}","body":"Dear {name},\n\nIt is time to book your next {service}. Pick a train that suits you here: {link}\n\n{company}"}},
-{"module_key":"scheduler","kind":"email","key":"reminder","title":"Trip reminder email","body":{"subject":"Reminder: {service} on {date}","body":"Dear {name},\n\nThis is a reminder of your {service} on {date}, departing at {time}. Please have your ticket ready at the gate.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"}},
-{"module_key":"scheduler","kind":"sms","key":"reminder_24h","title":"Reminder 24 hours before","body":{"body":"{company}: your train is tomorrow at {time}. Reply C to confirm or R to change your trip."}},
-{"module_key":"scheduler","kind":"sms","key":"reminder_2h","title":"Reminder 2 hours before","body":{"body":"{company}: your train departs at {time} today. Have your ticket ready."}}
+ {
+  "key": "invoice_sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for your group rail booking is attached. The total is {total}, due on {due_date}.\n\nYou can pay online with the link below. If a line does not match what you booked, reply and we will check it.\n\n{company}"
+  },
+  "kind": "email",
+  "title": "Invoice sent",
+  "module_key": "accounting"
+ },
+ {
+  "key": "receipt",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\nKeep this email for your records.\n\n{company}"
+  },
+  "kind": "email",
+  "title": "Payment receipt",
+  "module_key": "accounting"
+ },
+ {
+  "key": "reminder_1",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} is due on {due_date}. It covers your group rail booking.\n\nIf you have already paid, thank you, and please ignore this.\n\n{company}"
+  },
+  "kind": "email",
+  "title": "Payment reminder (friendly)",
+  "module_key": "accounting"
+ },
+ {
+  "key": "reminder_2",
+  "body": {
+   "subject": "Invoice {invoice_no} is {days_overdue} days overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today. If there is a problem with the invoice, reply and tell us what it is so we can sort it.\n\n{company}"
+  },
+  "kind": "email",
+  "title": "Payment reminder (overdue)",
+  "module_key": "accounting"
+ },
+ {
+  "key": "reminder_final",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days we will pause further group bookings and may pass the debt to collection.\n\nIf you are disputing the invoice, reply now so we can talk it through.\n\n{company}"
+  },
+  "kind": "email",
+  "title": "Final notice",
+  "module_key": "accounting"
+ },
+ {
+  "key": "common",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this for you now.",
+    "Could you send me your booking reference so I can look it up?",
+    "Sorry about this. Here is what we will do: ...",
+    "Good, that is sorted. Is there anything else on your group trip?"
+   ]
+  },
+  "kind": "canned",
+  "title": "Saved replies",
+  "module_key": "chat"
+ },
+ {
+  "key": "trade_faq",
+  "body": {
+   "replies": [
+    "How many people count as a group? [your minimum group size].",
+    "Can we change numbers after booking? Yes, under the terms in your booking confirmation.",
+    "Will the group sit together? We reserve seats together where we can and tell you before travel if not.",
+    "Can you help passengers who need assistance? Yes. Tell us their needs when you book and we arrange it.",
+    "How do we pay? [your payment terms]."
+   ]
+  },
+  "kind": "canned",
+  "title": "Answers to common questions",
+  "module_key": "chat"
+ },
+ {
+  "key": "auto_reply",
+  "body": {
+   "body": "{company}: thanks for your message. The office is closed now. We will reply when we open at {open_time}."
+  },
+  "kind": "sms",
+  "title": "Out-of-hours reply",
+  "module_key": "chat"
+ },
+ {
+  "key": "renewal_due",
+  "body": {
+   "subject": "Your group travel agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour group travel agreement with {company} renews on {renewal_date}.\n\nIf you want to change anything before then, such as travel dates or group sizes, reply to this email and we will go through it with you.\n\n{company}"
+  },
+  "kind": "email",
+  "title": "Renewal coming up",
+  "module_key": "contracts"
+ },
+ {
+  "key": "birthday",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. Thank you for travelling with us.\n\n{company}"
+  },
+  "kind": "email",
+  "title": "Birthday greeting",
+  "module_key": "crm"
+ },
+ {
+  "key": "review_ask",
+  "body": {
+   "subject": "How did we do on your group trip?",
+   "body": "Hello {name},\n\nWould you take a minute to say how your group trip went with {company}? A short review helps other group organisers decide, and tells us what to keep and what to fix.\n\nThank you.\n\n{company}"
+  },
+  "kind": "email",
+  "title": "Ask for a review",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_delay_repay",
+  "body": {
+   "subject": "Your delay repay claim from {company}",
+   "body": "Hello {name},\n\nHere is what we hold on your delay repay claim. Please check each line:\n\nPassenger: {f:passenger}\nTravel date: {f:journey}\nService: {f:service}\nDelay (minutes): {f:delay_minutes}\nTicket type: {f:ticket_type}\nCompensation paid: {f:refund_amount}\n\nWe are sorry the train was late. If anything is wrong, reply to this email and we will correct it.\n\n{company}"
+  },
+  "kind": "email",
+  "title": "Send: delay repay claim",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_franchise_and_access_contracts",
+  "body": {
+   "subject": "Your franchise and access contract details",
+   "body": "Hello {name},\n\nHere is what we hold on your franchise and access contract. Please check each line:\n\nCounterparty: {f:client}\nAgreement type: {f:agreement_type}\nAnnual value: {f:annual_value}\nEffective from: {f:effective_from}\nEnd date: {f:ends_on}\nBreak notice: {f:break_notice}\nAuto renews: {f:auto_renews}\nService levels: {f:service_levels}\n\nThis is a summary, not the signed contract. If anything is wrong, reply to this email and we will correct it.\n\n{company}"
+  },
+  "kind": "email",
+  "title": "Send: franchise and access contract",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_rail_cctv_and_smartcard_data_requests",
+  "body": {
+   "subject": "Your CCTV and smartcard data request",
+   "body": "Hello {name},\n\nHere is what we hold on your CCTV and smartcard data request. Please check each line:\n\nRequester: {f:full_name}\nRequest for: {f:request_type}\nDate received: {f:received_on}\nConsent status: {f:consent_status}\nRecords covered: {f:records_covered}\nLogged by: {f:captured_by}\nRenew by: {f:renew_by}\n\nWe will contact you when the request is complete. If anything is wrong, reply to this email and we will correct it.\n\n{company}"
+  },
+  "kind": "email",
+  "title": "Send: CCTV and smartcard data request",
+  "module_key": "crm"
+ },
+ {
+  "key": "thank_you",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for your group trip with us. We hope the group travelled well and the seats worked out.\n\nIf anything fell short, reply to this email and tell us. We read every reply.\n\n{company}"
+  },
+  "kind": "email",
+  "title": "Thank you after Group trip",
+  "module_key": "crm"
+ },
+ {
+  "key": "trade_welcome",
+  "body": {
+   "subject": "Your whole group seated together, on one fare",
+   "body": "Hello {name},\n\nWe book schools, tour operators, clubs and companies onto trains with one booking to manage.\n\nWhat you get with us:\n- Seats together: reserved in the same coach where available.\n- One group fare: one price for the group, under [your group fares].\n- Help at the station: assistance for groups on request.\n- Flexible names: confirm who is travelling closer to the day.\n\nReply with your dates and numbers and we will start.\n\n{company}"
+  },
+  "kind": "email",
+  "title": "Welcome, in your words",
+  "module_key": "crm"
+ },
+ {
+  "key": "welcome",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for choosing {company}. Send us your dates, route and group size and we will come back with seats and a group fare. Names can be confirmed closer to travel.\n\nReply to this email with any question and the team will pick it up.\n\n{company}"
+  },
+  "kind": "email",
+  "title": "Welcome new Group organiser",
+  "module_key": "crm"
+ },
+ {
+  "key": "win_back",
+  "body": {
+   "subject": "It has been a while, {name}",
+   "body": "Hello {name},\n\nIt has been a while since your last group trip with {company}. If you have a school trip, tour or team day coming up, we can reserve seats together again.\n\nReply to this email and we will start planning it.\n\n{company}"
+  },
+  "kind": "email",
+  "title": "Win back a lapsed Group organiser",
+  "module_key": "crm"
+ },
+ {
+  "key": "thank_you_sms",
+  "body": {
+   "body": "{company}: thanks for your group trip, {name}. Reply here if you need anything."
+  },
+  "kind": "sms",
+  "title": "Thank-you text",
+  "module_key": "crm"
+ },
+ {
+  "key": "first_touch",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} books groups onto trains with seats reserved together and one booking to manage.\n\nWould a short call this week be useful?\n\n{company}"
+  },
+  "kind": "email",
+  "title": "First touch to a lead",
+  "module_key": "discovery"
+ },
+ {
+  "key": "follow_up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nFollowing up on my last note about group rail travel. If now is not the right time, reply and I will check back later.\n\n{company}"
+  },
+  "kind": "email",
+  "title": "Lead follow-up",
+  "module_key": "discovery"
+ },
+ {
+  "key": "arrived",
+  "body": {
+   "body": "{company}: {technician} is at the station meeting point for your group."
+  },
+  "kind": "sms",
+  "title": "Group host arrived",
+  "module_key": "field"
+ },
+ {
+  "key": "done",
+  "body": {
+   "body": "{company}: your group has arrived. Thank you, {name}. How did we do? {link}"
+  },
+  "kind": "sms",
+  "title": "Trip done, rate us",
+  "module_key": "field"
+ },
+ {
+  "key": "on_way",
+  "body": {
+   "body": "{company}: your group host {technician} is about {eta} away from the meeting point."
+  },
+  "kind": "sms",
+  "title": "Host on the way",
+  "module_key": "field"
+ },
+ {
+  "key": "pack_message",
+  "body": {
+   "body": "{company}: your group train, unit {vehicle}, is running. Expected at your station at {eta}."
+  },
+  "kind": "sms",
+  "title": "Train update",
+  "module_key": "field"
+ },
+ {
+  "key": "newsletter",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf any of it affects your group trip, reply and we will talk it through.\n\n{company}"
+  },
+  "kind": "email",
+  "title": "Monthly newsletter",
+  "module_key": "marketing"
+ },
+ {
+  "key": "offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Reply to this email to hold seats for your group.\n\n{company}"
+  },
+  "kind": "email",
+  "title": "Seasonal offer",
+  "module_key": "marketing"
+ },
+ {
+  "key": "offer_sms",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  },
+  "kind": "sms",
+  "title": "Offer text",
+  "module_key": "marketing"
+ },
+ {
+  "key": "quote_follow",
+  "body": {
+   "subject": "Any questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. If the group size or travel date has changed, tell me and I will update it.\n\n{company}"
+  },
+  "kind": "email",
+  "title": "Quote follow-up",
+  "module_key": "revenue"
+ },
+ {
+  "key": "quote_sent",
+  "body": {
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for your group rail trip is attached. The total is {total} and it is valid until {valid_until}.\n\nTo go ahead, reply or click accept.\n\n{company}"
+  },
+  "kind": "email",
+  "title": "Quote sent",
+  "module_key": "revenue"
+ },
+ {
+  "key": "confirmed",
+  "body": {
+   "subject": "Your group trip is booked for {date}",
+   "body": "Hello {name},\n\nYour group trip is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  },
+  "kind": "email",
+  "title": "Booking confirmed",
+  "module_key": "scheduler"
+ },
+ {
+  "key": "no_show",
+  "body": {
+   "subject": "We missed you at {time} today",
+   "body": "Hello {name},\n\nWe had your group booked for {time} today and did not see you at the station. Would you like us to book another time? Reply and we will look at dates.\n\n{company}"
+  },
+  "kind": "email",
+  "title": "Missed booking",
+  "module_key": "scheduler"
+ },
+ {
+  "key": "recall",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Groups that book early have the best chance of seats together. Pick a date that suits you here: {link}\n\n{company}"
+  },
+  "kind": "email",
+  "title": "Time to book again",
+  "module_key": "scheduler"
+ },
+ {
+  "key": "reminder",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please have the group at the station meeting point in good time.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  },
+  "kind": "email",
+  "title": "Appointment reminder email",
+  "module_key": "scheduler"
+ },
+ {
+  "key": "reminder_24h",
+  "body": {
+   "body": "{company}: your group trip is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  },
+  "kind": "sms",
+  "title": "Reminder 24 hours before",
+  "module_key": "scheduler"
+ },
+ {
+  "key": "reminder_2h",
+  "body": {
+   "body": "{company}: see you at {time} today. Please bring your booking reference."
+  },
+  "kind": "sms",
+  "title": "Reminder 2 hours before",
+  "module_key": "scheduler"
+ }
 ]
