@@ -1,343 +1,343 @@
 [
- {
-  "module_key": "accounting",
-  "kind": "email",
-  "key": "invoice_sent",
-  "title": "Fee invoice",
-  "body": {
-   "subject": "Invoice {invoice_no} from {company}",
-   "body": "Hello {name},\n\nPlease find invoice {invoice_no} for {total} for our civil engineering design, due on {due_date}.\nYou can pay online with the link below.\n\nThank you for working with {company}."
+  {
+    "key": "invoice_sent",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Invoice sent",
+    "body": {
+      "subject": "Invoice {invoice_no} from {company}",
+      "body": "Hello {name}, Please find invoice {invoice_no} for {total}, due on {due_date}. You can pay online with the link below. Thank you for choosing {company}."
+    }
+  },
+  {
+    "key": "receipt",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Payment receipt",
+    "body": {
+      "subject": "Thank you, payment received",
+      "body": "Hello {name}, We received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}."
+    }
+  },
+  {
+    "key": "reminder_1",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Payment reminder (friendly)",
+    "body": {
+      "subject": "Reminder: invoice {invoice_no} is due",
+      "body": "Hello {name}, A quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you and please ignore this."
+    }
+  },
+  {
+    "key": "reminder_2",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Payment reminder (overdue)",
+    "body": {
+      "subject": "Invoice {invoice_no} is now overdue",
+      "body": "Hello {name}, Invoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today or reply if there is a problem with the invoice."
+    }
+  },
+  {
+    "key": "reminder_final",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Final notice",
+    "body": {
+      "subject": "Final notice: invoice {invoice_no}",
+      "body": "Hello {name}, We have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days we will pause further work and may pass the debt to collection."
+    }
+  },
+  {
+    "key": "common",
+    "module_key": "chat",
+    "kind": "canned",
+    "title": "Saved replies",
+    "body": {
+      "replies": [
+        "Thanks, I am looking into this now.",
+        "Could you send your order number so I can check?",
+        "Sorry for the trouble. Here is what we will do: ...",
+        "Glad that is sorted. Anything else?"
+      ]
+    }
+  },
+  {
+    "key": "trade_faq",
+    "module_key": "chat",
+    "kind": "canned",
+    "title": "Answers to common questions",
+    "body": {
+      "replies": [
+        "Do you deal with the council? Yes, we respond to their questions on our designs.",
+        "Do you do flood risk reports? Yes, or with [your partners].",
+        "How do you price civil design? [your fee approach], with drainage, roads and levels priced as separate items.",
+        "Which councils do you work with? We design sites across [your area]."
+      ]
+    }
+  },
+  {
+    "key": "auto_reply",
+    "module_key": "chat",
+    "kind": "sms",
+    "title": "Out-of-hours reply",
+    "body": {
+      "body": "Thanks for your message to {company}. We are closed now and will reply when we open at {open_time}."
+    }
+  },
+  {
+    "key": "renewal_due",
+    "module_key": "contracts",
+    "kind": "email",
+    "title": "Renewal coming up",
+    "body": {
+      "subject": "Your agreement renews on {renewal_date}",
+      "body": "Hello {name}, Your agreement with {company} renews on {renewal_date}. Reply if you would like to change anything before then."
+    }
+  },
+  {
+    "key": "birthday",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Birthday greeting",
+    "body": {
+      "subject": "Happy birthday from {company}",
+      "body": "Hello {name}, Everyone at {company} wishes you a happy birthday."
+    }
+  },
+  {
+    "key": "review_ask",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Ask for a review",
+    "body": {
+      "subject": "How did we do?",
+      "body": "Hello {name}, Would you take a minute to tell others about your experience with {company}? It helps a small business a lot."
+    }
+  },
+  {
+    "key": "send_drainage_design_calculations",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: drainage design calculations",
+    "body": {
+      "subject": "Your drainage design calculations details from {company}",
+      "body": "Hello {name}, Here are the details of your drainage design calculations with us: Catchment: {f:catchment} Return period: {f:return_period} Peak runoff l/s: {f:runoff_ls} Storage (m^3): {f:storage_cum} If anything is not right, reply to this email and we will put it right. {company}"
+    }
+  },
+  {
+    "key": "send_road_alignment_design",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: road alignment design",
+    "body": {
+      "subject": "Your road alignment design details from {company}",
+      "body": "Hello {name}, Here are the details of your road alignment design with us: Road: {f:road} Standard: {f:standard} Length (m): {f:length_m} Design speed km/h: {f:design_speed} If anything is not right, reply to this email and we will put it right. {company}"
+    }
+  },
+  {
+    "key": "send_site_levels_and_grading",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: site levels and grading",
+    "body": {
+      "subject": "Your site levels and grading details from {company}",
+      "body": "Hello {name}, Here are the details of your site levels and grading with us: Area: {f:area} Survey method: {f:method} Net cut fill (m^3): {f:cut_fill_cum} Design level (m): {f:design_level} If anything is not right, reply to this email and we will put it right. {company}"
+    }
+  },
+  {
+    "key": "thank_you",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Thank you after Order",
+    "body": {
+      "subject": "Thank you from {company}",
+      "body": "Hello {name}, Thank you for your order. We hope everything was as you expected. Reply any time if not."
+    }
+  },
+  {
+    "key": "trade_welcome",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Welcome, in your words",
+    "body": {
+      "subject": "Site designs that pass planning and get built without redesign",
+      "body": "Hello {name}, For developers, architects and contractors. Send your site plan and get a fee proposal for roads, drainage and levels design. What you get with us: - Drainage that gets approved: Strategies prepared to the local authority's rules. - Levels that work: Earthworks balanced to cut muck-away costs. - Roads to adoption: Designs ready for adoption agreements. Reply any time if you have a question. {company}"
+    }
+  },
+  {
+    "key": "welcome",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Welcome new Client",
+    "body": {
+      "subject": "Welcome to {company}",
+      "body": "Hello {name}, Thank you for choosing {company}. Your project lead, programme and how we handle variations are attached."
+    }
+  },
+  {
+    "key": "win_back",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Win back a lapsed Client",
+    "body": {
+      "subject": "We miss you at {company}",
+      "body": "Hello {name}, It has been a while since your last order. Here is what is new, and we would love to see you again."
+    }
+  },
+  {
+    "key": "thank_you_sms",
+    "module_key": "crm",
+    "kind": "sms",
+    "title": "Thank-you text",
+    "body": {
+      "body": "Thanks for your order with {company}, {name}. Reply here if you need anything."
+    }
+  },
+  {
+    "key": "first_touch",
+    "module_key": "discovery",
+    "kind": "email",
+    "title": "First touch to a lead",
+    "body": {
+      "subject": "A quick idea for {lead_company}",
+      "body": "Hello {name}, I noticed {reason}. {company} helps businesses like yours with this. Would a short call this week be useful?"
+    }
+  },
+  {
+    "key": "follow_up",
+    "module_key": "discovery",
+    "kind": "email",
+    "title": "Lead follow-up",
+    "body": {
+      "subject": "Following up",
+      "body": "Hello {name}, Just following up on my last note. If now is not the right time, reply and I will check back later."
+    }
+  },
+  {
+    "key": "on_way",
+    "module_key": "field",
+    "kind": "sms",
+    "title": "Crew on the way",
+    "body": {
+      "body": "{company}: our crew is on the way to site and should arrive around {eta}."
+    }
+  },
+  {
+    "key": "newsletter",
+    "module_key": "marketing",
+    "kind": "email",
+    "title": "Monthly newsletter",
+    "body": {
+      "subject": "News from {company} this month",
+      "body": "Hello {name}, Here is what is new at {company} this month: {news}. See you soon."
+    }
+  },
+  {
+    "key": "offer",
+    "module_key": "marketing",
+    "kind": "email",
+    "title": "Seasonal offer",
+    "body": {
+      "subject": "{offer_title} at {company}",
+      "body": "Hello {name}, {offer_text} Offer ends {end_date}."
+    }
+  },
+  {
+    "key": "offer_sms",
+    "module_key": "marketing",
+    "kind": "sms",
+    "title": "Offer text",
+    "body": {
+      "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+    }
+  },
+  {
+    "key": "pack_message",
+    "module_key": "projects",
+    "kind": "sms",
+    "title": "Drawing issue",
+    "body": {
+      "body": "{company}: revision {rev} of {drawing} is issued for {purpose}."
+    }
+  },
+  {
+    "key": "quote_follow",
+    "module_key": "revenue",
+    "kind": "email",
+    "title": "Quote follow-up",
+    "body": {
+      "subject": "Any questions about your quote?",
+      "body": "Hello {name}, I wanted to check whether you had any questions about quote {quote_no}. Happy to adjust it to fit what you need."
+    }
+  },
+  {
+    "key": "quote_sent",
+    "module_key": "revenue",
+    "kind": "email",
+    "title": "Quote sent",
+    "body": {
+      "subject": "Your quote from {company}",
+      "body": "Hello {name}, Thank you for asking. Your quote {quote_no} for {total} is attached and is valid until {valid_until}. Reply or click accept to go ahead."
+    }
+  },
+  {
+    "key": "confirmed",
+    "module_key": "scheduler",
+    "kind": "email",
+    "title": "Booking confirmed",
+    "body": {
+      "subject": "Your order is booked for {date}",
+      "body": "Hello {name}, Your order is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link."
+    }
+  },
+  {
+    "key": "no_show",
+    "module_key": "scheduler",
+    "kind": "email",
+    "title": "Missed booking",
+    "body": {
+      "subject": "We missed you today",
+      "body": "Hello {name}, We had you booked for {time} today. Would you like to book another time?"
+    }
+  },
+  {
+    "key": "recall",
+    "module_key": "scheduler",
+    "kind": "email",
+    "title": "Time to book again",
+    "body": {
+      "subject": "Time to book your next {service}",
+      "body": "Dear {name}, It is time to book your next {service}. Book a time that suits you here: {link} {company}"
+    }
+  },
+  {
+    "key": "reminder",
+    "module_key": "scheduler",
+    "kind": "email",
+    "title": "Appointment reminder email",
+    "body": {
+      "subject": "Reminder: {service} on {date}",
+      "body": "Dear {name}, This is a reminder of your {service} on {date} at {time}. If you need to change or cancel, please reply to this email. {company}"
+    }
+  },
+  {
+    "key": "reminder_24h",
+    "module_key": "scheduler",
+    "kind": "sms",
+    "title": "Reminder 24 hours before",
+    "body": {
+      "body": "Reminder: your order with {company} is tomorrow at {time}. Reply C to confirm or R to rearrange."
+    }
+  },
+  {
+    "key": "reminder_2h",
+    "module_key": "scheduler",
+    "kind": "sms",
+    "title": "Reminder 2 hours before",
+    "body": {
+      "body": "See you at {time} today at {company}."
+    }
   }
- },
- {
-  "module_key": "accounting",
-  "kind": "email",
-  "key": "receipt",
-  "title": "Payment received",
-  "body": {
-   "subject": "Payment received for invoice {invoice_no}",
-   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\n{company}"
-  }
- },
- {
-  "module_key": "accounting",
-  "kind": "email",
-  "key": "reminder_1",
-  "title": "Fee reminder (friendly)",
-  "body": {
-   "subject": "Invoice {invoice_no} is due on {due_date}",
-   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If your accounts team has already paid it, thank you and please ignore this."
-  }
- },
- {
-  "module_key": "accounting",
-  "kind": "email",
-  "key": "reminder_2",
-  "title": "Fee reminder (overdue)",
-  "body": {
-   "subject": "Invoice {invoice_no} is now overdue",
-   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please arrange payment today, or reply if anything on the invoice does not match the agreed scope."
-  }
- },
- {
-  "module_key": "accounting",
-  "kind": "email",
-  "key": "reminder_final",
-  "title": "Final notice on unpaid fees",
-  "body": {
-   "subject": "Final notice: invoice {invoice_no}",
-   "body": "Hello {name},\n\nWe have still not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days we will pause further civil engineering design on your project and may pass the debt to collection.\n\nIf there is a reason for the delay, please reply so we can talk it through."
-  }
- },
- {
-  "module_key": "chat",
-  "kind": "canned",
-  "key": "common",
-  "title": "Quick replies to clients",
-  "body": {
-   "replies": [
-    "Thanks, I am looking into this now and will come back to you.",
-    "Could you send the project name or our job reference so I can pull up the drainage, roads and levels drawings?",
-    "Sorry for the trouble. Here is what we will do: ...",
-    "Good, that is sorted. Is there anything else on the project we can help with?"
-   ]
-  }
- },
- {
-  "module_key": "chat",
-  "kind": "canned",
-  "key": "trade_faq",
-  "title": "Questions clients ask a civil engineer",
-  "body": {
-   "replies": [
-    "Will you deal with the council? Yes. We answer their questions on our drainage and highways designs.",
-    "Do you do flood risk assessments? Yes, either ourselves or with [your partners].",
-    "How do you price civil design? [your fee approach]. Drainage, roads and levels are priced as separate items.",
-    "Which areas do you cover? We design sites across [your area]."
-   ]
-  }
- },
- {
-  "module_key": "chat",
-  "kind": "sms",
-  "key": "auto_reply",
-  "title": "Office closed reply",
-  "body": {
-   "body": "{company}: thanks for your message. The office is closed now. An engineer will reply when we open at {open_time}."
-  }
- },
- {
-  "module_key": "contracts",
-  "kind": "email",
-  "key": "renewal_due",
-  "title": "Appointment renewing",
-  "body": {
-   "subject": "Your agreement renews on {renewal_date}",
-   "body": "Hello {name},\n\nYour agreement with {company} for civil engineering design renews on {renewal_date}. If the scope or the team needs to change, reply before then and we will update it."
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "birthday",
-  "title": "Birthday message",
-  "body": {
-   "subject": "Happy birthday from {company}",
-   "body": "Hello {name},\n\nEveryone in the team at {company} wishes you a happy birthday. We hope you get a good day."
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "review_ask",
-  "title": "Ask a client for a review",
-  "body": {
-   "subject": "Would you review our work?",
-   "body": "Hello {name},\n\nIf our civil engineering design helped your project, would you leave a short review? Clients read them when choosing an engineer, and it helps a small practice a lot.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "send_drainage_design_calculations",
-  "title": "Send: drainage calculations",
-  "body": {
-   "subject": "Drainage calculations for your site",
-   "body": "Hello {name},\n\nHere are the drainage design figures for this catchment:\n\nCatchment: {f:catchment}\nReturn period: {f:return_period}\nPeak runoff (l/s): {f:runoff_ls}\nStorage (m3): {f:storage_cum}\n\nThese support your drainage strategy for the council. Reply if they come back with questions.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "send_road_alignment_design",
-  "title": "Send: road alignment",
-  "body": {
-   "subject": "Road alignment design from {company}",
-   "body": "Hello {name},\n\nHere are the details of the road alignment we have designed:\n\nRoad: {f:road}\nStandard: {f:standard}\nLength (m): {f:length_m}\nDesign speed (km/h): {f:design_speed}\n\nIf the highway authority asks for changes, send them to us and we will update the design.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "send_site_levels_and_grading",
-  "title": "Send: site levels",
-  "body": {
-   "subject": "Site levels for your project",
-   "body": "Hello {name},\n\nHere are the levels and earthworks figures for this area:\n\nArea: {f:area}\nSurvey method: {f:method}\nNet cut and fill (m3): {f:cut_fill_cum}\nDesign level (m): {f:design_level}\n\nPlease share these with your groundworker before they start digging.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "thank_you",
-  "title": "Thank you after a project",
-  "body": {
-   "subject": "Thank you from {company}",
-   "body": "Hello {name},\n\nThank you for asking {company} to carry out the civil engineering design. We hope the drainage, roads and levels drawings gave you what you needed. If anything needs a revision or a question answered, just reply."
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "trade_welcome",
-  "title": "Welcome, in your words",
-  "body": {
-   "subject": "Site designs that pass planning without redesign",
-   "body": "Hello {name},\n\nWe design roads, drainage and site levels for developers, architects and contractors. Send us your site plan and we will send a fee proposal.\n\nWhat you get with us:\n- Drainage that gets approved: strategies written to your local authority's rules.\n- Levels that work: earthworks balanced to keep muck-away costs down.\n- Roads ready for adoption: designs prepared for the adoption agreement.\n\nReply any time with a question.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "welcome",
-  "title": "Welcome a new client",
-  "body": {
-   "subject": "Welcome to {company}",
-   "body": "Hello {name},\n\nThank you for appointing {company}. Attached are your project lead, the programme and how we handle changes to the scope. Reply with any questions before we start."
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "win_back",
-  "title": "Check in with a past client",
-  "body": {
-   "subject": "Any new projects coming up?",
-   "body": "Hello {name},\n\nIt has been a while since we worked together. If you have a new project that needs civil engineering design, send over what you have and we will put a fee proposal together.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "sms",
-  "key": "thank_you_sms",
-  "title": "Thank-you text",
-  "body": {
-   "body": "{company}: thank you for the project, {name}. Reply here if you have any questions on the drainage, roads and levels drawings."
-  }
- },
- {
-  "module_key": "discovery",
-  "kind": "email",
-  "key": "first_touch",
-  "title": "First message to a lead",
-  "body": {
-   "subject": "A quick idea for {lead_company}",
-   "body": "Hello {name},\n\nI noticed {reason}. {company} provides civil engineering design for projects like this. Would a short call this week be useful?"
-  }
- },
- {
-  "module_key": "discovery",
-  "kind": "email",
-  "key": "follow_up",
-  "title": "Follow up a lead",
-  "body": {
-   "subject": "Following up on my note",
-   "body": "Hello {name},\n\nJust following up on my last email. If the timing is wrong, reply and I will check back when your next project is moving."
-  }
- },
- {
-  "module_key": "field",
-  "kind": "sms",
-  "key": "on_way",
-  "title": "Engineer on the way",
-  "body": {
-   "body": "{company}: your civil engineer is on the way to site and should arrive around {eta}."
-  }
- },
- {
-  "module_key": "marketing",
-  "kind": "email",
-  "key": "newsletter",
-  "title": "Monthly client newsletter",
-  "body": {
-   "subject": "Project news from {company}",
-   "body": "Hello {name},\n\nHere is what has been happening at {company} this month: {news}.\n\nIf any of it is useful for a project you have coming up, just reply."
-  }
- },
- {
-  "module_key": "marketing",
-  "kind": "email",
-  "key": "offer",
-  "title": "Offer to clients",
-  "body": {
-   "subject": "{offer_title} at {company}",
-   "body": "Hello {name},\n\n{offer_text}\n\nThis runs until {end_date}. Reply if you would like to talk about a project."
-  }
- },
- {
-  "module_key": "marketing",
-  "kind": "sms",
-  "key": "offer_sms",
-  "title": "Offer text",
-  "body": {
-   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
-  }
- },
- {
-  "module_key": "projects",
-  "kind": "sms",
-  "key": "pack_message",
-  "title": "Drawing issued",
-  "body": {
-   "body": "{company}: revision {rev} of {drawing} is now issued for {purpose}. Please work from this revision."
-  }
- },
- {
-  "module_key": "revenue",
-  "kind": "email",
-  "key": "quote_follow",
-  "title": "Fee proposal follow-up",
-  "body": {
-   "subject": "Any questions on your fee proposal?",
-   "body": "Hello {name},\n\nI wanted to check whether you had any questions about fee proposal {quote_no}. If the scope needs to change, we can adjust it."
-  }
- },
- {
-  "module_key": "revenue",
-  "kind": "email",
-  "key": "quote_sent",
-  "title": "Fee proposal sent",
-  "body": {
-   "subject": "Your fee proposal from {company}",
-   "body": "Hello {name},\n\nThank you for sending the project details. Our fee proposal {quote_no} for {total} covers the civil engineering design and is attached. It is valid until {valid_until}. Reply or click accept to appoint us."
-  }
- },
- {
-  "module_key": "scheduler",
-  "kind": "email",
-  "key": "confirmed",
-  "title": "Site visit booked",
-  "body": {
-   "subject": "Your site visit is booked for {date}",
-   "body": "Hello {name},\n\nYour site visit is booked for {date} at {time}. Add it to your calendar with the link below. If you need to move it, use the same link."
-  }
- },
- {
-  "module_key": "scheduler",
-  "kind": "email",
-  "key": "no_show",
-  "title": "Missed site visit",
-  "body": {
-   "subject": "We missed you today",
-   "body": "Hello {name},\n\nWe had a site visit booked with you at {time} today but could not meet. Would you like to book another time?"
-  }
- },
- {
-  "module_key": "scheduler",
-  "kind": "email",
-  "key": "recall",
-  "title": "Time to book again",
-  "body": {
-   "subject": "Time to book your next {service}",
-   "body": "Dear {name},\n\nIt is time to book your next {service}. Pick a time that suits you here: {link}\n\n{company}"
-  }
- },
- {
-  "module_key": "scheduler",
-  "kind": "email",
-  "key": "reminder",
-  "title": "Reminder email",
-  "body": {
-   "subject": "Reminder: {service} on {date}",
-   "body": "Dear {name},\n\nA reminder of your {service} with us on {date} at {time}. Please make sure we can get onto the site and walk the boundaries.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
-  }
- },
- {
-  "module_key": "scheduler",
-  "kind": "sms",
-  "key": "reminder_24h",
-  "title": "Reminder the day before",
-  "body": {
-   "body": "{company}: reminder of your site visit tomorrow at {time}. Reply C to confirm or R to rearrange."
-  }
- },
- {
-  "module_key": "scheduler",
-  "kind": "sms",
-  "key": "reminder_2h",
-  "title": "Reminder 2 hours before",
-  "body": {
-   "body": "{company}: see you at {time} today for your site visit."
-  }
- }
 ]

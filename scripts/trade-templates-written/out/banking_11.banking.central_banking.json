@@ -1,343 +1,343 @@
 [
- {
-  "module_key": "accounting",
-  "kind": "email",
-  "key": "invoice_sent",
-  "title": "Invoice for supervisory and service fees",
-  "body": {
-   "subject": "Invoice {invoice_no} from {company}",
-   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, covering supervisory and service fees. It is due on {due_date}.\n\nYou can pay online with the link below. If anything on it looks wrong, reply and the relevant desk will check it.\n\n{company}"
+  {
+    "key": "invoice_sent",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Invoice sent",
+    "body": {
+      "subject": "Invoice {invoice_no} from {company}",
+      "body": "Hello {name}, Please find invoice {invoice_no} for {total}, due on {due_date}. You can pay online with the link below. Thank you for choosing {company}."
+    }
+  },
+  {
+    "key": "receipt",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Payment receipt",
+    "body": {
+      "subject": "Thank you, payment received",
+      "body": "Hello {name}, We received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}."
+    }
+  },
+  {
+    "key": "reminder_1",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Payment reminder (friendly)",
+    "body": {
+      "subject": "Reminder: invoice {invoice_no} is due",
+      "body": "Hello {name}, A quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you and please ignore this."
+    }
+  },
+  {
+    "key": "reminder_2",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Payment reminder (overdue)",
+    "body": {
+      "subject": "Invoice {invoice_no} is now overdue",
+      "body": "Hello {name}, Invoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today or reply if there is a problem with the invoice."
+    }
+  },
+  {
+    "key": "reminder_final",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Final notice",
+    "body": {
+      "subject": "Final notice: invoice {invoice_no}",
+      "body": "Hello {name}, We have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days we will pause further work and may pass the debt to collection."
+    }
+  },
+  {
+    "key": "common",
+    "module_key": "chat",
+    "kind": "canned",
+    "title": "Saved replies",
+    "body": {
+      "replies": [
+        "Thanks, I am looking into this now.",
+        "Could you send your purchase order number so I can check?",
+        "Sorry for the trouble. Here is what we will do: ...",
+        "Glad that is sorted. Anything else?"
+      ]
+    }
+  },
+  {
+    "key": "trade_faq",
+    "module_key": "chat",
+    "kind": "canned",
+    "title": "Answers to common questions",
+    "body": {
+      "replies": [
+        "Who can request a briefing? Regulated institutions, applicants and their advisers. Members of the public should use [your public enquiries channel].",
+        "Is a briefing a formal ruling? No. Briefings explain published rules. Formal decisions follow [your formal process].",
+        "Does requesting a briefing commit my institution to anything? No. A briefing request is not a filing or an application. It simply puts your question in front of the right department.",
+        "How long does a response take? Most requests get a reply [within 5 working days]. Questions about live settlement or a reporting deadline are flagged and handled first."
+      ]
+    }
+  },
+  {
+    "key": "auto_reply",
+    "module_key": "chat",
+    "kind": "sms",
+    "title": "Out-of-hours reply",
+    "body": {
+      "body": "Thanks for your message to {company}. We are closed now and will reply when we open at {open_time}."
+    }
+  },
+  {
+    "key": "pack_message",
+    "module_key": "chat",
+    "kind": "sms",
+    "title": "Request received",
+    "body": {
+      "body": "{company}: we received your request {ref}. Reply within {days} working days."
+    }
+  },
+  {
+    "key": "renewal_due",
+    "module_key": "contracts",
+    "kind": "email",
+    "title": "Renewal coming up",
+    "body": {
+      "subject": "Your agreement renews on {renewal_date}",
+      "body": "Hello {name}, Your agreement with {company} renews on {renewal_date}. Reply if you would like to change anything before then."
+    }
+  },
+  {
+    "key": "birthday",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Birthday greeting",
+    "body": {
+      "subject": "Happy birthday from {company}",
+      "body": "Hello {name}, Everyone at {company} wishes you a happy birthday."
+    }
+  },
+  {
+    "key": "review_ask",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Ask for a review",
+    "body": {
+      "subject": "How did we do?",
+      "body": "Hello {name}, Would you take a minute to tell others about your experience with {company}? It helps a small business a lot."
+    }
+  },
+  {
+    "key": "send_banking_licences",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: banking licences",
+    "body": {
+      "subject": "Your banking licences details from {company}",
+      "body": "Hello {name}, Here are the details of your banking licences with us: Institution: {f:institution} Licence: {f:licence} Granted on: {f:granted} Paid up capital: {f:capital} If anything is not right, reply to this email and we will put it right. {company}"
+    }
+  },
+  {
+    "key": "send_lender_of_last_resort",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: emergency liquidity",
+    "body": {
+      "subject": "Your emergency liquidity details from {company}",
+      "body": "Hello {name}, Here are the details of your emergency liquidity with us: Bank: {f:bank} Collateral: {f:collateral} Maturity: {f:maturity} Amount: {f:amount} If anything is not right, reply to this email and we will put it right. {company}"
+    }
+  },
+  {
+    "key": "send_reserve_requirement_checks",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: reserve requirement checks",
+    "body": {
+      "subject": "Your reserve requirement checks details from {company}",
+      "body": "Hello {name}, Here are the details of your reserve requirement checks with us: Bank: {f:bank} Period: {f:period} Required reserves: {f:required_reserves} Actual reserves: {f:actual_reserves} If anything is not right, reply to this email and we will put it right. {company}"
+    }
+  },
+  {
+    "key": "thank_you",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Thank you after Purchase order",
+    "body": {
+      "subject": "Thank you from {company}",
+      "body": "Hello {name}, Thank you for your purchase order. We hope everything was as you expected. Reply any time if not."
+    }
+  },
+  {
+    "key": "trade_welcome",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Welcome, in your words",
+    "body": {
+      "subject": "Clear answers on reserve, settlement and reporting rules",
+      "body": "Hello {name}, For commercial banks, payment firms and treasury teams dealing with [your institution]. Request a briefing with the relevant desk, with no commitment needed. What you get with us: - Reach the right desk first time: Tell us whether your question is about reserves, settlement, licensing or statistical returns and it goes straight to that team. - Guidance you can file: Answers are confirmed in writing so your compliance team has a record to point to. - Briefings for new entrants: Newly licensed firms can request a walkthrough of reporting calendars and settlement access before going live. Reply any time if you have a question. {company}"
+    }
+  },
+  {
+    "key": "welcome",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Welcome new Resident",
+    "body": {
+      "subject": "Welcome to {company}",
+      "body": "Dear {name}, Welcome to {company}. Your account is open. Please keep your login private; we will never ask for your password or one-time codes."
+    }
+  },
+  {
+    "key": "win_back",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Win back a lapsed Resident",
+    "body": {
+      "subject": "We miss you at {company}",
+      "body": "Hello {name}, It has been a while since your last purchase order. Here is what is new, and we would love to see you again."
+    }
+  },
+  {
+    "key": "thank_you_sms",
+    "module_key": "crm",
+    "kind": "sms",
+    "title": "Thank-you text",
+    "body": {
+      "body": "Thanks for your purchase order with {company}, {name}. Reply here if you need anything."
+    }
+  },
+  {
+    "key": "first_touch",
+    "module_key": "discovery",
+    "kind": "email",
+    "title": "First touch to a lead",
+    "body": {
+      "subject": "A quick idea for {lead_company}",
+      "body": "Hello {name}, I noticed {reason}. {company} helps businesses like yours with this. Would a short call this week be useful?"
+    }
+  },
+  {
+    "key": "follow_up",
+    "module_key": "discovery",
+    "kind": "email",
+    "title": "Lead follow-up",
+    "body": {
+      "subject": "Following up",
+      "body": "Hello {name}, Just following up on my last note. If now is not the right time, reply and I will check back later."
+    }
+  },
+  {
+    "key": "instalment",
+    "module_key": "finance",
+    "kind": "sms",
+    "title": "Instalment reminder",
+    "body": {
+      "body": "{company}: your instalment of {amount} is due on {due_date}. Please keep funds in your account."
+    }
+  },
+  {
+    "key": "newsletter",
+    "module_key": "marketing",
+    "kind": "email",
+    "title": "Monthly newsletter",
+    "body": {
+      "subject": "News from {company} this month",
+      "body": "Hello {name}, Here is what is new at {company} this month: {news}. See you soon."
+    }
+  },
+  {
+    "key": "offer",
+    "module_key": "marketing",
+    "kind": "email",
+    "title": "Seasonal offer",
+    "body": {
+      "subject": "{offer_title} at {company}",
+      "body": "Hello {name}, {offer_text} Offer ends {end_date}."
+    }
+  },
+  {
+    "key": "offer_sms",
+    "module_key": "marketing",
+    "kind": "sms",
+    "title": "Offer text",
+    "body": {
+      "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+    }
+  },
+  {
+    "key": "quote_follow",
+    "module_key": "revenue",
+    "kind": "email",
+    "title": "Quote follow-up",
+    "body": {
+      "subject": "Any questions about your quote?",
+      "body": "Hello {name}, I wanted to check whether you had any questions about quote {quote_no}. Happy to adjust it to fit what you need."
+    }
+  },
+  {
+    "key": "quote_sent",
+    "module_key": "revenue",
+    "kind": "email",
+    "title": "Quote sent",
+    "body": {
+      "subject": "Your quote from {company}",
+      "body": "Hello {name}, Thank you for asking. Your quote {quote_no} for {total} is attached and is valid until {valid_until}. Reply or click accept to go ahead."
+    }
+  },
+  {
+    "key": "confirmed",
+    "module_key": "scheduler",
+    "kind": "email",
+    "title": "Booking confirmed",
+    "body": {
+      "subject": "Your purchase order is booked for {date}",
+      "body": "Hello {name}, Your purchase order is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link."
+    }
+  },
+  {
+    "key": "no_show",
+    "module_key": "scheduler",
+    "kind": "email",
+    "title": "Missed booking",
+    "body": {
+      "subject": "We missed you today",
+      "body": "Hello {name}, We had you booked for {time} today. Would you like to book another time?"
+    }
+  },
+  {
+    "key": "recall",
+    "module_key": "scheduler",
+    "kind": "email",
+    "title": "Time to book again",
+    "body": {
+      "subject": "Time to book your next {service}",
+      "body": "Dear {name}, It is time to book your next {service}. Book a time that suits you here: {link} {company}"
+    }
+  },
+  {
+    "key": "reminder",
+    "module_key": "scheduler",
+    "kind": "email",
+    "title": "Appointment reminder email",
+    "body": {
+      "subject": "Reminder: {service} on {date}",
+      "body": "Dear {name}, This is a reminder of your {service} on {date} at {time}. If you need to change or cancel, please reply to this email. {company}"
+    }
+  },
+  {
+    "key": "reminder_24h",
+    "module_key": "scheduler",
+    "kind": "sms",
+    "title": "Reminder 24 hours before",
+    "body": {
+      "body": "Reminder: your purchase order with {company} is tomorrow at {time}. Reply C to confirm or R to rearrange."
+    }
+  },
+  {
+    "key": "reminder_2h",
+    "module_key": "scheduler",
+    "kind": "sms",
+    "title": "Reminder 2 hours before",
+    "body": {
+      "body": "See you at {time} today at {company}."
+    }
   }
- },
- {
-  "module_key": "accounting",
-  "kind": "email",
-  "key": "receipt",
-  "title": "Payment received",
-  "body": {
-   "subject": "Payment received, thank you",
-   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no} for supervisory and service fees. Your balance with us is now {balance}.\n\n{company}"
-  }
- },
- {
-  "module_key": "accounting",
-  "kind": "email",
-  "key": "reminder_1",
-  "title": "Fee invoice reminder",
-  "body": {
-   "subject": "Reminder: invoice {invoice_no} is due",
-   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total}, covering supervisory and service fees, is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"
-  }
- },
- {
-  "module_key": "accounting",
-  "kind": "email",
-  "key": "reminder_2",
-  "title": "Fee invoice overdue",
-  "body": {
-   "subject": "Invoice {invoice_no} is now overdue",
-   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if you think the supervisory and service fees on it are wrong so the relevant desk can look into it.\n\n{company}"
-  }
- },
- {
-  "module_key": "accounting",
-  "kind": "email",
-  "key": "reminder_final",
-  "title": "Final notice on unpaid fees",
-  "body": {
-   "subject": "Final notice: invoice {invoice_no}",
-   "body": "Hello {name},\n\nWe have still not received payment for invoice {invoice_no} ({total}) for supervisory and service fees. Unless it is paid within 7 days, we may pause the service and pass the debt to collection.\n\nIf there is a problem, reply now and the relevant desk will talk it through with you.\n\n{company}"
-  }
- },
- {
-  "module_key": "chat",
-  "kind": "canned",
-  "key": "common",
-  "title": "Saved replies",
-  "body": {
-   "replies": [
-    "Thanks, I am checking your request now and will come back to you shortly.",
-    "Could you send your request reference so I can look into it? Please never send your password, PIN or one-time codes.",
-    "Sorry for the trouble. Here is what we will do next: [steps].",
-    "Glad that is sorted. Is there anything else on your request I can help with?"
-   ]
-  }
- },
- {
-  "module_key": "chat",
-  "kind": "canned",
-  "key": "trade_faq",
-  "title": "Answers to common questions",
-  "body": {
-   "replies": [
-    "Who can request a briefing? Regulated institutions, applicants and their advisers. Members of the public should use [your public enquiries channel].",
-    "Is a briefing a formal ruling? No. A briefing explains published rules. Formal decisions follow [your formal process].",
-    "Does a briefing request commit my institution to anything? No. It is not a filing or an application. It puts your question in front of the right department.",
-    "How long does a reply take? Most requests get a reply [within 5 working days]. Questions about live settlement or a reporting deadline are handled first."
-   ]
-  }
- },
- {
-  "module_key": "chat",
-  "kind": "sms",
-  "key": "auto_reply",
-  "title": "Out-of-hours reply",
-  "body": {
-   "body": "{company}: thanks for your message. Our enquiries desk is closed now and will reply when we open at {open_time}. Never share PINs or codes by text."
-  }
- },
- {
-  "module_key": "chat",
-  "kind": "sms",
-  "key": "pack_message",
-  "title": "Request received",
-  "body": {
-   "body": "{company}: we have received your request {ref}. We aim to reply within {days} working days."
-  }
- },
- {
-  "module_key": "contracts",
-  "kind": "email",
-  "key": "renewal_due",
-  "title": "Service agreement renewal coming up",
-  "body": {
-   "subject": "Your service agreement renews on {renewal_date}",
-   "body": "Hello {name},\n\nYour service agreement with {company} renews on {renewal_date}. If you would like to change anything before then, reply and the relevant desk will go through it with you.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "birthday",
-  "title": "Birthday greeting",
-  "body": {
-   "subject": "Happy birthday from {company}",
-   "body": "Hello {name},\n\nEveryone at {company} wishes you a very happy birthday. We hope you have a good day.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "review_ask",
-  "title": "Ask for feedback",
-  "body": {
-   "subject": "How did we do?",
-   "body": "Hello {name},\n\nWould you take a minute to tell us about your recent enquiry? Honest feedback, good or bad, helps us improve and helps other regulated institutions decide.\n\nThank you,\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "send_banking_licences",
-  "title": "Banking licence granted",
-  "body": {
-   "subject": "Banking licence: {f:institution}",
-   "body": "Hello {name},\n\nHere are the details of the banking licence granted.\n\nInstitution: {f:institution}\nLicence: {f:licence}\nGranted on: {f:granted}\nPaid up capital: {f:capital}\n\nPlease check them against the licence document. Reply if anything is wrong.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "send_lender_of_last_resort",
-  "title": "Emergency liquidity record",
-  "body": {
-   "subject": "Emergency liquidity: {f:bank}",
-   "body": "Hello {name},\n\nHere is the record of the emergency liquidity provided.\n\nBank: {f:bank}\nCollateral: {f:collateral}\nMaturity: {f:maturity}\nAmount: {f:amount}\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "send_reserve_requirement_checks",
-  "title": "Reserve requirement check",
-  "body": {
-   "subject": "Reserve requirement check: {f:period}",
-   "body": "Hello {name},\n\nHere is the reserve requirement check for the period.\n\nBank: {f:bank}\nPeriod: {f:period}\nRequired reserves: {f:required_reserves}\nActual reserves: {f:actual_reserves}\n\nIf your figures differ, reply with your calculation and the desk will review it.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "thank_you",
-  "title": "Thank you",
-  "body": {
-   "subject": "Thank you from {company}",
-   "body": "Hello {name},\n\nThank you for your enquiry. If anything did not go as you expected, reply and the relevant desk will look into it.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "trade_welcome",
-  "title": "Welcome, in our words",
-  "body": {
-   "subject": "Clear answers on reserves, settlement and reporting",
-   "body": "Hello {name},\n\nThank you for contacting {company}. We take questions from commercial banks, payment firms and treasury teams dealing with [your institution]. You can request a briefing with the relevant desk at no commitment.\n\nWhat you get:\n- Your question sent straight to the right team: reserves, settlement, licensing or statistical returns.\n- Answers confirmed in writing, so your compliance team has a record.\n- Walkthroughs of reporting calendars and settlement access for newly licensed firms before they go live.\n\nReply any time with a question.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "welcome",
-  "title": "Welcome: institution account on our portal open",
-  "body": {
-   "subject": "Welcome to {company}",
-   "body": "Dear {name},\n\nWelcome to {company}. Your institution account on our portal is now open. Use the portal to submit returns and briefing requests to the right desk.\n\nPlease keep your login details private. We will never ask for your password, PIN or one-time codes.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "win_back",
-  "title": "Get back in touch",
-  "body": {
-   "subject": "It has been a while, {name}",
-   "body": "Hello {name},\n\nIt has been a while since your institution last contacted us. If your needs have changed, the relevant desk would be glad to talk them through. Reply to this email to arrange a time.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "sms",
-  "key": "thank_you_sms",
-  "title": "Thank-you text",
-  "body": {
-   "body": "{company}: thank you, {name}, for your enquiry. Reply here if you need anything. We never ask for PINs or codes."
-  }
- },
- {
-  "module_key": "discovery",
-  "kind": "email",
-  "key": "first_touch",
-  "title": "First note to a prospect",
-  "body": {
-   "subject": "A quick idea for {lead_company}",
-   "body": "Hello {name},\n\nI noticed {reason}. We answer questions from regulated institutions on reserves, settlement, licensing and reporting. Would a short call this week be useful?\n\n{company}"
-  }
- },
- {
-  "module_key": "discovery",
-  "kind": "email",
-  "key": "follow_up",
-  "title": "Prospect follow-up",
-  "body": {
-   "subject": "Following up",
-   "body": "Hello {name},\n\nI am following up on my last note. If now is not the right time, reply and say when would suit, and I will check back then.\n\n{company}"
-  }
- },
- {
-  "module_key": "finance",
-  "kind": "sms",
-  "key": "instalment",
-  "title": "Scheduled payment reminder",
-  "body": {
-   "body": "{company}: your scheduled payment of {amount} is due on {due_date}. Please make sure the funds are in your account by then."
-  }
- },
- {
-  "module_key": "marketing",
-  "kind": "email",
-  "key": "newsletter",
-  "title": "Monthly update",
-  "body": {
-   "subject": "This month at {company}",
-   "body": "Hello {name},\n\nHere is what changed at {company} this month for regulated institutions: {news}.\n\nReply if you would like to talk any of it through.\n\n{company}"
-  }
- },
- {
-  "module_key": "marketing",
-  "kind": "email",
-  "key": "offer",
-  "title": "Limited-time offer",
-  "body": {
-   "subject": "{offer_title} at {company}",
-   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends on {end_date}. Eligibility and terms apply: [link to terms]. Reply if you have questions.\n\n{company}"
-  }
- },
- {
-  "module_key": "marketing",
-  "kind": "sms",
-  "key": "offer_sms",
-  "title": "Offer text",
-  "body": {
-   "body": "{company}: {offer_title}. Ends {end_date}. Terms apply. Reply STOP to opt out."
-  }
- },
- {
-  "module_key": "revenue",
-  "kind": "email",
-  "key": "quote_follow",
-  "title": "Fee estimate follow-up",
-  "body": {
-   "subject": "Any questions about your fee estimate?",
-   "body": "Hello {name},\n\nI wanted to check whether you have any questions about fee estimate {quote_no}. If it does not quite fit what you need, reply and we can look at it again.\n\n{company}"
-  }
- },
- {
-  "module_key": "revenue",
-  "kind": "email",
-  "key": "quote_sent",
-  "title": "Fee estimate sent",
-  "body": {
-   "subject": "Your fee estimate from {company}",
-   "body": "Hello {name},\n\nThank you for asking. Your fee estimate {quote_no} for {total} is attached and is valid until {valid_until}. Reply or click accept to go ahead, or ask us to change anything first.\n\n{company}"
-  }
- },
- {
-  "module_key": "scheduler",
-  "kind": "email",
-  "key": "confirmed",
-  "title": "Briefing confirmed",
-  "body": {
-   "subject": "Your briefing is booked for {date}",
-   "body": "Hello {name},\n\nYour briefing with the relevant desk is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
-  }
- },
- {
-  "module_key": "scheduler",
-  "kind": "email",
-  "key": "no_show",
-  "title": "Missed briefing",
-  "body": {
-   "subject": "We missed you today",
-   "body": "Hello {name},\n\nWe had you booked for a briefing at {time} today, but did not see you. Would you like to book another time? Reply and we will find one.\n\n{company}"
-  }
- },
- {
-  "module_key": "scheduler",
-  "kind": "email",
-  "key": "recall",
-  "title": "Time to book again",
-  "body": {
-   "subject": "Time to book your next {service}",
-   "body": "Dear {name},\n\nIt is time to book your next {service}. A periodic briefing helps your team keep up with reporting calendars and rule changes. Pick a time that suits you here: {link}\n\n{company}"
-  }
- },
- {
-  "module_key": "scheduler",
-  "kind": "email",
-  "key": "reminder",
-  "title": "Briefing reminder",
-  "body": {
-   "subject": "Reminder: {service} on {date}",
-   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please send any questions in writing beforehand so the right people attend.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
-  }
- },
- {
-  "module_key": "scheduler",
-  "kind": "sms",
-  "key": "reminder_24h",
-  "title": "Reminder 24 hours before",
-  "body": {
-   "body": "{company}: reminder of your briefing tomorrow at {time}. Reply C to confirm or R to rearrange."
-  }
- },
- {
-  "module_key": "scheduler",
-  "kind": "sms",
-  "key": "reminder_2h",
-  "title": "Reminder 2 hours before",
-  "body": {
-   "body": "{company}: see you at {time} today for your briefing."
-  }
- }
 ]

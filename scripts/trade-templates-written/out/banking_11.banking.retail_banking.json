@@ -1,393 +1,393 @@
 [
- {
-  "module_key": "accounting",
-  "kind": "email",
-  "key": "invoice_sent",
-  "title": "Invoice for account fees",
-  "body": {
-   "subject": "Invoice {invoice_no} from {company}",
-   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, covering account fees. It is due on {due_date}.\n\nYou can pay online with the link below. If anything on it looks wrong, reply and our branch team will check it.\n\n{company}"
+  {
+    "key": "invoice_sent",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Invoice sent",
+    "body": {
+      "subject": "Invoice {invoice_no} from {company}",
+      "body": "Hello {name}, Please find invoice {invoice_no} for {total}, due on {due_date}. You can pay online with the link below. Thank you for choosing {company}."
+    }
+  },
+  {
+    "key": "receipt",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Payment receipt",
+    "body": {
+      "subject": "Thank you, payment received",
+      "body": "Hello {name}, We received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}."
+    }
+  },
+  {
+    "key": "reminder_1",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Payment reminder (friendly)",
+    "body": {
+      "subject": "Reminder: invoice {invoice_no} is due",
+      "body": "Hello {name}, A quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you and please ignore this."
+    }
+  },
+  {
+    "key": "reminder_2",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Payment reminder (overdue)",
+    "body": {
+      "subject": "Invoice {invoice_no} is now overdue",
+      "body": "Hello {name}, Invoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today or reply if there is a problem with the invoice."
+    }
+  },
+  {
+    "key": "reminder_final",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Final notice",
+    "body": {
+      "subject": "Final notice: invoice {invoice_no}",
+      "body": "Hello {name}, We have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days we will pause further work and may pass the debt to collection."
+    }
+  },
+  {
+    "key": "common",
+    "module_key": "chat",
+    "kind": "canned",
+    "title": "Saved replies",
+    "body": {
+      "replies": [
+        "Thanks, I am looking into this now.",
+        "Could you send your transaction number so I can check?",
+        "Sorry for the trouble. Here is what we will do: ...",
+        "Glad that is sorted. Anything else?"
+      ]
+    }
+  },
+  {
+    "key": "trade_faq",
+    "module_key": "chat",
+    "kind": "canned",
+    "title": "Answers to common questions",
+    "body": {
+      "replies": [
+        "Which branches are open? Our branches and opening hours are listed at [your branch finder].",
+        "Can I do this by phone instead? Yes. Leave your number and write phone in the message box.",
+        "Do I have to open anything at the appointment? No. You can use the appointment just to ask questions about accounts, savings or a mortgage. You decide what, if anything, to sign up for.",
+        "When will my appointment be confirmed? We confirm your appointment at [your branch] [within 1 working day] by email or text, and list what to bring."
+      ]
+    }
+  },
+  {
+    "key": "auto_reply",
+    "module_key": "chat",
+    "kind": "sms",
+    "title": "Out-of-hours reply",
+    "body": {
+      "body": "Thanks for your message to {company}. We are closed now and will reply when we open at {open_time}."
+    }
+  },
+  {
+    "key": "renewal_due",
+    "module_key": "contracts",
+    "kind": "email",
+    "title": "Renewal coming up",
+    "body": {
+      "subject": "Your agreement renews on {renewal_date}",
+      "body": "Hello {name}, Your agreement with {company} renews on {renewal_date}. Reply if you would like to change anything before then."
+    }
+  },
+  {
+    "key": "birthday",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Birthday greeting",
+    "body": {
+      "subject": "Happy birthday from {company}",
+      "body": "Hello {name}, Everyone at {company} wishes you a happy birthday."
+    }
+  },
+  {
+    "key": "review_ask",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Ask for a review",
+    "body": {
+      "subject": "How did we do?",
+      "body": "Hello {name}, Would you take a minute to tell others about your experience with {company}? It helps a small business a lot."
+    }
+  },
+  {
+    "key": "send_account_openings",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: account openings",
+    "body": {
+      "subject": "Your account openings details from {company}",
+      "body": "Hello {name}, Here are the details of your account openings with us: Customer: {f:customer} Account type: {f:account_type} KYC complete: {f:kyc_complete} Opened on: {f:opened} Opening deposit: {f:opening_deposit} If anything is not right, reply to this email and we will put it right. {company}"
+    }
+  },
+  {
+    "key": "send_aml_alerts",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: aml alerts",
+    "body": {
+      "subject": "Your aml alerts details from {company}",
+      "body": "Hello {name}, Here are the details of your aml alerts with us: Alert reference: {f:alert_ref} Scenario: {f:scenario} Outcome: {f:outcome} Raised on: {f:raised} Amount: {f:amount} If anything is not right, reply to this email and we will put it right. {company}"
+    }
+  },
+  {
+    "key": "send_branch_appointments",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: branch appointments",
+    "body": {
+      "subject": "Your branch appointments details from {company}",
+      "body": "Hello {name}, Here are the details of your branch appointments with us: Customer: {f:customer} Purpose: {f:purpose} Appointment date: {f:slot} Adviser: {f:adviser} Attended: {f:attended} Meeting minutes: {f:minutes} If anything is not right, reply to this email and we will put it right. {company}"
+    }
+  },
+  {
+    "key": "send_card_issuance",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: card issuance",
+    "body": {
+      "subject": "Your card issuance details from {company}",
+      "body": "Hello {name}, Here are the details of your card issuance with us: Customer: {f:customer} Card type: {f:card_type} Pin mailed: {f:pin_mailed} Issued on: {f:issued} Credit limit: {f:credit_limit} If anything is not right, reply to this email and we will put it right. {company}"
+    }
+  },
+  {
+    "key": "send_credit_search_marketing_consent",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: credit search and marketing consent",
+    "body": {
+      "subject": "Your credit search and marketing consent details from {company}",
+      "body": "Hello {name}, Here are the details of your credit search and marketing consent with us: Customer: {f:customer} Product applied for: {f:product} Credit reference agency: {f:bureau} Search type: {f:search_type} Marketing opt in: {f:marketing_opt_in} Consent captured on: {f:consent_date} Consents captured: {f:consents} If anything is not right, reply to this email and we will put it right. {company}"
+    }
+  },
+  {
+    "key": "send_fee_refunds",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: fee refunds",
+    "body": {
+      "subject": "Your fee refunds details from {company}",
+      "body": "Hello {name}, Here are the details of your fee refunds with us: Account: {f:account} Fee type: {f:fee_type} Reason: {f:reason} Approved by: {f:approved_by} Amount refunded: {f:amount} If anything is not right, reply to this email and we will put it right. {company}"
+    }
+  },
+  {
+    "key": "send_fraud_reimbursements",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: fraud reimbursements",
+    "body": {
+      "subject": "Your fraud reimbursements details from {company}",
+      "body": "Hello {name}, Here are the details of your fraud reimbursements with us: Case reference: {f:case_ref} Scam type: {f:scam} Reported on: {f:reported} Amount refunded: {f:amount} If anything is not right, reply to this email and we will put it right. {company}"
+    }
+  },
+  {
+    "key": "send_vulnerable_customers",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: vulnerable customers",
+    "body": {
+      "subject": "Your vulnerable customers details from {company}",
+      "body": "Hello {name}, Here are the details of your vulnerable customers with us: Customer reference: {f:customer_ref} Need: {f:need} Support plan agreed: {f:support_plan} Flagged on: {f:flagged} Contacts: {f:contacts} If anything is not right, reply to this email and we will put it right. {company}"
+    }
+  },
+  {
+    "key": "thank_you",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Thank you after Transaction",
+    "body": {
+      "subject": "Thank you from {company}",
+      "body": "Hello {name}, Thank you for your transaction. We hope everything was as you expected. Reply any time if not."
+    }
+  },
+  {
+    "key": "trade_welcome",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Welcome, in your words",
+    "body": {
+      "subject": "Sort your mortgage, savings or account in one visit",
+      "body": "Hello {name}, For people who want to speak to someone face to face about their money. Book an appointment at your local branch and skip the queue. What you get with us: - A booked slot, no queue: Choose a time and see an adviser at your branch in [your town]. - Know what to bring: We tell you which documents you need before you come in. - One visit for several things: Bring account, savings and mortgage questions to the same appointment. Reply any time if you have a question. {company}"
+    }
+  },
+  {
+    "key": "welcome",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Welcome new Member",
+    "body": {
+      "subject": "Welcome to {company}",
+      "body": "Dear {name}, Welcome to {company}. Your account is open. Please keep your login private; we will never ask for your password or one-time codes."
+    }
+  },
+  {
+    "key": "win_back",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Win back a lapsed Member",
+    "body": {
+      "subject": "We miss you at {company}",
+      "body": "Hello {name}, It has been a while since your last transaction. Here is what is new, and we would love to see you again."
+    }
+  },
+  {
+    "key": "thank_you_sms",
+    "module_key": "crm",
+    "kind": "sms",
+    "title": "Thank-you text",
+    "body": {
+      "body": "Thanks for your transaction with {company}, {name}. Reply here if you need anything."
+    }
+  },
+  {
+    "key": "first_touch",
+    "module_key": "discovery",
+    "kind": "email",
+    "title": "First touch to a lead",
+    "body": {
+      "subject": "A quick idea for {lead_company}",
+      "body": "Hello {name}, I noticed {reason}. {company} helps businesses like yours with this. Would a short call this week be useful?"
+    }
+  },
+  {
+    "key": "follow_up",
+    "module_key": "discovery",
+    "kind": "email",
+    "title": "Lead follow-up",
+    "body": {
+      "subject": "Following up",
+      "body": "Hello {name}, Just following up on my last note. If now is not the right time, reply and I will check back later."
+    }
+  },
+  {
+    "key": "instalment",
+    "module_key": "finance",
+    "kind": "sms",
+    "title": "Instalment reminder",
+    "body": {
+      "body": "{company}: your instalment of {amount} is due on {due_date}. Please keep funds in your account."
+    }
+  },
+  {
+    "key": "pack_message",
+    "module_key": "finance",
+    "kind": "sms",
+    "title": "Dividend notice",
+    "body": {
+      "body": "{company}: the dividend of {rate} on your shares has been paid to your account."
+    }
+  },
+  {
+    "key": "newsletter",
+    "module_key": "marketing",
+    "kind": "email",
+    "title": "Monthly newsletter",
+    "body": {
+      "subject": "News from {company} this month",
+      "body": "Hello {name}, Here is what is new at {company} this month: {news}. See you soon."
+    }
+  },
+  {
+    "key": "offer",
+    "module_key": "marketing",
+    "kind": "email",
+    "title": "Seasonal offer",
+    "body": {
+      "subject": "{offer_title} at {company}",
+      "body": "Hello {name}, {offer_text} Offer ends {end_date}."
+    }
+  },
+  {
+    "key": "offer_sms",
+    "module_key": "marketing",
+    "kind": "sms",
+    "title": "Offer text",
+    "body": {
+      "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+    }
+  },
+  {
+    "key": "quote_follow",
+    "module_key": "revenue",
+    "kind": "email",
+    "title": "Quote follow-up",
+    "body": {
+      "subject": "Any questions about your quote?",
+      "body": "Hello {name}, I wanted to check whether you had any questions about quote {quote_no}. Happy to adjust it to fit what you need."
+    }
+  },
+  {
+    "key": "quote_sent",
+    "module_key": "revenue",
+    "kind": "email",
+    "title": "Quote sent",
+    "body": {
+      "subject": "Your quote from {company}",
+      "body": "Hello {name}, Thank you for asking. Your quote {quote_no} for {total} is attached and is valid until {valid_until}. Reply or click accept to go ahead."
+    }
+  },
+  {
+    "key": "confirmed",
+    "module_key": "scheduler",
+    "kind": "email",
+    "title": "Booking confirmed",
+    "body": {
+      "subject": "Your transaction is booked for {date}",
+      "body": "Hello {name}, Your transaction is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link."
+    }
+  },
+  {
+    "key": "no_show",
+    "module_key": "scheduler",
+    "kind": "email",
+    "title": "Missed booking",
+    "body": {
+      "subject": "We missed you today",
+      "body": "Hello {name}, We had you booked for {time} today. Would you like to book another time?"
+    }
+  },
+  {
+    "key": "recall",
+    "module_key": "scheduler",
+    "kind": "email",
+    "title": "Time to book again",
+    "body": {
+      "subject": "Time to book your next {service}",
+      "body": "Dear {name}, It is time to book your next {service}. Book a time that suits you here: {link} {company}"
+    }
+  },
+  {
+    "key": "reminder",
+    "module_key": "scheduler",
+    "kind": "email",
+    "title": "Appointment reminder email",
+    "body": {
+      "subject": "Reminder: {service} on {date}",
+      "body": "Dear {name}, This is a reminder of your {service} on {date} at {time}. If you need to change or cancel, please reply to this email. {company}"
+    }
+  },
+  {
+    "key": "reminder_24h",
+    "module_key": "scheduler",
+    "kind": "sms",
+    "title": "Reminder 24 hours before",
+    "body": {
+      "body": "Reminder: your transaction with {company} is tomorrow at {time}. Reply C to confirm or R to rearrange."
+    }
+  },
+  {
+    "key": "reminder_2h",
+    "module_key": "scheduler",
+    "kind": "sms",
+    "title": "Reminder 2 hours before",
+    "body": {
+      "body": "See you at {time} today at {company}."
+    }
   }
- },
- {
-  "module_key": "accounting",
-  "kind": "email",
-  "key": "receipt",
-  "title": "Payment received",
-  "body": {
-   "subject": "Payment received, thank you",
-   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no} for account fees. Your balance with us is now {balance}.\n\n{company}"
-  }
- },
- {
-  "module_key": "accounting",
-  "kind": "email",
-  "key": "reminder_1",
-  "title": "Fee invoice reminder",
-  "body": {
-   "subject": "Reminder: invoice {invoice_no} is due",
-   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total}, covering account fees, is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"
-  }
- },
- {
-  "module_key": "accounting",
-  "kind": "email",
-  "key": "reminder_2",
-  "title": "Fee invoice overdue",
-  "body": {
-   "subject": "Invoice {invoice_no} is now overdue",
-   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if you think the account fees on it are wrong so our branch team can look into it.\n\n{company}"
-  }
- },
- {
-  "module_key": "accounting",
-  "kind": "email",
-  "key": "reminder_final",
-  "title": "Final notice on unpaid fees",
-  "body": {
-   "subject": "Final notice: invoice {invoice_no}",
-   "body": "Hello {name},\n\nWe have still not received payment for invoice {invoice_no} ({total}) for account fees. Unless it is paid within 7 days, we may pause the service and pass the debt to collection.\n\nIf there is a problem, reply now and our branch team will talk it through with you.\n\n{company}"
-  }
- },
- {
-  "module_key": "chat",
-  "kind": "canned",
-  "key": "common",
-  "title": "Saved replies",
-  "body": {
-   "replies": [
-    "Thanks, I am checking your account now and will come back to you shortly.",
-    "Could you send your account number (last four digits only) so I can look into it? Please never send your password, PIN or one-time codes.",
-    "Sorry for the trouble. Here is what we will do next: [steps].",
-    "Glad that is sorted. Is there anything else on your account I can help with?"
-   ]
-  }
- },
- {
-  "module_key": "chat",
-  "kind": "canned",
-  "key": "trade_faq",
-  "title": "Answers to common questions",
-  "body": {
-   "replies": [
-    "Which branches are open? You can find our branches and opening hours at [your branch finder].",
-    "Can I do this by phone instead? Yes. Leave your number and write phone in the message box.",
-    "Do I have to open anything at the appointment? No. You can come just to ask about accounts, savings or a mortgage, and decide later.",
-    "When will my appointment be confirmed? We confirm your slot at [your branch] [within 1 working day] by email or text, with a list of what to bring."
-   ]
-  }
- },
- {
-  "module_key": "chat",
-  "kind": "sms",
-  "key": "auto_reply",
-  "title": "Out-of-hours reply",
-  "body": {
-   "body": "{company}: thanks for your message. Our customer service team is closed now and will reply when we open at {open_time}. Never share PINs or codes by text."
-  }
- },
- {
-  "module_key": "contracts",
-  "kind": "email",
-  "key": "renewal_due",
-  "title": "Account agreement renewal coming up",
-  "body": {
-   "subject": "Your account agreement renews on {renewal_date}",
-   "body": "Hello {name},\n\nYour account agreement with {company} renews on {renewal_date}. If you would like to change anything before then, reply and our branch team will go through it with you.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "birthday",
-  "title": "Birthday greeting",
-  "body": {
-   "subject": "Happy birthday from {company}",
-   "body": "Hello {name},\n\nEveryone at {company} wishes you a very happy birthday. We hope you have a good day.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "review_ask",
-  "title": "Ask for feedback",
-  "body": {
-   "subject": "How did we do?",
-   "body": "Hello {name},\n\nWould you take a minute to tell us about your visit to our branch? Honest feedback, good or bad, helps us improve and helps other customers decide.\n\nThank you,\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "send_account_openings",
-  "title": "Your new account",
-  "body": {
-   "subject": "Your new account with {company}",
-   "body": "Hello {name},\n\nYour account is open. Here are the details we have on file.\n\nCustomer: {f:customer}\nAccount type: {f:account_type}\nKYC complete: {f:kyc_complete}\nOpened on: {f:opened}\nOpening deposit: {f:opening_deposit}\n\nYour card and PIN arrive separately. If any detail is wrong, reply or call into the branch.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "send_aml_alerts",
-  "title": "AML alert summary",
-  "body": {
-   "subject": "AML alert {f:alert_ref}: summary from {company}",
-   "body": "Hello {name},\n\nHere is the summary of the AML alert for your file.\n\nAlert reference: {f:alert_ref}\nScenario: {f:scenario}\nOutcome: {f:outcome}\nRaised on: {f:raised}\nAmount: {f:amount}\n\nIf any detail needs correcting, reply and the compliance team will update the record.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "send_branch_appointments",
-  "title": "Your branch appointment",
-  "body": {
-   "subject": "Your branch appointment with {company}",
-   "body": "Hello {name},\n\nHere is a summary of your branch appointment.\n\nCustomer: {f:customer}\nPurpose: {f:purpose}\nAppointment date: {f:slot}\nAdviser: {f:adviser}\nAttended: {f:attended}\nMeeting minutes: {f:minutes}\n\nIf we missed anything you raised, reply and your adviser will follow it up.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "send_card_issuance",
-  "title": "Your new card",
-  "body": {
-   "subject": "Your new card is on its way",
-   "body": "Hello {name},\n\nYour new card has been issued. Here are the details.\n\nCustomer: {f:customer}\nCard type: {f:card_type}\nPin mailed: {f:pin_mailed}\nIssued on: {f:issued}\nCredit limit: {f:credit_limit}\n\nYour PIN comes in a separate letter. If your card does not arrive, tell us so we can cancel it.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "send_credit_search_marketing_consent",
-  "title": "Your credit search and marketing choices",
-  "body": {
-   "subject": "Your credit search and marketing choices",
-   "body": "Hello {name},\n\nThis confirms the credit search and marketing choices you gave us when you applied.\n\nCustomer: {f:customer}\nProduct applied for: {f:product}\nCredit reference agency: {f:bureau}\nSearch type: {f:search_type}\nMarketing opt in: {f:marketing_opt_in}\nConsent captured on: {f:consent_date}\nConsents captured: {f:consents}\n\nYou can change your marketing choice at any time. If a detail is wrong, reply and we will put it right.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "send_fee_refunds",
-  "title": "Fee refund confirmed",
-  "body": {
-   "subject": "We have refunded a fee on your account",
-   "body": "Hello {name},\n\nWe have refunded a fee on your account. Here are the details.\n\nAccount: {f:account}\nFee type: {f:fee_type}\nReason: {f:reason}\nApproved by: {f:approved_by}\nAmount refunded: {f:amount}\n\nThe refund shows on your next statement. Reply if anything looks wrong.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "send_fraud_reimbursements",
-  "title": "Fraud refund confirmed",
-  "body": {
-   "subject": "Your fraud refund from {company}",
-   "body": "Hello {name},\n\nWe have finished looking at the scam you reported and refunded you. Here are the details.\n\nCase reference: {f:case_ref}\nScam type: {f:scam}\nReported on: {f:reported}\nAmount refunded: {f:amount}\n\nWe will never ask you to move money to a safe account. If anything here is wrong, reply to this email.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "send_vulnerable_customers",
-  "title": "Your support plan",
-  "body": {
-   "subject": "The support we have agreed with you",
-   "body": "Hello {name},\n\nHere is the extra support we agreed with you, so you have it in writing.\n\nCustomer reference: {f:customer_ref}\nNeed: {f:need}\nSupport plan agreed: {f:support_plan}\nFlagged on: {f:flagged}\nContacts: {f:contacts}\n\nIf your needs change, or you want someone else to contact us for you, reply and we will update it.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "thank_you",
-  "title": "Thank you",
-  "body": {
-   "subject": "Thank you from {company}",
-   "body": "Hello {name},\n\nThank you for your visit to the branch. If anything did not go as you expected, reply and our branch team will look into it.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "trade_welcome",
-  "title": "Welcome, in our words",
-  "body": {
-   "subject": "Sort your account, savings or mortgage in one visit",
-   "body": "Hello {name},\n\nThank you for getting in touch with {company}. If you would rather talk about your money face to face, book an appointment at your local branch and skip the queue.\n\nWhat you get:\n- A booked slot with an adviser at your branch in [your town].\n- A list of the documents to bring, sent before you come in.\n- Time to ask about accounts, savings and mortgages in the same visit.\n\nReply any time with a question.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "welcome",
-  "title": "Welcome: account open",
-  "body": {
-   "subject": "Welcome to {company}",
-   "body": "Dear {name},\n\nWelcome to {company}. Your account is now open. Your card and PIN will arrive separately by post.\n\nPlease keep your login details private. We will never ask for your password, PIN or one-time codes.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "win_back",
-  "title": "Get back in touch",
-  "body": {
-   "subject": "It has been a while, {name}",
-   "body": "Hello {name},\n\nIt has been a while since you last used your account with us. If your needs have changed, our branch team would be glad to talk them through. Reply to this email to arrange a time.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "sms",
-  "key": "thank_you_sms",
-  "title": "Thank-you text",
-  "body": {
-   "body": "{company}: thank you, {name}, for your visit to the branch. Reply here if you need anything. We never ask for PINs or codes."
-  }
- },
- {
-  "module_key": "discovery",
-  "kind": "email",
-  "key": "first_touch",
-  "title": "First note to a prospect",
-  "body": {
-   "subject": "A quick idea for {lead_company}",
-   "body": "Hello {name},\n\nI noticed {reason}. We help people sort accounts, savings and mortgages in one booked branch visit. Would a short call this week be useful?\n\n{company}"
-  }
- },
- {
-  "module_key": "discovery",
-  "kind": "email",
-  "key": "follow_up",
-  "title": "Prospect follow-up",
-  "body": {
-   "subject": "Following up",
-   "body": "Hello {name},\n\nI am following up on my last note. If now is not the right time, reply and say when would suit, and I will check back then.\n\n{company}"
-  }
- },
- {
-  "module_key": "finance",
-  "kind": "sms",
-  "key": "instalment",
-  "title": "Loan repayment reminder",
-  "body": {
-   "body": "{company}: your loan repayment of {amount} is due on {due_date}. Please make sure the funds are in your account by then."
-  }
- },
- {
-  "module_key": "finance",
-  "kind": "sms",
-  "key": "pack_message",
-  "title": "Dividend paid",
-  "body": {
-   "body": "{company}: the dividend of {rate} on your shares has been paid into your account."
-  }
- },
- {
-  "module_key": "marketing",
-  "kind": "email",
-  "key": "newsletter",
-  "title": "Monthly update",
-  "body": {
-   "subject": "This month at {company}",
-   "body": "Hello {name},\n\nHere is what changed at {company} this month for customers: {news}.\n\nReply if you would like to talk any of it through.\n\n{company}"
-  }
- },
- {
-  "module_key": "marketing",
-  "kind": "email",
-  "key": "offer",
-  "title": "Limited-time offer",
-  "body": {
-   "subject": "{offer_title} at {company}",
-   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends on {end_date}. Eligibility and terms apply: [link to terms]. Reply if you have questions.\n\n{company}"
-  }
- },
- {
-  "module_key": "marketing",
-  "kind": "sms",
-  "key": "offer_sms",
-  "title": "Offer text",
-  "body": {
-   "body": "{company}: {offer_title}. Ends {end_date}. Terms apply. Reply STOP to opt out."
-  }
- },
- {
-  "module_key": "revenue",
-  "kind": "email",
-  "key": "quote_follow",
-  "title": "Personal loan quote follow-up",
-  "body": {
-   "subject": "Any questions about your personal loan quote?",
-   "body": "Hello {name},\n\nI wanted to check whether you have any questions about personal loan quote {quote_no}. If it does not quite fit what you need, reply and we can look at it again.\n\n{company}"
-  }
- },
- {
-  "module_key": "revenue",
-  "kind": "email",
-  "key": "quote_sent",
-  "title": "Personal loan quote sent",
-  "body": {
-   "subject": "Your personal loan quote from {company}",
-   "body": "Hello {name},\n\nThank you for asking. Your personal loan quote {quote_no} for {total} is attached and is valid until {valid_until}. Reply or click accept to go ahead, or ask us to change anything first.\n\n{company}"
-  }
- },
- {
-  "module_key": "scheduler",
-  "kind": "email",
-  "key": "confirmed",
-  "title": "Branch appointment confirmed",
-  "body": {
-   "subject": "Your branch appointment is booked for {date}",
-   "body": "Hello {name},\n\nYour branch appointment is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
-  }
- },
- {
-  "module_key": "scheduler",
-  "kind": "email",
-  "key": "no_show",
-  "title": "Missed branch appointment",
-  "body": {
-   "subject": "We missed you today",
-   "body": "Hello {name},\n\nWe had you booked for a branch appointment at {time} today, but did not see you. Would you like to book another time? Reply and we will find one.\n\n{company}"
-  }
- },
- {
-  "module_key": "scheduler",
-  "kind": "email",
-  "key": "recall",
-  "title": "Time to book again",
-  "body": {
-   "subject": "Time to book your next {service}",
-   "body": "Dear {name},\n\nIt is time to book your next {service}. A quick check-in makes sure your accounts and savings still suit you. Pick a time that suits you here: {link}\n\n{company}"
-  }
- },
- {
-  "module_key": "scheduler",
-  "kind": "email",
-  "key": "reminder",
-  "title": "Branch appointment reminder",
-  "body": {
-   "subject": "Reminder: {service} on {date}",
-   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please bring photo ID and any letters we asked for.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
-  }
- },
- {
-  "module_key": "scheduler",
-  "kind": "sms",
-  "key": "reminder_24h",
-  "title": "Reminder 24 hours before",
-  "body": {
-   "body": "{company}: reminder of your branch appointment tomorrow at {time}. Reply C to confirm or R to rearrange."
-  }
- },
- {
-  "module_key": "scheduler",
-  "kind": "sms",
-  "key": "reminder_2h",
-  "title": "Reminder 2 hours before",
-  "body": {
-   "body": "{company}: see you at {time} today for your branch appointment."
-  }
- }
 ]

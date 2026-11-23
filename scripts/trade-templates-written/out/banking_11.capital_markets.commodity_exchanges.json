@@ -1,343 +1,343 @@
 [
- {
-  "module_key": "accounting",
-  "kind": "email",
-  "key": "invoice_sent",
-  "title": "Exchange and clearing fees invoice",
-  "body": {
-   "subject": "Invoice {invoice_no} from {company}",
-   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} covers exchange and clearing fees. It is due on {due_date}.\n\nYou can pay online with the link below. If your finance team needs a purchase order number or a different billing entity on the invoice, reply and we will reissue it.\n\n{company}"
+  {
+    "key": "invoice_sent",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Invoice sent",
+    "body": {
+      "subject": "Invoice {invoice_no} from {company}",
+      "body": "Hello {name}, Please find invoice {invoice_no} for {total}, due on {due_date}. You can pay online with the link below. Thank you for choosing {company}."
+    }
+  },
+  {
+    "key": "receipt",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Payment receipt",
+    "body": {
+      "subject": "Thank you, payment received",
+      "body": "Hello {name}, We received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}."
+    }
+  },
+  {
+    "key": "reminder_1",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Payment reminder (friendly)",
+    "body": {
+      "subject": "Reminder: invoice {invoice_no} is due",
+      "body": "Hello {name}, A quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you and please ignore this."
+    }
+  },
+  {
+    "key": "reminder_2",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Payment reminder (overdue)",
+    "body": {
+      "subject": "Invoice {invoice_no} is now overdue",
+      "body": "Hello {name}, Invoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today or reply if there is a problem with the invoice."
+    }
+  },
+  {
+    "key": "reminder_final",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Final notice",
+    "body": {
+      "subject": "Final notice: invoice {invoice_no}",
+      "body": "Hello {name}, We have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days we will pause further work and may pass the debt to collection."
+    }
+  },
+  {
+    "key": "common",
+    "module_key": "chat",
+    "kind": "canned",
+    "title": "Saved replies",
+    "body": {
+      "replies": [
+        "Thanks, I am looking into this now.",
+        "Could you send your contract number so I can check?",
+        "Sorry for the trouble. Here is what we will do: ...",
+        "Glad that is sorted. Anything else?"
+      ]
+    }
+  },
+  {
+    "key": "trade_faq",
+    "module_key": "chat",
+    "kind": "canned",
+    "title": "Answers to common questions",
+    "body": {
+      "replies": [
+        "Do I need to be a member? No. You can trade through an existing member firm. We will explain both routes.",
+        "What are the fees? Exchange and clearing fees are published at [your fee schedule].",
+        "Does requesting membership details start an application? No. We send the membership categories, rulebook extract and fee schedule for your team to review. Applying is a separate step.",
+        "How soon will we receive the membership information? Our membership team replies [within 2 working days] and can arrange a call to explain clearing and connectivity options."
+      ]
+    }
+  },
+  {
+    "key": "auto_reply",
+    "module_key": "chat",
+    "kind": "sms",
+    "title": "Out-of-hours reply",
+    "body": {
+      "body": "Thanks for your message to {company}. We are closed now and will reply when we open at {open_time}."
+    }
+  },
+  {
+    "key": "renewal_due",
+    "module_key": "contracts",
+    "kind": "email",
+    "title": "Renewal coming up",
+    "body": {
+      "subject": "Your agreement renews on {renewal_date}",
+      "body": "Hello {name}, Your agreement with {company} renews on {renewal_date}. Reply if you would like to change anything before then."
+    }
+  },
+  {
+    "key": "birthday",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Birthday greeting",
+    "body": {
+      "subject": "Happy birthday from {company}",
+      "body": "Hello {name}, Everyone at {company} wishes you a happy birthday."
+    }
+  },
+  {
+    "key": "review_ask",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Ask for a review",
+    "body": {
+      "subject": "How did we do?",
+      "body": "Hello {name}, Would you take a minute to tell others about your experience with {company}? It helps a small business a lot."
+    }
+  },
+  {
+    "key": "thank_you",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Thank you after Contract",
+    "body": {
+      "subject": "Thank you from {company}",
+      "body": "Hello {name}, Thank you for your contract. We hope everything was as you expected. Reply any time if not."
+    }
+  },
+  {
+    "key": "trade_welcome",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Welcome, in your words",
+    "body": {
+      "subject": "Trade and hedge physical commodities on a regulated market",
+      "body": "Hello {name}, For producers, traders and processors who want transparent prices and clearing. Request membership and access details for [your contracts]. What you get with us: - Central clearing: Trades are cleared through [your clearing house], reducing counterparty exposure. - Published prices: Daily settlement prices you can use for contracts and reporting. - Contracts matched to delivery: Specifications for grade, location and delivery written for [your commodities]. Reply any time if you have a question. {company}"
+    }
+  },
+  {
+    "key": "welcome",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Welcome new Counterparty",
+    "body": {
+      "subject": "Welcome to {company}",
+      "body": "Dear {name}, Welcome to {company}. Your account is open. Please keep your login private; we will never ask for your password or one-time codes."
+    }
+  },
+  {
+    "key": "win_back",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Win back a lapsed Counterparty",
+    "body": {
+      "subject": "We miss you at {company}",
+      "body": "Hello {name}, It has been a while since your last contract. Here is what is new, and we would love to see you again."
+    }
+  },
+  {
+    "key": "thank_you_sms",
+    "module_key": "crm",
+    "kind": "sms",
+    "title": "Thank-you text",
+    "body": {
+      "body": "Thanks for your contract with {company}, {name}. Reply here if you need anything."
+    }
+  },
+  {
+    "key": "first_touch",
+    "module_key": "discovery",
+    "kind": "email",
+    "title": "First touch to a lead",
+    "body": {
+      "subject": "A quick idea for {lead_company}",
+      "body": "Hello {name}, I noticed {reason}. {company} helps businesses like yours with this. Would a short call this week be useful?"
+    }
+  },
+  {
+    "key": "follow_up",
+    "module_key": "discovery",
+    "kind": "email",
+    "title": "Lead follow-up",
+    "body": {
+      "subject": "Following up",
+      "body": "Hello {name}, Just following up on my last note. If now is not the right time, reply and I will check back later."
+    }
+  },
+  {
+    "key": "instalment",
+    "module_key": "finance",
+    "kind": "sms",
+    "title": "Instalment reminder",
+    "body": {
+      "body": "{company}: your instalment of {amount} is due on {due_date}. Please keep funds in your account."
+    }
+  },
+  {
+    "key": "newsletter",
+    "module_key": "marketing",
+    "kind": "email",
+    "title": "Monthly newsletter",
+    "body": {
+      "subject": "News from {company} this month",
+      "body": "Hello {name}, Here is what is new at {company} this month: {news}. See you soon."
+    }
+  },
+  {
+    "key": "offer",
+    "module_key": "marketing",
+    "kind": "email",
+    "title": "Seasonal offer",
+    "body": {
+      "subject": "{offer_title} at {company}",
+      "body": "Hello {name}, {offer_text} Offer ends {end_date}."
+    }
+  },
+  {
+    "key": "offer_sms",
+    "module_key": "marketing",
+    "kind": "sms",
+    "title": "Offer text",
+    "body": {
+      "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+    }
+  },
+  {
+    "key": "quote_follow",
+    "module_key": "revenue",
+    "kind": "email",
+    "title": "Quote follow-up",
+    "body": {
+      "subject": "Any questions about your quote?",
+      "body": "Hello {name}, I wanted to check whether you had any questions about quote {quote_no}. Happy to adjust it to fit what you need."
+    }
+  },
+  {
+    "key": "quote_sent",
+    "module_key": "revenue",
+    "kind": "email",
+    "title": "Quote sent",
+    "body": {
+      "subject": "Your quote from {company}",
+      "body": "Hello {name}, Thank you for asking. Your quote {quote_no} for {total} is attached and is valid until {valid_until}. Reply or click accept to go ahead."
+    }
+  },
+  {
+    "key": "confirmed",
+    "module_key": "scheduler",
+    "kind": "email",
+    "title": "Booking confirmed",
+    "body": {
+      "subject": "Your contract is booked for {date}",
+      "body": "Hello {name}, Your contract is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link."
+    }
+  },
+  {
+    "key": "no_show",
+    "module_key": "scheduler",
+    "kind": "email",
+    "title": "Missed booking",
+    "body": {
+      "subject": "We missed you today",
+      "body": "Hello {name}, We had you booked for {time} today. Would you like to book another time?"
+    }
+  },
+  {
+    "key": "recall",
+    "module_key": "scheduler",
+    "kind": "email",
+    "title": "Time to book again",
+    "body": {
+      "subject": "Time to book your next {service}",
+      "body": "Dear {name}, It is time to book your next {service}. Book a time that suits you here: {link} {company}"
+    }
+  },
+  {
+    "key": "reminder",
+    "module_key": "scheduler",
+    "kind": "email",
+    "title": "Appointment reminder email",
+    "body": {
+      "subject": "Reminder: {service} on {date}",
+      "body": "Dear {name}, This is a reminder of your {service} on {date} at {time}. If you need to change or cancel, please reply to this email. {company}"
+    }
+  },
+  {
+    "key": "reminder_24h",
+    "module_key": "scheduler",
+    "kind": "sms",
+    "title": "Reminder 24 hours before",
+    "body": {
+      "body": "Reminder: your contract with {company} is tomorrow at {time}. Reply C to confirm or R to rearrange."
+    }
+  },
+  {
+    "key": "reminder_2h",
+    "module_key": "scheduler",
+    "kind": "sms",
+    "title": "Reminder 2 hours before",
+    "body": {
+      "body": "See you at {time} today at {company}."
+    }
+  },
+  {
+    "key": "pack_message",
+    "module_key": "contracts",
+    "kind": "sms",
+    "title": "Contract confirmation",
+    "body": {
+      "body": "{company}: we confirm {quantity} of commodity at {price}, shipment {period}. Contract {contract_no} follows."
+    }
+  },
+  {
+    "key": "send_delivery_notices",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: delivery notices",
+    "body": {
+      "subject": "Your delivery notices details from {company}",
+      "body": "Hello {name}, Here are the details of your delivery notices with us: Member: {f:member} Commodity: {f:commodity} Delivery point: {f:delivery_point} Notice: {f:notice} Lots: {f:lots} If anything is not right, reply to this email and we will put it right. {company}"
+    }
+  },
+  {
+    "key": "send_position_limits",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: position limit breaches",
+    "body": {
+      "subject": "Your position limit breaches details from {company}",
+      "body": "Hello {name}, Here are the details of your position limit breaches with us: Member: {f:member} Contract: {f:contract} Date: {f:date} Lots over limit: {f:lots} If anything is not right, reply to this email and we will put it right. {company}"
+    }
+  },
+  {
+    "key": "send_warehouse_receipts",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: warehouse receipts",
+    "body": {
+      "subject": "Your warehouse receipts details from {company}",
+      "body": "Hello {name}, Here are the details of your warehouse receipts with us: Receipt number: {f:receipt_no} Commodity: {f:commodity} Warehouse: {f:warehouse} Grade: {f:grade} Issued on: {f:issued} Quantity tonnes: {f:quantity_tonnes} If anything is not right, reply to this email and we will put it right. {company}"
+    }
   }
- },
- {
-  "module_key": "accounting",
-  "kind": "email",
-  "key": "receipt",
-  "title": "Payment received",
-  "body": {
-   "subject": "Payment received for invoice {invoice_no}",
-   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no} for exchange and clearing fees. The balance on your membership account is now {balance}.\n\nKeep this email for your records. Thank you.\n\n{company}"
-  }
- },
- {
-  "module_key": "accounting",
-  "kind": "email",
-  "key": "reminder_1",
-  "title": "Fee reminder (friendly)",
-  "body": {
-   "subject": "Reminder: invoice {invoice_no} is due",
-   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total} (exchange and clearing fees) is due on {due_date}.\n\nIf your accounts team has already paid it, thank you and please ignore this note.\n\n{company}"
-  }
- },
- {
-  "module_key": "accounting",
-  "kind": "email",
-  "key": "reminder_2",
-  "title": "Fee reminder (overdue)",
-  "body": {
-   "subject": "Invoice {invoice_no} is now overdue",
-   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease arrange payment today. If something on the invoice is wrong or a query is holding it up, reply and tell us so we can sort it.\n\n{company}"
-  }
- },
- {
-  "module_key": "accounting",
-  "kind": "email",
-  "key": "reminder_final",
-  "title": "Final notice on fees",
-  "body": {
-   "subject": "Final notice: invoice {invoice_no}",
-   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days we will pause non-essential member services and may pass the debt to collection. If there is a dispute, reply now so we can deal with it first.\n\n{company}"
-  }
- },
- {
-  "module_key": "chat",
-  "kind": "canned",
-  "key": "common",
-  "title": "Saved replies",
-  "body": {
-   "replies": [
-    "Thanks, I am looking into this now and will come back to you shortly.",
-    "Could you send your membership number or contract reference so I can find the right record?",
-    "Sorry for the trouble. Here is what we will do next: ...",
-    "Good, that is now sorted. Is there anything else you need from us today?"
-   ]
-  }
- },
- {
-  "module_key": "chat",
-  "kind": "canned",
-  "key": "trade_faq",
-  "title": "Answers to common questions",
-  "body": {
-   "replies": [
-    "Do I need to be a member to trade? No. You can trade through an existing member firm. We explain both routes.",
-    "What are the fees? Exchange and clearing fees are published at [your fee schedule].",
-    "Does asking for membership details start an application? No. We send the membership categories, rulebook extract and fees for your team to review. Applying is a separate step.",
-    "How soon will we hear from you? Our membership team replies [within 2 working days] and can arrange a call on clearing and connectivity."
-   ]
-  }
- },
- {
-  "module_key": "chat",
-  "kind": "sms",
-  "key": "auto_reply",
-  "title": "Out-of-hours reply",
-  "body": {
-   "body": "{company}: thanks for your message. The exchange office is closed now. We will reply when we open at {open_time}."
-  }
- },
- {
-  "module_key": "contracts",
-  "kind": "email",
-  "key": "renewal_due",
-  "title": "Membership agreement renewal coming up",
-  "body": {
-   "subject": "Your agreement renews on {renewal_date}",
-   "body": "Hello {name},\n\nYour membership agreement with {company} renews on {renewal_date}.\n\nIf you want to change the scope, the contacts we hold or anything else before then, reply to this email and we will arrange it.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "birthday",
-  "title": "Birthday greeting",
-  "body": {
-   "subject": "Happy birthday from {company}",
-   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. Thank you for trading on our market.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "review_ask",
-  "title": "Ask for feedback",
-  "body": {
-   "subject": "How did we do?",
-   "body": "Hello {name},\n\nWould you take a minute to tell us how your membership and trading went? Honest feedback, good or bad, helps us improve and helps other producers, traders and processors decide whether we are right for them.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "thank_you",
-  "title": "Thank you after Contract",
-  "body": {
-   "subject": "Thank you from {company}",
-   "body": "Hello {name},\n\nThank you for your recent contract on our market. We hope it went as you expected.\n\nIf anything was not right, reply to this email and we will look at it straight away.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "trade_welcome",
-  "title": "Welcome, in our words",
-  "body": {
-   "subject": "Trade and hedge physical commodities on a regulated market",
-   "body": "Hello {name},\n\nThank you for your interest in {company}. Our market is for producers, traders and processors who want transparent prices and central clearing.\n\nHere is what we offer:\n- Central clearing through [your clearing house], which reduces counterparty exposure.\n- Published daily settlement prices you can use for contracts and reporting.\n- Contract specifications for grade, location and delivery written for [your commodities].\n\nThe next step is to request membership and access details for [your contracts]. Reply any time with a question.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "welcome",
-  "title": "Welcome new Counterparty",
-  "body": {
-   "subject": "Welcome to {company}",
-   "body": "Dear {name},\n\nWelcome to {company}. Your membership is active. You can now trade and clear our contracts within the limits set out in the rulebook.\n\nPlease keep your login private. We will never ask for your password or one-time codes by email, text or phone.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "win_back",
-  "title": "Win back a lapsed Counterparty",
-  "body": {
-   "subject": "It has been a while, from {company}",
-   "body": "Hello {name},\n\nIt has been a while since you last traded on our market. We have updated contract specifications and delivery points since then, and they may suit your physical business better now.\n\nIf it would help to talk, reply and we will set up a short call.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "sms",
-  "key": "thank_you_sms",
-  "title": "Thank-you text",
-  "body": {
-   "body": "{company}: thank you for your recent contract, {name}. Reply here if you need anything."
-  }
- },
- {
-  "module_key": "discovery",
-  "kind": "email",
-  "key": "first_touch",
-  "title": "First touch to a prospect",
-  "body": {
-   "subject": "A quick idea for {lead_company}",
-   "body": "Hello {name},\n\nI noticed {reason}. {company} helps producers, traders and processors with transparent pricing and central clearing for physical commodities.\n\nWould a short call this week be useful? If not, no reply is needed.\n\n{company}"
-  }
- },
- {
-  "module_key": "discovery",
-  "kind": "email",
-  "key": "follow_up",
-  "title": "Prospect follow-up",
-  "body": {
-   "subject": "Following up",
-   "body": "Hello {name},\n\nI am following up on my last note about transparent pricing and central clearing for physical commodities. If now is not the right time, reply and I will check back later in the year.\n\n{company}"
-  }
- },
- {
-  "module_key": "finance",
-  "kind": "sms",
-  "key": "instalment",
-  "title": "Instalment reminder",
-  "body": {
-   "body": "{company}: your membership fee instalment of {amount} is due on {due_date}. Please make sure funds are in place."
-  }
- },
- {
-  "module_key": "marketing",
-  "kind": "email",
-  "key": "newsletter",
-  "title": "Monthly market notice",
-  "body": {
-   "subject": "News from {company} this month",
-   "body": "Hello {name},\n\nHere is this month's market notice from {company}: {news}.\n\nChanges to contract specifications and delivery points are also published in the rulebook. Reply if you would like to discuss any of it.\n\n{company}"
-  }
- },
- {
-  "module_key": "marketing",
-  "kind": "email",
-  "key": "offer",
-  "title": "Time-limited offer",
-  "body": {
-   "subject": "{offer_title} at {company}",
-   "body": "Hello {name},\n\n{offer_text}\n\nThis runs until {end_date}. Terms are set out in our published fee schedule.\n\n{company}"
-  }
- },
- {
-  "module_key": "marketing",
-  "kind": "sms",
-  "key": "offer_sms",
-  "title": "Offer text",
-  "body": {
-   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
-  }
- },
- {
-  "module_key": "revenue",
-  "kind": "email",
-  "key": "quote_follow",
-  "title": "Fee schedule quote follow-up",
-  "body": {
-   "subject": "Any questions about your fee schedule quote?",
-   "body": "Hello {name},\n\nI wanted to check whether you or your colleagues have questions about fee schedule quote {quote_no}.\n\nIf the scope needs to change to fit what you need, tell me and I will revise it.\n\n{company}"
-  }
- },
- {
-  "module_key": "revenue",
-  "kind": "email",
-  "key": "quote_sent",
-  "title": "Fee schedule quote sent",
-  "body": {
-   "subject": "Your fee schedule quote from {company}",
-   "body": "Hello {name},\n\nThank you for asking. Fee schedule quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nIt sets out the membership category, exchange fees and clearing fees for your expected volume. Reply or click accept to go ahead.\n\n{company}"
-  }
- },
- {
-  "module_key": "scheduler",
-  "kind": "email",
-  "key": "confirmed",
-  "title": "Membership call confirmed",
-  "body": {
-   "subject": "Your membership call is booked for {date}",
-   "body": "Hello {name},\n\nYour membership call is booked for {date} at {time}. It helps if you can share which contracts and volumes you expect to trade.\n\nAdd it to your calendar with the link below. To change the time, use the same link.\n\n{company}"
-  }
- },
- {
-  "module_key": "scheduler",
-  "kind": "email",
-  "key": "no_show",
-  "title": "Missed membership call",
-  "body": {
-   "subject": "We missed you today",
-   "body": "Hello {name},\n\nWe had your membership call booked for {time} today but could not connect with you.\n\nWould you like to book another time? Reply and we will find a slot that works.\n\n{company}"
-  }
- },
- {
-  "module_key": "scheduler",
-  "kind": "email",
-  "key": "recall",
-  "title": "Time to book again",
-  "body": {
-   "subject": "Time to book your next {service}",
-   "body": "Dear {name},\n\nIt is time to book your next {service}. A regular membership review keeps your position limits, clearing setup and delivery points up to date.\n\nPick a time that suits you here: {link}\n\n{company}"
-  }
- },
- {
-  "module_key": "scheduler",
-  "kind": "email",
-  "key": "reminder",
-  "title": "Membership call reminder email",
-  "body": {
-   "subject": "Reminder: {service} on {date}",
-   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. It helps if you can share which contracts and volumes you expect to trade.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
-  }
- },
- {
-  "module_key": "scheduler",
-  "kind": "sms",
-  "key": "reminder_24h",
-  "title": "Reminder 24 hours before",
-  "body": {
-   "body": "{company}: your membership call is tomorrow at {time}. Reply C to confirm or R to rearrange."
-  }
- },
- {
-  "module_key": "scheduler",
-  "kind": "sms",
-  "key": "reminder_2h",
-  "title": "Reminder 2 hours before",
-  "body": {
-   "body": "{company}: speaking with you at {time} today for your membership call."
-  }
- },
- {
-  "module_key": "contracts",
-  "kind": "sms",
-  "key": "pack_message",
-  "title": "Contract confirmation",
-  "body": {
-   "body": "{company}: we confirm {quantity} at {price}, shipment {period}. The written contract {contract_no} follows for signature."
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "send_delivery_notices",
-  "title": "Send: delivery notice",
-  "body": {
-   "subject": "Delivery notice from {company}",
-   "body": "Hello {name},\n\nHere are the details of the delivery notice on your position.\n\nMember: {f:member}\nCommodity: {f:commodity}\nDelivery point: {f:delivery_point}\nNotice: {f:notice}\nLots: {f:lots}\n\nPlease check the delivery point and number of lots. If anything is wrong, contact the delivery desk before the notice deadline.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "send_position_limits",
-  "title": "Send: position limit breach notice",
-  "body": {
-   "subject": "Position limit breach notice from {company}",
-   "body": "Hello {name},\n\nYour position in the contract below went over the permitted limit. The details are below.\n\nMember: {f:member}\nContract: {f:contract}\nDate: {f:date}\nLots over limit: {f:lots}\n\nPlease reduce the position or tell us about any exemption that applies. Reply today so we can record your response.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "send_warehouse_receipts",
-  "title": "Send: warehouse receipt details",
-  "body": {
-   "subject": "Your warehouse receipt from {company}",
-   "body": "Hello {name},\n\nHere are the details of the warehouse receipt issued for your commodity.\n\nReceipt number: {f:receipt_no}\nCommodity: {f:commodity}\nWarehouse: {f:warehouse}\nGrade: {f:grade}\nIssued on: {f:issued}\nQuantity tonnes: {f:quantity_tonnes}\n\nPlease keep this with your delivery records. If the grade, warehouse or quantity is wrong, reply and we will check it with the warehouse.\n\n{company}"
-  }
- }
 ]

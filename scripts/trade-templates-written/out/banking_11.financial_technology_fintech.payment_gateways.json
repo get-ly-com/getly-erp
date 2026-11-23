@@ -1,423 +1,423 @@
 [
- {
-  "key": "invoice_sent",
-  "body": {
-   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is ready and due on {due_date}. It covers your gateway fees for the period, as listed on the invoice.\n\nYou can pay online with the link below. If a line does not match your records, reply and we will check it.\n\n{company}",
-   "subject": "Invoice {invoice_no} from {company}"
+  {
+    "key": "invoice_sent",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Invoice sent",
+    "body": {
+      "subject": "Invoice {invoice_no} from {company}",
+      "body": "Hello {name}, Please find invoice {invoice_no} for {total}, due on {due_date}. You can pay online with the link below. Thank you for choosing {company}."
+    }
   },
-  "kind": "email",
-  "title": "Invoice sent",
-  "module_key": "accounting"
- },
- {
-  "key": "receipt",
-  "body": {
-   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. The balance on your merchant account is now {balance}.\n\nKeep this email for your records.\n\n{company}",
-   "subject": "Payment received for invoice {invoice_no}"
+  {
+    "key": "receipt",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Payment receipt",
+    "body": {
+      "subject": "Thank you, payment received",
+      "body": "Hello {name}, We received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}."
+    }
   },
-  "kind": "email",
-  "title": "Payment receipt",
-  "module_key": "accounting"
- },
- {
-  "key": "reminder_1",
-  "body": {
-   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total} is due on {due_date}. It covers your gateway fees for the period, as listed on the invoice.\n\nIf you have already paid, thank you, and please ignore this.\n\n{company}",
-   "subject": "Reminder: invoice {invoice_no} is due"
+  {
+    "key": "reminder_1",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Payment reminder (friendly)",
+    "body": {
+      "subject": "Reminder: invoice {invoice_no} is due",
+      "body": "Hello {name}, A quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you and please ignore this."
+    }
   },
-  "kind": "email",
-  "title": "Payment reminder (friendly)",
-  "module_key": "accounting"
- },
- {
-  "key": "reminder_2",
-  "body": {
-   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today. If something on the invoice looks wrong, reply and tell us, and we will look at it before chasing again.\n\n{company}",
-   "subject": "Invoice {invoice_no} is now overdue"
+  {
+    "key": "reminder_2",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Payment reminder (overdue)",
+    "body": {
+      "subject": "Invoice {invoice_no} is now overdue",
+      "body": "Hello {name}, Invoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today or reply if there is a problem with the invoice."
+    }
   },
-  "kind": "email",
-  "title": "Payment reminder (overdue)",
-  "module_key": "accounting"
- },
- {
-  "key": "reminder_final",
-  "body": {
-   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}).\n\nIf it is not paid within 7 days, we will pause new payouts and changes to your account and may pass the debt to collection. If there is a problem we do not know about, reply now so we can sort it out first.\n\n{company}",
-   "subject": "Final notice: invoice {invoice_no}"
+  {
+    "key": "reminder_final",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Final notice",
+    "body": {
+      "subject": "Final notice: invoice {invoice_no}",
+      "body": "Hello {name}, We have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days we will pause further work and may pass the debt to collection."
+    }
   },
-  "kind": "email",
-  "title": "Final notice",
-  "module_key": "accounting"
- },
- {
-  "key": "common",
-  "body": {
-   "replies": [
-    "Thanks, I am looking into this now and will come back to you shortly.",
-    "Could you send your merchant ID and the transaction reference so I can check?",
-    "Sorry for the trouble with your payments. Here is what we will do: ...",
-    "Glad that is sorted. Is there anything else on your account I can help with?"
-   ]
+  {
+    "key": "common",
+    "module_key": "chat",
+    "kind": "canned",
+    "title": "Saved replies",
+    "body": {
+      "replies": [
+        "Thanks, I am looking into this now.",
+        "Could you send your subscription number so I can check?",
+        "Sorry for the trouble. Here is what we will do: ...",
+        "Glad that is sorted. Anything else?"
+      ]
+    }
   },
-  "kind": "canned",
-  "title": "Saved replies",
-  "module_key": "chat"
- },
- {
-  "key": "trade_faq",
-  "body": {
-   "replies": [
-    "What will it cost? Pricing depends on your monthly volume and card mix. We send you a written proposal.",
-    "Which platforms do you work with? [Your supported platforms]. If yours is not listed, ask us and we will check.",
-    "Does asking for pricing commit me to switching gateways? No. You get pricing for your volumes and card mix, and you switch only if it makes sense for you.",
-    "How quickly will I get my pricing? We send pricing [within 1 working day] after you share your monthly volume."
-   ]
+  {
+    "key": "trade_faq",
+    "module_key": "chat",
+    "kind": "canned",
+    "title": "Answers to common questions",
+    "body": {
+      "replies": [
+        "What will it cost? Pricing depends on volume. We send a proposal.",
+        "Which platforms? [Your supported platforms].",
+        "Does getting pricing commit me to switching gateways? No. You receive pricing for your volumes and card mix. You switch only if it makes sense for you.",
+        "How quickly will I get my pricing? We send pricing [within 1 working day] based on the monthly volume you share."
+      ]
+    }
   },
-  "kind": "canned",
-  "title": "Answers to common questions",
-  "module_key": "chat"
- },
- {
-  "key": "auto_reply",
-  "body": {
-   "body": "{company}: thanks for your message. Our merchant support team is offline now and will reply when we open at {open_time}."
+  {
+    "key": "auto_reply",
+    "module_key": "chat",
+    "kind": "sms",
+    "title": "Out-of-hours reply",
+    "body": {
+      "body": "Thanks for your message to {company}. We are closed now and will reply when we open at {open_time}."
+    }
   },
-  "kind": "sms",
-  "title": "Out-of-hours reply",
-  "module_key": "chat"
- },
- {
-  "key": "renewal_due",
-  "body": {
-   "body": "Hello {name},\n\nYour merchant agreement with {company} renews on {renewal_date}.\n\nIf you want to change anything before then, such as your payment methods, payout schedule or expected volume, reply to this email and we will go through it with you.\n\n{company}",
-   "subject": "Your agreement renews on {renewal_date}"
+  {
+    "key": "renewal_due",
+    "module_key": "contracts",
+    "kind": "email",
+    "title": "Renewal coming up",
+    "body": {
+      "subject": "Your agreement renews on {renewal_date}",
+      "body": "Hello {name}, Your agreement with {company} renews on {renewal_date}. Reply if you would like to change anything before then."
+    }
   },
-  "kind": "email",
-  "title": "Agreement renewal coming up",
-  "module_key": "contracts"
- },
- {
-  "key": "birthday",
-  "body": {
-   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. We hope you get some time away from the screen today.\n\n{company}",
-   "subject": "Happy birthday from {company}"
+  {
+    "key": "birthday",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Birthday greeting",
+    "body": {
+      "subject": "Happy birthday from {company}",
+      "body": "Hello {name}, Everyone at {company} wishes you a happy birthday."
+    }
   },
-  "kind": "email",
-  "title": "Birthday greeting",
-  "module_key": "crm"
- },
- {
-  "key": "review_ask",
-  "body": {
-   "body": "Hello {name},\n\nWould you take two minutes to write a short review of {company}? Tell other merchants how onboarding, checkout and payouts have gone for you.\n\nHonest reviews help businesses like yours decide, and they help us see what to fix.\n\n{company}",
-   "subject": "How has {company} been for you?"
+  {
+    "key": "review_ask",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Ask for a review",
+    "body": {
+      "subject": "How did we do?",
+      "body": "Hello {name}, Would you take a minute to tell others about your experience with {company}? It helps a small business a lot."
+    }
   },
-  "kind": "email",
-  "title": "Ask for a review",
-  "module_key": "crm"
- },
- {
-  "key": "send_aml_alerts",
-  "body": {
-   "body": "Hello {name},\n\nOur monitoring raised an anti-money laundering alert on your merchant account. Here are the details:\n\nAlert reference: {f:alert_ref}\nScenario: {f:scenario}\nOutcome: {f:outcome}\nRaised on: {f:raised}\nAmount: {f:amount}\n\nIf we need documents from you, we will say so in a separate email. If anything is not right, reply to this email and we will put it right.\n\n{company}",
-   "subject": "AML alert {f:alert_ref} on your account"
+  {
+    "key": "send_aml_alerts",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: aml alerts",
+    "body": {
+      "subject": "Your aml alerts details from {company}",
+      "body": "Hello {name}, Here are the details of your aml alerts with us: Alert reference: {f:alert_ref} Scenario: {f:scenario} Outcome: {f:outcome} Raised on: {f:raised} Amount: {f:amount} If anything is not right, reply to this email and we will put it right. {company}"
+    }
   },
-  "kind": "email",
-  "title": "Send: AML alert details",
-  "module_key": "crm"
- },
- {
-  "key": "send_chargeback_cases",
-  "body": {
-   "body": "Hello {name},\n\nA cardholder has disputed a payment. Here is where the chargeback stands:\n\nMerchant: {f:merchant}\nReason code: {f:reason_code}\nStage: {f:stage}\nWon: {f:won}\nDeadline: {f:deadline}\nAmount: {f:amount}\n\nTo fight it, send us your evidence (receipts, delivery proof, customer messages) before the deadline. If anything is not right, reply to this email and we will put it right.\n\n{company}",
-   "subject": "Chargeback update for {f:merchant}"
+  {
+    "key": "send_chargeback_cases",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: chargeback cases",
+    "body": {
+      "subject": "Your chargeback cases details from {company}",
+      "body": "Hello {name}, Here are the details of your chargeback cases with us: Merchant: {f:merchant} Reason code: {f:reason_code} Stage: {f:stage} Won: {f:won} Deadline: {f:deadline} Amount: {f:amount} If anything is not right, reply to this email and we will put it right. {company}"
+    }
   },
-  "kind": "email",
-  "title": "Send: chargeback case details",
-  "module_key": "crm"
- },
- {
-  "key": "send_merchant_onboarding",
-  "body": {
-   "body": "Hello {name},\n\nHere is a summary of your merchant account set-up so far:\n\nMerchant: {f:merchant}\nMCC: {f:mcc}\nRisk level: {f:risk_level}\nPCI SAQ: {f:pci_saq}\nGo-live date: {f:live}\nExpected monthly volume: {f:expected_monthly_volume}\n\nPlease check the expected volume and business category carefully, as they affect your limits. If anything is not right, reply to this email and we will put it right.\n\n{company}",
-   "subject": "Your merchant onboarding with {company}"
+  {
+    "key": "send_merchant_onboarding",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: merchant onboarding",
+    "body": {
+      "subject": "Your merchant onboarding details from {company}",
+      "body": "Hello {name}, Here are the details of your merchant onboarding with us: Merchant: {f:merchant} MCC: {f:mcc} Risk level: {f:risk_level} PCI SAQ: {f:pci_saq} Go-live date: {f:live} Expected monthly volume: {f:expected_monthly_volume} If anything is not right, reply to this email and we will put it right. {company}"
+    }
   },
-  "kind": "email",
-  "title": "Send: merchant onboarding details",
-  "module_key": "crm"
- },
- {
-  "key": "send_refund_requests",
-  "body": {
-   "body": "Hello {name},\n\nHere are the details of the refund on your account:\n\nMerchant: {f:merchant}\nTransaction ref: {f:transaction}\nType: {f:refund_type}\nRequested on: {f:requested}\nRefund amount: {f:amount}\n\nThe cardholder will see the money back on their card once their bank processes it. If anything is not right, reply to this email and we will put it right.\n\n{company}",
-   "subject": "Refund update for {f:merchant}"
+  {
+    "key": "send_refund_requests",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: refund processing",
+    "body": {
+      "subject": "Your refund processing details from {company}",
+      "body": "Hello {name}, Here are the details of your refund processing with us: Merchant: {f:merchant} Transaction ref: {f:transaction} Type: {f:refund_type} Requested on: {f:requested} Refund amount: {f:amount} If anything is not right, reply to this email and we will put it right. {company}"
+    }
   },
-  "kind": "email",
-  "title": "Send: refund details",
-  "module_key": "crm"
- },
- {
-  "key": "send_settlement_batches",
-  "body": {
-   "body": "Hello {name},\n\nHere is a summary of your latest settlement:\n\nMerchant: {f:merchant}\nSettled on: {f:settled}\nGross amount: {f:gross_amount}\nFees: {f:fees}\nNet amount: {f:net_amount}\n\nThe net amount is what we sent to your bank account. If anything is not right, reply to this email and we will put it right.\n\n{company}",
-   "subject": "Your settlement from {company}"
+  {
+    "key": "send_settlement_batches",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: settlement batches",
+    "body": {
+      "subject": "Your settlement batches details from {company}",
+      "body": "Hello {name}, Here are the details of your settlement batches with us: Merchant: {f:merchant} Settled on: {f:settled} Gross amount: {f:gross_amount} Fees: {f:fees} Net amount: {f:net_amount} If anything is not right, reply to this email and we will put it right. {company}"
+    }
   },
-  "kind": "email",
-  "title": "Send: settlement batch details",
-  "module_key": "crm"
- },
- {
-  "key": "send_stored_credential_consent",
-  "body": {
-   "body": "Hello {name},\n\nHere is the consent record for storing a card and taking recurring payments:\n\nMerchant: {f:merchant}\nCardholder or token reference: {f:cardholder_ref}\nMandate: {f:mandate}\nConsent captured on: {f:consent_captured}\nCancelled by cardholder: {f:cancelled}\nMandates: {f:mandates}\n\nKeep this with your records in case a cardholder disputes a recurring charge. If anything is not right, reply to this email and we will put it right.\n\n{company}",
-   "subject": "Card on file consent record from {company}"
+  {
+    "key": "send_stored_credential_consent",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: card on file and recurring consent",
+    "body": {
+      "subject": "Your card on file and recurring consent details from {company}",
+      "body": "Hello {name}, Here are the details of your card on file and recurring consent with us: Merchant: {f:merchant} Cardholder or token reference: {f:cardholder_ref} Mandate: {f:mandate} Consent captured on: {f:consent_captured} Cancelled by cardholder: {f:cancelled} Mandates: {f:mandates} If anything is not right, reply to this email and we will put it right. {company}"
+    }
   },
-  "kind": "email",
-  "title": "Send: card on file and recurring consent",
-  "module_key": "crm"
- },
- {
-  "key": "thank_you",
-  "body": {
-   "body": "Hello {name},\n\nThank you for choosing {company} for taking payments online. We hope your first payments and payouts have gone smoothly.\n\nIf anything is not working the way you expected, reply to this email and we will look at it.\n\n{company}",
-   "subject": "Thank you from {company}"
+  {
+    "key": "thank_you",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Thank you after Subscription",
+    "body": {
+      "subject": "Thank you from {company}",
+      "body": "Hello {name}, Thank you for your subscription. We hope everything was as you expected. Reply any time if not."
+    }
   },
-  "kind": "email",
-  "title": "Thank you after merchant sign-up",
-  "module_key": "crm"
- },
- {
-  "key": "trade_welcome",
-  "body": {
-   "body": "Hello {name},\n\nWe work with online shops and SaaS businesses. Tell us your monthly volume and we will send a pricing proposal.\n\nWhat you get with us:\n- The methods your buyers prefer: cards, wallets and [your local methods].\n- Fewer failed payments, with retries and routing rules.\n- A dashboard and reports that match payouts to orders.\n\nReply any time if you have a question.\n\n{company}",
-   "subject": "A checkout that takes the payments your buyers use"
+  {
+    "key": "trade_welcome",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Welcome, in your words",
+    "body": {
+      "subject": "Checkout that accepts the payment methods your customers use",
+      "body": "Hello {name}, For online shops and SaaS businesses. Get a pricing proposal based on your volume. What you get with us: - Methods your buyers prefer: Cards, wallets and [your local methods]. - Fewer failed payments: Retries and routing rules. - Dashboard and reports: Payouts reconciled to orders. Reply any time if you have a question. {company}"
+    }
   },
-  "kind": "email",
-  "title": "Welcome, in your words",
-  "module_key": "crm"
- },
- {
-  "key": "welcome",
-  "body": {
-   "body": "Dear {name},\n\nWelcome to {company}. Your merchant account is open. Next, connect your checkout using the integration guide in your dashboard, then run a test payment before you go live.\n\nKeep your login private. We will never ask for your password or one-time codes by email, text or phone.\n\n{company}",
-   "subject": "Welcome to {company}"
+  {
+    "key": "welcome",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Welcome new Customer",
+    "body": {
+      "subject": "Welcome to {company}",
+      "body": "Dear {name}, Welcome to {company}. Your account is open. Please keep your login private; we will never ask for your password or one-time codes."
+    }
   },
-  "kind": "email",
-  "title": "Welcome new merchant",
-  "module_key": "crm"
- },
- {
-  "key": "win_back",
-  "body": {
-   "body": "Hello {name},\n\nIt has been a while since you last processed payments with us. Your merchant account is still there. Since then we have added [new payment methods or features], and your dashboard and reports work as before.\n\nIf you would like to pick things up again, reply and we will help you get going.\n\n{company}",
-   "subject": "It has been a while, {name}"
+  {
+    "key": "win_back",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Win back a lapsed Customer",
+    "body": {
+      "subject": "We miss you at {company}",
+      "body": "Hello {name}, It has been a while since your last subscription. Here is what is new, and we would love to see you again."
+    }
   },
-  "kind": "email",
-  "title": "Win back a lapsed merchant",
-  "module_key": "crm"
- },
- {
-  "key": "thank_you_sms",
-  "body": {
-   "body": "{company}: thanks for choosing us for your checkout payments, {name}. Reply here if you need anything."
+  {
+    "key": "thank_you_sms",
+    "module_key": "crm",
+    "kind": "sms",
+    "title": "Thank-you text",
+    "body": {
+      "body": "Thanks for your subscription with {company}, {name}. Reply here if you need anything."
+    }
   },
-  "kind": "sms",
-  "title": "Thank-you text",
-  "module_key": "crm"
- },
- {
-  "key": "first_touch",
-  "body": {
-   "body": "Hello {name},\n\nI noticed {reason}. {company} helps online shops and SaaS businesses accept cards, wallets and local payment methods at checkout, with fewer failed payments.\n\nWould a short call this week be useful to see if it fits?\n\n{company}",
-   "subject": "A quick idea for {lead_company}"
+  {
+    "key": "first_touch",
+    "module_key": "discovery",
+    "kind": "email",
+    "title": "First touch to a lead",
+    "body": {
+      "subject": "A quick idea for {lead_company}",
+      "body": "Hello {name}, I noticed {reason}. {company} helps businesses like yours with this. Would a short call this week be useful?"
+    }
   },
-  "kind": "email",
-  "title": "First touch to a lead",
-  "module_key": "discovery"
- },
- {
-  "key": "follow_up",
-  "body": {
-   "body": "Hello {name},\n\nJust following up on my last note about your checkout and payment methods. If now is not the right time, reply and I will check back later.\n\n{company}",
-   "subject": "Following up"
+  {
+    "key": "follow_up",
+    "module_key": "discovery",
+    "kind": "email",
+    "title": "Lead follow-up",
+    "body": {
+      "subject": "Following up",
+      "body": "Hello {name}, Just following up on my last note. If now is not the right time, reply and I will check back later."
+    }
   },
-  "kind": "email",
-  "title": "Lead follow-up",
-  "module_key": "discovery"
- },
- {
-  "key": "instalment",
-  "body": {
-   "body": "{company}: your instalment of {amount} is due on {due_date}. Please make sure the funds are in your account."
+  {
+    "key": "instalment",
+    "module_key": "finance",
+    "kind": "sms",
+    "title": "Instalment reminder",
+    "body": {
+      "body": "{company}: your instalment of {amount} is due on {due_date}. Please keep funds in your account."
+    }
   },
-  "kind": "sms",
-  "title": "Instalment reminder",
-  "module_key": "finance"
- },
- {
-  "key": "newsletter",
-  "body": {
-   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nYour payouts, fees and reports are always in your dashboard.\n\n{company}",
-   "subject": "News from {company} this month"
+  {
+    "key": "newsletter",
+    "module_key": "marketing",
+    "kind": "email",
+    "title": "Monthly newsletter",
+    "body": {
+      "subject": "News from {company} this month",
+      "body": "Hello {name}, Here is what is new at {company} this month: {news}. See you soon."
+    }
   },
-  "kind": "email",
-  "title": "Monthly newsletter",
-  "module_key": "marketing"
- },
- {
-  "key": "offer",
-  "body": {
-   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Reply to this email if you would like to add this to your merchant account.\n\n{company}",
-   "subject": "{offer_title} at {company}"
+  {
+    "key": "offer",
+    "module_key": "marketing",
+    "kind": "email",
+    "title": "Seasonal offer",
+    "body": {
+      "subject": "{offer_title} at {company}",
+      "body": "Hello {name}, {offer_text} Offer ends {end_date}."
+    }
   },
-  "kind": "email",
-  "title": "Seasonal offer",
-  "module_key": "marketing"
- },
- {
-  "key": "offer_sms",
-  "body": {
-   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  {
+    "key": "offer_sms",
+    "module_key": "marketing",
+    "kind": "sms",
+    "title": "Offer text",
+    "body": {
+      "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+    }
   },
-  "kind": "sms",
-  "title": "Offer text",
-  "module_key": "marketing"
- },
- {
-  "key": "quote_follow",
-  "body": {
-   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. If your monthly volume or card mix is different from what we used, tell me and I will update it.\n\n{company}",
-   "subject": "Any questions about quote {quote_no}?"
+  {
+    "key": "quote_follow",
+    "module_key": "revenue",
+    "kind": "email",
+    "title": "Quote follow-up",
+    "body": {
+      "subject": "Any questions about your quote?",
+      "body": "Hello {name}, I wanted to check whether you had any questions about quote {quote_no}. Happy to adjust it to fit what you need."
+    }
   },
-  "kind": "email",
-  "title": "Quote follow-up",
-  "module_key": "revenue"
- },
- {
-  "key": "quote_sent",
-  "body": {
-   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached. It covers the rates and fees for the volume and payment methods you shared and is valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}",
-   "subject": "Your quote from {company}"
+  {
+    "key": "quote_sent",
+    "module_key": "revenue",
+    "kind": "email",
+    "title": "Quote sent",
+    "body": {
+      "subject": "Your quote from {company}",
+      "body": "Hello {name}, Thank you for asking. Your quote {quote_no} for {total} is attached and is valid until {valid_until}. Reply or click accept to go ahead."
+    }
   },
-  "kind": "email",
-  "title": "Quote sent",
-  "module_key": "revenue"
- },
- {
-  "key": "confirmed",
-  "body": {
-   "body": "Hello {name},\n\nYour integration call with {company} is booked for {date} at {time}. Please have your developer and your merchant ID to hand.\n\nAdd it to your calendar with the link below. To change the time, use the same link.\n\n{company}",
-   "subject": "Your integration call is booked for {date}"
+  {
+    "key": "confirmed",
+    "module_key": "scheduler",
+    "kind": "email",
+    "title": "Booking confirmed",
+    "body": {
+      "subject": "Your subscription is booked for {date}",
+      "body": "Hello {name}, Your subscription is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link."
+    }
   },
-  "kind": "email",
-  "title": "Integration call confirmed",
-  "module_key": "scheduler"
- },
- {
-  "key": "no_show",
-  "body": {
-   "body": "Hello {name},\n\nWe had your integration call booked for {time} today but could not reach you. Would you like to book another time? Reply and we will find one that works.\n\n{company}",
-   "subject": "We missed you today"
+  {
+    "key": "no_show",
+    "module_key": "scheduler",
+    "kind": "email",
+    "title": "Missed booking",
+    "body": {
+      "subject": "We missed you today",
+      "body": "Hello {name}, We had you booked for {time} today. Would you like to book another time?"
+    }
   },
-  "kind": "email",
-  "title": "Missed integration call",
-  "module_key": "scheduler"
- },
- {
-  "key": "recall",
-  "body": {
-   "body": "Dear {name},\n\nIt is time to book your next {service}. A regular review of your approval rates, fees and payment methods helps you spot problems early.\n\nBook a time that suits you here: {link}\n\n{company}",
-   "subject": "Time to book your next {service}"
+  {
+    "key": "recall",
+    "module_key": "scheduler",
+    "kind": "email",
+    "title": "Time to book again",
+    "body": {
+      "subject": "Time to book your next {service}",
+      "body": "Dear {name}, It is time to book your next {service}. Book a time that suits you here: {link} {company}"
+    }
   },
-  "kind": "email",
-  "title": "Time to book again",
-  "module_key": "scheduler"
- },
- {
-  "key": "reminder",
-  "body": {
-   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please have your developer and your merchant ID to hand.\n\nIf you need to change or cancel, reply to this email.\n\n{company}",
-   "subject": "Reminder: {service} on {date}"
+  {
+    "key": "reminder",
+    "module_key": "scheduler",
+    "kind": "email",
+    "title": "Appointment reminder email",
+    "body": {
+      "subject": "Reminder: {service} on {date}",
+      "body": "Dear {name}, This is a reminder of your {service} on {date} at {time}. If you need to change or cancel, please reply to this email. {company}"
+    }
   },
-  "kind": "email",
-  "title": "Appointment reminder email",
-  "module_key": "scheduler"
- },
- {
-  "key": "reminder_24h",
-  "body": {
-   "body": "{company}: your integration call is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  {
+    "key": "reminder_24h",
+    "module_key": "scheduler",
+    "kind": "sms",
+    "title": "Reminder 24 hours before",
+    "body": {
+      "body": "Reminder: your subscription with {company} is tomorrow at {time}. Reply C to confirm or R to rearrange."
+    }
   },
-  "kind": "sms",
-  "title": "Reminder 24 hours before",
-  "module_key": "scheduler"
- },
- {
-  "key": "reminder_2h",
-  "body": {
-   "body": "{company}: your integration call is at {time} today. Speak soon."
+  {
+    "key": "reminder_2h",
+    "module_key": "scheduler",
+    "kind": "sms",
+    "title": "Reminder 2 hours before",
+    "body": {
+      "body": "See you at {time} today at {company}."
+    }
   },
-  "kind": "sms",
-  "title": "Reminder 2 hours before",
-  "module_key": "scheduler"
- },
- {
-  "key": "cancel",
-  "body": {
-   "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. Payments stop on that date. Make sure your final payout has reached your bank and download any reports you need.\n\nWe are sorry to see you go. If you have a moment, reply and tell us why.\n\n{company}",
-   "subject": "Your plan has been cancelled"
+  {
+    "key": "cancel",
+    "module_key": "subscriptions",
+    "kind": "email",
+    "title": "Cancellation confirmed",
+    "body": {
+      "subject": "Your plan has been cancelled",
+      "body": "Hello {name}, Your {plan} plan ends on {end_date}. We are sorry to see you go; reply to tell us why if you have a moment."
+    }
   },
-  "kind": "email",
-  "title": "Cancellation confirmed",
-  "module_key": "subscriptions"
- },
- {
-  "key": "failed",
-  "body": {
-   "body": "Hello {name},\n\nYour payment for the {plan} plan did not go through. Please update your card so your merchant account stays in good standing.\n\nPlease update your card here: {link}\n\n{company}",
-   "subject": "We could not take your payment"
+  {
+    "key": "failed",
+    "module_key": "subscriptions",
+    "kind": "email",
+    "title": "Payment failed",
+    "body": {
+      "subject": "We could not take your payment",
+      "body": "Hello {name}, Your payment for {plan} did not go through. Please update your card here: {link}"
+    }
   },
-  "kind": "email",
-  "title": "Payment failed",
-  "module_key": "subscriptions"
- },
- {
-  "key": "plan_change",
-  "body": {
-   "body": "Hi {name},\n\nYour plan with {company} is now {plan} at {amount}. If this is not the change you expected, reply and we will check it.\n\nThank you for staying with us.\n\n{company}",
-   "subject": "Your {company} plan has changed"
+  {
+    "key": "plan_change",
+    "module_key": "subscriptions",
+    "kind": "email",
+    "title": "Plan changed",
+    "body": {
+      "subject": "Your {company} plan has changed",
+      "body": "Hi {name}, Your plan with {company} is now {plan} at {amount}. Thank you for staying with us."
+    }
   },
-  "kind": "email",
-  "title": "Plan changed",
-  "module_key": "subscriptions"
- },
- {
-  "key": "renewal",
-  "body": {
-   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. You do not need to do anything.\n\nIf you want to change plans first, reply to this email.\n\n{company}",
-   "subject": "Your plan renews on {renewal_date}"
+  {
+    "key": "renewal",
+    "module_key": "subscriptions",
+    "kind": "email",
+    "title": "Renewal notice",
+    "body": {
+      "subject": "Your plan renews on {renewal_date}",
+      "body": "Hello {name}, Your {plan} plan renews on {renewal_date} for {amount}. No action needed."
+    }
   },
-  "kind": "email",
-  "title": "Renewal notice",
-  "module_key": "subscriptions"
- },
- {
-  "key": "trial_ending",
-  "body": {
-   "body": "Hi {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it carries on at {amount}. You do not need to do anything to keep it.\n\nDuring the trial, use test mode to check your checkout and refunds end to end. If you would rather not continue, you can cancel before then.\n\n{company}",
-   "subject": "Your trial ends on {end_date}"
+  {
+    "key": "trial_ending",
+    "module_key": "subscriptions",
+    "kind": "email",
+    "title": "Trial ending",
+    "body": {
+      "subject": "Your trial ends on {end_date}",
+      "body": "Hi {name}, Your trial of {plan} with {company} ends on {end_date}. After that it carries on at {amount}. You do not need to do anything to keep it. If you would rather not continue, you can cancel before then."
+    }
   },
-  "kind": "email",
-  "title": "Trial ending",
-  "module_key": "subscriptions"
- },
- {
-  "key": "pack_message",
-  "body": {
-   "body": "{company}: your trial ends in {days} days. Pick a plan to keep your merchant account, transactions and reports."
-  },
-  "kind": "sms",
-  "title": "Trial ending text",
-  "module_key": "subscriptions"
- }
+  {
+    "key": "pack_message",
+    "module_key": "subscriptions",
+    "kind": "sms",
+    "title": "Trial ending",
+    "body": {
+      "body": "{company}: your trial ends in {days} days. Pick a plan to keep your data."
+    }
+  }
 ]

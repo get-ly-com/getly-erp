@@ -1,341 +1,341 @@
 [
   {
-    "module_key": "accounting",
-    "kind": "email",
     "key": "invoice_sent",
-    "title": "Invoice for your decorating",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Invoice sent",
     "body": {
-      "subject": "Invoice {invoice_no} for your decorating",
-      "body": "Hello {name},\n\nThank you for having us. Invoice {invoice_no} for {total} is attached and is due by {due_date}. It lists the prep, paint and labour.\n\nYou can pay online with the link below.\n\nThanks,\n{company}"
+      "subject": "Invoice {invoice_no} from {company}",
+      "body": "Hello {name}, Please find invoice {invoice_no} for {total}, due on {due_date}. You can pay online with the link below. Thank you for choosing {company}."
     }
   },
   {
-    "module_key": "accounting",
-    "kind": "email",
     "key": "receipt",
-    "title": "Payment received",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Payment receipt",
     "body": {
-      "subject": "Payment received, thank you",
-      "body": "Hello {name},\n\nWe received your payment of {amount} on {date} for invoice {invoice_no}. Your balance with us is now {balance}.\n\nKeep it for your records."
+      "subject": "Thank you, payment received",
+      "body": "Hello {name}, We received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}."
     }
   },
   {
-    "module_key": "accounting",
-    "kind": "email",
     "key": "reminder_1",
-    "title": "Friendly payment reminder",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Payment reminder (friendly)",
     "body": {
-      "subject": "Invoice {invoice_no} is due soon",
-      "body": "Hello {name},\n\nJust a reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you, and please ignore this."
+      "subject": "Reminder: invoice {invoice_no} is due",
+      "body": "Hello {name}, A quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you and please ignore this."
     }
   },
   {
-    "module_key": "accounting",
-    "kind": "email",
     "key": "reminder_2",
-    "title": "Overdue payment reminder",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Payment reminder (overdue)",
     "body": {
-      "subject": "Invoice {invoice_no} is overdue",
-      "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today. If something about the job or the invoice is not right, reply and tell me so we can sort it."
+      "subject": "Invoice {invoice_no} is now overdue",
+      "body": "Hello {name}, Invoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today or reply if there is a problem with the invoice."
     }
   },
   {
+    "key": "reminder_final",
     "module_key": "accounting",
     "kind": "email",
-    "key": "reminder_final",
-    "title": "Final payment notice",
+    "title": "Final notice",
     "body": {
       "subject": "Final notice: invoice {invoice_no}",
-      "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days, we will pause any further work and may pass the debt to collection.\n\nIf there is a problem, reply now and we can talk it through."
+      "body": "Hello {name}, We have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days we will pause further work and may pass the debt to collection."
     }
   },
   {
+    "key": "common",
     "module_key": "chat",
     "kind": "canned",
-    "key": "common",
     "title": "Saved replies",
     "body": {
       "replies": [
         "Thanks, I am looking into this now.",
-        "Could you send your job number or site address so I can check?",
-        "Sorry for the trouble. Here is what we will do: [what happens next].",
-        "Glad that is sorted. Is there anything else we can help with?"
+        "Could you send your job number so I can check?",
+        "Sorry for the trouble. Here is what we will do: ...",
+        "Glad that is sorted. Anything else?"
       ]
     }
   },
   {
+    "key": "trade_faq",
     "module_key": "chat",
     "kind": "canned",
-    "key": "trade_faq",
     "title": "Answers to common questions",
     "body": {
       "replies": [
-        "Do you supply the paint? Yes, or we can use paint you have chosen.",
-        "How long will it take? It depends on the rooms. Your quote sets out the timing.",
-        "Do you paint outside? Yes, when the weather allows.",
-        "Which areas do you cover? We decorate homes and businesses across [your area]."
+        "Do you supply paint? Yes, or we use yours.",
+        "How long will it take? Depends on rooms. Your quote includes timing.",
+        "Do you paint outside? Yes, weather permitting.",
+        "Where do you decorate? We paint homes and businesses across [your area]."
       ]
     }
   },
   {
+    "key": "auto_reply",
     "module_key": "chat",
     "kind": "sms",
-    "key": "auto_reply",
     "title": "Out-of-hours reply",
     "body": {
       "body": "Thanks for your message to {company}. We are closed now and will reply when we open at {open_time}."
     }
   },
   {
+    "key": "renewal_due",
     "module_key": "contracts",
     "kind": "email",
-    "key": "renewal_due",
-    "title": "Agreement renewal coming up",
+    "title": "Renewal coming up",
     "body": {
       "subject": "Your agreement renews on {renewal_date}",
-      "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}. If you want to change anything before then, just reply to this email."
+      "body": "Hello {name}, Your agreement with {company} renews on {renewal_date}. Reply if you would like to change anything before then."
     }
   },
   {
+    "key": "birthday",
     "module_key": "crm",
     "kind": "email",
-    "key": "birthday",
     "title": "Birthday greeting",
     "body": {
       "subject": "Happy birthday from {company}",
-      "body": "Hello {name},\n\nEveryone at {company} wishes you a very happy birthday. We hope you have a good day."
+      "body": "Hello {name}, Everyone at {company} wishes you a happy birthday."
     }
   },
   {
+    "key": "review_ask",
     "module_key": "crm",
     "kind": "email",
-    "key": "review_ask",
     "title": "Ask for a review",
     "body": {
-      "subject": "How did we do on your decorating?",
-      "body": "Hello {name},\n\nIf you were happy with the decorating, would you take a minute to leave us a review? Most of our work comes from word of mouth, so it helps a small firm like ours a lot.\n\nThank you,\n{company}"
+      "subject": "How did we do?",
+      "body": "Hello {name}, Would you take a minute to tell others about your experience with {company}? It helps a small business a lot."
     }
   },
   {
-    "module_key": "crm",
-    "kind": "email",
     "key": "send_painting_subcontracts",
-    "title": "Painting contract summary",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: painting subcontracts",
     "body": {
-      "subject": "Your painting contract summary from {company}",
-      "body": "Hello {name},\n\nHere is a summary of the painting contract we hold with you.\n\nClient or main contractor: {f:party}\nAgreement type: {f:agreement_type}\nTotal value: {f:total_value}\nEffective from: {f:effective_from}\nExpiry date: {f:expires_on}\nBreak notice: {f:break_notice}\nSigned copy held: {f:signed_copy}\nService levels: {f:service_levels}\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}"
+      "subject": "Your painting subcontracts details from {company}",
+      "body": "Hello {name}, Here are the details of your painting subcontracts with us: Client or main contractor: {f:party} Agreement type: {f:agreement_type} Total value: {f:total_value} Effective from: {f:effective_from} Expiry date: {f:expires_on} Break notice: {f:break_notice} Signed copy held: {f:signed_copy} Service levels: {f:service_levels} If anything is not right, reply to this email and we will put it right. {company}"
     }
   },
   {
+    "key": "thank_you",
     "module_key": "crm",
     "kind": "email",
-    "key": "thank_you",
-    "title": "Thank you after the job",
+    "title": "Thank you after Job",
     "body": {
       "subject": "Thank you from {company}",
-      "body": "Hello {name},\n\nThank you for choosing us for your decorating. I hope everything is as you wanted. If anything is not right, reply to this email and we will sort it."
+      "body": "Hello {name}, Thank you for your job. We hope everything was as you expected. Reply any time if not."
     }
   },
   {
+    "key": "trade_welcome",
     "module_key": "crm",
     "kind": "email",
-    "key": "trade_welcome",
     "title": "Welcome, in your words",
     "body": {
-      "subject": "Sharp lines, good prep and no mess left behind",
-      "body": "Hello {name},\n\nThanks for getting in touch. Book a free visit and we will send a written quote with the prep included.\n\nWhat you can expect:\n- Filling, sanding and priming done properly.\n- Floors and furniture covered while we work.\n- Edges cut in by hand.\n\nReply any time with a question.\n\n{company}"
+      "subject": "Fresh walls with sharp lines and no mess left behind",
+      "body": "Hello {name}, For homeowners, landlords and businesses. Book a free visit and get a written quote that includes prep. What you get with us: - Prep done properly: Filling, sanding and priming included. - Rooms protected: Floors and furniture covered. - Clean lines: Edges cut in by hand. Reply any time if you have a question. {company}"
     }
   },
   {
+    "key": "welcome",
     "module_key": "crm",
     "kind": "email",
-    "key": "welcome",
-    "title": "Welcome a new customer",
+    "title": "Welcome new Customer",
     "body": {
       "subject": "Welcome to {company}",
-      "body": "Hello {name},\n\nThank you for choosing {company}. I have attached the name of your project lead, the programme and how we handle any changes (variations) along the way.\n\nIf you have a question at any point, reply to this email."
+      "body": "Hello {name}, Thank you for choosing {company}. Your project lead, programme and how we handle variations are attached."
     }
   },
   {
+    "key": "win_back",
     "module_key": "crm",
     "kind": "email",
-    "key": "win_back",
-    "title": "Win back a past customer",
+    "title": "Win back a lapsed Customer",
     "body": {
-      "subject": "Anything we can help with at {company}?",
-      "body": "Hello {name},\n\nIt has been a while since your last job with us. If you have any decorating coming up, reply to this email and I will get you booked in or send a quote."
+      "subject": "We miss you at {company}",
+      "body": "Hello {name}, It has been a while since your last job. Here is what is new, and we would love to see you again."
     }
   },
   {
+    "key": "thank_you_sms",
     "module_key": "crm",
     "kind": "sms",
-    "key": "thank_you_sms",
     "title": "Thank-you text",
     "body": {
-      "body": "{company}: thanks for your job, {name}. Reply here if you need anything."
+      "body": "Thanks for your job with {company}, {name}. Reply here if you need anything."
     }
   },
   {
+    "key": "first_touch",
     "module_key": "discovery",
     "kind": "email",
-    "key": "first_touch",
-    "title": "First message to a lead",
+    "title": "First touch to a lead",
     "body": {
       "subject": "A quick idea for {lead_company}",
-      "body": "Hello {name},\n\nI noticed {reason}. At {company} we handle decorating for firms like yours. Would a short call this week be useful?"
+      "body": "Hello {name}, I noticed {reason}. {company} helps businesses like yours with this. Would a short call this week be useful?"
     }
   },
   {
+    "key": "follow_up",
     "module_key": "discovery",
     "kind": "email",
-    "key": "follow_up",
     "title": "Lead follow-up",
     "body": {
       "subject": "Following up",
-      "body": "Hello {name},\n\nJust following up on my last note. If now is not the right time, reply and I will check back later."
+      "body": "Hello {name}, Just following up on my last note. If now is not the right time, reply and I will check back later."
     }
   },
   {
-    "module_key": "field",
-    "kind": "sms",
     "key": "arrived",
-    "title": "Decorator arrived",
+    "module_key": "field",
+    "kind": "sms",
+    "title": "Technician arrived",
     "body": {
-      "body": "{company}: {technician} has arrived at your property for your job."
+      "body": "{company}: {technician} has arrived for your job."
     }
   },
   {
-    "module_key": "field",
-    "kind": "sms",
     "key": "done",
-    "title": "Job finished, rate us",
+    "module_key": "field",
+    "kind": "sms",
+    "title": "Job done, rate us",
     "body": {
-      "body": "{company}: your job is finished. Thank you, {name}. How did we do? {link}"
+      "body": "{company}: your job is done. Thank you, {name}. How did we do? {link}"
     }
   },
   {
+    "key": "on_way",
     "module_key": "field",
     "kind": "sms",
-    "key": "on_way",
     "title": "Crew on the way",
     "body": {
-      "body": "{company}: our decorators are on the way to your property and should arrive around {eta}."
+      "body": "{company}: our crew is on the way to site and should arrive around {eta}."
     }
   },
   {
+    "key": "pack_message",
     "module_key": "field",
     "kind": "sms",
-    "key": "pack_message",
-    "title": "Quote follow-up text",
+    "title": "Quote follow-up",
     "body": {
-      "body": "{company}: did you get a chance to look at our quote for {job}? Reply with any questions."
+      "body": "{company}: did you get a chance to look at our quote for {job}?"
     }
   },
   {
+    "key": "newsletter",
     "module_key": "marketing",
     "kind": "email",
-    "key": "newsletter",
     "title": "Monthly newsletter",
     "body": {
       "subject": "News from {company} this month",
-      "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf you have any decorating coming up, just reply."
+      "body": "Hello {name}, Here is what is new at {company} this month: {news}. See you soon."
     }
   },
   {
+    "key": "offer",
     "module_key": "marketing",
     "kind": "email",
-    "key": "offer",
     "title": "Seasonal offer",
     "body": {
       "subject": "{offer_title} at {company}",
-      "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Reply to this email to book."
+      "body": "Hello {name}, {offer_text} Offer ends {end_date}."
     }
   },
   {
+    "key": "offer_sms",
     "module_key": "marketing",
     "kind": "sms",
-    "key": "offer_sms",
     "title": "Offer text",
     "body": {
       "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
     }
   },
   {
+    "key": "quote_follow",
     "module_key": "revenue",
     "kind": "email",
-    "key": "quote_follow",
     "title": "Quote follow-up",
     "body": {
       "subject": "Any questions about your quote?",
-      "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. If you need the scope changed, tell me and I will update it."
+      "body": "Hello {name}, I wanted to check whether you had any questions about quote {quote_no}. Happy to adjust it to fit what you need."
     }
   },
   {
+    "key": "quote_sent",
     "module_key": "revenue",
     "kind": "email",
-    "key": "quote_sent",
     "title": "Quote sent",
     "body": {
-      "subject": "Your quote for decorating from {company}",
-      "body": "Hello {name},\n\nThanks for asking us to quote. Quote {quote_no} for {total} is attached and is valid until {valid_until}. It sets out what is included.\n\nTo go ahead, reply to this email or click accept."
+      "subject": "Your quote from {company}",
+      "body": "Hello {name}, Thank you for asking. Your quote {quote_no} for {total} is attached and is valid until {valid_until}. Reply or click accept to go ahead."
     }
   },
   {
+    "key": "confirmed",
     "module_key": "scheduler",
     "kind": "email",
-    "key": "confirmed",
-    "title": "Job booked",
+    "title": "Booking confirmed",
     "body": {
       "subject": "Your job is booked for {date}",
-      "body": "Hello {name},\n\nYour job is booked for {date} at {time}. Add it to your calendar with the link below. If you need to move it, use the same link."
+      "body": "Hello {name}, Your job is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link."
     }
   },
   {
+    "key": "no_show",
     "module_key": "scheduler",
     "kind": "email",
-    "key": "no_show",
-    "title": "Missed visit",
+    "title": "Missed booking",
     "body": {
       "subject": "We missed you today",
-      "body": "Hello {name},\n\nWe came for your job at {time} today but could not get in. Reply with a day that suits and we will book you in again."
+      "body": "Hello {name}, We had you booked for {time} today. Would you like to book another time?"
     }
   },
   {
+    "key": "recall",
     "module_key": "scheduler",
     "kind": "email",
-    "key": "recall",
     "title": "Time to book again",
     "body": {
       "subject": "Time to book your next {service}",
-      "body": "Dear {name},\n\nIt is time to book your next {service}. Pick a time that suits you here: {link}\n\n{company}"
+      "body": "Dear {name}, It is time to book your next {service}. Book a time that suits you here: {link} {company}"
     }
   },
   {
+    "key": "reminder",
     "module_key": "scheduler",
     "kind": "email",
-    "key": "reminder",
-    "title": "Visit reminder email",
+    "title": "Appointment reminder email",
     "body": {
       "subject": "Reminder: {service} on {date}",
-      "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please make sure we can get access on the day.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+      "body": "Dear {name}, This is a reminder of your {service} on {date} at {time}. If you need to change or cancel, please reply to this email. {company}"
     }
   },
   {
+    "key": "reminder_24h",
     "module_key": "scheduler",
     "kind": "sms",
-    "key": "reminder_24h",
     "title": "Reminder 24 hours before",
     "body": {
-      "body": "{company}: your job is tomorrow at {time}. Reply C to confirm or R to rearrange."
+      "body": "Reminder: your job with {company} is tomorrow at {time}. Reply C to confirm or R to rearrange."
     }
   },
   {
+    "key": "reminder_2h",
     "module_key": "scheduler",
     "kind": "sms",
-    "key": "reminder_2h",
     "title": "Reminder 2 hours before",
     "body": {
-      "body": "{company}: see you at {time} today."
+      "body": "See you at {time} today at {company}."
     }
   }
 ]

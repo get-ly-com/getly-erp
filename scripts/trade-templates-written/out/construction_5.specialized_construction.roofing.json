@@ -1,391 +1,391 @@
 [
   {
-    "module_key": "accounting",
-    "kind": "email",
     "key": "invoice_sent",
-    "title": "Invoice for your roof work",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Invoice sent",
     "body": {
-      "subject": "Invoice {invoice_no} for your roof work",
-      "body": "Hello {name},\n\nThank you for having us. Invoice {invoice_no} for {total} is attached and is due by {due_date}. It lists the materials, labour and any scaffold.\n\nYou can pay online with the link below.\n\nThanks,\n{company}"
+      "subject": "Invoice {invoice_no} from {company}",
+      "body": "Hello {name}, Please find invoice {invoice_no} for {total}, due on {due_date}. You can pay online with the link below. Thank you for choosing {company}."
     }
   },
   {
-    "module_key": "accounting",
-    "kind": "email",
     "key": "receipt",
-    "title": "Payment received",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Payment receipt",
     "body": {
-      "subject": "Payment received, thank you",
-      "body": "Hello {name},\n\nWe received your payment of {amount} on {date} for invoice {invoice_no}. Your balance with us is now {balance}.\n\nKeep it with your roof guarantee."
+      "subject": "Thank you, payment received",
+      "body": "Hello {name}, We received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}."
     }
   },
   {
-    "module_key": "accounting",
-    "kind": "email",
     "key": "reminder_1",
-    "title": "Friendly payment reminder",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Payment reminder (friendly)",
     "body": {
-      "subject": "Invoice {invoice_no} is due soon",
-      "body": "Hello {name},\n\nJust a reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you, and please ignore this."
+      "subject": "Reminder: invoice {invoice_no} is due",
+      "body": "Hello {name}, A quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you and please ignore this."
     }
   },
   {
-    "module_key": "accounting",
-    "kind": "email",
     "key": "reminder_2",
-    "title": "Overdue payment reminder",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Payment reminder (overdue)",
     "body": {
-      "subject": "Invoice {invoice_no} is overdue",
-      "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today. If something about the job or the invoice is not right, reply and tell me so we can sort it."
+      "subject": "Invoice {invoice_no} is now overdue",
+      "body": "Hello {name}, Invoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today or reply if there is a problem with the invoice."
     }
   },
   {
+    "key": "reminder_final",
     "module_key": "accounting",
     "kind": "email",
-    "key": "reminder_final",
-    "title": "Final payment notice",
+    "title": "Final notice",
     "body": {
       "subject": "Final notice: invoice {invoice_no}",
-      "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days, we will pause any further work and may pass the debt to collection.\n\nIf there is a problem, reply now and we can talk it through."
+      "body": "Hello {name}, We have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days we will pause further work and may pass the debt to collection."
     }
   },
   {
+    "key": "common",
     "module_key": "chat",
     "kind": "canned",
-    "key": "common",
     "title": "Saved replies",
     "body": {
       "replies": [
         "Thanks, I am looking into this now.",
-        "Could you send your job number or site address so I can check?",
-        "Sorry for the trouble. Here is what we will do: [what happens next].",
-        "Glad that is sorted. Is there anything else we can help with?"
+        "Could you send your job number so I can check?",
+        "Sorry for the trouble. Here is what we will do: ...",
+        "Glad that is sorted. Anything else?"
       ]
     }
   },
   {
+    "key": "trade_faq",
     "module_key": "chat",
     "kind": "canned",
-    "key": "trade_faq",
     "title": "Answers to common questions",
     "body": {
       "replies": [
-        "Do you do flat roofs? Yes, as well as pitched roofs.",
+        "Do you do flat roofs? Yes.",
         "Can you fix a leak urgently? [your emergency cover]",
-        "Is the roof work guaranteed? Yes: [your warranty terms], set out in writing with your quote.",
-        "Which areas do you cover? We repair and replace roofs across [your area]."
+        "Is the roof work guaranteed? [your warranty terms], set out in writing with your quote.",
+        "Where do you repair roofs? We work across [your area]."
       ]
     }
   },
   {
+    "key": "auto_reply",
     "module_key": "chat",
     "kind": "sms",
-    "key": "auto_reply",
     "title": "Out-of-hours reply",
     "body": {
       "body": "Thanks for your message to {company}. We are closed now and will reply when we open at {open_time}."
     }
   },
   {
+    "key": "renewal_due",
     "module_key": "contracts",
     "kind": "email",
-    "key": "renewal_due",
-    "title": "Agreement renewal coming up",
+    "title": "Renewal coming up",
     "body": {
       "subject": "Your agreement renews on {renewal_date}",
-      "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}. If you want to change anything before then, just reply to this email."
+      "body": "Hello {name}, Your agreement with {company} renews on {renewal_date}. Reply if you would like to change anything before then."
     }
   },
   {
+    "key": "birthday",
     "module_key": "crm",
     "kind": "email",
-    "key": "birthday",
     "title": "Birthday greeting",
     "body": {
       "subject": "Happy birthday from {company}",
-      "body": "Hello {name},\n\nEveryone at {company} wishes you a very happy birthday. We hope you have a good day."
+      "body": "Hello {name}, Everyone at {company} wishes you a happy birthday."
     }
   },
   {
+    "key": "review_ask",
     "module_key": "crm",
     "kind": "email",
-    "key": "review_ask",
     "title": "Ask for a review",
     "body": {
-      "subject": "How did we do on your roof work?",
-      "body": "Hello {name},\n\nIf you were happy with the roof work, would you take a minute to leave us a review? Most of our work comes from word of mouth, so it helps a small firm like ours a lot.\n\nThank you,\n{company}"
+      "subject": "How did we do?",
+      "body": "Hello {name}, Would you take a minute to tell others about your experience with {company}? It helps a small business a lot."
     }
   },
   {
-    "module_key": "crm",
-    "kind": "email",
     "key": "send_customer_access_and_quote_acceptance",
-    "title": "Access and quote acceptance record",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: customer access and quote acceptance",
     "body": {
-      "subject": "Your access and quote record from {company}",
-      "body": "Hello {name},\n\nHere is what we have on record for site access and your acceptance of our quote.\n\nCustomer: {f:full_name}\nWhat for: {f:request_type}\nDate given: {f:given_on}\nConsent status: {f:consent_status}\nPeople covered: {f:people_covered}\nChannel: {f:channel}\nExpires on: {f:expires_on}\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}"
+      "subject": "Your customer access and quote acceptance details from {company}",
+      "body": "Hello {name}, Here are the details of your customer access and quote acceptance with us: Customer: {f:full_name} What for: {f:request_type} Date given: {f:given_on} Consent status: {f:consent_status} People covered: {f:people_covered} Channel: {f:channel} Expires on: {f:expires_on} If anything is not right, reply to this email and we will put it right. {company}"
     }
   },
   {
-    "module_key": "crm",
-    "kind": "email",
     "key": "send_flood_and_leak_test",
-    "title": "Flood and leak test result",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: flood and leak test",
     "body": {
-      "subject": "Your roof leak test result from {company}",
-      "body": "Hello {name},\n\nHere is the result of the flood and leak test on your roof.\n\nZone: {f:zone}\nMethod: {f:method}\nArea tested (sq m): {f:area_tested_sqm}\nLeaks found: {f:leaks_found}\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}"
+      "subject": "Your flood and leak test details from {company}",
+      "body": "Hello {name}, Here are the details of your flood and leak test with us: Zone: {f:zone} Method: {f:method} Area tested (m^2): {f:area_tested_sqm} Leaks found: {f:leaks_found} If anything is not right, reply to this email and we will put it right. {company}"
     }
   },
   {
-    "module_key": "crm",
-    "kind": "email",
     "key": "send_leak_callbacks",
-    "title": "Leak callback record",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: leak callbacks",
     "body": {
-      "subject": "Your leak callback record from {company}",
-      "body": "Hello {name},\n\nHere is our record of the leak you reported and the repair.\n\nCustomer: {f:customer}\nDate reported: {f:reported}\nCause found: {f:cause}\nGuarantee claim: {f:guarantee_claim}\nRepair cost: {f:cost}\nClosed: {f:closed}\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}"
+      "subject": "Your leak callbacks details from {company}",
+      "body": "Hello {name}, Here are the details of your leak callbacks with us: Customer: {f:customer} Date reported: {f:reported} Cause found: {f:cause} Guarantee claim: {f:guarantee_claim} Repair cost: {f:cost} Closed: {f:closed} If anything is not right, reply to this email and we will put it right. {company}"
     }
   },
   {
-    "module_key": "crm",
-    "kind": "email",
     "key": "send_roof_area_measurement",
-    "title": "Roof measurement",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: roof area measurement",
     "body": {
-      "subject": "Your roof measurement from {company}",
-      "body": "Hello {name},\n\nHere are the measurements we took of your roof for the quote.\n\nRoof reference: {f:roof_ref}\nType: {f:roof_type}\nArea (sq m): {f:area_sqm}\nPitch degrees: {f:pitch_deg}\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}"
+      "subject": "Your roof area measurement details from {company}",
+      "body": "Hello {name}, Here are the details of your roof area measurement with us: Roof reference: {f:roof_ref} Type: {f:roof_type} Area (m^2): {f:area_sqm} Pitch degrees: {f:pitch_deg} If anything is not right, reply to this email and we will put it right. {company}"
     }
   },
   {
-    "module_key": "crm",
-    "kind": "email",
     "key": "send_roofing_guarantees",
-    "title": "Roof guarantee details",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: roofing guarantees",
     "body": {
-      "subject": "Your roof guarantee from {company}",
-      "body": "Hello {name},\n\nHere are the details of the guarantee on your roof. Keep this somewhere safe.\n\nProperty: {f:property}\nSystem: {f:system}\nIssued on: {f:issued_on}\nGuarantee years: {f:years}\nInsurance backed: {f:insurer_backed}\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}"
+      "subject": "Your roofing guarantees details from {company}",
+      "body": "Hello {name}, Here are the details of your roofing guarantees with us: Property: {f:property} System: {f:system} Issued on: {f:issued_on} Guarantee years: {f:years} Insurance backed: {f:insurer_backed} If anything is not right, reply to this email and we will put it right. {company}"
     }
   },
   {
-    "module_key": "crm",
-    "kind": "email",
     "key": "send_survey_bookings",
-    "title": "Roof survey booking",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: roof survey bookings",
     "body": {
-      "subject": "Your roof survey booking with {company}",
-      "body": "Hello {name},\n\nHere are the details of your roof survey booking.\n\nCustomer: {f:customer}\nSurvey date: {f:booked_for}\nRoof type: {f:roof_type}\nReason: {f:reason}\nSurveys booked: {f:surveys}\nQuote sent: {f:quoted}\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}"
+      "subject": "Your roof survey bookings details from {company}",
+      "body": "Hello {name}, Here are the details of your roof survey bookings with us: Customer: {f:customer} Survey date: {f:booked_for} Roof type: {f:roof_type} Reason: {f:reason} Surveys booked: {f:surveys} Quote sent: {f:quoted} If anything is not right, reply to this email and we will put it right. {company}"
     }
   },
   {
+    "key": "thank_you",
     "module_key": "crm",
     "kind": "email",
-    "key": "thank_you",
-    "title": "Thank you after the job",
+    "title": "Thank you after Job",
     "body": {
       "subject": "Thank you from {company}",
-      "body": "Hello {name},\n\nThank you for choosing us for your roof work. I hope everything is as you wanted. If anything is not right, reply to this email and we will sort it."
+      "body": "Hello {name}, Thank you for your job. We hope everything was as you expected. Reply any time if not."
     }
   },
   {
+    "key": "trade_welcome",
     "module_key": "crm",
     "kind": "email",
-    "key": "trade_welcome",
     "title": "Welcome, in your words",
     "body": {
       "subject": "A dry roof you do not have to think about",
-      "body": "Hello {name},\n\nThanks for getting in touch. Book a free roof inspection and we will send photos and a quote.\n\nWhat you can expect:\n- Photos of your roof, so you see what we see.\n- Repair and replace options explained, with costs.\n- Old materials taken away and the site left clean.\n\nReply any time with a question.\n\n{company}"
+      "body": "Hello {name}, For homeowners, landlords and businesses. Book a free inspection and get photos and a quote. What you get with us: - Photos of your roof: See what we see before deciding. - Repair or replace explained: Options with costs. - Clean site: Old materials removed. Reply any time if you have a question. {company}"
     }
   },
   {
+    "key": "welcome",
     "module_key": "crm",
     "kind": "email",
-    "key": "welcome",
-    "title": "Welcome a new customer",
+    "title": "Welcome new Customer",
     "body": {
       "subject": "Welcome to {company}",
-      "body": "Hello {name},\n\nThank you for choosing {company}. I have attached the name of your project lead, the programme and how we handle any changes (variations) along the way.\n\nIf you have a question at any point, reply to this email."
+      "body": "Hello {name}, Thank you for choosing {company}. Your project lead, programme and how we handle variations are attached."
     }
   },
   {
+    "key": "win_back",
     "module_key": "crm",
     "kind": "email",
-    "key": "win_back",
-    "title": "Win back a past customer",
+    "title": "Win back a lapsed Customer",
     "body": {
-      "subject": "Anything we can help with at {company}?",
-      "body": "Hello {name},\n\nIt has been a while since your last job with us. If you have any roof work coming up, reply to this email and I will get you booked in or send a quote."
+      "subject": "We miss you at {company}",
+      "body": "Hello {name}, It has been a while since your last job. Here is what is new, and we would love to see you again."
     }
   },
   {
+    "key": "thank_you_sms",
     "module_key": "crm",
     "kind": "sms",
-    "key": "thank_you_sms",
     "title": "Thank-you text",
     "body": {
-      "body": "{company}: thanks for your job, {name}. Reply here if you need anything."
+      "body": "Thanks for your job with {company}, {name}. Reply here if you need anything."
     }
   },
   {
+    "key": "first_touch",
     "module_key": "discovery",
     "kind": "email",
-    "key": "first_touch",
-    "title": "First message to a lead",
+    "title": "First touch to a lead",
     "body": {
       "subject": "A quick idea for {lead_company}",
-      "body": "Hello {name},\n\nI noticed {reason}. At {company} we handle roof work for firms like yours. Would a short call this week be useful?"
+      "body": "Hello {name}, I noticed {reason}. {company} helps businesses like yours with this. Would a short call this week be useful?"
     }
   },
   {
+    "key": "follow_up",
     "module_key": "discovery",
     "kind": "email",
-    "key": "follow_up",
     "title": "Lead follow-up",
     "body": {
       "subject": "Following up",
-      "body": "Hello {name},\n\nJust following up on my last note. If now is not the right time, reply and I will check back later."
+      "body": "Hello {name}, Just following up on my last note. If now is not the right time, reply and I will check back later."
     }
   },
   {
-    "module_key": "field",
-    "kind": "sms",
     "key": "arrived",
-    "title": "Roofer arrived",
+    "module_key": "field",
+    "kind": "sms",
+    "title": "Technician arrived",
     "body": {
-      "body": "{company}: {technician} has arrived at your property for your job."
+      "body": "{company}: {technician} has arrived for your job."
     }
   },
   {
-    "module_key": "field",
-    "kind": "sms",
     "key": "done",
-    "title": "Job finished, rate us",
+    "module_key": "field",
+    "kind": "sms",
+    "title": "Job done, rate us",
     "body": {
-      "body": "{company}: your job is finished. Thank you, {name}. How did we do? {link}"
+      "body": "{company}: your job is done. Thank you, {name}. How did we do? {link}"
     }
   },
   {
+    "key": "on_way",
     "module_key": "field",
     "kind": "sms",
-    "key": "on_way",
     "title": "Crew on the way",
     "body": {
-      "body": "{company}: our roofers are on the way to your property and should arrive around {eta}."
+      "body": "{company}: our crew is on the way to site and should arrive around {eta}."
     }
   },
   {
+    "key": "pack_message",
     "module_key": "field",
     "kind": "sms",
-    "key": "pack_message",
-    "title": "Quote follow-up text",
+    "title": "Quote follow-up",
     "body": {
-      "body": "{company}: did you get a chance to look at our quote for {job}? Reply with any questions."
+      "body": "{company}: did you get a chance to look at our quote for {job}?"
     }
   },
   {
+    "key": "newsletter",
     "module_key": "marketing",
     "kind": "email",
-    "key": "newsletter",
     "title": "Monthly newsletter",
     "body": {
       "subject": "News from {company} this month",
-      "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf you have any roof work coming up, just reply."
+      "body": "Hello {name}, Here is what is new at {company} this month: {news}. See you soon."
     }
   },
   {
+    "key": "offer",
     "module_key": "marketing",
     "kind": "email",
-    "key": "offer",
     "title": "Seasonal offer",
     "body": {
       "subject": "{offer_title} at {company}",
-      "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Reply to this email to book."
+      "body": "Hello {name}, {offer_text} Offer ends {end_date}."
     }
   },
   {
+    "key": "offer_sms",
     "module_key": "marketing",
     "kind": "sms",
-    "key": "offer_sms",
     "title": "Offer text",
     "body": {
       "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
     }
   },
   {
+    "key": "quote_follow",
     "module_key": "revenue",
     "kind": "email",
-    "key": "quote_follow",
     "title": "Quote follow-up",
     "body": {
       "subject": "Any questions about your quote?",
-      "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. If you need the scope changed, tell me and I will update it."
+      "body": "Hello {name}, I wanted to check whether you had any questions about quote {quote_no}. Happy to adjust it to fit what you need."
     }
   },
   {
+    "key": "quote_sent",
     "module_key": "revenue",
     "kind": "email",
-    "key": "quote_sent",
     "title": "Quote sent",
     "body": {
-      "subject": "Your quote for roof work from {company}",
-      "body": "Hello {name},\n\nThanks for asking us to quote. Quote {quote_no} for {total} is attached and is valid until {valid_until}. It sets out what is included.\n\nTo go ahead, reply to this email or click accept."
+      "subject": "Your quote from {company}",
+      "body": "Hello {name}, Thank you for asking. Your quote {quote_no} for {total} is attached and is valid until {valid_until}. Reply or click accept to go ahead."
     }
   },
   {
+    "key": "confirmed",
     "module_key": "scheduler",
     "kind": "email",
-    "key": "confirmed",
-    "title": "Job booked",
+    "title": "Booking confirmed",
     "body": {
       "subject": "Your job is booked for {date}",
-      "body": "Hello {name},\n\nYour job is booked for {date} at {time}. Add it to your calendar with the link below. If you need to move it, use the same link."
+      "body": "Hello {name}, Your job is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link."
     }
   },
   {
+    "key": "no_show",
     "module_key": "scheduler",
     "kind": "email",
-    "key": "no_show",
-    "title": "Missed visit",
+    "title": "Missed booking",
     "body": {
       "subject": "We missed you today",
-      "body": "Hello {name},\n\nWe came for your job at {time} today but could not get in. Reply with a day that suits and we will book you in again."
+      "body": "Hello {name}, We had you booked for {time} today. Would you like to book another time?"
     }
   },
   {
+    "key": "recall",
     "module_key": "scheduler",
     "kind": "email",
-    "key": "recall",
     "title": "Time to book again",
     "body": {
       "subject": "Time to book your next {service}",
-      "body": "Dear {name},\n\nIt is time to book your next {service}. Pick a time that suits you here: {link}\n\n{company}"
+      "body": "Dear {name}, It is time to book your next {service}. Book a time that suits you here: {link} {company}"
     }
   },
   {
+    "key": "reminder",
     "module_key": "scheduler",
     "kind": "email",
-    "key": "reminder",
-    "title": "Visit reminder email",
+    "title": "Appointment reminder email",
     "body": {
       "subject": "Reminder: {service} on {date}",
-      "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please make sure we can get access on the day.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+      "body": "Dear {name}, This is a reminder of your {service} on {date} at {time}. If you need to change or cancel, please reply to this email. {company}"
     }
   },
   {
+    "key": "reminder_24h",
     "module_key": "scheduler",
     "kind": "sms",
-    "key": "reminder_24h",
     "title": "Reminder 24 hours before",
     "body": {
-      "body": "{company}: your job is tomorrow at {time}. Reply C to confirm or R to rearrange."
+      "body": "Reminder: your job with {company} is tomorrow at {time}. Reply C to confirm or R to rearrange."
     }
   },
   {
+    "key": "reminder_2h",
     "module_key": "scheduler",
     "kind": "sms",
-    "key": "reminder_2h",
     "title": "Reminder 2 hours before",
     "body": {
-      "body": "{company}: see you at {time} today."
+      "body": "See you at {time} today at {company}."
     }
   }
 ]

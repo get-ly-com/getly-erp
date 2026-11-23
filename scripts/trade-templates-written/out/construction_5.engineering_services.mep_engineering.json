@@ -1,363 +1,363 @@
 [
- {
-  "module_key": "accounting",
-  "kind": "email",
-  "key": "invoice_sent",
-  "title": "Fee invoice",
-  "body": {
-   "subject": "Invoice {invoice_no} from {company}",
-   "body": "Hello {name},\n\nPlease find invoice {invoice_no} for {total} for our MEP design, due on {due_date}.\nYou can pay online with the link below.\n\nThank you for working with {company}."
+  {
+    "key": "invoice_sent",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Invoice sent",
+    "body": {
+      "subject": "Invoice {invoice_no} from {company}",
+      "body": "Hello {name}, Please find invoice {invoice_no} for {total}, due on {due_date}. You can pay online with the link below. Thank you for choosing {company}."
+    }
+  },
+  {
+    "key": "receipt",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Payment receipt",
+    "body": {
+      "subject": "Thank you, payment received",
+      "body": "Hello {name}, We received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}."
+    }
+  },
+  {
+    "key": "reminder_1",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Payment reminder (friendly)",
+    "body": {
+      "subject": "Reminder: invoice {invoice_no} is due",
+      "body": "Hello {name}, A quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you and please ignore this."
+    }
+  },
+  {
+    "key": "reminder_2",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Payment reminder (overdue)",
+    "body": {
+      "subject": "Invoice {invoice_no} is now overdue",
+      "body": "Hello {name}, Invoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today or reply if there is a problem with the invoice."
+    }
+  },
+  {
+    "key": "reminder_final",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Final notice",
+    "body": {
+      "subject": "Final notice: invoice {invoice_no}",
+      "body": "Hello {name}, We have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days we will pause further work and may pass the debt to collection."
+    }
+  },
+  {
+    "key": "common",
+    "module_key": "chat",
+    "kind": "canned",
+    "title": "Saved replies",
+    "body": {
+      "replies": [
+        "Thanks, I am looking into this now.",
+        "Could you send your order number so I can check?",
+        "Sorry for the trouble. Here is what we will do: ...",
+        "Glad that is sorted. Anything else?"
+      ]
+    }
+  },
+  {
+    "key": "trade_faq",
+    "module_key": "chat",
+    "kind": "canned",
+    "title": "Answers to common questions",
+    "body": {
+      "replies": [
+        "Do you do fire and public health? Yes, within the MEP package.",
+        "Do you offer site support? Yes, during construction.",
+        "How do you price MEP design? [your fee approach], with each discipline shown so you can see the split.",
+        "Where are your MEP projects? We design building services across [your area]."
+      ]
+    }
+  },
+  {
+    "key": "auto_reply",
+    "module_key": "chat",
+    "kind": "sms",
+    "title": "Out-of-hours reply",
+    "body": {
+      "body": "Thanks for your message to {company}. We are closed now and will reply when we open at {open_time}."
+    }
+  },
+  {
+    "key": "renewal_due",
+    "module_key": "contracts",
+    "kind": "email",
+    "title": "Renewal coming up",
+    "body": {
+      "subject": "Your agreement renews on {renewal_date}",
+      "body": "Hello {name}, Your agreement with {company} renews on {renewal_date}. Reply if you would like to change anything before then."
+    }
+  },
+  {
+    "key": "birthday",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Birthday greeting",
+    "body": {
+      "subject": "Happy birthday from {company}",
+      "body": "Hello {name}, Everyone at {company} wishes you a happy birthday."
+    }
+  },
+  {
+    "key": "review_ask",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Ask for a review",
+    "body": {
+      "subject": "How did we do?",
+      "body": "Hello {name}, Would you take a minute to tell others about your experience with {company}? It helps a small business a lot."
+    }
+  },
+  {
+    "key": "send_builders_work_openings",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: builders work openings",
+    "body": {
+      "subject": "Your builders work openings details from {company}",
+      "body": "Hello {name}, Here are the details of your builders work openings with us: Opening reference: {f:opening_ref} Element: {f:element} Openings: {f:openings} Structurally approved: {f:approved} If anything is not right, reply to this email and we will put it right. {company}"
+    }
+  },
+  {
+    "key": "send_commissioning_management",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: commissioning management",
+    "body": {
+      "subject": "Your commissioning management details from {company}",
+      "body": "Hello {name}, Here are the details of your commissioning management with us: System: {f:system} Stage: {f:stage} Tests complete: {f:tests} Signed off: {f:signed} If anything is not right, reply to this email and we will put it right. {company}"
+    }
+  },
+  {
+    "key": "send_drawing_release_permissions",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: drawing release permissions",
+    "body": {
+      "subject": "Your drawing release permissions details from {company}",
+      "body": "Hello {name}, Here are the details of your drawing release permissions with us: Client: {f:subject_name} Record type: {f:record_type} Date signed: {f:signed_on} Consent status: {f:consent_status} Forms signed: {f:forms_signed} Method: {f:method} Renew by: {f:renew_by} If anything is not right, reply to this email and we will put it right. {company}"
+    }
+  },
+  {
+    "key": "send_mep_coordination_clashes",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: mep coordination clashes",
+    "body": {
+      "subject": "Your mep coordination clashes details from {company}",
+      "body": "Hello {name}, Here are the details of your mep coordination clashes with us: Zone: {f:zone} Disciplines: {f:disciplines} Clashes found: {f:clashes} Resolved: {f:resolved} If anything is not right, reply to this email and we will put it right. {company}"
+    }
+  },
+  {
+    "key": "send_services_riser_schedule",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: services riser schedule",
+    "body": {
+      "subject": "Your services riser schedule details from {company}",
+      "body": "Hello {name}, Here are the details of your services riser schedule with us: Riser: {f:riser} Services routed: {f:services} Spare space (%): {f:free_space_pct} Fire rated: {f:fire_rated} If anything is not right, reply to this email and we will put it right. {company}"
+    }
+  },
+  {
+    "key": "thank_you",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Thank you after Order",
+    "body": {
+      "subject": "Thank you from {company}",
+      "body": "Hello {name}, Thank you for your order. We hope everything was as you expected. Reply any time if not."
+    }
+  },
+  {
+    "key": "trade_welcome",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Welcome, in your words",
+    "body": {
+      "subject": "All your building services designed by one team",
+      "body": "Hello {name}, For developers, architects and contractors. Send your drawings and get a fee proposal for coordinated MEP design. What you get with us: - One coordinated package: Mechanical, electrical and plumbing designed together. - Space planned early: Risers and voids sized at concept. - Specs ready for tender: Clear documents contractors can price. Reply any time if you have a question. {company}"
+    }
+  },
+  {
+    "key": "welcome",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Welcome new Client",
+    "body": {
+      "subject": "Welcome to {company}",
+      "body": "Hello {name}, Thank you for choosing {company}. Your project lead, programme and how we handle variations are attached."
+    }
+  },
+  {
+    "key": "win_back",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Win back a lapsed Client",
+    "body": {
+      "subject": "We miss you at {company}",
+      "body": "Hello {name}, It has been a while since your last order. Here is what is new, and we would love to see you again."
+    }
+  },
+  {
+    "key": "thank_you_sms",
+    "module_key": "crm",
+    "kind": "sms",
+    "title": "Thank-you text",
+    "body": {
+      "body": "Thanks for your order with {company}, {name}. Reply here if you need anything."
+    }
+  },
+  {
+    "key": "first_touch",
+    "module_key": "discovery",
+    "kind": "email",
+    "title": "First touch to a lead",
+    "body": {
+      "subject": "A quick idea for {lead_company}",
+      "body": "Hello {name}, I noticed {reason}. {company} helps businesses like yours with this. Would a short call this week be useful?"
+    }
+  },
+  {
+    "key": "follow_up",
+    "module_key": "discovery",
+    "kind": "email",
+    "title": "Lead follow-up",
+    "body": {
+      "subject": "Following up",
+      "body": "Hello {name}, Just following up on my last note. If now is not the right time, reply and I will check back later."
+    }
+  },
+  {
+    "key": "on_way",
+    "module_key": "field",
+    "kind": "sms",
+    "title": "Crew on the way",
+    "body": {
+      "body": "{company}: our crew is on the way to site and should arrive around {eta}."
+    }
+  },
+  {
+    "key": "newsletter",
+    "module_key": "marketing",
+    "kind": "email",
+    "title": "Monthly newsletter",
+    "body": {
+      "subject": "News from {company} this month",
+      "body": "Hello {name}, Here is what is new at {company} this month: {news}. See you soon."
+    }
+  },
+  {
+    "key": "offer",
+    "module_key": "marketing",
+    "kind": "email",
+    "title": "Seasonal offer",
+    "body": {
+      "subject": "{offer_title} at {company}",
+      "body": "Hello {name}, {offer_text} Offer ends {end_date}."
+    }
+  },
+  {
+    "key": "offer_sms",
+    "module_key": "marketing",
+    "kind": "sms",
+    "title": "Offer text",
+    "body": {
+      "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+    }
+  },
+  {
+    "key": "pack_message",
+    "module_key": "projects",
+    "kind": "sms",
+    "title": "Drawing issue",
+    "body": {
+      "body": "{company}: revision {rev} of {drawing} is issued for {purpose}."
+    }
+  },
+  {
+    "key": "quote_follow",
+    "module_key": "revenue",
+    "kind": "email",
+    "title": "Quote follow-up",
+    "body": {
+      "subject": "Any questions about your quote?",
+      "body": "Hello {name}, I wanted to check whether you had any questions about quote {quote_no}. Happy to adjust it to fit what you need."
+    }
+  },
+  {
+    "key": "quote_sent",
+    "module_key": "revenue",
+    "kind": "email",
+    "title": "Quote sent",
+    "body": {
+      "subject": "Your quote from {company}",
+      "body": "Hello {name}, Thank you for asking. Your quote {quote_no} for {total} is attached and is valid until {valid_until}. Reply or click accept to go ahead."
+    }
+  },
+  {
+    "key": "confirmed",
+    "module_key": "scheduler",
+    "kind": "email",
+    "title": "Booking confirmed",
+    "body": {
+      "subject": "Your order is booked for {date}",
+      "body": "Hello {name}, Your order is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link."
+    }
+  },
+  {
+    "key": "no_show",
+    "module_key": "scheduler",
+    "kind": "email",
+    "title": "Missed booking",
+    "body": {
+      "subject": "We missed you today",
+      "body": "Hello {name}, We had you booked for {time} today. Would you like to book another time?"
+    }
+  },
+  {
+    "key": "recall",
+    "module_key": "scheduler",
+    "kind": "email",
+    "title": "Time to book again",
+    "body": {
+      "subject": "Time to book your next {service}",
+      "body": "Dear {name}, It is time to book your next {service}. Book a time that suits you here: {link} {company}"
+    }
+  },
+  {
+    "key": "reminder",
+    "module_key": "scheduler",
+    "kind": "email",
+    "title": "Appointment reminder email",
+    "body": {
+      "subject": "Reminder: {service} on {date}",
+      "body": "Dear {name}, This is a reminder of your {service} on {date} at {time}. If you need to change or cancel, please reply to this email. {company}"
+    }
+  },
+  {
+    "key": "reminder_24h",
+    "module_key": "scheduler",
+    "kind": "sms",
+    "title": "Reminder 24 hours before",
+    "body": {
+      "body": "Reminder: your order with {company} is tomorrow at {time}. Reply C to confirm or R to rearrange."
+    }
+  },
+  {
+    "key": "reminder_2h",
+    "module_key": "scheduler",
+    "kind": "sms",
+    "title": "Reminder 2 hours before",
+    "body": {
+      "body": "See you at {time} today at {company}."
+    }
   }
- },
- {
-  "module_key": "accounting",
-  "kind": "email",
-  "key": "receipt",
-  "title": "Payment received",
-  "body": {
-   "subject": "Payment received for invoice {invoice_no}",
-   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\n{company}"
-  }
- },
- {
-  "module_key": "accounting",
-  "kind": "email",
-  "key": "reminder_1",
-  "title": "Fee reminder (friendly)",
-  "body": {
-   "subject": "Invoice {invoice_no} is due on {due_date}",
-   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If your accounts team has already paid it, thank you and please ignore this."
-  }
- },
- {
-  "module_key": "accounting",
-  "kind": "email",
-  "key": "reminder_2",
-  "title": "Fee reminder (overdue)",
-  "body": {
-   "subject": "Invoice {invoice_no} is now overdue",
-   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please arrange payment today, or reply if anything on the invoice does not match the agreed scope."
-  }
- },
- {
-  "module_key": "accounting",
-  "kind": "email",
-  "key": "reminder_final",
-  "title": "Final notice on unpaid fees",
-  "body": {
-   "subject": "Final notice: invoice {invoice_no}",
-   "body": "Hello {name},\n\nWe have still not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days we will pause further MEP design on your project and may pass the debt to collection.\n\nIf there is a reason for the delay, please reply so we can talk it through."
-  }
- },
- {
-  "module_key": "chat",
-  "kind": "canned",
-  "key": "common",
-  "title": "Quick replies to clients",
-  "body": {
-   "replies": [
-    "Thanks, I am looking into this now and will come back to you.",
-    "Could you send the project name or our job reference so I can pull up the MEP drawings and schedules?",
-    "Sorry for the trouble. Here is what we will do: ...",
-    "Good, that is sorted. Is there anything else on the project we can help with?"
-   ]
-  }
- },
- {
-  "module_key": "chat",
-  "kind": "canned",
-  "key": "trade_faq",
-  "title": "Questions clients ask an MEP engineer",
-  "body": {
-   "replies": [
-    "Do you cover fire and public health? Yes, they are part of our MEP package.",
-    "Will you support us on site? Yes, through construction and commissioning.",
-    "How do you price MEP design? [your fee approach], with each discipline shown so you can see the split.",
-    "Where do you work? We design building services across [your area]."
-   ]
-  }
- },
- {
-  "module_key": "chat",
-  "kind": "sms",
-  "key": "auto_reply",
-  "title": "Office closed reply",
-  "body": {
-   "body": "{company}: thanks for your message. The office is closed now. An engineer will reply when we open at {open_time}."
-  }
- },
- {
-  "module_key": "contracts",
-  "kind": "email",
-  "key": "renewal_due",
-  "title": "Appointment renewing",
-  "body": {
-   "subject": "Your agreement renews on {renewal_date}",
-   "body": "Hello {name},\n\nYour agreement with {company} for MEP design renews on {renewal_date}. If the scope or the team needs to change, reply before then and we will update it."
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "birthday",
-  "title": "Birthday message",
-  "body": {
-   "subject": "Happy birthday from {company}",
-   "body": "Hello {name},\n\nEveryone in the team at {company} wishes you a happy birthday. We hope you get a good day."
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "review_ask",
-  "title": "Ask a client for a review",
-  "body": {
-   "subject": "Would you review our work?",
-   "body": "Hello {name},\n\nIf our MEP design helped your project, would you leave a short review? Clients read them when choosing an engineer, and it helps a small practice a lot.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "send_builders_work_openings",
-  "title": "Send: builders work openings",
-  "body": {
-   "subject": "Builders work openings for your project",
-   "body": "Hello {name},\n\nHere are the openings the services need in this element:\n\nOpening reference: {f:opening_ref}\nElement: {f:element}\nOpenings: {f:openings}\nStructurally approved: {f:approved}\n\nPlease do not form openings until the structural engineer has approved them.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "send_commissioning_management",
-  "title": "Send: commissioning progress",
-  "body": {
-   "subject": "Commissioning progress on your project",
-   "body": "Hello {name},\n\nHere is where commissioning stands for this system:\n\nSystem: {f:system}\nStage: {f:stage}\nTests complete: {f:tests}\nSigned off: {f:signed}\n\nSystems are only handed over once they are signed off. Reply if you need dates.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "send_drawing_release_permissions",
-  "title": "Send: drawing release permission",
-  "body": {
-   "subject": "Drawing release permission on file",
-   "body": "Hello {name},\n\nHere is the permission we hold to release your drawings:\n\nClient: {f:subject_name}\nRecord type: {f:record_type}\nDate signed: {f:signed_on}\nConsent status: {f:consent_status}\nForms signed: {f:forms_signed}\nMethod: {f:method}\nRenew by: {f:renew_by}\n\nIf you want to change who can receive the drawings, reply and we will update it.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "send_mep_coordination_clashes",
-  "title": "Send: coordination clashes",
-  "body": {
-   "subject": "MEP coordination clashes in your zone",
-   "body": "Hello {name},\n\nHere is the clash status for this zone:\n\nZone: {f:zone}\nDisciplines: {f:disciplines}\nClashes found: {f:clashes}\nResolved: {f:resolved}\n\nOpen clashes are discussed at the next coordination meeting. Reply if you need any resolved sooner.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "send_services_riser_schedule",
-  "title": "Send: riser schedule",
-  "body": {
-   "subject": "Riser schedule for your building",
-   "body": "Hello {name},\n\nHere is what runs in this riser and how much space is left:\n\nRiser: {f:riser}\nServices routed: {f:services}\nSpare space (%): {f:free_space_pct}\nFire rated: {f:fire_rated}\n\nIf you plan to add services later, tell us now so we can keep space for them.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "thank_you",
-  "title": "Thank you after a project",
-  "body": {
-   "subject": "Thank you from {company}",
-   "body": "Hello {name},\n\nThank you for asking {company} to carry out the MEP design. We hope the MEP drawings and schedules gave you what you needed. If anything needs a revision or a question answered, just reply."
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "trade_welcome",
-  "title": "Welcome, in your words",
-  "body": {
-   "subject": "All your building services designed by one team",
-   "body": "Hello {name},\n\nWe design mechanical, electrical and plumbing services for developers, architects and contractors. Send us your drawings and we will send a fee proposal.\n\nWhat you get with us:\n- One coordinated package: all services designed together by one team.\n- Space planned early: risers and voids sized at concept stage.\n- Specs ready for tender: clear documents your contractors can price.\n\nReply any time with a question.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "welcome",
-  "title": "Welcome a new client",
-  "body": {
-   "subject": "Welcome to {company}",
-   "body": "Hello {name},\n\nThank you for appointing {company}. Attached are your project lead, the programme and how we handle changes to the scope. Reply with any questions before we start."
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "win_back",
-  "title": "Check in with a past client",
-  "body": {
-   "subject": "Any new projects coming up?",
-   "body": "Hello {name},\n\nIt has been a while since we worked together. If you have a new project that needs MEP design, send over what you have and we will put a fee proposal together.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "sms",
-  "key": "thank_you_sms",
-  "title": "Thank-you text",
-  "body": {
-   "body": "{company}: thank you for the project, {name}. Reply here if you have any questions on the MEP drawings and schedules."
-  }
- },
- {
-  "module_key": "discovery",
-  "kind": "email",
-  "key": "first_touch",
-  "title": "First message to a lead",
-  "body": {
-   "subject": "A quick idea for {lead_company}",
-   "body": "Hello {name},\n\nI noticed {reason}. {company} provides MEP design for projects like this. Would a short call this week be useful?"
-  }
- },
- {
-  "module_key": "discovery",
-  "kind": "email",
-  "key": "follow_up",
-  "title": "Follow up a lead",
-  "body": {
-   "subject": "Following up on my note",
-   "body": "Hello {name},\n\nJust following up on my last email. If the timing is wrong, reply and I will check back when your next project is moving."
-  }
- },
- {
-  "module_key": "field",
-  "kind": "sms",
-  "key": "on_way",
-  "title": "Engineer on the way",
-  "body": {
-   "body": "{company}: your MEP engineer is on the way to site and should arrive around {eta}."
-  }
- },
- {
-  "module_key": "marketing",
-  "kind": "email",
-  "key": "newsletter",
-  "title": "Monthly client newsletter",
-  "body": {
-   "subject": "Project news from {company}",
-   "body": "Hello {name},\n\nHere is what has been happening at {company} this month: {news}.\n\nIf any of it is useful for a project you have coming up, just reply."
-  }
- },
- {
-  "module_key": "marketing",
-  "kind": "email",
-  "key": "offer",
-  "title": "Offer to clients",
-  "body": {
-   "subject": "{offer_title} at {company}",
-   "body": "Hello {name},\n\n{offer_text}\n\nThis runs until {end_date}. Reply if you would like to talk about a project."
-  }
- },
- {
-  "module_key": "marketing",
-  "kind": "sms",
-  "key": "offer_sms",
-  "title": "Offer text",
-  "body": {
-   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
-  }
- },
- {
-  "module_key": "projects",
-  "kind": "sms",
-  "key": "pack_message",
-  "title": "Drawing issued",
-  "body": {
-   "body": "{company}: revision {rev} of {drawing} is now issued for {purpose}. Please work from this revision."
-  }
- },
- {
-  "module_key": "revenue",
-  "kind": "email",
-  "key": "quote_follow",
-  "title": "Fee proposal follow-up",
-  "body": {
-   "subject": "Any questions on your fee proposal?",
-   "body": "Hello {name},\n\nI wanted to check whether you had any questions about fee proposal {quote_no}. If the scope needs to change, we can adjust it."
-  }
- },
- {
-  "module_key": "revenue",
-  "kind": "email",
-  "key": "quote_sent",
-  "title": "Fee proposal sent",
-  "body": {
-   "subject": "Your fee proposal from {company}",
-   "body": "Hello {name},\n\nThank you for sending the project details. Our fee proposal {quote_no} for {total} covers the MEP design and is attached. It is valid until {valid_until}. Reply or click accept to appoint us."
-  }
- },
- {
-  "module_key": "scheduler",
-  "kind": "email",
-  "key": "confirmed",
-  "title": "Site survey booked",
-  "body": {
-   "subject": "Your site survey is booked for {date}",
-   "body": "Hello {name},\n\nYour site survey is booked for {date} at {time}. Add it to your calendar with the link below. If you need to move it, use the same link."
-  }
- },
- {
-  "module_key": "scheduler",
-  "kind": "email",
-  "key": "no_show",
-  "title": "Missed site survey",
-  "body": {
-   "subject": "We missed you today",
-   "body": "Hello {name},\n\nWe had a site survey booked with you at {time} today but could not meet. Would you like to book another time?"
-  }
- },
- {
-  "module_key": "scheduler",
-  "kind": "email",
-  "key": "recall",
-  "title": "Time to book again",
-  "body": {
-   "subject": "Time to book your next {service}",
-   "body": "Dear {name},\n\nIt is time to book your next {service}. Pick a time that suits you here: {link}\n\n{company}"
-  }
- },
- {
-  "module_key": "scheduler",
-  "kind": "email",
-  "key": "reminder",
-  "title": "Reminder email",
-  "body": {
-   "subject": "Reminder: {service} on {date}",
-   "body": "Dear {name},\n\nA reminder of your {service} with us on {date} at {time}. Please arrange access to plant rooms, risers and ceiling voids.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
-  }
- },
- {
-  "module_key": "scheduler",
-  "kind": "sms",
-  "key": "reminder_24h",
-  "title": "Reminder the day before",
-  "body": {
-   "body": "{company}: reminder of your site survey tomorrow at {time}. Reply C to confirm or R to rearrange."
-  }
- },
- {
-  "module_key": "scheduler",
-  "kind": "sms",
-  "key": "reminder_2h",
-  "title": "Reminder 2 hours before",
-  "body": {
-   "body": "{company}: see you at {time} today for your site survey."
-  }
- }
 ]

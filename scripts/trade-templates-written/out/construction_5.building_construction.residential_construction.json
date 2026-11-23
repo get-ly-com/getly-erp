@@ -1,392 +1,392 @@
 [
   {
     "key": "invoice_sent",
-    "body": {
-      "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached and is due by {due_date}. It covers the build stage we have just completed on your new home.\n\nYou can pay online with the link below.\n\nThank you,\n{company}",
-      "subject": "Invoice {invoice_no} for your new home"
-    },
+    "module_key": "accounting",
     "kind": "email",
-    "title": "Invoice for your new home",
-    "module_key": "accounting"
+    "title": "Invoice sent",
+    "body": {
+      "subject": "Invoice {invoice_no} from {company}",
+      "body": "Hello {name}, Please find invoice {invoice_no} for {total}, due on {due_date}. You can pay online with the link below. Thank you for choosing {company}."
+    }
   },
   {
     "key": "receipt",
-    "body": {
-      "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\nKeep it with your build paperwork.\n\n{company}",
-      "subject": "Payment received, thank you"
-    },
+    "module_key": "accounting",
     "kind": "email",
-    "title": "Payment received",
-    "module_key": "accounting"
+    "title": "Payment receipt",
+    "body": {
+      "subject": "Thank you, payment received",
+      "body": "Hello {name}, We received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}."
+    }
   },
   {
     "key": "reminder_1",
-    "body": {
-      "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you, and please ignore this.",
-      "subject": "Invoice {invoice_no} is due soon"
-    },
+    "module_key": "accounting",
     "kind": "email",
-    "title": "Friendly payment reminder",
-    "module_key": "accounting"
+    "title": "Payment reminder (friendly)",
+    "body": {
+      "subject": "Reminder: invoice {invoice_no} is due",
+      "body": "Hello {name}, A quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you and please ignore this."
+    }
   },
   {
     "key": "reminder_2",
-    "body": {
-      "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today. If something on the invoice does not match the work done, reply and tell me so we can sort it.",
-      "subject": "Invoice {invoice_no} is overdue"
-    },
+    "module_key": "accounting",
     "kind": "email",
-    "title": "Overdue payment reminder",
-    "module_key": "accounting"
+    "title": "Payment reminder (overdue)",
+    "body": {
+      "subject": "Invoice {invoice_no} is now overdue",
+      "body": "Hello {name}, Invoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today or reply if there is a problem with the invoice."
+    }
   },
   {
     "key": "reminder_final",
-    "body": {
-      "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days, we will pause further work on your new home and may pass the debt to collection.\n\nIf there is a problem, reply now and we can talk it through.",
-      "subject": "Final notice: invoice {invoice_no}"
-    },
+    "module_key": "accounting",
     "kind": "email",
-    "title": "Final payment notice",
-    "module_key": "accounting"
+    "title": "Final notice",
+    "body": {
+      "subject": "Final notice: invoice {invoice_no}",
+      "body": "Hello {name}, We have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days we will pause further work and may pass the debt to collection."
+    }
   },
   {
     "key": "common",
+    "module_key": "chat",
+    "kind": "canned",
+    "title": "Saved replies",
     "body": {
       "replies": [
         "Thanks, I am looking into this now.",
-        "Could you send your plot number or site address so I can check?",
-        "Sorry for the trouble. Here is what we will do: [what happens next].",
-        "Glad that is sorted. Is there anything else on your new home we can help with?"
+        "Could you send your order number so I can check?",
+        "Sorry for the trouble. Here is what we will do: ...",
+        "Glad that is sorted. Anything else?"
       ]
-    },
-    "kind": "canned",
-    "title": "Saved replies",
-    "module_key": "chat"
+    }
   },
   {
     "key": "auto_reply",
-    "body": {
-      "body": "{company}: thanks for your message. The office is closed now. We will reply when we open at {open_time}."
-    },
+    "module_key": "chat",
     "kind": "sms",
     "title": "Out-of-hours reply",
-    "module_key": "chat"
+    "body": {
+      "body": "Thanks for your message to {company}. We are closed now and will reply when we open at {open_time}."
+    }
   },
   {
     "key": "renewal_due",
-    "body": {
-      "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}. If you want to change the scope or terms before then, reply to this email and your site manager will go through it with you.",
-      "subject": "Your agreement renews on {renewal_date}"
-    },
+    "module_key": "contracts",
     "kind": "email",
-    "title": "Agreement renewal coming up",
-    "module_key": "contracts"
+    "title": "Renewal coming up",
+    "body": {
+      "subject": "Your agreement renews on {renewal_date}",
+      "body": "Hello {name}, Your agreement with {company} renews on {renewal_date}. Reply if you would like to change anything before then."
+    }
   },
   {
     "key": "birthday",
-    "body": {
-      "body": "Hello {name},\n\nEveryone at {company}, from the office to the site team, wishes you a happy birthday. We hope you have a good day.",
-      "subject": "Happy birthday from {company}"
-    },
+    "module_key": "crm",
     "kind": "email",
     "title": "Birthday greeting",
-    "module_key": "crm"
+    "body": {
+      "subject": "Happy birthday from {company}",
+      "body": "Hello {name}, Everyone at {company} wishes you a happy birthday."
+    }
   },
   {
     "key": "review_ask",
-    "body": {
-      "body": "Hello {name},\n\nIf you were happy with how we handled your new home, would you take a minute to leave us a review? Most of our work comes from families who tell friends about their build, so a few honest lines help us a lot.\n\nThank you,\n{company}",
-      "subject": "How did we do on your new home?"
-    },
+    "module_key": "crm",
     "kind": "email",
     "title": "Ask for a review",
-    "module_key": "crm"
+    "body": {
+      "subject": "How did we do?",
+      "body": "Hello {name}, Would you take a minute to tell others about your experience with {company}? It helps a small business a lot."
+    }
   },
   {
     "key": "thank_you",
-    "body": {
-      "body": "Hello {name},\n\nThank you for trusting us to build your new home. We hope it feels right now you are in. If anything needs a look, reply and we will come back.\n\n{company}",
-      "subject": "Thank you from {company}"
-    },
+    "module_key": "crm",
     "kind": "email",
-    "title": "Thank you after handover",
-    "module_key": "crm"
+    "title": "Thank you after Order",
+    "body": {
+      "subject": "Thank you from {company}",
+      "body": "Hello {name}, Thank you for your order. We hope everything was as you expected. Reply any time if not."
+    }
   },
   {
     "key": "welcome",
-    "body": {
-      "body": "Hello {name},\n\nThank you for choosing {company} for your new home. Attached you will find the name of your site manager, the programme, and how we price and agree any changes (variations) before we do them.\n\nIf you have a question at any point, reply to this email.",
-      "subject": "Welcome to {company}"
-    },
+    "module_key": "crm",
     "kind": "email",
-    "title": "Welcome new client",
-    "module_key": "crm"
+    "title": "Welcome new Client",
+    "body": {
+      "subject": "Welcome to {company}",
+      "body": "Hello {name}, Thank you for choosing {company}. Your project lead, programme and how we handle variations are attached."
+    }
   },
   {
     "key": "win_back",
-    "body": {
-      "body": "Hello {name},\n\nIt has been a while since we built for you. If you are thinking about an extension, a garage or another plot, we would be glad to price it.\n\n{company}",
-      "subject": "Planning your next project?"
-    },
+    "module_key": "crm",
     "kind": "email",
-    "title": "Win back a past client",
-    "module_key": "crm"
+    "title": "Win back a lapsed Client",
+    "body": {
+      "subject": "We miss you at {company}",
+      "body": "Hello {name}, It has been a while since your last order. Here is what is new, and we would love to see you again."
+    }
   },
   {
     "key": "thank_you_sms",
-    "body": {
-      "body": "{company}: thank you for choosing us for your new home, {name}. Reply here if you need anything."
-    },
+    "module_key": "crm",
     "kind": "sms",
     "title": "Thank-you text",
-    "module_key": "crm"
+    "body": {
+      "body": "Thanks for your order with {company}, {name}. Reply here if you need anything."
+    }
   },
   {
     "key": "first_touch",
-    "body": {
-      "body": "Hello {name},\n\nI noticed {reason}. {company} builds new homes and small housing schemes for families and developers. Would a short call this week be useful?",
-      "subject": "A quick idea for {lead_company}"
-    },
+    "module_key": "discovery",
     "kind": "email",
     "title": "First touch to a lead",
-    "module_key": "discovery"
+    "body": {
+      "subject": "A quick idea for {lead_company}",
+      "body": "Hello {name}, I noticed {reason}. {company} helps businesses like yours with this. Would a short call this week be useful?"
+    }
   },
   {
     "key": "follow_up",
-    "body": {
-      "body": "Hello {name},\n\nI am following up on my last note. If now is not the right time for a new home, reply and I will check back later.",
-      "subject": "Following up on my note"
-    },
+    "module_key": "discovery",
     "kind": "email",
     "title": "Lead follow-up",
-    "module_key": "discovery"
+    "body": {
+      "subject": "Following up",
+      "body": "Hello {name}, Just following up on my last note. If now is not the right time, reply and I will check back later."
+    }
   },
   {
     "key": "arrived",
-    "body": {
-      "body": "{company}: {technician} has arrived at your plot for today's site visit."
-    },
+    "module_key": "field",
     "kind": "sms",
-    "title": "Site manager arrived",
-    "module_key": "field"
+    "title": "Technician arrived",
+    "body": {
+      "body": "{company}: {technician} has arrived for your job."
+    }
   },
   {
     "key": "done",
-    "body": {
-      "body": "{company}: today's work is finished. Thank you, {name}. How did we do? {link}"
-    },
+    "module_key": "field",
     "kind": "sms",
-    "title": "Work done, rate us",
-    "module_key": "field"
+    "title": "Job done, rate us",
+    "body": {
+      "body": "{company}: your job is done. Thank you, {name}. How did we do? {link}"
+    }
   },
   {
     "key": "on_way",
-    "body": {
-      "body": "{company}: our site team is on the way to your plot and should arrive around {eta}."
-    },
+    "module_key": "field",
     "kind": "sms",
-    "title": "Team on the way",
-    "module_key": "field"
+    "title": "Crew on the way",
+    "body": {
+      "body": "{company}: our crew is on the way to site and should arrive around {eta}."
+    }
   },
   {
     "key": "newsletter",
-    "body": {
-      "body": "Hello {name},\n\nHere is what is happening at {company} this month: {news}.\n\nIf you are planning a build, reply and we can talk it through.\n\n{company}",
-      "subject": "News from {company} this month"
-    },
+    "module_key": "marketing",
     "kind": "email",
     "title": "Monthly newsletter",
-    "module_key": "marketing"
+    "body": {
+      "subject": "News from {company} this month",
+      "body": "Hello {name}, Here is what is new at {company} this month: {news}. See you soon."
+    }
   },
   {
     "key": "offer",
-    "body": {
-      "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply to this email if you would like us to price your new home under it.\n\n{company}",
-      "subject": "{offer_title} at {company}"
-    },
+    "module_key": "marketing",
     "kind": "email",
     "title": "Seasonal offer",
-    "module_key": "marketing"
+    "body": {
+      "subject": "{offer_title} at {company}",
+      "body": "Hello {name}, {offer_text} Offer ends {end_date}."
+    }
   },
   {
     "key": "offer_sms",
-    "body": {
-      "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
-    },
+    "module_key": "marketing",
     "kind": "sms",
     "title": "Offer text",
-    "module_key": "marketing"
+    "body": {
+      "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+    }
   },
   {
     "key": "pack_message",
-    "body": {
-      "body": "{company}: variation {ref} for {amount} needs your approval before we carry out that work. Reply YES to approve or call your site manager."
-    },
+    "module_key": "projects",
     "kind": "sms",
     "title": "Variation approval",
-    "module_key": "projects"
+    "body": {
+      "body": "{company}: variation {ref} for {amount} needs your approval before we continue that work."
+    }
   },
   {
     "key": "quote_follow",
-    "body": {
-      "body": "Hello {name},\n\nI wanted to check whether you have any questions about quote {quote_no} for your new home. If the scope or phasing needs to change, tell me and I will revise it.",
-      "subject": "Any questions about your quote?"
-    },
+    "module_key": "revenue",
     "kind": "email",
     "title": "Quote follow-up",
-    "module_key": "revenue"
+    "body": {
+      "subject": "Any questions about your quote?",
+      "body": "Hello {name}, I wanted to check whether you had any questions about quote {quote_no}. Happy to adjust it to fit what you need."
+    }
   },
   {
     "key": "quote_sent",
-    "body": {
-      "body": "Hello {name},\n\nThank you for asking us to price your new home. Quote {quote_no} for {total} is attached and is valid until {valid_until}. It sets out what is included and what is not.\n\nReply or click accept to go ahead.\n\n{company}",
-      "subject": "Your quote from {company}"
-    },
+    "module_key": "revenue",
     "kind": "email",
     "title": "Quote sent",
-    "module_key": "revenue"
+    "body": {
+      "subject": "Your quote from {company}",
+      "body": "Hello {name}, Thank you for asking. Your quote {quote_no} for {total} is attached and is valid until {valid_until}. Reply or click accept to go ahead."
+    }
   },
   {
     "key": "confirmed",
-    "body": {
-      "body": "Hello {name},\n\nYour site visit is booked for {date} at {time}. Add it to your calendar with the link below. If you need to move it, use the same link.",
-      "subject": "Your site visit is booked for {date}"
-    },
+    "module_key": "scheduler",
     "kind": "email",
-    "title": "Site meeting confirmed",
-    "module_key": "scheduler"
+    "title": "Booking confirmed",
+    "body": {
+      "subject": "Your order is booked for {date}",
+      "body": "Hello {name}, Your order is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link."
+    }
   },
   {
     "key": "no_show",
-    "body": {
-      "body": "Hello {name},\n\nWe had your site visit booked for {time} today but did not manage to meet. Would you like to book another time?",
-      "subject": "We missed you today"
-    },
+    "module_key": "scheduler",
     "kind": "email",
-    "title": "Missed site meeting",
-    "module_key": "scheduler"
+    "title": "Missed booking",
+    "body": {
+      "subject": "We missed you today",
+      "body": "Hello {name}, We had you booked for {time} today. Would you like to book another time?"
+    }
   },
   {
     "key": "recall",
-    "body": {
-      "body": "Dear {name},\n\nIt is time to book your next {service} for your new home. Pick a time that suits you here: {link}\n\n{company}",
-      "subject": "Time to book your next {service}"
-    },
+    "module_key": "scheduler",
     "kind": "email",
     "title": "Time to book again",
-    "module_key": "scheduler"
+    "body": {
+      "subject": "Time to book your next {service}",
+      "body": "Dear {name}, It is time to book your next {service}. Book a time that suits you here: {link} {company}"
+    }
   },
   {
     "key": "reminder",
-    "body": {
-      "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, reply to this email and we will rearrange it.\n\n{company}",
-      "subject": "Reminder: {service} on {date}"
-    },
+    "module_key": "scheduler",
     "kind": "email",
-    "title": "Site meeting reminder email",
-    "module_key": "scheduler"
+    "title": "Appointment reminder email",
+    "body": {
+      "subject": "Reminder: {service} on {date}",
+      "body": "Dear {name}, This is a reminder of your {service} on {date} at {time}. If you need to change or cancel, please reply to this email. {company}"
+    }
   },
   {
     "key": "reminder_24h",
-    "body": {
-      "body": "{company}: your site visit is tomorrow at {time}. Reply C to confirm or R to rearrange."
-    },
+    "module_key": "scheduler",
     "kind": "sms",
     "title": "Reminder 24 hours before",
-    "module_key": "scheduler"
+    "body": {
+      "body": "Reminder: your order with {company} is tomorrow at {time}. Reply C to confirm or R to rearrange."
+    }
   },
   {
     "key": "reminder_2h",
-    "body": {
-      "body": "{company}: see you at {time} today for your site visit."
-    },
+    "module_key": "scheduler",
     "kind": "sms",
     "title": "Reminder 2 hours before",
-    "module_key": "scheduler"
+    "body": {
+      "body": "See you at {time} today at {company}."
+    }
   },
   {
     "key": "trade_faq",
-    "body": {
-      "replies": [
-        "Do I need planning permission first? Usually, yes. We can price from your plans while permission is pending and tell you what to check.",
-        "How do stage payments work? You pay at agreed stages as each part of the build is finished. [your payment terms]",
-        "Can I make changes during the build? Yes. We price each change in writing and you approve it before we do it.",
-        "How long will my build take? It depends on the size of the house and the weather. Your quote includes a programme.",
-        "Where do you build? We build homes in [your area]."
-      ]
-    },
+    "module_key": "chat",
     "kind": "canned",
     "title": "Answers to common questions",
-    "module_key": "chat"
+    "body": {
+      "replies": [
+        "Do I need planning permission first? Usually yes. We can price from plans while permission is pending and tell you what to check.",
+        "How do stage payments work? You pay at agreed stages as work is completed. [your payment terms]",
+        "What if I want changes during the build? We price each change in writing before we do it.",
+        "How long will it take? It depends on size and weather. Your quote includes a programme.",
+        "Which areas do you build in? We build in [your area]."
+      ]
+    }
   },
   {
     "key": "send_buyer_extras_and_options",
-    "body": {
-      "body": "Hello {name},\n\nHere is what we have on record for the extras and options you chose for your new home.\n\nUnit number: {f:unit_no}\nOption chosen: {f:option_item}\nOption cost: {f:option_cost}\nSigned off by you: {f:signed_off}\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}",
-      "subject": "Your extras and options from {company}"
-    },
+    "module_key": "crm",
     "kind": "email",
-    "title": "Your chosen extras and options",
-    "module_key": "crm"
+    "title": "Send: buyer extras and options",
+    "body": {
+      "subject": "Your buyer extras and options details from {company}",
+      "body": "Hello {name}, Here are the details of your buyer extras and options with us: Unit number: {f:unit_no} Option chosen: {f:option_item} Option cost: {f:option_cost} Buyer signed off: {f:signed_off} If anything is not right, reply to this email and we will put it right. {company}"
+    }
   },
   {
     "key": "send_homebuyer_data_and_marketing_consents",
-    "body": {
-      "body": "Hello {name},\n\nHere is what we hold about how you have agreed we can use your details and contact you.\n\nBuyer: {f:full_name}\nConsent type: {f:consent_type}\nDate received: {f:received_on}\nStatus: {f:consent_status}\nRecords covered: {f:records_covered}\nHow you gave it: {f:method}\nRenew by: {f:renew_by}\n\nIf you want to change any of these choices, or something is wrong, reply to this email.\n\n{company}",
-      "subject": "Your data and contact choices with {company}"
-    },
+    "module_key": "crm",
     "kind": "email",
-    "title": "Your data and marketing choices",
-    "module_key": "crm"
+    "title": "Send: homebuyer data and marketing consents",
+    "body": {
+      "subject": "Your homebuyer data and marketing consents details from {company}",
+      "body": "Hello {name}, Here are the details of your homebuyer data and marketing consents with us: Buyer: {f:full_name} Consent type: {f:consent_type} Date received: {f:received_on} Consent status: {f:consent_status} Records covered: {f:records_covered} Method: {f:method} Renew by: {f:renew_by} If anything is not right, reply to this email and we will put it right. {company}"
+    }
   },
   {
     "key": "send_homebuyer_snagging",
-    "body": {
-      "body": "Hello {name},\n\nHere is the latest on the snags found in your new home and what we have fixed so far.\n\nUnit number: {f:unit_no}\nRoom: {f:room}\nSnags found: {f:snags_found}\nSnags fixed: {f:snags_closed}\nDescription: {f:defect}\n\nIf you spot anything we have missed, reply to this email and we will book it in.\n\n{company}",
-      "subject": "Snagging update for your new home"
-    },
+    "module_key": "crm",
     "kind": "email",
-    "title": "Your snagging list",
-    "module_key": "crm"
+    "title": "Send: homebuyer snagging",
+    "body": {
+      "subject": "Your homebuyer snagging details from {company}",
+      "body": "Hello {name}, Here are the details of your homebuyer snagging with us: Unit number: {f:unit_no} Room: {f:room} Snags found: {f:snags_found} Snags closed: {f:snags_closed} Defect description: {f:defect} If anything is not right, reply to this email and we will put it right. {company}"
+    }
   },
   {
     "key": "send_post_completion_defects",
-    "body": {
-      "body": "Hello {name},\n\nThank you for reporting a defect in your home. Here is what we have logged and where it stands.\n\nPlot: {f:plot}\nDate reported: {f:reported}\nDefect: {f:defect}\nWithin builder warranty period: {f:warranty_year}\nRepair cost: {f:remedial_cost}\nClosed: {f:closed}\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}",
-      "subject": "Your defect report from {company}"
-    },
+    "module_key": "crm",
     "kind": "email",
-    "title": "Your defect report after moving in",
-    "module_key": "crm"
+    "title": "Send: post completion defect claims",
+    "body": {
+      "subject": "Your post completion defect claims details from {company}",
+      "body": "Hello {name}, Here are the details of your post completion defect claims with us: Plot: {f:plot} Date reported: {f:reported} Defect: {f:defect} Within builder warranty period: {f:warranty_year} Remedial cost: {f:remedial_cost} Closed: {f:closed} If anything is not right, reply to this email and we will put it right. {company}"
+    }
   },
   {
     "key": "send_show_home_viewings",
-    "body": {
-      "body": "Hello {name},\n\nThank you for looking round our show home. Here is what we noted from your visit.\n\nVisitor: {f:visitor}\nViewing date: {f:viewing}\nHouse type you liked: {f:house_type}\nBuyer type: {f:buyer_type}\nPeople in your party: {f:party}\nPlot reserved: {f:reservation}\n\nIf you have more questions about the house or the plots, reply and we will answer them.\n\n{company}",
-      "subject": "Thanks for visiting our show home"
-    },
+    "module_key": "crm",
     "kind": "email",
-    "title": "Your show home visit",
-    "module_key": "crm"
+    "title": "Send: show home viewings",
+    "body": {
+      "subject": "Your show home viewings details from {company}",
+      "body": "Hello {name}, Here are the details of your show home viewings with us: Visitor: {f:visitor} Viewing date: {f:viewing} House type of interest: {f:house_type} Buyer type: {f:buyer_type} People in party: {f:party} Reserved a plot: {f:reservation} If anything is not right, reply to this email and we will put it right. {company}"
+    }
   },
   {
     "key": "send_trade_subcontract_orders",
-    "body": {
-      "body": "Hello {name},\n\nHere are the terms of your subcontract order with us for our housing work.\n\nSubcontractor: {f:party}\nContract: {f:contract}\nRetention (%): {f:retention_pct}\nAnnual value: {f:annual_value}\nStarted: {f:commenced}\nEnd date: {f:ends_on}\nBreak notice: {f:break_notice}\nLegal reviewed: {f:legal_reviewed}\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}",
-      "subject": "Your subcontract order with {company}"
-    },
+    "module_key": "crm",
     "kind": "email",
-    "title": "Your subcontract order",
-    "module_key": "crm"
+    "title": "Send: trade subcontract orders",
+    "body": {
+      "subject": "Your trade subcontract orders details from {company}",
+      "body": "Hello {name}, Here are the details of your trade subcontract orders with us: Subcontractor: {f:party} Contract: {f:contract} Retention percent: {f:retention_pct} Annual value: {f:annual_value} Commenced: {f:commenced} End date: {f:ends_on} Break notice: {f:break_notice} Legal reviewed: {f:legal_reviewed} If anything is not right, reply to this email and we will put it right. {company}"
+    }
   },
   {
     "key": "trade_welcome",
-    "body": {
-      "body": "Hello {name},\n\nThanks for getting in touch. We build new homes and small schemes for families and developers. Send us your plans and we will visit the site at no cost and send a written quote.\n\nWhat you can expect:\n- A quote you can follow: each stage priced on its own, with what is and is not included in plain words.\n- A weekly update: photos and a short note on progress and what comes next.\n- One builder for the whole house: we run all the trades, so you do not have to.\n\nReply any time with a question.\n\n{company}",
-      "subject": "Your new home, built to the price you agreed"
-    },
+    "module_key": "crm",
     "kind": "email",
     "title": "Welcome, in your words",
-    "module_key": "crm"
+    "body": {
+      "subject": "Your new home, built to the price you agreed",
+      "body": "Hello {name}, For families and small developers building a new home or a few units. Send your plans and get a written quote, with a site visit at no cost. What you get with us: - A quote you can read: Every stage priced separately, with what is included and what is not written in plain words. - Updates every week: Photos and a short note on progress and what happens next. - One builder for the whole job: We run the trades so you do not have to. Reply any time if you have a question. {company}"
+    }
   }
 ]

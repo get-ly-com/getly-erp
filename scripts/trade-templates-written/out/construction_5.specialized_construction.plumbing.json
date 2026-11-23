@@ -1,471 +1,471 @@
 [
   {
-    "module_key": "accounting",
-    "kind": "email",
     "key": "invoice_sent",
-    "title": "Invoice for your plumbing job",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Invoice sent",
     "body": {
-      "subject": "Invoice {invoice_no} for your plumbing job",
-      "body": "Hello {name},\n\nThanks for having us in. Invoice {invoice_no} for {total} is attached and is due by {due_date}. It lists the labour, parts and fittings we used.\n\nYou can pay online with the link below.\n\nThanks,\n{company}"
+      "subject": "Invoice {invoice_no} from {company}",
+      "body": "Hello {name}, Please find invoice {invoice_no} for {total}, due on {due_date}. You can pay online with the link below. Thank you for choosing {company}."
     }
   },
   {
-    "module_key": "accounting",
-    "kind": "email",
     "key": "receipt",
-    "title": "Payment received",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Payment receipt",
     "body": {
-      "subject": "Payment received, thank you",
-      "body": "Hello {name},\n\nWe received your payment of {amount} on {date} for invoice {invoice_no}. Your balance with us is now {balance}.\n\nKeep this email for your records. It is handy if you ever need to claim on the work."
+      "subject": "Thank you, payment received",
+      "body": "Hello {name}, We received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}."
     }
   },
   {
-    "module_key": "accounting",
-    "kind": "email",
     "key": "reminder_1",
-    "title": "Friendly payment reminder",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Payment reminder (friendly)",
     "body": {
-      "subject": "Invoice {invoice_no} is due soon",
-      "body": "Hello {name},\n\nJust a reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you, and please ignore this."
+      "subject": "Reminder: invoice {invoice_no} is due",
+      "body": "Hello {name}, A quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you and please ignore this."
     }
   },
   {
-    "module_key": "accounting",
-    "kind": "email",
     "key": "reminder_2",
-    "title": "Overdue payment reminder",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Payment reminder (overdue)",
     "body": {
-      "subject": "Invoice {invoice_no} is overdue",
-      "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today. If something about the job or the invoice is not right, reply and tell me so we can sort it."
+      "subject": "Invoice {invoice_no} is now overdue",
+      "body": "Hello {name}, Invoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today or reply if there is a problem with the invoice."
     }
   },
   {
+    "key": "reminder_final",
     "module_key": "accounting",
     "kind": "email",
-    "key": "reminder_final",
-    "title": "Final notice before we stop work",
+    "title": "Final notice",
     "body": {
       "subject": "Final notice: invoice {invoice_no}",
-      "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will stop any further work at your property and may pass the debt to a collection agency.\n\nIf there is a problem, please reply now so we can talk it through."
+      "body": "Hello {name}, We have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days we will pause further work and may pass the debt to collection."
     }
   },
   {
-    "module_key": "chat",
-    "kind": "canned",
     "key": "common",
-    "title": "Quick replies",
-    "body": {
-      "replies": [
-        "Thanks, I am checking this for you now.",
-        "Could you send your job number or address so I can find your booking?",
-        "Sorry about that. Here is what we will do to put it right: ...",
-        "Good to hear it is sorted. Anything else in the house we can look at?"
-      ]
-    }
-  },
-  {
     "module_key": "chat",
     "kind": "canned",
-    "key": "trade_faq",
-    "title": "Plumbing questions customers ask",
+    "title": "Saved replies",
     "body": {
       "replies": [
-        "Do you come out for emergencies like burst pipes? [your emergency cover]",
-        "Do you fit bathrooms? Yes, from a new tap or toilet to a full bathroom refit.",
-        "Do you work on boilers? Our team holds [your qualifications].",
-        "Which areas do you cover? We take plumbing jobs across [your area]."
+        "Thanks, I am looking into this now.",
+        "Could you send your job number so I can check?",
+        "Sorry for the trouble. Here is what we will do: ...",
+        "Glad that is sorted. Anything else?"
       ]
     }
   },
   {
+    "key": "trade_faq",
+    "module_key": "chat",
+    "kind": "canned",
+    "title": "Answers to common questions",
+    "body": {
+      "replies": [
+        "Do you do emergency call-outs? [your emergency cover]",
+        "Do you fit bathrooms? Yes.",
+        "Do you work on boilers? Our team holds [your qualifications].",
+        "Where do your plumbers cover? We take on plumbing jobs across [your area]."
+      ]
+    }
+  },
+  {
+    "key": "auto_reply",
     "module_key": "chat",
     "kind": "sms",
-    "key": "auto_reply",
     "title": "Out-of-hours reply",
     "body": {
-      "body": "{company}: thanks for your message. We are closed now and will reply when we open at {open_time}. If water is leaking, turn off your stopcock."
+      "body": "Thanks for your message to {company}. We are closed now and will reply when we open at {open_time}."
     }
   },
   {
+    "key": "renewal_due",
     "module_key": "contracts",
     "kind": "email",
-    "key": "renewal_due",
-    "title": "Service plan renewal coming up",
+    "title": "Renewal coming up",
     "body": {
-      "subject": "Your plumbing cover renews on {renewal_date}",
-      "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}. If you have moved, changed your boiler or want to change your cover, reply before then and we will update it."
+      "subject": "Your agreement renews on {renewal_date}",
+      "body": "Hello {name}, Your agreement with {company} renews on {renewal_date}. Reply if you would like to change anything before then."
     }
   },
   {
+    "key": "birthday",
     "module_key": "crm",
     "kind": "email",
-    "key": "birthday",
     "title": "Birthday greeting",
     "body": {
       "subject": "Happy birthday from {company}",
-      "body": "Hello {name},\n\nHappy birthday from all of us at {company}. We hope the hot water holds out for a long bath today."
+      "body": "Hello {name}, Everyone at {company} wishes you a happy birthday."
     }
   },
   {
+    "key": "review_ask",
     "module_key": "crm",
     "kind": "email",
-    "key": "review_ask",
     "title": "Ask for a review",
     "body": {
-      "subject": "How did our plumber do?",
-      "body": "Hello {name},\n\nThanks for having us round. If you were happy with the work, would you leave a short review? Other homeowners read them when choosing a plumber, and it helps a small firm like ours a lot.\n\n{company}"
+      "subject": "How did we do?",
+      "body": "Hello {name}, Would you take a minute to tell others about your experience with {company}? It helps a small business a lot."
     }
   },
   {
-    "module_key": "crm",
-    "kind": "email",
     "key": "send_callback_warranty",
-    "title": "Send: callback and warranty record",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: callbacks and warranty work",
     "body": {
-      "subject": "Your callback and warranty record from {company}",
-      "body": "Hello {name},\n\nHere is our record of the callback you reported and the warranty work we did:\n\nCustomer: {f:customer}\nDate reported: {f:reported}\nIssue: {f:issue}\nManufacturer claim made: {f:manufacturer_claim}\nRemedial cost: {f:cost}\nClosed: {f:closed}\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}"
+      "subject": "Your callbacks and warranty work details from {company}",
+      "body": "Hello {name}, Here are the details of your callbacks and warranty work with us: Customer: {f:customer} Date reported: {f:reported} Issue: {f:issue} Manufacturer claim made: {f:manufacturer_claim} Remedial cost: {f:cost} Closed: {f:closed} If anything is not right, reply to this email and we will put it right. {company}"
     }
   },
   {
-    "module_key": "crm",
-    "kind": "email",
     "key": "send_homeowner_consents_and_job_agreements",
-    "title": "Send: your signed job agreement",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: homeowner consents and job agreements",
     "body": {
-      "subject": "Your job agreement and consents from {company}",
-      "body": "Hello {name},\n\nHere is a copy of what you signed with us before the work started:\n\nHomeowner: {f:subject_name}\nRecord type: {f:record_type}\nDate signed: {f:signed_on}\nStatus: {f:status}\nRecords covered: {f:records_covered}\nChannel: {f:channel}\nReview by: {f:review_by}\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}"
+      "subject": "Your homeowner consents and job agreements details from {company}",
+      "body": "Hello {name}, Here are the details of your homeowner consents and job agreements with us: Homeowner: {f:subject_name} Record type: {f:record_type} Date signed: {f:signed_on} Status: {f:status} Records covered: {f:records_covered} Channel: {f:channel} Review by: {f:review_by} If anything is not right, reply to this email and we will put it right. {company}"
     }
   },
   {
-    "module_key": "crm",
-    "kind": "email",
     "key": "send_job_bookings",
-    "title": "Send: your plumbing visits",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: job bookings",
     "body": {
-      "subject": "Your plumbing visits with {company}",
-      "body": "Hello {name},\n\nHere are the plumbing visits we have booked for you:\n\nCustomer: {f:customer}\nBooked for: {f:booked_for}\nJob: {f:job}\nArrival window: {f:window}\nVisits booked: {f:visits}\nAttended: {f:attended}\n\nPlease make sure someone is home and we can get to the stopcock.\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}"
+      "subject": "Your job bookings details from {company}",
+      "body": "Hello {name}, Here are the details of your job bookings with us: Customer: {f:customer} Booked for: {f:booked_for} Job: {f:job} Arrival window: {f:window} Visits booked: {f:visits} Attended: {f:attended} If anything is not right, reply to this email and we will put it right. {company}"
     }
   },
   {
-    "module_key": "crm",
-    "kind": "email",
     "key": "send_soundness_and_pressure_test",
-    "title": "Send: pressure test result",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: soundness and pressure test",
     "body": {
-      "subject": "Your pipework pressure test result",
-      "body": "Hello {name},\n\nWe pressure tested your pipework before signing the job off. Here is the result:\n\nSystem: {f:system}\nTest pressure (bar): {f:test_bar}\nDuration (min): {f:duration_min}\nPassed: {f:passed}\n\nKeep this with your house papers.\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}"
+      "subject": "Your soundness and pressure test details from {company}",
+      "body": "Hello {name}, Here are the details of your soundness and pressure test with us: System: {f:system} Test pressure (bar): {f:test_bar} Duration (min): {f:duration_min} Passed: {f:passed} If anything is not right, reply to this email and we will put it right. {company}"
     }
   },
   {
-    "module_key": "crm",
-    "kind": "email",
     "key": "send_unvented_cylinder_certificates",
-    "title": "Send: cylinder certificate and building control",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: unvented and building control notices",
     "body": {
-      "subject": "Your hot water cylinder certificate",
-      "body": "Hello {name},\n\nYour unvented hot water cylinder is notifiable work, so we registered it with building control. Here are the details:\n\nProperty: {f:property}\nNotifiable work: {f:work}\nCertificate reference: {f:certificate_ref}\nNotified on: {f:notified_on}\nCylinder (litres): {f:litres}\n\nKeep this safe. You will need it if you sell the house.\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}"
+      "subject": "Your unvented and building control notices details from {company}",
+      "body": "Hello {name}, Here are the details of your unvented and building control notices with us: Property: {f:property} Notifiable work: {f:work} Certificate reference: {f:certificate_ref} Notified on: {f:notified_on} Cylinder (litres): {f:litres} If anything is not right, reply to this email and we will put it right. {company}"
     }
   },
   {
-    "module_key": "crm",
-    "kind": "email",
     "key": "thank_you",
-    "title": "Thank you after the job",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Thank you after Job",
     "body": {
-      "subject": "Thanks for having us round",
-      "body": "Hello {name},\n\nThanks for having us in today. If anything leaks, drips or does not work as it should, reply here and we will come back and look at it.\n\n{company}"
+      "subject": "Thank you from {company}",
+      "body": "Hello {name}, Thank you for your job. We hope everything was as you expected. Reply any time if not."
     }
   },
   {
+    "key": "trade_welcome",
     "module_key": "crm",
     "kind": "email",
-    "key": "trade_welcome",
     "title": "Welcome, in your words",
     "body": {
       "subject": "Leaks fixed and water running properly, without the wait",
-      "body": "Hello {name},\n\nWe work for homeowners, landlords and businesses. Tell us what is leaking, blocked or broken and we will book a visit and give you a clear price.\n\nWhat you get with us:\n- Arrival windows kept: We give you a time slot and call if we are running late.\n- Price before work: We tell you the cost before we pick up a spanner.\n- Tidy work: Floors covered and all the mess taken away.\n\nReply any time if you have a question.\n\n{company}"
+      "body": "Hello {name}, For homeowners, landlords and businesses. Tell us the problem and get a visit and a clear price. What you get with us: - Arrival windows kept: We give a time slot and call if we are late. - Price before work: We tell you the cost before we start. - Tidy work: Floors protected and mess removed. Reply any time if you have a question. {company}"
     }
   },
   {
+    "key": "welcome",
     "module_key": "crm",
     "kind": "email",
-    "key": "welcome",
-    "title": "Welcome new customer",
+    "title": "Welcome new Customer",
     "body": {
       "subject": "Welcome to {company}",
-      "body": "Hello {name},\n\nThanks for choosing {company} for your plumbing work. Attached you will find the name of the plumber running your job, the plan for each visit and how we price any extra work you ask for along the way."
+      "body": "Hello {name}, Thank you for choosing {company}. Your project lead, programme and how we handle variations are attached."
     }
   },
   {
+    "key": "win_back",
     "module_key": "crm",
     "kind": "email",
-    "key": "win_back",
-    "title": "Win back a past customer",
+    "title": "Win back a lapsed Customer",
     "body": {
-      "subject": "Anything need fixing at home, {name}?",
-      "body": "Hello {name},\n\nIt has been a while since we last worked at your place. If there is a dripping tap, a slow drain or a radiator that will not heat up, reply and we will book you in.\n\n{company}"
+      "subject": "We miss you at {company}",
+      "body": "Hello {name}, It has been a while since your last job. Here is what is new, and we would love to see you again."
     }
   },
   {
+    "key": "thank_you_sms",
     "module_key": "crm",
     "kind": "sms",
-    "key": "thank_you_sms",
     "title": "Thank-you text",
     "body": {
-      "body": "{company}: thanks for having us in, {name}. If anything leaks or plays up, reply here and we will come back."
+      "body": "Thanks for your job with {company}, {name}. Reply here if you need anything."
     }
   },
   {
-    "module_key": "discovery",
-    "kind": "email",
     "key": "first_touch",
-    "title": "First message to a new lead",
+    "module_key": "discovery",
+    "kind": "email",
+    "title": "First touch to a lead",
     "body": {
-      "subject": "Plumbing for {lead_company}",
-      "body": "Hello {name},\n\nI noticed {reason}. {company} looks after plumbing for businesses like yours: leaks, blocked drains, hot water and washroom repairs. Would a short call this week help?"
+      "subject": "A quick idea for {lead_company}",
+      "body": "Hello {name}, I noticed {reason}. {company} helps businesses like yours with this. Would a short call this week be useful?"
     }
   },
   {
+    "key": "follow_up",
     "module_key": "discovery",
     "kind": "email",
-    "key": "follow_up",
     "title": "Lead follow-up",
     "body": {
-      "subject": "Following up on your plumbing",
-      "body": "Hello {name},\n\nJust following up on my last note. If now is not the right time, reply and I will get back in touch later."
+      "subject": "Following up",
+      "body": "Hello {name}, Just following up on my last note. If now is not the right time, reply and I will check back later."
     }
   },
   {
-    "module_key": "ecommerce",
-    "kind": "email",
     "key": "abandoned",
-    "title": "Unfinished online booking",
+    "module_key": "ecommerce",
+    "kind": "email",
+    "title": "Left in basket",
     "body": {
-      "subject": "You did not finish booking your plumber",
-      "body": "Hello {name},\n\nYou started booking a plumbing job but did not finish. Your details are saved. Pick it up here: {basket_link}"
+      "subject": "You left something in your basket",
+      "body": "Hello {name}, Your basket is saved. Complete your job here: {basket_link}"
     }
   },
   {
-    "module_key": "ecommerce",
-    "kind": "email",
     "key": "order_confirm",
-    "title": "Online booking confirmed",
-    "body": {
-      "subject": "Your plumbing job {order_no} is confirmed",
-      "body": "Hello {name},\n\nThanks for booking with us. We have your job and will be in touch to confirm the visit time and any parts we need to order."
-    }
-  },
-  {
     "module_key": "ecommerce",
     "kind": "email",
+    "title": "Online Job confirmed",
+    "body": {
+      "subject": "Your job {order_no} is confirmed",
+      "body": "Hello {name}, Thank you for your job. We will tell you when it ships."
+    }
+  },
+  {
     "key": "shipped",
-    "title": "Parts on the way",
+    "module_key": "ecommerce",
+    "kind": "email",
+    "title": "Job shipped",
     "body": {
-      "subject": "Parts for job {order_no} are on the way",
-      "body": "Hello {name},\n\nThe parts for job {order_no} have been sent. You can track them here: {tracking_link}\n\nWe will book the fitting once they arrive."
+      "subject": "Your job is on the way",
+      "body": "Hello {name}, Your job {order_no} has shipped. Track it here: {tracking_link}"
     }
   },
   {
-    "module_key": "field",
-    "kind": "sms",
     "key": "arrived",
-    "title": "Plumber arrived",
+    "module_key": "field",
+    "kind": "sms",
+    "title": "Technician arrived",
     "body": {
-      "body": "{company}: {technician} is at your door now for your plumbing job."
+      "body": "{company}: {technician} has arrived for your job."
     }
   },
   {
+    "key": "done",
     "module_key": "field",
     "kind": "sms",
-    "key": "done",
     "title": "Job done, rate us",
     "body": {
-      "body": "{company}: your plumbing job is finished. Thanks, {name}. How did we do? {link}"
+      "body": "{company}: your job is done. Thank you, {name}. How did we do? {link}"
     }
   },
   {
-    "module_key": "field",
-    "kind": "sms",
     "key": "on_way",
-    "title": "Plumber on the way",
+    "module_key": "field",
+    "kind": "sms",
+    "title": "Crew on the way",
     "body": {
-      "body": "{company}: our plumber is on the way and should be with you around {eta}. Please clear access to the sink or stopcock."
+      "body": "{company}: our crew is on the way to site and should arrive around {eta}."
     }
   },
   {
+    "key": "pack_message",
     "module_key": "field",
     "kind": "sms",
-    "key": "pack_message",
     "title": "Quote follow-up",
     "body": {
-      "body": "{company}: did you get a chance to look at our quote for {job}? Reply with any questions."
+      "body": "{company}: did you get a chance to look at our quote for {job}?"
     }
   },
   {
+    "key": "newsletter",
     "module_key": "marketing",
     "kind": "email",
-    "key": "newsletter",
     "title": "Monthly newsletter",
     "body": {
-      "subject": "Plumbing news from {company}",
-      "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf anything at home needs a plumber, just reply."
+      "subject": "News from {company} this month",
+      "body": "Hello {name}, Here is what is new at {company} this month: {news}. See you soon."
     }
   },
   {
+    "key": "offer",
     "module_key": "marketing",
     "kind": "email",
-    "key": "offer",
     "title": "Seasonal offer",
     "body": {
       "subject": "{offer_title} at {company}",
-      "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply to book a visit."
+      "body": "Hello {name}, {offer_text} Offer ends {end_date}."
     }
   },
   {
+    "key": "offer_sms",
     "module_key": "marketing",
     "kind": "sms",
-    "key": "offer_sms",
     "title": "Offer text",
     "body": {
       "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
     }
   },
   {
+    "key": "quote_follow",
     "module_key": "revenue",
     "kind": "email",
-    "key": "quote_follow",
     "title": "Quote follow-up",
     "body": {
-      "subject": "Any questions about your plumbing quote?",
-      "body": "Hello {name},\n\nI wanted to check if you had any questions about quote {quote_no}. If you want to change the fittings or split the work into stages, I can redo it."
+      "subject": "Any questions about your quote?",
+      "body": "Hello {name}, I wanted to check whether you had any questions about quote {quote_no}. Happy to adjust it to fit what you need."
     }
   },
   {
+    "key": "quote_sent",
     "module_key": "revenue",
     "kind": "email",
-    "key": "quote_sent",
     "title": "Quote sent",
     "body": {
-      "subject": "Your plumbing quote from {company}",
-      "body": "Hello {name},\n\nThanks for having us look at the job. Your quote {quote_no} for {total} is attached and is valid until {valid_until}. It lists the work, parts and labour.\n\nReply or click accept to book it in."
+      "subject": "Your quote from {company}",
+      "body": "Hello {name}, Thank you for asking. Your quote {quote_no} for {total} is attached and is valid until {valid_until}. Reply or click accept to go ahead."
     }
   },
   {
-    "module_key": "scheduler",
-    "kind": "email",
     "key": "confirmed",
-    "title": "Visit confirmed",
+    "module_key": "scheduler",
+    "kind": "email",
+    "title": "Booking confirmed",
     "body": {
-      "subject": "Your plumber is booked for {date}",
-      "body": "Hello {name},\n\nYour plumbing visit is booked for {date} at {time}. Add it to your calendar with the link below, or use the same link to move it.\n\nPlease make sure we can reach the stopcock and the area we are working on."
+      "subject": "Your job is booked for {date}",
+      "body": "Hello {name}, Your job is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link."
     }
   },
   {
-    "module_key": "scheduler",
-    "kind": "email",
     "key": "no_show",
-    "title": "Missed visit",
+    "module_key": "scheduler",
+    "kind": "email",
+    "title": "Missed booking",
     "body": {
-      "subject": "We could not get in today",
-      "body": "Hello {name},\n\nOur plumber came for your {time} visit today but could not get in. Reply and we will book another time that suits you."
+      "subject": "We missed you today",
+      "body": "Hello {name}, We had you booked for {time} today. Would you like to book another time?"
     }
   },
   {
+    "key": "recall",
     "module_key": "scheduler",
     "kind": "email",
-    "key": "recall",
-    "title": "Time for a service",
+    "title": "Time to book again",
     "body": {
       "subject": "Time to book your next {service}",
-      "body": "Dear {name},\n\nIt is time to book your next {service}. Regular checks catch small leaks before they damage floors and ceilings. Pick a time here: {link}\n\n{company}"
+      "body": "Dear {name}, It is time to book your next {service}. Book a time that suits you here: {link} {company}"
     }
   },
   {
+    "key": "reminder",
     "module_key": "scheduler",
     "kind": "email",
-    "key": "reminder",
-    "title": "Visit reminder email",
+    "title": "Appointment reminder email",
     "body": {
       "subject": "Reminder: {service} on {date}",
-      "body": "Dear {name},\n\nThis is a reminder that our plumber is booked for your {service} on {date} at {time}.\n\nTo change or cancel, please reply to this email.\n\n{company}"
+      "body": "Dear {name}, This is a reminder of your {service} on {date} at {time}. If you need to change or cancel, please reply to this email. {company}"
     }
   },
   {
-    "module_key": "scheduler",
-    "kind": "sms",
     "key": "reminder_24h",
-    "title": "Reminder the day before",
+    "module_key": "scheduler",
+    "kind": "sms",
+    "title": "Reminder 24 hours before",
     "body": {
-      "body": "{company}: your plumber is booked for tomorrow at {time}. Reply C to confirm or R to rearrange."
+      "body": "Reminder: your job with {company} is tomorrow at {time}. Reply C to confirm or R to rearrange."
     }
   },
   {
+    "key": "reminder_2h",
     "module_key": "scheduler",
     "kind": "sms",
-    "key": "reminder_2h",
     "title": "Reminder 2 hours before",
     "body": {
-      "body": "{company}: your plumber will see you at {time} today. Please clear access to the work area."
+      "body": "See you at {time} today at {company}."
     }
   },
   {
+    "key": "fee_reminder",
     "module_key": "school",
     "kind": "email",
-    "key": "fee_reminder",
-    "title": "Payment plan instalment due",
+    "title": "Fee reminder",
     "body": {
-      "subject": "Instalment due on {due_date}",
-      "body": "Hello,\n\nThe next instalment for {student} ({amount}) is due on {due_date}. Reply if you need to talk about the payment dates."
+      "subject": "Term fees due on {due_date}",
+      "body": "Dear parent, The fees for {student} for this term ({amount}) are due on {due_date}."
     }
   },
   {
-    "module_key": "subscriptions",
-    "kind": "email",
     "key": "cancel",
-    "title": "Plan cancelled",
+    "module_key": "subscriptions",
+    "kind": "email",
+    "title": "Cancellation confirmed",
     "body": {
-      "subject": "Your plumbing cover has been cancelled",
-      "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. After that, call-outs and services will be charged as normal. If you have a moment, reply and tell us why you are leaving."
+      "subject": "Your plan has been cancelled",
+      "body": "Hello {name}, Your {plan} plan ends on {end_date}. We are sorry to see you go; reply to tell us why if you have a moment."
     }
   },
   {
+    "key": "failed",
     "module_key": "subscriptions",
     "kind": "email",
-    "key": "failed",
     "title": "Payment failed",
     "body": {
-      "subject": "We could not take your plan payment",
-      "body": "Hello {name},\n\nYour payment for {plan} did not go through. To keep your cover, please update your card here: {link}"
+      "subject": "We could not take your payment",
+      "body": "Hello {name}, Your payment for {plan} did not go through. Please update your card here: {link}"
     }
   },
   {
+    "key": "plan_change",
     "module_key": "subscriptions",
     "kind": "email",
-    "key": "plan_change",
     "title": "Plan changed",
     "body": {
-      "subject": "Your {company} plumbing plan has changed",
-      "body": "Hi {name},\n\nYour plan with {company} is now {plan} at {amount}.\n\nThanks for staying with us."
+      "subject": "Your {company} plan has changed",
+      "body": "Hi {name}, Your plan with {company} is now {plan} at {amount}. Thank you for staying with us."
     }
   },
   {
+    "key": "renewal",
     "module_key": "subscriptions",
     "kind": "email",
-    "key": "renewal",
     "title": "Renewal notice",
     "body": {
-      "subject": "Your plumbing plan renews on {renewal_date}",
-      "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. You do not need to do anything."
+      "subject": "Your plan renews on {renewal_date}",
+      "body": "Hello {name}, Your {plan} plan renews on {renewal_date} for {amount}. No action needed."
     }
   },
   {
+    "key": "trial_ending",
     "module_key": "subscriptions",
     "kind": "email",
-    "key": "trial_ending",
     "title": "Trial ending",
     "body": {
-      "subject": "Your trial cover ends on {end_date}",
-      "body": "Hi {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it carries on at {amount}, and you do not need to do anything to keep it.\n\nIf you would rather stop, you can cancel before then."
+      "subject": "Your trial ends on {end_date}",
+      "body": "Hi {name}, Your trial of {plan} with {company} ends on {end_date}. After that it carries on at {amount}. You do not need to do anything to keep it. If you would rather not continue, you can cancel before then."
     }
   }
 ]

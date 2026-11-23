@@ -1,403 +1,403 @@
 [
- {
-  "module_key": "accounting",
-  "kind": "email",
-  "key": "invoice_sent",
-  "title": "Invoice sent",
-  "body": {
-   "subject": "Invoice {invoice_no} from {company}",
-   "body": "Hello {name},\n\nInvoice {invoice_no} for your accounts and tax work is attached. The total is {total}, due on {due_date}.\n\nYou can pay online with the link below. If anything on the invoice looks wrong, reply and we will check it.\n\n{company}"
+  {
+    "key": "invoice_sent",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Invoice sent",
+    "body": {
+      "subject": "Invoice {invoice_no} from {company}",
+      "body": "Hello {name}, Please find invoice {invoice_no} for {total}, due on {due_date}. You can pay online with the link below. Thank you for choosing {company}."
+    }
+  },
+  {
+    "key": "receipt",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Payment receipt",
+    "body": {
+      "subject": "Thank you, payment received",
+      "body": "Hello {name}, We received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}."
+    }
+  },
+  {
+    "key": "reminder_1",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Payment reminder (friendly)",
+    "body": {
+      "subject": "Reminder: invoice {invoice_no} is due",
+      "body": "Hello {name}, A quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you and please ignore this."
+    }
+  },
+  {
+    "key": "reminder_2",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Payment reminder (overdue)",
+    "body": {
+      "subject": "Invoice {invoice_no} is now overdue",
+      "body": "Hello {name}, Invoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today or reply if there is a problem with the invoice."
+    }
+  },
+  {
+    "key": "reminder_final",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Final notice",
+    "body": {
+      "subject": "Final notice: invoice {invoice_no}",
+      "body": "Hello {name}, We have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days we will pause further work and may pass the debt to collection."
+    }
+  },
+  {
+    "key": "common",
+    "module_key": "chat",
+    "kind": "canned",
+    "title": "Saved replies",
+    "body": {
+      "replies": [
+        "Thanks, I am looking into this now.",
+        "Could you send your engagement number so I can check?",
+        "Sorry for the trouble. Here is what we will do: ...",
+        "Glad that is sorted. Anything else?"
+      ]
+    }
+  },
+  {
+    "key": "trade_faq",
+    "module_key": "chat",
+    "kind": "canned",
+    "title": "Answers to common questions",
+    "body": {
+      "replies": [
+        "What does it cost? It depends on your business size. We quote a fixed fee after a short call.",
+        "Can you take over from my current accountant? Yes. We handle the professional clearance with them.",
+        "Does asking for a quote mean I have to switch accountant? No. You get a fixed quote for your accounts and returns. You decide whether to switch after seeing it.",
+        "How quickly will I get my quote? We send your quote [within 1 working day]. If a filing deadline is close, say so and we will call you."
+      ]
+    }
+  },
+  {
+    "key": "auto_reply",
+    "module_key": "chat",
+    "kind": "sms",
+    "title": "Out-of-hours reply",
+    "body": {
+      "body": "Thanks for your message to {company}. We are closed now and will reply when we open at {open_time}."
+    }
+  },
+  {
+    "key": "renewal_due",
+    "module_key": "contracts",
+    "kind": "email",
+    "title": "Renewal coming up",
+    "body": {
+      "subject": "Your agreement renews on {renewal_date}",
+      "body": "Hello {name}, Your agreement with {company} renews on {renewal_date}. Reply if you would like to change anything before then."
+    }
+  },
+  {
+    "key": "birthday",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Birthday greeting",
+    "body": {
+      "subject": "Happy birthday from {company}",
+      "body": "Hello {name}, Everyone at {company} wishes you a happy birthday."
+    }
+  },
+  {
+    "key": "review_ask",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Ask for a review",
+    "body": {
+      "subject": "How did we do?",
+      "body": "Hello {name}, Would you take a minute to tell others about your experience with {company}? It helps a small business a lot."
+    }
+  },
+  {
+    "key": "send_agent_authority_data_consent",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: agent authority and client data consent",
+    "body": {
+      "subject": "Your agent authority and client data consent details from {company}",
+      "body": "Hello {name}, Here are the details of your agent authority and client data consent with us: Client: {f:client} Authority: {f:authority} Given on: {f:given_on} Withdrawn: {f:withdrawn} Authorities: {f:authorities} If anything is not right, reply to this email and we will put it right. {company}"
+    }
+  },
+  {
+    "key": "send_aml_client_checks",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: client aml checks",
+    "body": {
+      "subject": "Your client aml checks details from {company}",
+      "body": "Hello {name}, Here are the details of your client aml checks with us: Client: {f:client} Risk: {f:risk} Checked on: {f:checked} Documents: {f:documents} If anything is not right, reply to this email and we will put it right. {company}"
+    }
+  },
+  {
+    "key": "send_client_engagements",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: client engagements",
+    "body": {
+      "subject": "Your client engagements details from {company}",
+      "body": "Hello {name}, Here are the details of your client engagements with us: Client: {f:client} Service: {f:service} Engagement letter: {f:engagement_letter} Year end: {f:year_end} Fee: {f:fee} If anything is not right, reply to this email and we will put it right. {company}"
+    }
+  },
+  {
+    "key": "send_client_meetings",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: client meetings",
+    "body": {
+      "subject": "Your client meetings details from {company}",
+      "body": "Hello {name}, Here are the details of your client meetings with us: Client: {f:client} Meeting date: {f:meeting_date} Purpose: {f:purpose} Partner: {f:partner} Billable hours: {f:billable_hours} If anything is not right, reply to this email and we will put it right. {company}"
+    }
+  },
+  {
+    "key": "send_client_records_custody",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: client books and records custody",
+    "body": {
+      "subject": "Your client books and records custody details from {company}",
+      "body": "Hello {name}, Here are the details of your client books and records custody with us: Client: {f:client} Records: {f:records} Received on: {f:received_on} Returned on: {f:returned_on} Boxes or files held: {f:boxes} If anything is not right, reply to this email and we will put it right. {company}"
+    }
+  },
+  {
+    "key": "send_cpd_records",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: cpd records",
+    "body": {
+      "subject": "Your cpd records details from {company}",
+      "body": "Hello {name}, Here are the details of your cpd records with us: Accountant: {f:accountant} Course: {f:course} Professional body: {f:body} Completed on: {f:completed} Hours: {f:hours} If anything is not right, reply to this email and we will put it right. {company}"
+    }
+  },
+  {
+    "key": "send_filing_deadlines",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: filing deadlines",
+    "body": {
+      "subject": "Your filing deadlines details from {company}",
+      "body": "Hello {name}, Here are the details of your filing deadlines with us: Client: {f:client} Filing: {f:filing} Filed: {f:filed} Due date: {f:due} Penalty risk: {f:penalty_risk} If anything is not right, reply to this email and we will put it right. {company}"
+    }
+  },
+  {
+    "key": "send_time_sheets",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: time sheets",
+    "body": {
+      "subject": "Your time sheets details from {company}",
+      "body": "Hello {name}, Here are the details of your time sheets with us: Client: {f:client} Staff: {f:staff} Task: {f:task} Worked on: {f:worked} Hours: {f:hours} If anything is not right, reply to this email and we will put it right. {company}"
+    }
+  },
+  {
+    "key": "send_year_end_checklist",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: year end checklist",
+    "body": {
+      "subject": "Your year end checklist details from {company}",
+      "body": "Hello {name}, Here are the details of your year end checklist with us: Client: {f:client} Trial balance received: {f:trial_balance_received} Accounts signed: {f:accounts_signed} Items outstanding: {f:items_outstanding} If anything is not right, reply to this email and we will put it right. {company}"
+    }
+  },
+  {
+    "key": "thank_you",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Thank you after Engagement",
+    "body": {
+      "subject": "Thank you from {company}",
+      "body": "Hello {name}, Thank you for your engagement. We hope everything was as you expected. Reply any time if not."
+    }
+  },
+  {
+    "key": "trade_welcome",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Welcome, in your words",
+    "body": {
+      "subject": "Accounts filed on time, and an accountant who answers your emails",
+      "body": "Hello {name}, For small businesses and sole traders. Get a fixed-fee quote for year-end accounts, tax returns and payroll. What you get with us: - A fixed monthly fee: Agreed up front for [your services], so calls are not billed. - Deadlines handled: We track filing dates and remind you what we need. - Know your tax bill early: Estimates during the year so it is not a surprise. Reply any time if you have a question. {company}"
+    }
+  },
+  {
+    "key": "welcome",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Welcome new Client",
+    "body": {
+      "subject": "Welcome to {company}",
+      "body": "Dear {name}, Welcome to {company}. Your account is open. Please keep your login private; we will never ask for your password or one-time codes."
+    }
+  },
+  {
+    "key": "win_back",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Win back a lapsed Client",
+    "body": {
+      "subject": "We miss you at {company}",
+      "body": "Hello {name}, It has been a while since your last engagement. Here is what is new, and we would love to see you again."
+    }
+  },
+  {
+    "key": "thank_you_sms",
+    "module_key": "crm",
+    "kind": "sms",
+    "title": "Thank-you text",
+    "body": {
+      "body": "Thanks for your engagement with {company}, {name}. Reply here if you need anything."
+    }
+  },
+  {
+    "key": "first_touch",
+    "module_key": "discovery",
+    "kind": "email",
+    "title": "First touch to a lead",
+    "body": {
+      "subject": "A quick idea for {lead_company}",
+      "body": "Hello {name}, I noticed {reason}. {company} helps businesses like yours with this. Would a short call this week be useful?"
+    }
+  },
+  {
+    "key": "follow_up",
+    "module_key": "discovery",
+    "kind": "email",
+    "title": "Lead follow-up",
+    "body": {
+      "subject": "Following up",
+      "body": "Hello {name}, Just following up on my last note. If now is not the right time, reply and I will check back later."
+    }
+  },
+  {
+    "key": "instalment",
+    "module_key": "finance",
+    "kind": "sms",
+    "title": "Instalment reminder",
+    "body": {
+      "body": "{company}: your instalment of {amount} is due on {due_date}. Please keep funds in your account."
+    }
+  },
+  {
+    "key": "newsletter",
+    "module_key": "marketing",
+    "kind": "email",
+    "title": "Monthly newsletter",
+    "body": {
+      "subject": "News from {company} this month",
+      "body": "Hello {name}, Here is what is new at {company} this month: {news}. See you soon."
+    }
+  },
+  {
+    "key": "offer",
+    "module_key": "marketing",
+    "kind": "email",
+    "title": "Seasonal offer",
+    "body": {
+      "subject": "{offer_title} at {company}",
+      "body": "Hello {name}, {offer_text} Offer ends {end_date}."
+    }
+  },
+  {
+    "key": "offer_sms",
+    "module_key": "marketing",
+    "kind": "sms",
+    "title": "Offer text",
+    "body": {
+      "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+    }
+  },
+  {
+    "key": "pack_message",
+    "module_key": "projects",
+    "kind": "sms",
+    "title": "Records request",
+    "body": {
+      "body": "{company}: to finish your accounts we still need {document}. Please upload by {date}."
+    }
+  },
+  {
+    "key": "quote_follow",
+    "module_key": "revenue",
+    "kind": "email",
+    "title": "Quote follow-up",
+    "body": {
+      "subject": "Any questions about your quote?",
+      "body": "Hello {name}, I wanted to check whether you had any questions about quote {quote_no}. Happy to adjust it to fit what you need."
+    }
+  },
+  {
+    "key": "quote_sent",
+    "module_key": "revenue",
+    "kind": "email",
+    "title": "Quote sent",
+    "body": {
+      "subject": "Your quote from {company}",
+      "body": "Hello {name}, Thank you for asking. Your quote {quote_no} for {total} is attached and is valid until {valid_until}. Reply or click accept to go ahead."
+    }
+  },
+  {
+    "key": "confirmed",
+    "module_key": "scheduler",
+    "kind": "email",
+    "title": "Booking confirmed",
+    "body": {
+      "subject": "Your engagement is booked for {date}",
+      "body": "Hello {name}, Your engagement is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link."
+    }
+  },
+  {
+    "key": "no_show",
+    "module_key": "scheduler",
+    "kind": "email",
+    "title": "Missed booking",
+    "body": {
+      "subject": "We missed you today",
+      "body": "Hello {name}, We had you booked for {time} today. Would you like to book another time?"
+    }
+  },
+  {
+    "key": "recall",
+    "module_key": "scheduler",
+    "kind": "email",
+    "title": "Time to book again",
+    "body": {
+      "subject": "Time to book your next {service}",
+      "body": "Dear {name}, It is time to book your next {service}. Book a time that suits you here: {link} {company}"
+    }
+  },
+  {
+    "key": "reminder",
+    "module_key": "scheduler",
+    "kind": "email",
+    "title": "Appointment reminder email",
+    "body": {
+      "subject": "Reminder: {service} on {date}",
+      "body": "Dear {name}, This is a reminder of your {service} on {date} at {time}. If you need to change or cancel, please reply to this email. {company}"
+    }
+  },
+  {
+    "key": "reminder_24h",
+    "module_key": "scheduler",
+    "kind": "sms",
+    "title": "Reminder 24 hours before",
+    "body": {
+      "body": "Reminder: your engagement with {company} is tomorrow at {time}. Reply C to confirm or R to rearrange."
+    }
+  },
+  {
+    "key": "reminder_2h",
+    "module_key": "scheduler",
+    "kind": "sms",
+    "title": "Reminder 2 hours before",
+    "body": {
+      "body": "See you at {time} today at {company}."
+    }
   }
- },
- {
-  "module_key": "accounting",
-  "kind": "email",
-  "key": "receipt",
-  "title": "Payment received",
-  "body": {
-   "subject": "Payment received, thank you",
-   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}.\n\nYour balance with us is now {balance}.\n\n{company}"
-  }
- },
- {
-  "module_key": "accounting",
-  "kind": "email",
-  "key": "reminder_1",
-  "title": "Payment reminder (friendly)",
-  "body": {
-   "subject": "Invoice {invoice_no} is due on {due_date}",
-   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for your accounts and tax work ({total}) is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this note.\n\n{company}"
-  }
- },
- {
-  "module_key": "accounting",
-  "kind": "email",
-  "key": "reminder_2",
-  "title": "Payment reminder (overdue)",
-  "body": {
-   "subject": "Invoice {invoice_no} is now overdue",
-   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today. If there is a problem with the invoice, reply and tell us so we can sort it out.\n\n{company}"
-  }
- },
- {
-  "module_key": "accounting",
-  "kind": "email",
-  "key": "reminder_final",
-  "title": "Final notice",
-  "body": {
-   "subject": "Final notice: invoice {invoice_no}",
-   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}), despite our reminders.\n\nUnless it is paid within 7 days, we will stop work on your accounts and returns, and may pass the debt to a collection agency.\n\nIf something is stopping you paying, reply now and we will talk it through.\n\n{company}"
-  }
- },
- {
-  "module_key": "chat",
-  "kind": "canned",
-  "key": "common",
-  "title": "Saved replies",
-  "body": {
-   "replies": [
-    "Thanks, I am looking into this now and will come back to you.",
-    "Could you send your client reference so I can find your file?",
-    "Sorry for the trouble. Here is what we will do next: [steps].",
-    "Good, that is sorted. Is there anything else you need from us?"
-   ]
-  }
- },
- {
-  "module_key": "chat",
-  "kind": "canned",
-  "key": "trade_faq",
-  "title": "Answers to common questions",
-  "body": {
-   "replies": [
-    "What will it cost? That depends on the size of your business. After a short call we give you a fixed fee.",
-    "Can you take over from my current accountant? Yes. We contact them for professional clearance, so you do not have to.",
-    "If I ask for a quote, do I have to switch? No. You get a fixed quote for your accounts and returns, and you decide after seeing it.",
-    "How soon will I get my quote? We send it [within 1 working day]. If a filing deadline is close, tell us and we will call you."
-   ]
-  }
- },
- {
-  "module_key": "chat",
-  "kind": "sms",
-  "key": "auto_reply",
-  "title": "Out-of-hours reply",
-  "body": {
-   "body": "Thanks for your message to {company}. The office is closed now. We will reply when we open at {open_time}."
-  }
- },
- {
-  "module_key": "contracts",
-  "kind": "email",
-  "key": "renewal_due",
-  "title": "Renewal coming up",
-  "body": {
-   "subject": "Your engagement letter renews on {renewal_date}",
-   "body": "Hello {name},\n\nYour engagement letter with {company} renews on {renewal_date}.\n\nIf you would like to change the scope or anything else before then, reply to this email and we will update it."
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "birthday",
-  "title": "Birthday greeting",
-  "body": {
-   "subject": "Happy birthday from {company}",
-   "body": "Hello {name},\n\nEveryone at {company} wishes you a very happy birthday. We hope you have a good day."
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "review_ask",
-  "title": "Ask for a review",
-  "body": {
-   "subject": "Would you leave us a short review?",
-   "body": "Hello {name},\n\nIf we got your accounts in on time and answered your questions, would you write a short review about {company}? It takes a minute and helps other people find a firm they can trust.\n\nThank you."
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "send_agent_authority_data_consent",
-  "title": "Send: agent authority and data consent",
-  "body": {
-   "subject": "Your agent authority and data consent",
-   "body": "Hello {name},\n\nHere is the record of the authority you gave us to act as your agent, and your consent for us to hold your data:\n\nClient: {f:client}\nAuthority: {f:authority}\nGiven on: {f:given_on}\nWithdrawn: {f:withdrawn}\nAuthorities: {f:authorities}\n\nIf anything here is wrong or out of date, reply and we will correct it.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "send_aml_client_checks",
-  "title": "Send: identity and money laundering checks",
-  "body": {
-   "subject": "Your identity checks with {company}",
-   "body": "Hello {name},\n\nThe law requires us to check the identity of every client. Here is the record of the checks we have on file for you:\n\nClient: {f:client}\nRisk: {f:risk}\nChecked on: {f:checked}\nDocuments: {f:documents}\n\nIf anything here is wrong or out of date, reply and we will correct it.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "send_client_engagements",
-  "title": "Send: engagement summary",
-  "body": {
-   "subject": "What we have agreed to do for you",
-   "body": "Hello {name},\n\nHere is a summary of the work we have agreed to do for you this year:\n\nClient: {f:client}\nService: {f:service}\nEngagement letter: {f:engagement_letter}\nYear end: {f:year_end}\nFee: {f:fee}\n\nIf anything here is wrong or out of date, reply and we will correct it.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "send_client_meetings",
-  "title": "Send: meeting record",
-  "body": {
-   "subject": "Notes from your meeting with {company}",
-   "body": "Hello {name},\n\nThank you for your time. Here is our record of the meeting:\n\nClient: {f:client}\nMeeting date: {f:meeting_date}\nPurpose: {f:purpose}\nPartner: {f:partner}\nBillable hours: {f:billable_hours}\n\nIf anything here is wrong or out of date, reply and we will correct it.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "send_client_records_custody",
-  "title": "Send: records we hold for you",
-  "body": {
-   "subject": "The records we hold for you",
-   "body": "Hello {name},\n\nHere is the list of your books and records that we hold, and when they come back to you:\n\nClient: {f:client}\nRecords: {f:records}\nReceived on: {f:received_on}\nReturned on: {f:returned_on}\nBoxes or files held: {f:boxes}\n\nIf anything here is wrong or out of date, reply and we will correct it.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "send_cpd_records",
-  "title": "Send: CPD record",
-  "body": {
-   "subject": "Your CPD record",
-   "body": "Hello {name},\n\nHere is the training (CPD) record we have logged for you:\n\nAccountant: {f:accountant}\nCourse: {f:course}\nProfessional body: {f:body}\nCompleted on: {f:completed}\nHours: {f:hours}\n\nIf anything here is wrong or out of date, reply and we will correct it.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "send_filing_deadlines",
-  "title": "Send: filing deadline",
-  "body": {
-   "subject": "Your filing deadline",
-   "body": "Hello {name},\n\nHere is where your filing stands. Please send anything we have asked for in good time, so you are not at risk of a late filing penalty:\n\nClient: {f:client}\nFiling: {f:filing}\nFiled: {f:filed}\nDue date: {f:due}\nPenalty risk: {f:penalty_risk}\n\nIf anything here is wrong or out of date, reply and we will correct it.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "send_time_sheets",
-  "title": "Send: time record",
-  "body": {
-   "subject": "Time spent on your work",
-   "body": "Hello {name},\n\nHere is the time our team recorded on your work:\n\nClient: {f:client}\nStaff: {f:staff}\nTask: {f:task}\nWorked on: {f:worked}\nHours: {f:hours}\n\nIf anything here is wrong or out of date, reply and we will correct it.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "send_year_end_checklist",
-  "title": "Send: year-end checklist",
-  "body": {
-   "subject": "Where your year-end accounts stand",
-   "body": "Hello {name},\n\nHere is where your year-end accounts are up to, and what is still outstanding:\n\nClient: {f:client}\nTrial balance received: {f:trial_balance_received}\nAccounts signed: {f:accounts_signed}\nItems outstanding: {f:items_outstanding}\n\nIf anything here is wrong or out of date, reply and we will correct it.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "thank_you",
-  "title": "Thank you after the work",
-  "body": {
-   "subject": "Thank you from {company}",
-   "body": "Hello {name},\n\nThank you for trusting us with your accounts this year. If anything in them is unclear, reply and we will go through it with you.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "trade_welcome",
-  "title": "Welcome, in your words",
-  "body": {
-   "subject": "Accounts filed on time, by an accountant who replies",
-   "body": "Hello {name},\n\nThanks for getting in touch. We look after small businesses and sole traders, and we quote a fixed fee for year-end accounts, tax returns and payroll.\n\nHere is what working with us looks like:\n- One fixed monthly fee: agreed up front for [your services], so you are never billed for a phone call.\n- Deadlines handled: we track your filing dates and tell you what we need, and when.\n- Your tax bill, early: estimates during the year, so it does not come as a surprise.\n\nIf you have a question, just reply to this email.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "welcome",
-  "title": "Welcome new client",
-  "body": {
-   "subject": "Welcome to {company}",
-   "body": "Dear {name},\n\nWelcome to {company}. Your client portal is open, so you can upload records and see where your accounts are up to.\n\nPlease keep your login private. We will never ask for your password or one-time codes by email, text or phone."
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "win_back",
-  "title": "Win back a lapsed client",
-  "body": {
-   "subject": "It has been a while",
-   "body": "Hello {name},\n\nIt has been a while since we last did your accounts. If your business has changed or a deadline is coming up, we are happy to pick things up again.\n\nReply to this email and we will arrange a time to talk.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "sms",
-  "key": "thank_you_sms",
-  "title": "Thank-you text",
-  "body": {
-   "body": "{company}: thank you, {name}. If you need anything on your accounts, reply here."
-  }
- },
- {
-  "module_key": "discovery",
-  "kind": "email",
-  "key": "first_touch",
-  "title": "First touch to a lead",
-  "body": {
-   "subject": "A quick idea for {lead_company}",
-   "body": "Hello {name},\n\nI noticed {reason}. We prepare year-end accounts and tax returns for owner-managed businesses for a fixed fee.\n\nWould a short call this week be useful? If so, reply with a time that suits you.\n\n{company}"
-  }
- },
- {
-  "module_key": "discovery",
-  "kind": "email",
-  "key": "follow_up",
-  "title": "Lead follow-up",
-  "body": {
-   "subject": "Following up on my last note",
-   "body": "Hello {name},\n\nI am following up on my last email. If now is not the right time, just say so and I will check back later in the year."
-  }
- },
- {
-  "module_key": "finance",
-  "kind": "sms",
-  "key": "instalment",
-  "title": "Instalment reminder",
-  "body": {
-   "body": "{company}: your fee instalment of {amount} is due on {due_date}. Please make sure funds are in your account."
-  }
- },
- {
-  "module_key": "marketing",
-  "kind": "email",
-  "key": "newsletter",
-  "title": "Monthly newsletter",
-  "body": {
-   "subject": "This month at {company}",
-   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf any of it affects you and you want to talk it through, reply to this email."
-  }
- },
- {
-  "module_key": "marketing",
-  "kind": "email",
-  "key": "offer",
-  "title": "Seasonal offer",
-  "body": {
-   "subject": "{offer_title} at {company}",
-   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends on {end_date}. Reply to this email if you would like to take this up."
-  }
- },
- {
-  "module_key": "marketing",
-  "kind": "sms",
-  "key": "offer_sms",
-  "title": "Offer text",
-  "body": {
-   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
-  }
- },
- {
-  "module_key": "projects",
-  "kind": "sms",
-  "key": "pack_message",
-  "title": "Records request",
-  "body": {
-   "body": "{company}: to finish your accounts we still need {document}. Please upload it by {date}."
-  }
- },
- {
-  "module_key": "revenue",
-  "kind": "email",
-  "key": "quote_follow",
-  "title": "Quote follow-up",
-  "body": {
-   "subject": "Any questions about quote {quote_no}?",
-   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no} for your accounts.\n\nIf the scope is not quite right, tell me what to change and I will send an updated version."
-  }
- },
- {
-  "module_key": "revenue",
-  "kind": "email",
-  "key": "quote_sent",
-  "title": "Quote sent",
-  "body": {
-   "subject": "Your quote from {company}",
-   "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for your accounts comes to {total} and is attached. It is valid until {valid_until}.\n\nTo go ahead, click accept or reply to this email."
-  }
- },
- {
-  "module_key": "scheduler",
-  "kind": "email",
-  "key": "confirmed",
-  "title": "Meeting confirmed",
-  "body": {
-   "subject": "Your accounts meeting is booked for {date}",
-   "body": "Hello {name},\n\nYour accounts meeting is booked for {date} at {time}.\n\nUse the link below to add it to your calendar. If you need to change the time, use the same link."
-  }
- },
- {
-  "module_key": "scheduler",
-  "kind": "email",
-  "key": "no_show",
-  "title": "Missed meeting",
-  "body": {
-   "subject": "Sorry we missed you today",
-   "body": "Hello {name},\n\nWe had your accounts meeting booked for {time} today but did not manage to connect.\n\nWould you like to book another time? Just reply and we will find one."
-  }
- },
- {
-  "module_key": "scheduler",
-  "kind": "email",
-  "key": "recall",
-  "title": "Time to book again",
-  "body": {
-   "subject": "Time to book your next {service}",
-   "body": "Dear {name},\n\nIt is time to book your next {service}. Pick a time that suits you here: {link}\n\n{company}"
-  }
- },
- {
-  "module_key": "scheduler",
-  "kind": "email",
-  "key": "reminder",
-  "title": "Meeting reminder email",
-  "body": {
-   "subject": "Reminder: {service} on {date}",
-   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. If you can, bring any letters from the tax authority and a note of questions you want to ask.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
-  }
- },
- {
-  "module_key": "scheduler",
-  "kind": "sms",
-  "key": "reminder_24h",
-  "title": "Reminder 24 hours before",
-  "body": {
-   "body": "{company}: your accounts meeting is tomorrow at {time}. Reply C to confirm or R to rearrange."
-  }
- },
- {
-  "module_key": "scheduler",
-  "kind": "sms",
-  "key": "reminder_2h",
-  "title": "Reminder 2 hours before",
-  "body": {
-   "body": "{company}: see you at {time} today for your accounts meeting."
-  }
- }
 ]

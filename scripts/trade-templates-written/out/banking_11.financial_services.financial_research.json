@@ -1,363 +1,363 @@
 [
- {
-  "module_key": "accounting",
-  "kind": "email",
-  "key": "invoice_sent",
-  "title": "Invoice sent",
-  "body": {
-   "subject": "Invoice {invoice_no} from {company}",
-   "body": "Hello {name},\n\nInvoice {invoice_no} for your research subscription is attached. The total is {total}, due on {due_date}.\n\nYou can pay online with the link below. If anything on the invoice looks wrong, reply and we will check it.\n\n{company}"
+  {
+    "key": "invoice_sent",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Invoice sent",
+    "body": {
+      "subject": "Invoice {invoice_no} from {company}",
+      "body": "Hello {name}, Please find invoice {invoice_no} for {total}, due on {due_date}. You can pay online with the link below. Thank you for choosing {company}."
+    }
+  },
+  {
+    "key": "receipt",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Payment receipt",
+    "body": {
+      "subject": "Thank you, payment received",
+      "body": "Hello {name}, We received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}."
+    }
+  },
+  {
+    "key": "reminder_1",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Payment reminder (friendly)",
+    "body": {
+      "subject": "Reminder: invoice {invoice_no} is due",
+      "body": "Hello {name}, A quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you and please ignore this."
+    }
+  },
+  {
+    "key": "reminder_2",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Payment reminder (overdue)",
+    "body": {
+      "subject": "Invoice {invoice_no} is now overdue",
+      "body": "Hello {name}, Invoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today or reply if there is a problem with the invoice."
+    }
+  },
+  {
+    "key": "reminder_final",
+    "module_key": "accounting",
+    "kind": "email",
+    "title": "Final notice",
+    "body": {
+      "subject": "Final notice: invoice {invoice_no}",
+      "body": "Hello {name}, We have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days we will pause further work and may pass the debt to collection."
+    }
+  },
+  {
+    "key": "common",
+    "module_key": "chat",
+    "kind": "canned",
+    "title": "Saved replies",
+    "body": {
+      "replies": [
+        "Thanks, I am looking into this now.",
+        "Could you send your engagement number so I can check?",
+        "Sorry for the trouble. Here is what we will do: ...",
+        "Glad that is sorted. Anything else?"
+      ]
+    }
+  },
+  {
+    "key": "trade_faq",
+    "module_key": "chat",
+    "kind": "canned",
+    "title": "Answers to common questions",
+    "body": {
+      "replies": [
+        "How long is the trial? [Your trial length].",
+        "Is the research independent? Our policy is described at [your conflicts policy].",
+        "Do I have to subscribe after the trial? No. The trial ends on its own unless you choose to subscribe. You will not be charged automatically.",
+        "How quickly will my trial start? We set up your access [within 1 working day] and send a login to the email you give."
+      ]
+    }
+  },
+  {
+    "key": "auto_reply",
+    "module_key": "chat",
+    "kind": "sms",
+    "title": "Out-of-hours reply",
+    "body": {
+      "body": "Thanks for your message to {company}. We are closed now and will reply when we open at {open_time}."
+    }
+  },
+  {
+    "key": "renewal_due",
+    "module_key": "contracts",
+    "kind": "email",
+    "title": "Renewal coming up",
+    "body": {
+      "subject": "Your agreement renews on {renewal_date}",
+      "body": "Hello {name}, Your agreement with {company} renews on {renewal_date}. Reply if you would like to change anything before then."
+    }
+  },
+  {
+    "key": "birthday",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Birthday greeting",
+    "body": {
+      "subject": "Happy birthday from {company}",
+      "body": "Hello {name}, Everyone at {company} wishes you a happy birthday."
+    }
+  },
+  {
+    "key": "review_ask",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Ask for a review",
+    "body": {
+      "subject": "How did we do?",
+      "body": "Hello {name}, Would you take a minute to tell others about your experience with {company}? It helps a small business a lot."
+    }
+  },
+  {
+    "key": "send_analyst_calls",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: analyst call bookings",
+    "body": {
+      "subject": "Your analyst call bookings details from {company}",
+      "body": "Hello {name}, Here are the details of your analyst call bookings with us: Client: {f:client} Analyst: {f:analyst} Call date: {f:call_date} Company or sector: {f:topic} Call minutes: {f:minutes} If anything is not right, reply to this email and we will put it right. {company}"
+    }
+  },
+  {
+    "key": "send_client_readership",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: client readership",
+    "body": {
+      "subject": "Your client readership details from {company}",
+      "body": "Hello {name}, Here are the details of your client readership with us: Client: {f:client} Month: {f:month} Reports read: {f:reports_read} Calls held: {f:calls_held} If anything is not right, reply to this email and we will put it right. {company}"
+    }
+  },
+  {
+    "key": "send_personal_holdings",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: analyst personal holdings",
+    "body": {
+      "subject": "Your analyst personal holdings details from {company}",
+      "body": "Hello {name}, Here are the details of your analyst personal holdings with us: Analyst: {f:analyst} Security: {f:security} Declared on: {f:declared} Value: {f:value} If anything is not right, reply to this email and we will put it right. {company}"
+    }
+  },
+  {
+    "key": "send_research_subscriptions",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: research subscription agreements",
+    "body": {
+      "subject": "Your research subscription agreements details from {company}",
+      "body": "Hello {name}, Here are the details of your research subscription agreements with us: Client: {f:client} Tier: {f:tier} Payment route: {f:payment_route} Renewal date: {f:renewal_date} Annual fee: {f:annual_fee} If anything is not right, reply to this email and we will put it right. {company}"
+    }
+  },
+  {
+    "key": "send_subscriber_marketing_consent",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Send: subscriber data and marketing consent",
+    "body": {
+      "subject": "Your subscriber data and marketing consent details from {company}",
+      "body": "Hello {name}, Here are the details of your subscriber data and marketing consent with us: Subscriber: {f:subscriber} Consent: {f:consent} Given on: {f:given_on} Withdrawn: {f:withdrawn} Consents: {f:consents} If anything is not right, reply to this email and we will put it right. {company}"
+    }
+  },
+  {
+    "key": "thank_you",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Thank you after Engagement",
+    "body": {
+      "subject": "Thank you from {company}",
+      "body": "Hello {name}, Thank you for your engagement. We hope everything was as you expected. Reply any time if not."
+    }
+  },
+  {
+    "key": "trade_welcome",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Welcome, in your words",
+    "body": {
+      "subject": "Research on the companies you cover, ready before the market opens",
+      "body": "Hello {name}, For analysts and portfolio managers. Request a trial of our research and models. What you get with us: - Coverage where others are thin: Research on [your coverage universe]. - Models you can adjust: Download the spreadsheets behind each note. - Analyst access: Call the analyst who wrote the note. Reply any time if you have a question. {company}"
+    }
+  },
+  {
+    "key": "welcome",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Welcome new Client",
+    "body": {
+      "subject": "Welcome to {company}",
+      "body": "Dear {name}, Welcome to {company}. Your account is open. Please keep your login private; we will never ask for your password or one-time codes."
+    }
+  },
+  {
+    "key": "win_back",
+    "module_key": "crm",
+    "kind": "email",
+    "title": "Win back a lapsed Client",
+    "body": {
+      "subject": "We miss you at {company}",
+      "body": "Hello {name}, It has been a while since your last engagement. Here is what is new, and we would love to see you again."
+    }
+  },
+  {
+    "key": "thank_you_sms",
+    "module_key": "crm",
+    "kind": "sms",
+    "title": "Thank-you text",
+    "body": {
+      "body": "Thanks for your engagement with {company}, {name}. Reply here if you need anything."
+    }
+  },
+  {
+    "key": "first_touch",
+    "module_key": "discovery",
+    "kind": "email",
+    "title": "First touch to a lead",
+    "body": {
+      "subject": "A quick idea for {lead_company}",
+      "body": "Hello {name}, I noticed {reason}. {company} helps businesses like yours with this. Would a short call this week be useful?"
+    }
+  },
+  {
+    "key": "follow_up",
+    "module_key": "discovery",
+    "kind": "email",
+    "title": "Lead follow-up",
+    "body": {
+      "subject": "Following up",
+      "body": "Hello {name}, Just following up on my last note. If now is not the right time, reply and I will check back later."
+    }
+  },
+  {
+    "key": "instalment",
+    "module_key": "finance",
+    "kind": "sms",
+    "title": "Instalment reminder",
+    "body": {
+      "body": "{company}: your instalment of {amount} is due on {due_date}. Please keep funds in your account."
+    }
+  },
+  {
+    "key": "newsletter",
+    "module_key": "marketing",
+    "kind": "email",
+    "title": "Monthly newsletter",
+    "body": {
+      "subject": "News from {company} this month",
+      "body": "Hello {name}, Here is what is new at {company} this month: {news}. See you soon."
+    }
+  },
+  {
+    "key": "offer",
+    "module_key": "marketing",
+    "kind": "email",
+    "title": "Seasonal offer",
+    "body": {
+      "subject": "{offer_title} at {company}",
+      "body": "Hello {name}, {offer_text} Offer ends {end_date}."
+    }
+  },
+  {
+    "key": "offer_sms",
+    "module_key": "marketing",
+    "kind": "sms",
+    "title": "Offer text",
+    "body": {
+      "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+    }
+  },
+  {
+    "key": "pack_message",
+    "module_key": "projects",
+    "kind": "sms",
+    "title": "Status report",
+    "body": {
+      "body": "{company}: weekly status on engagement: {summary}."
+    }
+  },
+  {
+    "key": "quote_follow",
+    "module_key": "revenue",
+    "kind": "email",
+    "title": "Quote follow-up",
+    "body": {
+      "subject": "Any questions about your quote?",
+      "body": "Hello {name}, I wanted to check whether you had any questions about quote {quote_no}. Happy to adjust it to fit what you need."
+    }
+  },
+  {
+    "key": "quote_sent",
+    "module_key": "revenue",
+    "kind": "email",
+    "title": "Quote sent",
+    "body": {
+      "subject": "Your quote from {company}",
+      "body": "Hello {name}, Thank you for asking. Your quote {quote_no} for {total} is attached and is valid until {valid_until}. Reply or click accept to go ahead."
+    }
+  },
+  {
+    "key": "confirmed",
+    "module_key": "scheduler",
+    "kind": "email",
+    "title": "Booking confirmed",
+    "body": {
+      "subject": "Your engagement is booked for {date}",
+      "body": "Hello {name}, Your engagement is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link."
+    }
+  },
+  {
+    "key": "no_show",
+    "module_key": "scheduler",
+    "kind": "email",
+    "title": "Missed booking",
+    "body": {
+      "subject": "We missed you today",
+      "body": "Hello {name}, We had you booked for {time} today. Would you like to book another time?"
+    }
+  },
+  {
+    "key": "recall",
+    "module_key": "scheduler",
+    "kind": "email",
+    "title": "Time to book again",
+    "body": {
+      "subject": "Time to book your next {service}",
+      "body": "Dear {name}, It is time to book your next {service}. Book a time that suits you here: {link} {company}"
+    }
+  },
+  {
+    "key": "reminder",
+    "module_key": "scheduler",
+    "kind": "email",
+    "title": "Appointment reminder email",
+    "body": {
+      "subject": "Reminder: {service} on {date}",
+      "body": "Dear {name}, This is a reminder of your {service} on {date} at {time}. If you need to change or cancel, please reply to this email. {company}"
+    }
+  },
+  {
+    "key": "reminder_24h",
+    "module_key": "scheduler",
+    "kind": "sms",
+    "title": "Reminder 24 hours before",
+    "body": {
+      "body": "Reminder: your engagement with {company} is tomorrow at {time}. Reply C to confirm or R to rearrange."
+    }
+  },
+  {
+    "key": "reminder_2h",
+    "module_key": "scheduler",
+    "kind": "sms",
+    "title": "Reminder 2 hours before",
+    "body": {
+      "body": "See you at {time} today at {company}."
+    }
   }
- },
- {
-  "module_key": "accounting",
-  "kind": "email",
-  "key": "receipt",
-  "title": "Payment received",
-  "body": {
-   "subject": "Payment received, thank you",
-   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}.\n\nYour balance with us is now {balance}.\n\n{company}"
-  }
- },
- {
-  "module_key": "accounting",
-  "kind": "email",
-  "key": "reminder_1",
-  "title": "Payment reminder (friendly)",
-  "body": {
-   "subject": "Invoice {invoice_no} is due on {due_date}",
-   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for your research subscription ({total}) is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this note.\n\n{company}"
-  }
- },
- {
-  "module_key": "accounting",
-  "kind": "email",
-  "key": "reminder_2",
-  "title": "Payment reminder (overdue)",
-  "body": {
-   "subject": "Invoice {invoice_no} is now overdue",
-   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today. If there is a problem with the invoice, reply and tell us so we can sort it out.\n\n{company}"
-  }
- },
- {
-  "module_key": "accounting",
-  "kind": "email",
-  "key": "reminder_final",
-  "title": "Final notice",
-  "body": {
-   "subject": "Final notice: invoice {invoice_no}",
-   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}), despite our reminders.\n\nUnless it is paid within 7 days, we will have to suspend your research access and may pass the debt to a collection agency.\n\nIf something is stopping you paying, reply now and we will talk it through.\n\n{company}"
-  }
- },
- {
-  "module_key": "chat",
-  "kind": "canned",
-  "key": "common",
-  "title": "Saved replies",
-  "body": {
-   "replies": [
-    "Thanks, I am looking into this now and will come back to you.",
-    "Could you send your firm name or subscriber email so I can find your file?",
-    "Sorry for the trouble. Here is what we will do next: [steps].",
-    "Good, that is sorted. Is there anything else you need from us?"
-   ]
-  }
- },
- {
-  "module_key": "chat",
-  "kind": "canned",
-  "key": "trade_faq",
-  "title": "Answers to common questions",
-  "body": {
-   "replies": [
-    "How long is the trial? [Your trial length].",
-    "Is your research independent? Our policy is set out at [your conflicts policy].",
-    "Do I have to subscribe after the trial? No. The trial simply ends unless you choose to subscribe. You will not be charged automatically.",
-    "How soon will my trial start? We set up your access [within 1 working day] and send a login to the email you give us."
-   ]
-  }
- },
- {
-  "module_key": "chat",
-  "kind": "sms",
-  "key": "auto_reply",
-  "title": "Out-of-hours reply",
-  "body": {
-   "body": "Thanks for your message to {company}. The office is closed now. We will reply when we open at {open_time}."
-  }
- },
- {
-  "module_key": "contracts",
-  "kind": "email",
-  "key": "renewal_due",
-  "title": "Renewal coming up",
-  "body": {
-   "subject": "Your research subscription renews on {renewal_date}",
-   "body": "Hello {name},\n\nYour research subscription with {company} renews on {renewal_date}.\n\nIf you would like to change the scope or anything else before then, reply to this email and we will update it."
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "birthday",
-  "title": "Birthday greeting",
-  "body": {
-   "subject": "Happy birthday from {company}",
-   "body": "Hello {name},\n\nEveryone at {company} wishes you a very happy birthday. We hope you have a good day."
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "review_ask",
-  "title": "Ask for a review",
-  "body": {
-   "subject": "Would you leave us a short review?",
-   "body": "Hello {name},\n\nIf our research has been useful to your process, would you write a short review about {company}? It takes a minute and helps other people find a firm they can trust.\n\nThank you."
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "send_analyst_calls",
-  "title": "Send: analyst call booking",
-  "body": {
-   "subject": "Your analyst call",
-   "body": "Hello {name},\n\nYour call with our analyst is booked. Here are the details:\n\nClient: {f:client}\nAnalyst: {f:analyst}\nCall date: {f:call_date}\nCompany or sector: {f:topic}\nCall minutes: {f:minutes}\n\nIf anything here is wrong or out of date, reply and we will correct it.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "send_client_readership",
-  "title": "Send: readership summary",
-  "body": {
-   "subject": "Your research use this month",
-   "body": "Hello {name},\n\nHere is how your team used our research this month:\n\nClient: {f:client}\nMonth: {f:month}\nReports read: {f:reports_read}\nCalls held: {f:calls_held}\n\nIf anything here is wrong or out of date, reply and we will correct it.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "send_personal_holdings",
-  "title": "Send: analyst holdings declaration",
-  "body": {
-   "subject": "Analyst personal holdings declaration",
-   "body": "Hello {name},\n\nOur analysts must declare personal holdings in the securities they cover. Here is the declaration on file:\n\nAnalyst: {f:analyst}\nSecurity: {f:security}\nDeclared on: {f:declared}\nValue: {f:value}\n\nIf anything here is wrong or out of date, reply and we will correct it.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "send_research_subscriptions",
-  "title": "Send: research subscription",
-  "body": {
-   "subject": "Your research subscription",
-   "body": "Hello {name},\n\nHere is a summary of your research subscription:\n\nClient: {f:client}\nTier: {f:tier}\nPayment route: {f:payment_route}\nRenewal date: {f:renewal_date}\nAnnual fee: {f:annual_fee}\n\nIf anything here is wrong or out of date, reply and we will correct it.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "send_subscriber_marketing_consent",
-  "title": "Send: data and marketing consent",
-  "body": {
-   "subject": "Your data and marketing consent",
-   "body": "Hello {name},\n\nHere is the record of how you have agreed we can use your data and contact you. You can change this at any time:\n\nSubscriber: {f:subscriber}\nConsent: {f:consent}\nGiven on: {f:given_on}\nWithdrawn: {f:withdrawn}\nConsents: {f:consents}\n\nIf anything here is wrong or out of date, reply and we will correct it.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "thank_you",
-  "title": "Thank you after the work",
-  "body": {
-   "subject": "Thank you from {company}",
-   "body": "Hello {name},\n\nThank you for subscribing to our research. If you want a call with one of our analysts, just reply with the company or sector.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "trade_welcome",
-  "title": "Welcome, in your words",
-  "body": {
-   "subject": "Research on your coverage, ready before the open",
-   "body": "Hello {name},\n\nThanks for your interest. Our research and models are written for analysts and portfolio managers, and you can start with a trial.\n\nHere is what you get:\n- Coverage where others are thin: research on [your coverage universe].\n- Models you can adjust: download the spreadsheet behind each note.\n- Analyst access: call the analyst who wrote the note.\n\nIf you have a question, just reply to this email.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "welcome",
-  "title": "Welcome new client",
-  "body": {
-   "subject": "Welcome to {company}",
-   "body": "Dear {name},\n\nWelcome to {company}. Your research login is active. Notes, models and analyst bookings are all in one place.\n\nPlease keep your login private. We will never ask for your password or one-time codes by email, text or phone."
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "email",
-  "key": "win_back",
-  "title": "Win back a lapsed client",
-  "body": {
-   "subject": "It has been a while",
-   "body": "Hello {name},\n\nIt has been a while since you last read our research. We have published new notes and models since, and we would be glad to set up access again.\n\nReply to this email and we will arrange a time to talk.\n\n{company}"
-  }
- },
- {
-  "module_key": "crm",
-  "kind": "sms",
-  "key": "thank_you_sms",
-  "title": "Thank-you text",
-  "body": {
-   "body": "{company}: thank you, {name}. If you need anything on your research access, reply here."
-  }
- },
- {
-  "module_key": "discovery",
-  "kind": "email",
-  "key": "first_touch",
-  "title": "First touch to a lead",
-  "body": {
-   "subject": "A quick idea for {lead_company}",
-   "body": "Hello {name},\n\nI noticed {reason}. We publish research and models for analysts and portfolio managers.\n\nWould a short call this week be useful? If so, reply with a time that suits you.\n\n{company}"
-  }
- },
- {
-  "module_key": "discovery",
-  "kind": "email",
-  "key": "follow_up",
-  "title": "Lead follow-up",
-  "body": {
-   "subject": "Following up on my last note",
-   "body": "Hello {name},\n\nI am following up on my last email. If now is not the right time, just say so and I will check back later in the year."
-  }
- },
- {
-  "module_key": "finance",
-  "kind": "sms",
-  "key": "instalment",
-  "title": "Instalment reminder",
-  "body": {
-   "body": "{company}: your subscription instalment of {amount} is due on {due_date}. Please make sure funds are in your account."
-  }
- },
- {
-  "module_key": "marketing",
-  "kind": "email",
-  "key": "newsletter",
-  "title": "Monthly newsletter",
-  "body": {
-   "subject": "This month at {company}",
-   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf any of it affects you and you want to talk it through, reply to this email."
-  }
- },
- {
-  "module_key": "marketing",
-  "kind": "email",
-  "key": "offer",
-  "title": "Seasonal offer",
-  "body": {
-   "subject": "{offer_title} at {company}",
-   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends on {end_date}. Reply to this email if you would like to take this up."
-  }
- },
- {
-  "module_key": "marketing",
-  "kind": "sms",
-  "key": "offer_sms",
-  "title": "Offer text",
-  "body": {
-   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
-  }
- },
- {
-  "module_key": "projects",
-  "kind": "sms",
-  "key": "pack_message",
-  "title": "Weekly update",
-  "body": {
-   "body": "{company}: this week's update on your research project: {summary}."
-  }
- },
- {
-  "module_key": "revenue",
-  "kind": "email",
-  "key": "quote_follow",
-  "title": "Quote follow-up",
-  "body": {
-   "subject": "Any questions about quote {quote_no}?",
-   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no} for your research access.\n\nIf the scope is not quite right, tell me what to change and I will send an updated version."
-  }
- },
- {
-  "module_key": "revenue",
-  "kind": "email",
-  "key": "quote_sent",
-  "title": "Quote sent",
-  "body": {
-   "subject": "Your quote from {company}",
-   "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for your research access comes to {total} and is attached. It is valid until {valid_until}.\n\nTo go ahead, click accept or reply to this email."
-  }
- },
- {
-  "module_key": "scheduler",
-  "kind": "email",
-  "key": "confirmed",
-  "title": "Meeting confirmed",
-  "body": {
-   "subject": "Your analyst call is booked for {date}",
-   "body": "Hello {name},\n\nYour analyst call is booked for {date} at {time}.\n\nUse the link below to add it to your calendar. If you need to change the time, use the same link."
-  }
- },
- {
-  "module_key": "scheduler",
-  "kind": "email",
-  "key": "no_show",
-  "title": "Missed meeting",
-  "body": {
-   "subject": "Sorry we missed you today",
-   "body": "Hello {name},\n\nWe had your analyst call booked for {time} today but did not manage to connect.\n\nWould you like to book another time? Just reply and we will find one."
-  }
- },
- {
-  "module_key": "scheduler",
-  "kind": "email",
-  "key": "recall",
-  "title": "Time to book again",
-  "body": {
-   "subject": "Time to book your next {service}",
-   "body": "Dear {name},\n\nIt is time to book your next {service}. Pick a time that suits you here: {link}\n\n{company}"
-  }
- },
- {
-  "module_key": "scheduler",
-  "kind": "email",
-  "key": "reminder",
-  "title": "Meeting reminder email",
-  "body": {
-   "subject": "Reminder: {service} on {date}",
-   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. If you send your questions ahead of the call, the analyst can come prepared.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
-  }
- },
- {
-  "module_key": "scheduler",
-  "kind": "sms",
-  "key": "reminder_24h",
-  "title": "Reminder 24 hours before",
-  "body": {
-   "body": "{company}: your analyst call is tomorrow at {time}. Reply C to confirm or R to rearrange."
-  }
- },
- {
-  "module_key": "scheduler",
-  "kind": "sms",
-  "key": "reminder_2h",
-  "title": "Reminder 2 hours before",
-  "body": {
-   "body": "{company}: see you at {time} today for your analyst call."
-  }
- }
 ]
