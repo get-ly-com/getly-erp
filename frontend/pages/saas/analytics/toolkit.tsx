@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import AnalyticsNav from '@/components/AnalyticsNav';
@@ -14,7 +15,7 @@ import f from '@/styles/frameworks.module.css';
 // Consulting toolkit (migration 977): 24 consulting frameworks, each started from the company's own books by fixed rules
 // (analytics.framework -> suggestions), kept and extended by people (intelligence.framework_items). No AI, no outside data.
 
-type Summary = { key: string; family: 'strategy' | 'problem' | 'operations'; name: string; purpose: string; items: number };
+type Summary = { key: string; family: 'strategy' | 'problem' | 'operations'; name: string; purpose: string; items: number; team?: boolean };
 type Section = { key: string; label: string };
 type Extra = Record<string, any>;
 type Item = { id: string; section: string; parent_id: string | null; title: string; note: string | null; score: number | null; score2: number | null; extra: Extra };
@@ -22,7 +23,7 @@ type Suggestion = { section: string; title: string; note?: string; basis: string
 type Framework = {
   key: string; family: string; name: string; purpose: string; how: string; layout: 'quad' | 'matrix' | 'columns' | 'tree' | 'table';
   sections: Section[]; x_label: string | null; y_label: string | null; x_mid: number | null; y_mid: number | null;
-  base: string; can_edit: boolean; items: Item[]; suggestions: Suggestion[]; stale?: number;
+  base: string; can_edit: boolean; can_refresh?: boolean; access?: 'full' | 'team' | 'view'; items: Item[]; suggestions: Suggestion[]; stale?: number;
 };
 type Draft = { id: string; section: string; parent_id: string; title: string; note: string; score: string; score2: string; extra: Extra };
 
@@ -87,6 +88,7 @@ function Toolkit() {
   const account = useAccount();
   const router = useRouter();
   const [list, setList] = useState<Summary[] | null>(null);
+  const [access, setAccess] = useState<{ access: 'full' | 'team' | 'view'; can_report: boolean } | null>(null);
   const [fw, setFw] = useState<Framework | null>(null);
   const [error, setError] = useState('');
   const [draft, setDraft] = useState<Draft | null>(null);
@@ -96,8 +98,8 @@ function Toolkit() {
   const tenant = account?.tenantId || '';
   const current = useRef(key);
   current.current = key;
-  const loadList = useCallback(() => rpc<{ frameworks: Summary[] }>('analytics', 'frameworks')
-    .then((r) => { setList(r.frameworks); if (tenant) writeStore(tenant, { list: r.frameworks }); }).catch((err) => setError(err.message)), [tenant]);
+  const loadList = useCallback(() => rpc<{ frameworks: Summary[]; access: 'full' | 'team' | 'view'; can_report: boolean }>('analytics', 'frameworks')
+    .then((r) => { setList(r.frameworks); setAccess({ access: r.access, can_report: r.can_report }); if (tenant) writeStore(tenant, { list: r.frameworks }); }).catch((err) => setError(err.message)), [tenant]);
   const loadFw = useCallback((force = false) => {
     if (!tenant) return;
     fetchFw(tenant, key, force).then((r) => { if (current.current === r.key) { setFw(r); setError(''); } })
@@ -157,8 +159,8 @@ function Toolkit() {
   // Items the rules added earlier but that today's rules would place differently (977d); typed items are never touched
   const refreshAuto = () => busy.run(async () => {
     try {
-      const r = await rpc<{ removed: number; added: number }>('analytics', 'framework_refresh_auto', { p_key: key });
-      toast.success(`Refreshed: ${r.removed} old item${r.removed === 1 ? '' : 's'} replaced, ${r.added} added from today's rules`);
+      const r = await rpc<{ updated?: number; removed: number; added: number }>('analytics', 'framework_refresh_auto', { p_key: key });
+      toast.success(`Refreshed from today's books: ${r.updated || 0} updated, ${r.added} added, ${r.removed} removed. Items you typed are unchanged.`);
       reload();
     } catch (err: any) { toast.error('Not refreshed', { detail: err.message }); }
   });
@@ -179,8 +181,11 @@ function Toolkit() {
       <div className="page-head">
         <div>
           <h1>Consulting toolkit</h1>
-          <p className="muted">24 frameworks consultants use, started from your own books. Keep what fits, add what you know.</p>
+          <p className="muted">{access && access.access !== 'full'
+            ? 'The people-and-process boards your team works on together. Boards built from the books are for the owner, admins and accountants.'
+            : '24 frameworks consultants use, started from your own books. Keep what fits, add what you know.'}</p>
         </div>
+        {access?.can_report && <Link className="btn" href="/saas/analytics/strategic-review">Strategic Review</Link>}
       </div>
 
       <label className={f.mobilePick}>Framework
@@ -219,9 +224,9 @@ function Toolkit() {
 
               <Card title="Your board" aside={fw.can_edit && fw.layout !== 'quad' && fw.layout !== 'columns' && (
                 <button type="button" className="btn ghost small" onClick={() => add(fw.sections[0].key)}>Add {fw.layout === 'tree' ? 'top item' : 'item'}</button>)}>
-                {!!fw.stale && fw.can_edit && (
+                {!!fw.stale && fw.can_refresh && (
                   <div className={f.stale} role="status">
-                    <span className="small">{fw.stale} item{fw.stale === 1 ? ' was' : 's were'} added with older rules and would be placed differently today. Items you typed yourself stay as they are.</span>
+                    <span className="small">{fw.stale} item{fw.stale === 1 ? ' was' : 's were'} added from older numbers; today's books say something different. Items you typed yourself stay as they are.</span>
                     <button type="button" className="btn small" disabled={busy.busy} onClick={refreshAuto}>{busy.busy ? 'Refreshing…' : 'Refresh from today’s rules'}</button>
                   </div>
                 )}
