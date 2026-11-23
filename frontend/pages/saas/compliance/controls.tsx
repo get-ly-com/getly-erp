@@ -3,7 +3,7 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
-import { rpc, rows } from '@/lib/db';
+import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 
 export default function ComplianceControls() {
@@ -43,7 +43,7 @@ function ControlsApp() {
       setProblem('');
       try {
         const result = await rpc('compliance', 'run_test', {
-          p_tenant: account?.tenant_id,
+          p_tenant: account?.tenantId,
           p_test_id: selectedTest.id,
           p_result: selectedTest.result,
           p_findings: selectedTest.findings,

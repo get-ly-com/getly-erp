@@ -44,7 +44,7 @@ function TaxFilingApp() {
       setProblem('');
       try {
         const result = await rpc('payroll', 'submit_filing', {
-          p_tenant: account?.tenant_id,
+          p_tenant: account?.tenantId,
           p_filing_id: selectedFiling.id,
           p_filing_reference: selectedFiling.filing_reference,
           p_evidence_url: selectedFiling.evidence_url,
