@@ -198,6 +198,17 @@ export default function AppShell({ children }: { children: ReactNode }) {
     return () => clearInterval(timer);
   }, [Boolean(me), router.query.new]);
 
+  // A company that requires SSO: a password session for its email domain is signed out and sent to SSO
+  useEffect(() => {
+    if (!me) return;
+    getSupabase().schema('integrations').rpc('sso_session_ok').then(async ({ data, error }) => {
+      if (error || data !== false) return;
+      cached = null;
+      await getSupabase().auth.signOut();
+      router.replace('/login?sso_required=1');
+    });
+  }, [Boolean(me)]);
+
   const signOut = async () => {
     cached = null;
     await getSupabase().auth.signOut();

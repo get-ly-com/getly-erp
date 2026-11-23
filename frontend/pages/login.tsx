@@ -16,6 +16,7 @@ export default function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  useEffect(() => { if (router.query.sso_required === '1') setError('Your company requires single sign-on. Sign in with SSO.'); }, [router.query.sso_required]);
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
 
