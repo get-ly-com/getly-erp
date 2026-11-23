@@ -1,0 +1,414 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, covering the support tickets our agents handled for you this period. It is due on {due_date}.\n\nYou can pay online with the link below. If a line does not match what we agreed, reply and we will check it against the ticket counts in your help desk.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Friendly payment reminder",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} is due on {due_date}. If your accounts team has already paid it, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please arrange payment today, or reply if something on the invoice needs fixing, such as a PO number or a disputed line.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice before work pauses",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will have to pause ticket handling on your queues and may pass the debt to collection.\n\nPlease reply now if there is a problem we can sort out first.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Quick replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now.",
+    "Could you send your client name or ticket number so I can find it?",
+    "Sorry about that. Here is what we will do: ...",
+    "Good to hear that is sorted. Tell me if anything else in your support queues needs a look."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "How long does agent training take? Usually [your training period], depending on how complex your product is.",
+    "Which help desk tools do you work in? We work inside your own tools: [tools you support].",
+    "How is support priced? Per agent per month or per ticket, from [your rate].",
+    "Can we start with part of our support? Yes. Start with one shift or one channel, such as email or chat, and add more once you are happy."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our account team is offline now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Contract renewal coming up",
+  "body": {
+   "subject": "Your contract renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour outsourced support service contract with {company} renews on {renewal_date}.\n\nIf volumes, service levels or scope need to change, reply before then and we will update the schedule with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone on your account team at {company} wishes you a happy birthday. We hope you get a quiet day.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "Would you review our work for you?",
+   "body": "Hello {name},\n\nWould you take a minute to write a short review of {company}? A line on how we handle your customer support helps other businesses decide whether to outsource it to us.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_business_continuity_tests",
+  "title": "Send: continuity test results",
+  "body": {
+   "subject": "Business continuity test results from {company}",
+   "body": "Hello {name},\n\nHere are the results of our latest business continuity test on your support programme:\n\nScenario: {f:scenario}\nPassed: {f:passed}\nTested on: {f:tested_on}\nAgent seats recovered: {f:seats_recovered}\nHours to recover: {f:recovery_hours}\n\nIf any figure does not match your own records, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_client_escalations",
+  "title": "Send: escalation summary",
+  "body": {
+   "subject": "Escalation summary from {company}",
+   "body": "Hello {name},\n\nHere is a summary of the escalation raised on your support programme:\n\nClient programme: {f:client}\nRaised on: {f:raised_on}\nIssue: {f:issue}\nSeverity: {f:severity}\nRoot cause agreed: {f:root_cause_done}\nTickets affected: {f:tickets_affected}\n\nIf you see the issue differently, reply and we will go through the tickets with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_client_msa_sla_schedules",
+  "title": "Send: contract and SLA schedule",
+  "body": {
+   "subject": "Your support contract and SLA schedule",
+   "body": "Hello {name},\n\nHere are the key terms of your support contract and service level schedule:\n\nClient programme: {f:client_programme}\nContract type: {f:contract_type}\nFirst response target (minutes): {f:first_response_target}\nResolution target (hours): {f:resolution_target}\nService credit cap (% of monthly fee): {f:service_credit_cap}\nRenewal date: {f:renewal_date}\nAnnual contract value: {f:annual_value}\n\nIf any term differs from your signed copy, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_csat_surveys",
+  "title": "Send: customer satisfaction results",
+  "body": {
+   "subject": "Customer satisfaction results from {company}",
+   "body": "Hello {name},\n\nHere are the satisfaction survey results from your customers for this period:\n\nPeriod: {f:period}\nSurveys returned: {f:surveys_returned}\nCSAT score: {f:csat_score}\nDetractors: {f:detractors}\n\nWe read every detractor comment. Reply if you want us to walk you through what they said and what we are changing.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_data_processing_agreements",
+  "title": "Send: data processing agreement",
+  "body": {
+   "subject": "Your data processing agreement with {company}",
+   "body": "Hello {name},\n\nHere is a summary of the data processing agreement covering the support we run for you:\n\nClient (controller): {f:client}\nDPA signed on: {f:dpa_signed_on}\nSub processors approved (CRM, telephony, QA tool): {f:sub_processors}\nInternational transfer mechanism: {f:transfer_mechanism}\nSpecial category data handled: {f:special_category}\nEnd customers in scope: {f:data_subjects}\n\nIf anything here differs from the signed agreement, reply and we will correct our records.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_end_customer_dsars",
+  "title": "Send: customer data request",
+  "body": {
+   "subject": "Customer data request received for your brand",
+   "body": "Hello {name},\n\nOne of your customers has made a data request through our support team. Here are the details:\n\nRequester: {f:requester}\nClient brand: {f:client}\nRequest type: {f:request_type}\nReceived on: {f:received_on}\nPassed to you as controller: {f:passed_to_controller}\nTickets and recordings searched: {f:tickets_searched}\n\nAs controller, you decide the response. Reply if you need anything else from our side.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_knowledge_base_articles",
+  "title": "Send: help article update",
+  "body": {
+   "subject": "Help article update from {company}",
+   "body": "Hello {name},\n\nHere is an update on a help centre article our agents wrote or revised for you:\n\nArticle title: {f:article_title}\nProduct area: {f:product_area}\nStatus: {f:status}\nViews: {f:views}\n\nReply if the article needs changes before it goes live or stays live.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_quality_monitoring",
+  "title": "Send: quality review results",
+  "body": {
+   "subject": "Ticket quality review from {company}",
+   "body": "Hello {name},\n\nHere are the results of our latest quality review on tickets handled for you:\n\nAgent: {f:agent}\nCalibrated with you: {f:calibrated}\nReviewed on: {f:reviewed_on}\nTickets sampled: {f:items_sampled}\nErrors found: {f:errors}\nScore (%): {f:score}\n\nReply if you scored any of these tickets differently and we will recalibrate.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_service_credits",
+  "title": "Send: service credit statement",
+  "body": {
+   "subject": "Service credit statement from {company}",
+   "body": "Hello {name},\n\nWe missed a service level on your support programme. Here is the service credit due to you:\n\nPeriod: {f:period}\nSLA missed: {f:sla_missed}\nAgreed with you: {f:agreed}\nCredit amount: {f:credit_amount}\n\nThe credit will show on your next invoice. Reply if the amount does not match your figures.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_sla_performance",
+  "title": "Send: SLA performance report",
+  "body": {
+   "subject": "Your support SLA report from {company}",
+   "body": "Hello {name},\n\nHere is how we performed against your service levels this period:\n\nPeriod: {f:period}\nAverage first response (minutes): {f:first_response_minutes}\nAverage resolution (hours): {f:resolution_hours}\nSLA met (%): {f:sla_met_pct}\n\nIf any figure does not match your own records, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_ticket_queues",
+  "title": "Send: ticket queue summary",
+  "body": {
+   "subject": "Ticket queue summary from {company}",
+   "body": "Hello {name},\n\nHere is the latest summary for one of your support queues:\n\nQueue: {f:queue_name}\nChannel: {f:channel}\nDate: {f:date}\nTickets received: {f:tickets_received}\nTickets resolved: {f:tickets_resolved}\n\nIf any figure does not match your own records, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you to a client",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for trusting us with your customer support. If anything we handled did not meet the standard you expect, reply and we will look into it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Support tickets answered well, without more hires",
+   "body": "Hello {name},\n\nWe run customer support for SaaS, e-commerce and service companies whose teams are buried in tickets. We train agents on your product and handle tier 1 and tier 2 support, starting with a pilot.\n\nWhat you get with us:\n- Agents who know your product. We study your docs and shadow your team before we take a single ticket.\n- Clear escalation rules. Bugs and billing questions reach your team with full details, never a bare forward.\n- Better macros and help articles. Repeated questions become saved replies and help centre updates.\n- A weekly ticket review. You see volume, response time and top issues every week.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Your outsourced support service starts on {start_date}.\n\nThe attached pack names your account manager and sets out the service levels we work to. Please read it and reply with any changes before go-live.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a former client",
+  "body": {
+   "subject": "Could we take on your customer support again?",
+   "body": "Hello {name},\n\nIt has been a while since we handled your customer support. We have changed a few things since then, and if your volumes have grown we would be glad to talk about a short pilot.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for working with us, {name}. Reply here if anything about your customer support needs attention."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} takes on customer support for businesses like yours, so your own team can focus on the work only they can do.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nFollowing up on my last note about outsourcing your customer support. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly client update",
+  "body": {
+   "subject": "This month at {company}",
+   "body": "Hello {name},\n\nHere is what changed at {company} this month: {news}.\n\nReply if you want to talk about how any of it affects your account.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Offer for clients",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply to this email and your account manager will set it up.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Weekly status report",
+  "body": {
+   "body": "{company}: weekly status on your outsourced support service: {summary}."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Proposal follow-up",
+  "body": {
+   "subject": "Any questions about your proposal?",
+   "body": "Hello {name},\n\nI wanted to check whether you had questions about quote {quote_no}. If the volumes or service levels need adjusting, tell me and I will rework it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Proposal sent",
+  "body": {
+   "subject": "Your proposal from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached and is valid until {valid_until}. It sets out the scope, volumes and service levels we priced for.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Meeting confirmed",
+  "body": {
+   "subject": "Your support review call is booked for {date}",
+   "body": "Hello {name},\n\nYour support review call with {company} is booked for {date} at {time}. Add it to your calendar with the link below. To move it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed meeting",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had your support review call booked for {time} today but did not manage to connect. Would you like to pick another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book the next review",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Pick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Meeting reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} with us on {date} at {time}. We will bring this period's ticket volumes, response times and top issues.\n\nIf you need to move it, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your support review call is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: speak to you at {time} today for your support review call."
+  }
+ }
+]

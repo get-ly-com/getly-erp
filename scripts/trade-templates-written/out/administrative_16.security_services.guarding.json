@@ -1,0 +1,385 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for guarding hours",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, for the guarding hours on your site this period. It is due on {due_date}.\n\nYou can pay online with the link below. If a line does not match the hours on your shift reports, reply and we will check it.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Friendly payment reminder",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total}, for the guarding hours on your site this period, is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if something on it does not match the hours on your shift reports so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice before we pause cover",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will pause guarding cover on your site and may pass the debt to a collection agency.\n\nPlease reply now if there is a problem we should know about."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Quick replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this with the duty supervisor now.",
+    "Could you send the site name and shift date so I can find the right report?",
+    "Sorry about that. Here is what we will do on your site: ...",
+    "Good, that is sorted. Is there anything else your officers should know for the next shift?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Questions clients ask",
+  "body": {
+   "replies": [
+    "How much does a guard cost? We charge an hourly rate that depends on the shift and the role: [your rates].",
+    "Are your guards licensed? Yes. [Your licensing details]. We can send a copy of each officer's licence.",
+    "What if a guard does not turn up? We send a replacement officer to your site: [your cover arrangement].",
+    "Is there a minimum contract? [Your terms]. Ask us and we will explain the options."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. The office is closed and we will reply from {open_time}. Your site officers are still on duty."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Guarding contract renewal",
+  "body": {
+   "subject": "Your guarding contract renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour guarding contract with {company} renews on {renewal_date}.\n\nIf you want to change hours, posts or duties on your site before then, reply and we will update the assignment instructions.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company}, from the control room to the officers on your site, wishes you a happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How are our officers doing on your site?",
+   "body": "Hello {name},\n\nWould you take a minute to write a short review of {company}? A few words on how our officers and supervisors look after your site helps other managers choose a guarding firm.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_body_worn_video",
+  "title": "Body worn video and CCTV request",
+  "body": {
+   "subject": "Your footage request with {company}",
+   "body": "Hello {name},\n\nHere is where your body worn video and CCTV request stands:\n\nRequested by: {f:requester}\nRequest: {f:request}\nFootage date: {f:footage_date}\nReleased: {f:released}\nThird parties blurred out: {f:redacted}\nClips: {f:clips}\n\nIf any of this is wrong, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_daily_occurrence_book",
+  "title": "Daily occurrence book",
+  "body": {
+   "subject": "Occurrence book for your site from {company}",
+   "body": "Hello {name},\n\nHere is the occurrence book summary from your site:\n\nSite: {f:site}\nShift: {f:shift}\nHandover done: {f:handover}\nEntries: {f:entries}\n\nIf an entry needs more detail, reply and the officer will add it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_guard_rosters",
+  "title": "Guard roster",
+  "body": {
+   "subject": "Your guard roster from {company}",
+   "body": "Hello {name},\n\nHere is who is on duty at your site:\n\nSite: {f:site}\nOfficer: {f:guard_name}\nShift: {f:shift}\nShift date: {f:shift_date}\nHours: {f:hours}\n\nIf the hours or officer do not match what you expected, reply and we will check the roster.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_guarding_contracts",
+  "title": "Guarding contract and KPIs",
+  "body": {
+   "subject": "Your guarding contract and KPIs from {company}",
+   "body": "Hello {name},\n\nHere are the main terms of your guarding contract:\n\nClient: {f:client}\nContracted hours per week: {f:hours_per_week}\nKPIs (patrol compliance, response time): {f:kpis}\nTUPE applies: {f:tupe_applies}\nRenewal date: {f:renewal_date}\nAnnual contract value: {f:annual_value}\n\nIf anything here differs from your copy, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_key_holding",
+  "title": "Key holding record",
+  "body": {
+   "subject": "Your key holding record from {company}",
+   "body": "Hello {name},\n\nHere is the record of the keys we hold for you:\n\nKey set: {f:key_set}\nIssued to: {f:issued_to}\nReturned: {f:returned}\nKeys: {f:keys}\n\nIf a key is missing from this list, reply straight away and we will check the key safe.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_officer_licences",
+  "title": "Officer licence details",
+  "body": {
+   "subject": "Licence details for your officer",
+   "body": "Hello {name},\n\nHere are the licence details for an officer on your site:\n\nOfficer: {f:officer}\nLicence type: {f:licence_type}\nLicence number: {f:licence_no}\nExpires on: {f:expires_on}\nDays left: {f:days_left}\n\nWe renew licences before they expire. Reply if you need a copy for your records.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_site_assignment_instructions",
+  "title": "Assignment instructions",
+  "body": {
+   "subject": "Assignment instructions for your site",
+   "body": "Hello {name},\n\nHere is the current version of the assignment instructions for your site:\n\nSite: {f:site}\nVersion: {f:version}\nSigned by you: {f:signed}\nOfficers briefed: {f:officers_briefed}\n\nIf a duty has changed, reply and we will update the instructions and brief the team.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_supervisor_site_visits",
+  "title": "Supervisor visit report",
+  "body": {
+   "subject": "Supervisor visit to your site",
+   "body": "Hello {name},\n\nOur supervisor visited your site. Here is what they found:\n\nSite: {f:site}\nVisited on: {f:visited}\nOfficer on duty: {f:officer}\nOfficer alert: {f:alert}\nUniform and SIA badge correct: {f:uniform_ok}\nOccurrence book up to date: {f:dob_up_to_date}\nIssues found: {f:issues}\n\nIf you want us to follow up on any issue, reply and we will.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_use_of_force_reports",
+  "title": "Use of force report",
+  "body": {
+   "subject": "Use of force report from your site",
+   "body": "Hello {name},\n\nAn officer on your site had to use force. Here is the report:\n\nOfficer: {f:officer}\nForce used: {f:force}\nPolice called: {f:police_called}\nInjuries: {f:injuries}\n\nReply if you need the full statement or want to talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a shift",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for having our officers on your site. We hope the shift went as you expected. If anything was missed, reply and the supervisor will look into it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in our words",
+  "body": {
+   "subject": "Guards who are alert, on time and report what they see",
+   "body": "Hello {name},\n\nWe look after sites for property, site and store managers. We supply trained guards, check on them with supervisor visits and send you shift reports.\n\nWhat you get with us:\n- Assignment instructions for your site: written duties for each post, agreed with you.\n- Supervisor spot checks: unannounced visits on day and night shifts.\n- Patrol tracking: checkpoints logged on [your patrol system].\n- Shift reports: incidents, visitors and observations sent to you.\n- A steady team: we keep the same guards on your site where we can.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Guarding on your site starts on {start_date}.\n\nThe attached pack lists your account manager and our service levels. Before the first shift we will agree the assignment instructions with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past client",
+  "body": {
+   "subject": "Guarding for your site, if you need it again",
+   "body": "Hello {name},\n\nIt has been a while since our officers were on your site. If you need guarding again, for a quiet period, a fit-out or every night, reply and we will put a plan together.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for having our officers on site, {name}. Reply here if anything needs following up."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First message to a lead",
+  "body": {
+   "subject": "Site security for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} provides licensed guards with supervisor checks and shift reports for sites like yours.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on guarding for your site",
+   "body": "Hello {name},\n\nI am following up on my last note about guarding for your site. If now is not the right time, reply and I will check back later."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly update",
+  "body": {
+   "subject": "This month at {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf you want to change cover on your site, reply to this email."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply if you want guarding on your site under it."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Questions about your guarding quote?",
+   "body": "Hello {name},\n\nDo you have any questions about quote {quote_no}? We can change the hours, number of officers or patrol pattern to suit your site."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your guarding quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for guarding your site comes to {total} and is valid until {valid_until}.\n\nReply or click accept to go ahead, and we will start on the assignment instructions.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Shift booked",
+  "body": {
+   "subject": "Guard shift booked for {date}",
+   "body": "Hello {name},\n\nYour guard shift is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed shift start",
+  "body": {
+   "subject": "We could not start your shift today",
+   "body": "Hello {name},\n\nOur officer was booked to start at {time} today but could not get access to your site. Would you like to book another shift?"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Pick the dates and hours that suit your site here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Shift reminder",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder that your {service} starts on {date} at {time}. The officer will report to your site contact on arrival.\n\nTo change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your officer starts tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: your officer arrives on site at {time} today."
+  }
+ }
+]

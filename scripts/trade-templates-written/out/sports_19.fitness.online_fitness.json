@@ -1,0 +1,455 @@
+[
+  {
+    "key": "invoice_sent",
+    "body": {
+      "subject": "Invoice {invoice_no} from {company}",
+      "body": "Hi {name},\n\nHere is invoice {invoice_no} for {total}, due on {due_date}.\nYou can pay online with the link below.\n\nThanks from everyone at {company}."
+    },
+    "kind": "email",
+    "title": "Membership invoice",
+    "module_key": "accounting"
+  },
+  {
+    "key": "receipt",
+    "body": {
+      "subject": "Thanks, your payment is in",
+      "body": "Hi {name},\n\nWe received {amount} on {date} for invoice {invoice_no}. Your balance is now {balance}.\n\nSee you in the app."
+    },
+    "kind": "email",
+    "title": "Payment received",
+    "module_key": "accounting"
+  },
+  {
+    "key": "reminder_1",
+    "body": {
+      "subject": "Invoice {invoice_no} is due soon",
+      "body": "Hi {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thanks, and you can ignore this."
+    },
+    "kind": "email",
+    "title": "Invoice due soon",
+    "module_key": "accounting"
+  },
+  {
+    "key": "reminder_2",
+    "body": {
+      "subject": "Invoice {invoice_no} is overdue",
+      "body": "Hi {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if something on it looks wrong."
+    },
+    "kind": "email",
+    "title": "Invoice overdue",
+    "module_key": "accounting"
+  },
+  {
+    "key": "reminder_final",
+    "body": {
+      "subject": "Final notice: invoice {invoice_no}",
+      "body": "Hi {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will pause your access and may pass the debt to a collection agency.\n\nReply if you want to talk it through."
+    },
+    "kind": "email",
+    "title": "Final notice on an unpaid invoice",
+    "module_key": "accounting"
+  },
+  {
+    "key": "common",
+    "body": {
+      "replies": [
+        "Thanks, I am checking your booking now.",
+        "Could you send the name the booking is under so I can look it up?",
+        "Sorry about that. Here is what we will do: ...",
+        "Good, that is sorted. Anything else before your next session?"
+      ]
+    },
+    "kind": "canned",
+    "title": "Quick replies",
+    "module_key": "chat"
+  },
+  {
+    "key": "trade_faq",
+    "body": {
+      "replies": [
+        "How much is it after the trial? [your price] a month. Cancel before the trial ends and you pay nothing.",
+        "Do I need equipment? No. Bodyweight plans are included, and kit options are there if you have it.",
+        "How long is each workout? [your session length]. You choose how many days a week.",
+        "What if I have an injury? Tell your coach and exercises can be swapped. For anything serious, check with your doctor first.",
+        "Can I cancel any time? Yes, from your account settings, [your cancellation terms]."
+      ]
+    },
+    "kind": "canned",
+    "title": "Questions members ask us",
+    "module_key": "chat"
+  },
+  {
+    "key": "auto_reply",
+    "body": {
+      "body": "{company}: thanks for your message. Our coaches are offline right now. We will reply when we open at {open_time}."
+    },
+    "kind": "sms",
+    "title": "Out of hours reply",
+    "module_key": "chat"
+  },
+  {
+    "key": "renewal_due",
+    "body": {
+      "subject": "Your agreement renews on {renewal_date}",
+      "body": "Hi {name},\n\nYour membership agreement with {company} renews on {renewal_date}. If you want to change your plan before then, just reply to this email."
+    },
+    "kind": "email",
+    "title": "Membership agreement renewing",
+    "module_key": "contracts"
+  },
+  {
+    "key": "birthday",
+    "body": {
+      "subject": "Happy birthday from {company}",
+      "body": "Hi {name},\n\nHappy birthday from everyone at {company}. Enjoy the day."
+    },
+    "kind": "email",
+    "title": "Birthday message",
+    "module_key": "crm"
+  },
+  {
+    "key": "review_ask",
+    "body": {
+      "subject": "How is your training going?",
+      "body": "Hi {name},\n\nIf you are enjoying your sessions, would you leave us a short review? A few words about {company} helps other people find an online programme they will stick with."
+    },
+    "kind": "email",
+    "title": "Ask for a review",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_client_check_in_submissions",
+    "body": {
+      "subject": "Your weekly check-in with {company}",
+      "body": "Hi {name},\n\nHere is what we logged from your weekly check-in:\n\nClient: {f:client}\nWeek: {f:week}\nWeight (kg): {f:weight_kg}\nAdherence (%): {f:adherence_percent}\nFeedback: {f:feedback}\n\nYour coach has read it. Reply if you want to talk anything through.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Send: weekly check-in",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_coach_creator_agreements",
+    "body": {
+      "subject": "Your agreement with {company}",
+      "body": "Hi {name},\n\nHere are the terms of your coach or creator agreement:\n\nCoach or creator: {f:coach}\nAgreement: {f:agreement}\nIP and content ownership terms: {f:ip_terms}\nStart date: {f:start_date}\nEnd date: {f:end_date}\nAnnual value: {f:annual_value}\n\nPlease read the content ownership terms closely. If anything looks wrong, reply and we will put it right.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Send: coach and creator agreement",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_coaching_calls",
+    "body": {
+      "subject": "Your coaching call with {company}",
+      "body": "Hi {name},\n\nHere are your call details:\n\nMember: {f:member}\nCoach: {f:coach}\nDate: {f:date}\nMinutes: {f:minutes}\nFormat: {f:format}\n\nHave your questions and latest numbers ready. Reply if you need to move it.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Send: coaching call booking",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_health_disclaimer_acceptance",
+    "body": {
+      "subject": "Your health disclaimer at {company}",
+      "body": "Hi {name},\n\nHere is the record of your health disclaimer:\n\nSubscriber: {f:subscriber}\nDate: {f:accepted_date}\nConditions declared: {f:conditions_declared}\nAccepted: {f:accepted}\n\nIf your health changes, tell your coach before your next workout.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Send: health disclaimer",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_member_health_marketing_consent",
+    "body": {
+      "subject": "Your data and marketing choices",
+      "body": "Hi {name},\n\nHere is what you agreed to about your health data and marketing:\n\nMember: {f:person}\nConsent for: {f:purpose}\nCaptured via: {f:captured_via}\nErasure request actioned: {f:erasure_request}\nConsent date: {f:consent_date}\nConsent withdrawn: {f:withdrawn}\nMembers covered: {f:members_covered}\n\nYou can change your choices at any time. Just reply.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Send: health data and marketing consent",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_programme_subscribers",
+    "body": {
+      "subject": "Your {company} subscription",
+      "body": "Hi {name},\n\nHere are the details of your subscription:\n\nSubscriber: {f:subscriber}\nPlan: {f:plan}\nStart date: {f:start_date}\nAmount: {f:amount}\nCancelled: {f:churned}\n\nManage your plan any time in your account settings. Reply with any questions.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Send: subscription details",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_refund_and_cancellation_log",
+    "body": {
+      "subject": "Your cancellation and refund",
+      "body": "Hi {name},\n\nHere are the details of your cancellation and refund:\n\nSubscriber: {f:subscriber}\nReason: {f:reason}\nDate: {f:request_date}\nRefund amount: {f:refund_amount}\n\nIf anything looks wrong, reply and we will put it right.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Send: refund and cancellation",
+    "module_key": "crm"
+  },
+  {
+    "key": "thank_you",
+    "body": {
+      "subject": "Thanks from {company}",
+      "body": "Hi {name},\n\nThanks for joining. We hope your first few sessions have gone well. If anything is not what you expected, reply and we will sort it."
+    },
+    "kind": "email",
+    "title": "Thank you for joining",
+    "module_key": "crm"
+  },
+  {
+    "key": "trade_welcome",
+    "body": {
+      "subject": "Get fit at home without guessing what to do",
+      "body": "Hi {name},\n\nOur programme is for people who cannot get to a gym. You follow workouts built for the time and kit you have, with [your trial offer] to try it first.\n\nWhat you get with us:\n- A plan for your kit and space: Bodyweight, bands or dumbbells.\n- Short sessions that build: [your session length] workouts that progress each week.\n- A coach who checks in: Send questions and form videos. Your coach replies [your reply time].\n- One app: Log workouts and see your streaks and lifts over time.\n\nAny questions, just reply.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Welcome, in your words",
+    "module_key": "crm"
+  },
+  {
+    "key": "welcome",
+    "body": {
+      "subject": "Welcome to {company}",
+      "body": "Hi {name},\n\nWelcome to {company}. Log in to the app, choose the kit you have and start the first workout in your plan. Message your coach with any questions."
+    },
+    "kind": "email",
+    "title": "Welcome a new member",
+    "module_key": "crm"
+  },
+  {
+    "key": "win_back",
+    "body": {
+      "subject": "We miss you at {company}",
+      "body": "Hi {name},\n\nIt has been a while since your last workout in the app. Your plan is still there, so pick one short session this week to get going again."
+    },
+    "kind": "email",
+    "title": "Bring back a lapsed member",
+    "module_key": "crm"
+  },
+  {
+    "key": "pack_message",
+    "body": {
+      "body": "{company}: your plan is waiting. Try one short workout this week to get going again."
+    },
+    "kind": "sms",
+    "title": "Missing you text",
+    "module_key": "crm"
+  },
+  {
+    "key": "thank_you_sms",
+    "body": {
+      "body": "{company}: thanks for joining, {name}. Any questions, just reply here."
+    },
+    "kind": "sms",
+    "title": "Thank-you text",
+    "module_key": "crm"
+  },
+  {
+    "key": "first_touch",
+    "body": {
+      "subject": "Staff fitness idea for {lead_company}",
+      "body": "Hi {name},\n\nI noticed {reason}. At {company} we run online staff fitness for teams like yours. Would a short call this week be useful?"
+    },
+    "kind": "email",
+    "title": "First message to a business lead",
+    "module_key": "discovery"
+  },
+  {
+    "key": "follow_up",
+    "body": {
+      "subject": "Following up",
+      "body": "Hi {name},\n\nJust following up on my last note. If now is not the right time, reply and I will check back later."
+    },
+    "kind": "email",
+    "title": "Follow up a lead",
+    "module_key": "discovery"
+  },
+  {
+    "key": "abandoned",
+    "body": {
+      "subject": "Your booking is saved",
+      "body": "Hi {name},\n\nYou started booking online but did not finish. Your details are saved, so you can complete it here: {basket_link}"
+    },
+    "kind": "email",
+    "title": "Unfinished online booking",
+    "module_key": "ecommerce"
+  },
+  {
+    "key": "order_confirm",
+    "body": {
+      "subject": "Booking {order_no} is confirmed",
+      "body": "Hi {name},\n\nThanks for signing up online. Booking {order_no} is confirmed. Your login details are in a separate email."
+    },
+    "kind": "email",
+    "title": "Online sign-up confirmed",
+    "module_key": "ecommerce"
+  },
+  {
+    "key": "shipped",
+    "body": {
+      "subject": "Your order is on the way",
+      "body": "Hi {name},\n\nOrder {order_no} has been posted. You can track it here: {tracking_link}"
+    },
+    "kind": "email",
+    "title": "Kit order sent",
+    "module_key": "ecommerce"
+  },
+  {
+    "key": "newsletter",
+    "body": {
+      "subject": "This month at {company}",
+      "body": "Hi {name},\n\nHere is what is new this month: {news}.\n\nSee you in the app."
+    },
+    "kind": "email",
+    "title": "Monthly news",
+    "module_key": "marketing"
+  },
+  {
+    "key": "offer",
+    "body": {
+      "subject": "{offer_title} at {company}",
+      "body": "Hi {name},\n\n{offer_text}\n\nThe offer ends on {end_date}."
+    },
+    "kind": "email",
+    "title": "Special offer",
+    "module_key": "marketing"
+  },
+  {
+    "key": "offer_sms",
+    "body": {
+      "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+    },
+    "kind": "sms",
+    "title": "Offer text",
+    "module_key": "marketing"
+  },
+  {
+    "key": "quote_follow",
+    "body": {
+      "subject": "Any questions about your quote?",
+      "body": "Hi {name},\n\nJust checking whether you had any questions about quote {quote_no}. Happy to change it to fit what you need."
+    },
+    "kind": "email",
+    "title": "Follow up a membership quote",
+    "module_key": "revenue"
+  },
+  {
+    "key": "quote_sent",
+    "body": {
+      "subject": "Your quote from {company}",
+      "body": "Hi {name},\n\nThanks for asking. Quote {quote_no} for {total} is attached and is valid until {valid_until}. Reply or click accept to go ahead."
+    },
+    "kind": "email",
+    "title": "Quote",
+    "module_key": "revenue"
+  },
+  {
+    "key": "confirmed",
+    "body": {
+      "subject": "Your session is booked for {date}",
+      "body": "Hi {name},\n\nYour session is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link."
+    },
+    "kind": "email",
+    "title": "Session booked",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "no_show",
+    "body": {
+      "subject": "We missed you today",
+      "body": "Hi {name},\n\nWe had you booked in for {time} today. Want to book another time?"
+    },
+    "kind": "email",
+    "title": "Missed session",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "recall",
+    "body": {
+      "subject": "Time to book your next {service}",
+      "body": "Hi {name},\n\nIt is time to book your next {service} and keep your progress going. Pick a time here: {link}\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Time to book again",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "reminder",
+    "body": {
+      "subject": "Reminder: {service} on {date}",
+      "body": "Hi {name},\n\nA reminder of your {service} on {date} at {time}.\n\nIf you need to move or cancel, reply to this email so someone else can take the slot.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Session reminder email",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "reminder_24h",
+    "body": {
+      "body": "{company}: you are booked into {class} tomorrow at {time}. Cancel by {cutoff} to avoid a fee."
+    },
+    "kind": "sms",
+    "title": "Session reminder",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "reminder_2h",
+    "body": {
+      "body": "{company}: see you at {time} today. Clear some space and have water to hand."
+    },
+    "kind": "sms",
+    "title": "Reminder 2 hours before",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "cancel",
+    "body": {
+      "subject": "Your membership has been cancelled",
+      "body": "Hi {name},\n\nYour {plan} membership ends on {end_date}. You can keep using the app until then. If you have a moment, reply and tell us why you are leaving."
+    },
+    "kind": "email",
+    "title": "Membership cancelled",
+    "module_key": "subscriptions"
+  },
+  {
+    "key": "failed",
+    "body": {
+      "subject": "We could not take your payment",
+      "body": "Hi {name},\n\nYour payment for the {plan} membership did not go through. Please update your card here so your plan is not paused: {link}"
+    },
+    "kind": "email",
+    "title": "Membership payment failed",
+    "module_key": "subscriptions"
+  },
+  {
+    "key": "plan_change",
+    "body": {
+      "subject": "Your {company} membership has changed",
+      "body": "Hi {name},\n\nYour membership with {company} is now {plan} at {amount}.\n\nThanks for training with us."
+    },
+    "kind": "email",
+    "title": "Membership changed",
+    "module_key": "subscriptions"
+  },
+  {
+    "key": "renewal",
+    "body": {
+      "subject": "Your membership renews on {renewal_date}",
+      "body": "Hi {name},\n\nYour {plan} membership renews on {renewal_date} for {amount}. You do not need to do anything."
+    },
+    "kind": "email",
+    "title": "Membership renewing",
+    "module_key": "subscriptions"
+  },
+  {
+    "key": "trial_ending",
+    "body": {
+      "subject": "Your trial ends on {end_date}",
+      "body": "Hi {name},\n\nYour {plan} trial at {company} ends on {end_date}. After that it carries on at {amount}, and you do not need to do anything to keep training.\n\nIf you would rather not continue, you can cancel before then."
+    },
+    "kind": "email",
+    "title": "Trial membership ending",
+    "module_key": "subscriptions"
+  }
+]

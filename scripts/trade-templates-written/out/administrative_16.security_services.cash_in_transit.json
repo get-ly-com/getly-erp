@@ -1,0 +1,355 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for cash collections",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, for cash collections and deliveries this period. It is due on {due_date}.\n\nYou can pay online with the link below. If a line does not match your collection receipts, reply and we will check it.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Friendly payment reminder",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total}, for cash collections and deliveries this period, is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if something on it does not match your collection receipts so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice before we pause collections",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will pause scheduled collections and may pass the debt to a collection agency.\n\nPlease reply now if there is a problem we should know about."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Quick replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this with the operations team now.",
+    "Could you send the seal number or collection date so I can trace it?",
+    "Sorry about that. Here is what we will do: ...",
+    "Good, that is sorted. Anything else about your collections?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Questions customers ask",
+  "body": {
+   "replies": [
+    "How is it priced? Per collection, or monthly by how often we collect: [your rates].",
+    "Is the cash insured? Yes, while it is in our custody, up to [your cover limits].",
+    "Which areas do you cover? [Your service area].",
+    "Can you count the cash too? [Your counting and processing services]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. The office is closed and we will reply from {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Service agreement renewal",
+  "body": {
+   "subject": "Your cash collection agreement renews {renewal_date}",
+   "body": "Hello {name},\n\nYour cash collection agreement with {company} renews on {renewal_date}.\n\nIf you need more or fewer collections, a new site or a different change order, reply and we will update it before then.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How are our collections working for you?",
+   "body": "Hello {name},\n\nWould you take a minute to write a short review of {company}? A few words on our crews and collection records helps other businesses choose a cash carrier.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_attack_and_robbery_reports",
+  "title": "Attack or robbery report",
+  "body": {
+   "subject": "Incident report on your collection route",
+   "body": "Hello {name},\n\nThere was an incident on a route that serves you. Here is the report:\n\nRoute: {f:route}\nPolice reference: {f:police_ref}\nLoss: {f:loss}\nInjuries: {f:injuries}\n\nWe will keep you updated on the insurance claim. Reply if you have questions.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_cash_collections",
+  "title": "Cash collection record",
+  "body": {
+   "subject": "Your cash collection record",
+   "body": "Hello {name},\n\nHere is the record of your latest collection:\n\nCustomer site: {f:customer_site}\nSeal number: {f:seal_number}\nCollected at: {f:collected_at}\nDeclared value: {f:declared_value}\nBags: {f:bags}\n\nPlease check the seal number against your copy of the receipt and reply if it does not match.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_cash_discrepancies",
+  "title": "Cash discrepancy",
+  "body": {
+   "subject": "A difference in your cash count",
+   "body": "Hello {name},\n\nWe found a difference between the declared and counted amount in a bag from you:\n\nCustomer: {f:customer}\nInvestigated: {f:investigated}\nDeclared amount: {f:declared}\nCounted amount: {f:counted}\nDifference: {f:difference}\n\nPlease check your till records and reply so we can close this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_cit_service_agreements",
+  "title": "Cash collection agreement",
+  "body": {
+   "subject": "Your cash collection agreement from {company}",
+   "body": "Hello {name},\n\nHere are the main terms of your agreement:\n\nCustomer: {f:customer}\nService: {f:service}\nInsured limit per bag: {f:insured_limit}\nRenewal date: {f:renewal_date}\nVisits per week: {f:visits_per_week}\nAnnual value: {f:annual_value}\n\nIf this differs from your copy, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_route_manifests",
+  "title": "Route manifest",
+  "body": {
+   "subject": "Route manifest from {company}",
+   "body": "Hello {name},\n\nHere is the manifest for the route that serves your site:\n\nRoute number: {f:route_number}\nVehicle: {f:vehicle}\nRun date: {f:run_date}\nStops: {f:stops}\nCrew size: {f:crew_size}\n\nPlease keep this to staff who need it. Reply if any detail is wrong.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_vault_reconciliation",
+  "title": "Vault reconciliation",
+  "body": {
+   "subject": "Vault reconciliation from {company}",
+   "body": "Hello {name},\n\nHere is the vault reconciliation for your cash:\n\nVault date: {f:vault_date}\nOpening balance: {f:opening_balance}\nReceipts: {f:receipts}\nDispatches: {f:dispatches}\nDiscrepancy: {f:discrepancy}\n\nReply if the figures do not match your records.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a collection",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for trusting {company} with your cash. We hope the collection went as expected. If anything was not right, reply and we will look into it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in our words",
+  "body": {
+   "subject": "Get cash off your premises and into the bank, safely",
+   "body": "Hello {name},\n\nWe collect cash for retailers, fuel stations, restaurants and venues that take cash every day. Trained crews collect on a schedule, bank it for you and bring change, insured in transit.\n\nWhat you get with us:\n- Scheduled collections: fixed days, with time windows that vary for security.\n- Secure vehicles and trained crews: [your vehicle and crew standards].\n- Change delivery: coins and notes in the denominations you order.\n- Collection records: sealed bag numbers and signed receipts for every pickup.\n- Insured in transit: [your insurance cover details].\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new customer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Your cash collections start on {start_date}.\n\nThe attached pack lists your account manager and our service levels. Please have bags sealed and receipts ready for the crew.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past customer",
+  "body": {
+   "subject": "Cash collections, if you need them again",
+   "body": "Hello {name},\n\nIt has been a while since our crews collected from you. If cash handling is taking your staff away from customers, reply and we will set up a collection schedule.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for using our collection service, {name}. Reply here if anything needs checking."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First message to a lead",
+  "body": {
+   "subject": "Cash collections for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} collects and banks cash for businesses like yours, with sealed bags and signed receipts.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on cash collections",
+   "body": "Hello {name},\n\nI am following up on my last note. If now is not the right time, reply and I will check back later."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly update",
+  "body": {
+   "subject": "This month at {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nReply if you need to change your collection days."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply to add it to your collections."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Questions about your collection quote?",
+   "body": "Hello {name},\n\nDo you have any questions about quote {quote_no}? We can change how often we collect or add change delivery."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your cash collection quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to go ahead, and we will agree your first collection date.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Collection booked",
+  "body": {
+   "subject": "Cash collection booked for {date}",
+   "body": "Hello {name},\n\nYour cash collection is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed collection",
+  "body": {
+   "subject": "We could not complete your collection",
+   "body": "Hello {name},\n\nOur crew arrived to collect at {time} today but no one was available to hand over the cash. Would you like to book another collection?"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Pick a date here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Collection reminder",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please have the bags sealed and the receipt ready.\n\nTo change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your collection is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: our crew collects at {time} today. Please have bags sealed."
+  }
+ }
+]

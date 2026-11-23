@@ -1,0 +1,393 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for advisory fees under your engagement letter",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, covering advisory fees under your engagement letter. It is due on {due_date}.\n\nYou can pay online with the link below. If anything on it looks wrong, reply and your deal team will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no} for advisory fees under your engagement letter. Your balance with us is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Fee invoice reminder",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total}, covering advisory fees under your engagement letter, is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Fee invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if you think the advisory fees under your engagement letter on it are wrong so your deal team can look into it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on unpaid fees",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have still not received payment for invoice {invoice_no} ({total}) for advisory fees under your engagement letter. Unless it is paid within 7 days, we may pause the service and pass the debt to collection.\n\nIf there is a problem, reply now and your deal team will talk it through with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking your mandate now and will come back to you shortly.",
+    "Could you send your project name or invoice number so I can look into it? Please never send your password, PIN or one-time codes.",
+    "Sorry for the trouble. Here is what we will do next: [steps].",
+    "Glad that is sorted. Is there anything else on your mandate I can help with?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Will this stay confidential? Yes. We can sign a non-disclosure agreement before you share any details.",
+    "How are your fees set? Usually a retainer plus a success fee. The exact terms are in [your engagement letter].",
+    "Does the first call commit us to a mandate? No. The call is held in confidence and creates no mandate. Any engagement is set out in a signed engagement letter with fees agreed upfront.",
+    "How quickly will a banker reply? A senior banker replies [within 1 working day]. If a transaction timetable is already running, tell us and we will prioritise the call."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our deal team is closed now and will reply when we open at {open_time}. Never share PINs or codes by text."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Engagement letter renewal coming up",
+  "body": {
+   "subject": "Your engagement letter renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour engagement letter with {company} renews on {renewal_date}. If you would like to change anything before then, reply and your deal team will go through it with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a very happy birthday. We hope you have a good day.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for feedback",
+  "body": {
+   "subject": "How did we do?",
+   "body": "Hello {name},\n\nWould you take a minute to tell us about working with our deal team? Honest feedback, good or bad, helps us improve and helps other clients decide.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_conflict_checks",
+  "title": "Conflict check result",
+  "body": {
+   "subject": "Conflict check: {f:deal_name}",
+   "body": "Hello {name},\n\nThe conflict check for this deal is complete. Here is the result.\n\nDeal name: {f:deal_name}\nConflict found: {f:conflict_found}\nCleared by: {f:cleared_by}\nChecked on: {f:checked}\nParties screened: {f:parties_screened}\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_deal_pipeline",
+  "title": "Deal status",
+  "body": {
+   "subject": "Deal status: {f:deal_name}",
+   "body": "Hello {name},\n\nHere is where your deal stands.\n\nDeal name: {f:deal_name}\nDeal type: {f:deal_type}\nStage: {f:stage}\nExpected close: {f:expected_close}\nDeal value: {f:deal_value}\n\nYour deal team will call before the next stage. Reply with any questions.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_fee_letters",
+  "title": "Fee letter summary",
+  "body": {
+   "subject": "Your fee letter with {company}",
+   "body": "Hello {name},\n\nHere is a summary of the fee letter we signed together.\n\nClient: {f:client}\nSuccess fee: {f:success_fee}\nSigned on: {f:signed}\nFee amount: {f:fee_amount}\nFee %: {f:fee_pct}\n\nThe signed letter is the agreement. Reply if anything here does not match it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_gifts_entertainment",
+  "title": "Gifts and entertainment record",
+  "body": {
+   "subject": "Gifts and entertainment record",
+   "body": "Hello {name},\n\nHere is the gifts and entertainment entry recorded.\n\nEmployee: {f:employee}\nCounterparty: {f:counterparty}\nDirection: {f:direction}\nApproved: {f:approved}\nValue: {f:value}\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_insider_lists",
+  "title": "Insider list record",
+  "body": {
+   "subject": "Insider list: {f:project}",
+   "body": "Hello {name},\n\nHere is the insider list record for this project. Please keep it confidential.\n\nProject: {f:project}\nWall crossed: {f:wall_crossed}\nOpened on: {f:opened}\nClosed on: {f:closed}\nInsiders: {f:insiders}\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_kyc_reviews",
+  "title": "Client due diligence complete",
+  "body": {
+   "subject": "Your client due diligence is complete",
+   "body": "Hello {name},\n\nWe have finished our due diligence checks. Here are the details we hold.\n\nClient: {f:client}\nRisk: {f:risk}\nApproved on: {f:approved}\nUBOs verified: {f:ubos}\n\nIf ownership changes, please tell us so we can update our records.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_personal_account_dealing",
+  "title": "Personal dealing record",
+  "body": {
+   "subject": "Personal account dealing record",
+   "body": "Hello {name},\n\nHere is the record of your personal account dealing.\n\nEmployee: {f:employee}\nSecurity: {f:security}\nPre cleared: {f:pre_cleared}\nDealt on: {f:dealt}\nAmount: {f:amount}\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_wall_crossing_market_soundings",
+  "title": "Wall crossing record",
+  "body": {
+   "subject": "Wall crossing record: {f:project_name}",
+   "body": "Hello {name},\n\nThis confirms the market sounding and wall crossing below. The information remains confidential until cleansed.\n\nRecipient investor: {f:recipient}\nProject code name: {f:project_name}\nSounded on: {f:sounded_on}\nConsented to be wall crossed: {f:consented}\nMAR sounding script used: {f:mar_script_used}\nCleansed on: {f:cleansing_date}\nIndividuals wall crossed: {f:recipients}\n\nIf any detail is wrong, reply to this email and compliance will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for trusting us with your transaction. If anything did not go as you expected, reply and your deal team will look into it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in our words",
+  "body": {
+   "subject": "Sell, buy or raise capital with sector advisers",
+   "body": "Hello {name},\n\nThank you for contacting {company}. We advise founders, owners and boards on sales, acquisitions and capital raises. Your first meeting is confidential and free of charge.\n\nWhat you get:\n- A map of likely buyers and funds active in [your sectors].\n- A prepared process: information memorandum, data room and timetable ready before going to market.\n- Bids and terms handled for you, so you can keep running the business.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome: client file open",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nWelcome to {company}. Your client file is now open. Your deal team will send the engagement letter and a first list of information we need.\n\nPlease keep your login details private. We will never ask for your password, PIN or one-time codes.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Get back in touch",
+  "body": {
+   "subject": "It has been a while, {name}",
+   "body": "Hello {name},\n\nIt has been a while since we last talked about your plans for the business. If your needs have changed, your deal team would be glad to talk them through. Reply to this email to arrange a time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you, {name}, for trusting us with your transaction. Reply here if you need anything. We never ask for PINs or codes."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a prospect",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. We advise founders, owners and boards on sales, acquisitions and capital raises. Would a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Prospect follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nI am following up on my last note. If now is not the right time, reply and say when would suit, and I will check back then.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "finance",
+  "kind": "sms",
+  "key": "instalment",
+  "title": "Retainer payment reminder",
+  "body": {
+   "body": "{company}: your retainer payment of {amount} is due on {due_date}. Please make sure the funds are in your account by then."
+  }
+ },
+ {
+  "module_key": "finance",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Dividend paid",
+  "body": {
+   "body": "{company}: the dividend of {rate} on your shares has been paid into your account."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly update",
+  "body": {
+   "subject": "This month at {company}",
+   "body": "Hello {name},\n\nHere is what changed at {company} this month for owners and boards: {news}.\n\nReply if you would like to talk any of it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Limited-time offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends on {end_date}. Eligibility and terms apply: [link to terms]. Reply if you have questions.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Terms apply. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Fee proposal follow-up",
+  "body": {
+   "subject": "Any questions about your fee proposal?",
+   "body": "Hello {name},\n\nI wanted to check whether you have any questions about fee proposal {quote_no}. If it does not quite fit what you need, reply and we can look at it again.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Fee proposal sent",
+  "body": {
+   "subject": "Your fee proposal from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Your fee proposal {quote_no} for {total} is attached and is valid until {valid_until}. Reply or click accept to go ahead, or ask us to change anything first.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Deal meeting confirmed",
+  "body": {
+   "subject": "Your deal meeting is booked for {date}",
+   "body": "Hello {name},\n\nYour meeting with your deal team is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed deal meeting",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had you booked for a deal meeting at {time} today, but did not see you. Would you like to book another time? Reply and we will find one.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. A regular catch-up helps us keep buyer and investor interest in view for you. Pick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Deal meeting reminder",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Anything shared in the meeting stays confidential.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder of your deal meeting tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today for your deal meeting."
+  }
+ }
+]

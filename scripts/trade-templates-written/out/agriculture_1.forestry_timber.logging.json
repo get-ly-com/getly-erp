@@ -1,0 +1,313 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for your felling and extraction",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, for the felling and extraction work on your site. It is due on {due_date}.\n\nYou can pay online with the link below. If a figure on it does not match your job sheet or haulage tickets, reply and we will check it.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\nThank you for having our crew on your land.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Friendly payment reminder",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total}, for the felling and extraction work on your site, is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if there is a problem with the invoice or with the work on site so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice before we stop work",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will stop further work on your site and may pass the debt to collection.\n\nPlease reply now if something is holding the payment up.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Quick replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this for you now.",
+    "Could you send your job number so I can find it?",
+    "Sorry about that. Here is what we will do: ...",
+    "Good to hear that is sorted. Is there anything else on site you want us to look at?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "Thanks for your message to {company}. The office is closed and the crew is off site. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Harvesting agreement renewal",
+  "body": {
+   "subject": "Your harvesting agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour harvesting agreement with {company} renews on {renewal_date}.\n\nIf the areas to fell or the timetable are changing, tell us. Reply before then and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from everyone at {company}. We hope the weather is kind to you today.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How did we do?",
+   "body": "Hello {name},\n\nThank you for trusting us with the felling on your land. Would you take a minute to write a short review of {company}? Other woodland owners read them, and it helps a small business like ours a lot.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a felling job",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for choosing us for your felling job. We hope the site was left tidy and the timber sorted as agreed. If anything was not as you expected, reply to this email and we will look into it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for choosing {company} for your felling. We will agree the plan, access and extraction routes with you before any machine goes in, and every load leaving site is recorded.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed client",
+  "body": {
+   "subject": "More felling or thinning to plan?",
+   "body": "Hello {name},\n\nIt has been a while since we worked on your woodland. If thinning or felling is due, send us the site details and we will come and look.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Crew available",
+  "body": {
+   "body": "{company}: we have a felling crew free this week, rates from {price}. Reply with your site details to book."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for having our crew on site, {name}. Reply here if anything on the job needs sorting."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} fells and extracts timber with the ground protected and logs sorted at roadside. Would a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nI am following up on my last note about felling and extraction on your land. If now is not the right time, just reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "harvest",
+  "title": "Felling done",
+  "body": {
+   "body": "{company}: felling is done and the timber is stacked at roadside. Haulage to the mill is due {eta}."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nReply if you have a site that needs looking at.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply with your site details to book a crew.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply with site details to book. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about your quote?",
+   "body": "Hello {name},\n\nI wanted to check whether you have any questions about quote {quote_no}. If the area, access or timing need changing, we can adjust it. Just reply and I will rework it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} is attached. It covers the felling, extraction and roadside sorting described and is valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Site visit confirmed",
+  "body": {
+   "subject": "Your site visit is booked for {date}",
+   "body": "Hello {name},\n\nYour site visit is booked for {date} at {time}. We will walk the site with you, check access and talk through the felling plan.\n\nAdd it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed site visit",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had your site visit booked for {time} today but could not meet you. Would you like to book another time? Reply and we will find one that works.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. We can walk the site and plan the next thinning or fell. Pick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Site visit reminder",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please let us know about any gates, tracks or ground we should avoid.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your site visit is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today for the site visit. Please leave the access gate open."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Client questions",
+  "body": {
+   "replies": [
+    "Do I need a felling permit? Often yes. We check [your local rules] before we start.",
+    "How is the work priced? Per tonne, per hectare or as a standing sale, depending on [your pricing basis].",
+    "When can you start? Usually within [your lead time].",
+    "Are you insured? [your insurance details]."
+   ]
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Your timber felled and out, with the site left tidy",
+   "body": "Hello {name},\n\nWe fell and extract timber for woodland owners and timber buyers, safely and on time. Send us the site details and we will quote.\n\nWhat you get with us:\n- [your machines] matched to the slope and ground.\n- Brash mats and planned routes to limit rutting.\n- Logs cut and stacked at roadside by product.\n- Haulage arranged to the mill or buyer.\n\nReply any time with a question.\n\n{company}"
+  }
+ }
+]

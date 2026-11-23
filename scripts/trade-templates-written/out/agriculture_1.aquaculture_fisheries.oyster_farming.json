@@ -1,0 +1,314 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for your oysters",
+  "body": {
+   "subject": "Invoice {invoice_no} for your oysters",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached and is due by {due_date}. It covers the oysters delivered to you, by grade and quantity as listed.\n\nYou can pay online with the link below.\n\nThanks for your business,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nWe received {amount} on {date} for invoice {invoice_no}. Your balance with us is now {balance}.\n\nKeep your bag tags with your records; they show harvest area and date.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Friendly payment reminder",
+  "body": {
+   "subject": "Invoice {invoice_no} is due soon",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} for your oysters is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Overdue payment reminder",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if something about the oysters or the invoice is not right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice before deliveries stop",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will stop further oyster deliveries and may pass the debt to a collection agency.\n\nPlease reply now if there is a problem.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Quick replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this for you now.",
+    "Could you send your order number or bag tag date so I can find it?",
+    "Sorry about that. Here is what we will do: ...",
+    "Good to hear it is sorted. Tell me if the next bag is not right."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "What sizes do you sell? We grade into [your grades].",
+    "How long do oysters keep? Stored cup down and chilled, [your shelf life].",
+    "Can you supply a one-off event? Yes. Order by [your lead time] so we can harvest for your date.",
+    "What if water testing stops harvest? We tell you as soon as we know and offer the next date we can.",
+    "Where do you deliver? [Your delivery area]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. We are closed right now and will reply when we open at {open_time}. If harvest is affected by water testing, we will tell you first thing."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Your supply agreement renews soon",
+  "body": {
+   "subject": "Your {company} supply agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour supply agreement with {company} renews on {renewal_date}. If you want to change grades, quantities or delivery days before then, reply to this email and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from all of us at {company}. Thanks for serving our oysters.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How were the oysters?",
+   "body": "Hello {name},\n\nWould you take a minute to leave a review of {company}? A few honest words about the oysters, the grading and how they arrived help other raw bars and restaurants decide whether to serve our oysters.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after your order",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for your order. We hope the oysters arrived closed, cold and ready to shuck. If anything was not as you expected, reply to this email and we will sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome to the oyster farm",
+  "body": {
+   "subject": "Oysters that taste of the water they grew in",
+   "body": "Hello {name},\n\nWe supply raw bars, restaurants and caterers with live oysters, graded to size and shipped tight. Tell us what you serve and we will send an offer.\n\nWhat you get from us:\n- One grade per bag, so every plate looks even.\n- Harvest area and date on every bag tag, for your records and your guests.\n- Packed cup down and chilled, so oysters arrive closed and alive.\n- Volume booked ahead for events, harvested for your date.\n- A short note on flavour and growing area for your staff.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new buyer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThanks for buying from {company}. Every bag carries a tag with its harvest area and date. Keep the tags with your records.\n\nReply here any time you need something.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed buyer",
+  "body": {
+   "subject": "Our oysters are back on the menu",
+   "body": "Hello {name},\n\nIt has been a while since your last order with us. We are harvesting and grading again for the season. Reply to this email if you would like to restart your order.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Harvest notice",
+  "body": {
+   "body": "{company}: we harvest oysters on {date}. Reply with how many you want so we can bag them for you."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for your order, {name}. Reply here if anything about the oysters was not right."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} grows live oysters, graded to size and shipped cold, with harvest area and date on every bag. Would a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nJust following up on my last note. We can plan supply around a busy weekend or an event so you do not run short. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "harvest",
+  "title": "Harvest ready",
+  "body": {
+   "body": "{company}: your oysters are harvested, graded and bagged. They will be with you on {eta}."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "News from the oyster beds this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nReply to add oysters to your next delivery.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Reply to book oysters before the end date.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply to order. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about your quote?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. Tell me if you need other grades, quantities or dates and I will adjust it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your oyster quote from {company}",
+   "body": "Hello {name},\n\nThanks for asking. Your quote {quote_no} for {total} is attached and is valid until {valid_until}. It lists grades, quantities and delivery dates.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Delivery confirmed",
+  "body": {
+   "subject": "Your delivery is booked for {date}",
+   "body": "Hello {name},\n\nYour delivery is booked for {date} at {time}. Please have cold storage ready so the oysters can go straight in, cup down. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed delivery",
+  "body": {
+   "subject": "We could not deliver your oysters today",
+   "body": "Hello {name},\n\nWe came with your oysters at {time} today but could not hand them over. Would you like to book another time? Reply to this email and we will set it up.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Tell us the grades and dates you need and we will harvest for them. Pick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Store the oysters cup down and chilled as soon as they arrive.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your delivery is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: your oyster delivery is due around {time} today. Please have cold storage ready."
+  }
+ }
+]

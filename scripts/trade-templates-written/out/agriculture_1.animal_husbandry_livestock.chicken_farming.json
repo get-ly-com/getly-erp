@@ -1,0 +1,334 @@
+[
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "invoice_sent",
+    "title": "Invoice for your egg and chicken order",
+    "body": {
+      "subject": "Invoice {invoice_no} from {company}",
+      "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, for your egg and chicken order. It is due on {due_date}.\n\nYou can pay online with the link below. If anything on it looks wrong, reply and we will check it.\n\nThank you,\n{company}"
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "receipt",
+    "title": "Payment received",
+    "body": {
+      "subject": "Payment received, thank you",
+      "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no} for your egg and chicken order. Your balance with us is now {balance}.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_1",
+    "title": "Friendly payment reminder",
+    "body": {
+      "subject": "Reminder: invoice {invoice_no} is due",
+      "body": "Hello {name},\n\nJust a reminder that invoice {invoice_no} for {total}, for your egg and chicken order, is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_2",
+    "title": "Invoice overdue",
+    "body": {
+      "subject": "Invoice {invoice_no} is now overdue",
+      "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if there is a problem with the invoice so we can sort it out.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_final",
+    "title": "Final notice before collection",
+    "body": {
+      "subject": "Final notice: invoice {invoice_no}",
+      "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days, we will pause your deliveries and may pass the debt to a collection agency.\n\nIf there is a problem, reply today and we will talk it through.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "canned",
+    "key": "common",
+    "title": "Saved replies",
+    "body": {
+      "replies": [
+        "Thanks, I am checking this with the farm now.",
+        "Could you send the date on your egg box or your invoice number so I can look it up?",
+        "Sorry about that. Here is what we will do: [what happens next].",
+        "Good, that is sorted. Anything else for your next delivery?"
+      ]
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "canned",
+    "key": "trade_faq",
+    "title": "Common questions",
+    "body": {
+      "replies": [
+        "How much do eggs and chicken cost? [Your price list].",
+        "Is there a minimum order? [Your minimum for home and trade].",
+        "Where do you deliver? [Your delivery area and days].",
+        "Can I pause my order? Yes, tell us [your notice period] before your delivery.",
+        "Are your hens free range? [Describe your system honestly, and any certification you actually hold]."
+      ]
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "sms",
+    "key": "auto_reply",
+    "title": "Out-of-hours reply",
+    "body": {
+      "body": "{company}: thanks for your message. We are with the hens at the moment and will reply when we open at {open_time}."
+    }
+  },
+  {
+    "module_key": "contracts",
+    "kind": "email",
+    "key": "renewal_due",
+    "title": "Agreement renewal coming up",
+    "body": {
+      "subject": "Your agreement renews on {renewal_date}",
+      "body": "Hello {name},\n\nYour egg and chicken supply agreement with {company} renews on {renewal_date}. If you want to change quantities or your delivery day before then, reply to this email and we will update it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "birthday",
+    "title": "Birthday greeting",
+    "body": {
+      "subject": "Happy birthday from {company}",
+      "body": "Hello {name},\n\nHappy birthday from all of us at {company}. We hope the day starts with a good breakfast."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "review_ask",
+    "title": "Ask for a review",
+    "body": {
+      "subject": "How was your egg and chicken order?",
+      "body": "Hello {name},\n\nCould you spare a minute to write a short review of our eggs and chicken? It helps other egg and chicken buyers decide, and it means a lot to a small business like {company}.\n\nThank you."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_broiler_grower_contracts",
+    "title": "Broiler grower contract",
+    "body": {
+      "subject": "Your broiler grower contract from {company}",
+      "body": "Hello {name},\n\nHere is a summary of the broiler grower contract we hold:\n\nIntegrator: {f:integrator}\nType of contract: {f:contract_type}\nBirds per crop: {f:birds_contracted}\nStarts: {f:starts_on}\nEnds: {f:ends_on}\nMain terms: {f:key_terms}\nNotice period: {f:notice}\nSigned copy held: {f:signed}\n\nPlease check these details. If anything is wrong, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_chicken_buyer_rejections",
+    "title": "Processor rejection",
+    "body": {
+      "subject": "Processor rejection on your birds from {company}",
+      "body": "Hello {name},\n\nHere are the details of the birds the processor rejected:\n\nBatch: {f:batch}\nProcessor: {f:processor}\nReason: {f:reason}\nDate: {f:dated}\nBirds rejected: {f:birds_rejected}\nDeduction: {f:deduction}\n\nPlease check these details. If anything is wrong, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "thank_you",
+    "title": "Thank you for your egg and chicken order",
+    "body": {
+      "subject": "Thank you from {company}",
+      "body": "Hello {name},\n\nThank you for your egg and chicken order. We hope the eggs were fresh and the chicken cooked well. If anything is not as you expected, reply and tell us.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "trade_welcome",
+    "title": "Welcome, in our words",
+    "body": {
+      "subject": "Eggs laid this week and chicken you can trace",
+      "body": "Hello {name},\n\nWe supply homes, shops, cafes and caterers with fresh eggs and chicken on a steady schedule. You can set up your order in a few minutes.\n\nWhat you get from us:\n- Laid and packed fresh: eggs collected daily, graded and dated before delivery.\n- Hens you can see: kept [your housing and range system], and we are happy to show you.\n- A fixed delivery day: the same day each week, with easy changes by message.\n- Home and trade sizes: trays for kitchens, boxes for homes, and chicken whole or portioned.\n\nReply and tell us what you need each week.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "welcome",
+    "title": "Welcome new customer",
+    "body": {
+      "subject": "Welcome to {company}",
+      "body": "Hello {name},\n\nThank you for ordering eggs and chicken from {company}. Every tray and pack is dated with its batch so you can trace it back to our flock. Reply any time to change your order."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "win_back",
+    "title": "Win back a lapsed customer",
+    "body": {
+      "subject": "It has been a while, from {company}",
+      "body": "Hello {name},\n\nIt has been a while since your last egg and chicken order with {company}. The hens are laying well and we have chicken available again. Reply if you would like us to put something aside for you."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "sms",
+    "key": "pack_message",
+    "title": "Delivery day text",
+    "body": {
+      "body": "{company}: your eggs and chicken come {day}. Reply to change quantities."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "sms",
+    "key": "thank_you_sms",
+    "title": "Thank-you text",
+    "body": {
+      "body": "{company}: thanks for your egg and chicken order, {name}. Reply here if you need anything."
+    }
+  },
+  {
+    "module_key": "discovery",
+    "kind": "email",
+    "key": "first_touch",
+    "title": "First note to a lead",
+    "body": {
+      "subject": "A quick idea for {lead_company}",
+      "body": "Hello {name},\n\nI noticed {reason}. At {company} we supply farm-fresh eggs and chicken to homes, shops and kitchens on a set day each week. Would a short call this week be useful to see if we can help {lead_company}?"
+    }
+  },
+  {
+    "module_key": "discovery",
+    "kind": "email",
+    "key": "follow_up",
+    "title": "Lead follow-up",
+    "body": {
+      "subject": "Following up",
+      "body": "Hello {name},\n\nJust following up on my note about farm-fresh eggs and chicken. If now is not the right time, reply and I will check back later."
+    }
+  },
+  {
+    "module_key": "field",
+    "kind": "sms",
+    "key": "harvest",
+    "title": "Ready to send",
+    "body": {
+      "body": "{company}: your eggs are collected and graded. Your order will be with you on {eta}."
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "email",
+    "key": "newsletter",
+    "title": "Monthly newsletter",
+    "body": {
+      "subject": "News from {company} this month",
+      "body": "Hello {name},\n\nHere is the latest from the hen house at {company}: {news}.\n\nThanks for reading."
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "email",
+    "key": "offer",
+    "title": "Seasonal offer",
+    "body": {
+      "subject": "{offer_title} at {company}",
+      "body": "Hello {name},\n\n{offer_text}\n\nReply to add it to your next delivery. The offer ends {end_date}."
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "sms",
+    "key": "offer_sms",
+    "title": "Offer text",
+    "body": {
+      "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+    }
+  },
+  {
+    "module_key": "revenue",
+    "kind": "email",
+    "key": "quote_follow",
+    "title": "Quote follow-up",
+    "body": {
+      "subject": "Any questions about your quote?",
+      "body": "Hello {name},\n\nDid you have any questions about quote {quote_no} for your egg and chicken order? We can change quantities or delivery day to suit you."
+    }
+  },
+  {
+    "module_key": "revenue",
+    "kind": "email",
+    "key": "quote_sent",
+    "title": "Quote sent",
+    "body": {
+      "subject": "Your quote from {company}",
+      "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for your egg and chicken order comes to {total} and is valid until {valid_until}. Reply or click accept to go ahead.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "confirmed",
+    "title": "Egg and chicken delivery confirmed",
+    "body": {
+      "subject": "Your egg and chicken delivery is booked for {date}",
+      "body": "Hello {name},\n\nYour egg and chicken delivery is booked for {date} at {time}. Please let us know where to leave it if you are out.\n\nAdd it to your calendar with the link below, and use the same link if you need to change it."
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "no_show",
+    "title": "Missed egg and chicken delivery",
+    "body": {
+      "subject": "We could not complete your egg and chicken delivery",
+      "body": "Hello {name},\n\nWe came for your egg and chicken delivery at {time} today but could not complete it. Would you like to book another time?"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "recall",
+    "title": "Time to book again",
+    "body": {
+      "subject": "Time to book your next {service}",
+      "body": "Dear {name},\n\nIt is time to book your next {service}. Your regular egg and chicken order is ready to set up again. Pick a time that suits you here: {link}\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "reminder",
+    "title": "Reminder email",
+    "body": {
+      "subject": "Reminder: {service} on {date}",
+      "body": "Dear {name},\n\nA reminder of your {service} on {date} at {time}. Let us know where to leave it if you will be out.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "sms",
+    "key": "reminder_24h",
+    "title": "Reminder the day before",
+    "body": {
+      "body": "{company}: your egg and chicken delivery is tomorrow at {time}. Reply C to confirm or R to rearrange."
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "sms",
+    "key": "reminder_2h",
+    "title": "Reminder on the day",
+    "body": {
+      "body": "{company}: see you at {time} today for your egg and chicken delivery."
+    }
+  }
+]

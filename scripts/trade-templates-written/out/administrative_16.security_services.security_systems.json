@@ -1,0 +1,371 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for your alarm installation",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, for the alarm installation at your premises. It is due on {due_date}.\n\nYou can pay online with the link below. If a line does not match the work on your job sheet, reply and we will check it.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Friendly payment reminder",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total}, for the alarm installation at your premises, is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if something on it does not match the work on your job sheet so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice before we pause work",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will pause further work and service visits and may pass the debt to a collection agency.\n\nPlease reply now if there is a problem we should know about."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Quick replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this with the engineer now.",
+    "Could you send your job number or site address so I can find it?",
+    "Sorry about that. Here is what we will do: ...",
+    "Good, that is sorted. Anything else about your alarm?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Questions customers ask",
+  "body": {
+   "replies": [
+    "How much does an alarm cost? Systems start from [your starting price], plus optional monitoring.",
+    "Can you take over our existing alarm? Often yes, after we check the panel and sensors.",
+    "Do you offer monitoring? Yes, from [your monitoring fee] per month.",
+    "Which areas do you cover? [Your service area]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. The office is closed and we will reply from {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Alarm maintenance plan renewal",
+  "body": {
+   "subject": "Your alarm maintenance plan renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour alarm maintenance plan with {company} renews on {renewal_date}.\n\nIf you have added rooms, doors or sites, reply and we will update the plan before then.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company}, from the office to the engineers, wishes you a happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How did we do with your alarm?",
+   "body": "Hello {name},\n\nWould you take a minute to write a short review of {company}? A few words on the alarm installation and how tidy our engineers were helps others choose an installer.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_false_alarm_reports",
+  "title": "False alarm report",
+  "body": {
+   "subject": "False alarm report for your site",
+   "body": "Hello {name},\n\nYour alarm went off without a break-in. Here is what we found:\n\nSite: {f:site}\nCause: {f:cause}\nPolice response withdrawn: {f:police_response_withdrawn}\nFalse alarms: {f:false_alarms}\n\nRepeated false alarms can lose you police response. Reply and we will book a check.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_installer_certificates",
+  "title": "Installation certificate",
+  "body": {
+   "subject": "Your alarm installation certificate",
+   "body": "Hello {name},\n\nHere are the details from your alarm installation certificate:\n\nSite: {f:site}\nStandard: {f:standard}\nGrade: {f:grade}\nCertificate number: {f:certificate_no}\nDevices: {f:devices}\n\nYour insurer may ask for this. Keep it with your policy documents.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_keyholder_data_consent",
+  "title": "Keyholder details",
+  "body": {
+   "subject": "Your alarm keyholder details",
+   "body": "Hello {name},\n\nHere are the keyholder details we hold for your alarm:\n\nSite: {f:site}\nKeyholder: {f:keyholder}\nConsent on: {f:consent_on}\nShared with monitoring centre: {f:shared_with_arc}\nReviewed on: {f:reviewed_on}\nKeyholders listed: {f:keyholders}\n\nIf a keyholder has changed, reply straight away so the monitoring centre calls the right person.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_monitoring_contracts",
+  "title": "Monitoring contract",
+  "body": {
+   "subject": "Your alarm monitoring contract",
+   "body": "Hello {name},\n\nHere are the details of your alarm monitoring:\n\nSite: {f:site}\nResponse level: {f:response_level}\nStart date: {f:start_date}\nMonthly fee: {f:monthly_fee}\n\nIf this differs from what you agreed, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a job",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for choosing {company}. We hope your alarm is working the way you expected. If anything is not right, reply and we will send an engineer back.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in our words",
+  "body": {
+   "subject": "Know straight away if someone breaks in",
+   "body": "Hello {name},\n\nWe protect homes, shops and offices. We design, install and monitor alarm systems you control from your phone, starting with a free survey.\n\nWhat you get with us:\n- Sensors where intruders get in: doors, windows and key rooms covered, based on the survey.\n- Alerts on your phone: arm, disarm and get notifications from an app.\n- A monitoring option: [your monitoring centre] responds when the alarm goes off.\n- Regular servicing: checks and battery changes on a schedule.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new customer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Your service starts on {start_date}.\n\nThe attached pack lists your account manager and our service levels, and how to report a fault.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past customer",
+  "body": {
+   "subject": "Is your alarm due a check?",
+   "body": "Hello {name},\n\nIt has been a while since our last visit. Alarms need regular checks and battery changes to keep working, and to keep police response if you have it. Reply and we will book a check.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for having us, {name}. Reply here if anything about your alarm needs a look."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First message to a lead",
+  "body": {
+   "subject": "Intruder alarm for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} designs, installs and monitors intruder alarms for homes, shops and offices.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on your alarm",
+   "body": "Hello {name},\n\nI am following up on my last note. If now is not the right time, reply and I will check back later."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "arrived",
+  "title": "Engineer arrived",
+  "body": {
+   "body": "{company}: {technician} has arrived to work on your alarm."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "done",
+  "title": "Job done, rate us",
+  "body": {
+   "body": "{company}: your alarm work is done. Thank you, {name}. How did we do? {link}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "on_way",
+  "title": "Engineer on the way",
+  "body": {
+   "body": "{company}: {technician} is on the way and should arrive around {eta}."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Quote follow-up",
+  "body": {
+   "body": "{company}: did you get a chance to look at our quote for {job}? Reply with any questions."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly update",
+  "body": {
+   "subject": "This month at {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf your alarm needs a service, reply to book."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply to book a survey."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Questions about your alarm quote?",
+   "body": "Hello {name},\n\nDo you have any questions about quote {quote_no}? We can add or remove sensors, or change the monitoring option."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your alarm quote from {company}",
+   "body": "Hello {name},\n\nThank you for having us survey your site. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to go ahead, and we will book the installation.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Alarm visit booked",
+  "body": {
+   "subject": "Your alarm visit is booked for {date}",
+   "body": "Hello {name},\n\nYour alarm visit is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed visit",
+  "body": {
+   "subject": "We could not get in today",
+   "body": "Hello {name},\n\nOur engineer came for your visit at {time} today but could not get access. Would you like to book another time?"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Regular servicing keeps the sensors, batteries and signalling working. Book a time here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Visit reminder",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please make sure we can reach the panel and every sensor, and have your alarm code ready.\n\nTo change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: our engineer visits tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: our engineer arrives at {time} today."
+  }
+ }
+]

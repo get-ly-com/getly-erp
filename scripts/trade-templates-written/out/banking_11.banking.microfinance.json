@@ -1,0 +1,423 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for loan charges",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, covering loan charges. It is due on {due_date}.\n\nYou can pay online with the link below. If anything on it looks wrong, reply and your loan officer will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no} for loan charges. Your balance with us is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Fee invoice reminder",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total}, covering loan charges, is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Fee invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if you think the loan charges on it are wrong so your loan officer can look into it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on unpaid fees",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have still not received payment for invoice {invoice_no} ({total}) for loan charges. Unless it is paid within 7 days, we may pause the service and pass the debt to collection.\n\nIf there is a problem, reply now and your loan officer will talk it through with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking your loan now and will come back to you shortly.",
+    "Could you send your loan number so I can look into it? Please never send your password, PIN or one-time codes.",
+    "Sorry for the trouble. Here is what we will do next: [steps].",
+    "Glad that is sorted. Is there anything else on your loan I can help with?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "What will the loan cost? You see the full cost, including any fees, in writing before you sign. See [your pricing page].",
+    "What if I miss a repayment? Talk to your loan officer early. We look at the options under [your hardship policy].",
+    "Does checking if I qualify mean I must take a loan? No. Checking only tells you whether you could apply. You decide after seeing the amount, the repayments and all charges.",
+    "How soon will I hear back? A loan officer contacts you [within 2 working days], often by phone. If you have no email, leave a phone number and the best time to call."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our office is closed now and will reply when we open at {open_time}. Never share PINs or codes by text."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Loan agreement renewal coming up",
+  "body": {
+   "subject": "Your loan agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour loan agreement with {company} renews on {renewal_date}. If you would like to change anything before then, reply and your loan officer will go through it with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a very happy birthday. We hope you have a good day.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for feedback",
+  "body": {
+   "subject": "How did we do?",
+   "body": "Hello {name},\n\nWould you take a minute to tell us about your loan and your loan officer? Honest feedback, good or bad, helps us improve and helps other borrowers decide.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_client_consent_bureau",
+  "title": "Your consent record",
+  "body": {
+   "subject": "Record of your consent",
+   "body": "Hello {name},\n\nThis confirms the consent you gave for a credit bureau check.\n\nClient: {f:client}\nConsent: {f:consent}\nSigned or thumbprint: {f:signed_by}\nTerms read aloud in local language: {f:read_aloud}\nGiven on: {f:given_on}\nConsents: {f:consents}\n\nIf you did not agree to this, tell your loan officer straight away.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_client_social_metrics",
+  "title": "Your household survey",
+  "body": {
+   "subject": "Your household survey",
+   "body": "Hello {name},\n\nThank you for answering our survey. Here is what we recorded.\n\nClient: {f:client}\nBusiness type: {f:business_type}\nSurveyed on: {f:surveyed}\nHousehold income: {f:household_income}\nDependants: {f:dependants}\n\nIf anything is wrong, tell your loan officer at the next visit.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_es_exclusion_screening",
+  "title": "Activity screening result",
+  "body": {
+   "subject": "Screening result for your loan",
+   "body": "Hello {name},\n\nWe check every loan against a list of activities we cannot finance. Here is the result.\n\nClient: {f:client}\nFinanced activity: {f:activity}\nOn IFC exclusion list: {f:exclusion_hit}\nE and S risk: {f:es_risk}\nMitigation agreed: {f:mitigation}\nLoan amount: {f:loan_amount}\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_group_loans",
+  "title": "Your group loan",
+  "body": {
+   "subject": "Your group loan: {f:group_name}",
+   "body": "Hello {name},\n\nYour group loan has been paid out. Here are the details.\n\nGroup name: {f:group_name}\nDisbursed on: {f:disbursed}\nMembers: {f:members}\nLoan amount: {f:loan_amount}\nLoan cycle: {f:loan_cycle}\n\nYour loan officer will confirm the date of your first group meeting.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_loan_utilisation_checks",
+  "title": "Loan use visit",
+  "body": {
+   "subject": "Notes from your loan officer visit",
+   "body": "Hello {name},\n\nThank you for having us. Here is what we noted about how the loan is being used.\n\nClient: {f:client}\nUsed for stated purpose: {f:purpose_met}\nVisited on: {f:visited}\nLoan amount: {f:loan_amount}\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_weekly_collections",
+  "title": "Weekly collection",
+  "body": {
+   "subject": "Weekly collection: {f:group_name}",
+   "body": "Hello {name},\n\nHere is the record of this week's group collection.\n\nGroup name: {f:group_name}\nOfficer: {f:officer}\nMeeting date: {f:meeting}\nAmount collected: {f:amount_collected}\nAmount due: {f:amount_due}\n\nIf the amounts do not match your records, tell your loan officer.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for repaying your loan with us. If anything did not go as you expected, reply and your loan officer will look into it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in our words",
+  "body": {
+   "subject": "A small loan to grow your stall, shop or workshop",
+   "body": "Hello {name},\n\nThank you for contacting {company}. We lend to market traders, small producers and home businesses that banks often turn away. You can check if you qualify in a few minutes, and a loan officer can visit you.\n\nWhat you get:\n- Loans from [your minimum] to [your maximum], matched to what your business can repay.\n- Weekly or monthly repayments agreed with you before you sign.\n- A loan officer who comes to your market or village, so you do not lose a day of trading.\n- Group loans if you have no collateral, where [your group model] applies.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome: loan account open",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nWelcome to {company}. Your loan account is now open. Your loan officer will explain your repayment schedule and when your group meets.\n\nPlease keep your login details private. We will never ask for your password, PIN or one-time codes.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Get back in touch",
+  "body": {
+   "subject": "It has been a while, {name}",
+   "body": "Hello {name},\n\nIt has been a while since your last loan with us. If your needs have changed, your loan officer would be glad to talk them through. Reply to this email to arrange a time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you, {name}, for repaying your loan with us. Reply here if you need anything. We never ask for PINs or codes."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a prospect",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. We lend small amounts to market traders, small producers and home businesses, with a loan officer who visits. Would a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Prospect follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nI am following up on my last note. If now is not the right time, reply and say when would suit, and I will check back then.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "finance",
+  "kind": "sms",
+  "key": "instalment",
+  "title": "Loan repayment reminder",
+  "body": {
+   "body": "{company}: your loan repayment of {amount} is due on {due_date}. Please make sure the funds are in your account by then."
+  }
+ },
+ {
+  "module_key": "finance",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Repayment reminder",
+  "body": {
+   "body": "{company}: your loan repayment of {amount} is due on {due_date}. Talk to your loan officer early if this is a problem."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly update",
+  "body": {
+   "subject": "This month at {company}",
+   "body": "Hello {name},\n\nHere is what changed at {company} this month for borrowers: {news}.\n\nReply if you would like to talk any of it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Limited-time offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends on {end_date}. Eligibility and terms apply: [link to terms]. Reply if you have questions.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Terms apply. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Loan offer follow-up",
+  "body": {
+   "subject": "Any questions about your loan offer?",
+   "body": "Hello {name},\n\nI wanted to check whether you have any questions about loan offer {quote_no}. If it does not quite fit what you need, reply and we can look at it again.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Loan offer sent",
+  "body": {
+   "subject": "Your loan offer from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Your loan offer {quote_no} for {total} is attached and is valid until {valid_until}. Reply or click accept to go ahead, or ask us to change anything first.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Loan officer visit confirmed",
+  "body": {
+   "subject": "Your loan officer visit is booked for {date}",
+   "body": "Hello {name},\n\nYour meeting with your loan officer is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed loan officer visit",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had you booked for a loan officer visit at {time} today, but did not see you. Would you like to book another time? Reply and we will find one.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. If you are ready for your next loan cycle, your loan officer can talk it through. Pick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Loan officer visit reminder",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please bring your ID and your repayment card.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder of your loan officer visit tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today for your loan officer visit."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "cancel",
+  "title": "Plan cancelled",
+  "body": {
+   "subject": "Your {plan} plan has been cancelled",
+   "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. Your loan is not affected. If you have a moment, reply and tell us why you stopped, so we can do better.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "failed",
+  "title": "Plan payment failed",
+  "body": {
+   "subject": "We could not take your plan payment",
+   "body": "Hello {name},\n\nYour payment for the {plan} plan did not go through. Please update your payment details here: {link}\n\nIf you need help, ask your loan officer.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "plan_change",
+  "title": "Plan changed",
+  "body": {
+   "subject": "Your {company} plan has changed",
+   "body": "Hello {name},\n\nYour plan with {company} is now {plan} at {amount}. Ask your loan officer if you have any questions.\n\nThank you for staying with us.\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "renewal",
+  "title": "Plan renewal notice",
+  "body": {
+   "subject": "Your plan renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. You do not need to do anything.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "trial_ending",
+  "title": "Trial ending",
+  "body": {
+   "subject": "Your trial ends on {end_date}",
+   "body": "Hello {name},\n\nYour trial of the {plan} plan with {company} ends on {end_date}. After that it carries on at {amount}, and you do not need to do anything to keep it.\n\nIf you would rather not continue, tell your loan officer or cancel before then.\n\n{company}"
+  }
+ }
+]

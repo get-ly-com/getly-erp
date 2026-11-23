@@ -1,0 +1,371 @@
+[
+  {
+    "key": "invoice_sent",
+    "body": {
+      "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached and is due by {due_date}. It covers the works completed this period on your school project.\n\nYou can pay online with the link below.\n\nThank you,\n{company}",
+      "subject": "Invoice {invoice_no} for your school project"
+    },
+    "kind": "email",
+    "title": "Invoice for your school project",
+    "module_key": "accounting"
+  },
+  {
+    "key": "receipt",
+    "body": {
+      "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\nKeep it with your project records.\n\n{company}",
+      "subject": "Payment received, thank you"
+    },
+    "kind": "email",
+    "title": "Payment received",
+    "module_key": "accounting"
+  },
+  {
+    "key": "reminder_1",
+    "body": {
+      "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you, and please ignore this.",
+      "subject": "Invoice {invoice_no} is due soon"
+    },
+    "kind": "email",
+    "title": "Friendly payment reminder",
+    "module_key": "accounting"
+  },
+  {
+    "key": "reminder_2",
+    "body": {
+      "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today. If something on the invoice does not match the work done, reply and tell me so we can sort it.",
+      "subject": "Invoice {invoice_no} is overdue"
+    },
+    "kind": "email",
+    "title": "Overdue payment reminder",
+    "module_key": "accounting"
+  },
+  {
+    "key": "reminder_final",
+    "body": {
+      "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days, we will pause further work on your school project and may pass the debt to collection.\n\nIf there is a problem, reply now and we can talk it through.",
+      "subject": "Final notice: invoice {invoice_no}"
+    },
+    "kind": "email",
+    "title": "Final payment notice",
+    "module_key": "accounting"
+  },
+  {
+    "key": "common",
+    "body": {
+      "replies": [
+        "Thanks, I am looking into this now.",
+        "Could you send your school name or project number so I can check?",
+        "Sorry for the trouble. Here is what we will do: [what happens next].",
+        "Glad that is sorted. Is there anything else on your school project we can help with?"
+      ]
+    },
+    "kind": "canned",
+    "title": "Saved replies",
+    "module_key": "chat"
+  },
+  {
+    "key": "auto_reply",
+    "body": {
+      "body": "{company}: thanks for your message. The office is closed now. We will reply when we open at {open_time}."
+    },
+    "kind": "sms",
+    "title": "Out-of-hours reply",
+    "module_key": "chat"
+  },
+  {
+    "key": "renewal_due",
+    "body": {
+      "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}. If you want to change the scope or terms before then, reply to this email and your project manager will go through it with you.",
+      "subject": "Your agreement renews on {renewal_date}"
+    },
+    "kind": "email",
+    "title": "Agreement renewal coming up",
+    "module_key": "contracts"
+  },
+  {
+    "key": "birthday",
+    "body": {
+      "body": "Hello {name},\n\nEveryone at {company}, from the office to the site team, wishes you a happy birthday. We hope you have a good day.",
+      "subject": "Happy birthday from {company}"
+    },
+    "kind": "email",
+    "title": "Birthday greeting",
+    "module_key": "crm"
+  },
+  {
+    "key": "review_ask",
+    "body": {
+      "body": "Hello {name},\n\nIf you were happy with how we handled your school project, would you take a minute to leave us a review? Schools and trusts choose builders on recommendation, so a few honest lines help us a lot.\n\nThank you,\n{company}",
+      "subject": "How did we do on your school project?"
+    },
+    "kind": "email",
+    "title": "Ask for a review",
+    "module_key": "crm"
+  },
+  {
+    "key": "thank_you",
+    "body": {
+      "body": "Hello {name},\n\nThank you for choosing us for your school project. We hope staff and pupils are settling into the new space. If anything needs attention, reply and we will deal with it.\n\n{company}",
+      "subject": "Thank you from {company}"
+    },
+    "kind": "email",
+    "title": "Thank you after handover",
+    "module_key": "crm"
+  },
+  {
+    "key": "welcome",
+    "body": {
+      "body": "Hello {name},\n\nThank you for choosing {company} for your school project. Attached you will find the name of your project manager, the programme, and how we price and agree any changes (variations) before we do them.\n\nIf you have a question at any point, reply to this email.",
+      "subject": "Welcome to {company}"
+    },
+    "kind": "email",
+    "title": "Welcome new client",
+    "module_key": "crm"
+  },
+  {
+    "key": "win_back",
+    "body": {
+      "body": "Hello {name},\n\nIt has been a while since we last worked at your school. If you have summer works, a new block or a refurbishment coming up, we would be glad to price it.\n\n{company}",
+      "subject": "Planning your next project?"
+    },
+    "kind": "email",
+    "title": "Win back a past client",
+    "module_key": "crm"
+  },
+  {
+    "key": "thank_you_sms",
+    "body": {
+      "body": "{company}: thank you for choosing us for your school project, {name}. Reply here if you need anything."
+    },
+    "kind": "sms",
+    "title": "Thank-you text",
+    "module_key": "crm"
+  },
+  {
+    "key": "first_touch",
+    "body": {
+      "body": "Hello {name},\n\nI noticed {reason}. {company} builds and refurbishes schools for academy trusts and local authorities. Would a short call this week be useful?",
+      "subject": "A quick idea for {lead_company}"
+    },
+    "kind": "email",
+    "title": "First touch to a lead",
+    "module_key": "discovery"
+  },
+  {
+    "key": "follow_up",
+    "body": {
+      "body": "Hello {name},\n\nI am following up on my last note. If now is not the right time for a school project, reply and I will check back later.",
+      "subject": "Following up on my note"
+    },
+    "kind": "email",
+    "title": "Lead follow-up",
+    "module_key": "discovery"
+  },
+  {
+    "key": "arrived",
+    "body": {
+      "body": "{company}: {technician} has arrived at the school for today's site meeting."
+    },
+    "kind": "sms",
+    "title": "Site manager arrived",
+    "module_key": "field"
+  },
+  {
+    "key": "done",
+    "body": {
+      "body": "{company}: today's work is finished. Thank you, {name}. How did we do? {link}"
+    },
+    "kind": "sms",
+    "title": "Work done, rate us",
+    "module_key": "field"
+  },
+  {
+    "key": "on_way",
+    "body": {
+      "body": "{company}: our site team is on the way to the school and should arrive around {eta}."
+    },
+    "kind": "sms",
+    "title": "Team on the way",
+    "module_key": "field"
+  },
+  {
+    "key": "newsletter",
+    "body": {
+      "body": "Hello {name},\n\nHere is what is happening at {company} this month: {news}.\n\nIf you have school works planned for the holidays, reply and we can talk it through.\n\n{company}",
+      "subject": "News from {company} this month"
+    },
+    "kind": "email",
+    "title": "Monthly newsletter",
+    "module_key": "marketing"
+  },
+  {
+    "key": "offer",
+    "body": {
+      "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply to this email if you would like us to price your school project under it.\n\n{company}",
+      "subject": "{offer_title} at {company}"
+    },
+    "kind": "email",
+    "title": "Seasonal offer",
+    "module_key": "marketing"
+  },
+  {
+    "key": "offer_sms",
+    "body": {
+      "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+    },
+    "kind": "sms",
+    "title": "Offer text",
+    "module_key": "marketing"
+  },
+  {
+    "key": "pack_message",
+    "body": {
+      "body": "{company}: variation {ref} for {amount} needs your approval before we carry out that work. Reply YES to approve or call your project manager."
+    },
+    "kind": "sms",
+    "title": "Variation approval",
+    "module_key": "projects"
+  },
+  {
+    "key": "quote_follow",
+    "body": {
+      "body": "Hello {name},\n\nI wanted to check whether you have any questions about quote {quote_no} for your school project. If the scope or phasing needs to change, tell me and I will revise it.",
+      "subject": "Any questions about your quote?"
+    },
+    "kind": "email",
+    "title": "Quote follow-up",
+    "module_key": "revenue"
+  },
+  {
+    "key": "quote_sent",
+    "body": {
+      "body": "Hello {name},\n\nThank you for asking us to price your school project. Quote {quote_no} for {total} is attached and is valid until {valid_until}. It sets out what is included and what is not.\n\nReply or click accept to go ahead.\n\n{company}",
+      "subject": "Your quote from {company}"
+    },
+    "kind": "email",
+    "title": "Quote sent",
+    "module_key": "revenue"
+  },
+  {
+    "key": "confirmed",
+    "body": {
+      "body": "Hello {name},\n\nYour site meeting is booked for {date} at {time}. Add it to your calendar with the link below. If you need to move it, use the same link.",
+      "subject": "Your site meeting is booked for {date}"
+    },
+    "kind": "email",
+    "title": "Site meeting confirmed",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "no_show",
+    "body": {
+      "body": "Hello {name},\n\nWe had your site meeting booked for {time} today but did not manage to meet. Would you like to book another time?",
+      "subject": "We missed you today"
+    },
+    "kind": "email",
+    "title": "Missed site meeting",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "recall",
+    "body": {
+      "body": "Dear {name},\n\nIt is time to book your next {service} for your school project. Pick a time that suits you here: {link}\n\n{company}",
+      "subject": "Time to book your next {service}"
+    },
+    "kind": "email",
+    "title": "Time to book again",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "reminder",
+    "body": {
+      "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, reply to this email and we will rearrange it.\n\n{company}",
+      "subject": "Reminder: {service} on {date}"
+    },
+    "kind": "email",
+    "title": "Site meeting reminder email",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "reminder_24h",
+    "body": {
+      "body": "{company}: your site meeting is tomorrow at {time}. Reply C to confirm or R to rearrange."
+    },
+    "kind": "sms",
+    "title": "Reminder 24 hours before",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "reminder_2h",
+    "body": {
+      "body": "{company}: see you at {time} today for your site meeting."
+    },
+    "kind": "sms",
+    "title": "Reminder 2 hours before",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "send_school_works_subcontracts",
+    "body": {
+      "body": "Hello {name},\n\nHere are the terms of your subcontract with us for the school works.\n\nSubcontractor: {f:party}\nContract type: {f:contract_type}\nTotal value: {f:total_value}\nStart date: {f:starts_on}\nExpiry date: {f:expires_on}\nNotice period: {f:notice_period}\nSigned copy held: {f:signed_copy}\nKey terms: {f:key_terms}\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}",
+      "subject": "Your school works subcontract with {company}"
+    },
+    "kind": "email",
+    "title": "School works subcontract",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_defects_liability",
+    "body": {
+      "body": "Hello {name},\n\nHere is the defect reported at the school and where the repair stands.\n\nBlock or room: {f:building}\nDate reported: {f:reported}\nDefect: {f:defect}\nRepair cost: {f:cost}\nFixed in the holidays: {f:fixed_in_holiday}\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}",
+      "subject": "Defect update for your school from {company}"
+    },
+    "kind": "email",
+    "title": "Defect reported at the school",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_dbs_checked_operatives",
+    "body": {
+      "body": "Hello {name},\n\nHere are the vetting details for a member of our team working at your school.\n\nName: {f:operative}\nCheck date: {f:check_date}\nYears valid: {f:dbs_years_valid}\nEscort needed: {f:escort_needed}\n\nIf your safeguarding lead needs anything else, reply to this email.\n\n{company}",
+      "subject": "Checked staff record from {company}"
+    },
+    "kind": "email",
+    "title": "Checked staff on your site",
+    "module_key": "crm"
+  },
+  {
+    "key": "trade_welcome",
+    "body": {
+      "body": "Hello {name},\n\nThanks for getting in touch. We build and refurbish schools for academy trusts and local authorities. Share your brief and we will send a proposal that puts the noisy work in the holidays and keeps pupils safe.\n\nWhat you can expect:\n- Noisy work in the holidays: the loudest jobs planned for half terms and summer.\n- Safeguarding on site: separate access, checked staff and agreed rules on contact with pupils.\n- Rooms ready for term: classrooms cleaned and handed over before staff return.\n\nReply any time with a question.\n\n{company}",
+      "subject": "New classrooms ready for the first day of term"
+    },
+    "kind": "email",
+    "title": "Welcome, in your words",
+    "module_key": "crm"
+  },
+  {
+    "key": "trade_faq",
+    "body": {
+      "replies": [
+        "Are your staff checked? Our site team has [your vetting checks]. We share the details with your safeguarding lead.",
+        "Can you work during term time? Yes, for quieter jobs, with a separate site and agreed hours.",
+        "Can you fit our funding timeline? Yes. Tell us your funding dates and we will plan around them.",
+        "Where do you work? Schools across [your area]."
+      ]
+    },
+    "kind": "canned",
+    "title": "Answers to common questions",
+    "module_key": "chat"
+  },
+  {
+    "key": "send_school_concerns",
+    "body": {
+      "body": "Hello {name},\n\nThank you for raising this with us. Here is what we logged and what we did about it.\n\nDate received: {f:received}\nRaised by: {f:raised_by}\nIssue: {f:issue}\nAction taken: {f:action}\nContacts logged: {f:contacts}\nClosed: {f:closed}\n\nIf you are not happy with how this was handled, reply to this email.\n\n{company}",
+      "subject": "Update on the concern you raised with {company}"
+    },
+    "kind": "email",
+    "title": "School or parent concern",
+    "module_key": "crm"
+  }
+]

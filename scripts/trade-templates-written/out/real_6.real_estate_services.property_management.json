@@ -1,0 +1,451 @@
+[
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "invoice_sent",
+    "title": "Invoice for our management fees",
+    "body": {
+      "subject": "Invoice {invoice_no} from {company}",
+      "body": "Hello {name},\n\nPlease find invoice {invoice_no} for {total} for our management fees. It is due on {due_date}.\n\nYou can pay online using the link below. If anything on it does not match your management agreement, reply and we will check it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "receipt",
+    "title": "Payment received",
+    "body": {
+      "subject": "Thank you, payment received",
+      "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\nKeep this email for your records.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_1",
+    "title": "Fee reminder (friendly)",
+    "body": {
+      "subject": "Invoice {invoice_no} is due on {due_date}",
+      "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_2",
+    "title": "Fee reminder (overdue)",
+    "body": {
+      "subject": "Invoice {invoice_no} is now overdue",
+      "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if there is a problem with the invoice.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_final",
+    "title": "Final notice on unpaid fees",
+    "body": {
+      "subject": "Final notice: invoice {invoice_no}",
+      "body": "Hello {name},\n\nWe have still not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days, we will pause further work on your property and may pass the debt to collection.\n\nIf something is wrong, call or reply now.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "sms",
+    "key": "rent_due",
+    "title": "Rent reminder",
+    "body": {
+      "body": "{company}: a reminder that rent of {amount} for {property} is due on {due_date}. Thank you."
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "canned",
+    "key": "common",
+    "title": "Saved replies",
+    "body": {
+      "replies": [
+        "Thanks, I am looking into this for you now.",
+        "Could you send your property number so I can find your property?",
+        "Sorry for the trouble. Here is what we will do: ...",
+        "Good, that is sorted. Is there anything else about the property?"
+      ]
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "sms",
+    "key": "auto_reply",
+    "title": "Out-of-hours reply",
+    "body": {
+      "body": "{company}: thanks for your message. The office is closed now. We will reply when we open at {open_time}."
+    }
+  },
+  {
+    "module_key": "contracts",
+    "kind": "email",
+    "key": "renewal_due",
+    "title": "Management agreement renewal",
+    "body": {
+      "subject": "Your agreement with us renews on {renewal_date}",
+      "body": "Hello {name},\n\nYour management agreement with {company} renews on {renewal_date}. If you want to change anything, such as the service level or the fee, reply before then and we will talk it through.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "birthday",
+    "title": "Birthday greeting",
+    "body": {
+      "subject": "Happy birthday from {company}",
+      "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday. We hope you have a good day.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "review_ask",
+    "title": "Ask for a review",
+    "body": {
+      "subject": "How are we doing with your property?",
+      "body": "Hello {name},\n\nWould you take a minute to write a short review of how {company} handled your property? Other landlords read them when choosing who to work with, and it helps us a lot.\n\nThank you,\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "thank_you",
+    "title": "Thank you after a tenancy starts",
+    "body": {
+      "subject": "Thank you from {company}",
+      "body": "Hello {name},\n\nThank you for renting through {company}. We hope moving in went smoothly. If anything was not as you expected, reply and we will sort it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "win_back",
+    "title": "Check in with a former landlord",
+    "body": {
+      "subject": "Need help with your rental again?",
+      "body": "Hello {name},\n\nIt has been a while since we managed a property for you. If you have a home to let or tenants to manage, we can take it off your hands. Reply and tell us what you need, and we will come back to you with options.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "sms",
+    "key": "thank_you_sms",
+    "title": "Thank-you text",
+    "body": {
+      "body": "{company}: thank you for renting with us, {name}. Reply here if you need anything."
+    }
+  },
+  {
+    "module_key": "discovery",
+    "kind": "email",
+    "key": "follow_up",
+    "title": "Lead follow-up",
+    "body": {
+      "subject": "Following up on my note",
+      "body": "Hello {name},\n\nI am following up on my last note about managing your rental property. If now is not the right time, reply and I will check back later.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "email",
+    "key": "newsletter",
+    "title": "Monthly landlord update",
+    "body": {
+      "subject": "Landlord news from {company}",
+      "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nHave a property to let or manage? Reply for a quote.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "email",
+    "key": "offer",
+    "title": "Seasonal offer",
+    "body": {
+      "subject": "{offer_title} at {company}",
+      "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends on {end_date}. Reply to get a management quote.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "sms",
+    "key": "offer_sms",
+    "title": "Offer text",
+    "body": {
+      "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+    }
+  },
+  {
+    "module_key": "revenue",
+    "kind": "email",
+    "key": "quote_follow",
+    "title": "Management quote follow-up",
+    "body": {
+      "subject": "Any questions about your management quote?",
+      "body": "Hello {name},\n\nI wanted to check whether you had any questions about management quote {quote_no}. If you would like a different scope, reply and I will adjust it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "revenue",
+    "kind": "email",
+    "key": "quote_sent",
+    "title": "Management quote sent",
+    "body": {
+      "subject": "Your management quote from {company}",
+      "body": "Hello {name},\n\nThank you for asking us. Management quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nTo go ahead, reply or click accept and we will send the management agreement.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "confirmed",
+    "title": "Inspection booked",
+    "body": {
+      "subject": "Your inspection is booked for {date}",
+      "body": "Hello {name},\n\nYour inspection with us is booked for {date} at {time}. Use the link below to add it to your calendar or to change the time.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "no_show",
+    "title": "Missed inspection",
+    "body": {
+      "subject": "We missed you today",
+      "body": "Hello {name},\n\nWe had you booked for an inspection at {time} today but did not see you. Would you like to book another time? Reply and we will find one.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "recall",
+    "title": "Time to book again",
+    "body": {
+      "subject": "Time to book your next {service}",
+      "body": "Dear {name},\n\nIt is time to book your next {service} with us. Choose a time that suits you here: {link}\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "reminder",
+    "title": "Appointment reminder email",
+    "body": {
+      "subject": "Reminder: {service} on {date}",
+      "body": "Dear {name},\n\nThis is a reminder of your {service} with us on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "sms",
+    "key": "reminder_24h",
+    "title": "Reminder 24 hours before",
+    "body": {
+      "body": "{company}: your inspection with us is tomorrow at {time}. Reply C to confirm or R to rearrange."
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "sms",
+    "key": "reminder_2h",
+    "title": "Reminder 2 hours before",
+    "body": {
+      "body": "{company}: see you at {time} today."
+    }
+  },
+  {
+    "module_key": "subscriptions",
+    "kind": "email",
+    "key": "cancel",
+    "title": "Management plan cancelled",
+    "body": {
+      "subject": "Your management plan has been cancelled",
+      "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. We are sorry to see you go. If you have a moment, reply and tell us why.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "subscriptions",
+    "kind": "email",
+    "key": "failed",
+    "title": "Management plan payment failed",
+    "body": {
+      "subject": "We could not take your payment",
+      "body": "Hello {name},\n\nYour payment for the {plan} plan did not go through. Please update your card here: {link}\n\n{company}"
+    }
+  },
+  {
+    "module_key": "subscriptions",
+    "kind": "email",
+    "key": "plan_change",
+    "title": "Management plan changed",
+    "body": {
+      "subject": "Your {company} plan has changed",
+      "body": "Hi {name},\n\nYour plan with {company} is now {plan} at {amount}.\n\nThank you for staying with us.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "subscriptions",
+    "kind": "email",
+    "key": "renewal",
+    "title": "Management plan renewal",
+    "body": {
+      "subject": "Your plan renews on {renewal_date}",
+      "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. You do not need to do anything.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "subscriptions",
+    "kind": "email",
+    "key": "trial_ending",
+    "title": "Trial ending",
+    "body": {
+      "subject": "Your trial ends on {end_date}",
+      "body": "Hi {name},\n\nYour trial of the {plan} plan with {company} ends on {end_date}. After that it carries on at {amount}, and you do not need to do anything to keep it.\n\nIf you would rather not continue, you can cancel before then.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "field",
+    "kind": "sms",
+    "key": "arrived",
+    "title": "Property manager arrived",
+    "body": {
+      "body": "{company}: {technician} has arrived at the property."
+    }
+  },
+  {
+    "module_key": "field",
+    "kind": "sms",
+    "key": "done",
+    "title": "Visit done, rate us",
+    "body": {
+      "body": "{company}: thanks for your time today, {name}. How did we do? {link}"
+    }
+  },
+  {
+    "module_key": "field",
+    "kind": "sms",
+    "key": "on_way",
+    "title": "Property manager on the way",
+    "body": {
+      "body": "{company}: {technician} is on the way to the property and should arrive around {eta}."
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "canned",
+    "key": "trade_faq",
+    "title": "Answers landlords ask",
+    "body": {
+      "replies": [
+        "What is your fee? Our management fee is [your management fee].",
+        "Can you take over existing tenants? Yes. We handle the handover.",
+        "Who chooses the tradespeople? We use vetted trades, or yours if you prefer.",
+        "How quickly do I get paid? Rent is paid to you within [your payment time].",
+        "Is there a minimum contract? Our contracts run [your contract terms]."
+      ]
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "trade_welcome",
+    "title": "Welcome to landlords",
+    "body": {
+      "subject": "Rent paid, repairs handled, and no midnight calls",
+      "body": "Hello {name},\n\nWhether you let one home or a whole portfolio, get a quote and hand over tenants, rent collection, repairs and safety checks.\n\nWhat you get with us:\n- Tenant finding and checks: advertising, viewings and [your referencing checks].\n- Rent collected and chased: rent paid to you on [your payment schedule], with arrears chased.\n- Repairs handled: trusted trades sent, with approval above [your limit].\n- Safety checks on time: gas, electrical and other checks booked before they lapse.\n- An online statement: income, costs and documents in one place.\n\nReply any time if you have a question.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "welcome",
+    "title": "Welcome a new tenant",
+    "body": {
+      "subject": "Welcome to your new home",
+      "body": "Dear {name},\n\nWelcome to your new home, managed by {company}. Attached are your tenancy pack, your deposit protection details and how to report a repair.\n\nFor an emergency at the property, call {phone} at any time.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "discovery",
+    "kind": "email",
+    "key": "first_touch",
+    "title": "First note to a landlord lead",
+    "body": {
+      "subject": "An idea for {lead_company}",
+      "body": "Hello {name},\n\nI noticed {reason}. {company} manages rental homes for landlords in the area, from finding tenants to repairs. Would a short call this week be useful?\n\n{company}"
+    }
+  },
+  {
+    "module_key": "field",
+    "kind": "sms",
+    "key": "pack_message",
+    "title": "Repair booked",
+    "body": {
+      "body": "{company}: a contractor will come to {property} on {date} to deal with {issue}. Please make sure they can get in."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_landlord_management_agreements",
+    "title": "Send: management agreement",
+    "body": {
+      "subject": "Your management agreement with {company}",
+      "body": "Hello {name},\n\nHere are the main terms of your management agreement:\n\nLandlord: {f:counterparty}\nAgreement type: {f:contract_type}\nAnnual value: {f:annual_value}\nStarted: {f:commenced}\nExpiry date: {f:expires_on}\nNotice to end: {f:termination_notice}\nSigned copy held: {f:signed_copy}\nKey terms: {f:key_terms}\n\nIf anything is wrong, reply and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_landlord_statements",
+    "title": "Send: monthly statement",
+    "body": {
+      "subject": "Your landlord statement for {f:month}",
+      "body": "Hello {name},\n\nHere is your statement for the month:\n\nLandlord: {f:landlord}\nMonth: {f:month}\nRent collected: {f:rent_collected}\nManagement fees: {f:fees}\n\nThe full breakdown is in your online statement. Reply if anything looks wrong.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_pm_client_money",
+    "title": "Send: client money balance",
+    "body": {
+      "subject": "The money we hold for you",
+      "body": "Hello {name},\n\nWe keep your rent in a separate client account. Here is the latest check of what we hold:\n\nLandlord: {f:landlord}\nChecked on: {f:reconciled_on}\nBalance held: {f:balance}\nDifference: {f:variance}\n\nIf anything is wrong, reply and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_pm_deposits",
+    "title": "Send: deposit protection",
+    "body": {
+      "subject": "Your deposit is protected",
+      "body": "Hello {name},\n\nYour deposit is held in a protection scheme. Here are the details:\n\nTenant: {f:tenant}\nScheme: {f:scheme}\nProtected on: {f:protected_on}\nDeposit: {f:deposit}\n\nKeep this email. If anything is wrong, reply and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_rent_collection",
+    "title": "Send: rent for the period",
+    "body": {
+      "subject": "Rent for {f:period}",
+      "body": "Hello {name},\n\nHere is the rent due and paid for the period:\n\nTenant: {f:tenant}\nPeriod: {f:period}\nRent due: {f:rent_due}\nRent paid: {f:rent_paid}\n\nIf you think this is wrong, reply and we will check our records.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_tenant_and_landlord_data_consents",
+    "title": "Send: your data consent record",
+    "body": {
+      "subject": "Your data consent record with {company}",
+      "body": "Hello {name},\n\nHere is the record of what you agreed we may do with your details:\n\nName: {f:person}\nConsent type: {f:consent_type}\nDate received: {f:received_on}\nStatus: {f:status}\nRecords covered: {f:records_covered}\nCaptured by: {f:captured_by}\nExpires on: {f:expires_on}\n\nYou can change your mind at any time by replying to this email.\n\n{company}"
+    }
+  }
+]

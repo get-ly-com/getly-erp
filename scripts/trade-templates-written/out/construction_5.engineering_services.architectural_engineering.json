@@ -1,0 +1,353 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Fee invoice",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nPlease find invoice {invoice_no} for {total} for our building engineering, due on {due_date}.\nYou can pay online with the link below.\n\nThank you for working with {company}."
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Fee reminder (friendly)",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If your accounts team has already paid it, thank you and please ignore this."
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Fee reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please arrange payment today, or reply if anything on the invoice does not match the agreed scope."
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on unpaid fees",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have still not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days we will pause further building engineering on your project and may pass the debt to collection.\n\nIf there is a reason for the delay, please reply so we can talk it through."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Quick replies to clients",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now and will come back to you.",
+    "Could you send the project name or our job reference so I can pull up the building design information?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Good, that is sorted. Is there anything else on the project we can help with?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Questions clients ask a building engineer",
+  "body": {
+   "replies": [
+    "Will you work with our architect? Yes. We can join their team or lead the engineering.",
+    "Which design stages do you cover? From [your first stage] to [your last stage].",
+    "How do you price building engineering? [your fee approach], stage by stage, agreed in writing before we start.",
+    "Where do you work? We design buildings across [your area]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Office closed reply",
+  "body": {
+   "body": "{company}: thanks for your message. The office is closed now. An engineer will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Appointment renewing",
+  "body": {
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} for building engineering renews on {renewal_date}. If the scope or the team needs to change, reply before then and we will update it."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday message",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone in the team at {company} wishes you a happy birthday. We hope you get a good day."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask a client for a review",
+  "body": {
+   "subject": "Would you review our work?",
+   "body": "Hello {name},\n\nIf our building engineering helped your project, would you leave a short review? Clients read them when choosing an engineer, and it helps a small practice a lot.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_acoustic_performance",
+  "title": "Send: acoustic test result",
+  "body": {
+   "subject": "Acoustic test result for your building",
+   "body": "Hello {name},\n\nHere is the acoustic result for this partition:\n\nPartition: {f:partition}\nTest: {f:test_type}\nSound reduction Rw (dB): {f:rw_db}\nPassed: {f:passed}\n\nIf a partition fails, we will advise on what needs to change before retesting.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_building_envelope_performance",
+  "title": "Send: envelope performance",
+  "body": {
+   "subject": "Envelope performance for your building",
+   "body": "Hello {name},\n\nHere is how this part of the building envelope performs:\n\nElement: {f:element}\nType: {f:element_type}\nU value (W/m2K): {f:u_value}\nCompliant: {f:compliant}\n\nIf the specification changes, tell us so we can recheck compliance.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_daylight_and_energy_model",
+  "title": "Send: daylight and energy results",
+  "body": {
+   "subject": "Daylight and energy results for your design",
+   "body": "Hello {name},\n\nHere are the modelling results for this zone:\n\nZone: {f:zone}\nSoftware used: {f:tool}\nDaylight factor (%): {f:daylight_factor}\nEnergy use (kWh/m2): {f:eui}\n\nWe will rerun the model if the glazing or layout changes.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_engineering_appointments",
+  "title": "Send: our appointment terms",
+  "body": {
+   "subject": "Your appointment terms with {company}",
+   "body": "Hello {name},\n\nHere is a summary of your engineering appointment with us:\n\nClient: {f:counterparty}\nContract type: {f:contract_type}\nAnnual value: {f:annual_value}\nStart date: {f:starts_on}\nRenewal date: {f:renewal_date}\nBreak notice: {f:break_notice}\nLegal reviewed: {f:legal_reviewed}\nKey terms: {f:key_terms}\n\nIf any of these terms are not what you agreed, reply and we will correct our records.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a project",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for asking {company} to carry out the building engineering. We hope the building design information gave you what you needed. If anything needs a revision or a question answered, just reply."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Structure, envelope and services that fit together",
+   "body": "Hello {name},\n\nWe engineer whole buildings for developers, architects and owners. Send us your concept and we will send a fee proposal.\n\nWhat you get with us:\n- One joined-up design: envelope, structure and services worked out together.\n- Energy targets built in: thermal and daylight checks during design, not after.\n- Fewer clashes on site: drawings coordinated before tender.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome a new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for appointing {company}. Attached are your project lead, the programme and how we handle changes to the scope. Reply with any questions before we start."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Check in with a past client",
+  "body": {
+   "subject": "Any new projects coming up?",
+   "body": "Hello {name},\n\nIt has been a while since we worked together. If you have a new project that needs building engineering, send over what you have and we will put a fee proposal together.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you for the project, {name}. Reply here if you have any questions on the building design information."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First message to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} provides building engineering for projects like this. Would a short call this week be useful?"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Follow up a lead",
+  "body": {
+   "subject": "Following up on my note",
+   "body": "Hello {name},\n\nJust following up on my last email. If the timing is wrong, reply and I will check back when your next project is moving."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "on_way",
+  "title": "Engineer on the way",
+  "body": {
+   "body": "{company}: your building engineer is on the way to site and should arrive around {eta}."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly client newsletter",
+  "body": {
+   "subject": "Project news from {company}",
+   "body": "Hello {name},\n\nHere is what has been happening at {company} this month: {news}.\n\nIf any of it is useful for a project you have coming up, just reply."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Offer to clients",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis runs until {end_date}. Reply if you would like to talk about a project."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Drawing issued",
+  "body": {
+   "body": "{company}: revision {rev} of {drawing} is now issued for {purpose}. Please work from this revision."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Fee proposal follow-up",
+  "body": {
+   "subject": "Any questions on your fee proposal?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about fee proposal {quote_no}. If the scope needs to change, we can adjust it."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Fee proposal sent",
+  "body": {
+   "subject": "Your fee proposal from {company}",
+   "body": "Hello {name},\n\nThank you for sending the project details. Our fee proposal {quote_no} for {total} covers the building engineering and is attached. It is valid until {valid_until}. Reply or click accept to appoint us."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Design meeting booked",
+  "body": {
+   "subject": "Your design meeting is booked for {date}",
+   "body": "Hello {name},\n\nYour design meeting is booked for {date} at {time}. Add it to your calendar with the link below. If you need to move it, use the same link."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed design meeting",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had a design meeting booked with you at {time} today but could not meet. Would you like to book another time?"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Pick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} with us on {date} at {time}. Please bring the latest architectural drawings so we can work from the same set.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder the day before",
+  "body": {
+   "body": "{company}: reminder of your design meeting tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today for your design meeting."
+  }
+ }
+]

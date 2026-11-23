@@ -1,0 +1,414 @@
+[
+  {
+    "key": "invoice_sent",
+    "body": {
+      "subject": "Invoice {invoice_no} for your matter",
+      "body": "Dear {name},\n\nPlease find attached invoice {invoice_no} for {total} for the work we have done on your matter. It is due on {due_date}.\n\nYou can pay online using the link below. If you have a question about any item on the bill, reply and the fee earner will go through it with you.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Invoice for legal work",
+    "module_key": "accounting"
+  },
+  {
+    "key": "receipt",
+    "body": {
+      "subject": "Payment received, thank you",
+      "body": "Dear {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. The balance on your account is now {balance}.\n\nKeep this email for your records."
+    },
+    "kind": "email",
+    "title": "Payment received on account",
+    "module_key": "accounting"
+  },
+  {
+    "key": "reminder_1",
+    "body": {
+      "subject": "Invoice {invoice_no} is due on {due_date}",
+      "body": "Dear {name},\n\nA short reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you, and please ignore this note."
+    },
+    "kind": "email",
+    "title": "Bill reminder (friendly)",
+    "module_key": "accounting"
+  },
+  {
+    "key": "reminder_2",
+    "body": {
+      "subject": "Invoice {invoice_no} is overdue",
+      "body": "Dear {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today. If you query any part of the bill, reply and we will look at it straight away."
+    },
+    "kind": "email",
+    "title": "Bill reminder (overdue)",
+    "module_key": "accounting"
+  },
+  {
+    "key": "reminder_final",
+    "body": {
+      "subject": "Final notice: invoice {invoice_no}",
+      "body": "Dear {name},\n\nWe have still not received payment of invoice {invoice_no} ({total}). If it is not paid within 7 days, we will pause further work on your matter and may pass the debt to collection.\n\nIf there is a reason you cannot pay, please call or reply now so we can talk it through."
+    },
+    "kind": "email",
+    "title": "Final notice on unpaid bill",
+    "module_key": "accounting"
+  },
+  {
+    "key": "common",
+    "body": {
+      "replies": [
+        "Thank you, I am looking into this on your file now.",
+        "Could you send me your matter number so I can check your file?",
+        "I am sorry for the trouble. Here is what we will do next: ...",
+        "Good, that is dealt with. Is there anything else on your matter?"
+      ]
+    },
+    "kind": "canned",
+    "title": "Saved replies to clients",
+    "module_key": "chat"
+  },
+  {
+    "key": "trade_faq",
+    "body": {
+      "replies": [
+        "How much does a contract cost? We quote before any work starts. Drafting and reviews are often [your fee basis: fixed fee per contract or hourly], confirmed in an engagement letter.",
+        "Is what I tell you about the deal confidential? Yes. The commercial details you share are kept confidential, subject to [your professional rules].",
+        "How fast can you review a contract? Tell us your deadline when you send the contract. Our typical turnaround is [your turnaround].",
+        "Do you work with small businesses? Yes, we work with small businesses. That is [a large part of our work or your client base].",
+        "Who will draft my contract? A commercial lawyer with [your qualifications] drafts your contract, and you will know their name from the start."
+      ]
+    },
+    "kind": "canned",
+    "title": "Contract questions",
+    "module_key": "chat"
+  },
+  {
+    "key": "auto_reply",
+    "body": {
+      "body": "{company}: thank you for your message. The office is closed. Your fee earner will reply when we open at {open_time}."
+    },
+    "kind": "sms",
+    "title": "Out-of-hours reply",
+    "module_key": "chat"
+  },
+  {
+    "key": "renewal_due",
+    "body": {
+      "subject": "Your retainer renews on {renewal_date}",
+      "body": "Dear {name},\n\nYour retainer agreement with {company} renews on {renewal_date}. If you would like to change the scope of work or the terms before then, please reply and we will arrange a call.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Retainer renewal coming up",
+    "module_key": "contracts"
+  },
+  {
+    "key": "birthday",
+    "body": {
+      "subject": "Happy birthday from {company}",
+      "body": "Dear {name},\n\nEveryone at {company} sends you warm wishes for your birthday. We hope you have a good day.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Birthday greeting to a client",
+    "module_key": "crm"
+  },
+  {
+    "key": "review_ask",
+    "body": {
+      "subject": "Would you review our work for you?",
+      "body": "Dear {name},\n\nNow that your matter is closed, would you take a minute to write a short review of how we handled it? Other people choosing a solicitor read these, and it helps a small firm a great deal.\n\nThank you,\n{company}"
+    },
+    "kind": "email",
+    "title": "Ask a client for a review",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_clause_negotiation",
+    "body": {
+      "subject": "Where the contract negotiation stands",
+      "body": "Hello {name},\n\nHere is where we are on the clauses still under negotiation with the other side.\n\nClause: {f:clause}\nPosition: {f:position}\nRounds: {f:rounds}\nCounterparty markup: {f:counterparty_markup}\n\nIf anything here is wrong or out of date, reply to this email and we will correct it.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Clause negotiation update",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_client_due_diligence",
+    "body": {
+      "subject": "Identity checks for your matter",
+      "body": "Hello {name},\n\nBefore we act, we must check who we are working for. Here is what we have recorded so far.\n\nClient type: {f:client_type}\nRisk rating: {f:risk_rating}\nID verified: {f:id_verified}\nPEP and sanctions screened: {f:pep_screened}\nDocuments held: {f:docs_held}\nSource of funds: {f:source_of_funds}\n\nIf anything here is wrong or out of date, reply to this email and we will correct it.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Client identity checks",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_conflict_checks",
+    "body": {
+      "subject": "Our conflict check for your matter",
+      "body": "Hello {name},\n\nBefore we act, we check that we have no conflict of interest. Here is what we recorded.\n\nParty searched: {f:party_name}\nResult: {f:result}\nChecked by: {f:checked_by}\nChecked on: {f:checked_on}\nParties checked: {f:parties_checked}\n\nIf anything here is wrong or out of date, reply to this email and we will correct it.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Conflict check result",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_consultations",
+    "body": {
+      "subject": "Your first consultation with {company}",
+      "body": "Hello {name},\n\nHere are the details of your first consultation. Please bring the contract and any emails about it.\n\nProspective client: {f:prospect}\nConsultation on: {f:consult_on}\nContract type: {f:contract_type}\nFixed fee quoted: {f:fixed_fee}\nFee quoted: {f:quote}\n\nIf anything here is wrong or out of date, reply to this email and we will correct it.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "First consultation",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_contract_drafts",
+    "body": {
+      "subject": "Your contract draft",
+      "body": "Hello {name},\n\nHere is where your contract draft stands. Please read it and send us your comments.\n\nContract type: {f:contract_type}\nCounterparty: {f:counterparty}\nGoverning law: {f:governing_law}\nDraft version: {f:draft_version}\nContract value: {f:contract_value}\n\nIf anything here is wrong or out of date, reply to this email and we will correct it.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Contract draft",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_contract_renewals",
+    "body": {
+      "subject": "A contract is coming up for renewal",
+      "body": "Hello {name},\n\nOne of your contracts is coming up for renewal or notice. Here are the details so you can decide in time.\n\nContract reference: {f:contract_reference}\nAuto renew: {f:auto_renew}\nExpiry date: {f:expiry_date}\nNotice days: {f:notice_days}\nRenewal value: {f:renewal_value}\n\nIf anything here is wrong or out of date, reply to this email and we will correct it.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Contract renewal reminder",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_obligations_tracker",
+    "body": {
+      "subject": "Obligations under your contract",
+      "body": "Hello {name},\n\nHere are the obligations under your contract that we are tracking for you.\n\nContract: {f:contract}\nOwner: {f:owner}\nMet: {f:met}\nDue date: {f:due_date}\nValue: {f:value}\nObligation: {f:obligation}\n\nIf anything here is wrong or out of date, reply to this email and we will correct it.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Contract obligations",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_practising_certificates",
+    "body": {
+      "subject": "Practising certificate details",
+      "body": "Hello {name},\n\nHere are the practising certificate details you asked for.\n\nLawyer: {f:lawyer}\nRegulator: {f:regulator}\nRenewal due: {f:renewal_due}\nPI cover confirmed: {f:pi_cover}\nCPD hours logged: {f:cpd_hours}\n\nIf anything here is wrong or out of date, reply to this email and we will correct it.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Practising certificate",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_retainer_letters",
+    "body": {
+      "subject": "Your retainer letter and fee terms",
+      "body": "Hello {name},\n\nHere is a summary of the retainer letter and fee terms for your work with us.\n\nClient: {f:client}\nRetainer type: {f:retainer_type}\nRate card agreed: {f:hourly_rate_card}\nMonthly hours included: {f:monthly_hours_cap}\nRenewal date: {f:renewal_on}\nAnnual retainer value: {f:annual_value}\n\nIf anything here is wrong or out of date, reply to this email and we will correct it.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Retainer letter and fees",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_signature_and_execution",
+    "body": {
+      "subject": "Signing your documents",
+      "body": "Hello {name},\n\nHere is how and when your documents will be signed and completed.\n\nContract: {f:contract}\nExecution method: {f:method}\nDated copy sent: {f:dated_copy_sent}\nExecuted on: {f:executed_on}\nSignatories: {f:signatories}\n\nIf anything here is wrong or out of date, reply to this email and we will correct it.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Signing arrangements",
+    "module_key": "crm"
+  },
+  {
+    "key": "thank_you",
+    "body": {
+      "subject": "Your matter is now closed",
+      "body": "Dear {name},\n\nThank you for trusting {company} with your matter, which is now closed. We hope the service was what you expected. If anything was not, please reply and tell us.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Thank you when a matter closes",
+    "module_key": "crm"
+  },
+  {
+    "key": "trade_welcome",
+    "body": {
+      "subject": "Welcome to {company}: your contracts",
+      "body": "Hello {name},\n\nThank you for coming to us. We draft and review contracts with suppliers, distributors and large customers, so you know exactly what you are signing.\n\nHow we work:\n- We explain the risk in each clause in plain words.\n- Many reviews are quoted at a fixed fee.\n- We write terms of business that match how you really sell.\n- We suggest changes and talking points for the other side.\n\nReply any time with a question.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Welcome to new contract clients",
+    "module_key": "crm"
+  },
+  {
+    "key": "welcome",
+    "body": {
+      "subject": "Welcome to {company}",
+      "body": "Dear {name},\n\nThank you for instructing {company}. Attached are our engagement letter, our fees and the names of the team working on your matter.\n\nPlease read the engagement letter, sign it and send it back. We will start work once we have it.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Welcome a new client",
+    "module_key": "crm"
+  },
+  {
+    "key": "win_back",
+    "body": {
+      "subject": "Can {company} help again?",
+      "body": "Dear {name},\n\nIt has been some time since we last acted for you. If something new has come up, such as a contract, a dispute or a family matter, we would be glad to help again. Reply and we will arrange a first call.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Check in with a former client",
+    "module_key": "crm"
+  },
+  {
+    "key": "thank_you_sms",
+    "body": {
+      "body": "{company}: thank you for instructing us, {name}. Reply here if you need anything on your matter."
+    },
+    "kind": "sms",
+    "title": "Thank-you text to a client",
+    "module_key": "crm"
+  },
+  {
+    "key": "first_touch",
+    "body": {
+      "subject": "A thought for {lead_company}",
+      "body": "Dear {name},\n\nI noticed {reason}. {company} advises businesses on matters like this. Would a short call this week be useful to see whether we can help?\n\n{company}"
+    },
+    "kind": "email",
+    "title": "First note to a prospective client",
+    "module_key": "discovery"
+  },
+  {
+    "key": "follow_up",
+    "body": {
+      "subject": "Following up on my note",
+      "body": "Dear {name},\n\nI am following up on my earlier note. If now is not a good time, reply and let me know, and I will get back in touch later."
+    },
+    "kind": "email",
+    "title": "Follow-up to a prospective client",
+    "module_key": "discovery"
+  },
+  {
+    "key": "newsletter",
+    "body": {
+      "subject": "Legal updates from {company} this month",
+      "body": "Dear {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf any of it affects you, reply and we will talk it through.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Monthly client update",
+    "module_key": "marketing"
+  },
+  {
+    "key": "offer",
+    "body": {
+      "subject": "{offer_title} at {company}",
+      "body": "Dear {name},\n\n{offer_text}\n\nThis offer ends on {end_date}. Reply to book a consultation.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Seasonal service offer",
+    "module_key": "marketing"
+  },
+  {
+    "key": "offer_sms",
+    "body": {
+      "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+    },
+    "kind": "sms",
+    "title": "Offer text",
+    "module_key": "marketing"
+  },
+  {
+    "key": "deadline",
+    "body": {
+      "body": "{company}: we need {document} from you by {date} so we can meet the deadline on your matter."
+    },
+    "kind": "sms",
+    "title": "Document deadline reminder",
+    "module_key": "projects"
+  },
+  {
+    "key": "pack_message",
+    "body": {
+      "body": "{company}: an update on your matter {matter}: {note}."
+    },
+    "kind": "sms",
+    "title": "Matter update",
+    "module_key": "projects"
+  },
+  {
+    "key": "quote_follow",
+    "body": {
+      "subject": "Any questions about your fee estimate?",
+      "body": "Dear {name},\n\nI wanted to check whether you have any questions about fee estimate {quote_no}. If the scope needs changing to fit what you need, reply and I will revise it."
+    },
+    "kind": "email",
+    "title": "Fee estimate follow-up",
+    "module_key": "revenue"
+  },
+  {
+    "key": "quote_sent",
+    "body": {
+      "subject": "Your fee estimate from {company}",
+      "body": "Dear {name},\n\nThank you for your enquiry. Fee estimate {quote_no} for {total} is attached and is valid until {valid_until}.\n\nTo go ahead, reply or click accept and we will send our engagement letter.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Fee estimate sent",
+    "module_key": "revenue"
+  },
+  {
+    "key": "confirmed",
+    "body": {
+      "subject": "Your consultation is booked for {date}",
+      "body": "Dear {name},\n\nYour consultation is booked for {date} at {time}. Use the link below to add it to your calendar, or to change the time.\n\nPlease bring any papers that relate to your matter."
+    },
+    "kind": "email",
+    "title": "Consultation booked",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "no_show",
+    "body": {
+      "subject": "We missed you today",
+      "body": "Dear {name},\n\nWe had you booked in for {time} today but did not see you. Would you like to book another time? Reply and we will find one."
+    },
+    "kind": "email",
+    "title": "Missed consultation",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "recall",
+    "body": {
+      "subject": "Time to book your next {service}",
+      "body": "Dear {name},\n\nIt is time to book your next {service}. Choose a time that suits you here: {link}\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Time for a review meeting",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "reminder",
+    "body": {
+      "subject": "Reminder: {service} on {date}",
+      "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nPlease bring any documents we asked for. If you need to change or cancel, reply to this email.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Meeting reminder email",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "reminder_24h",
+    "body": {
+      "body": "{company}: your meeting with us is tomorrow at {time}. Reply C to confirm or R to rearrange."
+    },
+    "kind": "sms",
+    "title": "Reminder 24 hours before",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "reminder_2h",
+    "body": {
+      "body": "{company}: we will see you at {time} today."
+    },
+    "kind": "sms",
+    "title": "Reminder 2 hours before",
+    "module_key": "scheduler"
+  }
+]

@@ -1,0 +1,333 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for your log supply",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, for the logs supplied from our stands. It is due on {due_date}.\n\nYou can pay online with the link below. If a figure on it does not match your weighbridge tickets or load dockets, reply and we will check it.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\nEvery load stays traced to its compartment if you need the records.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Friendly payment reminder",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total}, for the logs supplied from our stands, is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if there is a problem with the invoice or with the loads delivered so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice before we hold loads",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will hold further loads on your contract and may pass the debt to collection.\n\nPlease reply now if something is holding the payment up.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Quick replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this for you now.",
+    "Could you send your contract or load number so I can find it?",
+    "Sorry about that. Here is what we will do: ...",
+    "Good to hear that is sorted. Do you need anything else on the next loads?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Buyer questions",
+  "body": {
+   "replies": [
+    "Which species do you grow? [your species].",
+    "How is the price set? Per [your measurement basis], agreed in the contract before the first load.",
+    "Can you supply all year? We harvest within [your harvest seasons] and keep roadside stock to cover gaps.",
+    "Is the timber certified? [your certification status]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "Thanks for your message to {company}. Our office is closed and the crews are off the hill. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Supply contract renewal",
+  "body": {
+   "subject": "Your log supply contract renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour log supply contract with {company} renews on {renewal_date}.\n\nIf your volumes, species or sort list need to change, now is the time to tell us. Reply before then and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from everyone at {company}. We hope you get a day off from the yard.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How did we do?",
+   "body": "Hello {name},\n\nThank you for taking logs from our forest. Would you take a minute to write a short review of {company}? Other buyers read them, and it helps a small business like ours a lot.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_stumpage_sale",
+  "title": "Stumpage sale details",
+  "body": {
+   "subject": "Your stumpage sale details from {company}",
+   "body": "Hello {name},\n\nHere are the details of the standing timber you bought from us:\n\nBuyer: {f:buyer}\nCompartment: {f:compartment}\nVolume sold (m3): {f:volume_sold_m}\nPrice per m3: {f:price_per_m}\n\nIf anything is not right, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_timber_sales_and_harvesting_contracts",
+  "title": "Timber sale or harvesting contract",
+  "body": {
+   "subject": "Your timber contract details from {company}",
+   "body": "Hello {name},\n\nHere is a summary of your timber sale or harvesting contract with us:\n\nBuyer or contractor: {f:buyer}\nContract type: {f:contract_type}\nTonnes contracted: {f:contract_tonnes}\nStart date: {f:starts_on}\nEnd date: {f:ends_on}\nKey terms and service levels: {f:key_terms}\nNotice period: {f:notice}\nSigned copy held: {f:signed}\n\nIf anything is not right, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a log delivery",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for your order. We hope the logs arrived to your spec and graded as agreed. If anything was not as you expected, reply to this email and we will look into it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "A steady log supply your mill can plan around",
+   "body": "Hello {name},\n\nWe supply sawmills and wood processors with logs by species, diameter and length, on a schedule you can plan around. Send your spec and we will make you a contract offer.\n\nWhat you get with us:\n- Volumes planned from our stands, so supply stays steady.\n- Logs cut to your sort list: species, length and diameter class.\n- Term or spot: from one load to [your contract length].\n- Every load traced to its compartment and harvest date.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new buyer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for buying logs from {company}. Every load comes with its compartment and harvest reference, so you can trace it back to the stand it came from.\n\nIf your spec changes, reply and we will update your sort list.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed buyer",
+  "body": {
+   "subject": "Logs available from {company} again",
+   "body": "Hello {name},\n\nIt has been a while since your last load from us. We have new compartments coming into harvest and can plan volumes to suit your mill. Reply with your current spec and we will make you an offer.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Logs at roadside",
+  "body": {
+   "body": "{company}: we have sawlogs at roadside this week at {price}. Reply with the volume you want and we will hold it for you."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for your log order, {name}. Reply here if anything about the loads needs sorting."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} grows and harvests timber on a planned cycle, so we can supply sawlogs to a steady schedule. Would a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nI am following up on my last note about log supply for your mill. If now is not the right time, just reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "harvest",
+  "title": "Logs ready for haulage",
+  "body": {
+   "body": "{company}: your logs are felled and stacked at roadside. Haulage to your yard is due {eta}."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nAs always, reply if you want to talk about volumes for the coming months.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply with the volume you want and we will hold it for you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply with volume to reserve. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about your quote?",
+   "body": "Hello {name},\n\nI wanted to check whether you have any questions about quote {quote_no}. If the species mix, lengths or delivery schedule need changing, we can adjust it. Just reply and I will rework it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} is attached. It covers the logs, sort list and delivery schedule set out in it and is valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Collection confirmed",
+  "body": {
+   "subject": "Your collection is booked for {date}",
+   "body": "Hello {name},\n\nYour collection is booked for {date} at {time}. Please have your truck checked in at the forest gate and follow the site rules on the haul road.\n\nAdd it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed collection",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had your collection booked for {time} today but could not meet you. Would you like to book another time? Reply and we will find one that works.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. We can set the next run of loads around your mill stock. Pick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Collection reminder",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please follow the speed limits and site signs on the forest roads.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your collection is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today for your log collection. Check in at the forest gate."
+  }
+ }
+]

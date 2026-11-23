@@ -1,0 +1,324 @@
+[
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "invoice_sent",
+    "title": "Invoice for your turkey order",
+    "body": {
+      "subject": "Invoice {invoice_no} from {company}",
+      "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, for your turkey order. It is due on {due_date}.\n\nYou can pay online with the link below. If anything on it looks wrong, reply and we will check it.\n\nThank you,\n{company}"
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "receipt",
+    "title": "Payment received",
+    "body": {
+      "subject": "Payment received, thank you",
+      "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no} for your turkey order. Your balance with us is now {balance}.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_1",
+    "title": "Friendly payment reminder",
+    "body": {
+      "subject": "Reminder: invoice {invoice_no} is due",
+      "body": "Hello {name},\n\nJust a reminder that invoice {invoice_no} for {total}, for your turkey order, is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_2",
+    "title": "Invoice overdue",
+    "body": {
+      "subject": "Invoice {invoice_no} is now overdue",
+      "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if there is a problem with the invoice so we can sort it out.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_final",
+    "title": "Final notice before collection",
+    "body": {
+      "subject": "Final notice: invoice {invoice_no}",
+      "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days, we will release your reserved bird and may pass the debt to a collection agency.\n\nIf there is a problem, reply today and we will talk it through.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "canned",
+    "key": "common",
+    "title": "Saved replies",
+    "body": {
+      "replies": [
+        "Thanks, I am checking your reservation now.",
+        "Could you send your order number so I can find your bird?",
+        "Sorry about that. Here is what we will do: [what happens next].",
+        "Good, that is sorted. Anything else about your turkey?"
+      ]
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "canned",
+    "key": "trade_faq",
+    "title": "Common questions",
+    "body": {
+      "replies": [
+        "How much is a turkey? Priced per kilo: [your prices].",
+        "What size turkey do I need? As a guide, [your size guide].",
+        "Do I need to pay a deposit? [Your deposit terms].",
+        "When can I collect? Collection runs [your collection dates].",
+        "Can you deliver? [Your delivery options]."
+      ]
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "sms",
+    "key": "auto_reply",
+    "title": "Out-of-hours reply",
+    "body": {
+      "body": "{company}: thanks for your message. We are with the birds at the moment and will reply when we open at {open_time}."
+    }
+  },
+  {
+    "module_key": "contracts",
+    "kind": "email",
+    "key": "renewal_due",
+    "title": "Agreement renewal coming up",
+    "body": {
+      "subject": "Your agreement renews on {renewal_date}",
+      "body": "Hello {name},\n\nYour turkey supply agreement with {company} renews on {renewal_date}. If you want to change bird sizes or numbers before then, reply to this email and we will update it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "birthday",
+    "title": "Birthday greeting",
+    "body": {
+      "subject": "Happy birthday from {company}",
+      "body": "Hello {name},\n\nHappy birthday from all of us at {company}. We hope you have a good day."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "review_ask",
+    "title": "Ask for a review",
+    "body": {
+      "subject": "How was your turkey order?",
+      "body": "Hello {name},\n\nCould you spare a minute to write a short review of your turkey? It helps other families and hosts decide, and it means a lot to a small business like {company}.\n\nThank you."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_turkey_processing",
+    "title": "Turkey processing report",
+    "body": {
+      "subject": "Your turkey processing report from {company}",
+      "body": "Hello {name},\n\nHere are the results for the turkeys we sent for processing:\n\nProcessor: {f:processor}\nBirds sent: {f:birds_sent}\nAverage live weight (kg): {f:avg_live_weight_kg}\nCondemned: {f:condemned}\n\nPlease check these details. If anything is wrong, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "thank_you",
+    "title": "Thank you for your turkey order",
+    "body": {
+      "subject": "Thank you from {company}",
+      "body": "Hello {name},\n\nThank you for your turkey order. We hope your turkey was the right size and the meal went well. If anything is not as you expected, reply and tell us.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "trade_welcome",
+    "title": "Welcome, in our words",
+    "body": {
+      "subject": "Your holiday turkey, sorted early",
+      "body": "Hello {name},\n\nWe rear turkeys for families and hosts who want a farm bird in the right size. Reserve now and collect it fresh before the holiday.\n\nWhat you get from us:\n- Sized for your table: choose by weight band, with a guide to how many each one feeds.\n- Reared [your system]: birds raised [your system and breed].\n- Collection slots: pick a time so there is no queue.\n- Cooking guide included: timings and tips with every bird.\n\nReply with your size and we will reserve it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "welcome",
+    "title": "Welcome new customer",
+    "body": {
+      "subject": "Welcome to {company}",
+      "body": "Hello {name},\n\nThank you for reserving your turkey with {company}. Your bird is reared on our farm and comes with a label showing its weight and batch. We will be in touch about collection."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "win_back",
+    "title": "Win back a lapsed customer",
+    "body": {
+      "subject": "It has been a while, from {company}",
+      "body": "Hello {name},\n\nIt has been a while since your last turkey order with {company}. Reservations for this season are open, and the best sizes go first. Reply if you would like us to put something aside for you."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "sms",
+    "key": "pack_message",
+    "title": "Delivery day text",
+    "body": {
+      "body": "{company}: your turkey is ready {day}. Reply if you need to change your collection."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "sms",
+    "key": "thank_you_sms",
+    "title": "Thank-you text",
+    "body": {
+      "body": "{company}: thanks for your turkey order, {name}. Reply here if you need anything."
+    }
+  },
+  {
+    "module_key": "discovery",
+    "kind": "email",
+    "key": "first_touch",
+    "title": "First note to a lead",
+    "body": {
+      "subject": "A quick idea for {lead_company}",
+      "body": "Hello {name},\n\nI noticed {reason}. At {company} we rear turkeys and sell them direct for the holidays. Would a short call this week be useful to see if we can help {lead_company}?"
+    }
+  },
+  {
+    "module_key": "discovery",
+    "kind": "email",
+    "key": "follow_up",
+    "title": "Lead follow-up",
+    "body": {
+      "subject": "Following up",
+      "body": "Hello {name},\n\nJust following up on my note about farm-reared turkeys for the holidays. If now is not the right time, reply and I will check back later."
+    }
+  },
+  {
+    "module_key": "field",
+    "kind": "sms",
+    "key": "harvest",
+    "title": "Ready to send",
+    "body": {
+      "body": "{company}: your turkey is prepared and weighed. It will be ready for you on {eta}."
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "email",
+    "key": "newsletter",
+    "title": "Monthly newsletter",
+    "body": {
+      "subject": "News from {company} this month",
+      "body": "Hello {name},\n\nHere is the latest on the farm at {company}: {news}.\n\nThanks for reading."
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "email",
+    "key": "offer",
+    "title": "Seasonal offer",
+    "body": {
+      "subject": "{offer_title} at {company}",
+      "body": "Hello {name},\n\n{offer_text}\n\nReply to reserve your bird. The offer ends {end_date}."
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "sms",
+    "key": "offer_sms",
+    "title": "Offer text",
+    "body": {
+      "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+    }
+  },
+  {
+    "module_key": "revenue",
+    "kind": "email",
+    "key": "quote_follow",
+    "title": "Quote follow-up",
+    "body": {
+      "subject": "Any questions about your quote?",
+      "body": "Hello {name},\n\nDid you have any questions about quote {quote_no} for your turkey order? We can change size or number of birds to suit you."
+    }
+  },
+  {
+    "module_key": "revenue",
+    "kind": "email",
+    "key": "quote_sent",
+    "title": "Quote sent",
+    "body": {
+      "subject": "Your quote from {company}",
+      "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for your turkey order comes to {total} and is valid until {valid_until}. Reply or click accept to go ahead.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "confirmed",
+    "title": "Turkey collection confirmed",
+    "body": {
+      "subject": "Your turkey collection is booked for {date}",
+      "body": "Hello {name},\n\nYour turkey collection is booked for {date} at {time}. Please bring your order reference and space in the car.\n\nAdd it to your calendar with the link below, and use the same link if you need to change it."
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "no_show",
+    "title": "Missed turkey collection",
+    "body": {
+      "subject": "We missed you today",
+      "body": "Hello {name},\n\nWe had your turkey collection down for {time} today but did not see you. Would you like to book another time?"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "recall",
+    "title": "Time to book again",
+    "body": {
+      "subject": "Time to book your next {service}",
+      "body": "Dear {name},\n\nIt is time to book your next {service}. Reservations for this season are open. Pick a time that suits you here: {link}\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "reminder",
+    "title": "Reminder email",
+    "body": {
+      "subject": "Reminder: {service} on {date}",
+      "body": "Dear {name},\n\nA reminder of your {service} on {date} at {time}. Please bring your order reference, and make space in the fridge at home.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "sms",
+    "key": "reminder_24h",
+    "title": "Reminder the day before",
+    "body": {
+      "body": "{company}: your turkey collection is tomorrow at {time}. Reply C to confirm or R to rearrange."
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "sms",
+    "key": "reminder_2h",
+    "title": "Reminder on the day",
+    "body": {
+      "body": "{company}: see you at {time} today for your turkey collection."
+    }
+  }
+]

@@ -1,0 +1,341 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for bridge works",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total} for the bridge works. It is due on {due_date}.\n\nYou can pay online with the link below. If any line does not match what was agreed or measured, reply and we will check it.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no} for the bridge works. Your balance with us is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total}, for the bridge works, is due on {due_date}. If it is already paid, thank you, please ignore this. If it is waiting for sign-off, tell us who to send it to.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please arrange payment today, or reply if any quantity or item on the invoice needs checking so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}) for the bridge works. If it is not paid within 7 days we will pause further work on the structure and may pass the debt to collection.\n\nIf you dispute any part of it, reply now so we can resolve it first.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this with our site manager now.",
+    "Could you send your contract or job reference so I can find the right structure?",
+    "Sorry for the trouble. Here is what we will do on the structure: ...",
+    "Good, that is sorted. Is there anything else on the bridge works?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Can you work over a live road or railway? Yes, within the possessions and traffic rules your authority sets.",
+    "Who designs the temporary works? We do, with [your temporary works designer].",
+    "Do you work on river crossings? Yes. We plan around water levels, environmental permits and seasonal limits.",
+    "Where do you work? Bridges across [your area]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. The office is closed now and we will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Term maintenance agreement renewal",
+  "body": {
+   "subject": "Your term maintenance agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour term maintenance agreement with {company} renews on {renewal_date}. If you want to change the scope, the contacts or anything else before then, reply and we will go through it with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company}, from the office to the bridge crew, wishes you a happy birthday. Thank you for working with us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How did we do on the bridge works?",
+   "body": "Hello {name},\n\nNow that the bridge works is handed over, would you write a short review of {company}? Other bridge owners read them when they choose a contractor, and it helps us a lot.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_piling_and_erection_subcontracts",
+  "title": "Send: piling and erection subcontracts summary",
+  "body": {
+   "subject": "Piling and erection subcontracts summary from {company}",
+   "body": "Hello {name},\n\nAs agreed, here is a summary of the piling and erection subcontracts we hold on file with you for the bridge works:\n\nSubcontractor: {f:client}\nContract type: {f:contract_type}\nAnnual value: {f:annual_value}\nStart date: {f:starts_on}\nEnd date: {f:ends_on}\nTermination notice: {f:termination_notice}\nAuto renews: {f:auto_renews}\nSLA terms: {f:sla_terms}\n\nPlease check the dates and notice terms. If anything is wrong, reply and we will correct our records.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after handover",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for choosing us for the bridge works. We hope the bridge works and the handover were as you expected. If anything needs a second look, reply and we will arrange a visit.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Your bridge rebuilt with the shortest closure",
+   "body": "Hello {name},\n\nWe repair, strengthen and build bridges for highway authorities, rail owners and developers. Send us your scope and we will return a tender that plans lifts, temporary works and closures together.\n\nWhat you get with us:\n- Short closures: Offsite fabrication and planned big lifts mean the road or line is shut for less time.\n- Temporary works designed first: Propping and falsework are designed before we mobilise.\n- No surprise costs: Survey findings are shared with you and priced before any extra work starts.\n\nIf you have a question, just reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome a new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for choosing {company} for the bridge works. Attached are your project lead's details, the programme and how we handle variations.\n\nYour site manager will share the temporary works design and closure plan before we mobilise.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past client",
+  "body": {
+   "subject": "It has been a while, from {company}",
+   "body": "Hello {name},\n\nIt has been a while since we last worked together. If you have bridge inspection, repair or strengthening work coming up, send us the details and we will price it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for choosing us for the bridge works, {name}. Reply here if anything needs a look."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First message to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} delivers bridge repairs, strengthening and new crossings for bridge owners. Would a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nFollowing up on my last note about bridge repairs, strengthening and new crossings. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "arrived",
+  "title": "Crew arrived",
+  "body": {
+   "body": "{company}: {technician} has arrived at the bridge site for your bridge works."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "done",
+  "title": "Shift finished, rate us",
+  "body": {
+   "body": "{company}: today's work on the bridge is finished and the closure is lifted. Thank you, {name}. How did we do? {link}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "on_way",
+  "title": "Crew on the way",
+  "body": {
+   "body": "{company}: our bridge crew is on the way and should arrive around {eta}."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf you have structures due for inspection or repair, reply and we will plan the closures with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply with your structure details and we will price it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Variation approval",
+  "body": {
+   "body": "{company}: variation {ref} for {amount} on the bridge works needs your approval before we carry out that work."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about your quote?",
+   "body": "Hello {name},\n\nDid you have any questions about quote {quote_no} for the bridge works? If the scope or the closure plan needs to change, tell us and we will revise it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking us to price the bridge works. Quote {quote_no} for {total} is attached and is valid until {valid_until}. It sets out the method, temporary works and closures needed.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Inspection visit confirmed",
+  "body": {
+   "subject": "Your inspection visit is booked for {date}",
+   "body": "Hello {name},\n\nYour inspection visit is booked for {date} at {time}. Add it to your calendar with the link below. If you need to change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed inspection visit",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had a inspection visit booked with you at {time} today, but there was no one to meet us at the bridge access point. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service} for the bridge. Regular inspections pick up bearing, joint and concrete defects before they need a long closure.\n\nBook a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Visit reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please confirm any closure or possession arranged for the visit and who will meet us on site.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder, your inspection visit is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today for your inspection visit."
+  }
+ }
+]

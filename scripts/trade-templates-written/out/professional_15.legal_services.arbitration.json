@@ -1,0 +1,454 @@
+[
+  {
+    "key": "invoice_sent",
+    "body": {
+      "subject": "Invoice {invoice_no} for your matter",
+      "body": "Dear {name},\n\nPlease find attached invoice {invoice_no} for {total} for the work we have done on your matter. It is due on {due_date}.\n\nYou can pay online using the link below. If you have a question about any item on the bill, reply and the fee earner will go through it with you.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Invoice for legal work",
+    "module_key": "accounting"
+  },
+  {
+    "key": "receipt",
+    "body": {
+      "subject": "Payment received, thank you",
+      "body": "Dear {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. The balance on your account is now {balance}.\n\nKeep this email for your records."
+    },
+    "kind": "email",
+    "title": "Payment received on account",
+    "module_key": "accounting"
+  },
+  {
+    "key": "reminder_1",
+    "body": {
+      "subject": "Invoice {invoice_no} is due on {due_date}",
+      "body": "Dear {name},\n\nA short reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you, and please ignore this note."
+    },
+    "kind": "email",
+    "title": "Bill reminder (friendly)",
+    "module_key": "accounting"
+  },
+  {
+    "key": "reminder_2",
+    "body": {
+      "subject": "Invoice {invoice_no} is overdue",
+      "body": "Dear {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today. If you query any part of the bill, reply and we will look at it straight away."
+    },
+    "kind": "email",
+    "title": "Bill reminder (overdue)",
+    "module_key": "accounting"
+  },
+  {
+    "key": "reminder_final",
+    "body": {
+      "subject": "Final notice: invoice {invoice_no}",
+      "body": "Dear {name},\n\nWe have still not received payment of invoice {invoice_no} ({total}). If it is not paid within 7 days, we will pause further work on your matter and may pass the debt to collection.\n\nIf there is a reason you cannot pay, please call or reply now so we can talk it through."
+    },
+    "kind": "email",
+    "title": "Final notice on unpaid bill",
+    "module_key": "accounting"
+  },
+  {
+    "key": "common",
+    "body": {
+      "replies": [
+        "Thank you, I am looking into this on your file now.",
+        "Could you send me your matter number so I can check your file?",
+        "I am sorry for the trouble. Here is what we will do next: ...",
+        "Good, that is dealt with. Is there anything else on your matter?"
+      ]
+    },
+    "kind": "canned",
+    "title": "Saved replies to clients",
+    "module_key": "chat"
+  },
+  {
+    "key": "trade_faq",
+    "body": {
+      "replies": [
+        "What does an arbitration cost? We set out our fees and the likely tribunal and institution costs before any work starts. Our work is charged [your fee basis: fixed fee per stage or hourly], confirmed in an engagement letter.",
+        "Will the dispute stay private? Our advice to you is confidential, subject to [your professional rules]. How private the arbitration itself is depends on your clause and the rules chosen, and we explain this.",
+        "How long does arbitration take? Arbitration timescales vary by case and rules. We give you an honest estimate once we have reviewed the papers.",
+        "Can we still settle? Yes, you can still settle. Most arbitration rules allow settlement at any stage.",
+        "Who will run my arbitration? A lawyer with [your qualifications] in arbitration runs your case, and you will know their name from the start."
+      ]
+    },
+    "kind": "canned",
+    "title": "Arbitration questions",
+    "module_key": "chat"
+  },
+  {
+    "key": "auto_reply",
+    "body": {
+      "body": "{company}: thank you for your message. The office is closed. Your fee earner will reply when we open at {open_time}."
+    },
+    "kind": "sms",
+    "title": "Out-of-hours reply",
+    "module_key": "chat"
+  },
+  {
+    "key": "renewal_due",
+    "body": {
+      "subject": "Your retainer renews on {renewal_date}",
+      "body": "Dear {name},\n\nYour retainer agreement with {company} renews on {renewal_date}. If you would like to change the scope of work or the terms before then, please reply and we will arrange a call.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Retainer renewal coming up",
+    "module_key": "contracts"
+  },
+  {
+    "key": "birthday",
+    "body": {
+      "subject": "Happy birthday from {company}",
+      "body": "Dear {name},\n\nEveryone at {company} sends you warm wishes for your birthday. We hope you have a good day.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Birthday greeting to a client",
+    "module_key": "crm"
+  },
+  {
+    "key": "review_ask",
+    "body": {
+      "subject": "Would you review our work for you?",
+      "body": "Dear {name},\n\nNow that your matter is closed, would you take a minute to write a short review of how we handled it? Other people choosing a solicitor read these, and it helps a small firm a great deal.\n\nThank you,\n{company}"
+    },
+    "kind": "email",
+    "title": "Ask a client for a review",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_arbitration_cpd",
+    "body": {
+      "subject": "Your CIArb CPD record",
+      "body": "Hello {name},\n\nHere is the CPD activity we have logged for you, including your CIArb grade.\n\nPerson: {f:person}\nActivity: {f:activity}\nCIArb grade: {f:membership_grade}\nCompleted on: {f:completed_on}\nHours: {f:hours}\n\nIf anything here is wrong or out of date, reply to this email and we will correct it.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "CIArb CPD record",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_arbitrator_fees",
+    "body": {
+      "subject": "Arbitrator fee deposit for your arbitration",
+      "body": "Hello {name},\n\nHere is where the fee deposit for the tribunal stands. The institution calls these deposits before the tribunal does further work.\n\nCase reference: {f:case_ref}\nParty depositing: {f:party}\nInstitution: {f:institution}\nDeposit called on: {f:called_on}\nPaid in full: {f:paid}\nDeposit amount: {f:amount}\n\nIf anything here is wrong or out of date, reply to this email and we will correct it.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Arbitrator fee deposit",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_award_enforcement",
+    "body": {
+      "subject": "Update on enforcing your award",
+      "body": "Hello {name},\n\nHere is where enforcement of your award stands in this jurisdiction.\n\nJurisdiction: {f:jurisdiction}\nStatus: {f:status}\nFiled on: {f:filed_on}\nAward amount: {f:award_amount}\nRecovered: {f:recovered}\n\nIf anything here is wrong or out of date, reply to this email and we will correct it.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Award enforcement update",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_client_funding_terms",
+    "body": {
+      "subject": "Your engagement and funding terms",
+      "body": "Hello {name},\n\nHere is a summary of the engagement and funding terms we have recorded for your arbitration.\n\nClient: {f:client}\nCase reference: {f:case_reference}\nFee basis: {f:fee_basis}\nFunder disclosed to tribunal: {f:funder_disclosed}\nSigned on: {f:signed_on}\nAgreed budget: {f:budget}\n\nIf anything here is wrong or out of date, reply to this email and we will correct it.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Engagement and funding terms",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_conflict_checks",
+    "body": {
+      "subject": "Our conflict check for your matter",
+      "body": "Hello {name},\n\nBefore we act, we check that we have no conflict of interest. Here is what we recorded.\n\nParty searched: {f:party_name}\nResult: {f:result}\nChecked by: {f:checked_by}\nChecked on: {f:checked_on}\nParties checked: {f:parties_checked}\n\nIf anything here is wrong or out of date, reply to this email and we will correct it.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Conflict check result",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_cost_claims",
+    "body": {
+      "subject": "Your costs claim",
+      "body": "Hello {name},\n\nHere is a summary of the costs claim we are preparing.\n\nCost head: {f:cost_head}\nPeriod: {f:period}\nAmount claimed: {f:amount_claimed}\nAmount awarded: {f:amount_awarded}\n\nIf anything here is wrong or out of date, reply to this email and we will correct it.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Costs claim summary",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_document_production",
+    "body": {
+      "subject": "Document production in your arbitration",
+      "body": "Hello {name},\n\nHere is where document production stands. Please tell us if you hold anything else that may be relevant.\n\nRequest reference: {f:request_ref}\nCategory: {f:category}\nObjection: {f:objection}\nTribunal ruling: {f:tribunal_ruling}\nDocuments produced: {f:docs_produced}\n\nIf anything here is wrong or out of date, reply to this email and we will correct it.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Document production update",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_hearing_bundle_custody",
+    "body": {
+      "subject": "Hearing bundle and exhibits we hold",
+      "body": "Hello {name},\n\nHere is a record of the hearing bundle and exhibits we hold for you and where they are kept.\n\nBundle or exhibit: {f:bundle}\nFormat: {f:format}\nReleased to: {f:released_to}\nReleased on: {f:released_on}\nReturned or destroyed after award: {f:returned}\nVolumes: {f:volumes}\n\nIf anything here is wrong or out of date, reply to this email and we will correct it.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Hearing bundle and exhibits",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_hearing_recording_consent",
+    "body": {
+      "subject": "Recording and transcripts of your hearing",
+      "body": "Hello {name},\n\nHere is what we have recorded about consent to recording and transcripts of the hearing.\n\nParticipant: {f:participant}\nRole: {f:role}\nConsented to audio and video recording: {f:recording_consented}\nVirtual hearing platform: {f:virtual_platform}\nRecording retention months: {f:retention_months}\nRecordings deleted on: {f:deleted_on}\n\nIf anything here is wrong or out of date, reply to this email and we will correct it.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Hearing recording consent",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_hearing_room_bookings",
+    "body": {
+      "subject": "Your hearing room booking",
+      "body": "Hello {name},\n\nHere are the details of the room booked for your hearing.\n\nCase reference: {f:case_ref}\nVenue: {f:venue}\nHearing from: {f:hearing_from}\nHearing days: {f:days}\nInterpreters needed: {f:interpreters}\nLive transcription: {f:transcription}\nRoom and services cost: {f:room_cost}\n\nIf anything here is wrong or out of date, reply to this email and we will correct it.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Hearing room booking",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_procedural_orders",
+    "body": {
+      "subject": "New procedural order in your arbitration",
+      "body": "Hello {name},\n\nThe tribunal has issued a procedural order. Here are the main points and dates.\n\nSubject: {f:subject}\nIssued on: {f:issued_on}\nCompliance deadline: {f:compliance_deadline}\nOrder number: {f:order_number}\n\nIf anything here is wrong or out of date, reply to this email and we will correct it.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Procedural order",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_submissions",
+    "body": {
+      "subject": "Submissions in your arbitration",
+      "body": "Hello {name},\n\nHere is where the written submissions in your arbitration stand.\n\nSubmission type: {f:submission_type}\nFiled on: {f:filed_on}\nPages: {f:pages}\nExhibits count: {f:exhibits_count}\n\nIf anything here is wrong or out of date, reply to this email and we will correct it.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Submissions update",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_tribunal_appointments",
+    "body": {
+      "subject": "Appointment of your tribunal",
+      "body": "Hello {name},\n\nHere is an update on the appointment of the arbitrator or tribunal.\n\nArbitrator name: {f:arbitrator_name}\nAppointed by: {f:appointed_by}\nInstitution: {f:institution}\nConflict cleared: {f:conflict_cleared}\nDeposit paid: {f:deposit_paid}\n\nIf anything here is wrong or out of date, reply to this email and we will correct it.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Tribunal appointment",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_witness_statements",
+    "body": {
+      "subject": "Witness statements in your arbitration",
+      "body": "Hello {name},\n\nHere is where the witness statements stand. We will contact each witness about their draft.\n\nWitness: {f:witness}\nType: {f:type}\nSigned: {f:signed}\nServed on: {f:served_on}\nPages: {f:pages}\nDraft round: {f:draft_round}\n\nIf anything here is wrong or out of date, reply to this email and we will correct it.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Witness statement update",
+    "module_key": "crm"
+  },
+  {
+    "key": "thank_you",
+    "body": {
+      "subject": "Your matter is now closed",
+      "body": "Dear {name},\n\nThank you for trusting {company} with your matter, which is now closed. We hope the service was what you expected. If anything was not, please reply and tell us.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Thank you when a matter closes",
+    "module_key": "crm"
+  },
+  {
+    "key": "trade_welcome",
+    "body": {
+      "subject": "Your contract dispute and the arbitration route",
+      "body": "Hello {name},\n\nThank you for getting in touch about your dispute. If your contract has an arbitration clause, or you are deciding whether to start one, we explain the process, costs and options at a first consultation.\n\nHow we work:\n- We check the clause and explain the routes open to you.\n- We set a budget for each stage early on.\n- We gather and organise the documents from the start.\n- We keep settlement on the table where it makes sense.\n\nReply any time with a question.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Welcome to new arbitration clients",
+    "module_key": "crm"
+  },
+  {
+    "key": "welcome",
+    "body": {
+      "subject": "Welcome to {company}",
+      "body": "Dear {name},\n\nThank you for instructing {company}. Attached are our engagement letter, our fees and the names of the team working on your matter.\n\nPlease read the engagement letter, sign it and send it back. We will start work once we have it.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Welcome a new client",
+    "module_key": "crm"
+  },
+  {
+    "key": "win_back",
+    "body": {
+      "subject": "Can {company} help again?",
+      "body": "Dear {name},\n\nIt has been some time since we last acted for you. If something new has come up, such as a contract, a dispute or a family matter, we would be glad to help again. Reply and we will arrange a first call.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Check in with a former client",
+    "module_key": "crm"
+  },
+  {
+    "key": "thank_you_sms",
+    "body": {
+      "body": "{company}: thank you for instructing us, {name}. Reply here if you need anything on your matter."
+    },
+    "kind": "sms",
+    "title": "Thank-you text to a client",
+    "module_key": "crm"
+  },
+  {
+    "key": "first_touch",
+    "body": {
+      "subject": "A thought for {lead_company}",
+      "body": "Dear {name},\n\nI noticed {reason}. {company} advises businesses on matters like this. Would a short call this week be useful to see whether we can help?\n\n{company}"
+    },
+    "kind": "email",
+    "title": "First note to a prospective client",
+    "module_key": "discovery"
+  },
+  {
+    "key": "follow_up",
+    "body": {
+      "subject": "Following up on my note",
+      "body": "Dear {name},\n\nI am following up on my earlier note. If now is not a good time, reply and let me know, and I will get back in touch later."
+    },
+    "kind": "email",
+    "title": "Follow-up to a prospective client",
+    "module_key": "discovery"
+  },
+  {
+    "key": "newsletter",
+    "body": {
+      "subject": "Legal updates from {company} this month",
+      "body": "Dear {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf any of it affects you, reply and we will talk it through.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Monthly client update",
+    "module_key": "marketing"
+  },
+  {
+    "key": "offer",
+    "body": {
+      "subject": "{offer_title} at {company}",
+      "body": "Dear {name},\n\n{offer_text}\n\nThis offer ends on {end_date}. Reply to book a consultation.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Seasonal service offer",
+    "module_key": "marketing"
+  },
+  {
+    "key": "offer_sms",
+    "body": {
+      "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+    },
+    "kind": "sms",
+    "title": "Offer text",
+    "module_key": "marketing"
+  },
+  {
+    "key": "deadline",
+    "body": {
+      "body": "{company}: we need {document} from you by {date} so we can meet the deadline on your matter."
+    },
+    "kind": "sms",
+    "title": "Document deadline reminder",
+    "module_key": "projects"
+  },
+  {
+    "key": "pack_message",
+    "body": {
+      "body": "{company}: an update on your matter {matter}: {note}."
+    },
+    "kind": "sms",
+    "title": "Matter update",
+    "module_key": "projects"
+  },
+  {
+    "key": "quote_follow",
+    "body": {
+      "subject": "Any questions about your fee estimate?",
+      "body": "Dear {name},\n\nI wanted to check whether you have any questions about fee estimate {quote_no}. If the scope needs changing to fit what you need, reply and I will revise it."
+    },
+    "kind": "email",
+    "title": "Fee estimate follow-up",
+    "module_key": "revenue"
+  },
+  {
+    "key": "quote_sent",
+    "body": {
+      "subject": "Your fee estimate from {company}",
+      "body": "Dear {name},\n\nThank you for your enquiry. Fee estimate {quote_no} for {total} is attached and is valid until {valid_until}.\n\nTo go ahead, reply or click accept and we will send our engagement letter.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Fee estimate sent",
+    "module_key": "revenue"
+  },
+  {
+    "key": "confirmed",
+    "body": {
+      "subject": "Your consultation is booked for {date}",
+      "body": "Dear {name},\n\nYour consultation is booked for {date} at {time}. Use the link below to add it to your calendar, or to change the time.\n\nPlease bring any papers that relate to your matter."
+    },
+    "kind": "email",
+    "title": "Consultation booked",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "no_show",
+    "body": {
+      "subject": "We missed you today",
+      "body": "Dear {name},\n\nWe had you booked in for {time} today but did not see you. Would you like to book another time? Reply and we will find one."
+    },
+    "kind": "email",
+    "title": "Missed consultation",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "recall",
+    "body": {
+      "subject": "Time to book your next {service}",
+      "body": "Dear {name},\n\nIt is time to book your next {service}. Choose a time that suits you here: {link}\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Time for a review meeting",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "reminder",
+    "body": {
+      "subject": "Reminder: {service} on {date}",
+      "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nPlease bring any documents we asked for. If you need to change or cancel, reply to this email.\n\n{company}"
+    },
+    "kind": "email",
+    "title": "Meeting reminder email",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "reminder_24h",
+    "body": {
+      "body": "{company}: your meeting with us is tomorrow at {time}. Reply C to confirm or R to rearrange."
+    },
+    "kind": "sms",
+    "title": "Reminder 24 hours before",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "reminder_2h",
+    "body": {
+      "body": "{company}: we will see you at {time} today."
+    },
+    "kind": "sms",
+    "title": "Reminder 2 hours before",
+    "module_key": "scheduler"
+  }
+]

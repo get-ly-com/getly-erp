@@ -1,0 +1,375 @@
+[
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "invoice_sent",
+    "title": "Monthly employer of record invoice",
+    "body": {
+      "subject": "Invoice {invoice_no} for your overseas employees",
+      "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached and is due by {due_date}. It covers salaries, employer costs and our service fee for the employees we employ on your behalf this month.\n\nYou can pay online with the link below.\n\nThank you for working with {company}."
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "receipt",
+    "title": "Payment received",
+    "body": {
+      "subject": "Payment received, thank you",
+      "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\nThank you. Salaries for your team will be paid on the usual local pay date."
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_1",
+    "title": "Friendly payment reminder",
+    "body": {
+      "subject": "Invoice {invoice_no} is due soon",
+      "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If it has already gone through, thank you, and please ignore this."
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_2",
+    "title": "Overdue payment reminder",
+    "body": {
+      "subject": "Invoice {invoice_no} is overdue",
+      "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if something about the salaries or the invoice is not right."
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_final",
+    "title": "Final notice before service is suspended",
+    "body": {
+      "subject": "Final notice: invoice {invoice_no}",
+      "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will suspend new hires and contract changes under your account and may pass the debt to collection.\n\nPlease reply now if there is a problem."
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "canned",
+    "key": "common",
+    "title": "Quick replies",
+    "body": {
+      "replies": [
+        "Thanks, I am checking this for you now.",
+        "Could you send the employee name or country so I can find it?",
+        "Sorry about that. Here is what we will do: ...",
+        "Good, that is sorted. Anything else for your overseas team?"
+      ]
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "canned",
+    "key": "trade_faq",
+    "title": "Employer of record questions clients ask",
+    "body": {
+      "replies": [
+        "Which countries do you cover? [Your countries].",
+        "What does it cost? A monthly fee per employee from [your fee], plus salary and employer costs.",
+        "How soon can someone start? Usually [your typical timeframe], depending on the country.",
+        "Who owns the work they do? Our contracts include IP assignment to you. We confirm this for each country."
+      ]
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "sms",
+    "key": "auto_reply",
+    "title": "Out-of-hours reply",
+    "body": {
+      "body": "{company}: thanks for your message. We are closed now and will reply about your overseas team when we open at {open_time}."
+    }
+  },
+  {
+    "module_key": "contracts",
+    "kind": "email",
+    "key": "renewal_due",
+    "title": "Employer of record agreement renewal",
+    "body": {
+      "subject": "Your employer of record agreement renews on {renewal_date}",
+      "body": "Hello {name},\n\nYour employer of record agreement with {company} renews on {renewal_date}. If your countries, headcount or contacts have changed, reply before then and we will update it."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "birthday",
+    "title": "Birthday greeting",
+    "body": {
+      "subject": "Happy birthday from {company}",
+      "body": "Hello {name},\n\nHappy birthday from everyone at {company}. We hope your day is a good one, in whichever time zone you are in."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "review_ask",
+    "title": "Ask for a review",
+    "body": {
+      "subject": "How is hiring abroad going?",
+      "body": "Hello {name},\n\nThanks for trusting us with employing your team abroad. If you were happy with our work, would you leave a short review? Companies hiring in new countries read them before choosing a provider, and it helps a small firm like ours a lot.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_contractor_conversions",
+    "title": "Send: contractor conversion review",
+    "body": {
+      "subject": "Moving {f:worker_name} from contractor to employee",
+      "body": "Hello {name},\n\nHere is our review of moving your contractor onto a local employment contract:\n\nWorker: {f:worker_name}\nCountry: {f:country}\nMisclassification risk: {f:misclassification_risk}\nCost to convert: {f:conversion_cost}\n\nReply if you would like us to go ahead or talk it through first.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_country_compliance",
+    "title": "Send: country employment rules",
+    "body": {
+      "subject": "Employment rules for {f:country}",
+      "body": "Hello {name},\n\nHere are the main employment rules for this country:\n\nCountry: {f:country}\nOur registered entity: {f:registered_entity}\nMandatory benefits: {f:mandatory_benefits}\nProbation (months): {f:probation_months}\nNotice (days): {f:notice_days}\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_employment_contracts",
+    "title": "Send: employment contract",
+    "body": {
+      "subject": "Employment contract for {f:employee}",
+      "body": "Hello {name},\n\nHere are the details of the local employment contract:\n\nEmployee: {f:employee}\nCountry: {f:country}\nSigned: {f:signed}\nSalary: {f:salary}\nNotice (days): {f:notice_days}\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_eor_client_agreements",
+    "title": "Send: client agreement summary",
+    "body": {
+      "subject": "Your employer of record agreement summary",
+      "body": "Hello {name},\n\nHere is a summary of your agreement with us:\n\nClient: {f:client}\nCountries covered: {f:countries}\nDeposit (months of salary): {f:deposit_months}\nIP assigned to you: {f:ip_assignment}\nRenewal date: {f:renewal_date}\nMonthly fee per employee: {f:monthly_fee}\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_monthly_invoicing",
+    "title": "Send: monthly invoice summary",
+    "body": {
+      "subject": "Your employment costs for {f:month}",
+      "body": "Hello {name},\n\nHere is the summary behind this month's invoice:\n\nMonth: {f:month}\nEmployees billed: {f:employees_billed}\nSalaries and employer costs: {f:employment_cost}\nService fee: {f:service_fee}\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_permanent_establishment_checks",
+    "title": "Send: permanent establishment check",
+    "body": {
+      "subject": "Tax presence check for {f:country}",
+      "body": "Hello {name},\n\nWe have checked whether your team in this country could create a taxable presence for your company:\n\nClient: {f:client}\nCountry: {f:country}\nRisk: {f:risk}\nEmployees in country: {f:employees}\n\nThis is a summary, not tax advice. Please check it with your tax adviser and reply with any questions.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_statutory_benefits",
+    "title": "Send: statutory benefit",
+    "body": {
+      "subject": "Statutory benefit set up in {f:country}",
+      "body": "Hello {name},\n\nHere are the details of a statutory benefit for your team:\n\nCountry: {f:country}\nBenefit: {f:benefit}\nEnrolled: {f:enrolled}\nMonthly cost: {f:monthly_cost}\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_terminations",
+    "title": "Send: termination details",
+    "body": {
+      "subject": "Ending employment for {f:employee}",
+      "body": "Hello {name},\n\nHere are the details of the employment ending:\n\nEmployee: {f:employee}\nReason: {f:reason}\nNotice meets local law: {f:compliant_notice}\nSeverance: {f:severance}\n\nWe will handle the local exit steps and keep you updated. Reply with any questions.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "thank_you",
+    "title": "Thank you after onboarding",
+    "body": {
+      "subject": "Thank you from {company}",
+      "body": "Hello {name},\n\nThank you for trusting us to employ your team abroad. We hope your new hires have settled in. If anything about pay, benefits or contracts needs sorting, reply and we will handle it."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "trade_welcome",
+    "title": "Welcome, in your words",
+    "body": {
+      "subject": "Hire abroad without opening a company there",
+      "body": "Hello {name},\n\nWe work with companies expanding abroad or hiring remote staff. We become the legal employer on a local contract and run payroll and benefits, while you manage the work.\n\nWhat you get with us:\n- A local employment contract: drafted under local law and signed with your hire.\n- Payroll and taxes each month: salaries paid in local currency with deductions filed.\n- Benefits and leave: statutory benefits set up and leave tracked.\n- Onboarding and offboarding: right-to-work checks, equipment and lawful exits handled.\n\nReply any time with a question.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "welcome",
+    "title": "Welcome new client",
+    "body": {
+      "subject": "Welcome to {company}",
+      "body": "Hello {name},\n\nWelcome to {company}. We start employing your team on {start_date}. Your account manager and our service levels are in the attached pack. Send us the country, role and salary for each hire and we will prepare local contracts."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "win_back",
+    "title": "Win back a lapsed client",
+    "body": {
+      "subject": "Hiring in another country again?",
+      "body": "Hello {name},\n\nIt has been a while since we last employed someone for you abroad. If you want to hire in a new country, reply with the role and location and we will tell you what is involved.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "sms",
+    "key": "thank_you_sms",
+    "title": "Thank-you text",
+    "body": {
+      "body": "{company}: thanks for trusting us with your overseas team, {name}. Text here with any questions."
+    }
+  },
+  {
+    "module_key": "discovery",
+    "kind": "email",
+    "key": "first_touch",
+    "title": "First touch to a lead",
+    "body": {
+      "subject": "Hiring abroad for {lead_company}",
+      "body": "Hello {name},\n\nI noticed {reason}. {company} becomes the legal employer for your hires abroad, on local contracts, so you can hire without opening a company there. Would a short call this week be useful?"
+    }
+  },
+  {
+    "module_key": "discovery",
+    "kind": "email",
+    "key": "follow_up",
+    "title": "Lead follow-up",
+    "body": {
+      "subject": "Following up on hiring in other countries",
+      "body": "Hello {name},\n\nJust following up on my last note about hiring in other countries. If now is not the right time, reply and I will check back later."
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "email",
+    "key": "newsletter",
+    "title": "Monthly newsletter",
+    "body": {
+      "subject": "Global employment notes from {company}",
+      "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf a change affects a country where we employ your team, we will tell you directly."
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "email",
+    "key": "offer",
+    "title": "Seasonal offer",
+    "body": {
+      "subject": "{offer_title} at {company}",
+      "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply with the country and role to use it."
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "sms",
+    "key": "offer_sms",
+    "title": "Offer text",
+    "body": {
+      "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+    }
+  },
+  {
+    "module_key": "revenue",
+    "kind": "email",
+    "key": "quote_follow",
+    "title": "Proposal follow-up",
+    "body": {
+      "subject": "Any questions about your employer of record quote?",
+      "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. If the country, the salary or the start date has changed, tell me and I will adjust it."
+    }
+  },
+  {
+    "module_key": "revenue",
+    "kind": "email",
+    "key": "quote_sent",
+    "title": "Proposal sent",
+    "body": {
+      "subject": "Your employer of record quote from {company}",
+      "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} is attached and is valid until {valid_until}. Reply or click accept and we will start preparing the local contract."
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "confirmed",
+    "title": "Onboarding call confirmed",
+    "body": {
+      "subject": "Your onboarding call is booked for {date}",
+      "body": "Hello {name},\n\nYour onboarding call is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\nHave the country, role, salary and start date for each hire to hand."
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "no_show",
+    "title": "Missed call",
+    "body": {
+      "subject": "Sorry we missed you today",
+      "body": "Hello {name},\n\nWe had an onboarding call booked with you at {time} today. Would you like to pick another time?"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "recall",
+    "title": "Time to book again",
+    "body": {
+      "subject": "Time to book your next {service}",
+      "body": "Dear {name},\n\nIt is time to book your next {service}, so we can review your overseas team and any changes coming. Pick a time that suits you here: {link}\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "reminder",
+    "title": "Appointment reminder email",
+    "body": {
+      "subject": "Reminder: {service} on {date}",
+      "body": "Dear {name},\n\nThis is a reminder of your {service} with us on {date} at {time}.\n\nIf your diary has changed, reply to this email and we will move it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "sms",
+    "key": "reminder_24h",
+    "title": "Reminder 24 hours before",
+    "body": {
+      "body": "{company}: reminder, your onboarding call is tomorrow at {time}. Reply C to confirm or R to rearrange."
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "sms",
+    "key": "reminder_2h",
+    "title": "Reminder 2 hours before",
+    "body": {
+      "body": "{company}: speak to you at {time} today for your onboarding call."
+    }
+  }
+]

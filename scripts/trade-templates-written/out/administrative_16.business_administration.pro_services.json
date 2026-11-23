@@ -1,0 +1,394 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for PRO services",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, for PRO transactions handled for your company. It is due on {due_date}.\n\nYou can pay online with the link below. Reply if anything on it looks wrong.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Friendly payment reminder",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if there is a problem with the invoice or the transactions billed so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final payment notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will pause new visa and government submissions and may pass the debt to collection.\n\nPlease reply now if there is a problem.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking the file with our PRO team now.",
+    "Could you send the employee name or application number so I can check?",
+    "Sorry for the delay. Here is where the application stands and what happens next: ...",
+    "Glad that is sorted. Are any other visas or cards due soon?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "What does a visa cost? Government fees are set by the authorities. Our fee is [your fee per transaction].",
+    "How long does a new visa take? Usually [your typical timeframe], depending on medicals and approvals.",
+    "Do you hold the originals? Only when a step needs them, and always against a signed receipt.",
+    "Can you fix existing fines or overstays? We can review the case and explain the options. The authority decides the outcome."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "Thanks for your message to {company}. Our PRO team has finished for the day. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Renewal coming up",
+  "body": {
+   "subject": "Your PRO service contract renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour PRO service contract with {company} renews on {renewal_date}. If you want to change the number of employees or the services covered, reply before then and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from all of us at {company}. We hope you get a proper break today.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How did we do?",
+   "body": "Hello {name},\n\nWould you take a minute to write a short review of how our PRO team handled your visas and renewals? It helps other business owners decide, and it helps a small team like ours a lot.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_document_attestation",
+  "title": "Send: attestation update",
+  "body": {
+   "subject": "Attestation: {f:document}",
+   "body": "Hello {name},\n\nHere is the attestation status for your document:\n\nDocument: {f:document}\nCountry of origin: {f:country_of_origin}\nAttestations needed: {f:attestations_required}\nCompleted on: {f:completed_on}\n\nIf anything is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_emirates_id_and_labour_cards",
+  "title": "Send: ID and labour card",
+  "body": {
+   "subject": "ID and labour card for {f:employee_name}",
+   "body": "Hello {name},\n\nHere are the card details we hold for this employee:\n\nEmployee: {f:employee_name}\nCard: {f:card_type}\nExpiry date: {f:expiry_date}\nFee: {f:fee}\n\nWe will remind you before it expires.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_government_fees",
+  "title": "Send: government fee paid",
+  "body": {
+   "subject": "Government fee receipt {f:receipt_no}",
+   "body": "Hello {name},\n\nWe paid this government fee on your behalf:\n\nTransaction: {f:transaction}\nAuthority: {f:authority}\nReceipt number: {f:receipt_no}\nFee: {f:fee}\n\nIt will appear on your next invoice at cost.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_government_visits",
+  "title": "Send: government visit",
+  "body": {
+   "subject": "Our visit to {f:department}",
+   "body": "Hello {name},\n\nOur PRO visited the department for you:\n\nDepartment: {f:department}\nVisit date: {f:visit_date}\nToken number: {f:token_number}\nTransactions completed: {f:transactions_completed}\n\nIf anything is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_medical_and_emirates_id",
+  "title": "Send: medical and ID step",
+  "body": {
+   "subject": "Medical and ID update for {f:person}",
+   "body": "Hello {name},\n\nHere is the medical and ID status:\n\nPerson: {f:person}\nTest: {f:test}\nDone: {f:done}\nFee: {f:fee}\n\nIf the test is not done yet, we will send the appointment details separately.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_passport_custody",
+  "title": "Send: passport held",
+  "body": {
+   "subject": "Passport held for {f:person}",
+   "body": "Hello {name},\n\nWe are holding this passport for a visa step:\n\nPerson: {f:person}\nPassport number: {f:passport_no}\nReceived on: {f:received_on}\nDays held: {f:days_held}\nReturned: {f:returned}\n\nWe return it as soon as the step is done, against a signed receipt.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_pro_cards",
+  "title": "Send: PRO or establishment card",
+  "body": {
+   "subject": "Card renewal: {f:card}",
+   "body": "Hello {name},\n\nHere is the status of your company card:\n\nHolder: {f:holder}\nCard: {f:card}\nExpires on: {f:expires}\nRenewal submitted: {f:renewed}\nRenewal fee: {f:fee}\n\nIf anything is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_pro_service_contracts",
+  "title": "Send: PRO service contract",
+  "body": {
+   "subject": "Your PRO service contract",
+   "body": "Hello {name},\n\nHere is a summary of your PRO service contract:\n\nClient company: {f:client}\nScope: {f:scope}\nEmployees covered: {f:employees_covered}\nAnnual fee: {f:annual_fee}\nSigned on: {f:signed_on}\nRenewal date: {f:renewal_date}\n\nIf anything is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_visa_processing",
+  "title": "Send: visa update",
+  "body": {
+   "subject": "Visa update for {f:employee_name}",
+   "body": "Hello {name},\n\nHere is where this visa application stands:\n\nEmployee: {f:employee_name}\nVisa type: {f:visa_type}\nCurrent stage: {f:stage}\nGovernment fee: {f:government_fee}\n\nWe will message you when it moves to the next stage.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after your transaction",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for trusting our PRO team with your paperwork. We hope it all went as you expected. If anything is not right, reply and we will look at it straight away.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Staff visas and renewals done before they expire",
+   "body": "Hello {name},\n\nWe work with companies that have employees on work visas. Our PRO team handles the typing, submissions and ministry visits, for a fixed price per transaction.\n\nWhat you get:\n- Every visa step in one file: entry permit, medical, ID, labour contract and stamping, tracked per employee.\n- Expiry alerts: each visa, passport and labour card listed, with alerts before they lapse.\n- Licence and establishment card renewals: company documents renewed on time with the right approvals.\n- Clean cancellations: leavers cancelled properly so no fines follow your company.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Our PRO team starts on your file on {start_date}. Your account manager and our service levels are in the attached pack.\n\nTo begin, please send your trade licence, establishment card and a list of employees with their visa and passport expiry dates.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed client",
+  "body": {
+   "subject": "It has been a while, {name}",
+   "body": "Hello {name},\n\nIt has been a while since our PRO team last handled a transaction for you. We still handle visas, ID cards and licence renewals for a fixed price per transaction. Reply if you would like to pick things up again.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for using our PRO team, {name}. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} runs visa, ID card and licence renewals for companies, for a fixed price per transaction. Would a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nJust following up on my last note about handling your staff visas and renewals. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nReply if any of it is useful for your company.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Reply to this email to take it up.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Weekly status",
+  "body": {
+   "body": "{company}: this week on your visa and renewal files: {summary}. Reply with any questions."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about your quote?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. If you want to change the transactions or the number of employees, tell me and I will adjust it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached. It covers our fee for the transactions we discussed and is valid until {valid_until}. Government fees are separate and set by the authorities.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Document handover confirmed",
+  "body": {
+   "subject": "Your document handover is booked for {date}",
+   "body": "Hello {name},\n\nYour document handover with {company} is booked for {date} at {time}. Please bring the original documents we asked for. We give you a signed receipt for anything we hold.\n\nAdd it to your calendar with the link below. Use the same link if you need to change it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed document handover",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had your document handover booked for {time} today but did not see you. Would you like to book another time? Reply and we will find one.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Visas, ID cards and licences expire on a fixed cycle, and early renewal avoids fines. Pick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Document handover reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} with us on {date} at {time}. Please bring the original documents we asked for. We give you a signed receipt for anything we hold.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder, your document handover is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today for your document handover. Reply if you are running late."
+  }
+ }
+]

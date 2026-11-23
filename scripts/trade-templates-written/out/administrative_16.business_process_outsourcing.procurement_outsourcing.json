@@ -1,0 +1,384 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, covering the sourcing and purchasing work we did for you this period. It is due on {due_date}.\n\nYou can pay online with the link below. If a line does not match what we agreed, reply and we will check it against the purchase orders and sourcing events in our records.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Friendly payment reminder",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} is due on {due_date}. If your accounts team has already paid it, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please arrange payment today, or reply if something on the invoice needs fixing, such as a PO number or a disputed line.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice before work pauses",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will have to pause sourcing and purchasing for you and may pass the debt to collection.\n\nPlease reply now if there is a problem we can sort out first.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Quick replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now.",
+    "Could you send your PO or requisition number so I can find it?",
+    "Sorry about that. Here is what we will do: ...",
+    "Good to hear that is sorted. Tell me if anything else in your purchasing needs a look."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "How are you paid? A monthly fee or a share of verified savings, depending on scope: [your model].",
+    "Do we keep our current suppliers? Only if they stay competitive. You make the final choice.",
+    "Which categories do you cover? [Your categories, such as office supplies, IT, logistics, facilities].",
+    "How much of our data do you need? Recent invoices or a spend export is enough to start."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our account team is offline now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Contract renewal coming up",
+  "body": {
+   "subject": "Your contract renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour outsourced procurement service contract with {company} renews on {renewal_date}.\n\nIf volumes, service levels or scope need to change, reply before then and we will update the schedule with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone on your account team at {company} wishes you a happy birthday. We hope you get a quiet day.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "Would you review our work for you?",
+   "body": "Hello {name},\n\nWould you take a minute to write a short review of {company}? A line on what it is like to hand us your procurement helps other businesses decide whether to outsource it.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_contract_compliance",
+  "title": "Send: off-contract spend",
+  "body": {
+   "subject": "Spend outside your supplier contracts",
+   "body": "Hello {name},\n\nWe checked your spend against one of your supplier contracts. Here is what we found:\n\nContract: {f:contract}\nPeriod: {f:period}\nAction: {f:action}\nOff-contract spend: {f:off_contract_spend}\n\nReply if some of this spend was agreed and should be treated as on contract.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_procurement_service_agreements",
+  "title": "Send: procurement agreement",
+  "body": {
+   "subject": "Your procurement agreement and savings share",
+   "body": "Hello {name},\n\nHere are the key terms of your procurement agreement:\n\nClient: {f:client}\nModel: {f:model}\nSavings share (%): {f:savings_share}\nAddressable spend: {f:addressable_spend}\nRenewal date: {f:renewal_date}\nAnnual fee: {f:annual_fee}\n\nIf any term differs from your signed copy, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_purchase_orders",
+  "title": "Send: purchase order raised",
+  "body": {
+   "subject": "Purchase order raised for you",
+   "body": "Hello {name},\n\nWe have raised a purchase order on your behalf:\n\nPO number: {f:po_number}\nSupplier: {f:supplier}\nDelivery date: {f:delivery_date}\nPO value: {f:po_value}\n\nWe will follow it up to delivery. Reply if anything on the order needs changing.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_purchase_requisitions",
+  "title": "Send: purchase request",
+  "body": {
+   "subject": "Purchase request update",
+   "body": "Hello {name},\n\nHere is the status of a purchase request from your team:\n\nRequisition number: {f:requisition_number}\nRequested by: {f:requester}\nApproved: {f:approved}\nAmount: {f:amount}\n\nOnce approved, we turn it into a purchase order with the chosen supplier.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_supplier_due_diligence",
+  "title": "Send: supplier due diligence",
+  "body": {
+   "subject": "Supplier checks completed",
+   "body": "Hello {name},\n\nHere are the results of our checks on a supplier:\n\nSupplier: {f:supplier}\nSanctions checked: {f:sanctions_checked}\nAnti-bribery terms signed: {f:anti_bribery}\nRisk score: {f:risk_score}\n\nReply if you want the full due diligence file before you approve this supplier.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_supplier_onboarding",
+  "title": "Send: new supplier set-up",
+  "body": {
+   "subject": "New supplier set-up update",
+   "body": "Hello {name},\n\nHere is where we are with setting up a new supplier:\n\nSupplier: {f:supplier}\nBank details verified: {f:bank_verified}\nSanctions screened: {f:sanctions_screened}\nDocuments received: {f:documents_received}\n\nReply if you need this supplier set up urgently.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_tail_spend_sourcing",
+  "title": "Send: quotes and award",
+  "body": {
+   "subject": "Quotes gathered and supplier chosen",
+   "body": "Hello {name},\n\nWe ran a quote for one of your smaller spend categories. Here is the result:\n\nCategory: {f:category}\nQuotes obtained: {f:quotes_obtained}\nAward value: {f:award_value}\nSaving: {f:saving}\n\nReply if you want to see the quotes side by side.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_three_way_match_exceptions",
+  "title": "Send: invoice match exception",
+  "body": {
+   "subject": "Invoice does not match the order",
+   "body": "Hello {name},\n\nA supplier invoice did not match its purchase order and goods receipt. Here are the details:\n\nPO number: {f:po_number}\nReason: {f:reason}\nResolved: {f:resolved}\nVariance: {f:variance}\n\nReply if you approve the difference, or we will take it up with the supplier.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you to a client",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for trusting us with your procurement. If anything we handled did not meet the standard you expect, reply and we will look into it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Pay less for what you buy, and spend less time buying it",
+   "body": "Hello {name},\n\nWe work with companies that buy without a procurement team. We source suppliers, run quotes and manage renewals, starting with a review of where your spend goes.\n\nWhat you get with us:\n- Spend mapped by category. We show where the money goes and which categories to tackle first.\n- Competitive quotes. We ask several suppliers to quote against the same spec.\n- Contracts tracked. Renewal dates and price terms logged, with reminders.\n- Purchase orders handled. Requests approved, ordered and followed up to delivery.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Your outsourced procurement service starts on {start_date}.\n\nThe attached pack names your account manager and sets out the service levels we work to. Please read it and reply with any changes before go-live.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a former client",
+  "body": {
+   "subject": "Could we take on your procurement again?",
+   "body": "Hello {name},\n\nIt has been a while since we last looked after your procurement. We have changed a few things since then, and if your volumes have grown we would be glad to talk about a short pilot.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for working with us, {name}. Reply here if anything about your procurement needs attention."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} takes on procurement for businesses like yours, so your own team can focus on the work only they can do.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nFollowing up on my last note about outsourcing your procurement. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly client update",
+  "body": {
+   "subject": "This month at {company}",
+   "body": "Hello {name},\n\nHere is what changed at {company} this month: {news}.\n\nReply if you want to talk about how any of it affects your account.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Offer for clients",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply to this email and your account manager will set it up.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Weekly status report",
+  "body": {
+   "body": "{company}: weekly status on your outsourced procurement service: {summary}."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Proposal follow-up",
+  "body": {
+   "subject": "Any questions about your proposal?",
+   "body": "Hello {name},\n\nI wanted to check whether you had questions about quote {quote_no}. If the volumes or service levels need adjusting, tell me and I will rework it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Proposal sent",
+  "body": {
+   "subject": "Your proposal from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached and is valid until {valid_until}. It sets out the scope, volumes and service levels we priced for.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Meeting confirmed",
+  "body": {
+   "subject": "Your spend review is booked for {date}",
+   "body": "Hello {name},\n\nYour spend review with {company} is booked for {date} at {time}. Add it to your calendar with the link below. To move it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed meeting",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had your spend review booked for {time} today but did not manage to connect. Would you like to pick another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book the next review",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Pick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Meeting reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} with us on {date} at {time}. We will bring spend by category, savings to date and contracts coming up for renewal.\n\nIf you need to move it, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your spend review is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: speak to you at {time} today for your spend review."
+  }
+ }
+]

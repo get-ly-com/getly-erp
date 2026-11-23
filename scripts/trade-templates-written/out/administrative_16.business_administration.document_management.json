@@ -1,0 +1,385 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for scanning and storage",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, for scanning, indexing and box storage this period. It is due on {due_date}.\n\nYou can pay online with the link below. Reply if anything on it looks wrong.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Friendly payment reminder",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if there is a problem with the invoice or the boxes or pages billed so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final payment notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will pause retrievals and new scanning work and may pass the debt to collection.\n\nPlease reply now if there is a problem.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking your records now.",
+    "Could you send the box number or file reference so I can find it?",
+    "Sorry about that. Here is what we will do: ...",
+    "Glad that is sorted. Do you need any other files back?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "How is it priced? By box, page or file, from [your rate]. Stapled, bound or fragile paper may cost more.",
+    "How long does a project take? It depends on volume. You get a timeline with the quote.",
+    "Can we get a file back during the project? Yes. We scan it first and send it [within your turnaround].",
+    "Who sees our documents? Only vetted staff at [your facility], under a signed confidentiality agreement.",
+    "What format do we get? Searchable PDF or the format your system needs, with an index file."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "Thanks for your message to {company}. Our records team has finished for the day. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Renewal coming up",
+  "body": {
+   "subject": "Your storage and retrieval agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour storage and retrieval agreement with {company} renews on {renewal_date}. If you want to change the number of boxes, retrieval times or what we scan, reply before then and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from all of us at {company}. We hope you get a proper break today.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How did we do?",
+   "body": "Hello {name},\n\nWould you take a minute to write a short review of how we handled your records? It helps other offices drowning in paper decide, and it helps a small team like ours a lot.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_access_requests",
+  "title": "Send: data access record",
+  "body": {
+   "subject": "Data access record: {f:dataset}",
+   "body": "Hello {name},\n\nHere is the data protection record for this dataset:\n\nDataset: {f:dataset}\nLawful basis: {f:lawful_basis}\nDPIA done: {f:dpia_done}\nRecords held: {f:records_held}\nRetention (months): {f:retention_months}\nBreach reported: {f:breach_reported}\n\nIf anything is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_certified_destruction",
+  "title": "Send: destruction certificate",
+  "body": {
+   "subject": "Certificate of destruction {f:certificate_no}",
+   "body": "Hello {name},\n\nYour records have been destroyed securely:\n\nBatch: {f:batch}\nMethod: {f:method}\nBoxes destroyed: {f:boxes}\nCertificate number: {f:certificate_no}\n\nPlease keep this email with your retention records.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_file_requests",
+  "title": "Send: file retrieval",
+  "body": {
+   "subject": "Your file request from box {f:box_number}",
+   "body": "Hello {name},\n\nHere is the file request we have logged:\n\nBox number: {f:box_number}\nFiles requested: {f:files_requested}\nRequested by: {f:requested_by}\nReturned to storage: {f:returned}\n\nIf anything is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_legal_holds",
+  "title": "Send: legal hold",
+  "body": {
+   "subject": "Legal hold: {f:matter}",
+   "body": "Hello {name},\n\nThese records are under a legal hold and will not be destroyed until it is released:\n\nMatter: {f:matter}\nIssued on: {f:issued_on}\nCustodians: {f:custodians}\nReleased: {f:released}\n\nTell us in writing when the hold can be lifted.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_offsite_storage",
+  "title": "Send: storage summary",
+  "body": {
+   "subject": "Your boxes in storage",
+   "body": "Hello {name},\n\nHere is a summary of your boxes in off-site storage:\n\nLocation: {f:location}\nBoxes stored: {f:boxes_stored}\nRetrievals so far: {f:retrieval_count}\nMonthly fee: {f:monthly_fee}\n\nIf anything is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_records_retention",
+  "title": "Send: retention schedule",
+  "body": {
+   "subject": "Retention rule for {f:record_series}",
+   "body": "Hello {name},\n\nHere is the retention rule we hold for this record series:\n\nRecord series: {f:record_series}\nKeep for (years): {f:retention_years}\nClock starts at: {f:trigger_event}\nUnder legal hold: {f:legal_hold}\n\nPlease check it against your own policy and reply if it should change.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_storage_retrieval_agreements",
+  "title": "Send: storage agreement",
+  "body": {
+   "subject": "Your storage and retrieval agreement",
+   "body": "Hello {name},\n\nHere is a summary of your storage and retrieval agreement:\n\nClient: {f:client}\nBoxes contracted: {f:boxes_contracted}\nRetrieval time: {f:retrieval_sla}\nPermanent withdrawal fee per box: {f:permanent_withdrawal_fee}\nRenewal date: {f:renewal_date}\n\nIf anything is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_version_control",
+  "title": "Send: document version",
+  "body": {
+   "subject": "{f:document_title}, version {f:version}",
+   "body": "Hello {name},\n\nHere is the current version record for this document:\n\nDocument: {f:document_title}\nVersion: {f:version}\nOwner: {f:owner}\nApproved: {f:approved}\n\nIf anything is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after your scanning project",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for trusting us with your records. We hope it all went as you expected. If anything is not right, reply and we will look at it straight away.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Find any document in seconds, not in boxes",
+   "body": "Hello {name},\n\nWe work with offices sitting on cabinets and archive boxes. We scan, index and store your records with secure pickup, and quote per box before we touch anything.\n\nWhat you get:\n- Search by name, date or number: each file is indexed by the fields your team uses.\n- Pickup from your office: boxes leave in sealed containers with a signed transfer list.\n- Keep what you must, shred the rest: we sort by retention period and destroy expired paper with a destruction record.\n- Off-site storage for originals: originals go to [your storage facility] and come back on request.\n- Access control: only the staff you name can see sensitive folders.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Your first collection or scanning batch is set for {start_date}. Your account manager and our service levels are in the attached pack.\n\nBefore we collect, please label each box with your department and tell us who in your team can request files back.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed client",
+  "body": {
+   "subject": "It has been a while, {name}",
+   "body": "Hello {name},\n\nIt has been a while since we last handled records for you. We still scan, index and store records, with a quote per box before we start. Reply if you would like to pick things up again.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for trusting us with your records, {name}. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} scans, indexes and stores paper records so your team can find any file in seconds. Would a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nJust following up on my last note about scanning and storing your paper records. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nReply if any of it is useful for your records.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Reply to this email to take it up.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Weekly status",
+  "body": {
+   "body": "{company}: this week on your records project: {summary}. Reply with any questions."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about your quote?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. If the box count or the scanning scope needs to change, tell me and I will adjust it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached. It covers collection, scanning, indexing and storage of the boxes we discussed and is valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Collection confirmed",
+  "body": {
+   "subject": "Your collection is booked for {date}",
+   "body": "Hello {name},\n\nYour collection with {company} is booked for {date} at {time}. Please have the boxes sealed, labelled and ready, with someone on site to sign the transfer list.\n\nAdd it to your calendar with the link below. Use the same link if you need to change it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed collection",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had your collection booked for {time} today but did not see you. Would you like to book another time? Reply and we will find one.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Regular collections stop new paper piling up in the office. Pick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Collection reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} with us on {date} at {time}. Please have the boxes sealed, labelled and ready, with someone on site to sign the transfer list.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder, your collection is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today for your collection. Reply if you are running late."
+  }
+ }
+]

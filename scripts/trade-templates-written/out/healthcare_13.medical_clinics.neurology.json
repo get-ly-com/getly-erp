@@ -1,0 +1,385 @@
+[
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "invoice_sent",
+    "title": "Invoice for your appointment",
+    "body": {
+      "subject": "Your {company} invoice {invoice_no}",
+      "body": "Hello {name},\n\nHere is invoice {invoice_no} for your recent neurology appointment. The total is {total} and it is due on {due_date}.\n\nYou can pay online with the link below. If you have a question about any item, reply to this email and our reception team will check it for you.\n\nThank you,\n{company}"
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "receipt",
+    "title": "Payment received",
+    "body": {
+      "subject": "We have your payment, thank you",
+      "body": "Hello {name},\n\nThank you. We received {amount} on {date} for invoice {invoice_no}.\n\nYour balance with us is now {balance}. Please keep this email as your receipt.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_1",
+    "title": "Friendly payment reminder",
+    "body": {
+      "subject": "Invoice {invoice_no} is due soon",
+      "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} for your recent neurology appointment is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this email.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_2",
+    "title": "Overdue payment reminder",
+    "body": {
+      "subject": "Invoice {invoice_no} is now overdue",
+      "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today using the link in your invoice. If something on the invoice looks wrong, or you would like to talk about paying, reply to this email and we will help.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_final",
+    "title": "Final notice before collection",
+    "body": {
+      "subject": "Final notice: invoice {invoice_no}",
+      "body": "Hello {name},\n\nWe have still not received payment for invoice {invoice_no} ({total}).\n\nIf it is not paid within 7 days, we will pause further non-urgent bookings and may pass the debt to a collection agency. Any urgent care you need is not affected by this.\n\nIf there is a reason you cannot pay, please reply now so we can talk it through.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "canned",
+    "key": "common",
+    "title": "Everyday replies",
+    "body": {
+      "replies": [
+        "Thank you, I am looking into this for you now.",
+        "Could you send your appointment date and the patient's name so I can find your record?",
+        "Sorry for the trouble. Here is what we will do next: ...",
+        "Glad that is sorted. Is there anything else we can help with?"
+      ]
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "canned",
+    "key": "trade_faq",
+    "title": "Answers to common questions",
+    "body": {
+      "replies": [
+        "Is this for emergencies? No. Sudden weakness, a drooping face, slurred speech or a first seizure needs your local emergency number straight away.",
+        "How much is a consultation? Please see [your price list].",
+        "Do I need a referral? [your referral policy].",
+        "How long until I get scan results? Usually [your results timeline].",
+        "Can I bring someone? Yes. Someone who has seen your symptoms can be very helpful."
+      ]
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "sms",
+    "key": "auto_reply",
+    "title": "Out-of-hours reply",
+    "body": {
+      "body": "{company}: thanks for your message. We are closed now and will reply when we open at {open_time}. If it is an emergency, call your local emergency number."
+    }
+  },
+  {
+    "module_key": "contracts",
+    "kind": "email",
+    "key": "renewal_due",
+    "title": "Agreement renewal coming up",
+    "body": {
+      "subject": "Your agreement renews on {renewal_date}",
+      "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf you would like to change anything before then, or have a question about it, just reply to this email.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "birthday",
+    "title": "Birthday greeting",
+    "body": {
+      "subject": "Happy birthday from {company}",
+      "body": "Hello {name},\n\nHappy birthday from everyone at {company}. We hope you have a good day.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "review_ask",
+    "title": "Ask for feedback",
+    "body": {
+      "subject": "How was your appointment?",
+      "body": "Dear {name},\n\nThank you for choosing {company}. We hope your neurology appointment went well.\n\nCould you tell us how it went? It takes about a minute, and every answer helps us improve how we look after our patients.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_appointments",
+    "title": "Send: neurology appointment",
+    "body": {
+      "subject": "Your neurology appointment from {company}",
+      "body": "Hello {name},\n\nHere are the details of your neurology appointment with {company}:\n\nPatient: {f:patient}\nClinic: {f:clinic}\nAppointment date: {f:slot}\nNeurologist: {f:neurologist}\nCarer attending: {f:carer_attending}\nWeeks on the waiting list: {f:wait_weeks}\n\nIf any detail is wrong, or you need to change the time, reply to this email.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_botulinum_toxin_sessions",
+    "title": "Send: botulinum toxin treatment record",
+    "body": {
+      "subject": "Your botulinum toxin treatment record from {company}",
+      "body": "Hello {name},\n\nHere is a copy of your botulinum toxin treatment record from {company}, for your own records:\n\nIndication: {f:indication}\nResponse: {f:response}\nGiven on: {f:given_on}\nTotal units: {f:total_units}\nInjection sites: {f:injection_sites}\n\nIf any detail looks wrong, reply to this email and we will check it. If you have questions about what it means, please ask your neurologist at your next appointment.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_driving_fitness_notifications",
+    "title": "Send: driving advice record",
+    "body": {
+      "subject": "Your driving advice record from {company}",
+      "body": "Hello {name},\n\nHere is a copy of your driving advice record from {company}, for your own records:\n\nCondition: {f:condition}\nAdvice given: {f:advice_given}\nAdvised on: {f:advised_on}\nMonths off road: {f:months_off_road}\n\nIf any detail looks wrong, reply to this email and we will check it. If you have questions about what it means, please ask your neurologist at your next appointment.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_eeg_reports",
+    "title": "Send: EEG report",
+    "body": {
+      "subject": "Your EEG report from {company}",
+      "body": "Hello {name},\n\nHere is a copy of your EEG report from {company}, for your own records:\n\nEpileptiform activity: {f:epileptiform_activity}\nSleep captured: {f:sleep_captured}\nRecorded on: {f:recorded_on}\nDuration minutes: {f:duration_minutes}\nFindings: {f:findings}\n\nIf any detail looks wrong, reply to this email and we will check it. If you have questions about what it means, please ask your neurologist at your next appointment.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_procedure_research_consents",
+    "title": "Send: procedure and research consent",
+    "body": {
+      "subject": "Your procedure and research consent from {company}",
+      "body": "Hello {name},\n\nHere is a copy of your procedure and research consent from {company}, for your own records:\n\nProcedure: {f:procedure}\nRisks discussed: {f:risks_discussed}\nCapacity: {f:capacity}\nConsented on: {f:consented_on}\nConsents: {f:consents}\n\nIf any detail looks wrong, reply to this email and we will check it. If you have questions about what it means, please ask your neurologist at your next appointment.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_seizure_diary",
+    "title": "Send: seizure diary entry",
+    "body": {
+      "subject": "Your seizure diary entry from {company}",
+      "body": "Hello {name},\n\nHere is a copy of your seizure diary entry from {company}, for your own records:\n\nType: {f:type}\nTrigger: {f:trigger}\nRescue medication used: {f:rescue_medication_used}\nSeizure date: {f:seizure_date}\nDuration seconds: {f:duration_seconds}\n\nIf any detail looks wrong, reply to this email and we will check it. If you have questions about what it means, please ask your neurologist at your next appointment.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_stroke_assessments",
+    "title": "Send: stroke assessment",
+    "body": {
+      "subject": "Your stroke assessment from {company}",
+      "body": "Hello {name},\n\nHere is a copy of your stroke assessment from {company}, for your own records:\n\nStroke type: {f:stroke_type}\nThrombolysed: {f:thrombolysed}\nAssessment date: {f:assessment_date}\nNIHSS score: {f:nihss_score}\nOnset to door minutes: {f:onset_to_door_minutes}\n\nIf any detail looks wrong, reply to this email and we will check it. If you have questions about what it means, please ask your neurologist at your next appointment.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_toxin_batch_traceability",
+    "title": "Send: botulinum toxin batch record",
+    "body": {
+      "subject": "Your botulinum toxin batch record from {company}",
+      "body": "Hello {name},\n\nHere is a copy of your botulinum toxin batch record from {company}, for your own records:\n\nProduct (Botox, Dysport, Xeomin): {f:product}\nBatch: {f:batch}\nExpiry date: {f:expiry_on}\nUnits injected: {f:units_used}\nVials opened: {f:vials_opened}\nWastage recorded: {f:wasted_units_recorded}\n\nIf any detail looks wrong, reply to this email and we will check it. If you have questions about what it means, please ask your neurologist at your next appointment.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "thank_you",
+    "title": "Thank you after a visit",
+    "body": {
+      "subject": "Thank you from {company}",
+      "body": "Hello {name},\n\nThank you for your visit. We hope everything was as you expected.\n\nIf anything was not right, or you have a question afterwards, just reply to this email.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "trade_welcome",
+    "title": "Welcome to our neurology clinic",
+    "body": {
+      "subject": "Find out what is behind your headaches, numbness or tremor",
+      "body": "Hello {name},\n\nFor adults with neurological symptoms who want a specialist opinion. Consultation with a neurologist, with scans and tests arranged when needed.\n\nWhat you can expect from us:\n- A full neurological exam: Reflexes, strength, balance and senses checked in detail.\n- Scans and nerve tests arranged: MRI, EEG or nerve conduction tests booked where needed, [your test services].\n- A plan for headaches: Triggers, treatment and a diary to track progress.\n- Clear explanations: The neurologist explains findings and what they mean for daily life.\n\nIf you have a question before your first visit, just reply to this email.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "welcome",
+    "title": "Welcome new patient",
+    "body": {
+      "subject": "Welcome to {company}",
+      "body": "Dear {name},\n\nThank you for registering with {company}.\n\nBefore your first visit, please fill in your medical history form and bring a list of any medicines you take.\n\nSee you soon,\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "win_back",
+    "title": "Win back a lapsed patient",
+    "body": {
+      "subject": "It has been a while, {name}",
+      "body": "Hello {name},\n\nIt has been a while since your last visit at {company}. If you are due a check-up or review, we would be glad to see you again.\n\nReply to this email or book online when it suits you.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "sms",
+    "key": "pack_message",
+    "title": "Please call about results",
+    "body": {
+      "body": "{company}: please call us about your recent results. This is a routine follow-up."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "sms",
+    "key": "thank_you_sms",
+    "title": "Thank-you text",
+    "body": {
+      "body": "{company}: thanks for your visit, {name}. Reply here if you have any questions."
+    }
+  },
+  {
+    "module_key": "discovery",
+    "kind": "email",
+    "key": "first_touch",
+    "title": "First note to a new contact",
+    "body": {
+      "subject": "A quick idea for {lead_company}",
+      "body": "Hello {name},\n\nI noticed {reason}. {company} is a local neurology clinic, and we work with organisations like yours on this.\n\nWould a short call this week be useful? Reply with a time that suits you.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "discovery",
+    "kind": "email",
+    "key": "follow_up",
+    "title": "Follow-up to a new contact",
+    "body": {
+      "subject": "Following up on my note",
+      "body": "Hello {name},\n\nI am following up on my last email. If now is not the right time, just reply and I will get back in touch later.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "email",
+    "key": "newsletter",
+    "title": "Monthly newsletter",
+    "body": {
+      "subject": "News from {company} this month",
+      "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf you have a question about any of it, reply to this email.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "email",
+    "key": "offer",
+    "title": "Seasonal offer",
+    "body": {
+      "subject": "{offer_title} at {company}",
+      "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends on {end_date}. Reply to this email or book online if you would like to take it up.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "sms",
+    "key": "offer_sms",
+    "title": "Offer text",
+    "body": {
+      "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+    }
+  },
+  {
+    "module_key": "revenue",
+    "kind": "email",
+    "key": "quote_follow",
+    "title": "Quote follow-up",
+    "body": {
+      "subject": "Any questions about your quote?",
+      "body": "Hello {name},\n\nI wanted to check whether you have any questions about quote {quote_no}.\n\nIf you would like to talk through any part of it with our team or your neurologist, just reply and we will arrange it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "revenue",
+    "kind": "email",
+    "key": "quote_sent",
+    "title": "Quote sent",
+    "body": {
+      "subject": "Your quote from {company}",
+      "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nTo go ahead, click accept or reply to this email. If anything is unclear, ask us before you decide.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "confirmed",
+    "title": "Booking confirmed",
+    "body": {
+      "subject": "Your appointment is booked for {date}",
+      "body": "Hello {name},\n\nYour appointment is booked for {date} at {time}.\n\nUse the link below to add it to your calendar. If you need to change it, use the same link.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "no_show",
+    "title": "Missed appointment",
+    "body": {
+      "subject": "We missed you today",
+      "body": "Hello {name},\n\nWe had you booked in at {time} today, but we did not see you. We hope everything is all right.\n\nWould you like to book another time? Reply to this email and we will find one.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "recall",
+    "title": "Time to book again",
+    "body": {
+      "subject": "Time to book your next {service}",
+      "body": "Dear {name},\n\nYou are now due your next {service} at {company}.\n\nYou can book a time that suits you here: {link}\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "reminder",
+    "title": "Appointment reminder email",
+    "body": {
+      "subject": "Reminder: {service} on {date}",
+      "body": "Dear {name},\n\nThis is a reminder of your {service} at {company} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email so we can offer the slot to someone else.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "sms",
+    "key": "reminder_24h",
+    "title": "Reminder the day before",
+    "body": {
+      "body": "{company}: reminder of your appointment tomorrow at {time}. Please arrive 10 minutes early. Reply C to confirm or call us to change it."
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "sms",
+    "key": "reminder_2h",
+    "title": "Reminder 2 hours before",
+    "body": {
+      "body": "{company}: see you at {time} today."
+    }
+  }
+]

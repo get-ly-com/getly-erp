@@ -1,0 +1,403 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for business account fees",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, covering business account fees. It is due on {due_date}.\n\nYou can pay online with the link below. If anything on it looks wrong, reply and your business specialist will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no} for business account fees. Your balance with us is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Fee invoice reminder",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total}, covering business account fees, is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Fee invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if you think the business account fees on it are wrong so your business specialist can look into it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on unpaid fees",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have still not received payment for invoice {invoice_no} ({total}) for business account fees. Unless it is paid within 7 days, we may pause the service and pass the debt to collection.\n\nIf there is a problem, reply now and your business specialist will talk it through with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking your business account now and will come back to you shortly.",
+    "Could you send your business account reference so I can look into it? Please never send your password, PIN or one-time codes.",
+    "Sorry for the trouble. Here is what we will do next: [steps].",
+    "Glad that is sorted. Is there anything else on your business account I can help with?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "What does a business account cost? Our business tariff is on [your tariff page].",
+    "Can I keep my current bank? Yes. Many owners open a second account with us first.",
+    "If I start an application, does my business have to open the account? No. You see the fees and terms before anything opens, and you can stop at any point.",
+    "How long until my business account is open? Most applications finish [within 2 working days] once we have your company details and ID for each director."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our business support team is closed now and will reply when we open at {open_time}. Never share PINs or codes by text."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Overdraft or finance agreement renewal coming up",
+  "body": {
+   "subject": "Your overdraft or finance agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour overdraft or finance agreement with {company} renews on {renewal_date}. If you would like to change anything before then, reply and your business specialist will go through it with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a very happy birthday. We hope you have a good day.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for feedback",
+  "body": {
+   "subject": "How did we do?",
+   "body": "Hello {name},\n\nWould you take a minute to tell us about banking your business with us? Honest feedback, good or bad, helps us improve and helps other small business customers decide.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_aml_alerts",
+  "title": "AML alert summary",
+  "body": {
+   "subject": "AML alert {f:alert_ref}: summary from {company}",
+   "body": "Hello {name},\n\nHere is the summary of the AML alert for your file.\n\nAlert reference: {f:alert_ref}\nScenario: {f:scenario}\nOutcome: {f:outcome}\nRaised on: {f:raised}\nAmount: {f:amount}\n\nIf any detail needs correcting, reply and the compliance team will update the record.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_arrears_management",
+  "title": "Your account is in arrears",
+  "body": {
+   "subject": "Your business loan is behind on payments",
+   "body": "Hello {name},\n\nYour business loan is behind on payments. Here are the details.\n\nBorrower: {f:borrower}\nAction: {f:action}\nArrears amount: {f:arrears}\nDays past due: {f:days_past_due}\n\nPlease talk to us early. Reply and your business specialist will look at the options with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_business_account_openings",
+  "title": "Your business account is open",
+  "body": {
+   "subject": "Your business account is open",
+   "body": "Hello {name},\n\nYour business account is open. Here are the details we hold.\n\nBusiness name: {f:business_name}\nLegal form: {f:legal_form}\nUBO verified: {f:ubo_verified}\nOpened on: {f:opened}\nTurnover: {f:turnover}\n\nNext, connect your accounting software and order cards from online banking.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_director_credit_search_consent",
+  "title": "Director credit search record",
+  "body": {
+   "subject": "Record of your credit search consent",
+   "body": "Hello {name},\n\nThis confirms the credit search consent you gave as a director or partner of the business.\n\nBusiness: {f:business}\nDirector or partner searched: {f:director}\nCredit reference agency: {f:bureau}\nSearch type: {f:search_type}\nConsent captured on: {f:consent_date}\nSearches: {f:searches}\n\nIf you did not give this consent, reply straight away and we will look into it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_merchant_terminal_requests",
+  "title": "Card terminal request",
+  "body": {
+   "subject": "Your card terminal request",
+   "body": "Hello {name},\n\nWe have your card terminal request. Here are the details.\n\nBusiness: {f:business}\nTerminal type: {f:terminal_type}\nRequested on: {f:requested}\nTerminals: {f:terminals}\n\nWe will confirm delivery once the terminals are dispatched.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_rm_appointments",
+  "title": "Relationship manager visit",
+  "body": {
+   "subject": "Notes from your relationship manager visit",
+   "body": "Hello {name},\n\nThank you for your time. Here is a summary of the visit.\n\nBusiness: {f:business}\nVisit date: {f:visit_date}\nPurpose: {f:purpose}\nRelationship manager: {f:manager}\nProduct leads raised: {f:leads}\n\nIf we missed anything you raised, reply and we will follow it up.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_sme_credit_scoring",
+  "title": "Credit decision",
+  "body": {
+   "subject": "The decision on your business credit application",
+   "body": "Hello {name},\n\nHere is the decision on your business credit application.\n\nBusiness: {f:business}\nDecision: {f:decision}\nScored on: {f:scored}\nScore: {f:score}\nYears trading: {f:years_trading}\n\nReply if you would like your business specialist to explain it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_terminal_repairs",
+  "title": "Card terminal swap",
+  "body": {
+   "subject": "Your card terminal has been swapped",
+   "body": "Hello {name},\n\nWe have swapped your faulty card terminal. Here are the details.\n\nMerchant: {f:merchant}\nTerminal ID: {f:terminal}\nFault: {f:fault}\nSwapped on: {f:swapped}\nDays without terminal: {f:days_down}\n\nIf the new terminal gives you any trouble, reply and we will sort it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_working_capital_lines",
+  "title": "Working capital line",
+  "body": {
+   "subject": "Your working capital line",
+   "body": "Hello {name},\n\nHere is the current position on your working capital line.\n\nBusiness: {f:business}\nRenewal date: {f:renewal}\nLimit: {f:limit}\nUtilised: {f:utilised}\n\nTalk to us before the renewal date if you need a different limit.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for banking your business with us. If anything did not go as you expected, reply and your business specialist will look into it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in our words",
+  "body": {
+   "subject": "A business account that keeps up with you",
+   "body": "Hello {name},\n\nThank you for your interest in {company}. We bank small businesses and growing teams. You can apply online in one sitting, and a business specialist is there if you get stuck.\n\nWhat you get:\n- Card terminals, payment links and invoices that settle into one account.\n- A feed into your accounting software, so reconciling stops eating your evenings.\n- Overdrafts and short-term finance reviewed by people who know small firms.\n- Cards for your team, each with its own limit.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome: business account open",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nWelcome to {company}. Your business account is now open. Next, connect your accounting software and order cards for your team from online banking.\n\nPlease keep your login details private. We will never ask for your password, PIN or one-time codes.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Get back in touch",
+  "body": {
+   "subject": "It has been a while, {name}",
+   "body": "Hello {name},\n\nIt has been a while since your business last used its account with us. If your needs have changed, your business specialist would be glad to talk them through. Reply to this email to arrange a time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you, {name}, for banking your business with us. Reply here if you need anything. We never ask for PINs or codes."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a prospect",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. We help small businesses get paid faster, keep books matched to the bank and find credit when cash is tight. Would a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Prospect follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nI am following up on my last note. If now is not the right time, reply and say when would suit, and I will check back then.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "finance",
+  "kind": "sms",
+  "key": "instalment",
+  "title": "Loan repayment reminder",
+  "body": {
+   "body": "{company}: your loan repayment of {amount} is due on {due_date}. Please make sure the funds are in your account by then."
+  }
+ },
+ {
+  "module_key": "finance",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Dividend paid",
+  "body": {
+   "body": "{company}: the dividend of {rate} on your shares has been paid into your account."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly update",
+  "body": {
+   "subject": "This month at {company}",
+   "body": "Hello {name},\n\nHere is what changed at {company} this month for small business owners: {news}.\n\nReply if you would like to talk any of it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Limited-time offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends on {end_date}. Eligibility and terms apply: [link to terms]. Reply if you have questions.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Terms apply. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Finance quote follow-up",
+  "body": {
+   "subject": "Any questions about your finance quote?",
+   "body": "Hello {name},\n\nI wanted to check whether you have any questions about finance quote {quote_no}. If it does not quite fit what you need, reply and we can look at it again.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Finance quote sent",
+  "body": {
+   "subject": "Your finance quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Your finance quote {quote_no} for {total} is attached and is valid until {valid_until}. Reply or click accept to go ahead, or ask us to change anything first.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Business review confirmed",
+  "body": {
+   "subject": "Your business review is booked for {date}",
+   "body": "Hello {name},\n\nYour visit from your relationship manager is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed business review",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had you booked for a business review at {time} today, but did not see you. Would you like to book another time? Reply and we will find one.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. A regular review keeps your overdraft, card terminals and finance in step with your trading. Pick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Business review reminder",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Recent bank statements or management accounts help if you want to talk about credit.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder of your business review tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today for your business review."
+  }
+ }
+]

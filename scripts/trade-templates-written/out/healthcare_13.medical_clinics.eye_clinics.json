@@ -1,0 +1,340 @@
+[
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "invoice_sent",
+    "title": "Invoice for your eye test",
+    "body": {
+      "subject": "Your {company} invoice {invoice_no}",
+      "body": "Hello {name},\n\nHere is invoice {invoice_no} for your recent eye test. The total is {total} and it is due on {due_date}.\n\nYou can pay online with the link below. If you have a question about any item, reply to this email and our reception team will check it for you.\n\nThank you,\n{company}"
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "receipt",
+    "title": "Payment received",
+    "body": {
+      "subject": "We have your payment, thank you",
+      "body": "Hello {name},\n\nThank you. We received {amount} on {date} for invoice {invoice_no}.\n\nYour balance with us is now {balance}. Please keep this email as your receipt.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_1",
+    "title": "Friendly payment reminder",
+    "body": {
+      "subject": "Invoice {invoice_no} is due soon",
+      "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} for your recent eye test is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this email.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_2",
+    "title": "Overdue payment reminder",
+    "body": {
+      "subject": "Invoice {invoice_no} is now overdue",
+      "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today using the link in your invoice. If something on the invoice looks wrong, or you would like to talk about paying, reply to this email and we will help.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_final",
+    "title": "Final notice before collection",
+    "body": {
+      "subject": "Final notice: invoice {invoice_no}",
+      "body": "Hello {name},\n\nWe have still not received payment for invoice {invoice_no} ({total}).\n\nIf it is not paid within 7 days, we will pause further non-urgent bookings and may pass the debt to a collection agency. Any urgent care you need is not affected by this.\n\nIf there is a reason you cannot pay, please reply now so we can talk it through.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "canned",
+    "key": "common",
+    "title": "Everyday replies",
+    "body": {
+      "replies": [
+        "Thank you, I am looking into this for you now.",
+        "Could you send your order or appointment number so I can find your record?",
+        "Sorry for the trouble. Here is what we will do next: ...",
+        "Glad that is sorted. Is there anything else we can help with?"
+      ]
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "sms",
+    "key": "auto_reply",
+    "title": "Out-of-hours reply",
+    "body": {
+      "body": "{company}: thanks for your message. We are closed now and will reply when we open at {open_time}. If it is an emergency, call your local emergency number."
+    }
+  },
+  {
+    "module_key": "contracts",
+    "kind": "email",
+    "key": "renewal_due",
+    "title": "Agreement renewal coming up",
+    "body": {
+      "subject": "Your agreement renews on {renewal_date}",
+      "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf you would like to change anything before then, or have a question about it, just reply to this email.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "birthday",
+    "title": "Birthday greeting",
+    "body": {
+      "subject": "Happy birthday from {company}",
+      "body": "Hello {name},\n\nHappy birthday from everyone at {company}. We hope you have a good day.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "review_ask",
+    "title": "Ask for feedback",
+    "body": {
+      "subject": "How was your visit?",
+      "body": "Dear {name},\n\nThank you for choosing {company}. We hope your eye test went well.\n\nCould you tell us how it went? It takes about a minute, and every answer helps us improve how we look after our patients.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_screening",
+    "title": "Send: eye screening result",
+    "body": {
+      "subject": "Your eye screening result from {company}",
+      "body": "Hello {name},\n\nHere is a copy of your eye screening result from {company}, for your own records:\n\nCondition screened: {f:condition}\nResult: {f:result}\nScreening date: {f:screening_date}\nReferral sent: {f:referral_sent}\nFollow-up (months): {f:followup_months}\n\nIf any detail looks wrong, reply to this email and we will check it. If you have questions about what it means, please ask your optometrist at your next appointment.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_spectacles",
+    "title": "Send: glasses order",
+    "body": {
+      "subject": "Your glasses order from {company}",
+      "body": "Hello {name},\n\nHere is a copy of your glasses order from {company}, for your own records:\n\nFrame type: {f:frame_type}\nLens type: {f:lens_type}\nCoating added: {f:coating}\nPrescribed date: {f:prescribed_date}\nDelivered date: {f:delivered_date}\n\nIf any detail looks wrong, reply to this email and we will check it. If you have questions about what it means, please ask your optometrist at your next appointment.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_vision_test",
+    "title": "Send: eye test result",
+    "body": {
+      "subject": "Your eye test result from {company}",
+      "body": "Hello {name},\n\nHere is a copy of your eye test result from {company}, for your own records:\n\nTest type: {f:test_type}\nLeft eye power: {f:left_eye}\nRight eye power: {f:right_eye}\nTest date: {f:test_date}\nGlasses prescribed: {f:glasses_prescribed}\n\nIf any detail looks wrong, reply to this email and we will check it. If you have questions about what it means, please ask your optometrist at your next appointment.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "thank_you",
+    "title": "Thank you after a visit or order",
+    "body": {
+      "subject": "Thank you from {company}",
+      "body": "Hello {name},\n\nThank you for your visit or glasses order. We hope everything was as you expected.\n\nIf anything was not right, or you have a question afterwards, just reply to this email.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "welcome",
+    "title": "Welcome new patient",
+    "body": {
+      "subject": "Welcome to {company}",
+      "body": "Dear {name},\n\nThank you for registering with {company}.\n\nBefore your first eye test, please fill in your medical history form and bring a list of any medicines you take, plus your current glasses or contact lenses.\n\nSee you soon,\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "win_back",
+    "title": "Win back a lapsed patient",
+    "body": {
+      "subject": "It has been a while, {name}",
+      "body": "Hello {name},\n\nIt has been a while since your last visit at {company}. If it is time for your next eye test or new glasses, we would be glad to see you again.\n\nReply to this email or book online when it suits you.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "sms",
+    "key": "pack_message",
+    "title": "Glasses ready to collect",
+    "body": {
+      "body": "{company}: your glasses are ready. Pop in when it suits you and we will fit and adjust them for you."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "sms",
+    "key": "thank_you_sms",
+    "title": "Thank-you text",
+    "body": {
+      "body": "{company}: thanks for your visit or order, {name}. Reply here if you have any questions."
+    }
+  },
+  {
+    "module_key": "discovery",
+    "kind": "email",
+    "key": "first_touch",
+    "title": "First note to a new contact",
+    "body": {
+      "subject": "A quick idea for {lead_company}",
+      "body": "Hello {name},\n\nI noticed {reason}. {company} is a local eye clinic, and we work with organisations like yours on this.\n\nWould a short call this week be useful? Reply with a time that suits you.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "discovery",
+    "kind": "email",
+    "key": "follow_up",
+    "title": "Follow-up to a new contact",
+    "body": {
+      "subject": "Following up on my note",
+      "body": "Hello {name},\n\nI am following up on my last email. If now is not the right time, just reply and I will get back in touch later.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "ecommerce",
+    "kind": "email",
+    "key": "abandoned",
+    "title": "Order left in basket",
+    "body": {
+      "subject": "Your basket is saved",
+      "body": "Hello {name},\n\nYou left some items in your basket at {company}. We have saved them for you.\n\nYou can finish your order for glasses, lenses or eye care products here: {basket_link}\n\n{company}"
+    }
+  },
+  {
+    "module_key": "ecommerce",
+    "kind": "email",
+    "key": "order_confirm",
+    "title": "Online order confirmed",
+    "body": {
+      "subject": "Your order {order_no} is confirmed",
+      "body": "Hello {name},\n\nThank you for your order {order_no} with {company}. We are getting it ready and will email you as soon as it is on its way.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "ecommerce",
+    "kind": "email",
+    "key": "shipped",
+    "title": "Order on its way",
+    "body": {
+      "subject": "Your order {order_no} is on the way",
+      "body": "Hello {name},\n\nYour order {order_no} has been sent. You can track it here: {tracking_link}\n\nIf anything arrives damaged or not as expected, reply to this email.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "email",
+    "key": "newsletter",
+    "title": "Monthly newsletter",
+    "body": {
+      "subject": "News from {company} this month",
+      "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf you have a question about any of it, reply to this email.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "email",
+    "key": "offer",
+    "title": "Seasonal offer",
+    "body": {
+      "subject": "{offer_title} at {company}",
+      "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends on {end_date}. Reply to this email or book online if you would like to take it up.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "sms",
+    "key": "offer_sms",
+    "title": "Offer text",
+    "body": {
+      "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+    }
+  },
+  {
+    "module_key": "revenue",
+    "kind": "email",
+    "key": "quote_follow",
+    "title": "Quote follow-up",
+    "body": {
+      "subject": "Any questions about your quote?",
+      "body": "Hello {name},\n\nI wanted to check whether you have any questions about quote {quote_no}.\n\nIf you would like to talk through any part of it with our team or your optometrist, just reply and we will arrange it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "revenue",
+    "kind": "email",
+    "key": "quote_sent",
+    "title": "Quote sent",
+    "body": {
+      "subject": "Your quote from {company}",
+      "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nTo go ahead, click accept or reply to this email. If anything is unclear, ask us before you decide.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "confirmed",
+    "title": "Booking confirmed",
+    "body": {
+      "subject": "Your appointment is booked for {date}",
+      "body": "Hello {name},\n\nYour appointment is booked for {date} at {time}.\n\nUse the link below to add it to your calendar. If you need to change it, use the same link.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "no_show",
+    "title": "Missed appointment",
+    "body": {
+      "subject": "We missed you today",
+      "body": "Hello {name},\n\nWe had you booked in at {time} today, but we did not see you. We hope everything is all right.\n\nWould you like to book another time? Reply to this email and we will find one.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "recall",
+    "title": "Time to book again",
+    "body": {
+      "subject": "Time to book your next {service}",
+      "body": "Dear {name},\n\nYou are now due your next {service} at {company}.\n\nYou can book a time that suits you here: {link}\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "reminder",
+    "title": "Appointment reminder email",
+    "body": {
+      "subject": "Reminder: {service} on {date}",
+      "body": "Dear {name},\n\nThis is a reminder of your {service} at {company} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email so we can offer the slot to someone else.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "sms",
+    "key": "reminder_24h",
+    "title": "Reminder the day before",
+    "body": {
+      "body": "{company}: reminder of your appointment tomorrow at {time}. Please arrive 10 minutes early. Reply C to confirm or call us to change it."
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "sms",
+    "key": "reminder_2h",
+    "title": "Reminder 2 hours before",
+    "body": {
+      "body": "{company}: see you at {time} today."
+    }
+  }
+]

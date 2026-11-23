@@ -1,0 +1,375 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for consulting work",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, for the security assessment and advice. It is due on {due_date}.\n\nYou can pay online with the link below. If a line does not match the scope in your engagement letter, reply and we will check it.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Friendly payment reminder",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total}, for the security assessment and advice, is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if something on it does not match the scope in your engagement letter so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice before we pause work",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will pause further consulting work and may pass the debt to a collection agency.\n\nPlease reply now if there is a problem we should know about."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Quick replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now.",
+    "Could you send the project or report reference so I can check?",
+    "Sorry about that. Here is what we will do: ...",
+    "Good, that is sorted. Any other questions on the report?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Questions clients ask",
+  "body": {
+   "replies": [
+    "How is it priced? A fixed fee for each assessment, quoted after the first call.",
+    "How long does it take? Typically [your timeframe] from the site visit to the report.",
+    "Do you help after the report? Yes, with tenders and project oversight if you want it.",
+    "Is the report confidential? Yes. We share it only with the people you name."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. The office is closed and we will reply from {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Advisory agreement renewal",
+  "body": {
+   "subject": "Your advisory agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour advisory agreement with {company} renews on {renewal_date}.\n\nIf you have new sites, projects or tenders coming up, reply and we will plan the work before then.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "Was our assessment useful?",
+   "body": "Hello {name},\n\nWould you take a minute to say whether our assessment helped you decide where to spend? A short review of {company} helps other owners find independent advice. We never name clients without permission.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_confidentiality_agreements",
+  "title": "Confidentiality agreement",
+  "body": {
+   "subject": "Your confidentiality agreement with {company}",
+   "body": "Hello {name},\n\nHere are the details of the confidentiality agreement between us:\n\nCounterparty: {f:counterparty}\nScope: {f:scope}\nData returned at end: {f:data_returned}\nSigned on: {f:signed_on}\nTerm in months: {f:term_months}\n\nIf this differs from your signed copy, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_consultant_certifications",
+  "title": "Consultant credentials",
+  "body": {
+   "subject": "Credentials for your consultant",
+   "body": "Hello {name},\n\nHere are the credentials of the consultant working on your project:\n\nConsultant: {f:consultant}\nCredential: {f:credential}\nExpires on: {f:expires}\nIn good standing: {f:in_good_standing}\nCPE hours logged: {f:cpe_hours}\n\nReply if your procurement team needs certificates.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_consulting_engagement_letters",
+  "title": "Engagement letter",
+  "body": {
+   "subject": "Your engagement letter from {company}",
+   "body": "Hello {name},\n\nHere are the main terms of our engagement:\n\nClient: {f:client}\nScope: {f:scope}\nSigned on: {f:signed_on}\nLiability cap: {f:liability_cap}\nFee: {f:fee}\n\nIf the scope needs to change, reply and we will issue an updated letter.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_penetration_tests",
+  "title": "Penetration test summary",
+  "body": {
+   "subject": "Penetration test results from {company}",
+   "body": "Hello {name},\n\nHere is the summary of the penetration test:\n\nTest type: {f:test_type}\nTest date: {f:test_date}\nFindings: {f:findings}\nCritical findings: {f:critical_findings}\n\nThe full report follows separately. Please keep it to the people who need it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_professional_indemnity",
+  "title": "Professional indemnity cover",
+  "body": {
+   "subject": "Our professional indemnity details",
+   "body": "Hello {name},\n\nHere are the details of our professional indemnity insurance:\n\nPolicy type: {f:policy}\nInsurer: {f:insurer}\nShared with you: {f:shared_with_client}\nExpires on: {f:expires_on}\nCover limit: {f:cover}\n\nReply if you need the certificate for your files.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_security_recommendations",
+  "title": "Security recommendation",
+  "body": {
+   "subject": "A recommendation from your assessment",
+   "body": "Hello {name},\n\nHere is a recommendation from your security assessment:\n\nRecommendation: {f:recommendation}\nPriority: {f:priority}\nAccepted: {f:accepted}\nCost estimate: {f:cost_estimate}\n\nReply if you want to talk through options or timing.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_site_surveys",
+  "title": "Site survey summary",
+  "body": {
+   "subject": "Site survey summary from {company}",
+   "body": "Hello {name},\n\nHere is the summary of our site survey:\n\nSite: {f:site}\nRisk rating: {f:risk_rating}\nSurvey date: {f:survey_date}\nReport due: {f:report_due}\nWeak points found: {f:vulnerabilities}\n\nThe full report will follow by the due date.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_threat_and_vulnerability_scoring",
+  "title": "Threat and vulnerability score",
+  "body": {
+   "subject": "Threat scoring from your assessment",
+   "body": "Hello {name},\n\nHere is how we scored one of the risks in your assessment:\n\nAsset: {f:asset}\nThreat: {f:threat}\nPriority: {f:priority}\nLikelihood: {f:likelihood}\nImpact: {f:impact}\n\nReply if you see the risk differently. Your knowledge of the site matters.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after an assessment",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for working with {company}. We hope the assessment gave you a clear plan. If any recommendation needs more explanation, reply and we will go through it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in our words",
+  "body": {
+   "subject": "Know your real security risks before you spend on fixes",
+   "body": "Hello {name},\n\nWe advise owners, developers and managers who are planning security spending. An independent consultant assesses your risks and gives you a plan in priority order, with no equipment to sell.\n\nWhat you get with us:\n- Independent advice: we do not sell equipment or guards: [your independence statement].\n- A written risk assessment: threats, weak points and likely impact for each area.\n- A plan in priority order with budgets: what to do first and rough cost ranges.\n- Specifications for tenders: clear requirements so suppliers quote like for like.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Our work with you starts on {start_date}.\n\nThe attached pack lists your consultant and our service levels. We will confirm the site visit date shortly.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past client",
+  "body": {
+   "subject": "Time to review your security plan?",
+   "body": "Hello {name},\n\nIt has been a while since our last assessment for you. If your site, team or risks have changed, a review keeps your plan current. Reply and we can arrange one.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you for working with us, {name}. Reply here with any questions on the report."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First message to a lead",
+  "body": {
+   "subject": "An independent security view for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} gives independent security advice, so you know where to spend before you buy.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nI am following up on my last note. If now is not the right time, reply and I will check back later."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly update",
+  "body": {
+   "subject": "Security notes from {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nReply if you want to discuss how it affects your site."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply to book."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Questions about your assessment quote?",
+   "body": "Hello {name},\n\nDo you have any questions about quote {quote_no}? We can adjust the scope to the sites and areas that matter most to you."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your security assessment quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to go ahead, and we will book the site visit.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Visit booked",
+  "body": {
+   "subject": "Your site visit is booked for {date}",
+   "body": "Hello {name},\n\nYour site visit is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed visit",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had a visit booked with you at {time} today. Would you like to pick another time?"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Pick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Visit reminder",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please arrange access to all the areas we agreed to cover.\n\nTo change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your site visit is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: your consultant arrives at {time} today."
+  }
+ }
+]

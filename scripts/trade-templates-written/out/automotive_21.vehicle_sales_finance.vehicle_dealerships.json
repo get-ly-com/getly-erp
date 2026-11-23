@@ -1,0 +1,421 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for your new car",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, for your new car. It is due on {due_date}.\n\nYou can pay online with the link below. If anything on it looks wrong, reply and we will check it.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Friendly payment reminder",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if there is a problem with the invoice so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice before collection",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days we will hold the handover and any further work and may pass the debt to collection.\n\nIf there is a problem, reply today and talk to us first.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking that for you now.",
+    "Could you send your deal number or registration so I can find your car?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Good, that is sorted. Anything else about the car?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Can I test drive on my own? Ask us about [your test drive policy].",
+    "When will my car arrive? It depends on the model and spec. We give you a date in writing, based on stock or factory slots.",
+    "Do you offer finance? We can introduce you to [your finance partners], subject to status. We do not give financial advice.",
+    "Will you value my car? Yes. Send us the details and we will give you a part-exchange figure.",
+    "Can I cancel my order? Cancellations follow [your order terms]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "Thanks for your message to {company}. We are closed now and will reply when we open at {open_time}. To book a test drive, reply with the model and a time that suits."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Renewal coming up",
+  "body": {
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}. If you want to change anything, such as the servicing included, reply before then.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from everyone at {company}. We hope the car is treating you well.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How was buying your car with us?",
+   "body": "Hello {name},\n\nWould you write a short review of how buying your new car went, from test drive to handover? It takes a minute and helps other people choose.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_cancellation_refunds",
+  "title": "Send: order cancellation and deposit refund",
+  "body": {
+   "subject": "Your cancelled order and deposit refund",
+   "body": "Hello {name},\n\nHere is the record of your cancelled car order and the deposit we refunded:\n\nCustomer: {f:customer}\nOrder: {f:order}\nDate: {f:date}\nDeposit refunded: {f:deposit}\nReason: {f:reason}\n\nIf the refund amount or date is wrong, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_customer_kyc_checks",
+  "title": "Send: ID check record",
+  "body": {
+   "subject": "Your ID check record from {company}",
+   "body": "Hello {name},\n\nHere is the ID check we recorded when you bought your car:\n\nCustomer: {f:customer}\nDate: {f:check_date}\nDeal value: {f:deal_value}\nCash amount: {f:cash_amount}\nID verified: {f:id_verified}\n\nIf any of this is wrong, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_keys_and_v_custody",
+  "title": "Send: keys and V5C record",
+  "body": {
+   "subject": "Keys and V5C record from {company}",
+   "body": "Hello {name},\n\nHere is our record of the keys and V5C for your car:\n\nVIN or registration: {f:vin}\nItem: {f:item}\nKey safe slot: {f:key_safe_slot}\nSigned out to: {f:signed_out_to}\nSigned out on: {f:signed_out_on}\nItems: {f:items}\n\nIf something is missing or wrong, reply and we will look into it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_marketing_consents",
+  "title": "Send: marketing consent and data request",
+  "body": {
+   "subject": "Your marketing choices and data request",
+   "body": "Hello {name},\n\nHere is what we hold about your marketing choices and any data request you made:\n\nCustomer: {f:customer}\nRecord: {f:request}\nChannels: {f:channels}\nReceived on: {f:received_on}\nActioned on: {f:actioned_on}\nRequests: {f:requests}\n\nTo change how we contact you, just reply.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_showroom_leads",
+  "title": "Send: your enquiry",
+  "body": {
+   "subject": "Your new car enquiry with {company}",
+   "body": "Hello {name},\n\nThanks for your enquiry. Here is what we noted so we can find the right car:\n\nProspect: {f:prospect}\nModel interest: {f:model_interest}\nLead date: {f:lead_date}\nSource: {f:source}\nBudget: {f:budget}\n\nIf we have the model or budget wrong, reply and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_test_drives",
+  "title": "Send: test drive record",
+  "body": {
+   "subject": "Your test drive with {company}",
+   "body": "Hello {name},\n\nThanks for coming in. Here is the record of your test drive:\n\nProspect: {f:prospect}\nVehicle: {f:vehicle}\nDrive date: {f:drive_date}\nKm driven: {f:km_driven}\nLicence checked: {f:licence_checked}\n\nReply if you have questions about the car or want a written offer.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_vehicle_delivery_checklist",
+  "title": "Send: handover checklist",
+  "body": {
+   "subject": "Your new car handover checklist",
+   "body": "Hello {name},\n\nHere is the handover checklist we went through with your new car:\n\nCustomer: {f:customer}\nVIN: {f:vin}\nDelivery date: {f:delivery_date}\nChecks done: {f:checks_done}\n\nIf anything was missed at handover, reply and we will sort it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_workshop_waste_notes",
+  "title": "Send: waste oil, tyre and battery note",
+  "body": {
+   "subject": "Waste collection note from {company}",
+   "body": "Hello {name},\n\nHere is the waste note for the collection from our workshop:\n\nWaste: {f:waste}\nLicensed carrier: {f:carrier}\nWaste transfer or consignment note: {f:transfer_note}\nCollected on: {f:collected_on}\nQuantity (litres, kg or units): {f:quantity}\n\nIf the quantities or note number differ from yours, reply and we will check.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after handover",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for buying your new car with us. We hope the handover went well and the car is everything you expected. If anything is not right, reply and we will sort it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "The right new car, with the real price up front",
+   "body": "Hello {name},\n\nIf you are comparing new models, book a test drive with us. You get your offer, part-exchange and delivery date in writing.\n\nWhat you get with us:\n- A test drive at a time that suits: book online and the car is ready when you arrive.\n- One written offer: price, extras, part-exchange and fees on one page.\n- Stock or factory order, explained: what is here now and the realistic lead time.\n- A proper handover: we set up the car's features and app with you.\n- Servicing in the same place: book future servicing with [your service department].\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new buyer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for choosing {company} for your new car. We will not add any extras or work you have not approved without calling you first.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed buyer",
+  "body": {
+   "subject": "Thinking about your next car?",
+   "body": "Hello {name},\n\nIt has been a while since you bought your car from us. If you are thinking about changing, we can value your current car and show you what is new.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Test drive follow-up",
+  "body": {
+   "body": "{company}: thanks for driving the {vehicle} today. Want a finance quote? Reply and we will send it today."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you for buying with us, {name}. Enjoy the new car. Reply here with any questions."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. We supply new cars and vans to businesses, with fleet pricing and one contact for orders and servicing. Would a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nFollowing up on my note about new vehicles for your business. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "arrived",
+  "title": "Technician arrived",
+  "body": {
+   "body": "{company}: {technician} has arrived to see to your car."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "done",
+  "title": "Job done, rate us",
+  "body": {
+   "body": "{company}: all done with your car. Thank you, {name}. How did we do? {link}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "on_way",
+  "title": "Technician on the way",
+  "body": {
+   "body": "{company}: {technician} is on the way to you and should arrive around {eta}."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "ready",
+  "title": "Vehicle ready",
+  "body": {
+   "body": "{company}: your new car is ready to collect. We are open until {close_time}."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nReply to book a test drive of anything that catches your eye.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Reply or call in to book a test drive.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about your quote?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. If you want to change the spec, the extras or your part-exchange, tell me and I will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your new car offer from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Your offer {quote_no} for {total} is attached, with the spec, extras and any part-exchange shown. It is valid until {valid_until}. Reply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "Your visit is booked for {date}",
+   "body": "Hello {name},\n\nYour deal appointment is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed booking",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had you booked for {time} today but did not see you. Would you like to book another time for your test drive or visit?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Hello {name},\n\nIt is time to book your next {service}. Pick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Hello {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please bring your driving licence.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your deal appointment is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today. Please bring your driving licence."
+  }
+ }
+]

@@ -1,0 +1,395 @@
+[
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "invoice_sent",
+    "title": "Invoice for your event catering",
+    "body": {
+      "subject": "Invoice {invoice_no} from {company}",
+      "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, for your event catering with us. It is due on {due_date}.\n\nYou can pay online with the link below. If anything on it looks wrong, just reply and we will check.\n\nThank you,\n{company}"
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "receipt",
+    "title": "Payment received",
+    "body": {
+      "subject": "Payment received, thank you",
+      "body": "Hello {name},\n\nWe received your payment of {amount} on {date} for invoice {invoice_no}. Your balance with us is now {balance}.\n\nThank you for settling up, and for having us at your event.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_1",
+    "title": "Friendly payment reminder",
+    "body": {
+      "subject": "Reminder: invoice {invoice_no} is due",
+      "body": "Hello {name},\n\nJust a reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you, and please ignore this one.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_2",
+    "title": "Invoice overdue",
+    "body": {
+      "subject": "Invoice {invoice_no} is now overdue",
+      "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Could you pay it today? If something on the invoice is not right, reply and we will sort it out.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_final",
+    "title": "Final notice before we pause your account",
+    "body": {
+      "subject": "Final notice: invoice {invoice_no}",
+      "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days, we will pause further work on your bookings, including any upcoming events, and may pass the debt to collection.\n\nPlease pay or reply today so we can settle this.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "canned",
+    "key": "common",
+    "title": "Everyday replies",
+    "body": {
+      "replies": [
+        "Thanks, let me check with your event coordinator.",
+        "Could you send me your event name and date so I can find it?",
+        "Sorry about that. Here is what we will do: ...",
+        "Glad that is sorted. Anything else I can help with?"
+      ]
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "canned",
+    "key": "trade_faq",
+    "title": "Answers to common questions",
+    "body": {
+      "replies": [
+        "What is the smallest event you cater? Our minimum is [your minimum] guests.",
+        "Do you bring staff and tableware? [Your inclusions], all listed in the quote.",
+        "Can you cater at any venue? We cover [your service area and venue needs]. Tell us the venue and we will check.",
+        "How do I secure my date? [Your deposit terms].",
+        "What if guest numbers change? You can change them until [your deadline], when final numbers are due."
+      ]
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "sms",
+    "key": "auto_reply",
+    "title": "Out-of-hours reply",
+    "body": {
+      "body": "{company}: thanks for your message. We are closed right now and will reply when we open at {open_time}."
+    }
+  },
+  {
+    "module_key": "contracts",
+    "kind": "email",
+    "key": "renewal_due",
+    "title": "Agreement renewal coming up",
+    "body": {
+      "subject": "Your agreement renews on {renewal_date}",
+      "body": "Hello {name},\n\nYour agreement with {company} for event catering renews on {renewal_date}. If you would like to change anything before then, such as numbers, menus or dates, just reply.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "birthday",
+    "title": "Birthday greeting",
+    "body": {
+      "subject": "Happy birthday from {company}",
+      "body": "Hello {name},\n\nHappy birthday from all of us at {company}. We hope you have a good one.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "review_ask",
+    "title": "Ask for a review",
+    "body": {
+      "subject": "How was it? Thank you from {company}",
+      "body": "Hello {name},\n\nThank you for choosing us for your event. If you enjoyed it, a short review would mean a lot to the chefs and service team. If something was not right, reply and tell us first.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_allergen_declarations",
+    "title": "Allergen declaration for your event",
+    "body": {
+      "subject": "Allergen plan for your event on {f:event_date}",
+      "body": "Hello {name},\n\nHere is the allergen plan we have on file for your event. Please check it carefully:\n\nEvent: {f:event}\nEvent date: {f:event_date}\nGuests with allergies: {f:guests_with_allergies}\nAllergens: {f:allergens}\nSeparate preparation: {f:separate_prep}\n\nIf a guest or an allergen is missing or wrong, reply as soon as you can so the kitchen can plan for it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_client_catering_contracts",
+    "title": "Catering contract summary",
+    "body": {
+      "subject": "Your catering contract for {f:event_date}",
+      "body": "Hello {name},\n\nHere is a summary of your catering contract with us:\n\nClient: {f:client}\nEvent date: {f:event_date}\nService style: {f:service_style}\nGuaranteed numbers: {f:guest_numbers}\nCancellation and final numbers terms: {f:cancellation_terms}\nDeposit paid: {f:deposit_paid}\nContract value: {f:contract_value}\n\nIf anything here is not right, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_event_guest_dietary_consent",
+    "title": "Guest dietary data consent",
+    "body": {
+      "subject": "Dietary data consent for your event",
+      "body": "Hello {name},\n\nHere is the consent we hold to use guests' dietary details for your event:\n\nClient or guest: {f:person}\nConsent for: {f:purpose}\nGiven via: {f:captured_via}\nEvent date: {f:event_date}\nConsent date: {f:consent_date}\nWithdrawn: {f:withdrawn}\nGuests covered: {f:guests_covered}\n\nIf this is not right, or someone wants to withdraw consent, reply to this email.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "thank_you",
+    "title": "Thank you after an event",
+    "body": {
+      "subject": "Thank you from {company}",
+      "body": "Hello {name},\n\nThank you for having us at your event. We hope everything was as you wanted. If anything was not, reply any time and we will put it right.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_event_menu_orders",
+    "title": "Event menu order",
+    "body": {
+      "subject": "Your menu order for {f:event_date}",
+      "body": "Hello {name},\n\nHere is the menu order for your event:\n\nEvent: {f:event_name}\nMenu package: {f:menu_package}\nEvent date: {f:event_date}\nGuests: {f:guest_count}\nDeposit: {f:deposit}\n\nIf you want to change dishes or numbers, reply and we will update it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "welcome",
+    "title": "Welcome a new client",
+    "body": {
+      "subject": "Welcome to {company}",
+      "body": "Hello {name},\n\nThank you for choosing {company}. Before your first event, tell us about any allergies, special diets, occasions or access needs, and we will have it planned.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_food_handler_certificates",
+    "title": "Food handler certificate",
+    "body": {
+      "subject": "Food handler certificate: {f:staff_name}",
+      "body": "Hello {name},\n\nHere are the food hygiene training details for our staff member:\n\nStaff member: {f:staff_name}\nIssued: {f:issue_date}\nExpires: {f:expiry_date}\nTraining hours: {f:hours}\nCertificate: {f:certificate}\n\nIf your venue needs anything else from us, reply to this email.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "win_back",
+    "title": "Win back a client we have not seen",
+    "body": {
+      "subject": "It has been a while, from {company}",
+      "body": "Hello {name},\n\nIt has been a while since your last event with us. Since then we have added new menus for the season, and we would be glad to have you back.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_tasting_appointments",
+    "title": "Menu tasting appointment",
+    "body": {
+      "subject": "Your menu tasting on {f:date}",
+      "body": "Hello {name},\n\nHere are the details of your menu tasting:\n\nClient: {f:client}\nDate: {f:date}\nComing to the tasting: {f:guests}\nEvent guests: {f:event_size}\nOutcome: {f:outcome}\n\nIf you need to move the tasting, reply and we will find another time.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "sms",
+    "key": "thank_you_sms",
+    "title": "Thank-you text",
+    "body": {
+      "body": "{company}: thanks for having us at your event, {name}. Reply here if you need anything."
+    }
+  },
+  {
+    "module_key": "discovery",
+    "kind": "email",
+    "key": "first_touch",
+    "title": "First note to a lead",
+    "body": {
+      "subject": "An idea for {lead_company}",
+      "body": "Hello {name},\n\nI noticed {reason}. At {company} we handle event catering for people in that position. Would a short call this week be useful?\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "trade_welcome",
+    "title": "Welcome for event clients",
+    "body": {
+      "subject": "Food your guests talk about, served without stress",
+      "body": "Hello {name},\n\nThanks for getting in touch. We cater weddings, family celebrations and private events in [your area]. Tell us your date and guest count and we will send a menu and quote, with a tasting before you book.\n\nWhat you get:\n- A menu built for your event: dishes chosen for your guests, season and style, [your cuisine range].\n- Taste before you decide: a tasting session, [your tasting terms].\n- Staff and kit counted in: servers, chefs, plates and hire items itemised in the quote.\n- Diets handled: separate plates for allergies and diets, labelled on the day.\n\nAny questions, just reply.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "discovery",
+    "kind": "email",
+    "key": "follow_up",
+    "title": "Lead follow-up",
+    "body": {
+      "subject": "Following up from {company}",
+      "body": "Hello {name},\n\nJust following up on my last note. If now is not the right time, reply and I will check back later.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "sms",
+    "key": "pack_message",
+    "title": "Order reminder",
+    "body": {
+      "body": "{company}: your order is set for {date} at {time}. Reply to change anything."
+    }
+  },
+  {
+    "module_key": "ecommerce",
+    "kind": "email",
+    "key": "abandoned",
+    "title": "Order left in the basket",
+    "body": {
+      "subject": "Your basket is saved",
+      "body": "Hello {name},\n\nYou started an order with us and it is still saved in your basket. You can finish it here: {basket_link}\n\n{company}"
+    }
+  },
+  {
+    "module_key": "ecommerce",
+    "kind": "email",
+    "key": "order_confirm",
+    "title": "Online order confirmed",
+    "body": {
+      "subject": "Your order {order_no} is confirmed",
+      "body": "Hello {name},\n\nThank you, your order {order_no} is confirmed. We will let you know when it is on its way. If you need to change anything, reply to this email.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "email",
+    "key": "newsletter",
+    "title": "Monthly news",
+    "body": {
+      "subject": "This month at {company}",
+      "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nWe hope to cater for you again soon.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "ecommerce",
+    "kind": "email",
+    "key": "shipped",
+    "title": "Order on its way",
+    "body": {
+      "subject": "Your order is on its way",
+      "body": "Hello {name},\n\nYour order {order_no} has left us and is on its way. You can follow it here: {tracking_link}\n\n{company}"
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "email",
+    "key": "offer",
+    "title": "Seasonal offer",
+    "body": {
+      "subject": "{offer_title} at {company}",
+      "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends on {end_date}.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "sms",
+    "key": "offer_sms",
+    "title": "Offer text",
+    "body": {
+      "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+    }
+  },
+  {
+    "module_key": "revenue",
+    "kind": "email",
+    "key": "quote_follow",
+    "title": "Quote follow-up",
+    "body": {
+      "subject": "Any questions about your quote?",
+      "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. We are happy to adjust the menu, numbers or service to fit what you need.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "revenue",
+    "kind": "email",
+    "key": "quote_sent",
+    "title": "Quote for event catering",
+    "body": {
+      "subject": "Your quote from {company}",
+      "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nTo go ahead, reply or click accept. If you want to change numbers or the menu, tell us and we will update it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "no_show",
+    "title": "Missed event",
+    "body": {
+      "subject": "We missed you today",
+      "body": "Hello {name},\n\nWe were set for {time} today but could not reach you on the day. Please reply so we can agree what happens next.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "confirmed",
+    "title": "Event confirmed",
+    "body": {
+      "subject": "Your event is confirmed for {date}",
+      "body": "Hello {name},\n\nYour event is confirmed for {date} at {time}. Add it to your calendar with the link below. If you need to change it, use the same link.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "recall",
+    "title": "Time to book again",
+    "body": {
+      "subject": "Time to book your next {service}",
+      "body": "Hello {name},\n\nIt is time to book your next {service}. Pick a time that suits you here: {link}\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "reminder",
+    "title": "Event reminder",
+    "body": {
+      "subject": "Reminder: {service} on {date}",
+      "body": "Hello {name},\n\nA reminder of your {service} with us on {date} at {time}. If anything has changed, such as numbers or allergies, or you need to cancel, reply to this email.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "sms",
+    "key": "reminder_24h",
+    "title": "Event reminder",
+    "body": {
+      "body": "{company}: your event is tomorrow at {time} for {party_size}. Reply C to confirm or R to change."
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "sms",
+    "key": "reminder_2h",
+    "title": "Reminder 2 hours before",
+    "body": {
+      "body": "{company}: see you today at {time}."
+    }
+  }
+]

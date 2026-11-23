@@ -1,0 +1,384 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, covering the documents we scanned, read and routed for you this period. It is due on {due_date}.\n\nYou can pay online with the link below. If a line does not match what we agreed, reply and we will check it against the page and document counts for each batch.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Friendly payment reminder",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} is due on {due_date}. If your accounts team has already paid it, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please arrange payment today, or reply if something on the invoice needs fixing, such as a PO number or a disputed line.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice before work pauses",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will have to pause processing your documents and may pass the debt to collection.\n\nPlease reply now if there is a problem we can sort out first.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Quick replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now.",
+    "Could you send your batch or box number so I can find it?",
+    "Sorry about that. Here is what we will do: ...",
+    "Good to hear that is sorted. Tell me if anything else in your document batches needs a look."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "How is it priced? Per document or per page, from [your rate].",
+    "What turnaround do you offer? [Your turnaround], agreed for each document type.",
+    "Do you keep copies of our documents? Only for as long as you tell us to, then we delete them.",
+    "Which systems can you deliver to? Your ERP, accounting or workflow system: [systems you support]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our account team is offline now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Contract renewal coming up",
+  "body": {
+   "subject": "Your contract renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour document processing service contract with {company} renews on {renewal_date}.\n\nIf volumes, service levels or scope need to change, reply before then and we will update the schedule with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone on your account team at {company} wishes you a happy birthday. We hope you get a quiet day.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "Would you review our work for you?",
+   "body": "Hello {name},\n\nWould you take a minute to write a short review of {company}? A line on what it is like to hand us your document processing helps other businesses decide whether to outsource it.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_document_chain_of_custody",
+  "title": "Send: chain of custody record",
+  "body": {
+   "subject": "Your documents have arrived with us",
+   "body": "Hello {name},\n\nYour consignment has arrived and been signed for. Here is the chain of custody record:\n\nConsignment: {f:consignment}\nSeal number: {f:seal_number}\nReceived by: {f:received_by}\nReceived on: {f:received_on}\nBoxes: {f:boxes}\n\nIf the seal number or box count does not match your paperwork, reply straight away.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_document_processing_dpas",
+  "title": "Send: data agreement and transfers",
+  "body": {
+   "subject": "Your document data processing agreement",
+   "body": "Hello {name},\n\nHere is a summary of the data processing agreement covering the documents we handle for you:\n\nClient: {f:client}\nSigned on: {f:signed_on}\nOffshore indexing used: {f:offshore_indexing}\nTransfer mechanism: {f:transfer_mechanism}\nSpecial category documents: {f:special_category}\nDocuments in scope: {f:documents}\n\nIf anything here differs from the signed agreement, reply and we will correct our records.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_indexing",
+  "title": "Send: indexing results",
+  "body": {
+   "subject": "Indexing results for your batch",
+   "body": "Hello {name},\n\nHere are the indexing results for one of your document batches:\n\nBatch number: {f:batch_number}\nIndex scheme: {f:taxonomy}\nDocuments indexed: {f:documents_indexed}\nExceptions: {f:exceptions}\n\nExceptions are documents we could not index with confidence. Reply if you want us to send them over for a decision.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_ocr_extraction",
+  "title": "Send: data extraction results",
+  "body": {
+   "subject": "Data extraction results from {company}",
+   "body": "Hello {name},\n\nHere are the results of reading data from your documents:\n\nDocument type: {f:document_type}\nDocuments: {f:documents}\nFields extracted: {f:fields_extracted}\nConfidence (%): {f:confidence_pct}\n\nOur staff check the fields the software was unsure of. Reply if any extracted value looks wrong.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_scan_quality_checks",
+  "title": "Send: scan quality check",
+  "body": {
+   "subject": "Scan quality check for your batch",
+   "body": "Hello {name},\n\nHere are the results of our quality check on scanned pages:\n\nBatch: {f:batch}\nPages checked: {f:pages_checked}\nPages rescanned: {f:rescans}\nResolution (DPI): {f:dpi}\n\nIf any figure does not match your own records, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_scanning_batches",
+  "title": "Send: scanning batch",
+  "body": {
+   "subject": "Box scanned: details from {company}",
+   "body": "Hello {name},\n\nWe have finished scanning one of your boxes:\n\nBox number: {f:box_number}\nColour: {f:colour}\nScanned on: {f:scanned_on}\nPages scanned: {f:pages_scanned}\nResolution (DPI): {f:dpi}\n\nIf any figure does not match your own records, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_scanning_service_agreements",
+  "title": "Send: scanning service agreement",
+  "body": {
+   "subject": "Your scanning service agreement",
+   "body": "Hello {name},\n\nHere are the key terms of your scanning service agreement:\n\nClient: {f:client}\nService: {f:service}\nTurnaround (days): {f:turnaround_days}\nImage standard (DPI, PDF A): {f:image_standard}\nSigned on: {f:signed_on}\nAnnual value: {f:annual_value}\n\nIf any term differs from your signed copy, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_secure_destruction",
+  "title": "Send: destruction certificate",
+  "body": {
+   "subject": "Certificate of secure destruction",
+   "body": "Hello {name},\n\nThe paper originals you asked us to destroy have been destroyed. Here is the certificate:\n\nCertificate number: {f:certificate_number}\nMethod: {f:method}\nDestroyed on: {f:destroyed_on}\nBoxes destroyed: {f:boxes_destroyed}\n\nKeep this email with your records. Reply if the box count does not match your request.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you to a client",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for trusting us with your document processing. If anything we handled did not meet the standard you expect, reply and we will look into it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Incoming documents read, checked and routed the same day",
+   "body": "Hello {name},\n\nWe work with finance, logistics and admin teams flooded with invoices, delivery notes and application forms. We extract and check the data and route each document, starting with a pilot.\n\nWhat you get with us:\n- Sorted on arrival. Each document is classified by type and sender.\n- Fields extracted and checked. Software reads the data, and our staff verify any field it is unsure of.\n- Matched against your records. Invoices are checked against orders and receipts where you need it.\n- Routed to the right queue. Exceptions go to your named approver with the reason.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Your document processing service starts on {start_date}.\n\nThe attached pack names your account manager and sets out the service levels we work to. Please read it and reply with any changes before go-live.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a former client",
+  "body": {
+   "subject": "Could we take on your document processing again?",
+   "body": "Hello {name},\n\nIt has been a while since we last looked after your document processing. We have changed a few things since then, and if your volumes have grown we would be glad to talk about a short pilot.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for working with us, {name}. Reply here if anything about your document processing needs attention."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} takes on document processing for businesses like yours, so your own team can focus on the work only they can do.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nFollowing up on my last note about outsourcing your document processing. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly client update",
+  "body": {
+   "subject": "This month at {company}",
+   "body": "Hello {name},\n\nHere is what changed at {company} this month: {news}.\n\nReply if you want to talk about how any of it affects your account.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Offer for clients",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply to this email and your account manager will set it up.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Weekly status report",
+  "body": {
+   "body": "{company}: weekly status on your document processing service: {summary}."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Proposal follow-up",
+  "body": {
+   "subject": "Any questions about your proposal?",
+   "body": "Hello {name},\n\nI wanted to check whether you had questions about quote {quote_no}. If the volumes or service levels need adjusting, tell me and I will rework it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Proposal sent",
+  "body": {
+   "subject": "Your proposal from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached and is valid until {valid_until}. It sets out the scope, volumes and service levels we priced for.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Meeting confirmed",
+  "body": {
+   "subject": "Your document review call is booked for {date}",
+   "body": "Hello {name},\n\nYour document review call with {company} is booked for {date} at {time}. Add it to your calendar with the link below. To move it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed meeting",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had your document review call booked for {time} today but did not manage to connect. Would you like to pick another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book the next review",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Pick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Meeting reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} with us on {date} at {time}. We will bring document volumes, turnaround times and the exceptions waiting on your approvers.\n\nIf you need to move it, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your document review call is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: speak to you at {time} today for your document review call."
+  }
+ }
+]

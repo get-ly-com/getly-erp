@@ -1,0 +1,361 @@
+[
+  {
+    "key": "invoice_sent",
+    "body": {
+      "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached and is due by {due_date}. It covers the works completed this period on your office building.\n\nYou can pay online with the link below.\n\nThank you,\n{company}",
+      "subject": "Invoice {invoice_no} for your office building"
+    },
+    "kind": "email",
+    "title": "Invoice for your office building",
+    "module_key": "accounting"
+  },
+  {
+    "key": "receipt",
+    "body": {
+      "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\nKeep it with your project records.\n\n{company}",
+      "subject": "Payment received, thank you"
+    },
+    "kind": "email",
+    "title": "Payment received",
+    "module_key": "accounting"
+  },
+  {
+    "key": "reminder_1",
+    "body": {
+      "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you, and please ignore this.",
+      "subject": "Invoice {invoice_no} is due soon"
+    },
+    "kind": "email",
+    "title": "Friendly payment reminder",
+    "module_key": "accounting"
+  },
+  {
+    "key": "reminder_2",
+    "body": {
+      "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today. If something on the invoice does not match the work done, reply and tell me so we can sort it.",
+      "subject": "Invoice {invoice_no} is overdue"
+    },
+    "kind": "email",
+    "title": "Overdue payment reminder",
+    "module_key": "accounting"
+  },
+  {
+    "key": "reminder_final",
+    "body": {
+      "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days, we will pause further work on your office building and may pass the debt to collection.\n\nIf there is a problem, reply now and we can talk it through.",
+      "subject": "Final notice: invoice {invoice_no}"
+    },
+    "kind": "email",
+    "title": "Final payment notice",
+    "module_key": "accounting"
+  },
+  {
+    "key": "common",
+    "body": {
+      "replies": [
+        "Thanks, I am looking into this now.",
+        "Could you send your project number or building address so I can check?",
+        "Sorry for the trouble. Here is what we will do: [what happens next].",
+        "Glad that is sorted. Is there anything else on your office building we can help with?"
+      ]
+    },
+    "kind": "canned",
+    "title": "Saved replies",
+    "module_key": "chat"
+  },
+  {
+    "key": "auto_reply",
+    "body": {
+      "body": "{company}: thanks for your message. The office is closed now. We will reply when we open at {open_time}."
+    },
+    "kind": "sms",
+    "title": "Out-of-hours reply",
+    "module_key": "chat"
+  },
+  {
+    "key": "renewal_due",
+    "body": {
+      "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}. If you want to change the scope or terms before then, reply to this email and your project manager will go through it with you.",
+      "subject": "Your agreement renews on {renewal_date}"
+    },
+    "kind": "email",
+    "title": "Agreement renewal coming up",
+    "module_key": "contracts"
+  },
+  {
+    "key": "birthday",
+    "body": {
+      "body": "Hello {name},\n\nEveryone at {company}, from the office to the site team, wishes you a happy birthday. We hope you have a good day.",
+      "subject": "Happy birthday from {company}"
+    },
+    "kind": "email",
+    "title": "Birthday greeting",
+    "module_key": "crm"
+  },
+  {
+    "key": "review_ask",
+    "body": {
+      "body": "Hello {name},\n\nIf you were happy with how we handled your office building, would you take a minute to leave us a review? Landlords and agents pick office builders on reputation, so a few honest lines help us a lot.\n\nThank you,\n{company}",
+      "subject": "How did we do on your office building?"
+    },
+    "kind": "email",
+    "title": "Ask for a review",
+    "module_key": "crm"
+  },
+  {
+    "key": "thank_you",
+    "body": {
+      "body": "Hello {name},\n\nThank you for choosing us for your office building. We hope your floors were ready for tenants as planned. If anything needs attention, reply and we will deal with it.\n\n{company}",
+      "subject": "Thank you from {company}"
+    },
+    "kind": "email",
+    "title": "Thank you after handover",
+    "module_key": "crm"
+  },
+  {
+    "key": "welcome",
+    "body": {
+      "body": "Hello {name},\n\nThank you for choosing {company} for your office building. Attached you will find the name of your project manager, the programme, and how we price and agree any changes (variations) before we do them.\n\nIf you have a question at any point, reply to this email.",
+      "subject": "Welcome to {company}"
+    },
+    "kind": "email",
+    "title": "Welcome new client",
+    "module_key": "crm"
+  },
+  {
+    "key": "win_back",
+    "body": {
+      "body": "Hello {name},\n\nIt has been a while since we last worked on your offices. If you have a refurbishment, a Cat A upgrade or a new building coming up, we would be glad to price it.\n\n{company}",
+      "subject": "Planning your next project?"
+    },
+    "kind": "email",
+    "title": "Win back a past client",
+    "module_key": "crm"
+  },
+  {
+    "key": "thank_you_sms",
+    "body": {
+      "body": "{company}: thank you for choosing us for your office building, {name}. Reply here if you need anything."
+    },
+    "kind": "sms",
+    "title": "Thank-you text",
+    "module_key": "crm"
+  },
+  {
+    "key": "first_touch",
+    "body": {
+      "body": "Hello {name},\n\nI noticed {reason}. {company} builds and refurbishes office buildings for landlords and owner-occupiers. Would a short call this week be useful?",
+      "subject": "A quick idea for {lead_company}"
+    },
+    "kind": "email",
+    "title": "First touch to a lead",
+    "module_key": "discovery"
+  },
+  {
+    "key": "follow_up",
+    "body": {
+      "body": "Hello {name},\n\nI am following up on my last note. If now is not the right time for a office building, reply and I will check back later.",
+      "subject": "Following up on my note"
+    },
+    "kind": "email",
+    "title": "Lead follow-up",
+    "module_key": "discovery"
+  },
+  {
+    "key": "arrived",
+    "body": {
+      "body": "{company}: {technician} has arrived at site for today's site meeting."
+    },
+    "kind": "sms",
+    "title": "Site manager arrived",
+    "module_key": "field"
+  },
+  {
+    "key": "done",
+    "body": {
+      "body": "{company}: today's work is finished. Thank you, {name}. How did we do? {link}"
+    },
+    "kind": "sms",
+    "title": "Work done, rate us",
+    "module_key": "field"
+  },
+  {
+    "key": "on_way",
+    "body": {
+      "body": "{company}: our site team is on the way to site and should arrive around {eta}."
+    },
+    "kind": "sms",
+    "title": "Team on the way",
+    "module_key": "field"
+  },
+  {
+    "key": "newsletter",
+    "body": {
+      "body": "Hello {name},\n\nHere is what is happening at {company} this month: {news}.\n\nIf you have office space to build or refurbish, reply and we can talk it through.\n\n{company}",
+      "subject": "News from {company} this month"
+    },
+    "kind": "email",
+    "title": "Monthly newsletter",
+    "module_key": "marketing"
+  },
+  {
+    "key": "offer",
+    "body": {
+      "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply to this email if you would like us to price your office building under it.\n\n{company}",
+      "subject": "{offer_title} at {company}"
+    },
+    "kind": "email",
+    "title": "Seasonal offer",
+    "module_key": "marketing"
+  },
+  {
+    "key": "offer_sms",
+    "body": {
+      "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+    },
+    "kind": "sms",
+    "title": "Offer text",
+    "module_key": "marketing"
+  },
+  {
+    "key": "pack_message",
+    "body": {
+      "body": "{company}: variation {ref} for {amount} needs your approval before we carry out that work. Reply YES to approve or call your project manager."
+    },
+    "kind": "sms",
+    "title": "Variation approval",
+    "module_key": "projects"
+  },
+  {
+    "key": "quote_follow",
+    "body": {
+      "body": "Hello {name},\n\nI wanted to check whether you have any questions about quote {quote_no} for your office building. If the scope or phasing needs to change, tell me and I will revise it.",
+      "subject": "Any questions about your quote?"
+    },
+    "kind": "email",
+    "title": "Quote follow-up",
+    "module_key": "revenue"
+  },
+  {
+    "key": "quote_sent",
+    "body": {
+      "body": "Hello {name},\n\nThank you for asking us to price your office building. Quote {quote_no} for {total} is attached and is valid until {valid_until}. It sets out what is included and what is not.\n\nReply or click accept to go ahead.\n\n{company}",
+      "subject": "Your quote from {company}"
+    },
+    "kind": "email",
+    "title": "Quote sent",
+    "module_key": "revenue"
+  },
+  {
+    "key": "confirmed",
+    "body": {
+      "body": "Hello {name},\n\nYour site meeting is booked for {date} at {time}. Add it to your calendar with the link below. If you need to move it, use the same link.",
+      "subject": "Your site meeting is booked for {date}"
+    },
+    "kind": "email",
+    "title": "Site meeting confirmed",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "no_show",
+    "body": {
+      "body": "Hello {name},\n\nWe had your site meeting booked for {time} today but did not manage to meet. Would you like to book another time?",
+      "subject": "We missed you today"
+    },
+    "kind": "email",
+    "title": "Missed site meeting",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "recall",
+    "body": {
+      "body": "Dear {name},\n\nIt is time to book your next {service} for your office building. Pick a time that suits you here: {link}\n\n{company}",
+      "subject": "Time to book your next {service}"
+    },
+    "kind": "email",
+    "title": "Time to book again",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "reminder",
+    "body": {
+      "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, reply to this email and we will rearrange it.\n\n{company}",
+      "subject": "Reminder: {service} on {date}"
+    },
+    "kind": "email",
+    "title": "Site meeting reminder email",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "reminder_24h",
+    "body": {
+      "body": "{company}: your site meeting is tomorrow at {time}. Reply C to confirm or R to rearrange."
+    },
+    "kind": "sms",
+    "title": "Reminder 24 hours before",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "reminder_2h",
+    "body": {
+      "body": "{company}: see you at {time} today for your site meeting."
+    },
+    "kind": "sms",
+    "title": "Reminder 2 hours before",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "trade_faq",
+    "body": {
+      "replies": [
+        "Do you do Cat B fit-out too? Yes, or we coordinate with the tenant's own fit-out contractor.",
+        "Can you refurbish while the building is occupied? Yes, floor by floor, with noisy work kept to agreed hours.",
+        "How long does a price take? Usually [your typical turnaround] after we receive drawings.",
+        "Where do you work? We build and refurbish offices across [your area]."
+      ]
+    },
+    "kind": "canned",
+    "title": "Answers to common questions",
+    "module_key": "chat"
+  },
+  {
+    "key": "send_fit_out_package_orders",
+    "body": {
+      "body": "Hello {name},\n\nHere are the terms of your fit-out package order on the office building.\n\nSubcontractor: {f:party}\nContract: {f:contract}\nTotal value: {f:total_value}\nEffective from: {f:effective_from}\nRenewal date: {f:renewal_date}\nNotice period: {f:notice_period}\nLegal reviewed: {f:legal_reviewed}\nKey terms: {f:key_terms}\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}",
+      "subject": "Your fit-out package order with {company}"
+    },
+    "kind": "email",
+    "title": "Fit-out package order",
+    "module_key": "crm"
+  },
+  {
+    "key": "trade_welcome",
+    "body": {
+      "body": "Hello {name},\n\nThanks for getting in touch. We build offices for landlords, developers and owner-occupiers. Send your plans and we will price the shell, core and Cat A finish your agents are marketing.\n\nWhat you can expect:\n- Lease dates in the programme: we plan back from tenant start dates and report against them every week.\n- Cat A right first time: floors, ceilings, lighting and air tested before tenant viewings.\n- Show floors finished early: so your agents can start marketing the space.\n\nReply any time with a question.\n\n{company}",
+      "subject": "Office floors ready on your tenants' lease start date"
+    },
+    "kind": "email",
+    "title": "Welcome, in your words",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_tenant_defect_claims",
+    "body": {
+      "body": "Hello {name},\n\nHere is the defect your tenant reported and where the repair stands.\n\nTenant: {f:tenant}\nDate reported: {f:reported}\nDefect: {f:defect}\nFloor: {f:floor}\nRepair cost: {f:cost}\nClosed: {f:closed}\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}",
+      "subject": "Tenant defect update from {company}"
+    },
+    "kind": "email",
+    "title": "Tenant defect report",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_tenant_handover_pack",
+    "body": {
+      "body": "Hello {name},\n\nHere is our record of the handover of the tenant's floor.\n\nTenant: {f:tenant}\nHandover date: {f:handover_date}\nKeys and fobs issued: {f:keys_issued}\nO and M manual issued: {f:om_manual}\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}",
+      "subject": "Tenant handover record from {company}"
+    },
+    "kind": "email",
+    "title": "Tenant handover pack",
+    "module_key": "crm"
+  }
+]

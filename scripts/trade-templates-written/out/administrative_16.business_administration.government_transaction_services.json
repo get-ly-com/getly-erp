@@ -1,0 +1,395 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for your government transaction",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, for the government transactions we handled for you. It is due on {due_date}.\n\nYou can pay online with the link below. Reply if anything on it looks wrong.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Friendly payment reminder",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if there is a problem with the invoice or the service fees charged so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final payment notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will pause new submissions on your account and may pass the debt to collection.\n\nPlease reply now if there is a problem.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking your application now.",
+    "Could you send your application or receipt number so I can check?",
+    "Sorry for the wait. Here is where your application stands and what happens next: ...",
+    "Glad that is sorted. Is anything else due for renewal?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "What does it cost? Government fees are fixed by the authority. Our service fee is [your fee range], depending on the transaction.",
+    "How long will it take? Each department has its own timeline. We tell you the usual time for your transaction upfront.",
+    "Can you guarantee approval? No one can. The authority decides. We make sure your file is complete and correct.",
+    "Do I need to come in? Some steps, such as biometrics, need you in person. We tell you which ones in advance.",
+    "Which transactions do you handle? [Your list of departments and services]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "Thanks for your message to {company}. Our counters are closed now. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Renewal coming up",
+  "body": {
+   "subject": "Your service agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour service agreement with {company} renews on {renewal_date}. If you want to change the transactions we handle for you, reply before then and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from all of us at {company}. We hope you get a proper break today.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How did we do?",
+   "body": "Hello {name},\n\nWould you take a minute to write a short review of how we handled your application? It helps other residents and business owners decide, and it helps a small team like ours a lot.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_centre_approvals",
+  "title": "Send: centre approval",
+  "body": {
+   "subject": "Our centre approval: {f:approval}",
+   "body": "Hello {name},\n\nHere are the details of our centre approval:\n\nApproval: {f:approval}\nCounters approved: {f:counters}\nLast authority audit passed: {f:audit_passed}\nExpires on: {f:expires}\n\nIf anything is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_counter_appointments",
+  "title": "Send: counter appointment",
+  "body": {
+   "subject": "Your counter appointment, token {f:token}",
+   "body": "Hello {name},\n\nHere are the details of your counter visit:\n\nCustomer: {f:customer}\nAppointment: {f:appointment_on}\nService: {f:service}\nToken: {f:token}\nServed on time: {f:served_on_time}\nWait (minutes): {f:wait_minutes}\n\nIf your visit did not go as it should, reply and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_customer_data_retention",
+  "title": "Send: data consent and deletion",
+  "body": {
+   "subject": "How we hold your documents",
+   "body": "Hello {name},\n\nHere is how we hold the documents you gave us:\n\nCustomer: {f:customer}\nPurpose: {f:purpose}\nConsent given on: {f:consent_on}\nScanned copies deleted after submission: {f:copies_destroyed}\nKept for (days): {f:retention_days}\n\nReply if you want your copies deleted sooner.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_customer_id_verification",
+  "title": "Send: ID check",
+  "body": {
+   "subject": "Your ID check with {company}",
+   "body": "Hello {name},\n\nWe checked your ID before submitting your transaction:\n\nCustomer: {f:customer}\nID type: {f:id_type}\nVerified: {f:verified}\nTransactions: {f:transactions}\n\nIf anything is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_fees_collected",
+  "title": "Send: fee receipt",
+  "body": {
+   "subject": "Receipt {f:receipt_no} for your transaction",
+   "body": "Hello {name},\n\nHere is the breakdown of the fees you paid:\n\nTransaction: {f:transaction}\nReceipt number: {f:receipt_no}\nGovernment fee: {f:govt_fee}\nOur service fee: {f:service_fee}\n\nPlease keep this email as your receipt.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_fines_and_penalties",
+  "title": "Send: fine details",
+  "body": {
+   "subject": "Fine from {f:authority}",
+   "body": "Hello {name},\n\nWe found this fine on your record:\n\nAuthority: {f:authority}\nViolation: {f:violation}\nAmount: {f:amount}\nPaid: {f:paid}\n\nSome transactions cannot go ahead until fines are cleared. Reply if you want us to pay it for you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_trade_licence_renewals",
+  "title": "Send: trade licence renewal",
+  "body": {
+   "subject": "Trade licence {f:licence_number} renewal",
+   "body": "Hello {name},\n\nHere is the status of your trade licence renewal:\n\nLicence number: {f:licence_number}\nExpiry date: {f:expiry_date}\nRenewal fee: {f:renewal_fee}\nRenewed: {f:renewed}\n\nIf it is not renewed yet, reply and we will start the file.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_transaction_requests",
+  "title": "Send: application submitted",
+  "body": {
+   "subject": "Your application to {f:authority}",
+   "body": "Hello {name},\n\nWe have submitted your application:\n\nService: {f:service}\nAuthority: {f:authority}\nSubmitted on: {f:submitted_on}\nGovernment fee: {f:government_fee}\nOur service charge: {f:service_charge}\n\nWe will message you at each stage until a decision is given.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_typing_centre_jobs",
+  "title": "Send: typed application",
+  "body": {
+   "subject": "Your typed application: {f:form_type}",
+   "body": "Hello {name},\n\nHere are the details of your typed application:\n\nForm: {f:form_type}\nApplications: {f:applications}\nSubmitted: {f:submitted}\nFee: {f:fee}\n\nIf anything is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after your transaction",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for letting us handle your application. We hope it all went as you expected. If anything is not right, reply and we will look at it straight away.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Skip the queues and rejected forms at government offices",
+   "body": "Hello {name},\n\nWe help residents and businesses get a renewal, permit or approval through. We prepare the file, submit it and follow it up, and you see the full fee first.\n\nWhat you get:\n- Complete files first time: every document, translation and attestation checked against current requirements.\n- Deadlines tracked: we note when your licences and permits expire and remind you in time.\n- Follow-up with the office: we chase the department until approval is issued or a decision is given.\n- Clear updates: a message at each stage, not silence until it is done.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. We start handling your transactions on {start_date}. Your account manager and our service levels are in the attached pack.\n\nTo begin, send us copies of the IDs and documents for your first transaction. We will check them against the current requirements before anything is submitted.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed client",
+  "body": {
+   "subject": "It has been a while, {name}",
+   "body": "Hello {name},\n\nIt has been a while since we last handled a transaction for you. If a licence, permit or residency is coming up for renewal, we can prepare and submit the file for you. Reply if you would like to pick things up again.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for using our service, {name}. Reply here if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} prepares, submits and follows up government applications, renewals and permits, with the full fee shown first. Would a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nJust following up on my last note about handling your government applications. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nReply if any of it is useful for your next renewal.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Reply to this email to take it up.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Weekly status",
+  "body": {
+   "body": "{company}: this week on your applications: {summary}. Reply with any questions."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about your quote?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. If you want to change the transactions listed, tell me and I will adjust it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached. It covers our service fee for the transactions we discussed and is valid until {valid_until}. Government fees are set by the authority and listed separately.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Counter appointment confirmed",
+  "body": {
+   "subject": "Your counter appointment is booked for {date}",
+   "body": "Hello {name},\n\nYour counter appointment with {company} is booked for {date} at {time}. Please bring the original IDs and documents for your transaction. Some steps, such as biometrics, need you there in person.\n\nAdd it to your calendar with the link below. Use the same link if you need to change it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed counter appointment",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had your counter appointment booked for {time} today but did not see you. Would you like to book another time? Reply and we will find one.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Licences and permits run on a fixed cycle, and early renewal avoids fines. Pick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Counter appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} with us on {date} at {time}. Please bring the original IDs and documents for your transaction. Some steps, such as biometrics, need you there in person.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder, your counter appointment is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today for your counter appointment. Reply if you are running late."
+  }
+ }
+]

@@ -1,0 +1,441 @@
+[
+  {
+    "key": "invoice_sent",
+    "kind": "email",
+    "module_key": "accounting",
+    "title": "Invoice for your callout",
+    "body": {
+      "subject": "Invoice {invoice_no} for your callout",
+      "body": "Hello {name},\n\nThank you for using {company}. Your invoice {invoice_no} for the callout comes to {total} and is due on {due_date}.\n\nYou can pay online using the link below. If any line on it is unclear, reply and we will go through it with you.\n\n{company}"
+    }
+  },
+  {
+    "key": "receipt",
+    "kind": "email",
+    "module_key": "accounting",
+    "title": "Payment received",
+    "body": {
+      "subject": "Payment received, thank you",
+      "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\nKeep this email for your records.\n\n{company}"
+    }
+  },
+  {
+    "key": "reminder_1",
+    "kind": "email",
+    "module_key": "accounting",
+    "title": "Invoice due soon",
+    "body": {
+      "subject": "Invoice {invoice_no} is due on {due_date}",
+      "body": "Hello {name},\n\nJust a reminder that invoice {invoice_no} for {total}, for your callout, is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this email.\n\n{company}"
+    }
+  },
+  {
+    "key": "reminder_2",
+    "kind": "email",
+    "module_key": "accounting",
+    "title": "Invoice overdue",
+    "body": {
+      "subject": "Invoice {invoice_no} is overdue",
+      "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today using the link on the invoice. If something on it is wrong, reply and tell us so we can sort it out.\n\n{company}"
+    }
+  },
+  {
+    "key": "reminder_final",
+    "kind": "email",
+    "module_key": "accounting",
+    "title": "Final notice before collection",
+    "body": {
+      "subject": "Final notice: invoice {invoice_no}",
+      "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}).\n\nIf it is not paid within 7 days, we will stop any further cover on your account and may pass the debt to a collection agency. If there is a problem, reply now and we will talk it through.\n\n{company}"
+    }
+  },
+  {
+    "key": "common",
+    "kind": "canned",
+    "module_key": "chat",
+    "title": "Saved replies",
+    "body": {
+      "replies": [
+        "Thanks, I am checking this for you now.",
+        "Could you send me your membership number or registration so I can find it?",
+        "Sorry about that. Here is what we will do: ...",
+        "Good, that is sorted. Is there anything else I can help with?"
+      ]
+    }
+  },
+  {
+    "key": "trade_faq",
+    "kind": "canned",
+    "module_key": "chat",
+    "title": "Answers to common questions",
+    "body": {
+      "replies": [
+        "How fast can you get here? It depends on traffic and where you are. We give you a time when we call back; see [your typical response].",
+        "How much does it cost? The call-out and towing price is confirmed on the phone before we set off; see [your pricing].",
+        "Do I need to be a member? No. We help non-members too, paying per call-out.",
+        "Can you tow an EV or an automatic? Yes, we use [your recovery equipment] suited to EVs and automatics.",
+        "What area do you cover? We cover [your area]. Outside it, we can arrange a partner."
+      ]
+    }
+  },
+  {
+    "key": "auto_reply",
+    "kind": "sms",
+    "module_key": "chat",
+    "title": "Out-of-hours reply",
+    "body": {
+      "body": "{company}: thanks for your message. We are closed right now and will reply when we open at {open_time}."
+    }
+  },
+  {
+    "key": "renewal_due",
+    "kind": "email",
+    "module_key": "contracts",
+    "title": "Agreement renewal",
+    "body": {
+      "subject": "Your agreement renews on {renewal_date}",
+      "body": "Hello {name},\n\nYour breakdown cover with {company} renews on {renewal_date}.\n\nIf you want to change anything before then, such as the vehicles covered or your plan, just reply to this email and we will update it.\n\n{company}"
+    }
+  },
+  {
+    "key": "birthday",
+    "kind": "email",
+    "module_key": "crm",
+    "title": "Birthday greeting",
+    "body": {
+      "subject": "Happy birthday from {company}",
+      "body": "Hello {name},\n\nHappy birthday from all of us at {company}. We hope you have a good day, with no breakdowns.\n\n{company}"
+    }
+  },
+  {
+    "key": "review_ask",
+    "kind": "email",
+    "module_key": "crm",
+    "title": "Ask for a review",
+    "body": {
+      "subject": "How did we do with your callout?",
+      "body": "Hello {name},\n\nThank you for trusting us with your callout. Would you take a minute to leave a short review? Say how quickly we reached you and how the driver handled it.\n\nIt helps other drivers find a breakdown service they can trust, and it means a lot to a small business like ours.\n\n{company}"
+    }
+  },
+  {
+    "key": "thank_you",
+    "kind": "email",
+    "module_key": "crm",
+    "title": "Thank you after a callout",
+    "body": {
+      "subject": "Thanks for your callout, {name}",
+      "body": "Hello {name},\n\nThank you for choosing {company} for your callout. We hope you got where you needed to be.\n\nIf anything is not right, reply to this email and we will look at it straight away.\n\n{company}"
+    }
+  },
+  {
+    "key": "trade_welcome",
+    "kind": "email",
+    "module_key": "crm",
+    "title": "Welcome, in your words",
+    "body": {
+      "subject": "Back on the road, or safely home, without a long wait",
+      "body": "Hello {name},\n\nStuck at the roadside in [your area]? Send us your location and we call you straight back with an arrival time.\n\nHow we work:\n- A real person calls you back: our dispatcher confirms where you are and what is wrong.\n- An arrival time you can rely on: we send the nearest free vehicle and tell you if the time changes.\n- Fixed on the spot where we can: flat batteries, tyre changes, fuel and lockouts are often sorted at the roadside.\n- Recovery when it cannot be fixed: we tow the car to your home, your garage or [your partner garage].\n- The price before we set off: you hear the call-out cost before we dispatch; see [your pricing].\n\nReply any time with a question.\n\n{company}"
+    }
+  },
+  {
+    "key": "welcome",
+    "kind": "email",
+    "module_key": "crm",
+    "title": "Welcome new member",
+    "body": {
+      "subject": "Welcome to {company}",
+      "body": "Hello {name},\n\nThank you for choosing {company}. If you break down, send us your location and we will call you straight back with an arrival time.\n\nReply to this email any time you have a question.\n\n{company}"
+    }
+  },
+  {
+    "key": "win_back",
+    "kind": "email",
+    "module_key": "crm",
+    "title": "Win back a lapsed member",
+    "body": {
+      "subject": "It has been a while, {name}",
+      "body": "Hello {name},\n\nIt has been a while since your last callout with us. If your cover has lapsed, you can still call us when you break down, and we can talk about a plan.\n\nWhen you are ready, reply to this email or book online and we will find a time that suits you.\n\n{company}"
+    }
+  },
+  {
+    "key": "thank_you_sms",
+    "kind": "sms",
+    "module_key": "crm",
+    "title": "Thank-you text",
+    "body": {
+      "body": "{company}: thanks for your callout today, {name}. If anything is not right, just reply to this text."
+    }
+  },
+  {
+    "key": "first_touch",
+    "kind": "email",
+    "module_key": "discovery",
+    "title": "First touch to a lead",
+    "body": {
+      "subject": "A quick idea for {lead_company}",
+      "body": "Hello {name},\n\nI noticed {reason}. At {company} we look after breakdown cover and recovery for local businesses, so your drivers spend less time off the road.\n\nWould a short call this week be useful?\n\n{company}"
+    }
+  },
+  {
+    "key": "follow_up",
+    "kind": "email",
+    "module_key": "discovery",
+    "title": "Lead follow-up",
+    "body": {
+      "subject": "Following up on my note",
+      "body": "Hello {name},\n\nJust following up on my last email about breakdown cover and recovery for your vehicles. If now is not a good time, reply and I will check back in a few weeks.\n\n{company}"
+    }
+  },
+  {
+    "key": "abandoned",
+    "kind": "email",
+    "module_key": "ecommerce",
+    "title": "Booking not finished",
+    "body": {
+      "subject": "Your callout booking is not finished",
+      "body": "Hello {name},\n\nYou started booking a callout with us but did not finish. We have saved your details.\n\nYou can pick up where you left off here: {basket_link}\n\n{company}"
+    }
+  },
+  {
+    "key": "order_confirm",
+    "kind": "email",
+    "module_key": "ecommerce",
+    "title": "Online booking confirmed",
+    "body": {
+      "subject": "Your callout booking {order_no} is confirmed",
+      "body": "Hello {name},\n\nThank you. Your online booking {order_no} for a callout is confirmed.\n\nSave our number in your phone so it is there if you need us.\n\n{company}"
+    }
+  },
+  {
+    "key": "shipped",
+    "kind": "email",
+    "module_key": "ecommerce",
+    "title": "Order sent",
+    "body": {
+      "subject": "Your order {order_no} is on its way",
+      "body": "Hello {name},\n\nYour order {order_no} has left us and is on its way to you. You can track it here: {tracking_link}\n\n{company}"
+    }
+  },
+  {
+    "key": "arrived",
+    "kind": "sms",
+    "module_key": "field",
+    "title": "Patrol arrived",
+    "body": {
+      "body": "{company}: {technician} has arrived at your vehicle."
+    }
+  },
+  {
+    "key": "done",
+    "kind": "sms",
+    "module_key": "field",
+    "title": "Job done, rate us",
+    "body": {
+      "body": "{company}: we have finished helping with your vehicle. Thank you, {name}. How did we do? {link}"
+    }
+  },
+  {
+    "key": "on_way",
+    "kind": "sms",
+    "module_key": "field",
+    "title": "Patrol on the way",
+    "body": {
+      "body": "{company}: {technician} is on the way to your location and should be with you around {eta}."
+    }
+  },
+  {
+    "key": "pack_message",
+    "kind": "sms",
+    "module_key": "field",
+    "title": "Extra work approval",
+    "body": {
+      "body": "{company}: our patrol found {issue}. Fixing it at the roadside costs {amount}. Reply YES to go ahead, or we can tow you instead."
+    }
+  },
+  {
+    "key": "ready",
+    "kind": "sms",
+    "module_key": "field",
+    "title": "Vehicle ready",
+    "body": {
+      "body": "{company}: your vehicle is ready to collect from our yard. We are open until {close_time}."
+    }
+  },
+  {
+    "key": "newsletter",
+    "kind": "email",
+    "module_key": "marketing",
+    "title": "Monthly newsletter",
+    "body": {
+      "subject": "This month at {company}",
+      "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nKeep a charged phone, a warm layer and water in the car in case you break down.\n\nSee you soon,\n{company}"
+    }
+  },
+  {
+    "key": "offer",
+    "kind": "email",
+    "module_key": "marketing",
+    "title": "Seasonal offer",
+    "body": {
+      "subject": "{offer_title} at {company}",
+      "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Reply to this email or book online to claim it.\n\n{company}"
+    }
+  },
+  {
+    "key": "offer_sms",
+    "kind": "sms",
+    "module_key": "marketing",
+    "title": "Offer text",
+    "body": {
+      "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+    }
+  },
+  {
+    "key": "quote_follow",
+    "kind": "email",
+    "module_key": "revenue",
+    "title": "Quote follow-up",
+    "body": {
+      "subject": "Any questions about quote {quote_no}?",
+      "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no} for your callout. If you want to add another vehicle or change the plan, I can update it.\n\nReply to this email and I will get back to you.\n\n{company}"
+    }
+  },
+  {
+    "key": "quote_sent",
+    "kind": "email",
+    "module_key": "revenue",
+    "title": "Quote sent",
+    "body": {
+      "subject": "Your callout quote from {company}",
+      "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for the callout is attached. It comes to {total} and is valid until {valid_until}.\n\nYou hear the call-out cost before we dispatch. Reply or click accept to go ahead.\n\n{company}"
+    }
+  },
+  {
+    "key": "confirmed",
+    "kind": "email",
+    "module_key": "scheduler",
+    "title": "Booking confirmed",
+    "body": {
+      "subject": "Your callout is booked for {date}",
+      "body": "Hello {name},\n\nYour callout is booked for {date} at {time}. Use the link below to add it to your calendar, or to change the time.\n\nPlease be at the vehicle at the booked time, or let us know where to find the keys.\n\n{company}"
+    }
+  },
+  {
+    "key": "no_show",
+    "kind": "email",
+    "module_key": "scheduler",
+    "title": "Missed booking",
+    "body": {
+      "subject": "We missed you today",
+      "body": "Hello {name},\n\nWe had your callout booked for {time} today, but we did not see you. We hope everything is all right.\n\nReply to this email and we will find you another time.\n\n{company}"
+    }
+  },
+  {
+    "key": "recall",
+    "kind": "email",
+    "module_key": "scheduler",
+    "title": "Time to book again",
+    "body": {
+      "subject": "Time to book your next {service}",
+      "body": "Hello {name},\n\nIt is time to book your next {service}. A quick check before a long trip can save you a breakdown.\n\nPick a time that suits you here: {link}\n\n{company}"
+    }
+  },
+  {
+    "key": "reminder",
+    "kind": "email",
+    "module_key": "scheduler",
+    "title": "Appointment reminder email",
+    "body": {
+      "subject": "Reminder: {service} on {date}",
+      "body": "Hello {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nPlease be at the vehicle at the booked time. If you need to change or cancel, please reply to this email.\n\n{company}"
+    }
+  },
+  {
+    "key": "reminder_24h",
+    "kind": "sms",
+    "module_key": "scheduler",
+    "title": "Reminder 24 hours before",
+    "body": {
+      "body": "{company}: your callout is tomorrow at {time}. Reply C to confirm or R to rearrange."
+    }
+  },
+  {
+    "key": "reminder_2h",
+    "kind": "sms",
+    "module_key": "scheduler",
+    "title": "Reminder 2 hours before",
+    "body": {
+      "body": "{company}: see you at {time} today for your callout."
+    }
+  },
+  {
+    "key": "send_breakdown_callouts",
+    "kind": "email",
+    "module_key": "crm",
+    "title": "Send: breakdown callout record",
+    "body": {
+      "subject": "Your breakdown callout with {company}",
+      "body": "Hello {name},\n\nHere is our record of your breakdown callout:\n\nMember: {f:member}\nLocation: {f:location}\nDate: {f:callout_date}\nProblem: {f:issue}\nTime to reach you (minutes): {f:response_minutes}\n\nIf anything here looks wrong, reply and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "key": "send_club_fleet_slas",
+    "kind": "email",
+    "module_key": "crm",
+    "title": "Send: club or fleet terms",
+    "body": {
+      "subject": "Our agreed service terms",
+      "body": "Hello {name},\n\nHere are the service terms we have agreed for your members or fleet:\n\nMotor club or fleet: {f:client}\nAttendance target (minutes): {f:attendance_target}\nFree tow limit (km): {f:tow_limit_km}\nPenalties apply: {f:penalty}\nRenewal date: {f:renewal_on}\nJobs each month: {f:jobs_per_month}\n\nIf anything here looks wrong, reply and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "key": "send_location_data_consent",
+    "kind": "email",
+    "module_key": "crm",
+    "title": "Send: location and call recording consent",
+    "body": {
+      "subject": "Your location and call recording choices",
+      "body": "Hello {name},\n\nTo reach you quickly we use your location and may record calls. Here is what you agreed to:\n\nMember: {f:member}\nData: {f:data}\nConsented: {f:consented}\nRecorded on: {f:recorded_on}\nCallouts covered: {f:callouts}\n\nTo change any of this, just reply and we will update it.\n\n{company}"
+    }
+  },
+  {
+    "key": "send_membership_plans",
+    "kind": "email",
+    "module_key": "crm",
+    "title": "Send: membership plan",
+    "body": {
+      "subject": "Your breakdown cover with {company}",
+      "body": "Hello {name},\n\nHere is how your breakdown cover stands:\n\nMember: {f:member}\nPlan: {f:plan}\nRenewal date: {f:renewal_date}\nCallouts used: {f:callouts_used}\n\nIf anything here looks wrong, reply and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "key": "send_recovered_vehicle_custody",
+    "kind": "email",
+    "module_key": "crm",
+    "title": "Send: vehicle held at our yard",
+    "body": {
+      "subject": "Your vehicle at our yard",
+      "body": "Hello {name},\n\nHere are the details of your vehicle and keys while they are with us:\n\nRegistration: {f:registration}\nReason held: {f:reason}\nYard bay: {f:compound_bay}\nKeys held: {f:keys_held}\nReceived on: {f:received_on}\nReleased to: {f:released_to}\nDays in storage: {f:storage_days}\n\nReply to arrange collection, or if any detail looks wrong.\n\n{company}"
+    }
+  },
+  {
+    "key": "send_spill_cleanup",
+    "kind": "email",
+    "module_key": "crm",
+    "title": "Send: spill clean-up record",
+    "body": {
+      "subject": "Fluid spill clean-up record",
+      "body": "Hello {name},\n\nHere is our record of the fluid spill we cleaned up at the scene:\n\nLocation: {f:location}\nFluid: {f:fluid}\nAbsorbent used: {f:absorbent_used}\nReported to highway authority: {f:reported_to_highways}\nCleaned on: {f:cleaned_on}\nLitres: {f:litres}\n\nIf anything here looks wrong, reply and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "key": "send_tow_jobs",
+    "kind": "email",
+    "module_key": "crm",
+    "title": "Send: tow record",
+    "body": {
+      "subject": "Your tow with {company}",
+      "body": "Hello {name},\n\nHere is the record of your vehicle's tow:\n\nRegistration: {f:vehicle_plate}\nTow date: {f:tow_date}\nDistance (km): {f:tow_km}\nTaken to: {f:destination}\nTruck: {f:truck}\n\nIf anything here looks wrong, reply and we will correct it.\n\n{company}"
+    }
+  }
+]

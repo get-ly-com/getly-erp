@@ -1,0 +1,325 @@
+[
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "invoice_sent",
+    "title": "Invoice for HR project work",
+    "body": {
+      "subject": "Invoice {invoice_no} for your HR project",
+      "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached and is due by {due_date}. It covers the HR work we agreed in your project plan for this stage.\n\nYou can pay online with the link below.\n\nThank you for working with {company}."
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "receipt",
+    "title": "Payment received",
+    "body": {
+      "subject": "Payment received, thank you",
+      "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\nThank you. We will carry on with the next stage of your HR project."
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_1",
+    "title": "Friendly payment reminder",
+    "body": {
+      "subject": "Invoice {invoice_no} is due soon",
+      "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If it has already gone through, thank you, and please ignore this."
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_2",
+    "title": "Overdue payment reminder",
+    "body": {
+      "subject": "Invoice {invoice_no} is overdue",
+      "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if something about the project work or the invoice is not right."
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_final",
+    "title": "Final notice before project work stops",
+    "body": {
+      "subject": "Final notice: invoice {invoice_no}",
+      "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will pause work on your HR project and may pass the debt to collection.\n\nPlease reply now if there is a problem."
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "canned",
+    "key": "common",
+    "title": "Quick replies",
+    "body": {
+      "replies": [
+        "Thanks, I am checking this for you now.",
+        "Could you send your company name or project stage so I can find it?",
+        "Sorry about that. Here is what we will do: ...",
+        "Good, that is sorted. Anything else on your HR set-up?"
+      ]
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "canned",
+    "key": "trade_faq",
+    "title": "HR project questions clients ask",
+    "body": {
+      "replies": [
+        "Is this a one-off project or ongoing? A fixed project, with optional monthly support afterwards.",
+        "What does it cost? Projects start from [your starting price], quoted after the review.",
+        "Do we need new HR software? Not always. We can work with what you already have.",
+        "How long does it take? Typically [your timeframe]."
+      ]
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "sms",
+    "key": "auto_reply",
+    "title": "Out-of-hours reply",
+    "body": {
+      "body": "{company}: thanks for your message. We are closed now and will reply about your HR project when we open at {open_time}."
+    }
+  },
+  {
+    "module_key": "contracts",
+    "kind": "email",
+    "key": "renewal_due",
+    "title": "HR support renewal",
+    "body": {
+      "subject": "Your HR support agreement renews on {renewal_date}",
+      "body": "Hello {name},\n\nYour HR support agreement with {company} renews on {renewal_date}. If your headcount, locations or priorities have changed, reply before then and we will update it."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "birthday",
+    "title": "Birthday greeting",
+    "body": {
+      "subject": "Happy birthday from {company}",
+      "body": "Hello {name},\n\nHappy birthday from everyone at {company}. We hope the team spoils you a little today."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "review_ask",
+    "title": "Ask for a review",
+    "body": {
+      "subject": "How did our HR project go?",
+      "body": "Hello {name},\n\nThanks for trusting us with building your HR processes. If you were happy with our work, would you leave a short review? Founders and managers of growing companies read them before choosing a provider, and it helps a small firm like ours a lot.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_absence_tracking",
+    "title": "Send: absence record",
+    "body": {
+      "subject": "Absence record for {f:employee_name}",
+      "body": "Hello {name},\n\nHere is the absence record we have logged:\n\nEmployee: {f:employee_name}\nAbsence type: {f:absence_type}\nReturn-to-work talk done: {f:return_to_work_done}\nDays off: {f:days}\n\nPlease keep this with the employee file. If any of this is wrong, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_contract_changes",
+    "title": "Send: contract change",
+    "body": {
+      "subject": "Contract change for {f:employee}",
+      "body": "Hello {name},\n\nHere are the details of the contract change:\n\nEmployee: {f:employee}\nChange: {f:change}\nLetter issued: {f:letter_issued}\nTakes effect on: {f:effective_on}\nNew salary: {f:new_salary}\n\nPlease check it before the change takes effect. If any of this is wrong, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_right_to_work",
+    "title": "Send: right to work record",
+    "body": {
+      "subject": "Right to work record for {f:employee}",
+      "body": "Hello {name},\n\nHere is the right to work check on file:\n\nEmployee: {f:employee}\nDocument seen: {f:document}\nChecked on: {f:checked_on}\nRecheck due in (months): {f:recheck_months}\n\nPlease put the recheck date in your diary. If any of this is wrong, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "thank_you",
+    "title": "Thank you after the project",
+    "body": {
+      "subject": "Thank you from {company}",
+      "body": "Hello {name},\n\nThank you for working with us on your HR set-up. We hope your managers are finding the new processes easy to follow. If anything is not sticking, reply and we will help."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "trade_welcome",
+    "title": "Welcome, in your words",
+    "body": {
+      "subject": "HR that runs on clear processes, not memory",
+      "body": "Hello {name},\n\nWe work with companies growing past the stage where the founder knows everyone. We build the job structure, review cycle and HR system you need, then hand it over to your team.\n\nWhat you get with us:\n- Roles and pay bands: job descriptions and salary ranges for each level.\n- A review cycle that actually happens: goals, check-ins and review forms on a calendar.\n- HR software set up: records, leave and documents in [your HR system].\n- Manager training: short sessions so every manager follows the same process.\n\nReply any time with a question.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "welcome",
+    "title": "Welcome new client",
+    "body": {
+      "subject": "Welcome to {company}",
+      "body": "Hello {name},\n\nWelcome to {company}. Your HR project starts on {start_date}. Your HR consultant and our service levels are in the attached pack. The first step is a review of what you already have: contracts, policies, roles and records."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "win_back",
+    "title": "Win back a lapsed client",
+    "body": {
+      "subject": "Has your team grown since we last spoke?",
+      "body": "Hello {name},\n\nIt has been a while since we last worked on your HR. If you have taken on more people or new managers, reply and we can check your processes still fit.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "sms",
+    "key": "thank_you_sms",
+    "title": "Thank-you text",
+    "body": {
+      "body": "{company}: thanks for working with us on your HR, {name}. Text here with any people questions."
+    }
+  },
+  {
+    "module_key": "discovery",
+    "kind": "email",
+    "key": "first_touch",
+    "title": "First touch to a lead",
+    "body": {
+      "subject": "HR processes for a growing {lead_company}",
+      "body": "Hello {name},\n\nI noticed {reason}. {company} sets up job roles, pay bands, reviews and HR systems for growing companies, then hands them over to your team. Would a short call this week be useful?"
+    }
+  },
+  {
+    "module_key": "discovery",
+    "kind": "email",
+    "key": "follow_up",
+    "title": "Lead follow-up",
+    "body": {
+      "subject": "Following up on your HR set-up",
+      "body": "Hello {name},\n\nJust following up on my last note about your HR set-up. If now is not the right time, reply and I will check back later."
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "email",
+    "key": "newsletter",
+    "title": "Monthly newsletter",
+    "body": {
+      "subject": "HR notes from {company} this month",
+      "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf you want to talk through any of it for your team, reply and we will set up a call."
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "email",
+    "key": "offer",
+    "title": "Seasonal offer",
+    "body": {
+      "subject": "{offer_title} at {company}",
+      "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply if you would like to talk about your HR set-up."
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "sms",
+    "key": "offer_sms",
+    "title": "Offer text",
+    "body": {
+      "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+    }
+  },
+  {
+    "module_key": "revenue",
+    "kind": "email",
+    "key": "quote_follow",
+    "title": "Proposal follow-up",
+    "body": {
+      "subject": "Any questions about your HR project proposal?",
+      "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. If the scope or the timing has changed, tell me and I will adjust it."
+    }
+  },
+  {
+    "module_key": "revenue",
+    "kind": "email",
+    "key": "quote_sent",
+    "title": "Proposal sent",
+    "body": {
+      "subject": "Your HR project proposal from {company}",
+      "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} is attached and is valid until {valid_until}. Reply or click accept and we will book your review session."
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "confirmed",
+    "title": "Review session confirmed",
+    "body": {
+      "subject": "Your review session is booked for {date}",
+      "body": "Hello {name},\n\nYour review session is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\nHave your current contracts, handbook and org chart to hand if you can."
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "no_show",
+    "title": "Missed call",
+    "body": {
+      "subject": "Sorry we missed you today",
+      "body": "Hello {name},\n\nWe had a review session booked with you at {time} today. Would you like to pick another time?"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "recall",
+    "title": "Time to book again",
+    "body": {
+      "subject": "Time to book your next {service}",
+      "body": "Dear {name},\n\nIt is time to book your next {service}, so we can check your HR processes still fit your team. Pick a time that suits you here: {link}\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "reminder",
+    "title": "Appointment reminder email",
+    "body": {
+      "subject": "Reminder: {service} on {date}",
+      "body": "Dear {name},\n\nThis is a reminder of your {service} with us on {date} at {time}.\n\nIf your diary has changed, reply to this email and we will move it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "sms",
+    "key": "reminder_24h",
+    "title": "Reminder 24 hours before",
+    "body": {
+      "body": "{company}: reminder, your review session is tomorrow at {time}. Reply C to confirm or R to rearrange."
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "sms",
+    "key": "reminder_2h",
+    "title": "Reminder 2 hours before",
+    "body": {
+      "body": "{company}: speak to you at {time} today for your review session."
+    }
+  }
+]

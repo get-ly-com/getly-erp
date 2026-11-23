@@ -1,0 +1,385 @@
+[
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "invoice_sent",
+    "title": "Invoice for your search",
+    "body": {
+      "subject": "Invoice {invoice_no} for your executive search",
+      "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached and is due by {due_date}. It is the stage fee for your search, as set out in our mandate.\n\nYou can pay online with the link below.\n\nThank you for working with {company}."
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "receipt",
+    "title": "Payment received",
+    "body": {
+      "subject": "Payment received, thank you",
+      "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\nThank you. We will keep you updated on the search as it moves forward."
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_1",
+    "title": "Friendly payment reminder",
+    "body": {
+      "subject": "Invoice {invoice_no} is due soon",
+      "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If it has already gone through, thank you, and please ignore this."
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_2",
+    "title": "Overdue payment reminder",
+    "body": {
+      "subject": "Invoice {invoice_no} is overdue",
+      "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if something about the search or the invoice is not right."
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_final",
+    "title": "Final notice before the search pauses",
+    "body": {
+      "subject": "Final notice: invoice {invoice_no}",
+      "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will stop all candidate approaches on your search and may pass the debt to collection.\n\nPlease reply now if there is a problem."
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "canned",
+    "key": "common",
+    "title": "Quick replies",
+    "body": {
+      "replies": [
+        "Thanks, I am checking this for you now.",
+        "Could you send the mandate name or position title so I can find it?",
+        "Sorry about that. Here is what we will do: ...",
+        "Good, that is sorted. Is there anything else on the search?"
+      ]
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "canned",
+    "key": "trade_faq",
+    "title": "Executive search questions clients ask",
+    "body": {
+      "replies": [
+        "How is the fee set? Usually a share of the first-year package, paid in stages: [your fee terms].",
+        "How long does a search take? Typically [your timeframe] from briefing to accepted offer.",
+        "Do you guarantee the hire? If the appointment ends early we offer [your replacement terms].",
+        "Which sectors do you cover? [Your sectors]."
+      ]
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "sms",
+    "key": "auto_reply",
+    "title": "Out-of-hours reply",
+    "body": {
+      "body": "{company}: thanks for your message. We are closed now and will reply about your search when we open at {open_time}."
+    }
+  },
+  {
+    "module_key": "contracts",
+    "kind": "email",
+    "key": "renewal_due",
+    "title": "Search agreement renewal",
+    "body": {
+      "subject": "Your search agreement renews on {renewal_date}",
+      "body": "Hello {name},\n\nYour search agreement with {company} renews on {renewal_date}. If your leadership hiring plans or board contacts have changed, reply before then and we will update it."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "birthday",
+    "title": "Birthday greeting",
+    "body": {
+      "subject": "Happy birthday from {company}",
+      "body": "Hello {name},\n\nHappy birthday from everyone at {company}. We hope you get a quiet day away from the boardroom."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "review_ask",
+    "title": "Ask for a review",
+    "body": {
+      "subject": "How did we do on your search?",
+      "body": "Hello {name},\n\nThanks for trusting us with such an important appointment. If you were happy with our work, would you leave a short review? Boards and owners read them before choosing a provider, and it helps a small firm like ours a lot.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_background_checks",
+    "title": "Send: background check result",
+    "body": {
+      "subject": "Background checks for {f:candidate}",
+      "body": "Hello {name},\n\nThe background checks on your preferred candidate are complete:\n\nCandidate: {f:candidate}\nCleared: {f:cleared}\nChecks run: {f:checks}\nIssues found: {f:issues}\n\nPlease keep this confidential. Reply if you want to talk through any point before the offer.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_candidate_data_consent",
+    "title": "Send: candidate data record",
+    "body": {
+      "subject": "How we hold candidate data on your search",
+      "body": "Hello {name},\n\nHere is the record of how we hold candidate data for your search:\n\nData set: {f:dataset}\nLawful basis: {f:lawful_basis}\nImpact assessment done: {f:dpia_done}\nAny breach reported: {f:breach_reported}\nRecords held: {f:records_held}\nKept for (months): {f:retention_months}\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_candidate_dsar_log",
+    "title": "Send: data request update",
+    "body": {
+      "subject": "Your data request with {company}",
+      "body": "Hello {name},\n\nHere is where your request about your personal data stands:\n\nName: {f:executive}\nRequest: {f:request}\nReceived on: {f:received_on}\nInterview notes disclosed: {f:notes_disclosed}\nClosed on: {f:closed_on}\nDocuments reviewed: {f:documents}\n\nIf anything here is not right, reply to this email and we will look again.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_candidate_meetings",
+    "title": "Send: candidate meeting",
+    "body": {
+      "subject": "Meeting arranged with {f:candidate}",
+      "body": "Hello {name},\n\nHere are the details of the candidate meeting we have arranged:\n\nCandidate: {f:candidate}\nMeeting on: {f:meeting_on}\nType: {f:type}\nLocation: {f:location}\nLength (hours): {f:hours}\n\nPlease keep the candidate's name confidential. If the time no longer works, reply and we will move it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_fee_stages",
+    "title": "Send: fee stage",
+    "body": {
+      "subject": "Search fee stage: {f:stage}",
+      "body": "Hello {name},\n\nYour search has reached the next fee stage:\n\nMandate: {f:mandate}\nStage: {f:stage}\nInvoiced on: {f:invoiced_on}\nAmount: {f:amount}\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_longlist_shortlist",
+    "title": "Send: longlist or shortlist entry",
+    "body": {
+      "subject": "Your search list: {f:candidate_name}",
+      "body": "Hello {name},\n\nHere is a candidate on your search list:\n\nCandidate: {f:candidate_name}\nCurrent employer: {f:current_employer}\nList: {f:list}\nCurrent package: {f:compensation}\n\nThis is shared in confidence. Reply with your view and we will take it into the next round of conversations.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_referencing",
+    "title": "Send: referencing summary",
+    "body": {
+      "subject": "References for {f:candidate_name}",
+      "body": "Hello {name},\n\nWe have finished referencing. Here is the summary:\n\nCandidate: {f:candidate_name}\nConcerns raised: {f:concerns}\nReferees spoken to: {f:referees_contacted}\nSummary: {f:summary}\n\nReply if you would like to go through the full notes on a call.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_search_mandates",
+    "title": "Send: search mandate",
+    "body": {
+      "subject": "Your search mandate with {company}",
+      "body": "Hello {name},\n\nHere is the mandate we are working to:\n\nPosition: {f:position}\nTarget close: {f:target_close}\nRetainer fee: {f:retainer_fee}\nStages billed so far: {f:stages_billed}\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_target_company_map",
+    "title": "Send: target company map entry",
+    "body": {
+      "subject": "Target company update: {f:target_company}",
+      "body": "Hello {name},\n\nHere is where we are with one of the target companies on your search:\n\nTarget company: {f:target_company}\nOff limits: {f:off_limits}\nExecutives identified: {f:executives_identified}\nApproached so far: {f:approached}\n\nIf a company should be added or taken off the list, reply and we will change it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "thank_you",
+    "title": "Thank you after an appointment",
+    "body": {
+      "subject": "Thank you from {company}",
+      "body": "Hello {name},\n\nThank you for trusting us with this appointment. We will stay in touch with you and your new leader over the first months. If anything is not working out, reply and we will talk it through."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "trade_welcome",
+    "title": "Welcome, in your words",
+    "body": {
+      "subject": "The right leader for the role, found quietly",
+      "body": "Hello {name},\n\nWe work with boards and owners hiring a director or C-level executive. We approach people who are not on job boards and bring you a researched shortlist, in confidence.\n\nWhat you get with us:\n- A brief built with you: we agree the role, the outcomes and the culture before we search.\n- A direct approach: we map the market and contact people one by one.\n- Proper assessment: structured interviews and referencing before anyone reaches you.\n- Confidential throughout: your company stays unnamed until a candidate is screened.\n- Support to offer and start: we help with offer talks and stay in touch after the start date.\n\nReply any time with a question.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "welcome",
+    "title": "Welcome new client",
+    "body": {
+      "subject": "Welcome to {company}",
+      "body": "Hello {name},\n\nWelcome to {company}. Your search starts on {start_date}. Your lead consultant and our service levels are in the attached pack. The first step is a briefing meeting to agree the role, the outcomes and the people we must not approach."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "win_back",
+    "title": "Win back a lapsed client",
+    "body": {
+      "subject": "A leadership role coming up?",
+      "body": "Hello {name},\n\nIt has been a while since we last ran a search for you. If a senior appointment is on the horizon, even a year out, reply and we can talk through the market in confidence.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "sms",
+    "key": "thank_you_sms",
+    "title": "Thank-you text",
+    "body": {
+      "body": "{company}: thank you for trusting us with your search, {name}. Text here any time."
+    }
+  },
+  {
+    "module_key": "discovery",
+    "kind": "email",
+    "key": "first_touch",
+    "title": "First touch to a lead",
+    "body": {
+      "subject": "A leadership hire at {lead_company}",
+      "body": "Hello {name},\n\nI noticed {reason}. {company} finds directors and C-level leaders by approaching people who are not looking, in confidence. Would a short call this week be useful?"
+    }
+  },
+  {
+    "module_key": "discovery",
+    "kind": "email",
+    "key": "follow_up",
+    "title": "Lead follow-up",
+    "body": {
+      "subject": "Following up on your leadership hiring",
+      "body": "Hello {name},\n\nJust following up on my last note about your leadership hiring. If now is not the right time, reply and I will check back later."
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "email",
+    "key": "newsletter",
+    "title": "Monthly newsletter",
+    "body": {
+      "subject": "Leadership market notes from {company}",
+      "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf you are planning a senior hire, reply and we can talk it through in confidence."
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "email",
+    "key": "offer",
+    "title": "Seasonal offer",
+    "body": {
+      "subject": "{offer_title} at {company}",
+      "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply if you would like to talk about a search."
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "sms",
+    "key": "offer_sms",
+    "title": "Offer text",
+    "body": {
+      "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+    }
+  },
+  {
+    "module_key": "revenue",
+    "kind": "email",
+    "key": "quote_follow",
+    "title": "Proposal follow-up",
+    "body": {
+      "subject": "Any questions about your search proposal?",
+      "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. If the role, the scope or the timing has changed, tell me and I will adjust it."
+    }
+  },
+  {
+    "module_key": "revenue",
+    "kind": "email",
+    "key": "quote_sent",
+    "title": "Proposal sent",
+    "body": {
+      "subject": "Your search proposal from {company}",
+      "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} is attached and is valid until {valid_until}. Reply or click accept and we will book the briefing meeting."
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "confirmed",
+    "title": "Search briefing confirmed",
+    "body": {
+      "subject": "Your search briefing is booked for {date}",
+      "body": "Hello {name},\n\nYour search briefing is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\nWe will cover the role, the outcomes you need and any companies that are off limits."
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "no_show",
+    "title": "Missed call",
+    "body": {
+      "subject": "Sorry we missed you today",
+      "body": "Hello {name},\n\nWe had a search briefing booked with you at {time} today. Would you like to pick another time?"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "recall",
+    "title": "Time to book again",
+    "body": {
+      "subject": "Time to book your next {service}",
+      "body": "Dear {name},\n\nIt is time to book your next {service}, so we can review the search and agree the next steps. Pick a time that suits you here: {link}\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "reminder",
+    "title": "Appointment reminder email",
+    "body": {
+      "subject": "Reminder: {service} on {date}",
+      "body": "Dear {name},\n\nThis is a reminder of your {service} with us on {date} at {time}.\n\nIf your diary has changed, reply to this email and we will move it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "sms",
+    "key": "reminder_24h",
+    "title": "Reminder 24 hours before",
+    "body": {
+      "body": "{company}: reminder, your search briefing is tomorrow at {time}. Reply C to confirm or R to rearrange."
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "sms",
+    "key": "reminder_2h",
+    "title": "Reminder 2 hours before",
+    "body": {
+      "body": "{company}: speak to you at {time} today for your search briefing."
+    }
+  }
+]

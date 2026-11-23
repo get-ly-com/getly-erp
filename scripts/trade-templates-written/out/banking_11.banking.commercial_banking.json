@@ -1,0 +1,383 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for account and facility fees",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, covering account and facility fees. It is due on {due_date}.\n\nYou can pay online with the link below. If anything on it looks wrong, reply and your relationship manager will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no} for account and facility fees. Your balance with us is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Fee invoice reminder",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total}, covering account and facility fees, is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Fee invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if you think the account and facility fees on it are wrong so your relationship manager can look into it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice on unpaid fees",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have still not received payment for invoice {invoice_no} ({total}) for account and facility fees. Unless it is paid within 7 days, we may pause the service and pass the debt to collection.\n\nIf there is a problem, reply now and your relationship manager will talk it through with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking your business accounts now and will come back to you shortly.",
+    "Could you send your account or facility reference so I can look into it? Please never send your password, PIN or one-time codes.",
+    "Sorry for the trouble. Here is what we will do next: [steps].",
+    "Glad that is sorted. Is there anything else on your business accounts I can help with?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Do I have to move all my banking to you? No. Many businesses start with one account or one facility. We talk through what makes sense first.",
+    "What size of business do you bank? Most of our clients have [your turnover range]. If you are outside that, we will tell you plainly.",
+    "Does booking a call mean I have to switch? No. The call covers your accounts, lending and payments. You decide afterwards whether a move makes sense.",
+    "When will a business banker call me? A named relationship manager contacts you [within 1 working day] to fix a time. If a facility or payment issue is urgent, say so in your message."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our business banking team is closed now and will reply when we open at {open_time}. Never share PINs or codes by text."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Facility agreement renewal coming up",
+  "body": {
+   "subject": "Your facility agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour facility agreement with {company} renews on {renewal_date}. If you would like to change anything before then, reply and your relationship manager will go through it with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a very happy birthday. We hope you have a good day.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for feedback",
+  "body": {
+   "subject": "How did we do?",
+   "body": "Hello {name},\n\nWould you take a minute to tell us about your business banking with us? Honest feedback, good or bad, helps us improve and helps other business clients decide.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_aml_alerts",
+  "title": "AML alert summary",
+  "body": {
+   "subject": "AML alert {f:alert_ref}: summary from {company}",
+   "body": "Hello {name},\n\nHere is the summary of the AML alert for your file.\n\nAlert reference: {f:alert_ref}\nScenario: {f:scenario}\nOutcome: {f:outcome}\nRaised on: {f:raised}\nAmount: {f:amount}\n\nIf any detail needs correcting, reply and the compliance team will update the record.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_covenant_monitoring",
+  "title": "Covenant test results",
+  "body": {
+   "subject": "Your covenant test results from {company}",
+   "body": "Hello {name},\n\nHere are the results of the latest covenant test on your facility.\n\nBorrower: {f:borrower}\nBreach: {f:breach}\nTested on: {f:tested}\nDSCR: {f:dscr}\nGearing ratio: {f:leverage_ratio}\n\nIf a figure looks wrong, or you expect a breach next quarter, reply and your relationship manager will talk it through with you early.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_credit_committee_minutes",
+  "title": "Credit committee outcome",
+  "body": {
+   "subject": "Credit committee outcome for {f:borrower}",
+   "body": "Hello {name},\n\nOur credit committee has reviewed your facility request. Here is the outcome.\n\nBorrower: {f:borrower}\nRisk grade: {f:risk_grade}\nMeeting date: {f:meeting}\nApproved limit: {f:approved_limit}\nConditions: {f:conditions}\n\nYour relationship manager will go through the conditions with you before anything is signed. Reply if any detail is wrong.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_guarantor_credit_search_consent",
+  "title": "Guarantor credit search record",
+  "body": {
+   "subject": "Record of your credit search consent",
+   "body": "Hello {name},\n\nThis confirms the credit search consent you gave as part of the facility application.\n\nBorrower: {f:borrower}\nParty searched: {f:searched_party}\nCredit reference agency: {f:bureau}\nSearch type: {f:search_type}\nFair processing notice given: {f:fair_processing_notice}\nConsent captured on: {f:consent_date}\nSearches run: {f:searches}\n\nIf you did not give this consent, or a detail is wrong, reply straight away and we will look into it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_large_exposures",
+  "title": "Large exposure report",
+  "body": {
+   "subject": "Large exposure report: {f:group}",
+   "body": "Hello {name},\n\nHere is the large exposure report for the connected group below.\n\nConnected group: {f:group}\nLimit breach: {f:limit_breach}\nReported on: {f:reported}\nExposure: {f:exposure}\nPercent of capital: {f:pct_capital}\n\nIf the group structure or any figure is wrong, reply and risk will correct the report.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_loan_applications",
+  "title": "Loan application update",
+  "body": {
+   "subject": "Update on your loan application",
+   "body": "Hello {name},\n\nHere is where your loan application stands.\n\nApplicant: {f:applicant}\nFacility: {f:facility}\nCollateral: {f:collateral}\nStatus: {f:status}\nApplied on: {f:applied}\nAmount requested: {f:amount_requested}\n\nYour relationship manager will contact you about next steps. Reply if any detail is wrong.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_loan_loss_provisions",
+  "title": "Loan loss provision record",
+  "body": {
+   "subject": "Loan loss provision for {f:month}",
+   "body": "Hello {name},\n\nHere is the provision record for the facility below.\n\nFacility: {f:facility}\nIFRS stage: {f:stage}\nMonth: {f:month}\nExposure: {f:exposure}\nProvision: {f:provision}\n\nIf anything here is wrong, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for banking your business with us. If anything did not go as you expected, reply and your relationship manager will look into it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in our words",
+  "body": {
+   "subject": "Business banking with a banker who knows you",
+   "body": "Hello {name},\n\nThank you for your interest in {company}. We bank established businesses that want accounts, overdrafts and lending in one place, looked after by one relationship manager.\n\nWhat that means for you:\n- One named contact who learns your cash cycle and seasonal peaks.\n- Lending talked through early, before payroll is due, not after.\n- Payroll, collections and currency accounts set up around how money really moves in your business.\n\nBook a call with a relationship manager when it suits you. There is no obligation.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome: business account open",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nWelcome to {company}. Your business account is now open. Your relationship manager will be in touch to set up payments, payroll and any lending you need.\n\nPlease keep your login details private. We will never ask for your password, PIN or one-time codes.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Get back in touch",
+  "body": {
+   "subject": "It has been a while, {name}",
+   "body": "Hello {name},\n\nIt has been a while since we last spoke about your business banking. If your needs have changed, your relationship manager would be glad to talk them through. Reply to this email to arrange a time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you, {name}, for banking your business with us. Reply here if you need anything. We never ask for PINs or codes."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First note to a prospect",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. We help established businesses with accounts, overdrafts and lending, with one named relationship manager. Would a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Prospect follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nI am following up on my last note. If now is not the right time, reply and say when would suit, and I will check back then.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "finance",
+  "kind": "sms",
+  "key": "instalment",
+  "title": "Loan repayment reminder",
+  "body": {
+   "body": "{company}: your loan repayment of {amount} is due on {due_date}. Please make sure the funds are in your account by then."
+  }
+ },
+ {
+  "module_key": "finance",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Dividend paid",
+  "body": {
+   "body": "{company}: the dividend of {rate} on your shares has been paid into your account."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly update",
+  "body": {
+   "subject": "This month at {company}",
+   "body": "Hello {name},\n\nHere is what changed at {company} this month for business clients: {news}.\n\nReply if you would like to talk any of it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Limited-time offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends on {end_date}. Eligibility and terms apply: [link to terms]. Reply if you have questions.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Terms apply. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Facility proposal follow-up",
+  "body": {
+   "subject": "Any questions about your facility proposal?",
+   "body": "Hello {name},\n\nI wanted to check whether you have any questions about facility proposal {quote_no}. If it does not quite fit what you need, reply and we can look at it again.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Facility proposal sent",
+  "body": {
+   "subject": "Your facility proposal from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Your facility proposal {quote_no} for {total} is attached and is valid until {valid_until}. Reply or click accept to go ahead, or ask us to change anything first.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Banking review confirmed",
+  "body": {
+   "subject": "Your banking review is booked for {date}",
+   "body": "Hello {name},\n\nYour meeting with your relationship manager is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed banking review",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had you booked for a banking review at {time} today, but did not see you. Would you like to book another time? Reply and we will find one.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. A regular review keeps your facilities in step with your cash flow. Pick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Banking review reminder",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please bring your latest management accounts if you have them.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder of your banking review tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today for your banking review."
+  }
+ }
+]

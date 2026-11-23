@@ -1,0 +1,334 @@
+[
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "invoice_sent",
+    "title": "Invoice for your pork order",
+    "body": {
+      "subject": "Invoice {invoice_no} from {company}",
+      "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, for your pork order. It is due on {due_date}.\n\nYou can pay online with the link below. If anything on it looks wrong, reply and we will check it.\n\nThank you,\n{company}"
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "receipt",
+    "title": "Payment received",
+    "body": {
+      "subject": "Payment received, thank you",
+      "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no} for your pork order. Your balance with us is now {balance}.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_1",
+    "title": "Friendly payment reminder",
+    "body": {
+      "subject": "Reminder: invoice {invoice_no} is due",
+      "body": "Hello {name},\n\nJust a reminder that invoice {invoice_no} for {total}, for your pork order, is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_2",
+    "title": "Invoice overdue",
+    "body": {
+      "subject": "Invoice {invoice_no} is now overdue",
+      "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if there is a problem with the invoice so we can sort it out.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_final",
+    "title": "Final notice before collection",
+    "body": {
+      "subject": "Final notice: invoice {invoice_no}",
+      "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days, we will hold any further boxes and sales and may pass the debt to a collection agency.\n\nIf there is a problem, reply today and we will talk it through.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "canned",
+    "key": "common",
+    "title": "Saved replies",
+    "body": {
+      "replies": [
+        "Thanks, I am checking this with the farm now.",
+        "Could you send your order or invoice number so I can look it up?",
+        "Sorry about that. Here is what we will do: [what happens next].",
+        "Good, that is sorted. Anything else?"
+      ]
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "canned",
+    "key": "trade_faq",
+    "title": "Common questions",
+    "body": {
+      "replies": [
+        "How much does it cost? [Your prices per box, per kilo or per weaner].",
+        "When is the next batch? [Your next batch date].",
+        "Do I need to register to keep pigs? In many countries, yes. Check with [your local authority].",
+        "Do you deliver? Within [your area].",
+        "Can I choose my cuts? Yes, within what each pig gives."
+      ]
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "sms",
+    "key": "auto_reply",
+    "title": "Out-of-hours reply",
+    "body": {
+      "body": "{company}: thanks for your message. We are with the pigs at the moment and will reply when we open at {open_time}."
+    }
+  },
+  {
+    "module_key": "contracts",
+    "kind": "email",
+    "key": "renewal_due",
+    "title": "Agreement renewal coming up",
+    "body": {
+      "subject": "Your agreement renews on {renewal_date}",
+      "body": "Hello {name},\n\nYour pig supply agreement with {company} renews on {renewal_date}. If you want to change numbers, box sizes or dates before then, reply to this email and we will update it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "birthday",
+    "title": "Birthday greeting",
+    "body": {
+      "subject": "Happy birthday from {company}",
+      "body": "Hello {name},\n\nHappy birthday from all of us at {company}. We hope it includes a bacon sandwich."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "review_ask",
+    "title": "Ask for a review",
+    "body": {
+      "subject": "How was your pork order?",
+      "body": "Hello {name},\n\nCould you spare a minute to write a short review of your pork or weaners? It helps other pork buyers and smallholders decide, and it means a lot to a small business like {company}.\n\nThank you."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_abattoir_condemnations",
+    "title": "Abattoir condemnation report",
+    "body": {
+      "subject": "Abattoir condemnations on your pigs from {company}",
+      "body": "Hello {name},\n\nHere are the details of the pigs condemned at the abattoir:\n\nConsignment: {f:consignment}\nAbattoir: {f:abattoir}\nReason: {f:reason}\nDate: {f:dated}\nPigs affected: {f:pigs_condemned}\nDeduction: {f:deduction}\n\nPlease check these details. If anything is wrong, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_pig_supply_contracts",
+    "title": "Pig supply contract",
+    "body": {
+      "subject": "Your pig supply contract from {company}",
+      "body": "Hello {name},\n\nHere is a summary of the pig supply contract we hold:\n\nProcessor or buyer: {f:buyer}\nType of contract: {f:contract_type}\nPigs per week: {f:pigs_contracted}\nStarts: {f:starts_on}\nExpires: {f:expires_on}\nMain terms: {f:key_terms}\nNotice period: {f:notice}\nPricing grid: {f:grid}\n\nPlease check these details. If anything is wrong, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "thank_you",
+    "title": "Thank you for your pork order",
+    "body": {
+      "subject": "Thank you from {company}",
+      "body": "Hello {name},\n\nThank you for your pork order. We hope the pork cooked well, or the weaners are settling in. If anything is not as you expected, reply and tell us.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "trade_welcome",
+    "title": "Welcome, in our words",
+    "body": {
+      "subject": "Pork with real flavour, from pigs you can see",
+      "body": "Hello {name},\n\nWe sell pork to families and weaners to smallholders. Reserve a box, a half pig or weaners from our next batch.\n\nWhat you get from us:\n- Pigs kept [your system]: reared [your system and breed], and we are happy to show you.\n- Butchered to order: chops, joints, belly, sausages and bacon, packed and labelled.\n- Healthy weaners: weaned at [your weaning age], with their health history shared.\n- Box sizes for any freezer: from small boxes to half pigs.\n\nReply to reserve or ask a question.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "welcome",
+    "title": "Welcome new customer",
+    "body": {
+      "subject": "Welcome to {company}",
+      "body": "Hello {name},\n\nThank you for buying from {company}. Every pork box is labelled with its batch, and every weaner comes with its health history, so you can trace it back to our farm. Reply with any questions."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "win_back",
+    "title": "Win back a lapsed customer",
+    "body": {
+      "subject": "It has been a while, from {company}",
+      "body": "Hello {name},\n\nIt has been a while since your last pork order with {company}. We have a new batch of pork and weaners coming. Reply if you would like us to put something aside for you."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "sms",
+    "key": "pack_message",
+    "title": "Delivery day text",
+    "body": {
+      "body": "{company}: your pork box comes {day}. Please have freezer space ready. Reply if the day does not suit."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "sms",
+    "key": "thank_you_sms",
+    "title": "Thank-you text",
+    "body": {
+      "body": "{company}: thanks for your pork order, {name}. Reply here if you need anything."
+    }
+  },
+  {
+    "module_key": "discovery",
+    "kind": "email",
+    "key": "first_touch",
+    "title": "First note to a lead",
+    "body": {
+      "subject": "A quick idea for {lead_company}",
+      "body": "Hello {name},\n\nI noticed {reason}. At {company} we sell pork boxes, half pigs and weaners from our own farm. Would a short call this week be useful to see if we can help {lead_company}?"
+    }
+  },
+  {
+    "module_key": "discovery",
+    "kind": "email",
+    "key": "follow_up",
+    "title": "Lead follow-up",
+    "body": {
+      "subject": "Following up",
+      "body": "Hello {name},\n\nJust following up on my note about pork and weaners from our farm. If now is not the right time, reply and I will check back later."
+    }
+  },
+  {
+    "module_key": "field",
+    "kind": "sms",
+    "key": "harvest",
+    "title": "Ready to send",
+    "body": {
+      "body": "{company}: your pork is butchered and packed. It will be with you on {eta}."
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "email",
+    "key": "newsletter",
+    "title": "Monthly newsletter",
+    "body": {
+      "subject": "News from {company} this month",
+      "body": "Hello {name},\n\nHere is the latest on the farm at {company}: {news}.\n\nThanks for reading."
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "email",
+    "key": "offer",
+    "title": "Seasonal offer",
+    "body": {
+      "subject": "{offer_title} at {company}",
+      "body": "Hello {name},\n\n{offer_text}\n\nReply to reserve before the batch is gone. The offer ends {end_date}."
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "sms",
+    "key": "offer_sms",
+    "title": "Offer text",
+    "body": {
+      "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+    }
+  },
+  {
+    "module_key": "revenue",
+    "kind": "email",
+    "key": "quote_follow",
+    "title": "Quote follow-up",
+    "body": {
+      "subject": "Any questions about your quote?",
+      "body": "Hello {name},\n\nDid you have any questions about quote {quote_no} for your pork or weaners? We can change box size, cuts or numbers to suit you."
+    }
+  },
+  {
+    "module_key": "revenue",
+    "kind": "email",
+    "key": "quote_sent",
+    "title": "Quote sent",
+    "body": {
+      "subject": "Your quote from {company}",
+      "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for your pork or weaners comes to {total} and is valid until {valid_until}. Reply or click accept to go ahead.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "confirmed",
+    "title": "Collection confirmed",
+    "body": {
+      "subject": "Your collection is booked for {date}",
+      "body": "Hello {name},\n\nYour collection is booked for {date} at {time}. Bring a cool box for pork, or a suitable trailer for weaners.\n\nAdd it to your calendar with the link below, and use the same link if you need to change it."
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "no_show",
+    "title": "Missed collection",
+    "body": {
+      "subject": "We missed you today",
+      "body": "Hello {name},\n\nWe had your collection down for {time} today but did not see you. Would you like to book another time?"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "recall",
+    "title": "Time to book again",
+    "body": {
+      "subject": "Time to book your next {service}",
+      "body": "Dear {name},\n\nIt is time to book your next {service}. Our next batch is ready to reserve. Pick a time that suits you here: {link}\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "reminder",
+    "title": "Reminder email",
+    "body": {
+      "subject": "Reminder: {service} on {date}",
+      "body": "Dear {name},\n\nA reminder of your {service} on {date} at {time}. Bring a cool box for pork, or a suitable trailer for weaners.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "sms",
+    "key": "reminder_24h",
+    "title": "Reminder the day before",
+    "body": {
+      "body": "{company}: your collection is tomorrow at {time}. Reply C to confirm or R to rearrange."
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "sms",
+    "key": "reminder_2h",
+    "title": "Reminder on the day",
+    "body": {
+      "body": "{company}: see you at {time} today for your collection."
+    }
+  }
+]

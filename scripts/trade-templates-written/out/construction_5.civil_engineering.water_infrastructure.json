@@ -1,0 +1,341 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for water works",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total} for the water works. It is due on {due_date}.\n\nYou can pay online with the link below. If any line does not match what was agreed or measured, reply and we will check it.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no} for the water works. Your balance with us is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total}, for the water works, is due on {due_date}. If it is already paid, thank you, please ignore this. If it is waiting for sign-off, tell us who to send it to.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please arrange payment today, or reply if any quantity or item on the invoice needs checking so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}) for the water works. If it is not paid within 7 days we will pause further work on the scheme and may pass the debt to collection.\n\nIf you dispute any part of it, reply now so we can resolve it first.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this with our site manager now.",
+    "Could you send your contract or job reference so I can find the right scheme?",
+    "Sorry for the trouble. Here is what we will do on the scheme: ...",
+    "Good, that is sorted. Is there anything else on the water works?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Are your staff trained for drinking water work? Yes. Our team holds [your qualifications] for clean water work.",
+    "Do you build wastewater assets too? Yes, including pumping stations and sewers.",
+    "Can you work in the highway? Yes, with the permits and traffic management in place.",
+    "Who do you work for? Water companies and developers across [your area]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. The office is closed now and we will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Framework agreement renewal",
+  "body": {
+   "subject": "Your framework agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour framework agreement with {company} renews on {renewal_date}. If you want to change the scope, the contacts or anything else before then, reply and we will go through it with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company}, from the office to the mains crew, wishes you a happy birthday. Thank you for working with us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How did we do on the mains works?",
+   "body": "Hello {name},\n\nNow that the new mains and pumping works is handed over, would you write a short review of {company}? Other water utilities and developers read them when they choose a contractor, and it helps us a lot.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_mains_laying_subcontracts",
+  "title": "Send: mains laying subcontracts summary",
+  "body": {
+   "subject": "Mains laying subcontracts summary from {company}",
+   "body": "Hello {name},\n\nAs agreed, here is a summary of the mains laying subcontracts we hold on file with you for the water works:\n\nSubcontractor: {f:client}\nContract: {f:contract}\nTotal value: {f:total_value}\nStart date: {f:starts_on}\nEnd date: {f:ends_on}\nNotice period: {f:notice_period}\nLegal reviewed: {f:legal_reviewed}\nSLA terms: {f:sla_terms}\n\nPlease check the dates and notice terms. If anything is wrong, reply and we will correct our records.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after handover",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for choosing us for the new mains and pumping works. We hope the new assets were commissioned as expected and are running well. If anything needs a second look, reply and we will arrange a visit.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "New water assets, with customers kept on supply",
+   "body": "Hello {name},\n\nWe build mains, pumping stations and treatment works for water utilities, councils and developers. Send us your scope and we will return a tender with shutdowns kept as short as possible.\n\nWhat you get with us:\n- Short shutdowns: Connections are planned and rehearsed so supply is off for as little time as possible.\n- Clean water rules followed: Trained staff, and every main tested before it goes into use.\n- Commissioned properly: Pumps, controls and telemetry tested with your operators.\n\nIf you have a question, just reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome a new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for choosing {company} for the new mains and pumping works. Attached are your project lead's details, the programme and how we handle variations.\n\nYour site manager will plan the shutdowns and connections with your operations team before we dig.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past client",
+  "body": {
+   "subject": "It has been a while, from {company}",
+   "body": "Hello {name},\n\nIt has been a while since we last worked together. If you have mains, pumping or treatment work coming up, send us the details and we will price it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for choosing us for the mains works, {name}. Reply here if anything needs a look."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First message to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} delivers mains, pumping stations and treatment works for water utilities and developers. Would a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nFollowing up on my last note about mains, pumping stations and treatment works. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "arrived",
+  "title": "Crew arrived",
+  "body": {
+   "body": "{company}: {technician} has arrived at the site for your mains works."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "done",
+  "title": "Shift finished, rate us",
+  "body": {
+   "body": "{company}: today's work is finished and supply is back on. Thank you, {name}. How did we do? {link}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "on_way",
+  "title": "Crew on the way",
+  "body": {
+   "body": "{company}: our mains crew is on the way and should arrive around {eta}."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf you have mains, pumping or treatment work planned, reply and we will plan the shutdowns early.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply with your scheme details and we will price it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Variation approval",
+  "body": {
+   "body": "{company}: variation {ref} for {amount} on the mains works needs your approval before we carry out that work."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about your quote?",
+   "body": "Hello {name},\n\nDid you have any questions about quote {quote_no} for the water works? If the scope or the shutdown plan needs to change, tell us and we will revise it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking us to price the water works. Quote {quote_no} for {total} is attached and is valid until {valid_until}. It sets out the work, the shutdowns and connections, and the testing before use.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Site visit confirmed",
+  "body": {
+   "subject": "Your site visit is booked for {date}",
+   "body": "Hello {name},\n\nYour site visit is booked for {date} at {time}. Add it to your calendar with the link below. If you need to change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed site visit",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had a site visit booked with you at {time} today, but there was no one to meet us at the site entrance. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service} for your pumping stations and mains. Regular servicing of pumps, valves and telemetry keeps your assets running and spots wear early.\n\nBook a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Visit reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please confirm site access and who from operations will meet us.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder, your site visit is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today for your site visit."
+  }
+ }
+]

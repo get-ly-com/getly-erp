@@ -1,0 +1,415 @@
+[
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "invoice_sent",
+    "title": "Invoice for your recruitment",
+    "body": {
+      "subject": "Invoice {invoice_no} for your recruitment",
+      "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached and is due by {due_date}. It covers the roles we filled for you, as set out in our terms.\n\nYou can pay online with the link below.\n\nThank you for hiring with {company}."
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "receipt",
+    "title": "Payment received",
+    "body": {
+      "subject": "Payment received, thank you",
+      "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\nThank you. We are ready when your next vacancy comes up."
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_1",
+    "title": "Friendly payment reminder",
+    "body": {
+      "subject": "Invoice {invoice_no} is due soon",
+      "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If it has already gone through, thank you, and please ignore this."
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_2",
+    "title": "Overdue payment reminder",
+    "body": {
+      "subject": "Invoice {invoice_no} is overdue",
+      "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if something about the placement or the invoice is not right."
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_final",
+    "title": "Final notice before work stops",
+    "body": {
+      "subject": "Final notice: invoice {invoice_no}",
+      "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will pause work on your open vacancies and may pass the debt to collection.\n\nPlease reply now if there is a problem."
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "canned",
+    "key": "common",
+    "title": "Quick replies",
+    "body": {
+      "replies": [
+        "Thanks, I am checking this for you now.",
+        "Could you send the job title or vacancy reference so I can find it?",
+        "Sorry about that. Here is what we will do: ...",
+        "Good, that is sorted. Is there anything else on your vacancies?"
+      ]
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "canned",
+    "key": "trade_faq",
+    "title": "Recruitment questions clients ask",
+    "body": {
+      "replies": [
+        "What does it cost? We charge [your fee per hire or percentage], and you only pay when someone starts.",
+        "How quickly can you send candidates? Often within [your typical timeframe] of taking your brief.",
+        "Do you check references? Yes. Before anyone starts we carry out [your checks].",
+        "Where do you recruit? We cover [your area]."
+      ]
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "sms",
+    "key": "auto_reply",
+    "title": "Out-of-hours reply",
+    "body": {
+      "body": "{company}: thanks for your message. We are closed now and will reply about your vacancy when we open at {open_time}."
+    }
+  },
+  {
+    "module_key": "contracts",
+    "kind": "email",
+    "key": "renewal_due",
+    "title": "Terms of business renewal",
+    "body": {
+      "subject": "Your recruitment terms renew on {renewal_date}",
+      "body": "Hello {name},\n\nYour terms of business with {company} renew on {renewal_date}. If your hiring plans, roles or contacts have changed, reply before then and we will update the agreement."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "birthday",
+    "title": "Birthday greeting",
+    "body": {
+      "subject": "Happy birthday from {company}",
+      "body": "Hello {name},\n\nHappy birthday from everyone at {company}. We hope your day is free of interviews."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "review_ask",
+    "title": "Ask for a review",
+    "body": {
+      "subject": "How did we do on your hire?",
+      "body": "Hello {name},\n\nThanks for trusting us with your hiring. If you were happy with the candidates we sent, would you leave a short review? Other employers read them before choosing a recruiter, and it helps a small agency like ours a lot.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_agency_licences",
+    "title": "Send: agency licence details",
+    "body": {
+      "subject": "Our recruitment agency licence details",
+      "body": "Hello {name},\n\nAs asked, here are the details of our employment agency licence:\n\nLicence: {f:licence}\nIssued by: {f:authority}\nExpires on: {f:expires}\nBond lodged: {f:bond_lodged}\nLicence fee: {f:fee}\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_candidate_consent",
+    "title": "Send: candidate data consent record",
+    "body": {
+      "subject": "How we hold candidate data: your record",
+      "body": "Hello {name},\n\nHere is the record of how we hold candidate data for you:\n\nData set: {f:dataset}\nLawful basis: {f:lawful_basis}\nImpact assessment done: {f:dpia_done}\nAny breach reported: {f:breach_reported}\nRecords held: {f:records_held}\nKept for (months): {f:retention_months}\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_candidate_erasure_requests",
+    "title": "Send: data access or erasure request",
+    "body": {
+      "subject": "Your data request with {company}",
+      "body": "Hello {name},\n\nHere is where your request about your personal data stands:\n\nCandidate: {f:candidate}\nRequest: {f:request}\nReceived on: {f:received_on}\nRemoved from our ATS and job boards: {f:ats_cleared}\nAnswered on: {f:responded_on}\nRecords found: {f:records_found}\n\nIf anything here is not right, reply to this email and we will look again.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_candidate_pipeline",
+    "title": "Send: candidate progress update",
+    "body": {
+      "subject": "Candidate update from {company}",
+      "body": "Hello {name},\n\nHere is the latest on a candidate for your vacancy:\n\nCandidate: {f:candidate_name}\nStage: {f:stage}\nFound through: {f:source}\nInterviews so far: {f:interviews_held}\n\nReply with any feedback and we will pass it on to the candidate.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_diversity_monitoring",
+    "title": "Send: diversity monitoring summary",
+    "body": {
+      "subject": "Diversity summary for your vacancy",
+      "body": "Hello {name},\n\nHere is the anonymous diversity summary for your vacancy:\n\nVacancy: {f:vacancy}\nApplicants: {f:applicants}\nShortlisted: {f:shortlisted}\nChose not to say: {f:declined_to_state}\n\nNo names are attached to these figures. If any of this is wrong, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_interview_bookings",
+    "title": "Send: interview booking",
+    "body": {
+      "subject": "Interview booked: {f:candidate}",
+      "body": "Hello {name},\n\nHere is the interview we have booked for you:\n\nCandidate: {f:candidate}\nRole: {f:role}\nInterview on: {f:interview_on}\nStage: {f:stage}\nFormat: {f:format}\nPanel members: {f:panel_size}\n\nIf the time no longer works, reply and we will move it with the candidate.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_interview_scorecards",
+    "title": "Send: interview scorecard",
+    "body": {
+      "subject": "Interview feedback for {f:candidate_name}",
+      "body": "Hello {name},\n\nHere is the scorecard from the interview:\n\nCandidate: {f:candidate_name}\nInterviewer: {f:interviewer}\nRecommend: {f:recommend}\nScore: {f:score}\nFeedback: {f:feedback}\n\nLet us know if you want to move to the next stage and we will set it up.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_job_requisitions",
+    "title": "Send: vacancy brief",
+    "body": {
+      "subject": "Your vacancy brief with {company}",
+      "body": "Hello {name},\n\nHere is the vacancy brief we are working from:\n\nJob title: {f:job_title}\nHiring manager: {f:hiring_manager}\nStatus: {f:status}\nOpenings: {f:openings}\nTop of salary range: {f:salary_max}\n\nPlease check it. If the role has changed, reply and we will update the search.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_placement_fees",
+    "title": "Send: placement fee details",
+    "body": {
+      "subject": "Placement fee for {f:candidate_name}",
+      "body": "Hello {name},\n\nHere is how the fee for this placement is worked out:\n\nCandidate: {f:candidate_name}\nStart date: {f:start_date}\nFirst-year salary: {f:first_year_salary}\nFee (%): {f:fee_pct}\nRebate period (days): {f:rebate_period_days}\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_reference_checks",
+    "title": "Send: reference check result",
+    "body": {
+      "subject": "References for {f:candidate}",
+      "body": "Hello {name},\n\nThe reference checks are done. Here is the summary:\n\nCandidate: {f:candidate}\nSatisfactory: {f:satisfactory}\nCompleted on: {f:completed_on}\nReferees contacted: {f:referees}\n\nReply if you would like more detail before confirming the start.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_right_to_work_checks",
+    "title": "Send: right to work check",
+    "body": {
+      "subject": "Right to work check for {f:candidate}",
+      "body": "Hello {name},\n\nHere is the right to work check we carried out:\n\nCandidate: {f:candidate}\nDocument seen: {f:document}\nVerified online: {f:verified_online}\nChecked on: {f:checked_on}\nValid for (days): {f:days_valid}\n\nPlease keep this with the employee record. If any of this is wrong, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_terms_of_business",
+    "title": "Send: terms of business summary",
+    "body": {
+      "subject": "Your terms of business with {company}",
+      "body": "Hello {name},\n\nHere is a summary of the terms we agreed for your hiring:\n\nClient: {f:client}\nFee basis: {f:fee_basis}\nFee (% of salary): {f:fee_percent}\nRebate scale: {f:rebate_scale}\nSigned on: {f:signed_on}\nVacancies covered: {f:vacancies_covered}\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "thank_you",
+    "title": "Thank you after a hire",
+    "body": {
+      "subject": "Thank you from {company}",
+      "body": "Hello {name},\n\nThank you for hiring with us. We hope your new starter is settling in well. If anything is not working out, reply and we will talk it through."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "trade_welcome",
+    "title": "Welcome, in your words",
+    "body": {
+      "subject": "The people you need, ready to interview this week",
+      "body": "Hello {name},\n\nWe help businesses fill one role or several, on the shop floor, in the warehouse, in the office or on site. We advertise, screen and line up interviews, so you only meet people who fit.\n\nWhat you get with us:\n- Ads where your candidates look: jobs posted on the boards and groups that reach [your target workers].\n- A phone screen first: we check availability, pay expectations and experience.\n- Interviews booked: you get a list of slots with confirmed candidates.\n- Several roles at once: hire for many positions in one request.\n\nReply any time with a question.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "welcome",
+    "title": "Welcome new client",
+    "body": {
+      "subject": "Welcome to {company}",
+      "body": "Hello {name},\n\nWelcome to {company}. We start work on your vacancies on {start_date}. Your consultant and our service levels are in the attached pack. Send us your first job brief and we will get going."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "win_back",
+    "title": "Win back a lapsed client",
+    "body": {
+      "subject": "Hiring again at your place?",
+      "body": "Hello {name},\n\nIt has been a while since we last filled a role for you. If you have vacancies coming up, reply with the job title and we will tell you who is available now.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "sms",
+    "key": "thank_you_sms",
+    "title": "Thank-you text",
+    "body": {
+      "body": "{company}: thanks for hiring with us, {name}. Text here if anything comes up with your new starter."
+    }
+  },
+  {
+    "module_key": "discovery",
+    "kind": "email",
+    "key": "first_touch",
+    "title": "First touch to a lead",
+    "body": {
+      "subject": "Help filling roles at {lead_company}",
+      "body": "Hello {name},\n\nI noticed {reason}. {company} finds and screens candidates for businesses like yours, so you only interview people who fit. Would a short call this week be useful?"
+    }
+  },
+  {
+    "module_key": "discovery",
+    "kind": "email",
+    "key": "follow_up",
+    "title": "Lead follow-up",
+    "body": {
+      "subject": "Following up on your hiring",
+      "body": "Hello {name},\n\nJust following up on my last note about your vacancies. If now is not the right time, reply and I will check back later."
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "email",
+    "key": "newsletter",
+    "title": "Monthly newsletter",
+    "body": {
+      "subject": "Hiring news from {company} this month",
+      "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf you have a role to fill, reply and we will start the search."
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "email",
+    "key": "offer",
+    "title": "Seasonal offer",
+    "body": {
+      "subject": "{offer_title} at {company}",
+      "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply with your vacancy to use it."
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "sms",
+    "key": "offer_sms",
+    "title": "Offer text",
+    "body": {
+      "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+    }
+  },
+  {
+    "module_key": "revenue",
+    "kind": "email",
+    "key": "quote_follow",
+    "title": "Proposal follow-up",
+    "body": {
+      "subject": "Any questions about your recruitment quote?",
+      "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. If the number of roles or the timing has changed, tell me and I will adjust it."
+    }
+  },
+  {
+    "module_key": "revenue",
+    "kind": "email",
+    "key": "quote_sent",
+    "title": "Proposal sent",
+    "body": {
+      "subject": "Your recruitment quote from {company}",
+      "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} is attached and is valid until {valid_until}. Reply or click accept and we will start on your vacancies."
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "confirmed",
+    "title": "Briefing call confirmed",
+    "body": {
+      "subject": "Your briefing call is booked for {date}",
+      "body": "Hello {name},\n\nYour vacancy briefing call is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\nHave the job description and salary range to hand if you can."
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "no_show",
+    "title": "Missed call",
+    "body": {
+      "subject": "Sorry we missed you today",
+      "body": "Hello {name},\n\nWe had a call booked with you at {time} today to talk about your vacancy. Would you like to pick another time?"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "recall",
+    "title": "Time to book again",
+    "body": {
+      "subject": "Time to book your next {service}",
+      "body": "Dear {name},\n\nIt is time to book your next {service}, so we can plan for the roles you have coming up. Pick a time that suits you here: {link}\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "reminder",
+    "title": "Appointment reminder email",
+    "body": {
+      "subject": "Reminder: {service} on {date}",
+      "body": "Dear {name},\n\nThis is a reminder of your {service} with us on {date} at {time}.\n\nIf the role or your diary has changed, reply to this email and we will move it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "sms",
+    "key": "reminder_24h",
+    "title": "Reminder 24 hours before",
+    "body": {
+      "body": "{company}: reminder, your call about your vacancy is tomorrow at {time}. Reply C to confirm or R to rearrange."
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "sms",
+    "key": "reminder_2h",
+    "title": "Reminder 2 hours before",
+    "body": {
+      "body": "{company}: speak to you at {time} today about your vacancy."
+    }
+  }
+]

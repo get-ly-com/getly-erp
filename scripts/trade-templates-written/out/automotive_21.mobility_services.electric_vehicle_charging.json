@@ -1,0 +1,354 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for your charging service",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, for the charge point work and services at your site. It is due on {due_date}.\n\nYou can pay online with the link below. If a figure on it does not match your quote or charging statement, reply and we will check it.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\nYour charging and usage records stay available for your reports.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Friendly payment reminder",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total}, for the charge point work and services at your site, is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if there is a problem with the invoice or with the chargers or the work so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice before we pause service",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will pause maintenance and support on your chargers and may pass the debt to collection.\n\nPlease reply now if something is holding the payment up.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "Thanks for your message to {company}. Our office is closed now. Chargers stay monitored remotely. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Service agreement renewal",
+  "body": {
+   "subject": "Your charger service agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour charger service and maintenance agreement with {company} renews on {renewal_date}.\n\nIf you have added chargers or changed tariffs, tell us. Reply before then and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from everyone at {company}. We hope it is a good one.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How did we do?",
+   "body": "Hello {name},\n\nThank you for choosing us for your charge points. Would you take a minute to write a short review of {company}? Other businesses read them, and it helps a small business like ours a lot.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} surveys sites, checks power capacity and installs charge points with load management built in. Would a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nI am following up on my last note about charge points at your site. If now is not the right time, just reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "ready",
+  "title": "Vehicle charged",
+  "body": {
+   "body": "{company}: your vehicle is charged and ready. The site is open until {close_time}."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nReply if you want us to look at charging at your site.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply to book a site survey.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply to book a survey. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about your quote?",
+   "body": "Hello {name},\n\nI wanted to check whether you have any questions about quote {quote_no}. If the number of chargers, their location or the groundworks need changing, we can adjust it. Just reply and I will rework it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} is attached. It covers the hardware, cabling, groundworks and connection listed line by line and is valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed site survey",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had your site survey booked for {time} today but could not meet you. Would you like to book another time? Reply and we will find one that works.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. We can check your chargers and keep them working. Pick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Site survey reminder",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please have someone on site who can show us the electrical board.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: our engineer is due at {time} today for your site survey."
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Usage alert",
+  "body": {
+   "body": "{company}: charging use at your site is {pct}% above normal this month. Check for faults, or reply and we will look."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Quick replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this for you now.",
+    "Could you send your site or charger number so I can find it?",
+    "Sorry about that. Here is what we will do: ...",
+    "Good to hear that is sorted. Is every charger on site working now?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Site owner questions",
+  "body": {
+   "replies": [
+    "How much will it cost? It depends on how many chargers you need, the distance from your board and your power supply. The survey gives you an itemised price.",
+    "Do we need a grid upgrade? Not always. Load management often avoids one. The survey tells you before you commit.",
+    "Are there grants? Some areas offer support for workplace or depot charging. We check [your local schemes] for you.",
+    "How long does installation take? Small sites are often quick. Larger jobs depend on groundworks and the network operator. We give dates in the quote.",
+    "Who maintains the chargers? We offer [your maintenance plan], or you can use your own contractor."
+   ]
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_charging_sessions",
+  "title": "Charging session record",
+  "body": {
+   "subject": "Your charging session details from {company}",
+   "body": "Hello {name},\n\nHere is the record of your charging session:\n\nDriver: {f:driver}\nSession date: {f:session_date}\nkWh delivered: {f:kwh_delivered}\nMinutes: {f:minutes}\nTariff: {f:tariff}\n\nIf anything is not right, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_host_site_agreements",
+  "title": "Host site agreement summary",
+  "body": {
+   "subject": "Your host site agreement from {company}",
+   "body": "Hello {name},\n\nHere is a summary of the agreement for chargers on your site, including the uptime we committed to:\n\nSite host: {f:host}\nModel: {f:model}\nUptime target: {f:uptime_target}\nTerm years: {f:term_years}\nSigned on: {f:signed_on}\nAnnual fee or rent: {f:annual_fee}\n\nIf anything is not right, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_installer_competence",
+  "title": "Installer qualification record",
+  "body": {
+   "subject": "Installer qualification record from {company}",
+   "body": "Hello {name},\n\nHere is the qualification record for the engineer working on your charge points:\n\nEngineer: {f:engineer}\nQualification: {f:qualification}\nExpires on: {f:expires_on}\nCertificate seen: {f:certificate_seen}\nHours: {f:hours}\n\nIf anything is not right, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_renewable_energy",
+  "title": "Renewable energy and carbon report",
+  "body": {
+   "subject": "Your charging energy and carbon report from {company}",
+   "body": "Hello {name},\n\nHere is the renewable energy and carbon summary for your chargers:\n\nSite: {f:site}\nPeriod: {f:period}\nRenewable kWh: {f:kwh_renewable}\nREGO backed supply: {f:rego_backed}\nTonnes CO2e avoided: {f:carbon_saved_tonnes}\n\nIf anything is not right, reply to this email and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a charging job",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for using us for your charge points. We hope the chargers are working well for your drivers. If anything was not as you expected, reply to this email and we will look into it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Charge your fleet and visitors without overloading your supply",
+   "body": "Hello {name},\n\nWe install charge points for businesses, depots, hotels and car park owners. We survey your site, check power capacity and quote the full job in writing.\n\nWhat you get with us:\n- Your available capacity measured before we suggest how many chargers fit.\n- Load management, so chargers share power and do not trip your site.\n- One quote: hardware, cabling, groundworks and connection, line by line.\n- Sessions per driver or vehicle, with tariffs for visitors or staff.\n- Remote monitoring and [your maintenance plan] to keep chargers working.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new site owner",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for choosing {company} for your charge points. We will start with a site survey to check your power supply. We will always ask you before doing any work beyond what you approved.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed site owner",
+  "body": {
+   "subject": "More charging needed at your site?",
+   "body": "Hello {name},\n\nIt has been a while since we last worked on your site. If you have more vehicles, more visitors or a charger that is not pulling its weight, reply and we will take a look.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks, {name}. Reply here if any charger on your site is not working."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Site survey confirmed",
+  "body": {
+   "subject": "Your site survey is booked for {date}",
+   "body": "Hello {name},\n\nYour site survey is booked for {date} at {time}. Please make sure we can get to your main electrical board and the area where chargers will go.\n\nAdd it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your site survey is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ }
+]

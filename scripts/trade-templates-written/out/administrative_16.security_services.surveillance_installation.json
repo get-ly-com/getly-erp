@@ -1,0 +1,361 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for your CCTV installation",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, for the CCTV installation at your premises. It is due on {due_date}.\n\nYou can pay online with the link below. If a line does not match the work on your job sheet, reply and we will check it.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Friendly payment reminder",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total}, for the CCTV installation at your premises, is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if something on it does not match the work on your job sheet so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice before we pause work",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will pause further work and service visits and may pass the debt to a collection agency.\n\nPlease reply now if there is a problem we should know about."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Quick replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this with the engineer now.",
+    "Could you send your job number or site address so I can find it?",
+    "Sorry about that. Here is what we will do: ...",
+    "Good, that is sorted. Anything else about your CCTV?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Questions customers ask",
+  "body": {
+   "replies": [
+    "How much does CCTV cost? It depends on the number of cameras and the storage. Systems start from [your starting price].",
+    "How long is footage kept? As long as the storage allows, usually [your typical retention].",
+    "Can you upgrade our old system? Yes, and we reuse cabling where it is suitable.",
+    "Do you offer maintenance? Yes, service plans from [your rate]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. The office is closed and we will reply from {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "CCTV service plan renewal",
+  "body": {
+   "subject": "Your CCTV service plan renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour CCTV service plan with {company} renews on {renewal_date}.\n\nIf you have added cameras, areas or sites, reply and we will update the plan before then.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company}, from the office to the engineers, wishes you a happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How did we do with your CCTV?",
+   "body": "Hello {name},\n\nWould you take a minute to write a short review of {company}? A few words on the CCTV installation and how tidy our engineers were helps others choose an installer.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_footage_export_custody",
+  "title": "Footage export record",
+  "body": {
+   "subject": "Footage export from your CCTV",
+   "body": "Hello {name},\n\nHere is the record of footage we exported from your system:\n\nSite: {f:site}\nRequested by: {f:requested_by}\nFootage date: {f:footage_date}\nHash and watermark recorded: {f:hash_recorded}\nMedia: {f:media}\nClips exported: {f:clips}\n\nKeep this record with the footage if it is going to the police or your insurer.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_privacy_impact_assessments",
+  "title": "Privacy assessment",
+  "body": {
+   "subject": "CCTV privacy assessment for your site",
+   "body": "Hello {name},\n\nHere is the privacy check for your cameras:\n\nSite: {f:site}\nSigns installed: {f:signage}\nPrivacy masking: {f:masking}\nCameras: {f:cameras}\n\nIf a camera now looks over a neighbour or public area, reply and we will adjust the masking.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_working_at_height_permits",
+  "title": "Working at height permit",
+  "body": {
+   "subject": "Working at height permit for your site",
+   "body": "Hello {name},\n\nHere is the permit for our engineers working at height on your site:\n\nSite: {f:site}\nEquipment: {f:equipment}\nIssued on: {f:issued_on}\nHeight in metres: {f:height_m}\n\nReply if your site has its own permit rules we need to follow.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a job",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for choosing {company}. We hope your CCTV is working the way you expected. If anything is not right, reply and we will send an engineer back.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in our words",
+  "body": {
+   "subject": "Clear footage of what happens, viewable from your phone",
+   "body": "Hello {name},\n\nWe fit CCTV for shops, warehouses, offices and homes. We plan camera positions to cover entries, tills and blind spots, install them and set up remote viewing.\n\nWhat you get with us:\n- A camera plan for your site: positions chosen to cover entry points, tills, stock and parking.\n- Clear pictures at night: cameras rated for low light and the distances on your site.\n- Remote viewing: live and recorded footage on your phone.\n- Recording you can rely on: storage sized for [your retention period], with health alerts.\n- Signs and privacy setup: signs and privacy masking where needed.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new customer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Your service starts on {start_date}.\n\nThe attached pack lists your account manager and our service levels, and how to report a fault.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past customer",
+  "body": {
+   "subject": "Is your CCTV due a check?",
+   "body": "Hello {name},\n\nIt has been a while since our last visit. Cameras drift, lenses get dirty and recorders fill up, so footage may not be there when you need it. Reply and we will book a check.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for having us, {name}. Reply here if anything about your CCTV needs a look."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First message to a lead",
+  "body": {
+   "subject": "CCTV for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} plans and installs CCTV that covers entries, tills and blind spots, with viewing on your phone.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on your CCTV",
+   "body": "Hello {name},\n\nI am following up on my last note. If now is not the right time, reply and I will check back later."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "arrived",
+  "title": "Engineer arrived",
+  "body": {
+   "body": "{company}: {technician} has arrived to work on your CCTV."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "done",
+  "title": "Job done, rate us",
+  "body": {
+   "body": "{company}: your CCTV work is done. Thank you, {name}. How did we do? {link}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "on_way",
+  "title": "Engineer on the way",
+  "body": {
+   "body": "{company}: {technician} is on the way and should arrive around {eta}."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Quote follow-up",
+  "body": {
+   "body": "{company}: did you get a chance to look at our quote for {job}? Reply with any questions."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly update",
+  "body": {
+   "subject": "This month at {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf your CCTV needs a service, reply to book."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply to book a survey."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Questions about your CCTV quote?",
+   "body": "Hello {name},\n\nDo you have any questions about quote {quote_no}? We can add or move cameras, or change the recording storage."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your CCTV quote from {company}",
+   "body": "Hello {name},\n\nThank you for having us survey your site. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to go ahead, and we will book the installation.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "CCTV visit booked",
+  "body": {
+   "subject": "Your CCTV visit is booked for {date}",
+   "body": "Hello {name},\n\nYour CCTV visit is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed visit",
+  "body": {
+   "subject": "We could not get in today",
+   "body": "Hello {name},\n\nOur engineer came for your visit at {time} today but could not get access. Would you like to book another time?"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service}. A service checks every camera picture, cleans lenses and confirms the recorder is saving footage. Book a time here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Visit reminder",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please make sure we can reach the recorder and each camera position.\n\nTo change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: our engineer visits tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: our engineer arrives at {time} today."
+  }
+ }
+]

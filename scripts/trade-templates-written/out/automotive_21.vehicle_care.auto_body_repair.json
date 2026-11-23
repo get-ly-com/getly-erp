@@ -1,0 +1,461 @@
+[
+  {
+    "key": "invoice_sent",
+    "kind": "email",
+    "module_key": "accounting",
+    "title": "Invoice for your body repair",
+    "body": {
+      "subject": "Invoice {invoice_no} for your body repair",
+      "body": "Hello {name},\n\nThank you for using {company}. Your invoice {invoice_no} for the body repair comes to {total} and is due on {due_date}.\n\nYou can pay online using the link below. If any line on it is unclear, reply and we will go through it with you.\n\n{company}"
+    }
+  },
+  {
+    "key": "receipt",
+    "kind": "email",
+    "module_key": "accounting",
+    "title": "Payment received",
+    "body": {
+      "subject": "Payment received, thank you",
+      "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\nKeep this email for your records and your insurer.\n\n{company}"
+    }
+  },
+  {
+    "key": "reminder_1",
+    "kind": "email",
+    "module_key": "accounting",
+    "title": "Invoice due soon",
+    "body": {
+      "subject": "Invoice {invoice_no} is due on {due_date}",
+      "body": "Hello {name},\n\nJust a reminder that invoice {invoice_no} for {total}, for your body repair, is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this email.\n\n{company}"
+    }
+  },
+  {
+    "key": "reminder_2",
+    "kind": "email",
+    "module_key": "accounting",
+    "title": "Invoice overdue",
+    "body": {
+      "subject": "Invoice {invoice_no} is overdue",
+      "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today using the link on the invoice. If something on it is wrong, reply and tell us so we can sort it out.\n\n{company}"
+    }
+  },
+  {
+    "key": "reminder_final",
+    "kind": "email",
+    "module_key": "accounting",
+    "title": "Final notice before collection",
+    "body": {
+      "subject": "Final notice: invoice {invoice_no}",
+      "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}).\n\nIf it is not paid within 7 days, we will stop any further repair work on your account and may pass the debt to a collection agency. If there is a problem, reply now and we will talk it through.\n\n{company}"
+    }
+  },
+  {
+    "key": "common",
+    "kind": "canned",
+    "module_key": "chat",
+    "title": "Saved replies",
+    "body": {
+      "replies": [
+        "Thanks, I am checking this for you now.",
+        "Could you send me your registration or claim number so I can find it?",
+        "Sorry about that. Here is what we will do: ...",
+        "Good, that is sorted. Is there anything else I can help with?"
+      ]
+    }
+  },
+  {
+    "key": "trade_faq",
+    "kind": "canned",
+    "module_key": "chat",
+    "title": "Answers to common questions",
+    "body": {
+      "replies": [
+        "Can I use you instead of my insurer's garage? Often yes, depending on your policy. Check with your insurer and we can send them our estimate.",
+        "How long will the repair take? It depends on the damage and the parts. Small dents can be quick; we give you a date with the estimate.",
+        "Will the paint match? We mix to your paint code and blend into nearby panels where needed.",
+        "Is the work guaranteed? Ask us about [your workmanship warranty] before you book.",
+        "Do I pay upfront? Payment follows [your payment terms]. For insurance jobs you pay your policy excess."
+      ]
+    }
+  },
+  {
+    "key": "auto_reply",
+    "kind": "sms",
+    "module_key": "chat",
+    "title": "Out-of-hours reply",
+    "body": {
+      "body": "{company}: thanks for your message. We are closed right now and will reply when we open at {open_time}."
+    }
+  },
+  {
+    "key": "renewal_due",
+    "kind": "email",
+    "module_key": "contracts",
+    "title": "Agreement renewal",
+    "body": {
+      "subject": "Your agreement renews on {renewal_date}",
+      "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf you want to change anything before then, such as the vehicles covered or your contact details, just reply to this email and we will update it.\n\n{company}"
+    }
+  },
+  {
+    "key": "birthday",
+    "kind": "email",
+    "module_key": "crm",
+    "title": "Birthday greeting",
+    "body": {
+      "subject": "Happy birthday from {company}",
+      "body": "Hello {name},\n\nHappy birthday from all of us at {company}. We hope you have a good day.\n\n{company}"
+    }
+  },
+  {
+    "key": "review_ask",
+    "kind": "email",
+    "module_key": "crm",
+    "title": "Ask for a review",
+    "body": {
+      "subject": "How did we do with your body repair?",
+      "body": "Hello {name},\n\nThank you for trusting us with your body repair. Would you take a minute to leave a short review? Say how the car looked when you got it back.\n\nIt helps other drivers find a body shop they can trust, and it means a lot to a small business like ours.\n\n{company}"
+    }
+  },
+  {
+    "key": "thank_you",
+    "kind": "email",
+    "module_key": "crm",
+    "title": "Thank you after a body repair",
+    "body": {
+      "subject": "Thanks for your body repair, {name}",
+      "body": "Hello {name},\n\nThank you for choosing {company} for your body repair. Please check the paint in daylight and tell us if anything does not look right.\n\nIf anything is not right, reply to this email and we will look at it straight away.\n\n{company}"
+    }
+  },
+  {
+    "key": "trade_welcome",
+    "kind": "email",
+    "module_key": "crm",
+    "title": "Welcome, in your words",
+    "body": {
+      "subject": "Your car back looking like it never happened",
+      "body": "Hello {name},\n\nHad a bump, a scrape or a dent? Send us a few photos and you get an estimate first, without driving in.\n\nHow we work:\n- An estimate from photos: we price the damage we can see, then confirm once we inspect the car.\n- Paint matched to your car: we mix to your paint code and check it in daylight before handover.\n- Insurance sorted with you: we follow [your insurer process] and send the photos and estimate they need.\n- Updates while it is here: you hear from us when the parts arrive, the paint is done and the car is ready.\n- A courtesy car if you need one: ask about [your courtesy car options] when you book.\n\nReply any time with a question.\n\n{company}"
+    }
+  },
+  {
+    "key": "welcome",
+    "kind": "email",
+    "module_key": "crm",
+    "title": "Welcome new customer",
+    "body": {
+      "subject": "Welcome to {company}",
+      "body": "Hello {name},\n\nThank you for choosing {company}. We give you an estimate before we start, and we keep you updated while the car is with us.\n\nReply to this email any time you have a question.\n\n{company}"
+    }
+  },
+  {
+    "key": "win_back",
+    "kind": "email",
+    "module_key": "crm",
+    "title": "Win back a lapsed customer",
+    "body": {
+      "subject": "It has been a while, {name}",
+      "body": "Hello {name},\n\nIt has been a while since your last body repair with us. Got a new scratch, scuff or dent? Send us a few photos and we will give you an estimate.\n\nWhen you are ready, reply to this email or book online and we will find a time that suits you.\n\n{company}"
+    }
+  },
+  {
+    "key": "thank_you_sms",
+    "kind": "sms",
+    "module_key": "crm",
+    "title": "Thank-you text",
+    "body": {
+      "body": "{company}: thanks for your body repair today, {name}. If anything is not right, just reply to this text."
+    }
+  },
+  {
+    "key": "first_touch",
+    "kind": "email",
+    "module_key": "discovery",
+    "title": "First touch to a lead",
+    "body": {
+      "subject": "A quick idea for {lead_company}",
+      "body": "Hello {name},\n\nI noticed {reason}. At {company} we look after accident and body repairs for local businesses, so your vans and cars spend less time off the road.\n\nWould a short call this week be useful?\n\n{company}"
+    }
+  },
+  {
+    "key": "follow_up",
+    "kind": "email",
+    "module_key": "discovery",
+    "title": "Lead follow-up",
+    "body": {
+      "subject": "Following up on my note",
+      "body": "Hello {name},\n\nJust following up on my last email about accident and body repairs for your vehicles. If now is not a good time, reply and I will check back in a few weeks.\n\n{company}"
+    }
+  },
+  {
+    "key": "abandoned",
+    "kind": "email",
+    "module_key": "ecommerce",
+    "title": "Booking not finished",
+    "body": {
+      "subject": "Your body repair booking is not finished",
+      "body": "Hello {name},\n\nYou started booking a body repair with us but did not finish. We have saved your details.\n\nYou can pick up where you left off here: {basket_link}\n\n{company}"
+    }
+  },
+  {
+    "key": "order_confirm",
+    "kind": "email",
+    "module_key": "ecommerce",
+    "title": "Online booking confirmed",
+    "body": {
+      "subject": "Your body repair booking {order_no} is confirmed",
+      "body": "Hello {name},\n\nThank you. Your online booking {order_no} for a body repair is confirmed.\n\nPlease bring the car at your booked time so we can inspect the damage.\n\n{company}"
+    }
+  },
+  {
+    "key": "shipped",
+    "kind": "email",
+    "module_key": "ecommerce",
+    "title": "Order sent",
+    "body": {
+      "subject": "Your order {order_no} is on its way",
+      "body": "Hello {name},\n\nYour order {order_no} has left us and is on its way to you. You can track it here: {tracking_link}\n\n{company}"
+    }
+  },
+  {
+    "key": "arrived",
+    "kind": "sms",
+    "module_key": "field",
+    "title": "Technician arrived",
+    "body": {
+      "body": "{company}: {technician} has arrived to look at the damage."
+    }
+  },
+  {
+    "key": "done",
+    "kind": "sms",
+    "module_key": "field",
+    "title": "Job done, rate us",
+    "body": {
+      "body": "{company}: the body repair on your car is finished. Thank you, {name}. How did we do? {link}"
+    }
+  },
+  {
+    "key": "on_way",
+    "kind": "sms",
+    "module_key": "field",
+    "title": "Technician on the way",
+    "body": {
+      "body": "{company}: {technician} is on the way to look at the damage and should be with you around {eta}."
+    }
+  },
+  {
+    "key": "pack_message",
+    "kind": "sms",
+    "module_key": "field",
+    "title": "Extra work approval",
+    "body": {
+      "body": "{company}: once the panels were off we found {issue}. Fixing it costs {amount}. Reply YES to go ahead, or call us to talk it through."
+    }
+  },
+  {
+    "key": "ready",
+    "kind": "sms",
+    "module_key": "field",
+    "title": "Car ready",
+    "body": {
+      "body": "{company}: the body repair is done and your car is ready to collect. We are open until {close_time}."
+    }
+  },
+  {
+    "key": "newsletter",
+    "kind": "email",
+    "module_key": "marketing",
+    "title": "Monthly newsletter",
+    "body": {
+      "subject": "This month at {company}",
+      "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nSmall stone chips and scratches are cheaper to fix before rust sets in.\n\nSee you soon,\n{company}"
+    }
+  },
+  {
+    "key": "offer",
+    "kind": "email",
+    "module_key": "marketing",
+    "title": "Seasonal offer",
+    "body": {
+      "subject": "{offer_title} at {company}",
+      "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Reply to this email or book online to claim it.\n\n{company}"
+    }
+  },
+  {
+    "key": "offer_sms",
+    "kind": "sms",
+    "module_key": "marketing",
+    "title": "Offer text",
+    "body": {
+      "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+    }
+  },
+  {
+    "key": "quote_follow",
+    "kind": "email",
+    "module_key": "revenue",
+    "title": "Quote follow-up",
+    "body": {
+      "subject": "Any questions about quote {quote_no}?",
+      "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no} for your body repair. If your insurer needs anything from us, I can send it to them.\n\nReply to this email and I will get back to you.\n\n{company}"
+    }
+  },
+  {
+    "key": "quote_sent",
+    "kind": "email",
+    "module_key": "revenue",
+    "title": "Quote sent",
+    "body": {
+      "subject": "Your body repair quote from {company}",
+      "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for the body repair is attached. It comes to {total} and is valid until {valid_until}.\n\nWe confirm the final price once we have inspected the car. Reply or click accept to go ahead.\n\n{company}"
+    }
+  },
+  {
+    "key": "confirmed",
+    "kind": "email",
+    "module_key": "scheduler",
+    "title": "Booking confirmed",
+    "body": {
+      "subject": "Your body repair is booked for {date}",
+      "body": "Hello {name},\n\nYour body repair is booked for {date} at {time}. Use the link below to add it to your calendar, or to change the time.\n\nPlease bring your insurance claim number if you have one.\n\n{company}"
+    }
+  },
+  {
+    "key": "no_show",
+    "kind": "email",
+    "module_key": "scheduler",
+    "title": "Missed booking",
+    "body": {
+      "subject": "We missed you today",
+      "body": "Hello {name},\n\nWe had your body repair booked for {time} today, but we did not see you. We hope everything is all right.\n\nReply to this email and we will find you another time.\n\n{company}"
+    }
+  },
+  {
+    "key": "recall",
+    "kind": "email",
+    "module_key": "scheduler",
+    "title": "Time to book again",
+    "body": {
+      "subject": "Time to book your next {service}",
+      "body": "Hello {name},\n\nIt is time to book your next {service}. A quick check now can stop a small chip turning into rust.\n\nPick a time that suits you here: {link}\n\n{company}"
+    }
+  },
+  {
+    "key": "reminder",
+    "kind": "email",
+    "module_key": "scheduler",
+    "title": "Appointment reminder email",
+    "body": {
+      "subject": "Reminder: {service} on {date}",
+      "body": "Hello {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nPlease bring your insurance claim number if you have one. If you need to change or cancel, please reply to this email.\n\n{company}"
+    }
+  },
+  {
+    "key": "reminder_24h",
+    "kind": "sms",
+    "module_key": "scheduler",
+    "title": "Reminder 24 hours before",
+    "body": {
+      "body": "{company}: your body repair is tomorrow at {time}. Reply C to confirm or R to rearrange."
+    }
+  },
+  {
+    "key": "reminder_2h",
+    "kind": "sms",
+    "module_key": "scheduler",
+    "title": "Reminder 2 hours before",
+    "body": {
+      "body": "{company}: see you at {time} today for your body repair."
+    }
+  },
+  {
+    "key": "send_claimant_data_consent",
+    "kind": "email",
+    "module_key": "crm",
+    "title": "Send: details shared with your insurer",
+    "body": {
+      "subject": "What we shared with your insurer",
+      "body": "Hello {name},\n\nWith your consent, we shared details of your repair. Here is our record of what went where:\n\nCustomer: {f:customer}\nShared with: {f:shared_with}\nConsent recorded: {f:consent_recorded}\nShared on: {f:shared_on}\nImages shared: {f:images}\n\nIf anything here looks wrong, reply and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "key": "send_damage_assessment",
+    "kind": "email",
+    "module_key": "crm",
+    "title": "Send: damage assessment",
+    "body": {
+      "subject": "Your damage assessment from {company}",
+      "body": "Hello {name},\n\nHere is our assessment of the damage to your car:\n\nRegistration: {f:vehicle_plate}\nPanels damaged: {f:panels_damaged}\nEstimate: {f:estimate}\nInsurer: {f:insurer}\nPhotos taken: {f:photos_taken}\n\nIf anything here looks wrong, reply and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "key": "send_estimate_appointments",
+    "kind": "email",
+    "module_key": "crm",
+    "title": "Send: estimate appointment",
+    "body": {
+      "subject": "Your estimate appointment with {company}",
+      "body": "Hello {name},\n\nHere are the details of your estimate appointment:\n\nCustomer: {f:customer}\nVehicle: {f:vehicle}\nDate: {f:date}\nEstimate value: {f:estimate}\nInsurer: {f:insurer}\n\nIf anything here looks wrong, reply and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "key": "send_insurance_claim_jobs",
+    "kind": "email",
+    "module_key": "crm",
+    "title": "Send: insurance claim update",
+    "body": {
+      "subject": "Update on your insurance repair",
+      "body": "Hello {name},\n\nHere is where your insurance repair stands:\n\nInsurer: {f:insurer}\nClaim number: {f:claim_number}\nApproved amount: {f:approved_amount}\nStatus: {f:status}\nExcess: {f:excess}\n\nYour excess is paid to us when you collect the car, unless your insurer tells you otherwise.\n\n{company}"
+    }
+  },
+  {
+    "key": "send_paint_warranty",
+    "kind": "email",
+    "module_key": "crm",
+    "title": "Send: paint and repair warranty",
+    "body": {
+      "subject": "Your paint and repair warranty",
+      "body": "Hello {name},\n\nHere are the details of the warranty on your paint and repair:\n\nCustomer: {f:customer}\nVehicle: {f:vehicle}\nIssued: {f:issued}\nWarranty years: {f:years}\nClaimed: {f:claimed}\n\nKeep this email. If you notice a problem with the repair, reply and we will look at it.\n\n{company}"
+    }
+  },
+  {
+    "key": "send_paint_waste_consignments",
+    "kind": "email",
+    "module_key": "crm",
+    "title": "Send: paint waste collection",
+    "body": {
+      "subject": "Paint and solvent waste collection record",
+      "body": "Hello {name},\n\nHere is the record of the paint and solvent waste collected from our site:\n\nWaste: {f:waste}\nCarrier: {f:carrier}\nConsignment note: {f:consignment_note}\nCollected on: {f:collected_on}\nQuantity (kg): {f:kg}\n\nIf anything here looks wrong, reply and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "key": "send_repair_parts_trace",
+    "kind": "email",
+    "module_key": "crm",
+    "title": "Send: parts and repair method",
+    "body": {
+      "subject": "Parts fitted in your repair",
+      "body": "Hello {name},\n\nHere are the parts we fitted and the repair method we followed:\n\nJob: {f:job}\nPart: {f:part}\nPart number or batch: {f:part_number}\nMaker's repair method followed: {f:oem_method_followed}\nFitted on: {f:fitted_on}\nParts fitted: {f:parts}\n\nIf anything here looks wrong, reply and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "key": "send_repair_quality_check",
+    "kind": "email",
+    "module_key": "crm",
+    "title": "Send: final quality check",
+    "body": {
+      "subject": "Final quality check on your repair",
+      "body": "Hello {name},\n\nBefore handover we check every repair. Here are the results for your car:\n\nJob: {f:job}\nDate: {f:check_date}\nPaint thickness (microns): {f:paint_thickness_microns}\nPanel gaps OK: {f:gaps_ok}\nPassed: {f:passed}\n\nIf anything here looks wrong, reply and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "key": "send_work_provider_agreements",
+    "kind": "email",
+    "module_key": "crm",
+    "title": "Send: work provider terms",
+    "body": {
+      "subject": "Our agreed repair terms with {company}",
+      "body": "Hello {name},\n\nHere are the terms we have agreed for repairs you send to us:\n\nInsurer or work provider: {f:work_provider}\nKey to key target (days): {f:cycle_time_days}\nLabour rate: {f:labour_rate}\nCourtesy car required: {f:courtesy_car}\nRenewal date: {f:renewal_on}\nJobs each month: {f:jobs_per_month}\n\nIf anything here looks wrong, reply and we will correct it.\n\n{company}"
+    }
+  }
+]

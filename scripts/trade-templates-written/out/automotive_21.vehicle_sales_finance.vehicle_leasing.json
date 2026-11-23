@@ -1,0 +1,471 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for your lease",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, for your lease. It is due on {due_date}.\n\nYou can pay online with the link below. If anything on it looks wrong, reply and we will check it.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Friendly payment reminder",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if there is a problem with the invoice so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice before collection",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days we will pause further work on your lease account and may pass the debt to collection.\n\nIf there is a problem, reply today and talk to us first.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking at your lease now.",
+    "Could you send your order number or registration so I can find your lease?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Good, that is sorted. Anything else about the lease?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "How much is the upfront payment? Usually a set number of monthly rentals. You choose from the options in your quote.",
+    "What if I go over my mileage? Extra miles are charged per mile under your agreement, so pick a realistic mileage at the start.",
+    "Can I end my lease early? Ending early usually costs more. The terms are in your agreement.",
+    "Is there a credit check? Yes. The funder runs one when you apply.",
+    "What counts as damage when I hand it back? We share [your wear and tear guide] before you sign."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "Thanks for your message to {company}. We are closed now and will reply when we open at {open_time}. If your leased vehicle has broken down, use the assistance number in your agreement."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Renewal coming up",
+  "body": {
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour lease agreement with {company} renews on {renewal_date}. If you want to change the vehicle, term or mileage, reply before then.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from everyone at {company}. We hope the car is serving you well.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How was leasing with us?",
+   "body": "Hello {name},\n\nWould you write a short review of how leasing your vehicle with us has gone? It takes a minute and helps other people choose.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_corporate_fleet_slas",
+  "title": "Send: fleet agreement and service levels",
+  "body": {
+   "subject": "Your fleet agreement with {company}",
+   "body": "Hello {name},\n\nHere are the fleet terms and service levels we hold for your company:\n\nCorporate client: {f:client}\nService: {f:service}\nReplacement vehicle within hours: {f:replacement_vehicle_hours}\nRenewal date: {f:renewal_on}\nVehicles on contract: {f:vehicles_on_contract}\n\nIf anything differs from your copy, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_credit_search_consent",
+  "title": "Send: credit search consent",
+  "body": {
+   "subject": "Your credit search record from {company}",
+   "body": "Hello {name},\n\nHere is the record of the credit search for your lease application:\n\nApplicant: {f:applicant}\nSearch: {f:search}\nConsent given: {f:consent_given}\nCredit reference agency: {f:bureau}\nSearched on: {f:searched_on}\nSearches: {f:searches}\n\nIf you do not recognise this search, reply and we will look into it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_damage_and_excess_charges",
+  "title": "Send: end of lease charges",
+  "body": {
+   "subject": "Your end of lease charges from {company}",
+   "body": "Hello {name},\n\nHere are the excess mileage and damage charges from your lease return:\n\nContract: {f:contract}\nDate: {f:charge_date}\nExcess (km): {f:excess_km}\nDamage charge: {f:damage_charge}\nDisputed: {f:disputed}\n\nIf you disagree with a charge, reply and tell us why. We will review it with the return photos.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_early_termination_quotes",
+  "title": "Send: early termination quote",
+  "body": {
+   "subject": "Your early termination quote",
+   "body": "Hello {name},\n\nHere is the quote to end your lease early:\n\nLessee: {f:lessee}\nQuote date: {f:quote_date}\nMonths remaining: {f:months_remaining}\nTermination fee: {f:termination_fee}\n\nReply if you want to go ahead or have questions about the figure.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_fleet_co_reporting",
+  "title": "Send: fleet CO2 and EV report",
+  "body": {
+   "subject": "Your fleet CO2 and EV report",
+   "body": "Hello {name},\n\nHere is your fleet's CO2 and fuel mix for the period:\n\nClient fleet: {f:client}\nPeriod: {f:period}\nBattery electric vehicles: {f:ev_vehicles}\nPlug in hybrids: {f:phev_vehicles}\nPetrol and diesel: {f:ice_vehicles}\nAverage CO2 g per km: {f:average_co}\n\nIf the vehicle counts look wrong, reply and we will check them against your contract list.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_insurance_verification",
+  "title": "Send: insurance check",
+  "body": {
+   "subject": "Insurance check for your lease vehicle",
+   "body": "Hello {name},\n\nHere is the insurance we have on record for your lease vehicle:\n\nContract: {f:contract}\nInsurer: {f:insurer}\nDate: {f:check_date}\nExpiry: {f:expiry_date}\nCover amount: {f:cover_amount}\n\nPlease send your new certificate before the expiry date shown.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_lease_contracts",
+  "title": "Send: lease contract summary",
+  "body": {
+   "subject": "Your lease contract summary",
+   "body": "Hello {name},\n\nHere is a summary of your lease contract:\n\nLessee: {f:lessee}\nVehicle: {f:vehicle}\nTerm (months): {f:term_months}\nMonthly rental: {f:monthly_rental}\nMileage allowance (km): {f:mileage_allowance_km}\n\nIf anything does not match your agreement, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_logbook_custody",
+  "title": "Send: V5C logbook and keys record",
+  "body": {
+   "subject": "V5C logbook and keys record",
+   "body": "Hello {name},\n\nHere is our record of the V5C logbook and keys for your lease vehicle:\n\nRegistration: {f:registration}\nItem: {f:item}\nStored at: {f:location}\nReleased to: {f:released_to}\nReleased on: {f:released_on}\nItems: {f:items}\n\nIf something is missing, reply and we will look into it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after delivery",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for leasing with us. We hope your new vehicle arrived as ordered. If anything is not right, reply and we will sort it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "A new vehicle for one monthly cost, then hand it back",
+   "body": "Hello {name},\n\nWe lease cars and vans to drivers and businesses who would rather not own. You get a written quote showing the mileage, term and what is included.\n\nWhat you get with us:\n- Quotes you can compare: upfront rental, monthly cost, term and mileage shown clearly.\n- A maintenance option: add servicing and tyres for one fixed payment.\n- Business and personal: contract hire for companies, personal leasing for individuals.\n- Return conditions explained up front: fair wear and tear guidelines before you sign.\n- Delivery to your door: ask about [your delivery options].\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new driver",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for leasing with {company}. We will not add anything to your agreement that you have not approved without speaking to you first.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past driver",
+  "body": {
+   "subject": "Ready for your next lease?",
+   "body": "Hello {name},\n\nIt has been a while since your last lease with us. If you are looking for your next car or van, we can send a few quotes to compare.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you for leasing with us, {name}. Reply here if you need anything during the lease."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. We arrange contract hire for company cars and vans, with maintenance options and fleet reporting. Would a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nFollowing up on my note about leasing vehicles for your fleet. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "arrived",
+  "title": "Driver arrived",
+  "body": {
+   "body": "{company}: {technician} has arrived with your lease vehicle."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "done",
+  "title": "Delivery done, rate us",
+  "body": {
+   "body": "{company}: your vehicle has been handed over. Thank you, {name}. How did we do? {link}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "on_way",
+  "title": "Driver on the way",
+  "body": {
+   "body": "{company}: {technician} is on the way with your vehicle and should arrive around {eta}."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "ready",
+  "title": "Vehicle ready",
+  "body": {
+   "body": "{company}: your lease vehicle is ready to collect. We are open until {close_time}."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nReply if you would like a quote on any of these.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}. Reply for a written quote.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about your quote?",
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. If you want to change the term, mileage or maintenance option, tell me and I will requote.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your lease quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} is attached, showing the upfront rental, monthly cost, term and mileage. It is valid until {valid_until}. Reply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "Your appointment is booked for {date}",
+   "body": "Hello {name},\n\nYour lease appointment is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed booking",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had you booked for {time} today but did not see you. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Hello {name},\n\nIt is time to book your next {service}. Pick a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Hello {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please have the vehicle and its keys available.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Return reminder",
+  "body": {
+   "body": "{company}: please return {vehicle} by {time} tomorrow with a full tank."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your lease appointment is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "cancel",
+  "title": "Cancellation confirmed",
+  "body": {
+   "subject": "Your plan has been cancelled",
+   "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. Please check your lease agreement for anything due at the end. If you have a moment, reply and tell us why you are leaving.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "failed",
+  "title": "Payment failed",
+  "body": {
+   "subject": "We could not take your payment",
+   "body": "Hello {name},\n\nYour payment for {plan} did not go through. Please update your card here: {link}\n\nIf the payment has already gone through since, you can ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "plan_change",
+  "title": "Plan changed",
+  "body": {
+   "subject": "Your {company} plan has changed",
+   "body": "Hello {name},\n\nYour plan with {company} is now {plan} at {amount}. The change shows on your next payment.\n\nThank you for staying with us."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "renewal",
+  "title": "Renewal notice",
+  "body": {
+   "subject": "Your plan renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. You do not need to do anything. Reply if you want to change anything first.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "trial_ending",
+  "title": "Trial ending",
+  "body": {
+   "subject": "Your trial ends on {end_date}",
+   "body": "Hello {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it carries on at {amount}, and you do not need to do anything to keep it.\n\nIf you would rather not continue, you can cancel before then."
+  }
+ }
+]

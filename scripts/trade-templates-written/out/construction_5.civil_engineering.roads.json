@@ -1,0 +1,341 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for surfacing works",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total} for the surfacing works. It is due on {due_date}.\n\nYou can pay online with the link below. If any line does not match what was agreed or measured, reply and we will check it.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received, thank you",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no} for the surfacing works. Your balance with us is now {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder",
+  "body": {
+   "subject": "Reminder: invoice {invoice_no} is due",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total}, for the surfacing works, is due on {due_date}. If it is already paid, thank you, please ignore this. If it is waiting for sign-off, tell us who to send it to.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Invoice overdue",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please arrange payment today, or reply if any quantity or item on the invoice needs checking so we can sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}) for the surfacing works. If it is not paid within 7 days we will pause further work on the site and may pass the debt to collection.\n\nIf you dispute any part of it, reply now so we can resolve it first.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking this with our site manager now.",
+    "Could you send your contract or job reference so I can find the right site?",
+    "Sorry for the trouble. Here is what we will do on the site: ...",
+    "Good, that is sorted. Is there anything else on the surfacing works?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Can you build a road to adoption standard? Yes. We build to the council's spec and work with their inspector at each stage.",
+    "How long will the surfacing take? It depends on the area and the weather. Your quote sets out the timing.",
+    "Can our site stay open while you work? Yes. We work in sections and keep safe access open.",
+    "Where do you work? We surface private roads, estates and car parks across [your area]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. The office is closed now and we will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Maintenance agreement renewal",
+  "body": {
+   "subject": "Your maintenance agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour maintenance agreement with {company} renews on {renewal_date}. If you want to change the scope, the contacts or anything else before then, reply and we will go through it with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nEveryone at {company}, from the office to the surfacing crew, wishes you a happy birthday. Thank you for working with us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How did we do on the surfacing?",
+   "body": "Hello {name},\n\nNow that your new road surface is handed over, would you write a short review of {company}? Other developers and site owners read them when they choose a contractor, and it helps us a lot.\n\nThank you,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_surfacing_and_civils_subcontracts",
+  "title": "Send: surfacing and civils subcontracts summary",
+  "body": {
+   "subject": "Surfacing and civils subcontracts summary from {company}",
+   "body": "Hello {name},\n\nAs agreed, here is a summary of the surfacing and civils subcontracts we hold on file with you for the surfacing works:\n\nSubcontractor: {f:party}\nContract: {f:contract}\nContract value: {f:contract_value}\nCommenced: {f:commenced}\nRenewal date: {f:renewal_date}\nTermination notice: {f:termination_notice}\nLegal reviewed: {f:legal_reviewed}\nKey terms: {f:key_terms}\n\nPlease check the dates and notice terms. If anything is wrong, reply and we will correct our records.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after handover",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for choosing us for your new road surface. We hope the surface, lines and kerbs are as you expected. If anything needs a second look, reply and we will arrange a visit.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "A road with no puddles and no potholes",
+   "body": "Hello {name},\n\nWe build and resurface roads and car parks for developers, landowners, businesses and councils. Send us your plans and we will send a written quote for the build-up, surfacing and drainage.\n\nWhat you get with us:\n- Every layer written down: The quote lists each layer and its depth, so you can compare quotes fairly.\n- Water goes where it should: Falls, gullies and channels are planned with the surface, not added later.\n- Finished properly: Kerbs, edging and lines are done before we hand over.\n\nIf you have a question, just reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome a new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nThank you for choosing {company} for your new road surface. Attached are your project lead's details, the programme and how we handle variations.\n\nBefore we start, please tell us where deliveries can park and when the site must stay open.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past client",
+  "body": {
+   "subject": "It has been a while, from {company}",
+   "body": "Hello {name},\n\nIt has been a while since we last worked together. If you have road, car park or drainage work coming up, send us the details and we will price it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for choosing us for the surfacing, {name}. Reply here if anything needs a look."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First message to a lead",
+  "body": {
+   "subject": "A quick idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} delivers road, estate and car park surfacing for developers and site owners. Would a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nFollowing up on my last note about road, estate and car park surfacing. If now is not the right time, reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "arrived",
+  "title": "Crew arrived",
+  "body": {
+   "body": "{company}: {technician} has arrived at the site for your surfacing."
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "done",
+  "title": "Shift finished, rate us",
+  "body": {
+   "body": "{company}: the surfacing is laid and the area is coned off until it is ready to drive on. Thank you, {name}. How did we do? {link}"
+  }
+ },
+ {
+  "module_key": "field",
+  "kind": "sms",
+  "key": "on_way",
+  "title": "Crew on the way",
+  "body": {
+   "body": "{company}: our surfacing crew is on the way and should arrive around {eta}."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "News from {company} this month",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf you have a road or car park that needs resurfacing next season, reply and we will book a site visit.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply with your site details and we will price it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Variation approval",
+  "body": {
+   "body": "{company}: variation {ref} for {amount} on the surfacing needs your approval before we carry out that work."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions about your quote?",
+   "body": "Hello {name},\n\nDid you have any questions about quote {quote_no} for the surfacing works? If the scope or the build-up needs to change, tell us and we will revise it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking us to price the surfacing works. Quote {quote_no} for {total} is attached and is valid until {valid_until}. It sets out each layer, its depth, and the drainage and kerbing.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Site visit confirmed",
+  "body": {
+   "subject": "Your site visit is booked for {date}",
+   "body": "Hello {name},\n\nYour site visit is booked for {date} at {time}. Add it to your calendar with the link below. If you need to change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed site visit",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had a site visit booked with you at {time} today, but there was no one to meet us at the site entrance. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service} for your roads and car parks. A regular look catches cracks and failing joints before they turn into potholes.\n\nBook a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Visit reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Please make sure we can get onto the site and that parked cars are moved from the area we need to see.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: reminder, your site visit is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today for your site visit."
+  }
+ }
+]

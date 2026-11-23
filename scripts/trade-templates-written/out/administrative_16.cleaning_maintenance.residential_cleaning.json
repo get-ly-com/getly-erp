@@ -1,0 +1,461 @@
+[
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "invoice_sent",
+    "title": "Invoice for your clean",
+    "body": {
+      "subject": "Invoice {invoice_no} from {company}",
+      "body": "Hello {name},\n\nHere is invoice {invoice_no} for {total}, for cleaning at your home. It is due on {due_date}.\n\nYou can pay online with the link below. Reply if anything on it looks wrong.\n\nThank you,\n{company}"
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "receipt",
+    "title": "Payment received",
+    "body": {
+      "subject": "Payment received, thank you",
+      "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your balance with us is now {balance}.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_1",
+    "title": "Friendly payment reminder",
+    "body": {
+      "subject": "Reminder: invoice {invoice_no} is due",
+      "body": "Hello {name},\n\nJust a reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you, and please ignore this.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_2",
+    "title": "Invoice overdue",
+    "body": {
+      "subject": "Invoice {invoice_no} is now overdue",
+      "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today, or reply if there is a problem with the invoice or the clean so we can sort it out.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_final",
+    "title": "Final notice before visits stop",
+    "body": {
+      "subject": "Final notice: invoice {invoice_no}",
+      "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). If it is not paid within 7 days we will pause your cleaning visits and may pass the debt to a collection agency.\n\nPlease reply now if there is a problem."
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "canned",
+    "key": "common",
+    "title": "Quick replies",
+    "body": {
+      "replies": [
+        "Thanks, I am checking this for you now.",
+        "Could you send your booking or invoice number so I can find it?",
+        "Sorry about that. Here is what we will do: ...",
+        "Good to hear it is sorted. Anything else you would like your cleaner to know?"
+      ]
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "canned",
+    "key": "trade_faq",
+    "title": "Answers to common questions",
+    "body": {
+      "replies": [
+        "How much does it cost? From [your hourly rate] per hour, with a minimum of [your minimum hours] per visit.",
+        "Do I need to provide products? [Your products policy].",
+        "What if my cleaner is away? We offer a replacement cleaner or skip the visit, your choice.",
+        "Which areas do you cover? [Your service area]."
+      ]
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "sms",
+    "key": "auto_reply",
+    "title": "Out-of-hours reply",
+    "body": {
+      "body": "{company}: thanks for your message. We are closed now and will reply when we open at {open_time}."
+    }
+  },
+  {
+    "module_key": "contracts",
+    "kind": "email",
+    "key": "renewal_due",
+    "title": "Agreement renewal coming up",
+    "body": {
+      "subject": "Your agreement renews on {renewal_date}",
+      "body": "Hello {name},\n\nYour home cleaning agreement with {company} renews on {renewal_date}. If you want to change anything before then, such as the visit day or how often we come, just reply to this email.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "birthday",
+    "title": "Birthday greeting",
+    "body": {
+      "subject": "Happy birthday from {company}",
+      "body": "Hello {name},\n\nHappy birthday from all of us at {company}. We hope you have a good day.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "review_ask",
+    "title": "Ask for a review",
+    "body": {
+      "subject": "How did we do?",
+      "body": "Hello {name},\n\nCould you take a minute to leave a short review of {company}? Other households want to know if they can trust a cleaner in their home. It helps a small business like ours a lot.\n\nThank you,\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_cleaner_vetting",
+    "title": "Send: your cleaner's checks",
+    "body": {
+      "subject": "Background checks for your cleaner",
+      "body": "Hello {name},\n\nHere are the checks we carried out on the cleaner who comes to your home:\n\nPerson: {f:person}\nCheck type: {f:check_type}\nCleared: {f:cleared}\nChecked on: {f:checked_on}\nYears history checked: {f:years_checked}\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_client_preferences",
+    "title": "Send: your cleaning preferences",
+    "body": {
+      "subject": "How you like your home cleaned",
+      "body": "Hello {name},\n\nHere is what we have noted about how you like your home cleaned:\n\nPreference: {f:preference}\nProducts supplied by client: {f:products_supplied_by_client}\nAllergies: {f:allergies}\nPets: {f:pets}\n\nYour cleaner follows these notes on every visit, so tell us if anything changes.\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_client_service_agreements",
+    "title": "Send: your cleaning agreement",
+    "body": {
+      "subject": "Your home cleaning agreement",
+      "body": "Hello {name},\n\nHere is a summary of your cleaning agreement with us:\n\nClient: {f:client}\nFrequency: {f:frequency}\nCancellation notice (hours): {f:cancellation_hours}\nKey held: {f:key_held}\nSigned on: {f:signed_on}\nPrice per visit: {f:price_per_visit}\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_damage_and_breakages",
+    "title": "Send: breakage report",
+    "body": {
+      "subject": "About the item damaged during your clean",
+      "body": "Hello {name},\n\nWe are sorry something was damaged during your clean. Here is what we have recorded:\n\nItem: {f:item}\nReimbursed: {f:reimbursed}\nReported on: {f:reported_on}\nValue: {f:value}\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_home_access_consent",
+    "title": "Send: home access and photo consent",
+    "body": {
+      "subject": "Your home access and photo consent",
+      "body": "Hello {name},\n\nHere is the consent you have given us for getting into your home and taking photos:\n\nClient: {f:client}\nConsent for: {f:consent_for}\nGiven on: {f:given_on}\nWithdrawn: {f:withdrawn}\nPhotos taken: {f:photos_taken}\n\nYou can withdraw this at any time by replying to this email.\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_home_visits",
+    "title": "Send: visit record",
+    "body": {
+      "subject": "Your cleaning visit record",
+      "body": "Hello {name},\n\nHere is the record of your cleaner's visit:\n\nAddress: {f:address}\nCleaner: {f:cleaner}\nKey returned: {f:key_returned}\nVisit date: {f:visit_date}\nHours: {f:hours}\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_insurance_certificates",
+    "title": "Send: our insurance details",
+    "body": {
+      "subject": "Our insurance details",
+      "body": "Hello {name},\n\nHere are the details of the insurance that covers our cleaners in your home:\n\nPolicy type: {f:policy}\nInsurer: {f:insurer}\nShared with client: {f:shared_with_client}\nExpires on: {f:expires_on}\nCover limit: {f:cover}\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_room_tasks",
+    "title": "Send: what was cleaned",
+    "body": {
+      "subject": "What your cleaner did today",
+      "body": "Hello {name},\n\nHere is what your cleaner did room by room:\n\nRoom: {f:room}\nExtras: {f:extras}\nTasks done: {f:tasks_done}\nMinutes spent: {f:minutes}\n\nIf any of this is wrong, reply to this email and we will correct it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "thank_you",
+    "title": "Thank you after the clean",
+    "body": {
+      "subject": "Thank you from {company}",
+      "body": "Hello {name},\n\nThank you for choosing us for your clean. We hope you came home to a house that felt properly clean. If anything is not right, reply and we will put it right.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "trade_welcome",
+    "title": "Welcome, in your words",
+    "body": {
+      "subject": "Come home to a clean house and your weekends back",
+      "body": "Hello {name},\n\nFor busy households who want help they can trust. The same vetted cleaner comes on your schedule, and you can skip or cancel a visit with notice.\n\nWhat you get with us:\n- The same cleaner each visit: they learn how you like things done.\n- Vetted and insured: [your vetting and insurance details].\n- Your list, your priorities: tell us what matters and it is done every time.\n- Easy to skip or move a visit: just give [your notice period] notice.\n\nReply any time if you have a question.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "welcome",
+    "title": "Welcome new Client",
+    "body": {
+      "subject": "Welcome to {company}",
+      "body": "Hello {name},\n\nWelcome to {company}. Your home cleaning starts on {start_date}.\n\nThe attached pack has the name of your account manager and our service levels, so you know who to call and what to expect.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "win_back",
+    "title": "Win back a lapsed Client",
+    "body": {
+      "subject": "It has been a while",
+      "body": "Hello {name},\n\nIt has been a while since your last clean with us. If you would like help at home again, we can usually start within a few weeks. Reply to this email and we will find a cleaner and a day that suits you.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "sms",
+    "key": "thank_you_sms",
+    "title": "Thank-you text",
+    "body": {
+      "body": "{company}: thanks for choosing us for your clean, {name}. Reply here if you need anything."
+    }
+  },
+  {
+    "module_key": "discovery",
+    "kind": "email",
+    "key": "first_touch",
+    "title": "First touch to a lead",
+    "body": {
+      "subject": "A quick idea for {lead_company}",
+      "body": "Hello {name},\n\nI noticed {reason}. {company} sends the same vetted cleaner to homes on a regular schedule. Would a short call this week be useful?\n\n{company}"
+    }
+  },
+  {
+    "module_key": "discovery",
+    "kind": "email",
+    "key": "follow_up",
+    "title": "Lead follow-up",
+    "body": {
+      "subject": "Following up",
+      "body": "Hello {name},\n\nFollowing up on my last note about home cleaning. If now is not the right time, reply and I will check back later.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "field",
+    "kind": "sms",
+    "key": "arrived",
+    "title": "Cleaner arrived",
+    "body": {
+      "body": "{company}: {technician} has arrived at your home to start the clean."
+    }
+  },
+  {
+    "module_key": "field",
+    "kind": "sms",
+    "key": "done",
+    "title": "Clean done, rate us",
+    "body": {
+      "body": "{company}: your clean is done. Thank you, {name}. How did we do? {link}"
+    }
+  },
+  {
+    "module_key": "field",
+    "kind": "sms",
+    "key": "on_way",
+    "title": "Cleaner on the way",
+    "body": {
+      "body": "{company}: {technician} is on the way and should be with you around {eta}."
+    }
+  },
+  {
+    "module_key": "field",
+    "kind": "sms",
+    "key": "pack_message",
+    "title": "Clean done",
+    "body": {
+      "body": "{company}: your cleaner has finished at {site}. Notes and photos are in your portal."
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "email",
+    "key": "newsletter",
+    "title": "Monthly newsletter",
+    "body": {
+      "subject": "News from {company} this month",
+      "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf you want an extra clean before guests arrive, reply and we will fit one in.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "email",
+    "key": "offer",
+    "title": "Seasonal offer",
+    "body": {
+      "subject": "{offer_title} at {company}",
+      "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends on {end_date}. Reply to this email to book.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "sms",
+    "key": "offer_sms",
+    "title": "Offer text",
+    "body": {
+      "body": "{company}: {offer_title}. Ends {end_date}. Reply to book. Reply STOP to opt out."
+    }
+  },
+  {
+    "module_key": "revenue",
+    "kind": "email",
+    "key": "quote_follow",
+    "title": "Quote follow-up",
+    "body": {
+      "subject": "Any questions about your quote?",
+      "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. If you want a different day, more hours or extra rooms, tell me and I will adjust it.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "revenue",
+    "kind": "email",
+    "key": "quote_sent",
+    "title": "Quote sent",
+    "body": {
+      "subject": "Your home cleaning quote from {company}",
+      "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} is attached. It covers the rooms, hours and frequency we discussed and is valid until {valid_until}.\n\nTo go ahead, click accept or reply to this email.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "confirmed",
+    "title": "Clean booked",
+    "body": {
+      "subject": "Your clean is booked for {date}",
+      "body": "Hello {name},\n\nYour clean is booked for {date} at {time}. Please leave a key or make sure someone is in to let your cleaner in.\n\nAdd it to your calendar with the link below. To change the time, use the same link.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "no_show",
+    "title": "Could not get in",
+    "body": {
+      "subject": "Your cleaner could not get in today",
+      "body": "Hello {name},\n\nYour cleaner came to your home but could not get in at {time} today. Would you like to book another time? Reply to this email and we will find one.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "recall",
+    "title": "Time for your next clean",
+    "body": {
+      "subject": "Time to book your next {service}",
+      "body": "Dear {name},\n\nIt is time to book your next {service}. Regular cleans keep on top of things so it never gets out of hand. Pick a time that suits you here: {link}\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "reminder",
+    "title": "Clean reminder",
+    "body": {
+      "subject": "Reminder: {service} on {date}",
+      "body": "Dear {name},\n\nA reminder of your {service} on {date} at {time}. Please leave a key or make sure someone is in to let your cleaner in.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "sms",
+    "key": "reminder_24h",
+    "title": "Reminder 24 hours before",
+    "body": {
+      "body": "{company}: your clean is tomorrow at {time}. Reply C to confirm or R to rearrange."
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "sms",
+    "key": "reminder_2h",
+    "title": "Reminder 2 hours before",
+    "body": {
+      "body": "{company}: your cleaner will be with you at {time} today."
+    }
+  },
+  {
+    "module_key": "subscriptions",
+    "kind": "email",
+    "key": "cancel",
+    "title": "Plan cancelled",
+    "body": {
+      "subject": "Your cleaning plan has been cancelled",
+      "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. After that, your cleaner will stop visiting and we will return any key we hold. If you have a moment, reply and tell us why you are leaving."
+    }
+  },
+  {
+    "module_key": "subscriptions",
+    "kind": "email",
+    "key": "failed",
+    "title": "Payment failed",
+    "body": {
+      "subject": "We could not take your payment",
+      "body": "Hello {name},\n\nYour payment for {plan} did not go through. Please update your card here so your cleans carry on: {link}\n\n{company}"
+    }
+  },
+  {
+    "module_key": "subscriptions",
+    "kind": "email",
+    "key": "plan_change",
+    "title": "Plan changed",
+    "body": {
+      "subject": "Your {company} plan has changed",
+      "body": "Hi {name},\n\nYour plan with {company} is now {plan} at {amount}. Reply if this does not match what you asked for.\n\nThank you for staying with us."
+    }
+  },
+  {
+    "module_key": "subscriptions",
+    "kind": "email",
+    "key": "renewal",
+    "title": "Plan renewal notice",
+    "body": {
+      "subject": "Your plan renews on {renewal_date}",
+      "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. You do not need to do anything and your cleans carry on as normal.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "subscriptions",
+    "kind": "email",
+    "key": "trial_ending",
+    "title": "Trial ending",
+    "body": {
+      "subject": "Your trial ends on {end_date}",
+      "body": "Hi {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it carries on at {amount} and your cleans continue without a gap. You do not need to do anything.\n\nIf you would rather not continue, you can cancel before then."
+    }
+  }
+]
