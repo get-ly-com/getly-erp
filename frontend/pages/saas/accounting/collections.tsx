@@ -11,6 +11,7 @@ import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, formatDate, money, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
+import { rpc } from '@/lib/db';
 
 export default function Collections() {
   return <AppShell><CollectionsApp /></AppShell>;
@@ -29,10 +30,10 @@ function CollectionsApp() {
 
   const load = async () => {
     try {
-      const chase = await api.get('/api/accounting/collections/chase-list');
+      const chase = await rpc<any>('accounting', 'coll_chase_list');
       setChaseData(chase);
 
-      const results = await api.get('/api/accounting/collections/results');
+      const results = await rpc<any>('accounting', 'coll_results');
       setResultsData(results);
 
       const me = await api.get('/api/me');
@@ -54,7 +55,7 @@ function CollectionsApp() {
       return;
     }
     let current = true;
-    api.get(`/api/accounting/collections/customer/${selectedCustomerId}`)
+    rpc<any>('accounting', 'coll_customer', { p_customer: selectedCustomerId })
       .then((data) => {
         if (current) {
           setCustomerData(data);
@@ -151,7 +152,7 @@ function CollectionsApp() {
 
 function ChaseToday({ data, selectedCustomerId, setSelectedCustomerId, customerData, setShowModal, onRefresh }: any) {
   if (!data.rows || data.rows.length === 0) {
-    return <EmptyState title="All caught up!" description="No customers with overdue amounts that need chasing." />;
+    return <EmptyState title="All caught up!" line="No customers with overdue amounts that need chasing." />;
   }
 
   const chasing = data.rows.filter((r: any) => !r.waiting);
@@ -221,7 +222,7 @@ function PromisesTab({ data, onRefresh }: any) {
     .map((r: any) => ({ ...r, promise: r.open_promise }));
 
   if (promises.length === 0) {
-    return <EmptyState title="No open promises" description="When customers promise to pay, they will appear here." />;
+    return <EmptyState title="No open promises" line="When customers promise to pay, they will appear here." />;
   }
 
   return (
@@ -457,16 +458,12 @@ function CustomerDetails({ data, onLog, onPromise, onSend, onRefresh }: any) {
 
 function SettingsModal({ settings, onClose, onSave }: any) {
   const [formData, setFormData] = useState(settings || {});
-  const submit = useSubmit();
+  const { run } = useSubmit();
 
   const handleSave = async () => {
     try {
-      await submit({
-        url: '/api/accounting/collections/settings',
-        method: 'POST',
-        data: formData
-      });
-      toast.ok('Settings saved');
+      await run(() => rpc('accounting', 'coll_save_settings', { p_data: formData }));
+      toast.success('Settings saved');
       onSave();
     } catch (err: any) {
       toast.error(err.message);

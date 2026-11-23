@@ -11,6 +11,7 @@ import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, formatDate, money } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
+import { rpc } from '@/lib/db';
 import k from '@/styles/accounting.module.css';
 
 interface PaymentTerm {
@@ -60,8 +61,8 @@ function PaymentTermsApp() {
     try {
       setLoading(true);
       const [vendorRows, termRows] = await Promise.all([
-        api.get('/api/accounting/vendors'),
-        api.get('/api/accounting/payment-terms').catch(() => [])
+        rpc<any[]>('accounting', 'vendor_list').then((r) => r || []),
+        rpc<any[]>('accounting', 'payment_terms_list').then((r) => r || []).catch(() => [])
       ]);
       setVendors(vendorRows);
       setTerms(termRows);
@@ -289,7 +290,7 @@ function StandardTermsModal({ onSelect, onClose }: { onSelect: (term: any) => vo
   ];
 
   return (
-    <Modal onClose={onClose}>
+    <Modal title="Choose a payment term" onClose={onClose}>
       <div className="stack">
         <div>
           <h2>Choose a payment term</h2>
@@ -332,9 +333,9 @@ function PaymentTermForm({ term, onClose, onSaved }: { term: PaymentTerm; onClos
     run(async () => {
       try {
         if (form.id) {
-          await api.put(`/api/accounting/payment-terms/${form.id}`, form);
+          await rpc('accounting', 'payment_term_save', { p_data: form });
         } else {
-          await api.post('/api/accounting/payment-terms', form);
+          await rpc('accounting', 'payment_term_save', { p_data: form });
         }
         onSaved();
       } catch (err: any) {
@@ -344,7 +345,7 @@ function PaymentTermForm({ term, onClose, onSaved }: { term: PaymentTerm; onClos
   };
 
   return (
-    <Modal onClose={onClose}>
+    <Modal title={term.id ? 'Edit payment term' : 'New payment term'} onClose={onClose}>
       <form onSubmit={handleSubmit} className="stack">
         <div>
           <h2>{term.id ? 'Edit payment term' : 'New payment term'}</h2>
