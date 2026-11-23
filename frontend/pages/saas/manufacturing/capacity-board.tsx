@@ -27,7 +27,7 @@ function CapacityBoard() {
     })();
   }, []);
 
-  if (!data) return <div className="stack"><ManufacturingNav /><SkeletonStats rows={3} /></div>;
+  if (!data) return <div className="stack"><ManufacturingNav /><SkeletonStats count={3} /></div>;
 
   const centres = data.work_centres || [];
   const totalCapacity = centres.reduce((s, c) => s + c.capacity_hours, 0);

@@ -34,7 +34,7 @@ function LiveMap() {
     return () => { if (interval) clearInterval(interval); };
   }, [autoRefresh]);
 
-  if (!data) return <div className="stack"><FieldNav /><SkeletonStats rows={3} /></div>;
+  if (!data) return <div className="stack"><FieldNav /><SkeletonStats count={3} /></div>;
 
   const trips = data.active_trips || [];
   const etaTime = (d: string | null) => d ? new Date(d).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '—';
