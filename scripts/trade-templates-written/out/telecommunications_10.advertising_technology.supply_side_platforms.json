@@ -1,0 +1,433 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nAttached is invoice {invoice_no} for {total} for your use of our supply platform. It is due on {due_date}, and you can pay with the link below.\n\nIf you have questions about how it ties to your revenue statement, reply and ask.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "We have your payment for {invoice_no}",
+   "body": "Hello {name},\n\nThanks for your payment of {amount}, received on {date} and applied to invoice {invoice_no}. Your balance with us is {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Friendly reminder: invoice {invoice_no}",
+   "body": "Hello {name},\n\nJust flagging that invoice {invoice_no} for {total} is due on {due_date}. If you have paid it already, thanks, and please ignore this note.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} still open",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and has now been outstanding for {days_overdue} days. Please arrange payment today, or reply if there is an issue with the figures.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: unpaid invoice {invoice_no}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} remains unpaid. If payment does not reach us within 7 days, we will pause further work on your account and may pass the debt to collection.\n\nPlease reply today if you want to discuss it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking your ad units and auction logs now.",
+    "Could you send your subscription number? Then I can find your publisher account.",
+    "Sorry for the hassle. This is what we will do: ...",
+    "That is fixed now. Anything else about your inventory?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Is there a traffic minimum? We work with publishers from [your minimum traffic].",
+    "How and when are we paid? Payments follow [your payment terms].",
+    "Will we need to change our ad server? Usually not. We connect through [your integration options].",
+    "Can we leave if it does not work for us? Notice terms are [your notice period]. A split test lets you decide using your own data."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "Thanks for your message. The {company} publisher team is offline and will reply when we reopen at {open_time}."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "outage_sms",
+  "title": "Outage notice",
+  "body": {
+   "body": "{company}: we have a fault affecting ad requests in your area. Expected fix by {time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Renewal coming up",
+  "body": {
+   "subject": "Your publisher agreement renews {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}. If you want to review floors, demand partners or payment terms before then, reply and we will arrange a call.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Birthday wishes from {company}",
+   "body": "Hello {name},\n\nHappy birthday from the {company} team. We hope your day is a good one.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "Would you rate us as a supply partner?",
+   "body": "Hello {name},\n\nPublishers often ask other publishers before choosing an SSP. Would you leave a short review of working with {company}? It would help us a lot.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_demand_clawbacks",
+  "title": "Send: demand partner clawbacks",
+  "body": {
+   "subject": "Clawback from {f:partner}",
+   "body": "Hello {name},\n\nA demand partner has clawed back revenue. Here are the details:\n\nDemand partner: {f:partner}\nReason: {f:reason}\nDate: {f:dated}\nClawback value: {f:clawback_value}\nPassed to publisher: {f:passed_to_publisher}\n\nReply if you want to see the supporting data.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_demand_partner_connections",
+  "title": "Send: demand partner connections",
+  "body": {
+   "subject": "DSP connection: {f:dsp}",
+   "body": "Hello {name},\n\nHere is the status of this demand connection:\n\nDSP: {f:dsp}\nStatus: {f:status}\nConnected: {f:connected}\nQPS limit: {f:qps_limit}\n\nReply if you want the limit reviewed.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_ivt_filtering",
+  "title": "Send: invalid traffic filtering",
+  "body": {
+   "subject": "Invalid traffic report for {f:period}",
+   "body": "Hello {name},\n\nHere is how much invalid traffic we filtered on your inventory:\n\nPublisher: {f:publisher}\nPeriod: {f:period}\nRequests blocked: {f:requests_blocked}\nIVT (%): {f:ivt_pct}\n\nIf the rate looks high, reply and we will go through the sources with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_publisher_and_demand_partner_contracts",
+  "title": "Send: publisher and demand partner contracts",
+  "body": {
+   "subject": "Contract summary for {f:partner}",
+   "body": "Hello {name},\n\nA summary of the contract on file:\n\nPublisher or DSP: {f:partner}\nContract type: {f:contract_type}\nContract value: {f:contract_value}\nEffective from: {f:effective_from}\nEnd date: {f:ends_on}\nKey terms and service levels: {f:key_terms}\nNotice period: {f:notice}\nExecuted copy held: {f:signed}\n\nCheck it against your copy and reply if anything differs.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_publisher_inventory",
+  "title": "Send: publisher inventory",
+  "body": {
+   "subject": "Your inventory on {company}",
+   "body": "Hello {name},\n\nThis is the inventory we have set up for you:\n\nSite or app: {f:site_or_app}\nOnboarded: {f:onboarded}\nAd units: {f:ad_units}\nDaily requests: {f:daily_requests}\nFloor CPM: {f:floor_cpm}\n\nIf an ad unit is missing or the floor needs changing, reply and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_sellers_json_entries",
+  "title": "Send: sellers.json entries",
+  "body": {
+   "subject": "Your sellers.json entry",
+   "body": "Hello {name},\n\nYour entry in our sellers.json file reads:\n\nSeller ID: {f:seller_id}\nSeller type: {f:seller_type}\nAdded: {f:added}\nDomains: {f:domains}\n\nPlease make sure your ads.txt matches. Reply if anything needs correcting.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_ssp_publisher_disputes",
+  "title": "Send: publisher payment disputes",
+  "body": {
+   "subject": "Update on your payment dispute",
+   "body": "Hello {name},\n\nHere is where your payment dispute stands:\n\nPublisher: {f:publisher}\nReason: {f:reason}\nDate: {f:raised}\nDisputed value: {f:disputed_value}\nResolved: {f:resolved}\n\nSend any further reports by reply and we will add them to the case.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after subscription",
+  "body": {
+   "subject": "Thanks for selling through {company}",
+   "body": "Hello {name},\n\nThank you for your subscription. We hope your ad slots are earning more for you. Reply any time if something is not working.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Get more from every ad slot you already have",
+   "body": "Hello {name},\n\n{company} works with publishers and app owners who sell ad inventory. Start with a yield review of your current setup. It is free and there is no lock-in.\n\nWhat you get:\n- Floor prices that adjust: floors set per slot, device and country from real bid data.\n- More demand competing: your inventory offered to [your connected buyers] in the same auction.\n- Control over who buys: block advertisers and categories, and set up private deals for direct buyers.\n- Lighter page impact: ad calls tuned so ads load without slowing your content.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new customer",
+  "body": {
+   "subject": "Welcome to {company}, {name}",
+   "body": "Dear {name},\n\nWelcome to {company}. Your inventory goes live with us on {start_date}. Your contract summary and the contacts for our publisher team are attached.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed customer",
+  "body": {
+   "subject": "Your ad slots and {company}",
+   "body": "Hello {name},\n\nIt has been a while since your last subscription. We have added [what is new] since then. If you want a fresh yield review, reply and we will set one up.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for subscribing, {name}. Reply here with any questions about your inventory."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "Ad yield at {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} helps publishers get more demand bidding on the inventory they already have. Would a short call this week be worth it?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on your yield",
+   "body": "Hello {name},\n\nJust a follow-up on my earlier email. If this is not a good time, reply and I will try again later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "Publisher news from {company}",
+   "body": "Hello {name},\n\nHere is what changed on our supply platform this month: {news}.\n\nReply if you want to try any of it on your inventory.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} for publishers",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer ends {end_date}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title} for publishers. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any thoughts on quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check in on quote {quote_no}. If your traffic or ad units have changed, I can rework it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote {quote_no} from {company}",
+   "body": "Hello {name},\n\nThanks for talking to us about your inventory. Quote {quote_no} for {total} is attached and valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "Yield review booked: {date}",
+   "body": "Hello {name},\n\nYour session with us is booked for {date} at {time}. Use the link below to add it to your calendar or to move it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed booking",
+  "body": {
+   "subject": "We did not catch you at {time}",
+   "body": "Hello {name},\n\nWe were due to talk at {time} today. Would you like to book another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Book your next {service}",
+   "body": "Dear {name},\n\nIt is time for your next {service}, so we can check floors, demand and fill. Book a time here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service}, {date}",
+   "body": "Dear {name},\n\nA reminder of your {service} on {date} at {time}. Recent revenue reports by ad unit are useful to have open.\n\nIf you need to change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your session with us is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: talk soon, at {time} today."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "cancel",
+  "title": "Cancellation confirmed",
+  "body": {
+   "subject": "Your {plan} plan cancellation",
+   "body": "Hello {name},\n\nWe have cancelled your {plan} plan. It ends on {end_date}. If you can tell us what made you leave, please reply.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "failed",
+  "title": "Payment failed",
+  "body": {
+   "subject": "Problem with your {plan} payment",
+   "body": "Hello {name},\n\nWe could not collect your {plan} payment. Please update your card here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "plan_change",
+  "title": "Plan changed",
+  "body": {
+   "subject": "Your plan with {company}",
+   "body": "Hi {name},\n\nYour account has moved to {plan} at {amount}.\n\nThank you for staying with us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "renewal",
+  "title": "Renewal notice",
+  "body": {
+   "subject": "Plan renewal: {renewal_date}",
+   "body": "Hello {name},\n\nYour {plan} plan is due to renew on {renewal_date} for {amount}. No action needed.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "trial_ending",
+  "title": "Trial ending",
+  "body": {
+   "subject": "Your SSP trial ends {end_date}",
+   "body": "Hi {name},\n\nYour {plan} trial with {company} ends on {end_date}. It then continues at {amount}. You do not need to do anything to keep it running.\n\nIf you do not want to continue, cancel before then.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Trial ending",
+  "body": {
+   "body": "{company}: your trial ends in {days} days. Pick a plan to keep your inventory setup and data."
+  }
+ }
+]

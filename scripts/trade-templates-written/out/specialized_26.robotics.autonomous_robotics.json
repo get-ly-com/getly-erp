@@ -1,0 +1,323 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for your inspection robots",
+  "body": {
+   "subject": "{company}: invoice {invoice_no}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached, covering the robots, rounds and support listed. Please pay by {due_date}.\n\nThe link below takes you to online payment. If site and head office split the cost, tell us and we will bill each one.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Payment logged for invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have logged {amount} received on {date} against invoice {invoice_no}. The account balance now stands at {balance}.\n\nThank you. No further action is needed."
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Coming up: invoice {invoice_no}",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf payment is already on its way, thank you, and you can ignore this email."
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no}: payment overdue",
+   "body": "Hello {name},\n\nOur records show invoice {invoice_no} for {total}, due {due_date}, is {days_overdue} days overdue.\n\nPlease pay today. If a line on it does not match the rounds or robots on your site, reply and we will review it."
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice for invoice {invoice_no}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} ({total}) is still unpaid.\n\nUnless it is paid within 7 days, we will pause further work on your site and may pass the debt to collection. Please pay or get in touch now.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am checking the robot's last round and alerts now.",
+    "Which site and which robot? The route name or robot ID helps me find it.",
+    "Sorry for the missed round. Here is what we will do: ...",
+    "Good news, the robot is back on its route. Anything else?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Does it replace our staff? It takes over the routine rounds, so your team can focus on fixing what it finds.",
+    "Can it handle stairs and rough ground? That depends on the model. We check your layout first.",
+    "What does a robot demo cost? It depends on your site, the rounds and the timeline. After a short call we send a written quote. Typical starting points: [your pricing guide].",
+    "How quickly will you reply? We reply [within 1 working day]. We cover [your area or regions served] and can meet on site or online."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: message received. Our team is offline and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Agreement renewal",
+  "body": {
+   "subject": "Renewal date: {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} for robot rounds at your site renews on {renewal_date}.\n\nNew routes, extra sensors or a second site? Reply before then and we will update it."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from the {company} team",
+   "body": "Hello {name},\n\nHappy birthday from everyone at {company}. We hope today's rounds are quiet and the alerts are few."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "Would you review the robot rounds?",
+   "body": "Hello {name},\n\nCould you leave a short review of {company}? Plant, security and facility managers looking at robot patrols trust a peer's view more than ours."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_pilot_deployment_agreements",
+  "title": "Send: pilot deployment agreement",
+  "body": {
+   "subject": "Your pilot agreement from {company}",
+   "body": "Hello {name},\n\nHere are the terms of your pilot deployment:\n\nCustomer: {f:customer}\nSite: {f:site}\nRobots: {f:robots}\nValue: {f:value}\nLiability insurance in place: {f:insurance_in_place}\nEnd on: {f:end_on}\n\nIf any of this does not match your copy, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after an order",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThanks for putting our robots on your rounds. We hope the alerts and reports are already useful to your team.\n\nIf anything needs changing, just reply."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Routine rounds done by robots, data in your hands",
+   "body": "Hello {name},\n\nWe work with plant, security and facility managers who run the same inspection or patrol rounds every day. Book a demo at your site.\n\nWhat you get with us:\n- Autonomous rounds: robots follow set routes and work around obstacles.\n- Sensors for the job: thermal, gas, acoustic and visual checks.\n- Alerts and reports: anything unusual is flagged to your team quickly.\n- Hazard areas: robots go where people should not.\n\nReply with any question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new customer",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Your onboarding plan is attached: when we map your routes, set up the alerts, train your team, and who to contact once rounds go live."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a past customer",
+  "body": {
+   "subject": "New sensors and routes at {company}",
+   "body": "Hello {name},\n\nIt has been a while since our robots ran rounds for you. We have added new sensors and features since. Would you like to see what they could check at your site now?"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for your order, {name}. Reply here if a robot or route needs attention."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "Robot rounds at {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} runs routine inspection and patrol rounds with robots and sends the data to your team. Would a short call this week be useful?"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on robot rounds",
+   "body": "Hello {name},\n\nA quick follow-up on my last email. If now is not the time, reply and I will check in again later."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "{company} monthly update",
+   "body": "Hello {name},\n\nNew at {company} this month: {news}.\n\nIf you want any of it on your rounds, reply and we will plan it."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} from {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nOpen until {end_date}. Reply to book a site demo."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Valid until {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "update",
+  "title": "Weekly update",
+  "body": {
+   "body": "{company}: rounds and robots this week: {summary}."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Quote {quote_no}: any questions?",
+   "body": "Hello {name},\n\nAny questions on quote {quote_no}? We can change the routes, sensors or number of robots to fit your site."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your robot rounds quote from {company}",
+   "body": "Hello {name},\n\nThanks for walking us through your site. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply with questions or click accept to go ahead."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "Site visit booked: {date}",
+   "body": "Hello {name},\n\nYour site visit is booked for {date} at {time}. Add it to your calendar with the link below. The same link lets you change it.\n\nPlease arrange site access and any safety induction we need."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed booking",
+  "body": {
+   "subject": "Our visit today at {time}",
+   "body": "Hello {name},\n\nWe were due on site at {time} today but could not meet you. Would you like to book another time?"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Book your next {service}",
+   "body": "Dear {name},\n\nYour robots are due their next {service}. Choose a time that does not clash with your rounds: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Coming up: {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nTo change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: we are on site tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: our team arrives at {time} today."
+  }
+ },
+ {
+  "module_key": "supply_chain",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Shipment ready",
+  "body": {
+   "body": "{company}: robots on order {order_no} are ready to ship on {date}."
+  }
+ }
+]

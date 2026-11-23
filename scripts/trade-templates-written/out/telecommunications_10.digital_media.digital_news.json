@@ -1,0 +1,333 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for ad campaign",
+  "body": {
+   "subject": "{company} invoice {invoice_no}",
+   "body": "Hello {name},\n\nYour invoice {invoice_no} for advertising on our news site is ready. It comes to {total} and is due by {due_date}.\n\nYou can pay by card or bank transfer using the link below. Any question about impressions, sections or newsletter slots on it, just reply.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "We have your payment, thank you",
+   "body": "Hello {name},\n\nThis confirms {amount} paid on {date} towards invoice {invoice_no}. Your account now stands at {balance}.\n\nThank you for advertising with us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Invoice {invoice_no} falls due {due_date}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for your campaign on our site, {total}, falls due on {due_date}.\n\nAlready paid? Thank you, there is nothing more to do.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Overdue: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have not yet had payment for invoice {invoice_no}. It was {total}, due {due_date}, and is now {days_overdue} days late.\n\nCould you pay it today? If you are waiting on a campaign report or think a figure is wrong, reply so we can clear it up.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Invoice {invoice_no}: final notice",
+   "body": "Hello {name},\n\nThis is our last reminder about invoice {invoice_no} for {total}.\n\nIf we do not receive payment within 7 days, we will pause further work on your campaigns and may refer the debt to collection. Reply straight away if there is a reason it has not been paid.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thank you, I am looking at this for you now.",
+    "Can you give me the insertion order number for the campaign? Then I can see exactly what ran.",
+    "I am sorry about that. This is what we will do to fix it: ...",
+    "Great, that is resolved. Is there anything else I can check for you?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Who reads your site? Our audience by age, area and interest is set out in [your audience report].",
+    "Will you write a story about my business? No, our newsroom decides coverage independently of advertising. Any sponsored content is clearly labelled as such.",
+    "How much do ads cost? See [your rate card]. For a campaign across sections or newsletters, we quote a package.",
+    "Can I reach readers in one town or region? Yes, using [your targeting options]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our advertising desk is closed and will reply from {open_time}."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "outage_sms",
+  "title": "Site outage notice",
+  "body": {
+   "body": "{company}: our news site is down for some readers, so your ads may not be showing. We expect it back by {time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Renewal coming up",
+  "body": {
+   "subject": "Your ad agreement with {company} renews {renewal_date}",
+   "body": "Hello {name},\n\nYour advertising agreement with us renews on {renewal_date}.\n\nIf you want to change sections, add a newsletter slot or adjust anything else, reply before that date.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday, {name}",
+   "body": "Hello {name},\n\nHappy birthday from everyone at {company}. We hope you get a day off the news.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "A quick favour from {company}",
+   "body": "Hello {name},\n\nHow did your campaign with {company} go? A short review would help other local businesses decide whether to advertise with an independent news site like ours.\n\nThank you for your time."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_reader_privacy_and_erasure_requests",
+  "title": "Send: reader privacy request",
+  "body": {
+   "subject": "Update on your privacy request to {company}",
+   "body": "Hello {name},\n\nHere is where your privacy request stands:\n\nRequester: {f:requester}\nRequest type: {f:request_type}\nReceived: {f:received_on}\nRespond by: {f:respond_by}\nDays to close: {f:days_to_close}\nIdentity verified: {f:identity_checked}\nCompleted: {f:closed}\nArticle: {f:article}\n\nIf any of this is wrong, or you want to add to your request, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_source_and_contributor_consent",
+  "title": "Send: source consent record",
+  "body": {
+   "subject": "The consent you gave to {company}",
+   "body": "Hello {name},\n\nFor your records, this is the consent we hold from you as a source or contributor:\n\nSource or contributor: {f:source}\nConsent for: {f:consent_type}\nDate given: {f:given_on}\nPeople covered: {f:people_covered}\nValid until: {f:expires_on}\nConsent withdrawn: {f:withdrawn}\nHow captured: {f:method}\n\nIf this does not match what you agreed with our reporter, reply and the editor will look at it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a campaign",
+  "body": {
+   "subject": "Thanks for advertising with {company}",
+   "body": "Hello {name},\n\nThank you for your insertion order. We hope your campaign reached the readers you were after.\n\nIf something did not run as expected, reply and we will look into it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Reach the people who read the news every day",
+   "body": "Hello {name},\n\nLocal and national businesses advertise with us to reach readers who come back every day. Ask for our rates and audience figures; you are not committing to anything.\n\nWhat you get:\n- Brand-safe placements: pick your sections and keep your ads away from topics you exclude.\n- Newsletter slots: reach readers in their inbox, in a newsletter they signed up for.\n- Section sponsorship: put your name on a section such as local business or sport for a set period.\n- Independence: advertising never decides what we report, which is why readers trust us.\n\nReply with any questions.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new advertiser",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nThank you for choosing {company}. Your campaign goes live on {start_date}.\n\nYour contract summary is attached, along with how to reach our ad desk if you need to change creative or ask about results.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed advertiser",
+  "body": {
+   "subject": "Our readers are still here, {name}",
+   "body": "Hello {name},\n\nYou have not run a campaign with {company} for a while. We have added new sections and newsletter slots since then.\n\nReply if you would like to hear what is available. We would be glad to have you back."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "Thanks {name}, your insertion order with {company} is in. Reply here with any question about the campaign."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "Reaching readers near {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. At {company} we help businesses like {lead_company} reach people who read our news coverage every day, on the site and in our newsletters.\n\nWould a short call this week help? I can send audience figures beforehand."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Checking in from {company}",
+   "body": "Hello {name},\n\nI am following up on my earlier email about advertising on our news site. If this is not a good moment, tell me when to get back in touch."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "What is new for advertisers at {company}",
+   "body": "Hello {name},\n\nA short update from the {company} advertising team: {news}.\n\nReply if you would like to try any of it in your next campaign."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title}: {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nAvailable until {end_date}. Reply to book or to ask which sections still have space."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company} ads: {offer_title}, until {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "About your campaign quote {quote_no}",
+   "body": "Hello {name},\n\nDid quote {quote_no} cover what you were looking for? I can change sections, dates or newsletter slots to suit your budget."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your campaign quote from {company}",
+   "body": "Hello {name},\n\nThanks for your enquiry. Quote {quote_no} is attached, for {total}, and holds until {valid_until}.\n\nClick accept or reply to this email to book the campaign."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Ad booking",
+  "body": {
+   "body": "{company}: ad {ref} is booked for {dates}. Creative needed by {due_date}."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "Your campaign is booked for {date}",
+   "body": "Hello {name},\n\nYour insertion order is booked to start {date} at {time}. Use the link below to save it to your calendar or to change the booking."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed call",
+  "body": {
+   "subject": "We missed you at {time}",
+   "body": "Hello {name},\n\nWe were due to speak at {time} today about your advertising. Shall we find another time?"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time for your next {service}",
+   "body": "Dear {name},\n\nYour next {service} is due. Pick a slot that works for you: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "{service} with {company} on {date}",
+   "body": "Dear {name},\n\nJust a reminder that your {service} is on {date} at {time}.\n\nNeed to change it? Reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your insertion order meeting is tomorrow at {time}. Reply C to confirm or R to move it."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company} ad desk: talk at {time} today."
+  }
+ }
+]

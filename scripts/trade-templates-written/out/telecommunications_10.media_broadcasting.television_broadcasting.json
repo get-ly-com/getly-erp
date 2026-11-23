@@ -1,0 +1,343 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for your airtime",
+  "body": {
+   "subject": "Airtime invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} covers the TV airtime on your schedule. The total is {total}, due on {due_date}.\n\nYou can pay online with the link below. If a spot or rate on the invoice does not match your insertion order, reply and our traffic team will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment received",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} for invoice {invoice_no}. The balance left on your account is {balance}.\n\nKeep this email for your campaign records.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Friendly payment reminder",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nJust a note that invoice {invoice_no} for your airtime, {total}, falls due on {due_date}.\n\nIf your finance team has already paid it, thank you, and you can ignore this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Overdue invoice",
+  "body": {
+   "subject": "Invoice {invoice_no} is {days_overdue} days overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease arrange payment today. If something on the invoice is holding it up, such as a spot you think did not air, reply and tell us so we can sort it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice before collection",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}).\n\nIf it is not paid within 7 days, we will pause further work on your account and may pass the debt to a collection agency. Please pay now or call us to talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks for flagging this. I am checking it with our traffic team now.",
+    "Could you send me your insertion order number so I can find the schedule?",
+    "Sorry about that. Here is how we will put it right: ...",
+    "Good, that is all sorted on our side. Is there anything else on the campaign?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "What does TV airtime cost? It depends on the programme and time of day. Our current prices are in [your rate card].",
+    "How long should our ad be? Most advertisers run [your spot lengths].",
+    "How quickly can we go on air? Usually [your lead time] once the ad is approved and cleared.",
+    "Does our ad need clearance? Yes. Every ad is cleared under [your advertising code] before it airs."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our sales and traffic desk is closed now. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "outage_sms",
+  "title": "Outage notice",
+  "body": {
+   "body": "{company}: a transmission fault is affecting our signal in your area. We expect to be back on air by {time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Agreement renewal",
+  "body": {
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour advertising agreement with {company} renews on {renewal_date}.\n\nIf you want to change your schedule, dayparts or budget for the next term, reply before then and we will update the plan with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from all of us at {company}, from the sales team to the people in master control. We hope it is a good one.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How was your campaign with us?",
+   "body": "Hello {name},\n\nNow your campaign has aired, would you spend a minute writing a short review of working with {company}?\n\nOther advertisers read these when choosing where to book airtime, so an honest word helps us a lot.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_ad_spot_bookings",
+  "title": "Send: ad spot bookings",
+  "body": {
+   "subject": "Your booked TV spots from {company}",
+   "body": "Hello {name},\n\nHere is what we have booked for you:\n\nCampaign: {f:campaign}\nDaypart: {f:daypart}\nAir date: {f:air_date}\nSpots: {f:spots}\nRate per spot: {f:rate_per_spot}\n\nPlease check this against your insertion order. If anything differs, reply and we will correct the booking before it airs.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_rights_and_licences",
+  "title": "Send: rights and licences",
+  "body": {
+   "subject": "Licence details for {f:title}",
+   "body": "Hello {name},\n\nHere is where we stand on the licence for this title:\n\nTitle: {f:title}\nTerritory: {f:territory}\nExpiry date: {f:expiry}\nRuns allowed: {f:runs_allowed}\nRuns used: {f:runs_used}\n\nIf your records show a different number of runs or a different expiry, reply and we will check our transmission logs.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_talent_and_presenter_contracts",
+  "title": "Send: talent and presenter contracts",
+  "body": {
+   "subject": "Your presenter contract summary from {company}",
+   "body": "Hello {name},\n\nHere is a summary of the contract we hold on file:\n\nTalent or company: {f:talent}\nContract type: {f:contract_type}\nContract value: {f:contract_value}\nStart date: {f:starts_on}\nExpiry date: {f:expires_on}\nKey terms and service levels: {f:key_terms}\nNotice period: {f:notice}\nExclusivity clause: {f:exclusivity}\n\nIf any of this does not match your copy, reply or ask your agent to contact us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after insertion order",
+  "body": {
+   "subject": "Thanks for booking airtime with {company}",
+   "body": "Hello {name},\n\nThank you for your insertion order. We hope the schedule ran the way you planned.\n\nIf anything about the airings or the report was not what you expected, reply and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Put your brand on the main screen in people's homes",
+   "body": "Hello {name},\n\nTelevision is for brands that want wide reach and the trust that comes with being on air. We will show you a schedule and a quote before you commit to anything.\n\nWhat we do for you:\n- A schedule built to your budget, with spots across dayparts and programmes.\n- Programme sponsorship, with credits around shows that suit your brand.\n- Help making the ad through [your production options].\n- A report after the campaign showing airings and audience estimates.\n\nReply with any question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nWelcome to {company}. Your account will be active on {start_date}, and our traffic team will be in touch about your first schedule.\n\nYour contract summary and details of how to reach us are attached.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed client",
+  "body": {
+   "subject": "Time for your brand to be back on air?",
+   "body": "Hello {name},\n\nIt has been a while since your last insertion order with {company}. Our schedule and programme line-up have changed since then.\n\nIf you are planning a new campaign, reply and we will send you current options.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for your insertion order, {name}. Reply here with any question about your schedule."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "An idea for {lead_company} on TV",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} helps brands like yours reach viewers through TV airtime and programme sponsorship.\n\nWould a short call this week be useful to see what a schedule could look like?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on TV airtime",
+   "body": "Hello {name},\n\nI am following up on my last email about advertising with {company}.\n\nIf the timing is wrong, just reply and say when to check back.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "This month on {company}",
+   "body": "Hello {name},\n\nHere is what is new on {company} this month: {news}.\n\nIf any of it fits your next campaign, reply and we will hold options for you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis airtime offer ends {end_date}. Reply to reserve your spots.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Book airtime before {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Questions about quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to see if you had any questions about quote {quote_no}.\n\nWe can move spots between dayparts or programmes if that fits your audience better. Just tell me what to change.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your TV airtime quote from {company}",
+   "body": "Hello {name},\n\nThanks for asking. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nIt lists the programmes, dayparts and spots we suggest. Reply or click accept to go ahead.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Ad booking",
+  "body": {
+   "body": "{company}: your ad {ref} is booked to air {dates}. Please send the finished copy by {due_date}."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "Your campaign meeting is booked for {date}",
+   "body": "Hello {name},\n\nYour meeting with our sales team is booked for {date} at {time}.\n\nAdd it to your calendar with the link below. If you need to change it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed booking",
+  "body": {
+   "subject": "Sorry we missed you today",
+   "body": "Hello {name},\n\nWe had you down for {time} today to go through your campaign. Would you like to pick another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to plan your next {service}",
+   "body": "Dear {name},\n\nIt is a good moment to plan your next {service} with us, before the best slots go.\n\nChoose a time to talk here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder that your {service} with {company} is on {date} at {time}.\n\nIf you need to move or cancel it, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your campaign meeting is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today to go through your schedule."
+  }
+ }
+]

@@ -1,0 +1,403 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for our work with your council is attached. The total is {total}, due on {due_date}.\n\nYou can pay online with the link below. If your finance team needs a purchase order number added, reply and we will reissue it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}.\n\nThe balance on your council account is now {balance}. Please keep this email for your audit file.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nJust a note that invoice {invoice_no} for {total} falls due on {due_date}.\n\nIf it is already in your payment run, thank you and please ignore this. If it is stuck in approval, tell us who to send it to.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease arrange payment today, or reply if something on the invoice is holding it up with your finance team.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days we will pause further work on the programme and may pass the debt to collection. If there is a dispute, reply now so we can settle it first.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this with the project team now.",
+    "Could you send your contract or project reference so I can check the right programme?",
+    "Sorry for the trouble. Here is what we will do next: ...",
+    "Good, that is resolved. Is there anything else your team needs from us?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "How do councils fund this? We share [your funding guidance] and point you to the grant schemes that may fit.",
+    "Who owns the data? The city does, as set out in the agreement.",
+    "What does a smart city consultation cost? It depends on scope, volumes and timeline. After a short call we send a written quote. Typical starting points: [your pricing guide].",
+    "How soon will you reply? We aim to reply [within 1 working day]. We work across [your area or regions served] and can meet at your offices or online."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our office is closed now. We will pick it up when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Renewal coming up",
+  "body": {
+   "subject": "Your agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf you want to add a service, change the sites covered or update contacts before then, reply and we will set up a short review call.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nA quick note from all of us at {company} to wish you a happy birthday. We hope you get some time away from the council inbox today.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "Would you share how the programme went?",
+   "body": "Hello {name},\n\nOther councils often ask us for references from places we have worked with. Would you take a minute to write a few lines about working with {company}?\n\nIt helps a small team like ours a great deal.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_citizen_data_requests",
+  "title": "Send: citizen data request",
+  "body": {
+   "subject": "Citizen data request update from {company}",
+   "body": "Hello {name},\n\nHere is where the citizen data request or opt out stands:\n\nCitizen: {f:citizen}\nRequest: {f:request}\nSystem: {f:system}\nDays to complete: {f:days_to_complete}\nCompleted: {f:completed}\nReceived on: {f:received_on}\n\nIf any detail is wrong, reply and we will correct the record.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_citizen_service_requests",
+  "title": "Send: citizen service request",
+  "body": {
+   "subject": "Service request {f:request_ref} from {company}",
+   "body": "Hello {name},\n\nHere is the latest on the resident service request:\n\nRequest ref: {f:request_ref}\nCategory: {f:category}\nDays to resolve: {f:days_to_resolve}\nClosed: {f:closed}\n\nIf this does not match your own log, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_data_privacy_assessments",
+  "title": "Send: privacy impact assessment",
+  "body": {
+   "subject": "Privacy impact assessment for {f:system}",
+   "body": "Hello {name},\n\nHere is the summary of the privacy impact assessment:\n\nSystem: {f:system}\nPersonal data: {f:personal_data}\nRisks: {f:risks}\nApproved: {f:approved}\n\nPlease share it with your data protection officer. If anything needs changing, reply and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_vendor_contracts_slas",
+  "title": "Send: vendor contract and SLA",
+  "body": {
+   "subject": "Vendor contract summary: {f:vendor}",
+   "body": "Hello {name},\n\nHere is the summary of the vendor contract we manage for you:\n\nVendor: {f:vendor}\nService: {f:service}\nValue: {f:value}\nFix time (hours): {f:fix_time_hours}\nTerm end: {f:term_end}\n\nIf any of this differs from your signed copy, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a programme",
+  "body": {
+   "subject": "Thank you from {company}",
+   "body": "Hello {name},\n\nThank you for working with us on your city programme. We hope the results matched what your council set out to achieve.\n\nIf anything is not working as it should, reply and we will look at it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Run city services on data, not guesswork",
+   "body": "Hello {name},\n\nWe work with councils and municipal leaders on connected street lighting, parking, waste and citizen services.\n\nHow we work:\n- One platform: lighting, parking, waste and services connected.\n- Start with one service: prove the value before you scale.\n- Open standards: open data formats, so you are not locked in.\n- Tools for residents: apps and portals your citizens can use.\n\nBook a consultation, or reply with any question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new council client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Your onboarding plan is attached, along with the names of your project lead and support contacts.\n\nIf other departments should be on our distribution list, reply with their details.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a former council client",
+  "body": {
+   "subject": "An update from {company}",
+   "body": "Hello {name},\n\nIt has been a while since our last programme together. Since then we have added new services that other councils are using.\n\nIf a short catch-up would help with your plans for next year, reply and we will set one up.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you for working with us, {name}. Reply here if your team needs anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a council",
+  "body": {
+   "subject": "An idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} helps councils turn street lighting, parking and waste data into better services.\n\nWould a short call this week be useful to see if any of it fits your plans?"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Council follow-up",
+  "body": {
+   "subject": "Following up on my note",
+   "body": "Hello {name},\n\nI am following up on my last email. I know council timelines depend on budget cycles, so if now is not right, reply with a better month and I will come back then."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "City services news from {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nIf you would like to talk about any of it for your city, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} from {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis is open until {end_date}. Reply if you would like to discuss it with your team.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Open until {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "update",
+  "title": "Weekly programme update",
+  "body": {
+   "body": "{company} weekly programme update: {summary}."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Questions on quote {quote_no}?",
+   "body": "Hello {name},\n\nI wanted to check if your team has any questions on quote {quote_no}.\n\nIf the scope needs to fit a different budget line or phase, tell us and we will rework it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote from {company}",
+   "body": "Hello {name},\n\nThank you for the conversation. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nTo go ahead, click accept or reply to this email. We are happy to walk your procurement team through it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Meeting confirmed",
+  "body": {
+   "subject": "Your meeting is booked for {date}",
+   "body": "Hello {name},\n\nYour meeting with us is booked for {date} at {time}.\n\nAdd it to your calendar with the link below. If you need to move it, use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed meeting",
+  "body": {
+   "subject": "Sorry we missed you today",
+   "body": "Hello {name},\n\nWe had a meeting booked with you at {time} today but could not connect. Council diaries change fast, so no problem. Would you like to pick another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nIt is time to book your next {service} with us. Choose a time that suits your team here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Meeting reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nA reminder that your {service} is on {date} at {time}.\n\nIf colleagues from other departments should join, forward this to them. To change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your meeting with us is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: talk to you at {time} today."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "cancel",
+  "title": "Cancellation confirmed",
+  "body": {
+   "subject": "Your plan has been cancelled",
+   "body": "Hello {name},\n\nYour {plan} plan ends on {end_date}. We are sorry to see your council go.\n\nIf you have a moment, reply and tell us why. It helps us improve.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "failed",
+  "title": "Payment failed",
+  "body": {
+   "subject": "Your payment did not go through",
+   "body": "Hello {name},\n\nThe payment for your {plan} plan did not go through. Please update the card details here: {link}\n\nIf your council pays by another method, reply and we will sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "plan_change",
+  "title": "Plan changed",
+  "body": {
+   "subject": "Your {company} plan has changed",
+   "body": "Hi {name},\n\nYour council is now on the {plan} plan at {amount}.\n\nThank you for staying with us. Reply if anything looks wrong.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "renewal",
+  "title": "Renewal notice",
+  "body": {
+   "subject": "Your plan renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. You do not need to do anything.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "trial_ending",
+  "title": "Trial ending",
+  "body": {
+   "subject": "Your trial ends on {end_date}",
+   "body": "Hi {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it carries on at {amount}, and you do not need to do anything to keep it.\n\nIf your council would rather not continue, you can cancel before then."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Trial ending",
+  "body": {
+   "body": "{company}: your trial ends in {days} days. Choose a plan to keep your city data."
+  }
+ }
+]

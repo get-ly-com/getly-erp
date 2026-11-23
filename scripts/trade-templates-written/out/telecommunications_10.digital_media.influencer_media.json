@@ -1,0 +1,393 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for creator campaign",
+  "body": {
+   "subject": "Campaign invoice {invoice_no} from {company}",
+   "body": "Hi {name},\n\nHere is invoice {invoice_no} for your creator campaign. It comes to {total}, including the creator fees set out in the contract, and is due on {due_date}.\n\nYou can pay through the link below. If a post or creator on it does not match the plan you approved, reply and we will check.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Got it: payment for invoice {invoice_no}",
+   "body": "Hi {name},\n\nThanks, we received {amount} on {date} for invoice {invoice_no}. The balance still open on your campaign is {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Invoice {invoice_no} is due {due_date}",
+   "body": "Hi {name},\n\nFriendly reminder: invoice {invoice_no} for {total} is due on {due_date}. We use it to pay the creators on your campaign.\n\nIf it has gone through already, thank you and ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} now overdue",
+   "body": "Hi {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nCould you pay it today? If you are holding it because of a post or a result you are not happy with, reply and tell us what it is.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice on invoice {invoice_no}",
+   "body": "Hi {name},\n\nInvoice {invoice_no} ({total}) is still unpaid after our reminders.\n\nIf it is not paid within 7 days, we will pause further work on your campaigns and may hand the debt to a collection agency. If there is a problem, reply now so we can sort it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am on it and will come back to you shortly.",
+    "Which insertion order is this about? Send the number and I will pull up the creators and posts.",
+    "Sorry this happened. Here is our plan to fix it: ...",
+    "Great, all sorted. Anything else on the campaign?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "What budget do I need? Most campaigns start at [your minimum budget], with creator fees included.",
+    "Do you work with smaller creators? Yes. Smaller creators often have a closer relationship with their followers.",
+    "Who owns the content? Usage rights are agreed for each creator and written into their contract.",
+    "How do you pick creators? We look at who their audience is, what they have posted before and whether they fit your brand, not just follower count."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "Hi, thanks for messaging {company}. The team is offline now and will reply after {open_time}."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "outage_sms",
+  "title": "Platform outage notice",
+  "body": {
+   "body": "{company}: a platform fault is affecting posts and tracking links right now. We expect it back by {time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Agreement renewal",
+  "body": {
+   "subject": "Your agreement with {company} renews {renewal_date}",
+   "body": "Hi {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf you want to change the creators, the number of posts or anything else, reply before that date and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday, {name}",
+   "body": "Hi {name},\n\nHappy birthday from the whole team at {company}. Have a good one.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "Would you review {company}?",
+   "body": "Hi {name},\n\nIf the campaign worked for you, a short review would help other brands trust {company} with their creator work. It makes a real difference to an agency our size.\n\nThanks so much."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_ad_disclosure_checks",
+  "title": "Send: ad disclosure check",
+  "body": {
+   "subject": "Ad disclosure check on your post",
+   "body": "Hi {name},\n\nWe check every sponsored post is labelled as an ad. Here is the result for yours:\n\nPost: {f:post}\nDisclosure: {f:disclosure}\nChecked on: {f:checked}\nPosts checked: {f:posts_checked}\n\nIf you think we have recorded this wrongly, reply and we will look again.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_brand_deals",
+  "title": "Send: brand deal",
+  "body": {
+   "subject": "Your brand deal through {company}",
+   "body": "Hi {name},\n\nHere are the terms of your brand deal:\n\nBrand: {f:brand}\nPost by: {f:post_by}\nFee: {f:fee}\nDeliverables: {f:deliverables}\nUsage rights months: {f:usage_rights_months}\nDisclosure tagged: {f:disclosure_tagged}\n\nCheck the deliverables and posting date. If anything is off, reply before you post.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_campaign_results",
+  "title": "Send: campaign results",
+  "body": {
+   "subject": "Results from your creator campaign",
+   "body": "Hi {name},\n\nHere are the numbers from your campaign:\n\nCampaign: {f:campaign}\nReported: {f:reported}\nReach: {f:reach}\nClicks: {f:clicks}\nConversions: {f:conversions}\n\nReply if you want a breakdown by creator or something here does not look right.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_content_approvals",
+  "title": "Send: content approval",
+  "body": {
+   "subject": "Where your post approval stands",
+   "body": "Hi {name},\n\nHere is the approval status for the post:\n\nPost ref: {f:post_ref}\nStatus: {f:status}\nSubmitted: {f:submitted}\nRevisions: {f:revisions}\n\nIf you have more feedback on the draft, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_creator_management_agreements",
+  "title": "Send: management agreement",
+  "body": {
+   "subject": "Your management agreement with {company}",
+   "body": "Hi {name},\n\nHere is a summary of your management agreement with us:\n\nCreator: {f:creator}\nContract type: {f:contract_type}\nAnnual value: {f:annual_value}\nStart date: {f:starts_on}\nRenewal due: {f:renewal_due}\nKey obligations: {f:key_terms}\nNotice period: {f:notice}\nCommission rate: {f:commission_rate}\n\nIf anything here does not match your signed copy, reply and we will check.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_creator_roster",
+  "title": "Send: creator roster entry",
+  "body": {
+   "subject": "Your profile on the {company} roster",
+   "body": "Hi {name},\n\nThis is how you appear on our creator roster:\n\nHandle: {f:handle}\nPlatform: {f:platform}\nNiche: {f:niche}\nSigned: {f:signed}\nFollowers: {f:followers}\nEngagement rate %: {f:engagement_rate_pct}\n\nIf your numbers or niche have changed, reply so brands see the right picture.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_minor_and_guest_appearance_consent",
+  "title": "Send: appearance consent",
+  "body": {
+   "subject": "Consent for an appearance in content",
+   "body": "Hi {name},\n\nHere is the consent we hold for someone appearing in a creator's content:\n\nPerson appearing: {f:person}\nConsent for: {f:consent_type}\nDate given: {f:given_on}\nRecords covered: {f:records_covered}\nGiven by: {f:given_by}\nReview date: {f:review_on}\nOpted out since: {f:withdrawn}\nHow captured: {f:method}\n\nTo change or withdraw this consent, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_usage_rights",
+  "title": "Send: usage rights",
+  "body": {
+   "subject": "Usage rights for your content",
+   "body": "Hi {name},\n\nHere is how the brand may use the content:\n\nCreator: {f:creator}\nBrand: {f:brand}\nExpiry date: {f:expiry}\nUsage days: {f:days}\nFee: {f:fee}\n\nIf the expiry or fee is not what was agreed, reply and we will check the contract.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a campaign",
+  "body": {
+   "subject": "Thanks for the campaign, {name}",
+   "body": "Hi {name},\n\nThank you for your insertion order. We hope the creators delivered what you hoped for.\n\nIf any post missed the brief, tell us. We want to hear it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Get recommended by creators your buyers follow",
+   "body": "Hi {name},\n\nWe help brands run influencer campaigns without chasing creators one by one. You get a plan with suggested creators before you commit to anything.\n\nHow it works:\n- Creators matched on audience: we check where their followers are and what they care about first.\n- Contracts and disclosure handled: usage rights, deadlines and ad labels go into every agreement.\n- You approve every post: nothing goes live until it matches the brief.\n- Results tracked: codes and links show sales and sign-ups for each creator.\n\nReply with any questions.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new brand",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nGreat to have you with {company}. Your campaign work starts on {start_date}.\n\nWe have attached your contract summary and how to reach us for help with briefs, approvals and results.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed brand",
+  "body": {
+   "subject": "New creators on the {company} roster",
+   "body": "Hi {name},\n\nIt has been a while since your last insertion order. We have signed new creators since then, some of them a good fit for your audience.\n\nWant me to send a few names? Just reply."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "Thanks {name}. Your insertion order with {company} is in and we are lining up creators. Reply here anytime."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "Creators for {lead_company}",
+   "body": "Hi {name},\n\nI noticed {reason}. {company} matches brands like {lead_company} with creators whose followers are already your kind of customer.\n\nWould a short call this week help? I can bring a few creator ideas."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Still happy to share creator ideas",
+   "body": "Hi {name},\n\nJust following up on my last email. If it is not the right time, reply and I will check back later."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "This month at {company}",
+   "body": "Hi {name},\n\nWhat is new at {company} this month: {news}.\n\nReply if any of it sparks an idea for your next campaign."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} with {company}",
+   "body": "Hi {name},\n\n{offer_text}\n\nAvailable until {end_date}. Reply and we will start shortlisting creators."
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}, ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Proposal follow-up",
+  "body": {
+   "subject": "Thoughts on proposal {quote_no}?",
+   "body": "Hi {name},\n\nAny questions on proposal {quote_no}? I can swap creators or change the number of posts to fit what you need."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Proposal sent",
+  "body": {
+   "subject": "Your campaign proposal from {company}",
+   "body": "Hi {name},\n\nThanks for asking. Proposal {quote_no} for {total} is attached and is valid until {valid_until}.\n\nClick accept or reply and we will start contracting the creators."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Post booking",
+  "body": {
+   "body": "{company}: sponsored post {ref} goes live {dates}. Brand assets due {due_date}."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "Booked in for {date}",
+   "body": "Hi {name},\n\nYour insertion order is booked for {date} at {time}. Save it to your calendar with the link below, or use the same link to change it."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed call",
+  "body": {
+   "subject": "Sorry we missed you",
+   "body": "Hi {name},\n\nWe were set to talk at {time} today but did not manage to connect. Want to pick another time?"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time for your next {service}",
+   "body": "Dear {name},\n\nIt is time to plan your next {service}. Book a time here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Meeting reminder email",
+  "body": {
+   "subject": "Coming up: {service} on {date}",
+   "body": "Dear {name},\n\nQuick reminder about your {service} on {date} at {time}.\n\nIf you need to change or cancel, reply here.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: tomorrow at {time} we talk about your insertion order. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "Hi from {company}, talk at {time} today."
+  }
+ }
+]

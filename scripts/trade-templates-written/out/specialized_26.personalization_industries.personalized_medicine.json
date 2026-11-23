@@ -1,0 +1,383 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for testing or counselling",
+  "body": {
+   "subject": "Invoice {invoice_no} from {company}",
+   "body": "Hello {name},\n\nYour invoice {invoice_no} for {total} is attached. It covers the testing or counselling listed on it and is due on {due_date}.\n\nYou can pay online with the link below. If you think part of it should go to your insurer, reply before paying and we will check with you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Payment received for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThank you. We received {amount} on {date} for invoice {invoice_no}.\n\nThe balance on your patient account is now {balance}. Keep this email if you plan to claim from your insurer.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Invoice {invoice_no} is due on {due_date}",
+   "body": "Hello {name},\n\nA gentle reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf you have already paid, thank you, and please ignore this note. If your insurer is meant to cover it, let us know and we will follow it up.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is {days_overdue} days overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today using the link in the original invoice. If something on it looks wrong, or you are waiting on your insurer, reply and tell us so we can sort it out together.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice for invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}).\n\nUnless it is paid within 7 days we will pause further work and may pass the debt to collection. We would much rather settle it with you directly, so please reply if there is a problem.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thank you, I am checking your patient record now.",
+    "Could you send your visit number so I can find the right test?",
+    "Sorry about that. Here is what we will do next: ...",
+    "Good, that is sorted. Is there anything else about your results or booking?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Will the test tell me what treatment to take? No. Your results help your doctor make decisions, but they are not medical advice on their own.",
+    "Is testing covered by insurance? It depends on your insurer and policy. You can check [your billing information] or ask us to help.",
+    "What does a genetic testing consultation cost? It depends on which tests you need and how much counselling is involved. After a short call we send a written quote. Typical starting points: [your pricing guide].",
+    "How soon will you reply? We reply [within 1 working day]. We see patients in [your area or regions served], in clinic or by video."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. The clinic team is away now and will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Service agreement renewal",
+  "body": {
+   "subject": "Your testing agreement renews on {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf you would like to change the tests covered, the turnaround or the contacts on file, reply before then and we will update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nThe whole clinic team at {company} wishes you a very happy birthday. We hope you have a good day.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "Could you share how your testing went?",
+   "body": "Hello {name},\n\nMany people feel unsure before genetic testing. A few words about your experience with {company} can help the next patient decide.\n\nIf you have a minute, we would be grateful for a short review. Please do not include any health details you would rather keep private.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_biomarker_tracking",
+  "title": "Send: biomarker tracking",
+  "body": {
+   "subject": "Your biomarker results from {company}",
+   "body": "Hello {name},\n\nHere is the latest entry in your biomarker tracking:\n\nPatient ID: {f:patient_id}\nBiomarker: {f:biomarker}\nSample date: {f:sample_date}\nBiomarker level: {f:biomarker_level}\n\nYour doctor or our team will talk you through what this means. If any detail is wrong, reply and we will correct the record.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_clinical_service_agreements",
+  "title": "Send: clinical service agreement",
+  "body": {
+   "subject": "Your clinical service agreement with {company}",
+   "body": "Hello {name},\n\nHere is a summary of the clinical service agreement between your hospital or clinic and {company}:\n\nHospital or clinic: {f:client}\nTests covered: {f:tests}\nTurnaround (days): {f:turnaround_days}\nValue: {f:value}\nEnd on: {f:end_on}\n\nPlease check the tests and turnaround match what your clinicians expect. Reply with any changes.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_genetic_counselling",
+  "title": "Send: genetic counselling session",
+  "body": {
+   "subject": "Notes from your genetic counselling session",
+   "body": "Hello {name},\n\nThank you for your genetic counselling session. Here is what we recorded:\n\nPatient: {f:patient}\nCounsellor: {f:counsellor}\nMinutes: {f:minutes}\nFamily referred: {f:family_referred}\n\nIf you would like to talk anything over again, or a family member wants to be seen, just reply.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_genomic_test_orders",
+  "title": "Send: genomic test order",
+  "body": {
+   "subject": "Your genomic test has been ordered",
+   "body": "Hello {name},\n\nWe have placed your genomic test order. The details are:\n\nPatient ID: {f:patient_id}\nPanel: {f:panel}\nOrdered on: {f:ordered_on}\nGenes tested: {f:genes_tested}\n\nWe will let you know when your report is ready. If the panel is not what you discussed with your doctor, reply straight away.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_patient_consent",
+  "title": "Send: genomic consent",
+  "body": {
+   "subject": "A copy of your genomic consent",
+   "body": "Hello {name},\n\nFor your records, here is the consent you gave for genomic testing:\n\nPatient: {f:patient}\nScope: {f:scope}\nForms signed: {f:forms}\nWithdrawn: {f:withdrawn}\n\nYou can ask to change or withdraw your consent at any time by replying to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_pharmacogenomic_dosing",
+  "title": "Send: pharmacogenomic dosing",
+  "body": {
+   "subject": "Your pharmacogenomic dosing report",
+   "body": "Hello {name},\n\nHere is the dosing information from your pharmacogenomic result:\n\nPatient ID: {f:patient_id}\nDrug: {f:drug}\nMetaboliser: {f:metaboliser}\nRecommended dose (mg): {f:recommended_dose_mg}\n\nPlease do not change any medicine yourself. Share this with the doctor who prescribes it. If a detail looks wrong, reply and we will check.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_variant_reports",
+  "title": "Send: variant report",
+  "body": {
+   "subject": "Your variant report from {company}",
+   "body": "Hello {name},\n\nYour variant report is ready. In summary:\n\nPatient ID: {f:patient_id}\nClassification: {f:classification}\nReported on: {f:reported_on}\nVariants found: {f:variants_found}\n\nWe recommend going through it with your counsellor or doctor. Reply to book a time, or if anything in the summary looks wrong.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a visit",
+  "body": {
+   "subject": "Thank you for visiting {company}",
+   "body": "Hello {name},\n\nThank you for coming in to see us. We know testing can bring up questions, during the visit and afterwards.\n\nIf anything was unclear or did not go as you expected, reply to this email and someone from the team will get back to you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Understand what your genes may mean for your care",
+   "body": "Hello {name},\n\nWe work with patients and clinicians who are thinking about genetic or pharmacogenomic testing. A consultation is the place to start, so you can decide if testing is right for you.\n\nWhat you can expect:\n- The right test for the question: [your qualifications] staff help choose it.\n- Results explained: a session to go through them in plain words.\n- Shared with your doctor: reports your doctor can use, with your consent.\n- Privacy first: your genetic data is stored and shared only as you agree.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new patient",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Hello {name},\n\nWelcome to {company}. Attached you will find your plan for the first steps, from consent to sample to results, and the name of the person to contact.\n\nIf you have questions before your first visit, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed patient",
+  "body": {
+   "subject": "It has been a while, {name}",
+   "body": "Hello {name},\n\nIt has been some time since your last visit with {company}. Testing options change, and new information can sometimes add to an earlier result.\n\nIf you would like to talk about whether a follow-up makes sense for you, reply and we will find a time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Test results call",
+  "body": {
+   "body": "{company}: please call us about your recent results. This is a routine follow-up."
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you for your visit today, {name}. Questions about your test? Reply to this text."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a clinic",
+  "body": {
+   "subject": "Genomic testing for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} runs genomic and pharmacogenomic testing for clinics, with counselling and reports your clinicians can act on.\n\nWould a short call this week help you see if it fits your patients?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up on genomic testing",
+   "body": "Hello {name},\n\nI wrote last week about testing support for your clinic. If now is not a good time, just reply and I will check in later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "This month at {company}",
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nAs always, if you have questions about a past result or a new test, reply and our team will help.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThis offer ends {end_date}. Reply if you would like to talk to a counsellor first.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "projects",
+  "kind": "sms",
+  "key": "update",
+  "title": "Weekly treatment update",
+  "body": {
+   "body": "{company}: your treatment update this week: {summary}. Reply with any questions."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Questions about your testing quote?",
+   "body": "Hello {name},\n\nI wanted to check if you had any questions about quote {quote_no}. We can add or remove tests, or counselling, so it matches what you and your doctor need.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your testing quote from {company}",
+   "body": "Hello {name},\n\nThank you for asking. Quote {quote_no} for {total} is attached and is valid until {valid_until}. It lists each test and session.\n\nReply or click accept to go ahead, and we will arrange consent and your sample.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Visit confirmed",
+  "body": {
+   "subject": "Your visit is booked for {date}",
+   "body": "Hello {name},\n\nYour visit with {company} is booked for {date} at {time}.\n\nUse the link below to add it to your calendar. The same link lets you change the time if you need to.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed visit",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had a visit booked for you at {time} today but did not see you. We hope everything is all right.\n\nReply and we will find another time that suits you.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Time to book your next {service}",
+   "body": "Dear {name},\n\nYou are due for your next {service}. You can choose a time that suits you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: your {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} with us on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your visit is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: we look forward to seeing you at {time} today."
+  }
+ }
+]

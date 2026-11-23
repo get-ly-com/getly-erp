@@ -1,0 +1,353 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no}: motion graphics",
+   "body": "Hello {name},\n\nAttached is invoice {invoice_no} for your motion graphics work. Total {total}, due {due_date}.\n\nPay online with the link below. If a deliverable is listed wrongly, reply and I will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Thanks, payment in",
+   "body": "Hello {name},\n\nPayment of {amount} came in on {date} for invoice {invoice_no}. Thank you.\n\nBalance outstanding: {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Invoice {invoice_no}, due {due_date}",
+   "body": "Hello {name},\n\nQuick reminder: invoice {invoice_no} for {total} is due on {due_date}.\n\nIf it is already paid, thanks, and ignore this one.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due {due_date} and is now {days_overdue} days overdue.\n\nPlease pay today. If there is an issue with the invoice, reply and tell me.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} ({total}) is still unpaid.\n\nUnless it is paid within 7 days, we will pause further work on your graphics and may pass the debt to collection. Reply if you want to sort it out.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, checking the project files now.",
+    "Can you send the insertion order number? I will find the job.",
+    "Sorry about that. Here is the fix: ...",
+    "Sorted. Anything else you need on the graphics?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "How is pricing set? By length, complexity and the number of formats. See [your rate guide].",
+    "How fast can you deliver? Simple pieces in [your fast turnaround], larger packs in [your standard turnaround].",
+    "Can you work inside our editor's timeline? Yes. We supply templates for [your supported editing software].",
+    "How many revisions are included? [your revision rounds] at each stage."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: got your message. We are offline right now and back at {open_time}."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "outage_sms",
+  "title": "Outage notice",
+  "body": {
+   "body": "{company}: a fault in your area is hitting our service. Back by {time}, we expect."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Renewal coming up",
+  "body": {
+   "subject": "Graphics agreement renews {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nNeed more templates, new formats or a brand refresh? Reply before then and we can change what it covers.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nHappy birthday from all of us at {company}. Hope it is a good one.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "Would you leave us a review?",
+   "body": "Hello {name},\n\nIf the graphics did their job, would you leave a short review of {company}? Other teams look at reviews when they choose a motion designer.\n\nThanks,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_client_approvals",
+  "title": "Send: client approvals",
+  "body": {
+   "subject": "Approval record for your job",
+   "body": "Hello {name},\n\nHere is the approval we have logged for your job:\n\nJob: {f:job}\nStatus: {f:status}\nApproved on: {f:approved}\nVersion: {f:version}\n\nIf this is not the version you signed off, reply and we will check.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_client_job_agreements",
+  "title": "Send: client job agreements",
+  "body": {
+   "subject": "Job agreement summary from {company}",
+   "body": "Hello {name},\n\nYour job agreement with us in short:\n\nClient: {f:client}\nContract type: {f:contract_type}\nAnnual value: {f:annual_value}\nEffective from: {f:effective_from}\nRenewal due: {f:renewal_due}\nScope and service levels: {f:key_terms}\nNotice period: {f:notice}\nSigned by both parties: {f:signed}\n\nSomething look wrong? Reply and we will fix it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_graphics_packages",
+  "title": "Send: graphics packages",
+  "body": {
+   "subject": "Your graphics package",
+   "body": "Hello {name},\n\nHere is what is in your graphics package:\n\nClient: {f:client}\nPackage type: {f:package_type}\nDelivered: {f:delivered}\nElements: {f:elements}\n\nIf an element is missing, reply and we will send it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_render_outputs",
+  "title": "Send: render outputs",
+  "body": {
+   "subject": "Render details for {f:deliverable}",
+   "body": "Hello {name},\n\nThe render specs for your file:\n\nDeliverable: {f:deliverable}\nResolution: {f:resolution}\nCodec: {f:codec}\nRendered: {f:rendered}\nDuration sec: {f:duration_sec}\n\nNeed a different codec or size? Reply and we will re-render.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a graphics job",
+  "body": {
+   "subject": "Thanks from {company}",
+   "body": "Hello {name},\n\nThanks for your insertion order. Hope the graphics look sharp on every screen.\n\nIf you need a tweak or another size, reply any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Make your message stand out on screen",
+   "body": "Hello {name},\n\nWe build on-brand animated graphics for marketing teams, agencies and video editors. Send your brief for a fixed quote.\n\nWhat you get:\n- Brand-matched templates: lower thirds, titles and end cards built once, used again and again.\n- Data that moves: the charts and figures you supply, turned into clear animated visuals.\n- Every aspect ratio: square, vertical and wide versions from one project.\n- Editable files: templates you can update for future videos, where agreed.\n\nQuestions? Just reply.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nWelcome to {company}. We start on your graphics on {start_date}.\n\nYour contract summary and how to get help are attached. Send over your brand guidelines and fonts when you can.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed client",
+  "body": {
+   "subject": "Need fresh graphics?",
+   "body": "Hello {name},\n\nIt has been a while since your last insertion order. If your titles and end cards are looking tired, we can refresh them.\n\nReply with what you have coming up.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for the insertion order, {name}. Text here if you need a tweak."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "Graphics idea for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} makes animated graphics that make videos clearer and more on-brand.\n\nWould a short call this week be useful?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Following up",
+   "body": "Hello {name},\n\nFollowing up on my earlier email about motion graphics. Not the right time? Reply and I will check back later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "What we animated this month",
+   "body": "Hello {name},\n\nRecent work and news from {company}: {news}.\n\nSpeak soon.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} at {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nEnds {end_date}. Reply with your brief to use it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Questions on quote {quote_no}?",
+   "body": "Hello {name},\n\nAny questions on quote {quote_no}? We can drop or add formats, elements or revision rounds to fit.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your motion graphics quote",
+   "body": "Hello {name},\n\nThanks for the brief. Quote {quote_no} for {total} is attached, valid until {valid_until}.\n\nReply or click accept and we will start on the first designs.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Ad booking",
+  "body": {
+   "body": "{company}: your ad {ref} runs {dates}. Graphics sign-off due {due_date}."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "Booked: {date}",
+   "body": "Hello {name},\n\nYour insertion order is booked for {date} at {time}. Add it to your calendar with the link below.\n\nUse the same link to change it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed booking",
+  "body": {
+   "subject": "Missed you today",
+   "body": "Hello {name},\n\nWe had {time} today in the diary for you. Want to pick another slot? Just reply.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Book your next {service}",
+   "body": "Dear {name},\n\nTime for your next {service}? Grab a slot here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service}, {date}",
+   "body": "Dear {name},\n\nReminder: your {service} is on {date} at {time}.\n\nNeed to change or cancel? Reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: insertion order tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: talk at {time} today."
+  }
+ }
+]

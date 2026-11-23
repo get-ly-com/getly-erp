@@ -1,0 +1,415 @@
+[
+ {
+  "key": "invoice_sent",
+  "body": {
+   "body": "Hi {name},\n\nYour invoice {invoice_no} for {total} is ready. It covers your club's use of our booking and membership software and is due on {due_date}.\n\nPay online with the link below.\n\nThanks,\n{company}",
+   "subject": "{company} invoice {invoice_no}"
+  },
+  "kind": "email",
+  "title": "Software invoice",
+  "module_key": "accounting"
+ },
+ {
+  "key": "receipt",
+  "body": {
+   "body": "Hi {name},\n\nThis confirms we received {amount} on {date} for invoice {invoice_no}. Your account balance is now {balance}.\n\nYour club's account stays fully active.\n\n{company}",
+   "subject": "Receipt for invoice {invoice_no}"
+  },
+  "kind": "email",
+  "title": "Software payment receipt",
+  "module_key": "accounting"
+ },
+ {
+  "key": "reminder_1",
+  "body": {
+   "body": "Hi {name},\n\nQuick reminder: invoice {invoice_no} for {total} is due on {due_date}.\n\nIf your club has already paid it, thanks, and you can ignore this email.\n\n{company}",
+   "subject": "Invoice {invoice_no} is due {due_date}"
+  },
+  "kind": "email",
+  "title": "Upcoming software invoice",
+  "module_key": "accounting"
+ },
+ {
+  "key": "reminder_2",
+  "body": {
+   "body": "Hi {name},\n\nInvoice {invoice_no} for {total} was due on {due_date}. It is now {days_overdue} days overdue.\n\nPlease pay today. If the invoice does not match your plan or licence count, reply and we will check it.\n\n{company}",
+   "subject": "Invoice {invoice_no} is past due"
+  },
+  "kind": "email",
+  "title": "Overdue software invoice",
+  "module_key": "accounting"
+ },
+ {
+  "key": "reminder_final",
+  "body": {
+   "body": "Hi {name},\n\nWe still have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days we will pause further work on your account and may pass the debt to collection.\n\nPlease pay now or reply so we can talk it through.\n\n{company}",
+   "subject": "Final notice: invoice {invoice_no}"
+  },
+  "kind": "email",
+  "title": "Final notice, software account",
+  "module_key": "accounting"
+ },
+ {
+  "key": "common",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this for you now.",
+    "Could you send your subscription number? I will pull up your club's account.",
+    "Sorry for the trouble. Here is what we will do next: ...",
+    "Good to hear that is working again. Anything else I can help with?"
+   ]
+  },
+  "kind": "canned",
+  "title": "Support replies",
+  "module_key": "chat"
+ },
+ {
+  "key": "trade_faq",
+  "body": {
+   "replies": [
+    "What does it cost? Plans are [your pricing], and the demo is free.",
+    "Can you bring over our member list? Yes. We import from spreadsheets and from [your supported systems].",
+    "How long does it take to get going? Most clubs are live within [your setup time].",
+    "Is our member data safe? It is stored [your data hosting and security details].",
+    "Do we have to sign a contract? [your contract terms]."
+   ]
+  },
+  "kind": "canned",
+  "title": "Club software questions",
+  "module_key": "chat"
+ },
+ {
+  "key": "auto_reply",
+  "body": {
+   "body": "{company}: thanks for your message. Our support team is offline and will pick this up from {open_time}."
+  },
+  "kind": "sms",
+  "title": "Out-of-hours support reply",
+  "module_key": "chat"
+ },
+ {
+  "key": "renewal_due",
+  "body": {
+   "body": "Hi {name},\n\nYour club's agreement with {company} renews on {renewal_date}.\n\nIf you need more licences, fewer, or a different plan, reply before then and we will set it up.\n\n{company}",
+   "subject": "Your agreement with {company} renews {renewal_date}"
+  },
+  "kind": "email",
+  "title": "Software agreement renewal",
+  "module_key": "contracts"
+ },
+ {
+  "key": "birthday",
+  "body": {
+   "body": "Hi {name},\n\nThe whole team at {company} wishes you a happy birthday. Hope you get a day off from the fixtures list.\n\n{company}",
+   "subject": "Happy birthday from {company}"
+  },
+  "kind": "email",
+  "title": "Birthday hello",
+  "module_key": "crm"
+ },
+ {
+  "key": "review_ask",
+  "body": {
+   "body": "Hi {name},\n\nNow your club has been using {company} for a while, would you leave a short review? Club secretaries read reviews when choosing software, and yours would help us a lot.\n\nThanks,\n{company}",
+   "subject": "Would you review {company}?"
+  },
+  "kind": "email",
+  "title": "Ask a club for a review",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_client_deployments",
+  "body": {
+   "body": "Hi {name},\n\nThese are the go-live details for your club:\n\nClient: {f:client}\nSupport tier: {f:support_tier}\nGo live date: {f:go_live_date}\nLicences: {f:licences}\n\nIf the date or licence count is wrong, reply and we will change it before launch.\n\n{company}",
+   "subject": "Your go-live details from {company}"
+  },
+  "kind": "email",
+  "title": "Send: go-live details",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_club_data_service_agreements",
+  "body": {
+   "body": "Hi {name},\n\nThis is the data agreement we hold for your club or federation:\n\nClub or federation: {f:client}\nService: {f:service}\nData ownership and processing terms: {f:data_terms}\nStart date: {f:start_date}\nRenewal date: {f:renewal_date}\nAnnual value: {f:annual_value}\n\nPlease check it against your signed copy and reply if anything differs.\n\n{company}",
+   "subject": "Your data agreement with {company}"
+  },
+  "kind": "email",
+  "title": "Send: data agreement",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_customer_support_tickets",
+  "body": {
+   "body": "Hi {name},\n\nHere is a summary of your support ticket:\n\nCustomer or team: {f:customer}\nIssue: {f:issue}\nDetail: {f:detail}\nOpened: {f:opened}\nHours to resolve: {f:hours}\n\nIf the problem comes back, reply to this email and we will reopen it.\n\n{company}",
+   "subject": "Your support ticket with {company}"
+  },
+  "kind": "email",
+  "title": "Send: support ticket",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_data_privacy_consent",
+  "body": {
+   "body": "Hi {name},\n\nThis is the consent we hold for collecting and storing athlete data:\n\nAthlete: {f:athlete}\nData types: {f:data_types}\nDate: {f:consent_date}\nRetention (days): {f:retention_days}\nConsent given: {f:consent_given}\n\nTo change or withdraw consent, or if anything is wrong, reply to this email.\n\n{company}",
+   "subject": "Your data consent record from {company}"
+  },
+  "kind": "email",
+  "title": "Send: athlete data consent",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_demo_bookings",
+  "body": {
+   "body": "Hi {name},\n\nHere are the details of your product demo:\n\nClub or team: {f:club}\nDate: {f:date}\nProduct: {f:product}\nAttendees: {f:attendees}\nOutcome: {f:outcome}\n\nIf someone else from the club should join, reply and we will add them.\n\n{company}",
+   "subject": "Your demo with {company}"
+  },
+  "kind": "email",
+  "title": "Send: demo booking",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_sensor_data_uploads",
+  "body": {
+   "body": "Hi {name},\n\nWe have received this upload from your devices:\n\nTeam or athlete: {f:team_or_athlete}\nUpload date: {f:upload_date}\nSessions uploaded: {f:sessions_uploaded}\nData mb: {f:data_mb}\n\nIf a session is missing, reply and we will help you resend it.\n\n{company}",
+   "subject": "Your sensor data upload to {company}"
+  },
+  "kind": "email",
+  "title": "Send: sensor upload",
+  "module_key": "crm"
+ },
+ {
+  "key": "thank_you",
+  "body": {
+   "body": "Hi {name},\n\nThank you for your subscription. We hope your members are already booking and paying without the old spreadsheets.\n\nIf anything is not working as you expected, reply and we will help.\n\n{company}",
+   "subject": "Thanks for choosing {company}"
+  },
+  "kind": "email",
+  "title": "Thanks for subscribing",
+  "module_key": "crm"
+ },
+ {
+  "key": "trade_welcome",
+  "body": {
+   "body": "Hi {name},\n\nWe build software for clubs, leagues and sports venues tired of juggling different apps. Book a demo set up around your club, with no obligation.\n\nWhat it does:\n- Members book courts, pitches or classes from their phone.\n- Renewals, reminders and member records in one place.\n- Fees and bookings paid online and matched to the right member.\n- We import your member lists and set up [your migration support].\n\nReply with any questions.\n\n{company}",
+   "subject": "Bookings, members and payments without spreadsheets"
+  },
+  "kind": "email",
+  "title": "Welcome for clubs and venues",
+  "module_key": "crm"
+ },
+ {
+  "key": "welcome",
+  "body": {
+   "body": "Hi {name},\n\nWelcome to {company}. Your club's account is set up and you can sign in now.\n\nA good first step is to import your member list. Reply if you would like us to help with it.\n\n{company}",
+   "subject": "Your {company} account is ready"
+  },
+  "kind": "email",
+  "title": "Welcome new club account",
+  "module_key": "crm"
+ },
+ {
+  "key": "win_back",
+  "body": {
+   "body": "Hi {name},\n\nIt has been a while since your club's last subscription with us. We have added new features since then.\n\nIf you would like a fresh demo, reply and we will set one up around your club.\n\n{company}",
+   "subject": "See what has changed at {company}"
+  },
+  "kind": "email",
+  "title": "Win back a lapsed club",
+  "module_key": "crm"
+ },
+ {
+  "key": "thank_you_sms",
+  "body": {
+   "body": "{company}: thanks for subscribing, {name}. Reply here if you need a hand getting set up."
+  },
+  "kind": "sms",
+  "title": "Subscription thank-you text",
+  "module_key": "crm"
+ },
+ {
+  "key": "first_touch",
+  "body": {
+   "body": "Hi {name},\n\nI noticed {reason}. {company} puts bookings, memberships and payments for clubs in one system.\n\nWould a short demo call this week be useful?\n\n{company}",
+   "subject": "Club software for {lead_company}"
+  },
+  "kind": "email",
+  "title": "First note to a club",
+  "module_key": "discovery"
+ },
+ {
+  "key": "follow_up",
+  "body": {
+   "body": "Hi {name},\n\nFollowing up on my last email. If the timing is not right for your club, reply and I will check back later in the season.\n\n{company}",
+   "subject": "Still keen to see a demo?"
+  },
+  "kind": "email",
+  "title": "Demo follow-up",
+  "module_key": "discovery"
+ },
+ {
+  "key": "newsletter",
+  "body": {
+   "body": "Hi {name},\n\nHere is what we changed in {company} this month: {news}.\n\nQuestions about any of it? Reply and our team will walk you through it.\n\n{company}",
+   "subject": "New in {company} this month"
+  },
+  "kind": "email",
+  "title": "Product update newsletter",
+  "module_key": "marketing"
+ },
+ {
+  "key": "offer",
+  "body": {
+   "body": "Hi {name},\n\n{offer_text}\n\nAvailable until {end_date}.\n\n{company}",
+   "subject": "{offer_title} from {company}"
+  },
+  "kind": "email",
+  "title": "Software offer",
+  "module_key": "marketing"
+ },
+ {
+  "key": "offer_sms",
+  "body": {
+   "body": "{company}: {offer_title}, until {end_date}. Reply STOP to opt out."
+  },
+  "kind": "sms",
+  "title": "Software offer text",
+  "module_key": "marketing"
+ },
+ {
+  "key": "quote_follow",
+  "body": {
+   "body": "Hi {name},\n\nI wanted to check whether quote {quote_no} works for your club. I can change the plan or licence count if your committee needs something different.\n\n{company}",
+   "subject": "Thoughts on quote {quote_no}?"
+  },
+  "kind": "email",
+  "title": "Quote follow-up for a club",
+  "module_key": "revenue"
+ },
+ {
+  "key": "quote_sent",
+  "body": {
+   "body": "Hi {name},\n\nThanks for your interest. Quote {quote_no} for {total} is attached and stays valid until {valid_until}.\n\nClick accept or reply when your club is ready to go ahead.\n\n{company}",
+   "subject": "Your {company} quote"
+  },
+  "kind": "email",
+  "title": "Software quote sent",
+  "module_key": "revenue"
+ },
+ {
+  "key": "confirmed",
+  "body": {
+   "body": "Hi {name},\n\nYour session with us is booked for {date} at {time}. The link below adds it to your calendar, and you can use it to reschedule.\n\n{company}",
+   "subject": "Your session is booked for {date}"
+  },
+  "kind": "email",
+  "title": "Onboarding call booked",
+  "module_key": "scheduler"
+ },
+ {
+  "key": "no_show",
+  "body": {
+   "body": "Hi {name},\n\nWe were ready for our call at {time} today but did not see you join. Want to pick another time?\n\n{company}",
+   "subject": "We missed you on the call"
+  },
+  "kind": "email",
+  "title": "Missed call",
+  "module_key": "scheduler"
+ },
+ {
+  "key": "recall",
+  "body": {
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Choose a time here: {link}\n\n{company}",
+   "subject": "Time for your next {service}"
+  },
+  "kind": "email",
+  "title": "Book the next session",
+  "module_key": "scheduler"
+ },
+ {
+  "key": "reminder",
+  "body": {
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}. Have your admin login handy.\n\nTo change or cancel, reply to this email.\n\n{company}",
+   "subject": "Reminder: {service} on {date}"
+  },
+  "kind": "email",
+  "title": "Session reminder",
+  "module_key": "scheduler"
+ },
+ {
+  "key": "reminder_24h",
+  "body": {
+   "body": "{company}: you are booked into {class} tomorrow at {time}. Cancel by {cutoff} to avoid a fee."
+  },
+  "kind": "sms",
+  "title": "Tomorrow session text",
+  "module_key": "scheduler"
+ },
+ {
+  "key": "reminder_2h",
+  "body": {
+   "body": "{company}: talk to you at {time} today."
+  },
+  "kind": "sms",
+  "title": "Session soon text",
+  "module_key": "scheduler"
+ },
+ {
+  "key": "cancel",
+  "body": {
+   "body": "Hi {name},\n\nYour {plan} plan ends on {end_date}.\n\nWe are sorry to see you go. If you have a moment, reply and tell us why.\n\n{company}",
+   "subject": "Your {company} plan is cancelled"
+  },
+  "kind": "email",
+  "title": "Club subscription cancelled",
+  "module_key": "subscriptions"
+ },
+ {
+  "key": "failed",
+  "body": {
+   "body": "Hi {name},\n\nWe tried to take payment for your {plan} plan, but it failed. Please update your card details here: {link}\n\n{company}",
+   "subject": "Your payment did not go through"
+  },
+  "kind": "email",
+  "title": "Subscription payment failed",
+  "module_key": "subscriptions"
+ },
+ {
+  "key": "plan_change",
+  "body": {
+   "body": "Hi {name},\n\nYour club is now on the {plan} plan with {company}, at {amount}.\n\nThanks for staying with us.\n\n{company}",
+   "subject": "Your {company} plan has changed"
+  },
+  "kind": "email",
+  "title": "Club plan changed",
+  "module_key": "subscriptions"
+ },
+ {
+  "key": "renewal",
+  "body": {
+   "body": "Hi {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. You do not need to do anything.\n\n{company}",
+   "subject": "Your plan renews on {renewal_date}"
+  },
+  "kind": "email",
+  "title": "Plan renewal notice",
+  "module_key": "subscriptions"
+ },
+ {
+  "key": "trial_ending",
+  "body": {
+   "body": "Hi {name},\n\nYour club's trial of {plan} with {company} ends on {end_date}. After that it carries on at {amount}, with nothing for you to do.\n\nIf you would rather not continue, cancel before that date.\n\n{company}",
+   "subject": "Your free trial ends on {end_date}"
+  },
+  "kind": "email",
+  "title": "Software trial ending",
+  "module_key": "subscriptions"
+ },
+ {
+  "key": "pack_message",
+  "body": {
+   "body": "{company}: your trial ends in {days} days. Choose a plan to keep your club's data."
+  },
+  "kind": "sms",
+  "title": "Trial ending text",
+  "module_key": "subscriptions"
+ }
+]

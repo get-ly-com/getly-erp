@@ -1,0 +1,363 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no} for your video",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for your video project. It comes to {total} and is due by {due_date}.\n\nUse the link below to pay online. Questions about any item? Just reply.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Got it, thanks for your payment",
+   "body": "Hello {name},\n\nThanks, your payment of {amount} arrived on {date} for invoice {invoice_no}.\n\nWhat is left to pay on your project: {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Heads up: invoice {invoice_no} due soon",
+   "body": "Hello {name},\n\nJust a heads up that invoice {invoice_no} for {total} is due on {due_date}.\n\nAlready paid? Thank you, and you can ignore this.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Invoice {invoice_no} is {days_overdue} days late",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nCould you pay it today? If there is a problem with the invoice, reply and let us know.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have not had payment for invoice {invoice_no} ({total}).\n\nIf it is not paid within 7 days, we will pause further work on your videos and may pass the debt to collection. Reply now if you need to talk it through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, let me look into that for you.",
+    "What is your insertion order number? I will check the project.",
+    "Sorry about this. Here is how we will fix it: ...",
+    "Brilliant, glad that is fixed. Need anything else for your video?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "How much does a video cost? Prices start at [your starting price], and your quote is fixed for the scope we agree.",
+    "How long does it take? Usually [your typical turnaround] from the filming day to the final video.",
+    "Do you come to us? Yes. We film on site anywhere within [your area].",
+    "Where can we use the video? Across your own channels: [your usage terms]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for your message. We are out filming or closed right now and will get back to you from {open_time}."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "outage_sms",
+  "title": "Outage notice",
+  "body": {
+   "body": "{company}: a fault in your area is affecting our service. We expect it fixed by {time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Renewal coming up",
+  "body": {
+   "subject": "Your video agreement renews {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} comes up for renewal on {renewal_date}.\n\nIf you want more videos, fewer, or a different mix of content, reply before then and we will adjust it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday from {company}",
+   "body": "Hello {name},\n\nWishing you a happy birthday from everyone at {company}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "Happy with your video?",
+   "body": "Hello {name},\n\nIf you are happy with your video, would you leave us a short review? It helps other businesses find {company}, and it means a lot to a small team.\n\nThanks,\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_client_briefs",
+  "title": "Send: client briefs",
+  "body": {
+   "subject": "Your video brief from {company}",
+   "body": "Hello {name},\n\nHere is the brief we have for your video:\n\nProject: {f:project}\nFormat: {f:format}\nDeadline: {f:deadline}\nBudget: {f:budget}\nDeliverables: {f:deliverables}\n\nPlease check it. If anything has changed, reply and we will update the brief before we plan the shoot.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_client_production_agreements",
+  "title": "Send: client production agreements",
+  "body": {
+   "subject": "Your production agreement summary",
+   "body": "Hello {name},\n\nHere is a summary of your production agreement with us:\n\nClient: {f:client}\nContract type: {f:contract_type}\nContract value: {f:contract_value}\nStart date: {f:starts_on}\nRenewal due: {f:renewal_due}\nKey obligations: {f:key_terms}\nNotice period: {f:notice}\nSigned by both parties: {f:signed}\n\nIf something does not match your copy, reply and we will check it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_edit_revisions",
+  "title": "Send: edit revisions",
+  "body": {
+   "subject": "Edit revision {f:revision_no} for your video",
+   "body": "Hello {name},\n\nHere is where your edit stands:\n\nProject: {f:project}\nSent: {f:sent}\nRevision no: {f:revision_no}\nApproved: {f:approved}\nFeedback: {f:feedback}\n\nIf we have missed any of your notes, reply and we will add them to the next cut.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_location_permits",
+  "title": "Send: location permits",
+  "body": {
+   "subject": "Location permit for your shoot",
+   "body": "Hello {name},\n\nHere are the permit details for the filming location:\n\nLocation: {f:location}\nAuthority: {f:authority}\nShoot date: {f:shoot_date}\nFee: {f:fee}\nInsurance certificate sent: {f:insured}\n\nIf any detail is wrong, reply and we will sort it before the shoot.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_talent_and_contributor_releases",
+  "title": "Send: talent and contributor releases",
+  "body": {
+   "subject": "Your on-camera release from {company}",
+   "body": "Hello {name},\n\nThanks for appearing in the video. This is the release we have on file:\n\nContributor: {f:contributor}\nConsent for: {f:consent_type}\nConsent date: {f:consented_on}\nPeople covered: {f:people_covered}\nGiven by: {f:given_by}\nReview date: {f:review_on}\nConsent withdrawn: {f:withdrawn}\nHow captured: {f:method}\n\nIf anything is not right, reply and we will correct it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after a video",
+  "body": {
+   "subject": "Thanks from {company}",
+   "body": "Hello {name},\n\nThanks for your insertion order. We hope the video is working hard for you.\n\nIf you would like any changes, reply any time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "A video that makes customers call you",
+   "body": "Hello {name},\n\nWe make product, company and social videos for businesses that do not want to run a production themselves. The price is fixed and agreed before we film.\n\nHere is what you get:\n- A plan for your goal: we script around the action you want viewers to take.\n- Help on camera: simple direction so you and your team look natural.\n- Edits for each platform: a long version for your site and short cuts for social.\n- A fixed price: filming, editing and revisions agreed before we start.\n\nAny questions, just reply.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nWelcome to {company}. Your video project starts on {start_date}.\n\nWe have attached your contract summary and how to reach us. Next we will send over a short brief to fill in before we plan the shoot.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed client",
+  "body": {
+   "subject": "Time for some new video?",
+   "body": "Hello {name},\n\nIt has been a while since your last insertion order. Your customers have probably seen that video a few times by now.\n\nIf you want a fresh one, reply and tell us what is new in your business.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "Thanks for your insertion order, {name}. Any questions about your video, just text {company} back here."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "Video for {lead_company}?",
+   "body": "Hello {name},\n\nI spotted {reason}. {company} makes short videos for businesses, and this looks like a good fit for one.\n\nFancy a quick call this week to see if it makes sense?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Quick follow-up",
+   "body": "Hello {name},\n\nFollowing up on my note about a video for your business. If now is not good, reply and I will check in later.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "New from {company} this month",
+   "body": "Hello {name},\n\nHere is what we have been filming and editing this month: {news}.\n\nSee you soon.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} from {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer runs until {end_date}. Reply to book in.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Book by {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Any questions on your video quote?",
+   "body": "Hello {name},\n\nHave you had a chance to look at quote {quote_no}? If you want a shorter video, an extra cut or a different filming day, we can change it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your video quote from {company}",
+   "body": "Hello {name},\n\nThanks for asking us. Your quote {quote_no} for {total} is attached and stays valid until {valid_until}.\n\nTo go ahead, reply or click accept and we will book in the filming.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Ad booking",
+  "body": {
+   "body": "{company}: your video ad {ref} runs {dates}. Please send any final changes by {due_date}."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "Filming booked for {date}",
+   "body": "Hello {name},\n\nYour insertion order is booked for {date} at {time}. Tap the link below to add it to your calendar.\n\nNeed to change it? Use the same link.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed booking",
+  "body": {
+   "subject": "We missed you today",
+   "body": "Hello {name},\n\nWe had you booked in for {time} today. Do you want to pick another time? Reply and we will rebook.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Book your next {service}",
+   "body": "Dear {name},\n\nReady for your next {service}? Pick a time that works for you here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Reminder: {service} on {date}",
+   "body": "Dear {name},\n\nJust reminding you about your {service} on {date} at {time}.\n\nIf you need to move or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your insertion order is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at {time} today. We will bring the kit."
+  }
+ }
+]

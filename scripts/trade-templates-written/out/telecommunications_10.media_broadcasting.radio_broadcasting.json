@@ -1,0 +1,353 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice for your radio ads",
+  "body": {
+   "subject": "Your radio ad invoice {invoice_no}",
+   "body": "Hello {name},\n\nHere is invoice {invoice_no} for the ads we have run for you on air. It comes to {total} and is due on {due_date}.\n\nUse the link below to pay online. If the number of plays looks wrong, reply and we will send you the airing log.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Thanks, we have your payment",
+   "body": "Hello {name},\n\nYour payment of {amount} reached us on {date} and has gone against invoice {invoice_no}.\n\nWhat you owe us now: {balance}.\n\nThanks for advertising with us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Friendly payment reminder",
+  "body": {
+   "subject": "Quick reminder: invoice {invoice_no}",
+   "body": "Hello {name},\n\nA quick nudge that invoice {invoice_no} for {total} is due on {due_date}.\n\nAlready paid? Thank you, and please ignore this one.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Overdue invoice",
+  "body": {
+   "subject": "Invoice {invoice_no} is now overdue",
+   "body": "Hello {name},\n\nWe have not yet seen payment for invoice {invoice_no}. It was due on {due_date} for {total} and is now {days_overdue} days late.\n\nCould you pay it today? If there is a question about the ads on it, reply and we will go through it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice for invoice {invoice_no}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is still unpaid.\n\nIf we do not receive payment within 7 days, we will pause further work for you and may hand the debt to a collection agency. Please get in touch today if there is a problem.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, leave it with me and I will check the log.",
+    "What is your insertion order number? That helps me find your ads quickly.",
+    "Sorry that happened. Here is what we are going to do: ...",
+    "Great, that is fixed. Anything else I can help with?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "How much does radio advertising cost? Our rates are in [your rate card], and we build a schedule to fit your budget.",
+    "How long is a radio ad? Most of our spots are [your standard ad lengths].",
+    "Do I need to make the ad myself? No. We can write it and record it for you.",
+    "When will my ad be on air? Usually [your lead time] after you approve the script and recording."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for getting in touch. The sales office is closed, but the station is still on air. We will reply when we open at {open_time}."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "outage_sms",
+  "title": "Outage notice",
+  "body": {
+   "body": "{company}: our transmitter in your area has a fault and you may not hear us. We hope to be back on air by {time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Renewal coming up",
+  "body": {
+   "subject": "Your radio agreement renews {renewal_date}",
+   "body": "Hello {name},\n\nYour advertising agreement with {company} comes up for renewal on {renewal_date}.\n\nWant a fresh script, different dayparts or a presenter read? Reply before then and we will set it up.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday, {name}",
+   "body": "Hello {name},\n\nThe whole team at {company}, presenters included, wishes you a very happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "Did our ads work for you?",
+   "body": "Hello {name},\n\nIf people have told you they heard you on {company}, we would love to hear about it too.\n\nCould you leave a short review of advertising with us? Local businesses read them before they book.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_ad_spot_schedule",
+  "title": "Send: ad spot schedule",
+  "body": {
+   "subject": "Your radio ad schedule from {company}",
+   "body": "Hello {name},\n\nHere is when your ad will be on air:\n\nAdvertiser: {f:advertiser}\nDaypart: {f:daypart}\nStart: {f:start}\nSpots: {f:spots}\nSpot length (seconds): {f:spot_length_sec}\n\nIf the start date or number of plays is not what you agreed, reply and we will change it before it starts.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_caller_and_contributor_consent",
+  "title": "Send: caller and contributor consent",
+  "body": {
+   "subject": "Your on-air consent record with {company}",
+   "body": "Hello {name},\n\nThis is the consent we hold for you appearing on our programmes:\n\nCaller or contributor: {f:contributor}\nConsent for: {f:consent_type}\nConsent date: {f:consented_on}\nPeople covered: {f:people_covered}\nReview date: {f:review_on}\nOpted out since: {f:withdrawn}\nCaptured by: {f:method}\nShow: {f:show}\n\nIf this is wrong, or you want to change what you agreed to, reply and tell us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_music_royalty_returns",
+  "title": "Send: music royalty returns",
+  "body": {
+   "subject": "Music royalty return for {f:period}",
+   "body": "Hello {name},\n\nHere is the music return we have prepared:\n\nCollecting society: {f:society}\nPeriod: {f:period}\nTracks reported: {f:tracks_reported}\nFee due: {f:fee}\nSubmitted: {f:submitted}\n\nIf the track count or fee does not match your figures, reply and we will check the playout logs.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_studio_guest_bookings",
+  "title": "Send: studio guest bookings",
+  "body": {
+   "subject": "Your guest slot on {f:show}",
+   "body": "Hello {name},\n\nThanks for agreeing to come on the show. Here are your details:\n\nGuest: {f:guest}\nShow: {f:show}\nOn air date: {f:slot}\nMode: {f:mode}\nBookings: {f:bookings}\nConfirmed: {f:confirmed}\n\nIf the date or format needs to change, reply and our producer will sort it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after insertion order",
+  "body": {
+   "subject": "Thanks for advertising on {company}",
+   "body": "Hello {name},\n\nThanks for booking your ads with us. We hope listeners have been getting in touch.\n\nIf the campaign did not sound the way you wanted, reply and tell us what to change.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Get local people saying your business name",
+   "body": "Hello {name},\n\nRadio reaches people while they drive, cook and work. We can show you a schedule and a script idea before you pay anything.\n\nHow we help:\n- We write and voice the ad with [your production team].\n- You choose dayparts to reach commuters, workers or evening listeners.\n- Presenter reads and sponsorships where they are available.\n- A log of every time your ad played.\n\nAny questions, just reply.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new client",
+  "body": {
+   "subject": "Welcome aboard at {company}",
+   "body": "Dear {name},\n\nWelcome to {company}. Your account goes live on {start_date}.\n\nAttached you will find your contract summary and who to contact about scripts, scheduling and airing logs.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed client",
+  "body": {
+   "subject": "Your listeners have not heard from you lately",
+   "body": "Hello {name},\n\nIt has been some time since your ads were on {company}. We have new shows and presenters since then.\n\nIf you would like to be back on air, reply and we will put a schedule together.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks for booking your radio ads with us, {name}. Text back if you need anything."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "Could radio work for {lead_company}?",
+   "body": "Hello {name},\n\nI noticed {reason}. At {company} we help local businesses get heard by people nearby, and we can write and record the ad for you.\n\nWould a quick call this week help?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Still thinking about radio?",
+   "body": "Hello {name},\n\nI wanted to come back to my earlier note about advertising on {company}.\n\nIf now is not a good time, reply and let me know when to try again.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "What is new on air at {company}",
+   "body": "Hello {name},\n\nHere is what is happening on {company} this month: {news}.\n\nWant your business in any of it? Reply and we will talk options.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title} on {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nThe offer closes on {end_date}, so reply soon if you would like to be on air.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title} on air now, ends {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "About your radio quote {quote_no}",
+   "body": "Hello {name},\n\nDid quote {quote_no} make sense? I can change the dayparts, the number of plays or the ad length to suit you.\n\nReply with what you would like and I will send a new version.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your radio advertising quote",
+   "body": "Hello {name},\n\nThanks for your interest. Quote {quote_no} for {total} is attached. It is valid until {valid_until}.\n\nTo go ahead, reply or click accept and we will start on your script.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Ad booking",
+  "body": {
+   "body": "{company}: ad {ref} goes out {dates}. We need your script or audio by {due_date}."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "You are booked in for {date}",
+   "body": "Hello {name},\n\nYou are booked in with us on {date} at {time}.\n\nThe link below adds it to your calendar, and you can use it to move the time too.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed booking",
+  "body": {
+   "subject": "We missed you at {time}",
+   "body": "Hello {name},\n\nWe were expecting you at {time} today. No problem, would you like to choose another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Ready for your next {service}?",
+   "body": "Dear {name},\n\nIt is about time for your next {service}. Pick a slot that suits you: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "See you for your {service} on {date}",
+   "body": "Dear {name},\n\nThis is a reminder of your {service} at {company} on {date} at {time}.\n\nNeed to change it? Reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: you are booked with us tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: see you at the studio at {time} today."
+  }
+ }
+]

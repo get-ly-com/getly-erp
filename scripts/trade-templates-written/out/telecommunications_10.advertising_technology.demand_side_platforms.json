@@ -1,0 +1,413 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice sent",
+  "body": {
+   "subject": "DSP invoice {invoice_no}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is attached. Media and platform fees are listed per seat, matching what you see in reporting. Please pay by {due_date} using the link below.\n\nIf a seat total looks wrong, reply and we will pull the logs.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Payment logged for invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe logged your payment of {amount} on {date} against invoice {invoice_no}. Balance remaining: {balance}.\n\nThanks for paying.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Payment reminder (friendly)",
+  "body": {
+   "subject": "Invoice {invoice_no} falls due {due_date}",
+   "body": "Hello {name},\n\nA short reminder that invoice {invoice_no} for {total} is due on {due_date}. If it is already paid, thank you, and no need to reply.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Payment reminder (overdue)",
+  "body": {
+   "subject": "Action needed: invoice {invoice_no}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is {days_overdue} days past its due date of {due_date}. Please pay it today. If you are disputing spend on a seat, reply with the details and we will look into it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final reminder: invoice {invoice_no}",
+   "body": "Hello {name},\n\nWe have had no payment for invoice {invoice_no} ({total}). If it is not paid within 7 days, we will pause further work on your account and may pass the debt to collection.\n\nReply today if you need to talk this through.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks, I am looking at your seat and the bid logs now.",
+    "Can you share your subscription number so I open the right seat?",
+    "Sorry for the trouble. Our plan to fix it: ...",
+    "Glad that is working again. Anything else in the console?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Is there a minimum spend? We set out [your minimum spend] in the quote. Some features depend on volume.",
+    "Which supply sources do you connect to? [your supported exchanges and SSPs]. Ask about a specific one in the demo.",
+    "Self-serve or managed? You can choose: [your service models].",
+    "How quickly can we launch? Once the contract and setup are done, campaigns can go live in [your onboarding time]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "Thanks for messaging {company}. Platform support is offline and will reply when we reopen at {open_time}."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "outage_sms",
+  "title": "Outage notice",
+  "body": {
+   "body": "{company}: a platform issue is affecting bidding in your region. We expect it back by {time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Renewal coming up",
+  "body": {
+   "subject": "Seat agreement renews {renewal_date}",
+   "body": "Hello {name},\n\nYour seat agreement with {company} renews on {renewal_date}. If you want to add seats, change margins or update users beforehand, reply and we will arrange it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday, {name}",
+   "body": "Hello {name},\n\nEveryone at {company} sends you birthday wishes. Hope the day is a good one.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "Tell other traders about our DSP?",
+   "body": "Hello {name},\n\nTrading teams compare DSPs carefully, and real reviews help them decide. Would you write a short one about using {company}? We would be grateful.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_advertiser_seats",
+  "title": "Send: advertiser seats",
+  "body": {
+   "subject": "Seat details for {f:advertiser}",
+   "body": "Hello {name},\n\nYour advertiser seat is set up as follows:\n\nAdvertiser: {f:advertiser}\nCurrency: {f:currency}\nOpened: {f:opened}\nCredit limit: {f:credit_limit}\nMargin %: {f:margin_pct}\n\nReply if the currency or limit needs changing.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_audience_segments",
+  "title": "Send: audience segments",
+  "body": {
+   "subject": "Audience segment: {f:segment}",
+   "body": "Hello {name},\n\nThe latest on this audience segment:\n\nSegment: {f:segment}\nSource: {f:source}\nRefreshed: {f:refreshed}\nSize: {f:size}\n\nIf the size is lower than you need, reply and we can suggest ways to widen it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_dsp_advertiser_credits",
+  "title": "Send: advertiser credits",
+  "body": {
+   "subject": "Credit applied to seat {f:seat}",
+   "body": "Hello {name},\n\nWe have applied a credit to your seat:\n\nSeat: {f:seat}\nReason: {f:reason}\nDate: {f:dated}\nCredit value: {f:credit_value}\nApproved: {f:approved}\n\nAny questions, just reply.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_opt_out_and_device_id_requests",
+  "title": "Send: opt-out and device ID requests",
+  "body": {
+   "subject": "Your opt-out request: status",
+   "body": "Hello {name},\n\nHere is the status of the opt-out or device ID request:\n\nDevice or cookie ID: {f:device}\nRequest type: {f:request_type}\nReceived: {f:received_on}\nRespond by: {f:respond_by}\nDays to close: {f:days_to_close}\nIdentity verified: {f:identity_checked}\nCompleted: {f:closed}\nOutcome: {f:outcome}\n\nReply if you have questions about the outcome.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_seat_agreements_and_dpas",
+  "title": "Send: seat agreements and DPAs",
+  "body": {
+   "subject": "Your seat agreement and DPA",
+   "body": "Hello {name},\n\nA summary of your seat agreement and data processing terms:\n\nAdvertiser or agency: {f:advertiser}\nContract type: {f:contract_type}\nContract value: {f:contract_value}\nEffective from: {f:effective_from}\nRenewal due: {f:renewal_due}\nKey obligations: {f:key_terms}\nNotice period: {f:notice}\nSigned by both parties: {f:signed}\n\nTell us if it does not match your signed copy.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after subscription",
+  "body": {
+   "subject": "Thank you for buying through {company}",
+   "body": "Hello {name},\n\nThank you for your subscription. We hope the console and the bid data give you what you need. Reply if anything is missing.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Buy programmatic media with fees you can see",
+   "body": "Hello {name},\n\n{company} is a DSP for agencies and in-house trading teams buying display, video and CTV. See the console on campaigns like yours, with no commitment.\n\nWhat you get:\n- Fees broken down per impression: media cost and platform fee shown as separate lines in reporting.\n- Bid logs on request: export win and loss data to understand pricing and adjust your strategy.\n- Supply you choose: pick exchanges, deals and private marketplaces per line item.\n- Brand safety controls built in: apply category, keyword and site lists across every channel in one place.\n\nReply any time with a question.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new customer",
+  "body": {
+   "subject": "Your {company} seat is ready",
+   "body": "Dear {name},\n\nWelcome to {company}. Your seat is active from {start_date}. The attached pack has your contract summary and how to reach platform support.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed customer",
+  "body": {
+   "subject": "What is new in the console",
+   "body": "Hello {name},\n\nYour seat has been quiet since your last subscription. We have since added [what is new]. If you are planning a new buy, we would be glad to walk you through it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thanks, {name}, your subscription is active. Message here if the console gives you any trouble."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "Fee transparency for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} is a DSP that shows media cost and platform fee separately on every impression. Would a short call this week help?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Quick follow-up",
+   "body": "Hello {name},\n\nFollowing up on my last email about the DSP. If now is not good, reply with a better month and I will come back then.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "DSP updates for this month",
+   "body": "Hello {name},\n\nConsole and supply updates from {company} this month: {news}.\n\nReply if you want any of it enabled on your seat.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title}: {company} DSP",
+   "body": "Hello {name},\n\n{offer_text}\n\nRuns until {end_date}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company} DSP: {offer_title}. Until {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Checking in on quote {quote_no}",
+   "body": "Hello {name},\n\nDo you have questions on quote {quote_no}? If you need a different service model or seat count, I can update it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "DSP quote {quote_no}",
+   "body": "Hello {name},\n\nThanks for your time in the demo. Quote {quote_no} for {total} is attached and is valid until {valid_until}.\n\nTo proceed, reply or click accept.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "Console session booked: {date}",
+   "body": "Hello {name},\n\nYour console session is booked for {date} at {time}. Add it to your calendar or change it with the link below.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed booking",
+  "body": {
+   "subject": "Rebook your session?",
+   "body": "Hello {name},\n\nWe were set for {time} today but did not connect. Do you want to choose another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Your next {service} is due",
+   "body": "Dear {name},\n\nIt is time for your next {service}, to go over bidding, supply and brand safety settings. Book here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "See you for {service} on {date}",
+   "body": "Dear {name},\n\nReminder: your {service} is on {date} at {time}. Have your seat login ready so we can look at live line items.\n\nTo change or cancel, reply to this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your console session is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: your session starts at {time} today."
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "cancel",
+  "title": "Cancellation confirmed",
+  "body": {
+   "subject": "Seat cancellation: {plan}",
+   "body": "Hello {name},\n\nYour {plan} plan is cancelled and ends on {end_date}. If you can tell us why you are leaving, reply. It helps us improve.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "failed",
+  "title": "Payment failed",
+  "body": {
+   "subject": "Payment for {plan} declined",
+   "body": "Hello {name},\n\nYour {plan} payment was declined. Please update your card here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "plan_change",
+  "title": "Plan changed",
+  "body": {
+   "subject": "{company} plan change",
+   "body": "Hi {name},\n\nYour seat is now on {plan} at {amount}.\n\nThanks for staying with us.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "renewal",
+  "title": "Renewal notice",
+  "body": {
+   "subject": "{plan} renewal on {renewal_date}",
+   "body": "Hello {name},\n\nYour {plan} plan renews automatically on {renewal_date} for {amount}. Nothing to do.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "email",
+  "key": "trial_ending",
+  "title": "Trial ending",
+  "body": {
+   "subject": "DSP trial ends {end_date}",
+   "body": "Hi {name},\n\nYour trial of {plan} with {company} ends on {end_date}. It then moves to {amount}, and you do not need to do anything to keep your seat.\n\nIf you prefer not to continue, cancel before then.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "subscriptions",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Trial ending",
+  "body": {
+   "body": "{company}: {days} days left on your DSP trial. Choose a plan to keep your seat data."
+  }
+ }
+]

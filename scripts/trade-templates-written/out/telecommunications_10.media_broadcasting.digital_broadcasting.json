@@ -1,0 +1,323 @@
+[
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "invoice_sent",
+  "title": "Invoice sent",
+  "body": {
+   "subject": "Invoice {invoice_no}: carriage and airtime",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for your carriage or airtime with {company} is attached. The total is {total}, payable by {due_date}.\n\nPay online with the link below. Reply if any line needs explaining.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "receipt",
+  "title": "Payment receipt",
+  "body": {
+   "subject": "Received: {amount} for invoice {invoice_no}",
+   "body": "Hello {name},\n\nThis confirms we received {amount} on {date} for invoice {invoice_no}.\n\nYour balance now stands at {balance}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_1",
+  "title": "Friendly payment reminder",
+  "body": {
+   "subject": "Heads up: invoice {invoice_no} due soon",
+   "body": "Hello {name},\n\nA reminder that invoice {invoice_no} for {total} is due on {due_date}.\n\nIf it has been paid, thank you, and please disregard this email.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_2",
+  "title": "Overdue invoice",
+  "body": {
+   "subject": "Invoice {invoice_no}: payment overdue",
+   "body": "Hello {name},\n\nInvoice {invoice_no} ({total}) passed its due date of {due_date} and is {days_overdue} days overdue.\n\nPlease settle it today. If you are waiting on a service credit or think a charge is wrong, reply and we will check.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "accounting",
+  "kind": "email",
+  "key": "reminder_final",
+  "title": "Final notice",
+  "body": {
+   "subject": "Final notice: unpaid invoice {invoice_no}",
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} is still outstanding.\n\nIf it is not paid within 7 days, we will pause further work and may refer the debt for collection. Please pay or contact us now.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "common",
+  "title": "Saved replies",
+  "body": {
+   "replies": [
+    "Thanks. I am checking this with our network operations team.",
+    "Could you send your insertion order or carriage contract number so I can look it up?",
+    "Sorry for the disruption. Here is our plan to fix it: ...",
+    "That is resolved on our side. Anything else you need?"
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "canned",
+  "key": "trade_faq",
+  "title": "Answers to common questions",
+  "body": {
+   "replies": [
+    "Where is your coverage? You can see it in [your coverage map].",
+    "What do we need to deliver? Our technical requirements are in [your delivery specs].",
+    "How do you set prices? By slot, duration and coverage. See [your rate card].",
+    "How long is a carriage contract? Our terms are [your contract terms]."
+   ]
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "auto_reply",
+  "title": "Out-of-hours reply",
+  "body": {
+   "body": "{company}: thanks for writing. Our commercial team is away right now and will reply after {open_time}."
+  }
+ },
+ {
+  "module_key": "chat",
+  "kind": "sms",
+  "key": "outage_sms",
+  "title": "Outage notice",
+  "body": {
+   "body": "{company}: a transmitter fault is affecting digital reception in your area. We expect service restored by {time}."
+  }
+ },
+ {
+  "module_key": "contracts",
+  "kind": "email",
+  "key": "renewal_due",
+  "title": "Renewal coming up",
+  "body": {
+   "subject": "Carriage agreement renewal: {renewal_date}",
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nIf you need a change in capacity, coverage or service levels for the next term, reply and we will discuss it before that date.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "birthday",
+  "title": "Birthday greeting",
+  "body": {
+   "subject": "Happy birthday, from {company}",
+   "body": "Hello {name},\n\nA quick note from the team at {company} to wish you a happy birthday.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "review_ask",
+  "title": "Ask for a review",
+  "body": {
+   "subject": "How has working with us been?",
+   "body": "Hello {name},\n\nWould you write a short review of {company}? Other broadcasters and advertisers find honest feedback useful when choosing a platform.\n\nThank you for your time.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "send_multiplex_carriage_sla",
+  "title": "Send: multiplex carriage SLA",
+  "body": {
+   "subject": "Monthly carriage service report for {f:period_end}",
+   "body": "Hello {name},\n\nHere is how we performed against your carriage service level this month:\n\nBroadcaster: {f:broadcaster}\nService level: {f:measure}\nMonth ending: {f:period_end}\nTarget: {f:target}\nAchieved: {f:achieved}\nSLA failed: {f:breached}\nService credit owed: {f:service_credit}\nRoot cause and fix: {f:root_cause}\n\nIf your own monitoring shows something different, reply and we will compare logs.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "thank_you",
+  "title": "Thank you after insertion order",
+  "body": {
+   "subject": "Thanks for your order, {name}",
+   "body": "Hello {name},\n\nThank you for your insertion order with {company}. We hope it aired as planned across our coverage.\n\nIf the airtime report raises any questions, reply and we will go through it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "trade_welcome",
+  "title": "Welcome, in your words",
+  "body": {
+   "subject": "Reach viewers on digital broadcast without guesswork",
+   "body": "Hello {name},\n\nWe work with advertisers and channel owners on digital terrestrial and IP broadcast. Ask us about coverage and terms with no commitment.\n\nWhat you get:\n- Coverage maps that show transmitter reach by area.\n- Carriage and advertising options in one place.\n- Technical onboarding, with encoding and delivery specs agreed with your team.\n- Logs showing what aired and when.\n\nReply with your questions.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "welcome",
+  "title": "Welcome new client",
+  "body": {
+   "subject": "Welcome to {company}",
+   "body": "Dear {name},\n\nWelcome to {company}. Your service will go live on {start_date}.\n\nPlease find attached your contract summary and the contacts for technical and commercial support.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "email",
+  "key": "win_back",
+  "title": "Win back a lapsed client",
+  "body": {
+   "subject": "Back on digital broadcast?",
+   "body": "Hello {name},\n\nWe have not carried your content or ads for a while. Our coverage and options have moved on since then.\n\nReply if you would like an up-to-date proposal.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "crm",
+  "kind": "sms",
+  "key": "thank_you_sms",
+  "title": "Thank-you text",
+  "body": {
+   "body": "{company}: thank you for your order, {name}. Reply here if you need anything at all."
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "first_touch",
+  "title": "First touch to a lead",
+  "body": {
+   "subject": "Digital broadcast options for {lead_company}",
+   "body": "Hello {name},\n\nI noticed {reason}. {company} offers carriage and airtime on digital broadcast, with clear coverage maps so you know who you reach.\n\nWould a short call this week be worthwhile?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "discovery",
+  "kind": "email",
+  "key": "follow_up",
+  "title": "Lead follow-up",
+  "body": {
+   "subject": "Picking up our conversation",
+   "body": "Hello {name},\n\nI am following up on my earlier message about carriage and airtime with {company}.\n\nIf the timing is not right, reply and tell me when to get back in touch.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "newsletter",
+  "title": "Monthly newsletter",
+  "body": {
+   "subject": "Updates from {company}",
+   "body": "Hello {name},\n\nOur update for this month: {news}.\n\nReply if you would like to talk about any of it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "email",
+  "key": "offer",
+  "title": "Seasonal offer",
+  "body": {
+   "subject": "{offer_title}: {company}",
+   "body": "Hello {name},\n\n{offer_text}\n\nAvailable until {end_date}.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "marketing",
+  "kind": "sms",
+  "key": "offer_sms",
+  "title": "Offer text",
+  "body": {
+   "body": "{company}: {offer_title}. Closes {end_date}. Reply STOP to opt out."
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_follow",
+  "title": "Quote follow-up",
+  "body": {
+   "subject": "Quote {quote_no}: anything to change?",
+   "body": "Hello {name},\n\nI am checking in on quote {quote_no}. If the coverage, slots or duration need adjusting, I can revise it.\n\nReply with what you need.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "email",
+  "key": "quote_sent",
+  "title": "Quote sent",
+  "body": {
+   "subject": "Your quote {quote_no} from {company}",
+   "body": "Hello {name},\n\nThank you for your enquiry. Quote {quote_no} for {total} is attached and valid until {valid_until}.\n\nReply or click accept to proceed, and we will start technical onboarding.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "revenue",
+  "kind": "sms",
+  "key": "pack_message",
+  "title": "Ad booking",
+  "body": {
+   "body": "{company}: ad {ref} is booked for {dates}. Deliver the file to our specs by {due_date}."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "confirmed",
+  "title": "Booking confirmed",
+  "body": {
+   "subject": "See you on {date}",
+   "body": "Hello {name},\n\nYour session with {company} is booked for {date} at {time}.\n\nThe link below adds it to your calendar and lets you change it.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "no_show",
+  "title": "Missed booking",
+  "body": {
+   "subject": "We missed our {time} session",
+   "body": "Hello {name},\n\nWe were due to meet at {time} today. Would you like to rebook for another time?\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "recall",
+  "title": "Time to book again",
+  "body": {
+   "subject": "Schedule your next {service}",
+   "body": "Dear {name},\n\nIt is time to schedule your next {service}. Choose a time here: {link}\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "email",
+  "key": "reminder",
+  "title": "Appointment reminder email",
+  "body": {
+   "subject": "Coming up: {service} on {date}",
+   "body": "Dear {name},\n\nYour {service} with {company} is on {date} at {time}.\n\nIf that no longer works, reply to this email to change or cancel.\n\n{company}"
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_24h",
+  "title": "Reminder 24 hours before",
+  "body": {
+   "body": "{company}: your session is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  }
+ },
+ {
+  "module_key": "scheduler",
+  "kind": "sms",
+  "key": "reminder_2h",
+  "title": "Reminder 2 hours before",
+  "body": {
+   "body": "{company}: talk to you at {time} today."
+  }
+ }
+]

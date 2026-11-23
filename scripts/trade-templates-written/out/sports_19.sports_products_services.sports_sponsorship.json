@@ -1,0 +1,425 @@
+[
+ {
+  "key": "invoice_sent",
+  "body": {
+   "body": "Dear {name},\n\nPlease find attached invoice {invoice_no} for {total} for our sponsorship work. It is due on {due_date}.\n\nYou can pay online using the link below.\n\nBest regards,\n{company}",
+   "subject": "Invoice {invoice_no} from {company}"
+  },
+  "kind": "email",
+  "title": "Agency invoice",
+  "module_key": "accounting"
+ },
+ {
+  "key": "receipt",
+  "body": {
+   "body": "Dear {name},\n\nThank you. We received {amount} on {date} against invoice {invoice_no}. Your remaining balance is {balance}.\n\nBest regards,\n{company}",
+   "subject": "Receipt for invoice {invoice_no}"
+  },
+  "kind": "email",
+  "title": "Agency payment received",
+  "module_key": "accounting"
+ },
+ {
+  "key": "reminder_1",
+  "body": {
+   "body": "Dear {name},\n\nA courtesy reminder that invoice {invoice_no} for {total} is due on {due_date}. Could you check it is with your accounts payable team?\n\nIf it is already paid, thank you, and please ignore this.\n\n{company}",
+   "subject": "Invoice {invoice_no} is due on {due_date}"
+  },
+  "kind": "email",
+  "title": "Agency invoice reminder",
+  "module_key": "accounting"
+ },
+ {
+  "key": "reminder_2",
+  "body": {
+   "body": "Dear {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue.\n\nPlease arrange payment today, or reply if there is a query on the invoice or a purchase order we need to quote.\n\n{company}",
+   "subject": "Invoice {invoice_no} is overdue"
+  },
+  "kind": "email",
+  "title": "Agency invoice overdue",
+  "module_key": "accounting"
+ },
+ {
+  "key": "reminder_final",
+  "body": {
+   "body": "Dear {name},\n\nWe have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days we will pause further work on your programme and may pass the debt to collection.\n\nPlease pay or contact us now.\n\n{company}",
+   "subject": "Final notice: invoice {invoice_no}"
+  },
+  "kind": "email",
+  "title": "Final notice, agency account",
+  "module_key": "accounting"
+ },
+ {
+  "key": "common",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now.",
+    "Could you send your order number? I will check the file.",
+    "Apologies for that. Here is what we will do: ...",
+    "Good, that is settled. Anything else on the programme?"
+   ]
+  },
+  "kind": "canned",
+  "title": "Account manager replies",
+  "module_key": "chat"
+ },
+ {
+  "key": "trade_faq",
+  "body": {
+   "replies": [
+    "What does your service cost? Our fee is [your fee model], separate from the rights fee you pay the property.",
+    "What budget do we need? Deals vary widely. Tell us your range and we will focus on what fits it.",
+    "Do you also act for teams? [your conflict of interest policy].",
+    "How do you measure results? We agree the metrics with you up front: [your measurement approach].",
+    "How long do deals usually run? Most run [your typical deal length], with review points built in."
+   ]
+  },
+  "kind": "canned",
+  "title": "Brand sponsor questions",
+  "module_key": "chat"
+ },
+ {
+  "key": "auto_reply",
+  "body": {
+   "body": "{company}: thank you for your message. The team is out of the office and will reply from {open_time}."
+  },
+  "kind": "sms",
+  "title": "Out-of-hours agency reply",
+  "module_key": "chat"
+ },
+ {
+  "key": "renewal_due",
+  "body": {
+   "body": "Dear {name},\n\nYour agreement with {company} renews on {renewal_date}.\n\nBefore then, we would like to review this season's results with you and agree any changes. Reply and we will set up a time.\n\n{company}",
+   "subject": "Your agreement renews on {renewal_date}"
+  },
+  "kind": "email",
+  "title": "Sponsorship agreement renewal",
+  "module_key": "contracts"
+ },
+ {
+  "key": "birthday",
+  "body": {
+   "body": "Dear {name},\n\nWarm birthday wishes from all of us at {company}.\n\n{company}",
+   "subject": "Happy birthday, {name}"
+  },
+  "kind": "email",
+  "title": "Birthday wishes",
+  "module_key": "crm"
+ },
+ {
+  "key": "review_ask",
+  "body": {
+   "body": "Dear {name},\n\nIf you have found our sponsorship work useful, would you leave a short review of {company}? Marketing teams often look at reviews before choosing an agency, and yours would help.\n\nThank you,\n{company}",
+   "subject": "Would you share your view of {company}?"
+  },
+  "kind": "email",
+  "title": "Ask a brand for a review",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_activation_deliverables",
+  "body": {
+   "body": "Dear {name},\n\nHere is where your activation stands:\n\nSponsor: {f:sponsor}\nActivation: {f:activation}\nDeliverables done: {f:deliverables_done}\nDeliverables total: {f:deliverables_total}\n\nIf the count does not match what you have seen, reply and we will go through it.\n\n{company}",
+   "subject": "Activation progress for {f:sponsor}"
+  },
+  "kind": "email",
+  "title": "Send: activation progress",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_branding_exposure_report",
+  "body": {
+   "body": "Dear {name},\n\nHere are the headline exposure figures:\n\nSponsor: {f:sponsor}\nEvent: {f:event}\nScreen (seconds): {f:screen_seconds}\nMedia value: {f:media_value}\n\nIf you would like the full breakdown, reply and we will send it.\n\n{company}",
+   "subject": "Brand exposure report: {f:event}"
+  },
+  "kind": "email",
+  "title": "Send: exposure report",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_hospitality_allocation",
+  "body": {
+   "body": "Dear {name},\n\nHere is your hospitality allocation:\n\nSponsor: {f:sponsor}\nEvent date: {f:event_date}\nTickets allocated: {f:tickets_allocated}\nTickets used: {f:tickets_used}\n\nIf these numbers are wrong, reply and we will correct them.\n\n{company}",
+   "subject": "Your hospitality allocation"
+  },
+  "kind": "email",
+  "title": "Send: hospitality tickets",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_hospitality_guest_data_consent",
+  "body": {
+   "body": "Dear {name},\n\nThis is the consent we hold for a guest in your hospitality:\n\nHospitality guest: {f:person}\nConsent for: {f:purpose}\nCaptured via: {f:captured_via}\nHost sponsor: {f:sponsor}\nFixture or event: {f:fixture}\nConsent date: {f:consent_date}\nConsent withdrawn: {f:withdrawn}\nGuests covered: {f:guests_covered}\n\nIf anything is wrong, or consent has changed, reply and we will update it.\n\n{company}",
+   "subject": "Your hospitality guest consent record"
+  },
+  "kind": "email",
+  "title": "Send: guest consent record",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_invoicing_and_payments",
+  "body": {
+   "body": "Dear {name},\n\nHere is the status of this sponsorship invoice:\n\nSponsor: {f:sponsor}\nDate: {f:invoice_date}\nDue: {f:due_date}\nAmount: {f:amount}\nNumber received: {f:received}\n\nIf this does not match your records, reply and we will reconcile it.\n\n{company}",
+   "subject": "Sponsorship invoice status"
+  },
+  "kind": "email",
+  "title": "Send: invoice status",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_pitch_meetings",
+  "body": {
+   "body": "Dear {name},\n\nHere is a summary of our sponsorship pitch meeting:\n\nProspect: {f:prospect}\nDate: {f:date}\nPackage: {f:package}\nProposed value: {f:value}\nOutcome: {f:outcome}\n\nIf we have misread anything, reply and let us know.\n\n{company}",
+   "subject": "Notes from our sponsorship pitch"
+  },
+  "kind": "email",
+  "title": "Send: pitch meeting",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_sponsorship_contracts",
+  "body": {
+   "body": "Dear {name},\n\nThese are the main terms of your sponsorship contract:\n\nSponsor: {f:sponsor}\nTier: {f:tier}\nEnd date: {f:end_date}\nContract value: {f:contract_value}\n\nPlease check them against your signed copy and reply if anything differs.\n\n{company}",
+   "subject": "Your sponsorship contract summary"
+  },
+  "kind": "email",
+  "title": "Send: contract summary",
+  "module_key": "crm"
+ },
+ {
+  "key": "thank_you",
+  "body": {
+   "body": "Dear {name},\n\nThank you for your order. We hope the work so far is what you expected.\n\nIf anything falls short, reply and we will put it right.\n\n{company}",
+   "subject": "Thank you from {company}"
+  },
+  "kind": "email",
+  "title": "Thanks after an order",
+  "module_key": "crm"
+ },
+ {
+  "key": "trade_welcome",
+  "body": {
+   "body": "Dear {name},\n\nWe help brands and marketing teams who are new to sport, or unhappy with their current deals. Tell us your goals and we will send a first sponsorship plan, with no obligation.\n\nHow we help:\n- Find teams, athletes and events that match your audience and region.\n- Negotiate fees and assets, so you pay for what you will use.\n- Plan content, hospitality and fan campaigns that put the deal to work.\n- Track agreed metrics and report on them through the season.\n\nReply with any questions.\n\n{company}",
+   "subject": "Sponsorship that reaches your customers, not just a logo"
+  },
+  "kind": "email",
+  "title": "Welcome for brands",
+  "module_key": "crm"
+ },
+ {
+  "key": "welcome",
+  "body": {
+   "body": "Dear {name},\n\nWelcome to {company}. Your account is set up.\n\nTo get started, send us your audience, regions and goals, and we will begin on a shortlist of properties.\n\n{company}",
+   "subject": "Welcome to {company}"
+  },
+  "kind": "email",
+  "title": "Welcome new sponsor client",
+  "module_key": "crm"
+ },
+ {
+  "key": "win_back",
+  "body": {
+   "body": "Dear {name},\n\nIt has been a while since your last order with {company}. If you are planning next season, we have new teams and events on our list.\n\nReply and we can talk through what might fit.\n\n{company}",
+   "subject": "Planning next season's sponsorship?"
+  },
+  "kind": "email",
+  "title": "Lapsed brand check-in",
+  "module_key": "crm"
+ },
+ {
+  "key": "thank_you_sms",
+  "body": {
+   "body": "{company}: thank you for your order, {name}. Reply here with any questions on the programme."
+  },
+  "kind": "sms",
+  "title": "Order thank-you text",
+  "module_key": "crm"
+ },
+ {
+  "key": "first_touch",
+  "body": {
+   "body": "Dear {name},\n\nI noticed {reason}. {company} matches brands with teams, athletes and events that reach their customers.\n\nWould a short call this week be useful?\n\n{company}",
+   "subject": "A sport sponsorship idea for {lead_company}"
+  },
+  "kind": "email",
+  "title": "First note to a brand",
+  "module_key": "discovery"
+ },
+ {
+  "key": "follow_up",
+  "body": {
+   "body": "Dear {name},\n\nI wanted to follow up on my last note. If your budgets are not set yet, reply and I will check back later.\n\n{company}",
+   "subject": "Following up on sponsorship"
+  },
+  "kind": "email",
+  "title": "Follow-up to a brand",
+  "module_key": "discovery"
+ },
+ {
+  "key": "newsletter",
+  "body": {
+   "body": "Dear {name},\n\nThis month at {company}: {news}.\n\nIf any of it is relevant to your brand, reply and we can discuss it.\n\n{company}",
+   "subject": "Sponsorship news from {company}"
+  },
+  "kind": "email",
+  "title": "Monthly sponsorship briefing",
+  "module_key": "marketing"
+ },
+ {
+  "key": "offer",
+  "body": {
+   "body": "Dear {name},\n\n{offer_text}\n\nThis is open until {end_date}.\n\n{company}",
+   "subject": "{offer_title} from {company}"
+  },
+  "kind": "email",
+  "title": "Sponsorship opportunity",
+  "module_key": "marketing"
+ },
+ {
+  "key": "offer_sms",
+  "body": {
+   "body": "{company}: {offer_title}. Open until {end_date}. Reply STOP to opt out."
+  },
+  "kind": "sms",
+  "title": "Opportunity text",
+  "module_key": "marketing"
+ },
+ {
+  "key": "pack_message",
+  "body": {
+   "body": "{company}: round {round} of {deliverable} is ready for you. Please send your comments by {date}."
+  },
+  "kind": "sms",
+  "title": "Feedback round text",
+  "module_key": "projects"
+ },
+ {
+  "key": "quote_follow",
+  "body": {
+   "body": "Dear {name},\n\nDo you have any questions on proposal {quote_no}? We can adjust the properties or activation plan to suit your budget.\n\n{company}",
+   "subject": "Your proposal {quote_no}"
+  },
+  "kind": "email",
+  "title": "Proposal follow-up",
+  "module_key": "revenue"
+ },
+ {
+  "key": "quote_sent",
+  "body": {
+   "body": "Dear {name},\n\nThank you for sharing your goals. Proposal {quote_no} for {total} is attached and is valid until {valid_until}.\n\nReply or click accept to go ahead.\n\n{company}",
+   "subject": "Your sponsorship proposal from {company}"
+  },
+  "kind": "email",
+  "title": "Proposal sent",
+  "module_key": "revenue"
+ },
+ {
+  "key": "confirmed",
+  "body": {
+   "body": "Dear {name},\n\nYour order is booked for {date} at {time}. Use the link below to add it to your calendar or to change it.\n\n{company}",
+   "subject": "We are booked for {date}"
+  },
+  "kind": "email",
+  "title": "Meeting booked",
+  "module_key": "scheduler"
+ },
+ {
+  "key": "no_show",
+  "body": {
+   "body": "Dear {name},\n\nWe had a meeting with you at {time} today but did not connect. Would you like to rebook?\n\n{company}",
+   "subject": "Sorry we missed you today"
+  },
+  "kind": "email",
+  "title": "Missed meeting",
+  "module_key": "scheduler"
+ },
+ {
+  "key": "recall",
+  "body": {
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Choose a time here: {link}\n\n{company}",
+   "subject": "Time to book your next {service}"
+  },
+  "kind": "email",
+  "title": "Time for a review meeting",
+  "module_key": "scheduler"
+ },
+ {
+  "key": "reminder",
+  "body": {
+   "body": "Dear {name},\n\nA reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}",
+   "subject": "Reminder: {service} on {date}"
+  },
+  "kind": "email",
+  "title": "Meeting reminder",
+  "module_key": "scheduler"
+ },
+ {
+  "key": "reminder_24h",
+  "body": {
+   "body": "{company}: you are booked into {class} tomorrow at {time}. Cancel by {cutoff} to avoid a fee."
+  },
+  "kind": "sms",
+  "title": "Tomorrow meeting text",
+  "module_key": "scheduler"
+ },
+ {
+  "key": "reminder_2h",
+  "body": {
+   "body": "{company}: we look forward to seeing you at {time} today."
+  },
+  "kind": "sms",
+  "title": "Meeting today text",
+  "module_key": "scheduler"
+ },
+ {
+  "key": "cancel",
+  "body": {
+   "body": "Dear {name},\n\nYour {plan} plan with {company} ends on {end_date}. We are sorry to see you go. If you have a moment, reply and tell us why.\n\n{company}",
+   "subject": "Your plan has been cancelled"
+  },
+  "kind": "email",
+  "title": "Retainer cancelled",
+  "module_key": "subscriptions"
+ },
+ {
+  "key": "failed",
+  "body": {
+   "body": "Dear {name},\n\nYour payment for {plan} did not go through. Please update your card here: {link}\n\n{company}",
+   "subject": "We could not take your payment"
+  },
+  "kind": "email",
+  "title": "Retainer payment failed",
+  "module_key": "subscriptions"
+ },
+ {
+  "key": "plan_change",
+  "body": {
+   "body": "Dear {name},\n\nYour plan with {company} is now {plan} at {amount}.\n\nThank you for continuing to work with us.\n\n{company}",
+   "subject": "Your {company} plan has changed"
+  },
+  "kind": "email",
+  "title": "Retainer plan changed",
+  "module_key": "subscriptions"
+ },
+ {
+  "key": "renewal",
+  "body": {
+   "body": "Dear {name},\n\nYour {plan} plan renews on {renewal_date} for {amount}. No action is needed.\n\n{company}",
+   "subject": "Your plan renews on {renewal_date}"
+  },
+  "kind": "email",
+  "title": "Retainer renewal notice",
+  "module_key": "subscriptions"
+ },
+ {
+  "key": "trial_ending",
+  "body": {
+   "body": "Dear {name},\n\nYour trial of {plan} with {company} ends on {end_date}. After that it continues at {amount}, and you do not need to do anything to keep it.\n\nIf you would rather not continue, you can cancel before then.\n\n{company}",
+   "subject": "Your trial ends on {end_date}"
+  },
+  "kind": "email",
+  "title": "Trial period ending",
+  "module_key": "subscriptions"
+ }
+]
