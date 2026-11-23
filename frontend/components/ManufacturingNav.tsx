@@ -7,6 +7,8 @@ export const SECTIONS = [
   { name: 'MRP run', path: '/saas/manufacturing/mrp' },
   { name: 'Shop-floor terminal', path: '/saas/manufacturing/terminal' },
   { name: 'Bills of materials', path: '/saas/manufacturing/boms' },
+  { name: 'Routings', path: '/saas/manufacturing/routings' },
+  { name: 'Capacity board', path: '/saas/manufacturing/capacity-board' },
   { name: 'Work centres', path: '/saas/manufacturing/work-centres' },
   { name: 'Quality', path: '/saas/manufacturing/quality' },
   { name: 'Maintenance', path: '/saas/manufacturing/maintenance' },
