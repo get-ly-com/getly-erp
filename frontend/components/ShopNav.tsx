@@ -37,6 +37,7 @@ export const SECTIONS = [
   { name: 'Order emails', path: '/saas/shop/emails' },
   { name: 'Reviews', path: '/saas/shop/reviews' },
   { name: 'Cash drawer', path: '/saas/shop/shifts' },
+  { name: 'Theme', path: '/saas/shop/theme' },
   { name: 'Settings', path: '/saas/shop/settings' }
 ];
 
