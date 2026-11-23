@@ -6,6 +6,7 @@ export const SECTIONS = [
   { name: 'Tickets', path: '/saas/chat/tickets' },
   { name: 'Email', path: '/saas/chat/email' },
   { name: 'Answers', path: '/saas/chat/answers' },
+  { name: 'Help centre', path: '/saas/chat/help' },
   { name: 'Saved replies', path: '/saas/chat/replies' },
   { name: 'Ratings', path: '/saas/chat/ratings' },
   { name: 'Settings', path: '/saas/chat/settings' }
