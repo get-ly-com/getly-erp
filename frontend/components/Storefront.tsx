@@ -13,6 +13,7 @@ import { store } from '@/lib/ui';
 import { themeAttrs, themeStyle } from '@/lib/shopTheme';
 import { useShopBase } from '@/lib/shopUrl';
 import ShopSections, { ShopSection } from '@/components/ShopSections';
+import DeliveryPromise from '@/components/DeliveryPromise';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/shop.module.css';
 import f from '@/styles/storefront.module.css';
@@ -917,6 +918,7 @@ function ProductDetail({ product, slug, currency, lines, collections, accentStyl
             )}
           </div>
           {buyId && available <= 0 && <NotifyMe slug={slug} itemId={buyId} name={hasVariants && match ? `${product.name} - ${match.title}` : product.name} />}
+          <DeliveryPromise slug={slug} itemId={product.id} price={price} currency={currency} quantity={have > 0 ? have : want} />
           {product.description && <p className={f.desc}>{product.description}</p>}
           {product.sku && !hasVariants && <p className="muted small" style={{ margin: 0 }}>SKU {product.sku}</p>}
         </div>

@@ -5,6 +5,7 @@ import CardConnector from '@/components/CardConnector';
 import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import ShopDomain from '@/components/ShopDomain';
+import DeliveryTimes from '@/components/DeliveryTimes';
 import ShopNav, { Attention } from '@/components/ShopNav';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -171,6 +172,7 @@ function SettingsApp() {
         {canEdit && <div className="form-actions"><button className="primary" disabled={busy}>Save settings</button></div>}
       </form>
       <ShopDomain />
+      <DeliveryTimes />
       <StoreLook canEdit={canEdit} />
       <div id="card-payments"><CardConnector canManage={!!account?.isManager} /></div>
     </div>

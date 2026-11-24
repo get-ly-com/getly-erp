@@ -158,12 +158,16 @@ function OrderDrawer({ id, onClose, onChanged }: { id: string | null; onClose: (
   const [detail, setDetail] = useState<any>(null);
   const [error, setError] = useState('');
   const [dialog, setDialog] = useState<'' | 'paid' | 'ship' | 'cancel' | 'refund'>('');
+  // Profit and cash-on-delivery history for this order (commerce.order_insight, migration 1508)
+  const [insight, setInsight] = useState<any>(null);
   const { busy, run } = useSubmit();
 
   const load = useCallback(async () => {
     if (!id) return;
     try {
-      setDetail(await rpc('commerce', 'get_order', { p_order: id }));
+      const [d, ins] = await Promise.all([rpc('commerce', 'get_order', { p_order: id }), rpc('commerce', 'order_insight', { p_order: id }).catch(() => null)]);
+      setDetail(d);
+      setInsight(ins);
       setError('');
     } catch (err: any) {
       setError(err.message);
@@ -231,6 +235,11 @@ function OrderDrawer({ id, onClose, onChanged }: { id: string | null; onClose: (
                 ))}
               </ol>
             )}
+            {insight && insight.cod_unpaid_cancelled > 0 && o.payment_method === 'pay_on_delivery' && open && (
+              <div className={s.nextStep} role="alert" style={{ background: 'var(--warn-soft)', color: 'var(--warn)' }}>
+                <span><strong>Pay-on-delivery risk:</strong> this shopper cancelled {insight.cod_unpaid_cancelled} earlier pay-on-delivery {insight.cod_unpaid_cancelled === 1 ? 'order' : 'orders'} without paying{insight.cod_paid ? `, and paid for ${insight.cod_paid}` : ''}. Consider asking for payment before you send it.</span>
+              </div>
+            )}
             {next && canEdit && <div className={s.nextStep} role="note"><span><strong>Next:</strong> {NEXT[next]}</span></div>}
             {!open && o.channel === 'online' && <div className={s.nextStep} role="note"><span>This order was {o.status}. Nothing more to do.</span></div>}
             <dl className={s.facts}>
@@ -277,6 +286,13 @@ function OrderDrawer({ id, onClose, onChanged }: { id: string | null; onClose: (
               <div className={s.grand}><span>Total</span><span>{amount(cents(Number(o.total) - Number(o.points_value)), cur)}</span></div>
               {Number(o.refunded) > 0 && <div><span>Refunded</span><span>−{amount(o.refunded, cur)}</span></div>}
             </div>
+            {insight && o.status !== 'cancelled' && (
+              <div className={s.profitBox} aria-label="Profit on this order">
+                <div><span>Cost of goods{insight.cost_estimated ? ' (estimated from average cost)' : ''}</span><span>−{amount(insight.cost_of_goods, cur)}</span></div>
+                <div className={s.profitLine}><span>Profit on this order</span><span style={{ color: Number(insight.profit) >= 0 ? 'var(--good)' : 'var(--danger)' }}>{amount(insight.profit, cur)}{insight.margin_pct != null ? ` · ${insight.margin_pct}%` : ''}</span></div>
+                <small className="muted">Before card fees and your own delivery costs. Tax is not counted as income.</small>
+              </div>
+            )}
 
             <h4 className={s.section}>History</h4>
             <ul className={s.timeline}>

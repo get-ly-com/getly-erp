@@ -64,3 +64,13 @@
 .faq summary::after { content: '+'; font-size: 20px; line-height: 1; color: var(--muted); }
 .faq details[open] summary::after { content: '−'; }
 .faq details p { margin: 0 0 12px; color: var(--text-2); line-height: 1.6; }
+
+/* Product page: to your door (DeliveryPromise) */
+.promise { display: grid; gap: 0; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; }
+.promiseRow { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; padding: 12px 14px; align-items: start; }
+.promiseRow + .promiseRow { border-top: 1px solid var(--border); }
+.promiseRow > span { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft, var(--sunken)); font-size: 14px; }
+.promiseRow div { display: grid; gap: 2px; }
+.promiseRow strong { font-size: 14px; }
+.promiseRow small { color: var(--text-2); font-size: 13px; }
+.promiseHot { color: var(--good) !important; font-weight: 600; }

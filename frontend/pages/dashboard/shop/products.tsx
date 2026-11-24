@@ -26,6 +26,8 @@ function ProductsApp() {
   const canEdit = !!account?.canEdit;
   const [rows, setRows] = useState<any[] | null>(null);
   const [settings, setSettings] = useState<any>(null);
+  // Average cost per item, for the margin column (commerce.product_costs, migration 1508)
+  const [costs, setCosts] = useState<Record<string, number>>({});
   const [error, setError] = useState('');
   const [filter, setFilter] = useState<'all' | 'online' | 'offline' | 'fix'>('all');
   const [search, setSearch] = useState('');
@@ -37,7 +39,8 @@ function ProductsApp() {
 
   const load = useCallback(async () => {
     try {
-      const [items, config] = await Promise.all([rpc('commerce', 'list_products'), rpc('commerce', 'get_settings')]);
+      const [items, config, c] = await Promise.all([rpc('commerce', 'list_products'), rpc('commerce', 'get_settings'), rpc('commerce', 'product_costs').catch(() => ({}))]);
+      setCosts(c || {});
       setRows(items);
       setSettings(config);
       setError('');
@@ -161,7 +164,7 @@ function ProductsApp() {
               <table>
                 <thead><tr>
                   {canEdit && <th className={s.checkCol}><input type="checkbox" checked={pick.all} onChange={pick.toggleAll} aria-label="Select every product shown" /></th>}
-                  <Th k="name" label="Product" /><Th k="price" label="Price" num /><Th k="stock" label="In stock" num /><th className={s.hidePhone}>Tax</th><Th k="sold" label="Sold, 30 days" num cls={s.hidePhone} /><th>Online</th>{canEdit && <th />}
+                  <Th k="name" label="Product" /><Th k="price" label="Price" num /><Th k="stock" label="In stock" num /><th className={`num ${s.hidePhone}`} title="Price minus average cost, before tax">Margin</th><th className={s.hidePhone}>Tax</th><Th k="sold" label="Sold, 30 days" num cls={s.hidePhone} /><th>Online</th>{canEdit && <th />}
                 </tr></thead>
                 <tbody>
                   {sorted.map((row) => (
@@ -182,6 +185,13 @@ function ProductsApp() {
                       <td className="num">{row.variant_count > 0
                         ? (Number(row.variant_stock) <= 0 ? <span className="badge out">Out of stock</span> : `${row.variant_stock} ${row.unit || ''}`)
                         : Number(row.quantity) <= 0 ? <span className="badge out">Out of stock</span> : `${row.quantity} ${row.unit || ''}`}</td>
+                      <td className={`num ${s.hidePhone}`}>{(() => {
+                        const p = priceOf(row);
+                        const c = Number(costs[row.item_id] || 0);
+                        if (p <= 0 || c <= 0) return <span className="muted">—</span>;
+                        const m = Math.round(((p - c) / p) * 100);
+                        return <span title={`Cost ${amount(c, cur)}`} style={{ color: m < 15 ? 'var(--danger)' : m < 30 ? 'var(--warn)' : 'var(--good)', fontWeight: 600 }}>{m}%</span>;
+                      })()}</td>
                       <td className={s.hidePhone}>{row.tax_name ? `${row.tax_name}${Number(row.tax_rate) ? ` ${Number(row.tax_rate)}%` : ''}` : <span className="muted">No tax</span>}</td>
                       <td className={`num ${s.hidePhone}`}>{row.sold_30}</td>
                       <td>

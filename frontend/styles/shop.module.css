@@ -399,3 +399,8 @@ p.goodDot::before { content: ''; display: inline-block; width: 8px; height: 8px;
   .store .storeHeadIn { padding: 10px 12px; }
   .store .storeHeadIn button { min-height: 36px; padding: 0 12px; font-size: 13px; }
 }
+
+/* Order drawer: profit on this order (1508) */
+.profitBox { display: grid; gap: 4px; margin-top: 10px; padding: 10px 12px; border-radius: var(--r-md); background: var(--sunken); font-size: var(--text-sm); }
+.profitBox > div { display: flex; justify-content: space-between; gap: 8px; font-variant-numeric: tabular-nums; }
+.profitLine { font-weight: 650; font-size: var(--text-md, 15px); }
