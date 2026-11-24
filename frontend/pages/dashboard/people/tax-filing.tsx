@@ -33,7 +33,24 @@ function TaxFilingApp() {
   const [adding, setAdding] = useState(false);
   const [draft, setDraft] = useState<any>(BLANK_FILING);
   const [addProblem, setAddProblem] = useState('');
+  const [checklist, setChecklist] = useState<any>(null);
+  const [checklistCountry, setChecklistCountry] = useState('');
+  const [checklistError, setChecklistError] = useState('');
+  const [ticked, setTicked] = useState<Record<string, boolean>>({});
   const { busy, run } = useSubmit();
+
+  const loadChecklist = useCallback(async (country: string) => {
+    try {
+      const result = await rpc('hr', 'tax_filing_checklist', { p_country: country || null });
+      setChecklist(result);
+      setChecklistError('');
+      setTicked({});
+    } catch (err: any) {
+      setChecklistError(err.message);
+    }
+  }, []);
+
+  useEffect(() => { loadChecklist(checklistCountry); }, [loadChecklist, checklistCountry]);
 
   const addFiling = (event: FormEvent) => {
     event.preventDefault();
@@ -281,39 +298,55 @@ function TaxFilingApp() {
         )}
       </section>
 
-      <section className="card">
-        <h3>Filing Checklist</h3>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '1rem' }}>
-          <div style={{ padding: '1rem', backgroundColor: '#f5f5f5', borderRadius: '4px' }}>
-            <h4>Quarterly Income Tax - Q4 2026</h4>
-            <div style={{ marginTop: '1rem' }}>
-              <label><input type="checkbox" defaultChecked /> Gather payroll records</label><br />
-              <label><input type="checkbox" /> Calculate quarterly estimated tax</label><br />
-              <label><input type="checkbox" /> Review deductions</label><br />
-              <label><input type="checkbox" /> Submit to tax authority</label><br />
-            </div>
+      <section className="card stack">
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'flex-end', justifyContent: 'space-between' }}>
+          <div>
+            <h3 style={{ margin: 0 }}>Filing checklist{checklist?.country_name ? ` for ${checklist.country_name}` : ''}</h3>
+            <p className="muted" style={{ margin: '0.25rem 0 0' }}>
+              Built from the {checklist?.country_name || 'country'} tax pack{checklist && !checklist.verified ? ' (not yet verified, so check with a local adviser)' : ''}.
+            </p>
           </div>
-
-          <div style={{ padding: '1rem', backgroundColor: '#f5f5f5', borderRadius: '4px' }}>
-            <h4>Annual W-3/W-2s - 2026</h4>
-            <div style={{ marginTop: '1rem' }}>
-              <label><input type="checkbox" /> Compile employee information</label><br />
-              <label><input type="checkbox" /> Verify SSNs and addresses</label><br />
-              <label><input type="checkbox" /> Generate W-2 forms</label><br />
-              <label><input type="checkbox" /> Mail to employees by Jan 31</label><br />
-            </div>
-          </div>
-
-          <div style={{ padding: '1rem', backgroundColor: '#f5f5f5', borderRadius: '4px' }}>
-            <h4>Payroll Tax Deposit - Monthly</h4>
-            <div style={{ marginTop: '1rem' }}>
-              <label><input type="checkbox" /> Calculate tax withholding</label><br />
-              <label><input type="checkbox" /> Verify EFTPS setup</label><br />
-              <label><input type="checkbox" /> Submit to IRS/State</label><br />
-              <label><input type="checkbox" /> Confirm receipt</label><br />
-            </div>
-          </div>
+          {checklist?.countries && (
+            <label style={{ minWidth: 220 }}>
+              Country
+              <select value={checklist.country} onChange={(e) => setChecklistCountry(e.target.value)}>
+                {checklist.countries.map((c: any) => <option key={c.code} value={c.code}>{c.name}</option>)}
+              </select>
+            </label>
+          )}
         </div>
+        {checklistError && <ErrorNotice title="Checklist didn't load" message={checklistError} onRetry={() => loadChecklist(checklistCountry)} />}
+        {!checklist && !checklistError && <SkeletonTable rows={3} columns={3} />}
+        {checklist && (
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '1rem' }}>
+            {checklist.groups.map((group: any) => {
+              const done = group.steps.filter((_: string, i: number) => ticked[`${group.key}:${i}`]).length;
+              return (
+                <div key={group.key} style={{ padding: '1rem', border: '1px solid var(--border, #e5e5e5)', borderRadius: '8px', minWidth: 0 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem' }}>
+                    <h4 style={{ margin: 0 }}>{group.title}</h4>
+                    <span className="muted" style={{ fontSize: '0.8rem', whiteSpace: 'nowrap' }}>{done}/{group.steps.length}</span>
+                  </div>
+                  <div className="muted" style={{ fontSize: '0.8rem', marginTop: '0.25rem' }}>
+                    {[group.frequency, group.due].filter(Boolean).join(' · ')}
+                  </div>
+                  {group.detail && <p style={{ fontSize: '0.85rem', margin: '0.5rem 0 0' }}>{group.detail}</p>}
+                  <div style={{ marginTop: '0.75rem', display: 'grid', gap: '0.4rem' }}>
+                    {group.steps.map((step: string, i: number) => {
+                      const id = `${group.key}:${i}`;
+                      return (
+                        <label key={id} style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-start', fontWeight: 'normal' }}>
+                          <input type="checkbox" checked={!!ticked[id]} onChange={(e) => setTicked({ ...ticked, [id]: e.target.checked })} style={{ marginTop: '0.2rem' }} />
+                          <span style={{ textDecoration: ticked[id] ? 'line-through' : undefined }}>{step}</span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
       </section>
 
       <section className="card">
