@@ -27,9 +27,9 @@ const header = tpl.slice(bodyStart, headerEnd).replace(' aria-current="page"', '
 const footer = tpl.slice(tpl.indexOf('<footer class="gx-foot"'), tpl.indexOf('<script src="/assets/chrome.js"') + '<script src="/assets/chrome.js" defer></script>'.length);
 
 const groups = Array.from(new Set(g.map((x) => x.group)));
-const card = (x) => `<a class="ds-card" href="/store/${esc(x.slug)}/" data-group="${esc(x.group)}" data-q="${esc(`${x.name} ${x.group}`.toLowerCase())}">
+const card = (x) => `<a class="ds-card" href="/store/${esc(x.slug)}/" data-group="${esc(x.group)}" data-q="${esc(`${x.name} ${x.group} ${x.brand || ''}`.toLowerCase())}">
   <span class="ds-pic">${x.hero ? `<img src="${esc(x.hero)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}</span>
-  <span class="ds-body"><small>${esc(x.group)}</small><strong>${esc(x.name)}</strong><em>${esc(x.title)}</em>
+  <span class="ds-body"><small>${esc(x.name)}</small><strong>${esc(x.brand || x.name)}</strong><em>${esc(x.tagline || x.title)}</em>
   <span class="ds-tags">${x.subscribe ? '<i>Subscribe and save</i>' : ''}${x.preorder ? '<i>Pre-orders</i>' : ''}<i>${esc(x.theme)}</i></span></span></a>`;
 
 const page = `${head}

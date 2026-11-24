@@ -20,6 +20,10 @@ for (const i of [1, 2, 3, 4]) {
   Object.assign(products, JSON.parse(readFileSync(join(dir, `products-${i}.json`), 'utf8')));
   Object.assign(picks, JSON.parse(readFileSync(join(dir, `picks-${i}.json`), 'utf8')));
 }
+// One theme per shop (demo-shops/theme-map.json) and each shop's own name, guide, steps and page order (unique-*.json)
+let themeMap = {}; try { themeMap = JSON.parse(readFileSync(join(dir, 'theme-map.json'), 'utf8')); } catch { /* kit themes */ }
+const unique = {};
+for (const i of [1, 2, 3, 4]) { try { Object.assign(unique, JSON.parse(readFileSync(join(dir, `unique-${i}.json`), 'utf8'))); } catch { /* not written yet */ } }
 const photo = (q, w = 1200) => { const id = picks[(q || '').trim().toLowerCase()]; return id ? `https://images.unsplash.com/photo-${id}?w=${w}&q=80&auto=format&fit=crop` : null; };
 const lit = (v) => (v == null ? 'NULL' : `'${String(v).replace(/'/g, "''")}'`);
 const json = (v) => `$j$${JSON.stringify(v)}$j$::jsonb`;
@@ -29,25 +33,38 @@ const gallery = [];
 const data = [];
 const blocks = kits.map((k) => {
   const p = products[k.key];
-  const t = themes[k.theme];
+  const themeKey = themeMap[k.key] || k.theme;
+  const t = themes[themeKey];
+  const u = unique[k.key] || null;
   if (!p || !t) { fails.push(`${k.key}: missing products or theme`); return ''; }
   const slug = `demo-${k.key}`;
   if (!/^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/.test(slug)) fails.push(`${slug}: bad slug`);
-  const shop = `${k.name}`;
+  const shop = u?.brand || k.name;
   const hero = photo(p.hero_photo, 2000) || photo(p.products[0]?.photo, 2000);
+  // The block this industry's shoppers need first comes straight after the welcome: a buying guide, how it works,
+  // collections or best sellers. The guide sits next to a product photo from this shop.
+  const guidePic = p.products.map((x) => photo(x.photo)).filter(Boolean)[1] || null;
+  const blocks = {
+    guide: u?.guide ? { id: 'kit-guide', type: guidePic ? 'image_text' : 'text', title: u.guide.title, text: u.guide.text, ...(guidePic ? { image_url: guidePic } : {}) } : null,
+    steps: u?.steps ? { id: 'kit-steps', type: 'steps', title: u.steps.title, cards: u.steps.cards } : null,
+    collections: { id: 'kit-collections', type: 'collections', title: 'Shop by collection' },
+    featured: { id: 'kit-best', type: 'featured', title: 'Best sellers' }
+  };
+  const lead = u && blocks[u.lead] ? u.lead : 'collections';
+  const middle = [lead, ...['collections', 'featured', 'guide', 'steps'].filter((x) => x !== lead)].map((x) => blocks[x]).filter(Boolean);
   const sections = [
     { id: 'kit-hero', type: 'hero', title: k.hero.title, text: k.hero.text, button: k.hero.button, align: 'left', ...(hero ? { image_url: hero } : {}) },
     { id: 'kit-trust', type: 'trust', items: k.trust },
-    { id: 'kit-collections', type: 'collections', title: 'Shop by collection' },
-    { id: 'kit-best', type: 'featured', title: 'Best sellers' },
-    { id: 'kit-why', type: 'features', title: `Why shop with us`, cards: k.features },
+    ...middle.slice(0, 2),
+    { id: 'kit-why', type: 'features', title: `Why shop with ${shop}`, cards: k.features },
+    ...middle.slice(2),
     { id: 'products', type: 'products', title: 'All products' },
     { id: 'kit-faq', type: 'faq', title: 'Questions', faqs: k.faq },
     { id: 'kit-cta', type: 'cta', title: k.cta.title, text: k.cta.text, button: k.cta.button }
   ];
   if (/\[[^\]"\\]{2,80}\]/.test(JSON.stringify(sections))) fails.push(`${k.key}: blank in sections`);
   const [, , , brand, bg, text, font, corners, heroStyle, density, cards, ph, header, grid, card, pdp, type, btn] = t;
-  const theme = { preset: k.theme, kit: k.key, background: bg, text, font, corners, hero: heroStyle, density, cards, photo: ph, header, grid, card, pdp, type, btn,
+  const theme = { preset: themeKey, kit: k.key, background: bg, text, font, corners, hero: heroStyle, density, cards, photo: ph, header, grid, card, pdp, type, btn,
     announcement: 'Demo shop by Get-ly. Browse freely; orders here are not shipped.', sections };
   const sub = k.buy.subscribe;
   const rows = p.products.map((x, n) => {
@@ -56,11 +73,11 @@ const blocks = kits.map((k) => {
     return `('${x.collection.replace(/'/g, "''")}', ${lit(`DEMO-${k.n}-${n + 1}`)}, ${lit(x.name)}, ${Number(x.price).toFixed(2)}, ${lit(x.description)}, ${!!(x.subscribe && sub)}, ${!!(x.preorder && k.buy.preorder)}, ${lit(img)})`;
   });
   data.push({ slug, tenant: `Demo shop: ${k.name} (Get-ly demo, safe to delete)`, shop, brand,
-    about: `A Get-ly demo shop for ${k.name.toLowerCase()}. Browse freely; orders here are not shipped.`, theme, sections,
+    about: `${u?.tagline ? `${u.tagline} ` : ''}A Get-ly demo shop for ${k.name.toLowerCase()}: browse freely, orders here are not shipped.`, theme, sections,
     sub: sub ? { discount: sub.discount, every: sub.every } : null,
     products: p.products.map((x, n) => ({ col: x.collection, sku: `DEMO-${k.n}-${n + 1}`, name: x.name, price: Number(Number(x.price).toFixed(2)), descr: x.description,
       sub: !!(x.subscribe && sub), pre: !!(x.preorder && k.buy.preorder), img: photo(x.photo) })) });
-  gallery.push({ key: k.key, slug, name: k.name, group: k.group, hero: hero ? hero.replace('w=2000', 'w=800') : null, title: k.hero.title, theme: LIBNAME(k.theme), subscribe: !!sub, preorder: k.buy.preorder,
+  gallery.push({ key: k.key, slug, name: k.name, group: k.group, hero: hero ? hero.replace('w=2000', 'w=800') : null, title: k.hero.title, theme: LIBNAME(themeKey), brand: shop, tagline: u?.tagline || '', subscribe: !!sub, preorder: k.buy.preorder,
     photos: p.products.map((x) => photo(x.photo, 400)).filter(Boolean).slice(0, 3) });
   return `
 -- ${k.n}. ${k.name}
