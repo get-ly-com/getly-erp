@@ -1,7 +1,7 @@
 import Head from 'next/head';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { CSSProperties, FormEvent, ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { CSSProperties, FormEvent, ReactNode, RefObject, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { celebrate } from '@/components/Celebrate';
 import Icon from '@/components/Icon';
 import Skeleton from '@/components/Skeleton';
@@ -16,8 +16,10 @@ import ShopSections, { ShopSection } from '@/components/ShopSections';
 import DeliveryPromise from '@/components/DeliveryPromise';
 import { CardPayNote } from '@/components/PayMethods';
 import useSubmit from '@/lib/useSubmit';
+import { BagDrawer, Facet, FilterBar, Gallery, HeartIcon, Mini, RatingLine, Related, ReviewsBlock, StickyBuy, StoreFooter, StoreHeader, ReviewRow } from '@/components/StoreChrome';
 import s from '@/styles/shop.module.css';
 import f from '@/styles/storefront.module.css';
+import c from '@/styles/storeChrome.module.css';
 
 // Public web shop: /shop/<shop>, /shop/<shop>/c/<collection> and /shop/<shop>/p/<product>.
 // All three routes render this one component, so the cart and the loaded shop carry over as a shopper moves between
@@ -63,6 +65,7 @@ const reduceMotion = () => typeof window !== 'undefined' && !!window.matchMedia?
 
 const keyOf = (p: Product) => (p.key || p.id).toLowerCase();
 const photosOf = (p: Product) => [p.photo_url, ...(p.images || [])].filter((x, n, all): x is string => !!x && all.indexOf(x) === n);
+const BagMini = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9L5 8Z" /><path d="M9 10V6.5a3 3 0 0 1 6 0V10" /></svg>;
 const words = (text: string) => text.toLowerCase().split(/\s+/).filter(Boolean);
 
 export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
@@ -107,6 +110,12 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
   // Said out loud by screen readers when the cart count or total changes
   const [cartNews, setCartNews] = useState('');
   const lastCart = useRef('');
+  // The bag drawer opens when something is added; filters and sort for the product grid
+  const [bagOpen, setBagOpen] = useState(false);
+  const [justAdded, setJustAdded] = useState('');
+  const [sort, setSort] = useState('featured');
+  const [facets, setFacets] = useState<string[]>([]);
+  useEffect(() => { if (typeof router.query.q === 'string') setQuery(router.query.q.slice(0, 80)); }, [router.query.q]);
 
   const load = useCallback(async () => {
     try {
@@ -232,6 +241,8 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
     if (have >= product.available) return;
     const next = Math.min(product.available, have + Math.max(1, quantity));
     saveCart(have ? cart.map((l) => (l.id === product.id ? { ...l, quantity: next } : l)) : [...cart, { id: product.id, quantity: next }]);
+    setJustAdded(product.name);
+    setBagOpen(true);
   };
   const setQty = (id: string, quantity: number) => {
     const product = byId.get(id);
@@ -353,10 +364,40 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
   const product = productKey ? products.find((p) => keyOf(p) === productKey || p.id === productKey) || null : null;
   const collection = collectionSlug ? collections.find((c) => c.slug === collectionSlug) || null : null;
   const terms = words(query);
-  const shown = useMemo(() => products.filter((p) =>
+  const matched = useMemo(() => products.filter((p) =>
     (!collection || (p.collections || []).includes(collection.id))
     && (!terms.length || terms.every((t) => `${p.name} ${p.description || ''} ${p.sku || ''} ${(p.variants || []).map((v) => v.title).join(' ')}`.toLowerCase().includes(t)))),
   [products, collection, query]);
+  // Price bands from the shop's own prices: thirds, rounded to a tidy number
+  const bands = useMemo(() => {
+    const prices = Array.from(new Set(products.map((p) => Number(p.price)))).sort((a, b) => a - b);
+    if (prices.length < 4) return [] as { key: string; label: string; lo: number; hi: number }[];
+    const tidy = (n: number) => (n < 20 ? Math.round(n) : n < 100 ? Math.round(n / 5) * 5 : Math.round(n / 10) * 10);
+    const a = tidy(prices[Math.floor(prices.length / 3)]);
+    const b = tidy(prices[Math.floor((prices.length * 2) / 3)]);
+    if (!(a > 0 && b > a)) return [];
+    const m = (n: number) => amount(n, shop?.currency).replace(/\.00$/, '');
+    return [
+      { key: 'band:0', label: `Under ${m(a)}`, lo: -Infinity, hi: a },
+      { key: 'band:1', label: `${m(a)} to ${m(b)}`, lo: a, hi: b },
+      { key: 'band:2', label: `${m(b)} and over`, lo: b, hi: Infinity }
+    ];
+  }, [products, shop?.currency]);
+  const avail = (p: Product) => (p.variants?.length ? p.variants.some((v) => v.available > 0) : p.available > 0);
+  const onSale = (p: Product) => !!(p.offer?.was && Number(p.offer.was) > Number(p.price)) || !!p.variants?.some((v) => v.offer?.was && Number(v.offer.was) > Number(v.price));
+  const shown = useMemo(() => {
+    const picked = bands.filter((x) => facets.includes(x.key));
+    const list = matched.filter((p) => (!facets.includes('stock') || avail(p))
+      && (!facets.includes('sale') || onSale(p))
+      && (!picked.length || picked.some((x) => Number(p.price) >= x.lo && Number(p.price) < x.hi)));
+    const rate = (p: Product) => reviews?.summary[p.id]?.average || 0;
+    if (sort === 'price_asc') list.sort((x, y) => Number(x.price) - Number(y.price));
+    if (sort === 'price_desc') list.sort((x, y) => Number(y.price) - Number(x.price));
+    if (sort === 'name') list.sort((x, y) => x.name.localeCompare(y.name));
+    if (sort === 'rating') list.sort((x, y) => rate(y) - rate(x));
+    return list;
+  }, [matched, facets, sort, bands, reviews]);
+  const toggleFacet = (key: string) => setFacets((cur) => (cur.includes(key) ? cur.filter((k) => k !== key) : [...cur, key]));
   const liveCollections = collections.filter((c) => products.some((p) => (p.collections || []).includes(c.id)));
   const productPath = (p: Product) => `${base}/p/${keyOf(p)}`;
   const home = () => {
@@ -391,66 +432,84 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
   }
 
   const homeSections: ShopSection[] | null = Array.isArray(brand?.theme?.sections) && brand.theme.sections.length ? brand.theme.sections : null;
+  const facetGroups: { title: string; facets: Facet[] }[] = [
+    { title: 'Availability', facets: [{ key: 'stock', label: 'In stock', on: facets.includes('stock'), count: matched.filter(avail).length }] },
+    { title: 'Offers', facets: matched.some(onSale) ? [{ key: 'sale', label: 'On sale', on: facets.includes('sale'), count: matched.filter(onSale).length }] : [] },
+    { title: 'Price', facets: bands.map((x) => ({ key: x.key, label: x.label, on: facets.includes(x.key), count: matched.filter((p) => Number(p.price) >= x.lo && Number(p.price) < x.hi).length })) }
+  ];
   const renderProducts = () => (
     <>
+            {liveCollections.length > 0 && (
+              <nav className={`${f.chips} ${c.phoneChips}`} aria-label="Collections">
+                <Link href={homeHref} className={`${f.chip} ${!collection ? f.chipOn : ''}`} aria-current={!collection ? 'page' : undefined}>All</Link>
+                {liveCollections.map((x) => (
+                  <Link key={x.id} href={`${base}/c/${x.slug}`} className={`${f.chip} ${collection?.id === x.id ? f.chipOn : ''}`} aria-current={collection?.id === x.id ? 'page' : undefined}>{x.name}</Link>
+                ))}
+              </nav>
+            )}
+            {query.trim() && (
+              <p className={c.searchNote}>Results for <strong>“{query.trim()}”</strong> <button type="button" className={c.linkBtn} onClick={() => setQuery('')}>Clear the search</button></p>
+            )}
             {products.length > 0 && (
-              <div className={f.tools}>
-                <form role="search" className={f.search} onSubmit={(e) => e.preventDefault()}>
-                  <input type="search" placeholder={collection ? `Search ${collection.name}` : 'Search the shop'} aria-label="Search products" maxLength={80}
-                    value={query} onChange={(e) => setQuery(e.target.value)} />
-                  {query && <button type="button" onClick={() => setQuery('')}>Clear</button>}
-                </form>
-                {liveCollections.length > 0 && (
-                  <nav className={f.chips} aria-label="Collections">
-                    <Link href={homeHref} className={`${f.chip} ${!collection ? f.chipOn : ''}`} aria-current={!collection ? 'page' : undefined}>All</Link>
-                    {liveCollections.map((c) => (
-                      <Link key={c.id} href={`${base}/c/${c.slug}`} className={`${f.chip} ${collection?.id === c.id ? f.chipOn : ''}`} aria-current={collection?.id === c.id ? 'page' : undefined}>{c.name}</Link>
-                    ))}
-                  </nav>
-                )}
-                <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'product' : 'products'} shown</p>
-              </div>
+              <FilterBar count={shown.length} sort={sort} onSort={setSort} groups={facetGroups} onToggle={toggleFacet}
+                onClear={() => { setFacets([]); setSort('featured'); }} ratings={!!reviews && Object.keys(reviews.summary || {}).length > 0} />
             )}
             {products.length === 0 ? (
               <div className={`card ${s.done}`}><Icon name="item" size={28} /><h2 style={{ margin: 0 }}>Nothing for sale just yet</h2><p className="muted">Please come back soon.</p></div>
             ) : shown.length === 0 ? (
               <div className={`card ${f.empty}`}>
-                <h2 style={{ margin: '0 0 6px' }}>{query ? `Nothing matches “${query.trim()}”` : 'Nothing in this collection right now'}</h2>
-                <p style={{ margin: 0 }}>{query ? 'Try fewer or different words.' : 'Please come back soon.'}</p>
-                {query && <button type="button" style={{ marginTop: 12 }} onClick={() => setQuery('')}>Clear the search</button>}
+                <h2 style={{ margin: '0 0 6px' }}>{query ? `Nothing matches “${query.trim()}”` : facets.length ? 'Nothing matches these filters' : 'Nothing in this collection right now'}</h2>
+                <p style={{ margin: 0 }}>{query ? 'Try fewer or different words.' : facets.length ? 'Take a filter off to see more.' : 'Please come back soon.'}</p>
+                {(query || facets.length > 0) && <button type="button" style={{ marginTop: 12 }} onClick={() => { setQuery(''); setFacets([]); }}>Show everything</button>}
               </div>
             ) : (
               <div className={s.products}>
                 {shown.map((p) => {
-                  if (p.variants?.length) return <VariantCard key={p.id} product={p} alts={alts} href={productPath(p)} currency={cur} picked={picked[p.id]} lines={lines}
-                    slug={slug} wished={wish.includes(p.id)} onWish={() => toggleWish(p.id)}
-                    rating={<Rating summary={reviews?.summary[p.id]} onOpen={() => setReviewsFor(p)} />}
-                    onPick={(values) => setPicked((current) => ({ ...current, [p.id]: values }))}
-                    onAdd={(id) => { const v = byId.get(id); if (v) add(v); }} onQty={setQty} />;
-                  const have = lines.find((l) => l.product.id === p.id)?.quantity || 0;
+                  const href = productPath(p);
+                  const pics = photosOf(p);
+                  const options = !!p.variants?.length;
+                  const have = options ? 0 : lines.find((l) => l.product.id === p.id)?.quantity || 0;
+                  const inStock = avail(p);
+                  const prices = options ? p.variants.map((v) => Number(v.price)) : [Number(p.price)];
+                  const was = !options && p.offer?.was && Number(p.offer.was) > Number(p.price) ? Number(p.offer.was) : 0;
+                  const low = !options && p.available > 0 && p.available <= 5 && !p.offer?.preorder;
+                  const badge = !inStock ? ['Sold out', c.badgeOut] : was ? [`${Math.round((1 - Number(p.price) / was) * 100)}% off`, c.badgeSale]
+                    : p.offer?.preorder ? ['Pre-order', ''] : p.bundle ? [`Kit of ${p.bundle.items.reduce((n, x) => n + Number(x.quantity), 0)}`, ''] : null;
+                  const addLabel = options ? 'Choose options' : buyLabel(p.offer, have);
                   return (
-                    <article key={p.id} className={s.product}>
-                      <Link href={productPath(p)} className={f.cardLink} aria-label={photosOf(p)[0] ? undefined : p.name} tabIndex={-1}>
-                        <div className={s.photo}>{photosOf(p)[0] ? <img src={photosOf(p)[0]} alt={altOf(alts, p, photosOf(p)[0])} loading="lazy" referrerPolicy="no-referrer" /> : <Icon name="item" size={32} />}</div>
-                      </Link>
-                      <div className={s.productBody}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'flex-start' }}>
-                          <Link href={productPath(p)} className={f.cardLink}><h2>{p.name}</h2></Link>
-                          <WishButton on={wish.includes(p.id)} name={p.name} onToggle={() => toggleWish(p.id)} />
+                    <article key={p.id} className={`${s.product} ${c.card}`}>
+                      <div className={c.media}>
+                        <Link href={href} className={f.cardLink} tabIndex={-1} aria-hidden="true">
+                          <div className={s.photo}>
+                            {pics[0] ? <img src={pics[0]} alt={altOf(alts, p, pics[0])} loading="lazy" referrerPolicy="no-referrer" /> : <Icon name="item" size={32} />}
+                            {pics[1] && <img src={pics[1]} alt="" loading="lazy" referrerPolicy="no-referrer" className={c.altPhoto} />}
+                          </div>
+                        </Link>
+                        {badge && <span className={`${c.badge} ${badge[1]}`}>{badge[0]}</span>}
+                        <button type="button" className={c.wishOver} onClick={() => toggleWish(p.id)} aria-pressed={wish.includes(p.id)}
+                          aria-label={wish.includes(p.id) ? `Remove ${p.name} from your saved items` : `Save ${p.name} for later`}><HeartIcon on={wish.includes(p.id)} size={18} /></button>
+                        {inStock && have === 0 && (
+                          options
+                            ? <Link href={href} className={c.quick}>Choose options</Link>
+                            : <button type="button" className={c.quick} onClick={() => add(p)}><BagMini />{addLabel}<span className="sr-only">: {p.name}</span></button>
+                        )}
+                      </div>
+                      <div className={`${s.productBody} ${c.cardBody}`}>
+                        <div className={c.cardTop}>
+                          <Link href={href} className={f.cardLink}><h2 className={c.cardName}>{p.name}</h2></Link>
+                          <span className={c.cardPrice}>
+                            {options && Math.min(...prices) !== Math.max(...prices) ? `From ${amount(Math.min(...prices), cur)}` : amount(prices[0], cur)}
+                            {was ? <s><span className="sr-only">Was </span>{amount(was, cur)}</s> : null}
+                          </span>
                         </div>
-                        <Rating summary={reviews?.summary[p.id]} onOpen={() => setReviewsFor(p)} />
-                        {p.bundle && <span className="badge">Kit of {p.bundle.items.reduce((n, x) => n + Number(x.quantity), 0)}</span>}
-                        {p.description && <p>{p.description.length > 140 ? `${p.description.slice(0, 137)}...` : p.description}</p>}
-                        <StockNote available={p.available} offer={p.offer} />
-                        <div className={s.productFoot}>
-                          <PriceTag price={p.price} offer={p.offer} currency={cur} />
-                          {have > 0 ? (
-                            <Qty name={p.name} have={have} max={p.available} onQty={(q) => setQty(p.id, q)} />
-                          ) : (
-                            <button type="button" className="primary" disabled={p.available <= 0} onClick={() => add(p)}>{buyLabel(p.offer, have)}</button>
-                          )}
+                        <RatingLine summary={reviews?.summary[p.id]} href={`${href}#reviews`} />
+                        {low && <span className={c.cardLow}>Only {p.available} left</span>}
+                        <div className={`${c.cardFoot} ${have === 0 && inStock ? c.hoverAdd : ''}`}>
+                          {have > 0 ? <Qty name={p.name} have={have} max={p.available} onQty={(q) => setQty(p.id, q)} />
+                            : options ? <Link href={href} className="button" style={{ width: '100%', justifyContent: 'center', borderRadius: 999 }}>Choose options</Link>
+                            : <button type="button" className="primary" disabled={!inStock} onClick={() => add(p)}>{inStock ? addLabel : 'Sold out'}<span className="sr-only">: {p.name}</span></button>}
                         </div>
-                        {p.available <= 0 && <NotifyMe slug={slug} itemId={p.id} name={p.name} />}
+                        {!options && p.available <= 0 && <NotifyMe slug={slug} itemId={p.id} name={p.name} />}
                       </div>
                     </article>
                   );
@@ -484,29 +543,36 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
         {jsonLd && <meta property="product:price:currency" content={jsonLd.offers.priceCurrency} />}
         {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />}
       </Head>
-      <header className={s.storeHead}>
-        <div className={s.storeHeadIn}>
-          <button type="button" className={`ghost ${s.storeName}`} onClick={home} style={{ all: 'unset', cursor: 'pointer' }} aria-label={`${shop?.name || 'Shop'} home`}>
-            {brand?.logo_url
-              ? <img src={brand.logo_url} alt="" className={s.logo} style={{ objectFit: 'cover', padding: 0 }} />
-              : <span className={s.logo} style={accent ? { background: accent, color: onColor(accent) } : undefined}>{(shop?.name || 'S').trim().charAt(0).toUpperCase()}</span>}
-            <span>{shop?.name || <Skeleton width={140} />}</span>
-          </button>
-          <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
-            {shop && step !== 'checkout' && (
-              <button type="button" aria-pressed={step === 'saved'} onClick={() => { setShared(null); setStep(step === 'saved' ? 'shop' : 'saved'); window.scrollTo({ top: 0 }); }}>
-                <span aria-hidden="true">♥ </span>{`Saved${wish.length ? ` (${wish.length})` : ''}`}
-              </button>
-            )}
-            {(step === 'shop' || step === 'saved') && shop && (
-              <button type="button" className="primary" style={accentStyle} disabled={!count} onClick={() => { setStep('checkout'); window.scrollTo({ top: 0 }); }}>
-                {count ? `Checkout · ${count} ${count === 1 ? 'item' : 'items'} · ${amount(total, cur)}` : 'Your cart is empty'}
-              </button>
-            )}
-            {step === 'checkout' && <button type="button" onClick={() => setStep('shop')}>Keep shopping</button>}
-          </div>
-        </div>
-      </header>
+      {shop && (
+        <StoreHeader
+          name={shop.name || 'Shop'}
+          logo={brand?.logo_url
+            ? <img src={brand.logo_url} alt="" className={c.logoImg} />
+            : <span className={c.logoMark} style={accent ? { background: accent, color: onColor(accent) } : undefined}>{(shop.name || 'S').trim().charAt(0).toUpperCase()}</span>}
+          home={homeHref}
+          nav={[{ label: 'All products', href: homeHref, on: !collection && !product }, ...liveCollections.map((x) => ({ label: x.name, href: `${base}/c/${x.slug}`, on: collection?.id === x.id }))]}
+          help={[{ label: 'Track my order', href: `${base}/track` }, { label: 'Returns', href: `${base}/return` }]}
+          query={query} onQuery={setQuery}
+          onSearch={() => { if (step !== 'shop') setStep('shop'); if (productKey || collectionSlug) router.push({ pathname: homeHref, query: query.trim() ? { q: query.trim() } : {} }); else document.getElementById('all-products')?.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' }); }}
+          suggest={products.filter((p) => { const t = query.trim().toLowerCase(); return !!t && `${p.name} ${p.sku || ''}`.toLowerCase().includes(t); }).map((p) => ({ id: p.id, name: p.name, price: Number(p.price), photo: photosOf(p)[0] || null, href: productPath(p), available: p.available })) as Mini[]}
+          money={(n) => amount(n, cur)}
+          savedCount={wish.length} savedOn={step === 'saved'}
+          onSaved={() => { setShared(null); setStep(step === 'saved' ? 'shop' : 'saved'); window.scrollTo({ top: 0 }); }}
+          bagCount={count} bagLabel={count ? `Your bag, ${count} ${count === 1 ? 'item' : 'items'}` : 'Your bag is empty'}
+          onBag={() => setBagOpen(true)}
+          checkout={step === 'checkout'} onKeepShopping={() => setStep('shop')}
+        />
+      )}
+      {shop && (
+        <BagDrawer open={bagOpen} onClose={() => { setBagOpen(false); setJustAdded(''); }} money={(n) => amount(n, cur)} subtotal={subtotal}
+          freeOver={!zones && shop.free_shipping_over ? Number(shop.free_shipping_over) : null}
+          lines={lines.map((l) => ({ id: l.product.id, name: l.product.name, photo: photosOf(l.product)[0] || null, price: Number(l.product.price), quantity: l.quantity, max: l.product.available, href: productPath(l.product), note: l.product.offer?.preorder && l.quantity > Number(l.product.offer.in_stock) ? 'Pre-order' : undefined }))}
+          onQty={setQty} justAdded={justAdded}
+          onCheckout={() => { setBagOpen(false); setStep('checkout'); window.scrollTo({ top: 0 }); }}
+          extras={products.filter((p) => !lines.some((l) => l.product.id === p.id) && p.available > 0 && !p.variants?.length).slice(0, 3).map((p) => ({ id: p.id, name: p.name, price: Number(p.price), photo: photosOf(p)[0] || null, href: productPath(p) }))}
+          onAdd={(id) => { const hit = products.find((x) => x.id === id); if (hit) add(hit); }}
+          accentStyle={accentStyle} />
+      )}
 
       <main className={s.storeMain} id="shop-main" tabIndex={-1}>
         {shop?.demo && <p className="notice">This is a demo shop. No card is charged and nothing is shipped.</p>}
@@ -674,9 +740,9 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
           </form>
         ) : productKey ? (
           product ? (
-            <ProductDetail product={product} alts={alts} slug={slug} currency={cur} lines={lines} collections={collections} accentStyle={accentStyle}
+            <ProductDetail product={product} alts={alts} slug={slug} currency={cur} lines={lines} collections={collections} products={products} accentStyle={accentStyle}
               wished={wish.includes(product.id)} onWish={() => toggleWish(product.id)}
-              summary={reviews?.summary[product.id]} onReviews={() => setReviewsFor(product)}
+              summary={reviews?.summary[product.id]} reviewsList={(reviews?.reviews || []).filter((r) => r.item_id === product.id)} onReviews={() => setReviewsFor(product)}
               picked={picked[product.id]} onPick={(values) => setPicked((current) => ({ ...current, [product.id]: values }))}
               onAdd={(id, q) => { const v = byId.get(id); if (v) add(v, q); }} onQty={setQty} />
           ) : (
@@ -720,12 +786,9 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
         )}
       </main>
       {shop && (
-        <footer className={f.foot}>
-          <span>{shop.name}</span>
-          <Link href={`${base}/track`}>Track my order</Link>
-          <Link href={`${base}/return`}>Return an item</Link>
-          {shop.contact_email && <a href={`mailto:${shop.contact_email}`}>{shop.contact_email}</a>}
-        </footer>
+        <StoreFooter name={shop.name} about={shop.about} email={shop.contact_email} pays={[shop.payment?.card && 'Card', shop.payment?.bank_transfer && 'Bank transfer', shop.payment?.pay_on_delivery && 'Pay on delivery'].filter(Boolean) as string[]}
+          shop={[{ label: 'All products', href: homeHref }, ...liveCollections.map((x) => ({ label: x.name, href: `${base}/c/${x.slug}` }))]}
+          help={[{ label: 'Track my order', href: `${base}/track` }, { label: 'Return an item', href: `${base}/return` }]} />
       )}
       {reviewsFor && <ReviewsPanel product={reviewsFor} summary={reviews?.summary[reviewsFor.id]} list={(reviews?.reviews || []).filter((r) => r.item_id === reviewsFor.id)} onClose={() => setReviewsFor(null)} />}
     </div>
@@ -861,10 +924,10 @@ function VariantCard({ product, alts, href, currency, picked, lines, rating, slu
 }
 
 // One product on its own page: photos, full description, options, what is in a kit, and add to cart
-function ProductDetail({ product, alts, slug, currency, lines, collections, accentStyle, wished, onWish, summary, onReviews, picked, onPick, onAdd, onQty }: {
-  product: Product; alts: Alts | null; slug: string; currency?: string; lines: Lines; collections: Collection[]; accentStyle?: CSSProperties;
+function ProductDetail({ product, alts, slug, currency, lines, collections, products, accentStyle, wished, onWish, summary, reviewsList, onReviews, picked, onPick, onAdd, onQty }: {
+  product: Product; alts: Alts | null; slug: string; currency?: string; lines: Lines; collections: Collection[]; products: Product[]; accentStyle?: CSSProperties;
   wished: boolean; onWish: () => void;
-  summary?: { average: number; count: number }; onReviews: () => void; picked?: string[]; onPick: (values: string[]) => void;
+  summary?: { average: number; count: number }; reviewsList: ShopReview[]; onReviews: () => void; picked?: string[]; onPick: (values: string[]) => void;
   onAdd: (id: string, quantity: number) => void; onQty: (id: string, quantity: number) => void;
 }) {
   const { base, home: allHref } = useShopBase(slug);
@@ -883,6 +946,12 @@ function ProductDetail({ product, alts, slug, currency, lines, collections, acce
   const kitValue = product.bundle ? Number(product.bundle.value) : 0;
   const saving = product.bundle && kitValue > price ? cents(kitValue - price) : 0;
 
+  const buyBox = useRef<HTMLDivElement>(null);
+  const altFor = (src: string, n: number) => (alts?.[product.id]?.[src] || '').trim() || (photos.length > 1 ? `${product.name}, photo ${n + 1} of ${photos.length}` : product.name);
+  const others = (() => {
+    const same = home ? products.filter((x) => x.id !== product.id && (x.collections || []).includes(home.id)) : [];
+    return same.length ? same : [];
+  })();
   return (
     <article className="stack">
       <ul className={f.crumbs}>
@@ -890,27 +959,14 @@ function ProductDetail({ product, alts, slug, currency, lines, collections, acce
         {home && <li><Link href={`${base}/c/${home.slug}`}>{home.name}</Link></li>}
         <li aria-current="page">{product.name}</li>
       </ul>
-      <div className={f.detail}>
-        <div className={f.gallery}>
-          <div className={f.mainPhoto}>
-            {photos[shown] ? <img src={photos[shown]} alt={altOf(alts, product, photos[shown], photos.length > 1 ? `${product.name}, photo ${shown + 1} of ${photos.length}` : product.name)} referrerPolicy="no-referrer" /> : <Icon name="item" size={48} />}
-          </div>
-          {photos.length > 1 && (
-            <div className={f.thumbs} role="group" aria-label="Photos">
-              {photos.map((src, n) => (
-                <button key={src} type="button" className={`${f.thumb} ${n === shown ? f.thumbOn : ''}`} onClick={() => setShown(n)} aria-label={`Show photo ${n + 1} of ${photos.length}${(alts?.[product.id]?.[src] || '').trim() ? `: ${alts[product.id][src].trim()}` : ''}`} aria-pressed={n === shown}>
-                  <img src={src} alt="" loading="lazy" referrerPolicy="no-referrer" />
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-        <div className={f.info}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, alignItems: 'flex-start' }}>
+      <div className={`${f.detail} ${c.pdp}`}>
+        <Gallery photos={photos} alt={(src, n) => altFor(src, n)} empty={<Icon name="item" size={48} />} />
+        <div className={f.info} ref={buyBox}>
+          <div className={c.pdpTitle}>
             <h1>{product.name}</h1>
             <WishButton on={wished} name={product.name} onToggle={onWish} withLabel />
           </div>
-          <Rating summary={summary} onOpen={onReviews} />
+          <RatingLine summary={summary} href="#reviews" />
           <div className={f.price}>{hasVariants && !match && from ? `From ${amount(product.price, currency)}` : <PriceTag price={price} offer={offer} currency={currency} />}</div>
           {product.bundle && (
             <section className={f.kit} aria-label="What is in this kit">
@@ -925,7 +981,7 @@ function ProductDetail({ product, alts, slug, currency, lines, collections, acce
             {have > 0 && buyId ? (
               <>
                 <Qty name={product.name} have={have} max={available} onQty={(q) => onQty(buyId, q)} />
-                <span className="muted small">In your cart</span>
+                <span className="muted small">In your bag</span>
               </>
             ) : (
               <>
@@ -934,7 +990,7 @@ function ProductDetail({ product, alts, slug, currency, lines, collections, acce
                     {Array.from({ length: Math.min(available, 20) }, (_, n) => n + 1).map((n) => <option key={n} value={n}>{n}</option>)}
                   </select>
                 )}
-                <button type="button" className="primary" style={accentStyle} disabled={!buyId || available <= 0} onClick={() => buyId && onAdd(buyId, Math.min(want, available))}>{buyLabel(offer, have + want - 1)}</button>
+                <button type="button" className={`primary ${c.addBig}`} style={accentStyle} disabled={!buyId || available <= 0} onClick={() => buyId && onAdd(buyId, Math.min(want, available))}>{buyLabel(offer, have + want - 1)}</button>
               </>
             )}
           </div>
@@ -944,6 +1000,12 @@ function ProductDetail({ product, alts, slug, currency, lines, collections, acce
           {product.sku && !hasVariants && <p className="muted small" style={{ margin: 0 }}>SKU {product.sku}</p>}
         </div>
       </div>
+      <ReviewsBlock summary={summary} list={reviewsList} />
+      <Related title="You may also like" money={(n) => amount(n, currency)}
+        items={others.map((x) => ({ id: x.id, name: x.name, price: Number(x.price), photo: photosOf(x)[0] || null, href: `${base}/p/${keyOf(x)}`, was: x.offer?.was ?? null }))} />
+      <StickyBuy watch={buyBox as RefObject<HTMLElement>} name={product.name} photo={photos[0] || null} price={amount(price, currency)}
+        label={have > 0 ? 'In your bag' : buyLabel(offer, have)} disabled={!buyId || available <= 0}
+        onBuy={() => buyId && onAdd(buyId, Math.min(want, available))} accentStyle={accentStyle} />
     </article>
   );
 }
