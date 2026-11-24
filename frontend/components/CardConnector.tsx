@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useMemo, useState } from 'react';
+import { EXTRA_SPEC, EXTRA_SPECS } from '@/lib/gatewaySpecs';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
@@ -33,7 +34,7 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
     email: '', consumer_key: '', shortcode: '', kind: 'paybill', party_b: '', passkey: '', merchant_code: '', merchant_account: '', live_prefix: '',
     client_id: '', location_id: '', profile_id: '', region: 'sa', country: '', processing_channel_id: '',
     login: '', api_key: '', merchant_id: '', extra_secret: '',
-    store_id: '', username: '', app_key: '', public_key: '', integration_id: '', paymob_region: 'egypt', contract_code: '', tmn_code: '', partner_code: '', access_key: '', collection_id: '', antom_region: 'sea', antom_method: 'ALIPAY_CN', settlement_currency: '' });
+    store_id: '', username: '', app_key: '', public_key: '', integration_id: '', paymob_region: 'egypt', contract_code: '', tmn_code: '', partner_code: '', access_key: '', collection_id: '', antom_region: 'sea', antom_method: 'ALIPAY_CN', settlement_currency: '', extra: {} as Record<string, string> });
   const { busy, run } = useSubmit();
 
   const load = () => rpc<Data>('commerce', 'card_connector').then((d) => {
@@ -48,7 +49,7 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
       store_id: c.config.store_id || '', username: c.config.username || '', app_key: c.config.app_key || '', public_key: c.config.public_key || '',
       integration_id: c.config.integration_id || '', paymob_region: c.config.region || 'egypt', contract_code: c.config.contract_code || '',
       tmn_code: c.config.tmn_code || '', partner_code: c.config.partner_code || '', access_key: c.config.access_key || '', collection_id: c.config.collection_id || '',
-      antom_region: c.provider === 'antom' ? c.config.region || 'sea' : 'sea', antom_method: c.config.method || 'ALIPAY_CN', settlement_currency: c.config.settlement_currency || '' });
+      antom_region: c.provider === 'antom' ? c.config.region || 'sea' : 'sea', antom_method: c.config.method || 'ALIPAY_CN', settlement_currency: c.config.settlement_currency || '', extra: EXTRA_SPEC[c.provider] ? { ...c.config } : {} });
   }).catch((err) => setError(err.message));
   useEffect(() => { load(); }, []);
 
@@ -86,6 +87,7 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
           : form.provider === 'twoc2p' ? { merchant_id: form.merchant_id.trim() }
           : form.provider === 'billplz' ? { collection_id: form.collection_id.trim() }
           : form.provider === 'tabby' ? { merchant_code: form.merchant_code.trim() }
+          : EXTRA_SPEC[form.provider] ? Object.fromEntries(EXTRA_SPEC[form.provider].fields.map((f) => [f.key, String(form.extra[f.key] || f.options?.[0]?.value || '').trim()]).filter(([, v]) => v !== ''))
           : form.provider === 'antom' ? { client_id: form.client_id.trim(), region: form.antom_region, method: form.antom_method, ...(form.settlement_currency.trim() ? { settlement_currency: form.settlement_currency.trim().toUpperCase() } : {}) }
           : form.provider === 'momo' ? { partner_code: form.partner_code.trim(), access_key: form.access_key.trim() }
           : form.provider === 'bkash' ? { username: form.username.trim(), app_key: form.app_key.trim() }
@@ -200,6 +202,11 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
                 <option value="tabby">Tabby (pay later: Saudi Arabia, UAE, Kuwait, Bahrain, Qatar)</option>
                 <option value="tamara">Tamara (pay later: Saudi Arabia, UAE, Kuwait, Bahrain, Qatar, Oman)</option>
                 <option value="antom">Alipay and Alipay+ wallets, through Antom (China and cross-border)</option>
+                {EXTRA_SPECS.length > 0 && (
+                  <optgroup label="More gateways">
+                    {[...EXTRA_SPECS].sort((a, b) => a.name.localeCompare(b.name)).map((g) => <option key={g.code} value={g.code}>{g.name} ({g.where})</option>)}
+                  </optgroup>
+                )}
                 <option value="custom">Your own API (any aggregator or bank)</option>
               </select>
             </label>
@@ -269,6 +276,25 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
             )}
             {form.provider === 'billplz' && <label>Collection id<input id="card-collection-id" value={form.collection_id} onChange={(e) => setForm({ ...form, collection_id: e.target.value })} /></label>}
             {form.provider === 'tabby' && <label>Merchant code<input id="card-merchant-code" value={form.merchant_code} onChange={(e) => setForm({ ...form, merchant_code: e.target.value })} /></label>}
+            {EXTRA_SPEC[form.provider] && (
+              <>
+                {EXTRA_SPEC[form.provider].fields.map((f) => (
+                  <label key={f.key}>{f.label}{f.optional ? ' (optional)' : ''}
+                    {f.options ? (
+                      <select value={form.extra[f.key] || f.options[0]?.value || ''} onChange={(e) => setForm({ ...form, extra: { ...form.extra, [f.key]: e.target.value } })}>
+                        {f.options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+                      </select>
+                    ) : (
+                      <input value={form.extra[f.key] || ''} placeholder={f.placeholder} onChange={(e) => setForm({ ...form, extra: { ...form.extra, [f.key]: e.target.value } })} />
+                    )}
+                    {f.help && <span className="small muted">{f.help}</span>}
+                  </label>
+                ))}
+                {(EXTRA_SPEC[form.provider].secretHelp || EXTRA_SPEC[form.provider].testNote) && (
+                  <p className="small muted" style={{ gridColumn: '1 / -1', margin: 0 }}>{[EXTRA_SPEC[form.provider].secretHelp, EXTRA_SPEC[form.provider].testNote].filter(Boolean).join(' ')}</p>
+                )}
+              </>
+            )}
             {form.provider === 'antom' && (
               <>
                 <label>Client id<input id="card-antom-client" placeholder={form.mode === 'test' ? 'SANDBOX_5Y…' : '5Y…'} value={form.client_id} onChange={(e) => setForm({ ...form, client_id: e.target.value })} /></label>
@@ -322,7 +348,7 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
               </>
             )}
             {needsSecret && (
-              <label>{form.provider === 'custom' ? 'Auth header value' : form.provider === 'mpesa' ? 'Consumer secret' : form.provider === 'mercadopago' ? 'Access token' : form.provider === 'sumup' || form.provider === 'adyen' || form.provider === 'mollie' ? 'API key' : form.provider === 'paypal' ? 'Client secret' : form.provider === 'square' ? 'Access token' : form.provider === 'paytabs' ? 'Server key' : TWO_KEYS[form.provider] ? TWO_KEYS[form.provider].first : form.provider === 'sslcommerz' ? 'Store password' : form.provider === 'pesapal' ? 'Consumer secret' : form.provider === 'midtrans' ? 'Server key' : form.provider === 'vnpay' ? 'Hash secret' : form.provider === 'billplz' ? 'API secret key' : form.provider === 'hitpay' ? 'Business API key' : form.provider === 'tamara' ? 'API token' : form.provider === 'antom' ? 'Your RSA private key' : 'Secret key'}
+              <label>{form.provider === 'custom' ? 'Auth header value' : form.provider === 'mpesa' ? 'Consumer secret' : form.provider === 'mercadopago' ? 'Access token' : form.provider === 'sumup' || form.provider === 'adyen' || form.provider === 'mollie' ? 'API key' : form.provider === 'paypal' ? 'Client secret' : form.provider === 'square' ? 'Access token' : form.provider === 'paytabs' ? 'Server key' : TWO_KEYS[form.provider] ? TWO_KEYS[form.provider].first : form.provider === 'sslcommerz' ? 'Store password' : form.provider === 'pesapal' ? 'Consumer secret' : form.provider === 'midtrans' ? 'Server key' : form.provider === 'vnpay' ? 'Hash secret' : form.provider === 'billplz' ? 'API secret key' : form.provider === 'hitpay' ? 'Business API key' : form.provider === 'tamara' ? 'API token' : form.provider === 'antom' ? 'Your RSA private key' : EXTRA_SPEC[form.provider]?.secretLabel || 'Secret key'}
                 <input id="card-secret" type="password" autoComplete="off" placeholder={c?.has_secret && c.provider === form.provider ? 'Saved. Type a new one to replace it' : form.provider === 'stripe' ? `sk_${form.mode}_…` : ''}
                   value={form.secret} onChange={(e) => setForm({ ...form, secret: e.target.value })} />
               </label>

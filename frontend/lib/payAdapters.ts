@@ -1,6 +1,10 @@
 import { createHmac, createPrivateKey, createSign, randomBytes } from 'crypto';
 import { publicUrl } from '@/lib/publicAddress';
 import { RouteError } from '@/lib/serverDb';
+import { EXTRA_ADAPTERS } from '@/lib/payExtra';
+import { EXTRA_SPECS } from '@/lib/gatewaySpecs';
+
+export { RouteError };
 
 // Server-side adapters for every payment gateway a company can connect with its OWN keys
 // (migrations 130 and 953). The till and invoice "Pay now" links both use them.
@@ -20,7 +24,7 @@ export type StartInput = {
   ip?: string;                               // the customer's IP (iyzico and PayTR need it)
 };
 
-const ZERO_DECIMAL = new Set(['BIF', 'CLP', 'DJF', 'GNF', 'JPY', 'KMF', 'KRW', 'MGA', 'PYG', 'RWF', 'UGX', 'VND', 'VUV', 'XAF', 'XOF', 'XPF']);
+export const ZERO_DECIMAL = new Set(['BIF', 'CLP', 'DJF', 'GNF', 'JPY', 'KMF', 'KRW', 'MGA', 'PYG', 'RWF', 'UGX', 'VND', 'VUV', 'XAF', 'XOF', 'XPF']);
 export const minor = (amount: number, currency: string) => Math.round(amount * (ZERO_DECIMAL.has(currency) ? 1 : 100));
 
 export const mapStatus = (raw: any): Status => {
@@ -55,11 +59,11 @@ export const providerError = (name: string, r: { status: number; json: any }) =>
   return new RouteError(`${name} said: ${msg ? String(msg).slice(0, 200) : `error ${r.status}`}`, 502);
 };
 
-const basic = (user: string, pass: string) => `Basic ${Buffer.from(`${user}:${pass}`).toString('base64')}`;
-const json = (headers: Record<string, string>) => ({ 'Content-Type': 'application/json', Accept: 'application/json', ...headers });
-const back = (input: StartInput) => input.return_url || `${input.origin}/pay/done`;
+export const basic = (user: string, pass: string) => `Basic ${Buffer.from(`${user}:${pass}`).toString('base64')}`;
+export const json = (headers: Record<string, string>) => ({ 'Content-Type': 'application/json', Accept: 'application/json', ...headers });
+export const back = (input: StartInput) => input.return_url || `${input.origin}/pay/done`;
 // Decimal amount as a string, the way PayPal and Mollie want it
-const decimal = (amount: number, currency: string) => (ZERO_DECIMAL.has(currency) || currency === 'HUF' || currency === 'TWD' ? Math.round(amount).toFixed(0) : amount.toFixed(2));
+export const decimal = (amount: number, currency: string) => (ZERO_DECIMAL.has(currency) || currency === 'HUF' || currency === 'TWD' ? Math.round(amount).toFixed(0) : amount.toFixed(2));
 
 // Safaricom wants 2547XXXXXXXX
 export const kenyanPhone = (raw: string) => {
@@ -811,8 +815,11 @@ export async function startPayment(ctx: Ctx, input: StartInput): Promise<Started
       if (res.resultStatus === 'F' || !url) throw antomError(r);
       return { status: 'pending', provider_ref: requestId, pay_url: String(url), detail: null };
     }
-    default:
+    default: {
+      const extra = EXTRA_ADAPTERS[ctx.provider];
+      if (extra) return extra.start(ctx, input);
       throw new RouteError('This payment provider isn’t built in');
+    }
   }
 }
 
@@ -1187,8 +1194,11 @@ export async function checkPayment(ctx: Ctx, ref: string): Promise<Checked> {
       if (st === 'CANCELLED') return { status: 'cancelled', detail: null };
       return { status: 'pending', detail: null };   // PROCESSING, or PENDING while Alipay settles the result
     }
-    default:
+    default: {
+      const extra = EXTRA_ADAPTERS[ctx.provider];
+      if (extra) return extra.check(ctx, ref);
       throw new RouteError('This payment provider isn’t built in');
+    }
   }
 }
 
@@ -1201,3 +1211,7 @@ export const GATEWAY_NAME: Record<string, string> = {
   xendit: 'Xendit', moyasar: 'Moyasar', sumup: 'SumUp', adyen: 'Adyen', paypal: 'PayPal', mollie: 'Mollie', square: 'Square',
   tap: 'Tap', paytabs: 'PayTabs', checkout: 'Checkout.com', dlocal: 'dLocal', iyzico: 'iyzico', paytr: 'PayTR', sslcommerz: 'SSLCommerz', bkash: 'bKash', paymob: 'Paymob', monnify: 'Monnify', pesapal: 'Pesapal', midtrans: 'Midtrans', vnpay: 'VNPay', momo: 'MoMo', paymongo: 'PayMongo', twoc2p: '2C2P', billplz: 'Billplz', hitpay: 'HitPay', komoju: 'KOMOJU', tabby: 'Tabby', tamara: 'Tamara', antom: 'Alipay', custom: 'our payment partner'
 };
+
+// The extra gateways (lib/payExtra, one file per region) are built in too
+for (const code of Object.keys(EXTRA_ADAPTERS)) BUILT_IN.add(code);
+for (const spec of EXTRA_SPECS) if (!GATEWAY_NAME[spec.code]) GATEWAY_NAME[spec.code] = spec.name;
