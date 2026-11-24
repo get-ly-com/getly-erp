@@ -9,6 +9,7 @@ export const SECTIONS = [
   { name: 'Register', path: '/dashboard/shop/register' },
   { name: 'Orders', path: '/dashboard/shop/orders' },
   { name: 'Returns', path: '/dashboard/shop/returns' },
+  { name: 'Customers', path: '/dashboard/shop/customers' },
   { name: 'Tables', path: '/dashboard/shop/floor' },
   { name: 'Kitchen', path: '/dashboard/shop/kitchen' },
   { name: 'Menu options', path: '/dashboard/shop/modifiers' },
@@ -19,6 +20,7 @@ export const SECTIONS = [
   { name: 'Shipping rates', path: '/dashboard/shop/shipping-rates' },
   { name: 'Food cost', path: '/dashboard/shop/food-cost' },
   { name: 'Products', path: '/dashboard/shop/products' },
+  { name: 'Stock health', path: '/dashboard/shop/stock-health' },
   { name: 'Collections', path: '/dashboard/shop/collections' },
   { name: 'Bundles', path: '/dashboard/shop/bundles' },
   { name: 'Discounts', path: '/dashboard/shop/discounts' },
@@ -41,6 +43,7 @@ export const SECTIONS = [
   { name: 'Theme', path: '/dashboard/shop/theme' },
   { name: 'Payments', path: '/dashboard/shop/payments' },
   { name: 'Payouts', path: '/dashboard/shop/payouts' },
+  { name: 'E-invoices', path: '/dashboard/shop/einvoices' },
   { name: 'Settings', path: '/dashboard/shop/settings' }
 ];
 
