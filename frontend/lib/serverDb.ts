@@ -2,6 +2,8 @@
 // membership and role check in the database applies exactly as it does in the browser.
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
+import { createHash } from 'crypto';
+import { serverKey } from '@/lib/zatca/server';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -63,6 +65,37 @@ export function limit(key: string, perMinute: number) {
   list.push(now);
   hits.set(key, list);
   if (hits.size > 5000) hits.clear();
+}
+
+// The caller's address as our own proxy saw it. The first x-forwarded-for entry is whatever the
+// caller sent, so only the proxy's own headers or the last entry are trusted.
+export const clientIp = (req: NextApiRequest) => {
+  const one = (v: string | string[] | undefined) => String(Array.isArray(v) ? v[0] : v || '').trim();
+  const forwarded = one(req.headers['x-forwarded-for']).split(',').map((s) => s.trim()).filter(Boolean);
+  return one(req.headers['x-real-ip']) || one(req.headers['x-vercel-forwarded-for']).split(',')[0].trim()
+    || forwarded[forwarded.length - 1] || req.socket?.remoteAddress || '';
+};
+
+// A short fingerprint of a token or key, safe to use in a rate limit bucket name
+export const shortHash = (value: string) => createHash('sha256').update(value).digest('hex').slice(0, 16);
+
+// The same limit shared by every server instance, counted in the database (public.srv_rate_hit).
+// If the database can't be asked, the per-instance limit above still applies.
+export async function limitShared(bucket: string, max: number, seconds: number) {
+  let allowed: boolean | null = null;
+  try {
+    const { data, error } = await userClient('').rpc('srv_rate_hit', { p_key: serverKey(), p_bucket: bucket.slice(0, 200), p_max: max, p_seconds: seconds });
+    if (!error && typeof data === 'boolean') allowed = data;
+  } catch { /* fall back below */ }
+  if (allowed === null) return limit(bucket, Math.max(1, Math.ceil((max * 60) / seconds)));
+  if (!allowed) throw new RouteError('That’s a lot of requests in a short time. Try again shortly.', 429);
+}
+
+// For public routes that answer on their own: counts one hit per caller address and answers 429
+// when over the limit. Returns true when the route should stop.
+export async function overLimit(req: NextApiRequest, res: NextApiResponse, bucket: string, max: number, seconds = 60) {
+  try { await limitShared(`${bucket}:${clientIp(req) || 'unknown'}`, max, seconds); return false; }
+  catch (err: any) { res.status(429).json({ error: err?.message || 'Too many requests. Try again shortly.' }); return true; }
 }
 
 // Where the browser should come back to after an outside sign-in

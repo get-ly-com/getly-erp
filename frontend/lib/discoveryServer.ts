@@ -1,9 +1,8 @@
 // Server only. Helpers for the Discovery routes: database calls in the discovery schema as the
 // signed-in person, and a fetch that only reaches public https hosts.
-import { lookup } from 'dns/promises';
-import { isIP } from 'net';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { RouteError } from './serverDb';
+import { assertPublic } from './publicAddress';
 
 export async function dcall<T = any>(db: SupabaseClient, name: string, args: Record<string, unknown>): Promise<T> {
   const { data, error } = await db.schema('discovery').rpc(name, args);
@@ -14,22 +13,7 @@ export async function dcall<T = any>(db: SupabaseClient, name: string, args: Rec
   return data as T;
 }
 
-const privateV4 = (ip: string) => {
-  const [a, b] = ip.split('.').map(Number);
-  return a === 10 || a === 127 || a === 0 || (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || (a === 100 && b >= 64 && b <= 127) || a >= 224;
-};
-const privateV6 = (ip: string) => {
-  const x = ip.toLowerCase();
-  return x === '::1' || x === '::' || x.startsWith('fc') || x.startsWith('fd') || x.startsWith('fe80') || x.startsWith('::ffff:');
-};
-
-async function assertPublic(url: URL) {
-  if (url.protocol !== 'https:') throw new RouteError('Only https addresses can be read');
-  const host = url.hostname.replace(/^\[|\]$/g, '');
-  const addresses = isIP(host) ? [{ address: host, family: isIP(host) }] : await lookup(host, { all: true }).catch(() => []);
-  if (!addresses.length) throw new RouteError(`Couldn’t find ${host}`);
-  if (addresses.some((a) => (a.family === 4 ? privateV4(a.address) : privateV6(a.address)))) throw new RouteError('That address isn’t on the public internet');
-}
+export { assertPublic };
 
 const MAX_BYTES = 2_000_000;
 

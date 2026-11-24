@@ -1,4 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
+import { overLimit } from '@/lib/serverDb';
 import { noStore, serverRpc } from '@/lib/serverRpc';
 
 // Ad servers and playout systems post proof of play here:
@@ -14,6 +15,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ error: 'Send airings with POST' });
   }
+  if (await overLimit(req, res, 'media-traffic', 600)) return;
   const header = req.headers['x-getly-token'];
   const token = String((Array.isArray(header) ? header[0] : header) || req.query.token || '').trim().toLowerCase();
   if (!/^[0-9a-f]{48}$/.test(token)) return res.status(401).json({ error: 'Unknown connection' });

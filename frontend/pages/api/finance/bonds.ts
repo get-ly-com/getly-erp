@@ -1,4 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
+import { overLimit } from '@/lib/serverDb';
 
 // Live data for the Fixed income screens, from free public sources that need no key:
 //   Yield curve     US Treasury daily par yield curve (home.treasury.gov), this year and last, so
@@ -72,7 +73,8 @@ async function spread(id: string, label: string): Promise<Spread> {
   return { id, label, date, oas, change: oas - history[history.length - 2][1], min: Math.min(...values), max: Math.max(...values), history };
 }
 
-export default async function handler(_req: NextApiRequest, res: NextApiResponse) {
+export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+  if (await overLimit(req, res, 'finance:bonds', 60)) return;
   const [curveResult, ...spreadResults] = await Promise.allSettled([curves(), ...SERIES.map((s) => spread(s.id, s.label))]);
   const spreads = spreadResults.filter((r): r is PromiseFulfilledResult<Spread> => r.status === 'fulfilled').map((r) => r.value);
   const errors: string[] = [];

@@ -123,7 +123,7 @@ const whatsappReady = () => Boolean(process.env.WHATSAPP_TOKEN);
 // The same check the gateway makes: HMAC SHA-256 of the raw body with the app secret
 const signatureMatches = (raw, header) => {
   const secret = process.env.WHATSAPP_APP_SECRET;
-  if (!secret) return true; // the database checks it again with its own copy
+  if (!secret) return false; // without the app secret nothing can be checked, so nothing is let in
   const expected = Buffer.from(`sha256=${crypto.createHmac('sha256', secret).update(raw).digest('hex')}`);
   const given = Buffer.from(String(header || ''));
   return given.length === expected.length && crypto.timingSafeEqual(given, expected);

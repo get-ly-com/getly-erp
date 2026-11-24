@@ -1,4 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
+import { overLimit } from '@/lib/serverDb';
 import type { PriceSeries } from '@/lib/attribution';
 
 // Daily closes, dividends and splits from a start date, for the Attribution screen. Unlike
@@ -46,6 +47,7 @@ async function series(symbol: string, from: number, to: number): Promise<PriceSe
 }
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+  if (await overLimit(req, res, 'finance:attribution-prices', 60)) return;
   const symbols = Array.from(new Set(String(req.query.symbols || '').toUpperCase().split(',').map((s) => s.trim()).filter(Boolean)));
   const fromDay = String(req.query.from || '');
   if (!symbols.length || symbols.length > 40 || symbols.some((s) => !SYMBOL.test(s))) {

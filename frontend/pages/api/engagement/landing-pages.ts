@@ -3,6 +3,10 @@ import type { NextApiRequest, NextApiResponse } from 'next';
 import { supabase } from '@/lib/supabase';
 import { getCurrentTenant } from '@/lib/auth';
 
+// Only these columns can be changed by PATCH (never tenant_id, id or created_at)
+const EDITABLE = ['name', 'slug', 'title', 'description', 'layout_type', 'form_id', 'sections'];
+const editable = (body: any) => Object.fromEntries(EDITABLE.filter((k) => body && body[k] !== undefined).map((k) => [k, body[k]]));
+
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (!ENGAGEMENT_API_LIVE) return engagementNotReady(res);
   try {
@@ -89,8 +93,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
       const { data, error } = await supabase
         .from('landing_pages')
-        .update({ ...req.body, updated_at: new Date().toISOString() })
+        .update({ ...editable(req.body), updated_at: new Date().toISOString() })
         .eq('id', id)
+        .eq('tenant_id', tenant.id)
         .select()
         .single();
 

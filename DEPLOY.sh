@@ -12,7 +12,7 @@ gh auth login -h github.com
 echo ""
 echo "Step 2: Creating GitHub repository..."
 REPO_NAME="multi-saas-production"
-gh repo create $REPO_NAME --public --description "13 Microservices Multi-SaaS Platform" || echo "Repo might already exist"
+gh repo create $REPO_NAME --private --description "13 Microservices Multi-SaaS Platform" || echo "Repo might already exist"
 
 # Step 3: Add remote and push
 echo ""

@@ -89,7 +89,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       case 'slack-notify':
         limit(`slack:${subOf(token)}`, 30);
         if (!String(b.text || '').trim()) throw new RouteError('Say what to post');
-        await slackNotify(db, tenant, String(b.text), b.link ? String(b.link) : undefined);
+        if (String(b.text).length > 1000) throw new RouteError('Keep the message under 1,000 characters');
+        // Links in company posts must point back into this app (the channel is shared by the whole company)
+        const link = b.link && String(b.link).startsWith(`${origin}/`) ? String(b.link) : undefined;
+        await slackNotify(db, tenant, String(b.text), link);
         return res.json({ ok: true });
       case 'slack-approvals':
         limit(`slack:${subOf(token)}`, 5);

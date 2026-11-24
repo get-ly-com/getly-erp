@@ -13,8 +13,11 @@ import { rpc, rpcMaybe } from '@/lib/db';
 import { TRAINING_STATES } from '@/lib/people';
 import { getSupabase } from '@/lib/supabase';
 
-// Plays a SCORM 1.2 course. The package's files come from this site (/api/scorm/...), so the course in
-// the frame finds window.API here and reports progress, score and bookmarks through it. Passed or
+// Plays a SCORM 1.2 course. A package is HTML and script somebody uploaded, so it runs in a sandboxed
+// frame: an origin of its own that can't read this site's sign-in, storage or cookies, nor reach this
+// page. Each course page carries its own SCORM API (lib/scormShim, added by /api/scorm/...) that
+// answers the course at once from a copy of the values and reports every change here with
+// postMessage. This page checks each message, keeps the real values and saves them. Passed or
 // completed finishes the training, which issues the certificate and moves any learning path on.
 // p_id is an assignment, or a course id when an owner or admin previews it (nothing is saved then).
 
@@ -22,9 +25,20 @@ export default function ScormPage() {
   return <AppShell><ScormApp /></AppShell>;
 }
 
-declare global {
-  interface Window { API?: Record<string, (...args: any[]) => string> }
-}
+// What the course frame may do: run scripts, forms, pop-ups and dialogs. Never allow-same-origin.
+const SANDBOX = 'allow-scripts allow-forms allow-popups allow-modals';
+
+const base64url = (text: string) => {
+  const bytes = new TextEncoder().encode(text);
+  let binary = '';
+  for (let i = 0; i < bytes.length; i += 8192) binary += String.fromCharCode(...Array.from(bytes.subarray(i, i + 8192)));
+  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+};
+const newNonce = () => {
+  const bytes = new Uint8Array(24);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+};
 
 const STATUSES = ['passed', 'completed', 'failed', 'incomplete', 'browsed', 'not attempted'];
 const ERRORS: Record<string, string> = {
@@ -61,19 +75,36 @@ function ScormApp() {
   const id = queryId(router.query.id);
   const [data, setData] = useState<any>(null);
   const [error, setError] = useState('');
-  const [ready, setReady] = useState(false);
+  // The frame's address for the current run of the player (holds this run's one-time code and first values)
+  const [frame, setFrame] = useState<{ key: number; src: string } | null>(null);
   const [status, setStatus] = useState('');
   const [finished, setFinished] = useState(false);
   const [frameKey, setFrameKey] = useState(0);
   const [certificate, setCertificate] = useState('');
   const finishedRef = useRef(false);
   const saveRef = useRef<(finish: boolean) => Promise<void>>(undefined);
+  const frameRef = useRef<HTMLIFrameElement>(null);
+  const ticketRef = useRef('');
 
-  // Puts the sign-in in a cookie that only /api/scorm receives, so the frame's files load as this person
-  const openSession = async () => {
-    const { data: auth } = await getSupabase().auth.getSession();
-    const response = await fetch('/api/scorm/session', { method: 'POST', headers: { Authorization: `Bearer ${auth.session?.access_token || ''}` } });
-    if (!response.ok) throw new Error((await response.json().catch(() => null))?.error || 'Sign in again to open the course');
+  // The sandboxed frame can't send this site's sign-in, so its files are opened by a sealed ticket for
+  // this one course that goes in the path of the frame's address (/api/scorm/k/<ticket>/...)
+  const openTicket = async (launchUrl: string) => {
+    const where = /^\/api\/scorm\/([0-9a-f-]{36})\/([0-9a-f-]{36})\//i.exec(String(launchUrl || ''));
+    if (!where) throw new Error('This course can’t be opened. Upload the package again.');
+    const supabase = getSupabase();
+    let session = (await supabase.auth.getSession()).data.session;
+    // Files are read as this person while the sign-in lasts, so start the course with a fresh one
+    if (session && (session.expires_at || 0) - Date.now() / 1000 < 45 * 60) {
+      session = (await supabase.auth.refreshSession().catch(() => null))?.data.session || session;
+    }
+    const response = await fetch('/api/scorm/ticket', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session?.access_token || ''}` },
+      body: JSON.stringify({ tenant: where[1], course: where[2] })
+    });
+    const body = await response.json().catch(() => null);
+    if (!response.ok || !body?.ticket) throw new Error(body?.error || 'Sign in again to open the course');
+    ticketRef.current = String(body.ticket);
   };
 
   useEffect(() => {
@@ -84,7 +115,7 @@ function ScormApp() {
         const launch = await rpcMaybe<any>('learning', 'scorm_launch', { p_id: id });
         // rpc() turns a null answer into { success: true }, so check for the course itself: no SCORM package means the normal player
         if (!launch || !launch.course) { router.replace(`/dashboard/hr/learning/take/${id}`); return; }
-        await openSession();
+        await openTicket(launch.launch_url);
         if (cancelled) return;
         setData(launch);
         setStatus(launch.progress?.lesson_status || 'not attempted');
@@ -93,12 +124,11 @@ function ScormApp() {
         setCertificate(launch.assignment?.certificate_id || '');
       } catch (err: any) { if (!cancelled) setError(err.message); }
     })();
-    // Sign-ins last an hour; keep the file cookie fresh while the course is open
-    const timer = setInterval(() => { openSession().catch(() => null); }, 20 * 60 * 1000);
-    return () => { cancelled = true; clearInterval(timer); };
+    return () => { cancelled = true; };
   }, [id]);
 
-  // The SCORM 1.2 API the course looks for in its parent window
+  // The SCORM 1.2 run-time behind the course: the real values, checked and saved here. The course
+  // talks to it through messages from its sandboxed frame.
   useEffect(() => {
     if (!data) return;
     const saves = !data.preview && data.assignment?.is_mine && data.assignment?.status !== 'completed';
@@ -163,7 +193,7 @@ function ScormApp() {
       if (m) values[`cmi.${prefix}._count`] = String(Math.max(Number(values[`cmi.${prefix}._count`]), Number(m[1]) + 1));
     };
 
-    window.API = {
+    const api: Record<string, (...args: any[]) => string> = {
       LMSInitialize: (arg = '') => {
         if (arg !== '') return err('201');
         if (initialized) return err('101');
@@ -227,7 +257,56 @@ function ScormApp() {
       LMSGetErrorString: (code: string) => ERRORS[String(code)] || '',
       LMSGetDiagnostic: (code: string) => ERRORS[String(code || lastError)] || ''
     };
-    setReady(true);
+
+    // One-time code for this run of the player. It travels to the course in the address fragment
+    // (never sent to a server) and every message from the course has to carry it.
+    const nonce = newNonce();
+    const version = String(data.version || '1.2');
+    let closing = false;
+
+    // Is this window the course frame, a frame inside it, or a pop-up one of them opened?
+    const inCourse = (win: Window) => {
+      const root = frameRef.current?.contentWindow;
+      if (!root) return false;
+      try {
+        let w: Window | null = win;
+        for (let i = 0; i < 20 && w; i++) {
+          if (w === root) return true;
+          if (w.parent && w.parent !== w) w = w.parent;
+          else w = (w.opener as Window | null) || null;
+        }
+      } catch { /* not ours */ }
+      return false;
+    };
+
+    const onMessage = (event: MessageEvent) => {
+      const msg = event.data;
+      // Course pages are sandboxed, so their origin is always "null"; anything else isn't a course page
+      if (event.origin !== 'null' || !msg || typeof msg !== 'object' || msg.source !== 'getly-scorm' || typeof msg.type !== 'string') return;
+      const from = event.source as Window | null;
+      const known = typeof msg.nonce === 'string' && msg.nonce === nonce;
+      if (msg.type === 'ready') {
+        // A course page asks for the current values. Pages that started without the code (a frame or
+        // pop-up inside the course) only get an answer when they really sit inside the course frame.
+        if (!from || closing || (!known && !inCourse(from))) return;
+        try { from.postMessage({ source: 'getly-scorm-host', type: 'init', nonce, version, data: values }, '*'); } catch { /* the page has gone */ }
+        return;
+      }
+      if (!known) return;
+      if (msg.type === 'initialize') api.LMSInitialize('');
+      else if (msg.type === 'set') {
+        if (typeof msg.key !== 'string' || msg.key.length > 255) return;
+        const value = msg.value == null ? '' : String(msg.value);
+        if (value.length > 65536) return;
+        api.LMSSetValue(msg.key, value);
+      } else if (msg.type === 'commit') api.LMSCommit('');
+      else if (msg.type === 'terminate') api.LMSFinish('');
+    };
+    window.addEventListener('message', onMessage);
+
+    const payload = base64url(JSON.stringify({ n: nonce, v: version, d: values }));
+    const address = String(data.launch_url).replace(/^\/api\/scorm\//, `/api/scorm/k/${ticketRef.current}/`);
+    setFrame({ key: frameKey, src: `${address}${address.includes('#') ? '&' : '#'}cmi=${payload}` });
 
     // Saves now and then, and when the person leaves without the course calling LMSFinish
     const timer = setInterval(() => { save(false); }, 60000);
@@ -236,9 +315,14 @@ function ScormApp() {
     return () => {
       clearInterval(timer);
       window.removeEventListener('pagehide', leave);
-      if (initialized) save(true);
-      delete window.API;
-      setReady(false);
+      closing = true;
+      setFrame(null);
+      // The course's last messages (many only report time and status as their page closes) are still
+      // on their way when the frame goes, so listen a moment longer before the final save
+      setTimeout(() => {
+        window.removeEventListener('message', onMessage);
+        if (initialized) save(true);
+      }, 400);
     };
   }, [data, frameKey]);
 
@@ -269,7 +353,12 @@ function ScormApp() {
           </div>
         </div>
         <div className="row-actions">
-          <button type="button" className="small" onClick={async () => { await saveRef.current?.(true); setFrameKey((k) => k + 1); }}>Restart the player</button>
+          <button type="button" className="small" onClick={async () => {
+            await saveRef.current?.(true);
+            // A fresh ticket, so a course left open a long time loads its files again
+            await openTicket(data.launch_url).catch((e: any) => toast.error('The course couldn’t be reopened', { detail: e.message }));
+            setFrameKey((k) => k + 1);
+          }}>Restart the player</button>
           {certificate && (
             <Link className="button primary always" href={`/dashboard/hr/learning/certificate/${certificate}`}><Icon name="star" size={15} /> Certificate</Link>
           )}
@@ -278,8 +367,8 @@ function ScormApp() {
       {data.preview && <p className="notice">This is a preview. Nothing you do here is saved.</p>}
       {!data.preview && !assignment.is_mine && <p className="notice">You are looking at {assignment.person}&apos;s training. Only they can make progress on it.</p>}
       {finished && !data.preview && <p className="notice">This training is finished. You can go through the course again, but it won&apos;t change your result.</p>}
-      {ready ? (
-        <iframe key={frameKey} title={data.course.title} src={data.launch_url}
+      {frame && frame.key === frameKey ? (
+        <iframe key={frameKey} ref={frameRef} title={data.course.title} src={frame.src} sandbox={SANDBOX}
           style={{ width: '100%', height: '78vh', border: '1px solid var(--border)', borderRadius: 8, background: 'var(--surface)' }}
           allow="fullscreen; autoplay" allowFullScreen />
       ) : <Skeleton height={420} />}

@@ -1,5 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { createClient } from '@supabase/supabase-js';
+import { overLimit } from '@/lib/serverDb';
 
 // Shared inbox webhook: POST /api/inbound/email?token=<company token from Chat > Email > Settings>.
 // Accepts Postmark inbound JSON, Resend inbound (type email.received) and a plain JSON shape:
@@ -91,6 +92,7 @@ export function parseInbound(body: any): Mail {
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return res.status(405).json({ error: 'Use POST' }); }
+  if (await overLimit(req, res, 'inbound-email', 600)) return;
   const token = String(req.query.token || req.headers['x-inbox-token'] || '');
   if (!/^[a-f0-9]{32,80}$/.test(token)) return res.status(401).json({ error: 'Unknown inbox' });
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;

@@ -1,4 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
+import { overLimit } from '@/lib/serverDb';
 
 // Live market data for the Treasury screens, from free public sources that need no key:
 //   FX rates     European Central Bank reference rates, through Frankfurter (api.frankfurter.dev)
@@ -77,6 +78,7 @@ async function sofr() {
 }
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+  if (await overLimit(req, res, 'finance:market', 60)) return;
   const base = String(req.query.base || 'USD').toUpperCase();
   if (!/^[A-Z]{3}$/.test(base)) return res.status(400).json({ error: 'Choose a three-letter currency' });
 

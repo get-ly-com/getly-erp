@@ -67,7 +67,8 @@ function ForecastChart({ data }: { data: Forecast }) {
 export function ForecastCard() {
   const [days, setDays] = useState(90);
   const [data, setData] = useState<Forecast | null>(null);
-  const [state, setState] = useState<'loading' | 'ok' | 'error'>('loading');
+  // 'hidden': company money is for owners and admins, so other people don't get this card
+  const [state, setState] = useState<'loading' | 'ok' | 'error' | 'hidden'>('loading');
   const [showWhy, setShowWhy] = useState(false);
   const [attempt, setAttempt] = useState(0);
 
@@ -76,11 +77,12 @@ export function ForecastCard() {
     setState('loading');
     cachedGet(`/api/brain/forecast?days=${days}`)
       .then((result) => { if (current) { setData(result); setState('ok'); } })
-      .catch(() => current && setState('error'));
+      .catch((err) => current && setState(err?.status === 403 ? 'hidden' : 'error'));
     return () => { current = false; };
   }, [days, attempt]);
 
   const end = data?.points[data.points.length - 1];
+  if (state === 'hidden') return null;
   return (
     <section className={`card ${s.glanceCard}`} aria-labelledby="forecast-title">
       <div className={s.glanceHead}>
@@ -131,6 +133,7 @@ export function WhatIf() {
   const [error, setError] = useState('');
   const [working, setWorking] = useState(false);
   const [showWhy, setShowWhy] = useState(false);
+  const [hidden, setHidden] = useState(false); // owners and admins only (403 for everyone else)
   const latest = useRef(0);
 
   // A read, not a change: the newest answer wins, so the sliders feel live
@@ -140,7 +143,7 @@ export function WhatIf() {
     const timer = setTimeout(() => {
       api.post('/api/brain/simulate', { ...inputs, months: 3 })
         .then((data) => { if (ask === latest.current) { setResult(data); setError(''); } })
-        .catch((err) => { if (ask === latest.current) setError(err?.message || 'We couldn’t work that out just now.'); })
+        .catch((err) => { if (ask !== latest.current) return; if (err?.status === 403) setHidden(true); else setError(err?.message || 'We couldn’t work that out just now.'); })
         .finally(() => { if (ask === latest.current) setWorking(false); });
     }, result ? 350 : 0);
     return () => clearTimeout(timer);
@@ -153,6 +156,7 @@ export function WhatIf() {
   const changed = Object.entries(inputs).some(([key, value]) => value !== START[key as keyof Inputs]);
   const currency = result?.currency;
 
+  if (hidden) return null;
   return (
     <section className={`card ${s.glanceCard}`} aria-labelledby="whatif-title">
       <div className={s.glanceHead}>

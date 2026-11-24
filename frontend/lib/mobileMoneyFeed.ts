@@ -16,6 +16,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { randomUUID } from 'node:crypto';
 import type { NextApiRequest } from 'next';
+import { clientIp } from '@/lib/serverDb';
 import { HttpError, serverKey } from '@/lib/zatca/server';
 
 export async function mmSrv<T = any>(db: SupabaseClient, name: string, params: Record<string, unknown>): Promise<T> {
@@ -34,7 +35,7 @@ export const validToken = (t: unknown): t is string => typeof t === 'string' && 
 export function callerAllowed(req: NextApiRequest): boolean {
   const list = (process.env.MOBILE_MONEY_CALLBACK_IPS || '').split(',').map((s) => s.trim()).filter(Boolean);
   if (!list.length) return true;
-  const ip = String(req.headers['x-real-ip'] || String(req.headers['x-forwarded-for'] || '').split(',')[0] || req.socket?.remoteAddress || '').trim().replace(/^::ffff:/, '');
+  const ip = clientIp(req).replace(/^::ffff:/, '');
   const toNum = (a: string) => a.split('.').reduce((n, p) => (n << 8) + (Number(p) & 255), 0) >>> 0;
   if (!/^\d+\.\d+\.\d+\.\d+$/.test(ip)) return false;
   return list.some((entry) => {
@@ -134,8 +135,12 @@ export function parseC2B(body: any) {
 
 export type MomoSecrets = { subscription_key?: string; api_key?: string };
 export type MomoConfig = { api_user?: string; currency?: string; target_environment?: string; base_url?: string };
+// A saved address is only used when it is an https host on mtn.com; anything else gets the standard host
+const momoHostOk = (raw: string) => {
+  try { const u = new URL(raw); return u.protocol === 'https:' && !u.username && !u.password && !u.port && u.hostname.toLowerCase().endsWith('.mtn.com'); } catch { return false; }
+};
 export const momoBase = (mode: string, config: MomoConfig) =>
-  (config.base_url || (mode === 'live' ? 'https://proxy.momoapi.mtn.com' : 'https://sandbox.momodeveloper.mtn.com')).replace(/\/+$/, '');
+  (config.base_url && momoHostOk(config.base_url) ? config.base_url : (mode === 'live' ? 'https://proxy.momoapi.mtn.com' : 'https://sandbox.momodeveloper.mtn.com')).replace(/\/+$/, '');
 
 // Sandbox only: make an API user and key from the subscription key (live ones come from the MoMo partner portal)
 export async function momoProvisionSandbox(subscriptionKey: string, callbackHost: string) {

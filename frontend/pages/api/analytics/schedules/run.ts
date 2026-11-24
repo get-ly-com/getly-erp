@@ -23,7 +23,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   const key = serverKey();
   if (!key) return res.status(503).json({ error: 'Scheduled emails aren’t switched on for this server yet' });
   const given = String(req.headers['x-einvoice-key'] || '');
-  const cron = process.env.CRON_SECRET && String(req.headers.authorization || '') === `Bearer ${process.env.CRON_SECRET}`;
+  const cron = process.env.CRON_SECRET && sameSecret(String(req.headers.authorization || ''), `Bearer ${process.env.CRON_SECRET}`);
   if (!(given && sameSecret(given, key)) && !cron) return res.status(403).json({ error: 'Not allowed' });
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;

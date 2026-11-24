@@ -867,16 +867,45 @@ const serviceUrlOf = ({ service, port, url }) => (url || `http://${serviceHost(s
 // Connections to the services are reused instead of opened for every request
 const serviceAgent = new http.Agent({ keepAlive: true, maxSockets: 50 });
 
+// Paths the services keep for callers that are not signed-in people: /public (pay links and
+// provider webhooks, reached only through the gateway's own routes above), /internal (the worker's
+// jobs, with a shared secret) and /whatsapp (Meta's webhook). A signed-in person never reaches them
+// through the proxy. The one exception is a normal signed-in Chat route that happens to live there.
+const NOT_FOR_PEOPLE = /^\/(public|internal|whatsapp)(\/|$)/;
+const PEOPLE_MAY = [
+  { service: 'chatbot-service', method: 'GET', path: /^\/whatsapp\/booking-link\/[^/]+$/ }
+];
+const notForPeople = (service, prefix) => (req, res, next) => {
+  let downstream;
+  try {
+    // Express matches routes without regard to case, so compare the way the service will
+    downstream = decodeURIComponent(`${prefix}${req.url.split('?')[0]}`).replace(/[\\/]+/g, '/').toLowerCase();
+  } catch {
+    return res.status(404).json({ error: 'Not found' });
+  }
+  if (!NOT_FOR_PEOPLE.test(downstream)) return next();
+  if (PEOPLE_MAY.some((rule) => rule.service === service && rule.method === req.method && rule.path.test(downstream))) return next();
+  res.status(404).json({ error: 'Not found' });
+};
+
+// Headers the services trust from the gateway, the worker or a provider. Nothing a browser sends
+// under these names is passed on by the proxy; the gateway's own public routes set them themselves.
+const NEVER_FORWARDED = ['x-pay-origin', 'x-brain-secret', 'x-sync-secret', 'x-discovery-secret',
+  'x-hub-signature-256', 'x-user-id', 'x-forwarded-host'];
+
 // Setup proxies
 serviceRoutes.forEach((route) => {
   const { path, service, prefix = '' } = route;
   const serviceUrl = serviceUrlOf(route);
 
-  app.use(path, requireUser, requireTenant, httpProxy(serviceUrl, {
+  app.use(path, requireUser, requireTenant, notForPeople(service, prefix), httpProxy(serviceUrl, {
     // Bank and contact imports can be up to 2 MB
     limit: '2mb',
     proxyReqPathResolver: (req) => `${prefix}${req.url === '/' ? '' : req.url}` || '/',
     proxyReqOptDecorator: (proxyReqOpts, req) => {
+      for (const name of Object.keys(proxyReqOpts.headers)) {
+        if (NEVER_FORWARDED.includes(name.toLowerCase())) delete proxyReqOpts.headers[name];
+      }
       proxyReqOpts.headers['x-tenant-id'] = req.tenantId;
       proxyReqOpts.agent = serviceAgent;
       return proxyReqOpts;

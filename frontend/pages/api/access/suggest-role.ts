@@ -1,6 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
-import { aiConnected, claude, textOf } from '@/lib/claude';
-import { RouteError, limit, sendError, signedIn, subOf } from '@/lib/serverDb';
+import { aiFor, textOf, type AiGate } from '@/lib/aiGate';
+import { RouteError, limitShared, sendError, shortHash, signedIn, subOf } from '@/lib/serverDb';
 
 // POST /api/access/suggest-role  { tenant, title }
 // Claude drafts a least-privilege role for a job title. Nothing is saved: the draft goes back into the role
@@ -28,7 +28,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const { token, tenant, db } = signedIn(req);
     const title = String(req.body?.title || '').trim().slice(0, 120);
     if (title.length < 2) throw new RouteError('Type a job title first');
-    limit(`roledraft:${subOf(token) || token.slice(-16)}`, 10);
+    await limitShared(`roledraft:${subOf(token) || shortHash(token)}`, 10, 60);
 
     // Owners and admins only: this call refuses everyone else, and gives the real permission list
     const { data: overview, error } = await db.schema('public').rpc('access_overview', { p_tenant: tenant });
@@ -43,7 +43,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       if (fe) throw new RouteError(fe.message || 'Could not draft that role', 400);
       return res.status(200).json({ ...data, ai: false });
     };
-    if (!aiConnected()) return fallback();
+    // AI only when the company switched it on (Settings → AI); otherwise the built-in draft
+    let ai: AiGate;
+    try { ai = await aiFor(db, tenant, 'role_drafting'); } catch { return fallback(); }
 
     const schema = {
       type: 'object',
@@ -73,7 +75,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
     let out: any;
     try {
-      const reply = await claude({
+      const reply = await ai.call({
         max_tokens: 4000,
         output_config: { format: { type: 'json_schema', schema } },
         system: SYSTEM,

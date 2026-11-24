@@ -64,12 +64,47 @@ const handle = (fn) => async (req, res) => {
 
 let daily = { running: false, last_run_at: null, last_result: null, last_error: null };
 
-app.get('/health', (req, res) => res.json({
-  status: 'ok',
-  service: 'brain-service',
-  ai: Boolean(process.env.ANTHROPIC_API_KEY),
-  daily: { running: daily.running, last_run_at: daily.last_run_at, last_error: daily.last_error }
-}));
+// For the load balancer only. The daily job's state is on /internal/status (worker secret).
+app.get('/health', (req, res) => res.json({ ok: true, status: 'ok' }));
+
+// This service has a public address (for MCP), so everything else is counted per address too.
+// /mcp keeps its own per-address and per-key limits in lib/mcp.js.
+{
+  const WINDOW_MS = 60 * 1000;
+  const hits = new Map();
+  setInterval(() => {
+    const cutoff = Date.now() - WINDOW_MS;
+    for (const [key, times] of hits) {
+      const recent = times.filter((time) => time > cutoff);
+      if (recent.length) hits.set(key, recent); else hits.delete(key);
+    }
+  }, WINDOW_MS).unref();
+  const allowed = (key, limit) => {
+    const now = Date.now();
+    const recent = (hits.get(key) || []).filter((time) => time > now - WINDOW_MS);
+    if (recent.length >= limit) return false;
+    recent.push(now);
+    hits.set(key, recent);
+    return true;
+  };
+  app.use((req, res, next) => {
+    if (req.path === '/mcp') return next();
+    const address = req.ip || 'unknown';
+    // Calls from the gateway all come from its one private address (it has already counted them per
+    // visitor), so with a company they are counted per address and company, under a roomier total
+    // per address so that making up company ids buys nothing
+    const tenant = req.headers['x-tenant-id'];
+    const withCompany = typeof tenant === 'string' && UUID.test(tenant);
+    const ok = withCompany
+      ? allowed(`all:${address}`, 1200) && allowed(`${address}|${tenant.toLowerCase()}`, 120)
+      : allowed(address, 120);
+    if (!ok) {
+      res.set('Retry-After', '60');
+      return res.status(429).json({ error: 'Too many requests. Wait a minute and try again.' });
+    }
+    next();
+  });
+}
 
 // ---- MCP (company API key; reached directly, not through the gateway) ----
 mcp.mount(app, express);
@@ -108,7 +143,7 @@ const thinkForEveryone = async () => {
   return summary;
 };
 
-// Starts the daily run and answers straight away; the result shows on /health
+// Starts the daily run and answers straight away; the result shows on /internal/status
 app.post('/internal/think-all', fromWorker, (req, res) => {
   if (daily.running) return res.status(202).json({ started: false, running: true });
   daily = { ...daily, running: true, last_run_at: new Date().toISOString() };
@@ -155,6 +190,12 @@ const requireMember = async (req) => {
   if (!role) throw userError('Company not found', 404);
   return role;
 };
+// Whole-company money is read with the service's own access, so only owners and admins may ask
+const requireOwnerOrAdmin = async (req) => {
+  const role = await requireMember(req);
+  if (!['owner', 'admin'].includes(role)) throw userError('Only owners and admins can see the company’s numbers here', 403);
+  return role;
+};
 
 // Ideas
 app.get('/proposals', handle((req) => req.asUser('list_proposals', {
@@ -190,21 +231,21 @@ app.get('/history', handle((req) => req.asUser('history', {
   p_tenant: req.tenantId, p_limit: Math.min(Math.max(Number.parseInt(req.query.limit, 10) || 30, 1), 100)
 })));
 
-// Numbers for the Brain page. Payroll totals are left out (they are for owners and admins only).
+// Numbers for the Brain page, for owners and admins.
 app.get('/snapshot', handle(async (req) => {
-  await requireMember(req);
+  await requireOwnerOrAdmin(req);
   const facts = await companyFacts(req.tenantId);
   const { snapshot } = await companySnapshot(req.tenantId, facts);
   return { snapshot, cash_balance: facts.cash_balance };
 }));
 
 app.get('/forecast', handle(async (req) => {
-  await requireMember(req);
+  await requireOwnerOrAdmin(req);
   return forecastCash(await companyFacts(req.tenantId), Number(req.query.days) || 90);
 }));
 
 app.post('/simulate', handle(async (req) => {
-  await requireMember(req);
+  await requireOwnerOrAdmin(req);
   const facts = await companyFacts(req.tenantId);
   const { snapshot } = await companySnapshot(req.tenantId, facts);
   return simulateScenario(snapshot, facts, req.body || {});

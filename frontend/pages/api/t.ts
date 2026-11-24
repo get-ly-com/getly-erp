@@ -1,4 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
+import { overLimit, shortHash } from '@/lib/serverDb';
 import { serverRpc } from '@/lib/serverRpc';
 
 // Public behaviour tracker for each company's own website or app.
@@ -27,7 +28,7 @@ const SCRIPT = (key: string, origin: string) => `(function(w,d){
   function card(m,isExp,fn){var el=d.createElement('div');el.setAttribute('role','dialog');
     el.style.cssText='position:fixed;right:16px;bottom:16px;max-width:340px;z-index:2147483000;background:#fff;color:#16140f;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.18);padding:16px 16px 14px;font:14px/1.45 system-ui,sans-serif';
     var title=String(m.headline||m.title||'').replace(/\{\{first_name\}\}/g,fn||'there'), body=String(m.text||m.body||'').replace(/\{\{first_name\}\}/g,fn||'there');
-    el.innerHTML='<button aria-label="Close" style="position:absolute;top:6px;right:8px;border:0;background:none;font-size:18px;cursor:pointer;color:#777">&times;</button><strong style="display:block;margin:0 18px 4px 0">'+esc(title)+'</strong>'+(body?'<div style="color:#555">'+esc(body)+'</div>':'')+(m.button&&m.url?'<a href="'+esc(m.url)+'" style="display:inline-block;margin-top:10px;background:#16140f;color:#fff;padding:7px 14px;border-radius:999px;text-decoration:none">'+esc(m.button)+'</a>':'');
+    el.innerHTML='<button aria-label="Close" style="position:absolute;top:6px;right:8px;border:0;background:none;font-size:18px;cursor:pointer;color:#777">&times;</button><strong style="display:block;margin:0 18px 4px 0">'+esc(title)+'</strong>'+(body?'<div style="color:#555">'+esc(body)+'</div>':'')+(m.button&&/^https?:\/\//i.test(String(m.url||''))?'<a href="'+esc(m.url)+'" style="display:inline-block;margin-top:10px;background:#16140f;color:#fff;padding:7px 14px;border-radius:999px;text-decoration:none">'+esc(m.button)+'</a>':'');
     el.querySelector('button').onclick=function(){el.remove();if(!isExp)post({k:K,v:V,a:'inapp',id:m.id,x:'dismiss'});};
     var a=el.querySelector('a');if(a)a.onclick=function(){post({k:K,v:V,a:'inapp',id:m.id,x:isExp?'experience_click':'click'});};
     d.body.appendChild(el);}
@@ -60,6 +61,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch { body = null; } }
   if (!body || typeof body !== 'object') return res.status(400).json({ error: 'Send JSON' });
   res.setHeader('Cache-Control', 'no-store');
+  // Generous: a busy page sends many events, a flood sends far more
+  if (await overLimit(req, res, `track:${shortHash(String(body.k || ''))}`, 600)) return;
   if (body.a === 'inbox') {
     const r = await serverRpc('inapp_fetch', { p_site: String(body.k || ''), p_visitor: String(body.v || '') });
     return r.ok && r.data ? res.status(200).json(r.data) : res.status(204).end();

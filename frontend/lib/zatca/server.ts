@@ -1,7 +1,7 @@
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { timingSafeEqual } from 'crypto';
 import type { NextApiRequest, NextApiResponse } from 'next';
-import { readResult, retryable, submit, ZatcaResult } from './api';
+import { readResult, retryable, submit, type ZatcaResult } from './api';
 import type { Environment } from './certs';
 
 // Shared plumbing for the e-invoicing API routes (pages/api/einvoice). Every database call goes

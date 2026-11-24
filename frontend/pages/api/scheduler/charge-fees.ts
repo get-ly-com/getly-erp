@@ -33,7 +33,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const key = process.env.EINVOICE_SERVER_KEY || '';
     if (key.length < 32) throw new RouteError('Not set up', 503);
     const given = String(req.headers['x-einvoice-key'] || '');
-    const cron = process.env.CRON_SECRET && String(req.headers.authorization || '') === `Bearer ${process.env.CRON_SECRET}`;
+    const cron = process.env.CRON_SECRET && same(String(req.headers.authorization || ''), `Bearer ${process.env.CRON_SECRET}`);
     if (!(given && same(given, key)) && !cron) throw new RouteError('Not allowed', 401);
 
     const db = userClient('');

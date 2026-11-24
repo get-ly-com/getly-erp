@@ -1,5 +1,6 @@
 import { createHash } from 'crypto';
 import type { NextApiRequest, NextApiResponse } from 'next';
+import { clientIp } from '@/lib/serverDb';
 import { serverRpc } from '@/lib/serverRpc';
 
 // Affiliate link: GET /api/a/<code>
@@ -11,8 +12,7 @@ const AFFILIATE_COOKIE = 'gly_aff';
 const CODE = /^[a-z0-9][a-z0-9-]{2,39}$/;
 
 const ipHash = (req: NextApiRequest) => {
-  const fwd = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
-  const ip = fwd || req.socket?.remoteAddress || '';
+  const ip = clientIp(req);
   if (!ip) return null;
   const salt = process.env.AFFILIATE_SALT || process.env.NEXT_PUBLIC_SUPABASE_URL || 'getly';
   return createHash('sha256').update(`${salt}|${ip}`).digest('hex').slice(0, 40);

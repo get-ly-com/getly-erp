@@ -1,4 +1,5 @@
 import { createHmac, randomBytes } from 'crypto';
+import { publicUrl } from '@/lib/publicAddress';
 import { RouteError } from '@/lib/serverDb';
 
 // Server-side adapters for every payment gateway a company can connect with its OWN keys
@@ -112,6 +113,8 @@ export const safeUrl = (raw: string) => {
   }
   return url.toString();
 };
+// safeUrl, then the host must resolve to public addresses only (providerFetch never follows redirects)
+const safePublicUrl = async (raw: string) => publicUrl(safeUrl(raw));
 
 // ---- PayPal ---------------------------------------------------------------------------------------
 const paypalBase = (mode: string) => (mode === 'live' ? 'https://api-m.paypal.com' : 'https://api-m.sandbox.paypal.com');
@@ -454,7 +457,7 @@ export async function startPayment(ctx: Ctx, input: StartInput): Promise<Started
     }
     case 'custom': {
       const header = ctx.config?.auth_header || 'Authorization';
-      const r = await providerFetch(safeUrl(ctx.config?.create_url), {
+      const r = await providerFetch(await safePublicUrl(ctx.config?.create_url), {
         method: 'POST', headers: json({ [header]: secret, 'Idempotency-Key': reference }),
         body: JSON.stringify({ amount, amount_minor: minor(amount, currency), currency, reference, description, mode: ctx.mode,
           return_url: back(input), customer_name: input.customer_name || null, customer_email: input.customer_email || null })
@@ -899,7 +902,7 @@ export async function checkPayment(ctx: Ctx, ref: string): Promise<Checked> {
     }
     case 'custom': {
       const header = ctx.config?.auth_header || 'Authorization';
-      const r = await providerFetch(safeUrl(String(ctx.config?.status_url || '').replace('{id}', encodeURIComponent(ref))), { headers: { [header]: secret, Accept: 'application/json' } });
+      const r = await providerFetch(await safePublicUrl(String(ctx.config?.status_url || '').replace('{id}', encodeURIComponent(ref))), { headers: { [header]: secret, Accept: 'application/json' } });
       if (!r.ok) throw providerError('Your payment API', r);
       return { status: mapStatus(r.json?.status), detail: r.json?.message ? String(r.json.message) : null };
     }

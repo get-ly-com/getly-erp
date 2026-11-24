@@ -38,7 +38,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return res.status(405).json({ error: 'Use POST' }); }
   const key = serverKey();
   const given = String(req.headers['x-einvoice-key'] || '');
-  const cron = !!process.env.CRON_SECRET && String(req.headers.authorization || '') === `Bearer ${process.env.CRON_SECRET}`;
+  const cron = !!process.env.CRON_SECRET && sameSecret(String(req.headers.authorization || ''), `Bearer ${process.env.CRON_SECRET}`);
   const site = origin(req);
 
   try {

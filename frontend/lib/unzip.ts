@@ -10,7 +10,7 @@ const EOCD = 0x06054b50;
 const CENTRAL = 0x02014b50;
 const LOCAL = 0x04034b50;
 
-export function unzip(zip: Buffer, limits = { files: 5000, bytes: 1024 * 1024 * 1024 }): ZipEntry[] {
+export function unzip(zip: Buffer, limits = { files: 5000, bytes: 300 * 1024 * 1024 }): ZipEntry[] {
   // The end-of-central-directory record is in the last 64 KB + 22 bytes
   let end = -1;
   for (let i = zip.length - 22; i >= Math.max(0, zip.length - 65557); i--) {

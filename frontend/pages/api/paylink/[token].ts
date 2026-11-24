@@ -1,7 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { GATEWAY_NAME, checkPayment, startPayment, type Ctx } from '@/lib/payAdapters';
-import { RouteError, appOrigin, limit, sendError, userClient } from '@/lib/serverDb';
+import { RouteError, appOrigin, clientIp, limitShared, sendError, shortHash, userClient } from '@/lib/serverDb';
 
 // Public invoice "Pay now", through the company's OWN payment gateway (migration 953).
 //   GET  /api/paylink/:token          -> invoice details + whether it can be paid online
@@ -21,11 +21,16 @@ const serverKey = () => {
 
 async function rpc<T = any>(db: SupabaseClient, name: string, args: Record<string, unknown>): Promise<T> {
   const { data, error } = await db.rpc(name, args);   // public schema (migration 960)
-  if (error) throw new RouteError(error.code === '42501' ? 'Online payments aren’t switched on for this server yet' : (error.message || 'That didn’t work'), error.code === '42501' ? 503 : 400);
+  if (error) throw new RouteError(error.code === '42501' ? 'Online payments aren’t switched on for this server yet' : (error.code === 'P0001' && error.message ? error.message : 'That didn’t work. Please try again.'), error.code === '42501' ? 503 : 400);
   return data as T;
 }
 
-const ipOf = (req: NextApiRequest) => String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || '').split(',')[0].trim() || 'unknown';
+const ipOf = (req: NextApiRequest) => clientIp(req) || 'unknown';
+// One limit per caller and one per link, shared by every server instance; the bucket never holds the token itself
+const guard = async (req: NextApiRequest, token: string, what: string, perMinute: number) => {
+  await limitShared(`paylink:${what}:ip:${ipOf(req)}`, perMinute, 60);
+  await limitShared(`paylink:${what}:link:${shortHash(token)}`, perMinute * 3, 60);
+};
 
 const gatewayCtx = (c: any): Ctx => ({
   provider: c.gateway.provider, partner: c.gateway.partner, mode: c.gateway.mode, config: c.gateway.config || {},
@@ -80,7 +85,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const db = userClient('');
 
     if (req.method === 'GET') {
-      limit(`paylink:get:${ipOf(req)}`, 60);
+      await guard(req, token, 'get', 60);
       if (req.query.check === '1') {
         const c = await rpc<any>(db, 'paylink_context', { p_key: key, p_token: token });
         if (!c) throw new RouteError('This payment link is not available', 404);
@@ -92,7 +97,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     }
 
     if (req.method === 'POST') {
-      limit(`paylink:post:${ipOf(req)}`, 10);
+      await guard(req, token, 'post', 10);
       const c = await rpc<any>(db, 'paylink_context', { p_key: key, p_token: token });
       if (!c) throw new RouteError('This payment link is not available', 404);
       if (c.status === 'paid') throw new RouteError('This invoice is already paid');

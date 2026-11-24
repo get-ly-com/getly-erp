@@ -1,4 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
+import { overLimit } from '@/lib/serverDb';
 
 // Listed option quotes for one ticker from Yahoo Finance's public options endpoint (no key).
 // Yahoo wants a session cookie and a "crumb" token, which we pick up once and reuse for an hour.
@@ -60,6 +61,7 @@ function quotes(list: any[], spot: number): OptionQuote[] {
 }
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+  if (await overLimit(req, res, 'finance:options', 60)) return;
   const symbol = String(req.query.symbol || '').trim().toUpperCase();
   if (!SYMBOL.test(symbol)) return res.status(400).json({ error: 'Send a ticker, for example ?symbol=AAPL' });
   const target = /^\d{4}-\d{2}-\d{2}$/.test(String(req.query.target || '')) ? String(req.query.target) : null;

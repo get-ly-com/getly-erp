@@ -2,7 +2,7 @@ import type { NextApiRequest, NextApiResponse } from 'next';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { randomBytes } from 'crypto';
 import { cardSaverFor } from '@/lib/savedCards';
-import { RouteError, appOrigin, limit, sendError, userClient } from '@/lib/serverDb';
+import { RouteError, appOrigin, clientIp, limitShared, sendError, shortHash, userClient } from '@/lib/serverDb';
 
 // Save a card for no-show and late-cancel fees, from the public booking pages (migrations 981 and 1040).
 //   GET  /api/savecard/:token                  -> may this booking save a card, and is one saved (no secrets)
@@ -21,11 +21,16 @@ const serverKey = () => {
 
 async function rpc<T = any>(db: SupabaseClient, name: string, args: Record<string, unknown>): Promise<T> {
   const { data, error } = await db.rpc(name, args);
-  if (error) throw new RouteError(error.code === '42501' ? 'Online payments aren’t switched on for this server yet' : (error.message || 'That didn’t work'), error.code === '42501' ? 503 : 400);
+  if (error) throw new RouteError(error.code === '42501' ? 'Online payments aren’t switched on for this server yet' : (error.code === 'P0001' && error.message ? error.message : 'That didn’t work. Please try again.'), error.code === '42501' ? 503 : 400);
   return data as T;
 }
 
-const ipOf = (req: NextApiRequest) => String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || '').split(',')[0].trim() || 'unknown';
+const ipOf = (req: NextApiRequest) => clientIp(req) || 'unknown';
+// One limit per caller and one per link, shared by every server instance; the bucket never holds the token itself
+const guard = async (req: NextApiRequest, token: string, what: string, perMinute: number) => {
+  await limitShared(`savecard:${what}:ip:${ipOf(req)}`, perMinute, 60);
+  await limitShared(`savecard:${what}:link:${shortHash(token)}`, perMinute * 3, 60);
+};
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   res.setHeader('Cache-Control', 'no-store');
@@ -35,7 +40,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const db = userClient('');
 
     if (req.method === 'GET' && typeof req.query.session === 'string') {
-      limit(`savecard:done:${ipOf(req)}`, 20);
+      await guard(req, token, 'done', 20);
       const key = serverKey();
       const setup = await rpc<any>(db, 'savecard_setup', { p_key: key, p_token: token, p_session: req.query.session });
       if (setup.completed) return res.status(200).json(await rpc(db, 'savecard_info', { p_token: token }));
@@ -56,14 +61,14 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     }
 
     if (req.method === 'GET') {
-      limit(`savecard:get:${ipOf(req)}`, 60);
+      await guard(req, token, 'get', 60);
       const info = await rpc(db, 'savecard_info', { p_token: token });
       if (!info) throw new RouteError('Booking not found', 404);
       return res.status(200).json(info);
     }
 
     if (req.method === 'POST') {
-      limit(`savecard:post:${ipOf(req)}`, 6);
+      await guard(req, token, 'post', 6);
       const key = serverKey();
       if (req.body?.agree !== true) throw new RouteError('Tick the box to agree before saving your card');
       const c = await rpc<any>(db, 'savecard_context', { p_key: key, p_token: token });

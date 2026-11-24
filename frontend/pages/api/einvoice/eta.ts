@@ -4,6 +4,7 @@ import {
   buildDocument, EtaBuildError, EtaCanonical, EtaEnv, EtaSettings, getDocumentDetails, parseKeepNumbers, readErrors,
   sha256Hex, shareUrl, submitDocuments, token, toJsonText, withSignature
 } from '@/lib/einvoiceDirect/eta';
+import { assertPublic } from '@/lib/publicAddress';
 import { handle, HttpError, isUuid, srv, userClient } from '@/lib/zatca/server';
 
 // Egypt ETA e-invoicing, one action per call:
@@ -133,12 +134,15 @@ export default handle(async (req: NextApiRequest, res: NextApiResponse) => {
     } else if (s.signer === 'external') {
       if (!s.signer_url || !/^https:\/\//.test(s.signer_url)) throw new HttpError(400, 'Add the https address of your signing service in the ETA settings');
       try {
+        // Public https hosts only, and a redirect counts as a failure
+        await assertPublic(new URL(s.signer_url));
         const r = await fetch(s.signer_url, {
-          method: 'POST',
+          method: 'POST', redirect: 'manual',
           headers: { 'Content-Type': 'application/json', ...(ctx.secrets.signer_token ? { Authorization: `Bearer ${ctx.secrets.signer_token}` } : {}) },
           body: JSON.stringify({ serialized: built.serialized, sha256: built.sha256, internal_id: src.number, rin: s.rin }),
           signal: AbortSignal.timeout(20000)
         });
+        if (r.status >= 300 && r.status < 400) throw new Error('the signing service redirected to another address');
         const body = await r.json().catch(() => null);
         if (!r.ok || typeof body?.signature !== 'string') throw new Error(body?.error || `the signing service answered HTTP ${r.status}`);
         sig = body.signature;

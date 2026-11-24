@@ -1,6 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { BUILT_IN, checkPayment, startPayment } from '@/lib/payAdapters';
+import { publicUrl } from '@/lib/publicAddress';
 import { RouteError, limit, sendError, signedIn, subOf } from '@/lib/serverDb';
 
 // POST /api/pos/charge
@@ -45,6 +46,8 @@ const safeUrl = (raw: string) => {
   }
   return url.toString();
 };
+// safeUrl, then the host must resolve to public addresses only (providerFetch never follows redirects)
+const safePublicUrl = async (raw: string) => publicUrl(safeUrl(raw));
 
 const mapStatus = (raw: any): Status => {
   const s = String(raw || '').toLowerCase();
@@ -120,7 +123,7 @@ async function start(ctx: any, amount: number, reference: string, origin: string
 
   // custom
   const header = ctx.config?.auth_header || 'Authorization';
-  const r = await providerFetch(safeUrl(ctx.config?.create_url), {
+  const r = await providerFetch(await safePublicUrl(ctx.config?.create_url), {
     method: 'POST',
     headers: { [header]: ctx.secret, 'Content-Type': 'application/json', 'Idempotency-Key': reference },
     body: JSON.stringify({ amount, amount_minor: minor(amount, currency), currency, reference, description, mode: ctx.mode })
@@ -149,7 +152,7 @@ async function check(ctx: any, ref: string) {
     return { status: mapStatus(r.json?.status), detail: null };
   }
   const header = ctx.config?.auth_header || 'Authorization';
-  const r = await providerFetch(safeUrl(String(ctx.config?.status_url || '').replace('{id}', encodeURIComponent(ref))), { headers: { [header]: ctx.secret } });
+  const r = await providerFetch(await safePublicUrl(String(ctx.config?.status_url || '').replace('{id}', encodeURIComponent(ref))), { headers: { [header]: ctx.secret } });
   if (!r.ok) throw providerError('Your payment API', r);
   return { status: mapStatus(r.json?.status), detail: r.json?.message ? String(r.json.message) : null };
 }

@@ -1,3 +1,4 @@
+import { assertPublic } from '../publicAddress';
 import { authBody, decryptData, decryptSek, encryptPayload, newAppKey } from './crypto';
 
 // Calls to the GST e-invoice system (the NIC Invoice Registration Portal, IRP) for direct API
@@ -76,7 +77,12 @@ function readErrors(body: any): IrpError[] {
 
 async function call(url: string | (() => string), init: RequestInit): Promise<{ status: number; body: any; network?: string }> {
   try {
-    const res = await fetcher(typeof url === 'function' ? url() : url, { ...init, signal: AbortSignal.timeout(30000) });
+    const target = typeof url === 'function' ? url() : url;
+    // The production address is the company's own setting: public https hosts only, no redirects
+    if (!Object.values(SANDBOX_URLS).some((s) => target.startsWith(s + '/'))) {
+      try { await assertPublic(new URL(target)); } catch { return { status: 0, body: null, network: 'The production API URL must be a public https address' }; }
+    }
+    const res = await fetcher(target, { ...init, redirect: 'error', signal: AbortSignal.timeout(30000) });
     const text = await res.text();
     let body: any = text;
     try { body = JSON.parse(text); } catch { /* not JSON */ }

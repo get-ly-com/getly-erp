@@ -1,4 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
+import { overLimit } from '@/lib/serverDb';
 
 // Latest prices and today's 5-minute bars for up to 30 tickers, from Yahoo Finance's public chart
 // endpoint (no key), for the Trading desk's one-minute refresh. `open` is true while the ticker's
@@ -53,6 +54,7 @@ async function live(symbol: string): Promise<LiveQuote> {
 }
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+  if (await overLimit(req, res, 'finance:live', 60)) return;
   const symbols = Array.from(new Set(String(req.query.symbols || '').toUpperCase().split(',').map((s) => s.trim()).filter(Boolean)));
   if (!symbols.length || symbols.length > 30 || symbols.some((s) => !SYMBOL.test(s))) {
     return res.status(400).json({ error: 'Send up to 30 tickers, for example ?symbols=VTI,AGG' });

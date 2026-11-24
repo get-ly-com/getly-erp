@@ -1,4 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
+import { overLimit } from '@/lib/serverDb';
 
 // Prices and one year of daily history for up to 30 tickers, from Yahoo Finance's public chart
 // endpoint (no key). History uses prices adjusted for dividends and splits, so returns include
@@ -52,6 +53,7 @@ async function quote(symbol: string, range: string): Promise<Quote> {
 }
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+  if (await overLimit(req, res, 'finance:quotes', 60)) return;
   const symbols = Array.from(new Set(String(req.query.symbols || '').toUpperCase().split(',').map((s) => s.trim()).filter(Boolean)));
   const range = ['1mo', '6mo', '1y', '2y'].includes(String(req.query.range)) ? String(req.query.range) : '1y';
   if (!symbols.length || symbols.length > 30 || symbols.some((s) => !SYMBOL.test(s))) {

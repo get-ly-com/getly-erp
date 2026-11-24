@@ -4,7 +4,7 @@ services:
   api-gateway:
     build: ./backend/services/api-gateway
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     environment:
       PORT: 3000
       NODE_ENV: development
@@ -16,7 +16,7 @@ services:
   accounting-service:
     build: ./backend/services/accounting-service
     ports:
-      - "3001:3001"
+      - "127.0.0.1:3001:3001"
     environment:
       PORT: 3001
       SUPABASE_URL: ${SUPABASE_URL}
@@ -25,7 +25,7 @@ services:
   crm-service:
     build: ./backend/services/crm-service
     ports:
-      - "3002:3002"
+      - "127.0.0.1:3002:3002"
     environment:
       PORT: 3002
       SUPABASE_URL: ${SUPABASE_URL}
@@ -34,7 +34,7 @@ services:
   inventory-service:
     build: ./backend/services/inventory-service
     ports:
-      - "3003:3003"
+      - "127.0.0.1:3003:3003"
     environment:
       PORT: 3003
       SUPABASE_URL: ${SUPABASE_URL}
@@ -43,21 +43,21 @@ services:
   chatbot-service:
     build: ./backend/services/chatbot-service
     ports:
-      - "3004:3004"
+      - "127.0.0.1:3004:3004"
     environment:
       PORT: 3004
 
   video-service:
     build: ./backend/services/video-service
     ports:
-      - "3005:3005"
+      - "127.0.0.1:3005:3005"
     environment:
       PORT: 3005
 
   scheduler-service:
     build: ./backend/services/scheduler-service
     ports:
-      - "3006:3006"
+      - "127.0.0.1:3006:3006"
     environment:
       PORT: 3006
 
@@ -66,6 +66,6 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
     ports:
-      - "3100:3100"
+      - "127.0.0.1:3100:3100"
     environment:
       NEXT_PUBLIC_API_BASE_URL: http://api-gateway:3000

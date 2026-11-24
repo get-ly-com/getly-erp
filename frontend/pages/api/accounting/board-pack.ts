@@ -1,6 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
-import { RouteError, limit, sendError, signedIn, subOf } from '@/lib/serverDb';
-import { aiConnected, claude, textOf } from '@/lib/claude';
+import { RouteError, limitShared, sendError, shortHash, signedIn, subOf } from '@/lib/serverDb';
+import { aiFor, textOf, type AiGate } from '@/lib/aiGate';
 import { ruleCommentary, type Commentary } from '@/lib/boardPack';
 
 // POST /api/accounting/board-pack { tenant, month: 'YYYY-MM', budget? } -> { id, source }
@@ -63,7 +63,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   try {
     if (req.method !== 'POST') throw new RouteError('POST only', 405);
     const { token, tenant, db } = signedIn(req);
-    limit(`board-pack:${subOf(token)}`, 6);
+    await limitShared(`board-pack:${subOf(token) || shortHash(token)}`, 6, 60);
     const month = String(req.body?.month || '');
     if (!MONTH.test(month)) throw new RouteError('Choose a month');
     const budget = req.body?.budget && UUID.test(String(req.body.budget)) ? String(req.body.budget) : null;
@@ -72,9 +72,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
     let commentary: Commentary | null = null;
     let source: 'claude' | 'rules' = 'rules';
-    if (aiConnected()) {
+    // AI only when the company switched it on (Settings → AI); otherwise the rule-based commentary
+    let ai: AiGate | null = null;
+    try { ai = await aiFor(db, tenant, 'board_commentary'); } catch { ai = null; }
+    if (ai) {
       try {
-        const out = await claude({
+        const out = await ai.call({
           max_tokens: 1800, system: SYSTEM,
           messages: [{ role: 'user', content: JSON.stringify(digest(data)) }]
         });

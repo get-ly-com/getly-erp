@@ -126,7 +126,7 @@ function MorningPage() {
       {busy === 'preview' && <div className="card" aria-busy="true"><span className="sr-only" role="status">Writing today’s summary</span><SkeletonText lines={6} /></div>}
       {preview && (
         <Card title={preview.subject} aside={preview.ai ? 'Written by Claude' : 'Plain version (AI not connected)'}>
-          <iframe title="Morning summary preview" srcDoc={preview.html.replace('<body', '<head><base target="_blank"></head><body')} style={{ width: '100%', height: 'min(900px, 75vh)', border: 0, display: 'block' }} />
+          <iframe title="Morning summary preview" sandbox="allow-popups" srcDoc={preview.html.replace('<body', '<head><base target="_blank"></head><body')} style={{ width: '100%', height: 'min(900px, 75vh)', border: 0, display: 'block' }} />
         </Card>
       )}
     </div>

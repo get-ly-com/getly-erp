@@ -1,8 +1,8 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { QUESTIONS } from '@/lib/askCatalogue';
-import { MODEL, aiConnected, claude, textOf } from '@/lib/claude';
+import { GETLY_MODEL, aiFor, textOf, type AiGate } from '@/lib/aiGate';
 import { PREPARE_KINDS, checkPlan } from '@/lib/commandParser';
-import { RouteError, call, limit, sendError, signedIn, subOf } from '@/lib/serverDb';
+import { RouteError, call, limitShared, sendError, shortHash, signedIn, subOf } from '@/lib/serverDb';
 
 // POST /api/command/plan  { tenant, text }
 // Used only when the command box's local parser could not tell what was meant.
@@ -95,13 +95,15 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const text = typeof req.body?.text === 'string' ? req.body.text.trim() : '';
     if (!text) throw new RouteError('Type a command first');
     if (text.length > MAX) throw new RouteError(`Keep it under ${MAX} characters`);
-    limit(`cmd:${subOf(token) || token.slice(-16)}`, 20);
+    await limitShared(`cmd:${subOf(token) || shortHash(token)}`, 20, 60);
 
     const context = await call<any>(db, 'ask_context', { p_tenant: tenant });
     if (context.is_demo) return res.json({ plan: null, ai: 'demo', ms: Date.now() - started });
-    if (!aiConnected()) return res.json({ plan: null, ai: 'off', ms: Date.now() - started });
+    // AI only when the company switched it on (Settings → AI); the call is capped and metered there
+    let ai: AiGate;
+    try { ai = await aiFor(db, tenant, 'command_box'); } catch { return res.json({ plan: null, ai: 'off', ms: Date.now() - started }); }
 
-    const reply = await claude({
+    const reply = await ai.call({
       max_tokens: 400,
       system: SYSTEM(context.today, context.company),
       tools: TOOLS,
@@ -112,7 +114,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const plan = use ? checkPlan({ tool: use.name, ...(use.input || {}) }) : null;
     // Pages outside the list are dropped, whatever the model said
     const safePlan = plan && plan.tool === 'navigate' && !PAGES.includes(plan.path.split('?')[0]) ? null : plan;
-    res.json({ plan: safePlan, ai: 'on', model: MODEL(), reply: safePlan ? undefined : textOf(reply.content).slice(0, 300), ms: Date.now() - started });
+    res.json({ plan: safePlan, ai: 'on', model: GETLY_MODEL, reply: safePlan ? undefined : textOf(reply.content).slice(0, 300), ms: Date.now() - started });
   } catch (err) {
     sendError(res, err);
   }
