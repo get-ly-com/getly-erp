@@ -41,11 +41,13 @@ const nextConfig = {
       ['/saas/engagement/templates', '/saas/marketing/whatsapp/templates'], ['/saas/engagement/messages', '/saas/marketing/whatsapp'],
       ['/saas/engagement/settings', '/saas/marketing/settings'], ['/saas/engagement/:p*', '/saas/marketing'], ['/saas/engagement', '/saas/marketing']]
       .map(([source, destination]) => ({ source, destination, permanent: false }));
-    return [{ source: '/saas', destination: '/saas/today', permanent: false }, ...eng];
+    return [{ source: '/saas', destination: '/saas/today', permanent: false },
+      { source: '/dashboard', destination: '/dashboard/today', permanent: false }, ...eng];
   },
   async rewrites() {
     const gateway = (process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3000').replace(/\/+$/, '');
-    return { beforeFiles: [], afterFiles: [], fallback: [{ source: '/api/:path*', destination: `${gateway}/api/:path*` }] };
+    // /dashboard is the public name for the app; the pages still live under pages/saas.
+    return { beforeFiles: [{ source: '/dashboard/:path*', destination: '/saas/:path*' }], afterFiles: [], fallback: [{ source: '/api/:path*', destination: `${gateway}/api/:path*` }] };
   },
   async headers() {
     return [
