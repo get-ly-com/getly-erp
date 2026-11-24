@@ -262,6 +262,9 @@ function OrderDrawer({ id, onClose, onChanged }: { id: string | null; onClose: (
               {detail.shift_number && <><dt>Register</dt><dd>Shift {detail.shift_number}{detail.created_by ? `, by ${detail.created_by}` : ''}</dd></>}
               {o.tracking && <><dt>Tracking</dt><dd>{o.tracking}</dd></>}
               {o.note && <><dt>Note</dt><dd>{o.note}</dd></>}
+              {Array.isArray(o.personal) && o.personal.length > 0 && <><dt>Personalisation</dt><dd>{o.personal.map((x: any) => (
+                <div key={x.item_id}><strong>{x.name}</strong>: {Object.entries(x.values || {}).map(([k, v]) => `${k}: ${String(v)}`).join(' · ')}</div>
+              ))}</dd></>}
               {o.cancel_reason && <><dt>Cancelled</dt><dd>{o.cancel_reason}</dd></>}
               {o.customer_id && detail.points_balance !== null && detail.points_balance !== undefined && <><dt>Points</dt><dd>{o.points_earned} earned here · {detail.points_balance} now</dd></>}
             </dl>

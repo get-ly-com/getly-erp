@@ -1,12 +1,13 @@
 // Content-Security-Policy. Scripts run only from this site and the outside hosts the app loads on
 // purpose (Plaid and Lean bank linking, the barcode reader on jsDelivr, Stripe.js for showing an issued
-// card's number in Stripe's own frames). jsDelivr serves any npm or GitHub file, so only the exact
+// card's number in Stripe's own frames), and the analytics tags a shop owner can switch on for their web shop
+// (Shop > Grow > Tracking: Google tag / Tag Manager, Meta pixel, TikTok pixel). jsDelivr serves any npm or GitHub file, so only the exact
 // package and version the app loads (components/CountCamera.tsx) is allowed. Plugins, <base>
 // changes and plain-http loads are blocked. Production only: development mode needs eval.
 // 'unsafe-inline' stays because most pages are prerendered, so there is no per-request nonce.
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://cdn.plaid.com https://cdn.leantech.me https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/ https://js.stripe.com",
+  "script-src 'self' 'unsafe-inline' https://cdn.plaid.com https://cdn.leantech.me https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/ https://js.stripe.com https://www.googletagmanager.com https://connect.facebook.net https://analytics.tiktok.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' data: https://fonts.gstatic.com",
   "img-src 'self' data: blob: https:",
