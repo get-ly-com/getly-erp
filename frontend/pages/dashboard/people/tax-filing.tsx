@@ -20,6 +20,18 @@ const TAX_TYPES: { value: string; label: string }[] = [
 ];
 const taxLabel = (value: string) => TAX_TYPES.find((t) => t.value === value)?.label || value;
 const OPEN_STATUSES = ['draft', 'ready', 'overdue'];
+// Tax authorities and short names people type into the jurisdiction box.
+const JURISDICTION_ALIASES: [RegExp, string][] = [
+  [/\b(hmrc|uk|u\.k\.)\b/i, 'GB'], [/\b(irs|usa|us|u\.s\.)\b/i, 'US'], [/\b(zatca|gosi|ksa)\b/i, 'SA'],
+  [/\b(fta|uae)\b/i, 'AE'], [/\bcra\b/i, 'CA'], [/\bato\b/i, 'AU'], [/\bfbr\b/i, 'PK'], [/\b(ird)\b/i, 'NZ']
+];
+const countryForJurisdiction = (text: string, countries: { code: string; name: string }[]) => {
+  const lower = text.toLowerCase();
+  const byName = [...countries].sort((a, b) => b.name.length - a.name.length).find((c) => lower.includes(c.name.toLowerCase()));
+  if (byName) return byName.code;
+  const alias = JURISDICTION_ALIASES.find(([pattern]) => pattern.test(text));
+  return alias ? alias[1] : '';
+};
 const BLANK_FILING = { jurisdiction: '', period: '', tax_type: 'income', due_date: '', amount_due: '', notes: '' };
 
 function TaxFilingApp() {
@@ -75,6 +87,16 @@ function TaxFilingApp() {
     const open = filings.find((f) => OPEN_STATUSES.includes(f.status)) || filings[0];
     setChecklistFilingId(open ? open.id : '');
   }, [filings, checklistFilingId]);
+
+  // Show the checklist for the filing's own country when its jurisdiction names one.
+  const [countryList, setCountryList] = useState<any[] | null>(null);
+  useEffect(() => { if (!countryList && checklist?.countries) setCountryList(checklist.countries); }, [checklist, countryList]);
+  useEffect(() => {
+    const filing = filings.find((f) => f.id === checklistFilingId);
+    if (!filing || !countryList) return;
+    const code = countryForJurisdiction(filing.jurisdiction || '', countryList);
+    if (code) setChecklistCountry(code);
+  }, [checklistFilingId, filings, countryList]);
 
   const toggleStep = async (group: string, step: string, done: boolean) => {
     const key = `${group}|${step}`;
