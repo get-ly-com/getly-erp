@@ -1,0 +1,78 @@
+{
+  "country": "Israel",
+  "country_code": "IL",
+  "tax_data": {
+    "vat": {
+      "rate": "18%",
+      "prior_rate": "17%",
+      "effective_date": "1 January 2025",
+      "zero_rated": "Exports and certain other transactions",
+      "exempt": "Certain transactions",
+      "special_rate_financial_institutions": "18% VAT-equivalent tax (based on payroll and profits)",
+      "special_rate_non_profits": "7.5% of total payroll (wage tax)",
+      "confidence": "high",
+      "source": "PwC Worldwide Tax Summaries"
+    },
+    "cit": {
+      "rate": "23%",
+      "unchanged_since": "2018",
+      "preferred_enterprises_zone_a": "7.5%",
+      "preferred_enterprises_other": "16%",
+      "pillar_two_qdmtt": "15% qualifying domestic minimum top-up tax (effective for tax years beginning after 31 December 2025)",
+      "confidence": "high",
+      "source": "PwC Worldwide Tax Summaries"
+    },
+    "payroll_tax": {
+      "employer_national_insurance": "Required contribution",
+      "employee_national_insurance": "Required contribution",
+      "notes": "Employer national insurance contributions are the primary payroll tax. No other standard payroll taxes beyond this and income tax withholding. Rates and caps change annually.",
+      "confidence": "high",
+      "source": "PwC Worldwide Tax Summaries"
+    },
+    "withholding_tax": {
+      "resident_corporations": {
+        "dividends": "0% or 23%",
+        "interest": "23%",
+        "royalties": "30%"
+      },
+      "non_resident_corporations_non_treaty": {
+        "dividends": "25% or 30%",
+        "interest": "23%",
+        "royalties": "23%"
+      },
+      "resident_individuals": {
+        "dividends": "25% or 30%",
+        "interest": "25%",
+        "royalties": "30%"
+      },
+      "dividend_threshold": "Typically 10% shareholding (lower rate at 25%, higher at 30%)",
+      "treaties": "Can significantly reduce rates",
+      "confidence": "high",
+      "source": "PwC Worldwide Tax Summaries"
+    },
+    "e_invoicing": {
+      "required": "Not established in PwC sources",
+      "confidence": "low",
+      "notes": "No e-invoicing mandate confirmed"
+    },
+    "threshold": {
+      "record_retention": "7 years from end of tax year or 6 years from submission (whichever is later)",
+      "confidence": "high",
+      "source": "PwC Worldwide Tax Summaries"
+    },
+    "reverse_charge": {
+      "applicable": "Not documented in PwC Worldwide Tax Summaries",
+      "confidence": "low",
+      "notes": "Reverse charge mechanisms not found in search results"
+    },
+    "filing_frequency": {
+      "cit_return": "Within 5 months after end of tax year",
+      "advance_payments": "Due 15th of each month (either 12 payments at fixed percentage of turnover or 10 payments starting month 2 based on prior year)",
+      "payroll_withholding": "Monthly, typically by 15th of following month",
+      "confidence": "high",
+      "source": "PwC Worldwide Tax Summaries"
+    }
+  },
+  "last_updated": "2026-11-16",
+  "research_notes": "Israel CIT is 23% (unchanged since 2018). VAT increased from 17% to 18% effective 1 January 2025. Withholding tax rates vary by entity type and treaty status: resident corporations pay 0-23% on dividends, 23% on interest, 30% on royalties; non-residents pay 25-30% on dividends, 23% on interest/royalties. Pillar Two global minimum tax (15% QDMTT) applies to tax years beginning after 31 Dec 2025. CIT return due within 5 months of year-end; monthly advance payments and payroll withholding due 15th of following month."
+}

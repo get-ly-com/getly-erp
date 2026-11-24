@@ -1,0 +1,379 @@
+{
+  "schema_version": 1,
+  "country": "CY",
+  "name": "Cyprus",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "EUR",
+    "languages": [
+      "el",
+      "en",
+      "tr"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1,234.56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Asia/Nicosia"
+  },
+  "gaap": {
+    "framework": "IFRS",
+    "ifrs_status": "required",
+    "local_book_needed": false
+  },
+  "coa": [
+    {
+      "code": "1100",
+      "name": "Cash at bank",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1110",
+      "name": "Petty cash",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1200",
+      "name": "Trade receivables",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1250",
+      "name": "VAT recoverable (input VAT)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1260",
+      "name": "Prepayments",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1400",
+      "name": "Inventories",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1500",
+      "name": "Property, plant and equipment",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1800",
+      "name": "Accumulated depreciation and amortisation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2000",
+      "name": "Trade payables",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2100",
+      "name": "Accrued expenses",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2160",
+      "name": "Salaries payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2170",
+      "name": "Social insurance and GHS payable",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2200",
+      "name": "VAT output payable",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2400",
+      "name": "Corporate income tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2500",
+      "name": "Bank overdraft and short-term loans",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2550",
+      "name": "Other current liabilities (incl. GHS/ tax withheld)",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2600",
+      "name": "Long-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2700",
+      "name": "Provision for staff severance (redundancy fund)",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "3100",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3200",
+      "name": "Retained earnings and reserves",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4000",
+      "name": "Revenue from sales and services",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4100",
+      "name": "Interest and other income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "5000",
+      "name": "Cost of sales",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6000",
+      "name": "Administrative and selling expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6100",
+      "name": "Salaries and wages",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6200",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "7100",
+      "name": "Foreign exchange gains and losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "7200",
+      "name": "Finance costs (interest)",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8000",
+      "name": "Income tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "VAT",
+      "name": "Value Added Tax (Φ.Π.Α.)",
+      "kind": "vat",
+      "filing_frequency": null,
+      "registration_threshold": 15600,
+      "reverse_charge_b2b": true,
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 19,
+          "from": "2023-01-13"
+        },
+        {
+          "category": "standard",
+          "rate": 19,
+          "from": "2014-01-13"
+        },
+        {
+          "category": "reduced",
+          "rate": 9,
+          "from": "2023-01-13"
+        },
+        {
+          "category": "reduced",
+          "rate": 5,
+          "from": "2023-01-13"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "2014-01-13"
+        },
+        {
+          "category": "exempt",
+          "rate": 0,
+          "from": "2014-01-13"
+        }
+      ]
+    }
+  ],
+  "withholding": [
+    {
+      "service": "professional_services_fees_to_nonresident",
+      "rate": 15,
+      "note": "Cyprus withholding on certain fees to non-residents; verify scope"
+    },
+    {
+      "service": "royalties_to_nonresident",
+      "rate": 10,
+      "note": "Verify exemptions and treaty relief"
+    },
+    {
+      "service": "interest_to_nonresident",
+      "rate": 0,
+      "note": "Generally 0 unless specific conditions; verify"
+    },
+    {
+      "service": "dividends_to_nonresident",
+      "rate": 17,
+      "note": "Deemed distribution regime may apply; verify exemptions"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 12.5,
+    "threshold": null,
+    "note": "Standard CIT rate for companies; IP box and deemed dividend rules apply; verify"
+  },
+  "einvoicing": {
+    "mandate": "planned",
+    "system": null,
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "seller VAT number",
+    "buyer VAT number for B2B",
+    "invoice date and sequential number",
+    "description, quantity and unit price",
+    "net amount, VAT rate and VAT amount per line"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "Social Insurance (GESY/SI) employee",
+        "employee_pct": 8.8,
+        "employer_pct": 8.8
+      },
+      {
+        "name": "Social Insurance contribution (employer, combined)",
+        "employee_pct": null,
+        "employer_pct": null
+      },
+      {
+        "name": "General Healthcare System (GHS) contribution",
+        "employee_pct": 2.9,
+        "employer_pct": 2.9
+      },
+      {
+        "name": "Holiday fund and redundancy fund (employer)",
+        "employee_pct": null,
+        "employer_pct": null
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": "progressive resident rates; verify current bands"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-01-06",
+      "name": "Epiphany"
+    },
+    {
+      "date": "2027-03-25",
+      "name": "Independence Day"
+    },
+    {
+      "date": "2027-04-01",
+      "name": "National Day (EOKA)"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Labour Day"
+    },
+    {
+      "date": "2027-08-15",
+      "name": "Assumption of Mary"
+    },
+    {
+      "date": "2027-10-01",
+      "name": "Cyprus Independence Day (Ohi Day is 28-10)"
+    },
+    {
+      "date": "2027-10-28",
+      "name": "Ohi Day"
+    },
+    {
+      "date": "2027-12-24",
+      "name": "Christmas Eve (half day)"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Day"
+    },
+    {
+      "date": "2027-12-26",
+      "name": "Boxing Day"
+    }
+  ],
+  "banking": {
+    "iban": true,
+    "payment_file_formats": [
+      "SEPA SCT XML (pain.001)",
+      "SWIFT MT103"
+    ]
+  },
+  "sources": [
+    "https://www.mof.gov.cy",
+    "https://www.taxdep.mof.gov.cy",
+    "https://www.cyprusbar.org"
+  ],
+  "verify_notes": [
+    "VAT rates: standard 19% from 2023-01-13; reduced 9% and 5% categories shown; the 'from' dates and the 2014 entry should be verified against the VAT Law (the 2014 19% standard entry is a placeholder for the pre-2023 rate of 19%, which was 19% from 2014 to 2022 - confirm).",
+    "VAT registration threshold (EUR 15,600 for taxable supplies) and filing frequency not confirmed; left as null/unknown.",
+    "CIT rate 12.5% is stated for 2026 but no threshold; check any change in the 2026 budget.",
+    "Withholding rates (15% services, 10% royalties, 17% dividends) and their exemptions are unverified and need checking against current Income Tax Law.",
+    "Social insurance and GHS rates are employer/employee percentages that are not confirmed for 2026; combined employer contributions and redundancy/holiday fund rates left null.",
+    "End-of-service/redundancy: Cyprus uses a statutory redundancy fund and severance rules; not confirmed, left null.",
+    "E-invoicing: Cyprus has announced a B2B e-invoicing mandate under the EU ViDA/national plan, but dates and system were not confirmed; mandate set to 'planned' with nulls.",
+    "Holidays: Only fixed-date entries included for 2027. Orthodox Easter-based holidays (Clean Monday, Good Friday, Easter Monday, Whit Monday) are lunar and omitted. Note: 2027 Christmas Eve half-day and Independence Day/National Day labels need verification; Ohi Day is 28 October."
+  ]
+}

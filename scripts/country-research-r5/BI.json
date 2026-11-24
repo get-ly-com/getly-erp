@@ -1,0 +1,80 @@
+{
+ "country": "BI",
+ "taxes": [
+  {
+   "code": "TVA",
+   "kind": "vat",
+   "name": "Taxe sur la Valeur Ajoutee",
+   "rates": [
+    {
+     "from": null,
+     "rate": 18,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 10,
+     "category": "reduced (agricultural inputs, processed agri products, listed foods, hotel services; sugar from 2026-07-01)"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "zero (exports)"
+    }
+   ],
+   "filing_frequency": "monthly (by 15th of following month)",
+   "reverse_charge_b2b": true,
+   "registration_threshold": 25000000
+  }
+ ],
+ "corporate_tax": {
+  "rate": 30,
+  "note": "30% of taxable profit; minimum tax 1% of turnover where taxable profit < turnover/30 (OBR company return form, per Law 1/14 of 24 Dec 2020); investment-code reduced rates (e.g. 2% reduction by headcount). Interest to related parties above 30% of profit not deductible.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "IPR monthly (Teamed, reviewed Oct 2026): 0% to BIF 150,000; 20% BIF 150,001-300,000; 30% above; employer files within 15 days of month end. Conflicting older scale (0/10/15/20%) on africarrieres.",
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "INSS pension (on monthly pay up to BIF 450,000)",
+    "employee_pct": 4,
+    "employer_pct": 6
+   },
+   {
+    "name": "INSS occupational risks (on monthly pay up to BIF 80,000)",
+    "employee_pct": null,
+    "employer_pct": 3
+   }
+  ]
+ },
+ "withholding": [
+  {
+   "service": "Imports (income tax prepayment)",
+   "rate": 3,
+   "note": "Per lookuptax VAT guide; creditable"
+  },
+  {
+   "service": "Services from non-residents (VAT reverse charge)",
+   "rate": 18,
+   "note": "Burundian customer self-accounts VAT"
+  }
+ ],
+ "einvoicing": {
+  "system": "EBMS (OBR Electronic Billing Management System)",
+  "format": null,
+  "mandate": "live",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": null,
+ "sources": [
+  "https://lookuptax.com/docs/country/burundi (VAT guide, figures as at Oct-Nov 2026: 18%/10%/0%, threshold BIF 25m (optional 5m), monthly by 15th, reverse charge on non-resident services, EBMS e-invoicing mandatory, budget year 1 Jul-30 Jun; read 2026-11-21)",
+  "https://obr.bi/images/PDF/IR_SOCIETE__VF_copy.pdf (OBR official company return form: minimum tax 1% of turnover if profit < turnover/30, 30% rate otherwise; read 2026-11-21)",
+  "https://www.teamed.global/country-hiring-guides/burundi/tax-and-payroll.md (Teamed, reviewed 20 Oct 2026: INSS pension 6% employer/4% employee up to BIF 450,000, occupational risk 3% employer up to BIF 80,000, IPR 0/20/30; read 2026-11-21)",
+  "https://www.obr.bi/images/Tableau_des_Nvlles_mesures_LB_2026-2027_V_du_3-7-2026.docx (OBR: 2026/27 budget measures incl. importers must use recognised e-invoicing system; read 2026-11-21)",
+  "https://africarrieres.com/burundi/en/guide/employeur-entreprise/employer-taxes (Feb 2026: VAT 18%; conflicting CIT 35% and employer charges 7.5%/14.5%; read 2026-11-21)"
+ ],
+ "verify_notes": "CIT 30% from an official OBR return form (undated, post-2020 law); employer INSS 6%+3% from a payroll vendor guide (Oct 2026), conflicting with africarrieres (7.5-14.5%) - not from INSS itself. Health insurance (MFP) contributions not confirmed. Fiscal year: state budget runs July-June; corporate tax year not confirmed, left null. Dividend/interest/service WHT rates not confirmed. VAT details from an aggregator citing the VAT law.",
+ "confidence": "medium"
+}

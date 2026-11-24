@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "country": "DZ",
+  "name": "Algeria",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "DZD",
+    "languages": [
+      "ar",
+      "fr"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1 234,56",
+    "fiscal_year_start": "01-01",
+    "week_start": "saturday",
+    "timezone": "Africa/Algiers"
+  },
+  "gaap": {
+    "framework": "SCF (Système comptable financier, local GAAP)",
+    "ifrs_status": "not_permitted",
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "512",
+      "name": "Banques (bank accounts)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "53",
+      "name": "Caisse (cash in hand)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "411",
+      "name": "Clients (trade receivables)",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "409",
+      "name": "Fournisseurs débiteurs (supplier advances)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "445",
+      "name": "État - TVA déductible (input VAT)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "37",
+      "name": "Marchandises (inventory of goods)",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "21",
+      "name": "Immobilisations corporelles (PPE)",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "28",
+      "name": "Amortissements (accumulated depreciation)",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "401",
+      "name": "Fournisseurs (trade payables)",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "408",
+      "name": "Fournisseurs - factures non parvenues (accrued payables)",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "42",
+      "name": "Personnel - rémunérations dues (payroll payable)",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "43",
+      "name": "Organismes sociaux (social security payable)",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "444",
+      "name": "État - TVA collectée (output VAT)",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "519",
+      "name": "Concours bancaires courants (short-term bank loans)",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "16",
+      "name": "Emprunts et dettes assimilées (long-term debt)",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "15",
+      "name": "Provisions pour risques et charges",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "101",
+      "name": "Capital social (share capital)",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "106",
+      "name": "Réserves et report à nouveau (reserves and retained earnings)",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "701",
+      "name": "Ventes de marchandises (sales of goods)",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "706",
+      "name": "Prestations de services (service revenue)",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "60",
+      "name": "Achats de marchandises (cost of goods purchased)",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "62",
+      "name": "Autres charges externes (other external expenses)",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "63",
+      "name": "Impôts et taxes (taxes and duties)",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "64",
+      "name": "Charges de personnel (salaries)",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "614",
+      "name": "Loyers et charges locatives (rent and utilities)",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "66",
+      "name": "Charges financières (finance costs)",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "694",
+      "name": "Impôt sur les bénéfices (income tax expense)",
+      "type": "expense",
+      "ifrs_code": "8000"
+    },
+    {
+      "code": "665",
+      "name": "Pertes de change (FX losses)",
+      "type": "expense",
+      "ifrs_code": "7100"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "TVA",
+      "name": "Taxe sur la valeur ajoutée (VAT)",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 19,
+          "from": "2023-01-01"
+        },
+        {
+          "category": "standard",
+          "rate": 17,
+          "from": "1992-01-01"
+        },
+        {
+          "category": "reduced",
+          "rate": 9,
+          "from": "2023-01-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "1992-01-01"
+        },
+        {
+          "category": "exempt",
+          "rate": 0,
+          "from": "1992-01-01"
+        }
+      ],
+      "registration_threshold": null,
+      "filing_frequency": "monthly",
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "non_resident_services",
+      "rate": 24,
+      "note": "Retenue à la source on payments to non-residents; verify treaty relief and current rate"
+    },
+    {
+      "service": "services_by_residents",
+      "rate": null,
+      "note": "Unknown; verify"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 26,
+    "threshold": null,
+    "note": "Standard CIT 26%; higher rates for hydrocarbons/banking and reduced rates for some sectors. Verify."
+  },
+  "einvoicing": {
+    "mandate": "planned",
+    "system": null,
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "seller NIF",
+    "seller RC/NIS",
+    "seller NIS",
+    "buyer NIF for B2B",
+    "sequential invoice number",
+    "invoice date",
+    "tax amount per line"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "CNAS",
+        "employer_pct": 25,
+        "employee_pct": 9
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": "IRG progressive scale"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Labour Day"
+    },
+    {
+      "date": "2027-07-05",
+      "name": "Independence Day"
+    },
+    {
+      "date": "2027-11-01",
+      "name": "Revolution Day"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [
+      "SEPA-like not applicable; CPA/SWIFT MT103"
+    ],
+    "iban": false
+  },
+  "sources": [
+    "https://www.mfdgi.gov.dz",
+    "https://www.impots.gov.dz",
+    "https://www.cnas.dz"
+  ],
+  "verify_notes": [
+    "VAT: standard 19% from 2023 and 9% reduced confirmed from memory only; verify current Finance Law rates and any 2026 changes. 17% shown as historical.",
+    "Reduced 9% and zero/exempt categories and effective dates unverified; zero/exempt from dates set to 1992 placeholder.",
+    "Corporate tax: 26% standard; sectoral rates and thresholds unverified; threshold left null.",
+    "Payroll: CNAS employer 25% / employee 9% from memory; end-of-service indemnity not applicable in Algeria (null); verify IRG scale.",
+    "Withholding rates (24% non-resident) and resident services rate unverified; treaty relief not checked.",
+    "Holidays: only fixed-date ones listed; Eid al-Fitr, Eid al-Adha, Islamic New Year, Mawlid, and Ashura are lunar and omitted. Verify official 2027 decree for Yennayer/Amazigh New Year (Jan 12) and other added holidays.",
+    "E-invoicing: Algeria mandate status unknown as of 2026-11-10; system, date, format left null. GAAP: SCF used; IFRS not permitted for statutory books (verify); COA codes follow PCN/SCF style and need validation with a local accountant. Registration threshold and filing frequency unverified; bank formats and IBAN usage unverified."
+  ]
+}

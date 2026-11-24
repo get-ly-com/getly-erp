@@ -1,0 +1,56 @@
+{
+ "country": "UZ",
+ "taxes": [
+  {
+   "code": "VAT",
+   "kind": "vat",
+   "name": "Value Added Tax",
+   "rates": [
+    {
+     "from": null,
+     "rate": 12,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "zero"
+    }
+   ],
+   "filing_frequency": "monthly",
+   "reverse_charge_b2b": null,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": 15,
+  "note": "General 15%; 20% commercial banks, cement/polyethylene producers, mobile operators, markets/malls; possible 50% cut when revenue first exceeds UZS 10bn.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "Flat 12% PIT on employment income; resident dividends/interest 5%",
+  "social_security": [
+   {
+    "name": "Social tax (employer, on total payroll; 25% for budget organisations)",
+    "employee_pct": null,
+    "employer_pct": 12
+   }
+  ]
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": "Mandatory electronic invoices (Soliq) with automated risk scoring from 2026-01-01 (Decree UP-153)",
+  "format": null,
+  "mandate": "mandatory",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://taxsummaries.pwc.com/republic-of-uzbekistan/corporate/other-taxes (VAT 12%, monthly, registration above 12,000 BCU turnover, social tax 12%, e-invoice risk system from 2026; reviewed 2026-08-27)",
+  "https://taxsummaries.pwc.com/republic-of-uzbekistan/corporate/taxes-on-corporate-income (CIT 15/20; reviewed 2026-08-27)",
+  "https://taxsummaries.pwc.com/republic-of-uzbekistan/individual/taxes-on-personal-income (PIT 12%; reviewed 2026-08-27)"
+ ],
+ "verify_notes": "Confirmed via PwC Aug 2026. VAT registration at turnover above 12,000 BCU (base calculation units, not converted to UZS, so threshold left null). Optional 6% simplified VAT for trade/catering/services 1 Jun 2026-1 Jan 2030; agri producers 0% from 2026. Not confirmed: reverse charge, WHT table, employee INPS pension rate.",
+ "confidence": "high"
+}
