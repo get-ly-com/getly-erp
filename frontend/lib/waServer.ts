@@ -57,7 +57,11 @@ async function sendWaboom(m: Claimed): Promise<Outcome> {
       signal: AbortSignal.timeout(15000)
     });
   } catch (err: any) {
-    return { wamid: null, simulated: false, error: `Could not reach Waboom: ${err?.message || 'no answer'}`, retryable: false };
+    const code = String(err?.cause?.code || '');
+    if (/CERT|SSL|TLS/i.test(code)) {
+      return { wamid: null, simulated: false, error: `Waboom’s server has an invalid security certificate (${code}), so the message was not sent to keep your API token safe. Ask Waboom to install a valid SSL certificate for dashboard.waboom.net.`, retryable: false };
+    }
+    return { wamid: null, simulated: false, error: `Could not reach Waboom: ${err?.message || 'no answer'}${code ? ` (${code})` : ''}`, retryable: false };
   }
   const out: any = await response.json().catch(() => null);
   if (!response.ok || out?.result !== 'success') {
