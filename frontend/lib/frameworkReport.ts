@@ -376,7 +376,7 @@ export function analyse(fw: FwData, money: (v: number) => string): FwAnalysis {
         : filled.length > 1 ? `Signals point several ways (${filled.map((x) => x.label.toLowerCase()).join(', ')}): pick the one you can defend and drop the rest.`
         : 'No position yet: add competitors and their prices to see where you sit.';
       items.filter((i) => !prompt(i)).forEach((i) => out.insights.push(`${label(i.section)}: ${i.title}${i.note ? `. ${i.note}` : ''}`));
-      if (items.some(prompt)) out.implications.push('No competitor prices are recorded yet, so this is based only on how many customers you serve. Add competitors in the CEO view's Strategy card.');
+      if (items.some(prompt)) out.implications.push('No competitor prices are recorded yet, so this is based only on how many customers you serve. Add competitors in the Strategy card of the CEO view.');
       out.implications.push('Cost leaders need the lowest costs, not just low prices. Differentiators need a reason customers can see and will pay for. A niche needs you to know those customers better than anyone.');
       break;
     }
