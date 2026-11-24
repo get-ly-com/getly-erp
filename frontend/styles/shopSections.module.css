@@ -84,3 +84,6 @@
 .cta { justify-items: center; text-align: center; padding: clamp(24px, 5cqi, 48px) 16px; border-radius: var(--r-lg); background: var(--accent-soft, var(--sunken)); }
 .cta p { margin: 0; color: var(--text-2); max-width: 56ch; }
 .cta button { min-height: 44px; padding: 0 22px; }
+/* Ways to pay (PayMethods, migration 1514) */
+.payBadges { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 2px; padding: 0; list-style: none; }
+.payBadge { display: inline-flex; align-items: center; padding: 2px 8px; border: 1px solid var(--border); border-radius: 999px; background: var(--sunken); font-size: 12.5px; font-weight: 600; color: var(--text); }
