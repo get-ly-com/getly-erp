@@ -2,6 +2,7 @@ import { ChangeEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
+import Modal from '@/components/Modal';
 import ShopNav, { amount } from '@/components/ShopNav';
 import { SkeletonTable } from '@/components/Skeleton';
 import Stat from '@/components/ui/Stat';
@@ -14,6 +15,8 @@ import s from '@/styles/shop.module.css';
 // payment gateway (Stripe, Adyen, Checkout.com, Tap, PayPal and others all export CSV), drop it here, and each line is
 // matched to an online order: by the gateway reference, then an order number in the text, then the same amount
 // paid within 10 days. You see the fees you paid, what is matched and what still needs a look. Rules only.
+// Posting (commerce.post_payout, migration 1516): one journal entry per payout from matched lines only. Debit the
+// bank for the net, debit Payment Gateway Fees for the fees, credit the online payment account for the gross.
 
 type Row = { date: string; reference: string; description: string; gross: string; fee: string; net: string };
 
@@ -67,11 +70,18 @@ function PayoutsApp() {
   const [batch, setBatch] = useState('');
   const [view, setView] = useState<'all' | 'unmatched'>('all');
   const [problem, setProblem] = useState('');
+  const [books, setBooks] = useState<any>(null);
+  const [posting, setPosting] = useState<any>(null);
   const { busy, run } = useSubmit();
+  const isAdmin = !!account?.isManager;
 
+  const loadBooks = useCallback(async () => {
+    try { setBooks(await rpc('commerce', 'payout_postings_report')); } catch { setBooks(null); }
+  }, []);
   const load = useCallback(async () => {
     try { setReport(await rpc('commerce', 'payout_report')); setError(''); } catch (err: any) { setError(err.message); }
-  }, []);
+    loadBooks();
+  }, [loadBooks]);
   useEffect(() => { load(); }, [load]);
 
   const read = async (e: ChangeEvent<HTMLInputElement>) => {
@@ -103,10 +113,23 @@ function PayoutsApp() {
       const r = await rpc('commerce', 'import_payout', { p_batch: batch, p_rows: rows });
       setReport(r);
       setRows(null);
+      loadBooks();
       const b = (r.batches || []).find((x: any) => x.batch === batch);
       toast.success('Payout matched', { detail: b ? `${b.matched} of ${b.lines} lines matched to orders` : undefined });
     } catch (err: any) { setProblem(err.message); }
   });
+
+  const undo = (b: any) => {
+    if (!window.confirm(`Undo the posting of ${b.batch}? A reversing entry cancels out entry #${b.entry_number}, and you can post the payout again.`)) return;
+    return run(async () => {
+      setProblem('');
+      try {
+        const r = await rpc('commerce', 'unpost_payout', { p_batch: b.batch });
+        toast.success('Posting undone', { detail: r?.entry_number ? `Entry #${r.entry_number} reverses it` : undefined });
+        loadBooks();
+      } catch (err: any) { setProblem(err.message); }
+    });
+  };
 
   const lines: any[] = report?.lines || [];
   const shown = useMemo(() => (view === 'unmatched' ? lines.filter((l) => !l.order_id) : lines), [lines, view]);
@@ -184,6 +207,39 @@ function PayoutsApp() {
           </section>
         </>
       )}
+      {books && (books.batches || []).length > 0 && (
+        <section className="card" aria-labelledby="po-books">
+          <h2 id="po-books" className={s.title}>Post to the books</h2>
+          <p className="muted small">Each payout posts one journal entry from its matched lines: the net to your bank, the fees to {books.fee_account?.code} {books.fee_account?.name}, and the gross out of {books.online_account ? `${books.online_account.code} ${books.online_account.name}` : 'your online payment account'}.</p>
+          {!books.online_account && <p className="small" style={{ color: 'var(--warn)' }}>Choose the account online card payments go into, in Accounting settings, before you post payouts.</p>}
+          <div className="table-wrap">
+            <table>
+              <thead><tr><th>Payout</th><th className="num">Matched</th><th className="num">Gross</th><th className="num">Fees</th><th className="num">Net</th><th>Books</th></tr></thead>
+              <tbody>
+                {books.batches.map((b: any) => (
+                  <tr key={b.batch}>
+                    <td className="wrap">{b.batch}{b.paid_on && <div className="muted small">{b.paid_on}</div>}</td>
+                    <td className="num">{b.matched}</td>
+                    <td className="num">{amount(b.gross)}</td>
+                    <td className="num">{Number(b.fee) ? `−${amount(b.fee)}` : '—'}</td>
+                    <td className="num">{amount(Number(b.gross) - Number(b.fee))}</td>
+                    <td>
+                      {b.live ? (
+                        <span><a className="badge paid" href={`/dashboard/accounting/journal?q=${b.entry_number}`} title="Open the journal entry">Posted #{b.entry_number}</a>
+                          {isAdmin && <button type="button" className="small" style={{ marginLeft: 8 }} disabled={busy} onClick={() => undo(b)}>Undo</button>}</span>
+                      ) : isAdmin ? (
+                        <button type="button" className="small primary" disabled={busy || !b.matched || !books.online_account} onClick={() => { setProblem(''); setPosting(b); }}>Post to the books</button>
+                      ) : <span className="muted small">{b.matched ? 'Not posted' : 'Nothing matched'}</span>}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {!isAdmin && <p className="muted small">Only an owner or admin can post payouts to the books.</p>}
+        </section>
+      )}
+      {posting && books && <PostPayout batch={posting} books={books} onClose={() => setPosting(null)} onDone={() => { setPosting(null); loadBooks(); }} />}
       {(report.unpaid_out || []).length > 0 && (
         <section className="card">
           <h2 className={s.title}>Paid by card online, not in any payout yet</h2>
@@ -191,5 +247,53 @@ function PayoutsApp() {
         </section>
       )}
     </div>
+  );
+}
+
+function PostPayout({ batch, books, onClose, onDone }: { batch: any; books: any; onClose: () => void; onDone: () => void }) {
+  const banks: any[] = books.banks || [];
+  const [bank, setBank] = useState<string>(books.default_bank || banks[0]?.id || '');
+  const [problem, setProblem] = useState('');
+  const { busy, run } = useSubmit();
+  const gross = Number(batch.gross);
+  const fee = Number(batch.fee);
+  const net = gross - fee;
+  const bankAccount = banks.find((a) => a.id === bank);
+  const label = (a: any) => (a ? `${a.code} ${a.name}` : '—');
+  const post = () => run(async () => {
+    setProblem('');
+    try {
+      const r = await rpc('commerce', 'post_payout', { p_batch: batch.batch, p_account: bank || null });
+      toast.success('Payout posted to the books', { detail: `Journal entry #${r.entry_number}` });
+      onDone();
+    } catch (err: any) { setProblem(err.message); }
+  });
+  return (
+    <Modal title={`Post ${batch.batch} to the books`} onClose={onClose}>
+      <div className="stack">
+        <p className="muted small">{batch.matched} matched {batch.matched === 1 ? 'line posts' : 'lines post'} as one journal entry dated {batch.paid_on || 'today'}. Lines that are not matched stay out.</p>
+        <label>Bank account the payout arrived in
+          <select value={bank} onChange={(e) => setBank(e.target.value)}>
+            {banks.length === 0 && <option value="">No bank accounts yet</option>}
+            {banks.map((a) => <option key={a.id} value={a.id}>{label(a)}</option>)}
+          </select>
+        </label>
+        <div className="table-wrap">
+          <table>
+            <thead><tr><th>Account</th><th className="num">Debit</th><th className="num">Credit</th></tr></thead>
+            <tbody>
+              <tr><td>{label(bankAccount)}</td><td className="num">{net > 0 ? amount(net) : '—'}</td><td className="num">{net < 0 ? amount(-net) : '—'}</td></tr>
+              {fee > 0 && <tr><td>{label(books.fee_account)}</td><td className="num">{amount(fee)}</td><td className="num">{'—'}</td></tr>}
+              <tr><td>{label(books.online_account)}</td><td className="num">{'—'}</td><td className="num">{amount(gross)}</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ErrorNotice message={problem} />
+        <div className="form-actions">
+          <button className="primary" disabled={busy || !bank} onClick={post}>{busy ? 'Posting…' : 'Post to the books'}</button>
+          <button type="button" onClick={onClose}>Cancel</button>
+        </div>
+      </div>
+    </Modal>
   );
 }
