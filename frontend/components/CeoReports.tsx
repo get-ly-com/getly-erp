@@ -26,7 +26,7 @@ const cell = (v: any, type: ReportCol['type'], base: string) => {
   if (v === null || v === undefined || v === '') return '—';
   if (type === 'money') return money(v, base);
   if (type === 'pct') return `${v}%`;
-  if (type === 'num') return typeof v === 'number' ? v.toLocaleString() : String(v);
+  if (type === 'num' || (type as string) === 'number') return typeof v === 'number' ? v.toLocaleString() : (v !== '' && !isNaN(Number(v)) ? Number(v).toLocaleString() : String(v));
   if (type === 'month') return monthLabel(String(v), true);
   if (type === 'date') return new Date(String(v)).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
   return String(v);
