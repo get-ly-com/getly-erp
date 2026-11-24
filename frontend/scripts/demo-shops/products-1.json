@@ -1,0 +1,276 @@
+{
+  "womenswear": {
+    "hero_photo": "women clothing boutique rail",
+    "products": [
+      { "collection": "New in", "name": "Linen Wrap Midi Dress in Sage", "price": 89.00, "description": "A relaxed wrap dress in washed linen with a tie waist and flutter sleeves, made in a small run for the new season.", "subscribe": false, "preorder": true, "photo": "sage linen dress" },
+      { "collection": "Dresses", "name": "Floral Tea Dress with Puff Sleeves", "price": 74.50, "description": "A light viscose tea dress with a ditsy floral print, button front and a gently flared skirt.", "subscribe": false, "preorder": false, "photo": "floral tea dress" },
+      { "collection": "Tops and blouses", "name": "Cotton Poplin Blouse with Ruffle Collar", "price": 48.00, "description": "Crisp white cotton blouse with a soft ruffle collar and pearl buttons, easy to dress up or down.", "subscribe": false, "preorder": false, "photo": "white ruffle blouse" },
+      { "collection": "Knitwear", "name": "Chunky Cable Knit Cardigan", "price": 82.00, "description": "An oversized cardigan in a soft wool blend with classic cable panels and horn style buttons.", "subscribe": false, "preorder": false, "photo": "cream cable cardigan" },
+      { "collection": "Trousers and skirts", "name": "Pleated Satin Midi Skirt", "price": 58.00, "description": "A fluid satin skirt with fine pleats and an elastic waist that moves beautifully as you walk.", "subscribe": false, "preorder": false, "photo": "pleated satin skirt" },
+      { "collection": "The edit", "name": "Tailored Wide Leg Trousers in Camel", "price": 69.00, "description": "High waisted wide leg trousers with pressed creases, picked by our stylist as this month's wardrobe staple.", "subscribe": false, "preorder": false, "photo": "camel wide trousers" }
+    ]
+  },
+  "menswear": {
+    "hero_photo": "menswear shop interior",
+    "products": [
+      { "collection": "New in", "name": "Brushed Flannel Overshirt", "price": 72.00, "description": "A heavyweight check flannel overshirt with chest pockets, ideal for layering through autumn.", "subscribe": false, "preorder": false, "photo": "flannel overshirt folded" },
+      { "collection": "Shirts", "name": "Oxford Button Down Shirt in Pale Blue", "price": 54.00, "description": "A classic Oxford cotton shirt with a button down collar and a relaxed regular fit.", "subscribe": false, "preorder": false, "photo": "blue oxford shirt" },
+      { "collection": "T-shirts and polos", "name": "Pique Cotton Polo in Navy", "price": 38.00, "description": "A soft pique polo with a ribbed collar and two button placket for easy everyday wear.", "subscribe": false, "preorder": false, "photo": "navy polo shirt" },
+      { "collection": "Trousers and chinos", "name": "Slim Stretch Chinos in Stone", "price": 59.00, "description": "Slim fit chinos in a cotton twill with a touch of stretch for comfort all day.", "subscribe": false, "preorder": false, "photo": "stone chino trousers" },
+      { "collection": "Jackets and coats", "name": "Waxed Cotton Field Jacket", "price": 165.00, "description": "A waxed cotton jacket with a corduroy collar, four utility pockets and a tartan lining.", "subscribe": false, "preorder": false, "photo": "waxed field jacket" },
+      { "collection": "Essentials", "name": "Merino Crew Neck Jumper", "price": 85.00, "description": "A fine gauge merino jumper that layers neatly under a jacket or over a shirt.", "subscribe": false, "preorder": false, "photo": "grey merino jumper" }
+    ]
+  },
+  "kidswear": {
+    "hero_photo": "children clothes hanging rail",
+    "products": [
+      { "collection": "Baby", "name": "Organic Cotton Sleepsuit Set of Two", "price": 28.00, "description": "Two soft organic cotton sleepsuits with popper fastenings and a gentle star print.", "subscribe": false, "preorder": false, "photo": "baby sleepsuit folded" },
+      { "collection": "Toddler", "name": "Corduroy Dungarees in Mustard", "price": 32.00, "description": "Cosy cord dungarees with adjustable straps and a roomy front pocket for little treasures.", "subscribe": false, "preorder": false, "photo": "toddler corduroy dungarees" },
+      { "collection": "Girls", "name": "Rainbow Stripe Knit Dress", "price": 34.50, "description": "A cheerful striped knit dress with long sleeves and a twirly skirt.", "subscribe": false, "preorder": false, "photo": "girls striped dress" },
+      { "collection": "Boys", "name": "Dinosaur Print Hoodie", "price": 29.00, "description": "A brushed fleece hoodie with an all over dinosaur print and a handy kangaroo pocket.", "subscribe": false, "preorder": false, "photo": "kids dinosaur hoodie" },
+      { "collection": "School essentials", "name": "Easy Iron School Shirts Pack of Three", "price": 22.00, "description": "Three white short sleeve school shirts in an easy care cotton blend.", "subscribe": false, "preorder": false, "photo": "white school shirts" },
+      { "collection": "Gifts", "name": "Knitted Bunny Comforter", "price": 19.50, "description": "A small hand knitted bunny with long floppy ears, wrapped and ready to give.", "subscribe": false, "preorder": false, "photo": "knitted bunny toy" }
+    ]
+  },
+  "modest-fashion": {
+    "hero_photo": "abaya boutique display",
+    "products": [
+      { "collection": "New abayas", "name": "Pleated Sleeve Crepe Abaya in Mocha", "price": 129.00, "description": "A flowing crepe abaya with pleated cuffs and a matching belt, made to order in your length.", "subscribe": false, "preorder": true, "photo": "brown crepe abaya" },
+      { "collection": "Everyday abayas", "name": "Classic Open Front Abaya in Black", "price": 79.00, "description": "A lightweight open front abaya in soft nida fabric for easy everyday wear.", "subscribe": false, "preorder": false, "photo": "black open abaya" },
+      { "collection": "Occasion wear", "name": "Embroidered Chiffon Maxi Gown", "price": 165.00, "description": "A full length chiffon gown with tonal embroidery on the bodice and long sleeves.", "subscribe": false, "preorder": false, "photo": "embroidered chiffon gown" },
+      { "collection": "Kaftans and jalabiyas", "name": "Printed Cotton Jalabiya", "price": 64.00, "description": "A breezy cotton jalabiya with a block print neckline, made for relaxed days at home.", "subscribe": false, "preorder": false, "photo": "printed cotton kaftan" },
+      { "collection": "Hijabs and shaylas", "name": "Jersey Hijab in Dusty Rose", "price": 16.00, "description": "A soft stretch jersey hijab that stays in place without pins and drapes easily.", "subscribe": false, "preorder": false, "photo": "pink jersey hijab" },
+      { "collection": "Eid collection", "name": "Beaded Kimono Abaya in Ivory", "price": 189.00, "description": "An ivory kimono abaya finished with hand placed beading along the sleeves for festive gatherings.", "subscribe": false, "preorder": false, "photo": "ivory beaded abaya" }
+    ]
+  },
+  "streetwear": {
+    "hero_photo": "streetwear store graffiti wall",
+    "products": [
+      { "collection": "Latest drop", "name": "Limited Puff Print Heavyweight Hoodie", "price": 95.00, "description": "A limited run heavyweight hoodie with raised puff print graphics, shipping when the drop lands.", "subscribe": false, "preorder": true, "photo": "black graphic hoodie" },
+      { "collection": "Hoodies", "name": "Oversized Garment Dyed Hoodie", "price": 78.00, "description": "A boxy oversized hoodie in garment dyed fleece with dropped shoulders and a double lined hood.", "subscribe": false, "preorder": false, "photo": "washed grey hoodie" },
+      { "collection": "Tees", "name": "Boxy Logo Tee in Bone", "price": 38.00, "description": "A thick cotton tee with a boxy cut and a small chest print.", "subscribe": false, "preorder": false, "photo": "cream oversized tshirt" },
+      { "collection": "Bottoms", "name": "Ripstop Cargo Pants in Olive", "price": 84.00, "description": "Relaxed ripstop cargos with six pockets and adjustable toggle hems.", "subscribe": false, "preorder": false, "photo": "olive cargo pants" },
+      { "collection": "Headwear", "name": "Washed Twill Dad Cap", "price": 28.00, "description": "An unstructured six panel cap in washed cotton twill with an adjustable strap.", "subscribe": false, "preorder": false, "photo": "washed baseball cap" },
+      { "collection": "Archive", "name": "Archive Varsity Bomber Jacket", "price": 140.00, "description": "A past season varsity bomber with chenille patches, back in small quantities.", "subscribe": false, "preorder": false, "photo": "varsity bomber jacket" }
+    ]
+  },
+  "lingerie": {
+    "hero_photo": "lingerie boutique soft tones",
+    "products": [
+      { "collection": "Bras", "name": "Lace Balconette Bra in Blush", "price": 46.00, "description": "A delicate lace balconette with underwire support and adjustable straps.", "subscribe": false, "preorder": false, "photo": "blush lace bra" },
+      { "collection": "Briefs", "name": "Seamless High Waist Briefs", "price": 18.00, "description": "Smooth high waist briefs with bonded edges that sit invisibly under clothes.", "subscribe": false, "preorder": false, "photo": "nude seamless briefs" },
+      { "collection": "Sets", "name": "Mesh and Lace Bralette Set", "price": 58.00, "description": "A soft non wired bralette and matching brief in sheer mesh with scalloped lace trims.", "subscribe": false, "preorder": false, "photo": "black lace bralette" },
+      { "collection": "Sleepwear", "name": "Silky Satin Pyjama Set", "price": 64.00, "description": "A button through satin pyjama shirt and wide leg trousers with contrast piping.", "subscribe": false, "preorder": false, "photo": "satin pyjama set" },
+      { "collection": "Loungewear", "name": "Ribbed Modal Lounge Set", "price": 52.00, "description": "A long sleeve ribbed top and matching joggers in soft modal for slow mornings.", "subscribe": false, "preorder": false, "photo": "ribbed lounge set" },
+      { "collection": "Gifts", "name": "Silk Eye Mask and Scrunchie Gift Box", "price": 32.00, "description": "A mulberry silk eye mask paired with two silk scrunchies in a keepsake box.", "subscribe": false, "preorder": false, "photo": "silk eye mask" }
+    ]
+  },
+  "activewear": {
+    "hero_photo": "activewear flat lay gym",
+    "products": [
+      { "collection": "Leggings", "name": "High Rise Sculpt Leggings in Forest", "price": 62.00, "description": "Buttery soft high rise leggings with a wide waistband and a hidden key pocket.", "subscribe": false, "preorder": false, "photo": "green workout leggings" },
+      { "collection": "Sports bras", "name": "Cross Back Medium Support Bra", "price": 42.00, "description": "A cross back sports bra with removable pads and a soft brushed underband.", "subscribe": false, "preorder": false, "photo": "sports bra flat lay" },
+      { "collection": "Tops and tanks", "name": "Breathable Mesh Racer Tank", "price": 34.00, "description": "A lightweight racerback tank with mesh panels that keeps air moving during training.", "subscribe": false, "preorder": false, "photo": "white athletic tank" },
+      { "collection": "Shorts", "name": "Two in One Running Shorts", "price": 39.00, "description": "Running shorts with a built in liner short and a zipped back pocket.", "subscribe": false, "preorder": false, "photo": "black running shorts" },
+      { "collection": "Outer layers", "name": "Packable Windbreaker Jacket", "price": 78.00, "description": "A light water resistant windbreaker that folds into its own pocket.", "subscribe": false, "preorder": false, "photo": "packable windbreaker jacket" },
+      { "collection": "Yoga essentials", "name": "Natural Cork Yoga Block", "price": 22.00, "description": "A firm cork yoga block with rounded edges for steady support in every pose.", "subscribe": false, "preorder": false, "photo": "cork yoga block" }
+    ]
+  },
+  "shoes": {
+    "hero_photo": "shoe store shelves",
+    "products": [
+      { "collection": "New in", "name": "Suede Penny Loafers in Tan", "price": 119.00, "description": "Soft suede loafers with a classic penny strap and a cushioned leather footbed.", "subscribe": false, "preorder": false, "photo": "tan suede loafers" },
+      { "collection": "Trainers", "name": "Retro Low Top Leather Trainers", "price": 95.00, "description": "Clean white leather trainers with a gum sole and a padded collar.", "subscribe": false, "preorder": false, "photo": "white leather sneakers" },
+      { "collection": "Boots", "name": "Chelsea Boots in Dark Brown Leather", "price": 145.00, "description": "Pull on Chelsea boots with elastic side panels and a sturdy stacked heel.", "subscribe": false, "preorder": false, "photo": "brown chelsea boots" },
+      { "collection": "Sandals", "name": "Woven Leather Slide Sandals", "price": 58.00, "description": "Hand woven leather slides on a contoured sole, made for warm days.", "subscribe": false, "preorder": false, "photo": "woven leather sandals" },
+      { "collection": "Smart shoes", "name": "Polished Oxford Brogues in Black", "price": 135.00, "description": "Leather Oxford brogues with traditional punch detailing and a leather sole.", "subscribe": false, "preorder": false, "photo": "black oxford brogues" },
+      { "collection": "Kids", "name": "Kids Canvas Rip Tape Trainers", "price": 34.00, "description": "Easy on canvas trainers with rip tape straps and a flexible rubber sole.", "subscribe": false, "preorder": false, "photo": "kids canvas sneakers" }
+    ]
+  },
+  "bags": {
+    "hero_photo": "leather bags shop display",
+    "products": [
+      { "collection": "Handbags", "name": "Structured Top Handle Bag in Cognac", "price": 168.00, "description": "A structured leather handbag with a top handle and detachable shoulder strap.", "subscribe": false, "preorder": false, "photo": "cognac leather handbag" },
+      { "collection": "Totes", "name": "Heavy Canvas Market Tote", "price": 45.00, "description": "A roomy canvas tote with leather handles and an inside zip pocket.", "subscribe": false, "preorder": false, "photo": "canvas tote bag" },
+      { "collection": "Crossbody bags", "name": "Small Saddle Crossbody in Olive", "price": 98.00, "description": "A compact saddle shape crossbody with an adjustable strap and magnetic flap.", "subscribe": false, "preorder": false, "photo": "olive crossbody bag" },
+      { "collection": "Wallets and purses", "name": "Zip Around Pebble Leather Purse", "price": 54.00, "description": "A pebble leather purse with twelve card slots and a zipped coin section.", "subscribe": false, "preorder": false, "photo": "leather zip purse" },
+      { "collection": "Work bags", "name": "Handmade Leather Laptop Briefcase", "price": 245.00, "description": "A full grain leather briefcase cut and stitched to order in our workshop, with a padded laptop sleeve.", "subscribe": false, "preorder": true, "photo": "leather laptop briefcase" },
+      { "collection": "Small leather goods", "name": "Slim Leather Card Holder", "price": 29.00, "description": "A slim card holder with four slots and a central pocket for folded notes.", "subscribe": false, "preorder": false, "photo": "leather card holder" }
+    ]
+  },
+  "jewellery": {
+    "hero_photo": "fine jewellery display tray",
+    "products": [
+      { "collection": "Rings", "name": "Sterling Silver Stacking Ring Trio", "price": 48.00, "description": "Three slim sterling silver bands in polished, hammered and twisted finishes.", "subscribe": false, "preorder": false, "photo": "silver stacking rings" },
+      { "collection": "Necklaces", "name": "Gold Vermeil Pearl Pendant", "price": 72.00, "description": "A single freshwater pearl on a fine gold vermeil chain with an adjustable length.", "subscribe": false, "preorder": false, "photo": "pearl pendant necklace" },
+      { "collection": "Earrings", "name": "Mini Gold Hoop Earrings", "price": 39.00, "description": "Small chunky hoops in gold plated sterling silver with a hinged click fastening.", "subscribe": false, "preorder": false, "photo": "gold hoop earrings" },
+      { "collection": "Bracelets", "name": "Beaded Gemstone Bracelet in Amethyst", "price": 34.00, "description": "Polished amethyst beads on a stretch cord with a single gold accent bead.", "subscribe": false, "preorder": false, "photo": "amethyst beaded bracelet" },
+      { "collection": "Gifts", "name": "Birthstone Charm Necklace", "price": 58.00, "description": "A dainty chain with a tiny birthstone charm, gift wrapped in a velvet pouch.", "subscribe": false, "preorder": false, "photo": "birthstone charm necklace" },
+      { "collection": "Engraved pieces", "name": "Hand Engraved Signet Ring", "price": 135.00, "description": "A solid silver signet ring hand engraved with your initials, made to order in five days.", "subscribe": false, "preorder": true, "photo": "engraved signet ring" }
+    ]
+  },
+  "watches": {
+    "hero_photo": "watch shop display case",
+    "products": [
+      { "collection": "Men's watches", "name": "Field Watch with Canvas Strap", "price": 149.00, "description": "A 40mm steel field watch with a clear Arabic numeral dial and an olive canvas strap.", "subscribe": false, "preorder": false, "photo": "field watch canvas" },
+      { "collection": "Women's watches", "name": "Petite Mesh Bracelet Watch in Rose", "price": 129.00, "description": "A slim 30mm watch with a mother of pearl dial on a fine rose tone mesh bracelet.", "subscribe": false, "preorder": false, "photo": "rose mesh watch" },
+      { "collection": "Automatic", "name": "Automatic Dress Watch with Open Heart", "price": 295.00, "description": "A self winding dress watch with an open heart window showing the balance wheel.", "subscribe": false, "preorder": false, "photo": "automatic dress watch" },
+      { "collection": "Smart and sport", "name": "Digital Sport Watch in Black", "price": 69.00, "description": "A lightweight digital watch with stopwatch, alarm, backlight and water resistance to 100m.", "subscribe": false, "preorder": false, "photo": "black digital watch" },
+      { "collection": "Straps", "name": "Quick Release Leather Strap 20mm", "price": 35.00, "description": "A vegetable tanned leather strap with quick release pins for tool free swaps.", "subscribe": false, "preorder": false, "photo": "leather watch strap" },
+      { "collection": "Limited editions", "name": "Numbered Diver Edition of 250", "price": 450.00, "description": "A numbered run of 250 steel divers with a gradient blue dial, shipping next month.", "subscribe": false, "preorder": true, "photo": "blue dial diver" }
+    ]
+  },
+  "eyewear": {
+    "hero_photo": "eyewear store frames wall",
+    "products": [
+      { "collection": "Sunglasses", "name": "Tortoiseshell Round Sunglasses", "price": 89.00, "description": "Round acetate sunglasses in classic tortoiseshell with tinted lenses.", "subscribe": false, "preorder": false, "photo": "tortoiseshell sunglasses" },
+      { "collection": "Optical frames", "name": "Thin Metal Panto Frames in Gold", "price": 115.00, "description": "Lightweight metal frames with a softly rounded shape and adjustable nose pads.", "subscribe": false, "preorder": false, "photo": "gold eyeglass frames" },
+      { "collection": "Blue light glasses", "name": "Clear Square Screen Glasses", "price": 49.00, "description": "Square clear frames with blue light filtering lenses for long days at the screen.", "subscribe": false, "preorder": false, "photo": "clear square glasses" },
+      { "collection": "Kids", "name": "Flexible Kids Frames in Teal", "price": 59.00, "description": "Bendable frames with spring hinges built to keep up with busy kids.", "subscribe": false, "preorder": false, "photo": "kids eyeglasses teal" },
+      { "collection": "Cases and accessories", "name": "Hard Shell Glasses Case with Cloth", "price": 18.00, "description": "A sturdy clamshell case lined in felt, with a matching microfibre cleaning cloth.", "subscribe": false, "preorder": false, "photo": "glasses case cloth" }
+    ]
+  },
+  "accessories": {
+    "hero_photo": "fashion accessories flat lay",
+    "products": [
+      { "collection": "Hats and caps", "name": "Wool Felt Fedora in Charcoal", "price": 58.00, "description": "A classic wool felt fedora with a grosgrain band and a mid width brim.", "subscribe": false, "preorder": false, "photo": "charcoal felt fedora" },
+      { "collection": "Scarves", "name": "Lambswool Check Scarf", "price": 45.00, "description": "A soft brushed lambswool scarf in a heritage check with fringed ends.", "subscribe": false, "preorder": false, "photo": "check wool scarf" },
+      { "collection": "Gloves", "name": "Cashmere Lined Leather Gloves", "price": 62.00, "description": "Supple leather gloves lined in cashmere blend for warm hands all winter.", "subscribe": false, "preorder": false, "photo": "brown leather gloves" },
+      { "collection": "Belts", "name": "Braided Leather Belt in Tan", "price": 39.00, "description": "A woven leather belt with a brushed brass buckle that fits any hole.", "subscribe": false, "preorder": false, "photo": "braided leather belt" },
+      { "collection": "Hair accessories", "name": "Tortoiseshell Claw Clip Set", "price": 16.00, "description": "Two sturdy claw clips in tortoiseshell and cream for quick easy updos.", "subscribe": false, "preorder": false, "photo": "tortoiseshell claw clip" },
+      { "collection": "Gift ideas", "name": "Silk Twill Square Scarf", "price": 68.00, "description": "A printed silk twill square with hand rolled edges, boxed for gifting.", "subscribe": false, "preorder": false, "photo": "silk square scarf" }
+    ]
+  },
+  "vintage": {
+    "hero_photo": "vintage clothing store racks",
+    "products": [
+      { "collection": "Just in", "name": "1970s Suede Fringe Jacket", "price": 120.00, "description": "A genuine seventies suede jacket with long fringing, cleaned and checked by hand.", "subscribe": false, "preorder": false, "photo": "suede fringe jacket" },
+      { "collection": "Denim", "name": "1990s High Waist Mom Jeans", "price": 55.00, "description": "Pre loved high waist jeans in a mid wash with a tapered leg and natural fading.", "subscribe": false, "preorder": false, "photo": "vintage mom jeans" },
+      { "collection": "Jackets", "name": "Vintage Corduroy Trucker Jacket", "price": 68.00, "description": "A worn in cord trucker jacket with a sherpa collar and a lovely soft hand.", "subscribe": false, "preorder": false, "photo": "corduroy trucker jacket" },
+      { "collection": "Knitwear", "name": "Hand Knit Fair Isle Jumper", "price": 48.00, "description": "A one of a kind hand knitted Fair Isle jumper in warm earthy tones.", "subscribe": false, "preorder": false, "photo": "fair isle jumper" },
+      { "collection": "Dresses", "name": "1960s Mod Shift Dress", "price": 72.00, "description": "A sixties shift dress in a bold geometric print, in excellent vintage condition.", "subscribe": false, "preorder": false, "photo": "vintage mod dress" },
+      { "collection": "Accessories", "name": "Vintage Leather Satchel", "price": 58.00, "description": "An old school leather satchel with buckle straps and a rich aged patina.", "subscribe": false, "preorder": false, "photo": "vintage leather satchel" }
+    ]
+  },
+  "bridal": {
+    "hero_photo": "bridal boutique gowns",
+    "products": [
+      { "collection": "Wedding dresses", "name": "Lace A Line Wedding Gown", "price": 1450.00, "description": "An A line gown with floral lace sleeves and a chapel train, made to your measurements.", "subscribe": false, "preorder": true, "photo": "lace wedding gown" },
+      { "collection": "Bridesmaids", "name": "Chiffon Cowl Neck Bridesmaid Dress", "price": 145.00, "description": "A floor length chiffon dress with a soft cowl neck, available in twelve shades.", "subscribe": false, "preorder": false, "photo": "sage bridesmaid dress" },
+      { "collection": "Mother of the bride", "name": "Beaded Jacket and Dress Set", "price": 295.00, "description": "A sleeveless midi dress paired with a light beaded jacket in champagne.", "subscribe": false, "preorder": false, "photo": "champagne dress jacket" },
+      { "collection": "Evening gowns", "name": "Satin Column Evening Gown", "price": 320.00, "description": "A sleek satin column gown with a square neckline and a back slit.", "subscribe": false, "preorder": false, "photo": "satin evening gown" },
+      { "collection": "Veils and accessories", "name": "Cathedral Length Tulle Veil", "price": 165.00, "description": "A soft ivory tulle veil with a finished edge and a discreet comb.", "subscribe": false, "preorder": false, "photo": "tulle bridal veil" },
+      { "collection": "Party dresses", "name": "Sequin Mini Dress for the After Party", "price": 128.00, "description": "A shimmering sequin mini dress with thin straps for dancing late into the night.", "subscribe": false, "preorder": false, "photo": "white sequin dress" }
+    ]
+  },
+  "tailoring": {
+    "hero_photo": "tailor workshop fabric rolls",
+    "products": [
+      { "collection": "Suits", "name": "Made to Measure Wool Two Piece Suit", "price": 795.00, "description": "A two piece suit in fine worsted wool, cut to your measurements over two fittings.", "subscribe": false, "preorder": true, "photo": "navy wool suit" },
+      { "collection": "Shirts", "name": "Custom Poplin Dress Shirt", "price": 110.00, "description": "A crisp cotton poplin shirt with your choice of collar and cuff styles.", "subscribe": false, "preorder": false, "photo": "white dress shirt" },
+      { "collection": "Trousers", "name": "Flannel Pleated Trousers in Grey", "price": 165.00, "description": "Single pleat trousers in soft grey flannel with side adjusters.", "subscribe": false, "preorder": false, "photo": "grey flannel trousers" },
+      { "collection": "Blazers", "name": "Unstructured Linen Blazer", "price": 285.00, "description": "A soft shouldered linen blazer with patch pockets, perfect for warm weather.", "subscribe": false, "preorder": false, "photo": "linen blazer beige" },
+      { "collection": "Wedding tailoring", "name": "Three Piece Morning Suit", "price": 950.00, "description": "A classic morning coat, waistcoat and striped trousers tailored for the big day.", "subscribe": false, "preorder": false, "photo": "morning suit tailcoat" },
+      { "collection": "Fabrics", "name": "Super 120s Wool Cloth per Metre", "price": 48.00, "description": "Fine Super 120s worsted wool sold by the metre in navy, charcoal and mid grey.", "subscribe": false, "preorder": false, "photo": "wool suiting fabric" }
+    ]
+  },
+  "swimwear": {
+    "hero_photo": "swimwear beach poolside",
+    "products": [
+      { "collection": "Swimsuits", "name": "Square Neck Ribbed Swimsuit", "price": 72.00, "description": "A ribbed one piece with a square neckline and a low scooped back.", "subscribe": false, "preorder": false, "photo": "ribbed one piece swimsuit" },
+      { "collection": "Bikinis", "name": "Triangle Bikini in Terracotta", "price": 64.00, "description": "A classic triangle bikini top and tie side bottoms in a warm terracotta tone.", "subscribe": false, "preorder": false, "photo": "terracotta bikini" },
+      { "collection": "Mix and match", "name": "High Waist Bikini Bottoms", "price": 32.00, "description": "Full coverage high waist bottoms that pair with any top in the range.", "subscribe": false, "preorder": false, "photo": "high waist bikini bottoms" },
+      { "collection": "Cover-ups", "name": "Crinkle Cotton Beach Kaftan", "price": 48.00, "description": "A light crinkle cotton kaftan with tassel ties that slips over swimwear.", "subscribe": false, "preorder": false, "photo": "white beach kaftan" },
+      { "collection": "Men's swim shorts", "name": "Quick Dry Palm Print Swim Shorts", "price": 45.00, "description": "Mid length swim shorts in a quick dry fabric with a mesh lining and drawcord.", "subscribe": false, "preorder": false, "photo": "palm print swim shorts" },
+      { "collection": "Kids swim", "name": "Kids Long Sleeve Swim Top", "price": 26.00, "description": "A long sleeve swim top in stretchy fabric with a bright wave print.", "subscribe": false, "preorder": false, "photo": "kids swim top" }
+    ]
+  },
+  "basics": {
+    "hero_photo": "folded cotton basics stack",
+    "products": [
+      { "collection": "Socks", "name": "Cushioned Cotton Crew Socks Pack of Five", "price": 18.00, "description": "Five pairs of soft combed cotton crew socks with a cushioned sole.", "subscribe": true, "preorder": false, "photo": "cotton crew socks" },
+      { "collection": "Underwear", "name": "Stretch Cotton Boxer Briefs Pack of Three", "price": 32.00, "description": "Three pairs of breathable boxer briefs with a soft covered waistband.", "subscribe": false, "preorder": false, "photo": "boxer briefs folded" },
+      { "collection": "T-shirts", "name": "Heavyweight Crew Neck Tee in White", "price": 24.00, "description": "A thick cotton crew neck tee that holds its shape wash after wash.", "subscribe": false, "preorder": false, "photo": "white cotton tshirt" },
+      { "collection": "Vests", "name": "Ribbed Cotton Vest in Black", "price": 15.00, "description": "A fine ribbed vest top in stretch cotton for layering or wearing alone.", "subscribe": false, "preorder": false, "photo": "black ribbed vest" },
+      { "collection": "Multipacks", "name": "Everyday Tee Multipack of Three", "price": 54.00, "description": "Three crew neck tees in white, grey and navy, priced lower as a set.", "subscribe": false, "preorder": false, "photo": "folded tshirt stack" },
+      { "collection": "Refill plans", "name": "Quarterly Sock and Brief Refill Box", "price": 39.00, "description": "Fresh socks and briefs delivered every three months in your sizes.", "subscribe": true, "preorder": false, "photo": "socks underwear box" }
+    ]
+  },
+  "makeup": {
+    "hero_photo": "makeup products vanity flat lay",
+    "products": [
+      { "collection": "Face", "name": "Lightweight Skin Tint in Warm Beige", "price": 32.00, "description": "A sheer, buildable skin tint with a natural dewy finish for everyday wear.", "subscribe": true, "preorder": false, "photo": "foundation bottle beige" },
+      { "collection": "Eyes", "name": "Lengthening Mascara in Black", "price": 22.00, "description": "A lengthening mascara with a slim brush that separates and defines each lash.", "subscribe": true, "preorder": false, "photo": "black mascara tube" },
+      { "collection": "Lips", "name": "Satin Lipstick in Brick Red", "price": 24.00, "description": "A creamy satin lipstick in a warm brick red that glides on smoothly.", "subscribe": false, "preorder": false, "photo": "red lipstick swatch" },
+      { "collection": "Cheeks", "name": "Cream Blush Stick in Peach", "price": 26.00, "description": "A creamy blush stick that blends easily with fingertips for a soft flush.", "subscribe": false, "preorder": false, "photo": "peach cream blush" },
+      { "collection": "Brushes and tools", "name": "Five Piece Vegan Brush Set", "price": 38.00, "description": "Five soft synthetic brushes for face, cheeks and eyes in a roll up pouch.", "subscribe": false, "preorder": false, "photo": "makeup brush set" },
+      { "collection": "Gift sets", "name": "Limited Holiday Eyeshadow Palette", "price": 45.00, "description": "A limited edition twelve shade palette of shimmers and mattes, shipping when the season launches.", "subscribe": false, "preorder": true, "photo": "eyeshadow palette shimmer" }
+    ]
+  },
+  "skincare": {
+    "hero_photo": "skincare bottles bathroom shelf",
+    "products": [
+      { "collection": "Cleansers", "name": "Gentle Gel Cleanser 150ml", "price": 18.00, "description": "A low foam gel cleanser that lifts away makeup and leaves skin feeling soft.", "subscribe": true, "preorder": false, "photo": "gel cleanser bottle" },
+      { "collection": "Serums", "name": "Vitamin C Brightening Serum 30ml", "price": 34.00, "description": "A light daily serum with vitamin C in a dropper bottle for a fresh looking glow.", "subscribe": false, "preorder": false, "photo": "serum dropper bottle" },
+      { "collection": "Moisturisers", "name": "Daily Hydrating Cream 50ml", "price": 28.00, "description": "A rich yet fast absorbing cream that keeps skin feeling comfortable all day.", "subscribe": true, "preorder": false, "photo": "moisturiser cream jar" },
+      { "collection": "Sun care", "name": "Invisible Daily Sun Fluid SPF 50", "price": 26.00, "description": "A sheer, non greasy sun fluid that layers easily under makeup.", "subscribe": false, "preorder": false, "photo": "sunscreen tube white" },
+      { "collection": "Masks and treatments", "name": "Kaolin Clay Face Mask 75ml", "price": 22.00, "description": "A creamy kaolin clay mask for a weekly ten minute pamper.", "subscribe": false, "preorder": false, "photo": "clay face mask jar" },
+      { "collection": "Routine sets", "name": "Three Step Starter Routine Set", "price": 59.00, "description": "Cleanser, serum and moisturiser in a neat set for building a simple routine.", "subscribe": false, "preorder": false, "photo": "skincare set bottles" }
+    ]
+  },
+  "haircare": {
+    "hero_photo": "hair salon products shelf",
+    "products": [
+      { "collection": "Shampoo", "name": "Rosemary and Mint Shampoo 300ml", "price": 16.00, "description": "A fresh rosemary and mint shampoo that cleans gently and smells uplifting.", "subscribe": true, "preorder": false, "photo": "shampoo bottle green" },
+      { "collection": "Conditioner", "name": "Argan Oil Smoothing Conditioner 300ml", "price": 17.00, "description": "A creamy conditioner with argan oil that helps detangle and soften hair.", "subscribe": true, "preorder": false, "photo": "conditioner bottle amber" },
+      { "collection": "Treatments and masks", "name": "Deep Repair Hair Mask 200ml", "price": 24.00, "description": "A rich weekly hair mask with shea butter for soft, glossy lengths.", "subscribe": false, "preorder": false, "photo": "hair mask jar" },
+      { "collection": "Styling", "name": "Matte Texture Clay 75g", "price": 19.00, "description": "A light matte clay that adds texture and a flexible all day hold.", "subscribe": false, "preorder": false, "photo": "hair clay tin" },
+      { "collection": "Curly hair", "name": "Curl Defining Cream 250ml", "price": 21.00, "description": "A lightweight leave in cream that shapes and defines curls without crunch.", "subscribe": false, "preorder": false, "photo": "curl cream jar" },
+      { "collection": "Tools and brushes", "name": "Wooden Paddle Detangling Brush", "price": 26.00, "description": "A bamboo paddle brush with flexible pins that glides through wet or dry hair.", "subscribe": false, "preorder": false, "photo": "wooden paddle brush" }
+    ]
+  },
+  "fragrance": {
+    "hero_photo": "perfume bottles marble table",
+    "products": [
+      { "collection": "For her", "name": "Peony and Pear Eau de Parfum 50ml", "price": 78.00, "description": "A bright floral scent of peony and juicy pear over soft white musk.", "subscribe": false, "preorder": false, "photo": "pink perfume bottle" },
+      { "collection": "For him", "name": "Cedar and Vetiver Eau de Toilette 100ml", "price": 82.00, "description": "A dry woody fragrance with cedarwood, vetiver and a hint of black pepper.", "subscribe": false, "preorder": false, "photo": "cologne bottle wood" },
+      { "collection": "Unisex", "name": "Fig Leaf and Sea Salt Eau de Parfum", "price": 88.00, "description": "A fresh green scent of fig leaf and sea salt, a new release in a first small batch.", "subscribe": false, "preorder": true, "photo": "glass perfume bottle" },
+      { "collection": "Discovery sets", "name": "Six Scent Discovery Vial Set", "price": 28.00, "description": "Six 2ml sample vials so you can try our full range before choosing a bottle.", "subscribe": false, "preorder": false, "photo": "perfume sample vials" },
+      { "collection": "Body mists", "name": "Vanilla Coconut Body Mist 200ml", "price": 22.00, "description": "A light, sweet body mist of vanilla and coconut for an easy everyday spritz.", "subscribe": false, "preorder": false, "photo": "body mist spray" },
+      { "collection": "Gift sets", "name": "Perfume and Travel Spray Gift Box", "price": 95.00, "description": "A 50ml eau de parfum with a matching 10ml travel spray in a gift box.", "subscribe": false, "preorder": false, "photo": "perfume gift box" }
+    ]
+  },
+  "oud-bakhoor": {
+    "hero_photo": "arabian incense burner smoke",
+    "products": [
+      { "collection": "Oud oils", "name": "Aged Cambodian Oud Oil 3ml", "price": 120.00, "description": "A deep, smoky aged oud oil in a hand cut crystal vial, rich and long lasting.", "subscribe": false, "preorder": false, "photo": "oud oil vial" },
+      { "collection": "Bakhoor", "name": "Rose and Amber Bakhoor Tablets 40g", "price": 18.00, "description": "Hand pressed bakhoor tablets with notes of rose, amber and sandalwood.", "subscribe": true, "preorder": false, "photo": "bakhoor incense chips" },
+      { "collection": "Attar", "name": "White Musk Attar Roll On 12ml", "price": 24.00, "description": "A soft, clean white musk attar in a concentrated alcohol free oil.", "subscribe": false, "preorder": false, "photo": "attar roll on" },
+      { "collection": "Incense burners", "name": "Brass Mabkhara Incense Burner", "price": 45.00, "description": "A traditional brass mabkhara with a domed lid and engraved patterns.", "subscribe": false, "preorder": false, "photo": "brass incense burner" },
+      { "collection": "Home fragrance", "name": "Oud and Saffron Room Spray 250ml", "price": 28.00, "description": "A warm room spray of oud and saffron for welcoming guests at home.", "subscribe": true, "preorder": false, "photo": "room spray bottle" },
+      { "collection": "Gift sets", "name": "Oud Oil and Bakhoor Gift Chest", "price": 145.00, "description": "An oud oil, bakhoor tin and small burner presented in a wooden gift chest.", "subscribe": false, "preorder": false, "photo": "wooden perfume gift box" }
+    ]
+  },
+  "nails": {
+    "hero_photo": "nail polish bottles colourful",
+    "products": [
+      { "collection": "Nail polish", "name": "Long Wear Nail Polish in Cherry", "price": 12.00, "description": "A glossy cherry red polish with a wide brush for smooth even coats.", "subscribe": false, "preorder": false, "photo": "red nail polish" },
+      { "collection": "Gel colours", "name": "Soak Off Gel Colour in Nude Pink", "price": 14.50, "description": "A soft nude pink gel colour that cures under an LED lamp with a high shine.", "subscribe": false, "preorder": false, "photo": "nude gel polish" },
+      { "collection": "Base and top coats", "name": "Quick Dry Glossy Top Coat", "price": 11.00, "description": "A fast drying top coat that adds a glassy shine over any polish.", "subscribe": false, "preorder": false, "photo": "clear top coat" },
+      { "collection": "Nail care", "name": "Almond Cuticle Oil Pen", "price": 9.50, "description": "A handy click pen of almond scented cuticle oil for soft looking cuticles on the go.", "subscribe": false, "preorder": false, "photo": "cuticle oil pen" },
+      { "collection": "Tools", "name": "Glass Nail File Duo", "price": 13.00, "description": "Two etched glass nail files with a smooth finish and a protective sleeve.", "subscribe": false, "preorder": false, "photo": "glass nail file" },
+      { "collection": "Gift sets", "name": "Four Shade Pastel Polish Set", "price": 36.00, "description": "Four pastel nail polishes in lilac, mint, sky and blush in a gift box.", "subscribe": false, "preorder": false, "photo": "pastel nail polish set" }
+    ]
+  },
+  "mens-grooming": {
+    "hero_photo": "mens grooming products bathroom",
+    "products": [
+      { "collection": "Razors and blades", "name": "Stainless Safety Razor with Ten Blades", "price": 38.00, "description": "A weighted stainless steel safety razor supplied with ten double edge blades.", "subscribe": false, "preorder": false, "photo": "safety razor steel" },
+      { "collection": "Shave care", "name": "Sandalwood Shaving Cream 150ml", "price": 18.00, "description": "A rich lathering shave cream with a warm sandalwood scent.", "subscribe": true, "preorder": false, "photo": "shaving cream jar" },
+      { "collection": "Beard care", "name": "Cedarwood Beard Oil 30ml", "price": 22.00, "description": "A light beard oil with cedarwood and jojoba that leaves beards soft and tidy.", "subscribe": true, "preorder": false, "photo": "beard oil bottle" },
+      { "collection": "Skin care", "name": "Matte Daily Face Moisturiser 75ml", "price": 24.00, "description": "A non shiny moisturiser that absorbs fast and feels light on skin.", "subscribe": false, "preorder": false, "photo": "face moisturiser tube" },
+      { "collection": "Body care", "name": "Charcoal and Bergamot Body Wash 400ml", "price": 15.00, "description": "A fresh body wash with bergamot and black pepper notes in a large pump bottle.", "subscribe": false, "preorder": false, "photo": "black body wash" },
+      { "collection": "Starter kits", "name": "Beard Grooming Starter Kit", "price": 49.00, "description": "Beard oil, balm, wooden comb and boar bristle brush in a canvas wash bag.", "subscribe": false, "preorder": false, "photo": "beard grooming kit" }
+    ]
+  }
+}

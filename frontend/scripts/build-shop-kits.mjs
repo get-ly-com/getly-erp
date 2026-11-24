@@ -11,7 +11,8 @@ import { dirname, join } from 'node:path';
 const here = dirname(fileURLToPath(import.meta.url));
 const dir = join(here, 'shop-kits');
 const themes = new Set(readFileSync(join(here, '..', 'lib', 'shopThemes.ts'), 'utf8').split('`')[1].trim().split('\n').map((r) => r.split('|')[0]));
-const industries = readFileSync(join(dir, 'INDUSTRIES.txt'), 'utf8').trim().split('\n').map((l) => l.split('|'));
+// Lines may end in \r\n on Windows checkouts; trim every field
+const industries = readFileSync(join(dir, 'INDUSTRIES.txt'), 'utf8').trim().split(/\r?\n/).map((l) => l.split('|').map((x) => x.trim()));
 const EVERY = ['week:1', 'week:2', 'week:4', 'month:1', 'month:2', 'month:3'];
 
 const kits = [];
