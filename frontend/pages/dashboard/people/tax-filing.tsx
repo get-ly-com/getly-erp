@@ -36,7 +36,8 @@ function TaxFilingApp() {
   const [checklist, setChecklist] = useState<any>(null);
   const [checklistCountry, setChecklistCountry] = useState('');
   const [checklistError, setChecklistError] = useState('');
-  const [ticked, setTicked] = useState<Record<string, boolean>>({});
+  const [checklistFilingId, setChecklistFilingId] = useState('');
+  const [ticks, setTicks] = useState<Record<string, { at: string; by: string }>>({});
   const { busy, run } = useSubmit();
 
   const loadChecklist = useCallback(async (country: string) => {
@@ -44,13 +45,50 @@ function TaxFilingApp() {
       const result = await rpc('hr', 'tax_filing_checklist', { p_country: country || null });
       setChecklist(result);
       setChecklistError('');
-      setTicked({});
     } catch (err: any) {
       setChecklistError(err.message);
     }
   }, []);
 
   useEffect(() => { loadChecklist(checklistCountry); }, [loadChecklist, checklistCountry]);
+
+  const applyTicks = (rows: any[]) => {
+    const next: Record<string, { at: string; by: string }> = {};
+    (rows || []).forEach((row) => { next[`${row.group}|${row.step}`] = { at: row.at, by: row.by }; });
+    setTicks(next);
+  };
+
+  const loadTicks = useCallback(async (filingId: string) => {
+    if (!filingId) { setTicks({}); return; }
+    try {
+      applyTicks(await rpc('hr', 'filing_checklist_ticks', { p_filing_id: filingId }));
+    } catch (err: any) {
+      toast.error("Ticks didn't load", { detail: err.message });
+    }
+  }, []);
+
+  useEffect(() => { loadTicks(checklistFilingId); }, [loadTicks, checklistFilingId]);
+
+  // Start on the first filing still waiting to be filed.
+  useEffect(() => {
+    if (checklistFilingId && filings.some((f) => f.id === checklistFilingId)) return;
+    const open = filings.find((f) => OPEN_STATUSES.includes(f.status)) || filings[0];
+    setChecklistFilingId(open ? open.id : '');
+  }, [filings, checklistFilingId]);
+
+  const toggleStep = async (group: string, step: string, done: boolean) => {
+    const key = `${group}|${step}`;
+    const before = ticks;
+    const next = { ...ticks };
+    if (done) next[key] = { at: new Date().toISOString(), by: 'you' }; else delete next[key];
+    setTicks(next);
+    try {
+      applyTicks(await rpc('hr', 'filing_checklist_tick', { p_filing_id: checklistFilingId, p_group: group, p_step: step, p_done: done }));
+    } catch (err: any) {
+      setTicks(before);
+      toast.error("Couldn't save that tick", { detail: err.message });
+    }
+  };
 
   const addFiling = (event: FormEvent) => {
     event.preventDefault();
@@ -300,53 +338,96 @@ function TaxFilingApp() {
 
       <section className="card stack">
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'flex-end', justifyContent: 'space-between' }}>
-          <div>
+          <div style={{ minWidth: 0 }}>
             <h3 style={{ margin: 0 }}>Filing checklist{checklist?.country_name ? ` for ${checklist.country_name}` : ''}</h3>
             <p className="muted" style={{ margin: '0.25rem 0 0' }}>
               Built from the {checklist?.country_name || 'country'} tax pack{checklist && !checklist.verified ? ' (not yet verified, so check with a local adviser)' : ''}.
             </p>
           </div>
-          {checklist?.countries && (
-            <label style={{ minWidth: 220 }}>
-              Country
-              <select value={checklist.country} onChange={(e) => setChecklistCountry(e.target.value)}>
-                {checklist.countries.map((c: any) => <option key={c.code} value={c.code}>{c.name}</option>)}
-              </select>
-            </label>
-          )}
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
+            {filings.length > 0 && (
+              <label style={{ minWidth: 220 }}>
+                Filing
+                <select value={checklistFilingId} onChange={(e) => setChecklistFilingId(e.target.value)}>
+                  {filings.map((f: any) => (
+                    <option key={f.id} value={f.id}>{f.jurisdiction} · {taxLabel(f.tax_type)} · {f.period}</option>
+                  ))}
+                </select>
+              </label>
+            )}
+            {checklist?.countries && (
+              <label style={{ minWidth: 200 }}>
+                Country
+                <select value={checklist.country} onChange={(e) => setChecklistCountry(e.target.value)}>
+                  {checklist.countries.map((c: any) => <option key={c.code} value={c.code}>{c.name}</option>)}
+                </select>
+              </label>
+            )}
+          </div>
         </div>
+        {!checklistFilingId && (
+          <p className="muted" style={{ margin: 0 }}>
+            {canEdit ? 'Add a filing above to start ticking steps off. Ticks are saved against each filing.' : 'Steps can be ticked off once a filing is on the calendar.'}
+          </p>
+        )}
         {checklistError && <ErrorNotice title="Checklist didn't load" message={checklistError} onRetry={() => loadChecklist(checklistCountry)} />}
         {!checklist && !checklistError && <SkeletonTable rows={3} columns={3} />}
-        {checklist && (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '1rem' }}>
-            {checklist.groups.map((group: any) => {
-              const done = group.steps.filter((_: string, i: number) => ticked[`${group.key}:${i}`]).length;
-              return (
-                <div key={group.key} style={{ padding: '1rem', border: '1px solid var(--border, #e5e5e5)', borderRadius: '8px', minWidth: 0 }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem' }}>
-                    <h4 style={{ margin: 0 }}>{group.title}</h4>
-                    <span className="muted" style={{ fontSize: '0.8rem', whiteSpace: 'nowrap' }}>{done}/{group.steps.length}</span>
+        {checklist && (() => {
+          const filing = filings.find((f: any) => f.id === checklistFilingId);
+          const matches = (key: string) => {
+            switch (filing?.tax_type) {
+              case 'income': return key === 'payroll_income_tax';
+              case 'social_security': return key === 'social_security';
+              case 'sales': return key.startsWith('indirect_') || key === 'einvoicing';
+              default: return true;
+            }
+          };
+          const shown = checklist.groups.filter((g: any) => matches(g.key));
+          const groups = shown.length ? shown : checklist.groups;
+          return (
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '1rem' }}>
+              {groups.map((group: any) => {
+                const done = group.steps.filter((step: string) => ticks[`${group.key}|${step}`]).length;
+                return (
+                  <div key={group.key} style={{ padding: '1rem', border: '1px solid var(--border, #e5e5e5)', borderRadius: '8px', minWidth: 0 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem' }}>
+                      <h4 style={{ margin: 0 }}>{group.title}</h4>
+                      <span className="muted" style={{ fontSize: '0.8rem', whiteSpace: 'nowrap' }}>{done}/{group.steps.length}</span>
+                    </div>
+                    <div className="muted" style={{ fontSize: '0.8rem', marginTop: '0.25rem' }}>
+                      {[group.frequency, group.due].filter(Boolean).join(' · ')}
+                    </div>
+                    {group.detail && <p style={{ fontSize: '0.85rem', margin: '0.5rem 0 0' }}>{group.detail}</p>}
+                    <div style={{ marginTop: '0.75rem', display: 'grid', gap: '0.4rem' }}>
+                      {group.steps.map((step: string) => {
+                        const tick = ticks[`${group.key}|${step}`];
+                        return (
+                          <label key={step} style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-start', fontWeight: 'normal' }}>
+                            <input
+                              type="checkbox"
+                              checked={!!tick}
+                              disabled={!canEdit || !checklistFilingId}
+                              onChange={(e) => toggleStep(group.key, step, e.target.checked)}
+                              style={{ marginTop: '0.2rem' }}
+                            />
+                            <span>
+                              <span style={{ textDecoration: tick ? 'line-through' : undefined }}>{step}</span>
+                              {tick && (
+                                <span className="muted" style={{ display: 'block', fontSize: '0.75rem' }}>
+                                  {tick.by}{tick.at ? ` · ${new Date(tick.at).toLocaleDateString()}` : ''}
+                                </span>
+                              )}
+                            </span>
+                          </label>
+                        );
+                      })}
+                    </div>
                   </div>
-                  <div className="muted" style={{ fontSize: '0.8rem', marginTop: '0.25rem' }}>
-                    {[group.frequency, group.due].filter(Boolean).join(' · ')}
-                  </div>
-                  {group.detail && <p style={{ fontSize: '0.85rem', margin: '0.5rem 0 0' }}>{group.detail}</p>}
-                  <div style={{ marginTop: '0.75rem', display: 'grid', gap: '0.4rem' }}>
-                    {group.steps.map((step: string, i: number) => {
-                      const id = `${group.key}:${i}`;
-                      return (
-                        <label key={id} style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-start', fontWeight: 'normal' }}>
-                          <input type="checkbox" checked={!!ticked[id]} onChange={(e) => setTicked({ ...ticked, [id]: e.target.checked })} style={{ marginTop: '0.2rem' }} />
-                          <span style={{ textDecoration: ticked[id] ? 'line-through' : undefined }}>{step}</span>
-                        </label>
-                      );
-                    })}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
+                );
+              })}
+            </div>
+          );
+        })()}
       </section>
 
       <section className="card">
