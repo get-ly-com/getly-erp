@@ -26,7 +26,8 @@ type Campaign = { id: string; name: string; status: string; mode: string | null;
 export type Overview = {
   role: string;
   connection: { saved: boolean; mode: string; phone_number_id: string | null; waba_id: string | null; display_phone: string | null; has_token: boolean;
-    has_app_secret: boolean; verify_token: string | null; country_code: string | null; currency: string; marketing_rate: number | null; utility_rate: number | null };
+    has_app_secret: boolean; verify_token: string | null; country_code: string | null; currency: string; marketing_rate: number | null; utility_rate: number | null;
+    provider?: 'meta' | 'waboom'; vendor_uid?: string | null };
   consent: { opted_in: number; opted_out: number; unknown: number };
   templates: Template[]; campaigns: Campaign[]; tags: { id: string; name: string }[]; lists: { id: string; name: string }[];
 };

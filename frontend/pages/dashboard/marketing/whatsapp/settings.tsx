@@ -20,7 +20,7 @@ function SettingsApp() {
   const admin = account?.isManager === true;
   const [data, setData] = useState<Overview['connection'] | null>(null);
   const [tenant, setTenant] = useState('');
-  const [form, setForm] = useState({ mode: 'test', phone_number_id: '', waba_id: '', display_phone: '', country_code: '', currency: 'USD', marketing_rate: '', utility_rate: '' });
+  const [form, setForm] = useState({ mode: 'test', provider: 'meta', vendor_uid: '', phone_number_id: '', waba_id: '', display_phone: '', country_code: '', currency: 'USD', marketing_rate: '', utility_rate: '' });
   const [token, setToken] = useState('');
   const [secret, setSecret] = useState('');
   const [error, setError] = useState('');
@@ -32,7 +32,7 @@ function SettingsApp() {
       const [o, t] = await Promise.all([rpc<Overview>('marketing', 'wa_overview'), currentTenantId()]);
       const c = o.connection;
       setData(c); setTenant(t);
-      setForm({ mode: c.mode, phone_number_id: c.phone_number_id || '', waba_id: c.waba_id || '', display_phone: c.display_phone || '', country_code: c.country_code || '',
+      setForm({ mode: c.mode, provider: c.provider || 'meta', vendor_uid: c.vendor_uid || '', phone_number_id: c.phone_number_id || '', waba_id: c.waba_id || '', display_phone: c.display_phone || '', country_code: c.country_code || '',
         currency: c.currency || 'USD', marketing_rate: c.marketing_rate == null ? '' : String(c.marketing_rate), utility_rate: c.utility_rate == null ? '' : String(c.utility_rate) });
       setError('');
     } catch (err: any) { setError(err.message); }
@@ -59,14 +59,17 @@ function SettingsApp() {
     } catch (err: any) { toast.error('Couldn’t remove it', { detail: err.message }); }
   });
 
-  const head = <PageHead title="WhatsApp connection" line="Your WhatsApp Business number from Meta, and what each message costs you." />;
+  const head = <PageHead title="WhatsApp connection" line="Your WhatsApp Business number, through Meta or Waboom, and what each message costs you." />;
   if (error) return <div className="stack"><MarketingNav /><WhatsAppTabs />{head}<ErrorNotice title="Settings didn’t load" message={error} onRetry={load} /></div>;
   if (!data) return <div className="stack" aria-busy="true"><MarketingNav /><WhatsAppTabs />{head}<SkeletonTable rows={4} columns={2} /></div>;
   // What still stops real sending, in the order to fix it.
+  const waboom = form.provider === 'waboom';
+  const savedWaboom = data.provider === 'waboom';
   const missing = [
-    !data.phone_number_id ? 'Add the Phone Number ID from Meta' : '',
-    !data.has_token ? 'Save an access token' : '',
-    !data.has_app_secret ? 'Save the app secret so delivery and STOP replies are trusted' : '',
+    savedWaboom && !data.vendor_uid ? 'Add your Waboom vendor ID' : '',
+    !savedWaboom && !data.phone_number_id ? 'Add the Phone Number ID from Meta' : '',
+    !data.has_token ? (savedWaboom ? 'Save your Waboom API token' : 'Save an access token') : '',
+    !savedWaboom && !data.has_app_secret ? 'Save the app secret so delivery and STOP replies are trusted' : '',
     data.marketing_rate == null ? 'Add your per-message rates to see costs before sending' : '',
     data.mode !== 'live' ? 'Switch Sending to Live when the above is done' : ''
   ].filter(Boolean);
@@ -96,18 +99,26 @@ function SettingsApp() {
                   <option value="live">Live: send real WhatsApp messages</option>
                 </select>
               </label>
-              <label>Phone Number ID<input value={form.phone_number_id} inputMode="numeric" placeholder="From Meta’s WhatsApp API setup page" onChange={set('phone_number_id')} /></label>
-              <label>WhatsApp Business Account ID<input value={form.waba_id} inputMode="numeric" onChange={set('waba_id')} /></label>
+              <label>Send through
+                <select value={form.provider} onChange={set('provider')}>
+                  <option value="meta">Meta WhatsApp Cloud API (your own Meta app)</option>
+                  <option value="waboom">Waboom (dashboard.waboom.net)</option>
+                </select>
+              </label>
+              {waboom && <label>Waboom vendor ID<input value={form.vendor_uid} autoComplete="off" placeholder="From Waboom: API & Webhook settings" onChange={set('vendor_uid')} />
+                <span className={m.hint}>The ID in your Waboom API address: dashboard.waboom.net/api/<b>vendor-id</b>/…</span></label>}
+              <label>{waboom ? 'Sending phone number ID (optional)' : 'Phone Number ID'}<input value={form.phone_number_id} inputMode="numeric" placeholder={waboom ? 'Leave empty to use Waboom’s default number' : 'From Meta’s WhatsApp API setup page'} onChange={set('phone_number_id')} /></label>
+              {!waboom && <label>WhatsApp Business Account ID<input value={form.waba_id} inputMode="numeric" onChange={set('waba_id')} /></label>}
               <label>Number shown to customers<input value={form.display_phone} maxLength={40} placeholder="+44 7700 900123" onChange={set('display_phone')} /></label>
-              <label>Access token
-                <input type="password" autoComplete="off" value={token} placeholder={data.has_token ? 'Saved. Type a new one to replace it.' : 'A permanent system user token'} onChange={(e) => setToken(e.target.value)} />
+              <label>{waboom ? 'Waboom API token' : 'Access token'}
+                <input type="password" autoComplete="off" value={token} placeholder={data.has_token ? 'Saved. Type a new one to replace it.' : waboom ? 'From Waboom: API & Webhook settings' : 'A permanent system user token'} onChange={(e) => setToken(e.target.value)} />
                 {data.has_token && admin && <button type="button" className="small" onClick={() => forget('token')}>Remove saved token</button>}
               </label>
-              <label>App secret
+              {!waboom && <label>App secret
                 <input type="password" autoComplete="off" value={secret} placeholder={data.has_app_secret ? 'Saved. Type a new one to replace it.' : 'From the Meta app’s basic settings'} onChange={(e) => setSecret(e.target.value)} />
                 <span className={m.hint}>Used to check that webhook calls really come from Meta. Kept in an encrypted vault and never shown again.</span>
                 {data.has_app_secret && admin && <button type="button" className="small" onClick={() => forget('secret')}>Remove saved secret</button>}
-              </label>
+              </label>}
               <label>Country calling code<input value={form.country_code} inputMode="numeric" maxLength={4} placeholder="44" onChange={set('country_code')} />
                 <span className={m.hint}>For numbers written the local way, like 07700 900123.</span></label>
               <div className={m.row}>
@@ -122,7 +133,16 @@ function SettingsApp() {
           </form>
         </section>
 
-        <section className="card">
+        {waboom ? <section className="card">
+          <h2 className={m.title}>Sending through Waboom</h2>
+          <ol className="small" style={{ paddingLeft: 18, display: 'grid', gap: 8 }}>
+            <li>Sign in at dashboard.waboom.net and open the API settings.</li>
+            <li>Copy the vendor ID and an API access token into the fields on the left.</li>
+            <li>Make sure each template you use here is approved in Waboom with the same name and language.</li>
+            <li>Template words like {'{{1}}'} are sent as field_1, field_2 and so on.</li>
+          </ol>
+          <p className="muted small">Delivery, read and STOP updates stay inside Waboom for now. Send yourself a test campaign first.</p>
+        </section> : <section className="card">
           <h2 className={m.title}>Webhook for delivery, read and STOP replies</h2>
           <ol className="small" style={{ paddingLeft: 18, display: 'grid', gap: 8 }}>
             <li>In your Meta app, open WhatsApp, then Configuration.</li>
@@ -132,7 +152,7 @@ function SettingsApp() {
             <li>Save the app secret on the left first. Calls without a valid signature are refused.</li>
           </ol>
           <p className="muted small">Meta may hold back some webhooks until your app is in Live mode. Real sending through Meta hasn’t been tried end to end on Get-ly yet, so send yourself a test campaign first.</p>
-        </section>
+        </section>}
       </div>
     </div>
   );

@@ -30,12 +30,48 @@ export const validSignature = (raw: Buffer, header: string | undefined, appSecre
 export type Claimed = {
   id: string; tenant_id: string; to: string; template: string; language: string; parameters: string[];
   mode: 'test' | 'live'; phone_number_id: string | null; token: string | null;
+  provider?: 'meta' | 'waboom'; vendor_uid?: string | null;
 };
 
 type Outcome = { wamid: string | null; simulated: boolean; error: string | null; retryable: boolean };
 
+export const WABOOM_URL = 'https://dashboard.waboom.net/api';
+
+// Waboom (dashboard.waboom.net): POST /api/{vendor_uid}/contact/send-template-message, Bearer token.
+// Template variables go in as field_1, field_2, ... in body order.
+async function sendWaboom(m: Claimed): Promise<Outcome> {
+  if (!m.vendor_uid || !m.token) return { wamid: null, simulated: false, error: 'Waboom isn’t fully connected for this company', retryable: false };
+  const body: Record<string, string> = {
+    phone_number: m.to.replace(/^\+/, ''),
+    template_name: m.template,
+    template_language: m.language
+  };
+  m.parameters.forEach((text, i) => { body[`field_${i + 1}`] = text; });
+  if (m.phone_number_id) body.from_phone_number_id = m.phone_number_id;
+  let response: Response;
+  try {
+    response = await fetch(`${WABOOM_URL}/${encodeURIComponent(m.vendor_uid)}/contact/send-template-message`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${m.token}`, 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(15000)
+    });
+  } catch (err: any) {
+    return { wamid: null, simulated: false, error: `Could not reach Waboom: ${err?.message || 'no answer'}`, retryable: false };
+  }
+  const out: any = await response.json().catch(() => null);
+  if (!response.ok || out?.result !== 'success') {
+    const text = out?.message || `Waboom returned HTTP ${response.status}`;
+    return { wamid: null, simulated: false, error: String(text).slice(0, 500), retryable: response.status === 429 || response.status >= 500 };
+  }
+  const d = out?.data || {};
+  const id = d.wamid || d.wa_message_id || d.log_uid || d.message_uid || `waboom.${randomUUID()}`;
+  return { wamid: String(id), simulated: false, error: null, retryable: false };
+}
+
 export async function sendOne(m: Claimed): Promise<Outcome> {
   if (m.mode !== 'live') return { wamid: `test.${randomUUID()}`, simulated: true, error: null, retryable: false };
+  if (m.provider === 'waboom') return sendWaboom(m);
   if (!m.phone_number_id || !m.token) return { wamid: null, simulated: false, error: 'WhatsApp isn’t fully connected for this company', retryable: false };
   let response: Response;
   try {
