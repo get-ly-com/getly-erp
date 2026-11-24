@@ -6,6 +6,7 @@ import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import ShopNav, { StatusBadge, UnpaidBadge, amount, money0 } from '@/components/ShopNav';
 import Stat from '@/components/ui/Stat';
+import Segmented from '@/components/ui/Segmented';
 import { BarChart, ShareBar } from '@/components/ui/DataViz';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { formatDate } from '@/lib/api';
@@ -109,6 +110,8 @@ function OverviewApp() {
         <Stat href="/dashboard/shop/shifts" label="Register" value={data.shift ? 'Open' : 'Closed'} note={data.shift ? `${amount(data.shift.expected_cash, cur)} expected in the drawer` : 'Open it with a float to take sales'} />
       </div>
 
+      <ProfitSection />
+
       <div className={s.grid}>
         <section className="card" aria-labelledby="week-h">
           <h2 id="week-h" className={s.title}>Last 14 days <span className="muted small">{amount(storeTotal + onlineTotal, cur)} total</span></h2>
@@ -207,6 +210,159 @@ function SetupChecklist({ setup }: { setup: any }) {
           </li>
         ))}
       </ol>
+    </section>
+  );
+}
+
+// True profit, not just sales (commerce.profit_summary, migration 1519). Cost of goods comes from the stock
+// movements posted with each order's invoice, or today's average cost when the stock has not moved yet.
+type Period = '7' | '30' | '90';
+const PERIODS: { value: Period; label: string }[] = [{ value: '7', label: '7 days' }, { value: '30', label: '30 days' }, { value: '90', label: '90 days' }];
+
+function change(now: number, before: number) {
+  if (!before) return now ? 'nothing in the period before' : 'same as the period before';
+  const pct = Math.round(((now - before) / Math.abs(before)) * 100);
+  if (pct === 0) return 'same as the period before';
+  return `${pct > 0 ? 'up' : 'down'} ${Math.abs(pct)}% on the period before`;
+}
+
+function ProfitSection() {
+  const [days, setDays] = useState<Period>('30');
+  const [data, setData] = useState<any>(null);
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(true);
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    try {
+      setData(await rpc('commerce', 'profit_summary', { p_days: Number(days) }));
+      setError('');
+    } catch (err: any) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  }, [days]);
+  useEffect(() => { load(); }, [load]);
+
+  const head = (
+    <div className={s.title}>
+      <h2 id="profit-h" style={{ margin: 0, fontSize: 'inherit' }}>Profit <span className="muted small">Before card fees and your own delivery costs</span></h2>
+      <Segmented label="Profit period" size="sm" value={days} onChange={setDays} options={PERIODS} />
+    </div>
+  );
+
+  if (error) return <section className="card" aria-labelledby="profit-h">{head}<ErrorNotice title="Profit didn’t load" message={error} onRetry={load} /></section>;
+  if (!data) return <section className="card" aria-labelledby="profit-h">{head}<SkeletonStats count={4} /></section>;
+
+  const cur = data.currency;
+  const fmt = money0(cur);
+  const n = (v: any) => Number(v || 0);
+  const t = data.totals || {};
+  const p = data.previous || {};
+  const pct = (v: any) => (v == null ? '–' : `${n(v).toLocaleString(undefined, { maximumFractionDigits: 1 })}%`);
+  const cap = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+  const marginNow = t.margin_pct == null ? null : n(t.margin_pct);
+  const marginBefore = p.margin_pct == null ? null : n(p.margin_pct);
+  const marginNote = marginNow == null ? 'No sales in this period'
+    : marginBefore == null ? 'Nothing to compare with yet'
+      : marginNow === marginBefore ? 'Same as the period before'
+        : `${marginNow > marginBefore ? 'Up' : 'Down'} ${Math.abs(Math.round((marginNow - marginBefore) * 10) / 10)} points on the period before`;
+
+  // 90 days is too many bars to read, so it shows weeks
+  const byDay: any[] = data.by_day || [];
+  const weekly = byDay.length > 31;
+  const short = (day: string) => new Date(`${day}T12:00:00`).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+  const bars: { key: string; label: string; value: number; detail?: string }[] = weekly
+    ? byDay.reduce<{ key: string; label: string; value: number; revenue: number }[]>((out, d, i) => {
+      if (i % 7 === 0) out.push({ key: d.day, label: `the week of ${short(d.day)}`, value: 0, revenue: 0 });
+      out[out.length - 1].value += n(d.profit);
+      out[out.length - 1].revenue += n(d.revenue);
+      return out;
+    }, []).map((b) => ({ key: b.key, label: b.label, value: Math.round(b.value * 100) / 100, detail: `${fmt(b.revenue)} revenue` }))
+    : byDay.map((d) => ({
+      key: d.day,
+      label: short(d.day),
+      value: n(d.profit),
+      detail: `${fmt(n(d.revenue))} revenue, ${d.orders === 1 ? '1 order' : `${d.orders} orders`}`
+    }));
+  const bestBar = bars.reduce<{ label: string; value: number } | null>((b, r) => (!b || r.value > b.value ? r : b), null);
+  const channels: any[] = data.by_channel || [];
+  const top: any[] = data.top_products || [];
+  const thin: any[] = data.thin_margin || [];
+  const below = data.thin_margin_below_pct ?? 20;
+
+  return (
+    <section className="card stack" aria-labelledby="profit-h" aria-busy={loading || undefined}>
+      {head}
+      <div className="stats">
+        <Stat label="Revenue" value={amount(t.revenue, cur)} note={`Before tax, ${change(n(t.revenue), n(p.revenue))}`} />
+        <Stat label="Profit" value={amount(t.profit, cur)} tone={n(t.profit) < 0 ? 'bad' : undefined}
+          note={`After ${amount(t.cost_of_goods, cur)} cost of goods, ${change(n(t.profit), n(p.profit))}`} />
+        <Stat label="Margin" value={pct(marginNow)} tone={marginNow != null && marginNow < 0 ? 'bad' : marginNow != null && marginNow < below ? 'warn' : undefined} note={marginNote} />
+        <Stat label="Refunds" value={amount(t.refunds, cur)} tone={n(t.refunds) > n(p.refunds) ? 'warn' : undefined} note={cap(change(n(t.refunds), n(p.refunds)))} />
+      </div>
+      {n(t.estimated_orders) > 0 && (
+        <p className="muted small" style={{ margin: 0 }}>
+          {n(t.estimated_orders) === 1 ? '1 order uses' : `${t.estimated_orders} orders use`} today’s average cost, because its stock hasn’t been taken off the shelf yet.
+        </p>
+      )}
+
+      <div className={s.grid}>
+        <div>
+          <BarChart label={weekly ? `Profit per week, last ${data.days} days` : `Profit per day, last ${data.days} days`} fmt={fmt} rows={bars}
+            summary={n(t.orders) === 0
+              ? <>No sales in the last {data.days} days</>
+              : <>Best {weekly ? 'week' : 'day'} <b>{fmt(bestBar ? bestBar.value : 0)}</b>{bestBar ? ` in ${bestBar.label}` : ''}</>} />
+          <ul className={s.rows} aria-label="Profit by channel">
+            {channels.map((c) => (
+              <li key={c.channel}>
+                <span>{c.label} <span className="muted small">{amount(c.revenue, cur)} revenue · {n(c.orders) === 1 ? '1 order' : `${n(c.orders)} orders`}</span></span>
+                <span className={s.num}>{amount(c.profit, cur)} <span className="muted small">{pct(c.margin_pct)}</span></span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h3 className={s.title}>Best earners <Link href="/dashboard/shop/products" className="small">Products</Link></h3>
+          {top.length === 0
+            ? <EmptyState compact icon="item" title="No sales yet" line="The products that make you the most money show here." />
+            : (
+              <ul className={s.rows}>
+                {top.map((r) => (
+                  <li key={r.item_id}>
+                    <span><Link href="/dashboard/shop/products">{r.name}</Link> <span className="muted small">{r.quantity} sold · {pct(r.margin_pct)} margin</span></span>
+                    <span className={s.num}>{amount(r.profit, cur)}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+        </div>
+
+        <div>
+          <h3 className={s.title}>Losing money or thin margin <span className="muted small">Under {below}% of the price</span></h3>
+          {thin.length === 0
+            ? <EmptyState compact tone="done" icon="check" title="Margins look healthy" line={`Every product with a cost keeps at least ${below}% of its price.`} />
+            : (
+              <ul className={s.rows}>
+                {thin.map((r) => (
+                  <li key={r.item_id}>
+                    <span>
+                      <Link href="/dashboard/shop/products">{r.name}</Link>{' '}
+                      <span className="muted small">{amount(r.price, cur)} price, {amount(r.avg_cost, cur)} cost · {n(r.sold) === 1 ? '1 sold' : `${n(r.sold)} sold`}</span>
+                    </span>
+                    <span className={`badge ${r.loss ? 'out' : 'low'}`}>{r.loss ? `Loss ${pct(r.margin_pct)}` : pct(r.margin_pct)}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+        </div>
+      </div>
+      <p className="muted small" style={{ margin: 0 }}>
+        Revenue is before tax, after discounts and points, with the shipping you charged. Profit takes off the cost of the goods and the money refunded.
+        Card fees and what you pay couriers are not included.
+      </p>
     </section>
   );
 }
