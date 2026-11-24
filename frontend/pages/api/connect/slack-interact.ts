@@ -1,6 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { slackSignatureOk } from '@/lib/accountLinks';
 import { userClient } from '@/lib/serverDb';
+import { serverKey } from '@/lib/zatca/server';
 
 // Slack's interactivity request URL (set it in the Slack app to https://<site>/api/connect/slack-interact).
 // Slack signs the raw body; after the check, the one-time button token decides the Brain idea as
@@ -31,7 +32,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   let ok = false;
   try {
     const { error } = await userClient('').schema('planning').rpc('slack_act', {
-      p_token: String(action.value || ''), p_team: String(payload.team?.id || ''), p_slack_user: String(payload.user?.id || ''), p_decision: decision
+      p_key: serverKey(), p_token: String(action.value || ''), p_team: String(payload.team?.id || ''), p_slack_user: String(payload.user?.id || ''), p_decision: decision
     });
     if (error) throw new Error(error.message);
     ok = true;

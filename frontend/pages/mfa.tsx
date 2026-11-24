@@ -13,7 +13,7 @@ type Enrol = { factorId: string; qr: string; secret: string };
 
 const safeNext = (value: unknown) => {
   const text = typeof value === 'string' ? value : '';
-  return text.startsWith('/') && !text.startsWith('//') ? text : '/dashboard/today';
+  return text.startsWith('/') && !text.startsWith('//') && !text.includes('\\') ? text : '/dashboard/today';
 };
 
 export default function TwoFactor() {

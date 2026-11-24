@@ -56,7 +56,7 @@ async function bytesOf(a: Att): Promise<Buffer | null> {
   if (a.content) return Buffer.from(a.content, 'base64');
   if (a.url && /^https:\/\//.test(a.url)) {
     const headers: Record<string, string> = {};
-    if (process.env.RESEND_API_KEY && /resend\.(com|dev)/.test(new URL(a.url).host)) headers.Authorization = `Bearer ${process.env.RESEND_API_KEY}`;
+    if (process.env.RESEND_API_KEY && /(^|\.)resend\.(com|dev)$/.test(new URL(a.url).hostname)) headers.Authorization = `Bearer ${process.env.RESEND_API_KEY}`;
     const r = await fetch(a.url, { headers, signal: AbortSignal.timeout(20000) }).catch(() => null);
     if (r?.ok) return Buffer.from(await r.arrayBuffer());
   }

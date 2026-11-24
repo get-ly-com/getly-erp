@@ -47,7 +47,7 @@ export function callerAllowed(req: NextApiRequest): boolean {
 async function call(url: string, init: RequestInit & { timeout?: number } = {}) {
   let r: Response;
   try {
-    r = await fetch(url, { ...init, signal: AbortSignal.timeout(init.timeout || 20000) });
+    r = await fetch(url, { ...init, redirect: 'error', signal: AbortSignal.timeout(init.timeout || 20000) });
   } catch (err: any) {
     return { ok: false, status: 0, json: null as any, text: `Could not reach the provider: ${err?.message || 'no answer'}` };
   }

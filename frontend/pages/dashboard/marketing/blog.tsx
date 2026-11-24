@@ -13,6 +13,7 @@ import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import Segmented from '@/components/ui/Segmented';
 import Stat from '@/components/ui/Stat';
+import { safeHtml } from '@/lib/blogHtml';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import m from '@/styles/marketing.module.css';
@@ -260,7 +261,7 @@ function PostEditor({ id, data, blogUrl, onClose, onSaved, onDeleted }: {
             <span className="small" id="body-label">Post</span>
             {canEdit
               ? <DocsEditor ref={editor} initial={post?.body_html || ''} label="Post text" />
-              : <div className="card" dangerouslySetInnerHTML={{ __html: post?.body_html || '' }} />}
+              : <div className="card" dangerouslySetInnerHTML={{ __html: safeHtml(post?.body_html || '') }} />}
           </div>
           <div className="form-grid">
             <label>Cover image link<input type="url" maxLength={1000} value={f.cover_url} onChange={(e) => set('cover_url', e.target.value)} placeholder="https://" /></label>

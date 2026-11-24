@@ -1,6 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { appOrigin } from '@/lib/serverDb';
-import { handle, HttpError, isUuid, userClient } from '@/lib/zatca/server';
+import { handle, HttpError, isUuid, requireUser } from '@/lib/zatca/server';
 import { mmSrv, momoCheckKeys, momoProvisionSandbox } from '@/lib/mobileMoneyFeed';
 
 // Saves an M-Pesa (Daraja) or MTN MoMo connection. Keys go browser -> this route -> Vault and are
@@ -15,7 +15,8 @@ export default handle(async (req: NextApiRequest, res: NextApiResponse) => {
   if (!isUuid(b.tenant)) throw new HttpError(400, 'Choose a company');
   if (b.provider !== 'mpesa' && b.provider !== 'momo') throw new HttpError(400, 'Choose M-Pesa or MTN MoMo');
   const mode = b.mode === 'live' ? 'live' : 'test';
-  const db = userClient(req);
+  const db = await requireUser(req);
+  if (str(b.base_url) && !/^https:\/\/[a-z0-9.-]+\.mtn\.com(\/[\w\-./]*)?$/i.test(str(b.base_url))) throw new HttpError(400, 'The MoMo address must be an https address on mtn.com');
 
   const data: Record<string, unknown> = {
     id: isUuid(b.id) ? b.id : null, provider: b.provider, mode,

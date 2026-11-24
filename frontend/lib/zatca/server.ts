@@ -42,8 +42,24 @@ const base = () => {
 export function userClient(req: NextApiRequest): SupabaseClient {
   const token = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '');
   if (!token || token === 'undefined') throw new HttpError(401, 'Please sign in again');
+  // Must be a person's own sign-in token. The public anon key is a valid token with no person in
+  // it, and the srv_* functions skip the membership check when no one is signed in (that path is
+  // for the retry queue only). The database checks the signature; this rules out the anon key.
+  let claims: any = null;
+  try { claims = JSON.parse(Buffer.from(token.split('.')[1] || '', 'base64url').toString()); } catch { claims = null; }
+  if (!claims || claims.role !== 'authenticated' || !claims.sub) throw new HttpError(401, 'Please sign in again');
   const { url, anon } = base();
   return createClient(url, anon, { global: { headers: { Authorization: `Bearer ${token}` } }, auth: { persistSession: false, autoRefreshToken: false } });
+}
+
+// For routes that call an outside address before their first database call: checks the token with
+// the auth server, so a made-up token is refused before anything is fetched.
+export async function requireUser(req: NextApiRequest): Promise<SupabaseClient> {
+  const db = userClient(req);
+  const token = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '');
+  const { data, error } = await db.auth.getUser(token);
+  if (error || !data?.user) throw new HttpError(401, 'Please sign in again');
+  return db;
 }
 
 // For the retry queue, which runs with no one signed in
