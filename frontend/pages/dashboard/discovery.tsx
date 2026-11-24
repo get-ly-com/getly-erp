@@ -195,6 +195,7 @@ function Discovery() {
           <div className="row-actions">
             <Link className="button" href="/dashboard/discovery/sources">Sources</Link>
             <Link className="button" href="/dashboard/discovery/contacts">Find people</Link>
+            <Link className="button" href="/dashboard/discovery/savings">Savings calculator</Link>
             <button disabled={busy.busy || !data} onClick={pullAll}>Read feeds</button>
             <button disabled={busy.busy || !data} onClick={() => runResearch('new')} title="Search public sources for companies that opened in the last few months">Find new companies</button>
             <button className="primary" disabled={busy.busy || !data} onClick={() => runResearch('research')} title={RULES}>
