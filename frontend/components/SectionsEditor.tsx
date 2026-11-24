@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { SECTION_TYPES, ShopSection, SectionType, defaultSection } from '@/components/ShopSections';
+import { SECTION_TYPES, ShopSection, SectionType, blanksIn, defaultSection } from '@/components/ShopSections';
 import MediaPicker from '@/components/MediaPicker';
 import s from '@/styles/shop.module.css';
 
@@ -45,7 +45,7 @@ export default function SectionsEditor({ sections, products, shopName, tenantId,
             <div className={s.secRow}>
               <span className={s.grip} aria-hidden="true">⋮⋮</span>
               <button type="button" className={s.secName} aria-expanded={open === sec.id} onClick={() => setOpen(open === sec.id ? null : sec.id)}>
-                <strong>{label(sec.type)}</strong>{sec.title && <small>{sec.title}</small>}
+                <strong>{label(sec.type)}{blanksIn(sec).length > 0 && <span className="badge due" style={{ marginLeft: 6 }}>{blanksIn(sec).length} to fill</span>}</strong>{sec.title && <small>{sec.title}</small>}
               </button>
               <span className={s.secTools}>
                 <button type="button" className="small ghost" onClick={() => move(i, i - 1)} disabled={i === 0} aria-label={`Move ${label(sec.type)} up`}>↑</button>
@@ -75,11 +75,13 @@ export default function SectionsEditor({ sections, products, shopName, tenantId,
 
 function SectionFields({ sec, products, tenantId, onEdit }: { sec: ShopSection; products: { item_id: string; name: string }[]; tenantId: string; onEdit: (patch: Partial<ShopSection>) => void }) {
   const hasTitle = sec.type !== 'trust';
-  const hasText = ['hero', 'text', 'image_text'].includes(sec.type);
-  const hasButton = ['hero', 'image_text'].includes(sec.type);
+  const hasText = ['hero', 'text', 'image_text', 'cta'].includes(sec.type);
+  const hasButton = ['hero', 'image_text', 'cta'].includes(sec.type);
+  const blanks = blanksIn(sec);
   const hasImage = ['hero', 'image_text'].includes(sec.type);
   return (
     <div className={s.secFields}>
+      {blanks.length > 0 && <p className="small" style={{ margin: 0, color: 'var(--warn)' }}>Replace {Array.from(new Set(blanks)).join(', ')} with your own words before you save.</p>}
       {hasTitle && <label>Heading<input maxLength={90} value={sec.title || ''} onChange={(e) => onEdit({ title: e.target.value })} /></label>}
       {hasText && <label>Text<textarea rows={3} maxLength={600} value={sec.text || ''} onChange={(e) => onEdit({ text: e.target.value })} /></label>}
       {hasButton && <label>Button<input maxLength={30} value={sec.button || ''} onChange={(e) => onEdit({ button: e.target.value })} placeholder="Leave empty for no button" /></label>}
@@ -119,6 +121,18 @@ function SectionFields({ sec, products, tenantId, onEdit }: { sec: ShopSection; 
             </div>
           ))}
           {(sec.faqs || []).length < 12 && <button type="button" className="small always" onClick={() => onEdit({ faqs: [...(sec.faqs || []), { q: '', a: '' }] })}>+ Add a question</button>}
+        </div>
+      )}
+      {(sec.type === 'features' || sec.type === 'steps') && (
+        <div className={s.fieldStack}>
+          {(sec.cards || []).map((c, i) => (
+            <div key={i} className={s.faqEdit}>
+              <input maxLength={80} value={c.title} placeholder={sec.type === 'steps' ? `Step ${i + 1}` : 'Title'} onChange={(e) => onEdit({ cards: (sec.cards || []).map((x, n) => (n === i ? { ...x, title: e.target.value } : x)) })} aria-label={`Title ${i + 1}`} />
+              <textarea rows={2} maxLength={300} value={c.text} placeholder="One or two short lines" onChange={(e) => onEdit({ cards: (sec.cards || []).map((x, n) => (n === i ? { ...x, text: e.target.value } : x)) })} aria-label={`Text ${i + 1}`} />
+              <button type="button" className="small ghost" onClick={() => onEdit({ cards: (sec.cards || []).filter((_, n) => n !== i) })}>Remove</button>
+            </div>
+          ))}
+          {(sec.cards || []).length < 6 && <button type="button" className="small always" onClick={() => onEdit({ cards: [...(sec.cards || []), { title: '', text: '' }] })}>+ Add {sec.type === 'steps' ? 'a step' : 'a point'}</button>}
         </div>
       )}
       {sec.type === 'products' && <p className="muted small" style={{ margin: 0 }}>Search, collection filters and every product on sale. It is always on the page; move it up or down.</p>}

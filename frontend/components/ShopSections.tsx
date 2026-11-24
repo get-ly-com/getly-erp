@@ -5,7 +5,7 @@ import s from '@/styles/shopSections.module.css';
 // Storefront home page sections (commerce.settings.theme.sections, migration 1506). The live shop and the
 // Theme editor preview both draw them with this one component, so what the owner sees is what shoppers get.
 
-export type SectionType = 'hero' | 'trust' | 'featured' | 'collections' | 'products' | 'text' | 'image_text' | 'faq';
+export type SectionType = 'hero' | 'trust' | 'featured' | 'collections' | 'products' | 'text' | 'image_text' | 'faq' | 'features' | 'steps' | 'cta';
 export type ShopSection = {
   id: string;
   type: SectionType;
@@ -17,6 +17,7 @@ export type ShopSection = {
   items?: string[];
   product_ids?: string[];
   faqs?: { q: string; a: string }[];
+  cards?: { title: string; text: string }[];
 };
 
 export const SECTION_TYPES: { type: SectionType; label: string; line: string }[] = [
@@ -27,7 +28,10 @@ export const SECTION_TYPES: { type: SectionType; label: string; line: string }[]
   { type: 'products', label: 'All products', line: 'Search, collection filters and every product (always on)' },
   { type: 'image_text', label: 'Photo with text', line: 'Tell your story next to a photo' },
   { type: 'text', label: 'Text', line: 'A heading and a paragraph' },
-  { type: 'faq', label: 'Questions and answers', line: 'Answer what shoppers ask before they buy' }
+  { type: 'faq', label: 'Questions and answers', line: 'Answer what shoppers ask before they buy' },
+  { type: 'features', label: 'Why choose us', line: 'Up to six short points with a title and a line each' },
+  { type: 'steps', label: 'How it works', line: 'Numbered steps from order to delivery' },
+  { type: 'cta', label: 'Call to action', line: 'A closing headline with one button' }
 ];
 
 let n = 0;
@@ -44,6 +48,9 @@ export const defaultSection = (type: SectionType, shopName = 'our shop'): ShopSe
     case 'image_text': return { id, type, title: 'Our story', text: 'Tell shoppers who you are, how you make things and why it matters.', button: 'See the products' };
     case 'text': return { id, type, title: 'Why shop with us', text: 'Write a short paragraph that answers the question shoppers have in mind.' };
     case 'faq': return { id, type, title: 'Questions', faqs: [{ q: 'How long does delivery take?', a: 'Most orders arrive in 2 to 4 working days.' }, { q: 'Can I return something?', a: 'Yes, within 30 days if it is unused.' }] };
+    case 'features': return { id, type, title: 'Why shop with us', cards: [{ title: 'Quality you can see', text: 'Every product checked before it leaves.' }, { title: 'Fast delivery', text: 'Sent quickly and tracked to your door.' }, { title: 'Real support', text: 'Talk to people who know the products.' }] };
+    case 'steps': return { id, type, title: 'How it works', cards: [{ title: 'Choose', text: 'Pick what you need.' }, { title: 'Pay securely', text: 'Card, bank transfer or on delivery.' }, { title: 'Receive', text: 'Delivered or ready to collect.' }] };
+    case 'cta': return { id, type, title: 'Ready when you are', text: 'Everything you need, delivered.', button: 'Shop now' };
   }
 };
 
@@ -77,6 +84,15 @@ export default function ShopSections({ sections, products, collections, money, p
           case 'image_text': return <ImageText key={sec.id} sec={sec} onShop={onShop} />;
           case 'text': return <section key={sec.id} className={`${s.block} ${s.text}`}>{sec.title && <h2 className={s.h2}>{sec.title}</h2>}{sec.text && <p>{sec.text}</p>}</section>;
           case 'faq': return <Faq key={sec.id} sec={sec} />;
+          case 'features': return <Cards key={sec.id} sec={sec} numbered={false} />;
+          case 'steps': return <Cards key={sec.id} sec={sec} numbered />;
+          case 'cta': return (
+            <section key={sec.id} className={`${s.block} ${s.cta}`}>
+              {sec.title && <h2 className={s.h2}>{sec.title}</h2>}
+              {sec.text && <p>{sec.text}</p>}
+              {sec.button && <button type="button" className="primary" onClick={onShop}>{sec.button}</button>}
+            </section>
+          );
           default: return null;
         }
       })}
@@ -179,3 +195,25 @@ function Faq({ sec }: { sec: ShopSection }) {
     </section>
   );
 }
+
+function Cards({ sec, numbered }: { sec: ShopSection; numbered: boolean }) {
+  const cards = (sec.cards || []).filter((c) => c.title || c.text).slice(0, 6);
+  if (!cards.length) return null;
+  return (
+    <section className={s.block}>
+      {sec.title && <h2 className={s.h2}>{sec.title}</h2>}
+      <ol className={`${s.cards} ${numbered ? s.numbered : ''}`}>
+        {cards.map((c, i) => (
+          <li key={`${i}-${c.title}`}>
+            {numbered && <span className={s.cardNum} aria-hidden="true">{i + 1}</span>}
+            {c.title && <strong>{c.title}</strong>}
+            {c.text && <p>{c.text}</p>}
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+// Blanks a template leaves for the owner, like "[your service area]". The shop can't save while any remain.
+export const blanksIn = (value: unknown) => (JSON.stringify(value || '').match(/\[[^\]"\\]{2,80}\]/g) || []);

@@ -74,3 +74,13 @@
 .promiseRow strong { font-size: 14px; }
 .promiseRow small { color: var(--text-2); font-size: 13px; }
 .promiseHot { color: var(--good) !important; font-weight: 600; }
+
+/* Why choose us, How it works, Call to action (1522) */
+.cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.cards li { display: grid; gap: 6px; align-content: start; padding: 16px; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface); }
+.cards strong { font-size: 15px; }
+.cards p { margin: 0; color: var(--text-2); font-size: 14px; line-height: 1.5; }
+.cardNum { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--accent-text); font-weight: 700; font-size: 14px; }
+.cta { justify-items: center; text-align: center; padding: clamp(24px, 5cqi, 48px) 16px; border-radius: var(--r-lg); background: var(--accent-soft, var(--sunken)); }
+.cta p { margin: 0; color: var(--text-2); max-width: 56ch; }
+.cta button { min-height: 44px; padding: 0 22px; }

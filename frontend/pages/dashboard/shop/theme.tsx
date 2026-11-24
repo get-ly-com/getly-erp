@@ -7,7 +7,8 @@ import ErrorNotice from '@/components/ErrorNotice';
 import Icon from '@/components/Icon';
 import MediaPicker from '@/components/MediaPicker';
 import SectionsEditor from '@/components/SectionsEditor';
-import ShopSections, { ShopSection, defaultSections } from '@/components/ShopSections';
+import ShopSections, { ShopSection, blanksIn, defaultSections } from '@/components/ShopSections';
+import TradeStart from '@/components/TradeStart';
 import ShopNav, { amount } from '@/components/ShopNav';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -211,6 +212,10 @@ function ThemeApp() {
 
           <section className="card" aria-labelledby="th-sections">
             <h2 id="th-sections" className={s.title}>Home page sections <span className="muted small">{form.sections.length}/15 · drag to reorder</span></h2>
+            <div style={{ marginBottom: 10 }}>
+              <TradeStart shopName={data.shop_name} sections={form.sections} disabled={!canEdit}
+                onUse={(next, trade) => { change((f) => ({ ...f, sections: next })); toast.success(`${trade} page added`, { detail: 'Check the words, fill any blanks, then save' }); }} />
+            </div>
             <SectionsEditor sections={form.sections} products={allProducts} shopName={data.shop_name} tenantId={data.tenant_id || account?.tenantId}
               onChange={(next) => change((f) => ({ ...f, sections: next }), true)} />
           </section>
@@ -294,7 +299,8 @@ function ThemeApp() {
           <div>
             <button type="button" onClick={undo} disabled={busy || !past.length}>Undo</button>
             <button type="button" onClick={() => { change(() => saved); setProblem(''); }} disabled={busy}>Discard</button>
-            <button type="button" className="primary" onClick={save} disabled={busy || !valid}>{busy ? 'Saving…' : 'Save theme'}</button>
+            <button type="button" className="primary" onClick={save} disabled={busy || !valid || blanksIn(form.sections).length > 0}
+              title={blanksIn(form.sections).length ? 'Fill in the blanks in square brackets first' : undefined}>{busy ? 'Saving…' : blanksIn(form.sections).length ? `Fill ${blanksIn(form.sections).length} blanks to save` : 'Save theme'}</button>
           </div>
         </div>
       )}
