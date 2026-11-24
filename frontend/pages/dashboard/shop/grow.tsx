@@ -36,7 +36,7 @@ type Lead = { email: string; source: string; prize: string | null; code: string 
 type Data = { config: Config; shop: { name: string | null; slug: string | null; enabled: boolean; currency: string }; codes: Code[]; leads: Lead[]; lead_count: number; chat_waiting: number };
 type Rule = { id: string; code: string; kind: string; value: number; active: boolean; first_order_only: boolean; min_items: number | null; emails: string[]; max_discount: number | null };
 
-const TABS = [['popups', 'Popups'], ['chat', 'Chat'], ['social', 'Sharing and Instagram'], ['tracking', 'Tracking'], ['coupons', 'Coupon rules'], ['leads', 'Emails collected']] as const;
+const TABS = [['popups', 'Popups'], ['chat', 'Chat'], ['social', 'Sharing and Instagram'], ['tracking', 'Tracking'], ['checkout', 'Checkout'], ['coupons', 'Coupon rules'], ['leads', 'Emails collected']] as const;
 type Tab = typeof TABS[number][0];
 const NETWORKS = [['whatsapp', 'WhatsApp'], ['facebook', 'Facebook'], ['x', 'X'], ['pinterest', 'Pinterest'], ['linkedin', 'LinkedIn'], ['telegram', 'Telegram'], ['email', 'Email'], ['copy', 'Copy link']];
 
@@ -207,6 +207,7 @@ function GrowApp() {
         </Card>
       )}
 
+      {tab === 'checkout' && <AddressSettings canEdit={canEdit} />}
       {tab === 'coupons' && <CouponRules canEdit={canEdit} currency={data.shop.currency} />}
 
       {tab === 'leads' && (
@@ -387,6 +388,48 @@ function CouponRules({ canEdit, currency }: { canEdit: boolean; currency: string
           </form>
         );
       })}
+    </Card>
+  );
+}
+
+function AddressSettings({ canEdit }: { canEdit: boolean }) {
+  const [state, setState] = useState<{ provider: 'off' | 'osm' | 'google'; has_key: boolean } | null>(null);
+  const [provider, setProvider] = useState<'off' | 'osm' | 'google'>('off');
+  const [key, setKey] = useState('');
+  const [error, setError] = useState('');
+  const { busy, run } = useSubmit();
+  const load = useCallback(async () => {
+    try { const d = await rpc<any>('commerce', 'address_settings_get', {}); setState(d); setProvider(d.provider); } catch (err: any) { setError(err.message); }
+  }, []);
+  useEffect(() => { load(); }, [load]);
+  if (error) return <ErrorNotice title="Checkout settings didn’t load" message={error} onRetry={load} />;
+  if (!state) return <SkeletonTable rows={2} columns={2} />;
+  const save = (e: FormEvent) => {
+    e.preventDefault();
+    run(async () => {
+      try {
+        const d = await rpc<any>('commerce', 'address_settings_save', { p_provider: provider, p_key: key.trim() || null });
+        setState(d); setKey('');
+        toast.success('Saved', { detail: provider === 'off' ? 'Address suggestions are off.' : 'Shoppers now see address suggestions as they type their street.' });
+      } catch (err: any) { toast.error('Not saved', { detail: err.message }); }
+    });
+  };
+  return (
+    <Card title="Address suggestions at checkout" line="As shoppers type their street, matching addresses appear. Picking one fills in the street, town, postcode and country, so fewer parcels go to wrong addresses.">
+      <form onSubmit={save} className="stack">
+        <label className={s.inlineCheck}><input type="radio" name="addr" checked={provider === 'off'} onChange={() => setProvider('off')} disabled={!canEdit} /> Off</label>
+        <label className={s.inlineCheck}><input type="radio" name="addr" checked={provider === 'osm'} onChange={() => setProvider('osm')} disabled={!canEdit} /> Free, from OpenStreetMap (good in most cities; best for small and medium shops)</label>
+        <label className={s.inlineCheck}><input type="radio" name="addr" checked={provider === 'google'} onChange={() => setProvider('google')} disabled={!canEdit} /> Google, with your own Google Maps key (most complete; Google bills your account)</label>
+        {provider === 'google' && (
+          <div className="form-grid">
+            <label style={{ gridColumn: '1 / -1' }}>Google API key
+              <input type="password" autoComplete="off" value={key} onChange={(e) => setKey(e.target.value)} placeholder={state.has_key ? 'Saved. Type a new key to replace it' : 'AIza…'} disabled={!canEdit} />
+            </label>
+            <p className="muted small" style={{ gridColumn: '1 / -1', margin: 0 }}>In Google Cloud, turn on “Places API (New)” and make an API key limited to that API. The key is kept in the vault and only used by our server, never shown to shoppers.</p>
+          </div>
+        )}
+        {canEdit && <div><button type="submit" className="primary" disabled={busy}>{busy ? 'Saving...' : 'Save'}</button></div>}
+      </form>
     </Card>
   );
 }

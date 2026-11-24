@@ -17,7 +17,7 @@ import DeliveryPromise from '@/components/DeliveryPromise';
 import { CardPayNote } from '@/components/PayMethods';
 import useSubmit from '@/lib/useSubmit';
 import { BagDrawer, Facet, FilterBar, Gallery, HeartIcon, Mini, RatingLine, Related, ReviewsBlock, StickyBuy, StoreFooter, StoreHeader, ReviewRow } from '@/components/StoreChrome';
-import { GrowthLayer, GrowthProvider, useGrowth as useGrowthCtx, InstagramGrid, PersonalFields, ShareBar, SwatchPicker, attachPersonal, expandTerm, logSearch, missingPersonal, readPersonal, searchRedirect, track, useExtras, useGrowthData, useRecommend } from '@/components/ShopGrowth';
+import { AddressInput, GrowthLayer, GrowthProvider, useGrowth as useGrowthCtx, InstagramGrid, PersonalFields, ShareBar, SwatchPicker, attachPersonal, expandTerm, logSearch, missingPersonal, readPersonal, searchRedirect, track, useExtras, useGrowthData, useRecommend } from '@/components/ShopGrowth';
 import s from '@/styles/shop.module.css';
 import f from '@/styles/storefront.module.css';
 import c from '@/styles/storeChrome.module.css';
@@ -690,7 +690,8 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
                   </label>
                   <label>Phone<input type="tel" maxLength={40} autoComplete="tel" value={form.phone} onChange={(e) => set('phone', e.target.value)} placeholder="Optional" /></label>
                   {!pickup && (<>
-                  <label style={{ gridColumn: '1 / -1' }}>Street address<input required maxLength={200} autoComplete="address-line1" value={form.address_line1} onChange={(e) => set('address_line1', e.target.value)} /></label>
+                  <label style={{ gridColumn: '1 / -1' }}>Street address<AddressInput slug={slug} value={form.address_line1} country={form.country} onChange={(v) => set('address_line1', v)}
+                    onPick={(a) => setForm((cur) => ({ ...cur, address_line1: a.line1 || cur.address_line1, address_line2: a.line2 || cur.address_line2, city: a.city || cur.city, postcode: a.postcode || cur.postcode, country: a.country || cur.country }))} /></label>
                   <label style={{ gridColumn: '1 / -1' }}>Apartment, suite or floor<input maxLength={200} autoComplete="address-line2" value={form.address_line2} onChange={(e) => set('address_line2', e.target.value)} placeholder="Optional" /></label>
                   <label>Town or city<input required maxLength={100} autoComplete="address-level2" value={form.city} onChange={(e) => set('city', e.target.value)} /></label>
                   <label>Postcode<input maxLength={20} autoComplete="postal-code" value={form.postcode} onChange={(e) => set('postcode', e.target.value)} /></label>

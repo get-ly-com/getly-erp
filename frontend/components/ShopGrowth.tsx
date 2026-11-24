@@ -579,3 +579,66 @@ export const attachPersonal = (slug: string, number: number | string, email: str
   if (!picked.length) return;
   call('shop_attach_personal', { p_slug: slug, p_data: { number: String(number), email, lines: picked } }).then(() => clearPersonal(slug)).catch(() => undefined);
 };
+
+// ------------------------------------------------------------------------------------------------ address suggestions
+
+export type PickedAddress = { line1: string; line2: string; city: string; postcode: string; country: string; country_code: string };
+type Suggestion = { id: string; label: string; address?: PickedAddress };
+
+// Street address with suggestions as the shopper types (Shop > Grow > Checkout). With suggestions off, or when a
+// lookup fails, it is a plain input. Picking one fills street, town, postcode and country.
+export function AddressInput({ slug, value, country, onChange, onPick }: {
+  slug: string; value: string; country?: string; onChange: (v: string) => void; onPick: (a: PickedAddress) => void;
+}) {
+  const { growth } = useGrowth();
+  const [items, setItems] = useState<Suggestion[]>([]);
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(-1);
+  const [on, setOn] = useState(true);
+  const typed = useRef(false);
+  const code = /^[A-Za-z]{2}$/.test(country || '') ? String(country).toUpperCase() : growth?.country || '';
+  useEffect(() => {
+    if (!on || !typed.current || value.trim().length < 3) { setItems([]); return undefined; }
+    const ctl = new AbortController();
+    const t = window.setTimeout(() => {
+      fetch(`/api/shop/address?slug=${encodeURIComponent(slug)}&q=${encodeURIComponent(value.trim())}${code ? `&country=${code}` : ''}`, { signal: ctl.signal })
+        .then((r) => r.json()).then((d) => { if (d.on === false) setOn(false); setItems(Array.isArray(d.items) ? d.items : []); setOpen(true); setActive(-1); })
+        .catch(() => undefined);
+    }, 300);
+    return () => { window.clearTimeout(t); ctl.abort(); };
+  }, [value, slug, code, on]);
+
+  const pick = async (s: Suggestion) => {
+    setOpen(false); setItems([]); typed.current = false;
+    if (s.address) { onPick(s.address); return; }
+    try {
+      const d = await fetch(`/api/shop/address?slug=${encodeURIComponent(slug)}&id=${encodeURIComponent(s.id)}`).then((r) => r.json());
+      if (d.address) onPick(d.address); else onChange(s.label);
+    } catch { onChange(s.label); }
+  };
+  const show = open && items.length > 0;
+  return (
+    <span className={g.addrWrap}>
+      <input required maxLength={200} autoComplete="address-line1" value={value} role="combobox" aria-expanded={show} aria-controls="gl-addr-list" aria-autocomplete="list"
+        aria-activedescendant={show && active >= 0 ? `gl-addr-${active}` : undefined}
+        onChange={(e) => { typed.current = true; onChange(e.target.value); }}
+        onBlur={() => window.setTimeout(() => setOpen(false), 150)}
+        onKeyDown={(e) => {
+          if (!show) return;
+          if (e.key === 'ArrowDown') { e.preventDefault(); setActive((a) => Math.min(items.length - 1, a + 1)); }
+          else if (e.key === 'ArrowUp') { e.preventDefault(); setActive((a) => Math.max(0, a - 1)); }
+          else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); pick(items[active]); }
+          else if (e.key === 'Escape') setOpen(false);
+        }} />
+      {show && (
+        <ul id="gl-addr-list" role="listbox" className={g.addrList}>
+          {items.map((s, n) => (
+            <li key={s.id} id={`gl-addr-${n}`} role="option" aria-selected={n === active} className={n === active ? g.addrOn : ''}
+              onMouseDown={(e) => { e.preventDefault(); pick(s); }}>{s.label}</li>
+          ))}
+          <li role="presentation" className={g.addrNote}>Not here? Keep typing your address.</li>
+        </ul>
+      )}
+    </span>
+  );
+}

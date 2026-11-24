@@ -1,4 +1,4 @@
-import { createHmac, randomBytes } from 'crypto';
+import { createHmac, createPrivateKey, createSign, randomBytes } from 'crypto';
 import { publicUrl } from '@/lib/publicAddress';
 import { RouteError } from '@/lib/serverDb';
 
@@ -68,6 +68,47 @@ export const kenyanPhone = (raw: string) => {
   if (/^0[17]\d{8}$/.test(digits)) return `254${digits.slice(1)}`;
   if (/^[17]\d{8}$/.test(digits)) return `254${digits}`;
   return '';
+};
+
+
+// ---- Alipay through Antom (Ant International's merchant API) --------------------------------------
+// Every request is signed with the merchant's own RSA private key (from the Antom dashboard):
+// "POST <path>\n<client-id>.<request-time>.<body>", SHA256withRSA, base64, URL-encoded.
+// Sandbox uses the same host with /ams/sandbox/api instead of /ams/api.
+const ANTOM_HOSTS: Record<string, string> = {
+  sea: 'https://open-sea-global.alipay.com', na: 'https://open-na-global.alipay.com',
+  de: 'https://open-de-global.alipay.com', us: 'https://open.antglobal-us.com'
+};
+export const ANTOM_METHODS = ['ALIPAY_CN', 'ALIPAY_HK', 'GCASH', 'DANA', 'KAKAOPAY', 'TRUEMONEY', 'TNG', 'BOOST', 'RABBIT_LINE_PAY', 'EZLINK', 'NAVERPAY', 'TOSSPAY', 'PAYPAY'];
+function antomKey(secret: string) {
+  const raw = String(secret || '').trim();
+  // Antom shows the key as one long line; accept that or a full PEM block, even with the line breaks lost
+  const body = raw.replace(/-----(BEGIN|END)[A-Z ]*-----/g, '').replace(/\s+/g, '');
+  if (!/^[A-Za-z0-9+/=]{200,}$/.test(body)) throw new RouteError('Re-enter your Antom private key in Shop settings');
+  const lines = body.match(/.{1,64}/g)!.join('\n');
+  for (const type of ['PRIVATE KEY', 'RSA PRIVATE KEY']) {
+    try { return createPrivateKey(`-----BEGIN ${type}-----\n${lines}\n-----END ${type}-----\n`); } catch { /* try the other format */ }
+  }
+  throw new RouteError('That Antom private key could not be read. Paste the private key you generated, not the public key.');
+}
+async function antomCall(ctx: Ctx, endpoint: 'payments/pay' | 'payments/inquiryPayment', payload: Record<string, unknown>) {
+  const clientId = String(ctx.config.client_id || '');
+  if (!clientId) throw new RouteError('Add your Antom client id in Shop settings');
+  const host = ANTOM_HOSTS[String(ctx.config.region || 'sea')] || ANTOM_HOSTS.sea;
+  const path = `${ctx.mode === 'live' ? '/ams/api' : '/ams/sandbox/api'}/v1/${endpoint}`;
+  const body = JSON.stringify(payload);
+  const time = String(Date.now());
+  const signature = encodeURIComponent(createSign('RSA-SHA256').update(`POST ${path}\n${clientId}.${time}.${body}`).sign(antomKey(ctx.secret || ''), 'base64'));
+  return providerFetch(`${host}${path}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json; charset=UTF-8', 'client-id': clientId, 'request-time': time, signature: `algorithm=RSA256,keyVersion=1,signature=${signature}` },
+    body
+  });
+}
+const antomError = (r: { status: number; json: any }) => {
+  const res = r.json?.result || {};
+  if (res.resultCode === 'INVALID_SIGNATURE' || res.resultCode === 'KEY_NOT_FOUND' || res.resultCode === 'INVALID_CLIENT') return new RouteError('Antom refused the client id or key. Check them in Shop settings, and that the public key is uploaded to Antom.', 502);
+  return new RouteError(`Alipay said: ${String(res.resultMessage || res.resultCode || `error ${r.status}`).slice(0, 200)}`, 502);
 };
 
 // ---- M-Pesa (Daraja STK push) -----------------------------------------------------------------
@@ -752,6 +793,24 @@ export async function startPayment(ctx: Ctx, input: StartInput): Promise<Started
       if (!r.ok || !r.json?.id || !r.json?.session_url) throw providerError('KOMOJU', { status: r.status, json: { message: r.json?.error?.message, ...r.json } });
       return { status: 'pending', provider_ref: r.json.id, pay_url: r.json.session_url, detail: null };
     }
+    case 'antom': {
+      const method = ANTOM_METHODS.includes(String(ctx.config.method)) ? String(ctx.config.method) : 'ALIPAY_CN';
+      const money = { currency, value: String(minor(amount, currency)) };
+      const requestId = reference.slice(0, 64);
+      const r = await antomCall(ctx, 'payments/pay', {
+        productCode: 'CASHIER_PAYMENT', paymentRequestId: requestId,
+        order: { referenceOrderId: reference.slice(0, 64), orderDescription: description.slice(0, 256), orderAmount: money,
+          ...(input.customer_email ? { buyer: { buyerEmail: input.customer_email } } : {}) },
+        paymentAmount: money, paymentMethod: { paymentMethodType: method },
+        paymentRedirectUrl: back(input),
+        settlementStrategy: { settlementCurrency: /^[A-Z]{3}$/.test(String(ctx.config.settlement_currency || '')) ? String(ctx.config.settlement_currency) : currency },
+        env: { terminalType: 'WEB' }
+      });
+      const res = r.json?.result || {};
+      const url = r.json?.normalUrl || r.json?.applinkUrl || r.json?.appLinkUrl || r.json?.schemeUrl;
+      if (res.resultStatus === 'F' || !url) throw antomError(r);
+      return { status: 'pending', provider_ref: requestId, pay_url: String(url), detail: null };
+    }
     default:
       throw new RouteError('This payment provider isn’t built in');
   }
@@ -1119,17 +1178,26 @@ export async function checkPayment(ctx: Ctx, ref: string): Promise<Checked> {
       if (r.json?.status === 'cancelled' || pay === 'cancelled' || pay === 'expired') return { status: 'cancelled', detail: null };
       return { status: 'pending', detail: null };   // includes konbini and bank transfer still waiting for the customer
     }
+    case 'antom': {
+      const r = await antomCall(ctx, 'payments/inquiryPayment', { paymentRequestId: ref });
+      if (r.json?.result?.resultStatus === 'F') throw antomError(r);
+      const st = String(r.json?.paymentStatus || '');
+      if (st === 'SUCCESS') return { status: 'approved', detail: null };
+      if (st === 'FAIL') return { status: 'declined', detail: r.json?.paymentResultMessage ? String(r.json.paymentResultMessage).slice(0, 200) : null };
+      if (st === 'CANCELLED') return { status: 'cancelled', detail: null };
+      return { status: 'pending', detail: null };   // PROCESSING, or PENDING while Alipay settles the result
+    }
     default:
       throw new RouteError('This payment provider isn’t built in');
   }
 }
 
 export const BUILT_IN = new Set(['stripe', 'razorpay', 'paystack', 'flutterwave', 'mpesa', 'mercadopago', 'xendit', 'moyasar', 'sumup', 'adyen',
-  'paypal', 'mollie', 'square', 'tap', 'paytabs', 'checkout', 'dlocal', 'iyzico', 'paytr', 'sslcommerz', 'bkash', 'paymob', 'monnify', 'pesapal', 'midtrans', 'vnpay', 'momo', 'paymongo', 'twoc2p', 'billplz', 'hitpay', 'komoju', 'tabby', 'tamara', 'custom']);
+  'paypal', 'mollie', 'square', 'tap', 'paytabs', 'checkout', 'dlocal', 'iyzico', 'paytr', 'sslcommerz', 'bkash', 'paymob', 'monnify', 'pesapal', 'midtrans', 'vnpay', 'momo', 'paymongo', 'twoc2p', 'billplz', 'hitpay', 'komoju', 'tabby', 'tamara', 'antom', 'custom']);
 
 // Names customers see on the pay page
 export const GATEWAY_NAME: Record<string, string> = {
   stripe: 'Stripe', razorpay: 'Razorpay', paystack: 'Paystack', flutterwave: 'Flutterwave', mpesa: 'M-Pesa', mercadopago: 'Mercado Pago',
   xendit: 'Xendit', moyasar: 'Moyasar', sumup: 'SumUp', adyen: 'Adyen', paypal: 'PayPal', mollie: 'Mollie', square: 'Square',
-  tap: 'Tap', paytabs: 'PayTabs', checkout: 'Checkout.com', dlocal: 'dLocal', iyzico: 'iyzico', paytr: 'PayTR', sslcommerz: 'SSLCommerz', bkash: 'bKash', paymob: 'Paymob', monnify: 'Monnify', pesapal: 'Pesapal', midtrans: 'Midtrans', vnpay: 'VNPay', momo: 'MoMo', paymongo: 'PayMongo', twoc2p: '2C2P', billplz: 'Billplz', hitpay: 'HitPay', komoju: 'KOMOJU', tabby: 'Tabby', tamara: 'Tamara', custom: 'our payment partner'
+  tap: 'Tap', paytabs: 'PayTabs', checkout: 'Checkout.com', dlocal: 'dLocal', iyzico: 'iyzico', paytr: 'PayTR', sslcommerz: 'SSLCommerz', bkash: 'bKash', paymob: 'Paymob', monnify: 'Monnify', pesapal: 'Pesapal', midtrans: 'Midtrans', vnpay: 'VNPay', momo: 'MoMo', paymongo: 'PayMongo', twoc2p: '2C2P', billplz: 'Billplz', hitpay: 'HitPay', komoju: 'KOMOJU', tabby: 'Tabby', tamara: 'Tamara', antom: 'Alipay', custom: 'our payment partner'
 };
