@@ -2,8 +2,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 
 export const SECTIONS = [
-  { name: 'Meetings', path: '/saas/video' },
-  { name: 'Action items', path: '/saas/video/actions' }
+  { name: 'Meetings', path: '/dashboard/video' },
+  { name: 'Action items', path: '/dashboard/video/actions' }
 ];
 
 export default function MeetingsNav() {

@@ -805,16 +805,16 @@ export default function Onboarding() {
                 <h1 className={s.h}>Your first win, in 60 seconds</h1>
                 <p className={s.sub}>Companies that do one real thing on day one keep going. Pick one; Getly opens it ready to fill in.</p>
                 <div className={s.grid}>
-                  <button type="button" className={s.tile} onClick={() => { track('first_win', { kind: 'invoice' }); setPrefill('invoice', {}); rememberCompany(tenantId); window.location.assign('/saas/accounting?prepared=invoice'); }}>
+                  <button type="button" className={s.tile} onClick={() => { track('first_win', { kind: 'invoice' }); setPrefill('invoice', {}); rememberCompany(tenantId); window.location.assign('/dashboard/accounting?prepared=invoice'); }}>
                     <strong>Send your first invoice</strong><small>Get paid faster from day one</small>
                   </button>
-                  <button type="button" className={s.tile} onClick={() => { track('first_win', { kind: 'customer' }); rememberCompany(tenantId); window.location.assign('/saas/accounting/customers?new=1'); }}>
+                  <button type="button" className={s.tile} onClick={() => { track('first_win', { kind: 'customer' }); rememberCompany(tenantId); window.location.assign('/dashboard/accounting/customers?new=1'); }}>
                     <strong>Add your best customer</strong><small>The start of your CRM</small>
                   </button>
-                  <button type="button" className={s.tile} onClick={() => { track('first_win', { kind: 'bank' }); rememberCompany(tenantId); window.location.assign('/saas/accounting/bank-feeds'); }}>
+                  <button type="button" className={s.tile} onClick={() => { track('first_win', { kind: 'bank' }); rememberCompany(tenantId); window.location.assign('/dashboard/accounting/bank-feeds'); }}>
                     <strong>Connect your bank</strong><small>Live cash position, matched automatically</small>
                   </button>
-                  <button type="button" className={s.tile} onClick={() => { track('first_win', { kind: 'import' }); rememberCompany(tenantId); window.location.assign('/saas/import'); }}>
+                  <button type="button" className={s.tile} onClick={() => { track('first_win', { kind: 'import' }); rememberCompany(tenantId); window.location.assign('/dashboard/import'); }}>
                     <strong>Bring your data</strong><small>From Excel, QuickBooks or another system</small>
                   </button>
                 </div>
@@ -902,7 +902,7 @@ export default function Onboarding() {
           ) : step === 8 && sub === subs - 1 ? (
             <button type="button" className="primary" disabled={!country} onClick={provision}>Install and go live</button>
           ) : step === 11 ? (
-            <button type="button" className="primary" onClick={() => { rememberCompany(tenantId); window.location.assign('/saas/today'); }}>Open Getly</button>
+            <button type="button" className="primary" onClick={() => { rememberCompany(tenantId); window.location.assign('/dashboard/today'); }}>Open Getly</button>
           ) : step === 10 ? null : (
             <button type="button" className="primary" disabled={!canNext && !(step === 8 && sub < subs - 1)} onClick={next}>{step === 0 ? 'Get started' : 'Continue'}{subs > 1 ? ` (${sub + 1}/${subs})` : ''}</button>
           )}

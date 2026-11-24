@@ -211,7 +211,7 @@ export function BookingFormsLine({ bookingId }: { bookingId: string }) {
           {f.title} <span className={`badge ${f.signed ? 'paid' : f.on_missing === 'block' ? 'failed' : 'draft'}`}>{f.signed ? 'signed' : f.on_missing === 'block' ? 'needed to check in' : 'not signed'}</span>
         </div>
       ))}
-      {missing.length > 0 && data.can_sign && <Link href={`/saas/scheduler/forms?booking=${bookingId}`}>Sign on the tablet</Link>}
+      {missing.length > 0 && data.can_sign && <Link href={`/dashboard/scheduler/forms?booking=${bookingId}`}>Sign on the tablet</Link>}
     </div>
   );
 }
@@ -230,7 +230,7 @@ export function ClientForms({ contactId }: { contactId: string }) {
     <div className="card table-wrap">
       <div className="row-actions" style={{ justifyContent: 'space-between' }}>
         <h2 style={{ margin: 0 }}>Signed forms</h2>
-        {data.can_open && rows.length > 0 && <Link href={`/saas/scheduler/forms?tab=signed&contact=${contactId}`}>Open signed copies</Link>}
+        {data.can_open && rows.length > 0 && <Link href={`/dashboard/scheduler/forms?tab=signed&contact=${contactId}`}>Open signed copies</Link>}
       </div>
       {rows.length === 0 ? <p className="muted">No waivers or intake forms signed yet.</p> : (
         <table>

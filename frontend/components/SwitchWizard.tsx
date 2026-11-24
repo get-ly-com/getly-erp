@@ -381,12 +381,12 @@ export default function SwitchWizard() {
               <thead><tr><th>What</th><th className="num">Added</th><th className="num">Matched, already here</th><th /></tr></thead>
               <tbody>
                 {[
-                  ['Accounts', done.summary.accounts, done.summary.accounts_kept, '/saas/accounting/accounts'],
-                  ['Customers', done.summary.customers, done.summary.customers_kept, '/saas/accounting/customers'],
-                  ['Vendors', done.summary.vendors, done.summary.vendors_kept, '/saas/accounting/vendors'],
-                  ['Items', done.summary.items, done.summary.items_kept, '/saas/inventory'],
-                  [`Open invoices${done.summary.invoices_total ? ` (${money(done.summary.invoices_total)})` : ''}`, done.summary.invoices, done.summary.invoices_kept, '/saas/accounting'],
-                  [`Unpaid bills${done.summary.bills_total ? ` (${money(done.summary.bills_total)})` : ''}`, done.summary.bills, done.summary.bills_kept, '/saas/accounting/bills']
+                  ['Accounts', done.summary.accounts, done.summary.accounts_kept, '/dashboard/accounting/accounts'],
+                  ['Customers', done.summary.customers, done.summary.customers_kept, '/dashboard/accounting/customers'],
+                  ['Vendors', done.summary.vendors, done.summary.vendors_kept, '/dashboard/accounting/vendors'],
+                  ['Items', done.summary.items, done.summary.items_kept, '/dashboard/inventory'],
+                  [`Open invoices${done.summary.invoices_total ? ` (${money(done.summary.invoices_total)})` : ''}`, done.summary.invoices, done.summary.invoices_kept, '/dashboard/accounting'],
+                  [`Unpaid bills${done.summary.bills_total ? ` (${money(done.summary.bills_total)})` : ''}`, done.summary.bills, done.summary.bills_kept, '/dashboard/accounting/bills']
                 ].map(([label, added, kept, href]) => (
                   <tr key={String(href)}>
                     <td>{label}</td>
@@ -405,7 +405,7 @@ export default function SwitchWizard() {
             {' '}Run it again any time with newer files: what came over before is matched, not doubled.
           </p>
           <div className="row-actions" style={{ justifyContent: 'flex-start' }}>
-            <Link className="button primary" href="/saas/accounting/trial-balance">Check the trial balance</Link>
+            <Link className="button primary" href="/dashboard/accounting/trial-balance">Check the trial balance</Link>
             <button disabled={busy} onClick={() => undo(done)}>Undo this import</button>
           </div>
         </div>

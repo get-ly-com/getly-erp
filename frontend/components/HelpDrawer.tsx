@@ -82,7 +82,7 @@ export default function HelpDrawer({ open, onClose, onShortcuts }: { open: boole
         <>
           <p className="muted small">Ask the Assistant about your own records, or check the status page if something is not working.</p>
           <div className={s.supportActions}>
-            <Link className="button small" href="/saas/assistant" onClick={onClose}><Icon name="assistant" size={15} /> Ask the Assistant</Link>
+            <Link className="button small" href="/dashboard/assistant" onClick={onClose}><Icon name="assistant" size={15} /> Ask the Assistant</Link>
             <a className="button ghost small" href="/status" target="_blank" rel="noopener noreferrer">System status</a>
           </div>
         </>

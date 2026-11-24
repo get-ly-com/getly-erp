@@ -39,7 +39,7 @@ export const rememberCompany = (id: string) => {
 
 export const openCompany = (id: string) => {
   rememberCompany(id);
-  window.location.assign('/saas/today');
+  window.location.assign('/dashboard/today');
 };
 
 // The company the gateway would pick, for calls answered by the database directly

@@ -178,7 +178,7 @@ export function renderMorning(d: MorningData, note: string, links: Links, origin
     <h1 style="font-size:20px;margin:6px 0 16px;color:${INK}">Good morning${d.name ? `, ${esc(d.name)}` : ''}</h1>
     ${parts.join('\n')}
     <p style="font-size:12px;color:${MUTED};margin-top:28px;border-top:1px solid ${LINE};padding-top:12px">
-      <a href="${esc(origin)}/saas/today" style="color:${MUTED}">Open Get-ly</a> · <a href="${esc(origin)}/saas/morning" style="color:${MUTED}">Change or stop this email</a></p>
+      <a href="${esc(origin)}/dashboard/today" style="color:${MUTED}">Open Get-ly</a> · <a href="${esc(origin)}/dashboard/morning" style="color:${MUTED}">Change or stop this email</a></p>
   </td></tr></table></td></tr></table></body></html>`;
 
   return { subject, html, text: text.filter((x) => x !== undefined).join('\n') };
@@ -186,5 +186,5 @@ export function renderMorning(d: MorningData, note: string, links: Links, origin
 
 // WhatsApp: short text. Behind MORNING_WHATSAPP=1 and the company's WhatsApp connection.
 export function whatsappText(d: MorningData, note: string, origin: string) {
-  return `${d.company} · ${d.date}\n\n${note}\n\n${d.proposals.length ? `${d.proposals.length} waiting for you: ${origin}/saas/brain/agents` : ''}`.trim().slice(0, 1000);
+  return `${d.company} · ${d.date}\n\n${note}\n\n${d.proposals.length ? `${d.proposals.length} waiting for you: ${origin}/dashboard/brain/agents` : ''}`.trim().slice(0, 1000);
 }

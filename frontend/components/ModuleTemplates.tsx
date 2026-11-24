@@ -44,14 +44,14 @@ export default function ModuleTemplates({ tenantId }: { tenantId: string }) {
   }, [tenantId]);
   useEffect(() => { setOpen(false); setShown(null); }, [pathname]);
 
-  if (!items || pathname.startsWith('/saas/templates')) return null;
+  if (!items || pathname.startsWith('/dashboard/templates')) return null;
   const path = asPath.split(/[?#]/)[0];
   let best = '';
   for (const t of items) {
     const p = t.path || '';
     if (p.length > best.length && (path === p || path.startsWith(`${p}/`))) best = p;
   }
-  if (!best || best === '/saas') return null;
+  if (!best || best === '/dashboard') return null;
   const mine = items.filter((t) => t.path === best);
   if (!mine.length) return null;
   const { module, module_name } = mine[0];
@@ -73,7 +73,7 @@ export default function ModuleTemplates({ tenantId }: { tenantId: string }) {
         </div>
         <div style={{ display: 'flex', gap: 6 }}>
           <button type="button" className="small ghost" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Hide' : 'Show templates'}</button>
-          <Link className="small ghost button" href={`/saas/templates?module=${encodeURIComponent(module)}`}>All and edit</Link>
+          <Link className="small ghost button" href={`/dashboard/templates?module=${encodeURIComponent(module)}`}>All and edit</Link>
         </div>
       </div>
       {open && (

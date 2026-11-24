@@ -20,7 +20,7 @@ export default function IndustryStart({ tenant }: { tenant: string }) {
           <strong>Make GET-LY speak your industry</strong>
           <p className={styles.muted}>Pick your industry. We switch on the right apps, rename things to your words (Patients, Students, Tenants, Guests…), show the numbers that matter to you and give you a go-live checklist.</p>
         </div>
-        <Link href="/saas/setup" className="button">Choose your industry</Link>
+        <Link href="/dashboard/setup" className="button">Choose your industry</Link>
       </section>
     );
   }

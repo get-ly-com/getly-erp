@@ -57,7 +57,7 @@ export default function BrainConnect() {
       <ol className={s.connectSteps}>
         <li>
           <span>
-            <Link href="/saas/integrations/keys">Make an API key</Link> for each tool, so you can see and turn off each one.
+            <Link href="/dashboard/integrations/keys">Make an API key</Link> for each tool, so you can see and turn off each one.
             Choose &quot;read&quot; unless the tool should add leads and contacts.
           </span>
         </li>

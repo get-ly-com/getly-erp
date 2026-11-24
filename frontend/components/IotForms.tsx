@@ -304,7 +304,7 @@ export function RuleForm({ rule, devices, deviceId, maintenanceReady, geofences 
                   </label>
                 </div>
               ) : (
-                <p className="muted" style={{ marginTop: 6 }}>No areas yet. Draw one on the <a href="/saas/iot/map">Map</a> page first, like your depot or a customer site.</p>
+                <p className="muted" style={{ marginTop: 6 }}>No areas yet. Draw one on the <a href="/dashboard/iot/map">Map</a> page first, like your depot or a customer site.</p>
               )
             ) : form.kind === 'speed' ? (
               <div className={s.builder}>

@@ -6,51 +6,51 @@ import { useRouter } from 'next/router';
 export const GROUPS = [
   {
     name: 'Overview',
-    sections: [{ name: 'Overview', path: '/saas/governance' }]
+    sections: [{ name: 'Overview', path: '/dashboard/governance' }]
   },
   {
     name: 'Compliance',
     sections: [
-      { name: 'Frameworks', path: '/saas/governance/compliance' },
-      { name: 'Controls and evidence', path: '/saas/governance/controls' },
-      { name: 'Policies', path: '/saas/governance/policies' },
-      { name: 'Privacy requests', path: '/saas/governance/privacy' },
-      { name: 'Records retention', path: '/saas/governance/retention' },
-      { name: 'Processing register', path: '/saas/governance/processing' }
+      { name: 'Frameworks', path: '/dashboard/governance/compliance' },
+      { name: 'Controls and evidence', path: '/dashboard/governance/controls' },
+      { name: 'Policies', path: '/dashboard/governance/policies' },
+      { name: 'Privacy requests', path: '/dashboard/governance/privacy' },
+      { name: 'Records retention', path: '/dashboard/governance/retention' },
+      { name: 'Processing register', path: '/dashboard/governance/processing' }
     ]
   },
   {
     name: 'Risk and ethics',
     sections: [
-      { name: 'Risk register', path: '/saas/governance/risks' },
-      { name: 'Incident log', path: '/saas/governance/incidents' },
-      { name: 'Safety risk assessments', path: '/saas/governance/safety' },
-      { name: 'Speak-up reports', path: '/saas/governance/speak-up' },
-      { name: 'Conflicts and gifts', path: '/saas/governance/conflicts' },
-      { name: 'Sanctions screening', path: '/saas/governance/screening' },
-      { name: 'Supplier security reviews', path: '/saas/governance/vendor-risk' },
-      { name: 'Vulnerabilities', path: '/saas/governance/vulnerabilities' },
-      { name: 'Trust centre', path: '/saas/governance/trust-centre' },
-      { name: 'Business continuity', path: '/saas/governance/continuity' }
+      { name: 'Risk register', path: '/dashboard/governance/risks' },
+      { name: 'Incident log', path: '/dashboard/governance/incidents' },
+      { name: 'Safety risk assessments', path: '/dashboard/governance/safety' },
+      { name: 'Speak-up reports', path: '/dashboard/governance/speak-up' },
+      { name: 'Conflicts and gifts', path: '/dashboard/governance/conflicts' },
+      { name: 'Sanctions screening', path: '/dashboard/governance/screening' },
+      { name: 'Supplier security reviews', path: '/dashboard/governance/vendor-risk' },
+      { name: 'Vulnerabilities', path: '/dashboard/governance/vulnerabilities' },
+      { name: 'Trust centre', path: '/dashboard/governance/trust-centre' },
+      { name: 'Business continuity', path: '/dashboard/governance/continuity' }
     ]
   },
   {
     name: 'Audit',
-    sections: [{ name: 'Audits', path: '/saas/governance/audits' }]
+    sections: [{ name: 'Audits', path: '/dashboard/governance/audits' }]
   },
   {
     name: 'Board and entities',
     sections: [
-      { name: 'Entities', path: '/saas/governance/entities' },
-      { name: 'Board and meetings', path: '/saas/governance/board' },
-      { name: 'Key dates', path: '/saas/governance/dates' }
+      { name: 'Entities', path: '/dashboard/governance/entities' },
+      { name: 'Board and meetings', path: '/dashboard/governance/board' },
+      { name: 'Key dates', path: '/dashboard/governance/dates' }
     ]
   },
   {
     name: 'Sustainability',
     sections: [
-      { name: 'Carbon', path: '/saas/governance/carbon' },
-      { name: 'ESG report', path: '/saas/governance/esg' }
+      { name: 'Carbon', path: '/dashboard/governance/carbon' },
+      { name: 'ESG report', path: '/dashboard/governance/esg' }
     ]
   }
 ];

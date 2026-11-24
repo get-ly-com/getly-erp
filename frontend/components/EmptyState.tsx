@@ -6,7 +6,7 @@ import Icon from '@/components/Icon';
 //   <EmptyState icon="invoice" title="No invoices yet" line="Send your first one in under a minute."
 //     action={{ label: 'New invoice', onClick: openForm }} />
 //   <EmptyState tone="done" icon="inbox" title="Inbox zero" line="Every chat has a reply. Time is yours again."
-//     action={{ label: 'See tickets', href: '/saas/chat/tickets' }} />
+//     action={{ label: 'See tickets', href: '/dashboard/chat/tickets' }} />
 // tone "done" is for a cleared list (a win); "plain" is for a list that is just empty.
 
 type Action = { label: string; href?: string; onClick?: () => void };

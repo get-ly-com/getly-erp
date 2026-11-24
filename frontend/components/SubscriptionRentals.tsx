@@ -194,7 +194,7 @@ export function RentalOrderForm({ order, items, onClose, onSaved }: { order?: an
         <>
           <p>Add the things you rent out first, with how many you own and their prices.</p>
           <div className="form-actions">
-            <Link className="button primary" href="/saas/subscriptions/items?new=1">New rental item</Link>
+            <Link className="button primary" href="/dashboard/subscriptions/items?new=1">New rental item</Link>
             <button type="button" onClick={onClose}>Cancel</button>
           </div>
         </>

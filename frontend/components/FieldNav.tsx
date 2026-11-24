@@ -2,36 +2,36 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 
 export const SECTIONS = [
-  { name: 'Jobs', path: '/saas/field' },
-  { name: 'Estimates', path: '/saas/field/estimates' },
-  { name: 'Estimate follow-ups', path: '/saas/field/estimate-follow-ups' },
-  { name: 'Online booking', path: '/saas/field/booking' },
-  { name: 'Price book', path: '/saas/field/price-book' },
-  { name: 'Equipment', path: '/saas/field/equipment' },
-  { name: 'Dispatch', path: '/saas/field/dispatch' },
-  { name: 'Routes', path: '/saas/field/routes' },
-  { name: 'Live map', path: '/saas/field/live-map' },
-  { name: 'My day', path: '/saas/field/my-jobs' },
-  { name: 'Proof of delivery', path: '/saas/field/deliver' },
-  { name: 'Vehicles', path: '/saas/field/vehicles' },
-  { name: 'Fleet', path: '/saas/field/fleet' },
-  { name: 'Fleet tools', path: '/saas/field/fleet-tools' },
-  { name: 'Transport', path: '/saas/field/transport' },
-  { name: 'Aircraft', path: '/saas/field/aircraft' },
-  { name: 'Aircraft tools', path: '/saas/field/aircraft-tools' },
-  { name: 'Agreements', path: '/saas/field/agreements' },
-  { name: 'Workshop', path: '/saas/field/workshop' },
-  { name: 'Repair orders', path: '/saas/field/repair-orders' },
-  { name: 'Car sales', path: '/saas/field/dealer' },
-  { name: 'Car sales tools', path: '/saas/field/dealer-tools' },
-  { name: 'Reports', path: '/saas/field/reports' },
-  { name: 'Settings', path: '/saas/field/settings' }
+  { name: 'Jobs', path: '/dashboard/field' },
+  { name: 'Estimates', path: '/dashboard/field/estimates' },
+  { name: 'Estimate follow-ups', path: '/dashboard/field/estimate-follow-ups' },
+  { name: 'Online booking', path: '/dashboard/field/booking' },
+  { name: 'Price book', path: '/dashboard/field/price-book' },
+  { name: 'Equipment', path: '/dashboard/field/equipment' },
+  { name: 'Dispatch', path: '/dashboard/field/dispatch' },
+  { name: 'Routes', path: '/dashboard/field/routes' },
+  { name: 'Live map', path: '/dashboard/field/live-map' },
+  { name: 'My day', path: '/dashboard/field/my-jobs' },
+  { name: 'Proof of delivery', path: '/dashboard/field/deliver' },
+  { name: 'Vehicles', path: '/dashboard/field/vehicles' },
+  { name: 'Fleet', path: '/dashboard/field/fleet' },
+  { name: 'Fleet tools', path: '/dashboard/field/fleet-tools' },
+  { name: 'Transport', path: '/dashboard/field/transport' },
+  { name: 'Aircraft', path: '/dashboard/field/aircraft' },
+  { name: 'Aircraft tools', path: '/dashboard/field/aircraft-tools' },
+  { name: 'Agreements', path: '/dashboard/field/agreements' },
+  { name: 'Workshop', path: '/dashboard/field/workshop' },
+  { name: 'Repair orders', path: '/dashboard/field/repair-orders' },
+  { name: 'Car sales', path: '/dashboard/field/dealer' },
+  { name: 'Car sales tools', path: '/dashboard/field/dealer-tools' },
+  { name: 'Reports', path: '/dashboard/field/reports' },
+  { name: 'Settings', path: '/dashboard/field/settings' }
 ];
 
 export default function FieldNav() {
   const { pathname } = useRouter();
   // A job's own page belongs to the job list
-  const current = pathname === '/saas/field/jobs/[id]' ? '/saas/field' : pathname === '/saas/field/deal' ? '/saas/field/dealer' : pathname;
+  const current = pathname === '/dashboard/field/jobs/[id]' ? '/dashboard/field' : pathname === '/dashboard/field/deal' ? '/dashboard/field/dealer' : pathname;
   return (
     <nav className="subnav" aria-label="Field service">
       {SECTIONS.map(({ name, path }) => (

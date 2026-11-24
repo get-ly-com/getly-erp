@@ -21,7 +21,7 @@ export default function BrainTodayCard() {
   if (!waiting) return null;
 
   return (
-    <Link href="/saas/brain" className={s.todayCard}>
+    <Link href="/dashboard/brain" className={s.todayCard}>
       <span className={s.todayIcon} aria-hidden="true"><Icon name="brain" size={18} /></span>
       <span className={s.todayText}>
         <strong>Brain has {plural(waiting, 'idea')} for you</strong>

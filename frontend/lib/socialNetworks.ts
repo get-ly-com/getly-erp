@@ -31,7 +31,7 @@ export const SCOPES: Record<Network, string[]> = {
   x: ['tweet.read', 'tweet.write', 'users.read', 'offline.access']
 };
 
-export const REDIRECT_PATH = '/saas/social/connected';
+export const REDIRECT_PATH = '/dashboard/social/connected';
 
 export type Tokens = { access_token: string; refresh_token?: string; expires_in?: number; [k: string]: unknown };
 export type App = { client_id: string; client_secret: string; verifier?: string | null };

@@ -130,8 +130,8 @@ export default function QuotePricing({ quote, onChanged }: { quote: any; onChang
         <button className="link" onClick={() => setShowVersions(!showVersions)}>{showVersions ? 'Hide' : 'Show'} versions ({data.versions.length})</button>
         {data.order ? (
           <span className="small">
-            Order <Link href="/saas/revenue/orders">SO-{String(data.order.number).padStart(4, '0')}</Link> <span className={`badge ${data.order.status === 'invoiced' ? 'posted' : 'open'}`}>{data.order.status === 'invoiced' ? 'Invoiced' : 'Open'}</span>
-            {data.order.revenue_contract_id && <> · <Link href={`/saas/revenue/contracts/${data.order.revenue_contract_id}`}>Revenue contract</Link></>}
+            Order <Link href="/dashboard/revenue/orders">SO-{String(data.order.number).padStart(4, '0')}</Link> <span className={`badge ${data.order.status === 'invoiced' ? 'posted' : 'open'}`}>{data.order.status === 'invoiced' ? 'Invoiced' : 'Open'}</span>
+            {data.order.revenue_contract_id && <> · <Link href={`/dashboard/revenue/contracts/${data.order.revenue_contract_id}`}>Revenue contract</Link></>}
             {data.order.status === 'open' && <> · <button className="small" disabled={busy} onClick={() => act(() => rpc('revenue', 'invoice_order', { p_order: data.order!.id }), 'Invoice drafted', 'Find it in Accounting')}>Create invoice</button></>}
           </span>
         ) : quote.status === 'sent' && (

@@ -37,17 +37,18 @@ const nextConfig = {
   // goes to the gateway.
   async redirects() {
     // Engagement (migrations 420/421) stays switched off as a duplicate of Marketing: send its pages to Marketing.
-    const eng = [['/saas/engagement/landing-pages/:p*', '/saas/marketing/pages'], ['/saas/engagement/contacts', '/saas/marketing/audience'],
-      ['/saas/engagement/templates', '/saas/marketing/whatsapp/templates'], ['/saas/engagement/messages', '/saas/marketing/whatsapp'],
-      ['/saas/engagement/settings', '/saas/marketing/settings'], ['/saas/engagement/:p*', '/saas/marketing'], ['/saas/engagement', '/saas/marketing']]
+    const eng = [['/dashboard/engagement/landing-pages/:p*', '/dashboard/marketing/pages'], ['/dashboard/engagement/contacts', '/dashboard/marketing/audience'],
+      ['/dashboard/engagement/templates', '/dashboard/marketing/whatsapp/templates'], ['/dashboard/engagement/messages', '/dashboard/marketing/whatsapp'],
+      ['/dashboard/engagement/settings', '/dashboard/marketing/settings'], ['/dashboard/engagement/:p*', '/dashboard/marketing'], ['/dashboard/engagement', '/dashboard/marketing']]
       .map(([source, destination]) => ({ source, destination, permanent: false }));
-    return [{ source: '/saas', destination: '/saas/today', permanent: false },
-      { source: '/dashboard', destination: '/dashboard/today', permanent: false }, ...eng];
+    // The app moved from /saas to /dashboard; old links, bookmarks and emailed links keep working.
+    return [{ source: '/dashboard', destination: '/dashboard/today', permanent: false },
+      { source: '/saas', destination: '/dashboard/today', permanent: false },
+      { source: '/saas/:path*', destination: '/dashboard/:path*', permanent: false }, ...eng];
   },
   async rewrites() {
     const gateway = (process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3000').replace(/\/+$/, '');
-    // /dashboard is the public name for the app; the pages still live under pages/saas.
-    return { beforeFiles: [{ source: '/dashboard/:path*', destination: '/saas/:path*' }], afterFiles: [], fallback: [{ source: '/api/:path*', destination: `${gateway}/api/:path*` }] };
+    return { beforeFiles: [], afterFiles: [], fallback: [{ source: '/api/:path*', destination: `${gateway}/api/:path*` }] };
   },
   async headers() {
     return [

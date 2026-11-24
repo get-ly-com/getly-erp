@@ -28,7 +28,7 @@ export default function GoLiveCard({ tenant }: { tenant?: string | null }) {
     <section className="card stack" aria-label="Ready to go live">
       <div className="row" style={{ justifyContent: 'space-between', alignItems: 'baseline' }}>
         <h3 style={{ margin: 0 }}>Ready to go live: {data.done} of {data.applicable}</h3>
-        <Link href="/saas/analytics/go-live" className="small">See the full checklist</Link>
+        <Link href="/dashboard/analytics/go-live" className="small">See the full checklist</Link>
       </div>
       <div role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label="Setup done"
         style={{ height: 6, borderRadius: 3, background: 'var(--border, #e5e7eb)', overflow: 'hidden' }}>

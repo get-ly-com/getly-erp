@@ -2,12 +2,12 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 
 export const SECTIONS = [
-  { name: 'Dashboard', path: '/saas/engagement' },
-  { name: 'Campaigns', path: '/saas/engagement/campaigns' },
-  { name: 'Contacts', path: '/saas/engagement/contacts' },
-  { name: 'Templates', path: '/saas/engagement/templates' },
-  { name: 'Messages', path: '/saas/engagement/messages' },
-  { name: 'Settings', path: '/saas/engagement/settings' }
+  { name: 'Dashboard', path: '/dashboard/engagement' },
+  { name: 'Campaigns', path: '/dashboard/engagement/campaigns' },
+  { name: 'Contacts', path: '/dashboard/engagement/contacts' },
+  { name: 'Templates', path: '/dashboard/engagement/templates' },
+  { name: 'Messages', path: '/dashboard/engagement/messages' },
+  { name: 'Settings', path: '/dashboard/engagement/settings' }
 ];
 
 export default function EngagementNav() {

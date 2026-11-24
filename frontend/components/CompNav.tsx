@@ -2,12 +2,12 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 
 export const SECTIONS = [
-  { name: 'Pay bands', path: '/saas/compensation' },
-  { name: 'Review cycles', path: '/saas/compensation/reviews' },
-  { name: 'Equity', path: '/saas/compensation/equity' },
-  { name: 'Benefits', path: '/saas/compensation/benefits' },
-  { name: 'Enrolment', path: '/saas/compensation/enrolment' },
-  { name: 'Total rewards', path: '/saas/compensation/total-rewards' }
+  { name: 'Pay bands', path: '/dashboard/compensation' },
+  { name: 'Review cycles', path: '/dashboard/compensation/reviews' },
+  { name: 'Equity', path: '/dashboard/compensation/equity' },
+  { name: 'Benefits', path: '/dashboard/compensation/benefits' },
+  { name: 'Enrolment', path: '/dashboard/compensation/enrolment' },
+  { name: 'Total rewards', path: '/dashboard/compensation/total-rewards' }
 ];
 
 export default function CompNav() {

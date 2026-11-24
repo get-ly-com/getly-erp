@@ -22,7 +22,7 @@ export default function Billing({ query }: { query: string }) {
         <tbody>
           {data.invoices.map((invoice: any) => (
             <tr key={invoice.id}>
-              <td><Link href={`/saas/accounting/invoice/${invoice.id}`}>{invoice.invoice_number}</Link></td>
+              <td><Link href={`/dashboard/accounting/invoice/${invoice.id}`}>{invoice.invoice_number}</Link></td>
               <td>{formatDate(invoice.invoice_date)}</td>
               <td><StatusPill status={shownStatus(invoice)} /></td>
               <td className="num"><Amount value={invoice.amount} currency={invoice.currency} /></td>

@@ -1,4 +1,4 @@
-/* Customer onboarding (/saas/crm/onboarding) */
+/* Customer onboarding (/dashboard/crm/onboarding) */
 .board { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 1fr); gap: var(--s-3); overflow-x: auto; padding-bottom: var(--s-2); }
 .column { background: var(--sunken); border-radius: var(--r-md); padding: var(--s-3); display: grid; gap: var(--s-2); align-content: start; min-height: 160px; }
 .column h3 { margin: 0; font-size: var(--text-sm); display: flex; justify-content: space-between; gap: 8px; }

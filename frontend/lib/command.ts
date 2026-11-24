@@ -116,7 +116,7 @@ export function measure({ centre: c, overview: o, weeks, portfolio, tbill, sofr,
       title: `Cash falls ${money(minCash - low, c.base)} below your minimum in the week of ${day(lowWeek.start)}`,
       line: lines > 0 ? `You have ${money(lines, c.base)} free on credit lines to cover it, or move bills and chase invoices first.` : 'Chase invoices, move bills or arrange a credit line before then.',
       how: 'Lowest closing balance in the 13-week forecast compared with the minimum cash you set.',
-      cta: { label: 'See the forecast', href: '/saas/finance/treasury' }
+      cta: { label: 'See the forecast', href: '/dashboard/finance/treasury' }
     });
   }
 
@@ -126,7 +126,7 @@ export function measure({ centre: c, overview: o, weeks, portfolio, tbill, sofr,
       title: `Collect ${money(Number(c.ar_overdue), c.base)} that customers owe and is overdue`,
       line: `${c.ar_overdue_count} ${c.ar_overdue_count === 1 ? 'invoice' : 'invoices'}${c.late_customers[0] ? `, the largest from ${c.late_customers[0].party}` : ''}. ${remindersOn ? 'Automatic reminders are sending, so they’re being chased for you.' : waiting ? 'Automatic reminders are switched on and start the moment email is connected.' : 'Turn on automatic reminders and they’re chased for you from now on.'}`,
       how: 'Open invoices past their due date, in your base currency.',
-      cta: { label: remindersOn || waiting ? 'See reminders' : 'Turn on reminders', href: '/saas/accounting/reminders' }
+      cta: { label: remindersOn || waiting ? 'See reminders' : 'Turn on reminders', href: '/dashboard/accounting/reminders' }
     });
   }
 
@@ -138,7 +138,7 @@ export function measure({ centre: c, overview: o, weeks, portfolio, tbill, sofr,
       title: `Pay ${overdueBills.length} overdue ${overdueBills.length === 1 ? 'bill' : 'bills'} (${money(amount, c.base)})`,
       line: 'Late payments cost fees and goodwill with suppliers, and your cash forecast already allows for paying them.',
       how: 'Open bills past their due date.',
-      cta: { label: 'Open bills', href: '/saas/accounting/bills' }
+      cta: { label: 'Open bills', href: '/dashboard/accounting/bills' }
     });
   }
 
@@ -154,7 +154,7 @@ export function measure({ centre: c, overview: o, weeks, portfolio, tbill, sofr,
       title: `Pay ${money(amount, c.base)} off the ${line.lender} credit line at ${r.toFixed(2)}%`,
       line: `It’s spare cash the forecast doesn’t need, and you can draw it again if you need it. That beats T-bills${rate ? ` at ${rate.toFixed(2)}%` : ''}.`,
       how: 'Interest saved a year on the amount repaid, at today’s rate on the line.',
-      cta: { label: 'Open loans', href: '/saas/finance/treasury' }
+      cta: { label: 'Open loans', href: '/dashboard/finance/treasury' }
     });
     spare -= amount;
   }
@@ -166,7 +166,7 @@ export function measure({ centre: c, overview: o, weeks, portfolio, tbill, sofr,
       title: `Put ${money(spare, c.base)} of spare cash into T-bills at ${rate.toFixed(2)}%`,
       line: `The forecast never needs it over the next 13 weeks.${dear ? ` Or ask ${dear.lender} about paying down the ${effectiveRate(dear, sofr).toFixed(2)}% loan early, which would save more if there’s no early repayment fee.` : ''}`,
       how: 'Spare cash times today’s 3-month Treasury bill yield, from the US Treasury.',
-      cta: { label: 'Buy T-bill fund', href: `/saas/finance/portfolio?buy=SGOV&amount=${Math.floor(spare)}` }
+      cta: { label: 'Buy T-bill fund', href: `/dashboard/finance/portfolio?buy=SGOV&amount=${Math.floor(spare)}` }
     });
   }
 
@@ -177,7 +177,7 @@ export function measure({ centre: c, overview: o, weeks, portfolio, tbill, sofr,
       title: `Get paid ${Math.round(dso - 30)} days sooner to free ${money(freed, c.base)}`,
       line: `Customers take about ${Math.round(dso)} days. ${remindersOn ? 'Reminders are sending; pay-now links and deposits on big orders bring it down further.' : 'Automatic reminders before and after the due date, with a pay-now link, bring that toward 30.'}`,
       how: 'Cash tied up in unpaid invoices beyond 30 days of sales: (days to get paid − 30) ÷ 365 × sales over 12 months.',
-      cta: { label: remindersOn ? 'Invoices' : waiting ? 'See reminders' : 'Set up reminders', href: remindersOn ? '/saas/accounting' : '/saas/accounting/reminders' }
+      cta: { label: remindersOn ? 'Invoices' : waiting ? 'See reminders' : 'Set up reminders', href: remindersOn ? '/dashboard/accounting' : '/dashboard/accounting/reminders' }
     });
   }
 
@@ -188,7 +188,7 @@ export function measure({ centre: c, overview: o, weeks, portfolio, tbill, sofr,
       title: `Cut the cost of changing ${money(fxVolume, c.base)} a year between currencies`,
       line: `Banks often add around 3% to the exchange rate for smaller firms, against well under 1% from FX specialists. Hedge what customers owe you in ${c.fx.map((f) => f.currency).join(', ')} so rate moves don’t eat the margin.`,
       how: 'Foreign-currency invoices and bills over 12 months times a 2.5% saving (a typical 3% bank markup against about 0.5%). An estimate, not a quote.',
-      cta: { label: 'FX and hedges', href: '/saas/finance/treasury' }
+      cta: { label: 'FX and hedges', href: '/dashboard/finance/treasury' }
     });
   }
 

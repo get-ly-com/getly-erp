@@ -102,21 +102,21 @@ export default function PayRunFiles({ run }: { run: any }) {
       {issues.length > 0 && !sepaBlocked && (
         <p className="notice" style={{ margin: 0 }}>
           Before your bank will take this file: {issues.slice(0, 6).map((issue) => `${issue.name} ${issue.problem}`).join('; ')}
-          {issues.length > 6 ? `; and ${issues.length - 6} more` : ''}. Add them in <Link href="/saas/hr/payroll-rules">Payroll rules</Link>
+          {issues.length > 6 ? `; and ${issues.length - 6} more` : ''}. Add them in <Link href="/dashboard/hr/payroll-rules">Payroll rules</Link>
           {' '}(people under People, the company under Company and bank).
         </p>
       )}
       {missingCompany && (
         <p className="notice" style={{ margin: 0 }}>
           The {wps === 'QA' ? 'Qatar SIF' : 'Oman file'} needs your {wps === 'QA' ? 'establishment ID (EID)' : 'commercial registration number'}, bank code and IBAN.
-          Add them in <Link href="/saas/hr/payroll-rules">Payroll rules</Link>, under Company and bank.
+          Add them in <Link href="/dashboard/hr/payroll-rules">Payroll rules</Link>, under Company and bank.
         </p>
       )}
       {(isWps || wps === 'csv') && (missingBank.length > 0 || (isWps && missingId.length > 0)) && (
         <p className="notice" style={{ margin: 0 }}>
           {missingBank.length > 0 && <>No IBAN or account yet for {missingBank.map((line: any) => line.name).join(', ')}. </>}
           {isWps && missingId.length > 0 && <>No ID number for {missingId.map((line: any) => line.name).join(', ')}. </>}
-          Add them in <Link href="/saas/hr/payroll-rules">Payroll rules</Link>, under People.
+          Add them in <Link href="/dashboard/hr/payroll-rules">Payroll rules</Link>, under People.
         </p>
       )}
       <p className="muted small" style={{ margin: 0 }}>

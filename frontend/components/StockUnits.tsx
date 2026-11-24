@@ -176,7 +176,7 @@ export function AvailabilityPanel({ item, reloadKey }: { item: any; reloadKey?: 
         <ul className="small" style={{ margin: '8px 0 0', paddingLeft: 18 }}>
           {data.orders.map((row: any) => (
             <li key={row.source + row.order_id}>
-              {row.source === 'sales_order' ? <Link href="/saas/revenue/orders">{row.ref}</Link> : <Link href="/saas/shop/orders">Shop order {row.ref}</Link>}
+              {row.source === 'sales_order' ? <Link href="/dashboard/revenue/orders">{row.ref}</Link> : <Link href="/dashboard/shop/orders">Shop order {row.ref}</Link>}
               {row.party ? ` for ${row.party}` : ''}: {count(Number(row.quantity))} {data.unit}, {formatDate(row.order_date)}
             </li>
           ))}

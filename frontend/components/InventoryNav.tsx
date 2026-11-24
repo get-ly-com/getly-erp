@@ -7,54 +7,54 @@ export const GROUPS = [
   {
     name: 'Stock',
     sections: [
-      { name: 'Items', path: '/saas/inventory' },
-      { name: 'Warehouses', path: '/saas/inventory/locations' },
-      { name: 'Transfers', path: '/saas/inventory/transfers' },
-      { name: 'Bins and cycle counts', path: '/saas/inventory/bins' },
-      { name: 'Barcode labels', path: '/saas/inventory/labels' },
-      { name: 'Stock counts', path: '/saas/inventory/counts' },
-      { name: 'Expiry dates', path: '/saas/inventory/expiry' },
-      { name: 'Serial numbers', path: '/saas/inventory/serials' },
-      { name: 'Client assets', path: '/saas/inventory/assets' },
-      { name: 'Client-owned stock', path: '/saas/inventory/client-stock' },
-      { name: 'Warehouse receipts', path: '/saas/inventory/commodity' },
-      { name: 'Stock value', path: '/saas/inventory/valuation' },
-      { name: 'Net realisable value', path: '/saas/inventory/nrv' },
-      { name: 'Profit by product', path: '/saas/inventory/profit' }
+      { name: 'Items', path: '/dashboard/inventory' },
+      { name: 'Warehouses', path: '/dashboard/inventory/locations' },
+      { name: 'Transfers', path: '/dashboard/inventory/transfers' },
+      { name: 'Bins and cycle counts', path: '/dashboard/inventory/bins' },
+      { name: 'Barcode labels', path: '/dashboard/inventory/labels' },
+      { name: 'Stock counts', path: '/dashboard/inventory/counts' },
+      { name: 'Expiry dates', path: '/dashboard/inventory/expiry' },
+      { name: 'Serial numbers', path: '/dashboard/inventory/serials' },
+      { name: 'Client assets', path: '/dashboard/inventory/assets' },
+      { name: 'Client-owned stock', path: '/dashboard/inventory/client-stock' },
+      { name: 'Warehouse receipts', path: '/dashboard/inventory/commodity' },
+      { name: 'Stock value', path: '/dashboard/inventory/valuation' },
+      { name: 'Net realisable value', path: '/dashboard/inventory/nrv' },
+      { name: 'Profit by product', path: '/dashboard/inventory/profit' }
     ]
   },
   {
     name: 'Buying',
     sections: [
-      { name: 'Purchase requests', path: '/saas/inventory/requests' },
-      { name: 'Blanket orders', path: '/saas/inventory/blanket-orders' },
-      { name: 'Drop shipping', path: '/saas/inventory/drop-ship' },
-      { name: 'Quotes', path: '/saas/inventory/quotes' },
-      { name: 'Goods in', path: '/saas/inventory/receiving' },
-      { name: 'Put-away', path: '/saas/inventory/putaway' },
-      { name: 'Three-way match', path: '/saas/inventory/matching' },
-      { name: 'Returns to supplier', path: '/saas/inventory/supplier-returns' },
-      { name: 'Landed costs', path: '/saas/inventory/landed-costs' },
-      { name: 'Letters of credit', path: '/saas/inventory/letters-of-credit' },
-      { name: 'HS customs codes', path: '/saas/inventory/hs-codes' },
-      { name: 'Suppliers', path: '/saas/inventory/suppliers' }
+      { name: 'Purchase requests', path: '/dashboard/inventory/requests' },
+      { name: 'Blanket orders', path: '/dashboard/inventory/blanket-orders' },
+      { name: 'Drop shipping', path: '/dashboard/inventory/drop-ship' },
+      { name: 'Quotes', path: '/dashboard/inventory/quotes' },
+      { name: 'Goods in', path: '/dashboard/inventory/receiving' },
+      { name: 'Put-away', path: '/dashboard/inventory/putaway' },
+      { name: 'Three-way match', path: '/dashboard/inventory/matching' },
+      { name: 'Returns to supplier', path: '/dashboard/inventory/supplier-returns' },
+      { name: 'Landed costs', path: '/dashboard/inventory/landed-costs' },
+      { name: 'Letters of credit', path: '/dashboard/inventory/letters-of-credit' },
+      { name: 'HS customs codes', path: '/dashboard/inventory/hs-codes' },
+      { name: 'Suppliers', path: '/dashboard/inventory/suppliers' }
     ]
   },
   {
     name: 'Shipping',
     sections: [
-      { name: 'Pick, pack and ship', path: '/saas/inventory/shipping' },
-      { name: 'Van sales', path: '/saas/inventory/vans' }
+      { name: 'Pick, pack and ship', path: '/dashboard/inventory/shipping' },
+      { name: 'Van sales', path: '/dashboard/inventory/vans' }
     ]
   },
   {
     name: 'Planning',
     sections: [
-      { name: 'Demand forecast', path: '/saas/inventory/forecast' },
-      { name: 'Replenishment plan', path: '/saas/inventory/replenishment' },
-      { name: 'ABC classification', path: '/saas/inventory/abc' },
-      { name: 'Stock aging', path: '/saas/inventory/aging' },
-      { name: 'Reorder', path: '/saas/inventory/reorder' }
+      { name: 'Demand forecast', path: '/dashboard/inventory/forecast' },
+      { name: 'Replenishment plan', path: '/dashboard/inventory/replenishment' },
+      { name: 'ABC classification', path: '/dashboard/inventory/abc' },
+      { name: 'Stock aging', path: '/dashboard/inventory/aging' },
+      { name: 'Reorder', path: '/dashboard/inventory/reorder' }
     ]
   }
 ];
@@ -63,7 +63,7 @@ export const GROUPS = [
 export const SECTIONS = GROUPS.flatMap(({ sections }) => sections);
 
 const matches = (pathname: string, path: string) =>
-  pathname === path || (path !== '/saas/inventory' && pathname.startsWith(`${path}/`));
+  pathname === path || (path !== '/dashboard/inventory' && pathname.startsWith(`${path}/`));
 
 export default function InventoryNav() {
   const { pathname } = useRouter();

@@ -132,15 +132,15 @@ self.addEventListener('push', (event) => {
     icon: '/icons/icon-192.png',
     badge: '/icons/icon-192.png',
     tag: data.tag || undefined,
-    data: { link: typeof data.link === 'string' ? data.link : '/saas/today' }
+    data: { link: typeof data.link === 'string' ? data.link : '/dashboard/today' }
   }));
 });
 
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  let target = new URL('/saas/today', self.location.origin);
+  let target = new URL('/dashboard/today', self.location.origin);
   try {
-    const link = new URL((event.notification.data && event.notification.data.link) || '/saas/today', self.location.origin);
+    const link = new URL((event.notification.data && event.notification.data.link) || '/dashboard/today', self.location.origin);
     // Only ever open a page of this app
     if (link.origin === self.location.origin) target = link;
   } catch (err) {

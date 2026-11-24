@@ -4,27 +4,27 @@ import { KeyboardEvent, ReactNode, useState } from 'react';
 import a from '@/styles/analytics.module.css';
 
 export const SECTIONS = [
-  { name: 'Dashboard', path: '/saas/analytics' },
-  { name: 'CEO view', path: '/saas/analytics/ceo' },
-  { name: 'CFO view', path: '/saas/analytics/cfo' },
-  { name: 'COO view', path: '/saas/analytics/coo' },
-  { name: 'Weekly review', path: '/saas/analytics/review' },
-  { name: 'Reports', path: '/saas/analytics/reports' },
-  { name: 'Diagnostic', path: '/saas/analytics/diagnostic' },
-  { name: 'Customer profit', path: '/saas/analytics/customer-profit' },
-  { name: 'Cost cut', path: '/saas/analytics/cost-cut' },
-  { name: 'Pricing', path: '/saas/analytics/pricing' },
-  { name: 'Staff', path: '/saas/analytics/staff' },
-  { name: 'Growth', path: '/saas/analytics/growth' },
-  { name: 'Go-live', path: '/saas/analytics/go-live' },
-  { name: 'Strategic Review', path: '/saas/analytics/strategic-review' },
-  { name: 'Toolkit', path: '/saas/analytics/toolkit' },
-  { name: 'Goals', path: '/saas/analytics/goals' },
-  { name: 'History', path: '/saas/analytics/history' },
-  { name: 'Alerts', path: '/saas/analytics/alerts' },
-  { name: 'Plans', path: '/saas/analytics/plans' },
-  { name: 'Variance', path: '/saas/analytics/variance' },
-  { name: 'Forecast', path: '/saas/analytics/forecast' }
+  { name: 'Dashboard', path: '/dashboard/analytics' },
+  { name: 'CEO view', path: '/dashboard/analytics/ceo' },
+  { name: 'CFO view', path: '/dashboard/analytics/cfo' },
+  { name: 'COO view', path: '/dashboard/analytics/coo' },
+  { name: 'Weekly review', path: '/dashboard/analytics/review' },
+  { name: 'Reports', path: '/dashboard/analytics/reports' },
+  { name: 'Diagnostic', path: '/dashboard/analytics/diagnostic' },
+  { name: 'Customer profit', path: '/dashboard/analytics/customer-profit' },
+  { name: 'Cost cut', path: '/dashboard/analytics/cost-cut' },
+  { name: 'Pricing', path: '/dashboard/analytics/pricing' },
+  { name: 'Staff', path: '/dashboard/analytics/staff' },
+  { name: 'Growth', path: '/dashboard/analytics/growth' },
+  { name: 'Go-live', path: '/dashboard/analytics/go-live' },
+  { name: 'Strategic Review', path: '/dashboard/analytics/strategic-review' },
+  { name: 'Toolkit', path: '/dashboard/analytics/toolkit' },
+  { name: 'Goals', path: '/dashboard/analytics/goals' },
+  { name: 'History', path: '/dashboard/analytics/history' },
+  { name: 'Alerts', path: '/dashboard/analytics/alerts' },
+  { name: 'Plans', path: '/dashboard/analytics/plans' },
+  { name: 'Variance', path: '/dashboard/analytics/variance' },
+  { name: 'Forecast', path: '/dashboard/analytics/forecast' }
 ];
 
 export default function AnalyticsNav() {
@@ -32,7 +32,7 @@ export default function AnalyticsNav() {
   return (
     <nav className="subnav" aria-label="Analytics sections">
       {SECTIONS.map(({ name, path }) => {
-        const on = pathname === path || (path !== '/saas/analytics' && pathname.startsWith(`${path}/`));
+        const on = pathname === path || (path !== '/dashboard/analytics' && pathname.startsWith(`${path}/`));
         return <Link key={path} href={path} className={on ? 'active' : ''} aria-current={on ? 'page' : undefined}>{name}</Link>;
       })}
     </nav>

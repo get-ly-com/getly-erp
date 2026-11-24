@@ -84,7 +84,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         return res.json({ ok: true });
       case 'slack-test':
         limit(`slack:${subOf(token)}`, 5);
-        await slackNotify(db, tenant, ':wave: Get-ly is connected. Agent notifications and approvals will arrive in this channel.', `${origin}/saas/today`);
+        await slackNotify(db, tenant, ':wave: Get-ly is connected. Agent notifications and approvals will arrive in this channel.', `${origin}/dashboard/today`);
         return res.json({ ok: true });
       case 'slack-notify':
         limit(`slack:${subOf(token)}`, 30);

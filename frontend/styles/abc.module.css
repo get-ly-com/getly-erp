@@ -1,4 +1,4 @@
-/* ABC stock classification (/saas/inventory/abc) */
+/* ABC stock classification (/dashboard/inventory/abc) */
 .chart { width: 100%; height: auto; display: block; }
 .chart text { font-size: 11px; fill: var(--muted); }
 .barA { fill: var(--accent); }

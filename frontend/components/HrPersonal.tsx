@@ -259,12 +259,12 @@ export function EmployeePersonal({ employeeId }: { employeeId: string }) {
         <div className="row-actions">
           {hr && <button className="ghost" disabled={busy} onClick={erase}>Erase</button>}
           {hr ? <button className="primary" disabled={busy} onClick={() => setEditing(true)}>Edit</button>
-            : <Link className="button primary" href="/saas/hr/my-details">Change my details</Link>}
+            : <Link className="button primary" href="/dashboard/hr/my-details">Change my details</Link>}
         </div>
       </div>
       {record.pending && (
         <div className="notice" role="status">
-          <strong>Change waiting:</strong> {record.name} asked for a change on {formatDate(record.pending.requested_at)}. {hr ? <Link href="/saas/hr/my-details">Review it</Link> : 'HR will look at it soon.'}
+          <strong>Change waiting:</strong> {record.name} asked for a change on {formatDate(record.pending.requested_at)}. {hr ? <Link href="/dashboard/hr/my-details">Review it</Link> : 'HR will look at it soon.'}
         </div>
       )}
       <PersonalView record={record} />

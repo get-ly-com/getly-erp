@@ -81,7 +81,7 @@ async function sendFirebase(item: NativeItem, sa: ServiceAccount): Promise<Nativ
       message: {
         token: item.token,
         notification: { title: p.title || 'Get-ly', body: p.body || '' },
-        data: { link: p.link || '/saas/today', tag: p.tag || '' },
+        data: { link: p.link || '/dashboard/today', tag: p.tag || '' },
         android: { priority: 'HIGH', notification: { tag: p.tag || undefined } },
         apns: { payload: { aps: { sound: 'default', 'thread-id': 'getly' } } }
       }
@@ -155,7 +155,7 @@ function sendApple(items: NativeItem[], cfg: NonNullable<ReturnType<typeof apnsC
       });
       req.end(JSON.stringify({
         aps: { alert: { title: p.title || 'Get-ly', body: p.body || '' }, sound: 'default', 'thread-id': 'getly' },
-        link: p.link || '/saas/today',
+        link: p.link || '/dashboard/today',
         tag: p.tag || ''
       }));
     }

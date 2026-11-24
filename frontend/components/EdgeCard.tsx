@@ -29,7 +29,7 @@ export default function EdgeCard({ tenant }: { tenant: string }) {
             <h2 id="edge-title">Let the Brain get to know your company</h2>
             <p className="muted">Give it your website and it reads what you sell, finds your competitors and says where you can win. Takes about two minutes and you check everything.</p>
             <div className="edge-actions">
-              <Link href="/saas/setup/company?research=1" className="button primary small">Research my company</Link>
+              <Link href="/dashboard/setup/company?research=1" className="button primary small">Research my company</Link>
               <button type="button" className="ghost small always" onClick={() => { store.set(promptKey(tenant), true); setHidden(true); }}>Not now</button>
             </div>
           </div>
@@ -53,7 +53,7 @@ export default function EdgeCard({ tenant }: { tenant: string }) {
           <h2 id="edge-title">Where you can win</h2>
           {profile!.edge?.position && <p className="muted">{profile!.edge.position}</p>}
         </div>
-        <Link href="/saas/setup/company" className="ghost small button always">Profile</Link>
+        <Link href="/dashboard/setup/company" className="ghost small button always">Profile</Link>
       </div>
       {moves.length > 0 && (
         <>
@@ -73,7 +73,7 @@ export default function EdgeCard({ tenant }: { tenant: string }) {
       {profile!.competitors?.length > 0 && (
         <p className="edge-vs muted">
           Compared with {profile!.competitors.slice(0, 4).map((c) => c.name).join(', ')}{profile!.competitors.length > 4 ? ` and ${profile!.competitors.length - 4} more` : ''}.{' '}
-          <Link href="/saas/brain">Ask the Brain for ideas</Link>
+          <Link href="/dashboard/brain">Ask the Brain for ideas</Link>
         </p>
       )}
     </section>

@@ -4,18 +4,18 @@ import { useEffect, useRef } from 'react';
 import { currentTenantId } from '@/lib/db';
 import { getSupabase } from '@/lib/supabase';
 
-// Shared bits for the WhatsApp campaign pages under /saas/marketing/whatsapp
+// Shared bits for the WhatsApp campaign pages under /dashboard/marketing/whatsapp
 
 const TABS = [
-  { name: 'Campaigns', path: '/saas/marketing/whatsapp' },
-  { name: 'Templates', path: '/saas/marketing/whatsapp/templates' },
-  { name: 'Consent', path: '/saas/marketing/whatsapp/consent' },
-  { name: 'Connection', path: '/saas/marketing/whatsapp/settings' }
+  { name: 'Campaigns', path: '/dashboard/marketing/whatsapp' },
+  { name: 'Templates', path: '/dashboard/marketing/whatsapp/templates' },
+  { name: 'Consent', path: '/dashboard/marketing/whatsapp/consent' },
+  { name: 'Connection', path: '/dashboard/marketing/whatsapp/settings' }
 ];
 
 export function WhatsAppTabs() {
   const { pathname } = useRouter();
-  const active = (p: string) => pathname === p || (p === '/saas/marketing/whatsapp' && pathname === '/saas/marketing/whatsapp/[id]');
+  const active = (p: string) => pathname === p || (p === '/dashboard/marketing/whatsapp' && pathname === '/dashboard/marketing/whatsapp/[id]');
   return (
     <nav className="subnav" aria-label="WhatsApp">
       {TABS.map((t) => (

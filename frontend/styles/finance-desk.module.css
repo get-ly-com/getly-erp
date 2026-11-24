@@ -1,4 +1,4 @@
-/* Trading desk (pages/saas/finance/index.tsx). Shared Finance styles live in finance.module.css. */
+/* Trading desk (pages/dashboard/finance/index.tsx). Shared Finance styles live in finance.module.css. */
 
 .actions { display: flex; flex-wrap: wrap; gap: var(--s-2, 8px); align-items: center; }
 

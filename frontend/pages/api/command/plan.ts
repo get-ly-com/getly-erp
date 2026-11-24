@@ -16,16 +16,16 @@ import { RouteError, call, limit, sendError, signedIn, subOf } from '@/lib/serve
 const MAX = 500;
 
 const PAGES = [
-  '/saas/today', '/saas/accounting', '/saas/accounting/bills', '/saas/accounting/purchase-orders', '/saas/accounting/customers',
-  '/saas/accounting/vendors', '/saas/accounting/reports', '/saas/accounting/banking', '/saas/inventory', '/saas/inventory/reorder',
-  '/saas/inventory/receiving', '/saas/crm', '/saas/crm/pipeline', '/saas/crm/quotes', '/saas/crm/tasks', '/saas/crm/contacts',
-  '/saas/crm/companies', '/saas/hr', '/saas/hr/leave', '/saas/projects', '/saas/scheduler', '/saas/manufacturing', '/saas/analytics'
+  '/dashboard/today', '/dashboard/accounting', '/dashboard/accounting/bills', '/dashboard/accounting/purchase-orders', '/dashboard/accounting/customers',
+  '/dashboard/accounting/vendors', '/dashboard/accounting/reports', '/dashboard/accounting/banking', '/dashboard/inventory', '/dashboard/inventory/reorder',
+  '/dashboard/inventory/receiving', '/dashboard/crm', '/dashboard/crm/pipeline', '/dashboard/crm/quotes', '/dashboard/crm/tasks', '/dashboard/crm/contacts',
+  '/dashboard/crm/companies', '/dashboard/hr', '/dashboard/hr/leave', '/dashboard/projects', '/dashboard/scheduler', '/dashboard/manufacturing', '/dashboard/analytics'
 ];
 
 const TOOLS = [
   {
     name: 'navigate',
-    description: `Open one page of the app. path must be one of: ${PAGES.join(', ')}. For invoices or bills you may add ?filter=unpaid, ?filter=overdue, ?filter=draft or ?filter=paid. For late deliveries use /saas/inventory/receiving?late=1.`,
+    description: `Open one page of the app. path must be one of: ${PAGES.join(', ')}. For invoices or bills you may add ?filter=unpaid, ?filter=overdue, ?filter=draft or ?filter=paid. For late deliveries use /dashboard/inventory/receiving?late=1.`,
     input_schema: {
       type: 'object',
       properties: { path: { type: 'string' }, label: { type: 'string', description: 'A few words saying what opens' } },

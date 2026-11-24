@@ -5,7 +5,7 @@ import { RouteError, appOrigin, sendError, signedIn } from '@/lib/serverDb';
 // POST /api/social/oauth/start { tenant, network } -> { url }
 // The database makes a one-time state (owners and admins only, never in the demo) and, for X,
 // the PKCE challenge. The browser then signs in on the network and comes back to
-// /saas/social/connected, which calls /api/social/oauth/finish.
+// /dashboard/social/connected, which calls /api/social/oauth/finish.
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Use POST' });
   try {

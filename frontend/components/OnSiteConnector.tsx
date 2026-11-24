@@ -110,7 +110,7 @@ export default function OnSiteConnector({ meters, devices }: { meters: Meter[]; 
         never writes, and keeps readings through internet outages for up to 7 days.
       </p>
       <ol className="small" style={{ margin: 0, paddingLeft: 18 }}>
-        <li>Connect each meter to a device above (Connect), and copy the device’s key from <a href="/saas/iot/devices">Devices</a>.</li>
+        <li>Connect each meter to a device above (Connect), and copy the device’s key from <a href="/dashboard/iot/devices">Devices</a>.</li>
         <li>Add what to read below: Modbus registers from the meter’s register list, or DLMS values by OBIS code. Then download the config and paste in the keys (and the DLMS password, if any).</li>
         <li>Put <a href="/connectors/getly-connector.js" download>getly-connector.js</a> and the config in one folder on the site PC and run <code>node getly-connector.js --test</code> to check the values, then <code>node getly-connector.js</code>.</li>
       </ol>

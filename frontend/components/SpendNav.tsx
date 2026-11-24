@@ -2,12 +2,12 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 
 export const SECTIONS = [
-  { name: 'Cards', path: '/saas/spend' },
-  { name: 'Transactions', path: '/saas/spend/transactions' },
-  { name: 'Receipts', path: '/saas/spend/receipts' },
-  { name: 'Advances', path: '/saas/spend/advances' },
-  { name: 'Requests', path: '/saas/spend/requests' },
-  { name: 'Card issuing', path: '/saas/spend/issuing' }
+  { name: 'Cards', path: '/dashboard/spend' },
+  { name: 'Transactions', path: '/dashboard/spend/transactions' },
+  { name: 'Receipts', path: '/dashboard/spend/receipts' },
+  { name: 'Advances', path: '/dashboard/spend/advances' },
+  { name: 'Requests', path: '/dashboard/spend/requests' },
+  { name: 'Card issuing', path: '/dashboard/spend/issuing' }
 ];
 
 export default function SpendNav() {

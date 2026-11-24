@@ -4,7 +4,7 @@ import { getSupabase } from '@/lib/supabase';
 import s from '@/styles/document.module.css';
 
 // One letterhead for every printed document: invoice, quote, purchase order, receipt and payslip.
-// The company sets it up at /saas/setup/documents (accounting.document_branding, migration 870).
+// The company sets it up at /dashboard/setup/documents (accounting.document_branding, migration 870).
 // "Print or save as PDF" uses the browser's own PDF printer: the page CSS sets A4 (or Letter), hides the app around
 // the document and keeps colours, so the saved PDF has real, selectable text and needs no extra library.
 

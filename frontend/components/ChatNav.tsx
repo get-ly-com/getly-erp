@@ -2,14 +2,14 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 
 export const SECTIONS = [
-  { name: 'Inbox', path: '/saas/chat' },
-  { name: 'Tickets', path: '/saas/chat/tickets' },
-  { name: 'Email', path: '/saas/chat/email' },
-  { name: 'Answers', path: '/saas/chat/answers' },
-  { name: 'Help centre', path: '/saas/chat/help' },
-  { name: 'Saved replies', path: '/saas/chat/replies' },
-  { name: 'Ratings', path: '/saas/chat/ratings' },
-  { name: 'Settings', path: '/saas/chat/settings' }
+  { name: 'Inbox', path: '/dashboard/chat' },
+  { name: 'Tickets', path: '/dashboard/chat/tickets' },
+  { name: 'Email', path: '/dashboard/chat/email' },
+  { name: 'Answers', path: '/dashboard/chat/answers' },
+  { name: 'Help centre', path: '/dashboard/chat/help' },
+  { name: 'Saved replies', path: '/dashboard/chat/replies' },
+  { name: 'Ratings', path: '/dashboard/chat/ratings' },
+  { name: 'Settings', path: '/dashboard/chat/settings' }
 ];
 
 export const TICKET_STATUS: Record<string, string> = { new: 'New', in_progress: 'In progress', waiting: 'Waiting on customer', solved: 'Solved' };

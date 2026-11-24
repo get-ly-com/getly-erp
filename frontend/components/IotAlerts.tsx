@@ -60,7 +60,7 @@ export default function AlertList({ alerts, canAct, onChanged, showDevice = true
             <p className={s.alertMessage}>{alert.message}</p>
             <div className={s.alertMeta}>
               {showDevice && alert.device_id && (
-                <Link href={`/saas/iot/${alert.device_id}`}><Icon name="monitor" size={13} />{alert.device_name || 'Device'}</Link>
+                <Link href={`/dashboard/iot/${alert.device_id}`}><Icon name="monitor" size={13} />{alert.device_name || 'Device'}</Link>
               )}
               {alert.rule_name && <span><Icon name="bell" size={13} />{alert.rule_name}</span>}
               {alert.kind === 'threshold' && alert.metric && <span>{metricLabel(alert.metric)}</span>}
@@ -68,11 +68,11 @@ export default function AlertList({ alerts, canAct, onChanged, showDevice = true
                 <span>Acknowledged {ago(alert.acknowledged_at, now)}{alert.acknowledged_by ? ` by ${alert.acknowledged_by}` : ''}</span>
               )}
               {alert.status === 'resolved' && alert.resolved_at && <span>Resolved {ago(alert.resolved_at, now)}</span>}
-              {alert.follow_up === 'task' && <Link href="/saas/crm/tasks"><Icon name="check" size={13} />CRM task added</Link>}
+              {alert.follow_up === 'task' && <Link href="/dashboard/crm/tasks"><Icon name="check" size={13} />CRM task added</Link>}
               {alert.follow_up === 'maintenance' && <span><Icon name="settings" size={13} />Maintenance requested</span>}
               {alert.follow_up_note && <span className={s.alertNote}>{alert.follow_up_note}</span>}
               {extra[alert.id]?.field_job_id && (
-                <Link href={`/saas/field/jobs/${extra[alert.id].field_job_id}`}><Icon name="settings" size={13} />Field job created</Link>
+                <Link href={`/dashboard/field/jobs/${extra[alert.id].field_job_id}`}><Icon name="settings" size={13} />Field job created</Link>
               )}
               {extra[alert.id]?.field_job_note && <span className={s.alertNote}>{extra[alert.id].field_job_note}</span>}
               {extra[alert.id]?.lat != null && (

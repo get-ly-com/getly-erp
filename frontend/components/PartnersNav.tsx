@@ -2,16 +2,16 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 
 export const SECTIONS = [
-  { name: 'Overview', path: '/saas/partners' },
-  { name: 'Partners', path: '/saas/partners/list' },
-  { name: 'Deal registrations', path: '/saas/partners/registrations' },
-  { name: 'Share leads', path: '/saas/partners/leads' },
-  { name: 'Commissions', path: '/saas/partners/commissions' },
-  { name: 'Affiliate links', path: '/saas/partners/affiliates' },
-  { name: 'Sellers', path: '/saas/partners/sellers' },
-  { name: 'Marketplace orders', path: '/saas/partners/orders' },
-  { name: 'Apps', path: '/saas/partners/apps' },
-  { name: 'Settings', path: '/saas/partners/settings' }
+  { name: 'Overview', path: '/dashboard/partners' },
+  { name: 'Partners', path: '/dashboard/partners/list' },
+  { name: 'Deal registrations', path: '/dashboard/partners/registrations' },
+  { name: 'Share leads', path: '/dashboard/partners/leads' },
+  { name: 'Commissions', path: '/dashboard/partners/commissions' },
+  { name: 'Affiliate links', path: '/dashboard/partners/affiliates' },
+  { name: 'Sellers', path: '/dashboard/partners/sellers' },
+  { name: 'Marketplace orders', path: '/dashboard/partners/orders' },
+  { name: 'Apps', path: '/dashboard/partners/apps' },
+  { name: 'Settings', path: '/dashboard/partners/settings' }
 ];
 
 export default function PartnersNav() {

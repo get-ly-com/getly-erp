@@ -8,16 +8,16 @@ import Skeleton, { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 
 export const SECTIONS = [
-  { name: 'Webhooks', path: '/saas/integrations' },
-  { name: 'Workflows', path: '/saas/integrations/workflows' },
-  { name: 'Connectors', path: '/saas/integrations/connectors' },
-  { name: 'Import wizard', path: '/saas/integrations/import' },
-  { name: 'Incoming webhooks', path: '/saas/integrations/inbound' },
-  { name: 'API keys', path: '/saas/integrations/keys' },
-  { name: 'API guide', path: '/saas/integrations/api' },
-  { name: 'Sandbox', path: '/saas/integrations/sandbox' },
-  { name: 'Single sign-on', path: '/saas/integrations/sso' },
-  { name: 'Background jobs', path: '/saas/integrations/jobs' }
+  { name: 'Webhooks', path: '/dashboard/integrations' },
+  { name: 'Workflows', path: '/dashboard/integrations/workflows' },
+  { name: 'Connectors', path: '/dashboard/integrations/connectors' },
+  { name: 'Import wizard', path: '/dashboard/integrations/import' },
+  { name: 'Incoming webhooks', path: '/dashboard/integrations/inbound' },
+  { name: 'API keys', path: '/dashboard/integrations/keys' },
+  { name: 'API guide', path: '/dashboard/integrations/api' },
+  { name: 'Sandbox', path: '/dashboard/integrations/sandbox' },
+  { name: 'Single sign-on', path: '/dashboard/integrations/sso' },
+  { name: 'Background jobs', path: '/dashboard/integrations/jobs' }
 ];
 
 export const EVENTS = [

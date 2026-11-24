@@ -8,24 +8,24 @@ export const GROUPS = [
   {
     name: 'Run',
     sections: [
-      { name: 'Command centre', path: '/saas/finance' },
-      { name: 'Cash and treasury', path: '/saas/finance/treasury' }
+      { name: 'Command centre', path: '/dashboard/finance' },
+      { name: 'Cash and treasury', path: '/dashboard/finance/treasury' }
     ]
   },
   {
     name: 'Invest',
     sections: [
-      { name: 'Portfolio', path: '/saas/finance/portfolio' },
-      { name: 'Trading desk', path: '/saas/finance/desk' },
-      { name: 'Fixed income', path: '/saas/finance/fixed-income' },
-      { name: 'Derivatives', path: '/saas/finance/derivatives' }
+      { name: 'Portfolio', path: '/dashboard/finance/portfolio' },
+      { name: 'Trading desk', path: '/dashboard/finance/desk' },
+      { name: 'Fixed income', path: '/dashboard/finance/fixed-income' },
+      { name: 'Derivatives', path: '/dashboard/finance/derivatives' }
     ]
   },
   {
     name: 'Control',
     sections: [
-      { name: 'Risk', path: '/saas/finance/risk' },
-      { name: 'Attribution', path: '/saas/finance/attribution' }
+      { name: 'Risk', path: '/dashboard/finance/risk' },
+      { name: 'Attribution', path: '/dashboard/finance/attribution' }
     ]
   }
 ];

@@ -275,7 +275,7 @@ export function NewDirect({ people, me, onClose, onOpened }: { people: Person[];
         <>
           <EmptyState compact icon="team" title="No teammates yet"
             line="Invite people to your company, then you can message them here."
-            action={{ label: 'Invite your team', href: '/saas/team' }} />
+            action={{ label: 'Invite your team', href: '/dashboard/team' }} />
           <div className="form-actions"><button type="button" onClick={onClose}>Close</button></div>
         </>
       ) : (

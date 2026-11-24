@@ -12,7 +12,7 @@ export default function MyYearEnd({ className }: { className?: string }) {
     <div className={className}>
       <span className="muted small">{data.form?.code || 'Year-end'}</span>
       {data.years.map((y: any) => (
-        <Link key={y.year_end} className="chip" href={`/saas/hr/year-end?employee=${data.employee_id}&year=${y.year_end}`}
+        <Link key={y.year_end} className="chip" href={`/dashboard/hr/year-end?employee=${data.employee_id}&year=${y.year_end}`}
           title={y.complete ? 'Final figures for the tax year' : 'The year is not over yet: figures so far'}>
           {label(y)}{y.complete ? '' : ' (so far)'}
         </Link>

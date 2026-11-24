@@ -28,7 +28,7 @@ const MS_SCOPES = 'offline_access openid email profile User.Read Mail.Send';
 const SLACK_SCOPES = 'chat:write,channels:read,groups:read';
 const msTenant = () => process.env.MICROSOFT_TENANT || 'common';
 
-export const linkRedirect = (origin: string) => `${origin}/saas/integrations/link-callback`;
+export const linkRedirect = (origin: string) => `${origin}/dashboard/integrations/link-callback`;
 
 function requireKeys(p: LinkProvider) {
   if (!linkConfigured(p)) throw new RouteError(`${p === 'gmail' ? 'Gmail' : p === 'outlook' ? 'Outlook' : 'Slack'} needs keys on the server first: ${LINK_ENV[p].join(', ')}`, 503);
@@ -230,7 +230,7 @@ export async function slackSendApprovals(db: SupabaseClient, tenant: string, ori
         { type: 'actions', elements: [
           { type: 'button', style: 'primary', text: { type: 'plain_text', text: 'Approve' }, action_id: 'getly_approve', value: item.token },
           { type: 'button', style: 'danger', text: { type: 'plain_text', text: 'Reject' }, action_id: 'getly_reject', value: item.token },
-          { type: 'button', text: { type: 'plain_text', text: 'Open in Get-ly' }, url: `${origin}/saas/brain` }
+          { type: 'button', text: { type: 'plain_text', text: 'Open in Get-ly' }, url: `${origin}/dashboard/brain` }
         ] }
       ]
     });

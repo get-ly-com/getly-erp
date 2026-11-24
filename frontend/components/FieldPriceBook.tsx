@@ -68,7 +68,7 @@ export function PriceBookPicker({ onPick, onTiers, materials = true, label = 'Fr
       {!book && !error && <p className="muted" style={{ margin: 0 }}>Loading…</p>}
       {book && !services.length && !mats.length && (
         <p className="muted" style={{ margin: 0 }}>
-          {(book.services || []).length || (book.materials || []).length ? 'Nothing matches.' : <>The price book is empty. <Link href="/saas/field/price-book">Add services and materials</Link>.</>}
+          {(book.services || []).length || (book.materials || []).length ? 'Nothing matches.' : <>The price book is empty. <Link href="/dashboard/field/price-book">Add services and materials</Link>.</>}
         </p>
       )}
       <div style={{ display: 'grid', gap: 4, maxHeight: 280, overflowY: 'auto' }} role="list" aria-label="Price book">

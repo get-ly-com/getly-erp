@@ -2,14 +2,14 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 
 export const SECTIONS = [
-  { name: 'Trips', path: '/saas/travel' },
-  { name: 'Travel policy', path: '/saas/travel/policy' },
-  { name: 'Booking partner', path: '/saas/travel/booking' }
+  { name: 'Trips', path: '/dashboard/travel' },
+  { name: 'Travel policy', path: '/dashboard/travel/policy' },
+  { name: 'Booking partner', path: '/dashboard/travel/booking' }
 ];
 
 export default function TravelNav() {
   const { pathname } = useRouter();
-  const current = pathname.startsWith('/saas/travel/trips/') ? '/saas/travel' : pathname;
+  const current = pathname.startsWith('/dashboard/travel/trips/') ? '/dashboard/travel' : pathname;
   return (
     <nav className="subnav" aria-label="Travel">
       {SECTIONS.map(({ name, path }) => (

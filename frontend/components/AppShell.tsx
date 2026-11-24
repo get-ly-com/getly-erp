@@ -373,8 +373,8 @@ function Sidebar({ me, collapsed, onNavigate, onHelp }: { me: Me; collapsed: boo
             {adminLinks.map(link)}
             {isPlatform && (
               <li>
-                <Link href="/saas/platform" className={`side-link ${pathname === '/saas/platform' ? 'is-active' : ''}`}
-                  aria-current={pathname === '/saas/platform' ? 'page' : undefined} data-tip="Platform admin" onClick={onNavigate}>
+                <Link href="/dashboard/platform" className={`side-link ${pathname === '/dashboard/platform' ? 'is-active' : ''}`}
+                  aria-current={pathname === '/dashboard/platform' ? 'page' : undefined} data-tip="Platform admin" onClick={onNavigate}>
                   <Icon name="governance" />
                   <span className="side-label">Platform admin</span>
                 </Link>
@@ -409,7 +409,7 @@ function SupportBanner() {
   if (!s) return null;
   const end = async () => {
     await getSupabase().schema('public').rpc('platform_support_end');
-    window.location.href = '/saas/platform';
+    window.location.href = '/dashboard/platform';
   };
   const until = new Date(s.ends_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   return (
@@ -587,7 +587,7 @@ function SetupBar({ tenantId, onNavigate }: { tenantId: string; onNavigate: () =
   const percent = Math.round((setup.done / setup.total) * 100);
 
   return (
-    <Link href="/saas/today#setup" className={`setup-bar ${setup.complete ? 'is-complete' : ''}`} ref={box} onClick={onNavigate} data-tip={`Setup ${setup.done}/${setup.total}`}>
+    <Link href="/dashboard/today#setup" className={`setup-bar ${setup.complete ? 'is-complete' : ''}`} ref={box} onClick={onNavigate} data-tip={`Setup ${setup.done}/${setup.total}`}>
       <span className="setup-bar-text">
         <strong>{setup.complete ? 'You’re all set' : 'Set up your account'}</strong>
         <small>{setup.done}/{setup.total} completed</small>
@@ -640,7 +640,7 @@ function TopBar({ me, onToggle, drawer, onHelp, onHelpDrawer, onSignOut }: {
       </button>
       <div className="topbar-actions">
         {explainKey && <ExplainButton key={explainKey} module={explainKey} />}
-        <Link href="/saas/assistant" className={`button ghost assistant-button ${pathname === '/saas/assistant' ? 'is-active' : ''}`} title="Assistant">
+        <Link href="/dashboard/assistant" className={`button ghost assistant-button ${pathname === '/dashboard/assistant' ? 'is-active' : ''}`} title="Assistant">
           <Icon name="assistant" size={16} />
           <span className="assistant-label">Assistant</span>
         </Link>
@@ -721,7 +721,7 @@ function AccountMenu({ me, onHelp, onHelpDrawer, onSignOut }: { me: Me; onHelp: 
             </div>
           </div>
           <div className="menu-sep" />
-          <Link href="/saas/team" className="menu-item" onClick={() => setOpen(false)}><Icon name="settings" size={16} /><span>Team and settings</span></Link>
+          <Link href="/dashboard/team" className="menu-item" onClick={() => setOpen(false)}><Icon name="settings" size={16} /><span>Team and settings</span></Link>
           <button type="button" className="menu-item always" onClick={() => { setOpen(false); onHelpDrawer(); }}><Icon name="help" size={16} /><span>Help and support</span></button>
           <button type="button" className="menu-item always" onClick={() => { setOpen(false); onHelp(); }}><Icon name="keyboard" size={16} /><span>Keyboard shortcuts</span></button>
           <div className="menu-install"><InstallAppButton /></div>

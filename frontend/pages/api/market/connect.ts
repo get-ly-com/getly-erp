@@ -85,7 +85,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         const saved = await rpc(db, 'connect_save', { p_key: key, p_tenant: tenant, p_seller: s.id, p_data: { account_id: account, mode, ...accountStatus(acct) } });
         return res.status(200).json({ ok: true, ...saved, due: accountStatus(acct).due });
       }
-      const back = `${origin}/saas/partners/sellers?seller=${s.id}&stripe=`;
+      const back = `${origin}/dashboard/partners/sellers?seller=${s.id}&stripe=`;
       const link = await call<any>(ctx.secret, 'POST', '/account_links', {
         account, type: 'account_onboarding', refresh_url: `${back}retry`, return_url: `${back}done`
       });

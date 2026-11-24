@@ -1,4 +1,4 @@
-/* Exit interviews (/saas/hr/exit-interviews) */
+/* Exit interviews (/dashboard/hr/exit-interviews) */
 .take { max-width: 720px; width: 100%; margin: 0 auto; display: grid; gap: var(--s-4); }
 .tq { display: grid; gap: var(--s-3); padding: var(--s-4); border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--border); }
 .tq legend { font-weight: 600; padding: 0; margin-bottom: var(--s-2); line-height: 1.4; }

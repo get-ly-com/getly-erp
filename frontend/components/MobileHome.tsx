@@ -181,7 +181,7 @@ export default function MobileHome() {
                         <button className="small" onClick={() => decide(item, 'rejected')}>Decline</button>
                         <button className="primary small" onClick={() => decide(item, 'approved')}><Icon name="check" size={14} /> Approve</button>
                       </>
-                    ) : online ? <Link className="button small" href={item.link || '/saas/today'}>Open</Link> : <span className="muted small">Needs signal</span>}
+                    ) : online ? <Link className="button small" href={item.link || '/dashboard/today'}>Open</Link> : <span className="muted small">Needs signal</span>}
                   </div>
                 </li>
               );
@@ -326,7 +326,7 @@ function Payslips({ list, online, onBack }: { list: any[]; online: boolean; onBa
             {deductions.filter(([, v]) => Number(v) > 0).map(([label, v]) => <Fragment key={label}><dt>{label}</dt><dd>−{m(v)}</dd></Fragment>)}
             <dt className={s.slipNet}>Take-home pay</dt><dd className={s.slipNet}>{m(line?.net)}</dd>
           </dl>
-          {online && <p style={{ marginBottom: 0 }}><Link href={`/saas/hr/payslip/${open.id}`}>Open the full payslip to print or save</Link></p>}
+          {online && <p style={{ marginBottom: 0 }}><Link href={`/dashboard/hr/payslip/${open.id}`}>Open the full payslip to print or save</Link></p>}
         </section>
       </div>
     );

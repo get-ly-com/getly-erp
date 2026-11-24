@@ -1,4 +1,4 @@
-/* Training matrix (/saas/hr/learning/matrix) */
+/* Training matrix (/dashboard/hr/learning/matrix) */
 .filters { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: end; }
 .filters label { display: grid; gap: 4px; font-size: var(--text-sm); min-width: 160px; flex: 1 1 160px; max-width: 240px; }
 

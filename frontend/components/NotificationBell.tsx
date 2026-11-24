@@ -103,7 +103,7 @@ export default function NotificationBell() {
             </button>
           ))}
           <div className="bell-head">
-            <button className="link always" onClick={() => { setOpen(false); router.push('/saas/setup/notifications'); }}>Notification settings</button>
+            <button className="link always" onClick={() => { setOpen(false); router.push('/dashboard/setup/notifications'); }}>Notification settings</button>
           </div>
         </div>
       )}

@@ -33,7 +33,7 @@ export default function AddToSequence({ contactId, onClose }: { contactId: strin
   return (
     <Modal title="Add to sequence" onClose={onClose}>
       <form onSubmit={submit}>
-        {sequences && sequences.length === 0 && <p className="muted">No sequences turned on yet. <Link href="/saas/crm/sequences">Make one</Link>.</p>}
+        {sequences && sequences.length === 0 && <p className="muted">No sequences turned on yet. <Link href="/dashboard/crm/sequences">Make one</Link>.</p>}
         {sequences && sequences.length > 0 && (
           <label>Sequence
             <select required value={chosen} onChange={(e) => setChosen(e.target.value)}>

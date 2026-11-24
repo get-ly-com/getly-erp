@@ -217,7 +217,7 @@ export function NewBooking({ data, date, onClose, onSaved }: {
       <Modal title="New booking" onClose={onClose}>
         <p>{!services.length ? 'Add a service first.' : 'Someone needs to set up their opening hours first.'}</p>
         <div className="form-actions">
-          <Link className="primary" href={!services.length ? '/saas/scheduler/services' : '/saas/scheduler/hours'}>
+          <Link className="primary" href={!services.length ? '/dashboard/scheduler/services' : '/dashboard/scheduler/hours'}>
             {!services.length ? 'Add a service' : 'Set up hours'}
           </Link>
           <button type="button" onClick={onClose}>Close</button>
@@ -372,7 +372,7 @@ export function BookingDetails({ booking, data, onClose, onSaved }: {
           <div><div className="stat-label">Group session</div>{booking.seats_taken} of {booking.capacity} places taken</div>
         )}
         <div><div className="stat-label">Customer</div>
-          {booking.contact_id ? <Link href={`/saas/crm/contact/${booking.contact_id}`}>{booking.customer_name}</Link> : booking.customer_name}
+          {booking.contact_id ? <Link href={`/dashboard/crm/contact/${booking.contact_id}`}>{booking.customer_name}</Link> : booking.customer_name}
           {booking.customer_email && <div className="muted">{booking.customer_email}</div>}
           {booking.customer_phone && <div className="muted">{booking.customer_phone}</div>}
         </div>
@@ -383,7 +383,7 @@ export function BookingDetails({ booking, data, onClose, onSaved }: {
         {(booking.invoice_id || booking.invoice_note) && (
           <div><div className="stat-label">Invoice</div>
             {booking.invoice_id && (
-              <Link href={`/saas/accounting/invoice/${booking.invoice_id}`}>
+              <Link href={`/dashboard/accounting/invoice/${booking.invoice_id}`}>
                 {booking.invoice_number || 'Open invoice'}{booking.invoice_status ? ` (${booking.invoice_status})` : ''}
               </Link>
             )}

@@ -243,8 +243,8 @@ const LIVE_HOSTS = /^(api\.)?get-ly\.com$/i;
 
 /**
  * Turn a link the phone handed to the app into a page path of this app, or null if it isn't ours.
- *   getly://saas/sales/invoices?id=5   -> /saas/sales/invoices?id=5
- *   getly:///saas/today                -> /saas/today
+ *   getly://dashboard/sales/invoices?id=5   -> /dashboard/sales/invoices?id=5
+ *   getly:///dashboard/today                -> /dashboard/today
  *   https://api.get-ly.com/portal/x    -> /portal/x
  */
 export function linkToPath(link: string): string | null {

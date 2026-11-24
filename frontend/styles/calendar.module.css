@@ -1,4 +1,4 @@
-/* Team calendar (/saas/hr/calendar). Tokens come from styles/globals.css; never hard-code a colour here. */
+/* Team calendar (/dashboard/hr/calendar). Tokens come from styles/globals.css; never hard-code a colour here. */
 .bar { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; justify-content: space-between; }
 .nav { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; }
 .nav h2 { margin: 0 var(--s-2); font-size: var(--text-lg); min-width: 10ch; }

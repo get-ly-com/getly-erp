@@ -5,10 +5,10 @@ import { useRouter } from 'next/router';
 // The side screens (Mentions, Search, People) show this one so you can get back to Channels.
 
 export const SECTIONS = [
-  { name: 'Channels', path: '/saas/discuss' },
-  { name: 'Mentions', path: '/saas/discuss/mentions' },
-  { name: 'Search messages', path: '/saas/discuss/search' },
-  { name: 'People', path: '/saas/discuss/people' }
+  { name: 'Channels', path: '/dashboard/discuss' },
+  { name: 'Mentions', path: '/dashboard/discuss/mentions' },
+  { name: 'Search messages', path: '/dashboard/discuss/search' },
+  { name: 'People', path: '/dashboard/discuss/people' }
 ];
 
 export default function DiscussNav() {

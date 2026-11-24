@@ -95,7 +95,7 @@ export function ConvertForm({ lead, matches, onClose }: { lead: any; matches: an
     return run(async () => {
       try {
         const result = await api.post(`/api/crm/leads/${lead.id}/convert`, { contact_id: contactId, deal: wantDeal ? deal : null });
-        router.push(result.deal_id ? `/saas/crm/deal/${result.deal_id}` : `/saas/crm/contact/${result.contact_id}`);
+        router.push(result.deal_id ? `/dashboard/crm/deal/${result.deal_id}` : `/dashboard/crm/contact/${result.contact_id}`);
       } catch (err: any) {
         setError(err.message);
       }

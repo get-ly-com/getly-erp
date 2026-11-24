@@ -154,15 +154,15 @@ function prepareFields(kind: PrepareKind, raw: string, todayIso: string): Prepar
 
 // Words worth checking on their own, before the question rules (which are broad)
 const LOOKUPS: { test: RegExp; plan: (t: string, today: string) => Plan }[] = [
-  { test: /\b(unpaid|outstanding|open)\s+(invoices?|sales)\b|\binvoices?\b.*\b(unpaid|not (?:been )?paid|outstanding)\b/, plan: () => ({ tool: 'navigate', path: '/saas/accounting?filter=unpaid', label: 'Invoices that are not paid yet' }) },
-  { test: /\boverdue\s+invoices?\b|\binvoices?\b.*\b(overdue|late)\b|\bwho owes\b/, plan: () => ({ tool: 'navigate', path: '/saas/accounting?filter=overdue', label: 'Overdue invoices' }) },
-  { test: /\bdraft\s+invoices?\b/, plan: () => ({ tool: 'navigate', path: '/saas/accounting?filter=draft', label: 'Draft invoices' }) },
-  { test: /\b(unpaid|open|outstanding)\s+bills?\b|\bbills?\b.*\b(unpaid|to pay)\b/, plan: () => ({ tool: 'navigate', path: '/saas/accounting/bills?filter=unpaid', label: 'Bills not paid yet' }) },
-  { test: /\boverdue\s+bills?\b|\bbills?\b.*\b(overdue|late)\b/, plan: () => ({ tool: 'navigate', path: '/saas/accounting/bills?filter=overdue', label: 'Overdue bills' }) },
-  { test: /\b(delayed|late|overdue|missing)\s+(deliver(?:y|ies)|orders?|shipments?|purchase orders?|pos?)\b|\b(deliver(?:y|ies)|shipments?)\b.*\b(late|delayed)\b/, plan: () => ({ tool: 'navigate', path: '/saas/inventory/receiving?late=1', label: 'Deliveries past their expected date' }) },
-  { test: /\b(running|run) (low|out)\b|\blow (on )?stock\b|\bout of stock\b|\bneed(s)? (re)?order|\bwhat should we reorder\b/, plan: () => ({ tool: 'answer', key: 'stock_to_reorder', params: {}, label: 'Stock at or below its reorder level', link: '/saas/inventory/reorder' }) },
-  { test: /\bprofit\b.*\b(drop|fall|fell|down|lower|decline|shrink|worse)\b|\bwhy\b.*\b(profit|margin|loss)\b/, plan: (t, today) => ({ tool: 'answer', key: 'profit_by_month', params: cleanParams('profit_by_month', Object.keys(datesIn(t, today)).length ? datesIn(t, today) : datesIn('last 6 months', today)), label: 'Sales, costs and profit by month', link: '/saas/accounting/reports' }) },
-  { test: /\b(business|company) (performance|health|doing)\b|\bhow (is|are) (the )?(business|we|things) doing\b|\bperformance\b/, plan: (t, today) => ({ tool: 'answer', key: 'profit_by_month', params: cleanParams('profit_by_month', Object.keys(datesIn(t, today)).length ? datesIn(t, today) : datesIn('last 6 months', today)), label: 'How the business is doing', link: '/saas/today' }) }
+  { test: /\b(unpaid|outstanding|open)\s+(invoices?|sales)\b|\binvoices?\b.*\b(unpaid|not (?:been )?paid|outstanding)\b/, plan: () => ({ tool: 'navigate', path: '/dashboard/accounting?filter=unpaid', label: 'Invoices that are not paid yet' }) },
+  { test: /\boverdue\s+invoices?\b|\binvoices?\b.*\b(overdue|late)\b|\bwho owes\b/, plan: () => ({ tool: 'navigate', path: '/dashboard/accounting?filter=overdue', label: 'Overdue invoices' }) },
+  { test: /\bdraft\s+invoices?\b/, plan: () => ({ tool: 'navigate', path: '/dashboard/accounting?filter=draft', label: 'Draft invoices' }) },
+  { test: /\b(unpaid|open|outstanding)\s+bills?\b|\bbills?\b.*\b(unpaid|to pay)\b/, plan: () => ({ tool: 'navigate', path: '/dashboard/accounting/bills?filter=unpaid', label: 'Bills not paid yet' }) },
+  { test: /\boverdue\s+bills?\b|\bbills?\b.*\b(overdue|late)\b/, plan: () => ({ tool: 'navigate', path: '/dashboard/accounting/bills?filter=overdue', label: 'Overdue bills' }) },
+  { test: /\b(delayed|late|overdue|missing)\s+(deliver(?:y|ies)|orders?|shipments?|purchase orders?|pos?)\b|\b(deliver(?:y|ies)|shipments?)\b.*\b(late|delayed)\b/, plan: () => ({ tool: 'navigate', path: '/dashboard/inventory/receiving?late=1', label: 'Deliveries past their expected date' }) },
+  { test: /\b(running|run) (low|out)\b|\blow (on )?stock\b|\bout of stock\b|\bneed(s)? (re)?order|\bwhat should we reorder\b/, plan: () => ({ tool: 'answer', key: 'stock_to_reorder', params: {}, label: 'Stock at or below its reorder level', link: '/dashboard/inventory/reorder' }) },
+  { test: /\bprofit\b.*\b(drop|fall|fell|down|lower|decline|shrink|worse)\b|\bwhy\b.*\b(profit|margin|loss)\b/, plan: (t, today) => ({ tool: 'answer', key: 'profit_by_month', params: cleanParams('profit_by_month', Object.keys(datesIn(t, today)).length ? datesIn(t, today) : datesIn('last 6 months', today)), label: 'Sales, costs and profit by month', link: '/dashboard/accounting/reports' }) },
+  { test: /\b(business|company) (performance|health|doing)\b|\bhow (is|are) (the )?(business|we|things) doing\b|\bperformance\b/, plan: (t, today) => ({ tool: 'answer', key: 'profit_by_month', params: cleanParams('profit_by_month', Object.keys(datesIn(t, today)).length ? datesIn(t, today) : datesIn('last 6 months', today)), label: 'How the business is doing', link: '/dashboard/today' }) }
 ];
 
 // True when the text reads like a command or question rather than a page or record name
@@ -216,7 +216,7 @@ export function describePrepare(kind: PrepareKind, f: PrepareFields): string {
 export function checkPlan(raw: any): Plan | null {
   if (!raw || typeof raw !== 'object') return null;
   const label = typeof raw.label === 'string' ? raw.label.slice(0, 160) : '';
-  if (raw.tool === 'navigate' && typeof raw.path === 'string' && /^\/saas\/[a-z0-9\-/]*(\?[a-z0-9_=&\-]*)?$/i.test(raw.path) && !raw.path.includes('..')) {
+  if (raw.tool === 'navigate' && typeof raw.path === 'string' && /^\/dashboard\/[a-z0-9\-/]*(\?[a-z0-9_=&\-]*)?$/i.test(raw.path) && !raw.path.includes('..')) {
     return { tool: 'navigate', path: raw.path, label: label || 'Open the page' };
   }
   if (raw.tool === 'answer' && typeof raw.key === 'string' && isQuestion(raw.key)) {

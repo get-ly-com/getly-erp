@@ -2,12 +2,12 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 
 export const SECTIONS = [
-  { name: 'Overview', path: '/saas/platform' },
-  { name: 'Users & roles', path: '/saas/platform/users' },
-  { name: 'Company setup', path: '/saas/platform/company' },
-  { name: 'Integrations', path: '/saas/platform/integrations' },
-  { name: 'Screen audit', path: '/saas/platform/screen-audit' },
-  { name: 'SSO setup', path: '/saas/platform/sso-setup' }
+  { name: 'Overview', path: '/dashboard/platform' },
+  { name: 'Users & roles', path: '/dashboard/platform/users' },
+  { name: 'Company setup', path: '/dashboard/platform/company' },
+  { name: 'Integrations', path: '/dashboard/platform/integrations' },
+  { name: 'Screen audit', path: '/dashboard/platform/screen-audit' },
+  { name: 'SSO setup', path: '/dashboard/platform/sso-setup' }
 ];
 
 export default function PlatformNav() {

@@ -155,7 +155,7 @@ export function WhyAnswers() {
       {data.reasons.length > 0 && (
         <p className="small" style={{ marginBottom: 12 }}>
           Last 12 months: {data.reasons.map((r) => `${r.reason} ${r.count}`).join(' · ')}
-          {data.reasons.some((r) => r.reason_type === 'data_error') && <> · <Link href="/saas/accounting/ledger">Data errors are fixed in the ledger</Link></>}
+          {data.reasons.some((r) => r.reason_type === 'data_error') && <> · <Link href="/dashboard/accounting/ledger">Data errors are fixed in the ledger</Link></>}
         </p>
       )}
       <ul className="stack" style={{ gap: 10, paddingLeft: 0, listStyle: 'none' }}>

@@ -65,8 +65,8 @@ export default function Developers() {
         <nav className={s.topLinks}>
           <a href="#quickstart">Quickstart</a><a href="#pricing">Pricing</a><a href="/developers/reference">Reference</a><a href="#sdk">SDK</a><a href="#try">Try it</a><a href="#errors">Errors</a>
         </nav>
-        <a className={s.ghost} href={`${APP}/login?next=/saas/api`}>Sign in</a>
-        <a className={s.cta} href={`${APP}/saas/api`}>Get API key</a>
+        <a className={s.ghost} href={`${APP}/login?next=/dashboard/api`}>Sign in</a>
+        <a className={s.cta} href={`${APP}/dashboard/api`}>Get API key</a>
       </header>
 
       <section className={s.hero}>
@@ -75,7 +75,7 @@ export default function Developers() {
           <h1>Your business data, one API call away</h1>
           <p>Read and write CRM contacts, leads, deals, invoices and stock from your own apps. One secret key, predictable JSON, and you only pay for the calls you make.</p>
           <div className={s.actions}>
-            <a className={s.cta} href={`${APP}/saas/api`}>Create a free key →</a>
+            <a className={s.cta} href={`${APP}/dashboard/api`}>Create a free key →</a>
             <a className={s.ghost} href="#reference">Read the docs</a>
           </div>
         </div>
@@ -157,7 +157,7 @@ export default function Developers() {
       <TryIt />
 
       <footer className={s.foot}>
-        © {new Date().getFullYear()} Get-ly · <a href={`${APP}/saas/api`}>Dashboard</a> · <a href="mailto:developers@get-ly.com">developers@get-ly.com</a>
+        © {new Date().getFullYear()} Get-ly · <a href={`${APP}/dashboard/api`}>Dashboard</a> · <a href="mailto:developers@get-ly.com">developers@get-ly.com</a>
       </footer>
     </div>
   );

@@ -204,7 +204,7 @@ export function SubscriptionForm({ onClose, onSaved, customerId }: { onClose: ()
         <>
           <p>Make a plan first. A plan is what you sell on repeat, like a monthly supply box, with its price and how often it bills.</p>
           <div className="form-actions">
-            <Link className="button primary" href="/saas/subscriptions/plans?new=1">New plan</Link>
+            <Link className="button primary" href="/dashboard/subscriptions/plans?new=1">New plan</Link>
             <button type="button" onClick={onClose}>Cancel</button>
           </div>
         </>

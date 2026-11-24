@@ -46,7 +46,7 @@ export default function TripBookingPanel({ trip, traveller, canBook, onBooked }:
           </div>
         )}
       </div>
-      {!on && <p className="muted small">Flight booking isn’t connected. An owner or admin can connect a Duffel account in <Link href="/saas/travel/booking">Booking partner</Link>.</p>}
+      {!on && <p className="muted small">Flight booking isn’t connected. An owner or admin can connect a Duffel account in <Link href="/dashboard/travel/booking">Booking partner</Link>.</p>}
       {on && !bookable && info.bookings.length === 0 && <p className="muted small">Search and book flights here once the trip is approved.</p>}
       {info.bookings.length > 0 && (
         <div className="table-wrap">
@@ -200,7 +200,7 @@ function HotelSearch({ trip, staysOn, onClose }: { trip: any; staysOn: boolean; 
   return (
     <Modal title="Search hotels" onClose={onClose}>
       {!staysOn ? (
-        <p className="muted">Hotel search is off. Duffel turns on hotels (Stays) for each account on request; once they do, an admin can switch it on in <Link href="/saas/travel/booking">Booking partner</Link>.</p>
+        <p className="muted">Hotel search is off. Duffel turns on hotels (Stays) for each account on request; once they do, an admin can switch it on in <Link href="/dashboard/travel/booking">Booking partner</Link>.</p>
       ) : (
         <form onSubmit={search}>
           <p className="muted small">{trip.nights} nights in {trip.destination_city}, {day(trip.depart_date)} to {day(trip.return_date)}. Enter where the traveller needs to be (copy the coordinates from a map).</p>

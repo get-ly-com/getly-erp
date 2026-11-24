@@ -25,12 +25,12 @@ export async function landingFor(next?: unknown): Promise<string> {
       db.schema('public').rpc('platform_admin_me'),
       db.from('tenant_members').select('tenant_id', { count: 'exact', head: true })
     ]);
-    if (admin === true) return '/saas/platform';
+    if (admin === true) return '/dashboard/platform';
     if (!count) return '/onboarding';
   } catch {
     // Can't tell just now: Today works for everyone and sends anyone without a company to set-up
   }
-  return '/saas/today';
+  return '/dashboard/today';
 }
 
 // After the password: anyone with two-factor on is asked for their code first, then goes on

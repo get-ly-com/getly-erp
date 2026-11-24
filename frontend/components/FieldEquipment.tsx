@@ -54,18 +54,18 @@ export function JobEquipmentPanel({ job, editable }: { job: any; editable: boole
 
   const units: any[] = extras?.equipment || [];
   const candidates: any[] = extras?.candidates || [];
-  const newLink = `/saas/field/equipment?new=1&customer=${encodeURIComponent(job.customer_name || '')}${job.customer_id ? `&customer_id=${job.customer_id}` : ''}`;
+  const newLink = `/dashboard/field/equipment?new=1&customer=${encodeURIComponent(job.customer_name || '')}${job.customer_id ? `&customer_id=${job.customer_id}` : ''}`;
   return (
     <section className={`card ${s.panel}`} aria-labelledby="equipment">
       <div className={s.panelHead}>
         <h2 id="equipment"><Icon name="settings" size={16} /> Equipment</h2>
-        <Link href="/saas/field/equipment" className="muted" style={{ fontSize: 'var(--text-sm)' }}>All equipment</Link>
+        <Link href="/dashboard/field/equipment" className="muted" style={{ fontSize: 'var(--text-sm)' }}>All equipment</Link>
       </div>
       {units.length === 0 && <p className="muted" style={{ margin: 0 }}>{editable ? 'Link the units you work on, so each one keeps a service history.' : 'No equipment linked.'}</p>}
       {units.map((unit) => (
         <div key={unit.id} className={s.partRow}>
           <div style={{ minWidth: 0 }}>
-            <Link href={`/saas/field/equipment?unit=${unit.id}`} style={{ fontWeight: 550 }}>{unit.label}</Link>
+            <Link href={`/dashboard/field/equipment?unit=${unit.id}`} style={{ fontWeight: 550 }}>{unit.label}</Link>
             <div className="muted" style={{ fontSize: 'var(--text-xs)' }}>
               {[unit.serial_number ? `Serial ${unit.serial_number}` : '', unit.location_note, unit.warranty_ends ? `Warranty to ${formatDate(unit.warranty_ends)}` : ''].filter(Boolean).join(' · ')}
             </div>

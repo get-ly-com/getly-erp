@@ -39,7 +39,7 @@ export default function IssueCardModal({ employees, onClose, onIssued }: { emplo
   return (
     <Modal title="Issue a virtual card" onClose={onClose}>
       {connected === false ? (
-        <p className="muted">Connect your Stripe Issuing account first, in Spend, <a href="/saas/spend/issuing">Card issuing</a>.</p>
+        <p className="muted">Connect your Stripe Issuing account first, in Spend, <a href="/dashboard/spend/issuing">Card issuing</a>.</p>
       ) : (
         <form onSubmit={submit}>
           <div className="form-grid">

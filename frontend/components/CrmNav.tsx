@@ -5,25 +5,25 @@ import { api } from '@/lib/api';
 import styles from '@/styles/crm.module.css';
 
 export const SECTIONS = [
-  { name: 'Today', path: '/saas/crm' },
-  { name: 'Pipeline', path: '/saas/crm/pipeline' },
-  { name: 'Forecast', path: '/saas/crm/forecast' },
-  { name: 'Territories', path: '/saas/crm/territories' },
-  { name: 'Leads', path: '/saas/crm/leads' },
-  { name: 'Contacts', path: '/saas/crm/contacts' },
-  { name: 'Companies', path: '/saas/crm/companies' },
-  { name: 'Account plans', path: '/saas/crm/account-plans' },
-  { name: 'Customer health', path: '/saas/crm/health' },
-  { name: 'Quotes', path: '/saas/crm/quotes' },
-  { name: 'Onboarding', path: '/saas/crm/onboarding' },
-  { name: 'Pricing', path: '/saas/crm/pricing' },
-  { name: 'Activities', path: '/saas/crm/tasks' },
-  { name: 'Calls', path: '/saas/crm/calls' },
-  { name: 'Reports', path: '/saas/crm/reports' },
-  { name: 'Duplicates', path: '/saas/crm/duplicates' },
-  { name: 'Sequences', path: '/saas/crm/sequences' },
-  { name: 'Automation', path: '/saas/crm/automation' },
-  { name: 'Settings', path: '/saas/crm/settings' }
+  { name: 'Today', path: '/dashboard/crm' },
+  { name: 'Pipeline', path: '/dashboard/crm/pipeline' },
+  { name: 'Forecast', path: '/dashboard/crm/forecast' },
+  { name: 'Territories', path: '/dashboard/crm/territories' },
+  { name: 'Leads', path: '/dashboard/crm/leads' },
+  { name: 'Contacts', path: '/dashboard/crm/contacts' },
+  { name: 'Companies', path: '/dashboard/crm/companies' },
+  { name: 'Account plans', path: '/dashboard/crm/account-plans' },
+  { name: 'Customer health', path: '/dashboard/crm/health' },
+  { name: 'Quotes', path: '/dashboard/crm/quotes' },
+  { name: 'Onboarding', path: '/dashboard/crm/onboarding' },
+  { name: 'Pricing', path: '/dashboard/crm/pricing' },
+  { name: 'Activities', path: '/dashboard/crm/tasks' },
+  { name: 'Calls', path: '/dashboard/crm/calls' },
+  { name: 'Reports', path: '/dashboard/crm/reports' },
+  { name: 'Duplicates', path: '/dashboard/crm/duplicates' },
+  { name: 'Sequences', path: '/dashboard/crm/sequences' },
+  { name: 'Automation', path: '/dashboard/crm/automation' },
+  { name: 'Settings', path: '/dashboard/crm/settings' }
 ];
 
 type Hit = { id: string; label: string; kind: string; href: string };
@@ -69,10 +69,10 @@ export default function CrmNav() {
   }, []);
 
   const hits: Hit[] = results ? [
-    ...(results.leads || []).map((row: any) => ({ id: row.id, label: row.name, kind: 'Lead', href: `/saas/crm/lead/${row.id}` })),
-    ...(results.contacts || []).map((row: any) => ({ id: row.id, label: row.name, kind: 'Contact', href: `/saas/crm/contact/${row.id}` })),
-    ...(results.companies || []).map((row: any) => ({ id: row.id, label: row.name, kind: 'Company', href: `/saas/crm/company/${row.id}` })),
-    ...(results.deals || []).map((row: any) => ({ id: row.id, label: row.title, kind: 'Deal', href: `/saas/crm/deal/${row.id}` }))
+    ...(results.leads || []).map((row: any) => ({ id: row.id, label: row.name, kind: 'Lead', href: `/dashboard/crm/lead/${row.id}` })),
+    ...(results.contacts || []).map((row: any) => ({ id: row.id, label: row.name, kind: 'Contact', href: `/dashboard/crm/contact/${row.id}` })),
+    ...(results.companies || []).map((row: any) => ({ id: row.id, label: row.name, kind: 'Company', href: `/dashboard/crm/company/${row.id}` })),
+    ...(results.deals || []).map((row: any) => ({ id: row.id, label: row.title, kind: 'Deal', href: `/dashboard/crm/deal/${row.id}` }))
   ] : [];
   const showing = open && query.trim().length >= 2 && (results || failed || searching);
   const status = query.trim().length < 2 ? '' : searching ? 'Searching…' : failed ? 'Search failed. Keep typing to try again.'

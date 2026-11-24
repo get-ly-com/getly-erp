@@ -23,23 +23,23 @@ export type ModuleExplain = {
 
 // Screens that live inside another product's pages but have their own explanations
 const ALIASES: [string, string][] = [
-  ['/saas/analytics/ceo', 'ceo'],
-  ['/saas/analytics/forecast', 'forecasting'],
-  ['/saas/analytics/plans', 'scenarios'],
-  ['/saas/inventory/requests', 'procurement'],
-  ['/saas/inventory/replenishment', 'supply_chain'],
-  ['/saas/docs/contracts', 'contracts'],
-  ['/saas/accounting/taxes', 'tax'],
-  ['/saas/accounting/planning', 'planning'],
-  ['/saas/hr/learning', 'learning'],
-  ['/saas/shop/products', 'ecommerce'],
-  ['/saas/shop/register', 'pos'],
-  ['/saas/partners/sellers', 'marketplace'],
-  ['/saas/governance/carbon', 'sustainability'],
-  ['/saas/governance/audits', 'audit'],
-  ['/saas/governance/compliance', 'compliance'],
-  ['/saas/video', 'meetings'],
-  ['/saas/api', 'developer_api']
+  ['/dashboard/analytics/ceo', 'ceo'],
+  ['/dashboard/analytics/forecast', 'forecasting'],
+  ['/dashboard/analytics/plans', 'scenarios'],
+  ['/dashboard/inventory/requests', 'procurement'],
+  ['/dashboard/inventory/replenishment', 'supply_chain'],
+  ['/dashboard/docs/contracts', 'contracts'],
+  ['/dashboard/accounting/taxes', 'tax'],
+  ['/dashboard/accounting/planning', 'planning'],
+  ['/dashboard/hr/learning', 'learning'],
+  ['/dashboard/shop/products', 'ecommerce'],
+  ['/dashboard/shop/register', 'pos'],
+  ['/dashboard/partners/sellers', 'marketplace'],
+  ['/dashboard/governance/carbon', 'sustainability'],
+  ['/dashboard/governance/audits', 'audit'],
+  ['/dashboard/governance/compliance', 'compliance'],
+  ['/dashboard/video', 'meetings'],
+  ['/dashboard/api', 'developer_api']
 ];
 
 const MODULES = new Set([
@@ -56,7 +56,7 @@ export const explainModuleFor = (pathname: string, productKey?: string): string 
   const alias = ALIASES.find(([path]) => pathname === path || pathname.startsWith(`${path}/`));
   if (alias) return alias[1];
   if (productKey && MODULES.has(productKey)) return productKey;
-  const first = /^\/saas\/([a-z_-]+)/.exec(pathname)?.[1]?.replace(/-/g, '_');
+  const first = /^\/dashboard\/([a-z_-]+)/.exec(pathname)?.[1]?.replace(/-/g, '_');
   return first && MODULES.has(first) ? first : null;
 };
 

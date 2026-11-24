@@ -144,13 +144,13 @@ export function Bars({ rows, max }: { rows: Bar[]; max?: number }) {
 // ---------- Activity checklist ----------
 
 const linkedOf = (item: any): { href: string; name: string } | null => {
-  if (item.deal) return { href: `/saas/crm/deal/${item.deal.id}`, name: item.deal.title };
-  if (item.deal_id && item.deal_title) return { href: `/saas/crm/deal/${item.deal_id}`, name: item.deal_title };
-  if (item.lead) return { href: `/saas/crm/lead/${item.lead.id}`, name: item.lead.name };
-  if (item.lead_id && item.lead_name) return { href: `/saas/crm/lead/${item.lead_id}`, name: item.lead_name };
-  if (item.contact) return { href: `/saas/crm/contact/${item.contact.id}`, name: item.contact.name };
-  if (item.contact_id && item.contact_name) return { href: `/saas/crm/contact/${item.contact_id}`, name: item.contact_name };
-  if (item.company) return { href: `/saas/crm/company/${item.company.id}`, name: item.company.name };
+  if (item.deal) return { href: `/dashboard/crm/deal/${item.deal.id}`, name: item.deal.title };
+  if (item.deal_id && item.deal_title) return { href: `/dashboard/crm/deal/${item.deal_id}`, name: item.deal_title };
+  if (item.lead) return { href: `/dashboard/crm/lead/${item.lead.id}`, name: item.lead.name };
+  if (item.lead_id && item.lead_name) return { href: `/dashboard/crm/lead/${item.lead_id}`, name: item.lead_name };
+  if (item.contact) return { href: `/dashboard/crm/contact/${item.contact.id}`, name: item.contact.name };
+  if (item.contact_id && item.contact_name) return { href: `/dashboard/crm/contact/${item.contact_id}`, name: item.contact_name };
+  if (item.company) return { href: `/dashboard/crm/company/${item.company.id}`, name: item.company.name };
   return null;
 };
 
@@ -372,13 +372,13 @@ export function RecordDrawer({ kind, record, onClose, onChanged, ownerName, tags
     ['Value', money(row.value)],
     ['Stage', row.stage ? <span className={`badge ${row.stage.kind}`}>{row.stage.name}</span> : '—'],
     ['Expected close', row.expected_close ? formatDate(row.expected_close) : 'Not set'],
-    ['Contact', row.contact ? <Link href={`/saas/crm/contact/${row.contact.id}`}>{row.contact.name}</Link> : '—'],
-    ['Company', row.company ? <Link href={`/saas/crm/company/${row.company.id}`}>{row.company.name}</Link> : '—'],
+    ['Contact', row.contact ? <Link href={`/dashboard/crm/contact/${row.contact.id}`}>{row.contact.name}</Link> : '—'],
+    ['Company', row.company ? <Link href={`/dashboard/crm/company/${row.company.id}`}>{row.company.name}</Link> : '—'],
     ['Owner', ownerName ? ownerName(row.owner_id) : '—']
   ] : kind === 'contact' ? [
     ['Email', row.email ? <a href={`mailto:${row.email}`}>{row.email}</a> : '—'],
     ['Phone', row.phone ? <a href={`tel:${row.phone}`}>{row.phone}</a> : '—'],
-    ['Company', row.company ? <Link href={`/saas/crm/company/${row.company.id}`}>{row.company.name}</Link> : '—'],
+    ['Company', row.company ? <Link href={`/dashboard/crm/company/${row.company.id}`}>{row.company.name}</Link> : '—'],
     ['Owner', ownerName ? ownerName(row.owner_id) : '—'],
     ['Added', formatDate(row.created_at)]
   ] : [
@@ -403,7 +403,7 @@ export function RecordDrawer({ kind, record, onClose, onChanged, ownerName, tags
         footer={id && (
           <>
             <button type="button" onClick={onClose}>Close</button>
-            <Link href={`/saas/crm/${PATHS[kind]}/${id}`} className="button primary always">Open full page<Icon name="arrow-right" size={14} /></Link>
+            <Link href={`/dashboard/crm/${PATHS[kind]}/${id}`} className="button primary always">Open full page<Icon name="arrow-right" size={14} /></Link>
           </>
         )}
       >

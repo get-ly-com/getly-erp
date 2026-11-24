@@ -1,4 +1,4 @@
-/* Staff rota week grid (/saas/hr/rota) */
+/* Staff rota week grid (/dashboard/hr/rota) */
 .bar { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; justify-content: space-between; }
 .status { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; }
 

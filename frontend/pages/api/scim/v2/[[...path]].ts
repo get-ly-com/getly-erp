@@ -67,7 +67,7 @@ async function scimCall(token: string, op: string, id: string | null, data: Reco
 
 const SERVICE_CONFIG = (base: string) => ({
   schemas: ['urn:ietf:params:scim:schemas:core:2.0:ServiceProviderConfig'],
-  documentationUri: base ? base.replace(/\/api\/scim\/v2$/, '/saas/setup/provisioning') : undefined,
+  documentationUri: base ? base.replace(/\/api\/scim\/v2$/, '/dashboard/setup/provisioning') : undefined,
   patch: { supported: true }, bulk: { supported: false, maxOperations: 0, maxPayloadSize: 0 },
   filter: { supported: true, maxResults: 200 }, changePassword: { supported: false }, sort: { supported: false }, etag: { supported: false },
   authenticationSchemes: [{ type: 'oauthbearertoken', name: 'Bearer token', description: 'The provisioning token made in Get-ly under Setup > User provisioning', primary: true }],

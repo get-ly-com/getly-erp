@@ -2,31 +2,31 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 
 export const SECTIONS = [
-  { name: 'Projects', path: '/saas/projects' },
-  { name: 'My tasks', path: '/saas/projects/my-tasks' },
-  { name: 'Timesheet', path: '/saas/projects/timesheet' },
-  { name: 'Workload', path: '/saas/projects/workload' },
-  { name: 'Approvals', path: '/saas/projects/approvals' },
-  { name: 'Contracts', path: '/saas/projects/contracts' },
-  { name: 'Change orders', path: '/saas/projects/change-orders' },
-  { name: 'RFIs & snags', path: '/saas/projects/site-issues' },
-  { name: 'Submittals', path: '/saas/projects/submittals' },
-  { name: 'Drawings', path: '/saas/projects/drawings' },
-  { name: 'Inspections', path: '/saas/projects/inspections' },
-  { name: 'Meetings', path: '/saas/projects/meetings' },
-  { name: 'Templates', path: '/saas/projects/templates' },
-  { name: 'Automations', path: '/saas/projects/automations' },
-  { name: 'Job cost', path: '/saas/projects/job-cost' },
-  { name: 'Legal', path: '/saas/projects/legal' },
-  { name: 'Farm', path: '/saas/projects/farm' },
-  { name: 'Fishing', path: '/saas/projects/fishing' },
-  { name: 'Media', path: '/saas/projects/media' }
+  { name: 'Projects', path: '/dashboard/projects' },
+  { name: 'My tasks', path: '/dashboard/projects/my-tasks' },
+  { name: 'Timesheet', path: '/dashboard/projects/timesheet' },
+  { name: 'Workload', path: '/dashboard/projects/workload' },
+  { name: 'Approvals', path: '/dashboard/projects/approvals' },
+  { name: 'Contracts', path: '/dashboard/projects/contracts' },
+  { name: 'Change orders', path: '/dashboard/projects/change-orders' },
+  { name: 'RFIs & snags', path: '/dashboard/projects/site-issues' },
+  { name: 'Submittals', path: '/dashboard/projects/submittals' },
+  { name: 'Drawings', path: '/dashboard/projects/drawings' },
+  { name: 'Inspections', path: '/dashboard/projects/inspections' },
+  { name: 'Meetings', path: '/dashboard/projects/meetings' },
+  { name: 'Templates', path: '/dashboard/projects/templates' },
+  { name: 'Automations', path: '/dashboard/projects/automations' },
+  { name: 'Job cost', path: '/dashboard/projects/job-cost' },
+  { name: 'Legal', path: '/dashboard/projects/legal' },
+  { name: 'Farm', path: '/dashboard/projects/farm' },
+  { name: 'Fishing', path: '/dashboard/projects/fishing' },
+  { name: 'Media', path: '/dashboard/projects/media' }
 ];
 
 export default function ProjectsNav() {
   const { pathname } = useRouter();
   // A project's own page belongs to the list
-  const current = pathname === '/saas/projects/[id]' ? '/saas/projects' : pathname;
+  const current = pathname === '/dashboard/projects/[id]' ? '/dashboard/projects' : pathname;
   return (
     <nav className="subnav">
       {SECTIONS.map(({ name, path }) => (

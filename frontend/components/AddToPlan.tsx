@@ -31,6 +31,6 @@ export default function AddToPlan({ item }: { item: PlanItem }) {
       toast.error(err.message || 'Could not add to the plan');
     }
   };
-  if (state === 'added') return <p className="small no-print">In your plan. <Link href="/saas/analytics/ceo">Open the plan</Link></p>;
+  if (state === 'added') return <p className="small no-print">In your plan. <Link href="/dashboard/analytics/ceo">Open the plan</Link></p>;
   return <button type="button" className="small no-print" disabled={state === 'busy'} onClick={add}>{state === 'busy' ? 'Adding…' : 'Add to plan'}</button>;
 }

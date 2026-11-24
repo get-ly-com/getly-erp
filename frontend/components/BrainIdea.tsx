@@ -181,7 +181,7 @@ export function IdeaCard({ idea, showStatus }: { idea: Proposal; showStatus?: bo
   const impact = impactText(idea.expected_impact);
   const status = statusOf(idea.status);
   return (
-    <Link href={{ pathname: '/saas/brain', query: { p: idea.id } }} shallow scroll={false} className={s.card}>
+    <Link href={{ pathname: '/dashboard/brain', query: { p: idea.id } }} shallow scroll={false} className={s.card}>
       <span className={s.cardTop}>
         <CategoryChip category={idea.category} />
         {showStatus && <span className={`badge ${status.badge}`}>{status.label}</span>}

@@ -195,7 +195,7 @@ export default function CashCockpit({ data, canEdit }: { data: Cockpit; canEdit:
         <span className="muted small">From your books, open invoices and bills, payroll, leases, recurring invoices and forecast adjustments. Interest on any draw isn’t included.</span>
         <div className={c.buttons}>
           {touched && <button type="button" className="button small secondary" onClick={() => { setMissing({}); setDelayed({}); setDraw(0); }}>Reset</button>}
-          <Link href="/saas/finance/treasury" className="button small secondary">Full forecast</Link>
+          <Link href="/dashboard/finance/treasury" className="button small secondary">Full forecast</Link>
           {baseBelow > 0 && canEdit && <button type="button" className="button small" disabled={sending} onClick={send}>{sending ? 'Sending…' : 'Send plan for approval'}</button>}
         </div>
       </footer>

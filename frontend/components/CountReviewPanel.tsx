@@ -70,7 +70,7 @@ export default function CountReviewPanel({ countId, open, lines, onChanged }: { 
     <section className="card stack" aria-label="Phone counts and review" style={{ gap: 14 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
         <h2 style={{ margin: 0, fontSize: 'var(--text-lg)' }}>Phone counting and review</h2>
-        {open && <Link className="button primary" href={`/saas/inventory/counts/scan?count=${countId}`}>Count on a phone</Link>}
+        {open && <Link className="button primary" href={`/dashboard/inventory/counts/scan?count=${countId}`}>Count on a phone</Link>}
       </div>
       <ErrorNotice message={error} />
 

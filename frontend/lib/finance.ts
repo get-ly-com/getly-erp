@@ -23,7 +23,7 @@ export const signedBig = (value: number, digits = 2) => `${value > 0 ? '+' : ''}
 
 export const tone = (value: number) => (value > 0 ? 'up' : value < 0 ? 'down' : 'flat');
 
-// Trading desk is live: see pages/saas/finance/index.tsx and the treasury.desk database functions.
+// Trading desk is live: see pages/dashboard/finance/index.tsx and the treasury.desk database functions.
 
 // Portfolio is live: see lib/portfolio.ts and the treasury.portfolio database function.
 

@@ -72,13 +72,13 @@ export default function PlatformHelpAdmin() {
                 <input required list="help-categories" maxLength={60} value={edit.category || ''} onChange={(e) => setEdit({ ...edit, category: e.target.value })} />
                 <datalist id="help-categories">{categories.map((c) => <option key={c} value={c} />)}</datalist>
               </label>
-              <label>Page it belongs to (optional)<input placeholder="/saas/accounting" value={edit.page_path || ''} onChange={(e) => setEdit({ ...edit, page_path: e.target.value })} /></label>
+              <label>Page it belongs to (optional)<input placeholder="/dashboard/accounting" value={edit.page_path || ''} onChange={(e) => setEdit({ ...edit, page_path: e.target.value })} /></label>
               <label>Address (leave blank to make one from the title)<input placeholder="send-your-first-invoice" value={edit.slug || ''} onChange={(e) => setEdit({ ...edit, slug: e.target.value })} /></label>
               <label>Order in its category<input type="number" value={edit.sort ?? 100} onChange={(e) => setEdit({ ...edit, sort: Number(e.target.value) })} /></label>
               <label className="checkbox"><input type="checkbox" checked={edit.published !== false} onChange={(e) => setEdit({ ...edit, published: e.target.checked })} /> Shown to users</label>
             </div>
             <p className="muted small" style={{ margin: 0 }}>
-              An article with a page shows first in Help on that page and every page under it. Write in markdown: ## heading, - list, 1. steps, **bold**, [link](/saas/team).
+              An article with a page shows first in Help on that page and every page under it. Write in markdown: ## heading, - list, 1. steps, **bold**, [link](/dashboard/team).
             </p>
             <div className={s.editor}>
               <label>Article<textarea required value={edit.body || ''} onChange={(e) => setEdit({ ...edit, body: e.target.value })} /></label>

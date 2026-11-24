@@ -120,7 +120,7 @@ export function BomForm({ mode, lookups, source, onClose, onSaved }: {
           {mode === 'new' ? (
             <div style={{ gridColumn: '1 / -1' }}>
               <ItemSelect items={lookups.items} value={itemId} onChange={setItemId} required label="Product it makes" blank="Choose a stock item" />
-              {lookups.ready && lookups.items.length === 0 && <p className="muted">Add the product to <Link href="/saas/inventory">Inventory</Link> first.</p>}
+              {lookups.ready && lookups.items.length === 0 && <p className="muted">Add the product to <Link href="/dashboard/inventory">Inventory</Link> first.</p>}
             </div>
           ) : (
             <p style={{ gridColumn: '1 / -1', margin: 0 }}><strong>{lookups.itemName(itemId)}</strong>{mode === 'edit' && source?.version ? ` · version ${source.version}` : ''}</p>
@@ -158,7 +158,7 @@ export function BomForm({ mode, lookups, source, onClose, onSaved }: {
             <fieldset className={s.fieldset}>
               <legend>Work steps</legend>
               {activeCentres.length === 0 ? (
-                <p className="muted" style={{ margin: 0 }}>Steps happen at a work centre. <Link href="/saas/manufacturing/work-centres">Add a work centre</Link> to plan time and labour cost, or save without steps.</p>
+                <p className="muted" style={{ margin: 0 }}>Steps happen at a work centre. <Link href="/dashboard/manufacturing/work-centres">Add a work centre</Link> to plan time and labour cost, or save without steps.</p>
               ) : (
                 <div className={s.lines}>
                   {steps.map((st, n) => (

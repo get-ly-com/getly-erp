@@ -88,13 +88,13 @@ export default function EmployeeOffboarding({ employee, onChanged }: { employee:
           )}
         </div>
         {!ended && <p className="muted small">On the last day they are marked as left automatically.</p>}
-        {kit ? <p className="muted small"><Link href="/saas/hr/equipment">{kit} {kit === 1 ? 'item' : 'items'} still to return</Link></p> : null}
+        {kit ? <p className="muted small"><Link href="/dashboard/hr/equipment">{kit} {kit === 1 ? 'item' : 'items'} still to return</Link></p> : null}
         {exit?.can && (exit.interview ? (
-          <p className="muted small"><Link href="/saas/hr/exit-interviews">Exit interview: {({ sent: 'survey sent, waiting for reply', completed: 'completed', declined: 'declined' } as Record<string, string>)[exit.interview.status]}</Link></p>
+          <p className="muted small"><Link href="/dashboard/hr/exit-interviews">Exit interview: {({ sent: 'survey sent, waiting for reply', completed: 'completed', declined: 'declined' } as Record<string, string>)[exit.interview.status]}</Link></p>
         ) : (
           <p className="muted small">
             {exit.has_login && <button className="small" disabled={busy} onClick={() => act(() => rpc('hr', 'exit_interview_send', { p_employee: employee.id }), 'Exit survey sent')}>Send exit survey</button>}{' '}
-            <Link href="/saas/hr/exit-interviews">{exit.has_login ? 'or record one in person' : 'Record an exit interview'}</Link>
+            <Link href="/dashboard/hr/exit-interviews">{exit.has_login ? 'or record one in person' : 'Record an exit interview'}</Link>
           </p>
         ))}
         {error && <p className="error">{error}</p>}

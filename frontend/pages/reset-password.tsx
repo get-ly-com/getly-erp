@@ -14,7 +14,7 @@ export default function ResetPassword() {
     if (await isLeakedPassword(password)) return setError(LEAKED_PASSWORD_MESSAGE);
     const { error } = await getSupabase().auth.updateUser({ password });
     if (error) setError(error.message);
-    else router.push('/saas/today');
+    else router.push('/dashboard/today');
   };
 
   return (

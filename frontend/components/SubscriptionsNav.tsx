@@ -2,24 +2,24 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 
 export const SECTIONS = [
-  { name: 'Overview', path: '/saas/subscriptions' },
-  { name: 'Subscriptions', path: '/saas/subscriptions/list' },
-  { name: 'Plans', path: '/saas/subscriptions/plans' },
-  { name: 'Coupons', path: '/saas/subscriptions/coupons' },
-  { name: 'Save offers', path: '/saas/subscriptions/save-offers' },
-  { name: 'Rentals', path: '/saas/subscriptions/rentals' },
-  { name: 'Rental items', path: '/saas/subscriptions/items' },
-  { name: 'Franchise', path: '/saas/subscriptions/franchise' },
-  { name: 'Door check-in', path: '/saas/subscriptions/door' },
-  { name: 'Internet service', path: '/saas/subscriptions/isp' },
-  { name: 'Emails', path: '/saas/subscriptions/emails' },
-  { name: 'Settings', path: '/saas/subscriptions/settings' }
+  { name: 'Overview', path: '/dashboard/subscriptions' },
+  { name: 'Subscriptions', path: '/dashboard/subscriptions/list' },
+  { name: 'Plans', path: '/dashboard/subscriptions/plans' },
+  { name: 'Coupons', path: '/dashboard/subscriptions/coupons' },
+  { name: 'Save offers', path: '/dashboard/subscriptions/save-offers' },
+  { name: 'Rentals', path: '/dashboard/subscriptions/rentals' },
+  { name: 'Rental items', path: '/dashboard/subscriptions/items' },
+  { name: 'Franchise', path: '/dashboard/subscriptions/franchise' },
+  { name: 'Door check-in', path: '/dashboard/subscriptions/door' },
+  { name: 'Internet service', path: '/dashboard/subscriptions/isp' },
+  { name: 'Emails', path: '/dashboard/subscriptions/emails' },
+  { name: 'Settings', path: '/dashboard/subscriptions/settings' }
 ];
 
 export default function SubscriptionsNav() {
   const { pathname } = useRouter();
   // A subscription's own page belongs to the list
-  const current = pathname === '/saas/subscriptions/[id]' ? '/saas/subscriptions/list' : pathname;
+  const current = pathname === '/dashboard/subscriptions/[id]' ? '/dashboard/subscriptions/list' : pathname;
   return (
     <nav className="subnav" aria-label="Subscriptions">
       {SECTIONS.map(({ name, path }) => (

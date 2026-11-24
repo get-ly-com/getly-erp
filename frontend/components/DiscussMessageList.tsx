@@ -29,7 +29,7 @@ export default function DiscussMessageList({ messages, highlight }: { messages: 
     <ul className="card list" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
       {messages.map((m) => (
         <li key={m.id} style={{ padding: '12px 16px', borderBottom: '1px solid var(--border, #e5e7eb)' }}>
-          <Link href={`/saas/discuss?c=${m.channel_id}&m=${m.parent_id || m.id}`} style={{ display: 'block', color: 'inherit', textDecoration: 'none' }}>
+          <Link href={`/dashboard/discuss?c=${m.channel_id}&m=${m.parent_id || m.id}`} style={{ display: 'block', color: 'inherit', textDecoration: 'none' }}>
             <div className="muted small"><strong>{m.author || 'Someone'}</strong> · {where(m)} · {when(m.created_at)}{m.parent_id ? ' · in a thread' : ''}</div>
             <div style={{ marginTop: 4, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{mark(m.body.length > 400 ? `${m.body.slice(0, 400)}…` : m.body)}</div>
           </Link>

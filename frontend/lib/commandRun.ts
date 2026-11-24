@@ -48,7 +48,7 @@ export async function prepare(action: string, f: PrepareFields): Promise<Prepare
   if (action === 'invoice' || action === 'expense') {
     if (action === 'expense') {
       setPrefill('expense', { amount: str(f.value), description: f.description || '', expense_date: f.date || day, _notes: notes });
-      return { path: '/saas/accounting?prepared=expense', notes };
+      return { path: '/dashboard/accounting?prepared=expense', notes };
     }
     const [customers, items] = await Promise.all([safe(cachedGet('/api/accounting/customers', 60_000)), safe(cachedGet('/api/inventory/items', 60_000))]);
     const customer = bestMatch((customers as any[] || []).filter((c) => c.is_active !== false), f.party);
@@ -66,7 +66,7 @@ export async function prepare(action: string, f: PrepareFields): Promise<Prepare
       }],
       _notes: notes
     });
-    return { path: '/saas/accounting?prepared=invoice', notes };
+    return { path: '/dashboard/accounting?prepared=invoice', notes };
   }
 
   if (action === 'bill' || action === 'purchase_order') {
@@ -106,10 +106,10 @@ export async function prepare(action: string, f: PrepareFields): Promise<Prepare
       : { description: '', account_id: '', quantity: '1', unit_price: '', tax_rate_id: '', cost_center_id: '' }];
     if (action === 'bill') {
       setPrefill('bill', { vendor_id: vendor?.id || '', bill_date: f.date || day, due_date: f.end_date || '', line_items: lines, _notes: notes });
-      return { path: '/saas/accounting/bills?prepared=bill', notes };
+      return { path: '/dashboard/accounting/bills?prepared=bill', notes };
     }
     setPrefill('purchase_order', { vendor_id: vendor?.id || '', order_date: day, expected_date: f.end_date || '', line_items: lines, _notes: notes });
-    return { path: '/saas/accounting/purchase-orders?prepared=purchase_order', notes };
+    return { path: '/dashboard/accounting/purchase-orders?prepared=purchase_order', notes };
   }
 
   if (action === 'quote' || action === 'deal' || action === 'task') {
@@ -125,25 +125,25 @@ export async function prepare(action: string, f: PrepareFields): Promise<Prepare
         line_items: [{ item_id: item?.id || '', description: f.description || item?.name || '', quantity: str(f.quantity) || '1', unit_price: str(f.unit_price) || (item?.price ? String(item.price) : ''), discount: '0', tax_rate_id: '' }],
         _notes: notes
       });
-      return { path: '/saas/crm/quotes?prepared=quote', notes };
+      return { path: '/dashboard/crm/quotes?prepared=quote', notes };
     }
     if (action === 'deal') {
       setPrefill('deal', {
         title: f.title || (f.party ? `${title(f.party)} deal` : ''), value: str(f.value),
         company_id: company?.id || '', contact_id: contact?.id || '', expected_close: f.date || '', _notes: notes
       });
-      return { path: '/saas/crm/pipeline?prepared=deal', notes };
+      return { path: '/dashboard/crm/pipeline?prepared=deal', notes };
     }
     setPrefill('task', {
       subject: f.title || '', due_on: f.date || day, kind: /\bcall\b/i.test(f.title || '') ? 'call' : /\bmeet/i.test(f.title || '') ? 'meeting' : /\bemail\b/i.test(f.title || '') ? 'email' : 'call',
       links: { company_id: company?.id, contact_id: contact?.id }, _notes: notes
     });
-    return { path: '/saas/crm/tasks?prepared=task', notes };
+    return { path: '/dashboard/crm/tasks?prepared=task', notes };
   }
 
   if (action === 'leave') {
     setPrefill('leave', { start_date: f.date || '', end_date: f.end_date || '', reason: f.description || '', _notes: notes });
-    return { path: '/saas/hr/leave?prepared=leave', notes };
+    return { path: '/dashboard/hr/leave?prepared=leave', notes };
   }
   throw new ApiError('That can’t be prepared here yet', 400);
 }

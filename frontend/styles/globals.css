@@ -7,7 +7,7 @@
    ========================================================================== */
 
 /* 1. Tokens ---------------------------------------------------------------- */
-/* .theme-light / .theme-dark pin a region to one theme (used by the /saas/design reference page) */
+/* .theme-light / .theme-dark pin a region to one theme (used by the /dashboard/design reference page) */
 :root, .theme-light {
   /* Neutrals, with a warm paper bias to match the Getly brand (ink, paper, signal yellow) */
   --bg: #f7f5ef;

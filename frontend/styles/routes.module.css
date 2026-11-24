@@ -1,4 +1,4 @@
-/* Route planning (/saas/field/routes). Shared pieces come from field.module.css. */
+/* Route planning (/dashboard/field/routes). Shared pieces come from field.module.css. */
 
 .board { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--s-4); align-items: start; }
 .routes { display: grid; gap: var(--s-4); min-width: 0; }

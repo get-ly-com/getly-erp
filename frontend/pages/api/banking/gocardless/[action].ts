@@ -35,7 +35,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         p_tenant: tenant, p_account: account, p_provider: 'gocardless_bank_data', p_institution: String(b.institution_name || institution).slice(0, 120),
         p_item: null, p_external_account: null, p_mask: null
       });
-      const redirect = `${appOrigin(req)}/saas/accounting/bank-feeds?gc=${conn}`;
+      const redirect = `${appOrigin(req)}/dashboard/accounting/bank-feeds?gc=${conn}`;
       const started = await gcStart(institution, redirect, `${conn.slice(0, 8)}-${crypto.randomBytes(6).toString('hex')}`, Number(b.days) || 90);
       await ledger(db, 'save_feed_connection', {
         p_tenant: tenant, p_account: account, p_provider: 'gocardless_bank_data', p_institution: null, p_item: started.requisition, p_external_account: null, p_mask: null

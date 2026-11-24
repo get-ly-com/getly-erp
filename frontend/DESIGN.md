@@ -6,7 +6,7 @@ guilt copy or hidden costs).
 
 ## Principles
 
-- **Calm by default.** Near-white surfaces, quiet borders, one accent (`--accent`: ink in light, signal yellow in dark). Full reference: docs/DESIGN-SYSTEM.md and the live page /saas/design. Colour means something: green good, amber needs attention, red wrong.
+- **Calm by default.** Near-white surfaces, quiet borders, one accent (`--accent`: ink in light, signal yellow in dark). Full reference: docs/DESIGN-SYSTEM.md and the live page /dashboard/design. Colour means something: green good, amber needs attention, red wrong.
 - **Numbers line up.** Every number uses tabular figures (`td`, `.num`, `.stat-value` already do). Right-align money columns with `.num`.
 - **Fast feels instant.** No spinners for things under a second. Use skeletons shaped like the real content. Animations are 90 to 240ms, and everything respects reduced motion.
 - **Celebrate real wins only.** An invoice paid, inbox zero, setup finished. Never a routine save.
@@ -88,7 +88,7 @@ Props: `children`, `id?: string`, `alert?: boolean`, `block?: boolean` (renders 
 <EmptyState icon="invoice" title="No invoices yet" line="Send your first one in under a minute."
   action={{ label: 'New invoice', onClick: open }} />
 <EmptyState tone="done" icon="inbox" title="Inbox zero" line="Every chat has a reply. Time is yours again."
-  action={{ label: 'See tickets', href: '/saas/chat/tickets' }} />
+  action={{ label: 'See tickets', href: '/dashboard/chat/tickets' }} />
 ```
 `tone="done"` is for a cleared list (a win, green); `compact` for inside cards. Tone of voice: warm and short, for example "You've approved them all. Time is yours again." or "No overdue invoices. Everyone paid on time."
 
@@ -130,6 +130,6 @@ Ctrl/Cmd+K or `/`. Groups: Recent (localStorage), Quick actions (with shortcut c
 - **Page header:** title (and one muted line) on the left; the primary action on the right ("New invoice"). Secondary actions are plain buttons beside it.
 - **Filters:** a `.report-filters` row directly above the table, inside or just above the card.
 - **Lists:** dense, clean tables with soft pills for status. Open a record in a `Drawer` when the user will come straight back to the list.
-- **Home:** `/saas/today` is the landing page. Its workflow strip (Leads, Deals, Quotes, Invoices awaiting payment, Paid this month) is the signature view of the suite as one flow; keep its deep links working when lists change.
+- **Home:** `/dashboard/today` is the landing page. Its workflow strip (Leads, Deals, Quotes, Invoices awaiting payment, Paid this month) is the signature view of the suite as one flow; keep its deep links working when lists change.
 - **Permissions:** if an API answers 403, hide the tile or step quietly. Viewers get `.read-only` on `<main>`, which hides primary buttons; add `always` to buttons a viewer may still use.
 - **Wins:** after a real win call `celebrate()` and show a success toast. Once per win.

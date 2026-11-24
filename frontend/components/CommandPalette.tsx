@@ -121,25 +121,25 @@ const searchRecords = async (text: string): Promise<Item[]> => {
 
   const found: Item[] = [];
   if (crm) {
-    for (const row of crm.contacts || []) found.push({ id: `contact:${row.id}`, group: 'Records', title: row.name, hint: 'Contact', icon: 'contact', path: `/saas/crm/contact/${row.id}` });
-    for (const row of crm.leads || []) found.push({ id: `lead:${row.id}`, group: 'Records', title: row.name, hint: 'Lead', icon: 'lead', path: `/saas/crm/lead/${row.id}` });
-    for (const row of crm.companies || []) found.push({ id: `company:${row.id}`, group: 'Records', title: row.name, hint: 'Company', icon: 'company', path: `/saas/crm/company/${row.id}` });
-    for (const row of crm.deals || []) found.push({ id: `deal:${row.id}`, group: 'Records', title: row.title, hint: 'Deal', icon: 'deal', path: `/saas/crm/deal/${row.id}` });
+    for (const row of crm.contacts || []) found.push({ id: `contact:${row.id}`, group: 'Records', title: row.name, hint: 'Contact', icon: 'contact', path: `/dashboard/crm/contact/${row.id}` });
+    for (const row of crm.leads || []) found.push({ id: `lead:${row.id}`, group: 'Records', title: row.name, hint: 'Lead', icon: 'lead', path: `/dashboard/crm/lead/${row.id}` });
+    for (const row of crm.companies || []) found.push({ id: `company:${row.id}`, group: 'Records', title: row.name, hint: 'Company', icon: 'company', path: `/dashboard/crm/company/${row.id}` });
+    for (const row of crm.deals || []) found.push({ id: `deal:${row.id}`, group: 'Records', title: row.title, hint: 'Deal', icon: 'deal', path: `/dashboard/crm/deal/${row.id}` });
   }
   if (Array.isArray(invoices)) {
     invoices.filter((row: any) => has(row.invoice_number, row.customer_name)).slice(0, 4).forEach((row: any) => found.push({
       id: `invoice:${row.id}`, group: 'Records', title: `${row.invoice_number}${row.customer_name ? ` · ${row.customer_name}` : ''}`,
-      hint: `Invoice · ${money(row.amount, row.currency)}`, icon: 'invoice', path: `/saas/accounting/invoice/${row.id}`
+      hint: `Invoice · ${money(row.amount, row.currency)}`, icon: 'invoice', path: `/dashboard/accounting/invoice/${row.id}`
     }));
   }
   if (Array.isArray(customers)) {
     customers.filter((row: any) => has(row.name, row.email)).slice(0, 3).forEach((row: any) => found.push({
-      id: `customer:${row.id}`, group: 'Records', title: row.name, hint: 'Customer', icon: 'crm', path: '/saas/accounting/customers'
+      id: `customer:${row.id}`, group: 'Records', title: row.name, hint: 'Customer', icon: 'crm', path: '/dashboard/accounting/customers'
     }));
   }
   if (Array.isArray(items)) {
     items.filter((row: any) => has(row.name, row.sku, row.barcode)).slice(0, 3).forEach((row: any) => found.push({
-      id: `item:${row.id}`, group: 'Records', title: row.name, hint: `Item${row.sku ? ` · ${row.sku}` : ''}`, icon: 'item', path: '/saas/inventory'
+      id: `item:${row.id}`, group: 'Records', title: row.name, hint: `Item${row.sku ? ` · ${row.sku}` : ''}`, icon: 'item', path: '/dashboard/inventory'
     }));
   }
   // Interleave the server rows by kind, and keep room for them so CRM matches can't push them all out
@@ -345,7 +345,7 @@ export default function CommandPalette({ onShortcuts }: { onShortcuts: () => voi
     const text = query.trim();
     const actions: Item[] = [
       ...QUICK_ACTIONS.map((action) => ({ id: action.id, group: 'Quick actions', title: action.title, icon: action.icon, keys: action.keys, path: action.path })),
-      { id: 'ask', group: 'Quick actions', title: 'Ask the assistant', icon: 'assistant', path: '/saas/assistant' },
+      { id: 'ask', group: 'Quick actions', title: 'Ask the assistant', icon: 'assistant', path: '/dashboard/assistant' },
       { id: 'shortcuts', group: 'Quick actions', title: 'Keyboard shortcuts', icon: 'keyboard', keys: ['?'], run: onShortcuts },
       ...THEME_ACTIONS.map(({ pref, title, icon }) => ({ id: `theme:${pref}`, group: 'Quick actions', title, icon, run: () => setThemePref(pref) }))
     ];

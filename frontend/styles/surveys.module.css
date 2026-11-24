@@ -1,4 +1,4 @@
-/* Staff surveys (/saas/hr/surveys): distribution bars, question cards and the phone-friendly take screen */
+/* Staff surveys (/dashboard/hr/surveys): distribution bars, question cards and the phone-friendly take screen */
 
 .dist { display: flex; height: 14px; border-radius: var(--r-full); overflow: hidden; background: var(--sunken); }
 .dist > span { display: block; min-width: 0; transition: width var(--dur-3) var(--ease-out); }

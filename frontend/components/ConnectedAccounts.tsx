@@ -113,7 +113,7 @@ export default function ConnectedAccounts({ manager, demo }: { manager: boolean;
           </dl>
         )}
         {!keys('gocardless_bank_data').configured && <p className="small muted" style={{ margin: 0 }}>GoCardless needs <code>GOCARDLESS_SECRET_ID, GOCARDLESS_SECRET_KEY</code>. Plaid needs <code>PLAID_CLIENT_ID, PLAID_SECRET</code> on the accounting service.</p>}
-        <div className="row-actions"><Link className="button small" href="/saas/accounting/bank-feeds">Bank feeds</Link></div>
+        <div className="row-actions"><Link className="button small" href="/dashboard/accounting/bank-feeds">Bank feeds</Link></div>
       </section>
 
       {mailCard('gmail', 'M', 'Gmail')}

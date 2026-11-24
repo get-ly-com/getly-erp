@@ -11,37 +11,37 @@ export type Step = { key: string; title: string; line: string; href: string; min
 const STEPS: (Omit<Step, 'done'> & { path: string; check: (data: any) => boolean })[] = [
   {
     key: 'customer', title: 'Add your first customer', line: 'Keep the people you sell to in one place.',
-    href: '/saas/accounting/customers?new=1', minutes: 1, path: '/api/accounting/customers',
+    href: '/dashboard/accounting/customers?new=1', minutes: 1, path: '/api/accounting/customers',
     check: (rows) => Array.isArray(rows) && rows.length > 0
   },
   {
     key: 'invoice', title: 'Send an invoice', line: 'Customers can pay it online from a link.',
-    href: '/saas/accounting?new=1', minutes: 2, path: '/api/accounting/invoices',
+    href: '/dashboard/accounting?new=1', minutes: 2, path: '/api/accounting/invoices',
     check: (rows) => Array.isArray(rows) && rows.some((row: any) => row.status && row.status !== 'draft')
   },
   {
     key: 'item', title: 'Add a product or service', line: 'Reuse it on invoices and track stock.',
-    href: '/saas/inventory?new=1', minutes: 1, path: '/api/inventory/items',
+    href: '/dashboard/inventory?new=1', minutes: 1, path: '/api/inventory/items',
     check: (rows) => Array.isArray(rows) && rows.length > 0
   },
   {
     key: 'employee', title: 'Add an employee', line: 'Leave, expenses and payroll start here.',
-    href: '/saas/hr?new=1', minutes: 2, path: '/api/hr/employees',
+    href: '/dashboard/hr?new=1', minutes: 2, path: '/api/hr/employees',
     check: (rows) => Array.isArray(rows) && rows.length > 0
   },
   {
     key: 'booking', title: 'Set up your booking page', line: 'Add a service so customers can book you.',
-    href: '/saas/scheduler/services', minutes: 3, path: '/api/scheduler/services',
+    href: '/dashboard/scheduler/services', minutes: 3, path: '/api/scheduler/services',
     check: (rows) => Array.isArray(rows) && rows.length > 0
   },
   {
     key: 'chat', title: 'Turn on website chat', line: 'Answer visitors while they are still looking.',
-    href: '/saas/chat/settings', minutes: 2, path: '/api/chatbot/settings',
+    href: '/dashboard/chat/settings', minutes: 2, path: '/api/chatbot/settings',
     check: (settings) => Boolean(settings?.enabled)
   },
   {
     key: 'invite', title: 'Invite a teammate', line: 'Work together with the right access for each person.',
-    href: '/saas/team', minutes: 1, path: '/api/team',
+    href: '/dashboard/team', minutes: 1, path: '/api/team',
     check: (team) => (team?.members?.length || 0) > 1 || (team?.invites?.length || 0) > 0
   }
 ];

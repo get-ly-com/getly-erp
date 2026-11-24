@@ -69,7 +69,7 @@ export function OrderForm({ lookups, boms, order, preset, onClose, onSaved }: {
         <>
           <p>Nothing can be made yet. Add a bill of materials first: it says which parts go into a product and the steps to make it.</p>
           <div className="form-actions">
-            <Link href="/saas/manufacturing/boms?new=1" className="button primary">New bill of materials</Link>
+            <Link href="/dashboard/manufacturing/boms?new=1" className="button primary">New bill of materials</Link>
             <button type="button" onClick={onClose}>Close</button>
           </div>
         </>

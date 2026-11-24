@@ -1,4 +1,4 @@
-/* Room and desk booking (/saas/hr/spaces) */
+/* Room and desk booking (/dashboard/hr/spaces) */
 .bar { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; justify-content: space-between; }
 .dayNav { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; }
 .dayLabel { font-weight: 600; min-width: 150px; text-align: center; }

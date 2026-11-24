@@ -3,30 +3,30 @@ import { useRouter } from 'next/router';
 import s from '@/styles/scheduler.module.css';
 
 export const SECTIONS = [
-  { name: 'Bookings', path: '/saas/scheduler' },
-  { name: 'Services', path: '/saas/scheduler/services' },
-  { name: 'Studio', path: '/saas/scheduler/studio' },
-  { name: 'Forms', path: '/saas/scheduler/forms' },
-  { name: 'Hotel', path: '/saas/scheduler/hotel' },
-  { name: 'Housekeeping', path: '/saas/scheduler/housekeeping' },
-  { name: 'Hotel chain', path: '/saas/scheduler/chain' },
-  { name: 'Patients', path: '/saas/scheduler/patients' },
-  { name: 'Wards', path: '/saas/scheduler/wards' },
-  { name: 'Ward round', path: '/saas/scheduler/ward-round' },
-  { name: 'Lab', path: '/saas/scheduler/lab' },
-  { name: 'Follow-up', path: '/saas/scheduler/follow-up' },
-  { name: 'Reports', path: '/saas/scheduler/reports' },
-  { name: 'Hours', path: '/saas/scheduler/hours' },
-  { name: 'Clinical', path: '/saas/scheduler/clinical' },
-  { name: 'Insurance', path: '/saas/scheduler/insurance' },
-  { name: 'Funeral cases', path: '/saas/scheduler/funeral' },
-  { name: 'Settings', path: '/saas/scheduler/settings' }
+  { name: 'Bookings', path: '/dashboard/scheduler' },
+  { name: 'Services', path: '/dashboard/scheduler/services' },
+  { name: 'Studio', path: '/dashboard/scheduler/studio' },
+  { name: 'Forms', path: '/dashboard/scheduler/forms' },
+  { name: 'Hotel', path: '/dashboard/scheduler/hotel' },
+  { name: 'Housekeeping', path: '/dashboard/scheduler/housekeeping' },
+  { name: 'Hotel chain', path: '/dashboard/scheduler/chain' },
+  { name: 'Patients', path: '/dashboard/scheduler/patients' },
+  { name: 'Wards', path: '/dashboard/scheduler/wards' },
+  { name: 'Ward round', path: '/dashboard/scheduler/ward-round' },
+  { name: 'Lab', path: '/dashboard/scheduler/lab' },
+  { name: 'Follow-up', path: '/dashboard/scheduler/follow-up' },
+  { name: 'Reports', path: '/dashboard/scheduler/reports' },
+  { name: 'Hours', path: '/dashboard/scheduler/hours' },
+  { name: 'Clinical', path: '/dashboard/scheduler/clinical' },
+  { name: 'Insurance', path: '/dashboard/scheduler/insurance' },
+  { name: 'Funeral cases', path: '/dashboard/scheduler/funeral' },
+  { name: 'Settings', path: '/dashboard/scheduler/settings' }
 ];
 
 export default function SchedulerNav() {
   const { pathname: raw } = useRouter();
   // A guest folio belongs to the Hotel page
-  const pathname = raw === '/saas/scheduler/folio' ? '/saas/scheduler/hotel' : raw === '/saas/scheduler/stay' ? '/saas/scheduler/wards' : raw;
+  const pathname = raw === '/dashboard/scheduler/folio' ? '/dashboard/scheduler/hotel' : raw === '/dashboard/scheduler/stay' ? '/dashboard/scheduler/wards' : raw;
   return (
     <nav className={`subnav ${s.subnav}`} aria-label="Scheduler sections">
       {SECTIONS.map(({ name, path }) => (

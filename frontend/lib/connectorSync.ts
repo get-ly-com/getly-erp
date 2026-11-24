@@ -12,7 +12,7 @@ const QBO_SCOPE = 'com.intuit.quickbooks.accounting';
 const SHOPIFY_SCOPES = 'read_products,read_orders,read_customers,read_inventory,write_inventory,read_locations';
 const SHOPIFY_API = '2025-01';
 
-export const redirectUri = (origin: string) => `${origin}/saas/integrations/callback`;
+export const redirectUri = (origin: string) => `${origin}/dashboard/integrations/callback`;
 
 export function authorizeUrl(provider: Provider, app: { client_id: string; shop?: string | null }, state: string, origin: string) {
   const redirect = encodeURIComponent(redirectUri(origin));

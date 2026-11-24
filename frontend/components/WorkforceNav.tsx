@@ -3,12 +3,12 @@ import { useRouter } from 'next/router';
 import navStyles from '@/styles/workforce.module.css';
 
 export const SECTIONS = [
-  { name: 'Overview', path: '/saas/workforce' },
-  { name: 'Job requests', path: '/saas/workforce/requests' },
-  { name: 'Contractors', path: '/saas/workforce/contractors' },
-  { name: 'Engagements', path: '/saas/workforce/engagements' },
-  { name: 'Rate cards', path: '/saas/workforce/rates' },
-  { name: 'Settings', path: '/saas/workforce/settings' }
+  { name: 'Overview', path: '/dashboard/workforce' },
+  { name: 'Job requests', path: '/dashboard/workforce/requests' },
+  { name: 'Contractors', path: '/dashboard/workforce/contractors' },
+  { name: 'Engagements', path: '/dashboard/workforce/engagements' },
+  { name: 'Rate cards', path: '/dashboard/workforce/rates' },
+  { name: 'Settings', path: '/dashboard/workforce/settings' }
 ];
 
 export default function WorkforceNav() {
