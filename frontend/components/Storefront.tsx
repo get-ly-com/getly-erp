@@ -14,6 +14,7 @@ import { themeAttrs, themeStyle } from '@/lib/shopTheme';
 import { useShopBase } from '@/lib/shopUrl';
 import ShopSections, { ShopSection } from '@/components/ShopSections';
 import DeliveryPromise from '@/components/DeliveryPromise';
+import { CardPayNote } from '@/components/PayMethods';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/shop.module.css';
 import f from '@/styles/storefront.module.css';
@@ -599,7 +600,7 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
                   {(['card_online', 'bank_transfer', 'pay_on_delivery'] as const).filter((m) => (m === 'card_online' ? shop.payment.card : shop.payment[m])).map((m) => (
                     <label key={m} className={s.payChoice}>
                       <input type="radio" name="pay" value={m} checked={form.payment_method === m} onChange={() => set('payment_method', m)} />
-                      <span><strong>{pickup && m === 'pay_on_delivery' ? 'Pay when you collect' : PAY_LABEL[m][0]}</strong><small>{pickup && m === 'pay_on_delivery' ? 'Pay at the shop when you pick up your order' : PAY_LABEL[m][1]}</small></span>
+                      <span><strong>{pickup && m === 'pay_on_delivery' ? 'Pay when you collect' : PAY_LABEL[m][0]}</strong><small>{pickup && m === 'pay_on_delivery' ? 'Pay at the shop when you pick up your order' : m === 'card_online' ? <CardPayNote slug={slug} country={form.country} fallback={PAY_LABEL[m][1]} /> : PAY_LABEL[m][1]}</small></span>
                     </label>
                   ))}
                   {!shop.payment.card && !shop.payment.bank_transfer && !shop.payment.pay_on_delivery && <p className="error">This shop isn’t taking payments right now.</p>}

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { amount } from '@/components/ShopNav';
+import PayMethods from '@/components/PayMethods';
 import { getSupabase } from '@/lib/supabase';
 import s from '@/styles/shopSections.module.css';
 
@@ -92,7 +93,7 @@ export default function DeliveryPromise({ slug, itemId, price, currency, quantit
     : 'Import duties and taxes may be due on arrival';
 
   return (
-    <section className={s.promise} aria-label="Delivery and pickup">
+    <section className={s.promise} aria-label="Delivery, pickup and payment">
       {p.zones && countries.length > 0 && (
         <div className={s.promiseRow}>
           <span aria-hidden="true">📍</span>
@@ -130,6 +131,7 @@ export default function DeliveryPromise({ slug, itemId, price, currency, quantit
         <span aria-hidden="true">{p.in_stock > 0 ? '✓' : '!'}</span>
         <div><strong>{p.in_stock > 5 ? 'In stock' : p.in_stock > 0 ? `Only ${p.in_stock} left` : 'Out of stock'}</strong><small>Live from the shop's own stock, updated with every sale</small></div>
       </div>
+      <PayMethods slug={slug} country={country} pickupOnly={!p.delivery && p.pickup} />
     </section>
   );
 }
