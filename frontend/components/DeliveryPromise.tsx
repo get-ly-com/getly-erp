@@ -97,7 +97,7 @@ export default function DeliveryPromise({ slug, itemId, price, currency, quantit
         <div className={s.promiseRow}>
           <span aria-hidden="true">📍</span>
           <label style={{ display: 'grid', gap: 4 }}><strong>Delivering to</strong>
-            <select value={country} onChange={(e) => pickCountry(e.target.value)} aria-label="Delivery country">
+            <select value={country} onChange={(e) => pickCountry(e.target.value)}>
               <option value="">Choose your country</option>
               {countries.map((c) => <option key={c} value={c}>{c}</option>)}
             </select>

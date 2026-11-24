@@ -1,7 +1,7 @@
 import Head from 'next/head';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { CSSProperties, FormEvent, ReactNode, useCallback, useEffect, useMemo, useState } from 'react';
+import { CSSProperties, FormEvent, ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { celebrate } from '@/components/Celebrate';
 import Icon from '@/components/Icon';
 import Skeleton from '@/components/Skeleton';
@@ -10,7 +10,7 @@ import { amount, cents } from '@/components/ShopNav';
 import { getSupabase } from '@/lib/supabase';
 import type { StorefrontProps } from '@/lib/shopServer';
 import { store } from '@/lib/ui';
-import { themeAttrs, themeStyle } from '@/lib/shopTheme';
+import { onColor, themeAttrs, themeStyle } from '@/lib/shopTheme';
 import { useShopBase } from '@/lib/shopUrl';
 import ShopSections, { ShopSection } from '@/components/ShopSections';
 import DeliveryPromise from '@/components/DeliveryPromise';
@@ -55,6 +55,11 @@ const PAY_LABEL: Record<string, [string, string]> = {
   pay_on_delivery: ['Pay on delivery', 'Pay when your order arrives']
 };
 
+// Photo alt text the shop wrote (commerce.shop_photo_alts, 1513): item id -> photo link -> words. Falls back to the name.
+type Alts = Record<string, Record<string, string>>;
+const altOf = (alts: Alts | null, p: Product, src: string, fallback?: string) => (alts?.[p.id]?.[src] || '').trim() || fallback || p.name;
+const reduceMotion = () => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
 const keyOf = (p: Product) => (p.key || p.id).toLowerCase();
 const photosOf = (p: Product) => [p.photo_url, ...(p.images || [])].filter((x, n, all): x is string => !!x && all.indexOf(x) === n);
 const words = (text: string) => text.toLowerCase().split(/\s+/).filter(Boolean);
@@ -97,6 +102,10 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
   const [wishReady, setWishReady] = useState(false);
   const [wishToken, setWishToken] = useState('');
   const [shared, setShared] = useState<string[] | null>(null);
+  const [alts, setAlts] = useState<Alts | null>(null);
+  // Said out loud by screen readers when the cart count or total changes
+  const [cartNews, setCartNews] = useState('');
+  const lastCart = useRef('');
 
   const load = useCallback(async () => {
     try {
@@ -136,6 +145,7 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
     load().then((info) => {
       if (!info) return;
       call('shop_reviews', { p_slug: slug }).then(setReviews).catch(() => setReviews(null));
+      call('shop_photo_alts', { p_slug: slug }).then((a) => setAlts(a && typeof a === 'object' ? a : null)).catch(() => setAlts(null));
       // A shared wishlist link: /shop/<shop>?wishlist=<token>
       const sharedLink = typeof router.query.wishlist === 'string' ? router.query.wishlist : '';
       if (/^[0-9a-f]{32}$/.test(sharedLink)) {
@@ -206,9 +216,15 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
   const shownShipping = zones ? shipping : applied ? Number(applied.shipping) : shipping;
   const needsRate = zones && !pickup && lines.length > 0 && !rate;
   const accent = brand?.brand_color && /^#[0-9a-f]{6}$/i.test(brand.brand_color) ? brand.brand_color : null;
-  const accentStyle = accent ? { background: accent, borderColor: accent, color: '#fff' } : undefined;
+  const accentStyle = accent ? { background: accent, borderColor: accent, color: onColor(accent) } : undefined;
   const count = lines.reduce((sum, l) => sum + l.quantity, 0);
   const cur = shop?.currency;
+  useEffect(() => {
+    if (!shop) return;
+    const now = `${count}|${total}`;
+    if (lastCart.current && lastCart.current !== now) setCartNews(count ? `Cart: ${count} ${count === 1 ? 'item' : 'items'}, total ${amount(total, cur)}` : 'Your cart is empty');
+    lastCart.current = now;
+  }, [count, total, !!shop]);
 
   const add = (product: Product, quantity = 1) => {
     const have = cart.find((l) => l.id === product.id)?.quantity || 0;
@@ -405,7 +421,7 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
             ) : (
               <div className={s.products}>
                 {shown.map((p) => {
-                  if (p.variants?.length) return <VariantCard key={p.id} product={p} href={productPath(p)} currency={cur} picked={picked[p.id]} lines={lines}
+                  if (p.variants?.length) return <VariantCard key={p.id} product={p} alts={alts} href={productPath(p)} currency={cur} picked={picked[p.id]} lines={lines}
                     slug={slug} wished={wish.includes(p.id)} onWish={() => toggleWish(p.id)}
                     rating={<Rating summary={reviews?.summary[p.id]} onOpen={() => setReviewsFor(p)} />}
                     onPick={(values) => setPicked((current) => ({ ...current, [p.id]: values }))}
@@ -413,8 +429,8 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
                   const have = lines.find((l) => l.product.id === p.id)?.quantity || 0;
                   return (
                     <article key={p.id} className={s.product}>
-                      <Link href={productPath(p)} className={f.cardLink} aria-label={p.name} tabIndex={-1}>
-                        <div className={s.photo}>{photosOf(p)[0] ? <img src={photosOf(p)[0]} alt={p.name} loading="lazy" referrerPolicy="no-referrer" /> : <Icon name="item" size={32} />}</div>
+                      <Link href={productPath(p)} className={f.cardLink} aria-label={photosOf(p)[0] ? undefined : p.name} tabIndex={-1}>
+                        <div className={s.photo}>{photosOf(p)[0] ? <img src={photosOf(p)[0]} alt={altOf(alts, p, photosOf(p)[0])} loading="lazy" referrerPolicy="no-referrer" /> : <Icon name="item" size={32} />}</div>
                       </Link>
                       <div className={s.productBody}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'flex-start' }}>
@@ -446,6 +462,8 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
   const announce = typeof brand?.theme?.announcement === 'string' ? brand.theme.announcement.trim() : '';
   return (
     <div className={s.store} style={look} {...themeAttrs(brand?.theme)}>
+      <a href="#shop-main" className={s.skip}>Skip to content</a>
+      <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">{cartNews}</p>
       {announce && <div className={s.announce} role="note">{announce}</div>}
       <Head>
         <title>{seo.title}</title>
@@ -467,16 +485,16 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
       </Head>
       <header className={s.storeHead}>
         <div className={s.storeHeadIn}>
-          <button type="button" className={`ghost ${s.storeName}`} onClick={home} style={{ all: 'unset', cursor: 'pointer' }}>
+          <button type="button" className={`ghost ${s.storeName}`} onClick={home} style={{ all: 'unset', cursor: 'pointer' }} aria-label={`${shop?.name || 'Shop'} home`}>
             {brand?.logo_url
               ? <img src={brand.logo_url} alt="" className={s.logo} style={{ objectFit: 'cover', padding: 0 }} />
-              : <span className={s.logo} style={accent ? { background: accent, color: '#fff' } : undefined}>{(shop?.name || 'S').trim().charAt(0).toUpperCase()}</span>}
+              : <span className={s.logo} style={accent ? { background: accent, color: onColor(accent) } : undefined}>{(shop?.name || 'S').trim().charAt(0).toUpperCase()}</span>}
             <span>{shop?.name || <Skeleton width={140} />}</span>
           </button>
           <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
             {shop && step !== 'checkout' && (
               <button type="button" aria-pressed={step === 'saved'} onClick={() => { setShared(null); setStep(step === 'saved' ? 'shop' : 'saved'); window.scrollTo({ top: 0 }); }}>
-                {`♥ Saved${wish.length ? ` (${wish.length})` : ''}`}
+                <span aria-hidden="true">♥ </span>{`Saved${wish.length ? ` (${wish.length})` : ''}`}
               </button>
             )}
             {(step === 'shop' || step === 'saved') && shop && (
@@ -489,7 +507,7 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
         </div>
       </header>
 
-      <main className={s.storeMain}>
+      <main className={s.storeMain} id="shop-main" tabIndex={-1}>
         {shop?.demo && <p className="notice">This is a demo shop. No card is charged and nothing is shipped.</p>}
 
         {!shop ? (
@@ -524,16 +542,17 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
             <button type="button" className="primary" onClick={() => { setDone(null); home(); }}>Back to the shop</button>
           </div>
         ) : step === 'saved' ? (
-          <SavedList slug={slug} products={products} ids={shared || wish} shared={!!shared} token={wishToken} currency={cur} lines={lines}
+          <SavedList slug={slug} alts={alts} products={products} ids={shared || wish} shared={!!shared} token={wishToken} currency={cur} lines={lines}
             wish={wish} onWish={toggleWish} onKeep={() => { setWish((current) => Array.from(new Set([...(shared || []), ...current])).slice(0, 100)); setShared(null); }}
             onAdd={(id) => { const v = byId.get(id); if (v) add(v); }} onQty={setQty} onBack={home} />
         ) : step === 'checkout' ? (
-          <form className={s.checkoutGrid} onSubmit={submit}>
+          <form className={s.checkoutGrid} onSubmit={submit} aria-labelledby="checkout-title">
+            <h1 id="checkout-title" className="sr-only">Checkout</h1>
             <div className="stack">
               <section className="card">
                 <h2 className={s.title}>{pickup ? 'Your details' : 'Where should we send it?'}</h2>
                 {brand?.pickup_enabled && (
-                  <div className={s.payChoices} style={{ marginBottom: 12 }}>
+                  <div className={s.payChoices} style={{ marginBottom: 12 }} role="radiogroup" aria-label="Delivery or pickup">
                     {brand.delivery_enabled !== false && (
                       <label className={s.payChoice}>
                         <input type="radio" name="fulfilment" value="delivery" checked={!pickup} onChange={() => set('fulfilment', 'delivery')} />
@@ -594,8 +613,8 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
                 </div>
               </section>
               <section className="card">
-                <h2 className={s.title}>How would you like to pay?</h2>
-                <div className={s.payChoices}>
+                <h2 className={s.title} id="pay-title">How would you like to pay?</h2>
+                <div className={s.payChoices} role="radiogroup" aria-labelledby="pay-title">
                   {(['card_online', 'bank_transfer', 'pay_on_delivery'] as const).filter((m) => (m === 'card_online' ? shop.payment.card : shop.payment[m])).map((m) => (
                     <label key={m} className={s.payChoice}>
                       <input type="radio" name="pay" value={m} checked={form.payment_method === m} onChange={() => set('payment_method', m)} />
@@ -654,7 +673,7 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
           </form>
         ) : productKey ? (
           product ? (
-            <ProductDetail product={product} slug={slug} currency={cur} lines={lines} collections={collections} accentStyle={accentStyle}
+            <ProductDetail product={product} alts={alts} slug={slug} currency={cur} lines={lines} collections={collections} accentStyle={accentStyle}
               wished={wish.includes(product.id)} onWish={() => toggleWish(product.id)}
               summary={reviews?.summary[product.id]} onReviews={() => setReviewsFor(product)}
               picked={picked[product.id]} onPick={(values) => setPicked((current) => ({ ...current, [product.id]: values }))}
@@ -687,8 +706,8 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
             </div>}
             {error && <p className="error">{error}</p>}
             {collection || !homeSections ? renderProducts() : (
-              <ShopSections sections={homeSections} money={(n) => amount(n, cur)} productsBlock={renderProducts()}
-                onShop={() => document.getElementById('all-products')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+              <ShopSections sections={homeSections} pageTitle={shop.name} money={(n) => amount(n, cur)} productsBlock={renderProducts()}
+                onShop={() => document.getElementById('all-products')?.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' })}
                 onAdd={(id) => { const hit = products.find((x) => x.id === id); if (!hit) return; if (hit.variants?.length) router.push(productPath(hit)); else add(hit); }}
                 products={products.map((x) => ({ id: x.id, name: x.name, price: Number(x.price), photo: photosOf(x)[0] || null, photo2: photosOf(x)[1] || null, href: productPath(x), was: x.offer?.was ?? null, available: x.available }))}
                 collections={liveCollections.map((c) => {
@@ -730,7 +749,7 @@ const StarRow = ({ value }: { value: number }) => (
 function Rating({ summary, onOpen }: { summary?: { average: number; count: number }; onOpen: () => void }) {
   if (!summary?.count) return null;
   return (
-    <button type="button" onClick={onOpen} style={{ all: 'unset', cursor: 'pointer', display: 'inline-flex', gap: 6, alignItems: 'center', fontSize: 13 }}
+    <button type="button" className={s.tap} onClick={onOpen} style={{ all: 'unset', cursor: 'pointer', display: 'inline-flex', gap: 6, alignItems: 'center', fontSize: 13 }}
       aria-label={`Rated ${summary.average} out of 5 from ${summary.count} ${summary.count === 1 ? 'review' : 'reviews'}. Read the reviews`}>
       <StarRow value={summary.average} /> <span className="muted">{Number(summary.average).toFixed(1)} ({summary.count})</span>
     </button>
@@ -802,8 +821,8 @@ function OptionSelects({ product, picked, onPick }: { product: Product; picked?:
 }
 
 // A product with options: pick each option, then add that exact variant
-function VariantCard({ product, href, currency, picked, lines, rating, slug, wished, onWish, onPick, onAdd, onQty }: {
-  product: Product; href: string; currency?: string; picked?: string[]; lines: Lines; rating?: ReactNode;
+function VariantCard({ product, alts, href, currency, picked, lines, rating, slug, wished, onWish, onPick, onAdd, onQty }: {
+  product: Product; alts: Alts | null; href: string; currency?: string; picked?: string[]; lines: Lines; rating?: ReactNode;
   slug: string; wished: boolean; onWish: () => void;
   onPick: (values: string[]) => void; onAdd: (id: string) => void; onQty: (id: string, quantity: number) => void;
 }) {
@@ -813,8 +832,8 @@ function VariantCard({ product, href, currency, picked, lines, rating, slug, wis
 
   return (
     <article className={s.product}>
-      <Link href={href} className={f.cardLink} aria-label={product.name} tabIndex={-1}>
-        <div className={s.photo}>{photo ? <img src={photo} alt={product.name} loading="lazy" referrerPolicy="no-referrer" /> : <Icon name="item" size={32} />}</div>
+      <Link href={href} className={f.cardLink} aria-label={photo ? undefined : product.name} tabIndex={-1}>
+        <div className={s.photo}>{photo ? <img src={photo} alt={altOf(alts, product, photo)} loading="lazy" referrerPolicy="no-referrer" /> : <Icon name="item" size={32} />}</div>
       </Link>
       <div className={s.productBody}>
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'flex-start' }}>
@@ -841,8 +860,8 @@ function VariantCard({ product, href, currency, picked, lines, rating, slug, wis
 }
 
 // One product on its own page: photos, full description, options, what is in a kit, and add to cart
-function ProductDetail({ product, slug, currency, lines, collections, accentStyle, wished, onWish, summary, onReviews, picked, onPick, onAdd, onQty }: {
-  product: Product; slug: string; currency?: string; lines: Lines; collections: Collection[]; accentStyle?: CSSProperties;
+function ProductDetail({ product, alts, slug, currency, lines, collections, accentStyle, wished, onWish, summary, onReviews, picked, onPick, onAdd, onQty }: {
+  product: Product; alts: Alts | null; slug: string; currency?: string; lines: Lines; collections: Collection[]; accentStyle?: CSSProperties;
   wished: boolean; onWish: () => void;
   summary?: { average: number; count: number }; onReviews: () => void; picked?: string[]; onPick: (values: string[]) => void;
   onAdd: (id: string, quantity: number) => void; onQty: (id: string, quantity: number) => void;
@@ -873,12 +892,12 @@ function ProductDetail({ product, slug, currency, lines, collections, accentStyl
       <div className={f.detail}>
         <div className={f.gallery}>
           <div className={f.mainPhoto}>
-            {photos[shown] ? <img src={photos[shown]} alt={product.name} referrerPolicy="no-referrer" /> : <Icon name="item" size={48} />}
+            {photos[shown] ? <img src={photos[shown]} alt={altOf(alts, product, photos[shown], photos.length > 1 ? `${product.name}, photo ${shown + 1} of ${photos.length}` : product.name)} referrerPolicy="no-referrer" /> : <Icon name="item" size={48} />}
           </div>
           {photos.length > 1 && (
             <div className={f.thumbs} role="group" aria-label="Photos">
               {photos.map((src, n) => (
-                <button key={src} type="button" className={`${f.thumb} ${n === shown ? f.thumbOn : ''}`} onClick={() => setShown(n)} aria-label={`Photo ${n + 1} of ${photos.length}`} aria-pressed={n === shown}>
+                <button key={src} type="button" className={`${f.thumb} ${n === shown ? f.thumbOn : ''}`} onClick={() => setShown(n)} aria-label={`Show photo ${n + 1} of ${photos.length}${(alts?.[product.id]?.[src] || '').trim() ? `: ${alts[product.id][src].trim()}` : ''}`} aria-pressed={n === shown}>
                   <img src={src} alt="" loading="lazy" referrerPolicy="no-referrer" />
                 </button>
               ))}
@@ -1016,8 +1035,8 @@ function NotifyMe({ slug, itemId, name }: { slug: string; itemId: string; name: 
 }
 
 // Saved items (the wishlist), or a list someone shared by link
-function SavedList({ slug, products, ids, shared, token, currency, lines, wish, onWish, onKeep, onAdd, onQty, onBack }: {
-  slug: string; products: Product[]; ids: string[]; shared: boolean; token: string; currency?: string; lines: Lines; wish: string[];
+function SavedList({ slug, alts, products, ids, shared, token, currency, lines, wish, onWish, onKeep, onAdd, onQty, onBack }: {
+  slug: string; alts: Alts | null; products: Product[]; ids: string[]; shared: boolean; token: string; currency?: string; lines: Lines; wish: string[];
   onWish: (id: string) => void; onKeep: () => void; onAdd: (id: string) => void; onQty: (id: string, quantity: number) => void; onBack: () => void;
 }) {
   const { base, home } = useShopBase(slug);
@@ -1061,8 +1080,8 @@ function SavedList({ slug, products, ids, shared, token, currency, lines, wish, 
             const href = `${base}/p/${keyOf(p)}`;
             return (
               <article key={p.id} className={s.product}>
-                <Link href={href} className={f.cardLink} aria-label={p.name} tabIndex={-1}>
-                  <div className={s.photo}>{photosOf(p)[0] ? <img src={photosOf(p)[0]} alt={p.name} loading="lazy" referrerPolicy="no-referrer" /> : <Icon name="item" size={32} />}</div>
+                <Link href={href} className={f.cardLink} aria-label={photosOf(p)[0] ? undefined : p.name} tabIndex={-1}>
+                  <div className={s.photo}>{photosOf(p)[0] ? <img src={photosOf(p)[0]} alt={altOf(alts, p, photosOf(p)[0])} loading="lazy" referrerPolicy="no-referrer" /> : <Icon name="item" size={32} />}</div>
                 </Link>
                 <div className={s.productBody}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'flex-start' }}>

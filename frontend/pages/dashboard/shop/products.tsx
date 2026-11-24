@@ -240,6 +240,13 @@ function ProductForm({ product, taxRates, currency, onClose, onSaved, onVariants
     }).catch(() => undefined);
   }, [product.item_id]);
   const setP = (key: string, value: string) => setPage((current) => ({ ...current, [key]: value }));
+  // Alt text per photo link (migration 1513): read out by screen readers on the shop
+  const [alts, setAlts] = useState<Record<string, string>>({});
+  const [altsDirty, setAltsDirty] = useState(false);
+  useEffect(() => {
+    rpc('commerce', 'get_product_alts', { p_item: product.item_id }).then((d: any) => { if (d && typeof d === 'object') setAlts(d); }).catch(() => undefined);
+  }, [product.item_id]);
+  const setAlt = (url: string, text: string) => { setAlts((current) => ({ ...current, [url]: text })); setAltsDirty(true); };
   const [error, setError] = useState('');
   const { busy, run } = useSubmit();
   const set = (key: string, value: any) => setForm((current) => ({ ...current, [key]: value }));
@@ -255,6 +262,8 @@ function ProductForm({ product, taxRates, currency, onClose, onSaved, onVariants
   const stock = (hasVariants ? Number(product.variant_stock) : Number(product.quantity)) + (hasVariants ? 0 : Number(stockChange) || 0);
   const https = (u: string) => /^https:\/\/\S+$/.test(u.trim());
   const extra = page.images.split('\n').map((x) => x.trim()).filter(Boolean);
+  const photos = [form.photo_url, ...extra].filter(Boolean);
+  const noAlt = photos.filter((u) => !(alts[u] || '').trim()).length;
   const slugShown = page.slug.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
   // Readiness: the facts that make a product sell online. Rules only.
   const checks = [
@@ -262,6 +271,7 @@ function ProductForm({ product, taxRates, currency, onClose, onSaved, onVariants
     { ok: stock > 0, label: stock > 0 ? `In stock (${stock})` : 'Out of stock' },
     { ok: https(form.photo_url), label: 'Has a main photo' },
     { ok: extra.length >= 2, label: 'Has 3 or more photos' },
+    { ok: photos.length > 0 && noAlt === 0, label: photos.length && noAlt ? `Photos have alt text (${noAlt} missing)` : 'Photos have alt text' },
     { ok: form.description.trim().length >= 80, label: 'Description of 80 characters or more' },
     { ok: !!page.seo_description.trim(), label: 'Search description written' },
     { ok: form.online, label: 'On sale online' }
@@ -289,6 +299,13 @@ function ProductForm({ product, taxRates, currency, onClose, onSaved, onVariants
           p_item: product.item_id,
           p_data: { slug: page.slug, seo_title: page.seo_title, seo_description: page.seo_description, images: extra }
         });
+        if (altsDirty) {
+          const keep: Record<string, string> = {};
+          for (const u of photos) if ((alts[u] || '').trim()) keep[u] = alts[u].trim();
+          await rpc('commerce', 'save_product_alts', { p_item: product.item_id, p_alts: keep })
+            .catch(() => toast.error('The alt text wasn’t saved', { detail: 'The rest of the product is saved. Try again in a moment.' }));
+        }
+        if (form.online && noAlt > 0) toast.info(`${noAlt} ${noAlt === 1 ? 'photo has' : 'photos have'} no alt text`, { detail: 'Shoppers who use a screen reader hear only the product name. Add alt text under each photo.' });
         toast.success('Product saved', { detail: product.name });
         await onSaved();
         onClose();

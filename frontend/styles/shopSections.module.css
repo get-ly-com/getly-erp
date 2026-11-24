@@ -8,14 +8,15 @@
 :global([data-hero="bold"]) .hero { background: var(--accent); color: var(--accent-text); }
 :global([data-hero="center"]) .hero, .center { text-align: center; justify-items: center; }
 :global([data-hero="plain"]) .hero:not(.heroImage) { padding-left: 0; padding-right: 0; }
-.heroImage { background-size: cover; background-position: center; color: #fff; min-height: clamp(260px, 42cqi, 520px); align-content: end; }
+.heroImage { background-size: cover; background-position: center; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.45); min-height: clamp(260px, 42cqi, 520px); align-content: end; }
 .heroIn { display: grid; gap: 12px; max-width: 640px; }
 .center .heroIn, :global([data-hero="center"]) .heroIn { justify-items: center; margin: 0 auto; }
-.hero h1 { margin: 0; font-size: clamp(30px, 6.5cqi, 60px); line-height: 1.02; letter-spacing: -0.035em; color: inherit; }
+.hero .heroTitle { margin: 0; font-size: clamp(30px, 6.5cqi, 60px); line-height: 1.02; letter-spacing: -0.035em; color: inherit; }
 .hero p { margin: 0; font-size: clamp(15px, 2cqi, 19px); color: inherit; opacity: 0.85; max-width: 56ch; }
 .hero button { justify-self: start; min-height: 46px; padding: 0 22px; font-size: 15px; }
 .center .hero button, .center button, :global([data-hero="center"]) .hero button { justify-self: center; }
-.heroImage button.primary, :global([data-hero="bold"]) .hero button.primary { background: var(--bg); color: var(--text); border-color: var(--bg); }
+.heroImage button.primary, :global([data-hero="bold"]) .hero button.primary { background: var(--bg); color: var(--text); border-color: var(--bg); text-shadow: none; }
+.heroImage p { opacity: 1; }
 
 /* Trust bar */
 .trust { list-style: none; margin: 0; padding: 12px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
@@ -37,7 +38,12 @@
 .railFoot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .price { font-variant-numeric: tabular-nums; font-weight: 650; }
 .price s { color: var(--muted); font-weight: 400; margin-right: 4px; }
-@media (prefers-reduced-motion: reduce) { .railPhoto img { transition: none; } .railCard:hover .railPhoto img:first-child { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .railPhoto img, .colCard img, .colBlank { transition: none; }
+  .railCard:hover .railPhoto img:first-child, .colCard:hover img { transform: none; }
+}
+.colCard:focus-visible, .railName:focus-visible { box-shadow: var(--ring) !important; }
+@media (pointer: coarse) { .railName { display: inline-flex; align-items: center; min-height: 44px; } }
 
 /* Collection cards */
 .colGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
@@ -45,9 +51,9 @@
 .colCard img, .colBlank { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 400ms ease; }
 .colBlank { background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 50%, var(--text))); }
 .colCard:hover img { transform: scale(1.05); }
-.colLabel { position: absolute; inset: auto 0 0 0; padding: 14px; display: grid; gap: 2px; background: linear-gradient(0deg, rgba(0,0,0,.65), transparent); }
+.colLabel { position: absolute; inset: auto 0 0 0; padding: 14px; display: grid; gap: 2px; background: linear-gradient(0deg, rgba(0,0,0,.78), rgba(0,0,0,.6) 70%, transparent); text-shadow: 0 1px 2px rgba(0,0,0,.4); }
 .colLabel strong { font-size: 17px; }
-.colLabel small { opacity: 0.85; }
+.colLabel small { opacity: 1; }
 
 /* Photo with text */
 .split { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); align-items: center; gap: clamp(16px, 4cqi, 48px); }
