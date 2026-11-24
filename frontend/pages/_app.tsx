@@ -53,7 +53,8 @@ export default function App({ Component, pageProps }: AppProps) {
     // Inside the Get-ly phone app: links, back button, notification taps and file saving
     if ((window as any).Capacitor) import('@/lib/native').then((m) => m.startNativeShell((path) => { Router.push(path); }));
     // Only the live site gets the offline cache; in development it would hide code changes
-    if (process.env.NODE_ENV === 'production' && 'serviceWorker' in navigator) {
+    // Not on public shop pages: they also run on get-ly.com/store and on companies' own domains, which aren't the app
+    if (process.env.NODE_ENV === 'production' && 'serviceWorker' in navigator && !/^\/(shop|store)\//.test(window.location.pathname) && /(^|\.)get-ly\.com$|vercel\.app$/.test(window.location.hostname) && window.location.hostname !== 'get-ly.com') {
       navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
     }
   }, []);

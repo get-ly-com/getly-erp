@@ -190,7 +190,7 @@ function OrderDrawer({ id, onClose, onChanged }: { id: string | null; onClose: (
     : !o.paid_at ? 'paid' : '';
   const NEXT: Record<string, string> = {
     paid: o?.payment_method === 'bank_transfer' ? 'Waiting for the bank transfer. Mark it paid when the money lands.' : 'Waiting for payment. Mark it paid when the money is in.',
-    pack: pickup ? 'Paid. Pack it and set it aside for collection.' : 'Ready to pack. Pick the items and pack the box.',
+    pack: pickup ? `${o?.paid_at ? 'Paid. ' : ''}Pack it and set it aside for collection.` : 'Ready to pack. Pick the items and pack the box.',
     ship: pickup ? 'Packed. Mark it collected when the shopper picks it up.' : 'Packed. Hand it to the courier and add the tracking number.'
   };
   const reached = o ? [true, !!o.paid_at, !!o.packed_at || ['packed', 'shipped'].includes(o.status), o.status === 'shipped'] : [];

@@ -272,6 +272,7 @@ p.goodDot::before { content: ''; display: inline-block; width: 8px; height: 8px;
 .steps { list-style: none; margin: var(--s-3) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 6px; }
 .steps a { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border-radius: var(--r-md); border: 1px solid var(--border); color: var(--text); text-decoration: none; min-height: 44px; }
 .steps a:hover { background: var(--hover); }
+.steps a, .steps a * { text-decoration: none; }
 .steps strong { display: block; font-weight: 600; font-size: var(--text-sm); }
 .steps small { color: var(--muted); }
 .stepDot { width: 20px; height: 20px; border-radius: 50%; border: 2px dashed var(--border-strong); flex: none; display: grid; place-items: center; color: #fff; margin-top: 1px; box-sizing: border-box; }
@@ -297,7 +298,8 @@ p.goodDot::before { content: ''; display: inline-block; width: 8px; height: 8px;
 /* Theme layouts (1504): data attributes on the shop root */
 .store[data-hero="banner"] .storeIntro { padding: 28px 24px; border-radius: var(--r-lg); background: var(--accent-soft, var(--sunken)); }
 .store[data-hero="bold"] .storeIntro { padding: 44px 28px; border-radius: var(--r-lg); background: var(--accent); color: var(--accent-text); }
-.store[data-hero="bold"] .storeIntro h1 { font-size: clamp(28px, 5vw, 44px); }
+.store { container-type: inline-size; }
+.store[data-hero="bold"] .storeIntro h1 { color: inherit; font-size: clamp(26px, 6cqi, 44px); }
 .store[data-hero="bold"] .storeIntro p, .store[data-hero="bold"] .storeIntro .muted { color: inherit; opacity: 0.88; }
 .store[data-hero="bold"] .storeIntro a { color: inherit; }
 .store[data-hero="center"] .storeIntro { text-align: center; display: grid; justify-items: center; padding: 24px 0 8px; }

@@ -92,7 +92,7 @@ export default function ShopDomain() {
           <label>Your own domain
             <span className={s.codeRow}>
               <input value={domain} onChange={(e) => setDomain(e.target.value.trim().toLowerCase())} placeholder="shop.yourbrand.com" disabled={!canEdit} spellCheck={false} />
-              {canEdit && <button className="primary" disabled={busy || domain === (data.domain || '')}>{domain ? 'Save' : 'Remove'}</button>}
+              {canEdit && <button className="primary" disabled={busy || domain === (data.domain || '')}>{!domain && data.domain ? 'Remove' : 'Save'}</button>}
             </span>
             <span className="muted small">A domain you own. A subdomain like shop.yourbrand.com is easiest. Leave empty and save to stop using one.</span>
           </label>
