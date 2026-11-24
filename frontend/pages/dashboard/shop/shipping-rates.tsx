@@ -141,6 +141,12 @@ function RatesApp() {
 
 function ZoneForm({ zone, onClose, onSaved }: { zone: Partial<Zone>; onClose: () => void; onSaved: () => void }) {
   const [form, setForm] = useState({ name: zone.name || '', countries: (zone.countries || []).join(', '), postcodes: (zone.postcodes || []).join(', '), sort: blank(zone.sort ?? 0), active: zone.active !== false });
+  // Who pays import duties for this zone, and an optional estimate the product page shows (migration 1512)
+  const [duty, setDuty] = useState({ by: 'none', pct: '' });
+  useEffect(() => {
+    if (!zone.id) return;
+    rpc('commerce', 'zone_duties').then((d: any) => { const z = d?.[zone.id as string]; if (z) setDuty({ by: z.duties_by || 'none', pct: z.duty_pct != null ? String(Number(z.duty_pct)) : '' }); }).catch(() => undefined);
+  }, [zone.id]);
   const [problem, setProblem] = useState('');
   const { busy, run } = useSubmit();
   const save = (e: FormEvent) => {
@@ -148,7 +154,8 @@ function ZoneForm({ zone, onClose, onSaved }: { zone: Partial<Zone>; onClose: ()
     return run(async () => {
       setProblem('');
       try {
-        await rpc('commerce', 'save_shipping_zone', { p_data: { id: zone.id || null, name: form.name, countries: form.countries, postcodes: form.postcodes, sort: form.sort || 0, active: form.active } });
+        const saved: any = await rpc('commerce', 'save_shipping_zone', { p_data: { id: zone.id || null, name: form.name, countries: form.countries, postcodes: form.postcodes, sort: form.sort || 0, active: form.active } });
+        if (saved?.id) await rpc('commerce', 'set_zone_duties', { p_zone: saved.id, p_by: duty.by, p_pct: duty.by === 'shopper' && duty.pct !== '' ? Number(duty.pct) : null });
         toast.success(zone.id ? 'Zone saved' : 'Zone added', { detail: form.name });
         onSaved();
       } catch (err: any) {
@@ -168,6 +175,20 @@ function ZoneForm({ zone, onClose, onSaved }: { zone: Partial<Zone>; onClose: ()
           <textarea rows={2} value={form.postcodes} onChange={(e) => setForm({ ...form, postcodes: e.target.value })} placeholder="Optional, for example BT, HS, ZE" />
           <span className="muted small">Only addresses whose postcode starts with one of these. A postcode zone wins over a country zone.</span>
         </label>
+        <label>Import duties for this zone
+          <select value={duty.by} onChange={(e) => setDuty({ ...duty, by: e.target.value })}>
+            <option value="none">No duties (same country, or not shown)</option>
+            <option value="shop">Included in the price: we pay them</option>
+            <option value="shopper">Paid by the shopper on arrival</option>
+          </select>
+          <span className="muted small">Shown on every product page for shoppers in this zone, before checkout.</span>
+        </label>
+        {duty.by === 'shopper' && (
+          <label>Estimated duty and import tax (%)
+            <input type="number" min={0} max={100} step="0.1" value={duty.pct} onChange={(e) => setDuty({ ...duty, pct: e.target.value })} placeholder="Optional, e.g. 20" />
+            <span className="muted small">Shown as an estimate. Leave empty to just say duties may be due.</span>
+          </label>
+        )}
         <div className="form-grid">
           <label>Order on the list<input type="number" min={-10000} max={10000} value={form.sort} onChange={(e) => setForm({ ...form, sort: e.target.value })} /></label>
           <label style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><input type="checkbox" checked={form.active} onChange={(e) => setForm({ ...form, active: e.target.checked })} style={{ width: 'auto' }} /> Zone is on</label>

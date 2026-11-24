@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import CardConnector from '@/components/CardConnector';
+import CodRule from '@/components/CodRule';
 import ErrorNotice from '@/components/ErrorNotice';
 import ShopNav from '@/components/ShopNav';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -57,6 +58,7 @@ function PaymentsApp() {
           ))}
         </ul>
       </section>
+      <CodRule />
       <div id="card-payments"><CardConnector canManage={!!account?.isManager} /></div>
       <p className="muted small" style={{ margin: 0 }}>The same gateway takes card payments on invoice pay links and at the register. Each online order gets its own invoice in Accounting, so paid orders reconcile by themselves.</p>
     </div>
