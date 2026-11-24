@@ -1,8 +1,9 @@
 import Head from 'next/head';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
 import { amount } from '@/components/ShopNav';
+import { themeAttrs, themeStyle } from '@/lib/shopTheme';
 import { getSupabase } from '@/lib/supabase';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/shop.module.css';
@@ -29,6 +30,15 @@ export default function ReturnPage() {
   const [done, setDone] = useState<any>(null);
   const [error, setError] = useState('');
   const { busy, run } = useSubmit();
+  // The shop's own look: logo, colours and font (commerce.shop_brand), so the page feels like the shop
+  const [brand, setBrand] = useState<any>(null);
+  const [shopName, setShopName] = useState('');
+  useEffect(() => {
+    if (!slug) return;
+    call('shop_brand', { p_slug: slug }).then(setBrand).catch(() => undefined);
+    call('shop_info', { p_slug: slug }).then((i) => setShopName(i?.name || '')).catch(() => undefined);
+  }, [slug]);
+  const name = order?.shop || shopName;
 
   const find = (e: FormEvent) => {
     e.preventDefault();
@@ -58,13 +68,13 @@ export default function ReturnPage() {
   const value = order ? order.lines.reduce((sum: number, l: any) => sum + (qty[l.line_id] || 0) * Number(l.unit), 0) : 0;
 
   return (
-    <div className={s.store}>
-      <Head><title>Return an item</title><meta name="robots" content="noindex" /></Head>
+    <div className={s.store} style={themeStyle(brand?.theme, brand?.brand_color)} {...themeAttrs(brand?.theme)}>
+      <Head><title>{name ? `Return an item | ${name}` : 'Return an item'}</title><meta name="robots" content="noindex" /></Head>
       <header className={s.storeHead}>
         <div className={s.storeHeadIn}>
           <Link href={slug ? home : '/'} className={s.storeName} style={{ color: 'inherit', textDecoration: 'none' }}>
-            <span className={s.logo}>{(order?.shop || 'S').trim().charAt(0).toUpperCase()}</span>
-            <span>{order?.shop || 'Back to the shop'}</span>
+            {brand?.logo_url ? <img src={brand.logo_url} alt="" className={s.logo} style={{ objectFit: 'cover', padding: 0 }} /> : <span className={s.logo}>{(name || 'S').trim().charAt(0).toUpperCase()}</span>}
+            <span>{name || 'Back to the shop'}</span>
           </Link>
         </div>
       </header>
