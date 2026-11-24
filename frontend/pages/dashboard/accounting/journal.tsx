@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useState } from 'react';
+import { useRouter } from 'next/router';
 import ErrorNotice from '@/components/ErrorNotice';
 import AccountingNav from '@/components/AccountingNav';
 import { Amount, PageHead, StatusPill, styles } from '@/components/AccountingKit';
@@ -37,6 +38,11 @@ function JournalApp() {
   const canEdit = useAccount()?.canEdit;
   const [q, setQ] = useState('');
   const [kind, setKind] = useState<'all' | 'manual' | 'auto'>('all');
+  // ?q= opens the journal searched, for example ?q=42 from a posted payout
+  const router = useRouter();
+  useEffect(() => {
+    if (router.isReady && typeof router.query.q === 'string') setQ(router.query.q);
+  }, [router.isReady, router.query.q]);
 
   const load = async () => {
     try {
