@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
+import AddToPlan, { PlanItem } from '@/components/AddToPlan';
 import AnalyticsNav from '@/components/AnalyticsNav';
 import AppShell, { useAccount } from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -17,10 +18,11 @@ type Rec = {
   key: string; rank: number; title: string; why: string; profit: number; cash: number; funding?: number; urgent?: boolean; quick_win: boolean;
   effort: 1 | 2 | 3; weeks: number; confidence: 'high' | 'medium' | 'low'; horizon: string; owner: string; steps: string[];
   kpi: string; target: string; frameworks: string[]; assumption: string;
+  report?: PlanItem['report']; fkey?: string; link?: string; source?: string;
 };
 type Finding = { key: string; family: 'strategy' | 'problem' | 'operations'; name: string; headline: string; items: number; source: 'board' | 'books' | 'mixed' | 'none'; points: { title: string; note?: string }[] };
 type Report = {
-  company: string; base: string; as_of: string; governing_thought: string;
+  company: string; base: string; as_of: string; governing_thought: string; saved_at?: string;
   scqa: { situation: string; complication: string; question: string; answer: string };
   headline_numbers: { sales_12m: number; profit_12m: number; customers: number; margin_pct: number | null; cash: number | null; runway_months: number | null; profit_upside: number; cash_upside: number; funding_need?: number };
   recommendations: Rec[]; findings: Finding[];
@@ -34,6 +36,23 @@ const EFFORT = { 1: 'Low effort', 2: 'Medium effort', 3: 'High effort' } as cons
 const FAMILY = { strategy: 'Strategy', problem: 'Problem solving', operations: 'Operations and transformation' } as const;
 const SRC = { board: 'Your board', books: 'From the books', mixed: 'Board and books', none: '' } as const;
 const valueOf = (x: Rec) => x.profit + Math.max(x.cash, 0) * 0.25;
+type Saved = { id: string; taken_at: string; by: string | null; headline_numbers: Report['headline_numbers']; governing_thought: string; recommendations: number };
+
+// How each of the review's own moves is measured once it is in the 90-day plan (the plan reads these from the books)
+const MEASURE: Record<string, Pick<PlanItem, 'metric' | 'direction' | 'target'>> = {
+  collect: { metric: 'ar_overdue', direction: 'down', target: 0 },
+  dso: { metric: 'dso_days', direction: 'down', target: 30 },
+  price: { metric: 'net_margin_pct', direction: 'up' },
+  cost: { metric: 'expenses_30d', direction: 'down' },
+  concentration: { metric: 'top_customer_share_pct', direction: 'down', target: 25 },
+  payables: { metric: 'ap_overdue', direction: 'down', target: 0 }
+};
+const planItem = (x: Rec): PlanItem => ({
+  report: x.report || 'strategic_review', fkey: x.fkey || x.key, title: x.title, why: x.why, steps: x.steps,
+  impact: x.funding ? null : (x.profit || Math.max(x.cash, 0) || null), link: x.link || '/dashboard/analytics/strategic-review',
+  days: Math.min(90, Math.max(14, x.weeks * 7)), ...(x.report ? {} : MEASURE[x.key])
+});
+const day = (iso: string) => new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
 
 export default function StrategicReviewPage() {
   return <AppShell><StrategicReview /></AppShell>;
@@ -44,10 +63,25 @@ function StrategicReview() {
   const [r, setR] = useState<Report | null>(null);
   const [error, setError] = useState('');
   const [denied, setDenied] = useState(false);
-  const load = useCallback(() => rpc<Report>('analytics', 'toolkit_report').then((x) => { setR(x); setError(''); }).catch((err) => {
+  const [history, setHistory] = useState<Saved[]>([]);
+  const [saving, setSaving] = useState(false);
+  const loadHistory = useCallback(() => rpc<Saved[]>('analytics', 'strategic_review_history').then((x) => { setHistory(x || []); return x || []; }).catch(() => [] as Saved[]), []);
+  const load = useCallback(() => rpc<Report>('analytics', 'toolkit_report').then(async (x) => {
+    setR(x); setError('');
+    // keep a copy each month so the next review can say what changed
+    const past = await loadHistory();
+    if (!past.length || Date.now() - new Date(past[0].taken_at).getTime() > 25 * 86400000) {
+      rpc('analytics', 'strategic_review_save').then(loadHistory).catch(() => undefined);
+    }
+  }).catch((err) => {
     if (/books|owner, admins/i.test(err.message || '')) setDenied(true); else setError(err.message);
-  }), []);
+  }), [loadHistory]);
   useEffect(() => { if (account?.tenantId) load(); }, [account?.tenantId, load]);
+  const save = () => { setSaving(true); rpc('analytics', 'strategic_review_save').then(loadHistory).finally(() => setSaving(false)); };
+  const openSaved = (id: string) => {
+    if (!id) { setR(null); load(); return; }
+    rpc<Report>('analytics', 'strategic_review_snapshot', { p_id: id }).then((x) => { setR(x); window.scrollTo(0, 0); }).catch((err) => setError(err.message));
+  };
 
   if (denied) {
     return (
@@ -72,6 +106,11 @@ function StrategicReview() {
   const sized = recs.filter((x) => !x.funding).map(valueOf).sort((a, b) => a - b);
   const median = sized.length ? sized[Math.floor(sized.length / 2)] : 0;
   const high = (x: Rec) => !!x.funding || valueOf(x) >= median;
+  // compare with the latest saved review taken on an earlier day than the one on screen
+  const shownAt = r?.saved_at || new Date().toISOString();
+  const prev = history.find((x) => new Date(x.taken_at).toDateString() !== new Date(shownAt).toDateString() && new Date(x.taken_at) < new Date(shownAt))?.headline_numbers;
+  const was = (v: number | null | undefined, kind: 'money' | 'n' = 'money') => (prev && v !== null && v !== undefined
+    ? <small className={d.was}>was {kind === 'money' ? m(v) : v}</small> : null);
 
   return (
     <div className="stack">
@@ -81,12 +120,25 @@ function StrategicReview() {
         <article className={d.doc}>
           <div className={`${d.bar} no-print`}>
             <Link className="btn ghost small" href="/dashboard/analytics/toolkit">Open the 24 boards</Link>
-            <span style={{ display: 'flex', gap: 8 }}>
-              <button type="button" className="btn ghost small" onClick={load}>Rebuild from today&apos;s books</button>
+            <span style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              {history.length > 0 && (
+                <select aria-label="Saved reviews" className={d.pick} value={r.saved_at ? history.find((x) => x.taken_at === r.saved_at)?.id || '' : ''} onChange={(e) => openSaved(e.target.value)}>
+                  <option value="">Today&apos;s review</option>
+                  {history.map((x) => <option key={x.id} value={x.id}>Saved {day(x.taken_at)}{x.by ? ` by ${x.by}` : ''}</option>)}
+                </select>
+              )}
+              {!r.saved_at && <button type="button" className="btn ghost small" disabled={saving} onClick={save}>{saving ? 'Saving…' : 'Save this review'}</button>}
+              <button type="button" className="btn ghost small" onClick={() => { setR(null); load(); }}>Rebuild from today&apos;s books</button>
               <button type="button" className="btn small" onClick={() => window.print()}>Print or save as PDF</button>
             </span>
           </div>
 
+          {r.saved_at && (
+            <div className={`${d.savedNote} no-print`} role="status">
+              <span>You are reading the review saved on {day(r.saved_at)}. Numbers are as they were then.</span>
+              <button type="button" className="btn small" onClick={() => openSaved('')}>Back to today</button>
+            </div>
+          )}
           <header className={d.cover}>
             <p className={d.eyebrow}>Strategic Review · {r.company}</p>
             <h1>What to do in the next 90 days</h1>
@@ -97,11 +149,11 @@ function StrategicReview() {
           <section className={d.section} aria-labelledby="s1">
             <h2 id="s1"><span className={d.num}>01</span> Executive summary</h2>
             <div className={d.stats}>
-              <div className={d.stat}><span>Sales, last 12 months</span><b>{m(h.sales_12m)}</b></div>
-              <div className={`${d.stat} ${h.profit_12m < 0 ? d.bad : d.good}`}><span>{h.profit_12m < 0 ? 'Loss' : 'Profit'}, last 12 months</span><b>{m(Math.abs(h.profit_12m))}</b></div>
-              <div className={`${d.stat} ${(h.runway_months ?? 99) < 6 ? d.bad : ''}`}><span>Months of cash</span><b>{h.runway_months ?? '—'}</b></div>
-              <div className={`${d.stat} ${d.good}`}><span>Profit upside a year</span><b>{m(h.profit_upside)}</b></div>
-              <div className={`${d.stat} ${d.good}`}><span>Cash that can be freed</span><b>{m(h.cash_upside)}</b></div>
+              <div className={d.stat}><span>Sales, last 12 months</span><b>{m(h.sales_12m)}</b>{was(prev?.sales_12m)}</div>
+              <div className={`${d.stat} ${h.profit_12m < 0 ? d.bad : d.good}`}><span>{h.profit_12m < 0 ? 'Loss' : 'Profit'}, last 12 months</span><b>{m(Math.abs(h.profit_12m))}</b>{prev && <small className={d.was}>was {prev.profit_12m < 0 ? 'a loss of ' : ''}{m(Math.abs(prev.profit_12m))}</small>}</div>
+              <div className={`${d.stat} ${(h.runway_months ?? 99) < 6 ? d.bad : ''}`}><span>Months of cash</span><b>{h.runway_months ?? '—'}</b>{was(prev?.runway_months, 'n')}</div>
+              <div className={`${d.stat} ${d.good}`}><span>Profit upside a year</span><b>{m(h.profit_upside)}</b>{was(prev?.profit_upside)}</div>
+              <div className={`${d.stat} ${d.good}`}><span>Cash that can be freed</span><b>{m(h.cash_upside)}</b>{was(prev?.cash_upside)}</div>
               {!!h.funding_need && <div className={`${d.stat} ${d.bad}`}><span>Funding to reach 6 months</span><b>{m(h.funding_need)}</b></div>}
             </div>
             <div className={d.scqa}>
@@ -133,6 +185,8 @@ function StrategicReview() {
                       <span className={d.tag}>Impact in ~{x.weeks} weeks</span>
                       <span className={d.tag}>{x.confidence[0].toUpperCase() + x.confidence.slice(1)} confidence</span>
                       <span className={d.tag}>Owner: {x.owner}</span>
+                      {x.source && x.link && <Link className={`${d.tag} ${d.fromTag}`} href={x.link}>From {x.source}</Link>}
+                      {!r.saved_at && <span className={d.planBtn}><AddToPlan item={planItem(x)} /></span>}
                     </div>
                     <div className={d.recBody}>
                       <div><h4>First steps</h4><ol>{x.steps.map((s) => <li key={s}>{s}</li>)}</ol></div>

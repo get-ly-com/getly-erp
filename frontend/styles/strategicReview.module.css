@@ -75,6 +75,13 @@
 .small { font-size: var(--text-sm); }
 .foot { font-size: var(--text-xs); color: var(--muted); max-width: 80ch; }
 
+.was { font-size: var(--text-xs); color: var(--muted); font-variant-numeric: tabular-nums; }
+.pick { font-size: var(--text-sm); padding: 4px 8px; border-radius: var(--r-sm); border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+.savedNote { display: flex; gap: var(--s-3); align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 8px 12px;
+  border-radius: var(--r-md); background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent); font-size: var(--text-sm); }
+.fromTag { text-decoration: none; color: var(--link); background: transparent; border: 1px solid var(--border); }
+.planBtn { margin-left: auto; }
+
 @media print {
   .doc { gap: 18px; max-width: none; }
   .cover { background: #111 !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }

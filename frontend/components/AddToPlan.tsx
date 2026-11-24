@@ -7,7 +7,7 @@ import { rpc } from '@/lib/db';
 // Adding the same finding again updates the open item. Owners and admins only (the database checks).
 
 export type PlanItem = {
-  report: 'diagnostic' | 'customer_profit' | 'cost_cut' | 'pricing' | 'staff' | 'growth';
+  report: 'diagnostic' | 'customer_profit' | 'cost_cut' | 'pricing' | 'staff' | 'growth' | 'strategic_review';
   fkey: string; title: string; why?: string; steps?: string[]; impact?: number | null; link?: string; days?: number;
   metric?: 'ar_overdue' | 'ar_overdue_pct' | 'dso_days' | 'top_customer_share_pct' | 'revenue_growth_pct' | 'net_margin_pct' | 'expenses_30d' | 'ap_overdue';
   direction?: 'up' | 'down'; target?: number;
