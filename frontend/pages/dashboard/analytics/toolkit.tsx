@@ -185,7 +185,11 @@ function Toolkit() {
             ? 'The people-and-process boards your team works on together. Boards built from the books are for the owner, admins and accountants.'
             : '24 frameworks consultants use, started from your own books. Keep what fits, add what you know.'}</p>
         </div>
-        {access?.can_report && <Link className="btn" href="/dashboard/analytics/strategic-review">Strategic Review</Link>}
+        <span style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          {access?.can_report && <Link className="btn ghost" href={`/dashboard/analytics/framework-report?f=${key}`}>Report on this framework</Link>}
+          {access?.can_report && <Link className="btn ghost" href="/dashboard/analytics/framework-report?f=all">Board pack</Link>}
+          {access?.can_report && <Link className="btn" href="/dashboard/analytics/strategic-review">Strategic Review</Link>}
+        </span>
       </div>
 
       <label className={f.mobilePick}>Framework

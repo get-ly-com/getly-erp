@@ -88,3 +88,10 @@
   .section { break-before: auto; }
   .rec, .card, .phase { border-color: #bbb; }
 }
+
+/* framework reports and the board pack */
+.insights { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; font-size: var(--text-sm); max-width: 80ch; }
+.toc { margin: 0; padding-left: 1.4em; display: grid; gap: 4px; font-size: var(--text-sm); }
+.toc a { font-weight: 600; }
+.pageBreak { margin-top: var(--s-6); }
+@media print { .pageBreak { break-before: page; margin-top: 0; } }

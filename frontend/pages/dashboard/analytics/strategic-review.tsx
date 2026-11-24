@@ -119,7 +119,10 @@ function StrategicReview() {
       {!r || !h ? (!error && <div className="card"><p className="muted">Reading your books and all 24 boards…</p></div>) : (
         <article className={d.doc}>
           <div className={`${d.bar} no-print`}>
-            <Link className="btn ghost small" href="/dashboard/analytics/toolkit">Open the 24 boards</Link>
+            <span style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              <Link className="btn ghost small" href="/dashboard/analytics/toolkit">Open the 24 boards</Link>
+              <Link className="btn ghost small" href="/dashboard/analytics/framework-report?f=all">Board pack: 24 framework reports</Link>
+            </span>
             <span style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
               {history.length > 0 && (
                 <select aria-label="Saved reviews" className={d.pick} value={r.saved_at ? history.find((x) => x.taken_at === r.saved_at)?.id || '' : ''} onChange={(e) => openSaved(e.target.value)}>
@@ -271,7 +274,7 @@ function StrategicReview() {
                   <h3>{FAMILY[fam]}</h3>
                   <div className={d.cards}>
                     {r.findings.filter((x) => x.family === fam).map((x) => (
-                      <Link key={x.key} href={`/dashboard/analytics/toolkit?f=${x.key}`} className={`${d.card} ${x.source === 'none' ? d.empty : ''}`} style={{ color: 'inherit', textDecoration: 'none' }}>
+                      <Link key={x.key} href={`/dashboard/analytics/framework-report?f=${x.key}`} className={`${d.card} ${x.source === 'none' ? d.empty : ''}`} style={{ color: 'inherit', textDecoration: 'none' }}>
                         <span className={d.cardHead}><b>{x.name}</b>{x.source !== 'none' && <span className={d.src}>{SRC[x.source]}</span>}</span>
                         <p className={d.headline}>{x.headline}</p>
                         {x.points.length > 0 && <ul className={d.points}>{x.points.slice(0, 3).map((p, i) => <li key={i}>{p.title}</li>)}</ul>}
