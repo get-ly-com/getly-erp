@@ -40,7 +40,7 @@ function FrameworkReports() {
     (async () => {
       try {
         const [rv, list] = await Promise.all([
-          rpc<Review>('analytics', 'toolkit_report'),
+          rpc<Review>('analytics', 'toolkit_report_cached', { p_refresh: false }),
           which === 'all' ? rpc<{ frameworks: Summary[] }>('analytics', 'frameworks').then((x) => x.frameworks.map((f) => f.key)) : Promise.resolve([which])
         ]);
         if (!live) return;

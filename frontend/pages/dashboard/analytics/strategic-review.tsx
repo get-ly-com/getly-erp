@@ -22,7 +22,7 @@ type Rec = {
 };
 type Finding = { key: string; family: 'strategy' | 'problem' | 'operations' | 'finance' | 'customers' | 'people'; name: string; headline: string; items: number; source: 'board' | 'books' | 'mixed' | 'none'; points: { title: string; note?: string }[] };
 type Report = {
-  company: string; base: string; as_of: string; governing_thought: string; saved_at?: string;
+  company: string; base: string; as_of: string; governing_thought: string; saved_at?: string; built_at?: string; cached?: boolean;
   scqa: { situation: string; complication: string; question: string; answer: string };
   headline_numbers: { sales_12m: number; profit_12m: number; customers: number; margin_pct: number | null; cash: number | null; runway_months: number | null; profit_upside: number; cash_upside: number; funding_need?: number };
   recommendations: Rec[]; findings: Finding[];
@@ -66,7 +66,8 @@ function StrategicReview() {
   const [history, setHistory] = useState<Saved[]>([]);
   const [saving, setSaving] = useState(false);
   const loadHistory = useCallback(() => rpc<Saved[]>('analytics', 'strategic_review_history').then((x) => { setHistory(x || []); return x || []; }).catch(() => [] as Saved[]), []);
-  const load = useCallback(() => rpc<Report>('analytics', 'toolkit_report').then(async (x) => {
+  // the review is cached for 12 hours and cleared whenever a board changes; Rebuild asks for a fresh one
+  const load = useCallback((fresh = false) => rpc<Report>('analytics', 'toolkit_report_cached', { p_refresh: fresh }).then(async (x) => {
     setR(x); setError('');
     // keep a copy each month so the next review can say what changed
     const past = await loadHistory();
@@ -77,6 +78,7 @@ function StrategicReview() {
     if (/books|owner, admins/i.test(err.message || '')) setDenied(true); else setError(err.message);
   }), [loadHistory]);
   useEffect(() => { if (account?.tenantId) load(); }, [account?.tenantId, load]);
+  const rebuild = () => { setR(null); load(true); };
   const save = () => { setSaving(true); rpc('analytics', 'strategic_review_save').then(loadHistory).finally(() => setSaving(false)); };
   const openSaved = (id: string) => {
     if (!id) { setR(null); load(); return; }
@@ -115,7 +117,7 @@ function StrategicReview() {
   return (
     <div className="stack">
       <div className="no-print"><AnalyticsNav /></div>
-      {error && <ErrorNotice message={error} onRetry={load} />}
+      {error && <ErrorNotice message={error} onRetry={() => load()} />}
       {!r || !h ? (!error && <div className="card"><p className="muted">Reading your books and every framework board…</p></div>) : (
         <article className={d.doc}>
           <div className={`${d.bar} no-print`}>
@@ -131,7 +133,8 @@ function StrategicReview() {
                 </select>
               )}
               {!r.saved_at && <button type="button" className="btn ghost small" disabled={saving} onClick={save}>{saving ? 'Saving…' : 'Save this review'}</button>}
-              <button type="button" className="btn ghost small" onClick={() => { setR(null); load(); }}>Rebuild from today&apos;s books</button>
+              <Link className="btn ghost small" href="/dashboard/team" title="Invite your accountant or adviser with the Accountant role: they sign in and see this review and the books, nothing else changes">Share with your adviser</Link>
+              <button type="button" className="btn ghost small" onClick={rebuild}>Rebuild from today&apos;s books</button>
               <button type="button" className="btn small" onClick={() => window.print()}>Print or save as PDF</button>
             </span>
           </div>
@@ -145,7 +148,7 @@ function StrategicReview() {
           <header className={d.cover}>
             <p className={d.eyebrow}>Strategic Review · {r.company}</p>
             <h1>What to do in the next 90 days</h1>
-            <p className={d.coverMeta}>As of {new Date(r.as_of).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })} · built from your books and {r.confidence.frameworks_total} consulting frameworks · figures in {base}</p>
+            <p className={d.coverMeta}>As of {new Date(r.as_of).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })}{r.built_at && !r.saved_at ? ` · worked out at ${new Date(r.built_at).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })}` : ''} · built from your books and {r.confidence.frameworks_total} consulting frameworks · figures in {base}</p>
             <p className={d.answer}>{r.governing_thought}</p>
           </header>
 
