@@ -1,11 +1,11 @@
 import Link from 'next/link';
-import { ReactNode } from 'react';
+import { ReactNode, useState } from 'react';
 import s from '@/styles/shopSections.module.css';
 
 // Storefront home page sections (commerce.settings.theme.sections, migration 1506). The live shop and the
 // Theme editor preview both draw them with this one component, so what the owner sees is what shoppers get.
 
-export type SectionType = 'hero' | 'trust' | 'featured' | 'collections' | 'products' | 'text' | 'image_text' | 'faq' | 'features' | 'steps' | 'cta';
+export type SectionType = 'hero' | 'trust' | 'featured' | 'collections' | 'products' | 'text' | 'image_text' | 'faq' | 'features' | 'steps' | 'cta' | 'newsletter';
 export type ShopSection = {
   id: string;
   type: SectionType;
@@ -18,6 +18,10 @@ export type ShopSection = {
   product_ids?: string[];
   faqs?: { q: string; a: string }[];
   cards?: { title: string; text: string }[];
+  description?: string;
+  placeholder?: string;
+  button_text?: string;
+  success_text?: string;
 };
 
 export const SECTION_TYPES: { type: SectionType; label: string; line: string }[] = [
@@ -31,7 +35,8 @@ export const SECTION_TYPES: { type: SectionType; label: string; line: string }[]
   { type: 'faq', label: 'Questions and answers', line: 'Answer what shoppers ask before they buy' },
   { type: 'features', label: 'Why choose us', line: 'Up to six short points with a title and a line each' },
   { type: 'steps', label: 'How it works', line: 'Numbered steps from order to delivery' },
-  { type: 'cta', label: 'Call to action', line: 'A closing headline with one button' }
+  { type: 'cta', label: 'Call to action', line: 'A closing headline with one button' },
+  { type: 'newsletter', label: 'Newsletter signup', line: 'Collect emails from shoppers to build your mailing list' }
 ];
 
 let n = 0;
@@ -51,6 +56,7 @@ export const defaultSection = (type: SectionType, shopName = 'our shop'): ShopSe
     case 'features': return { id, type, title: 'Why shop with us', cards: [{ title: 'Quality you can see', text: 'Every product checked before it leaves.' }, { title: 'Fast delivery', text: 'Sent quickly and tracked to your door.' }, { title: 'Real support', text: 'Talk to people who know the products.' }] };
     case 'steps': return { id, type, title: 'How it works', cards: [{ title: 'Choose', text: 'Pick what you need.' }, { title: 'Pay securely', text: 'Card, bank transfer or on delivery.' }, { title: 'Receive', text: 'Delivered or ready to collect.' }] };
     case 'cta': return { id, type, title: 'Ready when you are', text: 'Everything you need, delivered.', button: 'Shop now' };
+    case 'newsletter': return { id, type, title: 'Join our list', description: 'Get news about new products and exclusive offers', button_text: 'Sign up', placeholder: 'Enter your email', success_text: 'Thanks! Check your inbox.' };
   }
 };
 
@@ -98,6 +104,7 @@ export default function ShopSections({ sections, products, collections, money, p
               {sec.button && <button type="button" className="primary" onClick={onShop}>{sec.button}</button>}
             </section>
           );
+          case 'newsletter': return <Newsletter key={sec.id} sec={sec} />;
           default: return null;
         }
       })}
@@ -220,6 +227,61 @@ function Cards({ sec, numbered }: { sec: ShopSection; numbered: boolean }) {
           </li>
         ))}
       </ol>
+    </section>
+  );
+}
+
+function Newsletter({ sec }: { sec: ShopSection }) {
+  const [email, setEmail] = useState('');
+  const [status, setStatus] = useState<'idle' | 'loading' | 'success'>('idle');
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return;
+
+    setStatus('loading');
+    try {
+      const response = await fetch('/api/shop/newsletter-signup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email })
+      });
+      if (response.ok) {
+        setStatus('success');
+        setEmail('');
+        setTimeout(() => setStatus('idle'), 3000);
+      }
+    } catch {
+      setStatus('idle');
+    }
+  };
+
+  if (status === 'success') {
+    return (
+      <section className={`${s.block} ${s.newsletter}`}>
+        {sec.title && <h2 className={s.h2}>{sec.title}</h2>}
+        {sec.success_text && <p className={s.newsletterSuccess}>{sec.success_text}</p>}
+      </section>
+    );
+  }
+
+  return (
+    <section className={`${s.block} ${s.newsletter}`}>
+      {sec.title && <h2 className={s.h2}>{sec.title}</h2>}
+      {sec.description && <p>{sec.description}</p>}
+      <form onSubmit={handleSubmit} className={s.newsletterForm}>
+        <input
+          type="email"
+          placeholder={sec.placeholder || 'Enter your email'}
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          disabled={status === 'loading'}
+          required
+        />
+        <button type="submit" className="primary" disabled={status === 'loading'}>
+          {status === 'loading' ? 'Signing up...' : sec.button_text || 'Sign up'}
+        </button>
+      </form>
     </section>
   );
 }
