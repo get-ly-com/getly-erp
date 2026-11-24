@@ -23,9 +23,9 @@ function ControlsApp() {
 
   const load = useCallback(async () => {
     try {
-      const testResults = await rpc('compliance', 'get_tests');
+      const testResults = await rpc('grc', 'compliance_tests');
       setTests(testResults || []);
-      const statusResult = await rpc('compliance', 'get_status');
+      const statusResult = await rpc('grc', 'compliance_status');
       setStatus(statusResult);
       setError('');
     } catch (err: any) {
@@ -42,8 +42,7 @@ function ControlsApp() {
     return run(async () => {
       setProblem('');
       try {
-        const result = await rpc('compliance', 'run_test', {
-          p_tenant: account?.tenantId,
+        await rpc('grc', 'compliance_run_test', {
           p_test_id: selectedTest.id,
           p_result: selectedTest.result,
           p_findings: selectedTest.findings,

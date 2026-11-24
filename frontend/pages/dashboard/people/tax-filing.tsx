@@ -26,7 +26,7 @@ function TaxFilingApp() {
 
   const load = useCallback(async () => {
     try {
-      const result = await rpc('payroll', 'get_upcoming_filings');
+      const result = await rpc('hr', 'tax_filings_upcoming');
       setFilings(result || []);
       setError('');
     } catch (err: any) {
@@ -43,8 +43,7 @@ function TaxFilingApp() {
     return run(async () => {
       setProblem('');
       try {
-        const result = await rpc('payroll', 'submit_filing', {
-          p_tenant: account?.tenantId,
+        await rpc('hr', 'tax_filing_submit', {
           p_filing_id: selectedFiling.id,
           p_filing_reference: selectedFiling.filing_reference,
           p_evidence_url: selectedFiling.evidence_url,
