@@ -137,6 +137,15 @@ function SectionFields({ sec, products, tenantId, onEdit }: { sec: ShopSection; 
       )}
       {sec.type === 'products' && <p className="muted small" style={{ margin: 0 }}>Search, collection filters and every product on sale. It is always on the page; move it up or down.</p>}
       {sec.type === 'collections' && <p className="muted small" style={{ margin: 0 }}>Shows each collection that has products, with the first product photo. Make collections under Shop, Collections.</p>}
+      {sec.type === 'newsletter' && (
+        <div className={s.fieldStack}>
+          <label>Heading<input maxLength={90} value={sec.title || ''} onChange={(e) => onEdit({ title: e.target.value })} /></label>
+          <label>Description<textarea rows={2} maxLength={300} value={sec.description || ''} onChange={(e) => onEdit({ description: e.target.value })} placeholder="Tell shoppers why they should join your list" /></label>
+          <label>Email placeholder<input maxLength={50} value={sec.placeholder || ''} onChange={(e) => onEdit({ placeholder: e.target.value })} placeholder="e.g., Enter your email" /></label>
+          <label>Button text<input maxLength={30} value={sec.button_text || ''} onChange={(e) => onEdit({ button_text: e.target.value })} placeholder="e.g., Sign up" /></label>
+          <label>Success message<input maxLength={120} value={sec.success_text || ''} onChange={(e) => onEdit({ success_text: e.target.value })} placeholder="e.g., Thanks! Check your inbox." /></label>
+        </div>
+      )}
     </div>
   );
 }
