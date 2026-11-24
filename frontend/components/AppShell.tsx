@@ -46,7 +46,7 @@ const RECHECK_AFTER = 60_000;
 // saw last, then checks it quietly. Per tab only (sessionStorage), cleared on sign-out or a different person.
 const ME_KEY = 'getly:me';
 const saveCached = () => { try { if (cached) sessionStorage.setItem(ME_KEY, JSON.stringify({ userId: cached.userId, me: cached.me })); } catch { /* blocked storage: no fast start */ } };
-const clearCached = () => { clearCached(); try { sessionStorage.removeItem(ME_KEY); } catch { /* nothing to clear */ } };
+const clearCached = () => { cached = null; try { sessionStorage.removeItem(ME_KEY); } catch { /* nothing to clear */ } };
 const restoreCached = () => {
   if (cached) return;
   try {
