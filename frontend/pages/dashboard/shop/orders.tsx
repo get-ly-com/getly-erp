@@ -10,6 +10,7 @@ import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
 import ShopNav, { PAY_METHOD, StatusBadge, TENDER, UnpaidBadge, amount, cents, printReceipt } from '@/components/ShopNav';
 import Segmented from '@/components/ui/Segmented';
+import SavedViews, { downloadCsv } from '@/components/ShopViews';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { isUuid } from '@/lib/api';
@@ -86,9 +87,15 @@ function OrdersApp() {
           <h1>Orders</h1>
           <p className="muted">Online orders and register sales. Each one has its own invoice in Accounting.</p>
         </div>
+        <button type="button" className="always" disabled={!rows?.length} onClick={() => downloadCsv(`orders-${new Date().toISOString().slice(0, 10)}.csv`,
+          ['Order', 'Date', 'Customer', 'City', 'Where', 'Payment', 'Status', 'Paid', 'Items', 'Total', 'Refunded', 'Currency'],
+          (rows || []).map((o) => [o.number, o.created_at, o.customer_name, o.city, o.channel === 'pos' ? 'In store' : 'Online', PAY_METHOD[o.payment_method] || o.payment_method,
+            o.status, o.paid_at ? 'Yes' : 'No', o.items, o.total, o.refunded, o.currency]))}>Export CSV</button>
       </div>
 
       <div className="card">
+        <SavedViews list="shop-orders" canSave current={{ status, channel, search }}
+          onApply={(v: any) => { setSearch(v.search || ''); setFilter('status', v.status || ''); setFilter('channel', v.channel || ''); }} />
         <div className={s.filterBar}>
           <div className={s.segScroll}>
             <Segmented label="Status" value={MAIN.includes(status) ? status : 'more'} onChange={(v) => v !== 'more' && setFilter('status', v)}

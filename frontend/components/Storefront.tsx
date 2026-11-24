@@ -12,6 +12,7 @@ import type { StorefrontProps } from '@/lib/shopServer';
 import { store } from '@/lib/ui';
 import { themeAttrs, themeStyle } from '@/lib/shopTheme';
 import { useShopBase } from '@/lib/shopUrl';
+import ShopSections, { ShopSection } from '@/components/ShopSections';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/shop.module.css';
 import f from '@/styles/storefront.module.css';
@@ -371,6 +372,75 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
     );
   }
 
+  const homeSections: ShopSection[] | null = Array.isArray(brand?.theme?.sections) && brand.theme.sections.length ? brand.theme.sections : null;
+  const renderProducts = () => (
+    <>
+            {products.length > 0 && (
+              <div className={f.tools}>
+                <form role="search" className={f.search} onSubmit={(e) => e.preventDefault()}>
+                  <input type="search" placeholder={collection ? `Search ${collection.name}` : 'Search the shop'} aria-label="Search products" maxLength={80}
+                    value={query} onChange={(e) => setQuery(e.target.value)} />
+                  {query && <button type="button" onClick={() => setQuery('')}>Clear</button>}
+                </form>
+                {liveCollections.length > 0 && (
+                  <nav className={f.chips} aria-label="Collections">
+                    <Link href={homeHref} className={`${f.chip} ${!collection ? f.chipOn : ''}`} aria-current={!collection ? 'page' : undefined}>All</Link>
+                    {liveCollections.map((c) => (
+                      <Link key={c.id} href={`${base}/c/${c.slug}`} className={`${f.chip} ${collection?.id === c.id ? f.chipOn : ''}`} aria-current={collection?.id === c.id ? 'page' : undefined}>{c.name}</Link>
+                    ))}
+                  </nav>
+                )}
+                <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'product' : 'products'} shown</p>
+              </div>
+            )}
+            {products.length === 0 ? (
+              <div className={`card ${s.done}`}><Icon name="item" size={28} /><h2 style={{ margin: 0 }}>Nothing for sale just yet</h2><p className="muted">Please come back soon.</p></div>
+            ) : shown.length === 0 ? (
+              <div className={`card ${f.empty}`}>
+                <h2 style={{ margin: '0 0 6px' }}>{query ? `Nothing matches “${query.trim()}”` : 'Nothing in this collection right now'}</h2>
+                <p style={{ margin: 0 }}>{query ? 'Try fewer or different words.' : 'Please come back soon.'}</p>
+                {query && <button type="button" style={{ marginTop: 12 }} onClick={() => setQuery('')}>Clear the search</button>}
+              </div>
+            ) : (
+              <div className={s.products}>
+                {shown.map((p) => {
+                  if (p.variants?.length) return <VariantCard key={p.id} product={p} href={productPath(p)} currency={cur} picked={picked[p.id]} lines={lines}
+                    slug={slug} wished={wish.includes(p.id)} onWish={() => toggleWish(p.id)}
+                    rating={<Rating summary={reviews?.summary[p.id]} onOpen={() => setReviewsFor(p)} />}
+                    onPick={(values) => setPicked((current) => ({ ...current, [p.id]: values }))}
+                    onAdd={(id) => { const v = byId.get(id); if (v) add(v); }} onQty={setQty} />;
+                  const have = lines.find((l) => l.product.id === p.id)?.quantity || 0;
+                  return (
+                    <article key={p.id} className={s.product}>
+                      <Link href={productPath(p)} className={f.cardLink} aria-label={p.name} tabIndex={-1}>
+                        <div className={s.photo}>{photosOf(p)[0] ? <img src={photosOf(p)[0]} alt={p.name} loading="lazy" referrerPolicy="no-referrer" /> : <Icon name="item" size={32} />}</div>
+                      </Link>
+                      <div className={s.productBody}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'flex-start' }}>
+                          <Link href={productPath(p)} className={f.cardLink}><h2>{p.name}</h2></Link>
+                          <WishButton on={wish.includes(p.id)} name={p.name} onToggle={() => toggleWish(p.id)} />
+                        </div>
+                        <Rating summary={reviews?.summary[p.id]} onOpen={() => setReviewsFor(p)} />
+                        {p.bundle && <span className="badge">Kit of {p.bundle.items.reduce((n, x) => n + Number(x.quantity), 0)}</span>}
+                        {p.description && <p>{p.description.length > 140 ? `${p.description.slice(0, 137)}...` : p.description}</p>}
+                        <StockNote available={p.available} offer={p.offer} />
+                        <div className={s.productFoot}>
+                          <PriceTag price={p.price} offer={p.offer} currency={cur} />
+                          {have > 0 ? (
+                            <Qty name={p.name} have={have} max={p.available} onQty={(q) => setQty(p.id, q)} />
+                          ) : (
+                            <button type="button" className="primary" disabled={p.available <= 0} onClick={() => add(p)}>{buyLabel(p.offer, have)}</button>
+                          )}
+                        </div>
+                        {p.available <= 0 && <NotifyMe slug={slug} itemId={p.id} name={p.name} />}
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
+    </>
+  );
   const look = themeStyle(brand?.theme, brand?.brand_color);
   const announce = typeof brand?.theme?.announcement === 'string' ? brand.theme.announcement.trim() : '';
   return (
@@ -595,7 +665,7 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
           <div className={`card ${s.done}`}><Icon name="item" size={28} /><h1 style={{ margin: 0 }}>We couldn’t find that collection</h1><button type="button" onClick={home}>See everything in the shop</button></div>
         ) : (
           <>
-            <div className={s.storeIntro}>
+            {(collection || !homeSections) && <div className={s.storeIntro}>
               {collection ? (
                 <>
                   <ul className={f.crumbs}><li><Link href={homeHref}>{shop.name}</Link></li><li>{collection.name}</li></ul>
@@ -613,71 +683,17 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
                 {!zones && Number(shop.shipping_fee) > 0 && shop.free_shipping_over ? `, free over ${amount(shop.free_shipping_over, cur)}` : ''}
                 {products.some((p) => Number(p.tax_rate) > 0) ? '. Prices are before tax.' : '.'}
               </p>
-            </div>
+            </div>}
             {error && <p className="error">{error}</p>}
-            {products.length > 0 && (
-              <div className={f.tools}>
-                <form role="search" className={f.search} onSubmit={(e) => e.preventDefault()}>
-                  <input type="search" placeholder={collection ? `Search ${collection.name}` : 'Search the shop'} aria-label="Search products" maxLength={80}
-                    value={query} onChange={(e) => setQuery(e.target.value)} />
-                  {query && <button type="button" onClick={() => setQuery('')}>Clear</button>}
-                </form>
-                {liveCollections.length > 0 && (
-                  <nav className={f.chips} aria-label="Collections">
-                    <Link href={homeHref} className={`${f.chip} ${!collection ? f.chipOn : ''}`} aria-current={!collection ? 'page' : undefined}>All</Link>
-                    {liveCollections.map((c) => (
-                      <Link key={c.id} href={`${base}/c/${c.slug}`} className={`${f.chip} ${collection?.id === c.id ? f.chipOn : ''}`} aria-current={collection?.id === c.id ? 'page' : undefined}>{c.name}</Link>
-                    ))}
-                  </nav>
-                )}
-                <p className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'product' : 'products'} shown</p>
-              </div>
-            )}
-            {products.length === 0 ? (
-              <div className={`card ${s.done}`}><Icon name="item" size={28} /><h2 style={{ margin: 0 }}>Nothing for sale just yet</h2><p className="muted">Please come back soon.</p></div>
-            ) : shown.length === 0 ? (
-              <div className={`card ${f.empty}`}>
-                <h2 style={{ margin: '0 0 6px' }}>{query ? `Nothing matches “${query.trim()}”` : 'Nothing in this collection right now'}</h2>
-                <p style={{ margin: 0 }}>{query ? 'Try fewer or different words.' : 'Please come back soon.'}</p>
-                {query && <button type="button" style={{ marginTop: 12 }} onClick={() => setQuery('')}>Clear the search</button>}
-              </div>
-            ) : (
-              <div className={s.products}>
-                {shown.map((p) => {
-                  if (p.variants?.length) return <VariantCard key={p.id} product={p} href={productPath(p)} currency={cur} picked={picked[p.id]} lines={lines}
-                    slug={slug} wished={wish.includes(p.id)} onWish={() => toggleWish(p.id)}
-                    rating={<Rating summary={reviews?.summary[p.id]} onOpen={() => setReviewsFor(p)} />}
-                    onPick={(values) => setPicked((current) => ({ ...current, [p.id]: values }))}
-                    onAdd={(id) => { const v = byId.get(id); if (v) add(v); }} onQty={setQty} />;
-                  const have = lines.find((l) => l.product.id === p.id)?.quantity || 0;
-                  return (
-                    <article key={p.id} className={s.product}>
-                      <Link href={productPath(p)} className={f.cardLink} aria-label={p.name} tabIndex={-1}>
-                        <div className={s.photo}>{photosOf(p)[0] ? <img src={photosOf(p)[0]} alt={p.name} loading="lazy" referrerPolicy="no-referrer" /> : <Icon name="item" size={32} />}</div>
-                      </Link>
-                      <div className={s.productBody}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'flex-start' }}>
-                          <Link href={productPath(p)} className={f.cardLink}><h2>{p.name}</h2></Link>
-                          <WishButton on={wish.includes(p.id)} name={p.name} onToggle={() => toggleWish(p.id)} />
-                        </div>
-                        <Rating summary={reviews?.summary[p.id]} onOpen={() => setReviewsFor(p)} />
-                        {p.bundle && <span className="badge">Kit of {p.bundle.items.reduce((n, x) => n + Number(x.quantity), 0)}</span>}
-                        {p.description && <p>{p.description.length > 140 ? `${p.description.slice(0, 137)}...` : p.description}</p>}
-                        <StockNote available={p.available} offer={p.offer} />
-                        <div className={s.productFoot}>
-                          <PriceTag price={p.price} offer={p.offer} currency={cur} />
-                          {have > 0 ? (
-                            <Qty name={p.name} have={have} max={p.available} onQty={(q) => setQty(p.id, q)} />
-                          ) : (
-                            <button type="button" className="primary" disabled={p.available <= 0} onClick={() => add(p)}>{buyLabel(p.offer, have)}</button>
-                          )}
-                        </div>
-                        {p.available <= 0 && <NotifyMe slug={slug} itemId={p.id} name={p.name} />}
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
+            {collection || !homeSections ? renderProducts() : (
+              <ShopSections sections={homeSections} money={(n) => amount(n, cur)} productsBlock={renderProducts()}
+                onShop={() => document.getElementById('all-products')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                onAdd={(id) => { const hit = products.find((x) => x.id === id); if (!hit) return; if (hit.variants?.length) router.push(productPath(hit)); else add(hit); }}
+                products={products.map((x) => ({ id: x.id, name: x.name, price: Number(x.price), photo: photosOf(x)[0] || null, photo2: photosOf(x)[1] || null, href: productPath(x), was: x.offer?.was ?? null, available: x.available }))}
+                collections={liveCollections.map((c) => {
+                  const inside = products.filter((x) => (x.collections || []).includes(c.id));
+                  return { id: c.id, name: c.name, href: `${base}/c/${c.slug}`, photo: inside.map((x) => photosOf(x)[0]).find(Boolean) || null, count: inside.length };
+                })} />
             )}
           </>
         )}

@@ -1,10 +1,13 @@
 import Link from 'next/link';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import Icon from '@/components/Icon';
+import MediaPicker from '@/components/MediaPicker';
+import SectionsEditor from '@/components/SectionsEditor';
+import ShopSections, { ShopSection, defaultSections } from '@/components/ShopSections';
 import ShopNav, { amount } from '@/components/ShopNav';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -22,7 +25,7 @@ export default function ShopThemePage() {
   return <AppShell><ThemeApp /></AppShell>;
 }
 
-type Form = Required<Omit<ShopTheme, 'announcement' | 'logo_url' | 'preset'>> & { announcement: string; logo_url: string; preset: string };
+type Form = Required<Omit<ShopTheme, 'announcement' | 'logo_url' | 'preset'>> & { announcement: string; logo_url: string; preset: string; sections: ShopSection[] };
 
 const toForm = (t: any): Form => ({
   preset: t.preset || 'clean',
@@ -36,10 +39,11 @@ const toForm = (t: any): Form => ({
   cards: t.cards || 'framed',
   photo: t.photo || 'landscape',
   announcement: t.announcement || '',
-  logo_url: t.logo_url || ''
+  logo_url: t.logo_url || '',
+  sections: Array.isArray(t.sections) && t.sections.length ? t.sections : defaultSections(t.shop_name || 'Our shop', t.about)
 });
 
-const same = (a: Form, b: Form) => (Object.keys(a) as (keyof Form)[]).every((k) => String(a[k] ?? '') === String(b[k] ?? ''));
+const same = (a: Form, b: Form) => JSON.stringify(a) === JSON.stringify(b);
 
 function ThemeApp() {
   const account = useAccount();
@@ -51,6 +55,11 @@ function ThemeApp() {
   const [currency, setCurrency] = useState<string | undefined>();
   const [device, setDevice] = useState<'desktop' | 'phone'>('desktop');
   const [browsing, setBrowsing] = useState(false);
+  const [allProducts, setAllProducts] = useState<any[]>([]);
+  // Undo and redo: snapshots of the whole theme; quick typing in one field counts as one step
+  const [past, setPast] = useState<Form[]>([]);
+  const [future, setFuture] = useState<Form[]>([]);
+  const lastPush = useRef(0);
   const [error, setError] = useState('');
   const [problem, setProblem] = useState('');
   const { busy, run } = useSubmit();
@@ -64,7 +73,10 @@ function ThemeApp() {
       setSaved(toForm(theme));
       setForm(toForm(theme));
       const online = (items || []).filter((i: any) => !i.variant_of && i.online);
-      setProducts((online.length ? online : (items || []).filter((i: any) => !i.variant_of)).slice(0, 6));
+      setProducts((online.length ? online : (items || []).filter((i: any) => !i.variant_of)).slice(0, 8));
+      setAllProducts((items || []).filter((i: any) => !i.variant_of));
+      setPast([]);
+      setFuture([]);
       setCurrency(config?.settings?.currency);
       setError('');
     } catch (err: any) {
@@ -82,10 +94,43 @@ function ThemeApp() {
     return () => window.removeEventListener('beforeunload', warn);
   }, [dirty]);
 
-  const set = <K extends keyof Form>(key: K, value: Form[K]) => setForm((f) => ({ ...f, [key]: value, preset: key === 'announcement' || key === 'logo_url' ? f.preset : 'custom' }));
+  // Every change goes through here so it can be undone
+  const change = (next: (f: Form) => Form, coalesce = false) => setForm((f) => {
+    const now = Date.now();
+    if (!coalesce || now - lastPush.current > 800) setPast((p) => [...p.slice(-49), f]);
+    lastPush.current = now;
+    setFuture([]);
+    return next(f);
+  });
+  const undo = () => {
+    if (!past.length || !form) return;
+    setFuture((x) => [form, ...x].slice(0, 50));
+    setForm(past[past.length - 1]);
+    setPast((p) => p.slice(0, -1));
+  };
+  const redo = () => {
+    if (!future.length || !form) return;
+    setPast((p) => [...p, form].slice(-50));
+    setForm(future[0]);
+    setFuture((x) => x.slice(1));
+  };
+  // Ctrl/Cmd+Z and Ctrl/Cmd+Shift+Z (or Ctrl+Y), except while typing in a field
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement;
+      if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable)) return;
+      if (!(e.ctrlKey || e.metaKey)) return;
+      const k = e.key.toLowerCase();
+      if (k === 'z' && !e.shiftKey) { e.preventDefault(); undo(); }
+      else if ((k === 'z' && e.shiftKey) || k === 'y') { e.preventDefault(); redo(); }
+    };
+    window.addEventListener('keydown', key);
+    return () => window.removeEventListener('keydown', key);
+  });
+  const set = <K extends keyof Form>(key: K, value: Form[K]) => change((f) => ({ ...f, [key]: value, preset: key === 'announcement' || key === 'logo_url' || key === 'sections' ? f.preset : 'custom' }), typeof value === 'string');
   const usePreset = (key: string) => {
     const p = LIBRARY.find((x) => x.key === key);
-    if (p) setForm((f) => ({ ...f, ...(p.theme as any), preset: key }));
+    if (p) change((f) => ({ ...f, ...(p.theme as any), preset: key }));
   };
   const current = LIBRARY.find((x) => x.key === form?.preset);
   const quick = useMemo(() => {
@@ -101,6 +146,8 @@ function ThemeApp() {
       setData(result);
       setSaved(toForm(result));
       setForm(toForm(result));
+      setPast([]);
+      setFuture([]);
       toast.success('Theme saved', { detail: 'Your online shop shows it now' });
     } catch (err: any) {
       setProblem(err.message);
@@ -162,6 +209,12 @@ function ThemeApp() {
             </div>
           </section>
 
+          <section className="card" aria-labelledby="th-sections">
+            <h2 id="th-sections" className={s.title}>Home page sections <span className="muted small">{form.sections.length}/15 · drag to reorder</span></h2>
+            <SectionsEditor sections={form.sections} products={allProducts} shopName={data.shop_name} tenantId={data.tenant_id || account?.tenantId}
+              onChange={(next) => change((f) => ({ ...f, sections: next }), true)} />
+          </section>
+
           <section className="card" aria-labelledby="th-brand">
             <h2 id="th-brand" className={s.title}>Brand</h2>
             <div className={s.fieldStack}>
@@ -174,6 +227,7 @@ function ThemeApp() {
                 </span>
                 <span className="muted small">Leave empty to show your first letter.</span>
               </label>
+              <MediaPicker tenantId={data.tenant_id || account?.tenantId} value={form.logo_url ? [form.logo_url] : []} max={1} folder="brand" onChange={(urls) => set('logo_url', urls[0] || '')} />
               <ColorInput label="Brand colour" hint="Buttons, links and the announcement bar" value={form.brand_color} onChange={(v) => set('brand_color', v)} />
             </div>
           </section>
@@ -220,6 +274,10 @@ function ThemeApp() {
         <div className={s.previewPane}>
           <div className={s.previewBar}>
             <span className="small muted">Preview {products.length ? `with your ${products.some((p) => p.online) ? 'online ' : ''}products` : ''}</span>
+            <span className={s.undoBar}>
+              <button type="button" className="small" onClick={undo} disabled={!past.length || !canEdit} title="Undo (Ctrl+Z)">↶ Undo</button>
+              <button type="button" className="small" onClick={redo} disabled={!future.length || !canEdit} title="Redo (Ctrl+Shift+Z)">↷ Redo</button>
+            </span>
             <Segmented label="Preview size" size="sm" value={device} onChange={setDevice}
               options={[{ value: 'desktop', label: 'Desktop' }, { value: 'phone', label: 'Phone' }]} />
           </div>
@@ -237,7 +295,8 @@ function ThemeApp() {
         <div className={s.saveBar} role="region" aria-label="Unsaved changes">
           <span>Unsaved changes</span>
           <div>
-            <button type="button" onClick={() => { setForm(saved); setProblem(''); }} disabled={busy}>Discard</button>
+            <button type="button" onClick={undo} disabled={busy || !past.length}>Undo</button>
+            <button type="button" onClick={() => { change(() => saved); setProblem(''); }} disabled={busy}>Discard</button>
             <button type="button" className="primary" onClick={save} disabled={busy || !valid}>{busy ? 'Saving…' : 'Save theme'}</button>
           </div>
         </div>
@@ -269,7 +328,7 @@ function Contrast({ label, ratio, need }: { label: string; ratio: number; need: 
   );
 }
 
-function Preview({ form, shopName, about, products, currency, phone }: { form: Form; shopName: string; about?: string; products: any[]; currency?: string; phone: boolean }) {
+function Preview({ form, shopName, products, currency, phone }: { form: Form; shopName: string; about?: string; products: any[]; currency?: string; phone: boolean }) {
   const style = useMemo(() => ({ ...themeStyle(form, form.brand_color), minHeight: 0 }), [form]);
   const letter = (shopName || 'S').trim().charAt(0).toUpperCase();
   const list = products.length ? products : [{ item_id: 'a', name: 'Your product' }, { item_id: 'b', name: 'Another product' }, { item_id: 'c', name: 'One more' }];
@@ -288,11 +347,10 @@ function Preview({ form, shopName, about, products, currency, phone }: { form: F
         </div>
       </header>
       <main className={s.storeMain}>
-        <div className={s.storeIntro}>
-          <h1>{shopName}</h1>
-          {about && <p>{about}</p>}
-          <p className="muted small">Free shipping on bigger orders.</p>
-        </div>
+        <ShopSections sections={form.sections} money={(n) => amount(n, currency)} onShop={() => undefined}
+          products={list.map((p: any) => ({ id: p.item_id, name: p.name, price: Number(p.price) > 0 ? Number(p.price) : 24, photo: p.photo_url || null, href: '#', available: 1 }))}
+          collections={[]}
+          productsBlock={
         <div className={s.products} style={phone ? { gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 } : undefined}>
           {list.map((p) => (
             <article key={p.item_id} className={s.product}>
@@ -306,7 +364,7 @@ function Preview({ form, shopName, about, products, currency, phone }: { form: F
               </div>
             </article>
           ))}
-        </div>
+        </div>} />
       </main>
     </div>
   );

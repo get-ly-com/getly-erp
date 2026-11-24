@@ -333,3 +333,58 @@ p.goodDot::before { content: ''; display: inline-block; width: 8px; height: 8px;
 .miniGrid i { border-radius: 3px; }
 .libFilters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: var(--s-3); }
 .libFilters input[type="search"] { flex: 1 1 200px; min-width: 0; }
+
+/* Sections editor (Theme page) */
+.secList { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.secList > li { border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); }
+.secDragging { opacity: 0.45; }
+.secRow { display: flex; align-items: center; gap: 6px; padding: 4px 6px; }
+.grip { cursor: grab; color: var(--faint); font-size: 12px; letter-spacing: -2px; padding: 0 4px; user-select: none; }
+.secName { all: unset; flex: 1; min-width: 0; cursor: pointer; display: grid; padding: 6px 2px; }
+.secName:focus-visible { box-shadow: var(--ring); border-radius: var(--r-xs); }
+.secName strong { font-size: var(--text-sm); font-weight: 600; }
+.secName small { color: var(--muted); font-size: var(--text-xs); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.secTools { display: flex; gap: 2px; }
+.secTools button { min-width: 30px; padding: 0 6px; }
+.secFields { display: grid; gap: 10px; padding: 4px 12px 12px; border-top: 1px solid var(--border); padding-top: 12px; }
+.secAdd { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.secAdd > button:last-child { grid-column: 1 / -1; }
+.secAdd .choiceCard { text-align: left; color: var(--text); }
+.faqEdit { display: grid; gap: 4px; padding-bottom: 8px; border-bottom: 1px dashed var(--border); }
+.faqEdit button { justify-self: start; }
+.undoBar { display: flex; gap: 4px; }
+
+/* Photo picker */
+.media { display: grid; gap: 8px; }
+.mediaGrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 8px; }
+.mediaGrid li { position: relative; aspect-ratio: 1; border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--border); background: var(--sunken); cursor: grab; }
+.mediaGrid li.mediaMain { grid-column: span 2; grid-row: span 2; }
+.mediaGrid img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mediaBadge { position: absolute; top: 6px; left: 6px; padding: 2px 7px; border-radius: 999px; background: var(--text); color: var(--bg); font-size: 11px; font-weight: 650; }
+.mediaTools { position: absolute; right: 4px; bottom: 4px; display: flex; gap: 4px; opacity: 0; transition: opacity 120ms ease; }
+.mediaGrid li:hover .mediaTools, .mediaGrid li:focus-within .mediaTools { opacity: 1; }
+.mediaTools button { min-height: 26px; padding: 0 7px; background: var(--surface); }
+@media (hover: none) { .mediaTools { opacity: 1; } }
+.drop { display: grid; gap: 4px; place-items: center; text-align: center; padding: 22px 14px; border: 2px dashed var(--border-strong); border-radius: var(--r-md); background: var(--surface-2, var(--surface)); cursor: pointer; }
+.drop:hover, .dropOver { border-color: var(--text); background: var(--hover); }
+.drop:focus-visible { box-shadow: var(--ring); }
+.drop strong { font-size: var(--text-sm); }
+.drop small { color: var(--muted); font-size: var(--text-xs); }
+
+/* Product editor: price and stock */
+.priceRow { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; align-items: end; }
+.stockNow { font-size: var(--text-2xl, 24px); font-weight: 650; font-variant-numeric: tabular-nums; }
+.margin { font-size: var(--text-xs); color: var(--muted); }
+
+/* Saved views */
+.views { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: var(--s-2); }
+.viewChip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 6px 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: var(--text-sm); min-height: 30px; }
+.viewChip[aria-pressed="true"] { border-color: var(--text); background: var(--text); color: var(--bg); }
+.viewChip button { all: unset; cursor: pointer; padding: 0 4px; opacity: 0.6; }
+.viewChip > button:first-child { opacity: 1; padding: 0; }
+
+/* Storefront product cards: gentle zoom and second photo on hover */
+.store .product .photo { position: relative; }
+.store .product .photo img { transition: transform 400ms ease, opacity 300ms ease; }
+.store .product:hover .photo img:first-child { transform: scale(1.04); }
+@media (prefers-reduced-motion: reduce) { .store .product .photo img { transition: none; } .store .product:hover .photo img:first-child { transform: none; } }

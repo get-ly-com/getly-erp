@@ -42,6 +42,19 @@ let cached: { userId: string; me: Me; at: number } | null = null;
 // Moving between pages is a client-side change, so the account checked moments ago is still
 // right. It is asked again quietly once this old (the database checks every call regardless).
 const RECHECK_AFTER = 60_000;
+// A full page load (a refresh, a link opened in a new tab) draws the shell at once from the account this tab
+// saw last, then checks it quietly. Per tab only (sessionStorage), cleared on sign-out or a different person.
+const ME_KEY = 'getly:me';
+const saveCached = () => { try { if (cached) sessionStorage.setItem(ME_KEY, JSON.stringify({ userId: cached.userId, me: cached.me })); } catch { /* blocked storage: no fast start */ } };
+const clearCached = () => { clearCached(); try { sessionStorage.removeItem(ME_KEY); } catch { /* nothing to clear */ } };
+const restoreCached = () => {
+  if (cached) return;
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(ME_KEY) || 'null');
+    // Only for the same company this tab is opening (switching company reloads the page)
+    if (saved?.userId && saved?.me?.tenant && (!savedCompanyId() || saved.me.tenant.id === savedCompanyId())) cached = { userId: saved.userId, me: saved.me, at: 0 };
+  } catch { /* unreadable: load normally */ }
+};
 
 // The sidebar is drawn again on every page, so where it was scrolled is kept here
 let sidebarScroll = 0;
@@ -86,6 +99,12 @@ export default function AppShell({ children }: { children: ReactNode }) {
   const router = useRouter();
   useLanguage();
   const [me, setMe] = useState<Me | null>(() => cached?.me || null);
+  // Before the first paint (so the skeleton never flashes), but after hydration so server and client agree
+  useLayoutEffect(() => {
+    if (me) return;
+    restoreCached();
+    if (cached?.me) setMe(cached.me);
+  }, []);
   const [error, setError] = useState('');
   const [collapsed, setCollapsed] = useState(false);
   const [drawer, setDrawer] = useState(false);
@@ -107,12 +126,12 @@ export default function AppShell({ children }: { children: ReactNode }) {
       const { data } = await getSupabase().auth.getSession().finally(() => clearTimeout(stall));
       try { sessionStorage.removeItem('getly:boot-retry'); } catch {}
       if (!data.session) {
-        cached = null;
+        clearCached();
         return router.replace(`/login?next=${encodeURIComponent(router.asPath)}`);
       }
       // Never show one person's account to another who signed in on the same tab
       if (cached && cached.userId !== data.session.user.id) {
-        cached = null;
+        clearCached();
         setMe(null);
       }
 
@@ -122,21 +141,22 @@ export default function AppShell({ children }: { children: ReactNode }) {
       try {
         const account = await boot(savedCompanyId()) as Me;
         if (!account.tenant) {
-          cached = null;
+          clearCached();
           return router.replace('/onboarding');
         }
         rememberCompany(account.tenant.id);
         // Two-factor: a sign-in that still owes its code, or a company that asks everyone for one,
         // goes to /mfa (outside the shell, so it is always reachable and nobody is locked out)
         if (await needsTwoFactor(account.tenant.id)) {
-          cached = null;
+          clearCached();
           return router.replace(`/mfa?next=${encodeURIComponent(router.asPath)}${twoFactorReason}`);
         }
         cached = { userId: data.session.user.id, me: account, at: Date.now() };
+        saveCached();
         setMe(account);
       } catch (err: any) {
         if (err.status === 401) {
-          cached = null;
+          clearCached();
           return router.replace('/login');
         }
         // A failed quiet check leaves the page that is already shown
@@ -203,14 +223,14 @@ export default function AppShell({ children }: { children: ReactNode }) {
     if (!me) return;
     getSupabase().schema('integrations').rpc('sso_session_ok').then(async ({ data, error }) => {
       if (error || data !== false) return;
-      cached = null;
+      clearCached();
       await getSupabase().auth.signOut();
       router.replace('/login?sso_required=1');
     });
   }, [Boolean(me)]);
 
   const signOut = async () => {
-    cached = null;
+    clearCached();
     await getSupabase().auth.signOut();
     router.replace('/login');
   };

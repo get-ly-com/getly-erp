@@ -5,6 +5,8 @@ import { useSelection } from '@/components/BulkBar';
 import Drawer from '@/components/Drawer';
 import ErrorNotice from '@/components/ErrorNotice';
 import Icon from '@/components/Icon';
+import MediaPicker from '@/components/MediaPicker';
+import SavedViews, { downloadCsv } from '@/components/ShopViews';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
 import ShopNav, { amount } from '@/components/ShopNav';
@@ -83,6 +85,10 @@ function ProductsApp() {
   });
 
   const cur = settings?.settings?.currency;
+  const exportCsv = () => downloadCsv(`products-${new Date().toISOString().slice(0, 10)}.csv`,
+    ['Name', 'SKU', 'Barcode', 'Price', 'In stock', 'Unit', 'Online', 'Sold in 30 days', 'Variants', 'Season', 'Photo'],
+    sorted.map((r) => [r.name, r.sku, r.barcode, r.variant_count > 0 ? r.variant_min_price : r.price, r.variant_count > 0 ? r.variant_stock : r.quantity, r.unit,
+      r.online ? 'Yes' : 'No', r.sold_30, r.variant_count || 0, r.season, r.photo_url]));
   const online = products.filter((row) => row.online).length;
   const fixCount = products.filter(needsFix).length;
   const filtered = filter !== 'all' || !!season || !!search.trim();
@@ -104,7 +110,10 @@ function ProductsApp() {
         <h1>Products</h1>
         <p className="muted">Everything in Inventory can be sold at the register. Choose which items your online shop shows.</p>
       </div>
-      <Link href="/dashboard/inventory" className="button">Add items in Inventory</Link>
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+        <button type="button" className="always" disabled={!rows?.length} onClick={exportCsv}>Export CSV</button>
+        <Link href="/dashboard/inventory" className="button">Add items in Inventory</Link>
+      </div>
     </div>
   );
   if (error) return <div className="stack"><ShopNav />{head}<ErrorNotice title="Products didn’t load" message={error} onRetry={load} /></div>;
@@ -119,6 +128,8 @@ function ProductsApp() {
         <div className="card"><EmptyState icon="inventory" title="No items yet" line="Add the things you sell in Inventory, with a price, and they show up here." action={{ label: 'Go to Inventory', href: '/dashboard/inventory' }} /></div>
       ) : (
         <div className="card">
+          <SavedViews list="shop-products" canSave current={{ filter, season, search, sort }}
+            onApply={(v: any) => { setFilter(v.filter || 'all'); setSeason(v.season || ''); setSearch(v.search || ''); setSort(v.sort || { key: '', dir: 1 }); }} />
           <div className={s.filterBar}>
             <div className={s.segScroll}>
               <Segmented label="Show" value={filter} onChange={setFilter}
@@ -222,10 +233,16 @@ function ProductForm({ product, taxRates, currency, onClose, onSaved, onVariants
   const [error, setError] = useState('');
   const { busy, run } = useSubmit();
   const set = (key: string, value: any) => setForm((current) => ({ ...current, [key]: value }));
+  const account = useAccount();
+  // Price and stock live on the Inventory item; changed here, they post to Inventory (and the books) on save
+  const [price0] = useState(String(Number(product.price) || ''));
+  const [newPrice, setNewPrice] = useState(String(Number(product.price) || ''));
+  const [stockChange, setStockChange] = useState('');
+  const [stockReason, setStockReason] = useState('');
 
   const hasVariants = product.variant_count > 0;
-  const price = hasVariants ? Number(product.variant_min_price) : Number(product.price);
-  const stock = hasVariants ? Number(product.variant_stock) : Number(product.quantity);
+  const price = hasVariants ? Number(product.variant_min_price) : Number(newPrice || 0);
+  const stock = (hasVariants ? Number(product.variant_stock) : Number(product.quantity)) + (hasVariants ? 0 : Number(stockChange) || 0);
   const https = (u: string) => /^https:\/\/\S+$/.test(u.trim());
   const extra = page.images.split('\n').map((x) => x.trim()).filter(Boolean);
   const slugShown = page.slug.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
@@ -234,7 +251,7 @@ function ProductForm({ product, taxRates, currency, onClose, onSaved, onVariants
     { ok: price > 0, label: price > 0 ? `Has a price (${amount(price, currency)})` : 'Needs a price in Inventory' },
     { ok: stock > 0, label: stock > 0 ? `In stock (${stock})` : 'Out of stock' },
     { ok: https(form.photo_url), label: 'Has a main photo' },
-    { ok: extra.length >= 2, label: 'Has 2 or more extra photos' },
+    { ok: extra.length >= 2, label: 'Has 3 or more photos' },
     { ok: form.description.trim().length >= 80, label: 'Description of 80 characters or more' },
     { ok: !!page.seo_description.trim(), label: 'Search description written' },
     { ok: form.online, label: 'On sale online' }
@@ -245,11 +262,19 @@ function ProductForm({ product, taxRates, currency, onClose, onSaved, onVariants
     event.preventDefault();
     return run(async () => {
       try {
+        if (!hasVariants && newPrice !== price0) {
+          if (newPrice === '' || Number(newPrice) < 0) throw new Error('Enter a price of 0 or more');
+          await rpc('commerce', 'set_product_price', { p_item: product.item_id, p_price: Number(newPrice) });
+        }
         await rpc('commerce', 'save_product', {
           p_item: product.item_id,
           p_data: { online: form.online, photo_url: form.photo_url, description: form.description, sort: form.sort, season: form.season,
             no_tax: form.tax === 'none', tax_rate_id: form.tax === 'none' ? null : form.tax || null }
         });
+        const change = Math.trunc(Number(stockChange) || 0);
+        if (!hasVariants && change !== 0) {
+          await rpc('inventory', 'adjust_stock', { p_item: product.item_id, p_change: change, p_reason: stockReason.trim() || (change > 0 ? 'Stock added from the shop' : 'Stock removed from the shop') });
+        }
         await rpc('commerce', 'save_product_page', {
           p_item: product.item_id,
           p_data: { slug: page.slug, seo_title: page.seo_title, seo_description: page.seo_description, images: extra }
@@ -277,15 +302,27 @@ function ProductForm({ product, taxRates, currency, onClose, onSaved, onVariants
 
         <section className={s.editorSection} aria-labelledby="pf-media">
           <h3 id="pf-media">Photos</h3>
-          <div className={s.photoGrid}>
-            {https(form.photo_url) ? <img src={form.photo_url} alt="Main photo" /> : <span>Main photo</span>}
-            {extra.slice(0, 8).map((u) => (https(u) ? <img key={u} src={u} alt="" loading="lazy" /> : <span key={u}>Not https</span>))}
-          </div>
-          <label>Main photo link<input type="url" maxLength={500} pattern="https://.*" value={form.photo_url} onChange={(e) => set('photo_url', e.target.value)} placeholder="https://..." /></label>
-          <label>More photos<textarea rows={2} value={page.images} onChange={(e) => setP('images', e.target.value)} placeholder="One https:// link per line, up to 8" />
-            <span className="muted small">Shown on the product page after the main photo</span>
-          </label>
+          <MediaPicker tenantId={account?.tenantId || ''} max={9}
+            value={[form.photo_url, ...extra].filter(Boolean)}
+            onChange={(urls) => { set('photo_url', urls[0] || ''); setP('images', urls.slice(1).join('\n')); }} />
         </section>
+
+        {!hasVariants && (
+          <section className={s.editorSection} aria-labelledby="pf-price">
+            <h3 id="pf-price">Price and stock</h3>
+            <div className={s.priceRow}>
+              <label>Price ({currency || 'USD'})<input type="number" min="0" step="0.01" value={newPrice} onChange={(e) => setNewPrice(e.target.value)} /></label>
+              <div><span className="small muted">In stock now</span><div className={s.stockNow}>{Number(product.quantity)} <span className="small muted">{product.unit || ''}</span></div></div>
+              <label>Add or remove<input type="number" step="1" value={stockChange} onChange={(e) => setStockChange(e.target.value)} placeholder="e.g. 10 or -2" /></label>
+            </div>
+            {Number(stockChange) !== 0 && stockChange !== '' && (
+              <label>Reason<input maxLength={120} value={stockReason} onChange={(e) => setStockReason(e.target.value)} placeholder={Number(stockChange) > 0 ? 'e.g. New delivery' : 'e.g. Damaged'} />
+                <span className="muted small">Stock becomes {stock}. The change is recorded in Inventory with this reason.</span>
+              </label>
+            )}
+            <span className="muted small">Same item as in Inventory, so the register and invoices use the new price too.</span>
+          </section>
+        )}
 
         <section className={s.editorSection} aria-labelledby="pf-desc">
           <h3 id="pf-desc">Description</h3>
@@ -327,7 +364,7 @@ function ProductForm({ product, taxRates, currency, onClose, onSaved, onVariants
             </label>
             <div style={{ alignSelf: 'end' }}><button type="button" className="always" onClick={onVariants}>{hasVariants ? 'Edit variants' : 'Add sizes or colours'}</button></div>
           </div>
-          <p className="muted small" style={{ margin: 0 }}>Price, stock and barcode come from the item in <Link href="/dashboard/inventory">Inventory</Link>. Group products in <Link href="/dashboard/shop/collections">Collections</Link>.</p>
+          <p className="muted small" style={{ margin: 0 }}>Barcode, unit and cost stay in <Link href="/dashboard/inventory">Inventory</Link>. Group products in <Link href="/dashboard/shop/collections">Collections</Link>.</p>
         </section>
         <ErrorNotice message={error} />
       </form>

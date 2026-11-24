@@ -1,0 +1,181 @@
+import Link from 'next/link';
+import { ReactNode } from 'react';
+import s from '@/styles/shopSections.module.css';
+
+// Storefront home page sections (commerce.settings.theme.sections, migration 1506). The live shop and the
+// Theme editor preview both draw them with this one component, so what the owner sees is what shoppers get.
+
+export type SectionType = 'hero' | 'trust' | 'featured' | 'collections' | 'products' | 'text' | 'image_text' | 'faq';
+export type ShopSection = {
+  id: string;
+  type: SectionType;
+  title?: string;
+  text?: string;
+  button?: string;
+  image_url?: string;
+  align?: 'left' | 'center';
+  items?: string[];
+  product_ids?: string[];
+  faqs?: { q: string; a: string }[];
+};
+
+export const SECTION_TYPES: { type: SectionType; label: string; line: string }[] = [
+  { type: 'hero', label: 'Big welcome', line: 'A large photo or colour block with your headline and a button' },
+  { type: 'trust', label: 'Reasons to buy', line: 'Up to four short promises: delivery, returns, secure payment' },
+  { type: 'featured', label: 'Featured products', line: 'A row of products you pick, or your best ones' },
+  { type: 'collections', label: 'Collections', line: 'Picture cards for each collection' },
+  { type: 'products', label: 'All products', line: 'Search, collection filters and every product (always on)' },
+  { type: 'image_text', label: 'Photo with text', line: 'Tell your story next to a photo' },
+  { type: 'text', label: 'Text', line: 'A heading and a paragraph' },
+  { type: 'faq', label: 'Questions and answers', line: 'Answer what shoppers ask before they buy' }
+];
+
+let n = 0;
+export const newSectionId = () => `s${Date.now().toString(36)}${(n++).toString(36)}`;
+
+export const defaultSection = (type: SectionType, shopName = 'our shop'): ShopSection => {
+  const id = newSectionId();
+  switch (type) {
+    case 'hero': return { id, type, title: shopName, text: 'Fresh picks, fair prices and fast delivery.', button: 'Shop now', align: 'left' };
+    case 'trust': return { id, type, items: ['Fast delivery', 'Easy returns', 'Secure payment', 'Friendly support'] };
+    case 'featured': return { id, type, title: 'Best sellers', product_ids: [] };
+    case 'collections': return { id, type, title: 'Shop by collection' };
+    case 'products': return { id, type, title: 'All products' };
+    case 'image_text': return { id, type, title: 'Our story', text: 'Tell shoppers who you are, how you make things and why it matters.', button: 'See the products' };
+    case 'text': return { id, type, title: 'Why shop with us', text: 'Write a short paragraph that answers the question shoppers have in mind.' };
+    case 'faq': return { id, type, title: 'Questions', faqs: [{ q: 'How long does delivery take?', a: 'Most orders arrive in 2 to 4 working days.' }, { q: 'Can I return something?', a: 'Yes, within 30 days if it is unused.' }] };
+  }
+};
+
+// What a shop gets before it adds its own: a welcome and every product, like before sections existed
+export const defaultSections = (shopName: string, about?: string | null): ShopSection[] => [
+  { id: 'hero', type: 'hero', title: shopName, text: about || '', align: 'left' },
+  { id: 'products', type: 'products', title: 'All products' }
+];
+
+export type SectionProduct = { id: string; name: string; price: number; photo?: string | null; photo2?: string | null; href: string; was?: number | null; available?: number };
+export type SectionCollection = { id: string; name: string; href: string; photo?: string | null; count: number };
+
+export default function ShopSections({ sections, products, collections, money, productsBlock, onShop, onAdd }: {
+  sections: ShopSection[];
+  products: SectionProduct[];
+  collections: SectionCollection[];
+  money: (n: number) => string;
+  productsBlock: ReactNode; // the shop's own search, filters and product grid
+  onShop?: () => void;
+  onAdd?: (id: string) => void;
+}) {
+  return (
+    <>
+      {sections.map((sec) => {
+        switch (sec.type) {
+          case 'hero': return <Hero key={sec.id} sec={sec} onShop={onShop} />;
+          case 'trust': return <Trust key={sec.id} sec={sec} />;
+          case 'featured': return <Featured key={sec.id} sec={sec} products={products} money={money} onAdd={onAdd} />;
+          case 'collections': return collections.length ? <Collections key={sec.id} sec={sec} collections={collections} /> : null;
+          case 'products': return <section key={sec.id} id="all-products" className={s.block} aria-label={sec.title || 'All products'}>{sec.title && <h2 className={s.h2}>{sec.title}</h2>}{productsBlock}</section>;
+          case 'image_text': return <ImageText key={sec.id} sec={sec} onShop={onShop} />;
+          case 'text': return <section key={sec.id} className={`${s.block} ${s.text}`}>{sec.title && <h2 className={s.h2}>{sec.title}</h2>}{sec.text && <p>{sec.text}</p>}</section>;
+          case 'faq': return <Faq key={sec.id} sec={sec} />;
+          default: return null;
+        }
+      })}
+    </>
+  );
+}
+
+function Hero({ sec, onShop }: { sec: ShopSection; onShop?: () => void }) {
+  const img = sec.image_url && /^https:\/\//.test(sec.image_url) ? sec.image_url : '';
+  return (
+    <section className={`${s.hero} ${img ? s.heroImage : ''} ${sec.align === 'center' ? s.center : ''}`} style={img ? { backgroundImage: `linear-gradient(90deg, rgba(0,0,0,.62), rgba(0,0,0,.15)), url("${img.replace(/"/g, '')}")` } : undefined}>
+      <div className={s.heroIn}>
+        {sec.title && <h1>{sec.title}</h1>}
+        {sec.text && <p>{sec.text}</p>}
+        {sec.button && <button type="button" className="primary" onClick={onShop}>{sec.button}</button>}
+      </div>
+    </section>
+  );
+}
+
+function Trust({ sec }: { sec: ShopSection }) {
+  const items = (sec.items || []).filter(Boolean).slice(0, 4);
+  if (!items.length) return null;
+  return (
+    <ul className={s.trust} aria-label="Why shop here">
+      {items.map((t, i) => <li key={`${i}-${t}`}><span aria-hidden="true">{['✓', '↺', '🔒', '★'][i] || '✓'}</span>{t}</li>)}
+    </ul>
+  );
+}
+
+function Featured({ sec, products, money, onAdd }: { sec: ShopSection; products: SectionProduct[]; money: (n: number) => string; onAdd?: (id: string) => void }) {
+  const picked = (sec.product_ids || []).map((id) => products.find((p) => p.id === id)).filter(Boolean) as SectionProduct[];
+  const list = (picked.length ? picked : products.filter((p) => (p.available ?? 1) > 0)).slice(0, 8);
+  if (!list.length) return null;
+  return (
+    <section className={s.block} aria-label={sec.title || 'Featured'}>
+      {sec.title && <h2 className={s.h2}>{sec.title}</h2>}
+      <div className={s.rail}>
+        {list.map((p) => (
+          <article key={p.id} className={s.railCard}>
+            <Link href={p.href} className={s.railPhoto} aria-label={p.name}>
+              {p.photo ? <img src={p.photo} alt="" loading="lazy" referrerPolicy="no-referrer" /> : <span aria-hidden="true">{p.name.charAt(0)}</span>}
+              {p.photo2 && <img src={p.photo2} alt="" loading="lazy" referrerPolicy="no-referrer" className={s.second} />}
+              {p.was && p.was > p.price && <span className={s.sale}>Sale</span>}
+            </Link>
+            <Link href={p.href} className={s.railName}>{p.name}</Link>
+            <div className={s.railFoot}>
+              <span className={s.price}>{p.was && p.was > p.price && <s>{money(p.was)}</s>} {money(p.price)}</span>
+              {onAdd && (p.available ?? 1) > 0 && <button type="button" className="primary small" onClick={() => onAdd(p.id)} aria-label={`Add ${p.name} to cart`}>Add</button>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Collections({ sec, collections }: { sec: ShopSection; collections: SectionCollection[] }) {
+  return (
+    <section className={s.block} aria-label={sec.title || 'Collections'}>
+      {sec.title && <h2 className={s.h2}>{sec.title}</h2>}
+      <div className={s.colGrid}>
+        {collections.slice(0, 8).map((c) => (
+          <Link key={c.id} href={c.href} className={s.colCard}>
+            {c.photo ? <img src={c.photo} alt="" loading="lazy" referrerPolicy="no-referrer" /> : <span className={s.colBlank} aria-hidden="true" />}
+            <span className={s.colLabel}><strong>{c.name}</strong><small>{c.count} {c.count === 1 ? 'product' : 'products'} →</small></span>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function ImageText({ sec, onShop }: { sec: ShopSection; onShop?: () => void }) {
+  const img = sec.image_url && /^https:\/\//.test(sec.image_url) ? sec.image_url : '';
+  return (
+    <section className={`${s.block} ${s.split}`}>
+      <div className={s.splitPhoto}>{img ? <img src={img} alt="" loading="lazy" referrerPolicy="no-referrer" /> : <span aria-hidden="true" />}</div>
+      <div className={s.splitText}>
+        {sec.title && <h2 className={s.h2}>{sec.title}</h2>}
+        {sec.text && <p>{sec.text}</p>}
+        {sec.button && <button type="button" onClick={onShop}>{sec.button}</button>}
+      </div>
+    </section>
+  );
+}
+
+function Faq({ sec }: { sec: ShopSection }) {
+  const faqs = (sec.faqs || []).filter((f) => f.q && f.a).slice(0, 12);
+  if (!faqs.length) return null;
+  return (
+    <section className={`${s.block} ${s.faq}`}>
+      {sec.title && <h2 className={s.h2}>{sec.title}</h2>}
+      {faqs.map((f, i) => (
+        <details key={`${i}-${f.q}`}>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </section>
+  );
+}
