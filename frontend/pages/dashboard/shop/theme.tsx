@@ -218,16 +218,13 @@ function ThemeApp() {
           <section className="card" aria-labelledby="th-brand">
             <h2 id="th-brand" className={s.title}>Brand</h2>
             <div className={s.fieldStack}>
-              <label>Logo
-                <span className={s.logoRow}>
-                  {form.logo_url && /^https:\/\//.test(form.logo_url)
-                    ? <img src={form.logo_url} alt="" className={s.logoThumb} />
-                    : <span className={s.logoThumb} style={{ background: form.brand_color, color: onColor(form.brand_color) }}>{(data.shop_name || 'S').trim().charAt(0).toUpperCase()}</span>}
-                  <input type="url" maxLength={500} placeholder="https://… link to a square image" value={form.logo_url} onChange={(e) => set('logo_url', e.target.value)} />
+              <div>
+                <span className="small" style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6, fontWeight: 500 }}>
+                  Logo {!form.logo_url && <span className={s.logoThumb} style={{ width: 24, height: 24, fontSize: 12, background: form.brand_color, color: onColor(form.brand_color) }}>{(data.shop_name || 'S').trim().charAt(0).toUpperCase()}</span>}
+                  <span className="muted" style={{ fontWeight: 400 }}>{form.logo_url ? 'A square image works best' : 'None yet, so your first letter shows'}</span>
                 </span>
-                <span className="muted small">Leave empty to show your first letter.</span>
-              </label>
               <MediaPicker tenantId={data.tenant_id || account?.tenantId} value={form.logo_url ? [form.logo_url] : []} max={1} folder="brand" onChange={(urls) => set('logo_url', urls[0] || '')} />
+              </div>
               <ColorInput label="Brand colour" hint="Buttons, links and the announcement bar" value={form.brand_color} onChange={(v) => set('brand_color', v)} />
             </div>
           </section>

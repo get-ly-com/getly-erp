@@ -333,7 +333,7 @@ function ProductForm({ product, taxRates, currency, onClose, onSaved, onVariants
         <section className={s.editorSection} aria-labelledby="pf-seo">
           <h3 id="pf-seo">Search engine listing</h3>
           <div className={s.serp} aria-label="How it may look in search results">
-            <cite>{typeof window === 'undefined' ? '' : window.location.host}{shopSlug ? `/shop/${shopSlug}/p/${slugShown || '…'}` : ''}</cite>
+            <cite>{shopSlug ? `get-ly.com/store/${shopSlug}/p/${slugShown || '…'}` : 'get-ly.com/store/…'}</cite>
             <strong>{(page.seo_title || product.name).slice(0, 70)}</strong>
             <span>{(page.seo_description || form.description || 'Add a search description so shoppers know what they will find.').slice(0, 160)}</span>
           </div>
