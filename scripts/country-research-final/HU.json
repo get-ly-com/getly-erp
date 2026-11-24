@@ -1,0 +1,62 @@
+{
+  "country": "Hungary",
+  "country_code": "HU",
+  "tax_data": {
+    "vat": {
+      "rate_standard": "27%",
+      "rate_reduced": ["18%", "5%"],
+      "note": "27% is currently the highest VAT rate among all EU member states",
+      "confidence": "high",
+      "source": "PwC Worldwide Tax Summaries; VAT Update"
+    },
+    "cit": {
+      "rate_standard": "9%",
+      "rate_kiva_micro": "Cannot be combined with standard CIT or social security tax",
+      "monthly_advance_threshold_increased": "From HUF 5M to HUF 20M (effective 1 January 2026)",
+      "confidence": "high",
+      "source": "PwC Investing in Hungary 2026, CMS Law"
+    },
+    "payroll_tax": {
+      "employer_social_contribution_tax": "13%",
+      "employee_social_security": "18.5%",
+      "employee_personal_income_tax": "15%",
+      "confidence": "high",
+      "source": "MGI Doing Business Guide Hungary 2025, PwC"
+    },
+    "withholding_tax": {
+      "business_entities_outbound": "0%",
+      "notes": "No withholding tax on outbound payments to foreign business entities",
+      "individuals_dividends": "15%",
+      "individuals_interest_royalties": "Typically covered under standard withholding",
+      "confidence": "high",
+      "source": "PwC Worldwide Tax Summaries, Healy Consultants"
+    },
+    "e_invoicing": {
+      "e_receipt_system": "Launched 1 July 2025",
+      "confidence": "high",
+      "source": "CMS Law, VAT Update"
+    },
+    "threshold": {
+      "vat_exemption_small_business": "HUF 12M increased to HUF 18M (2025); planned increase to HUF 24M by 2028",
+      "monthly_advance_trigger": "HUF 20M (effective 1 January 2026)",
+      "confidence": "high",
+      "source": "CMS Law, VATupdate"
+    },
+    "reverse_charge": {
+      "applicable": true,
+      "scope": "Services supplied by non-established businesses to Hungarian businesses fall under reverse charge",
+      "domestic_examples": "Passenger transport, admission to cultural attractions, restaurant services",
+      "confidence": "medium",
+      "source": "VATcalc, Röedl consulting"
+    },
+    "filing_frequency": {
+      "cit_return_and_final_payment": "Due last day of fifth month after financial year-end (31 May for calendar-year)",
+      "cit_advance_payments": "Quarterly or monthly",
+      "vat": "Monthly (default)",
+      "confidence": "high",
+      "source": "PwC Worldwide Tax Summaries"
+    }
+  },
+  "last_updated": "2026-11-16",
+  "research_notes": "Hungary is an EU member with the highest VAT rate (27%) in the EU. CIT is 9% (or KIVA micro-tax regime alternative). Strong employer and employee social contributions. No WHT on payments to foreign business entities. E-receipt system launched 1 July 2025. Monthly VAT filings; CIT due 31 May for calendar-year taxpayers. VAT small-business threshold increased to HUF 18M effective 2025."
+}

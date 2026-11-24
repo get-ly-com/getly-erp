@@ -1,0 +1,78 @@
+{
+ "country": "ER",
+ "taxes": [
+  {
+   "code": "ST",
+   "kind": "sales_tax",
+   "name": "Sales / general service tax",
+   "rates": [
+    {
+     "from": null,
+     "rate": 5,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 12,
+     "category": "higher"
+    }
+   ],
+   "filing_frequency": null,
+   "reverse_charge_b2b": null,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": 30,
+  "note": "30% profit tax plus 4% municipal tax (34% combined per Healy); petroleum 35%. Secondary sources only.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "Progressive 2% to 30% of salary (Lloyds Bank Trade, July 2026). Brackets not confirmed.",
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "No social security system introduced (per Lloyds Bank Trade and Healy); 4% municipal tax on pay reported by Healy",
+    "employee_pct": null,
+    "employer_pct": null
+   }
+  ]
+ },
+ "withholding": [
+  {
+   "service": "Dividends",
+   "rate": 0,
+   "note": "No WHT on dividends"
+  },
+  {
+   "service": "Interest to non-residents",
+   "rate": 10,
+   "note": ""
+  },
+  {
+   "service": "Royalties to non-residents",
+   "rate": 10,
+   "note": "5% when paid to mining companies"
+  },
+  {
+   "service": "Management/technical fees to non-residents",
+   "rate": 10,
+   "note": "Healy only"
+  }
+ ],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://www.lloydsbanktrade.com/en/market-potential/eritrea/investing (updated July 2026: CIT 30% + 4% municipal, service tax 5-12%, PIT 2-30%, no social security system, WHT div 0/int 10/roy 5-10; read 2026-11-21)",
+  "https://www.healyconsultants.com/eritrea-company-registration/accounting-legal/ (CIT 34% = 30%+4%, petroleum 35%, service tax 5-12%, no VAT, no social security, WHT 10%, fiscal year Jan-Dec; read 2026-11-21)",
+  "https://faolex.fao.org/docs/pdf/eri204635.pdf (Investment Proclamation 59/1994: corporate profit 25-35%, historical only; read 2026-11-21)"
+ ],
+ "verify_notes": "No official Inland Revenue Department source reachable; all figures from secondary business portals. Sales tax shown as 5% standard / 12% higher but exact goods/services split not confirmed (TaxAtlas snippet says 4%/10%, not opened). Absence of social security system is secondary-sourced. CIT stored as 30% (national); municipal 4% noted.",
+ "confidence": "medium"
+}

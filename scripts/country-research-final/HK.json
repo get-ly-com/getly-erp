@@ -1,0 +1,58 @@
+{
+  "country": "Hong Kong",
+  "country_code": "HK",
+  "tax_data": {
+    "vat": {
+      "rate": "Not Applicable",
+      "standard_rate_applies": false,
+      "notes": "Hong Kong has no VAT or GST",
+      "confidence": "high",
+      "source": "PwC Worldwide Tax Summaries (reviewed 22 July 2026)"
+    },
+    "cit": {
+      "rate_corporations": "16.5%",
+      "rate_unincorporated": "15%",
+      "confidence": "high",
+      "source": "PwC Worldwide Tax Summaries"
+    },
+    "payroll_tax": {
+      "employer_contributions": "Mandatory Provident Fund (MPF)",
+      "notes": "Employer must contribute to employee MPF. No standard payroll income tax (employees pay salaries tax)",
+      "confidence": "medium",
+      "source": "PwC (general knowledge)"
+    },
+    "withholding_tax": {
+      "dividends_residents": "0%",
+      "dividends_non_residents": "0%",
+      "interest_residents": "0%",
+      "interest_non_residents": "0%",
+      "royalties_residents": "0%",
+      "royalties_non_residents": "2.475% to 4.95%",
+      "confidence": "high",
+      "source": "PwC Worldwide Tax Summaries"
+    },
+    "e_invoicing": {
+      "required": false,
+      "confidence": "high",
+      "notes": "No e-invoicing mandate found; e-filing of profits tax returns begins for 2025/26 assessment year for MNE group entities"
+    },
+    "threshold": {
+      "notes": "No VAT registration threshold (no VAT exists). Corporate tax applies to all entities with Hong Kong sourced income",
+      "confidence": "high"
+    },
+    "reverse_charge": {
+      "applicable": "Not applicable",
+      "notes": "Reverse charge mechanisms do not apply (no VAT system)",
+      "confidence": "high"
+    },
+    "filing_frequency": {
+      "corporate_return": "Annual",
+      "corporate_return_deadline": "Usually within 1 month of issue (15 August for 31 Dec year-end, after extension)",
+      "provisional_tax": "2 instalments (November and January)",
+      "confidence": "high",
+      "source": "PwC Worldwide Tax Summaries"
+    }
+  },
+  "last_updated": "2026-11-16",
+  "research_notes": "Hong Kong has no VAT/GST system. Corporate profits tax rate is 16.5% for corporations. No withholding tax on dividends, interest for residents; royalties only at 2.475-4.95% for non-residents. Pillar Two minimum tax (15% QDMTT) approved December 2024, effective 1 January 2025."
+}

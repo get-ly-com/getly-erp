@@ -1,0 +1,38 @@
+P = dict(
+    short='computer', Short='Computer', things='computers', Things='Computers',
+    inv_check='machine counts, specs or serial lists', work='builds',
+    floor='the build room', ref='serial number', job='rollout',
+    agreement='computer supply agreement', renew_items='standard specs, volumes or support terms',
+    team='from the build benches to the imaging room',
+    reviewers='IT managers choosing a supplier', review_on='build quality, imaging and delivery',
+    hope='We hope the machines were set up and in use without fuss.',
+    welcome='We will lock the spec for your order, confirm the build date and send the serial list before delivery.',
+    wb_subject='Machines due for a refresh?',
+    win_back='If you have new starters, a lab to kit out or machines due for replacement, send the spec and quantity and we will quote it.',
+    lead_kind='IT manager', ft_subject='Computers for {lead_company}',
+    ft_line='builds and images desktops and workstations for teams in that position.',
+    ft_send='your spec and quantity',
+    offer_act='Send your spec and quantity to use it.',
+    quote_items='spec, quantity, imaging or delivery date',
+    next_step='we will reserve the parts and book the build',
+    call_title='Spec review call', engineer='our build engineer',
+    call_topic='your spec and rollout plan',
+    recall_why='A regular review keeps your standard spec, warranty dates and refresh plan current.',
+    remind_bring='Please have your current spec and headcount plans to hand.',
+    packed='imaged, tagged, packed',
+)
+
+T = {
+'trade_faq': ('Computer buyer questions', [
+ "Can we pick the CPU, memory and storage? Yes, from what our suppliers can ship. If a part is short, we offer a matching alternative before building.",
+ "How long does a build take? Plan for [your build lead time] for most orders. Large rollouts are scheduled in stages.",
+ "What warranty comes with the machines? Cover is [your warranty terms]. We explain what is and is not included before you order.",
+ "Do you take back old machines? Ask about [your take-back options] when you send the form.",
+ "Do you deliver and set up at our offices? We deliver to [your delivery area]. Ask about [your on-site setup options] for desks, labs or production floors."]),
+'trade_welcome': ('Welcome, in your words', 'Computers built to your spec, ready on day one',
+ "Hello {name},\n\nWe build computers for IT managers and buyers kitting out offices, labs or production floors. Send your spec and quantity and we will quote with build and delivery dates.\n\nWhat you get with us:\n- Same spec across the fleet: We lock the parts for your order so the hundredth machine matches the first.\n- Imaged before it ships: Send your image or settings and machines arrive ready to log in.\n- Asset tags and serial lists: Each unit is tagged and listed, so your inventory is done before unboxing.\n- A named contact for faults: Warranty issues go to [your support contact], not a queue.\n\nReply any time with a question.\n\n{company}"),
+'send_corporate_and_channel_supply_agreements': ('Send: computer supply agreement', 'Your computer supply agreement summary',
+ "Hello {name},\n\nHere is a summary of your corporate or channel supply agreement with us:\n\nCustomer or reseller: {f:customer}\nContract type: {f:contract_type}\nContract value: {f:contract_value}\nEffective from: {f:effective_from}\nRenewal due: {f:renewal_due}\nKey terms and service levels: {f:key_terms}\nNotice period: {f:notice}\nSigned by both parties: {f:signed}\n\nIf anything differs from your copy, reply and we will correct it.\n\n{company}"),
+'send_warranty_repairs': ('Send: warranty repair', 'Warranty repair on serial {f:serial_no}',
+ "Hello {name},\n\nHere are the details of the warranty repair on your machine:\n\nCustomer: {f:customer}\nSerial number: {f:serial_no}\nParts replaced: {f:parts_replaced}\nTurnaround days: {f:turnaround_days}\n\nIf the machine shows the same fault again, reply with the serial number and we will pick it up.\n\n{company}"),
+}

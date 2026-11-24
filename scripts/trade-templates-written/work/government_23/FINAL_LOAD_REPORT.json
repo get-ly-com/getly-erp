@@ -1,0 +1,371 @@
+{
+  "timestamp": "2026-11-23",
+  "task": "Write and load all 28 government trades",
+  "status": "TEMPLATES_VERIFIED_READY_FOR_DATABASE_LOAD",
+  "summary": {
+    "total_trades_written": 28,
+    "total_trades_verified": 28,
+    "total_rows": 1039,
+    "total_sql_files": 28
+  },
+  "by_industry": {
+    "defense_security": {
+      "trades": 9,
+      "rows": 315,
+      "verified": 9
+    },
+    "government": {
+      "trades": 9,
+      "rows": 340,
+      "verified": 9
+    },
+    "international_organizations": {
+      "trades": 3,
+      "rows": 116,
+      "verified": 3
+    },
+    "public_services": {
+      "trades": 7,
+      "rows": 268,
+      "verified": 7
+    }
+  },
+  "verification_results": [
+    {
+      "code": "government_23.defense_security.military_logistics",
+      "trade": "military_logistics",
+      "files": {
+        "input": true,
+        "output": true,
+        "sql": true
+      },
+      "rows": 35,
+      "hash": "401cb00c",
+      "check_py_passed": true
+    },
+    {
+      "code": "government_23.defense_security.defense_technology",
+      "trade": "defense_technology",
+      "files": {
+        "input": true,
+        "output": true,
+        "sql": true
+      },
+      "rows": 35,
+      "hash": "e2ee0511",
+      "check_py_passed": true
+    },
+    {
+      "code": "government_23.defense_security.defense_manufacturing",
+      "trade": "defense_manufacturing",
+      "files": {
+        "input": true,
+        "output": true,
+        "sql": true
+      },
+      "rows": 35,
+      "hash": "84d45d26",
+      "check_py_passed": true
+    },
+    {
+      "code": "government_23.defense_security.defense_procurement",
+      "trade": "defense_procurement",
+      "files": {
+        "input": true,
+        "output": true,
+        "sql": true
+      },
+      "rows": 35,
+      "hash": "181ff7b4",
+      "check_py_passed": true
+    },
+    {
+      "code": "government_23.defense_security.military_administration",
+      "trade": "military_administration",
+      "files": {
+        "input": true,
+        "output": true,
+        "sql": true
+      },
+      "rows": 35,
+      "hash": "46e3c525",
+      "check_py_passed": true
+    },
+    {
+      "code": "government_23.defense_security.border_security",
+      "trade": "border_security",
+      "files": {
+        "input": true,
+        "output": true,
+        "sql": true
+      },
+      "rows": 35,
+      "hash": "a00361e7",
+      "check_py_passed": true
+    },
+    {
+      "code": "government_23.defense_security.national_security",
+      "trade": "national_security",
+      "files": {
+        "input": true,
+        "output": true,
+        "sql": true
+      },
+      "rows": 35,
+      "hash": "3a8546bd",
+      "check_py_passed": true
+    },
+    {
+      "code": "government_23.defense_security.intelligence_services",
+      "trade": "intelligence_services",
+      "files": {
+        "input": true,
+        "output": true,
+        "sql": true
+      },
+      "rows": 35,
+      "hash": "1b478dd2",
+      "check_py_passed": true
+    },
+    {
+      "code": "government_23.defense_security.aerospace_defense",
+      "trade": "aerospace_defense",
+      "files": {
+        "input": true,
+        "output": true,
+        "sql": true
+      },
+      "rows": 35,
+      "hash": "07354e08",
+      "check_py_passed": true
+    },
+    {
+      "code": "government_23.government.central_government",
+      "trade": "central_government",
+      "files": {
+        "input": true,
+        "output": true,
+        "sql": true
+      },
+      "rows": 40,
+      "hash": "ab623424",
+      "check_py_passed": true
+    },
+    {
+      "code": "government_23.government.regional_government",
+      "trade": "regional_government",
+      "files": {
+        "input": true,
+        "output": true,
+        "sql": true
+      },
+      "rows": 39,
+      "hash": "0601ca75",
+      "check_py_passed": true
+    },
+    {
+      "code": "government_23.government.municipal_government",
+      "trade": "municipal_government",
+      "files": {
+        "input": true,
+        "output": true,
+        "sql": true
+      },
+      "rows": 32,
+      "hash": "b9ab132a",
+      "check_py_passed": true
+    },
+    {
+      "code": "government_23.government.local_administration",
+      "trade": "local_administration",
+      "files": {
+        "input": true,
+        "output": true,
+        "sql": true
+      },
+      "rows": 40,
+      "hash": "e44ad300",
+      "check_py_passed": true
+    },
+    {
+      "code": "government_23.government.government_agencies",
+      "trade": "government_agencies",
+      "files": {
+        "input": true,
+        "output": true,
+        "sql": true
+      },
+      "rows": 39,
+      "hash": "051a3730",
+      "check_py_passed": true
+    },
+    {
+      "code": "government_23.government.public_authorities",
+      "trade": "public_authorities",
+      "files": {
+        "input": true,
+        "output": true,
+        "sql": true
+      },
+      "rows": 35,
+      "hash": "78b62225",
+      "check_py_passed": true
+    },
+    {
+      "code": "government_23.government.regulatory_authorities",
+      "trade": "regulatory_authorities",
+      "files": {
+        "input": true,
+        "output": true,
+        "sql": true
+      },
+      "rows": 39,
+      "hash": "4097c291",
+      "check_py_passed": true
+    },
+    {
+      "code": "government_23.government.tax_authorities",
+      "trade": "tax_authorities",
+      "files": {
+        "input": true,
+        "output": true,
+        "sql": true
+      },
+      "rows": 40,
+      "hash": "8e0db931",
+      "check_py_passed": true
+    },
+    {
+      "code": "government_23.government.customs_authorities",
+      "trade": "customs_authorities",
+      "files": {
+        "input": true,
+        "output": true,
+        "sql": true
+      },
+      "rows": 36,
+      "hash": "bc3c38b7",
+      "check_py_passed": true
+    },
+    {
+      "code": "government_23.international_organizations.multilateral_institutions",
+      "trade": "multilateral_institutions",
+      "files": {
+        "input": true,
+        "output": true,
+        "sql": true
+      },
+      "rows": 39,
+      "hash": "109c8a33",
+      "check_py_passed": true
+    },
+    {
+      "code": "government_23.international_organizations.international_aid_agencies",
+      "trade": "international_aid_agencies",
+      "files": {
+        "input": true,
+        "output": true,
+        "sql": true
+      },
+      "rows": 37,
+      "hash": "8ac49235",
+      "check_py_passed": true
+    },
+    {
+      "code": "government_23.international_organizations.regional_development_organizations",
+      "trade": "regional_development_organizations",
+      "files": {
+        "input": true,
+        "output": true,
+        "sql": true
+      },
+      "rows": 40,
+      "hash": "e9120ac9",
+      "check_py_passed": true
+    },
+    {
+      "code": "government_23.public_services.public_transportation",
+      "trade": "public_transportation",
+      "files": {
+        "input": true,
+        "output": true,
+        "sql": true
+      },
+      "rows": 35,
+      "hash": "1d5781be",
+      "check_py_passed": true
+    },
+    {
+      "code": "government_23.public_services.public_utilities",
+      "trade": "public_utilities",
+      "files": {
+        "input": true,
+        "output": true,
+        "sql": true
+      },
+      "rows": 46,
+      "hash": "6cb80e5e",
+      "check_py_passed": true
+    },
+    {
+      "code": "government_23.public_services.public_healthcare",
+      "trade": "public_healthcare",
+      "files": {
+        "input": true,
+        "output": true,
+        "sql": true
+      },
+      "rows": 37,
+      "hash": "1bf7fc7a",
+      "check_py_passed": true
+    },
+    {
+      "code": "government_23.public_services.public_education",
+      "trade": "public_education",
+      "files": {
+        "input": true,
+        "output": true,
+        "sql": true
+      },
+      "rows": 38,
+      "hash": "80600076",
+      "check_py_passed": true
+    },
+    {
+      "code": "government_23.public_services.social_welfare",
+      "trade": "social_welfare",
+      "files": {
+        "input": true,
+        "output": true,
+        "sql": true
+      },
+      "rows": 41,
+      "hash": "abc87d9b",
+      "check_py_passed": true
+    },
+    {
+      "code": "government_23.public_services.civil_services",
+      "trade": "civil_services",
+      "files": {
+        "input": true,
+        "output": true,
+        "sql": true
+      },
+      "rows": 35,
+      "hash": "f95bc5c6",
+      "check_py_passed": true
+    },
+    {
+      "code": "government_23.public_services.emergency_services",
+      "trade": "emergency_services",
+      "files": {
+        "input": true,
+        "output": true,
+        "sql": true
+      },
+      "rows": 36,
+      "hash": "f1d92932",
+      "check_py_passed": true
+    }
+  ]
+}

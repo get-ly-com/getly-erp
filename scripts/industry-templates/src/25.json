@@ -1,0 +1,137 @@
+{
+"sector": "legal_25",
+"name": "Legal, Security, Compliance & Regulatory Technology",
+"items": [
+{
+"code": "legal_25.compliance_services",
+"name": "Compliance Services",
+"pack": "legal",
+"level": 2
+},
+{
+"code": "legal_25.compliance_services.corporate_compliance",
+"name": "Corporate compliance",
+"industry": "Compliance Services",
+"pack": "legal",
+"level": 3
+},
+{
+"code": "legal_25.compliance_services.regulatory_consulting",
+"name": "Regulatory consulting",
+"industry": "Compliance Services",
+"pack": "legal",
+"level": 3
+},
+{
+"code": "legal_25.compliance_services.anti_money_laundering_services",
+"name": "Anti-money laundering services",
+"industry": "Compliance Services",
+"pack": "legal",
+"level": 3
+},
+{
+"code": "legal_25.compliance_services.know_your_customer_services",
+"name": "Know-your-customer services",
+"industry": "Compliance Services",
+"pack": "legal",
+"level": 3
+},
+{
+"code": "legal_25.compliance_services.fraud_prevention",
+"name": "Fraud prevention",
+"industry": "Compliance Services",
+"pack": "legal",
+"level": 3
+},
+{
+"code": "legal_25.compliance_services.forensic_investigation",
+"name": "Forensic investigation",
+"industry": "Compliance Services",
+"pack": "legal",
+"level": 3
+},
+{
+"code": "legal_25.compliance_services.corporate_investigations",
+"name": "Corporate investigations",
+"industry": "Compliance Services",
+"pack": "security_services",
+"level": 3
+},
+{
+"code": "legal_25.compliance_services.intellectual_property_protection",
+"name": "Intellectual property protection",
+"industry": "Compliance Services",
+"pack": "legal",
+"level": 3
+},
+{
+"code": "legal_25.compliance_services.data_privacy_consulting",
+"name": "Data privacy consulting",
+"industry": "Compliance Services",
+"pack": "legal",
+"level": 3
+},
+{
+"code": "legal_25.compliance_services.information_security_compliance",
+"name": "Information security compliance",
+"industry": "Compliance Services",
+"pack": "it_msp",
+"level": 3
+},
+{
+"code": "legal_25.compliance_services.certification_and_accreditation",
+"name": "Certification and accreditation",
+"industry": "Compliance Services",
+"pack": "engineering_consult",
+"level": 3
+},
+{
+"code": "legal_25.compliance_services.standards_compliance",
+"name": "Standards compliance",
+"industry": "Compliance Services",
+"pack": "engineering_consult",
+"level": 3
+},
+{
+"code": "legal_25.compliance_services.corporate_due_diligence",
+"name": "Corporate due diligence",
+"industry": "Compliance Services",
+"pack": "legal",
+"level": 3
+},
+{
+"code": "legal_25.compliance_services.background_verification",
+"name": "Background verification",
+"industry": "Compliance Services",
+"pack": "recruitment",
+"level": 3
+},
+{
+"code": "legal_25.compliance_technology",
+"name": "Compliance Technology",
+"pack": "saas",
+"level": 2
+},
+{
+"code": "legal_25.compliance_technology.governance_risk_and_compliance_software",
+"name": "Governance, risk and compliance software",
+"industry": "Compliance Technology",
+"pack": "saas",
+"level": 3
+},
+{
+"code": "legal_25.compliance_technology.legal_technology",
+"name": "Legal technology",
+"industry": "Compliance Technology",
+"pack": "saas",
+"level": 3
+},
+{
+"code": "legal_25.compliance_technology.electronic_discovery",
+"name": "Electronic discovery",
+"industry": "Compliance Technology",
+"pack": "saas",
+"level": 3
+}
+]
+}

@@ -1,0 +1,395 @@
+[
+ {
+  "key": "invoice_sent",
+  "body": {
+   "body": "Hello {name},\n\nPlease find invoice {invoice_no} for {total}, due on {due_date}.\nYou can pay online with the link below.\n\nThank you for choosing {company}.",
+   "subject": "Invoice {invoice_no} from {company}"
+  },
+  "kind": "email",
+  "title": "Invoice sent",
+  "module_key": "accounting"
+ },
+ {
+  "key": "receipt",
+  "body": {
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.",
+   "subject": "Thank you, payment received"
+  },
+  "kind": "email",
+  "title": "Payment receipt",
+  "module_key": "accounting"
+ },
+ {
+  "key": "reminder_1",
+  "body": {
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you and please ignore this.",
+   "subject": "Reminder: invoice {invoice_no} is due"
+  },
+  "kind": "email",
+  "title": "Payment reminder (friendly)",
+  "module_key": "accounting"
+ },
+ {
+  "key": "reminder_2",
+  "body": {
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today or reply if there is a problem with the invoice.",
+   "subject": "Invoice {invoice_no} is now overdue"
+  },
+  "kind": "email",
+  "title": "Payment reminder (overdue)",
+  "module_key": "accounting"
+ },
+ {
+  "key": "reminder_final",
+  "body": {
+   "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days we will pause further work and may pass the debt to collection.",
+   "subject": "Final notice: invoice {invoice_no}"
+  },
+  "kind": "email",
+  "title": "Final notice",
+  "module_key": "accounting"
+ },
+ {
+  "key": "common",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now.",
+    "Could you send your order number so I can check?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Glad that is sorted. Anything else?"
+   ]
+  },
+  "kind": "canned",
+  "title": "Saved replies",
+  "module_key": "chat"
+ },
+ {
+  "key": "trade_faq",
+  "body": {
+   "replies": [
+    "What stage do you work with? [your stages, e.g. preclinical to early clinical]. Tell us where you are.",
+    "Is our information protected? We can sign a confidentiality agreement before you share anything detailed.",
+    "What does support cost? It depends on scope. We send a proposal with costs after the call.",
+    "Do you manufacture for clinical trials? [your manufacturing capability]. If not, we help prepare transfer to a partner.",
+    "How fast can you start? We will give you a realistic start window on the call."
+   ]
+  },
+  "kind": "canned",
+  "title": "Answers to common questions",
+  "module_key": "chat"
+ },
+ {
+  "key": "auto_reply",
+  "body": {
+   "body": "Thanks for your message to {company}. We are closed now and will reply when we open at {open_time}."
+  },
+  "kind": "sms",
+  "title": "Out-of-hours reply",
+  "module_key": "chat"
+ },
+ {
+  "key": "renewal_due",
+  "body": {
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}. Reply if you would like to change anything before then.",
+   "subject": "Your agreement renews on {renewal_date}"
+  },
+  "kind": "email",
+  "title": "Renewal coming up",
+  "module_key": "contracts"
+ },
+ {
+  "key": "birthday",
+  "body": {
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday.",
+   "subject": "Happy birthday from {company}"
+  },
+  "kind": "email",
+  "title": "Birthday greeting",
+  "module_key": "crm"
+ },
+ {
+  "key": "review_ask",
+  "body": {
+   "body": "Dear {name},\n\nWe hope your recent order went well. Your feedback helps us improve care. It takes one minute.",
+   "subject": "How was your visit?"
+  },
+  "kind": "email",
+  "title": "Ask for feedback",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_adverse_reactions",
+  "body": {
+   "body": "Hello {name},\n\nHere are the details of your adverse reactions with us:\n\nReaction: {f:reaction}\nReported: {f:reported}\nOnset on: {f:onset_on}\nGrade: {f:grade}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+   "subject": "Your adverse reactions details from {company}"
+  },
+  "kind": "email",
+  "title": "Send: adverse reactions",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_apheresis_collections",
+  "body": {
+   "body": "Hello {name},\n\nHere are the details of your apheresis collections with us:\n\nDonor ID: {f:donor_id}\nChain of identity checked: {f:chain_of_identity_checked}\nCollection date: {f:collection_date}\nCD3 cells billions: {f:cd_cells_billions}\nVolume ml: {f:volume_ml}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+   "subject": "Your apheresis collections details from {company}"
+  },
+  "kind": "email",
+  "title": "Send: apheresis collections",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_chain_of_identity",
+  "body": {
+   "body": "Hello {name},\n\nHere are the details of your chain of identity with us:\n\nDonation number: {f:din}\nStep: {f:step}\nVerified by: {f:verified_by}\nVerified on: {f:verified_on}\nLabels checked: {f:labels_checked}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+   "subject": "Your chain of identity details from {company}"
+  },
+  "kind": "email",
+  "title": "Send: chain of identity",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_donor_eligibility",
+  "body": {
+   "body": "Hello {name},\n\nHere are the details of your donor eligibility with us:\n\nDonor ID: {f:donor_id}\nMarkers negative: {f:infectious_markers_negative}\nEligible: {f:eligible}\nTested on: {f:tested_on}\nTests done: {f:tests_done}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+   "subject": "Your donor eligibility details from {company}"
+  },
+  "kind": "email",
+  "title": "Send: donor eligibility",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_donor_patient_consents",
+  "body": {
+   "body": "Hello {name},\n\nHere are the details of your donor and patient consents with us:\n\nConsent: {f:consent_type}\nConsented on: {f:consented_on}\nConsenter: {f:consenter}\nConsents: {f:consents}\nCopy given: {f:copy_given}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+   "subject": "Your donor and patient consents details from {company}"
+  },
+  "kind": "email",
+  "title": "Send: donor and patient consents",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_infusion_records",
+  "body": {
+   "body": "Hello {name},\n\nHere are the details of your infusion records with us:\n\nPremedication given: {f:premedication_given}\nInfusion date: {f:infusion_date}\nDose cells per kg: {f:dose_cells_per_kg}\nCRS grade: {f:crs_grade}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+   "subject": "Your infusion records details from {company}"
+  },
+  "kind": "email",
+  "title": "Send: infusion records",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_manufacturing_batches",
+  "body": {
+   "body": "Hello {name},\n\nHere are the details of your manufacturing batches with us:\n\nBatch: {f:batch}\nRelease date: {f:release_date}\nProcess day: {f:process_day}\nViability percent: {f:viability_percent}\nTransduction efficiency percent: {f:transduction_efficiency_percent}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+   "subject": "Your manufacturing batches details from {company}"
+  },
+  "kind": "email",
+  "title": "Send: manufacturing batches",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_patient_scheduling",
+  "body": {
+   "body": "Hello {name},\n\nHere are the details of your collection and infusion slots with us:\n\nPatient: {f:patient}\nStep: {f:step}\nScheduled for: {f:scheduled}\nTreatment centre: {f:centre}\nSlot confirmed: {f:slot_confirmed}\nDays to infusion: {f:days_to_infusion}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+   "subject": "Your collection and infusion slots details from {company}"
+  },
+  "kind": "email",
+  "title": "Send: collection and infusion slots",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_treatment_centre_agreements",
+  "body": {
+   "body": "Hello {name},\n\nHere are the details of your qualified treatment centre agreements with us:\n\nTreatment centre: {f:centre}\nAgreement type: {f:agreement_type}\nPatients planned: {f:patients}\nOnboarding audit done: {f:audit_done}\nSigned on: {f:signed_on}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+   "subject": "Your qualified treatment centre agreements details from {company}"
+  },
+  "kind": "email",
+  "title": "Send: qualified treatment centre agreements",
+  "module_key": "crm"
+ },
+ {
+  "key": "thank_you",
+  "body": {
+   "body": "Hello {name},\n\nThank you for your order. We hope everything was as you expected. Reply any time if not.",
+   "subject": "Thank you from {company}"
+  },
+  "kind": "email",
+  "title": "Thank you after Order",
+  "module_key": "crm"
+ },
+ {
+  "key": "trade_welcome",
+  "body": {
+   "body": "Hello {name},\n\nFor cell therapy developers who need process, analytics or manufacturing support. Book a call to talk through your programme before any agreement.\n\nWhat you get with us:\n- Closed, repeatable processing: We help move open manual steps to closed systems so runs can be repeated by any trained operator.\n- Release assays planned early: Potency, identity and safety assays are designed alongside the process, not after it.\n- Chain of identity built in: Patient or donor material is tracked through every step with [your tracking system].\n- Clear transfer packages: You get documentation your future manufacturer or regulator can follow.\n\nReply any time if you have a question.\n\n{company}",
+   "subject": "Get your cell therapy process ready for the clinic"
+  },
+  "kind": "email",
+  "title": "Welcome, in your words",
+  "module_key": "crm"
+ },
+ {
+  "key": "welcome",
+  "body": {
+   "body": "Dear {name},\n\nThank you for registering with {company}. Please complete your medical history form before your first order, and bring a list of any medicines you take.",
+   "subject": "Welcome to {company}"
+  },
+  "kind": "email",
+  "title": "Welcome new Distributor",
+  "module_key": "crm"
+ },
+ {
+  "key": "win_back",
+  "body": {
+   "body": "Hello {name},\n\nIt has been a while since your last order. Here is what is new, and we would love to see you again.",
+   "subject": "We miss you at {company}"
+  },
+  "kind": "email",
+  "title": "Win back a lapsed Distributor",
+  "module_key": "crm"
+ },
+ {
+  "key": "thank_you_sms",
+  "body": {
+   "body": "Thanks for your order with {company}, {name}. Reply here if you need anything."
+  },
+  "kind": "sms",
+  "title": "Thank-you text",
+  "module_key": "crm"
+ },
+ {
+  "key": "first_touch",
+  "body": {
+   "body": "Hello {name},\n\nI noticed {reason}. {company} helps businesses like yours with this. Would a short call this week be useful?",
+   "subject": "A quick idea for {lead_company}"
+  },
+  "kind": "email",
+  "title": "First touch to a lead",
+  "module_key": "discovery"
+ },
+ {
+  "key": "follow_up",
+  "body": {
+   "body": "Hello {name},\n\nJust following up on my last note. If now is not the right time, reply and I will check back later.",
+   "subject": "Following up"
+  },
+  "kind": "email",
+  "title": "Lead follow-up",
+  "module_key": "discovery"
+ },
+ {
+  "key": "pack_message",
+  "body": {
+   "body": "{company}: batch {batch} of {product} is released with its certificate."
+  },
+  "kind": "sms",
+  "title": "Batch release",
+  "module_key": "governance"
+ },
+ {
+  "key": "newsletter",
+  "body": {
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nSee you soon.",
+   "subject": "News from {company} this month"
+  },
+  "kind": "email",
+  "title": "Monthly newsletter",
+  "module_key": "marketing"
+ },
+ {
+  "key": "offer",
+  "body": {
+   "body": "Hello {name},\n\n{offer_text}\n\nOffer ends {end_date}.",
+   "subject": "{offer_title} at {company}"
+  },
+  "kind": "email",
+  "title": "Seasonal offer",
+  "module_key": "marketing"
+ },
+ {
+  "key": "offer_sms",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  },
+  "kind": "sms",
+  "title": "Offer text",
+  "module_key": "marketing"
+ },
+ {
+  "key": "quote_follow",
+  "body": {
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. Happy to adjust it to fit what you need.",
+   "subject": "Any questions about your quote?"
+  },
+  "kind": "email",
+  "title": "Quote follow-up",
+  "module_key": "revenue"
+ },
+ {
+  "key": "quote_sent",
+  "body": {
+   "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} is attached and is valid until {valid_until}. Reply or click accept to go ahead.",
+   "subject": "Your quote from {company}"
+  },
+  "kind": "email",
+  "title": "Quote sent",
+  "module_key": "revenue"
+ },
+ {
+  "key": "confirmed",
+  "body": {
+   "body": "Hello {name},\n\nYour order is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.",
+   "subject": "Your order is booked for {date}"
+  },
+  "kind": "email",
+  "title": "Booking confirmed",
+  "module_key": "scheduler"
+ },
+ {
+  "key": "no_show",
+  "body": {
+   "body": "Hello {name},\n\nWe had you booked for {time} today. Would you like to book another time?",
+   "subject": "We missed you today"
+  },
+  "kind": "email",
+  "title": "Missed booking",
+  "module_key": "scheduler"
+ },
+ {
+  "key": "recall",
+  "body": {
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Book a time that suits you here: {link}\n\n{company}",
+   "subject": "Time to book your next {service}"
+  },
+  "kind": "email",
+  "title": "Time to book again",
+  "module_key": "scheduler"
+ },
+ {
+  "key": "reminder",
+  "body": {
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}",
+   "subject": "Reminder: {service} on {date}"
+  },
+  "kind": "email",
+  "title": "Appointment reminder email",
+  "module_key": "scheduler"
+ },
+ {
+  "key": "reminder_24h",
+  "body": {
+   "body": "Reminder: your appointment at {company} is tomorrow at {time}. Reply C to confirm or call us to change it. Please arrive 10 minutes early."
+  },
+  "kind": "sms",
+  "title": "Appointment reminder",
+  "module_key": "scheduler"
+ },
+ {
+  "key": "reminder_2h",
+  "body": {
+   "body": "See you at {time} today at {company}."
+  },
+  "kind": "sms",
+  "title": "Reminder 2 hours before",
+  "module_key": "scheduler"
+ }
+]
