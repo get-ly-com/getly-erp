@@ -1,0 +1,368 @@
+{
+  "schema_version": 1,
+  "country": "BG",
+  "name": "Bulgaria",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "BGN",
+    "languages": [
+      "bg",
+      "en"
+    ],
+    "date_format": "DD.MM.YYYY",
+    "number_format": "1 234,56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Europe/Sofia"
+  },
+  "gaap": {
+    "framework": "IFRS_SME",
+    "ifrs_status": "permitted",
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "501",
+      "name": "Cash in hand",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "503",
+      "name": "Bank accounts in BGN",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "504",
+      "name": "Bank accounts in foreign currency",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "411",
+      "name": "Trade receivables (customers)",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "409",
+      "name": "Other receivables",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "4531",
+      "name": "Input VAT (deductible)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "303",
+      "name": "Materials and inventory",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "204",
+      "name": "Property, plant and equipment (cost)",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "241",
+      "name": "Accumulated depreciation of PPE",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "205",
+      "name": "Intangible assets (cost)",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "401",
+      "name": "Trade payables (suppliers)",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "428",
+      "name": "Accrued liabilities",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "453",
+      "name": "Output VAT payable",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "465",
+      "name": "Payroll payable (net salaries)",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "466",
+      "name": "Social security payable",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "481",
+      "name": "Corporate income tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "601",
+      "name": "Short-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "471",
+      "name": "Other current liabilities",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "221",
+      "name": "Long-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "451",
+      "name": "Provisions for employee benefits (end-of-service / retirement)",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "101",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "108",
+      "name": "Retained earnings and reserves",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "701",
+      "name": "Revenue from sales of goods and services",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "792",
+      "name": "Other income and interest income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "601E",
+      "name": "Cost of goods sold",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "602",
+      "name": "Operating expenses (materials, services)",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "604",
+      "name": "Salaries and wages",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "605",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "663",
+      "name": "Foreign exchange losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "620",
+      "name": "Interest and finance costs",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "681",
+      "name": "Income tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "VAT",
+      "name": "Данък добавена стойност (ДДС) / Value added tax",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 20,
+          "from": "2007-01-01"
+        },
+        {
+          "category": "reduced",
+          "rate": 9,
+          "from": "2007-01-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "2007-01-01"
+        },
+        {
+          "category": "exempt",
+          "rate": null,
+          "from": null
+        }
+      ],
+      "registration_threshold": 100000,
+      "filing_frequency": "monthly",
+      "reverse_charge_b2b": true
+    }
+  ],
+  "withholding": [
+    {
+      "service": "dividends_to_non_residents",
+      "rate": 5,
+      "note": "Standard rate; treaty/EU reductions may apply"
+    },
+    {
+      "service": "interest_to_non_residents",
+      "rate": 10,
+      "note": "Verify exemptions and treaty rates"
+    },
+    {
+      "service": "royalties_to_non_residents",
+      "rate": 10,
+      "note": "Verify exemptions and treaty rates"
+    },
+    {
+      "service": "services_to_non_residents",
+      "rate": null,
+      "note": "Unknown; verify"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 10,
+    "threshold": null,
+    "note": "Flat rate on taxable profit; no threshold known"
+  },
+  "einvoicing": {
+    "mandate": "planned",
+    "system": "NRA e-invoicing / e-delivery and e-invoice reporting (under development)",
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "Sequential invoice number",
+    "Issue date",
+    "Seller name, address and UIC/VAT number",
+    "Buyer name, address and VAT number for B2B",
+    "Description and quantity of goods/services",
+    "Taxable base per VAT rate",
+    "VAT amount",
+    "Tax event date"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "Social security (DOO, pension, health, etc.) combined",
+        "employer_pct": null,
+        "employee_pct": null
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": "Flat personal income tax 10% (verify)"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-03-03",
+      "name": "Liberation Day"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Labour Day"
+    },
+    {
+      "date": "2027-05-06",
+      "name": "St. George's Day / Army Day"
+    },
+    {
+      "date": "2027-05-24",
+      "name": "Saints Cyril and Methodius Day"
+    },
+    {
+      "date": "2027-09-06",
+      "name": "Unification Day"
+    },
+    {
+      "date": "2027-09-22",
+      "name": "Independence Day"
+    },
+    {
+      "date": "2027-11-01",
+      "name": "National Awakening Day (observed, verify)"
+    },
+    {
+      "date": "2027-12-24",
+      "name": "Christmas Eve"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Day"
+    },
+    {
+      "date": "2027-12-26",
+      "name": "Second Day of Christmas"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [
+      "SEPA pain.001 XML",
+      "SWIFT MT103"
+    ],
+    "iban": true
+  },
+  "sources": [
+    "https://nra.bg",
+    "https://www.minfin.bg",
+    "https://www.bnb.bg"
+  ],
+  "verify_notes": [
+    "Bulgaria adopted the euro on 2026-01-01; the currency (EUR replacing BGN) and dual-display period must be verified before use. Set currency to EUR if the migration is in effect.",
+    "Holiday 2027-11-01 is a Sunday; the Bulgarian holiday observance rules and whether a substitute day applies must be verified.",
+    "Orthodox Easter-based holidays (Good Friday, Easter Monday) omitted: lunar dates.",
+    "Social security contribution rates and end-of-service provisions not confirmed; left null.",
+    "VAT registration threshold (BGN 100,000) and corporate tax rate 10% should be checked against current law.",
+    "E-invoicing mandate timing and system not confirmed; left as planned with null dates.",
+    "Withholding rates and treaty reductions are provisional.",
+    "Reduced VAT rate 9% applies to hotel accommodation (and certain books/medicines); category scope to be verified. Exempt rate left null."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+ "country": "KP",
+ "taxes": [],
+ "corporate_tax": {
+  "rate": null,
+  "note": "North Korea: no conventional tax system for domestic entities; foreign-invested enterprise income tax exists under the Foreign-Invested Enterprises and Foreign Individuals Tax Law, rate not confirmed. Sanctions restrict commerce.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "Not confirmed.",
+  "end_of_service": null,
+  "social_security": []
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [],
+ "verify_notes": "No source read. No PwC/official coverage found. Keep as starter; likely disable for sales due to sanctions.",
+ "confidence": "low"
+}

@@ -1,0 +1,95 @@
+/* Storefront home sections (components/ShopSections). Colours, fonts and corners come from the theme's CSS variables. */
+.block { display: grid; gap: 14px; }
+.h2 { margin: 0; font-size: clamp(20px, 3.4cqi, 28px); letter-spacing: -0.02em; line-height: 1.15; }
+
+/* Hero: follows the theme's welcome style (plain, banner, bold, centred); a photo overrides the colour */
+.hero { border-radius: var(--r-lg); padding: clamp(24px, 6cqi, 64px) clamp(18px, 5cqi, 56px); display: grid; min-height: 0; }
+:global([data-hero="banner"]) .hero:not(.heroImage) { background: var(--accent-soft, var(--sunken)); }
+:global([data-hero="bold"]) .hero:not(.heroImage) { background: var(--accent); color: var(--accent-text); }
+:global([data-hero="center"]) .hero, .center { text-align: center; justify-items: center; }
+:global([data-hero="plain"]) .hero:not(.heroImage) { padding-left: 0; padding-right: 0; }
+.heroImage { background-size: cover; background-position: center; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.45); min-height: clamp(260px, 42cqi, 520px); align-content: end; }
+.heroIn { display: grid; gap: 12px; max-width: 640px; }
+.center .heroIn, :global([data-hero="center"]) .heroIn { justify-items: center; margin: 0 auto; }
+.hero .heroTitle { margin: 0; font-size: clamp(30px, 6.5cqi, 60px); line-height: 1.02; letter-spacing: -0.035em; color: inherit; }
+.hero p { margin: 0; font-size: clamp(15px, 2cqi, 19px); color: inherit; opacity: 0.85; max-width: 56ch; }
+.hero button { justify-self: start; min-height: 46px; padding: 0 22px; font-size: 15px; }
+.center .hero button, .center button, :global([data-hero="center"]) .hero button { justify-self: center; }
+.heroImage button.primary, :global([data-hero="bold"]) .hero button.primary { background: var(--bg); color: var(--text); border-color: var(--bg); text-shadow: none; }
+.heroImage p { opacity: 1; }
+
+/* Trust bar */
+.trust { list-style: none; margin: 0; padding: 12px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.trust li { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 550; color: var(--text); }
+.trust li span { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft, var(--sunken)); color: var(--accent); font-size: 14px; flex: none; }
+
+/* Featured rail: swipeable on phones, a grid on wide screens */
+.rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(180px, 1fr); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; scrollbar-width: thin; }
+.railCard { scroll-snap-align: start; display: grid; gap: 6px; align-content: start; }
+.railPhoto { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: var(--r-lg); overflow: hidden; background: var(--sunken); }
+.railPhoto img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 400ms ease, opacity 300ms ease; }
+.railPhoto > span:not(.sale) { display: grid; place-items: center; height: 100%; font-size: 40px; font-weight: 700; color: var(--faint); }
+.railPhoto .second { position: absolute; inset: 0; opacity: 0; }
+.railCard:hover .railPhoto img:first-child { transform: scale(1.04); }
+.railCard:hover .second { opacity: 1; }
+.sale { position: absolute; top: 10px; left: 10px; padding: 3px 8px; border-radius: var(--r-full, 999px); background: var(--accent); color: var(--accent-text); font-size: 12px; font-weight: 650; }
+.railName { color: var(--text); text-decoration: none; font-weight: 600; font-size: 14px; line-height: 1.3; }
+.railName:hover { text-decoration: underline; }
+.railFoot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.price { font-variant-numeric: tabular-nums; font-weight: 650; }
+.price s { color: var(--muted); font-weight: 400; margin-right: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .railPhoto img, .colCard img, .colBlank { transition: none; }
+  .railCard:hover .railPhoto img:first-child, .colCard:hover img { transform: none; }
+}
+.colCard:focus-visible, .railName:focus-visible { box-shadow: var(--ring) !important; }
+@media (pointer: coarse) { .railName { display: inline-flex; align-items: center; min-height: 44px; } }
+
+/* Collection cards */
+.colGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+.colCard { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: var(--r-lg); overflow: hidden; background: var(--sunken); color: #fff; text-decoration: none; }
+.colCard img, .colBlank { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 400ms ease; }
+.colBlank { background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 50%, var(--text))); }
+.colCard:hover img { transform: scale(1.05); }
+.colLabel { position: absolute; inset: auto 0 0 0; padding: 14px; display: grid; gap: 2px; background: linear-gradient(0deg, rgba(0,0,0,.78), rgba(0,0,0,.6) 70%, transparent); text-shadow: 0 1px 2px rgba(0,0,0,.4); }
+.colLabel strong { font-size: 17px; }
+.colLabel small { opacity: 1; }
+
+/* Photo with text */
+.split { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); align-items: center; gap: clamp(16px, 4cqi, 48px); }
+.splitPhoto { aspect-ratio: 4 / 3; border-radius: var(--r-lg); overflow: hidden; background: var(--sunken); }
+.splitPhoto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.splitPhoto span { display: block; height: 100%; background: linear-gradient(135deg, var(--accent-soft, var(--sunken)), var(--sunken)); }
+.splitText { display: grid; gap: 12px; justify-items: start; }
+.splitText p, .text p { margin: 0; color: var(--text-2); font-size: 16px; line-height: 1.6; max-width: 62ch; }
+
+/* Questions and answers */
+.faq details { border-bottom: 1px solid var(--border); padding: 4px 0; }
+.faq summary { cursor: pointer; list-style: none; padding: 12px 0; font-weight: 600; display: flex; justify-content: space-between; gap: 12px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; font-size: 20px; line-height: 1; color: var(--muted); }
+.faq details[open] summary::after { content: '−'; }
+.faq details p { margin: 0 0 12px; color: var(--text-2); line-height: 1.6; }
+
+/* Product page: to your door (DeliveryPromise) */
+.promise { display: grid; gap: 0; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; }
+.promiseRow { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; padding: 12px 14px; align-items: start; }
+.promiseRow + .promiseRow { border-top: 1px solid var(--border); }
+.promiseRow > span { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft, var(--sunken)); font-size: 14px; }
+.promiseRow div { display: grid; gap: 2px; }
+.promiseRow strong { font-size: 14px; }
+.promiseRow small { color: var(--text-2); font-size: 13px; }
+.promiseHot { color: var(--good) !important; font-weight: 600; }
+
+/* Why choose us, How it works, Call to action (1522) */
+.cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.cards li { display: grid; gap: 6px; align-content: start; padding: 16px; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface); }
+.cards strong { font-size: 15px; }
+.cards p { margin: 0; color: var(--text-2); font-size: 14px; line-height: 1.5; }
+.cardNum { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--accent-text); font-weight: 700; font-size: 14px; }
+.cta { justify-items: center; text-align: center; padding: clamp(24px, 5cqi, 48px) 16px; border-radius: var(--r-lg); background: var(--accent-soft, var(--sunken)); }
+.cta p { margin: 0; color: var(--text-2); max-width: 56ch; }
+.cta button { min-height: 44px; padding: 0 22px; }
+/* Ways to pay (PayMethods, migration 1514) */
+.payBadges { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 2px; padding: 0; list-style: none; }
+.payBadge { display: inline-flex; align-items: center; padding: 2px 8px; border: 1px solid var(--border); border-radius: 999px; background: var(--sunken); font-size: 12.5px; font-weight: 600; color: var(--text); }
