@@ -10,6 +10,9 @@ export default function ComplianceControls() {
   return <AppShell><ControlsApp /></AppShell>;
 }
 
+const CATEGORIES = ['Financial controls', 'Tax', 'Data privacy', 'Information security', 'HR and payroll', 'Health and safety', 'Anti-bribery', 'Operations'];
+const BLANK_TEST = { code: '', name: '', category: '', frequency: 'monthly', next_due_date: '', owner_name: '', jurisdiction: '', description: '' };
+
 function ControlsApp() {
   const account = useAccount();
   const canEdit = !!account?.canEdit;
@@ -19,7 +22,35 @@ function ControlsApp() {
   const [selectedTest, setSelectedTest] = useState<any>(null);
   const [showForm, setShowForm] = useState(false);
   const [problem, setProblem] = useState('');
+  const [adding, setAdding] = useState(false);
+  const [draft, setDraft] = useState<any>(BLANK_TEST);
+  const [addProblem, setAddProblem] = useState('');
   const { busy, run } = useSubmit();
+
+  const addTest = (event: FormEvent) => {
+    event.preventDefault();
+    return run(async () => {
+      setAddProblem('');
+      try {
+        await rpc('grc', 'compliance_test_create', {
+          p_code: draft.code,
+          p_name: draft.name,
+          p_category: draft.category,
+          p_frequency: draft.frequency,
+          p_next_due_date: draft.next_due_date || null,
+          p_owner_name: draft.owner_name,
+          p_description: draft.description,
+          p_jurisdiction: draft.jurisdiction
+        });
+        toast.success('Test added', { detail: `${draft.code.toUpperCase()} ${draft.name}` });
+        setAdding(false);
+        setDraft(BLANK_TEST);
+        await load();
+      } catch (err: any) {
+        setAddProblem(err.message);
+      }
+    });
+  };
 
   const load = useCallback(async () => {
     try {
@@ -65,7 +96,64 @@ function ControlsApp() {
         <h1>Compliance controls</h1>
         <p className="muted">Track and audit compliance tests with evidence.</p>
       </div>
+      {canEdit && !adding && <button className="primary" onClick={() => { setAdding(true); setAddProblem(''); }}>Add test</button>}
     </div>
+  );
+
+  const set = (key: string) => (e: any) => setDraft({ ...draft, [key]: e.target.value });
+  const addForm = adding && (
+    <section className="card">
+      <h3>New compliance test</h3>
+      <form onSubmit={addTest} className="stack">
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
+          <div>
+            <label>Code</label>
+            <input value={draft.code} onChange={set('code')} placeholder="e.g., AP-01" maxLength={30} required />
+          </div>
+          <div>
+            <label>Name</label>
+            <input value={draft.name} onChange={set('name')} placeholder="e.g., Supplier bank changes are approved" required />
+          </div>
+          <div>
+            <label>Category</label>
+            <input list="compliance-categories" value={draft.category} onChange={set('category')} placeholder="Pick or type one" required />
+            <datalist id="compliance-categories">
+              {CATEGORIES.map((c) => <option key={c} value={c} />)}
+            </datalist>
+          </div>
+          <div>
+            <label>How often</label>
+            <select value={draft.frequency} onChange={set('frequency')}>
+              <option value="weekly">Weekly</option>
+              <option value="monthly">Monthly</option>
+              <option value="quarterly">Quarterly</option>
+              <option value="annually">Annually</option>
+            </select>
+          </div>
+          <div>
+            <label>First due</label>
+            <input type="date" value={draft.next_due_date} onChange={set('next_due_date')} />
+          </div>
+          <div>
+            <label>Owner</label>
+            <input value={draft.owner_name} onChange={set('owner_name')} placeholder="Who runs this test" />
+          </div>
+          <div>
+            <label>Law or standard (optional)</label>
+            <input value={draft.jurisdiction} onChange={set('jurisdiction')} placeholder="e.g., SOX, GDPR, ISO 27001" />
+          </div>
+        </div>
+        <div>
+          <label>What to check</label>
+          <textarea rows={3} value={draft.description} onChange={set('description')} placeholder="The steps someone follows to pass this test" />
+        </div>
+        {addProblem && <div style={{ color: '#d32f2f' }}>{addProblem}</div>}
+        <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end' }}>
+          <button type="button" onClick={() => { setAdding(false); setDraft(BLANK_TEST); }}>Cancel</button>
+          <button type="submit" disabled={busy} className="primary">{busy ? 'Adding...' : 'Add test'}</button>
+        </div>
+      </form>
+    </section>
   );
 
   if (error) return <div className="stack">{head}<ErrorNotice title="Controls didn't load" message={error} onRetry={load} /></div>;
@@ -112,6 +200,8 @@ function ControlsApp() {
         </div>
       </section>
 
+      {addForm}
+
       {showForm && selectedTest && (
         <section className="card">
           <h3>Record Test: {selectedTest.name}</h3>
@@ -151,7 +241,7 @@ function ControlsApp() {
       <section className="card">
         <h3>Compliance Tests</h3>
         {tests.length === 0 ? (
-          <p className="muted">No compliance tests defined yet. Add your first control test.</p>
+          <p className="muted">No compliance tests yet.{canEdit ? ' Use Add test to set up your first control.' : ''}</p>
         ) : (
           <table style={{ width: '100%', borderCollapse: 'collapse' }}>
             <thead>

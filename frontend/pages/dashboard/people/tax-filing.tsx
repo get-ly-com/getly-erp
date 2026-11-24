@@ -10,8 +10,17 @@ export default function TaxFiling() {
   return <AppShell><TaxFilingApp /></AppShell>;
 }
 
-const JURISDICTIONS = ['US Federal', 'California', 'New York', 'Texas', 'Florida', 'Illinois', 'UK', 'Canada', 'Australia'];
-const TAX_TYPES = ['Income', 'Social Security', 'Unemployment', 'Sales Tax', 'VAT'];
+const JURISDICTIONS = ['HMRC (UK)', 'ZATCA (Saudi Arabia)', 'FTA (UAE)', 'IRS (US Federal)', 'CRA (Canada)', 'ATO (Australia)', 'FBR (Pakistan)', 'GOSI (Saudi Arabia)'];
+const TAX_TYPES: { value: string; label: string }[] = [
+  { value: 'income', label: 'Income tax withheld' },
+  { value: 'social_security', label: 'Social security / pension' },
+  { value: 'unemployment', label: 'Unemployment' },
+  { value: 'sales', label: 'Sales tax / VAT' },
+  { value: 'custom', label: 'Other' }
+];
+const taxLabel = (value: string) => TAX_TYPES.find((t) => t.value === value)?.label || value;
+const OPEN_STATUSES = ['draft', 'ready', 'overdue'];
+const BLANK_FILING = { jurisdiction: '', period: '', tax_type: 'income', due_date: '', amount_due: '', notes: '' };
 
 function TaxFilingApp() {
   const account = useAccount();
@@ -21,8 +30,34 @@ function TaxFilingApp() {
   const [problem, setProblem] = useState('');
   const [selectedFiling, setSelectedFiling] = useState<any>(null);
   const [showForm, setShowForm] = useState(false);
-  const [checklist, setChecklist] = useState<any[]>([]);
+  const [adding, setAdding] = useState(false);
+  const [draft, setDraft] = useState<any>(BLANK_FILING);
+  const [addProblem, setAddProblem] = useState('');
   const { busy, run } = useSubmit();
+
+  const addFiling = (event: FormEvent) => {
+    event.preventDefault();
+    return run(async () => {
+      setAddProblem('');
+      try {
+        await rpc('hr', 'tax_filing_create', {
+          p_jurisdiction: draft.jurisdiction,
+          p_period: draft.period,
+          p_tax_type: draft.tax_type,
+          p_due_date: draft.due_date || null,
+          p_amount_due: draft.amount_due === '' ? null : Number(draft.amount_due),
+          p_notes: draft.notes
+        });
+        toast.success('Filing added', { detail: `${draft.jurisdiction} ${draft.period}` });
+        setAdding(false);
+        setDraft(BLANK_FILING);
+        await load();
+      } catch (err: any) {
+        setAddProblem(err.message);
+      }
+    });
+  };
+  const set = (key: string) => (e: any) => setDraft({ ...draft, [key]: e.target.value });
 
   const load = useCallback(async () => {
     try {
@@ -78,7 +113,52 @@ function TaxFilingApp() {
         <h1>Tax filing</h1>
         <p className="muted">Track and manage tax filings by jurisdiction and period.</p>
       </div>
+      {canEdit && !adding && <button className="primary" onClick={() => { setAdding(true); setAddProblem(''); }}>Add filing</button>}
     </div>
+  );
+
+  const addForm = adding && (
+    <section className="card">
+      <h3>New tax filing</h3>
+      <form onSubmit={addFiling} className="stack">
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
+          <div>
+            <label>Tax authority or region</label>
+            <input list="tax-jurisdictions" value={draft.jurisdiction} onChange={set('jurisdiction')} placeholder="Pick or type one" required />
+            <datalist id="tax-jurisdictions">
+              {JURISDICTIONS.map((j) => <option key={j} value={j} />)}
+            </datalist>
+          </div>
+          <div>
+            <label>Tax type</label>
+            <select value={draft.tax_type} onChange={set('tax_type')}>
+              {TAX_TYPES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
+            </select>
+          </div>
+          <div>
+            <label>Period</label>
+            <input value={draft.period} onChange={set('period')} placeholder="e.g., Q4 2026 or Nov 2026" required />
+          </div>
+          <div>
+            <label>Due date</label>
+            <input type="date" value={draft.due_date} onChange={set('due_date')} required />
+          </div>
+          <div>
+            <label>Amount due (optional)</label>
+            <input type="number" min="0" step="0.01" value={draft.amount_due} onChange={set('amount_due')} placeholder="0.00" />
+          </div>
+        </div>
+        <div>
+          <label>Notes</label>
+          <textarea rows={2} value={draft.notes} onChange={set('notes')} placeholder="Anything the person filing needs to know" />
+        </div>
+        {addProblem && <div style={{ color: '#d32f2f' }}>{addProblem}</div>}
+        <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end' }}>
+          <button type="button" onClick={() => { setAdding(false); setDraft(BLANK_FILING); }}>Cancel</button>
+          <button type="submit" disabled={busy} className="primary">{busy ? 'Adding...' : 'Add filing'}</button>
+        </div>
+      </form>
+    </section>
   );
 
   if (error) return <div className="stack">{head}<ErrorNotice title="Filings didn't load" message={error} onRetry={load} /></div>;
@@ -88,9 +168,11 @@ function TaxFilingApp() {
     <div className="stack">
       {head}
 
+      {addForm}
+
       {showForm && selectedFiling && (
         <section className="card">
-          <h3>Submit Filing: {selectedFiling.jurisdiction} - {selectedFiling.tax_type}</h3>
+          <h3>Submit Filing: {selectedFiling.jurisdiction} - {taxLabel(selectedFiling.tax_type)}</h3>
           <form onSubmit={submitFiling} className="stack">
             <div>
               <label>Filing Reference Number</label>
@@ -134,7 +216,7 @@ function TaxFilingApp() {
       <section className="card">
         <h3>Filing Calendar</h3>
         {filings.length === 0 ? (
-          <p className="muted">No upcoming filings. All filings are current.</p>
+          <p className="muted">No filings on the calendar yet.{canEdit ? ' Use Add filing to put your first return on the calendar.' : ''}</p>
         ) : (
           <table style={{ width: '100%', borderCollapse: 'collapse' }}>
             <thead>
@@ -152,7 +234,7 @@ function TaxFilingApp() {
               {filings.map((filing: any) => (
                 <tr key={filing.id} style={{ borderBottom: '1px solid #eee', backgroundColor: filing.is_overdue ? '#FFF5F5' : undefined }}>
                   <td style={{ padding: '0.75rem' }}><strong>{filing.jurisdiction}</strong></td>
-                  <td style={{ padding: '0.75rem' }}>{filing.tax_type}</td>
+                  <td style={{ padding: '0.75rem' }}>{taxLabel(filing.tax_type)}</td>
                   <td style={{ padding: '0.75rem' }}>{filing.period}</td>
                   <td style={{ padding: '0.75rem', textAlign: 'center' }}>
                     {filing.due_date}
@@ -174,10 +256,10 @@ function TaxFilingApp() {
                     </span>
                   </td>
                   <td style={{ padding: '0.75rem', textAlign: 'right' }}>
-                    {filing.amount_due ? `$${Number(filing.amount_due).toFixed(2)}` : '—'}
+                    {filing.amount_due ? Number(filing.amount_due).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '—'}
                   </td>
                   <td style={{ padding: '0.75rem', textAlign: 'center' }}>
-                    {canEdit && filing.status === 'draft' && (
+                    {canEdit && OPEN_STATUSES.includes(filing.status) && (
                       <button
                         onClick={() => {
                           setSelectedFiling({ ...filing, filing_reference: '', evidence_url: '', notes: '' });
@@ -188,7 +270,7 @@ function TaxFilingApp() {
                         Submit
                       </button>
                     )}
-                    {filing.status !== 'draft' && (
+                    {!OPEN_STATUSES.includes(filing.status) && (
                       <span style={{ fontSize: '0.875rem', color: '#666' }}>Filed</span>
                     )}
                   </td>
@@ -245,7 +327,7 @@ function TaxFilingApp() {
           </div>
           <div style={{ padding: '1rem', borderRadius: '4px', backgroundColor: '#FFF3E0' }}>
             <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#FF9800' }}>
-              {filings.filter(f => f.status === 'draft').length}
+              {filings.filter(f => OPEN_STATUSES.includes(f.status) && !f.is_overdue).length}
             </div>
             <div style={{ fontSize: '0.875rem', color: '#E65100' }}>Pending</div>
           </div>
