@@ -703,6 +703,7 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
         <footer className={f.foot}>
           <span>{shop.name}</span>
           <Link href={`${base}/track`}>Track my order</Link>
+          <Link href={`${base}/return`}>Return an item</Link>
           {shop.contact_email && <a href={`mailto:${shop.contact_email}`}>{shop.contact_email}</a>}
         </footer>
       )}
