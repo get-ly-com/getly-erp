@@ -8,6 +8,7 @@ import Skeleton from '@/components/Skeleton';
 import { qrSvgPath } from '@/lib/qr';
 import { getSupabase } from '@/lib/supabase';
 import s from '@/styles/shop.module.css';
+import { lookProps, useShopLook } from '@/lib/shopLook';
 
 // Public: a shopper opens this from the "ready to collect" message. The token in the link is the only key,
 // and it only shows that one collection order. The pickup code and its QR code appear once the order is ready.
@@ -31,6 +32,7 @@ export default function CollectPage() {
   const token = typeof router.query.token === 'string' ? router.query.token : '';
   const [data, setData] = useState<Status | null>(null);
   const [missing, setMissing] = useState('');
+  const look = useShopLook({ slug: data?.slug });
 
   useEffect(() => {
     if (!router.isReady) return;
@@ -46,7 +48,7 @@ export default function CollectPage() {
 
   if (missing) {
     return (
-      <div className={s.store}>
+      <div className={s.store} {...lookProps(look)}>
         <Head><title>Collect your order</title><meta name="robots" content="noindex" /></Head>
         <main className={s.storeMain}><div className={`card ${s.done}`}><Icon name="info" size={28} /><h1 style={{ margin: 0 }}>{missing}</h1></div></main>
       </div>
@@ -54,7 +56,7 @@ export default function CollectPage() {
   }
 
   return (
-    <div className={s.store}>
+    <div className={s.store} {...lookProps(look)}>
       <Head><title>{data ? `Order #${data.number}` : 'Collect your order'}</title><meta name="robots" content="noindex" /></Head>
       <header className={s.storeHead}>
         <div className={s.storeHeadIn}>

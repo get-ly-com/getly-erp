@@ -24,7 +24,7 @@ export const SECTIONS = [
   { name: 'Collections', path: '/dashboard/shop/collections' },
   { name: 'Bundles', path: '/dashboard/shop/bundles' },
   { name: 'Discounts', path: '/dashboard/shop/discounts' },
-  { name: 'Sales and pre-orders', path: '/dashboard/shop/offers' },
+  { name: 'Sales, pre-orders, subscribe', path: '/dashboard/shop/offers' },
   { name: 'Gift cards', path: '/dashboard/shop/gift-cards' },
   { name: 'Store credit', path: '/dashboard/shop/store-credit' },
   { name: 'Instalments', path: '/dashboard/shop/instalments' },

@@ -7,6 +7,7 @@ import Skeleton from '@/components/Skeleton';
 import { formatDate, money } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 import p from '@/styles/public.module.css';
+import { lookProps, useShopLook } from '@/lib/shopLook';
 
 const TOKEN = /^[0-9a-f]{64}$/;
 
@@ -18,6 +19,7 @@ const failure = (status: number, result: any) =>
 export default function PayInvoice() {
   const router = useRouter();
   const token = typeof router.query.token === 'string' ? router.query.token : '';
+  const look = useShopLook({ kind: 'pay', token });
   const paid = router.query.paid === '1';
   const cancelled = router.query.cancelled === '1';
   const [info, setInfo] = useState<any>(null);
@@ -97,7 +99,7 @@ export default function PayInvoice() {
   }, [paid, settled]);
 
   return (
-    <div className={p.page}>
+    <div className={p.page} {...lookProps(look)}>
       <Head><title>{info ? `${title} | ${info.company}` : title}</title><meta name="robots" content="noindex" /></Head>
       <div className={p.narrow}>
         {missing && (

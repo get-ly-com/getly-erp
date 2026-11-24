@@ -26,14 +26,18 @@ type Product = {
   sale_kind: 'price' | 'percent' | null; sale_value: number | null; sale_starts_at: string | null; sale_ends_at: string | null; sale_live: boolean; now_price: number;
   preorder: boolean; preorder_limit: number | null; preorder_ships_on: string | null; preorder_note: string | null;
   open_preorders: number; alerts: number; wished: number;
+  subscribe: boolean; subscribe_discount: number; subscribe_every: string[]; subscribers: number;
 };
+type ShopSub = { id: string; number: number; order_number: number; customer: string; email: string; every: string; status: string; next: string | null; mrr: number };
+// Delivery repeats a shopper can pick (1540)
+const EVERY: [string, string][] = [['week:1', 'Every week'], ['week:2', 'Every 2 weeks'], ['week:4', 'Every 4 weeks'], ['month:1', 'Every month'], ['month:2', 'Every 2 months'], ['month:3', 'Every 3 months']];
 type Preorder = {
   id: string; order_id: string; number: number; customer: string; email: string; order_status: string; name: string; item_id: string; quantity: number;
   ships_on: string | null; status: 'open' | 'released' | 'cancelled'; in_stock: number; can_release: boolean; created_at: string; released_at: string | null;
 };
 type Alert = { id: string; item_id: string; name: string; email: string; status: 'waiting' | 'sent' | 'cancelled'; in_stock: number; created_at: string; sent_at: string | null };
-type Data = { currency: string; shop: { slug: string | null; enabled: boolean }; email_connected: boolean; products: Product[]; preorders: Preorder[]; alerts: Alert[]; wishlists: number };
-type Tab = 'sales' | 'preorders' | 'alerts';
+type Data = { currency: string; shop: { slug: string | null; enabled: boolean }; email_connected: boolean; products: Product[]; preorders: Preorder[]; alerts: Alert[]; wishlists: number; subscriptions: ShopSub[] };
+type Tab = 'sales' | 'preorders' | 'subscriptions' | 'alerts';
 
 const day = (d: string | null) => (d ? new Date(d.length === 10 ? `${d}T12:00:00` : d).toLocaleDateString() : '');
 const when = (d: string | null) => (d ? new Date(d).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) : '');
@@ -96,8 +100,8 @@ function OffersApp() {
   const head = (
     <div className="page-head">
       <div>
-        <h1>Sales and pre-orders</h1>
-        <p className="muted">Put web shop products on sale for a set time, take pre-orders when they sell out, and see who is waiting for stock.</p>
+        <h1>Sales, pre-orders and subscriptions</h1>
+        <p className="muted">Put web shop products on sale for a set time, take pre-orders when they sell out, sell on subscribe and save, and see who is waiting for stock.</p>
       </div>
       {data?.shop.slug && data.shop.enabled && <Link href={`/shop/${data.shop.slug}`} className="button" target="_blank" rel="noopener noreferrer">Open the web shop</Link>}
     </div>
@@ -111,6 +115,8 @@ function OffersApp() {
   const open = data.preorders.filter((p) => p.status === 'open');
   const ready = open.filter((p) => p.can_release);
   const waiting = data.alerts.filter((a) => a.status === 'waiting');
+  const subs = data.subscriptions || [];
+  const liveSubs = subs.filter((x) => ['active', 'trial', 'past_due'].includes(x.status));
   const endingSoon = live.filter((p) => p.sale_ends_at && new Date(p.sale_ends_at).getTime() - Date.now() < 3 * 86400000);
   const overdue = open.filter((p) => p.ships_on && new Date(`${p.ships_on}T23:59:59`) < new Date());
 
@@ -128,10 +134,11 @@ function OffersApp() {
         <Stat label="On sale now" value={live.length} note={endingSoon.length ? `${endingSoon.length} ending soon` : 'Web shop prices'} />
         <Stat label="Open pre-orders" value={open.reduce((n, p) => n + p.quantity, 0)} tone={ready.length ? 'warn' : undefined} note={`${open.length} ${open.length === 1 ? 'order line' : 'order lines'}`} />
         <Stat label="Waiting for stock" value={waiting.length} note={waiting.length ? 'Emailed when it is back' : 'No alerts waiting'} />
+        <Stat label="Subscribers" value={liveSubs.length} note={liveSubs.length ? `${amount(liveSubs.reduce((n, x) => n + Number(x.mrr || 0), 0), cur)} a month` : 'Subscribe and save'} />
         <Stat label="Saved lists" value={data.wishlists} note="Shoppers who saved items, 180 days" />
       </div>
       <Segmented label="Section" value={tab} onChange={(v) => setTab(v as Tab)}
-        options={[{ value: 'sales', label: 'Products' }, { value: 'preorders', label: `Pre-orders${open.length ? ` (${open.length})` : ''}` }, { value: 'alerts', label: `Back in stock${waiting.length ? ` (${waiting.length})` : ''}` }]} />
+        options={[{ value: 'sales', label: 'Products' }, { value: 'preorders', label: `Pre-orders${open.length ? ` (${open.length})` : ''}` }, { value: 'subscriptions', label: `Subscriptions${liveSubs.length ? ` (${liveSubs.length})` : ''}` }, { value: 'alerts', label: `Back in stock${waiting.length ? ` (${waiting.length})` : ''}` }]} />
 
       {tab === 'sales' && (
         <section className="card stack">
@@ -141,7 +148,7 @@ function OffersApp() {
           ) : products.length === 0 ? <p className="muted" style={{ margin: 0 }}>Nothing matches that search.</p> : (
             <div className="table-wrap">
               <table>
-                <thead><tr><th>Product</th><th className="num">Price</th><th>Sale</th><th className={s.hidePhone}>Pre-orders</th><th className={`num ${s.hidePhone}`}>In stock</th><th className={`num ${s.hidePhone}`}>Waiting</th><th className={`num ${s.hidePhone}`}>Saved</th>{canManage && <th />}</tr></thead>
+                <thead><tr><th>Product</th><th className="num">Price</th><th>Sale</th><th className={s.hidePhone}>Pre-orders</th><th className={s.hidePhone}>Subscribe</th><th className={`num ${s.hidePhone}`}>In stock</th><th className={`num ${s.hidePhone}`}>Waiting</th><th className={`num ${s.hidePhone}`}>Saved</th>{canManage && <th />}</tr></thead>
                 <tbody>
                   {products.map((p) => {
                     const st = saleState(p);
@@ -159,6 +166,9 @@ function OffersApp() {
                         </td>
                         <td className={s.hidePhone}>
                           {p.preorder ? <><span className="badge pending">On</span><span className="muted small"> {p.open_preorders} taken{p.preorder_limit ? ` of ${p.preorder_limit}` : ''}{p.preorder_ships_on ? `, ships ${day(p.preorder_ships_on)}` : ''}</span></> : <span className="muted small">Off</span>}
+                        </td>
+                        <td className={s.hidePhone}>
+                          {p.subscribe ? <><span className="badge paid">On</span><span className="muted small"> {Number(p.subscribe_discount) > 0 ? `${Number(p.subscribe_discount)}% off` : 'no discount'}{p.subscribers ? `, ${p.subscribers} subscribed` : ''}</span></> : <span className="muted small">Off</span>}
                         </td>
                         <td className={`num ${s.hidePhone}`}>{p.kit ? 'Kit' : p.quantity}</td>
                         <td className={`num ${s.hidePhone}`}>{p.alerts || ''}</td>
@@ -206,6 +216,33 @@ function OffersApp() {
         </section>
       )}
 
+      {tab === 'subscriptions' && (
+        <section className="card stack">
+          {subs.length === 0 ? (
+            <EmptyState icon="shop" title="No shop subscriptions yet" line="Turn on subscribe and save for a product on the Products tab. Shoppers pick a repeat, the first order goes through as usual, and every repeat after that lands in Orders to pack." />
+          ) : (
+            <div className="table-wrap">
+              <table>
+                <thead><tr><th>Subscription</th><th>Customer</th><th>Repeat</th><th className={s.hidePhone}>Next</th><th className="num">A month</th><th>Status</th></tr></thead>
+                <tbody>
+                  {subs.map((x) => (
+                    <tr key={x.id}>
+                      <td><Link href={`/dashboard/subscriptions/${x.id}`}>#{x.number}</Link><div className="muted small">from order #{x.order_number}</div></td>
+                      <td>{x.customer}<div className="muted small">{x.email}</div></td>
+                      <td>{x.every}</td>
+                      <td className={s.hidePhone}>{day(x.next)}</td>
+                      <td className="num">{amount(x.mrr || 0, cur)}</td>
+                      <td><span className={`badge ${x.status === 'active' ? 'paid' : x.status === 'past_due' ? 'overdue' : x.status === 'paused' ? 'pending' : 'void'}`}>{x.status.replace('_', ' ')}</span></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+          <p className="muted small" style={{ margin: 0 }}>These run in Subscriptions like any other: billing raises each repeat's invoice on the date, and the repeat shows up in Shop orders to pack and ship. Shoppers skip, change or cancel from the link on their order.</p>
+        </section>
+      )}
+
       {tab === 'alerts' && (
         <section className="card stack">
           {!data.email_connected && waiting.length > 0 && <p className="notice" style={{ margin: 0 }}>No email sender is connected, so these emails wait until one is.</p>}
@@ -244,11 +281,14 @@ function OfferForm({ product, currency, onClose, onSaved }: { product: Product; 
     sale_kind: product.sale_kind || '', sale_value: product.sale_value == null ? '' : String(product.sale_value),
     sale_starts_at: localInput(product.sale_starts_at), sale_ends_at: localInput(product.sale_ends_at),
     preorder: product.preorder, preorder_limit: product.preorder_limit == null ? '' : String(product.preorder_limit),
-    preorder_ships_on: product.preorder_ships_on || '', preorder_note: product.preorder_note || ''
+    preorder_ships_on: product.preorder_ships_on || '', preorder_note: product.preorder_note || '',
+    subscribe: !!product.subscribe, subscribe_discount: product.subscribe ? String(Number(product.subscribe_discount)) : '10'
   });
+  const [every, setEvery] = useState<string[]>(product.subscribe && product.subscribe_every?.length ? product.subscribe_every : ['month:1', 'month:2']);
   const [problem, setProblem] = useState('');
   const { busy, run } = useSubmit();
   const set = (key: keyof typeof form, value: string | boolean) => setForm((f) => ({ ...f, [key]: value }));
+  const subPct = Number(form.subscribe_discount) || 0;
   const value = Number(form.sale_value);
   const preview = form.sale_kind === 'percent' && value > 0 ? Math.round(Number(product.price) * (100 - value)) / 100
     : form.sale_kind === 'price' && value > 0 ? value : null;
@@ -264,6 +304,11 @@ function OfferForm({ product, currency, onClose, onSaved }: { product: Product; 
           preorder: form.preorder, preorder_limit: form.preorder && form.preorder_limit ? Number(form.preorder_limit) : null,
           preorder_ships_on: form.preorder ? form.preorder_ships_on || null : null, preorder_note: form.preorder ? form.preorder_note : null
         } });
+        if (form.subscribe || product.subscribe) {
+          await rpc('commerce', 'save_product_subscribe', { p_item: product.item_id, p_data: {
+            subscribe: form.subscribe, subscribe_discount: form.subscribe ? subPct : 0, subscribe_every: EVERY.map((x) => x[0]).filter((k) => every.includes(k))
+          } });
+        }
         toast.success('Saved', { detail: product.name });
         onSaved();
       } catch (err: any) {
@@ -311,6 +356,32 @@ function OfferForm({ product, currency, onClose, onSaved }: { product: Product; 
                 </div>
               )}
               <p className="muted small" style={{ margin: 0 }}>Stock that comes in is kept for open pre-orders first. A pre-order line takes stock when you release it or ship the order.</p>
+            </>
+          )}
+        </fieldset>
+        <fieldset className="stack" style={{ border: 0, padding: 0, margin: 0 }}>
+          <legend style={{ fontWeight: 600 }}>Subscribe and save</legend>
+          {product.kit ? <p className="muted small" style={{ margin: 0 }}>Kits cannot be sold on subscription yet.</p> : (
+            <>
+              <label style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                <input type="checkbox" checked={form.subscribe} onChange={(e) => set('subscribe', e.target.checked)} style={{ width: 'auto' }} /> Let shoppers get it on a repeat delivery
+              </label>
+              {form.subscribe && (
+                <>
+                  <div className="form-grid">
+                    <label>Subscribe discount (0 to 50%)<input type="number" min={0} max={50} step={0.5} value={form.subscribe_discount} onChange={(e) => set('subscribe_discount', e.target.value)} /></label>
+                  </div>
+                  <div role="group" aria-label="Repeats shoppers can pick" style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 16px' }}>
+                    {EVERY.map(([k, label]) => (
+                      <label key={k} style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                        <input type="checkbox" style={{ width: 'auto' }} checked={every.includes(k)} onChange={(e) => setEvery((cur) => (e.target.checked ? [...cur, k] : cur.filter((x) => x !== k)))} /> {label}
+                      </label>
+                    ))}
+                  </div>
+                  {!product.has_options && <p className="small" style={{ margin: 0 }}>Subscribers pay <strong>{amount(Math.round(Number(product.now_price ?? product.price) * (100 - subPct)) / 100, currency)}</strong> a delivery{subPct > 0 ? <> instead of {amount(product.now_price ?? product.price, currency)}</> : null}.</p>}
+                </>
+              )}
+              <p className="muted small" style={{ margin: 0 }}>The first order goes through as usual. Each repeat after that is billed in Subscriptions and lands in Shop orders to pack.</p>
             </>
           )}
         </fieldset>

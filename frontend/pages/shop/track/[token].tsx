@@ -7,12 +7,14 @@ import OrderTrack, { TrackedOrder } from '@/components/OrderTrack';
 import Skeleton from '@/components/Skeleton';
 import { getSupabase } from '@/lib/supabase';
 import s from '@/styles/shop.module.css';
+import { lookProps, useShopLook } from '@/lib/shopLook';
 
 // Public: the order tracking link shown after checkout (/shop/track/<token>). The token is the only key and
 // shows only that one order (commerce.shop_track_status).
 export default function TrackByLink() {
   const router = useRouter();
   const token = typeof router.query.token === 'string' ? router.query.token : '';
+  const look = useShopLook({ kind: 'track', token });
   const [order, setOrder] = useState<TrackedOrder | null>(null);
   const [missing, setMissing] = useState('');
 
@@ -28,7 +30,7 @@ export default function TrackByLink() {
   const accent = order?.brand_color && /^#[0-9a-f]{6}$/i.test(order.brand_color) ? order.brand_color : null;
 
   return (
-    <div className={s.store}>
+    <div className={s.store} {...lookProps(look)}>
       <Head><title>{order ? `Order #${order.number}` : 'Track my order'}</title><meta name="robots" content="noindex" /></Head>
       <header className={s.storeHead}>
         <div className={s.storeHeadIn}>

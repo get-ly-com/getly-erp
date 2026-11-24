@@ -47,3 +47,8 @@
   .chip { min-height: 44px; }
   .thumb { width: 56px; height: 56px; }
 }
+
+/* Product page layouts (1531): data-pdp on the shop root */
+:global([data-pdp="stacked"]) .detail { grid-template-columns: minmax(0, 1fr); max-width: 760px; margin: 0 auto; }
+:global([data-pdp="wide"]) .detail { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+@media (max-width: 760px) { :global([data-pdp]) .detail { grid-template-columns: 1fr; } }

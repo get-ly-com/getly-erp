@@ -310,3 +310,41 @@ a.rating:hover span:last-child { text-decoration: underline; }
 .pdpTitle { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
 .pdpTitle h1 { font-size: clamp(24px, 3cqi, 32px) !important; font-weight: 650; letter-spacing: -0.03em !important; line-height: 1.15 !important; margin: 0; }
 .addBig { min-height: 54px; padding: 0 28px; border-radius: 999px; font-size: 16px; font-weight: 650; flex: 1 1 220px; }
+
+/* ---------------------------------------------------------------- buy modes: one-time or subscribe and save (1540) */
+.modes { display: grid; gap: 10px; }
+.mode { border: 1.5px solid var(--border-strong, #d4d4d8); border-radius: var(--r-md, 10px); background: var(--surface, #fff); transition: border-color .15s ease, box-shadow .15s ease; }
+.modeOn { border-color: var(--accent, var(--text)); box-shadow: 0 0 0 1px var(--accent, var(--text)); }
+.modeMain { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; padding: 14px 16px; cursor: pointer; font-size: 15px; }
+.modeMain input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent, var(--text)); }
+.modeMain strong { display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center; font-weight: 600; }
+.modeSave { font-size: 12px; font-weight: 650; padding: 2px 8px; border-radius: 999px; background: var(--accent, var(--text)); color: var(--accent-text, var(--bg)); }
+.modePrice { font-weight: 650; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.modePrice s { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
+.modeMore { display: grid; gap: 6px; padding: 0 16px 14px 46px; }
+.modeMore label { display: grid; gap: 4px; max-width: 260px; }
+.modeMore small { line-height: 1.4; }
+.cardSub { font-size: 12px; font-weight: 600; color: var(--accent, var(--text)); }
+.subDone { margin: 0; padding: 12px 14px; border-radius: var(--r-md, 10px); background: var(--accent-soft, var(--sunken)); border: 1px solid var(--border); }
+@media (prefers-reduced-motion: reduce) { .mode { transition: none; } }
+
+/* ---------------------------------------------------------------- header layouts (1531): data-header on the shop root */
+:global([data-header="centre"]) .headRow { display: grid; grid-template-columns: 1fr auto 1fr; row-gap: 10px; height: auto; padding-top: 14px; padding-bottom: 12px; }
+:global([data-header="centre"]) .brand { grid-column: 2; justify-self: center; max-width: none; }
+:global([data-header="centre"]) .actions { grid-column: 3; justify-self: end; }
+:global([data-header="centre"]) .deskOnly { grid-column: 1 / -1; grid-row: 2; max-width: 680px !important; justify-self: center; width: 100%; }
+:global([data-header="centre"]) .navRow { justify-content: center; }
+:global([data-header="minimal"]) .navRow { display: none; }
+:global([data-header="minimal"]) .deskOnly { display: none !important; }
+:global([data-header="minimal"]) .headRow { justify-content: space-between; }
+:global([data-header="minimal"]) .brand { flex: 1; justify-content: center; max-width: none; }
+:global([data-header="minimal"]) .brand > span:last-child { font-size: 15px; letter-spacing: 0.02em; text-transform: uppercase; }
+:global([data-header="minimal"]) .actions button[aria-label="Search"] { display: inline-grid !important; }
+:global([data-header="minimal"]) .phoneSearch { display: block !important; }
+:global([data-header="drawer"]) .navRow { display: none; }
+:global([data-header="drawer"]) .headRow button[aria-label="Open the menu"] { display: inline-grid !important; }
+/* List rows (menus, deals): the add button always shows beside the words, not over the small photo */
+:global([data-card="list"]) .quick { display: none !important; }
+:global([data-card="list"]) .cardFoot.hoverAdd { display: block; }
+:global([data-card="list"]) .cardFoot > button { width: auto; min-width: 160px; padding: 0 22px; }
+:global([data-card="list"]) .cardBody { align-content: center; padding: 14px 16px; }

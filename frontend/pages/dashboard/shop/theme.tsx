@@ -15,7 +15,7 @@ import { toast } from '@/components/Toast';
 import Segmented from '@/components/ui/Segmented';
 import { rpc } from '@/lib/db';
 import { BUTTON_MIN, FONTS, ShopTheme, TEXT_MIN, contrast, fixContrast, isHex, onColor, themeAttrs, themeProblems, themeStyle } from '@/lib/shopTheme';
-import { LIBRARY, LibraryTheme } from '@/lib/shopThemes';
+import { LAYOUT_NAMES, LIBRARY, LibraryTheme } from '@/lib/shopThemes';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/shop.module.css';
 
@@ -39,6 +39,12 @@ const toForm = (t: any): Form => ({
   density: t.density || 'roomy',
   cards: t.cards || 'framed',
   photo: t.photo || 'landscape',
+  header: t.header || 'left',
+  grid: t.grid || '4',
+  card: t.card || 'under',
+  pdp: t.pdp || 'split',
+  type: t.type || 'grotesk',
+  btn: t.btn || 'pill',
   announcement: t.announcement || '',
   logo_url: t.logo_url || '',
   sections: Array.isArray(t.sections) && t.sections.length ? t.sections : defaultSections(t.shop_name || 'Our shop', t.about)
@@ -135,7 +141,7 @@ function ThemeApp() {
   };
   const current = LIBRARY.find((x) => x.key === form?.preset);
   const quick = useMemo(() => {
-    const picks = ['market-dense', 'minimal-luxe', 'tech-clean', 'drop-bold', 'high-contrast', 'warm-welcome'];
+    const picks = ['luxury-quiet-champagne', 'grocery-quick-fresh-green', 'bold-block-berry-block', 'drop-dark-acid-night', 'menu-rows-basket-orange', 'tech-showcase-cobalt-tech'];
     const list = LIBRARY.filter((x) => picks.includes(x.key));
     return current && !picks.includes(current.key) ? [current, ...list.slice(0, 5)] : list;
   }, [current]);
@@ -210,12 +216,24 @@ function ThemeApp() {
             <div className={s.fieldStack}>
               <LayoutPick label="Welcome" value={form.hero} onChange={(v) => set('hero', v)}
                 options={[{ value: 'plain', label: 'Plain' }, { value: 'banner', label: 'Banner' }, { value: 'bold', label: 'Bold' }, { value: 'center', label: 'Centred' }]} />
-              <LayoutPick label="Products per row" value={form.density} onChange={(v) => set('density', v)}
-                options={[{ value: 'compact', label: 'More' }, { value: 'roomy', label: 'Some' }, { value: 'spacious', label: 'Fewer' }]} />
+              <LayoutPick label="Header" value={form.header} onChange={(v) => set('header', v)}
+                options={[{ value: 'left', label: 'Logo left' }, { value: 'centre', label: 'Centred' }, { value: 'minimal', label: 'Minimal' }, { value: 'drawer', label: 'Menu' }]} />
+              <LayoutPick label="Products per row" value={form.grid} onChange={(v) => set('grid', v)}
+                options={[{ value: '2', label: '2' }, { value: '3', label: '3' }, { value: '4', label: '4' }, { value: '5', label: '5' }]} />
+              <LayoutPick label="Product cards" value={form.card} onChange={(v) => set('card', v)}
+                options={[{ value: 'under', label: 'Name under' }, { value: 'overlay', label: 'On the photo' }, { value: 'list', label: 'List rows' }]} />
+              <LayoutPick label="Spacing" value={form.density} onChange={(v) => set('density', v)}
+                options={[{ value: 'compact', label: 'Tight' }, { value: 'roomy', label: 'Roomy' }, { value: 'spacious', label: 'Airy' }]} />
               <LayoutPick label="Cards" value={form.cards} onChange={(v) => set('cards', v)}
                 options={[{ value: 'framed', label: 'Framed' }, { value: 'flat', label: 'Flat' }, { value: 'elevated', label: 'Lifted' }]} />
               <LayoutPick label="Photos" value={form.photo} onChange={(v) => set('photo', v)}
                 options={[{ value: 'square', label: 'Square' }, { value: 'landscape', label: 'Wide' }, { value: 'portrait', label: 'Tall' }]} />
+              <LayoutPick label="Product page" value={form.pdp} onChange={(v) => set('pdp', v)}
+                options={[{ value: 'split', label: 'Side by side' }, { value: 'stacked', label: 'Photo on top' }, { value: 'wide', label: 'Big gallery' }]} />
+              <LayoutPick label="Headings" value={form.type} onChange={(v) => set('type', v)}
+                options={[{ value: 'grotesk', label: 'Clean' }, { value: 'editorial', label: 'Editorial' }, { value: 'soft', label: 'Friendly' }, { value: 'technical', label: 'Technical' }]} />
+              <LayoutPick label="Buttons" value={form.btn} onChange={(v) => set('btn', v)}
+                options={[{ value: 'pill', label: 'Pill' }, { value: 'soft', label: 'Soft' }, { value: 'square', label: 'Square' }]} />
             </div>
           </section>
 
@@ -408,19 +426,19 @@ function LayoutPick<T extends string>({ label, value, onChange, options }: { lab
 
 // A small drawing of the theme: its colours, welcome style, grid and photo shape
 function Mini({ t }: { t: ShopTheme }) {
-  const cols = t.density === 'compact' ? 4 : t.density === 'spacious' ? 2 : 3;
+  const cols = t.card === 'list' ? 1 : Math.min(Number(t.grid) || (t.density === 'compact' ? 4 : t.density === 'spacious' ? 2 : 3), 4);
   const h = t.photo === 'portrait' ? 30 : t.photo === 'square' ? 24 : 18;
   const r = t.corners === 'round' ? 8 : t.corners === 'square' ? 1 : 4;
   const soft = `color-mix(in srgb, ${t.brand_color} 16%, ${t.background})`;
   const card = `color-mix(in srgb, ${t.text} 10%, ${t.background})`;
   return (
     <span className={s.mini} style={{ background: t.background }} aria-hidden="true">
-      <i className={s.miniHead} style={{ background: t.text, opacity: 0.85 }} />
+      <i className={s.miniHead} style={{ background: t.text, opacity: 0.85, width: t.header === 'minimal' ? '30%' : undefined, marginLeft: t.header === 'centre' || t.header === 'minimal' ? 'auto' : undefined, marginRight: t.header === 'centre' || t.header === 'minimal' ? 'auto' : undefined }} />
       <i className={s.miniHero} style={{ background: t.hero === 'bold' ? t.brand_color : t.hero === 'banner' ? soft : 'transparent', borderRadius: r, border: t.hero === 'plain' || t.hero === 'center' ? `1px dashed ${card}` : 0 }} />
       <span className={s.miniGrid} style={{ gridTemplateColumns: `repeat(${cols}, 1fr)` }}>
-        {Array.from({ length: cols }, (_, n) => <i key={n} style={{ height: h, background: card, borderRadius: r, boxShadow: t.cards === 'elevated' ? '0 2px 4px rgba(0,0,0,.15)' : undefined, outline: t.cards === 'framed' ? `1px solid ${card}` : undefined }} />)}
+        {Array.from({ length: t.card === 'list' ? 2 : cols }, (_, n) => <i key={n} style={{ height: t.card === 'list' ? 10 : h, background: t.card === 'overlay' ? `linear-gradient(to top, ${t.text}, ${card})` : card, borderRadius: t.btn === 'square' ? 1 : r, boxShadow: t.cards === 'elevated' ? '0 2px 4px rgba(0,0,0,.15)' : undefined, outline: t.cards === 'framed' ? `1px solid ${card}` : undefined }} />)}
       </span>
-      <i style={{ height: 8, width: 34, borderRadius: r, background: t.brand_color }} />
+      <i style={{ height: 8, width: 34, borderRadius: t.btn === 'pill' ? 99 : t.btn === 'square' ? 0 : r, background: t.brand_color }} />
     </span>
   );
 }
@@ -438,21 +456,25 @@ function ThemeCard({ item, chosen, onPick, compact }: { item: LibraryTheme; chos
 }
 
 function ThemeLibrary({ chosen, onPick, onClose }: { chosen: string; onPick: (key: string) => void; onClose: () => void }) {
-  const [kind, setKind] = useState<'' | 'pattern' | 'original'>('');
+  const [layout, setLayout] = useState('');
   const [tone, setTone] = useState<'' | 'light' | 'dark'>('');
+  const layouts = useMemo(() => Array.from(new Set(LIBRARY.map((x) => x.layout))), []);
   const [find, setFind] = useState('');
   const dark = (t: ShopTheme) => contrast(t.background, '#000000') < contrast(t.background, '#ffffff');
-  const list = LIBRARY.filter((x) => (!kind || x.kind === kind) && (!tone || (tone === 'dark') === dark(x.theme))
+  const list = LIBRARY.filter((x) => (!layout || x.layout === layout) && (!tone || (tone === 'dark') === dark(x.theme))
     && (!find.trim() || `${x.name} ${x.line} ${FONTS[x.theme.font].label}`.toLowerCase().includes(find.trim().toLowerCase())));
   return (
     <Drawer open onClose={onClose} width={920} title="Theme library" subtitle={`${LIBRARY.length} themes. Pick one to try it in the preview, then save.`}>
       <div className={s.libFilters}>
-        <Segmented label="Kind" value={kind} onChange={setKind} options={[{ value: '', label: 'All' }, { value: 'pattern', label: 'Store patterns' }]} />
+        <select value={layout} onChange={(e) => setLayout(e.target.value)} aria-label="Store layout">
+          <option value="">All 20 store layouts</option>
+          {layouts.map((k) => { const first = LIBRARY.find((x) => x.layout === k)!; return <option key={k} value={k}>{LAYOUT_NAMES[k]}: {first.line.replace(/\.$/, '').toLowerCase()}</option>; })}
+        </select>
         <Segmented label="Tone" value={tone} onChange={setTone} options={[{ value: '', label: 'Any' }, { value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }]} />
         <input type="search" value={find} onChange={(e) => setFind(e.target.value)} placeholder="Find a theme, e.g. serif, bold, calm" aria-label="Find a theme" />
       </div>
-      <p className="muted small" role="status" style={{ margin: '0 0 10px' }}>{list.length} {list.length === 1 ? 'theme' : 'themes'}{kind === 'pattern' ? ': layouts the best-selling online shops use' : kind === 'original' ? ': built around how shoppers read and tap' : ''}</p>
-      {list.length === 0 ? <EmptyState compact icon="search" title="No themes match" action={{ label: 'Clear filters', onClick: () => { setKind(''); setTone(''); setFind(''); } }} /> : (
+      <p className="muted small" role="status" style={{ margin: '0 0 10px' }}>{list.length} {list.length === 1 ? 'theme' : 'themes'}. Each one styles every page: home, shop, product, bag, checkout, confirmation, tracking and returns.</p>
+      {list.length === 0 ? <EmptyState compact icon="search" title="No themes match" action={{ label: 'Clear filters', onClick: () => { setLayout(''); setTone(''); setFind(''); } }} /> : (
         <div className={s.libGrid}>{list.map((t) => <ThemeCard key={t.key} item={t} chosen={chosen === t.key} onPick={() => onPick(t.key)} />)}</div>
       )}
     </Drawer>

@@ -6,6 +6,7 @@ import Skeleton from '@/components/Skeleton';
 import { getSupabase } from '@/lib/supabase';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/shop.module.css';
+import { lookProps, useShopLook } from '@/lib/shopLook';
 
 // Public: a buyer opens this from the review request email. The token in the link is the only key,
 // and it only reaches the products in that one order.
@@ -23,6 +24,7 @@ export default function ReviewPage() {
   const router = useRouter();
   const token = typeof router.query.token === 'string' ? router.query.token : '';
   const [form, setForm] = useState<Form | null>(null);
+  const look = useShopLook({ slug: form?.slug });
   const [missing, setMissing] = useState('');
   const [name, setName] = useState('');
   const [answers, setAnswers] = useState<Record<string, Answer>>({});
@@ -59,7 +61,7 @@ export default function ReviewPage() {
 
   if (missing) {
     return (
-      <div className={s.store}>
+      <div className={s.store} {...lookProps(look)}>
         <Head><title>Review</title><meta name="robots" content="noindex" /></Head>
         <main className={s.storeMain}><div className={`card ${s.done}`}><Icon name="info" size={28} /><h1 style={{ margin: 0 }}>{missing}</h1><p className="muted">Please check the link in your email.</p></div></main>
       </div>
@@ -67,7 +69,7 @@ export default function ReviewPage() {
   }
 
   return (
-    <div className={s.store}>
+    <div className={s.store} {...lookProps(look)}>
       <Head><title>{form ? `Review your order from ${form.shop}` : 'Review'}</title><meta name="robots" content="noindex" /></Head>
       <header className={s.storeHead}>
         <div className={s.storeHeadIn}>

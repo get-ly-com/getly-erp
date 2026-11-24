@@ -432,3 +432,64 @@ p.goodDot::before { content: ''; display: inline-block; width: 8px; height: 8px;
   .store .tap { min-height: 44px !important; min-width: 44px !important; }
   .store input[type="checkbox"], .store input[type="radio"] { width: 22px; height: 22px; }
 }
+
+/* ---------------------------------------------------------------- store layouts (1531): grid, cards, product page, type, buttons */
+:global([data-grid="2"]) .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+:global([data-grid="3"]) .products { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+:global([data-grid="4"]) .products { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+:global([data-grid="5"]) .products { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 760px) {
+  :global([data-grid="4"]) .products, :global([data-grid="5"]) .products, :global([data-grid="3"]) .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Overlay cards: the name and price sit on the photo */
+:global([data-card="overlay"]) .product { position: relative; display: block; min-height: 340px; }
+:global([data-card="overlay"]) .product > div:first-child { position: absolute; inset: 0; }
+:global([data-card="overlay"]) .product > div:first-child .photo { height: 100%; aspect-ratio: auto; }
+:global([data-card="overlay"]) .product > div:last-child { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 56px 14px 14px; background: linear-gradient(to top, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0)); color: #fff; }
+:global([data-card="overlay"]) .product h2, :global([data-card="overlay"]) .product p, :global([data-card="overlay"]) .product strong { color: #fff; }
+:global([data-card="overlay"]) .product .badge { color: #111; }
+/* List cards: photo beside the words, one per row */
+:global([data-card="list"]) .products { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+:global([data-card="list"]) .product { display: grid; grid-template-columns: 170px minmax(0, 1fr); grid-template-rows: none; }
+:global([data-card="list"]) .product .photo { aspect-ratio: 1; }
+@media (max-width: 560px) {
+  :global([data-card="list"]) .product { grid-template-columns: 110px minmax(0, 1fr); }
+}
+/* Type: heading voice */
+.store[data-type="editorial"] h1, .store[data-type="editorial"] h2 { font-weight: 500; letter-spacing: 0.005em; }
+.store[data-type="soft"] h1, .store[data-type="soft"] h2 { font-weight: 650; letter-spacing: 0; }
+.store[data-type="technical"] h1, .store[data-type="technical"] h2 { font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.store[data-type="technical"] .product h2 { font-size: 13px; }
+/* Buttons: shape */
+.store[data-btn="square"] button { border-radius: 0; }
+.store[data-btn="soft"] button { border-radius: var(--r-md, 10px); }
+/* Store layouts, round 2 (1542): tablet steps, heading faces, buttons that keep round icons round */
+@container (max-width: 1000px) {
+  :global([data-grid="5"]) .products, :global([data-grid="4"]) .products { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  :global([data-card="overlay"]) .product { min-height: 260px; }
+}
+.store[data-type="editorial"] :is(h1, h2, h3) { font-family: Georgia, 'Iowan Old Style', 'Times New Roman', serif; }
+.store[data-type="soft"] :is(h1, h2, h3) { font-family: ui-rounded, 'SF Pro Rounded', 'Nunito', 'Segoe UI', system-ui, sans-serif; }
+.store[data-type="technical"] :is(h1, h2, h3) { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.store[data-btn="square"] button { border-radius: 0; }
+.store[data-btn="square"] :is(button[class*="iconBtn"], button[class*="wishOver"]), .store[data-btn="soft"] :is(button[class*="iconBtn"], button[class*="wishOver"]) { border-radius: 999px; }
+.store[data-btn="square"] :is(.button, a[class*="quick"]) { border-radius: 0 !important; }
+.store[data-btn="soft"] :is(.button, a[class*="quick"]) { border-radius: var(--r-md, 10px) !important; }
+.store[data-btn="square"] input:not([type="checkbox"]):not([type="radio"]), .store[data-btn="square"] select { border-radius: 0; }
+/* Products per row beats the older spacing presets (they only set gaps now when a theme picks a row count) */
+.store[data-grid="2"] .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.store[data-grid="3"] .products { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.store[data-grid="4"] .products { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.store[data-grid="5"] .products { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@container (max-width: 1000px) {
+  .store[data-grid="4"] .products, .store[data-grid="5"] .products { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@container (max-width: 760px) {
+  .store[data-grid] .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.store[data-card="list"] .products { grid-template-columns: minmax(0, 1fr) !important; }
+@container (min-width: 900px) {
+  .store[data-card="list"][data-grid="3"] .products, .store[data-card="list"][data-grid="4"] .products, .store[data-card="list"][data-grid="5"] .products { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}

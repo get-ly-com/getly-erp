@@ -34,12 +34,15 @@ const call = async (name: string, args: Record<string, unknown>) => {
 };
 
 // Sale and pre-order facts from commerce.sf_offer (913): was = list price while a sale is on
-type Offer = { was: number | null; sale_ends: string | null; preorder: { ships_on: string | null; note: string | null } | null; in_stock: number } | null;
+type SubOffer = { discount: number; price: number; options: { key: string; label: string }[] };
+type Offer = { was: number | null; sale_ends: string | null; preorder: { ships_on: string | null; note: string | null } | null; in_stock: number; subscribe?: SubOffer | null } | null;
 type Variant = { id: string; title: string; option1: string | null; option2: string | null; option3: string | null; price: number; available: number; offer?: Offer };
 type Product = {
   id: string; key?: string; name: string; sku?: string; price: number; unit?: string; photo_url?: string; images?: string[]; description?: string;
   available: number; tax_rate: number; options?: { name: string; values: string[] }[] | null; variants?: Variant[] | null; offer?: Offer;
   collections?: string[]; bundle?: { value: number; items: { name: string; quantity: number }[] } | null;
+  // A subscribe-and-save line in the bag (1540): item = the real item id, every = 'month:1'
+  item?: string; every?: string; every_label?: string;
 };
 type Collection = { id: string; slug: string; name: string; description: string | null; image_url: string | null };
 type Applied = { code: string; subtotal: number; discount: number; tax: number; shipping: number; shipping_saved: number; total: number; kind?: string };
@@ -64,6 +67,9 @@ const altOf = (alts: Alts | null, p: Product, src: string, fallback?: string) =>
 const reduceMotion = () => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 const keyOf = (p: Product) => (p.key || p.id).toLowerCase();
+const subId = (id: string, every: string) => `${id}~${every}`;
+// What the server gets for one bag line (subscribe lines send the real item and the repeat)
+const wire = (l: { product: Product; quantity: number }) => ({ item_id: l.product.item || l.product.id, quantity: l.quantity, price: l.product.price, ...(l.product.every ? { subscribe: l.product.every } : {}) });
 const photosOf = (p: Product) => [p.photo_url, ...(p.images || [])].filter((x, n, all): x is string => !!x && all.indexOf(x) === n);
 const BagMini = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9L5 8Z" /><path d="M9 10V6.5a3 3 0 0 1 6 0V10" /></svg>;
 const words = (text: string) => text.toLowerCase().split(/\s+/).filter(Boolean);
@@ -203,6 +209,15 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
         map.set(p.id, p);
       }
     }
+    // Each subscribe repeat is its own bag line: "<id>~month:1" at the subscribe price
+    for (const base of Array.from(map.values())) {
+      const sub = base.offer?.subscribe;
+      if (!sub?.options?.length) continue;
+      for (const o of sub.options) {
+        map.set(subId(base.id, o.key), { ...base, id: subId(base.id, o.key), item: base.id, every: o.key, every_label: o.label,
+          name: `${base.name} (${o.label})`, price: Number(sub.price), offer: base.offer ? { ...base.offer, was: null, subscribe: null } : null });
+      }
+    }
     return map;
   }, [products]);
   // Only lines for products still on sale, and never more than is in stock
@@ -258,7 +273,7 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
     try {
       const result = await call('shop_check_discount', {
         p_slug: slug,
-        p_data: { code: code.trim(), email: form.email, lines: lines.map((l) => ({ item_id: l.product.id, quantity: l.quantity, price: l.product.price })) }
+        p_data: { code: code.trim(), email: form.email, lines: lines.map(wire) }
       });
       setApplied(result);
     } catch (err: any) {
@@ -283,7 +298,7 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
     const timer = setTimeout(() => {
       call('shop_save_cart', {
         p_slug: slug,
-        p_data: { token: cartToken || null, email, name: form.name, consent: remind, lines: lines.map((l) => ({ item_id: l.product.id, quantity: l.quantity })) }
+        p_data: { token: cartToken || null, email, name: form.name, consent: remind, lines: lines.filter((l) => !l.product.every).map((l) => ({ item_id: l.product.id, quantity: l.quantity })) }
       }).then((saved) => {
         const next = saved?.token || '';
         setCartToken(next);
@@ -298,7 +313,7 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
     if (step !== 'checkout' || !zones || pickup || !lines.length || !slug) return undefined;
     const timer = setTimeout(() => {
       setQuoting(true);
-      call('shop_shipping_quote', { p_slug: slug, p_data: { country: form.country, postcode: form.postcode, lines: lines.map((l) => ({ item_id: l.product.id, quantity: l.quantity })) } })
+      call('shop_shipping_quote', { p_slug: slug, p_data: { country: form.country, postcode: form.postcode, lines: lines.map((l) => ({ item_id: l.product.item || l.product.id, quantity: l.quantity })) } })
         .then((q: Quote) => {
           setQuote(q);
           setForm((current) => ({ ...current, shipping_rate_id: q?.rates?.some((r) => r.id === current.shipping_rate_id) ? current.shipping_rate_id : q?.rates?.[0]?.id || '' }));
@@ -332,7 +347,7 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
       try {
         const result = await call('shop_checkout', {
           p_slug: slug,
-          p_data: { ...form, discount_code: applied?.code || null, expected_total: total, lines: lines.map((l) => ({ item_id: l.product.id, quantity: l.quantity, price: l.product.price })) }
+          p_data: { ...form, discount_code: applied?.code || null, expected_total: total, lines: lines.map(wire) }
         });
         if (result?.number) {
           // Credit an affiliate link click to this order, if the shopper came through one (best effort)
@@ -503,6 +518,7 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
                           </span>
                         </div>
                         <RatingLine summary={reviews?.summary[p.id]} href={`${href}#reviews`} />
+                        {p.offer?.subscribe && <span className={c.cardSub}>Subscribe and save{Number(p.offer.subscribe.discount) > 0 ? ` ${Number(p.offer.subscribe.discount)}%` : ''}</span>}
                         {low && <span className={c.cardLow}>Only {p.available} left</span>}
                         <div className={`${c.cardFoot} ${have === 0 && inStock ? c.hoverAdd : ''}`}>
                           {have > 0 ? <Qty name={p.name} have={have} max={p.available} onQty={(q) => setQty(p.id, q)} />
@@ -566,7 +582,7 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
       {shop && (
         <BagDrawer open={bagOpen} onClose={() => { setBagOpen(false); setJustAdded(''); }} money={(n) => amount(n, cur)} subtotal={subtotal}
           freeOver={!zones && shop.free_shipping_over ? Number(shop.free_shipping_over) : null}
-          lines={lines.map((l) => ({ id: l.product.id, name: l.product.name, photo: photosOf(l.product)[0] || null, price: Number(l.product.price), quantity: l.quantity, max: l.product.available, href: productPath(l.product), note: l.product.offer?.preorder && l.quantity > Number(l.product.offer.in_stock) ? 'Pre-order' : undefined }))}
+          lines={lines.map((l) => ({ id: l.product.id, name: l.product.name, photo: photosOf(l.product)[0] || null, price: Number(l.product.price), quantity: l.quantity, max: l.product.available, href: productPath(l.product), note: l.product.every ? `Repeats ${l.product.every_label}` : l.product.offer?.preorder && l.quantity > Number(l.product.offer.in_stock) ? 'Pre-order' : undefined }))}
           onQty={setQty} justAdded={justAdded}
           onCheckout={() => { setBagOpen(false); setStep('checkout'); window.scrollTo({ top: 0 }); }}
           extras={products.filter((p) => !lines.some((l) => l.product.id === p.id) && p.available > 0 && !p.variants?.length).slice(0, 3).map((p) => ({ id: p.id, name: p.name, price: Number(p.price), photo: photosOf(p)[0] || null, href: productPath(p) }))}
@@ -604,6 +620,12 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
                 On pre-order: {done.preorders.map((x: any) => `${x.quantity} x ${x.name}${x.ships_on ? `, ships about ${fmtDate(x.ships_on)}` : ''}`).join('; ')}. We send {done.preorders.length === 1 ? 'it as soon as it arrives' : 'these as soon as they arrive'}.
               </p>
             )}
+            {Array.isArray(done.subscriptions) && done.subscriptions.map((x: any) => (
+              <p key={x.portal} className={c.subDone}>
+                <strong>Repeat delivery {x.every}</strong>: {(x.items || []).join(', ')}. The next one comes around {fmtDate(x.next)}.{' '}
+                <a href={`/billing/${x.portal}`}>Skip, change or cancel any time</a>
+              </p>
+            ))}
             {done.shipping_method && <p className="muted" style={{ margin: 0 }}>Delivery: {done.shipping_method}</p>}
             {done.track_token && <p style={{ margin: 0 }}><a href={`/shop/track/${done.track_token}`}>Track your order</a>. Keep this link to see where your order is.</p>}
             <button type="button" className="primary" onClick={() => { setDone(null); home(); }}>Back to the shop</button>
@@ -941,7 +963,14 @@ function ProductDetail({ product, alts, slug, currency, lines, collections, prod
   const available = hasVariants ? match?.available ?? 0 : product.available;
   const price = hasVariants ? (match ? Number(match.price) : Number(product.price)) : Number(product.price);
   const offer = hasVariants ? match?.offer ?? null : product.offer ?? null;
-  const have = buyId ? lines.find((l) => l.product.id === buyId)?.quantity || 0 : 0;
+  // How to buy (1540): once, or subscribe and save on a repeat. Subscribe is picked first, like the top shops do.
+  const sub = offer?.subscribe?.options?.length ? offer.subscribe : null;
+  const [mode, setMode] = useState<string>('');
+  useEffect(() => { setMode(sub ? sub.options[0].key : 'once'); }, [product.id, buyId, !!sub]);
+  const every = sub && mode && mode !== 'once' && sub.options.some((o) => o.key === mode) ? mode : '';
+  const lineId = buyId ? (every ? subId(buyId, every) : buyId) : undefined;
+  const have = lineId ? lines.find((l) => l.product.id === lineId)?.quantity || 0 : 0;
+  const shownPrice = every && sub ? Number(sub.price) : price;
   const home = collections.find((c) => (product.collections || []).includes(c.id));
   const kitValue = product.bundle ? Number(product.bundle.value) : 0;
   const saving = product.bundle && kitValue > price ? cents(kitValue - price) : 0;
@@ -977,10 +1006,13 @@ function ProductDetail({ product, alts, slug, currency, lines, collections, prod
           )}
           {hasVariants && <OptionSelects product={product} picked={chosen} onPick={onPick} />}
           {hasVariants && !match ? <span className={s.stockNote}>This mix isn’t available</span> : <StockNote available={available} offer={offer} detail />}
+          {sub && buyId && available > 0 && (
+            <BuyModes sub={sub} price={price} currency={currency} mode={every || 'once'} onMode={setMode} />
+          )}
           <div className={f.buy}>
-            {have > 0 && buyId ? (
+            {have > 0 && lineId ? (
               <>
-                <Qty name={product.name} have={have} max={available} onQty={(q) => onQty(buyId, q)} />
+                <Qty name={product.name} have={have} max={available} onQty={(q) => onQty(lineId, q)} />
                 <span className="muted small">In your bag</span>
               </>
             ) : (
@@ -990,7 +1022,7 @@ function ProductDetail({ product, alts, slug, currency, lines, collections, prod
                     {Array.from({ length: Math.min(available, 20) }, (_, n) => n + 1).map((n) => <option key={n} value={n}>{n}</option>)}
                   </select>
                 )}
-                <button type="button" className={`primary ${c.addBig}`} style={accentStyle} disabled={!buyId || available <= 0} onClick={() => buyId && onAdd(buyId, Math.min(want, available))}>{buyLabel(offer, have + want - 1)}</button>
+                <button type="button" className={`primary ${c.addBig}`} style={accentStyle} disabled={!lineId || available <= 0} onClick={() => lineId && onAdd(lineId, Math.min(want, available))}>{every ? 'Subscribe' : buyLabel(offer, have + want - 1)}</button>
               </>
             )}
           </div>
@@ -1003,9 +1035,9 @@ function ProductDetail({ product, alts, slug, currency, lines, collections, prod
       <ReviewsBlock summary={summary} list={reviewsList} />
       <Related title="You may also like" money={(n) => amount(n, currency)}
         items={others.map((x) => ({ id: x.id, name: x.name, price: Number(x.price), photo: photosOf(x)[0] || null, href: `${base}/p/${keyOf(x)}`, was: x.offer?.was ?? null }))} />
-      <StickyBuy watch={buyBox as RefObject<HTMLElement>} name={product.name} photo={photos[0] || null} price={amount(price, currency)}
-        label={have > 0 ? 'In your bag' : buyLabel(offer, have)} disabled={!buyId || available <= 0}
-        onBuy={() => buyId && onAdd(buyId, Math.min(want, available))} accentStyle={accentStyle} />
+      <StickyBuy watch={buyBox as RefObject<HTMLElement>} name={product.name} photo={photos[0] || null} price={amount(shownPrice, currency)}
+        label={have > 0 ? 'In your bag' : every ? 'Subscribe' : buyLabel(offer, have)} disabled={!lineId || available <= 0}
+        onBuy={() => lineId && onAdd(lineId, Math.min(want, available))} accentStyle={accentStyle} />
     </article>
   );
 }
@@ -1022,6 +1054,40 @@ const daysText = (r: Rate) => {
 };
 // The next unit goes on pre-order once the stock that is free is used up
 const buyLabel = (offer: Offer | undefined, have: number) => (offer?.preorder && have + 1 > Number(offer.in_stock) ? 'Pre-order' : 'Add to cart');
+
+// One-time or subscribe and save (1540): two radio cards in the buy box, the saving next to a struck price,
+// the repeat in a select, and the terms in one small line (the pattern the top shops on Mobbin share)
+function BuyModes({ sub, price, currency, mode, onMode }: { sub: SubOffer; price: number; currency?: string; mode: string; onMode: (m: string) => void }) {
+  const subscribing = mode !== 'once';
+  const pct = Number(sub.discount);
+  return (
+    <div className={c.modes} role="radiogroup" aria-label="How do you want to buy it?">
+      <div className={`${c.mode} ${subscribing ? c.modeOn : ''}`}>
+        <label className={c.modeMain}>
+          <input type="radio" name="buy-mode" checked={subscribing} onChange={() => onMode(sub.options[0].key)} />
+          <strong>Subscribe and save{pct > 0 ? <span className={c.modeSave}>Save {pct}%</span> : null}</strong>
+          <span className={c.modePrice}>{amount(sub.price, currency)}{pct > 0 && <s><span className="sr-only">Was </span>{amount(price, currency)}</s>}</span>
+        </label>
+        {subscribing && (
+          <div className={c.modeMore}>
+            <label className="small">Deliver
+              <select value={mode} onChange={(e) => onMode(e.target.value)}>
+                {sub.options.map((o) => <option key={o.key} value={o.key}>{o.label}</option>)}
+              </select>
+            </label>
+            <small className="muted">Skip, change or cancel any time from the link we send you.</small>
+          </div>
+        )}
+      </div>
+      <div className={`${c.mode} ${!subscribing ? c.modeOn : ''}`}>
+        <label className={c.modeMain}>
+          <input type="radio" name="buy-mode" checked={!subscribing} onChange={() => onMode('once')} />
+          <strong>One-time purchase</strong><span className={c.modePrice}>{amount(price, currency)}</span>
+        </label>
+      </div>
+    </div>
+  );
+}
 
 // Now price, the was price struck through while a sale is on, and when the sale ends
 function PriceTag({ price, offer, currency }: { price: number; offer?: Offer; currency?: string }) {

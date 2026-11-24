@@ -1,10 +1,13 @@
 import { FormEvent, useState } from 'react';
 import { fmtDate, fmtMoney, publicRpc, PublicShell, usePublicData } from '@/components/PublicPage';
+import { lookProps, useShopLook } from '@/lib/shopLook';
 
 // Public: a customer's own subscription page, opened from the link the company shares (billing.portal_link).
 // Cancelling asks why first; if the company has a save offer for that reason, it is shown before anything ends.
 export default function SubscriptionPage() {
   const { token, data, error, reload } = usePublicData<any>('sub_portal_cancel_info');
+  // A subscription bought in the web shop wears the shop's theme
+  const look = useShopLook({ kind: 'billing', token: typeof token === 'string' ? token : '' });
   const [step, setStep] = useState<'' | 'reason' | 'offer' | 'done'>('');
   const [reason, setReason] = useState('');
   const [note, setNote] = useState('');
@@ -34,6 +37,7 @@ export default function SubscriptionPage() {
   };
 
   return (
+    <div {...lookProps(look)} style={{ minHeight: '100vh', ...(lookProps(look).style || {}) }}>
     <PublicShell title={data ? `${data.company}: your subscription` : 'Your subscription'} error={error} loading={!data}>
       {data && (
         <div className="stack">
@@ -89,5 +93,6 @@ export default function SubscriptionPage() {
         </div>
       )}
     </PublicShell>
+    </div>
   );
 }

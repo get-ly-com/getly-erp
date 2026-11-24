@@ -6,12 +6,14 @@ import OrderTrack, { TrackedOrder } from '@/components/OrderTrack';
 import { getSupabase } from '@/lib/supabase';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/shop.module.css';
+import { lookProps, useShopLook } from '@/lib/shopLook';
 
 // Public: "Track my order". The shopper types the order number and the email they used (commerce.shop_track_order).
 // Tries are counted per email, so the page can't be used to guess orders.
 export default function TrackOrderPage() {
   const router = useRouter();
   const slug = typeof router.query.slug === 'string' ? router.query.slug.toLowerCase() : '';
+  const look = useShopLook({ slug });
   const [number, setNumber] = useState('');
   const [email, setEmail] = useState('');
   const [order, setOrder] = useState<TrackedOrder | null>(null);
@@ -37,7 +39,7 @@ export default function TrackOrderPage() {
   };
 
   return (
-    <div className={s.store}>
+    <div className={s.store} {...lookProps(look)}>
       <Head><title>Track my order</title><meta name="robots" content="noindex" /></Head>
       <header className={s.storeHead}>
         <div className={s.storeHeadIn}>

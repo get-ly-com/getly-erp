@@ -13,6 +13,13 @@ export type ShopTheme = {
   density?: 'compact' | 'roomy' | 'spacious';
   cards?: 'framed' | 'flat' | 'elevated';
   photo?: 'square' | 'landscape' | 'portrait';
+  // Store layout (1530): how the header, grid, cards, product page, type and buttons are arranged
+  header?: 'left' | 'centre' | 'minimal' | 'drawer';
+  grid?: '2' | '3' | '4' | '5';
+  card?: 'under' | 'overlay' | 'list';
+  pdp?: 'split' | 'stacked' | 'wide';
+  type?: 'grotesk' | 'editorial' | 'soft' | 'technical';
+  btn?: 'pill' | 'square' | 'soft';
   announcement?: string | null;
   logo_url?: string | null;
   preset?: string;
@@ -133,6 +140,12 @@ export function themeAttrs(t?: Partial<ShopTheme> | null): Record<string, string
     'data-hero': pick(t.hero, ['plain', 'banner', 'bold', 'center'], 'plain'),
     'data-density': pick(t.density, ['compact', 'roomy', 'spacious'], 'roomy'),
     'data-cards': pick(t.cards, ['framed', 'flat', 'elevated'], 'framed'),
-    'data-photo': pick(t.photo, ['square', 'landscape', 'portrait'], 'landscape')
+    'data-photo': pick(t.photo, ['square', 'landscape', 'portrait'], 'landscape'),
+    'data-header': pick(t.header, ['left', 'centre', 'minimal', 'drawer'], 'left'),
+    'data-grid': pick(t.grid, ['2', '3', '4', '5'], '4'),
+    'data-card': pick(t.card, ['under', 'overlay', 'list'], 'under'),
+    'data-pdp': pick(t.pdp, ['split', 'stacked', 'wide'], 'split'),
+    'data-type': pick(t.type, ['grotesk', 'editorial', 'soft', 'technical'], 'grotesk'),
+    'data-btn': pick(t.btn, ['pill', 'square', 'soft'], 'pill')
   };
 }

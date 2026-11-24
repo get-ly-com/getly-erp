@@ -4,8 +4,8 @@
 
 /* Hero: follows the theme's welcome style (plain, banner, bold, centred); a photo overrides the colour */
 .hero { border-radius: var(--r-lg); padding: clamp(24px, 6cqi, 64px) clamp(18px, 5cqi, 56px); display: grid; min-height: 0; }
-:global([data-hero="banner"]) .hero { background: var(--accent-soft, var(--sunken)); }
-:global([data-hero="bold"]) .hero { background: var(--accent); color: var(--accent-text); }
+:global([data-hero="banner"]) .hero:not(.heroImage) { background: var(--accent-soft, var(--sunken)); }
+:global([data-hero="bold"]) .hero:not(.heroImage) { background: var(--accent); color: var(--accent-text); }
 :global([data-hero="center"]) .hero, .center { text-align: center; justify-items: center; }
 :global([data-hero="plain"]) .hero:not(.heroImage) { padding-left: 0; padding-right: 0; }
 .heroImage { background-size: cover; background-position: center; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.45); min-height: clamp(260px, 42cqi, 520px); align-content: end; }
