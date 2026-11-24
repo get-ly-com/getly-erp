@@ -404,3 +404,31 @@ p.goodDot::before { content: ''; display: inline-block; width: 8px; height: 8px;
 .profitBox { display: grid; gap: 4px; margin-top: 10px; padding: 10px 12px; border-radius: var(--r-md); background: var(--sunken); font-size: var(--text-sm); }
 .profitBox > div { display: flex; justify-content: space-between; gap: 8px; font-variant-numeric: tabular-nums; }
 .profitLine { font-weight: 650; font-size: var(--text-md, 15px); }
+
+/* Photo picker: alt text per photo (1513) */
+.altList { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.altList li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; align-items: center; }
+.altList img { width: 44px; height: 44px; object-fit: cover; border-radius: var(--r-sm); border: 1px solid var(--border); background: var(--sunken); }
+.altList label { display: grid; gap: 4px; font-size: var(--text-sm); font-weight: 500; }
+.altWarn { font-size: var(--text-xs); color: var(--warn); }
+
+/* Storefront accessibility (WCAG 2.2 AA, 1513) */
+/* Focus ring from the theme: a background-coloured gap then a text-coloured ring, so it shows on any colour.
+   !important because some controls reset their look inline (all: unset). Transparent outline for forced-colours mode. */
+.store { --ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--text); }
+.store :focus-visible { box-shadow: var(--ring) !important; outline: 2px solid transparent; outline-offset: 2px; }
+.skip { position: absolute; left: 12px; top: -100px; z-index: 100; padding: 10px 16px; border-radius: var(--r-md); background: var(--text); color: var(--bg); font-weight: 600; text-decoration: none; }
+.skip:focus, .skip:focus-visible { top: 12px; }
+.storeMain:focus { outline: none; box-shadow: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .store *, .store *::before, .store *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+/* Touch: every tap target at least 44 by 44 pixels */
+@media (pointer: coarse) {
+  .store button, .store .button, .store select, .store input:not([type="checkbox"]):not([type="radio"]) { min-height: 44px; }
+  .store .storeHeadIn button { min-height: 44px; }
+  .store button.ghost.small, .store .qty button { min-width: 44px; }
+  .store .payChoice { min-height: 44px; }
+  .store .tap { min-height: 44px !important; min-width: 44px !important; }
+  .store input[type="checkbox"], .store input[type="radio"] { width: 22px; height: 22px; }
+}

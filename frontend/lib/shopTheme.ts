@@ -57,6 +57,38 @@ export const contrast = (a: string, b: string) => {
   const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
   return (x + 0.05) / (y + 0.05);
 };
+// WCAG 2.2 AA: 4.5:1 for body text, 3:1 for buttons and other large shapes
+export const TEXT_MIN = 4.5;
+export const BUTTON_MIN = 3;
+
+const toHex = (rgb: number[]) => `#${rgb.map((c) => Math.max(0, Math.min(255, Math.round(c))).toString(16).padStart(2, '0')).join('')}`;
+
+// Nudge a colour toward black or white, a little at a time, until it reaches the ratio against bg.
+// It moves the way that already reads better (dark text on a light page gets darker), keeping the hue.
+export function fixContrast(fg: string, bg: string, need: number): string {
+  if (!isHex(fg) || !isHex(bg) || contrast(fg, bg) >= need) return fg;
+  const n = parseInt(fg.slice(1), 16);
+  const base = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  const tryWay = (target: number) => {
+    for (let step = 1; step <= 50; step++) {
+      const t = step / 50;
+      const next = toHex(base.map((c) => c + (target - c) * t));
+      if (contrast(next, bg) >= need) return next;
+    }
+    return null;
+  };
+  const darkFirst = lum(bg) > 0.18;
+  return (darkFirst ? tryWay(0) || tryWay(255) : tryWay(255) || tryWay(0)) || (darkFirst ? '#000000' : '#ffffff');
+}
+
+// What stops a theme from going live, in plain words; empty means it passes
+export function themeProblems(t: { text: string; background: string; brand_color: string }): string[] {
+  const out: string[] = [];
+  if (contrast(t.text, t.background) < TEXT_MIN) out.push(`Text on background is ${contrast(t.text, t.background).toFixed(1)}:1. It needs ${TEXT_MIN}:1 so everyone can read it.`);
+  if (contrast(t.brand_color, t.background) < BUTTON_MIN) out.push(`Buttons on background are ${contrast(t.brand_color, t.background).toFixed(1)}:1. They need ${BUTTON_MIN}:1 so shoppers can see them.`);
+  return out;
+}
+
 // White or near-black, whichever reads better on the colour
 export const onColor = (hex: string) => (isHex(hex) && contrast(hex, '#ffffff') >= contrast(hex, '#111111') ? '#ffffff' : '#111111');
 

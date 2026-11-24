@@ -63,8 +63,11 @@ export const defaultSections = (shopName: string, about?: string | null): ShopSe
 export type SectionProduct = { id: string; name: string; price: number; photo?: string | null; photo2?: string | null; href: string; was?: number | null; available?: number };
 export type SectionCollection = { id: string; name: string; href: string; photo?: string | null; count: number };
 
-export default function ShopSections({ sections, products, collections, money, productsBlock, onShop, onAdd }: {
+export default function ShopSections({ sections, products, collections, money, productsBlock, onShop, onAdd, pageTitle }: {
   sections: ShopSection[];
+  // The live shop passes its name: the first welcome headline becomes the page's one h1 (or a hidden h1 if there is
+  // none). Without it (the Theme preview inside the app) every welcome headline is an h2.
+  pageTitle?: string;
   products: SectionProduct[];
   collections: SectionCollection[];
   money: (n: number) => string;
@@ -72,11 +75,13 @@ export default function ShopSections({ sections, products, collections, money, p
   onShop?: () => void;
   onAdd?: (id: string) => void;
 }) {
+  const firstHero = pageTitle ? sections.find((x) => x.type === 'hero' && x.title)?.id : undefined;
   return (
     <>
+      {pageTitle && !firstHero && <h1 className="sr-only">{pageTitle}</h1>}
       {sections.map((sec) => {
         switch (sec.type) {
-          case 'hero': return <Hero key={sec.id} sec={sec} onShop={onShop} />;
+          case 'hero': return <Hero key={sec.id} sec={sec} onShop={onShop} main={sec.id === firstHero} />;
           case 'trust': return <Trust key={sec.id} sec={sec} />;
           case 'featured': return <Featured key={sec.id} sec={sec} products={products} money={money} onAdd={onAdd} />;
           case 'collections': return collections.length ? <Collections key={sec.id} sec={sec} collections={collections} /> : null;
@@ -100,12 +105,16 @@ export default function ShopSections({ sections, products, collections, money, p
   );
 }
 
-function Hero({ sec, onShop }: { sec: ShopSection; onShop?: () => void }) {
+// A photo behind the headline gets a dark layer of at least 56% so white text stays above 4.5:1 on any photo,
+// a little darker still where the text sits
+function Hero({ sec, onShop, main }: { sec: ShopSection; onShop?: () => void; main?: boolean }) {
   const img = sec.image_url && /^https:\/\//.test(sec.image_url) ? sec.image_url : '';
+  const Title = main ? 'h1' : 'h2';
+  const shade = sec.align === 'center' ? 'linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.6))' : 'linear-gradient(90deg, rgba(0,0,0,.72), rgba(0,0,0,.56))';
   return (
-    <section className={`${s.hero} ${img ? s.heroImage : ''} ${sec.align === 'center' ? s.center : ''}`} style={img ? { backgroundImage: `linear-gradient(90deg, rgba(0,0,0,.62), rgba(0,0,0,.15)), url("${img.replace(/"/g, '')}")` } : undefined}>
+    <section className={`${s.hero} ${img ? s.heroImage : ''} ${sec.align === 'center' ? s.center : ''}`} style={img ? { backgroundImage: `${shade}, url("${img.replace(/"/g, '')}")` } : undefined}>
       <div className={s.heroIn}>
-        {sec.title && <h1>{sec.title}</h1>}
+        {sec.title && <Title className={s.heroTitle}>{sec.title}</Title>}
         {sec.text && <p>{sec.text}</p>}
         {sec.button && <button type="button" className="primary" onClick={onShop}>{sec.button}</button>}
       </div>
@@ -133,14 +142,14 @@ function Featured({ sec, products, money, onAdd }: { sec: ShopSection; products:
       <div className={s.rail}>
         {list.map((p) => (
           <article key={p.id} className={s.railCard}>
-            <Link href={p.href} className={s.railPhoto} aria-label={p.name}>
+            <Link href={p.href} className={s.railPhoto} aria-hidden="true" tabIndex={-1}>
               {p.photo ? <img src={p.photo} alt="" loading="lazy" referrerPolicy="no-referrer" /> : <span aria-hidden="true">{p.name.charAt(0)}</span>}
               {p.photo2 && <img src={p.photo2} alt="" loading="lazy" referrerPolicy="no-referrer" className={s.second} />}
               {p.was && p.was > p.price && <span className={s.sale}>Sale</span>}
             </Link>
             <Link href={p.href} className={s.railName}>{p.name}</Link>
             <div className={s.railFoot}>
-              <span className={s.price}>{p.was && p.was > p.price && <s>{money(p.was)}</s>} {money(p.price)}</span>
+              <span className={s.price}>{p.was && p.was > p.price && <s><span className="sr-only">Was </span>{money(p.was)}</s>} {money(p.price)}</span>
               {onAdd && (p.available ?? 1) > 0 && <button type="button" className="primary small" onClick={() => onAdd(p.id)} aria-label={`Add ${p.name} to cart`}>Add</button>}
             </div>
           </article>
@@ -158,7 +167,7 @@ function Collections({ sec, collections }: { sec: ShopSection; collections: Sect
         {collections.slice(0, 8).map((c) => (
           <Link key={c.id} href={c.href} className={s.colCard}>
             {c.photo ? <img src={c.photo} alt="" loading="lazy" referrerPolicy="no-referrer" /> : <span className={s.colBlank} aria-hidden="true" />}
-            <span className={s.colLabel}><strong>{c.name}</strong><small>{c.count} {c.count === 1 ? 'product' : 'products'} →</small></span>
+            <span className={s.colLabel}><strong>{c.name}</strong><small>{c.count} {c.count === 1 ? 'product' : 'products'} <span aria-hidden="true">→</span></small></span>
           </Link>
         ))}
       </div>

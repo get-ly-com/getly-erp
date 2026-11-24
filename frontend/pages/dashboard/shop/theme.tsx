@@ -14,7 +14,7 @@ import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import Segmented from '@/components/ui/Segmented';
 import { rpc } from '@/lib/db';
-import { FONTS, ShopTheme, contrast, isHex, onColor, themeAttrs, themeStyle } from '@/lib/shopTheme';
+import { BUTTON_MIN, FONTS, ShopTheme, TEXT_MIN, contrast, fixContrast, isHex, onColor, themeAttrs, themeProblems, themeStyle } from '@/lib/shopTheme';
 import { LIBRARY, LibraryTheme } from '@/lib/shopThemes';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/shop.module.css';
@@ -140,8 +140,16 @@ function ThemeApp() {
     return current && !picks.includes(current.key) ? [current, ...list.slice(0, 5)] : list;
   }, [current]);
 
+  // Accessibility gate: a theme that fails WCAG 2.2 AA contrast can't go live
+  const fixColours = () => change((f) => {
+    const text = fixContrast(f.text, f.background, TEXT_MIN);
+    const brand = fixContrast(f.brand_color, f.background, BUTTON_MIN);
+    return { ...f, text, brand_color: brand, preset: text !== f.text || brand !== f.brand_color ? 'custom' : f.preset };
+  });
+
   const save = () => run(async () => {
     setProblem('');
+    if (form && themeProblems(form).length) { setProblem('Fix the colour contrast before saving. Use Fix it for me to adjust the colours.'); return; }
     try {
       const result = await rpc('commerce', 'save_theme', { p_data: form });
       setData(result);
@@ -179,6 +187,7 @@ function ThemeApp() {
   const textRatio = contrast(form.text, form.background);
   const buttonRatio = contrast(form.brand_color, form.background);
   const valid = isHex(form.brand_color) && isHex(form.background) && isHex(form.text);
+  const failures = valid ? themeProblems(form) : [];
 
   return (
     <div className="stack">
@@ -239,8 +248,9 @@ function ThemeApp() {
             <div className={s.fieldStack}>
               <ColorInput label="Background" value={form.background} onChange={(v) => set('background', v)} />
               <ColorInput label="Text" value={form.text} onChange={(v) => set('text', v)} />
-              <Contrast label="Text on background" ratio={textRatio} need={4.5} />
-              <Contrast label="Buttons on background" ratio={buttonRatio} need={3} />
+              <Contrast label="Text on background" ratio={textRatio} need={TEXT_MIN} />
+              <Contrast label="Buttons on background" ratio={buttonRatio} need={BUTTON_MIN} />
+              {failures.length > 0 && <ContrastGate failures={failures} onFix={fixColours} />}
             </div>
           </section>
 
@@ -295,12 +305,14 @@ function ThemeApp() {
       {browsing && <ThemeLibrary chosen={form.preset} onPick={(key) => { usePreset(key); setBrowsing(false); toast.success('Theme applied to the preview', { detail: 'Save to make it live' }); }} onClose={() => setBrowsing(false)} />}
       {canEdit && dirty && (
         <div className={s.saveBar} role="region" aria-label="Unsaved changes">
-          <span>Unsaved changes</span>
+          <span>{failures.length ? 'Colours fail the contrast check, so the theme can’t be saved yet' : 'Unsaved changes'}</span>
           <div>
+            {failures.length > 0 && <button type="button" onClick={fixColours} disabled={busy}>Fix it for me</button>}
             <button type="button" onClick={undo} disabled={busy || !past.length}>Undo</button>
             <button type="button" onClick={() => { change(() => saved); setProblem(''); }} disabled={busy}>Discard</button>
-            <button type="button" className="primary" onClick={save} disabled={busy || !valid || blanksIn(form.sections).length > 0}
-              title={blanksIn(form.sections).length ? 'Fill in the blanks in square brackets first' : undefined}>{busy ? 'Saving…' : blanksIn(form.sections).length ? `Fill ${blanksIn(form.sections).length} blanks to save` : 'Save theme'}</button>
+            <button type="button" className="primary" onClick={save} disabled={busy || !valid || failures.length > 0 || blanksIn(form.sections).length > 0}
+              title={failures.length ? 'Fix the colour contrast first' : blanksIn(form.sections).length ? 'Fill in the blanks in square brackets first' : undefined}>
+              {busy ? 'Saving…' : blanksIn(form.sections).length ? `Fill ${blanksIn(form.sections).length} blanks to save` : 'Save theme'}</button>
           </div>
         </div>
       )}
@@ -327,6 +339,18 @@ function Contrast({ label, ratio, need }: { label: string; ratio: number; need: 
     <div className={`${s.contrast} ${ok ? '' : s.contrastBad}`} role="status">
       <span>{label}</span>
       <span><b className={s.num}>{ratio.toFixed(1)}:1</b> · {ok ? 'Easy to read' : `Hard to read, aim for ${need}:1`}</span>
+    </div>
+  );
+}
+
+// Shown when the colours fail: what is wrong and a one-click fix that nudges the text and brand colours
+function ContrastGate({ failures, onFix }: { failures: string[]; onFix: () => void }) {
+  return (
+    <div className={`${s.contrast} ${s.contrastBad}`} role="alert" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 6 }}>
+      <b>These colours can’t go live yet</b>
+      {failures.map((f) => <span key={f}>{f}</span>)}
+      <span>Shops must meet the web accessibility standard (WCAG 2.2 AA) so shoppers with low vision can read and buy.</span>
+      <button type="button" className="primary small" style={{ alignSelf: 'flex-start' }} onClick={onFix}>Fix it for me</button>
     </div>
   );
 }

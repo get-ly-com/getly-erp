@@ -69,19 +69,20 @@ export default function ReturnPage() {
 
   return (
     <div className={s.store} style={themeStyle(brand?.theme, brand?.brand_color)} {...themeAttrs(brand?.theme)}>
+      <a href="#shop-main" className={s.skip}>Skip to content</a>
       <Head><title>{name ? `Return an item | ${name}` : 'Return an item'}</title><meta name="robots" content="noindex" /></Head>
       <header className={s.storeHead}>
         <div className={s.storeHeadIn}>
-          <Link href={slug ? home : '/'} className={s.storeName} style={{ color: 'inherit', textDecoration: 'none' }}>
+          <Link href={slug ? home : '/'} className={s.storeName} style={{ color: 'inherit', textDecoration: 'none' }} aria-label={name ? `Back to ${name}` : 'Back to the shop'}>
             {brand?.logo_url ? <img src={brand.logo_url} alt="" className={s.logo} style={{ objectFit: 'cover', padding: 0 }} /> : <span className={s.logo}>{(name || 'S').trim().charAt(0).toUpperCase()}</span>}
             <span>{name || 'Back to the shop'}</span>
           </Link>
         </div>
       </header>
-      <main className={s.storeMain}>
+      <main className={s.storeMain} id="shop-main" tabIndex={-1}>
         <div className="card stack" style={{ maxWidth: 560, width: '100%', margin: '0 auto' }}>
           {done ? (
-            <div className="stack" role="status">
+            <div className="stack" role="status" aria-live="polite">
               <h1 style={{ margin: 0 }}>Return requested</h1>
               <p style={{ margin: 0 }}>Your return code is <strong style={{ fontFamily: 'var(--font-mono)', fontSize: 20 }}>{done.code}</strong>. Write it on a note inside the parcel{done.how === 'store' ? ' or show it at the counter' : ''}.</p>
               {done.how === 'store'
@@ -134,7 +135,7 @@ export default function ReturnPage() {
                   <label className={s.payChoice}><input type="radio" name="how" checked={how === 'post'} onChange={() => setHow('post')} /><span><strong>Post it back</strong><small>Refunded when it arrives</small></span></label>
                 </fieldset>
               )}
-              {chosen > 0 && <p style={{ margin: 0 }}>Refund about <strong>{amount(value, order.currency)}</strong>, the same way you paid.</p>}
+              {chosen > 0 && <p style={{ margin: 0 }} role="status">Refund about <strong>{amount(value, order.currency)}</strong>, the same way you paid.</p>}
               {error && <p className="error" role="alert">{error}</p>}
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                 <button className="primary" disabled={busy || chosen === 0 || !reason}>{busy ? 'Sending…' : 'Request the return'}</button>

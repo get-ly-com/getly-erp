@@ -8,12 +8,15 @@ import s from '@/styles/shop.module.css';
 const TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif'];
 const MAX_MB = 8;
 
-export default function MediaPicker({ tenantId, value, onChange, max = 9, folder = 'products' }: {
+export default function MediaPicker({ tenantId, value, onChange, max = 9, folder = 'products', alts, onAlt }: {
   tenantId: string;
   value: string[];
   onChange: (urls: string[]) => void;
   max?: number;
   folder?: string;
+  // Alt text per photo link (migration 1513). When onAlt is given, each photo gets an "Alt text" box.
+  alts?: Record<string, string>;
+  onAlt?: (url: string, text: string) => void;
 }) {
   const input = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
@@ -67,7 +70,7 @@ export default function MediaPicker({ tenantId, value, onChange, max = 9, folder
             <li key={`${u}-${i}`} draggable={value.length > 1} onDragStart={() => setDrag(i)} onDragOver={(e) => e.preventDefault()}
               onDrop={(e) => { e.preventDefault(); e.stopPropagation(); if (drag !== null) move(drag, i); setDrag(null); }}
               className={`${i === 0 && max > 1 ? s.mediaMain : ''} ${drag === i ? s.secDragging : ''}`}>
-              <img src={u} alt={i === 0 ? 'Main photo' : `Photo ${i + 1}`} loading="lazy" referrerPolicy="no-referrer" />
+              <img src={u} alt={alts?.[u] || (i === 0 ? 'Main photo' : `Photo ${i + 1}`)} loading="lazy" referrerPolicy="no-referrer" />
               {i === 0 && max > 1 && <span className={s.mediaBadge}>Main</span>}
               <span className={s.mediaTools}>
                 {i > 0 && max > 1 && <button type="button" className="small" onClick={() => move(i, 0)} aria-label={`Make photo ${i + 1} the main photo`}>Main</button>}
@@ -77,6 +80,24 @@ export default function MediaPicker({ tenantId, value, onChange, max = 9, folder
           ))}
         </ul>
       )}
+      {onAlt && value.length > 0 && (<>
+        <ol className={s.altList} aria-label="Alt text for each photo">
+          {value.map((u, i) => {
+            const id = `alt-${i}`;
+            return (
+              <li key={`alt-${u}-${i}`}>
+                <img src={u} alt="" loading="lazy" referrerPolicy="no-referrer" />
+                <label htmlFor={id}>
+                  Alt text{i === 0 && max > 1 ? ' (main photo)' : ` (photo ${i + 1})`}
+                  <input id={id} maxLength={250} value={alts?.[u] || ''} onChange={(e) => onAlt(u, e.target.value)}
+                    aria-describedby="alt-hint" placeholder="What the photo shows, e.g. Blue linen shirt, folded, front view" />
+                </label>
+              </li>
+            );
+          })}
+        </ol>
+        <p id="alt-hint" className="muted small" style={{ margin: 0 }}>Screen readers read this out to shoppers who can’t see the photo. Describe what is in it in a few words.</p>
+      </>)}
       {value.length < max && (
         <div className={`${s.drop} ${over ? s.dropOver : ''}`} onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={drop}
           onClick={() => input.current?.click()} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.current?.click(); } }}
