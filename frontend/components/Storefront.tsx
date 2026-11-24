@@ -832,9 +832,17 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
         {shop && step === 'shop' && !product && !collection && <InstagramGrid />}
       </main>
       {shop && (
-        <StoreFooter name={shop.name} about={shop.about} email={shop.contact_email} pays={[shop.payment?.card && 'Card', shop.payment?.bank_transfer && 'Bank transfer', shop.payment?.pay_on_delivery && 'Pay on delivery'].filter(Boolean) as string[]}
+        <StoreFooter
+          name={shop.name}
+          about={shop.about}
+          email={shop.contact_email}
+          pays={[shop.payment?.card && 'Card', shop.payment?.bank_transfer && 'Bank transfer', shop.payment?.pay_on_delivery && 'Pay on delivery'].filter(Boolean) as string[]}
           shop={[{ label: 'All products', href: homeHref }, ...liveCollections.map((x) => ({ label: x.name, href: `${base}/c/${x.slug}` }))]}
-          help={[{ label: 'Track my order', href: `${base}/track` }, { label: 'Return an item', href: `${base}/return` }]} />
+          help={[{ label: 'Track my order', href: `${base}/track` }, { label: 'Return an item', href: `${base}/return` }]}
+          social={shop.footer?.social}
+          columns={shop.footer?.columns}
+          copyright={shop.footer?.copyright}
+        />
       )}
       {reviewsFor && <ReviewsPanel product={reviewsFor} summary={reviews?.summary[reviewsFor.id]} list={(reviews?.reviews || []).filter((r) => r.item_id === reviewsFor.id)} onClose={() => setReviewsFor(null)} />}
       {shop && <GrowthLayer slug={slug} accentStyle={accentStyle} />}

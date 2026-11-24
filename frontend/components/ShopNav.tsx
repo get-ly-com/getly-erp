@@ -47,6 +47,7 @@ export const SECTIONS = [
   { name: 'Product extras', path: '/dashboard/shop/product-extras' },
   { name: 'Cash drawer', path: '/dashboard/shop/shifts' },
   { name: 'Theme', path: '/dashboard/shop/theme' },
+  { name: 'Footer', path: '/dashboard/shop/footer' },
   { name: 'Payments', path: '/dashboard/shop/payments' },
   { name: 'Payouts', path: '/dashboard/shop/payouts' },
   { name: 'E-invoices', path: '/dashboard/shop/einvoices' },
