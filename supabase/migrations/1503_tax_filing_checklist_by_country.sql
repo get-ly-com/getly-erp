@@ -86,7 +86,7 @@ BEGIN
     v_groups := v_groups || jsonb_build_object('key', 'corporate_tax', 'title', 'Corporate income tax',
       'detail', CASE WHEN p->'corporate_tax'->>'rate' IS NOT NULL THEN 'Main rate ' || (p->'corporate_tax'->>'rate') || '%' END,
       'frequency', 'Yearly',
-      'due', CASE WHEN c.fiscal_year_start IS NOT NULL THEN 'Tax year starts ' || to_char(to_date('2000-' || c.fiscal_year_start, 'YYYY-MM-DD'), 'FMDD Mon') END,
+      'due', 'Return due after your financial year ends',
       'steps', jsonb_build_array('Close the books for the year',
         'Work out taxable profit from the accounts',
         'Pay any instalments due during the year',
