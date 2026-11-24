@@ -52,10 +52,13 @@ export async function proxy(req: NextRequest) {
   }
 
   if (pathname.length > 1 && pathname.endsWith('/')) {
-    const url = req.nextUrl.clone();
-    url.pathname = pathname.replace(/\/+$/, '');
-    if (/^\/(store|shop)\//.test(pathname)) return NextResponse.rewrite(url);
-    return NextResponse.redirect(url, 308);
+    // Build a plain URL: a cloned nextUrl keeps the trailing slash when skipTrailingSlashRedirect is on
+    const stripped = new URL(pathname.replace(/\/+$/, '') + req.nextUrl.search, req.url);
+    if (/^\/(store|shop)\//.test(pathname)) {
+      stripped.pathname = stripped.pathname.replace(/^\/store\//, '/shop/');
+      return NextResponse.rewrite(stripped);
+    }
+    return NextResponse.redirect(stripped, 308);
   }
 
   if (host.startsWith('api.') && pathname === '/') {
