@@ -226,7 +226,8 @@ export function analyse(fw: FwData, money: (v: number) => string): FwAnalysis {
         out.implications.push('Stop asking why when you reach something you can change this month; that is the root cause to act on.');
       } else if (fw.key === 'pyramid') {
         const top = roots[0];
-        out.answer = top ? `${top.title}${top.note ? `: ${top.note}` : ''}` : 'No governing thought yet.';
+        const placeholder = !top || /write the one-sentence answer/i.test(top.note || '') || (top.src === 'books' && top.title === 'Our recommendation');
+        out.answer = placeholder ? 'The recommendation at the top has not been written yet; the reasons under it are ready.' : `${top.title}${top.note ? `: ${top.note}` : ''}`;
         if (top) kids(top.id).forEach((c) => out.insights.push(`Because ${c.title.charAt(0).toLowerCase()}${c.title.slice(1)}${c.note ? `: ${c.note}` : ''}.`));
         out.implications.push('Lead with the answer, three reasons, facts under each; cut anything that does not support the top line.');
       } else {
@@ -255,7 +256,7 @@ export function analyse(fw: FwData, money: (v: number) => string): FwAnalysis {
     case 'influence_model':
     default: {
       const empty = fw.sections.filter((s) => !sec(s.key).length);
-      out.answer = empty.length ? `${fw.sections.length - empty.length} of ${fw.sections.length} parts are filled in; ${empty.map((s) => s.label).join(', ')} still to do.` : `All ${fw.sections.length} parts are filled in.`;
+      out.answer = empty.length ? `${fw.sections.length - empty.length} of ${fw.sections.length} parts filled in; ${empty.map((s) => s.label).join(', ')} still to do.` : `All ${fw.sections.length} parts are filled in.`;
       fw.sections.forEach((s) => sec(s.key).slice(0, 2).forEach((i) => out.insights.push(`${s.label}: ${i.title}.`)));
       if (fw.key === 'dmaic' && empty.length) out.implications.push(`The next step is ${empty[0].label.toLowerCase()}: do not jump to improve before the measure and analyse steps are done.`);
       else if (fw.key === 'influence_model' && empty.length) out.implications.push(`Change sticks when all four levers move together; ${empty.map((s) => s.label.toLowerCase()).join(' and ')} ${empty.length === 1 ? 'is' : 'are'} missing.`);
