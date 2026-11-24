@@ -1,7 +1,10 @@
 import Link from 'next/link';
 import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import { useSelection } from '@/components/BulkBar';
+import Drawer from '@/components/Drawer';
 import ErrorNotice from '@/components/ErrorNotice';
+import Icon from '@/components/Icon';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
 import ShopNav, { amount } from '@/components/ShopNav';
@@ -27,6 +30,7 @@ function ProductsApp() {
   const [season, setSeason] = useState('');
   const [editing, setEditing] = useState<any>(null);
   const [options, setOptions] = useState<any>(null);
+  const [sort, setSort] = useState<{ key: 'name' | 'price' | 'stock' | 'sold' | ''; dir: 1 | -1 }>({ key: '', dir: 1 });
   const { busy, run } = useSubmit();
 
   const load = useCallback(async () => {
@@ -50,6 +54,33 @@ function ProductsApp() {
     (filter === 'all' || (filter === 'fix' ? needsFix(row) : (filter === 'online') === !!row.online))
     && (!season || !seasons.includes(season) || row.season === season)
     && (!search.trim() || `${row.name} ${row.sku || ''} ${row.barcode || ''}`.toLowerCase().includes(search.trim().toLowerCase()))), [products, filter, season, seasons, search]);
+
+  const priceOf = (r: any) => Number(r.variant_count > 0 ? r.variant_min_price : r.price) || 0;
+  const stockOf = (r: any) => Number(r.variant_count > 0 ? r.variant_stock : r.quantity) || 0;
+  const sorted = useMemo(() => {
+    if (!sort.key) return shown;
+    const val = (r: any) => (sort.key === 'name' ? String(r.name).toLowerCase() : sort.key === 'price' ? priceOf(r) : sort.key === 'stock' ? stockOf(r) : Number(r.sold_30) || 0);
+    return [...shown].sort((a, b) => (val(a) > val(b) ? 1 : val(a) < val(b) ? -1 : 0) * sort.dir);
+  }, [shown, sort]);
+  const pick = useSelection(sorted.map((r) => r.item_id));
+  const sortBy = (key: typeof sort.key) => setSort((cur) => ({ key, dir: cur.key === key ? (cur.dir === 1 ? -1 : 1) : key === 'name' ? 1 : -1 }));
+  const Th = ({ k, label, num, cls }: { k: typeof sort.key; label: string; num?: boolean; cls?: string }) => (
+    <th className={`${num ? 'num' : ''} ${cls || ''}`} aria-sort={sort.key === k ? (sort.dir === 1 ? 'ascending' : 'descending') : 'none'}>
+      <button type="button" className={s.sortBtn} onClick={() => sortBy(k)}>{label}{sort.key === k && <span aria-hidden="true">{sort.dir === 1 ? '↑' : '↓'}</span>}</button>
+    </th>
+  );
+
+  const bulk = (online: boolean) => run(async () => {
+    try {
+      const r: any = await rpc('commerce', 'set_products_online', { p_items: pick.selected, p_online: online });
+      toast.success(online ? `${r.changed} now sold online` : `${r.changed} taken off the online shop`,
+        r.skipped ? { detail: `${r.skipped} skipped: they need a price in Inventory first` } : undefined);
+      pick.clear();
+      await load();
+    } catch (err: any) {
+      toast.error('Not changed', { detail: err.message });
+    }
+  });
 
   const cur = settings?.settings?.currency;
   const online = products.filter((row) => row.online).length;
@@ -117,11 +148,23 @@ function ProductsApp() {
             : <EmptyState compact icon="search" title="No products match" line="Try another search or clear the filters." action={{ label: 'Clear filters', onClick: clear }} />) : (
             <div className="table-wrap">
               <table>
-                <thead><tr><th>Product</th><th className="num">Price</th><th className="num">In stock</th><th className={s.hidePhone}>Tax</th><th className={`num ${s.hidePhone}`}>Sold, 30 days</th><th>Online</th>{canEdit && <th />}</tr></thead>
+                <thead><tr>
+                  {canEdit && <th className={s.checkCol}><input type="checkbox" checked={pick.all} onChange={pick.toggleAll} aria-label="Select every product shown" /></th>}
+                  <Th k="name" label="Product" /><Th k="price" label="Price" num /><Th k="stock" label="In stock" num /><th className={s.hidePhone}>Tax</th><Th k="sold" label="Sold, 30 days" num cls={s.hidePhone} /><th>Online</th>{canEdit && <th />}
+                </tr></thead>
                 <tbody>
-                  {shown.map((row) => (
-                    <tr key={row.item_id}>
-                      <td className="wrap"><strong>{row.name}</strong>{row.season && <> <span className="badge">{row.season}</span></>}<div className="muted small">{[row.sku, row.barcode].filter(Boolean).join(' · ') || 'No SKU'}{row.photo_url ? ' · has photo' : ''}{row.variant_count > 0 ? ` · ${row.variant_count} variants` : ''}</div></td>
+                  {sorted.map((row) => (
+                    <tr key={row.item_id} aria-selected={canEdit ? pick.has(row.item_id) : undefined}>
+                      {canEdit && <td className={s.checkCol}><input type="checkbox" checked={pick.has(row.item_id)} onChange={() => pick.toggle(row.item_id)} aria-label={`Select ${row.name}`} /></td>}
+                      <td className="wrap">
+                        <div className={s.prodCell}>
+                          {row.photo_url ? <img src={row.photo_url} alt="" className={s.thumb} loading="lazy" /> : <span className={s.thumb} aria-hidden="true"><Icon name="item" size={18} /></span>}
+                          <div style={{ minWidth: 0 }}>
+                            <strong>{row.name}</strong>{row.season && <> <span className="badge">{row.season}</span></>}
+                            <div className="muted small">{[row.sku, row.barcode].filter(Boolean).join(' · ') || 'No SKU'}{row.variant_count > 0 ? ` · ${row.variant_count} variants` : ''}{!row.photo_url && row.online ? ' · no photo' : ''}</div>
+                          </div>
+                        </div>
+                      </td>
                       <td className="num">{row.variant_count > 0
                         ? (Number(row.variant_min_price) === Number(row.variant_max_price) ? amount(row.variant_min_price, cur) : `${amount(row.variant_min_price, cur)} to ${amount(row.variant_max_price, cur)}`)
                         : Number(row.price) > 0 ? amount(row.price, cur) : <span className="badge due">No price</span>}</td>
@@ -135,7 +178,7 @@ function ProductsApp() {
                           ? <label className={s.inlineCheck}><input type="checkbox" checked={row.online} disabled={busy || (!row.online && Number(row.price) <= 0 && !(row.variant_count > 0))} onChange={() => toggle(row)} aria-label={`Sell ${row.name} online`} /> {row.online ? 'Yes' : 'No'}</label>
                           : (row.online ? 'Yes' : 'No')}
                       </td>
-                      {canEdit && <td className="row-actions"><button className="small" onClick={() => setOptions(row)} aria-label={`${row.variant_count > 0 ? 'Variants' : 'Add variants'} for ${row.name}`}>{row.variant_count > 0 ? 'Variants' : 'Add variants'}</button> <button className="small" onClick={() => setEditing(row)} aria-label={`Edit ${row.name}`}>Edit</button></td>}
+                      {canEdit && <td className="row-actions">{row.variant_count > 0 && <><button className="small" onClick={() => setOptions(row)} aria-label={`Variants for ${row.name}`}>Variants</button> </>}<button className="small" onClick={() => setEditing(row)} aria-label={`Edit ${row.name}`}>Edit</button></td>}
                     </tr>
                   ))}
                 </tbody>
@@ -144,13 +187,23 @@ function ProductsApp() {
           )}
         </div>
       )}
+      {canEdit && pick.selected.length > 0 && (
+        <div className={s.bulkBar} role="region" aria-label="Bulk actions">
+          <span><b className={s.num}>{pick.selected.length}</b> selected</span>
+          <div>
+            <button type="button" className="primary" disabled={busy} onClick={() => bulk(true)}>Sell online</button>
+            <button type="button" disabled={busy} onClick={() => bulk(false)}>Take offline</button>
+            <button type="button" onClick={pick.clear}>Clear</button>
+          </div>
+        </div>
+      )}
       {options && <VariantEditor product={options} currency={cur} onClose={() => setOptions(null)} onSaved={load} />}
-      {editing && <ProductForm product={editing} taxRates={settings?.tax_rates || []} onClose={() => setEditing(null)} onSaved={load} />}
+      {editing && <ProductForm product={editing} taxRates={settings?.tax_rates || []} currency={cur} onClose={() => setEditing(null)} onSaved={load} onVariants={() => { setOptions(editing); setEditing(null); }} />}
     </div>
   );
 }
 
-function ProductForm({ product, taxRates, onClose, onSaved }: { product: any; taxRates: any[]; onClose: () => void; onSaved: () => void }) {
+function ProductForm({ product, taxRates, currency, onClose, onSaved, onVariants }: { product: any; taxRates: any[]; currency?: string; onClose: () => void; onSaved: () => void; onVariants: () => void }) {
   const [form, setForm] = useState({
     online: !!product.online, photo_url: product.photo_url || '', description: product.description || '',
     tax: product.no_tax ? 'none' : product.tax_rate_id || '', sort: String(product.sort ?? 0), season: product.season || ''
@@ -170,6 +223,24 @@ function ProductForm({ product, taxRates, onClose, onSaved }: { product: any; ta
   const { busy, run } = useSubmit();
   const set = (key: string, value: any) => setForm((current) => ({ ...current, [key]: value }));
 
+  const hasVariants = product.variant_count > 0;
+  const price = hasVariants ? Number(product.variant_min_price) : Number(product.price);
+  const stock = hasVariants ? Number(product.variant_stock) : Number(product.quantity);
+  const https = (u: string) => /^https:\/\/\S+$/.test(u.trim());
+  const extra = page.images.split('\n').map((x) => x.trim()).filter(Boolean);
+  const slugShown = page.slug.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  // Readiness: the facts that make a product sell online. Rules only.
+  const checks = [
+    { ok: price > 0, label: price > 0 ? `Has a price (${amount(price, currency)})` : 'Needs a price in Inventory' },
+    { ok: stock > 0, label: stock > 0 ? `In stock (${stock})` : 'Out of stock' },
+    { ok: https(form.photo_url), label: 'Has a main photo' },
+    { ok: extra.length >= 2, label: 'Has 2 or more extra photos' },
+    { ok: form.description.trim().length >= 80, label: 'Description of 80 characters or more' },
+    { ok: !!page.seo_description.trim(), label: 'Search description written' },
+    { ok: form.online, label: 'On sale online' }
+  ];
+  const score = Math.round((checks.filter((c) => c.ok).length / checks.length) * 100);
+
   const submit = (event: FormEvent) => {
     event.preventDefault();
     return run(async () => {
@@ -181,8 +252,7 @@ function ProductForm({ product, taxRates, onClose, onSaved }: { product: any; ta
         });
         await rpc('commerce', 'save_product_page', {
           p_item: product.item_id,
-          p_data: { slug: page.slug, seo_title: page.seo_title, seo_description: page.seo_description,
-            images: page.images.split('\n').map((x) => x.trim()).filter(Boolean) }
+          p_data: { slug: page.slug, seo_title: page.seo_title, seo_description: page.seo_description, images: extra }
         });
         toast.success('Product saved', { detail: product.name });
         await onSaved();
@@ -194,46 +264,74 @@ function ProductForm({ product, taxRates, onClose, onSaved }: { product: any; ta
   };
 
   return (
-    <Modal title={product.name} onClose={onClose}>
-      <form onSubmit={submit}>
-        <div className="form-grid">
-          <label className={s.inlineCheck} style={{ gridColumn: '1 / -1' }}>
-            <input type="checkbox" checked={form.online} onChange={(e) => set('online', e.target.checked)} /> Sell this online
-          </label>
-          <label style={{ gridColumn: '1 / -1' }}>Photo link<input type="url" maxLength={500} pattern="https://.*" value={form.photo_url} onChange={(e) => set('photo_url', e.target.value)} placeholder="https://..." />
-            <span className="muted small">A link to a photo that starts with https://</span>
-          </label>
-          <label style={{ gridColumn: '1 / -1' }}>Description<textarea rows={3} maxLength={1000} value={form.description} onChange={(e) => set('description', e.target.value)} placeholder="What shoppers should know" /></label>
-          <label>Tax
-            <select value={form.tax} onChange={(e) => set('tax', e.target.value)}>
-              <option value="">Shop default</option>
-              <option value="none">No tax</option>
-              {taxRates.map((t) => <option key={t.id} value={t.id}>{t.name} ({Number(t.rate)}%)</option>)}
-            </select>
-          </label>
-          <label>Season<input type="text" maxLength={40} value={form.season} onChange={(e) => set('season', e.target.value)} placeholder="e.g. SS26 or Winter 2026" />
-            <span className="muted small">Leave empty for all-year items</span>
-          </label>
-          <label>Position in the shop<input type="number" min="-10000" max="10000" step="1" value={form.sort} onChange={(e) => set('sort', e.target.value)} />
-            <span className="muted small">Lower numbers show first</span>
-          </label>
-          <label style={{ gridColumn: '1 / -1' }}>More photos<textarea rows={2} value={page.images} onChange={(e) => setP('images', e.target.value)} placeholder="One https:// link per line, up to 8" />
+    <Drawer open onClose={onClose} width={620} title={product.name}
+      subtitle={<span className="muted small">{[product.sku, hasVariants ? `${product.variant_count} variants` : '', amount(price, currency)].filter(Boolean).join(' · ')}</span>}
+      footer={<div style={{ display: 'flex', gap: 8 }}><button className="primary" form="product-form" disabled={busy}>{busy ? 'Saving…' : 'Save'}</button><button type="button" onClick={onClose}>Cancel</button></div>}>
+      <form id="product-form" onSubmit={submit}>
+        <section className={s.editorSection} aria-labelledby="pf-ready">
+          <div className={s.setupHead}><h3 id="pf-ready">Ready to sell</h3><span className="small"><b className={s.num}>{score}%</b></span></div>
+          <div className={s.readyBar} role="progressbar" aria-labelledby="pf-ready" aria-valuemin={0} aria-valuemax={100} aria-valuenow={score}><i style={{ width: `${score}%`, background: score >= 80 ? 'var(--good)' : score >= 50 ? 'var(--warn)' : 'var(--danger)' }} /></div>
+          <ul className={s.readyList}>{checks.map((c) => <li key={c.label} className={c.ok ? s.ok : ''}>{c.label}<span className="sr-only">{c.ok ? ' (done)' : ' (to do)'}</span></li>)}</ul>
+          <label className={s.inlineCheck}><input type="checkbox" checked={form.online} disabled={!form.online && price <= 0} onChange={(e) => set('online', e.target.checked)} /> Sell this online</label>
+        </section>
+
+        <section className={s.editorSection} aria-labelledby="pf-media">
+          <h3 id="pf-media">Photos</h3>
+          <div className={s.photoGrid}>
+            {https(form.photo_url) ? <img src={form.photo_url} alt="Main photo" /> : <span>Main photo</span>}
+            {extra.slice(0, 8).map((u) => (https(u) ? <img key={u} src={u} alt="" loading="lazy" /> : <span key={u}>Not https</span>))}
+          </div>
+          <label>Main photo link<input type="url" maxLength={500} pattern="https://.*" value={form.photo_url} onChange={(e) => set('photo_url', e.target.value)} placeholder="https://..." /></label>
+          <label>More photos<textarea rows={2} value={page.images} onChange={(e) => setP('images', e.target.value)} placeholder="One https:// link per line, up to 8" />
             <span className="muted small">Shown on the product page after the main photo</span>
           </label>
-          <label>Web address<input maxLength={60} value={page.slug} onChange={(e) => setP('slug', e.target.value)} placeholder="e.g. blue-linen-shirt" />
-            <span className="muted small">{shopSlug ? `/shop/${shopSlug}/p/${page.slug.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || '...'}` : 'Letters, numbers and dashes'}</span>
-          </label>
-          <label>Search title<input maxLength={70} value={page.seo_title} onChange={(e) => setP('seo_title', e.target.value)} placeholder="Optional, up to 70 characters" /></label>
-          <label style={{ gridColumn: '1 / -1' }}>Search description<textarea rows={2} maxLength={300} value={page.seo_description} onChange={(e) => setP('seo_description', e.target.value)} placeholder="Optional. Shown by search engines and link previews." /></label>
-          <p className="muted small" style={{ gridColumn: '1 / -1', margin: 0 }}>Price, stock and barcode come from the item in Inventory. Group products for the shop in <Link href="/dashboard/shop/collections">Collections</Link>.</p>
-        </div>
+        </section>
+
+        <section className={s.editorSection} aria-labelledby="pf-desc">
+          <h3 id="pf-desc">Description</h3>
+          <textarea aria-labelledby="pf-desc" rows={4} maxLength={1000} value={form.description} onChange={(e) => set('description', e.target.value)} placeholder="What it is, what it is made of, who it is for" />
+          <span className="muted small">{form.description.length}/1000</span>
+        </section>
+
+        <section className={s.editorSection} aria-labelledby="pf-seo">
+          <h3 id="pf-seo">Search engine listing</h3>
+          <div className={s.serp} aria-label="How it may look in search results">
+            <cite>{typeof window === 'undefined' ? '' : window.location.host}{shopSlug ? `/shop/${shopSlug}/p/${slugShown || '…'}` : ''}</cite>
+            <strong>{(page.seo_title || product.name).slice(0, 70)}</strong>
+            <span>{(page.seo_description || form.description || 'Add a search description so shoppers know what they will find.').slice(0, 160)}</span>
+          </div>
+          <div className="form-grid">
+            <label>Web address<input maxLength={60} value={page.slug} onChange={(e) => setP('slug', e.target.value)} placeholder="e.g. blue-linen-shirt" /></label>
+            <label>Search title<input maxLength={70} value={page.seo_title} onChange={(e) => setP('seo_title', e.target.value)} placeholder={product.name} />
+              <span className="muted small">{page.seo_title.length}/70</span>
+            </label>
+            <label style={{ gridColumn: '1 / -1' }}>Search description<textarea rows={2} maxLength={300} value={page.seo_description} onChange={(e) => setP('seo_description', e.target.value)} placeholder="Shown by search engines and link previews" />
+              <span className="muted small">{page.seo_description.length}/160 shown by most search engines</span>
+            </label>
+          </div>
+        </section>
+
+        <section className={s.editorSection} aria-labelledby="pf-org">
+          <h3 id="pf-org">Organise</h3>
+          <div className="form-grid">
+            <label>Tax
+              <select value={form.tax} onChange={(e) => set('tax', e.target.value)}>
+                <option value="">Shop default</option>
+                <option value="none">No tax</option>
+                {taxRates.map((t) => <option key={t.id} value={t.id}>{t.name} ({Number(t.rate)}%)</option>)}
+              </select>
+            </label>
+            <label>Season<input type="text" maxLength={40} value={form.season} onChange={(e) => set('season', e.target.value)} placeholder="e.g. SS26" /></label>
+            <label>Position in the shop<input type="number" min="-10000" max="10000" step="1" value={form.sort} onChange={(e) => set('sort', e.target.value)} />
+              <span className="muted small">Lower numbers show first</span>
+            </label>
+            <div style={{ alignSelf: 'end' }}><button type="button" className="always" onClick={onVariants}>{hasVariants ? 'Edit variants' : 'Add sizes or colours'}</button></div>
+          </div>
+          <p className="muted small" style={{ margin: 0 }}>Price, stock and barcode come from the item in <Link href="/dashboard/inventory">Inventory</Link>. Group products in <Link href="/dashboard/shop/collections">Collections</Link>.</p>
+        </section>
         <ErrorNotice message={error} />
-        <div className="form-actions">
-          <button className="primary" disabled={busy}>Save</button>
-          <button type="button" onClick={onClose}>Cancel</button>
-        </div>
       </form>
-    </Modal>
+    </Drawer>
   );
 }
 

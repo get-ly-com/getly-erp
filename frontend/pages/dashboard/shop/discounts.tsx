@@ -2,7 +2,7 @@ import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
-import Modal from '@/components/Modal';
+import Drawer from '@/components/Drawer';
 import Segmented from '@/components/ui/Segmented';
 import Stat from '@/components/ui/Stat';
 import ShopNav, { Attention, amount } from '@/components/ShopNav';
@@ -162,6 +162,19 @@ const toLocal = (value?: string | null) => {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 };
 
+const KINDS: { value: string; label: string; line: string }[] = [
+  { value: 'percent', label: 'Percent off', line: 'e.g. 10% off the order' },
+  { value: 'fixed', label: 'Amount off', line: 'e.g. 5.00 off the order' },
+  { value: 'free_shipping', label: 'Free shipping', line: 'No delivery charge' }
+];
+
+// Easy to read aloud: no 0/O or 1/I
+const randomCode = () => {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const pick = () => chars[Math.floor(Math.random() * chars.length)];
+  return `SAVE-${Array.from({ length: 6 }, pick).join('')}`;
+};
+
 function CodeForm({ code, products, currency, onClose, onSaved }: { code: any; products: any[]; currency?: string; onClose: () => void; onSaved: () => void }) {
   const [form, setForm] = useState({
     code: code.code || '', kind: code.kind || 'percent', value: code.value != null && code.kind !== 'free_shipping' ? String(Number(code.value)) : '',
@@ -174,6 +187,22 @@ function CodeForm({ code, products, currency, onClose, onSaved }: { code: any; p
   const { busy, run } = useSubmit();
   const set = (key: string, value: any) => setForm((current) => ({ ...current, [key]: value }));
   const listed = useMemo(() => products.filter((p) => !find.trim() || `${p.name} ${p.sku || ''}`.toLowerCase().includes(find.trim().toLowerCase())).slice(0, 50), [products, find]);
+
+  // What the shopper is told, in plain words, as you type
+  const value = Number(form.value) || 0;
+  const offer = form.kind === 'free_shipping' ? 'Free shipping' : form.kind === 'percent' ? `${value || '…'}% off` : `${value ? amount(value, currency) : '…'} off`;
+  const chosen = products.filter((p) => form.item_ids.includes(p.item_id));
+  const lines = [
+    form.applies_to === 'products' ? (chosen.length ? `On ${chosen.slice(0, 3).map((p) => p.name).join(', ')}${chosen.length > 3 ? ` and ${chosen.length - 3} more` : ''}` : 'On products you choose (none yet)') : 'On the whole order',
+    Number(form.min_subtotal) > 0 ? `When the order is ${amount(form.min_subtotal, currency)} or more` : 'No minimum order',
+    form.usage_limit ? `${form.usage_limit} uses in total` : 'No limit on uses',
+    form.per_customer_limit ? `${form.per_customer_limit} per shopper` : 'Shoppers can use it again',
+    form.starts_at && new Date(form.starts_at) > new Date() ? `Starts ${when(new Date(form.starts_at).toISOString())}` : 'Works from today',
+    form.ends_at ? `Ends ${when(new Date(form.ends_at).toISOString())}` : 'Never ends'
+  ];
+  const warn = form.kind === 'percent' && value > 50 ? 'Over 50% off. Check this is what you mean.'
+    : form.kind === 'fixed' && Number(form.min_subtotal) > 0 && value >= Number(form.min_subtotal) ? 'The amount off is as big as the minimum order, so some orders become free.'
+    : form.ends_at && form.starts_at && new Date(form.ends_at) <= new Date(form.starts_at) ? 'The end is before the start.' : '';
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
@@ -200,63 +229,85 @@ function CodeForm({ code, products, currency, onClose, onSaved }: { code: any; p
   };
 
   return (
-    <Modal title={code.id ? `Edit ${code.code}` : 'New discount code'} onClose={onClose}>
-      <form onSubmit={submit}>
-        <div className="form-grid">
-          <label>Code<input required maxLength={32} pattern="[A-Za-z0-9][A-Za-z0-9_\-]{1,31}" value={form.code} onChange={(e) => set('code', e.target.value.toUpperCase())} placeholder="SUMMER10" />
-            <span className="muted small">Letters, numbers, dashes</span>
-          </label>
-          <label>Gives
-            <select value={form.kind} onChange={(e) => set('kind', e.target.value)}>
-              <option value="percent">A percent off</option>
-              <option value="fixed">An amount off</option>
-              <option value="free_shipping">Free shipping</option>
-            </select>
-          </label>
-          {form.kind !== 'free_shipping' && (
-            <label>{form.kind === 'percent' ? 'Percent off' : `Amount off (${currency || 'USD'})`}
-              <input required type="number" min={form.kind === 'percent' ? 1 : 0.01} max={form.kind === 'percent' ? 100 : undefined} step="0.01" value={form.value} onChange={(e) => set('value', e.target.value)} />
-            </label>
-          )}
-          <label>Minimum order ({currency || 'USD'})<input type="number" min="0" step="0.01" value={form.min_subtotal} onChange={(e) => set('min_subtotal', e.target.value)} placeholder="None" />
-            <span className="muted small">Before the discount and tax</span>
-          </label>
-          <label>Starts<input type="datetime-local" value={form.starts_at} onChange={(e) => set('starts_at', e.target.value)} /><span className="muted small">Leave empty to start now</span></label>
-          <label>Ends<input type="datetime-local" value={form.ends_at} onChange={(e) => set('ends_at', e.target.value)} /><span className="muted small">Leave empty for no end</span></label>
-          <label>Total uses<input type="number" min="1" step="1" value={form.usage_limit} onChange={(e) => set('usage_limit', e.target.value)} placeholder="No limit" /></label>
-          <label>Uses per shopper<input type="number" min="1" step="1" value={form.per_customer_limit} onChange={(e) => set('per_customer_limit', e.target.value)} placeholder="No limit" />
-            <span className="muted small">Counted by email address</span>
-          </label>
-          <label style={{ gridColumn: '1 / -1' }}>Applies to
-            <select value={form.applies_to} onChange={(e) => set('applies_to', e.target.value)}>
-              <option value="all">Everything in the cart</option>
-              <option value="products">Only products I choose</option>
-            </select>
-          </label>
-          {form.applies_to === 'products' && (
-            <div style={{ gridColumn: '1 / -1' }} className="stack">
-              <input type="search" placeholder="Find a product" value={find} onChange={(e) => setFind(e.target.value)} aria-label="Find a product" />
-              <div style={{ maxHeight: 200, overflow: 'auto', display: 'grid', gap: 4 }}>
-                {listed.map((p) => (
-                  <label key={p.item_id} className={s.inlineCheck}>
-                    <input type="checkbox" checked={form.item_ids.includes(p.item_id)}
-                      onChange={(e) => set('item_ids', e.target.checked ? [...form.item_ids, p.item_id] : form.item_ids.filter((id) => id !== p.item_id))} />
-                    {p.name}{p.variant_count > 0 ? <span className="muted small"> (all {p.variant_count} variants)</span> : ''}
-                  </label>
-                ))}
-                {listed.length === 0 && <p className="muted small">No products match.</p>}
-              </div>
-              <span className="muted small">{form.item_ids.length} chosen</span>
+    <Drawer open onClose={onClose} width={780} title={code.id ? `Edit ${code.code}` : 'New discount code'}
+      footer={<div style={{ display: 'flex', gap: 8 }}><button className="primary" form="code-form" disabled={busy}>{busy ? 'Saving…' : code.id ? 'Save' : 'Make code'}</button><button type="button" onClick={onClose}>Cancel</button></div>}>
+      <div className={s.discountLayout}>
+        <form id="code-form" onSubmit={submit} className="stack">
+          <section className={s.editorSection} aria-labelledby="dc-code">
+            <h3 id="dc-code">Code</h3>
+            <div className={s.codeRow}>
+              <input required maxLength={32} pattern="[A-Za-z0-9][A-Za-z0-9_\-]{1,31}" value={form.code} onChange={(e) => set('code', e.target.value.toUpperCase())} placeholder="SUMMER10" aria-labelledby="dc-code" />
+              <button type="button" className="always" onClick={() => set('code', randomCode())}>Generate</button>
             </div>
-          )}
-          <label style={{ gridColumn: '1 / -1' }}>Note<input maxLength={200} value={form.note} onChange={(e) => set('note', e.target.value)} placeholder="Only you see this" /></label>
-        </div>
-        <ErrorNotice message={error} />
-        <div className="form-actions">
-          <button className="primary" disabled={busy}>{code.id ? 'Save' : 'Make code'}</button>
-          <button type="button" onClick={onClose}>Cancel</button>
-        </div>
-      </form>
-    </Modal>
+            <span className="muted small">Shoppers type this at checkout. Letters, numbers and dashes.</span>
+          </section>
+
+          <section className={s.editorSection} aria-labelledby="dc-kind">
+            <h3 id="dc-kind">What it gives</h3>
+            <div className={s.kindCards} role="radiogroup" aria-labelledby="dc-kind">
+              {KINDS.map((k) => (
+                <label key={k.value} className={s.choiceCard}>
+                  <input type="radio" name="kind" value={k.value} checked={form.kind === k.value} onChange={() => set('kind', k.value)} />
+                  <strong>{k.label}</strong><small>{k.line}</small>
+                </label>
+              ))}
+            </div>
+            {form.kind !== 'free_shipping' && (
+              <label>{form.kind === 'percent' ? 'Percent off' : `Amount off (${currency || 'USD'})`}
+                <input required type="number" min={form.kind === 'percent' ? 1 : 0.01} max={form.kind === 'percent' ? 100 : undefined} step="0.01" value={form.value} onChange={(e) => set('value', e.target.value)} style={{ maxWidth: 200 }} />
+              </label>
+            )}
+          </section>
+
+          <section className={s.editorSection} aria-labelledby="dc-applies">
+            <h3 id="dc-applies">Applies to</h3>
+            <Segmented label="Applies to" value={form.applies_to} onChange={(v) => set('applies_to', v)}
+              options={[{ value: 'all', label: 'Whole order' }, { value: 'products', label: 'Chosen products' }]} />
+            {form.applies_to === 'products' && (
+              <div className="stack" style={{ gap: 8 }}>
+                <input type="search" placeholder="Find a product" value={find} onChange={(e) => setFind(e.target.value)} aria-label="Find a product" />
+                <div style={{ maxHeight: 200, overflow: 'auto', display: 'grid', gap: 4 }}>
+                  {listed.map((p) => (
+                    <label key={p.item_id} className={s.inlineCheck}>
+                      <input type="checkbox" checked={form.item_ids.includes(p.item_id)}
+                        onChange={(e) => set('item_ids', e.target.checked ? [...form.item_ids, p.item_id] : form.item_ids.filter((id) => id !== p.item_id))} />
+                      {p.name}{p.variant_count > 0 ? <span className="muted small"> (all {p.variant_count} variants)</span> : ''}
+                    </label>
+                  ))}
+                  {listed.length === 0 && <p className="muted small">No products match.</p>}
+                </div>
+                <span className="muted small">{form.item_ids.length} chosen</span>
+              </div>
+            )}
+            <label>Minimum order ({currency || 'USD'})<input type="number" min="0" step="0.01" value={form.min_subtotal} onChange={(e) => set('min_subtotal', e.target.value)} placeholder="None" style={{ maxWidth: 200 }} />
+              <span className="muted small">Before the discount and tax</span>
+            </label>
+          </section>
+
+          <section className={s.editorSection} aria-labelledby="dc-limits">
+            <h3 id="dc-limits">Limits and dates</h3>
+            <div className="form-grid">
+              <label>Total uses<input type="number" min="1" step="1" value={form.usage_limit} onChange={(e) => set('usage_limit', e.target.value)} placeholder="No limit" /></label>
+              <label>Uses per shopper<input type="number" min="1" step="1" value={form.per_customer_limit} onChange={(e) => set('per_customer_limit', e.target.value)} placeholder="No limit" />
+                <span className="muted small">Counted by email address</span>
+              </label>
+              <label>Starts<input type="datetime-local" value={form.starts_at} onChange={(e) => set('starts_at', e.target.value)} /><span className="muted small">Empty starts now</span></label>
+              <label>Ends<input type="datetime-local" value={form.ends_at} onChange={(e) => set('ends_at', e.target.value)} /><span className="muted small">Empty never ends</span></label>
+              <label style={{ gridColumn: '1 / -1' }}>Note<input maxLength={200} value={form.note} onChange={(e) => set('note', e.target.value)} placeholder="Only you see this, e.g. Instagram launch" /></label>
+            </div>
+          </section>
+          <ErrorNotice message={error} />
+        </form>
+
+        <aside className={s.summaryCard} aria-label="Summary" aria-live="polite">
+          <h3>Summary</h3>
+          <span className={s.codeChip}>{form.code || 'NO CODE YET'}</span>
+          <strong>{offer}</strong>
+          <ul>{lines.map((l) => <li key={l}>{l}</li>)}</ul>
+          {warn && <p className="small" style={{ margin: 0, color: 'var(--warn)' }}>{warn}</p>}
+          <p className="muted small" style={{ margin: 0 }}>One code per order. It works in your online shop checkout.</p>
+        </aside>
+      </div>
+    </Drawer>
   );
 }

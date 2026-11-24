@@ -10,6 +10,8 @@ import { amount, cents } from '@/components/ShopNav';
 import { getSupabase } from '@/lib/supabase';
 import type { StorefrontProps } from '@/lib/shopServer';
 import { store } from '@/lib/ui';
+import { themeAttrs, themeStyle } from '@/lib/shopTheme';
+import { useShopBase } from '@/lib/shopUrl';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/shop.module.css';
 import f from '@/styles/storefront.module.css';
@@ -58,6 +60,7 @@ const words = (text: string) => text.toLowerCase().split(/\s+/).filter(Boolean);
 export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
   const router = useRouter();
   const slug = typeof router.query.slug === 'string' ? router.query.slug.toLowerCase() : '';
+  const { base, home: homeHref } = useShopBase(slug);
   const productKey = typeof router.query.product === 'string' ? router.query.product.toLowerCase() : '';
   const collectionSlug = typeof router.query.collection === 'string' ? router.query.collection.toLowerCase() : '';
   const [shop, setShop] = useState<any>(null);
@@ -66,7 +69,7 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
   const [step, setStep] = useState<Step>('shop');
   const [form, setForm] = useState({ name: '', email: '', phone: '', address_line1: '', address_line2: '', city: '', postcode: '', country: '', note: '', website: '', payment_method: '', fulfilment: 'delivery', collect_store: '', collect_slot: '', shipping_rate_id: '' });
   const [collect, setCollect] = useState<CollectOptions | null>(null);
-  const [brand, setBrand] = useState<{ logo_url: string | null; brand_color: string | null; delivery_enabled: boolean; pickup_enabled: boolean; pickup_note: string | null } | null>(null);
+  const [brand, setBrand] = useState<{ logo_url: string | null; brand_color: string | null; delivery_enabled: boolean; pickup_enabled: boolean; pickup_note: string | null; theme?: any } | null>(null);
   const [error, setError] = useState('');
   const [done, setDone] = useState<any>(null);
   const { busy, run } = useSubmit();
@@ -136,7 +139,7 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
       if (/^[0-9a-f]{32}$/.test(sharedLink)) {
         call('shop_wishlist', { p_slug: slug, p_token: sharedLink }).then((list) => {
           if (list?.items?.length) { setShared(list.items.map(String)); setStep('saved'); }
-        }).catch(() => undefined).finally(() => { router.replace(`/shop/${slug}`, undefined, { shallow: true }); });
+        }).catch(() => undefined).finally(() => { router.replace(homeHref, undefined, { shallow: true }); });
       }
       // The link in a cart reminder email puts the saved cart back
       const link = typeof router.query.cart === 'string' ? router.query.cart : '';
@@ -150,7 +153,7 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
             setRemind(true);
             setStep('checkout');
           }
-        }).catch(() => undefined).finally(() => { router.replace(`/shop/${slug}`, undefined, { shallow: true }); });
+        }).catch(() => undefined).finally(() => { router.replace(homeHref, undefined, { shallow: true }); });
       }
     });
   }, [router.isReady, slug]);
@@ -336,10 +339,10 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
     && (!terms.length || terms.every((t) => `${p.name} ${p.description || ''} ${p.sku || ''} ${(p.variants || []).map((v) => v.title).join(' ')}`.toLowerCase().includes(t)))),
   [products, collection, query]);
   const liveCollections = collections.filter((c) => products.some((p) => (p.collections || []).includes(c.id)));
-  const productPath = (p: Product) => `/shop/${slug}/p/${keyOf(p)}`;
+  const productPath = (p: Product) => `${base}/p/${keyOf(p)}`;
   const home = () => {
     setStep('shop');
-    if (productKey || collectionSlug) router.push(`/shop/${slug}`);
+    if (productKey || collectionSlug) router.push(homeHref);
   };
 
   // Search engine and link preview tags. The server sends them for the first load; later pages use the loaded shop.
@@ -368,8 +371,11 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
     );
   }
 
+  const look = themeStyle(brand?.theme, brand?.brand_color);
+  const announce = typeof brand?.theme?.announcement === 'string' ? brand.theme.announcement.trim() : '';
   return (
-    <div className={s.store}>
+    <div className={s.store} style={look} {...themeAttrs(brand?.theme)}>
+      {announce && <div className={s.announce} role="note">{announce}</div>}
       <Head>
         <title>{seo.title}</title>
         {description && <meta name="description" content={description} />}
@@ -592,7 +598,7 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
             <div className={s.storeIntro}>
               {collection ? (
                 <>
-                  <ul className={f.crumbs}><li><Link href={`/shop/${slug}`}>{shop.name}</Link></li><li>{collection.name}</li></ul>
+                  <ul className={f.crumbs}><li><Link href={homeHref}>{shop.name}</Link></li><li>{collection.name}</li></ul>
                   <h1>{collection.name}</h1>
                   {collection.description && <p>{collection.description}</p>}
                 </>
@@ -618,9 +624,9 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
                 </form>
                 {liveCollections.length > 0 && (
                   <nav className={f.chips} aria-label="Collections">
-                    <Link href={`/shop/${slug}`} className={`${f.chip} ${!collection ? f.chipOn : ''}`} aria-current={!collection ? 'page' : undefined}>All</Link>
+                    <Link href={homeHref} className={`${f.chip} ${!collection ? f.chipOn : ''}`} aria-current={!collection ? 'page' : undefined}>All</Link>
                     {liveCollections.map((c) => (
-                      <Link key={c.id} href={`/shop/${slug}/c/${c.slug}`} className={`${f.chip} ${collection?.id === c.id ? f.chipOn : ''}`} aria-current={collection?.id === c.id ? 'page' : undefined}>{c.name}</Link>
+                      <Link key={c.id} href={`${base}/c/${c.slug}`} className={`${f.chip} ${collection?.id === c.id ? f.chipOn : ''}`} aria-current={collection?.id === c.id ? 'page' : undefined}>{c.name}</Link>
                     ))}
                   </nav>
                 )}
@@ -679,7 +685,7 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
       {shop && (
         <footer className={f.foot}>
           <span>{shop.name}</span>
-          <Link href={`/shop/${slug}/track`}>Track my order</Link>
+          <Link href={`${base}/track`}>Track my order</Link>
           {shop.contact_email && <a href={`mailto:${shop.contact_email}`}>{shop.contact_email}</a>}
         </footer>
       )}
@@ -823,6 +829,7 @@ function ProductDetail({ product, slug, currency, lines, collections, accentStyl
   summary?: { average: number; count: number }; onReviews: () => void; picked?: string[]; onPick: (values: string[]) => void;
   onAdd: (id: string, quantity: number) => void; onQty: (id: string, quantity: number) => void;
 }) {
+  const { base, home: allHref } = useShopBase(slug);
   const photos = photosOf(product);
   const [shown, setShown] = useState(0);
   const [want, setWant] = useState(1);
@@ -841,8 +848,8 @@ function ProductDetail({ product, slug, currency, lines, collections, accentStyl
   return (
     <article className="stack">
       <ul className={f.crumbs}>
-        <li><Link href={`/shop/${slug}`}>All products</Link></li>
-        {home && <li><Link href={`/shop/${slug}/c/${home.slug}`}>{home.name}</Link></li>}
+        <li><Link href={allHref}>All products</Link></li>
+        {home && <li><Link href={`${base}/c/${home.slug}`}>{home.name}</Link></li>}
         <li aria-current="page">{product.name}</li>
       </ul>
       <div className={f.detail}>
@@ -994,9 +1001,10 @@ function SavedList({ slug, products, ids, shared, token, currency, lines, wish, 
   slug: string; products: Product[]; ids: string[]; shared: boolean; token: string; currency?: string; lines: Lines; wish: string[];
   onWish: (id: string) => void; onKeep: () => void; onAdd: (id: string) => void; onQty: (id: string, quantity: number) => void; onBack: () => void;
 }) {
+  const { base, home } = useShopBase(slug);
   const [copied, setCopied] = useState(false);
   const list = ids.map((id) => products.find((p) => p.id === id)).filter((p): p is Product => !!p);
-  const link = token && typeof window !== 'undefined' ? `${window.location.origin}/shop/${slug}?wishlist=${token}` : '';
+  const link = token && typeof window !== 'undefined' ? `${window.location.origin}${home}?wishlist=${token}` : '';
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(link);
@@ -1031,7 +1039,7 @@ function SavedList({ slug, products, ids, shared, token, currency, lines, wish, 
           {list.map((p) => {
             const have = lines.find((l) => l.product.id === p.id)?.quantity || 0;
             const options = !!p.variants?.length;
-            const href = `/shop/${slug}/p/${keyOf(p)}`;
+            const href = `${base}/p/${keyOf(p)}`;
             return (
               <article key={p.id} className={s.product}>
                 <Link href={href} className={f.cardLink} aria-label={p.name} tabIndex={-1}>

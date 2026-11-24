@@ -24,6 +24,8 @@ const isProd = process.env.NODE_ENV === 'production';
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // proxy.ts handles trailing slashes, so get-ly.com/store/... (which adds them) can pass shop pages on to this app
+  skipTrailingSlashRedirect: true,
   env: {
     NEXT_PUBLIC_API_BASE_URL: process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3000',
     NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
@@ -48,7 +50,9 @@ const nextConfig = {
   },
   async rewrites() {
     const gateway = (process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3000').replace(/\/+$/, '');
-    return { beforeFiles: [], afterFiles: [], fallback: [{ source: '/api/:path*', destination: `${gateway}/api/:path*` }] };
+    // The public shop address: get-ly.com/store/<name> passes on to /store/<name> here, which is the same page as /shop/<name>
+    const store = [{ source: '/store/:slug', destination: '/shop/:slug' }, { source: '/store/:slug/:rest*', destination: '/shop/:slug/:rest*' }];
+    return { beforeFiles: store, afterFiles: [], fallback: [{ source: '/api/:path*', destination: `${gateway}/api/:path*` }] };
   },
   async headers() {
     return [

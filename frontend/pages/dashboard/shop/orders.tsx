@@ -94,7 +94,7 @@ function OrdersApp() {
             <Segmented label="Status" value={MAIN.includes(status) ? status : 'more'} onChange={(v) => v !== 'more' && setFilter('status', v)}
               options={[...FILTERS.filter(([key]) => MAIN.includes(key)).map(([value, label]) => ({ value, label })), ...(MAIN.includes(status) ? [] : [{ value: 'more', label: FILTERS.find(([k]) => k === status)?.[1] || 'More' }])]} />
           </div>
-          <select value={MAIN.includes(status) ? '' : status} onChange={(e) => setFilter('status', e.target.value)} aria-label="Other status">
+          <select value={MAIN.includes(status) ? '' : status} onChange={(e) => setFilter('status', e.target.value)} aria-label="Other status" style={{ width: 'auto', flex: '0 0 auto' }}>
             <option value="">Other status…</option>
             {FILTERS.filter(([key]) => !MAIN.includes(key)).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
           </select>
@@ -181,11 +181,26 @@ function OrderDrawer({ id, onClose, onChanged }: { id: string | null; onClose: (
   const open = o && !['cancelled', 'refunded'].includes(o.status);
   const payLink = detail?.pay_token ? `${typeof window === 'undefined' ? '' : window.location.origin}/pay/${detail.pay_token}` : '';
 
+  // One clear next step: get paid first (unless the shopper pays on delivery), then pack, then ship
+  const pickup = typeof o?.note === 'string' && /^PICKUP/i.test(o.note);
+  const next = !o || o.channel !== 'online' || !open ? ''
+    : !o.paid_at && o.payment_method !== 'pay_on_delivery' ? 'paid'
+    : ['new', 'paid'].includes(o.status) ? 'pack'
+    : o.status === 'packed' ? 'ship'
+    : !o.paid_at ? 'paid' : '';
+  const NEXT: Record<string, string> = {
+    paid: o?.payment_method === 'bank_transfer' ? 'Waiting for the bank transfer. Mark it paid when the money lands.' : 'Waiting for payment. Mark it paid when the money is in.',
+    pack: pickup ? 'Paid. Pack it and set it aside for collection.' : 'Ready to pack. Pick the items and pack the box.',
+    ship: pickup ? 'Packed. Mark it collected when the shopper picks it up.' : 'Packed. Hand it to the courier and add the tracking number.'
+  };
+  const reached = o ? [true, !!o.paid_at, !!o.packed_at || ['packed', 'shipped'].includes(o.status), o.status === 'shipped'] : [];
+  const current = reached.lastIndexOf(true);
+
   const footer = o && canEdit && open ? (
     <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-      {o.channel === 'online' && !o.paid_at && <button className="primary" onClick={() => setDialog('paid')}>Mark paid</button>}
-      {o.channel === 'online' && ['new', 'paid'].includes(o.status) && <button onClick={pack} disabled={busy}>Mark packed</button>}
-      {o.channel === 'online' && ['new', 'paid', 'packed'].includes(o.status) && <button className={o.paid_at ? 'primary' : ''} onClick={() => setDialog('ship')}>Mark shipped</button>}
+      {o.channel === 'online' && !o.paid_at && <button className={next === 'paid' ? 'primary' : ''} onClick={() => setDialog('paid')}>Mark paid</button>}
+      {o.channel === 'online' && ['new', 'paid'].includes(o.status) && <button className={next === 'pack' ? 'primary' : ''} onClick={pack} disabled={busy}>Mark packed</button>}
+      {o.channel === 'online' && ['new', 'paid', 'packed'].includes(o.status) && <button className={next === 'ship' ? 'primary' : ''} onClick={() => setDialog('ship')}>{pickup ? 'Mark collected' : 'Mark shipped'}</button>}
       {Number(o.paid_amount) - Number(o.refunded) > 0 && <button onClick={() => setDialog('refund')}>Refund or return</button>}
       {Number(o.paid_amount) === 0 && o.status !== 'shipped' && <button className="danger" onClick={() => setDialog('cancel')}>Cancel order</button>}
     </div>
@@ -200,9 +215,22 @@ function OrderDrawer({ id, onClose, onChanged }: { id: string | null; onClose: (
       {error ? <ErrorNotice title="This order didn’t load" message={error} onRetry={load} />
         : !o ? <SkeletonTable rows={4} columns={2} /> : (
           <>
+            {o.channel === 'online' && (
+              <ol className={`${s.stepper} ${open ? '' : s.stopped}`} aria-label="Order progress">
+                {['Placed', 'Paid', 'Packed', pickup ? 'Collected' : 'Shipped'].map((label, n) => (
+                  <li key={label} className={`${reached[n] ? s.on : ''} ${n === current && open ? s.cur : ''}`}>
+                    <b aria-hidden="true" />{label}<span className="sr-only">{reached[n] ? ' (done)' : ''}</span>
+                  </li>
+                ))}
+              </ol>
+            )}
+            {next && canEdit && <div className={s.nextStep} role="note"><span><strong>Next:</strong> {NEXT[next]}</span></div>}
+            {!open && o.channel === 'online' && <div className={s.nextStep} role="note"><span>This order was {o.status}. Nothing more to do.</span></div>}
             <dl className={s.facts}>
               <dt>Customer</dt><dd>{o.customer_name}{o.email && <div className="muted small">{o.email}{o.phone ? ` · ${o.phone}` : ''}</div>}</dd>
-              {o.channel === 'online' && <><dt>Ship to</dt><dd>{[o.address_line1, o.address_line2, o.city, o.postcode, o.country].filter(Boolean).join(', ')}</dd></>}
+              {o.channel === 'online' && (pickup
+                ? <><dt>Delivery</dt><dd>Customer collects</dd></>
+                : <><dt>Ship to</dt><dd>{[o.address_line1, o.address_line2, o.city, o.postcode, o.country].filter(Boolean).join(', ') || <span className="muted">No address given</span>}</dd></>)}
               <dt>Payment</dt><dd>{PAY_METHOD[o.payment_method] || o.payment_method}</dd>
               {detail.invoice && <><dt>Invoice</dt><dd><Link href={`/dashboard/accounting/invoice/${detail.invoice.id}`}>{detail.invoice.number}</Link> <span className="muted small">{detail.invoice.status}{Number(detail.invoice.balance) > 0 ? `, ${amount(detail.invoice.balance, cur)} owed` : ''}</span></dd></>}
               {!detail.invoice && <><dt>Invoice</dt><dd className="muted">Not found in Accounting</dd></>}

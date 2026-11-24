@@ -4,6 +4,7 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import CardConnector from '@/components/CardConnector';
 import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
+import ShopDomain from '@/components/ShopDomain';
 import ShopNav, { Attention } from '@/components/ShopNav';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -76,7 +77,6 @@ function SettingsApp() {
   if (error) return <div className="stack"><ShopNav />{head}<ErrorNotice title="Settings didn’t load" message={error} onRetry={load} /></div>;
   if (!data || !form) return <div className="stack"><ShopNav />{head}<SkeletonTable rows={6} columns={2} /></div>;
 
-  const origin = typeof window === 'undefined' ? '' : window.location.origin;
   const accountOptions = (
     <>
       <option value="">1000 Cash (default)</option>
@@ -106,7 +106,7 @@ function SettingsApp() {
               <label>Web address
                 <input required minLength={3} maxLength={40} pattern="[a-z0-9][a-z0-9\-]{1,38}[a-z0-9]" value={form.slug}
                   onChange={(e) => set('slug', e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '-'))} />
-                <span className="muted small">{origin}/shop/{form.slug || 'your-shop'}</span>
+                <span className="muted small">get-ly.com/store/{form.slug || 'your-shop'}</span>
               </label>
               <label>Currency<input required maxLength={3} value={form.currency} onChange={(e) => set('currency', e.target.value.toUpperCase())} />
                 <span className="muted small">Your books are in {data.base_currency}</span>
@@ -170,6 +170,7 @@ function SettingsApp() {
         <ErrorNotice message={problem} />
         {canEdit && <div className="form-actions"><button className="primary" disabled={busy}>Save settings</button></div>}
       </form>
+      <ShopDomain />
       <StoreLook canEdit={canEdit} />
       <div id="card-payments"><CardConnector canManage={!!account?.isManager} /></div>
     </div>
@@ -205,16 +206,10 @@ function StoreLook({ canEdit }: { canEdit: boolean }) {
           <h3 className={s.title}>Look and pickup</h3>
           {!form.saved && <p className="muted small">Save your shop name and web address above first.</p>}
           <div className="form-grid">
-            <label>Logo link<input type="url" maxLength={500} placeholder="https://..." value={form.logo_url} onChange={(e) => set('logo_url', e.target.value)} />
-              <span className="muted small">A web link to a square image. Leave empty to show your first letter.</span>
-            </label>
-            <label>Brand colour
-              <span style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                <input type="color" value={form.brand_color || '#1f6feb'} onChange={(e) => set('brand_color', e.target.value)} style={{ width: 48, padding: 2 }} aria-label="Pick brand colour" />
-                <input maxLength={7} placeholder="#1f6feb" value={form.brand_color} onChange={(e) => set('brand_color', e.target.value)} />
-              </span>
-              <span className="muted small">Used for the buttons and logo on your shop page.</span>
-            </label>
+            <p className="small" style={{ gridColumn: '1 / -1', margin: 0, display: 'flex', alignItems: 'center', gap: 10 }}>
+              <span aria-hidden="true" style={{ width: 18, height: 18, borderRadius: 4, background: form.brand_color || 'var(--accent)', flex: 'none' }} />
+              <span>Logo, colours, font and announcement bar are on the <Link href="/dashboard/shop/theme">Theme</Link> page, with a live preview.</span>
+            </p>
             <label className={s.inlineCheck}><input type="checkbox" checked={form.delivery_enabled} onChange={(e) => set('delivery_enabled', e.target.checked)} /> Deliver to the shopper&rsquo;s address</label>
             <label className={s.inlineCheck}><input type="checkbox" checked={form.pickup_enabled} onChange={(e) => set('pickup_enabled', e.target.checked)} /> Let shoppers collect from the shop (no delivery charge)</label>
             {form.pickup_enabled && (

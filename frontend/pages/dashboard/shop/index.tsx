@@ -19,11 +19,14 @@ export default function ShopOverview() {
 function OverviewApp() {
   const account = useAccount();
   const [data, setData] = useState<any>(null);
+  const [setup, setSetup] = useState<any>(null);
   const [error, setError] = useState('');
 
   const load = useCallback(async () => {
     try {
-      setData(await rpc('commerce', 'overview'));
+      const [overview, checklist] = await Promise.all([rpc('commerce', 'overview'), rpc('commerce', 'setup_checklist').catch(() => null)]);
+      setData(overview);
+      setSetup(checklist);
       setError('');
     } catch (err: any) {
       setError(err.message);
@@ -59,7 +62,7 @@ function OverviewApp() {
     data.low_stock.length - outCount > 0 && { label: `${data.low_stock.length - outCount} running low`, href: '/dashboard/inventory/reorder', cta: 'Reorder', tone: 'warn' },
     !data.shift && account?.canEdit && { label: 'Register is closed', href: '/dashboard/shop/shifts', cta: 'Open', tone: 'warn' }
   ].filter(Boolean) as { label: string; href: string; cta: string; tone: string }[];
-  const shopUrl = data.shop.slug ? `${typeof window === 'undefined' ? '' : window.location.origin}/shop/${data.shop.slug}` : '';
+  const shopUrl = data.shop.slug ? `https://get-ly.com/store/${data.shop.slug}` : '';
 
   return (
     <div className="stack">
@@ -80,9 +83,11 @@ function OverviewApp() {
             <strong>Your shop is open</strong>
             <code>{shopUrl}</code>
           </div>
-          <a className="button" href={`/shop/${data.shop.slug}`} target="_blank" rel="noreferrer">View shop <Icon name="external" size={14} /></a>
+          <a className="button" href={shopUrl} target="_blank" rel="noreferrer">View shop <Icon name="external" size={14} /></a>
         </div>
       )}
+
+      {setup && setup.done < setup.total && <SetupChecklist setup={setup} />}
 
       <section className="card" aria-labelledby="attention-h">
         <h2 id="attention-h" className={s.title}>Needs attention</h2>
@@ -177,5 +182,31 @@ function OverviewApp() {
           )}
       </section>
     </div>
+  );
+}
+
+// Online shop setup: each step is a fact in the books (commerce.setup_checklist, migration 1503)
+function SetupChecklist({ setup }: { setup: any }) {
+  const pct = Math.round((setup.done / setup.total) * 100);
+  const next = setup.steps.find((st: any) => !st.done);
+  return (
+    <section className="card" aria-labelledby="setup-h">
+      <div className={s.setupHead}>
+        <h2 id="setup-h">Finish setting up your online shop</h2>
+        <span className="muted small"><b className={s.num}>{setup.done}</b> of {setup.total} done</span>
+      </div>
+      <div className={s.readyBar} role="progressbar" aria-label="Setup progress" aria-valuemin={0} aria-valuemax={setup.total} aria-valuenow={setup.done}><i style={{ width: `${pct}%` }} /></div>
+      <ol className={s.steps}>
+        {setup.steps.map((st: any) => (
+          <li key={st.key} className={st.done ? s.stepDone : ''}>
+            <Link href={st.href} aria-current={next?.key === st.key ? 'step' : undefined} style={next?.key === st.key ? { borderColor: 'var(--text)' } : undefined}>
+              <span className={s.stepDot} aria-hidden="true">{st.done && <Icon name="check" size={12} strokeWidth={3} />}</span>
+              <span><strong>{st.label}</strong><small>{st.done ? 'Done' : st.line}</small></span>
+              <span className="sr-only">{st.done ? '(done)' : '(to do)'}</span>
+            </Link>
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }

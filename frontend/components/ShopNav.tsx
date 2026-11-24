@@ -38,6 +38,7 @@ export const SECTIONS = [
   { name: 'Reviews', path: '/dashboard/shop/reviews' },
   { name: 'Cash drawer', path: '/dashboard/shop/shifts' },
   { name: 'Theme', path: '/dashboard/shop/theme' },
+  { name: 'Payments', path: '/dashboard/shop/payments' },
   { name: 'Settings', path: '/dashboard/shop/settings' }
 ];
 
