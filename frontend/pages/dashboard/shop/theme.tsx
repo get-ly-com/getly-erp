@@ -8,6 +8,7 @@ import Icon from '@/components/Icon';
 import MediaPicker from '@/components/MediaPicker';
 import SectionsEditor from '@/components/SectionsEditor';
 import ShopSections, { ShopSection, blanksIn, defaultSections } from '@/components/ShopSections';
+import ShopKitStart from '@/components/ShopKitStart';
 import TradeStart from '@/components/TradeStart';
 import ShopNav, { amount } from '@/components/ShopNav';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -205,6 +206,10 @@ function ThemeApp() {
 
           <section className="card" aria-labelledby="th-style">
             <h2 id="th-style" className={s.title}>Theme <span className="muted small">{current ? current.name : 'Your own mix'}</span></h2>
+            <div style={{ marginBottom: 12 }}>
+              <ShopKitStart shopName={data.shop_name} sections={form.sections} disabled={!canEdit}
+                onUse={(key, next) => { const p = LIBRARY.find((x) => x.key === key); change((f) => ({ ...f, ...((p?.theme || {}) as any), preset: p ? key : f.preset, sections: next })); }} />
+            </div>
             <div className={s.libGrid} style={{ gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 8 }}>
               {quick.map((t) => <ThemeCard key={t.key} item={t} chosen={form.preset === t.key} compact onPick={() => usePreset(t.key)} />)}
             </div>
