@@ -1,0 +1,28 @@
+/* Dispute evidence pack (pages/dashboard/shop/evidence/[id].tsx). One layout for screen and print. */
+.sheet { max-width: 860px; margin: 0 auto; display: grid; gap: 18px; color: var(--text); }
+.head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: flex-start; border-bottom: 2px solid var(--text); padding-bottom: 10px; }
+.head h1 { margin: 0; font-size: 22px; }
+.head p { margin: 2px 0 0; }
+.block { break-inside: avoid; page-break-inside: avoid; }
+.block h2 { font-size: 15px; margin: 0 0 6px; padding-bottom: 4px; border-bottom: 1px solid var(--border); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 4px 24px; }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 3px 12px; margin: 0; font-size: var(--text-sm, 14px); }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; overflow-wrap: anywhere; }
+.table { width: 100%; border-collapse: collapse; font-size: var(--text-sm, 14px); }
+.table th, .table td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.table .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.totals { display: grid; gap: 2px; margin-left: auto; width: min(320px, 100%); margin-top: 8px; font-size: var(--text-sm, 14px); }
+.totals > div { display: flex; justify-content: space-between; gap: 8px; font-variant-numeric: tabular-nums; }
+.grand { font-weight: 700; border-top: 1px solid var(--text); padding-top: 3px; }
+.none { color: var(--muted); font-size: var(--text-sm, 14px); margin: 0; }
+.foot { font-size: 12px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 8px; }
+.toolbar { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+
+@media print {
+  @page { margin: 14mm; }
+  .sheet { max-width: none; gap: 12px; font-size: 10.5pt; color: #000; }
+  .toolbar { display: none !important; }
+  .table th, .table td { border-color: #bbb; }
+  a { color: #000; text-decoration: none; }
+}
