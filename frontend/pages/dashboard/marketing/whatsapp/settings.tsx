@@ -140,8 +140,12 @@ function SettingsApp() {
             <li>Copy the vendor ID and an API access token into the fields on the left.</li>
             <li>Make sure each template you use here is approved in Waboom with the same name and language.</li>
             <li>Template words like {'{{1}}'} are sent as field_1, field_2 and so on.</li>
+            <li>For delivery, read and STOP replies, paste this into Waboom’s webhook URL:{' '}
+              {data.verify_token && savedWaboom
+                ? <code style={{ wordBreak: 'break-all' }}>{`${origin}/api/whatsapp/waboom/${tenant}?key=${data.verify_token}`}</code>
+                : <span className="muted">save this page with Waboom chosen to create it{admin ? '' : ' (owner or admin)'}</span>}</li>
           </ol>
-          <p className="muted small">Delivery, read and STOP updates stay inside Waboom for now. Send yourself a test campaign first.</p>
+          <p className="muted small">Keep the webhook address private: the key in it is what proves a call comes from your Waboom account. Send yourself a test campaign first.</p>
         </section> : <section className="card">
           <h2 className={m.title}>Webhook for delivery, read and STOP replies</h2>
           <ol className="small" style={{ paddingLeft: 18, display: 'grid', gap: 8 }}>
