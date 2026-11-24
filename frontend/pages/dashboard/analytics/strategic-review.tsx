@@ -9,7 +9,7 @@ import { money } from '@/lib/planning';
 import d from '@/styles/strategicReview.module.css';
 
 // Strategic Review (migration 977e/g): the whole-company review strategy firms deliver as a board document, built from
-// this company's own books and its 24 consulting-toolkit boards by fixed rules (analytics.toolkit_report).
+// this company's own books and its consulting-toolkit boards (49 frameworks) by fixed rules (analytics.toolkit_report).
 // Shape: governing thought, SCQA, sized recommendations ranked by value, impact/effort, 90-day plan, scorecard, risks,
 // one finding per framework, data confidence and every assumption written down. No AI, no outside data.
 // (The Cash and profit diagnostic at /dashboard/analytics/diagnostic is a different, cash-focused report.)
@@ -20,7 +20,7 @@ type Rec = {
   kpi: string; target: string; frameworks: string[]; assumption: string;
   report?: PlanItem['report']; fkey?: string; link?: string; source?: string;
 };
-type Finding = { key: string; family: 'strategy' | 'problem' | 'operations'; name: string; headline: string; items: number; source: 'board' | 'books' | 'mixed' | 'none'; points: { title: string; note?: string }[] };
+type Finding = { key: string; family: 'strategy' | 'problem' | 'operations' | 'finance' | 'customers' | 'people'; name: string; headline: string; items: number; source: 'board' | 'books' | 'mixed' | 'none'; points: { title: string; note?: string }[] };
 type Report = {
   company: string; base: string; as_of: string; governing_thought: string; saved_at?: string;
   scqa: { situation: string; complication: string; question: string; answer: string };
@@ -33,7 +33,7 @@ type Report = {
 };
 
 const EFFORT = { 1: 'Low effort', 2: 'Medium effort', 3: 'High effort' } as const;
-const FAMILY = { strategy: 'Strategy', problem: 'Problem solving', operations: 'Operations and transformation' } as const;
+const FAMILY = { strategy: 'Strategy', finance: 'Money and unit economics', customers: 'Customers', operations: 'Operations and transformation', problem: 'Problem solving', people: 'People, change and risk' } as const;
 const SRC = { board: 'Your board', books: 'From the books', mixed: 'Board and books', none: '' } as const;
 const valueOf = (x: Rec) => x.profit + Math.max(x.cash, 0) * 0.25;
 type Saved = { id: string; taken_at: string; by: string | null; headline_numbers: Report['headline_numbers']; governing_thought: string; recommendations: number };
@@ -116,12 +116,12 @@ function StrategicReview() {
     <div className="stack">
       <div className="no-print"><AnalyticsNav /></div>
       {error && <ErrorNotice message={error} onRetry={load} />}
-      {!r || !h ? (!error && <div className="card"><p className="muted">Reading your books and all 24 boards…</p></div>) : (
+      {!r || !h ? (!error && <div className="card"><p className="muted">Reading your books and every framework board…</p></div>) : (
         <article className={d.doc}>
           <div className={`${d.bar} no-print`}>
             <span style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-              <Link className="btn ghost small" href="/dashboard/analytics/toolkit">Open the 24 boards</Link>
-              <Link className="btn ghost small" href="/dashboard/analytics/framework-report?f=all">Board pack: 24 framework reports</Link>
+              <Link className="btn ghost small" href="/dashboard/analytics/toolkit">Open the toolkit</Link>
+              <Link className="btn ghost small" href="/dashboard/analytics/framework-report?f=all">Board pack: every framework report</Link>
             </span>
             <span style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
               {history.length > 0 && (
@@ -145,7 +145,7 @@ function StrategicReview() {
           <header className={d.cover}>
             <p className={d.eyebrow}>Strategic Review · {r.company}</p>
             <h1>What to do in the next 90 days</h1>
-            <p className={d.coverMeta}>As of {new Date(r.as_of).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })} · built from your books and 24 consulting frameworks · figures in {base}</p>
+            <p className={d.coverMeta}>As of {new Date(r.as_of).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })} · built from your books and {r.confidence.frameworks_total} consulting frameworks · figures in {base}</p>
             <p className={d.answer}>{r.governing_thought}</p>
           </header>
 
@@ -269,7 +269,7 @@ function StrategicReview() {
             <h2 id="s7"><span className={d.num}>07</span> What each framework says</h2>
             <p className={d.lead}>{r.confidence.frameworks_filled} of {r.confidence.frameworks_total} frameworks have content. Your own boards are used first; where a board is empty, the suggestions from the books stand in.</p>
             <div className={d.families}>
-              {(['strategy', 'problem', 'operations'] as const).map((fam) => (
+              {(Object.keys(FAMILY) as (keyof typeof FAMILY)[]).filter((fam) => r.findings.some((x) => x.family === fam)).map((fam) => (
                 <div key={fam} className={d.family}>
                   <h3>{FAMILY[fam]}</h3>
                   <div className={d.cards}>

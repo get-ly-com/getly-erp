@@ -10,7 +10,7 @@ import { analyse, FwData, sameFramework } from '@/lib/frameworkReport';
 import { money } from '@/lib/planning';
 import d from '@/styles/strategicReview.module.css';
 
-// Framework reports (Consulting toolkit, migration 977): one consulting-style report per framework, or all 24 as a
+// Framework reports (Consulting toolkit, migration 977): one consulting-style report per framework, or all of them as a
 // board pack (?f=all). Each report: the answer, key insights from that framework's own logic, what it means, the
 // analysis laid out, the ranked moves from the Strategic Review that this framework supports (with Add to plan),
 // and where every item came from. Fixed rules on the company's boards and books (lib/frameworkReport.ts). No AI.
@@ -66,14 +66,14 @@ function FrameworkReports() {
     <div className="stack">
       <div className="no-print"><AnalyticsNav /></div>
       {error && <ErrorNotice message={error} onRetry={() => router.replace(router.asPath)} />}
-      {!which && <div className="card"><p>Pick a framework on the <Link href="/dashboard/analytics/toolkit">toolkit</Link>, or open the <Link href="/dashboard/analytics/framework-report?f=all">board pack of all 24</Link>.</p></div>}
+      {!which && <div className="card"><p>Pick a framework on the <Link href="/dashboard/analytics/toolkit">toolkit</Link>, or open the <Link href="/dashboard/analytics/framework-report?f=all">board pack of every framework</Link>.</p></div>}
       {which && (!review || !fws.length) && !error && <div className="card"><p className="muted">Writing the report from your boards and books…</p></div>}
       {review && fws.length > 0 && (
         <article className={d.doc}>
           <div className={`${d.bar} no-print`}>
             <Link className="btn ghost small" href={pack ? '/dashboard/analytics/toolkit' : `/dashboard/analytics/toolkit?f=${which}`}>{pack ? 'Open the toolkit' : 'Open this board'}</Link>
             <span style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-              {!pack && <Link className="btn ghost small" href="/dashboard/analytics/framework-report?f=all">Board pack: all 24</Link>}
+              {!pack && <Link className="btn ghost small" href="/dashboard/analytics/framework-report?f=all">Board pack: every framework</Link>}
               <Link className="btn ghost small" href="/dashboard/analytics/strategic-review">Strategic Review</Link>
               <button type="button" className="btn small" disabled={fws.length < total} onClick={() => window.print()}>{fws.length < total ? `Loading ${fws.length} of ${total}…` : 'Print or save as PDF'}</button>
             </span>
@@ -82,7 +82,7 @@ function FrameworkReports() {
           {pack && (
             <header className={d.cover}>
               <p className={d.eyebrow}>Board pack · {review.company}</p>
-              <h1>24 frameworks, one business</h1>
+              <h1>{total} frameworks, one business</h1>
               <p className={d.coverMeta}>As of {new Date(review.as_of).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })} · built from your boards and books · figures in {base}</p>
               <p className={d.answer}>Each page gives one framework&apos;s answer, what it means and the moves it supports. The ranked plan across all of them is in the Strategic Review.</p>
             </header>

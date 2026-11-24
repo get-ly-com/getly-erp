@@ -200,10 +200,115 @@ export function analyse(fw: FwData, money: (v: number) => string): FwAnalysis {
       out.implications.push('Expected value ignores how much risk you can bear: if the worst branch would sink the business, weigh it more.');
       break;
     }
+    case 'pareto': {
+      const cust = sec('customers'); const prod = sec('products');
+      const inC = cust.filter((i) => i.extra?.top80); const inP = prod.filter((i) => i.extra?.top80);
+      out.answer = cust.length ? `${plural(inC.length, 'customer')} bring 80% of your sales${prod.length ? `, and ${plural(inP.length, 'product line')} bring 80% of line sales` : ''}.` : 'No sales to rank yet.';
+      inC.slice(0, 5).forEach((i) => out.insights.push(`${i.title}: ${n(i.score)}% of sales.`));
+      if (inC.length && inC.length <= 3) out.implications.push('So few customers carry the business that losing one would hurt badly: give each a named owner and a renewal date.');
+      out.implications.push('Protect the vital few first; then ask whether the long tail is worth what it costs to serve.');
+      out.groups = [{ label: 'Customers', rows: cust.map((i) => ({ title: i.title, value: `${n(i.score)}% · running ${n(i.score2)}%`, tag: i.extra?.top80 ? 'Top 80%' : undefined })) },
+                    { label: 'Product lines', rows: prod.map((i) => ({ title: i.title, value: `${n(i.score)}% · running ${n(i.score2)}%`, tag: i.extra?.top80 ? 'Top 80%' : undefined })) }];
+      break;
+    }
+    case 'break_even': {
+      const res = sec('result'); const be = res.find((i) => /^Break-even/.test(i.title)); const now = res.find((i) => /^Sales now/.test(i.title));
+      out.answer = be && now ? `${be.title}. ${now.title}: ${now.note}` : res[0] ? `${res[0].title}. ${res[0].note || ''}` : 'Costs and sales are not in the books yet.';
+      const fixed = sec('fixed').reduce((x, i) => x + (n(i.score) || 0), 0); const vari = sec('variable').reduce((x, i) => x + (n(i.score) || 0), 0);
+      out.insights.push(`Fixed costs about ${money(fixed)} a month; costs that move with sales about ${money(vari)} a month.`);
+      sec('fixed').slice(0, 3).forEach((i) => out.insights.push(`Biggest fixed cost: ${i.title}, ${money(n(i.score) || 0)} a month.`));
+      out.implications.push('Two ways to break even sooner: cut fixed costs, or raise the margin on each sale. More volume only helps if each sale makes money.');
+      out.implications.push('Costs are split by account name; move any account that is in the wrong column on the board.');
+      break;
+    }
+    case 'ccc': {
+      const cyc = sec('cycle')[0];
+      out.answer = cyc ? `Cash is tied up for ${cyc.title} between paying out and getting paid.` : 'Not enough data to work out the cycle yet.';
+      ['dso', 'dio', 'dpo'].forEach((k) => sec(k).forEach((i) => out.insights.push(`${label(k)}: ${i.title}. ${i.note || ''}`)));
+      if (cyc?.note) out.implications.push(cyc.note);
+      out.implications.push('Shorten it three ways: get paid sooner, hold less stock, or agree longer supplier terms without paying late.');
+      break;
+    }
+    case 'clv': {
+      const val = sec('value')[0];
+      out.answer = val ? `${val.title}.` : 'Not enough invoices to work out lifetime value yet.';
+      sec('inputs').forEach((i) => out.insights.push(`${i.title}${i.note ? ` (${i.note})` : ''}.`));
+      if (val?.note) out.implications.push(val.note);
+      out.implications.push('The quickest way to raise it is the repeat rate: follow up every first order within two weeks.');
+      break;
+    }
+    case 'scenarios': {
+      const loss = (k: string) => sec(k).find((i) => /^(Profit|Loss)/.test(i.title));
+      const w = loss('worst'); const b = loss('base'); const bb = loss('best');
+      out.answer = b ? `Base case: ${b.title.toLowerCase()}. Worst case (sales −20%): ${w?.title.toLowerCase() || 'n/a'}. Best case (sales +30%): ${bb?.title.toLowerCase() || 'n/a'}.` : 'Not enough data for scenarios yet.';
+      [w, b, bb].forEach((i) => { if (i?.note) out.insights.push(`${label(i.section)}: ${i.note}`); });
+      if (bb && /^Loss/.test(bb.title)) out.implications.push('Even 30% more sales does not reach profit: growth alone will not fix this; costs or prices must change.');
+      out.implications.push('Decide now what you would cut if the worst case arrives, so you can act in days, not months.');
+      break;
+    }
+    case 'zbb': {
+      const sum = (k: string) => sec(k).reduce((x, i) => x + (n(i.score) || 0), 0);
+      out.answer = `${money(sum('question'))} a year to question and ${money(sum('cut'))} to cut, out of ${money(sum('keep') + sum('question') + sum('cut'))} of costs reviewed.`;
+      [...sec('cut'), ...sec('question')].slice(0, 5).forEach((i) => out.insights.push(`${label(i.section).split(':')[0]}: ${i.title}, ${money(n(i.score) || 0)} a year.`));
+      out.implications.push('For each cost to question, ask: if we started today, would we pay for this? If not, stop it.');
+      break;
+    }
+    case 'rfm': {
+      const c = (k: string) => sec(k).length;
+      out.answer = `${plural(c('champions'), 'champion')}, ${c('loyal')} loyal, ${c('new')} new, ${c('at_risk')} at risk and ${c('lost')} lost.`;
+      sec('at_risk').slice(0, 3).forEach((i) => out.insights.push(`At risk: ${i.title} (${i.note}).`));
+      sec('champions').slice(0, 3).forEach((i) => out.insights.push(`Champion: ${i.title}.`));
+      out.implications.push('Champions: ask for referrals. New: a follow-up within two weeks. At risk: call this week. Lost: one win-back offer, then let go.');
+      break;
+    }
+    case 'abc_xyz': {
+      const a = sec('a'); const z = items.filter((i) => i.extra?.xyz === 'Z');
+      out.answer = `${plural(a.length, 'item')} make 80% of item sales; ${z.length} sell erratically.`;
+      a.slice(0, 5).forEach((i) => out.insights.push(`A: ${i.title} (${i.note}).`));
+      out.implications.push('A items: never run out; count often. C items: order less, stock less. Erratic (Z) items: order to demand, not to forecast.');
+      break;
+    }
+    case 'fmea': {
+      const rows = items.map((i) => ({ i, rpn: (n(i.score) || 0) * (n(i.score2) || 0) * (Number(i.extra?.d) || 0) })).sort((x, y) => y.rpn - x.rpn);
+      out.answer = rows[0] ? `The biggest risk is "${rows[0].i.title}" with a risk priority of ${rows[0].rpn}.` : 'No failure modes yet.';
+      rows.forEach((r) => out.insights.push(`${r.i.title}: severity ${n(r.i.score)} × occurrence ${n(r.i.score2)} × detection ${r.i.extra?.d ?? '?'} = ${r.rpn}.`));
+      out.implications.push('Work top-down: anything above 200 needs an action and an owner now; lower detection scores by adding a check.');
+      out.groups = [{ label: 'Failure modes by risk priority', rows: rows.map((r) => ({ title: r.i.title, note: r.i.note, value: `RPN ${r.rpn}` })) }];
+      break;
+    }
+    case 'risk_heatmap':
+    case 'stakeholders': {
+      const xm = Number(fw.x_mid ?? 0); const ym = Number(fw.y_mid ?? 0);
+      const placed = items.filter((i) => n(i.score) !== null && n(i.score2) !== null);
+      const hot = placed.filter((i) => n(i.score)! >= xm && n(i.score2)! >= ym);
+      const names = fw.key === 'risk_heatmap' ? ['Act now', 'Rare but severe', 'Frequent, smaller', 'Accept'] : ['Manage closely', 'Keep satisfied', 'Keep informed', 'Watch'];
+      const q = (i: FwItem) => (n(i.score)! >= xm ? (n(i.score2)! >= ym ? names[0] : names[2]) : (n(i.score2)! >= ym ? names[1] : names[3]));
+      const by: Record<string, FwItem[]> = Object.fromEntries(names.map((k) => [k, [] as FwItem[]]));
+      placed.forEach((i) => by[q(i)].push(i));
+      out.answer = fw.key === 'risk_heatmap'
+        ? (hot.length ? `${plural(hot.length, 'risk')} sit${hot.length === 1 ? 's' : ''} in the act-now corner: ${hot.map((i) => i.title).join(', ')}.` : 'No risk is both likely and severe right now.')
+        : `${plural(hot.length, 'stakeholder')} to manage closely: ${hot.map((i) => i.title).slice(0, 4).join(', ') || 'none yet'}.`;
+      Object.entries(by).forEach(([k, v]) => { if (v.length) out.insights.push(`${k}: ${v.map((i) => i.title).slice(0, 5).join(', ')}.`); });
+      out.implications.push(fw.key === 'risk_heatmap' ? 'Give every act-now risk an owner and a mitigation date; review the map monthly.' : 'Meet the manage-closely group regularly; a short monthly update keeps the others on side.');
+      out.groups = Object.entries(by).map(([k, v]) => ({ label: k, rows: v.map((i) => ({ title: i.title, note: i.note, value: `${n(i.score)} · ${n(i.score2)}` })) }));
+      break;
+    }
+    case 'ansoff': {
+      const sum = (k: string) => sec(k).reduce((x, i) => x + (n(i.score) || 0), 0);
+      const total = fw.sections.reduce((x, s) => x + sum(s.key), 0);
+      const early = items.find((i) => /Too early to split/.test(i.title));
+      out.answer = early ? 'Too early to tell where growth comes from: the sales history is under 6 months, so everything counts as new.'
+        : `Growth over 6 months: ${fw.sections.map((s) => `${s.label.split(':')[0]} ${total ? Math.round((sum(s.key) / total) * 100) : 0}%`).join(', ')}.`;
+      fw.sections.forEach((s) => sec(s.key).filter((i) => i !== early).forEach((i) => out.insights.push(`${s.label.split(':')[0]}: ${i.title}. ${i.note || ''}`)));
+      out.implications.push('Penetration is cheapest and safest; diversification is the riskiest. Most growth should come from the left column before the right.');
+      break;
+    }
     case 'mece':
     case 'kpi_tree':
     case 'issue_tree':
     case 'pyramid':
+    case 'okr':
+    case 'dupont':
     case 'rca': {
       const kids = (id?: string | null) => items.filter((i) => (i.parent_id || null) === (id || null));
       const roots = items.filter((i) => !i.parent_id || !items.some((p) => p.id === i.parent_id));
@@ -220,6 +325,14 @@ export function analyse(fw: FwData, money: (v: number) => string): FwAnalysis {
         const big = [...parts].sort((a, b) => Math.abs(n(b.score)!) - Math.abs(n(a.score)!))[0];
         if (big && r && n(r.score)) out.insights.push(`Biggest part: ${big.title} at ${pct(Math.abs(n(big.score)!), Math.abs(n(r.score)!))}% of ${r.title.toLowerCase()}.`);
         out.implications.push(ok === false ? 'Parts that do not add up mean something is missing or counted twice: find it before deciding.' : 'Work on the biggest part first; small parts rarely move the total.');
+      } else if (fw.key === 'okr') {
+        out.answer = `${plural(roots.length, 'objective')} with ${plural(leaves.filter((l) => l.parent_id).length, 'key result')}.`;
+        roots.forEach((r) => out.insights.push(`${r.title}: ${kids(r.id).map((k) => k.title).join('; ') || 'no key results yet'}.`));
+        out.implications.push('Three to five key results per objective, each a number with a date; review them every week.');
+      } else if (fw.key === 'dupont') {
+        out.answer = roots[0] ? `${roots[0].title}.` : 'Not enough ledger history for DuPont yet.';
+        if (roots[0]) kids(roots[0].id).forEach((k) => out.insights.push(`${k.title}: ${k.note || ''}`));
+        out.implications.push('Return on equity rises with a better margin, assets that work harder, or more borrowing; only the first two are safe.');
       } else if (fw.key === 'rca') {
         out.answer = `${plural(roots.length, 'problem')} traced to ${plural(leaves.length, 'cause')} at the bottom of the chain.`;
         leaves.slice(0, 6).forEach((l) => out.insights.push(`Root cause to fix: ${l.title}.`));

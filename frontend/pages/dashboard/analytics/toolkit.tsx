@@ -12,10 +12,10 @@ import { money } from '@/lib/planning';
 import useSubmit from '@/lib/useSubmit';
 import f from '@/styles/frameworks.module.css';
 
-// Consulting toolkit (migration 977): 24 consulting frameworks, each started from the company's own books by fixed rules
+// Consulting toolkit (migrations 977, 977k): 49 consulting frameworks in six families, each started from the company's own books by fixed rules
 // (analytics.framework -> suggestions), kept and extended by people (intelligence.framework_items). No AI, no outside data.
 
-type Summary = { key: string; family: 'strategy' | 'problem' | 'operations'; name: string; purpose: string; items: number; team?: boolean };
+type Summary = { key: string; family: 'strategy' | 'problem' | 'operations' | 'finance' | 'customers' | 'people'; name: string; purpose: string; items: number; team?: boolean };
 type Section = { key: string; label: string };
 type Extra = Record<string, any>;
 type Item = { id: string; section: string; parent_id: string | null; title: string; note: string | null; score: number | null; score2: number | null; extra: Extra };
@@ -28,20 +28,26 @@ type Framework = {
 type Draft = { id: string; section: string; parent_id: string; title: string; note: string; score: string; score2: string; extra: Extra };
 
 const FAMILIES: { key: Summary['family']; name: string }[] = [
-  { key: 'strategy', name: 'Strategy' }, { key: 'problem', name: 'Problem solving' }, { key: 'operations', name: 'Operations and transformation' }
+  { key: 'strategy', name: 'Strategy' }, { key: 'finance', name: 'Money and unit economics' }, { key: 'customers', name: 'Customers' },
+  { key: 'operations', name: 'Operations and transformation' }, { key: 'problem', name: 'Problem solving' }, { key: 'people', name: 'People, change and risk' }
 ];
 
 // What score and score2 mean in each framework (blank = not used)
 const SCORES: Record<string, string[]> = {
   porter: ['Force strength (1-5)'], seven_s: ['Fit with the rest (1-5)'], value_chain: ['Cost a year'],
   balanced_scorecard: ['Current value', 'Target'], mece: ['Value'], kpi_tree: ['Value'], issue_tree: ['Value'],
-  decision_tree: ['Payoff', 'Chance %'], pyramid: [], rca: []
+  decision_tree: ['Payoff', 'Chance %'], pyramid: [], rca: [],
+  pareto: ['Share of sales %', 'Running share %'], break_even: ['Amount a month'], ccc: ['Days'], clv: ['Value'], zbb: ['Cost a year'],
+  abc_xyz: ['Sales value'], scenarios: ['Amount'], okr: ['Target'], journey: ['Value'], dupont: ['Value'], rfm: ['Bought (value)', 'Days since last'],
+  fmea: ['Severity (1-10)', 'Occurrence (1-10)'], lean_wastes: ['Cost'], ansoff: ['Sales']
 };
 const scoreLabels = (fw: Framework): string[] => fw.layout === 'matrix' ? [fw.x_label || 'X', fw.y_label || 'Y'] : (SCORES[fw.key] || []);
 
 const QUADRANTS: Record<string, [string, string, string, string]> = {
   // top-left, top-right, bottom-left, bottom-right
   bcg: ['Question marks', 'Stars', 'Dogs', 'Cash cows'],
+  stakeholders: ['Keep satisfied', 'Manage closely', 'Watch', 'Keep informed'],
+  risk_heatmap: ['Rare but severe', 'Act now', 'Accept', 'Frequent, smaller'],
   two_by_two: ['Watch', 'Act now', 'Fine', 'Protect'],
   ge_nine_box: ['Selective', 'Invest and grow', 'Harvest or exit', 'Selective']
 };
@@ -183,7 +189,7 @@ function Toolkit() {
           <h1>Consulting toolkit</h1>
           <p className="muted">{access && access.access !== 'full'
             ? 'The people-and-process boards your team works on together. Boards built from the books are for the owner, admins and accountants.'
-            : '24 frameworks consultants use, started from your own books. Keep what fits, add what you know.'}</p>
+            : `${list?.length || 49} frameworks consultants use, started from your own books. Keep what fits, add what you know.`}</p>
         </div>
         <span style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           {access?.can_report && <Link className="btn ghost" href={`/dashboard/analytics/framework-report?f=${key}`}>Report on this framework</Link>}
@@ -318,6 +324,9 @@ function ItemForm({ fw, draft, setDraft }: { fw: Framework; draft: Draft; setDra
           {VRIO.map(([k, l]) => <label key={k}><input type="checkbox" checked={!!draft.extra[k]} onChange={(e) => setX(k, e.target.checked)} />{l}</label>)}
           <span className={f.verdict}>{vrioVerdict(draft.extra)}</span>
         </fieldset>
+      )}
+      {fw.key === 'fmea' && (
+        <label>Detection (1 easy to spot, 10 hidden)<input type="number" min={1} max={10} value={draft.extra.d ?? ''} onChange={(e) => setX('d', e.target.value === '' ? null : Number(e.target.value))} /></label>
       )}
       {fw.key === 'raci' && (
         <div className="form-grid">
@@ -523,6 +532,22 @@ function Tree({ fw, onEdit, onAdd }: { fw: Framework; onEdit: (i: Item) => void;
 
 function Table({ fw, onEdit }: { fw: Framework; onEdit: (i: Item) => void }) {
   if (!fw.items.length) return <p className="muted small">Nothing yet. Add the suggestions below or your own.</p>;
+  if (fw.key === 'fmea') {
+    // risk priority number = severity x occurrence x detection; highest first
+    const rows = fw.items.map((i) => ({ i, d: Number(i.extra?.d) || null, rpn: (i.score || 0) * (i.score2 || 0) * (Number(i.extra?.d) || 0) })).sort((a, b) => b.rpn - a.rpn);
+    return (
+      <div className="table-wrap"><table>
+        <thead><tr><th>Failure mode</th><th className="num">Severity</th><th className="num">Occurrence</th><th className="num">Detection</th><th className="num">Risk priority</th></tr></thead>
+        <tbody>{rows.map(({ i, d, rpn }) => (
+          <tr key={i.id} onClick={() => fw.can_edit && onEdit(i)} style={fw.can_edit ? { cursor: 'pointer' } : undefined}>
+            <td className="wrap"><b>{i.title}</b>{i.note && <div className="small muted">{i.note}</div>}</td>
+            <td className="num">{fmt(i.score) || '—'}</td><td className="num">{fmt(i.score2) || '—'}</td><td className="num">{d ?? '—'}</td>
+            <td className="num"><span className={`${f.verdict} ${rpn >= 200 ? '' : f.good}`} style={rpn >= 200 ? { color: 'var(--danger)' } : undefined}>{rpn || '—'}</span></td>
+          </tr>
+        ))}</tbody>
+      </table></div>
+    );
+  }
   const cols: readonly (readonly [string, string])[] = fw.key === 'vrio' ? VRIO : RACI;
   return (
     <div className="table-wrap"><table>
