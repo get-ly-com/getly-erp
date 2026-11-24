@@ -363,6 +363,114 @@ export function analyse(fw: FwData, money: (v: number) => string): FwAnalysis {
       out.implications.push('Use these when you hire, train or pitch: what happened, what you did, what changed.');
       break;
     }
+    case 'generic_strategies': {
+      const warn = items.find((i) => /priced in the middle/i.test(i.title));
+      const filled = fw.sections.filter((x) => sec(x.key).length && !(x.key === 'differentiation' && warn && sec(x.key).length === 1));
+      out.answer = warn ? 'Stuck in the middle: your prices are close to the middle of the market, so you are neither the cheapest nor clearly better. Choose one.'
+        : filled.length === 1 ? `Your position points to ${filled[0].label.toLowerCase()}.`
+        : filled.length > 1 ? `Signals point several ways (${filled.map((x) => x.label.toLowerCase()).join(', ')}): pick the one you can defend and drop the rest.`
+        : 'No position yet: add competitors and their prices to see where you sit.';
+      items.forEach((i) => out.insights.push(`${label(i.section)}: ${i.title}${i.note ? `. ${i.note}` : ''}`));
+      out.implications.push('Cost leaders need the lowest costs, not just low prices. Differentiators need a reason customers can see and will pay for. A niche needs you to know those customers better than anyone.');
+      break;
+    }
+    case 'blue_ocean': {
+      const c = (k: string) => sec(k).length;
+      out.answer = !c('create') ? `${c('eliminate') + c('reduce')} things to drop or reduce and ${c('raise')} to raise, but nothing new to create yet: that is where the open market is.`
+        : `${c('eliminate')} to eliminate, ${c('reduce')} to reduce, ${c('raise')} to raise and ${c('create')} to create.`;
+      fw.sections.forEach((x) => sec(x.key).slice(0, 2).forEach((i) => out.insights.push(`${x.label}: ${i.title}.`)));
+      out.implications.push('The test of a blue ocean move: lower cost and higher value at the same time. If a change only adds cost, it belongs in raise, not create.');
+      break;
+    }
+    case 'bmc': {
+      const empty = fw.sections.filter((x) => !sec(x.key).length);
+      const seg = sec('segments'); const rev = sec('revenue'); const cost = sec('costs');
+      out.answer = empty.length ? `${fw.sections.length - empty.length} of 9 blocks filled from the books; ${empty.map((x) => x.label.toLowerCase()).join(', ')} need your words.` : 'All 9 blocks are filled in.';
+      if (seg[0]) out.insights.push(`Biggest customer: ${seg[0].title}${seg[0].note ? ` (${seg[0].note})` : ''}.`);
+      if (rev[0]) out.insights.push(`Biggest revenue stream: ${rev[0].title}${rev[0].note ? ` (${rev[0].note})` : ''}.`);
+      if (cost[0]) out.insights.push(`Biggest cost: ${cost[0].title}${cost[0].note ? ` (${cost[0].note})` : ''}.`);
+      if (!sec('value').length) out.implications.push('The value proposition is empty: write in one sentence why your best customers choose you. Every other block should support it.');
+      out.implications.push('Read across: do your channels and relationships suit the segments, and does the revenue cover the cost structure?');
+      break;
+    }
+    case 'vpc': {
+      const pains = sec('pains'); const rel = sec('relievers'); const gains = sec('gains'); const cre = sec('creators');
+      out.answer = !items.length ? 'Not filled in yet.'
+        : pains.length > rel.length ? `${plural(pains.length - rel.length, 'customer pain')} ${pains.length - rel.length === 1 ? 'has' : 'have'} no pain reliever: a gap in the offer.`
+        : `${plural(pains.length, 'pain')} matched by ${plural(rel.length, 'reliever')}; ${plural(gains.length, 'gain')} against ${plural(cre.length, 'gain creator')}.`;
+      sec('jobs').slice(0, 3).forEach((i) => out.insights.push(`Customer job: ${i.title}.`));
+      pains.slice(0, 3).forEach((i) => out.insights.push(`Pain: ${i.title}.`));
+      out.implications.push('Fit means every important pain has a reliever and every important gain a creator. Remove products that answer no job.');
+      break;
+    }
+    case 'fishbone': {
+      const prob = items.find((i) => /^Problem:/.test(i.title));
+      const causes = items.filter((i) => i !== prob);
+      const by = fw.sections.map((x) => ({ x, k: causes.filter((i) => i.section === x.key).length })).sort((a, b) => b.k - a.k);
+      out.answer = prob ? `${prob.title.replace(/^Problem:\s*/, '')}: ${plural(causes.length, 'possible cause')}, most under ${by[0]?.k ? by[0].x.label.toLowerCase() : 'no heading yet'}.` : `${plural(causes.length, 'cause')} listed; write the problem at the head first.`;
+      causes.slice(0, 6).forEach((i) => out.insights.push(`${label(i.section)}: ${i.title}.`));
+      const empty = fw.sections.filter((x) => !causes.some((i) => i.section === x.key));
+      if (empty.length) out.implications.push(`Nothing yet under ${empty.map((x) => x.label.toLowerCase()).join(', ')}: check them before deciding the cause.`);
+      out.implications.push('Vote on the two or three likeliest causes, test each with a number, then move them into a 5 whys or DMAIC.');
+      break;
+    }
+    case 'lean_wastes': {
+      const costed = items.filter((i) => n(i.score));
+      const total = costed.reduce((x, i) => x + (n(i.score) || 0), 0);
+      const top = [...costed].sort((a, b) => (n(b.score) || 0) - (n(a.score) || 0))[0];
+      out.answer = costed.length ? `${money(total)} of waste found in the books${top ? `, most of it ${label(top.section).toLowerCase()} (${money(n(top.score) || 0)})` : ''}.` : `${plural(items.length, 'waste')} noted; none costed yet.`;
+      items.forEach((i) => out.insights.push(`${label(i.section)}: ${i.title}${n(i.score) ? ` (${money(n(i.score)!)})` : ''}.`));
+      const empty = fw.sections.filter((x) => !sec(x.key).length);
+      if (empty.length) out.implications.push(`Walk the floor for the ones the books cannot see: ${empty.map((x) => x.label.toLowerCase()).join(', ')}.`);
+      out.implications.push('Remove the biggest waste first, then make the fix the standard way of working.');
+      break;
+    }
+    case 'pdca': {
+      const g = (k: string) => sec(k)[0];
+      out.answer = g('plan') ? `Current loop: ${g('plan')!.title}.${g('check') ? ` Check: ${g('check')!.title}.` : ''}` : 'No improvement loop started yet.';
+      ['plan', 'do', 'check', 'act'].forEach((k) => sec(k).forEach((i) => out.insights.push(`${label(k)}: ${i.title}${i.note ? ` (${i.note})` : ''}.`)));
+      const missing = ['plan', 'do', 'check', 'act'].filter((k) => !sec(k).length).map(label);
+      if (missing.length) out.implications.push(`Missing: ${missing.join(', ')}. A loop without a check is just activity.`);
+      out.implications.push('Keep loops small enough to finish in a few weeks, then start the next one.');
+      break;
+    }
+    case 'toc': {
+      const c = sec('identify')[0];
+      out.answer = c ? `${c.title.replace(/^Constraint:\s*/, 'The constraint is ')}. Everything else waits until it moves.` : 'No constraint identified yet.';
+      ['exploit', 'subordinate', 'elevate'].forEach((k) => sec(k).forEach((i) => out.insights.push(`${label(k)}: ${i.title}.`)));
+      out.implications.push('Improving anything that is not the constraint does not help the whole business. Once it moves, find the next one.');
+      break;
+    }
+    case 'kano': {
+      const c = (k: string) => sec(k).length;
+      out.answer = !items.length ? 'Not filled in yet: ask customers how they would feel with and without each feature.'
+        : `${plural(c('must'), 'must-have')}, ${c('performance')} performance and ${plural(c('delighters'), 'delighter')}; ${c('indifferent')} nobody cares about.`;
+      sec('must').forEach((i) => out.insights.push(`Must-have: ${i.title}.`));
+      sec('delighters').forEach((i) => out.insights.push(`Delighter: ${i.title}.`));
+      if (c('indifferent')) out.implications.push(`Stop spending on the ${plural(c('indifferent'), 'feature')} nobody values.`);
+      out.implications.push('Must-haves first (missing one loses the sale), then performance features, then a delighter or two. Today\'s delighters become tomorrow\'s must-haves.');
+      break;
+    }
+    case 'journey': {
+      const pay = sec('pay')[0]; const rep = sec('repeat')[0]; const q = sec('quote')[0];
+      const worst = pay && n(pay.score)! > 30 ? 'payment' : rep && n(rep.score)! < 40 ? 'repeat purchase' : q && n(q.score)! < 30 ? 'quote' : null;
+      out.answer = worst ? `The weakest step is ${worst}.` + (worst === 'payment' && pay ? ` ${pay.title}.` : worst === 'repeat purchase' && rep ? ` ${rep.title}.` : q ? ` ${q.title}.` : '')
+        : items.length ? 'No step stands out as broken in the books.' : 'Not enough data yet.';
+      fw.sections.forEach((x) => sec(x.key).forEach((i) => out.insights.push(`${x.label}: ${i.title}${i.note ? `. ${i.note}` : ''}`)));
+      const empty = fw.sections.filter((x) => !sec(x.key).length);
+      if (empty.length) out.implications.push(`The books cannot see ${empty.map((x) => x.label.toLowerCase()).join(', ')}: ask five customers how those steps felt.`);
+      out.implications.push('Fix the step where most customers wait or drop off; a smoother middle is worth more than a better start.');
+      break;
+    }
+    case 'kotter': {
+      const done = fw.sections.filter((x) => sec(x.key).length);
+      const next = fw.sections.find((x) => !sec(x.key).length);
+      out.answer = `${done.length} of 8 steps under way${next ? `; next: ${next.label.replace(/^\d+\.\s*/, '').toLowerCase()}` : ''}.`;
+      const urg = sec('urgency')[0]; if (urg) out.insights.push(`Urgency: ${urg.title}`);
+      done.filter((x) => x.key !== 'urgency').forEach((x) => out.insights.push(`${x.label}: ${sec(x.key)[0].title}.`));
+      out.implications.push('Do not skip steps: most changes fail because urgency was low (step 1), the vision was never communicated (step 4), or nothing anchored it (step 8).');
+      break;
+    }
     case 'dmaic':
     case 'dmadv':
     case 'sipoc':
