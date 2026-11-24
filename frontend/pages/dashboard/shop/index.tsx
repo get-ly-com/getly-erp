@@ -199,7 +199,7 @@ function SetupChecklist({ setup }: { setup: any }) {
       <ol className={s.steps}>
         {setup.steps.map((st: any) => (
           <li key={st.key} className={st.done ? s.stepDone : ''}>
-            <Link href={st.href} aria-current={next?.key === st.key ? 'step' : undefined} style={next?.key === st.key ? { borderColor: 'var(--text)' } : undefined}>
+            <Link href={st.href} className="step-link" aria-current={next?.key === st.key ? 'step' : undefined} style={next?.key === st.key ? { borderColor: 'var(--text)' } : undefined}>
               <span className={s.stepDot} aria-hidden="true">{st.done && <Icon name="check" size={12} strokeWidth={3} />}</span>
               <span><strong>{st.label}</strong><small>{st.done ? 'Done' : st.line}</small></span>
               <span className="sr-only">{st.done ? '(done)' : '(to do)'}</span>
