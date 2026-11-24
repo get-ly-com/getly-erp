@@ -447,7 +447,7 @@ function ThemeLibrary({ chosen, onPick, onClose }: { chosen: string; onPick: (ke
   return (
     <Drawer open onClose={onClose} width={920} title="Theme library" subtitle={`${LIBRARY.length} themes. Pick one to try it in the preview, then save.`}>
       <div className={s.libFilters}>
-        <Segmented label="Kind" value={kind} onChange={setKind} options={[{ value: '', label: 'All' }, { value: 'pattern', label: 'Store patterns' }, { value: 'original', label: 'Shopper-first' }]} />
+        <Segmented label="Kind" value={kind} onChange={setKind} options={[{ value: '', label: 'All' }, { value: 'pattern', label: 'Store patterns' }]} />
         <Segmented label="Tone" value={tone} onChange={setTone} options={[{ value: '', label: 'Any' }, { value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }]} />
         <input type="search" value={find} onChange={(e) => setFind(e.target.value)} placeholder="Find a theme, e.g. serif, bold, calm" aria-label="Find a theme" />
       </div>
