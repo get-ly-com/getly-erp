@@ -45,7 +45,15 @@ export default function CeoReports({ base = '', title = 'Reports', initialRole =
 
   useEffect(() => {
     rpc<{ industry: { code: string; name: string } | null; coverage?: Coverage; reports: ReportEntry[]; role_counts?: Record<string, number>; context?: Ctx; industry_count?: number }>('analytics', 'ceo_reports')
-      .then(setList).catch((err) => setError(err.message));
+      .then((l) => {
+        setList(l);
+        // ?report=<key> opens that report straight away (links from the report coverage page)
+        const want = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('report') : null;
+        if (want) {
+          const hit = l.reports.find((r) => r.key === want);
+          show(hit || { key: want, group: '', title: want, question: '', available: true } as ReportEntry);
+        }
+      }).catch((err) => setError(err.message));
   }, []);
 
   const show = async (r: ReportEntry, param: string | null = null) => {
@@ -73,7 +81,7 @@ export default function CeoReports({ base = '', title = 'Reports', initialRole =
   const groups = Array.from(new Set(ready.map((r) => r.group)));
 
   return (
-    <Card title={`${title}: ${ready.length}`} aside={<span className="muted small">Worked out from your books when you open one</span>}>
+    <Card title={`${title}: ${ready.length}`} aside={<span className="muted small">Worked out from your books when you open one · <a href="/dashboard/analytics/report-coverage">Report coverage</a></span>}>
       {list.coverage && (
         <p className="muted small" style={{ marginTop: 0 }}>
           Built for your business: {list.coverage.departments ? `${list.coverage.departments} department reports covering the ${list.coverage.modules || 41} modules, ` : ''}{list.coverage.module_areas} module scorecards ({list.coverage.measures} measures), your trade out of {list.coverage.trades.toLocaleString()} and
