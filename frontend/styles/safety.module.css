@@ -1,0 +1,42 @@
+/* Health and safety risk assessments. The score chips and 5 x 5 colours come from risks.module.css. */
+.who { display: flex; flex-wrap: wrap; gap: 6px; }
+.checkRow { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.checkRow label { display: inline-flex !important; align-items: center; gap: 6px; font-weight: 400; min-height: 32px; }
+.checkRow input { accent-color: var(--accent); }
+.coshh { display: grid; gap: var(--s-3); padding: var(--s-3); border-radius: var(--r-md); background: var(--sunken); }
+.coshh > strong { font-size: var(--text-sm); }
+.hazards td { vertical-align: top; }
+.hazards td .small { display: block; }
+.hazardNo { color: var(--muted); font-variant-numeric: tabular-nums; width: 2em; }
+.mine { display: grid; gap: var(--s-2); }
+.templates { display: grid; gap: var(--s-2); grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.template { appearance: none; text-align: left; display: grid; justify-content: stretch; justify-items: start; align-content: start; gap: 4px; padding: var(--s-3); border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; min-height: 44px; }
+.template:hover { border-color: var(--accent); }
+.template:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.template:disabled { opacity: 0.6; cursor: default; }
+
+/* Print view, laid out like a standard risk assessment form */
+.sheet { display: grid; gap: var(--s-4); background: var(--surface); color: var(--text); }
+.sheetBar { display: flex; justify-content: space-between; gap: var(--s-2); flex-wrap: wrap; align-items: center; }
+.sheetHead { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--s-3); flex-wrap: wrap; border-bottom: 2px solid var(--text); padding-bottom: var(--s-2); }
+.sheetHead h2 { margin: 0; font-size: var(--text-xl); }
+.form { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.form th, .form td { border: 1px solid var(--border-strong, #999); padding: 6px 8px; text-align: left; vertical-align: top; }
+.form th { background: var(--sunken); font-weight: 600; width: 22%; }
+.form thead th { width: auto; }
+.form td.score { text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.form .pre { white-space: pre-wrap; }
+.signoff { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--s-4); }
+.signoff div { border-top: 1px solid var(--text); padding-top: 4px; font-size: var(--text-sm); }
+.sheetWrap { overflow-x: auto; }
+
+@media print {
+  .noPrint { display: none !important; }
+  .sheet { gap: 12px; }
+  .form { font-size: 10pt; page-break-inside: auto; }
+  .form tr { page-break-inside: avoid; }
+  .sheetWrap { overflow: visible; }
+}
+@media (max-width: 600px) {
+  .form th { width: 34%; }
+}

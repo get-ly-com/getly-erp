@@ -1,0 +1,357 @@
+{
+  "schema_version": 1,
+  "country": "IN",
+  "name": "India",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "INR",
+    "languages": [
+      "en",
+      "hi"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1,23,45,678.90",
+    "fiscal_year_start": "04-01",
+    "week_start": "monday",
+    "timezone": "Asia/Kolkata"
+  },
+  "gaap": {
+    "framework": "Ind AS (IFRS-converged)",
+    "ifrs_status": "not_permitted",
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "1001",
+      "name": "Cash in hand",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1010",
+      "name": "Bank - current account",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1100",
+      "name": "Sundry debtors (trade receivables)",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1150",
+      "name": "Advances to suppliers and prepaid expenses",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1160",
+      "name": "Input GST receivable (CGST/SGST/IGST/Cess)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1200",
+      "name": "Inventory - raw materials, WIP and finished goods",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1500",
+      "name": "Property, plant and equipment",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1590",
+      "name": "Accumulated depreciation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "1600",
+      "name": "Intangible assets (net of amortisation)",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2001",
+      "name": "Sundry creditors (trade payables)",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2100",
+      "name": "Outstanding expenses (accrued liabilities)",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2110",
+      "name": "Salaries and wages payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2120",
+      "name": "PF, ESI and professional tax payable",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2130",
+      "name": "Output GST payable (CGST/SGST/IGST/Cess)",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2140",
+      "name": "TDS payable",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2150",
+      "name": "TCS payable",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2400",
+      "name": "Provision for income tax",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2500",
+      "name": "Bank overdraft and short-term borrowings",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2600",
+      "name": "Term loans (long-term borrowings)",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2700",
+      "name": "Provision for gratuity and leave encashment",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "3001",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3100",
+      "name": "Reserves and surplus (retained earnings)",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4001",
+      "name": "Sales - goods and services",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4090",
+      "name": "Sales returns and discounts",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4900",
+      "name": "Other income (interest, misc)",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "5001",
+      "name": "Purchases and direct costs",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6001",
+      "name": "Administrative and general expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6100",
+      "name": "Salaries, wages and bonus",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6200",
+      "name": "Rent, electricity and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "7001",
+      "name": "Interest expense and bank charges",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "7010",
+      "name": "Foreign exchange gain/loss",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8001",
+      "name": "Current tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "GST",
+      "name": "Goods and Services Tax (CGST+SGST / IGST / UTGST)",
+      "kind": "gst",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 18,
+          "from": "2017-07-01"
+        },
+        {
+          "category": "reduced",
+          "rate": 5,
+          "from": "2017-07-01"
+        },
+        {
+          "category": "reduced",
+          "rate": 12,
+          "from": "2017-07-01"
+        },
+        {
+          "category": "reduced",
+          "rate": 28,
+          "from": "2017-07-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "2017-07-01"
+        },
+        {
+          "category": "exempt",
+          "rate": 0,
+          "from": "2017-07-01"
+        }
+      ],
+      "registration_threshold": 2000000,
+      "filing_frequency": "monthly (GSTR-1/GSTR-3B); quarterly option under QRMP",
+      "reverse_charge_b2b": true
+    }
+  ],
+  "withholding": [
+    {
+      "service": "Contract/professional fees (Sec 194J, 194C etc.)",
+      "rate": null,
+      "note": "TDS rates vary by section (e.g. 194C 1%/2%, 194J 10%/2%); verify current rates and thresholds"
+    },
+    {
+      "service": "Salary (Sec 192)",
+      "rate": null,
+      "note": "Slab-based per employee income tax; not a flat rate"
+    },
+    {
+      "service": "Non-resident payments (Sec 195)",
+      "rate": null,
+      "note": "Depends on nature of payment and DTAA; verify"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 25.17,
+    "threshold": null,
+    "note": "Sec 115BAA concessional regime: 22% base + 10% surcharge + 4% cess = 25.168%. Applies to domestic companies not claiming exemptions; 15% regime (Sec 115BAB) for new manufacturers; verify current surcharge and eligibility."
+  },
+  "einvoicing": {
+    "mandate": "live",
+    "system": "GST e-invoice via IRP (Invoice Registration Portal)",
+    "from": "2020-10-01",
+    "format": "JSON (GST e-invoice schema)",
+    "aggregator_supported": true
+  },
+  "invoice_requirements": [
+    "Supplier GSTIN",
+    "Buyer GSTIN for B2B",
+    "Invoice number and date",
+    "HSN/SAC code per line",
+    "Taxable value and CGST/SGST or IGST split per line",
+    "IRN and QR code where e-invoice applies"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "Employees' Provident Fund (EPF)",
+        "employer_pct": 12,
+        "employee_pct": 12
+      },
+      {
+        "name": "Employees' State Insurance (ESI, applies below wage ceiling)",
+        "employer_pct": 3.25,
+        "employee_pct": 0.75
+      }
+    ],
+    "end_of_service": "Gratuity under Payment of Gratuity Act: 15 days wages per year of service (employers with 10+ employees)",
+    "income_tax": "Slab-based TDS under Sec 192; new regime default"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-26",
+      "name": "Republic Day"
+    },
+    {
+      "date": "2027-08-15",
+      "name": "Independence Day"
+    },
+    {
+      "date": "2027-10-02",
+      "name": "Mahatma Gandhi Jayanti"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Day"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [
+      "NEFT",
+      "RTGS",
+      "UPI bulk",
+      "ISO 20022 pain.001 (emerging)"
+    ],
+    "iban": false
+  },
+  "sources": [
+    "https://www.gst.gov.in",
+    "https://www.incometax.gov.in",
+    "https://www.mca.gov.in",
+    "https://www.epfindia.gov.in"
+  ],
+  "verify_notes": [
+    "GST rates shown are the 2017 slab rates (18% standard, 5/12/28% reduced); the 2025 GST rate rationalisation may have changed slabs; verify current rates and dates before use.",
+    "Corporate tax 25.17% assumes Sec 115BAA regime; surcharge and cess rules change yearly; verify.",
+    "TDS rates and thresholds are not filled in; verify per section.",
+    "Gratuity ceiling (INR 20 lakh) and ESI wage ceiling (INR 21,000/month) may have changed; verify.",
+    "Holidays: only fixed-date national holidays listed for 2027; Diwali, Holi, Eid, Id-ul-Fitr, Christmas-adjacent festivals and other lunar/state holidays omitted; verify official 2027 calendar.",
+    "Ind AS status: 'not_permitted' is a simplification; Ind AS is mandatory for listed and large companies, not IFRS itself; verify.",
+    "Ministry of Corporate Affairs/ICAI may update Schedule III and COA; COA is a starter list only.",
+    "E-invoicing applicability threshold (turnover-based) and the 2020 start date should be verified."
+  ]
+}

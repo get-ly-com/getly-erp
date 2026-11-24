@@ -1,0 +1,76 @@
+import type { AppProps } from 'next/app';
+import { Instrument_Sans } from 'next/font/google';
+import Head from 'next/head';
+import Router, { useRouter } from 'next/router';
+import { useEffect, useRef, useState } from 'react';
+import { watchInstallPrompt } from '@/components/InstallAppButton';
+import { ToastProvider } from '@/components/Toast';
+import { startOfflineSync } from '@/lib/offline';
+import { watchSystemTheme } from '@/lib/theme';
+import '@/styles/globals.css';
+import '@/styles/rtl.css';
+
+// Self-hosted by Next at build time, so no request goes to Google from the browser
+const sans = Instrument_Sans({ subsets: ['latin'], display: 'swap', variable: '--font-sans' });
+
+// A thin line at the top while a page takes more than a moment to arrive.
+// Fast pages never show it, so moving around feels instant.
+function RouteProgress() {
+  const router = useRouter();
+  const [state, setState] = useState<'idle' | 'loading' | 'done'>('idle');
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  useEffect(() => {
+    const start = (url: string, { shallow }: { shallow: boolean }) => {
+      if (shallow) return;
+      clearTimeout(timer.current);
+      timer.current = setTimeout(() => setState('loading'), 120);
+    };
+    const end = () => {
+      clearTimeout(timer.current);
+      setState((now) => (now === 'loading' ? 'done' : 'idle'));
+      timer.current = setTimeout(() => setState('idle'), 260);
+    };
+    router.events.on('routeChangeStart', start);
+    router.events.on('routeChangeComplete', end);
+    router.events.on('routeChangeError', end);
+    return () => {
+      router.events.off('routeChangeStart', start);
+      router.events.off('routeChangeComplete', end);
+      router.events.off('routeChangeError', end);
+    };
+  }, []);
+
+  return <div className={`route-progress is-${state}`} aria-hidden="true" />;
+}
+
+export default function App({ Component, pageProps }: AppProps) {
+  useEffect(() => {
+    watchInstallPrompt();
+    watchSystemTheme();
+    // Clock-ins and field updates made with no signal are sent when the connection is back
+    startOfflineSync();
+    // Inside the Get-ly phone app: links, back button, notification taps and file saving
+    if ((window as any).Capacitor) import('@/lib/native').then((m) => m.startNativeShell((path) => { Router.push(path); }));
+    // Only the live site gets the offline cache; in development it would hide code changes
+    // Not on public shop pages: they also run on get-ly.com/store and on companies' own domains, which aren't the app
+    if (process.env.NODE_ENV === 'production' && 'serviceWorker' in navigator && !/^\/(shop|store)\//.test(window.location.pathname) && /(^|\.)get-ly\.com$|vercel\.app$/.test(window.location.hostname) && window.location.hostname !== 'get-ly.com') {
+      navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
+    }
+  }, []);
+
+  return (
+    <>
+      <Head>
+        <title>Get-ly</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+      </Head>
+      <style jsx global>{`
+        :root { --font-sans: ${sans.style.fontFamily}; }
+      `}</style>
+      <RouteProgress />
+      <Component {...pageProps} />
+      <ToastProvider />
+    </>
+  );
+}

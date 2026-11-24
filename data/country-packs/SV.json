@@ -1,0 +1,325 @@
+{
+  "schema_version": 1,
+  "country": "SV",
+  "name": "El Salvador",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "USD",
+    "languages": [
+      "es",
+      "en"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1,234.56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "America/El_Salvador"
+  },
+  "gaap": {
+    "framework": "IFRS_SME",
+    "ifrs_status": "required",
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "1101",
+      "name": "Caja y bancos (Cash and banks)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1110",
+      "name": "Cuentas por cobrar comerciales (Trade receivables)",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1120",
+      "name": "Otras cuentas por cobrar (Other receivables)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1130",
+      "name": "IVA credito fiscal (Input VAT)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1140",
+      "name": "Pagos anticipados (Prepaid expenses)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1150",
+      "name": "Inventarios (Inventory)",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1210",
+      "name": "Propiedad, planta y equipo (PPE)",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1290",
+      "name": "Depreciacion acumulada (Accumulated depreciation)",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "1295",
+      "name": "Activos intangibles (Intangible assets)",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2101",
+      "name": "Cuentas por pagar comerciales (Trade payables)",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2110",
+      "name": "Gastos acumulados por pagar (Accrued expenses)",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2120",
+      "name": "Salarios por pagar (Salaries payable)",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2130",
+      "name": "Retenciones y aportes ISSS/AFP por pagar (Social security payable)",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2140",
+      "name": "IVA debito fiscal (Output VAT payable)",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2150",
+      "name": "Retenciones de renta por pagar (Withholding tax payable)",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2160",
+      "name": "Impuesto sobre la renta por pagar (Income tax payable)",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2210",
+      "name": "Prestamos bancarios corto plazo (Short-term bank loans)",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2310",
+      "name": "Prestamos bancarios largo plazo (Long-term bank loans)",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2320",
+      "name": "Indemnizaciones y provisiones laborales (Employee severance provision)",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "3101",
+      "name": "Capital social (Share capital)",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3201",
+      "name": "Utilidades retenidas (Retained earnings)",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "3202",
+      "name": "Reserva legal (Legal reserve)",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4101",
+      "name": "Ventas (Sales revenue)",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4201",
+      "name": "Ingresos financieros (Interest and other income)",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "5101",
+      "name": "Costo de ventas (Cost of sales)",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6101",
+      "name": "Sueldos y salarios (Salaries and wages)",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6201",
+      "name": "Alquileres y servicios publicos (Rent and utilities)",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "6301",
+      "name": "Gastos de administracion y ventas (Operating expenses)",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "7101",
+      "name": "Diferencias cambiarias (FX gains/losses)",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "7201",
+      "name": "Gastos financieros (Finance costs)",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8001",
+      "name": "Impuesto sobre la renta (Income tax expense)",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "IVA",
+      "name": "Impuesto a la Transferencia de Bienes Muebles y a la Prestacion de Servicios (IVA)",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 13,
+          "from": "1992-08-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "1992-08-01"
+        },
+        {
+          "category": "exempt",
+          "rate": 0,
+          "from": "1992-08-01"
+        }
+      ],
+      "registration_threshold": null,
+      "filing_frequency": "monthly",
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "Services by non-resident / income withholding (retencion de renta)",
+      "rate": 20,
+      "note": "Verify: general non-resident rate; varies by payment type"
+    },
+    {
+      "service": "IVA withholding by large taxpayers (retencion IVA)",
+      "rate": 1,
+      "note": "Verify: applies to designated agents on purchases; threshold and scope to confirm"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 30,
+    "threshold": null,
+    "note": "Verify: 30% general rate; 25% for small companies with income up to a threshold per current law"
+  },
+  "einvoicing": {
+    "mandate": "phased",
+    "system": "DTE (Documento Tributario Electronico) - MH",
+    "format": "JSON schema per MH",
+    "from": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "NIT of seller",
+    "NRC of seller",
+    "Buyer NIT/NRC for credito fiscal",
+    "Sequential control number",
+    "Tax amount shown separately (IVA)",
+    "Date and description of goods/services"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "ISSS (health insurance)",
+        "employer_pct": 7.5,
+        "employee_pct": 3
+      },
+      {
+        "name": "AFP (pension)",
+        "employer_pct": 7.75,
+        "employee_pct": 7.25
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": "progressive, verify current brackets"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "Año Nuevo (New Year's Day)"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Día del Trabajador (Labour Day)"
+    },
+    {
+      "date": "2027-08-06",
+      "name": "Fiestas Agostinas (San Salvador, Transfiguración – verify date)"
+    },
+    {
+      "date": "2027-09-15",
+      "name": "Día de la Independencia"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [],
+    "iban": false
+  },
+  "sources": [
+    "https://www.mh.gob.sv",
+    "https://www.transparenciafiscal.gob.sv",
+    "https://www.bcr.gob.sv"
+  ],
+  "verify_notes": [
+    "Pack is a starter draft; no source was verified live. Confirm all rates against MH sources.",
+    "IVA standard rate 13% from 1992-08-01 and monthly filing are believed current; confirm no reform in effect at 2026-11-10. Registration threshold not set.",
+    "Corporate income tax 30% general; small-company 25% regime and thresholds not confirmed.",
+    "Withholding rates (20% non-resident, 1% IVA withholding) are unconfirmed; scope and thresholds need checking.",
+    "E-invoicing (DTE) phasing and start dates not confirmed; mandate set to phased pending verification.",
+    "Payroll: ISSS/AFP rates and caps (salary ceilings) need verification; income tax brackets not entered; severance (indemnizacion) rules not confirmed.",
+    "Holidays: only fixed-date entries included. Holy Week (Semana Santa) and Aug 6 festival date are moving/officially set each year; verify. Local bank payment file formats and IBAN usage not confirmed.",
+    "Currency USD (dollarised economy since 2001); fiscal year assumed calendar year; COA codes are illustrative local codes, not an official MH/CVPCPA chart."
+  ]
+}

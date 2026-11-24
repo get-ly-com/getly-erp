@@ -1,0 +1,100 @@
+luxury-quiet-champagne : Quiet luxury layout, Skincare, perfume and premium goods. colours brand #8c6a43 on #faf7f2
+luxury-quiet-slate-bone : Quiet luxury layout, Skincare, perfume and premium goods. colours brand #2f3e46 on #f1f4f6
+luxury-quiet-gold-noir : Quiet luxury layout, Skincare, perfume and premium goods. colours brand #c9a54c on #111111
+luxury-quiet-ink-paper : Quiet luxury layout, Skincare, perfume and premium goods. colours brand #111111 on #ffffff
+luxury-quiet-sage-florist : Quiet luxury layout, Skincare, perfume and premium goods. colours brand #557560 on #f7f5f0
+editorial-drawer-ink-paper : Editorial menu layout, Fashion and home labels with strong photos. colours brand #111111 on #ffffff
+editorial-drawer-champagne : Editorial menu layout, Fashion and home labels with strong photos. colours brand #8c6a43 on #faf7f2
+editorial-drawer-cream-rust : Editorial menu layout, Fashion and home labels with strong photos. colours brand #9a3412 on #f3ead8
+editorial-drawer-slate-bone : Editorial menu layout, Fashion and home labels with strong photos. colours brand #2f3e46 on #f1f4f6
+editorial-drawer-plum : Editorial menu layout, Fashion and home labels with strong photos. colours brand #c084fc on #160f1d
+bold-block-berry-block : Bold block layout, Direct-to-consumer care and grooming brands. colours brand #8a1538 on #ffffff
+bold-block-tomato-market : Bold block layout, Direct-to-consumer care and grooming brands. colours brand #d63f17 on #f7f4ef
+bold-block-cobalt-tech : Bold block layout, Direct-to-consumer care and grooming brands. colours brand #0a3dff on #f5f5f7
+bold-block-ink-paper : Bold block layout, Direct-to-consumer care and grooming brands. colours brand #111111 on #ffffff
+bold-block-basket-orange : Bold block layout, Direct-to-consumer care and grooming brands. colours brand #c2410c on #fff6ef
+drop-dark-acid-night : Night drop layout, Streetwear and limited drops. colours brand #39ff14 on #0b0b0b
+drop-dark-gold-noir : Night drop layout, Streetwear and limited drops. colours brand #c9a54c on #111111
+drop-dark-night-blue : Night drop layout, Streetwear and limited drops. colours brand #60a5fa on #0f1115
+drop-dark-plum : Night drop layout, Streetwear and limited drops. colours brand #c084fc on #160f1d
+drop-dark-red-night : Night drop layout, Streetwear and limited drops. colours brand #ff5a5a on #0b0b0b
+high-street-ink-paper : High-street grid layout, Clothing shops with a big catalogue. colours brand #111111 on #ffffff
+high-street-berry-block : High-street grid layout, Clothing shops with a big catalogue. colours brand #8a1538 on #ffffff
+high-street-slate-bone : High-street grid layout, Clothing shops with a big catalogue. colours brand #2f3e46 on #f1f4f6
+high-street-cobalt-tech : High-street grid layout, Clothing shops with a big catalogue. colours brand #0a3dff on #f5f5f7
+high-street-olive-outdoor : High-street grid layout, Clothing shops with a big catalogue. colours brand #4b5b3a on #ecece8
+gallery-scroll-slate-bone : Gallery scroll layout, Bags, accessories and small fashion labels. colours brand #2f3e46 on #f1f4f6
+gallery-scroll-olive-outdoor : Gallery scroll layout, Bags, accessories and small fashion labels. colours brand #4b5b3a on #ecece8
+gallery-scroll-champagne : Gallery scroll layout, Bags, accessories and small fashion labels. colours brand #8c6a43 on #faf7f2
+gallery-scroll-ink-paper : Gallery scroll layout, Bags, accessories and small fashion labels. colours brand #111111 on #ffffff
+gallery-scroll-sage-florist : Gallery scroll layout, Bags, accessories and small fashion labels. colours brand #557560 on #f7f5f0
+floating-panel-olive-outdoor : Floating buy panel layout, Outerwear and premium clothing. colours brand #4b5b3a on #ecece8
+floating-panel-slate-bone : Floating buy panel layout, Outerwear and premium clothing. colours brand #2f3e46 on #f1f4f6
+floating-panel-ink-paper : Floating buy panel layout, Outerwear and premium clothing. colours brand #111111 on #ffffff
+floating-panel-night-blue : Floating buy panel layout, Outerwear and premium clothing. colours brand #60a5fa on #0f1115
+floating-panel-champagne : Floating buy panel layout, Outerwear and premium clothing. colours brand #8c6a43 on #faf7f2
+grocery-quick-fresh-green : Quick basket layout, Grocery, convenience and pharmacy delivery. colours brand #0c831f on #ffffff
+grocery-quick-basket-orange : Quick basket layout, Grocery, convenience and pharmacy delivery. colours brand #c2410c on #fff6ef
+grocery-quick-clinic-blue : Quick basket layout, Grocery, convenience and pharmacy delivery. colours brand #1f6feb on #f6f9fc
+grocery-quick-mint : Quick basket layout, Grocery, convenience and pharmacy delivery. colours brand #047857 on #f0fdf7
+grocery-quick-tomato-market : Quick basket layout, Grocery, convenience and pharmacy delivery. colours brand #d63f17 on #f7f4ef
+menu-rows-basket-orange : Menu rows layout, Restaurants, bakeries and cafes. colours brand #c2410c on #fff6ef
+menu-rows-cookie-pink : Menu rows layout, Restaurants, bakeries and cafes. colours brand #c2265e on #fff1f5
+menu-rows-tomato-market : Menu rows layout, Restaurants, bakeries and cafes. colours brand #d63f17 on #f7f4ef
+menu-rows-fresh-green : Menu rows layout, Restaurants, bakeries and cafes. colours brand #0c831f on #ffffff
+menu-rows-cream-rust : Menu rows layout, Restaurants, bakeries and cafes. colours brand #9a3412 on #f3ead8
+deal-rows-basket-orange : Deal rows layout, Snacks, imports and discount shops. colours brand #c2410c on #fff6ef
+deal-rows-cobalt-tech : Deal rows layout, Snacks, imports and discount shops. colours brand #0a3dff on #f5f5f7
+deal-rows-fresh-green : Deal rows layout, Snacks, imports and discount shops. colours brand #0c831f on #ffffff
+deal-rows-berry-block : Deal rows layout, Snacks, imports and discount shops. colours brand #8a1538 on #ffffff
+deal-rows-sunny-zine : Deal rows layout, Snacks, imports and discount shops. colours brand #111111 on #fff27a
+marketplace-dense-fresh-green : Marketplace dense layout, Multi-brand stores and resellers. colours brand #0c831f on #ffffff
+marketplace-dense-cobalt-tech : Marketplace dense layout, Multi-brand stores and resellers. colours brand #0a3dff on #f5f5f7
+marketplace-dense-basket-orange : Marketplace dense layout, Multi-brand stores and resellers. colours brand #c2410c on #fff6ef
+marketplace-dense-clinic-blue : Marketplace dense layout, Multi-brand stores and resellers. colours brand #1f6feb on #f6f9fc
+marketplace-dense-ink-paper : Marketplace dense layout, Multi-brand stores and resellers. colours brand #111111 on #ffffff
+tech-showcase-cobalt-tech : Tech showcase layout, Electronics, hardware and gear. colours brand #0a3dff on #f5f5f7
+tech-showcase-clinic-blue : Tech showcase layout, Electronics, hardware and gear. colours brand #1f6feb on #f6f9fc
+tech-showcase-night-blue : Tech showcase layout, Electronics, hardware and gear. colours brand #60a5fa on #0f1115
+tech-showcase-ink-paper : Tech showcase layout, Electronics, hardware and gear. colours brand #111111 on #ffffff
+tech-showcase-acid-night : Tech showcase layout, Electronics, hardware and gear. colours brand #39ff14 on #0b0b0b
+pastel-pop-lilac : Pastel pop layout, Merch, kids and toys. colours brand #6a4bff on #f4f1ff
+pastel-pop-cookie-pink : Pastel pop layout, Merch, kids and toys. colours brand #c2265e on #fff1f5
+pastel-pop-mint : Pastel pop layout, Merch, kids and toys. colours brand #047857 on #f0fdf7
+pastel-pop-sunny-zine : Pastel pop layout, Merch, kids and toys. colours brand #111111 on #fff27a
+pastel-pop-basket-orange : Pastel pop layout, Merch, kids and toys. colours brand #c2410c on #fff6ef
+zine-mono-sunny-zine : Zine mono layout, Coffee roasters and indie makers. colours brand #111111 on #fff27a
+zine-mono-ink-paper : Zine mono layout, Coffee roasters and indie makers. colours brand #111111 on #ffffff
+zine-mono-acid-night : Zine mono layout, Coffee roasters and indie makers. colours brand #39ff14 on #0b0b0b
+zine-mono-cream-rust : Zine mono layout, Coffee roasters and indie makers. colours brand #9a3412 on #f3ead8
+zine-mono-lilac : Zine mono layout, Coffee roasters and indie makers. colours brand #6a4bff on #f4f1ff
+lookbook-tiles-gold-noir : Lookbook tiles layout, Fashion edits, gift and lifestyle stores. colours brand #c9a54c on #111111
+lookbook-tiles-ink-paper : Lookbook tiles layout, Fashion edits, gift and lifestyle stores. colours brand #111111 on #ffffff
+lookbook-tiles-champagne : Lookbook tiles layout, Fashion edits, gift and lifestyle stores. colours brand #8c6a43 on #faf7f2
+lookbook-tiles-plum : Lookbook tiles layout, Fashion edits, gift and lifestyle stores. colours brand #c084fc on #160f1d
+lookbook-tiles-slate-bone : Lookbook tiles layout, Fashion edits, gift and lifestyle stores. colours brand #2f3e46 on #f1f4f6
+swatch-grid-ink-paper : Swatch grid layout, Cosmetics and products with many shades. colours brand #111111 on #ffffff
+swatch-grid-berry-block : Swatch grid layout, Cosmetics and products with many shades. colours brand #8a1538 on #ffffff
+swatch-grid-cookie-pink : Swatch grid layout, Cosmetics and products with many shades. colours brand #c2265e on #fff1f5
+swatch-grid-champagne : Swatch grid layout, Cosmetics and products with many shades. colours brand #8c6a43 on #faf7f2
+swatch-grid-lilac : Swatch grid layout, Cosmetics and products with many shades. colours brand #6a4bff on #f4f1ff
+market-editorial-tomato-market : Market editorial layout, Organic food, zero-waste shops and delis. colours brand #d63f17 on #f7f4ef
+market-editorial-sage-florist : Market editorial layout, Organic food, zero-waste shops and delis. colours brand #557560 on #f7f5f0
+market-editorial-fresh-green : Market editorial layout, Organic food, zero-waste shops and delis. colours brand #0c831f on #ffffff
+market-editorial-cream-rust : Market editorial layout, Organic food, zero-waste shops and delis. colours brand #9a3412 on #f3ead8
+market-editorial-olive-outdoor : Market editorial layout, Organic food, zero-waste shops and delis. colours brand #4b5b3a on #ecece8
+gift-soft-cookie-pink : Soft gifting layout, Cards, flowers and gift boxes. colours brand #c2265e on #fff1f5
+gift-soft-sage-florist : Soft gifting layout, Cards, flowers and gift boxes. colours brand #557560 on #f7f5f0
+gift-soft-champagne : Soft gifting layout, Cards, flowers and gift boxes. colours brand #8c6a43 on #faf7f2
+gift-soft-lilac : Soft gifting layout, Cards, flowers and gift boxes. colours brand #6a4bff on #f4f1ff
+gift-soft-plum : Soft gifting layout, Cards, flowers and gift boxes. colours brand #c084fc on #160f1d
+print-studio-lilac : Print studio layout, Print on demand and stationery. colours brand #6a4bff on #f4f1ff
+print-studio-cobalt-tech : Print studio layout, Print on demand and stationery. colours brand #0a3dff on #f5f5f7
+print-studio-sunny-zine : Print studio layout, Print on demand and stationery. colours brand #111111 on #fff27a
+print-studio-mint : Print studio layout, Print on demand and stationery. colours brand #047857 on #f0fdf7
+print-studio-cookie-pink : Print studio layout, Print on demand and stationery. colours brand #c2265e on #fff1f5
+collectible-spec-ink-paper : Collectible spec layout, Art prints, books, digital goods and collectibles. colours brand #111111 on #ffffff
+collectible-spec-night-blue : Collectible spec layout, Art prints, books, digital goods and collectibles. colours brand #60a5fa on #0f1115
+collectible-spec-slate-bone : Collectible spec layout, Art prints, books, digital goods and collectibles. colours brand #2f3e46 on #f1f4f6
+collectible-spec-gold-noir : Collectible spec layout, Art prints, books, digital goods and collectibles. colours brand #c9a54c on #111111
+collectible-spec-cream-rust : Collectible spec layout, Art prints, books, digital goods and collectibles. colours brand #9a3412 on #f3ead8
