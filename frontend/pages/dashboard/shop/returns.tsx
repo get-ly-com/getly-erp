@@ -4,6 +4,7 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import RefundForm from '@/components/RefundForm';
+import ReturnRiskBadge from '@/components/ReturnRisk';
 import ShopNav, { StatusBadge, amount } from '@/components/ShopNav';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -26,10 +27,25 @@ function ReturnsApp() {
   const [found, setFound] = useState<any[] | null>(null);
   const [searching, setSearching] = useState(false);
   const [refunding, setRefunding] = useState<{ detail: any; request?: any } | null>(null);
+  // Return risk per order id (commerce.customer_return_risks, migration 1517). Informs only, never blocks a refund.
+  const [risk, setRisk] = useState<Record<string, any>>({});
+  const loadRisk = useCallback(async (ids: string[]) => {
+    const want = Array.from(new Set(ids)).filter(Boolean).slice(0, 200);
+    if (!want.length) return;
+    try {
+      const got = await rpc('commerce', 'customer_return_risks', { p_orders: want });
+      setRisk((prev) => ({ ...prev, ...(got || {}) }));
+    } catch { /* the badge is a hint; the desk works without it */ }
+  }, []);
 
   const load = useCallback(async () => {
-    try { setRequests(await rpc('commerce', 'list_return_requests')); setError(''); } catch (err: any) { setError(err.message); }
-  }, []);
+    try {
+      const list = await rpc('commerce', 'list_return_requests');
+      setRequests(list);
+      setError('');
+      loadRisk((list || []).filter((r: any) => r.status === 'requested').map((r: any) => r.order_id));
+    } catch (err: any) { setError(err.message); }
+  }, [loadRisk]);
   useEffect(() => { load(); }, [load]);
 
   const search = async (e: FormEvent) => {
@@ -38,7 +54,9 @@ function ReturnsApp() {
     setSearching(true);
     try {
       const rows = await rpc('commerce', 'list_orders', { p_status: null, p_channel: null, p_search: query.trim() });
-      setFound((rows || []).filter((o: any) => !['cancelled', 'refunded'].includes(o.status)).slice(0, 20));
+      const openRows = (rows || []).filter((o: any) => !['cancelled', 'refunded'].includes(o.status)).slice(0, 20);
+      setFound(openRows);
+      loadRisk(openRows.map((o: any) => o.id));
     } catch (err: any) { toast.error('Search failed', { detail: err.message }); }
     setSearching(false);
   };
@@ -60,7 +78,7 @@ function ReturnsApp() {
     <div className="page-head">
       <div>
         <h1>Returns desk</h1>
-        <p className="muted">Take back online orders at the till. One step makes the credit note, puts the items back on the shelf and gives the money back.</p>
+        <p className="muted">Take back online orders at the till. One step makes the credit note, puts the items back on the shelf and gives the money back. Return risk looks at the shopper’s refunds over the last 180 days. It is a hint, not a block.</p>
       </div>
       <Link href="/dashboard/shop/register" className="button">Open register</Link>
     </div>
@@ -82,12 +100,13 @@ function ReturnsApp() {
           : (
             <div className="table-wrap" style={{ marginTop: 10 }}>
               <table>
-                <thead><tr><th>Order</th><th>Customer</th><th className={s.hidePhone}>Where</th><th>Status</th><th className="num">Total</th><th /></tr></thead>
+                <thead><tr><th>Order</th><th>Customer</th><th>Return risk</th><th className={s.hidePhone}>Where</th><th>Status</th><th className="num">Total</th><th /></tr></thead>
                 <tbody>
                   {found.map((o) => (
                     <tr key={o.id}>
                       <td>#{o.number}<div className="muted small">{new Date(o.created_at).toLocaleDateString()}</div></td>
                       <td className="wrap">{o.customer_name}</td>
+                      <td className="wrap">{risk[o.id] ? <ReturnRiskBadge risk={risk[o.id]} /> : <span className="muted small">…</span>}</td>
                       <td className={s.hidePhone}>{o.channel === 'pos' ? 'In store' : 'Online'}</td>
                       <td><StatusBadge status={o.status} /></td>
                       <td className="num">{amount(o.total, o.currency)}</td>
@@ -107,12 +126,13 @@ function ReturnsApp() {
         ) : (
           <div className="table-wrap">
             <table>
-              <thead><tr><th>Code</th><th>Order</th><th>Items</th><th className={s.hidePhone}>Reason</th><th>How</th><th>Status</th><th /></tr></thead>
+              <thead><tr><th>Code</th><th>Order</th><th>Return risk</th><th>Items</th><th className={s.hidePhone}>Reason</th><th>How</th><th>Status</th><th /></tr></thead>
               <tbody>
                 {requests.map((r) => (
                   <tr key={r.id}>
                     <td><strong style={{ fontFamily: 'var(--font-mono)' }}>{r.code}</strong><div className="muted small">{new Date(r.created_at).toLocaleDateString()}</div></td>
                     <td className="wrap">#{r.number}<div className="muted small">{r.customer_name}</div></td>
+                    <td className="wrap">{r.status !== 'requested' ? <span className="muted small">—</span> : risk[r.order_id] ? <ReturnRiskBadge risk={risk[r.order_id]} /> : <span className="muted small">…</span>}</td>
                     <td className="wrap small">{r.lines.map((l: any) => `${l.quantity} x ${l.name}`).join(', ')}</td>
                     <td className={`wrap small ${s.hidePhone}`}>{r.reason}</td>
                     <td>{r.how === 'store' ? 'At the shop' : 'By post'}</td>

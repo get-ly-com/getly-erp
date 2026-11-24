@@ -12,6 +12,7 @@ import ShopNav, { PAY_METHOD, StatusBadge, TENDER, UnpaidBadge, amount, cents, p
 import Segmented from '@/components/ui/Segmented';
 import SavedViews, { downloadCsv } from '@/components/ShopViews';
 import RefundForm from '@/components/RefundForm';
+import { ReturnRiskBox } from '@/components/ReturnRisk';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { isUuid } from '@/lib/api';
@@ -161,14 +162,21 @@ function OrderDrawer({ id, onClose, onChanged }: { id: string | null; onClose: (
   const [dialog, setDialog] = useState<'' | 'paid' | 'ship' | 'cancel' | 'refund'>('');
   // Profit and cash-on-delivery history for this order (commerce.order_insight, migration 1508)
   const [insight, setInsight] = useState<any>(null);
+  // The shopper's refund history (commerce.customer_return_risk, migration 1517). Informs only.
+  const [risk, setRisk] = useState<any>(null);
   const { busy, run } = useSubmit();
 
   const load = useCallback(async () => {
     if (!id) return;
     try {
-      const [d, ins] = await Promise.all([rpc('commerce', 'get_order', { p_order: id }), rpc('commerce', 'order_insight', { p_order: id }).catch(() => null)]);
+      const [d, ins, rk] = await Promise.all([
+        rpc('commerce', 'get_order', { p_order: id }),
+        rpc('commerce', 'order_insight', { p_order: id }).catch(() => null),
+        rpc('commerce', 'customer_return_risk', { p_order: id }).catch(() => null)
+      ]);
       setDetail(d);
       setInsight(ins);
+      setRisk(rk);
       setError('');
     } catch (err: any) {
       setError(err.message);
@@ -294,6 +302,7 @@ function OrderDrawer({ id, onClose, onChanged }: { id: string | null; onClose: (
                 <small className="muted">Before card fees and your own delivery costs. Tax is not counted as income.</small>
               </div>
             )}
+            {risk && (o.channel === 'online' || risk.refunds > 0) && <ReturnRiskBox risk={risk} />}
 
             <h4 className={s.section}>History</h4>
             <ul className={s.timeline}>
@@ -314,6 +323,10 @@ function OrderDrawer({ id, onClose, onChanged }: { id: string | null; onClose: (
                 const win = detail.fbr && detail.fbr.status !== 'accepted' ? await orderWithFbr(o.id).catch(() => detail) : detail;
                 if (!printReceipt(win)) toast.error('The receipt window was blocked', { detail: 'Allow pop-ups for this site, then try again' });
               }}>Print receipt</button>
+              {o.status !== 'cancelled' && (
+                <Link href={`/dashboard/shop/evidence/${o.id}`} target="_blank" rel="noopener" className="button always"
+                  title="A printable page with everything a card dispute reply needs">Dispute evidence</Link>
+              )}
             </div>
           </>
         )}
