@@ -492,7 +492,39 @@ export function StickyBuy({ watch, name, photo, price, label, disabled, onBuy, a
   );
 }
 
-export function StoreFooter({ name, about, shop, help, email, pays }: { name: string; about?: string | null; shop: NavLink[]; help: NavLink[]; email?: string | null; pays: string[] }) {
+type SocialLink = { platform: 'twitter' | 'instagram' | 'facebook' | 'linkedin' | 'youtube' | 'tiktok'; url: string };
+type FooterColumn = { title: string; links: { text: string; url: string }[] };
+
+const SocialIcon = ({ platform, size = 20 }: { platform: string; size?: number }) => {
+  const paths: Record<string, string> = {
+    twitter: 'M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2s9 5 20 5a9.5 9.5 0 00-9-5c8 4.67 15 1 15 1',
+    instagram: 'M22 4s-1 0-2 0H4c-1 0-2 1-2 2v14c0 1 1 2 2 2h16c1 0 2-1 2-2V6c0-1-1-2-2-2zm-7 11c-3.3 0-6-2.7-6-6s2.7-6 6-6 6 2.7 6 6-2.7 6-6 6zm4-11c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1z M12 7c-2.2 0-4 1.8-4 4s1.8 4 4 4 4-1.8 4-4-1.8-4-4-4z',
+    facebook: 'M18 2H15C13.3 2 12 3.3 12 5V8H9V12H12V22H16V12H19L20 8H16V5C16 4.4 16.4 4 17 4H20V0Z',
+    linkedin: 'M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z M4 2a2 2 0 110 4 2 2 0 010-4z',
+    youtube: 'M23 7l-7 5v-4h-6v4l-7-5zm0 0l-3-2H3l3 2zm0 10l-3 2H3l3-2z M19 11v7c0 1-1 2-2 2H7c-1 0-2-1-2-2v-7m12 2v3H7v-3',
+    tiktok: 'M9 2a4 4 0 014 4v5a4 4 0 01-4 4H5a4 4 0 010-8h2V2m6 0v13a3 3 0 11-6 0V9',
+  };
+  const svgPath = paths[platform] || paths.twitter;
+  return (
+    <a href="#" className={c.socialIcon} aria-label={platform} title={platform}>
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d={svgPath} />
+      </svg>
+    </a>
+  );
+};
+
+export function StoreFooter({ name, about, shop, help, email, pays, social, columns, copyright }: {
+  name: string;
+  about?: string | null;
+  shop: NavLink[];
+  help: NavLink[];
+  email?: string | null;
+  pays: string[];
+  social?: SocialLink[];
+  columns?: FooterColumn[];
+  copyright?: string | null;
+}) {
   return (
     <footer className={c.foot}>
       <div className={c.footIn}>
@@ -500,12 +532,33 @@ export function StoreFooter({ name, about, shop, help, email, pays }: { name: st
           <strong>{name}</strong>
           {about && <p>{about.length > 180 ? `${about.slice(0, 177)}...` : about}</p>}
           {email && <a href={`mailto:${email}`}>{email}</a>}
+          {social && social.length > 0 && (
+            <div className={c.footSocial}>
+              {social.map((link) => (
+                <a key={link.platform} href={link.url} target="_blank" rel="noopener noreferrer" className={c.socialIcon} title={link.platform}>
+                  <SocialIcon platform={link.platform} size={18} />
+                </a>
+              ))}
+            </div>
+          )}
         </div>
         <nav aria-label="Shop"><h2>Shop</h2><ul>{shop.map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}</ul></nav>
         <nav aria-label="Help"><h2>Help</h2><ul>{help.map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}</ul></nav>
+        {columns && columns.length > 0 && columns.map((col) => (
+          <nav key={col.title} aria-label={col.title}>
+            <h2>{col.title}</h2>
+            <ul>
+              {col.links.map((link) => (
+                <li key={link.url}>
+                  <Link href={link.url}>{link.text}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
         {pays.length > 0 && <div><h2>Ways to pay</h2><ul className={c.pays}>{pays.map((p) => <li key={p}>{p}</li>)}</ul></div>}
       </div>
-      <p className={c.footBase}>© {new Date().getFullYear()} {name}</p>
+      <p className={c.footBase}>{copyright || `© ${new Date().getFullYear()} ${name}`}</p>
     </footer>
   );
 }
