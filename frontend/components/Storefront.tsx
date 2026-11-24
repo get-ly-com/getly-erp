@@ -623,7 +623,7 @@ export default function Storefront({ meta, url }: Partial<StorefrontProps>) {
             {Array.isArray(done.subscriptions) && done.subscriptions.map((x: any) => (
               <p key={x.portal} className={c.subDone}>
                 <strong>Repeat delivery {x.every}</strong>: {(x.items || []).join(', ')}. The next one comes around {fmtDate(x.next)}.{' '}
-                <a href={`/billing/${x.portal}`}>Skip, change or cancel any time</a>
+                <a href={`/billing/${x.portal}`}>See or cancel your subscription</a>
               </p>
             ))}
             {done.shipping_method && <p className="muted" style={{ margin: 0 }}>Delivery: {done.shipping_method}</p>}
@@ -1075,7 +1075,7 @@ function BuyModes({ sub, price, currency, mode, onMode }: { sub: SubOffer; price
                 {sub.options.map((o) => <option key={o.key} value={o.key}>{o.label}</option>)}
               </select>
             </label>
-            <small className="muted">Skip, change or cancel any time from the link we send you.</small>
+            <small className="muted">Cancel any time from the link on your order confirmation.</small>
           </div>
         )}
       </div>

@@ -239,7 +239,7 @@ function OffersApp() {
               </table>
             </div>
           )}
-          <p className="muted small" style={{ margin: 0 }}>These run in Subscriptions like any other: billing raises each repeat's invoice on the date, and the repeat shows up in Shop orders to pack and ship. Shoppers skip, change or cancel from the link on their order.</p>
+          <p className="muted small" style={{ margin: 0 }}>These run in Subscriptions like any other: billing raises each repeat's invoice on the date, and the repeat shows up in Shop orders to pack and ship. Shoppers can cancel from the link on their order confirmation.</p>
         </section>
       )}
 
