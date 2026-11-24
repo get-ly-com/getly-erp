@@ -203,7 +203,8 @@ export function analyse(fw: FwData, money: (v: number) => string): FwAnalysis {
     case 'pareto': {
       const cust = sec('customers'); const prod = sec('products');
       const inC = cust.filter((i) => i.extra?.top80); const inP = prod.filter((i) => i.extra?.top80);
-      out.answer = cust.length ? `${plural(inC.length, 'customer')} bring 80% of your sales${prod.length ? `, and ${plural(inP.length, 'product line')} bring 80% of line sales` : ''}.` : 'No sales to rank yet.';
+      const verb = (k: number) => (k === 1 ? 'brings' : 'bring');
+      out.answer = cust.length ? `${plural(inC.length, 'customer')} ${verb(inC.length)} 80% of your sales${prod.length ? `, and ${plural(inP.length, 'product line')} ${verb(inP.length)} 80% of line sales` : ''}.` : 'No sales to rank yet.';
       inC.slice(0, 5).forEach((i) => out.insights.push(`${i.title}: ${n(i.score)}% of sales.`));
       if (inC.length && inC.length <= 3) out.implications.push('So few customers carry the business that losing one would hurt badly: give each a named owner and a renewal date.');
       out.implications.push('Protect the vital few first; then ask whether the long tail is worth what it costs to serve.');
@@ -240,7 +241,8 @@ export function analyse(fw: FwData, money: (v: number) => string): FwAnalysis {
     case 'scenarios': {
       const loss = (k: string) => sec(k).find((i) => /^(Profit|Loss)/.test(i.title));
       const w = loss('worst'); const b = loss('base'); const bb = loss('best');
-      out.answer = b ? `Base case: ${b.title.toLowerCase()}. Worst case (sales −20%): ${w?.title.toLowerCase() || 'n/a'}. Best case (sales +30%): ${bb?.title.toLowerCase() || 'n/a'}.` : 'Not enough data for scenarios yet.';
+      const lc = (t?: string) => (t ? t.charAt(0).toLowerCase() + t.slice(1) : 'n/a');
+      out.answer = b ? `Base case: ${lc(b.title)}. Worst case (sales −20%): ${lc(w?.title)}. Best case (sales +30%): ${lc(bb?.title)}.` : 'Not enough data for scenarios yet.';
       [w, b, bb].forEach((i) => { if (i?.note) out.insights.push(`${label(i.section)}: ${i.note}`); });
       if (bb && /^Loss/.test(bb.title)) out.implications.push('Even 30% more sales does not reach profit: growth alone will not fix this; costs or prices must change.');
       out.implications.push('Decide now what you would cut if the worst case arrives, so you can act in days, not months.');
@@ -248,7 +250,9 @@ export function analyse(fw: FwData, money: (v: number) => string): FwAnalysis {
     }
     case 'zbb': {
       const sum = (k: string) => sec(k).reduce((x, i) => x + (n(i.score) || 0), 0);
-      out.answer = `${money(sum('question'))} a year to question and ${money(sum('cut'))} to cut, out of ${money(sum('keep') + sum('question') + sum('cut'))} of costs reviewed.`;
+      out.answer = sum('question') + sum('cut') === 0
+        ? `All ${plural(items.length, 'cost')} reviewed (${money(sum('keep'))} a year) look core by name; nothing is flagged to question or cut. Challenge the three biggest anyway.`
+        : `${money(sum('question'))} a year to question and ${money(sum('cut'))} to cut, out of ${money(sum('keep') + sum('question') + sum('cut'))} of costs reviewed.`;
       [...sec('cut'), ...sec('question')].slice(0, 5).forEach((i) => out.insights.push(`${label(i.section).split(':')[0]}: ${i.title}, ${money(n(i.score) || 0)} a year.`));
       out.implications.push('For each cost to question, ask: if we started today, would we pay for this? If not, stop it.');
       break;
@@ -365,12 +369,14 @@ export function analyse(fw: FwData, money: (v: number) => string): FwAnalysis {
     }
     case 'generic_strategies': {
       const warn = items.find((i) => /priced in the middle/i.test(i.title));
-      const filled = fw.sections.filter((x) => sec(x.key).length && !(x.key === 'differentiation' && warn && sec(x.key).length === 1));
+      const prompt = (i: FwItem) => /^Add competitors/i.test(i.title);
+      const filled = fw.sections.filter((x) => sec(x.key).some((i) => !prompt(i) && i !== warn));
       out.answer = warn ? 'Stuck in the middle: your prices are close to the middle of the market, so you are neither the cheapest nor clearly better. Choose one.'
         : filled.length === 1 ? `Your position points to ${filled[0].label.toLowerCase()}.`
         : filled.length > 1 ? `Signals point several ways (${filled.map((x) => x.label.toLowerCase()).join(', ')}): pick the one you can defend and drop the rest.`
         : 'No position yet: add competitors and their prices to see where you sit.';
-      items.forEach((i) => out.insights.push(`${label(i.section)}: ${i.title}${i.note ? `. ${i.note}` : ''}`));
+      items.filter((i) => !prompt(i)).forEach((i) => out.insights.push(`${label(i.section)}: ${i.title}${i.note ? `. ${i.note}` : ''}`));
+      if (items.some(prompt)) out.implications.push('No competitor prices are recorded yet, so this is based only on how many customers you serve. Add competitors in the CEO view's Strategy card.');
       out.implications.push('Cost leaders need the lowest costs, not just low prices. Differentiators need a reason customers can see and will pay for. A niche needs you to know those customers better than anyone.');
       break;
     }
