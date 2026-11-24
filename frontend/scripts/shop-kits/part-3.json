@@ -85,7 +85,7 @@
     "faq": [
       { "q": "How long will a candle burn?", "a": "Burn time depends on size and how you burn it. Each product lists an approximate burn time. Trim the wick and let the top melt evenly each time." },
       { "q": "What is the candle made from?", "a": "Each page lists the wax, wick and fragrance details so you can choose what suits your home." },
-      { "q": "Can I change or pause my subscription?", "a": "Yes. You can change the scent, skip a delivery or pause any time from your account." }
+      { "q": "Can I change or cancel my subscription?", "a": "Cancel any time from the link on your order confirmation, or message us to change the scent or skip a delivery." }
     ],
     "cta": { "title": "Never run out of your favourite scent", "text": "Subscribe to refills and save on every order, or pick a gift set for someone special.", "button": "Start a refill" },
     "photo_tip": "Photograph candles lit in a dim, warm room, plus one clean shot on a plain background showing the label and size.",
@@ -145,14 +145,14 @@
     "buy": { "subscribe": { "discount": 15, "every": ["week:1", "week:2", "week:4"] }, "preorder": true, "tip": "Weekly or fortnightly flowers suit homes and offices, and pre-ordering for busy dates like birthdays and holidays helps you plan stock." },
     "collections": ["Bouquets", "Seasonal flowers", "Birthday", "Sympathy", "Plants and dried flowers", "Flower subscription"],
     "hero": { "title": "Fresh flowers, arranged by hand", "text": "Seasonal bouquets made to order for birthdays, thank yous and just because. Add a note and we will do the rest.", "button": "Send flowers" },
-    "trust": ["Arranged fresh to order", "Free card message", "Choose your delivery date", "Care tips with every bouquet"],
+    "trust": ["Arranged fresh to order", "Free card message", "Tell us your delivery date", "Care tips with every bouquet"],
     "features": [
       { "title": "Made fresh for you", "text": "Each bouquet is arranged by hand when you order, using the best seasonal stems we have." },
       { "title": "Say it with a note", "text": "Add a personal message and we will handwrite it on a card tucked into the flowers." },
       { "title": "Flowers on repeat", "text": "Subscribe for weekly or fortnightly flowers and keep your home or desk blooming." }
     ],
     "faq": [
-      { "q": "Can I choose the delivery date?", "a": "Yes. Pick your date at checkout and we will arrange and send your flowers to arrive on that day where possible." },
+      { "q": "Can I choose the delivery date?", "a": "Yes. Tell us your date in the note at checkout and we will do our best to have your flowers arrive that day." },
       { "q": "Will my bouquet look exactly like the photo?", "a": "We match the style, colours and size, but flowers are seasonal, so we may swap a stem for something equally lovely." },
       { "q": "How do I keep the flowers fresh longer?", "a": "Trim the stems, use clean water, change it every couple of days and keep the vase away from heat and direct sun." }
     ],
@@ -199,7 +199,7 @@
     ],
     "faq": [
       { "q": "Will my pen bleed through the paper?", "a": "Each notebook lists its paper weight. Heavier paper handles fountain pens and markers better, and we note which ones we have tested." },
-      { "q": "Can I personalise a notebook?", "a": "Yes, on items marked personalised. Enter your text at checkout and we will check it before printing." },
+      { "q": "Can I personalise a notebook?", "a": "Yes, on items marked personalised. Add your text in the note at checkout and we will check it before printing." },
       { "q": "When do new planners and diaries arrive?", "a": "New designs usually launch ahead of the new year and new term. Pre-order to make sure you get your favourite." }
     ],
     "cta": { "title": "Plan, write and make lists", "text": "Find the notebook you will reach for every day, or a set that makes a perfect gift.", "button": "Find my notebook" },
@@ -221,7 +221,7 @@
       { "title": "For every age", "text": "From first birthdays to big celebrations, shop by age, theme or colour." }
     ],
     "faq": [
-      { "q": "How early should I order for my party?", "a": "Order early to be safe, especially for themed kits and printed items. Check the delivery options at checkout before you choose your date." },
+      { "q": "How early should I order for my party?", "a": "Order early to be safe, especially for themed kits and printed items. Tell us your event date in the note at checkout." },
       { "q": "Do balloons come inflated?", "a": "Each listing says whether balloons arrive flat or ready-filled. Flat balloons need a pump or helium, sold separately." },
       { "q": "How many guests does a kit serve?", "a": "The number of guests is shown on each kit. You can add extra packs if you need more plates, cups or bags." }
     ],
@@ -237,7 +237,7 @@
     "buy": { "subscribe": null, "preorder": true, "tip": "Hampers are packed to order for birthdays, holidays and corporate gifting, so pre-order for busy seasons works well." },
     "collections": ["Birthday boxes", "Thank you gifts", "Hampers", "Build your own box", "Corporate gifts", "Seasonal"],
     "hero": { "title": "Thoughtful gifts, beautifully packed", "text": "Curated gift boxes and hampers for every occasion, wrapped by hand with a personal note inside.", "button": "Shop gifts" },
-    "trust": ["Hand-packed and gift wrapped", "Free personal message", "Choose your delivery date", "Bulk orders welcome"],
+    "trust": ["Hand-packed and gift wrapped", "Free personal message", "Tell us your delivery date", "Bulk orders welcome"],
     "features": [
       { "title": "Wrapped and ready", "text": "Every box is packed by hand and finished with ribbon, so it is ready to hand over." },
       { "title": "Build your own", "text": "Pick a box and fill it with the treats and keepsakes you know they will love." },
@@ -264,7 +264,7 @@
     "features": [
       { "title": "Chosen with care", "text": "We select each piece for quality and respect, from soft prayer mats to well-made tasbih." },
       { "title": "Ready for Ramadan and Eid", "text": "Seasonal gift sets arrive ahead of the holy month. Pre-order so yours is ready in time." },
-      { "title": "Gifts with meaning", "text": "Add a personal message and gift wrap for new homes, weddings, newborns and Hajj returns." }
+      { "title": "Gifts with meaning", "text": "Add a message and ask for gift wrap in the note at checkout for new homes, weddings and Hajj returns." }
     ],
     "faq": [
       { "q": "What size is the prayer mat?", "a": "Each listing shows the length, width and thickness, plus the material, so you can choose one that suits you." },
@@ -287,14 +287,14 @@
     "features": [
       { "title": "Shop by age", "text": "Find toys that suit each stage, from first rattles to family board games." },
       { "title": "Play that lasts", "text": "We choose sturdy toys and games that get played with again and again." },
-      { "title": "Gift ready", "text": "Add gift wrap and a message, and send it straight to the birthday child." }
+      { "title": "Gift ready", "text": "Ask for gift wrap and add a message in the note at checkout, and we will send it to the birthday child." }
     ],
     "faq": [
       { "q": "Is this toy right for my child's age?", "a": "Each toy shows a recommended age range on its page and box. Always follow the age and safety guidance from the maker." },
       { "q": "Are batteries included?", "a": "The product details say whether batteries are needed and included, and which type to buy." },
       { "q": "Can I pre-order new toys?", "a": "Yes. Pre-order popular new releases and we will send them as soon as they arrive with us." }
     ],
-    "cta": { "title": "Find a gift they will love", "text": "Shop by age, interest or budget and add gift wrap in one click.", "button": "Shop by age" },
+    "cta": { "title": "Find a gift they will love", "text": "Shop by age, interest or budget and ask for gift wrap in the note at checkout.", "button": "Shop by age" },
     "photo_tip": "Show the toy out of the box on a bright plain background, then in use by children or on a play mat to show size and fun.",
     "mobbin": "https://mobbin.com/screens/de3a680b-e8ee-41ce-8a2c-22e3ea151980"
   },
@@ -308,13 +308,13 @@
     "hero": { "title": "Everything for the early days", "text": "Nursery essentials, feeding gear and everyday supplies, chosen to make life with a little one easier.", "button": "Shop baby" },
     "trust": ["Sizes and age stages listed", "Repeat essentials on auto-order", "Gift wrap for new arrivals", "Friendly help from real people"],
     "features": [
-      { "title": "Never run out", "text": "Subscribe to nappies, wipes and feeding supplies and change or pause any time." },
+      { "title": "Never run out", "text": "Subscribe to nappies, wipes and feeding supplies and cancel any time." },
       { "title": "Gear made clear", "text": "Weights, sizes and age ranges are listed so you can compare prams, seats and cots." },
       { "title": "Gifts for new parents", "text": "Ready-made gift boxes and a gift note make it easy to welcome a new baby." }
     ],
     "faq": [
       { "q": "Which nappy size should I choose?", "a": "Sizes go by your baby's weight. Each pack shows the weight range, and you can switch size in your subscription as they grow." },
-      { "q": "Can I change or pause my subscription?", "a": "Yes. Change products, sizes or timing, skip a delivery or pause whenever you need from your account." },
+      { "q": "Can I change or cancel my subscription?", "a": "Yes. Cancel any time from the link on your order confirmation, or message us to change sizes or skip a delivery." },
       { "q": "How do I know a car seat fits my car?", "a": "Check the product page for fitting type and size, and follow the maker's instructions. Ask us if you are unsure." }
     ],
     "cta": { "title": "Make the everyday easier", "text": "Set up your regular essentials once and spend more time with your little one.", "button": "Set up essentials" },
@@ -349,7 +349,7 @@
     "name": "Phones and accessories",
     "group": "Electronics",
     "theme": "marketplace-dense-cobalt-tech",
-    "buy": { "subscribe": null, "preorder": true, "tip": "New phone launches suit pre-order, while cases, chargers and screen protectors sell well as add-ons at checkout." },
+    "buy": { "subscribe": null, "preorder": true, "tip": "New phone launches suit pre-order, while cases, chargers and screen protectors sell well as add-ons and in bundles." },
     "collections": ["Phones", "Cases and covers", "Chargers and cables", "Screen protectors", "Power banks", "Wearables"],
     "hero": { "title": "Phones and the gear that goes with them", "text": "The latest phones plus cases, chargers and screen protectors that fit, all checked and ready to go.", "button": "Shop phones" },
     "trust": ["Compatibility listed on every item", "Warranty details shown clearly", "Secure checkout", "Help choosing the right model"],
@@ -407,7 +407,7 @@
     "faq": [
       { "q": "When will my pre-order arrive?", "a": "We send pre-orders as soon as stock reaches us around release. You will get an update when yours is on its way." },
       { "q": "Will this game work on my console?", "a": "Each listing shows the platform. Check the edition and region details too if you are unsure." },
-      { "q": "Can I cancel a pre-order?", "a": "Yes, you can cancel before it is sent. Contact us or manage it from your account." }
+      { "q": "Can I cancel a pre-order?", "a": "Yes, you can cancel before it is sent. Just contact us." }
     ],
     "cta": { "title": "Never miss a release", "text": "Pre-order the games you are waiting for and get them as soon as they land.", "button": "See pre-orders" },
     "photo_tip": "Photograph gear under moody coloured lighting for the hero, and on a plain background for clear product shots of every angle.",
@@ -494,7 +494,7 @@
     "features": [
       { "title": "Our picks", "text": "Staff recommendations with a short note on why we loved each book." },
       { "title": "Coming soon", "text": "Pre-order upcoming titles and we will send them as soon as they are out." },
-      { "title": "Give a good read", "text": "Add gift wrap and a message to send a book straight to a friend." }
+      { "title": "Give a good read", "text": "Ask for gift wrap and add a message in the note at checkout to send a book to a friend." }
     ],
     "faq": [
       { "q": "Can I pre-order a book that is not out yet?", "a": "Yes. Pre-order from the coming soon collection and we will send it once it is released." },
@@ -510,7 +510,7 @@
     "name": "Musical instruments",
     "group": "Hobbies",
     "theme": "zine-mono-cream-rust",
-    "buy": { "subscribe": null, "preorder": false, "tip": "Instruments are one-off buys, but strings, reeds and picks get used up, so suggest them as add-ons at checkout." },
+    "buy": { "subscribe": null, "preorder": false, "tip": "Instruments are one-off buys, but strings, reeds and picks get used up, so suggest them as add-ons or in kits." },
     "collections": ["Guitars", "Keyboards and pianos", "Drums and percussion", "Wind and brass", "Strings and accessories", "Beginner kits"],
     "hero": { "title": "Find the instrument that fits you", "text": "Guitars, keyboards, drums and more for first lessons and seasoned players, set up and ready to play.", "button": "Shop instruments" },
     "trust": ["Sizes and specs on every instrument", "Checked before it is sent", "Help from people who play", "Carefully packed for transit"],
@@ -568,7 +568,7 @@
     "faq": [
       { "q": "Which paper should I use for watercolour?", "a": "Heavier paper made for watercolour holds water without buckling. Each pad lists its weight and surface so you can compare." },
       { "q": "What is the difference between student and artist grade?", "a": "Artist grade paints usually carry more pigment and richer colour. Student grade is great for practice and learning." },
-      { "q": "Can I change or pause my top-up order?", "a": "Yes. Change items, skip a month or pause your subscription any time from your account." }
+      { "q": "Can I change or cancel my top-up order?", "a": "Yes. Cancel any time from the link on your order confirmation, or message us to change items or skip a month." }
     ],
     "cta": { "title": "Make more of what you love", "text": "Find your favourite supplies, set up a top-up and keep creating.", "button": "Build my kit" },
     "photo_tip": "Photograph supplies in a neat flat lay with real swatches or brush strokes beside them, plus close-ups of labels and tips.",

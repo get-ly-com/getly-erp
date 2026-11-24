@@ -169,7 +169,7 @@
       },
       {
         "title": "Ready to gift",
-        "text": "Add gift wrap and a note at checkout for birthdays, new babies and special days."
+        "text": "Ask for gift wrap and add a message in the note at checkout for birthdays and new babies."
       }
     ],
     "faq": [
@@ -183,7 +183,7 @@
       },
       {
         "q": "Can I send an item as a gift?",
-        "a": "Yes. Choose gift wrap at checkout, add a message and send it straight to the recipient. Prices are left off the packing slip."
+        "a": "Yes. Add their address, then ask for gift wrap and add your message in the note at checkout. Prices are left off the packing slip."
       }
     ],
     "cta": {
@@ -364,7 +364,7 @@
       },
       {
         "title": "Lovely to give",
-        "text": "Add gift wrap and a note at checkout. Prices never appear on the packing slip."
+        "text": "Ask for gift wrap and add a message in the note at checkout. Prices never appear on the packing slip."
       }
     ],
     "faq": [
@@ -527,7 +527,7 @@
     "buy": {
       "subscribe": null,
       "preorder": true,
-      "tip": "Offer pre-order for handmade or personalised pieces, and keep popular styles on buy now with gift wrap and monogram options."
+      "tip": "Offer pre-order for handmade or personalised pieces, and keep popular styles on buy now, inviting initials and gift messages in the checkout note."
     },
     "collections": [
       "Handbags",
@@ -578,7 +578,7 @@
     ],
     "cta": {
       "title": "Looking for the perfect gift?",
-      "text": "Add initials and gift wrap at checkout and we will take care of the rest.",
+      "text": "Add initials or a gift wrap request in the note at checkout and we will do the rest.",
       "button": "Shop gifts"
     },
     "photo_tip": "Shoot each bag from the front, side and inside on a plain background, and add one photo being carried for a sense of size.",
@@ -643,7 +643,7 @@
     ],
     "cta": {
       "title": "Find a gift they will treasure",
-      "text": "Browse our gift edit, add engraving and a note, and we will send it beautifully wrapped.",
+      "text": "Browse our gift edit, add your engraving and message in the note at checkout, and we will wrap it.",
       "button": "Shop gifts"
     },
     "photo_tip": "Photograph pieces on a clean background with soft diffused light, add a macro shot of the detail, and one photo being worn for scale.",
@@ -814,7 +814,7 @@
       },
       {
         "title": "Gifts made easy",
-        "text": "Add gift wrap and a note at checkout. A scarf or hat is a present that always fits."
+        "text": "Ask for gift wrap and add a message in the note at checkout. A scarf or hat always fits."
       },
       {
         "title": "Soft, warm materials",
@@ -832,12 +832,12 @@
       },
       {
         "q": "Can I send something as a gift?",
-        "a": "Yes. Choose gift wrap at checkout, add a message and send it straight to them."
+        "a": "Yes. Add their address, then ask for gift wrap and add your message in the note at checkout."
       }
     ],
     "cta": {
       "title": "Looking for a little gift?",
-      "text": "Browse our gift ideas, add wrapping and a note, and we will post it for you.",
+      "text": "Browse our gift ideas, ask for wrapping in the note at checkout, and we will post it for you.",
       "button": "Shop gift ideas"
     },
     "photo_tip": "Photograph each piece flat and being worn in soft daylight, and add a close-up of the knit, weave or pattern.",
@@ -1013,7 +1013,7 @@
       },
       {
         "title": "Your details, your way",
-        "text": "Choose lapels, buttons, linings and monograms to make it truly yours."
+        "text": "Choose lapels, buttons and linings, and add your monogram in the note at checkout."
       }
     ],
     "faq": [
@@ -1135,7 +1135,7 @@
     "trust": [
       "Soft, durable fabrics",
       "Secure checkout",
-      "Pause or cancel refills anytime",
+      "Cancel refills anytime",
       "Carefully packed and tracked"
     ],
     "features": [
@@ -1145,7 +1145,7 @@
       },
       {
         "title": "Refills on your schedule",
-        "text": "Choose how often you want fresh basics. Skip, pause or cancel whenever you like."
+        "text": "Choose how often you want fresh basics. Cancel whenever you like."
       },
       {
         "title": "Multipacks that save",
@@ -1155,7 +1155,7 @@
     "faq": [
       {
         "q": "How does the refill plan work?",
-        "a": "Pick your basics, choose how often you want them and we will send a fresh pack on schedule. You can change, skip or cancel from your account at any time."
+        "a": "Pick your basics, choose how often you want them and we will send a fresh pack on schedule. Cancel any time from the link on your order confirmation, or message us to change or skip a delivery."
       },
       {
         "q": "Which size should I choose?",
@@ -1278,7 +1278,7 @@
     "trust": [
       "Full ingredients listed",
       "Secure checkout",
-      "Pause or cancel refills anytime",
+      "Cancel refills anytime",
       "Friendly skin advice"
     ],
     "features": [
@@ -1288,7 +1288,7 @@
       },
       {
         "title": "Refill and save",
-        "text": "Subscribe to your favourites and get them on your schedule. Skip or cancel anytime."
+        "text": "Subscribe to your favourites and get them on your schedule. Cancel anytime."
       },
       {
         "title": "Clear ingredients",
@@ -1306,7 +1306,7 @@
       },
       {
         "q": "How does the subscription work?",
-        "a": "Choose how often you want each product and we will send it on schedule. You can change, skip or cancel from your account at any time."
+        "a": "Choose how often you want each product and we will send it on schedule. Cancel any time from the link on your order confirmation, or message us to change or skip a delivery."
       }
     ],
     "cta": {
@@ -1349,7 +1349,7 @@
     "trust": [
       "Shop by hair type",
       "Secure checkout",
-      "Pause or cancel refills anytime",
+      "Cancel refills anytime",
       "Friendly hair advice"
     ],
     "features": [
@@ -1359,7 +1359,7 @@
       },
       {
         "title": "Refills on repeat",
-        "text": "Get your shampoo and conditioner on your schedule. Skip, pause or cancel whenever."
+        "text": "Get your shampoo and conditioner on your schedule. Cancel whenever you like."
       },
       {
         "title": "Routines made simple",
@@ -1377,7 +1377,7 @@
       },
       {
         "q": "How does the refill plan work?",
-        "a": "Choose your products and how often you want them, and we will send them on schedule. Change, skip or cancel from your account at any time."
+        "a": "Choose your products and how often you want them, and we will send them on schedule. Cancel any time from the link on your order confirmation, or message us to change or skip a delivery."
       }
     ],
     "cta": {
@@ -1428,7 +1428,7 @@
       },
       {
         "title": "Beautifully wrapped",
-        "text": "Add gift wrap and a handwritten note. Perfect for birthdays and celebrations."
+        "text": "Ask for gift wrap and add a message in the note at checkout. Perfect for birthdays."
       }
     ],
     "faq": [
@@ -1620,7 +1620,7 @@
       "button": "Get started"
     },
     "trust": [
-      "Pause or cancel anytime",
+      "Cancel anytime",
       "Secure checkout",
       "Straightforward products",
       "Carefully packed and tracked"
@@ -1632,7 +1632,7 @@
       },
       {
         "title": "Set your schedule",
-        "text": "Decide how often refills arrive. Pause, change or cancel whenever you like."
+        "text": "Decide how often refills arrive. Cancel whenever you like, or message us to change it."
       },
       {
         "title": "Beard or no beard",
@@ -1646,7 +1646,7 @@
       },
       {
         "q": "How does the refill subscription work?",
-        "a": "Pick your products and how often you want them. We send refills on that schedule, and you can skip, change or cancel from your account at any time."
+        "a": "Pick your products and how often you want them. We send refills on that schedule. Cancel any time from the link on your order confirmation, or message us to change or skip one."
       },
       {
         "q": "How do I avoid razor bumps?",

@@ -24,7 +24,7 @@
     },
     "trust": [
       "Gear we would use ourselves",
-      "Easy size swaps",
+      "Size swaps, just ask us",
       "Secure checkout",
       "Friendly help from real players"
     ],
@@ -49,7 +49,7 @@
       },
       {
         "q": "Can I swap if it does not fit?",
-        "a": "Yes. Send it back unused with the tags on and we will swap it for another size or colour, as long as we have it in stock."
+        "a": "Yes, just ask us. Send it back unused with the tags on and we can swap it for another size or colour if we have it in stock."
       },
       {
         "q": "Do you do team or club orders?",
@@ -183,7 +183,7 @@
       },
       {
         "q": "Can I return gear I have not used?",
-        "a": "Yes. Send it back unused and in its original packing and we will refund or swap it. Please try tents at home before you take them out."
+        "a": "Yes, just ask us. Send it back unused in its original packing and we can refund or swap it. Please try tents at home before you take them out."
       }
     ],
     "cta": {
@@ -358,13 +358,13 @@
     "trust": [
       "Food your pet will enjoy",
       "Repeat orders you control",
-      "Skip or pause any time",
+      "Cancel any time",
       "Friendly help from pet lovers"
     ],
     "features": [
       {
         "title": "Repeat and save",
-        "text": "Choose how often you need food or litter and we send it on schedule. Change, skip or pause whenever you like."
+        "text": "Choose how often you need food or litter and we send it on schedule. Cancel whenever you like."
       },
       {
         "title": "For every life stage",
@@ -378,7 +378,7 @@
     "faq": [
       {
         "q": "How do repeat orders work?",
-        "a": "Pick the items and how often you want them. We send them on that schedule and you can change the date, skip one or cancel from your account at any time."
+        "a": "Pick the items and how often you want them. We send them on that schedule. Cancel any time from the link on your order confirmation, or message us to change or skip one."
       },
       {
         "q": "How do I switch my pet to a new food?",
@@ -559,7 +559,7 @@
     },
     "trust": [
       "Sizing help from riders",
-      "Easy size swaps on unworn kit",
+      "Ask us about size swaps",
       "Parts checked for fit",
       "Secure checkout"
     ],
@@ -584,7 +584,7 @@
       },
       {
         "q": "Can I swap gear that does not fit?",
-        "a": "Yes. Send back unworn kit with tags and packaging and we will swap the size. Try it on indoors first and keep the labels on."
+        "a": "Yes, just ask us. Send back unworn kit with tags and packaging and we can swap the size. Try it on indoors first and keep the labels on."
       },
       {
         "q": "How do I check a part fits my bike?",
@@ -638,7 +638,7 @@
     "features": [
       {
         "title": "Repeat the basics",
-        "text": "Set paper, toner and coffee to arrive on a schedule that suits your office. Change or skip any time."
+        "text": "Set paper, toner and coffee to arrive on a schedule that suits your office. Cancel any time."
       },
       {
         "title": "Order for the whole team",
@@ -776,14 +776,14 @@
     },
     "trust": [
       "Repeat orders you control",
-      "Skip or pause any time",
+      "Cancel any time",
       "Business accounts welcome",
       "Bulk pricing on request"
     ],
     "features": [
       {
         "title": "Repeat and save",
-        "text": "Choose how often you need refills and paper goods and we send them on time. Change or pause from your account."
+        "text": "Choose how often you need refills and paper goods and we send them on time. Cancel any time."
       },
       {
         "title": "For home and business",
@@ -797,7 +797,7 @@
     "faq": [
       {
         "q": "How does a repeat order work?",
-        "a": "Pick your products and how often you want them. We send them on that schedule and you can skip, change or cancel any time from your account."
+        "a": "Pick your products and how often you want them. We send them on that schedule. Cancel any time from the link on your order confirmation."
       },
       {
         "q": "Do you sell larger packs for businesses?",
@@ -1072,7 +1072,7 @@
       },
       {
         "q": "Can I set up a regular order?",
-        "a": "Yes. Choose your items and how often you need them. You can change quantities or skip a delivery from your account when things are quieter."
+        "a": "Yes. Choose your items and how often you need them. Message us to change quantities or skip a delivery when things are quieter."
       }
     ],
     "cta": {
@@ -1144,7 +1144,7 @@
       },
       {
         "q": "Can I change my repeat order?",
-        "a": "Yes. Change items, quantities or the date from your account, or skip a delivery when you have stock left."
+        "a": "Yes. Message us to change items or skip a delivery when you have stock left, or cancel from your order confirmation."
       }
     ],
     "cta": {
@@ -1201,7 +1201,7 @@
     "faq": [
       {
         "q": "How do I add my logo?",
-        "a": "Upload your logo when you order or email it to us. We will prepare a proof showing size and placement for you to approve before we start."
+        "a": "Email your logo to us after you order, or mention it in the note at checkout. We will prepare a proof showing size and placement for you to approve before we start."
       },
       {
         "q": "Is there a minimum order?",
@@ -1240,7 +1240,7 @@
     ],
     "hero": {
       "title": "Make it yours, we will print it",
-      "text": "Business cards, flyers, stickers, mugs and personalised gifts. Upload your design or add a name, check the proof, and we do the rest.",
+      "text": "Business cards, flyers, stickers, mugs and personalised gifts. Email us your design or add a name in the checkout note, check the proof, and we do the rest.",
       "button": "Start designing"
     },
     "trust": [
@@ -1252,7 +1252,7 @@
     "features": [
       {
         "title": "Choose, customise, done",
-        "text": "Pick a product, upload your design or add your text, then check a proof before we print."
+        "text": "Pick a product, email us your design or add text in the checkout note, then check a proof."
       },
       {
         "title": "Help with artwork",
@@ -1279,8 +1279,8 @@
     ],
     "cta": {
       "title": "Have a design in mind?",
-      "text": "Upload your artwork or tell us your idea. We will send a proof and print it once you are happy.",
-      "button": "Upload your design"
+      "text": "Email us your artwork or tell us your idea. We will send a proof and print it once you are happy.",
+      "button": "Start my order"
     },
     "photo_tip": "Show printed items in real use, like cards in a hand or a mug on a desk, plus a flat close up of print quality and paper texture.",
     "mobbin": "https://mobbin.com/screens/86ec3ab9-7b80-423d-ba57-1525c07b63db?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp"
@@ -1293,7 +1293,7 @@
     "buy": {
       "subscribe": null,
       "preorder": false,
-      "tip": "Digital downloads are bought once and delivered straight away, so keep checkout quick with a simple one-time purchase."
+      "tip": "Digital products are bought once and sent by email, so keep checkout quick with a simple one-time purchase."
     },
     "collections": [
       "Templates",
@@ -1304,20 +1304,20 @@
       "Free resources"
     ],
     "hero": {
-      "title": "Download it, use it today",
-      "text": "Templates, guides, printables and courses you can start using straight away. Buy once and keep them in your library.",
+      "title": "Buy it once, use it for good",
+      "text": "Templates, guides, printables and courses you can use again and again. Buy once and we email your files.",
       "button": "Browse downloads"
     },
     "trust": [
-      "Instant access after checkout",
-      "Keep your files in your library",
+      "Files sent to your email",
+      "Buy once, keep for good",
       "Help if a download fails",
       "Secure checkout"
     ],
     "features": [
       {
-        "title": "Instant access",
-        "text": "Your files and lessons are ready the moment you check out, with a link sent to your email too."
+        "title": "Sent to your inbox",
+        "text": "Once your order comes through, we email you a link to your files and lessons."
       },
       {
         "title": "Learn at your own pace",
@@ -1325,13 +1325,13 @@
       },
       {
         "title": "Bundles and memberships",
-        "text": "Save with bundles, or join the membership to get new releases as soon as they go live."
+        "text": "Save with bundles, or subscribe and we will email you new releases as they come out."
       }
     ],
     "faq": [
       {
         "q": "How do I get my download?",
-        "a": "Right after checkout you get a download link on screen and by email. You can also find your files any time in your account library."
+        "a": "Once your order comes through, we email you a link to your files. Save them somewhere safe, and message us if you need the link again."
       },
       {
         "q": "What can I use the files for?",
@@ -1344,7 +1344,7 @@
     ],
     "cta": {
       "title": "Start learning today",
-      "text": "Pick a course or download and get going in minutes. Your files stay in your library whenever you need them.",
+      "text": "Pick a course or download and we will email your files. Keep them and use them whenever you need.",
       "button": "Get started"
     },
     "photo_tip": "Show mockups of your templates on a screen or printed page, and a preview of a few pages or lessons so buyers know what they get.",
@@ -1440,7 +1440,7 @@
     },
     "trust": [
       "Shop by your exact model",
-      "Easy swaps if it does not fit",
+      "Ask us about swaps",
       "Bundles that save hassle",
       "Secure checkout"
     ],
@@ -1469,7 +1469,7 @@
       },
       {
         "q": "Can I swap a case that does not fit?",
-        "a": "Yes. Send it back unused in its packaging and we will swap it for the right model."
+        "a": "Yes, just ask us. Send it back unused in its packaging and we can swap it for the right model."
       }
     ],
     "cta": {
@@ -1520,7 +1520,7 @@
       },
       {
         "title": "Made for gifting",
-        "text": "Gift sets and wrapping options that make a thoughtful present for any occasion."
+        "text": "Gift sets, with gift wrap on request in the checkout note, for any occasion."
       }
     ],
     "faq": [

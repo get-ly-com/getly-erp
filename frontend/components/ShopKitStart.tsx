@@ -17,11 +17,14 @@ const EVERY: Record<string, string> = { 'week:1': 'every week', 'week:2': 'every
 
 export function kitSections(kit: ShopKit, shopName: string, keep: ShopSection[]): ShopSection[] {
   const products = keep.find((x) => x.type === 'products') || ({ id: 'products', type: 'products', title: 'All products' } as ShopSection);
+  // The shop's own hero photo and hand-picked best sellers carry over; the words come from the kit
+  const photo = keep.find((x) => x.type === 'hero' && x.image_url)?.image_url;
+  const picks = keep.find((x) => x.type === 'featured' && x.product_ids?.length)?.product_ids;
   return [
-    { id: newSectionId(), type: 'hero', title: kit.hero.title, text: kit.hero.text, button: kit.hero.button, align: 'left' },
+    { id: newSectionId(), type: 'hero', title: kit.hero.title, text: kit.hero.text, button: kit.hero.button, align: 'left', ...(photo ? { image_url: photo } : {}) },
     { id: newSectionId(), type: 'trust', items: kit.trust },
     { id: newSectionId(), type: 'collections', title: 'Shop by collection' },
-    { id: newSectionId(), type: 'featured', title: 'Best sellers' },
+    { id: newSectionId(), type: 'featured', title: 'Best sellers', ...(picks ? { product_ids: picks } : {}) },
     { id: newSectionId(), type: 'features', title: `Why shop with ${shopName || 'us'}`, cards: kit.features },
     products,
     { id: newSectionId(), type: 'faq', title: 'Questions', faqs: kit.faq },

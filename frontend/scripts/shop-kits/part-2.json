@@ -16,7 +16,7 @@
     "faq": [
       { "q": "Are your products suitable for sensitive skin?", "a": "Many of our products are made with sensitive skin in mind. Check the full ingredient list on each page, and try a small patch test first if you are unsure." },
       { "q": "How long do natural products last once opened?", "a": "Each product shows its period after opening on the label. Store them somewhere cool and dry, away from direct sunlight, to keep them at their best." },
-      { "q": "Can I change or pause my refill plan?", "a": "Yes. You can skip a delivery, change how often it arrives or pause it from your account at any time." }
+      { "q": "Can I change or cancel my refill plan?", "a": "Cancel any time from the link on your order confirmation. To change or skip a delivery, just message us." }
     ],
     "cta": { "title": "Build your simple routine", "text": "Pick a cleanser, a moisturiser and one treat. Your skin will thank you for keeping things simple.", "button": "Start shopping" },
     "photo_tip": "Shoot products on natural textures like linen, wood or stone in soft daylight, and add a close-up of the texture on a fingertip.",
@@ -76,16 +76,16 @@
     "buy": { "subscribe": { "discount": 10, "every": ["week:2", "week:4", "month:1"] }, "preorder": true, "tip": "Coffee is a daily habit, so a bean subscription is the heart of the shop, and limited single-origin lots work well as pre-orders." },
     "collections": ["House blends", "Single origin", "Espresso", "Decaf", "Brewing gear", "Gift boxes"],
     "hero": { "title": "Freshly roasted, sent to your door", "text": "Small-batch coffee roasted with care. Choose whole beans or ground for your brewer, and never run out with a coffee plan.", "button": "Shop coffee" },
-    "trust": ["Roasted in small batches", "Whole bean or ground to order", "Roast date on every bag", "Skip or pause your plan anytime"],
+    "trust": ["Roasted in small batches", "Whole bean or ground to order", "Roast date on every bag", "Cancel your plan anytime"],
     "features": [
       { "title": "Ground for your brewer", "text": "Tell us how you brew, from cafetiere to espresso, and we will grind to suit." },
       { "title": "Your coffee, on repeat", "text": "Pick how often it arrives and save on every bag with a coffee plan." },
       { "title": "Limited lots", "text": "Pre-order small seasonal lots before they sell out." }
     ],
     "faq": [
-      { "q": "Should I buy whole beans or ground coffee?", "a": "Whole beans stay fresh longest if you have a grinder. If not, choose your brew method at checkout and we will grind it to suit." },
+      { "q": "Should I buy whole beans or ground coffee?", "a": "Whole beans stay fresh longest if you have a grinder. If not, tell us your brew method in the note at checkout and we will grind it to suit." },
       { "q": "How should I store my coffee?", "a": "Keep it in the sealed bag or an airtight jar, somewhere cool and dark. Avoid the fridge, as moisture and smells can affect the flavour." },
-      { "q": "Can I change my coffee plan?", "a": "Yes. Swap coffees, change how often it arrives, skip a delivery or pause from your account whenever you like." }
+      { "q": "Can I change my coffee plan?", "a": "Yes. Cancel any time from the link on your order confirmation, or message us to change your coffee or skip a delivery." }
     ],
     "cta": { "title": "Never run out of good coffee", "text": "Choose your coffee, choose how often, and we will roast and send it on your schedule.", "button": "Start a plan" },
     "photo_tip": "Shoot bags in warm side light with a scoop of beans spilling out, and add a cup of the brewed coffee for colour and mood.",
@@ -153,7 +153,7 @@
     ],
     "faq": [
       { "q": "Will chocolate melt in delivery?", "a": "We pack chocolate carefully and take extra care in warm weather. On hot days, please bring your parcel inside and store it somewhere cool as soon as it arrives." },
-      { "q": "Can I send it straight to someone as a gift?", "a": "Yes. Add their address at checkout, write your gift message, and we will leave prices out of the parcel." },
+      { "q": "Can I send it straight to someone as a gift?", "a": "Yes. Add their address at checkout, put your gift message in the note, and we will leave prices out of the parcel." },
       { "q": "Do you have dairy free or nut free options?", "a": "We have a dairy free range, and every product lists its allergens. Our kitchen handles nuts and milk, so traces may be present." }
     ],
     "cta": { "title": "Send a sweet surprise", "text": "Choose a box, add your note, and let us do the wrapping. Happiness, delivered.", "button": "Send a gift" },
@@ -221,7 +221,7 @@
       { "title": "Deals every week", "text": "Fresh offers on staples so your money goes further." }
     ],
     "faq": [
-      { "q": "What happens if an item is out of stock?", "a": "You can choose at checkout whether we pick a similar item or leave it out. You only pay for what you receive." },
+      { "q": "What happens if an item is out of stock?", "a": "Tell us in the note at checkout whether we should pick a similar item or leave it out. You only pay for what you receive." },
       { "q": "Can I pick up my order instead?", "a": "Yes. Choose pickup at checkout and pick a time slot that suits you. We will let you know when your order is ready." },
       { "q": "Is there a minimum order?", "a": "Any minimum order or delivery charge is shown clearly in your basket before you pay." }
     ],
@@ -262,7 +262,7 @@
     "hero": { "title": "Fresh from the sea to your table", "text": "Quality fish and seafood, cleaned and prepared the way you like. Order today's catch or set up a weekly box.", "button": "Shop seafood" },
     "trust": ["Cleaned and prepared to order", "Packed cold to keep it fresh", "Cooking tips with every order", "Friendly fishmonger advice"],
     "features": [
-      { "title": "Prepared your way", "text": "Whole, gutted, filleted or cut into steaks. Just choose at checkout." },
+      { "title": "Prepared your way", "text": "Whole, gutted, filleted or cut into steaks. Pick the option you want on each product." },
       { "title": "A weekly fish box", "text": "A regular box of seasonal fish so eating well is easy." },
       { "title": "Reserve the catch", "text": "Pre-order whole fish and special seafood for gatherings." }
     ],
@@ -286,13 +286,13 @@
     "trust": ["Grown with organic methods", "Picked and packed fresh", "Seasonal choices that change", "Plastic-light packaging"],
     "features": [
       { "title": "A box that fits you", "text": "Small, medium or family size, delivered weekly or every other week." },
-      { "title": "Swap what you do not like", "text": "Not a fan of beetroot? Swap items in your box before it is packed." },
+      { "title": "Tell us what you do not like", "text": "Not a fan of beetroot? Mention it in the note at checkout and we will do our best." },
       { "title": "Recipes in every box", "text": "Simple ideas to make the most of what is in season." }
     ],
     "faq": [
-      { "q": "Can I choose what goes in my box?", "a": "Yes. You can swap items you do not want and add extras before your box is packed. Check your account for the cut-off time." },
+      { "q": "Can I choose what goes in my box?", "a": "Boxes are packed with what is in season. Add extras as one-off items, or tell us what you would rather skip in the note at checkout." },
       { "q": "Why does my box change each week?", "a": "We pack what is in season and at its best, so your box changes through the year. It is a great way to try new things." },
-      { "q": "Can I pause my box when I am away?", "a": "Of course. Skip a delivery or pause your box from your account whenever you need to." }
+      { "q": "What if I am away for a week?", "a": "Just message us and we will skip that delivery. You can also cancel any time from the link on your order confirmation." }
     ],
     "cta": { "title": "Eat with the seasons", "text": "Pick your box size and how often you would like it. Fresh, organic produce, sorted.", "button": "Start my box" },
     "photo_tip": "Show produce loose in a crate or on a wooden table in daylight, with a little soil or leaves left on for a freshly picked feel.",
@@ -303,21 +303,21 @@
     "name": "Meal kits and ready meals",
     "group": "Food and drink",
     "theme": "bold-block-basket-orange",
-    "buy": { "subscribe": { "discount": 15, "every": ["week:1", "week:2"] }, "preorder": false, "tip": "Meal kits live on weekly plans, so make subscribing the main path and let customers skip weeks easily." },
+    "buy": { "subscribe": { "discount": 15, "every": ["week:1", "week:2"] }, "preorder": false, "tip": "Meal kits live on weekly plans, so make subscribing the main path and remind customers they can cancel any time or message you to skip a week." },
     "collections": ["This week's menu", "Quick and easy", "Family favourites", "Vegetarian", "Ready to heat", "Desserts and sides"],
     "hero": { "title": "Dinner, sorted", "text": "Tasty recipes with everything you need, or ready meals to heat and eat. Pick your meals and we handle the rest.", "button": "See the menu" },
-    "trust": ["Pre-portioned ingredients", "Skip or pause any week", "Clear step-by-step recipes", "Allergens shown on every meal"],
+    "trust": ["Pre-portioned ingredients", "Cancel your plan anytime", "Clear step-by-step recipes", "Allergens shown on every meal"],
     "features": [
       { "title": "Pick your meals", "text": "Choose from a fresh menu each week, from quick dinners to weekend treats." },
       { "title": "No waste, no fuss", "text": "Every ingredient is measured, so you use exactly what you need." },
-      { "title": "Flexible plans", "text": "Change meals, servings or delivery day, and skip any week you like." }
+      { "title": "Flexible plans", "text": "Pick your plan and how often it arrives. Message us to change or skip a week." }
     ],
     "faq": [
       { "q": "How long do meals take to cook?", "a": "Each recipe shows its cooking time and difficulty. Many are quick and easy, and ready meals just need heating." },
-      { "q": "Can I skip a week or cancel?", "a": "Yes. Skip any week, pause or cancel from your account. Just make your changes before the weekly cut-off shown there." },
+      { "q": "Can I cancel or skip a week?", "a": "Yes. Cancel any time from the link on your order confirmation. To skip a week, message us before your next box is packed." },
       { "q": "How long do the ingredients stay fresh?", "a": "Store everything in the fridge when it arrives. Each recipe card suggests which meals to cook first." }
     ],
-    "cta": { "title": "Make weeknights easy", "text": "Choose your meals, pick your delivery day and enjoy good food without the planning.", "button": "Choose meals" },
+    "cta": { "title": "Make weeknights easy", "text": "Choose your meals, pick how often they arrive and enjoy good food without the planning.", "button": "Choose meals" },
     "photo_tip": "Photograph each finished dish plated from above in bright natural light, and add one shot of the neatly laid-out ingredients.",
     "mobbin": "https://mobbin.com/screens/6d33b55e-0339-4783-a32e-a9f4271a5778"
   },
@@ -328,11 +328,11 @@
     "theme": "gift-soft-cookie-pink",
     "buy": { "subscribe": null, "preorder": true, "tip": "Celebration cakes are made to order, so pre-orders with a chosen date, message and size are the main way to buy." },
     "collections": ["Birthday cakes", "Celebration cakes", "Cupcakes", "Cheesecakes", "Desserts", "Custom orders"],
-    "hero": { "title": "Cakes made for celebrating", "text": "Freshly baked cakes and desserts for birthdays, weddings and every happy moment. Add your message and pick your date.", "button": "Order a cake" },
+    "hero": { "title": "Cakes made for celebrating", "text": "Freshly baked cakes and desserts for birthdays, weddings and every happy moment. Add your message and date in the note at checkout.", "button": "Order a cake" },
     "trust": ["Freshly baked to order", "Personal message on request", "Allergen details on every cake", "Collection or careful delivery"],
     "features": [
-      { "title": "Personalise it", "text": "Choose the size, flavour and message to make it truly theirs." },
-      { "title": "Pick your date", "text": "Order ahead and choose the day you need it, so it arrives fresh." },
+      { "title": "Personalise it", "text": "Choose the size and flavour, then add your message in the note at checkout." },
+      { "title": "Tell us your date", "text": "Order ahead and tell us the day you need it in the note at checkout." },
       { "title": "Custom designs", "text": "Have an idea in mind? Send us a picture and we will make it happen." }
     ],
     "faq": [
@@ -340,7 +340,7 @@
       { "q": "How many people will a cake serve?", "a": "Each size shows a guide to the number of portions. If you are planning for a big group, ask us and we will help you choose." },
       { "q": "Do you make eggless or allergy-friendly cakes?", "a": "We offer some eggless options, and every cake lists its allergens. Our kitchen handles nuts, milk, eggs and wheat, so traces may be present." }
     ],
-    "cta": { "title": "Make their day extra sweet", "text": "Choose a cake, add your message and pick your date. We will bake it with love.", "button": "Start my order" },
+    "cta": { "title": "Make their day extra sweet", "text": "Choose a cake and add your message and date in the note. We will bake it with love.", "button": "Start my order" },
     "photo_tip": "Photograph cakes at eye level against a soft plain backdrop, then add a slice shot showing the layers inside.",
     "mobbin": "https://mobbin.com/screens/f43e9d9b-ff9c-46d8-aa27-4bb91d4130f5"
   },
@@ -384,7 +384,7 @@
     "faq": [
       { "q": "How do I store cheese once it arrives?", "a": "Keep cheese in the fridge wrapped in wax paper, not cling film, so it can breathe. Take it out a little before serving for the best flavour." },
       { "q": "What makes a good extra virgin olive oil?", "a": "Good extra virgin oil tastes fresh, fruity and sometimes a little peppery. Store it away from light and heat, and use it within a few months of opening." },
-      { "q": "Can you send a hamper as a gift?", "a": "Yes. Add the recipient's address and your message at checkout, and we will pack it beautifully without prices inside." }
+      { "q": "Can you send a hamper as a gift?", "a": "Yes. Add the recipient's address, put your message in the note at checkout, and we will pack it beautifully without prices inside." }
     ],
     "cta": { "title": "Bring the deli home", "text": "Put together a sharing board or send a hamper to someone who loves good food.", "button": "Shop hampers" },
     "photo_tip": "Style products on a wooden board with bread and a little oil poured into a dish, using soft side light for rich textures.",
@@ -398,7 +398,7 @@
     "buy": { "subscribe": { "discount": 10, "every": ["week:1", "week:2", "week:4"] }, "preorder": true, "tip": "Drinks are bought in cases and finished fast, so a repeat case suits, and limited flavours can launch as pre-orders." },
     "collections": ["Fresh juices", "Sparkling drinks", "Craft sodas", "Low sugar", "Mixed cases", "Limited flavours"],
     "hero": { "title": "Refreshing drinks, delivered", "text": "Bright, tasty juices and craft drinks for every fridge. Mix your own case or set up a regular delivery.", "button": "Shop drinks" },
-    "trust": ["Full ingredients on every bottle", "Mix and match your case", "Carefully packed to avoid breaks", "Skip or pause deliveries anytime"],
+    "trust": ["Full ingredients on every bottle", "Mix and match your case", "Carefully packed to avoid breaks", "Cancel deliveries anytime"],
     "features": [
       { "title": "Mix your own case", "text": "Pick your favourite flavours and build a case that suits you." },
       { "title": "Keep the fridge stocked", "text": "Set up a regular case so you always have something cold to drink." },
@@ -430,7 +430,7 @@
     "faq": [
       { "q": "Which supplements are right for me?", "a": "Everyone is different. Each product explains what it contains and how to take it. If you are pregnant, taking medication or have a health condition, please check with your doctor or pharmacist first." },
       { "q": "Are your products suitable for vegans?", "a": "Many are. Each product page shows whether it is suitable for vegetarians or vegans, along with the full ingredient list." },
-      { "q": "Can I change or cancel my refill plan?", "a": "Yes. Change products, adjust how often they arrive, skip a delivery or cancel from your account at any time." }
+      { "q": "Can I change or cancel my refill plan?", "a": "Yes. Cancel any time from the link on your order confirmation, or message us to change products or skip a delivery." }
     ],
     "cta": { "title": "Never miss a day", "text": "Set up a refill plan for your daily essentials and they will arrive before you run out.", "button": "Start a plan" },
     "photo_tip": "Photograph bottles front-on with the label sharp and readable, plus a close-up of a few capsules or tablets on a plain surface.",
@@ -562,13 +562,13 @@
     "trust": ["Sizes shown on every piece", "Carefully packed to avoid breaks", "Gift wrapping available", "Help styling your space"],
     "features": [
       { "title": "Shop by room", "text": "Find pieces for the living room, bedroom and beyond, styled together." },
-      { "title": "Perfect for gifting", "text": "Add gift wrap and a note for housewarmings and special days." },
+      { "title": "Perfect for gifting", "text": "Ask for gift wrap in the note at checkout for housewarmings and special days." },
       { "title": "Seasonal collections", "text": "Pre-order new seasonal and handmade pieces before they sell out." }
     ],
     "faq": [
       { "q": "What size is this piece really?", "a": "Each product lists its exact measurements, and our photos include pieces in real rooms so you can judge the size." },
       { "q": "What if something arrives broken?", "a": "We pack fragile items with care. If anything arrives damaged, send us a photo and we will put it right." },
-      { "q": "Can I send it as a gift?", "a": "Yes. Choose gift wrapping at checkout, add a message and enter the recipient's address." }
+      { "q": "Can I send it as a gift?", "a": "Yes. Enter the recipient's address, then ask for gift wrap and add a message in the note at checkout." }
     ],
     "cta": { "title": "Refresh your space", "text": "A new cushion, a candle or a vase can change the whole feel of a room. Find yours.", "button": "Explore decor" },
     "photo_tip": "Style each piece in a real room setting with soft daylight, then add a plain background shot so the details and colour are clear.",
