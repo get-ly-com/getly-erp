@@ -57,9 +57,9 @@
       }
     ],
     "cta": {
-      "title": "Be first to see new arrivals",
-      "text": "Join our list for new collections, restocks and styling notes. No spam, just the good bits.",
-      "button": "Join the list"
+      "title": "New pieces land often",
+      "text": "Browse what is new, save your favourites, and ask to be emailed when a sold-out size is back.",
+      "button": "Shop new in"
     },
     "photo_tip": "Shoot each piece on a model and flat on a plain background in soft daylight, and add a close-up of the fabric and any details.",
     "mobbin": "https://mobbin.com/screens/fff66c41-3b85-4f60-87d6-dfb8770d0e6c"
@@ -123,8 +123,8 @@
     ],
     "cta": {
       "title": "Found your fit?",
-      "text": "Sign up and we will let you know when your favourite styles come back in new colours.",
-      "button": "Sign up"
+      "text": "Save the styles you like, and tap Email me when it is back on any size that has sold out.",
+      "button": "Shop menswear"
     },
     "photo_tip": "Photograph each item on a model and folded on a neutral surface, with close-ups of the collar, cuffs and fabric texture.",
     "mobbin": "https://mobbin.com/screens/fff66c41-3b85-4f60-87d6-dfb8770d0e6c"
@@ -188,8 +188,8 @@
     ],
     "cta": {
       "title": "Growing fast?",
-      "text": "Join our list for new arrivals, school season reminders and members-only offers.",
-      "button": "Join the list"
+      "text": "Shop the next size up, save favourites for later, and get an email when a sold-out size returns.",
+      "button": "Shop kids"
     },
     "photo_tip": "Lay clothes flat on a bright plain background and add a few photos of children wearing them in natural light so parents can see the fit.",
     "mobbin": "https://mobbin.com/screens/708093c9-43a1-4775-8efa-d4e07b036957"
@@ -252,9 +252,9 @@
       }
     ],
     "cta": {
-      "title": "Hear about new collections first",
-      "text": "Join our list for new arrivals, Eid and Ramadan collections and restock alerts.",
-      "button": "Join the list"
+      "title": "Find your next favourite piece",
+      "text": "Browse new arrivals and occasion wear, and ask for an email when a sold-out size is back.",
+      "button": "Shop the collection"
     },
     "photo_tip": "Photograph each piece on a model in full length with natural light, plus close-ups of the fabric, embroidery and sleeve details.",
     "mobbin": null
@@ -318,8 +318,8 @@
     ],
     "cta": {
       "title": "Never miss a drop",
-      "text": "Get early access, drop dates and restock alerts straight to your inbox.",
-      "button": "Get early access"
+      "text": "Pre-order the next release, and tap Email me when it is back on anything that sells out.",
+      "button": "Shop the drop"
     },
     "photo_tip": "Shoot pieces on models outdoors with strong light and contrast, plus flat lays on a dark background showing the print up close.",
     "mobbin": "https://mobbin.com/screens/ba0cc5cf-fca6-4f2b-a7fe-210de23462b6"
@@ -383,8 +383,8 @@
     ],
     "cta": {
       "title": "Treat yourself or someone special",
-      "text": "Join our list for new collections, fit tips and members-only offers.",
-      "button": "Join the list"
+      "text": "Save the sets you love, and ask to be emailed when your size is back in stock.",
+      "button": "Shop now"
     },
     "photo_tip": "Photograph pieces on a model and laid flat on a soft plain background, with close-ups of lace, straps and fabric texture.",
     "mobbin": null
@@ -448,8 +448,8 @@
     ],
     "cta": {
       "title": "Ready for your next workout?",
-      "text": "Join our list for new colours, restocks and members-only offers.",
-      "button": "Join the list"
+      "text": "Find your fit, save your favourites, and get an email when a sold-out colour is back.",
+      "button": "Shop activewear"
     },
     "photo_tip": "Shoot pieces on models mid-movement in bright light, plus flat lays showing pockets, waistbands and fabric up close.",
     "mobbin": null
@@ -512,9 +512,9 @@
       }
     ],
     "cta": {
-      "title": "Hear about new pairs first",
-      "text": "Join our list for new arrivals, restocks in your size and members-only offers.",
-      "button": "Join the list"
+      "title": "Find your next pair",
+      "text": "Save the pairs you love, and tap Email me when it is back to hear when your size returns.",
+      "button": "Shop shoes"
     },
     "photo_tip": "Photograph each pair from the side, front, back and sole on a clean white background, plus one photo on foot.",
     "mobbin": null
@@ -707,9 +707,9 @@
       }
     ],
     "cta": {
-      "title": "Hear about limited editions first",
-      "text": "Join our list for new releases, limited runs and restock alerts.",
-      "button": "Join the list"
+      "title": "Find the watch for you",
+      "text": "Save the pieces you like, and pre-order limited editions before they are gone.",
+      "button": "Shop watches"
     },
     "photo_tip": "Photograph each watch face-on, at an angle and from the back on a plain background, with one wrist shot and a close-up of the dial.",
     "mobbin": null
@@ -902,8 +902,8 @@
     ],
     "cta": {
       "title": "New finds every week",
-      "text": "Join our list to hear when fresh stock lands, before it hits the shop.",
-      "button": "Get first look"
+      "text": "Every piece is one of a kind, so save the ones you love and check back often.",
+      "button": "Shop new finds"
     },
     "photo_tip": "Photograph each item front and back on a hanger or mannequin in daylight, with close-ups of labels, fabric and any wear.",
     "mobbin": null
@@ -1097,8 +1097,8 @@
     ],
     "cta": {
       "title": "Holiday coming up?",
-      "text": "Join our list for new prints, restocks and members-only offers before the season starts.",
-      "button": "Join the list"
+      "text": "Shop new prints now, and ask for an email when a sold-out size is back.",
+      "button": "Shop swimwear"
     },
     "photo_tip": "Photograph swimwear on models in bright natural light, plus flat lays on a plain background showing front, back and straps.",
     "mobbin": null
@@ -1238,9 +1238,9 @@
       }
     ],
     "cta": {
-      "title": "Hear about new shades first",
-      "text": "Join our list for new launches, restocks of your favourites and members-only offers.",
-      "button": "Join the list"
+      "title": "Find your new favourite shade",
+      "text": "Browse every shade, save the ones you love, and tap Email me when it is back on any sold-out colour.",
+      "button": "Shop makeup"
     },
     "photo_tip": "Photograph each product closed and open on a clean background, and add swatches on several skin tones in natural light.",
     "mobbin": null
@@ -1583,8 +1583,8 @@
     ],
     "cta": {
       "title": "New shades every season",
-      "text": "Join our list to hear about new colours, limited collections and members-only offers.",
-      "button": "Join the list"
+      "text": "Save the colours you love, and ask for an email when a sold-out shade is back.",
+      "button": "Shop nails"
     },
     "photo_tip": "Photograph bottles on a plain background and add swatches painted on real nails in natural daylight.",
     "mobbin": null

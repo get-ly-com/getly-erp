@@ -4,21 +4,70 @@
     "name": "Natural and organic beauty",
     "group": "Beauty",
     "theme": "luxury-quiet-sage-florist",
-    "buy": { "subscribe": { "discount": 10, "every": ["month:1", "month:2", "month:3"] }, "preorder": false, "tip": "Cleansers, creams and body care run out on a steady rhythm, so a refill plan keeps regulars topped up without them having to remember." },
-    "collections": ["Face care", "Body care", "Hair care", "Gentle for sensitive skin", "Refills", "Gift sets"],
-    "hero": { "title": "Simple skincare made with care", "text": "Gentle, thoughtfully made beauty with ingredients you can read and pronounce. Find your new everyday favourites.", "button": "Shop skincare" },
-    "trust": ["Full ingredient list on every product", "Never tested on animals", "Kind, low-waste packaging", "Friendly help choosing products"],
+    "buy": {
+      "subscribe": {
+        "discount": 10,
+        "every": [
+          "month:1",
+          "month:2",
+          "month:3"
+        ]
+      },
+      "preorder": false,
+      "tip": "Cleansers, creams and body care run out on a steady rhythm, so a refill plan keeps regulars topped up without them having to remember."
+    },
+    "collections": [
+      "Face care",
+      "Body care",
+      "Hair care",
+      "Gentle for sensitive skin",
+      "Refills",
+      "Gift sets"
+    ],
+    "hero": {
+      "title": "Simple skincare made with care",
+      "text": "Gentle, thoughtfully made beauty with ingredients you can read and pronounce. Find your new everyday favourites.",
+      "button": "Shop skincare"
+    },
+    "trust": [
+      "Full ingredient list on every product",
+      "Never tested on animals",
+      "Kind, low-waste packaging",
+      "Friendly help choosing products"
+    ],
     "features": [
-      { "title": "Ingredients you can read", "text": "Every product page lists exactly what is inside, so you can choose with confidence." },
-      { "title": "Refill and save", "text": "Set up a refill plan for the products you use daily and never run out." },
-      { "title": "Not sure where to start?", "text": "Tell us about your skin and we will happily suggest a simple routine." }
+      {
+        "title": "Ingredients you can read",
+        "text": "Every product page lists exactly what is inside, so you can choose with confidence."
+      },
+      {
+        "title": "Refill and save",
+        "text": "Set up a refill plan for the products you use daily and never run out."
+      },
+      {
+        "title": "Not sure where to start?",
+        "text": "Tell us about your skin and we will happily suggest a simple routine."
+      }
     ],
     "faq": [
-      { "q": "Are your products suitable for sensitive skin?", "a": "Many of our products are made with sensitive skin in mind. Check the full ingredient list on each page, and try a small patch test first if you are unsure." },
-      { "q": "How long do natural products last once opened?", "a": "Each product shows its period after opening on the label. Store them somewhere cool and dry, away from direct sunlight, to keep them at their best." },
-      { "q": "Can I change or cancel my refill plan?", "a": "Cancel any time from the link on your order confirmation. To change or skip a delivery, just message us." }
+      {
+        "q": "Are your products suitable for sensitive skin?",
+        "a": "Many of our products are made with sensitive skin in mind. Check the full ingredient list on each page, and try a small patch test first if you are unsure."
+      },
+      {
+        "q": "How long do natural products last once opened?",
+        "a": "Each product shows its period after opening on the label. Store them somewhere cool and dry, away from direct sunlight, to keep them at their best."
+      },
+      {
+        "q": "Can I change or cancel my refill plan?",
+        "a": "Cancel any time from the link on your order confirmation. To change or skip a delivery, just message us."
+      }
     ],
-    "cta": { "title": "Build your simple routine", "text": "Pick a cleanser, a moisturiser and one treat. Your skin will thank you for keeping things simple.", "button": "Start shopping" },
+    "cta": {
+      "title": "Build your simple routine",
+      "text": "Pick a cleanser, a moisturiser and one treat. Your skin will thank you for keeping things simple.",
+      "button": "Start shopping"
+    },
     "photo_tip": "Shoot products on natural textures like linen, wood or stone in soft daylight, and add a close-up of the texture on a fingertip.",
     "mobbin": "https://mobbin.com/screens/f55b5ee3-2bf9-4578-85d2-252371536bd1"
   },
@@ -27,21 +76,69 @@
     "name": "Beauty tools and devices",
     "group": "Beauty",
     "theme": "tech-showcase-ink-paper",
-    "buy": { "subscribe": { "discount": 10, "every": ["month:2", "month:3"] }, "preorder": true, "tip": "The device is a one-off buy, but brush heads, pads and serums are natural refills, and new devices often sell well on pre-order." },
-    "collections": ["Hair stylers", "Skin devices", "Brushes and sponges", "Replacement heads", "Travel size", "Gift ideas"],
-    "hero": { "title": "Salon results, from home", "text": "Styling tools, skin devices and the small helpers that make your routine quicker and easier. Explained simply, backed by real support.", "button": "Shop tools" },
-    "trust": ["Clear how-to guide with every tool", "Warranty on all devices", "Replacement parts kept in stock", "Real people to answer questions"],
+    "buy": {
+      "subscribe": {
+        "discount": 10,
+        "every": [
+          "month:2",
+          "month:3"
+        ]
+      },
+      "preorder": true,
+      "tip": "The device is a one-off buy, but brush heads, pads and serums are natural refills, and new devices often sell well on pre-order."
+    },
+    "collections": [
+      "Hair stylers",
+      "Skin devices",
+      "Brushes and sponges",
+      "Replacement heads",
+      "Travel size",
+      "Gift ideas"
+    ],
+    "hero": {
+      "title": "Salon results, from home",
+      "text": "Styling tools, skin devices and the small helpers that make your routine quicker and easier. Explained simply, backed by real support.",
+      "button": "Shop tools"
+    },
+    "trust": [
+      "Clear how-to guide with every tool",
+      "Warranty on all devices",
+      "Replacement parts kept in stock",
+      "Real people to answer questions"
+    ],
     "features": [
-      { "title": "Easy to get started", "text": "Each device comes with simple steps so you get good results from the very first use." },
-      { "title": "Refills on repeat", "text": "Set replacement heads and pads to arrive on a schedule that suits your routine." },
-      { "title": "Help after you buy", "text": "Questions about settings or care? Message us and we will walk you through it." }
+      {
+        "title": "Easy to get started",
+        "text": "Each device comes with simple steps so you get good results from the very first use."
+      },
+      {
+        "title": "Refills on repeat",
+        "text": "Set replacement heads and pads to arrive on a schedule that suits your routine."
+      },
+      {
+        "title": "Help after you buy",
+        "text": "Questions about settings or care? Message us and we will walk you through it."
+      }
     ],
     "faq": [
-      { "q": "Will this work with my hair or skin type?", "a": "Each product page explains who the tool suits best. If you are unsure, send us a message describing your hair or skin and we will point you to the right one." },
-      { "q": "Does it come with a warranty?", "a": "Yes, every electrical device comes with a warranty. Keep your order confirmation and contact us if anything stops working as it should." },
-      { "q": "Will the plug work in my country?", "a": "Each listing shows the plug type and voltage. Check this before ordering, or ask us and we will confirm for you." }
+      {
+        "q": "Will this work with my hair or skin type?",
+        "a": "Each product page explains who the tool suits best. If you are unsure, send us a message describing your hair or skin and we will point you to the right one."
+      },
+      {
+        "q": "Does it come with a warranty?",
+        "a": "Yes, every electrical device comes with a warranty. Keep your order confirmation and contact us if anything stops working as it should."
+      },
+      {
+        "q": "Will the plug work in my country?",
+        "a": "Each listing shows the plug type and voltage. Check this before ordering, or ask us and we will confirm for you."
+      }
     ],
-    "cta": { "title": "Upgrade your routine", "text": "Find the tool that saves you time every morning, plus the refills to keep it working like new.", "button": "Find my tool" },
+    "cta": {
+      "title": "Upgrade your routine",
+      "text": "Find the tool that saves you time every morning, plus the refills to keep it working like new.",
+      "button": "Find my tool"
+    },
     "photo_tip": "Photograph each tool on a clean plain background from several angles, then add one shot of it in a hand to show its real size.",
     "mobbin": "https://mobbin.com/screens/b0ec412f-4459-4ed9-9dc2-03a26b9eb9c7"
   },
@@ -50,21 +147,69 @@
     "name": "Korean and Asian beauty",
     "group": "Beauty",
     "theme": "swatch-grid-cookie-pink",
-    "buy": { "subscribe": { "discount": 10, "every": ["month:1", "month:2"] }, "preorder": true, "tip": "Sheet masks, toners and sunscreen are used up fast, so refills suit them, while new imported launches often sell best on pre-order." },
-    "collections": ["Cleansers", "Toners and essences", "Serums", "Sheet masks", "Sun care", "Routine sets"],
-    "hero": { "title": "Your glow starts here", "text": "Much-loved skincare and makeup from Korea and across Asia, picked for gentle care and real everyday results.", "button": "Shop the glow" },
-    "trust": ["Genuine products from trusted sources", "Ingredient details on every page", "Carefully packed to arrive safely", "Help building your routine"],
+    "buy": {
+      "subscribe": {
+        "discount": 10,
+        "every": [
+          "month:1",
+          "month:2"
+        ]
+      },
+      "preorder": true,
+      "tip": "Sheet masks, toners and sunscreen are used up fast, so refills suit them, while new imported launches often sell best on pre-order."
+    },
+    "collections": [
+      "Cleansers",
+      "Toners and essences",
+      "Serums",
+      "Sheet masks",
+      "Sun care",
+      "Routine sets"
+    ],
+    "hero": {
+      "title": "Your glow starts here",
+      "text": "Much-loved skincare and makeup from Korea and across Asia, picked for gentle care and real everyday results.",
+      "button": "Shop the glow"
+    },
+    "trust": [
+      "Genuine products from trusted sources",
+      "Ingredient details on every page",
+      "Carefully packed to arrive safely",
+      "Help building your routine"
+    ],
     "features": [
-      { "title": "Routines made easy", "text": "Not sure about double cleansing or which step comes first? Our routine sets do the thinking for you." },
-      { "title": "New arrivals first", "text": "Pre-order fresh launches so you are first in line when they land." },
-      { "title": "Mask night, every week", "text": "Add sheet masks to a refill plan and keep your self-care night stocked." }
+      {
+        "title": "Routines made easy",
+        "text": "Not sure about double cleansing or which step comes first? Our routine sets do the thinking for you."
+      },
+      {
+        "title": "New arrivals first",
+        "text": "Pre-order fresh launches so you are first in line when they land."
+      },
+      {
+        "title": "Mask night, every week",
+        "text": "Add sheet masks to a refill plan and keep your self-care night stocked."
+      }
     ],
     "faq": [
-      { "q": "Are your products genuine?", "a": "We buy only from trusted suppliers and authorised sources. If you ever have a question about a product, get in touch and we will happily share where it came from." },
-      { "q": "What order should I use my skincare in?", "a": "A simple rule is thinnest to thickest: cleanser, toner, essence, serum, moisturiser, then sunscreen in the morning. Each product page shows where it fits." },
-      { "q": "Is the packaging in English?", "a": "Some products come in their original packaging. We add the key details and directions in English on each product page." }
+      {
+        "q": "Are your products genuine?",
+        "a": "We buy only from trusted suppliers and authorised sources. If you ever have a question about a product, get in touch and we will happily share where it came from."
+      },
+      {
+        "q": "What order should I use my skincare in?",
+        "a": "A simple rule is thinnest to thickest: cleanser, toner, essence, serum, moisturiser, then sunscreen in the morning. Each product page shows where it fits."
+      },
+      {
+        "q": "Is the packaging in English?",
+        "a": "Some products come in their original packaging. We add the key details and directions in English on each product page."
+      }
     ],
-    "cta": { "title": "Find your perfect routine", "text": "Start with a set made for your skin type and build from there, one step at a time.", "button": "Shop routine sets" },
+    "cta": {
+      "title": "Find your perfect routine",
+      "text": "Start with a set made for your skin type and build from there, one step at a time.",
+      "button": "Shop routine sets"
+    },
     "photo_tip": "Line products up by routine step on a soft pastel background, and add a close-up swatch showing the texture and colour.",
     "mobbin": null
   },
@@ -73,21 +218,70 @@
     "name": "Coffee roaster",
     "group": "Food and drink",
     "theme": "zine-mono-cream-rust",
-    "buy": { "subscribe": { "discount": 10, "every": ["week:2", "week:4", "month:1"] }, "preorder": true, "tip": "Coffee is a daily habit, so a bean subscription is the heart of the shop, and limited single-origin lots work well as pre-orders." },
-    "collections": ["House blends", "Single origin", "Espresso", "Decaf", "Brewing gear", "Gift boxes"],
-    "hero": { "title": "Freshly roasted, sent to your door", "text": "Small-batch coffee roasted with care. Choose whole beans or ground for your brewer, and never run out with a coffee plan.", "button": "Shop coffee" },
-    "trust": ["Roasted in small batches", "Whole bean or ground to order", "Roast date on every bag", "Cancel your plan anytime"],
+    "buy": {
+      "subscribe": {
+        "discount": 10,
+        "every": [
+          "week:2",
+          "week:4",
+          "month:1"
+        ]
+      },
+      "preorder": true,
+      "tip": "Coffee is a daily habit, so a bean subscription is the heart of the shop, and limited single-origin lots work well as pre-orders."
+    },
+    "collections": [
+      "House blends",
+      "Single origin",
+      "Espresso",
+      "Decaf",
+      "Brewing gear",
+      "Gift boxes"
+    ],
+    "hero": {
+      "title": "Freshly roasted, sent to your door",
+      "text": "Small-batch coffee roasted with care. Choose whole beans or ground for your brewer, and never run out with a coffee plan.",
+      "button": "Shop coffee"
+    },
+    "trust": [
+      "Roasted in small batches",
+      "Whole bean or ground to order",
+      "Roast date on every bag",
+      "Cancel your plan anytime"
+    ],
     "features": [
-      { "title": "Ground for your brewer", "text": "Tell us how you brew, from cafetiere to espresso, and we will grind to suit." },
-      { "title": "Your coffee, on repeat", "text": "Pick how often it arrives and save on every bag with a coffee plan." },
-      { "title": "Limited lots", "text": "Pre-order small seasonal lots before they sell out." }
+      {
+        "title": "Ground for your brewer",
+        "text": "Tell us how you brew, from cafetiere to espresso, and we will grind to suit."
+      },
+      {
+        "title": "Your coffee, on repeat",
+        "text": "Pick how often it arrives and save on every bag with a coffee plan."
+      },
+      {
+        "title": "Limited lots",
+        "text": "Pre-order small seasonal lots before they sell out."
+      }
     ],
     "faq": [
-      { "q": "Should I buy whole beans or ground coffee?", "a": "Whole beans stay fresh longest if you have a grinder. If not, tell us your brew method in the note at checkout and we will grind it to suit." },
-      { "q": "How should I store my coffee?", "a": "Keep it in the sealed bag or an airtight jar, somewhere cool and dark. Avoid the fridge, as moisture and smells can affect the flavour." },
-      { "q": "Can I change my coffee plan?", "a": "Yes. Cancel any time from the link on your order confirmation, or message us to change your coffee or skip a delivery." }
+      {
+        "q": "Should I buy whole beans or ground coffee?",
+        "a": "Whole beans stay fresh longest if you have a grinder. If not, tell us your brew method in the note at checkout and we will grind it to suit."
+      },
+      {
+        "q": "How should I store my coffee?",
+        "a": "Keep it in the sealed bag or an airtight jar, somewhere cool and dark. Avoid the fridge, as moisture and smells can affect the flavour."
+      },
+      {
+        "q": "Can I change my coffee plan?",
+        "a": "Yes. Cancel any time from the link on your order confirmation, or message us to change your coffee or skip a delivery."
+      }
     ],
-    "cta": { "title": "Never run out of good coffee", "text": "Choose your coffee, choose how often, and we will roast and send it on your schedule.", "button": "Start a plan" },
+    "cta": {
+      "title": "Never run out of good coffee",
+      "text": "Choose your coffee, choose how often, and we will roast and send it on your schedule.",
+      "button": "Start a plan"
+    },
     "photo_tip": "Shoot bags in warm side light with a scoop of beans spilling out, and add a cup of the brewed coffee for colour and mood.",
     "mobbin": "https://mobbin.com/screens/b0ec412f-4459-4ed9-9dc2-03a26b9eb9c7"
   },
@@ -96,21 +290,69 @@
     "name": "Tea",
     "group": "Food and drink",
     "theme": "gallery-scroll-sage-florist",
-    "buy": { "subscribe": { "discount": 10, "every": ["month:1", "month:2"] }, "preorder": false, "tip": "Tea drinkers reorder their favourites, so a monthly refill fits well, and gift sets sell strongly around holidays." },
-    "collections": ["Black tea", "Green tea", "Herbal blends", "Loose leaf", "Teaware", "Gift sets"],
-    "hero": { "title": "A better cup, every day", "text": "Loose leaf and bagged teas chosen for flavour, from bold breakfast blends to calming evening brews.", "button": "Shop tea" },
-    "trust": ["Packed fresh in resealable pouches", "Brewing guide on every pack", "Loose leaf and bags available", "Lovely gift wrapping on request"],
+    "buy": {
+      "subscribe": {
+        "discount": 10,
+        "every": [
+          "month:1",
+          "month:2"
+        ]
+      },
+      "preorder": false,
+      "tip": "Tea drinkers reorder their favourites, so a monthly refill fits well, and gift sets sell strongly around holidays."
+    },
+    "collections": [
+      "Black tea",
+      "Green tea",
+      "Herbal blends",
+      "Loose leaf",
+      "Teaware",
+      "Gift sets"
+    ],
+    "hero": {
+      "title": "A better cup, every day",
+      "text": "Loose leaf and bagged teas chosen for flavour, from bold breakfast blends to calming evening brews.",
+      "button": "Shop tea"
+    },
+    "trust": [
+      "Packed fresh in resealable pouches",
+      "Brewing guide on every pack",
+      "Loose leaf and bags available",
+      "Lovely gift wrapping on request"
+    ],
     "features": [
-      { "title": "Brew it right", "text": "Each tea comes with simple steps on water temperature and steeping time." },
-      { "title": "Your favourites on refill", "text": "Set your go-to tea to arrive monthly and save each time." },
-      { "title": "Gifts for tea lovers", "text": "Sampler sets and teaware that make a thoughtful present." }
+      {
+        "title": "Brew it right",
+        "text": "Each tea comes with simple steps on water temperature and steeping time."
+      },
+      {
+        "title": "Your favourites on refill",
+        "text": "Set your go-to tea to arrive monthly and save each time."
+      },
+      {
+        "title": "Gifts for tea lovers",
+        "text": "Sampler sets and teaware that make a thoughtful present."
+      }
     ],
     "faq": [
-      { "q": "How much loose leaf tea should I use per cup?", "a": "A good starting point is one teaspoon per cup. Each tea page has its own guide, and you can adjust to taste." },
-      { "q": "Do your herbal teas contain caffeine?", "a": "Most herbal blends are naturally caffeine free. Each product page states clearly whether a tea contains caffeine." },
-      { "q": "How long does tea stay fresh?", "a": "Kept sealed in a cool, dry, dark place, tea keeps its flavour for many months. The best before date is printed on every pack." }
+      {
+        "q": "How much loose leaf tea should I use per cup?",
+        "a": "A good starting point is one teaspoon per cup. Each tea page has its own guide, and you can adjust to taste."
+      },
+      {
+        "q": "Do your herbal teas contain caffeine?",
+        "a": "Most herbal blends are naturally caffeine free. Each product page states clearly whether a tea contains caffeine."
+      },
+      {
+        "q": "How long does tea stay fresh?",
+        "a": "Kept sealed in a cool, dry, dark place, tea keeps its flavour for many months. The best before date is printed on every pack."
+      }
     ],
-    "cta": { "title": "Find your new favourite tea", "text": "Try a sampler set and discover the flavours you love before choosing a full pouch.", "button": "Try a sampler" },
+    "cta": {
+      "title": "Find your new favourite tea",
+      "text": "Try a sampler set and discover the flavours you love before choosing a full pouch.",
+      "button": "Try a sampler"
+    },
     "photo_tip": "Show the dry leaves in a small dish beside the pack and a clear glass of brewed tea, so shoppers see the colour of the cup.",
     "mobbin": null
   },
@@ -119,21 +361,69 @@
     "name": "Bakery",
     "group": "Food and drink",
     "theme": "menu-rows-cream-rust",
-    "buy": { "subscribe": { "discount": 5, "every": ["week:1", "week:2"] }, "preorder": true, "tip": "Bread is bought weekly, so a regular loaf order suits, and pre-orders let you bake the right amount for busy days and limited bakes." },
-    "collections": ["Bread", "Pastries", "Cakes and tarts", "Cookies", "Weekend specials", "Party boxes"],
-    "hero": { "title": "Baked fresh, made with love", "text": "Bread, pastries and treats baked by hand. Order ahead for pickup or delivery and get first pick of today's bake.", "button": "Order now" },
-    "trust": ["Baked fresh in small batches", "Allergen details on every item", "Order ahead, skip the queue", "Collection or local delivery"],
+    "buy": {
+      "subscribe": {
+        "discount": 5,
+        "every": [
+          "week:1",
+          "week:2"
+        ]
+      },
+      "preorder": true,
+      "tip": "Bread is bought weekly, so a regular loaf order suits, and pre-orders let you bake the right amount for busy days and limited bakes."
+    },
+    "collections": [
+      "Bread",
+      "Pastries",
+      "Cakes and tarts",
+      "Cookies",
+      "Weekend specials",
+      "Party boxes"
+    ],
+    "hero": {
+      "title": "Baked fresh, made with love",
+      "text": "Bread, pastries and treats baked by hand. Order ahead for pickup or delivery and get first pick of today's bake.",
+      "button": "Order now"
+    },
+    "trust": [
+      "Baked fresh in small batches",
+      "Allergen details on every item",
+      "Order ahead, skip the queue",
+      "Collection or local delivery"
+    ],
     "features": [
-      { "title": "Reserve your loaf", "text": "Pre-order popular bakes and limited specials so they are waiting for you." },
-      { "title": "Weekly bread, sorted", "text": "Set up a regular order for your favourite loaf and pick it up each week." },
-      { "title": "Boxes for gatherings", "text": "Pastry and cookie boxes for meetings, parties and family visits." }
+      {
+        "title": "Reserve your loaf",
+        "text": "Pre-order popular bakes and limited specials so they are waiting for you."
+      },
+      {
+        "title": "Weekly bread, sorted",
+        "text": "Set up a regular order for your favourite loaf and pick it up each week."
+      },
+      {
+        "title": "Boxes for gatherings",
+        "text": "Pastry and cookie boxes for meetings, parties and family visits."
+      }
     ],
     "faq": [
-      { "q": "How far ahead should I order?", "a": "Everyday bakes can often be ordered for the next day. For large boxes and celebration orders, please order as early as you can so we can plan the bake." },
-      { "q": "Do you list allergens?", "a": "Yes. Every item shows its allergens. Our kitchen handles common allergens like wheat, milk, eggs and nuts, so we cannot promise any item is completely free of traces." },
-      { "q": "How do I keep bread fresh?", "a": "Keep it in a paper or cloth bag at room temperature for a day or two. For longer, slice and freeze, then toast straight from frozen." }
+      {
+        "q": "How far ahead should I order?",
+        "a": "Everyday bakes can often be ordered for the next day. For large boxes and celebration orders, please order as early as you can so we can plan the bake."
+      },
+      {
+        "q": "Do you list allergens?",
+        "a": "Yes. Every item shows its allergens. Our kitchen handles common allergens like wheat, milk, eggs and nuts, so we cannot promise any item is completely free of traces."
+      },
+      {
+        "q": "How do I keep bread fresh?",
+        "a": "Keep it in a paper or cloth bag at room temperature for a day or two. For longer, slice and freeze, then toast straight from frozen."
+      }
     ],
-    "cta": { "title": "Tomorrow's bake, reserved", "text": "Order ahead and your bread and pastries will be ready and waiting when you arrive.", "button": "Order ahead" },
+    "cta": {
+      "title": "Tomorrow's bake, reserved",
+      "text": "Order ahead and your bread and pastries will be ready and waiting when you arrive.",
+      "button": "Order ahead"
+    },
     "photo_tip": "Photograph bakes in warm morning light on a wooden board, with a cut loaf showing the crumb inside.",
     "mobbin": "https://mobbin.com/screens/f64c026e-cadf-4f4d-a6c1-5bf4286c462c"
   },
@@ -142,21 +432,68 @@
     "name": "Chocolate and sweets",
     "group": "Food and drink",
     "theme": "gift-soft-champagne",
-    "buy": { "subscribe": { "discount": 10, "every": ["month:1"] }, "preorder": true, "tip": "Gifting drives most sales, so gift messages and pre-orders for holidays matter most, with a monthly treat box for regulars." },
-    "collections": ["Chocolate bars", "Truffles and pralines", "Gift boxes", "Sweets and candy", "Seasonal treats", "Dairy free"],
-    "hero": { "title": "Little moments of sweetness", "text": "Handmade chocolates and sweets for treating yourself or someone special. Add a gift note and we will wrap it beautifully.", "button": "Shop treats" },
-    "trust": ["Carefully packed to arrive perfect", "Free gift note with every order", "Ingredients and allergens listed", "Made in small batches"],
+    "buy": {
+      "subscribe": {
+        "discount": 10,
+        "every": [
+          "month:1"
+        ]
+      },
+      "preorder": true,
+      "tip": "Gifting drives most sales, so gift messages and pre-orders for holidays matter most, with a monthly treat box for regulars."
+    },
+    "collections": [
+      "Chocolate bars",
+      "Truffles and pralines",
+      "Gift boxes",
+      "Sweets and candy",
+      "Seasonal treats",
+      "Dairy free"
+    ],
+    "hero": {
+      "title": "Little moments of sweetness",
+      "text": "Handmade chocolates and sweets for treating yourself or someone special. Add a gift note and we will wrap it beautifully.",
+      "button": "Shop treats"
+    },
+    "trust": [
+      "Carefully packed to arrive perfect",
+      "Free gift note with every order",
+      "Ingredients and allergens listed",
+      "Made in small batches"
+    ],
     "features": [
-      { "title": "Ready to give", "text": "Every box can be gift wrapped with your own handwritten style message." },
-      { "title": "Holiday pre-orders", "text": "Reserve seasonal boxes early so you are never left without a gift." },
-      { "title": "Monthly treat box", "text": "A new selection to enjoy each month, chosen by our makers." }
+      {
+        "title": "Ready to give",
+        "text": "Every box can be gift wrapped with your own handwritten style message."
+      },
+      {
+        "title": "Holiday pre-orders",
+        "text": "Reserve seasonal boxes early so you are never left without a gift."
+      },
+      {
+        "title": "Monthly treat box",
+        "text": "A new selection to enjoy each month, chosen by our makers."
+      }
     ],
     "faq": [
-      { "q": "Will chocolate melt in delivery?", "a": "We pack chocolate carefully and take extra care in warm weather. On hot days, please bring your parcel inside and store it somewhere cool as soon as it arrives." },
-      { "q": "Can I send it straight to someone as a gift?", "a": "Yes. Add their address at checkout, put your gift message in the note, and we will leave prices out of the parcel." },
-      { "q": "Do you have dairy free or nut free options?", "a": "We have a dairy free range, and every product lists its allergens. Our kitchen handles nuts and milk, so traces may be present." }
+      {
+        "q": "Will chocolate melt in delivery?",
+        "a": "We pack chocolate carefully and take extra care in warm weather. On hot days, please bring your parcel inside and store it somewhere cool as soon as it arrives."
+      },
+      {
+        "q": "Can I send it straight to someone as a gift?",
+        "a": "Yes. Add their address at checkout, put your gift message in the note, and we will leave prices out of the parcel."
+      },
+      {
+        "q": "Do you have dairy free or nut free options?",
+        "a": "We have a dairy free range, and every product lists its allergens. Our kitchen handles nuts and milk, so traces may be present."
+      }
     ],
-    "cta": { "title": "Send a sweet surprise", "text": "Choose a box, add your note, and let us do the wrapping. Happiness, delivered.", "button": "Send a gift" },
+    "cta": {
+      "title": "Send a sweet surprise",
+      "text": "Choose a box, add your note, and let us do the wrapping. Happiness, delivered.",
+      "button": "Send a gift"
+    },
     "photo_tip": "Shoot chocolates on a dark or soft neutral surface with one piece broken or bitten to show the filling, keeping lighting cool so nothing looks melted.",
     "mobbin": null
   },
@@ -165,21 +502,70 @@
     "name": "Dates, nuts and dried fruit",
     "group": "Food and drink",
     "theme": "lookbook-tiles-gold-noir",
-    "buy": { "subscribe": { "discount": 10, "every": ["week:4", "month:1", "month:2"] }, "preorder": true, "tip": "Everyday snacking suits a monthly refill, while gift boxes for festive seasons sell well on pre-order." },
-    "collections": ["Premium dates", "Roasted nuts", "Dried fruit", "Stuffed dates", "Gift boxes", "Bulk packs"],
-    "hero": { "title": "Nature's sweetest snacks", "text": "Soft, rich dates, freshly roasted nuts and sun-dried fruit, packed fresh for snacking, sharing and gifting.", "button": "Shop now" },
-    "trust": ["Packed fresh for every order", "Carefully selected quality", "Elegant gift boxes available", "Allergen information clearly shown"],
+    "buy": {
+      "subscribe": {
+        "discount": 10,
+        "every": [
+          "week:4",
+          "month:1",
+          "month:2"
+        ]
+      },
+      "preorder": true,
+      "tip": "Everyday snacking suits a monthly refill, while gift boxes for festive seasons sell well on pre-order."
+    },
+    "collections": [
+      "Premium dates",
+      "Roasted nuts",
+      "Dried fruit",
+      "Stuffed dates",
+      "Gift boxes",
+      "Bulk packs"
+    ],
+    "hero": {
+      "title": "Nature's sweetest snacks",
+      "text": "Soft, rich dates, freshly roasted nuts and sun-dried fruit, packed fresh for snacking, sharing and gifting.",
+      "button": "Shop now"
+    },
+    "trust": [
+      "Packed fresh for every order",
+      "Carefully selected quality",
+      "Elegant gift boxes available",
+      "Allergen information clearly shown"
+    ],
     "features": [
-      { "title": "Gift boxes for every occasion", "text": "Beautifully presented boxes for festivals, guests and corporate gifting." },
-      { "title": "Snack refills", "text": "Keep your favourite mix stocked with a regular delivery." },
-      { "title": "Bulk and save", "text": "Larger packs for families, offices and events." }
+      {
+        "title": "Gift boxes for every occasion",
+        "text": "Beautifully presented boxes for festivals, guests and corporate gifting."
+      },
+      {
+        "title": "Snack refills",
+        "text": "Keep your favourite mix stocked with a regular delivery."
+      },
+      {
+        "title": "Bulk and save",
+        "text": "Larger packs for families, offices and events."
+      }
     ],
     "faq": [
-      { "q": "How should I store dates and nuts?", "a": "Keep them in an airtight container in a cool, dry place. For longer freshness, dates and nuts can be kept in the fridge." },
-      { "q": "What is the difference between your date varieties?", "a": "Each variety has its own texture and sweetness, from soft and caramel-like to firmer and lighter. Every product page describes the taste to help you choose." },
-      { "q": "Can you prepare large gift orders?", "a": "Yes. Contact us with the number of boxes and your date, and we will help you plan corporate or event gifting." }
+      {
+        "q": "How should I store dates and nuts?",
+        "a": "Keep them in an airtight container in a cool, dry place. For longer freshness, dates and nuts can be kept in the fridge."
+      },
+      {
+        "q": "What is the difference between your date varieties?",
+        "a": "Each variety has its own texture and sweetness, from soft and caramel-like to firmer and lighter. Every product page describes the taste to help you choose."
+      },
+      {
+        "q": "Can you prepare large gift orders?",
+        "a": "Yes. Contact us with the number of boxes and your date, and we will help you plan corporate or event gifting."
+      }
     ],
-    "cta": { "title": "Share something special", "text": "Pick a gift box for someone you love, or a snack pack to keep for yourself.", "button": "Shop gift boxes" },
+    "cta": {
+      "title": "Share something special",
+      "text": "Pick a gift box for someone you love, or a snack pack to keep for yourself.",
+      "button": "Shop gift boxes"
+    },
     "photo_tip": "Arrange dates and nuts in a shallow bowl or open gift box under warm light, and include a close-up showing their glossy texture.",
     "mobbin": null
   },
@@ -188,21 +574,69 @@
     "name": "Spices and seasonings",
     "group": "Food and drink",
     "theme": "market-editorial-tomato-market",
-    "buy": { "subscribe": { "discount": 10, "every": ["month:2", "month:3"] }, "preorder": false, "tip": "Cooks reorder their staples every couple of months, so a refill plan for pouches works well, and starter sets make good gifts." },
-    "collections": ["Whole spices", "Ground spices", "Spice blends", "Chilli and heat", "Refill pouches", "Gift sets"],
-    "hero": { "title": "Bring big flavour to your kitchen", "text": "Fresh, fragrant spices and blends that make everyday cooking taste amazing. Jars to start, pouches to refill.", "button": "Shop spices" },
-    "trust": ["Packed fresh in small batches", "Recipe ideas with every blend", "Refill pouches to cut waste", "Full ingredient lists shown"],
+    "buy": {
+      "subscribe": {
+        "discount": 10,
+        "every": [
+          "month:2",
+          "month:3"
+        ]
+      },
+      "preorder": false,
+      "tip": "Cooks reorder their staples every couple of months, so a refill plan for pouches works well, and starter sets make good gifts."
+    },
+    "collections": [
+      "Whole spices",
+      "Ground spices",
+      "Spice blends",
+      "Chilli and heat",
+      "Refill pouches",
+      "Gift sets"
+    ],
+    "hero": {
+      "title": "Bring big flavour to your kitchen",
+      "text": "Fresh, fragrant spices and blends that make everyday cooking taste amazing. Jars to start, pouches to refill.",
+      "button": "Shop spices"
+    },
+    "trust": [
+      "Packed fresh in small batches",
+      "Recipe ideas with every blend",
+      "Refill pouches to cut waste",
+      "Full ingredient lists shown"
+    ],
     "features": [
-      { "title": "Blends made easy", "text": "Ready-mixed blends that take the guesswork out of a great curry, rub or stew." },
-      { "title": "Refill, do not rebuy", "text": "Buy the jar once, then top up with pouches on a schedule that suits you." },
-      { "title": "Cook something new", "text": "Simple recipe ideas with every blend to inspire your next meal." }
+      {
+        "title": "Blends made easy",
+        "text": "Ready-mixed blends that take the guesswork out of a great curry, rub or stew."
+      },
+      {
+        "title": "Refill, do not rebuy",
+        "text": "Buy the jar once, then top up with pouches on a schedule that suits you."
+      },
+      {
+        "title": "Cook something new",
+        "text": "Simple recipe ideas with every blend to inspire your next meal."
+      }
     ],
     "faq": [
-      { "q": "How long do spices stay fresh?", "a": "Whole spices keep their flavour longer than ground. Store them sealed, away from heat and light, and check the best before date on each pack." },
-      { "q": "How hot is this blend?", "a": "Each product shows a simple heat guide, from mild to hot, so you can pick what suits your taste." },
-      { "q": "Are your blends free from additives?", "a": "Every product lists its full ingredients. Many of our blends are just spices and herbs, and any salt or sugar is shown clearly." }
+      {
+        "q": "How long do spices stay fresh?",
+        "a": "Whole spices keep their flavour longer than ground. Store them sealed, away from heat and light, and check the best before date on each pack."
+      },
+      {
+        "q": "How hot is this blend?",
+        "a": "Each product shows a simple heat guide, from mild to hot, so you can pick what suits your taste."
+      },
+      {
+        "q": "Are your blends free from additives?",
+        "a": "Every product lists its full ingredients. Many of our blends are just spices and herbs, and any salt or sugar is shown clearly."
+      }
     ],
-    "cta": { "title": "Start your spice shelf", "text": "Grab a starter set of the essentials and you will be ready for almost any recipe.", "button": "Shop starter sets" },
+    "cta": {
+      "title": "Start your spice shelf",
+      "text": "Grab a starter set of the essentials and you will be ready for almost any recipe.",
+      "button": "Shop starter sets"
+    },
     "photo_tip": "Photograph spices in small bowls or spoons from above, grouping warm colours together, with the jar or pouch beside them.",
     "mobbin": null
   },
@@ -211,21 +645,70 @@
     "name": "Grocery and convenience",
     "group": "Food and drink",
     "theme": "grocery-quick-fresh-green",
-    "buy": { "subscribe": { "discount": 5, "every": ["week:1", "week:2", "week:4"] }, "preorder": false, "tip": "Households restock the same essentials each week, so a repeat basket suits milk, bread, water and household basics." },
-    "collections": ["Fresh produce", "Dairy and eggs", "Pantry staples", "Snacks and drinks", "Household", "Weekly deals"],
-    "hero": { "title": "Your weekly shop, made easy", "text": "Everyday groceries and essentials in a few taps. Order for delivery or pickup and get back to your day.", "button": "Start shopping" },
-    "trust": ["Fresh items picked with care", "Delivery or pickup, your choice", "Easy substitutions if out of stock", "Friendly local service"],
+    "buy": {
+      "subscribe": {
+        "discount": 5,
+        "every": [
+          "week:1",
+          "week:2",
+          "week:4"
+        ]
+      },
+      "preorder": false,
+      "tip": "Households restock the same essentials each week, so a repeat basket suits milk, bread, water and household basics."
+    },
+    "collections": [
+      "Fresh produce",
+      "Dairy and eggs",
+      "Pantry staples",
+      "Snacks and drinks",
+      "Household",
+      "Weekly deals"
+    ],
+    "hero": {
+      "title": "Your weekly shop, made easy",
+      "text": "Everyday groceries and essentials in a few taps. Order for delivery or pickup and get back to your day.",
+      "button": "Start shopping"
+    },
+    "trust": [
+      "Fresh items picked with care",
+      "Delivery or pickup, your choice",
+      "Easy substitutions if out of stock",
+      "Friendly local service"
+    ],
     "features": [
-      { "title": "Repeat your basket", "text": "Save your usual shop and reorder it in one tap, or set it to repeat." },
-      { "title": "Picked like you would", "text": "We choose fresh items carefully and check dates before packing." },
-      { "title": "Deals every week", "text": "Fresh offers on staples so your money goes further." }
+      {
+        "title": "Repeat your basket",
+        "text": "Save your usual shop and reorder it in one tap, or set it to repeat."
+      },
+      {
+        "title": "Picked like you would",
+        "text": "We choose fresh items carefully and check dates before packing."
+      },
+      {
+        "title": "Deals every week",
+        "text": "Fresh offers on staples so your money goes further."
+      }
     ],
     "faq": [
-      { "q": "What happens if an item is out of stock?", "a": "Tell us in the note at checkout whether we should pick a similar item or leave it out. You only pay for what you receive." },
-      { "q": "Can I pick up my order instead?", "a": "Yes. Choose pickup at checkout and pick a time slot that suits you. We will let you know when your order is ready." },
-      { "q": "Is there a minimum order?", "a": "Any minimum order or delivery charge is shown clearly in your basket before you pay." }
+      {
+        "q": "What happens if an item is out of stock?",
+        "a": "Tell us in the note at checkout whether we should pick a similar item or leave it out. You only pay for what you receive."
+      },
+      {
+        "q": "Can I pick up my order instead?",
+        "a": "Yes. Choose pickup at checkout and pick a time slot that suits you. We will let you know when your order is ready."
+      },
+      {
+        "q": "Is there a minimum order?",
+        "a": "Any minimum order or delivery charge is shown clearly in your basket before you pay."
+      }
     ],
-    "cta": { "title": "Save your usual shop", "text": "Build your basket once and reorder it whenever you need. Less time shopping, more time for you.", "button": "Build my basket" },
+    "cta": {
+      "title": "Save your usual shop",
+      "text": "Build your basket once and reorder it whenever you need. Less time shopping, more time for you.",
+      "button": "Build my basket"
+    },
     "photo_tip": "Use bright, evenly lit photos of each product on white, with the full label clearly readable from the front.",
     "mobbin": "https://mobbin.com/screens/e53f12e5-3897-4147-a4d0-67f65dd96bb1"
   },
@@ -234,21 +717,70 @@
     "name": "Butcher and halal meat",
     "group": "Food and drink",
     "theme": "menu-rows-tomato-market",
-    "buy": { "subscribe": { "discount": 5, "every": ["week:1", "week:2", "week:4"] }, "preorder": true, "tip": "Families buy meat weekly, so a regular meat box suits, and pre-orders work well for festivals, barbecues and special cuts." },
-    "collections": ["Lamb", "Beef", "Chicken", "Mince and burgers", "Marinated and ready to cook", "Family boxes"],
-    "hero": { "title": "Quality meat, cut to order", "text": "Fresh cuts prepared by experienced butchers. Choose your cut and size, and we will prepare it just how you like it.", "button": "Shop meat" },
-    "trust": ["Freshly cut by skilled butchers", "Clear sourcing information", "Packed cold to stay fresh", "Custom cuts on request"],
+    "buy": {
+      "subscribe": {
+        "discount": 5,
+        "every": [
+          "week:1",
+          "week:2",
+          "week:4"
+        ]
+      },
+      "preorder": true,
+      "tip": "Families buy meat weekly, so a regular meat box suits, and pre-orders work well for festivals, barbecues and special cuts."
+    },
+    "collections": [
+      "Lamb",
+      "Beef",
+      "Chicken",
+      "Mince and burgers",
+      "Marinated and ready to cook",
+      "Family boxes"
+    ],
+    "hero": {
+      "title": "Quality meat, cut to order",
+      "text": "Fresh cuts prepared by experienced butchers. Choose your cut and size, and we will prepare it just how you like it.",
+      "button": "Shop meat"
+    },
+    "trust": [
+      "Freshly cut by skilled butchers",
+      "Clear sourcing information",
+      "Packed cold to stay fresh",
+      "Custom cuts on request"
+    ],
     "features": [
-      { "title": "Cut your way", "text": "Tell us thickness, size or how you plan to cook it, and we will prepare it to suit." },
-      { "title": "Family meat boxes", "text": "Regular boxes of your favourite cuts, delivered on your schedule." },
-      { "title": "Order ahead for big days", "text": "Pre-order whole lambs, festival cuts and barbecue packs in good time." }
+      {
+        "title": "Cut your way",
+        "text": "Tell us thickness, size or how you plan to cook it, and we will prepare it to suit."
+      },
+      {
+        "title": "Family meat boxes",
+        "text": "Regular boxes of your favourite cuts, delivered on your schedule."
+      },
+      {
+        "title": "Order ahead for big days",
+        "text": "Pre-order whole lambs, festival cuts and barbecue packs in good time."
+      }
     ],
     "faq": [
-      { "q": "Is your meat halal certified?", "a": "Where products are halal, the certification details are shown on the product page. Please ask us if you would like to know more about our suppliers." },
-      { "q": "How is the meat kept cold in delivery?", "a": "We pack orders in insulated packaging with ice packs. Please put meat in the fridge or freezer as soon as it arrives." },
-      { "q": "Can I freeze what I order?", "a": "Yes. Fresh meat freezes well. Freeze it on the day it arrives, in its packaging or wrapped tightly, and thaw it in the fridge." }
+      {
+        "q": "Is your meat halal certified?",
+        "a": "Where products are halal, the certification details are shown on the product page. Please ask us if you would like to know more about our suppliers."
+      },
+      {
+        "q": "How is the meat kept cold in delivery?",
+        "a": "We pack orders in insulated packaging with ice packs. Please put meat in the fridge or freezer as soon as it arrives."
+      },
+      {
+        "q": "Can I freeze what I order?",
+        "a": "Yes. Fresh meat freezes well. Freeze it on the day it arrives, in its packaging or wrapped tightly, and thaw it in the fridge."
+      }
     ],
-    "cta": { "title": "Plan your week's meals", "text": "Set up a family meat box and get quality cuts delivered whenever you need them.", "button": "Build a box" },
+    "cta": {
+      "title": "Plan your week's meals",
+      "text": "Set up a family meat box and get quality cuts delivered whenever you need them.",
+      "button": "Build a box"
+    },
     "photo_tip": "Photograph raw cuts on a clean wooden or slate board in natural light, and show one cooked serving to help shoppers picture the meal.",
     "mobbin": null
   },
@@ -257,21 +789,69 @@
     "name": "Fish and seafood",
     "group": "Food and drink",
     "theme": "grocery-quick-mint",
-    "buy": { "subscribe": { "discount": 5, "every": ["week:1", "week:2"] }, "preorder": true, "tip": "Fresh fish depends on the day's catch, so pre-orders help plan stock, and a weekly fish box suits regular customers." },
-    "collections": ["Fresh fish", "Prawns and shellfish", "Fillets and steaks", "Smoked fish", "Frozen", "Fish boxes"],
-    "hero": { "title": "Fresh from the sea to your table", "text": "Quality fish and seafood, cleaned and prepared the way you like. Order today's catch or set up a weekly box.", "button": "Shop seafood" },
-    "trust": ["Cleaned and prepared to order", "Packed cold to keep it fresh", "Cooking tips with every order", "Friendly fishmonger advice"],
+    "buy": {
+      "subscribe": {
+        "discount": 5,
+        "every": [
+          "week:1",
+          "week:2"
+        ]
+      },
+      "preorder": true,
+      "tip": "Fresh fish depends on the day's catch, so pre-orders help plan stock, and a weekly fish box suits regular customers."
+    },
+    "collections": [
+      "Fresh fish",
+      "Prawns and shellfish",
+      "Fillets and steaks",
+      "Smoked fish",
+      "Frozen",
+      "Fish boxes"
+    ],
+    "hero": {
+      "title": "Fresh from the sea to your table",
+      "text": "Quality fish and seafood, cleaned and prepared the way you like. Order today's catch or set up a weekly box.",
+      "button": "Shop seafood"
+    },
+    "trust": [
+      "Cleaned and prepared to order",
+      "Packed cold to keep it fresh",
+      "Cooking tips with every order",
+      "Friendly fishmonger advice"
+    ],
     "features": [
-      { "title": "Prepared your way", "text": "Whole, gutted, filleted or cut into steaks. Pick the option you want on each product." },
-      { "title": "A weekly fish box", "text": "A regular box of seasonal fish so eating well is easy." },
-      { "title": "Reserve the catch", "text": "Pre-order whole fish and special seafood for gatherings." }
+      {
+        "title": "Prepared your way",
+        "text": "Whole, gutted, filleted or cut into steaks. Pick the option you want on each product."
+      },
+      {
+        "title": "A weekly fish box",
+        "text": "A regular box of seasonal fish so eating well is easy."
+      },
+      {
+        "title": "Reserve the catch",
+        "text": "Pre-order whole fish and special seafood for gatherings."
+      }
     ],
     "faq": [
-      { "q": "How do I know the fish is fresh?", "a": "We check every fish before packing. Fresh fish has clear eyes, firm flesh and a clean smell of the sea. If anything is not right, please contact us." },
-      { "q": "Can you clean and fillet the fish for me?", "a": "Yes. Choose how you would like it prepared on the product page and our fishmonger will do the rest." },
-      { "q": "How should I store seafood when it arrives?", "a": "Put it in the coldest part of your fridge straight away and cook it soon after arrival, or freeze it on the same day." }
+      {
+        "q": "How do I know the fish is fresh?",
+        "a": "We check every fish before packing. Fresh fish has clear eyes, firm flesh and a clean smell of the sea. If anything is not right, please contact us."
+      },
+      {
+        "q": "Can you clean and fillet the fish for me?",
+        "a": "Yes. Choose how you would like it prepared on the product page and our fishmonger will do the rest."
+      },
+      {
+        "q": "How should I store seafood when it arrives?",
+        "a": "Put it in the coldest part of your fridge straight away and cook it soon after arrival, or freeze it on the same day."
+      }
     ],
-    "cta": { "title": "Eat more fish, easily", "text": "Set up a weekly fish box and get fresh, ready-to-cook seafood delivered to you.", "button": "Start a fish box" },
+    "cta": {
+      "title": "Eat more fish, easily",
+      "text": "Set up a weekly fish box and get fresh, ready-to-cook seafood delivered to you.",
+      "button": "Start a fish box"
+    },
     "photo_tip": "Shoot fish on crushed ice or a cool slate surface in bright light, with a lemon wedge and herbs for colour.",
     "mobbin": null
   },
@@ -280,21 +860,69 @@
     "name": "Organic fruit and vegetables",
     "group": "Food and drink",
     "theme": "market-editorial-olive-outdoor",
-    "buy": { "subscribe": { "discount": 10, "every": ["week:1", "week:2"] }, "preorder": false, "tip": "A weekly or fortnightly veg box is the classic way to sell fresh produce, with add-ons for extras." },
-    "collections": ["Veg boxes", "Fruit", "Vegetables", "Salad and herbs", "Seasonal picks", "Add-ons"],
-    "hero": { "title": "Seasonal, organic, picked fresh", "text": "Fruit and vegetables grown with care and packed fresh. Choose a box or pick your own, and eat with the seasons.", "button": "Choose a box" },
-    "trust": ["Grown with organic methods", "Picked and packed fresh", "Seasonal choices that change", "Plastic-light packaging"],
+    "buy": {
+      "subscribe": {
+        "discount": 10,
+        "every": [
+          "week:1",
+          "week:2"
+        ]
+      },
+      "preorder": false,
+      "tip": "A weekly or fortnightly veg box is the classic way to sell fresh produce, with add-ons for extras."
+    },
+    "collections": [
+      "Veg boxes",
+      "Fruit",
+      "Vegetables",
+      "Salad and herbs",
+      "Seasonal picks",
+      "Add-ons"
+    ],
+    "hero": {
+      "title": "Seasonal, organic, picked fresh",
+      "text": "Fruit and vegetables grown with care and packed fresh. Choose a box or pick your own, and eat with the seasons.",
+      "button": "Choose a box"
+    },
+    "trust": [
+      "Grown with organic methods",
+      "Picked and packed fresh",
+      "Seasonal choices that change",
+      "Plastic-light packaging"
+    ],
     "features": [
-      { "title": "A box that fits you", "text": "Small, medium or family size, delivered weekly or every other week." },
-      { "title": "Tell us what you do not like", "text": "Not a fan of beetroot? Mention it in the note at checkout and we will do our best." },
-      { "title": "Recipes in every box", "text": "Simple ideas to make the most of what is in season." }
+      {
+        "title": "A box that fits you",
+        "text": "Small, medium or family size, delivered weekly or every other week."
+      },
+      {
+        "title": "Tell us what you do not like",
+        "text": "Not a fan of beetroot? Mention it in the note at checkout and we will do our best."
+      },
+      {
+        "title": "Recipes in every box",
+        "text": "Simple ideas to make the most of what is in season."
+      }
     ],
     "faq": [
-      { "q": "Can I choose what goes in my box?", "a": "Boxes are packed with what is in season. Add extras as one-off items, or tell us what you would rather skip in the note at checkout." },
-      { "q": "Why does my box change each week?", "a": "We pack what is in season and at its best, so your box changes through the year. It is a great way to try new things." },
-      { "q": "What if I am away for a week?", "a": "Just message us and we will skip that delivery. You can also cancel any time from the link on your order confirmation." }
+      {
+        "q": "Can I choose what goes in my box?",
+        "a": "Boxes are packed with what is in season. Add extras as one-off items, or tell us what you would rather skip in the note at checkout."
+      },
+      {
+        "q": "Why does my box change each week?",
+        "a": "We pack what is in season and at its best, so your box changes through the year. It is a great way to try new things."
+      },
+      {
+        "q": "What if I am away for a week?",
+        "a": "Just message us and we will skip that delivery. You can also cancel any time from the link on your order confirmation."
+      }
     ],
-    "cta": { "title": "Eat with the seasons", "text": "Pick your box size and how often you would like it. Fresh, organic produce, sorted.", "button": "Start my box" },
+    "cta": {
+      "title": "Eat with the seasons",
+      "text": "Pick your box size and how often you would like it. Fresh, organic produce, sorted.",
+      "button": "Start my box"
+    },
     "photo_tip": "Show produce loose in a crate or on a wooden table in daylight, with a little soil or leaves left on for a freshly picked feel.",
     "mobbin": null
   },
@@ -303,21 +931,69 @@
     "name": "Meal kits and ready meals",
     "group": "Food and drink",
     "theme": "bold-block-basket-orange",
-    "buy": { "subscribe": { "discount": 15, "every": ["week:1", "week:2"] }, "preorder": false, "tip": "Meal kits live on weekly plans, so make subscribing the main path and remind customers they can cancel any time or message you to skip a week." },
-    "collections": ["This week's menu", "Quick and easy", "Family favourites", "Vegetarian", "Ready to heat", "Desserts and sides"],
-    "hero": { "title": "Dinner, sorted", "text": "Tasty recipes with everything you need, or ready meals to heat and eat. Pick your meals and we handle the rest.", "button": "See the menu" },
-    "trust": ["Pre-portioned ingredients", "Cancel your plan anytime", "Clear step-by-step recipes", "Allergens shown on every meal"],
+    "buy": {
+      "subscribe": {
+        "discount": 15,
+        "every": [
+          "week:1",
+          "week:2"
+        ]
+      },
+      "preorder": false,
+      "tip": "Meal kits live on weekly plans, so make subscribing the main path and remind customers they can cancel any time or message you to skip a week."
+    },
+    "collections": [
+      "This week's menu",
+      "Quick and easy",
+      "Family favourites",
+      "Vegetarian",
+      "Ready to heat",
+      "Desserts and sides"
+    ],
+    "hero": {
+      "title": "Dinner, sorted",
+      "text": "Tasty recipes with everything you need, or ready meals to heat and eat. Pick your meals and we handle the rest.",
+      "button": "See the menu"
+    },
+    "trust": [
+      "Pre-portioned ingredients",
+      "Cancel your plan anytime",
+      "Clear step-by-step recipes",
+      "Allergens shown on every meal"
+    ],
     "features": [
-      { "title": "Pick your meals", "text": "Choose from a fresh menu each week, from quick dinners to weekend treats." },
-      { "title": "No waste, no fuss", "text": "Every ingredient is measured, so you use exactly what you need." },
-      { "title": "Flexible plans", "text": "Pick your plan and how often it arrives. Message us to change or skip a week." }
+      {
+        "title": "Pick your meals",
+        "text": "Choose from a fresh menu each week, from quick dinners to weekend treats."
+      },
+      {
+        "title": "No waste, no fuss",
+        "text": "Every ingredient is measured, so you use exactly what you need."
+      },
+      {
+        "title": "Flexible plans",
+        "text": "Pick your plan and how often it arrives. Message us to change or skip a week."
+      }
     ],
     "faq": [
-      { "q": "How long do meals take to cook?", "a": "Each recipe shows its cooking time and difficulty. Many are quick and easy, and ready meals just need heating." },
-      { "q": "Can I cancel or skip a week?", "a": "Yes. Cancel any time from the link on your order confirmation. To skip a week, message us before your next box is packed." },
-      { "q": "How long do the ingredients stay fresh?", "a": "Store everything in the fridge when it arrives. Each recipe card suggests which meals to cook first." }
+      {
+        "q": "How long do meals take to cook?",
+        "a": "Each recipe shows its cooking time and difficulty. Many are quick and easy, and ready meals just need heating."
+      },
+      {
+        "q": "Can I cancel or skip a week?",
+        "a": "Yes. Cancel any time from the link on your order confirmation. To skip a week, message us before your next box is packed."
+      },
+      {
+        "q": "How long do the ingredients stay fresh?",
+        "a": "Store everything in the fridge when it arrives. Each recipe card suggests which meals to cook first."
+      }
     ],
-    "cta": { "title": "Make weeknights easy", "text": "Choose your meals, pick how often they arrive and enjoy good food without the planning.", "button": "Choose meals" },
+    "cta": {
+      "title": "Make weeknights easy",
+      "text": "Choose your meals, pick how often they arrive and enjoy good food without the planning.",
+      "button": "Choose meals"
+    },
     "photo_tip": "Photograph each finished dish plated from above in bright natural light, and add one shot of the neatly laid-out ingredients.",
     "mobbin": "https://mobbin.com/screens/6d33b55e-0339-4783-a32e-a9f4271a5778"
   },
@@ -326,21 +1002,63 @@
     "name": "Cakes and desserts",
     "group": "Food and drink",
     "theme": "gift-soft-cookie-pink",
-    "buy": { "subscribe": null, "preorder": true, "tip": "Celebration cakes are made to order, so pre-orders with a chosen date, message and size are the main way to buy." },
-    "collections": ["Birthday cakes", "Celebration cakes", "Cupcakes", "Cheesecakes", "Desserts", "Custom orders"],
-    "hero": { "title": "Cakes made for celebrating", "text": "Freshly baked cakes and desserts for birthdays, weddings and every happy moment. Add your message and date in the note at checkout.", "button": "Order a cake" },
-    "trust": ["Freshly baked to order", "Personal message on request", "Allergen details on every cake", "Collection or careful delivery"],
+    "buy": {
+      "subscribe": null,
+      "preorder": true,
+      "tip": "Celebration cakes are made to order, so pre-orders with a chosen date, message and size are the main way to buy."
+    },
+    "collections": [
+      "Birthday cakes",
+      "Celebration cakes",
+      "Cupcakes",
+      "Cheesecakes",
+      "Desserts",
+      "Custom orders"
+    ],
+    "hero": {
+      "title": "Cakes made for celebrating",
+      "text": "Freshly baked cakes and desserts for birthdays, weddings and every happy moment. Add your message and date in the note at checkout.",
+      "button": "Order a cake"
+    },
+    "trust": [
+      "Freshly baked to order",
+      "Personal message on request",
+      "Allergen details on every cake",
+      "Collection or careful delivery"
+    ],
     "features": [
-      { "title": "Personalise it", "text": "Choose the size and flavour, then add your message in the note at checkout." },
-      { "title": "Tell us your date", "text": "Order ahead and tell us the day you need it in the note at checkout." },
-      { "title": "Custom designs", "text": "Have an idea in mind? Send us a picture and we will make it happen." }
+      {
+        "title": "Personalise it",
+        "text": "Choose the size and flavour, then add your message in the note at checkout."
+      },
+      {
+        "title": "Tell us your date",
+        "text": "Order ahead and tell us the day you need it in the note at checkout."
+      },
+      {
+        "title": "Custom designs",
+        "text": "Have an idea in mind? Send us a picture and we will make it happen."
+      }
     ],
     "faq": [
-      { "q": "How far in advance should I order?", "a": "We recommend ordering as early as you can, especially for custom or large cakes. The order page shows the earliest date available." },
-      { "q": "How many people will a cake serve?", "a": "Each size shows a guide to the number of portions. If you are planning for a big group, ask us and we will help you choose." },
-      { "q": "Do you make eggless or allergy-friendly cakes?", "a": "We offer some eggless options, and every cake lists its allergens. Our kitchen handles nuts, milk, eggs and wheat, so traces may be present." }
+      {
+        "q": "How far in advance should I order?",
+        "a": "We recommend ordering as early as you can, especially for custom or large cakes. The order page shows the earliest date available."
+      },
+      {
+        "q": "How many people will a cake serve?",
+        "a": "Each size shows a guide to the number of portions. If you are planning for a big group, ask us and we will help you choose."
+      },
+      {
+        "q": "Do you make eggless or allergy-friendly cakes?",
+        "a": "We offer some eggless options, and every cake lists its allergens. Our kitchen handles nuts, milk, eggs and wheat, so traces may be present."
+      }
     ],
-    "cta": { "title": "Make their day extra sweet", "text": "Choose a cake and add your message and date in the note. We will bake it with love.", "button": "Start my order" },
+    "cta": {
+      "title": "Make their day extra sweet",
+      "text": "Choose a cake and add your message and date in the note. We will bake it with love.",
+      "button": "Start my order"
+    },
     "photo_tip": "Photograph cakes at eye level against a soft plain backdrop, then add a slice shot showing the layers inside.",
     "mobbin": "https://mobbin.com/screens/f43e9d9b-ff9c-46d8-aa27-4bb91d4130f5"
   },
@@ -349,21 +1067,70 @@
     "name": "Honey and bee products",
     "group": "Food and drink",
     "theme": "market-editorial-cream-rust",
-    "buy": { "subscribe": { "discount": 10, "every": ["month:1", "month:2", "month:3"] }, "preorder": true, "tip": "Regulars reorder their favourite jar, so refills suit, and seasonal or limited harvests are good to sell as pre-orders." },
-    "collections": ["Raw honey", "Comb honey", "Flavoured honey", "Beeswax products", "Seasonal harvest", "Gift sets"],
-    "hero": { "title": "Pure honey, gently gathered", "text": "Golden honey and bee products straight from the hive, lightly handled to keep their natural taste and character.", "button": "Shop honey" },
-    "trust": ["Gently handled from the hive", "Source shown on every jar", "Carefully packed jars", "Lovely gift sets available"],
+    "buy": {
+      "subscribe": {
+        "discount": 10,
+        "every": [
+          "month:1",
+          "month:2",
+          "month:3"
+        ]
+      },
+      "preorder": true,
+      "tip": "Regulars reorder their favourite jar, so refills suit, and seasonal or limited harvests are good to sell as pre-orders."
+    },
+    "collections": [
+      "Raw honey",
+      "Comb honey",
+      "Flavoured honey",
+      "Beeswax products",
+      "Seasonal harvest",
+      "Gift sets"
+    ],
+    "hero": {
+      "title": "Pure honey, gently gathered",
+      "text": "Golden honey and bee products straight from the hive, lightly handled to keep their natural taste and character.",
+      "button": "Shop honey"
+    },
+    "trust": [
+      "Gently handled from the hive",
+      "Source shown on every jar",
+      "Carefully packed jars",
+      "Lovely gift sets available"
+    ],
     "features": [
-      { "title": "Know where it comes from", "text": "Each honey tells you its origin and the flowers the bees visited." },
-      { "title": "Limited harvests", "text": "Reserve small seasonal batches before they are gone." },
-      { "title": "Keep the jar full", "text": "Set your favourite honey to arrive regularly and save each time." }
+      {
+        "title": "Know where it comes from",
+        "text": "Each honey tells you its origin and the flowers the bees visited."
+      },
+      {
+        "title": "Limited harvests",
+        "text": "Reserve small seasonal batches before they are gone."
+      },
+      {
+        "title": "Keep the jar full",
+        "text": "Set your favourite honey to arrive regularly and save each time."
+      }
     ],
     "faq": [
-      { "q": "Why has my honey gone solid?", "a": "This is called crystallisation and is completely natural. Stand the jar in warm water and stir gently to make it runny again." },
-      { "q": "What is the difference between raw and regular honey?", "a": "Raw honey is lightly strained and not heated, so it keeps more of its natural texture and flavour. Each product page explains how it was handled." },
-      { "q": "Is honey safe for babies?", "a": "Honey should not be given to babies under twelve months old. It is fine for older children and adults." }
+      {
+        "q": "Why has my honey gone solid?",
+        "a": "This is called crystallisation and is completely natural. Stand the jar in warm water and stir gently to make it runny again."
+      },
+      {
+        "q": "What is the difference between raw and regular honey?",
+        "a": "Raw honey is lightly strained and not heated, so it keeps more of its natural texture and flavour. Each product page explains how it was handled."
+      },
+      {
+        "q": "Is honey safe for babies?",
+        "a": "Honey should not be given to babies under twelve months old. It is fine for older children and adults."
+      }
     ],
-    "cta": { "title": "Taste the season", "text": "Try a tasting set of our honeys and find the flavour you love most.", "button": "Shop tasting sets" },
+    "cta": {
+      "title": "Taste the season",
+      "text": "Try a tasting set of our honeys and find the flavour you love most.",
+      "button": "Shop tasting sets"
+    },
     "photo_tip": "Shoot jars with light shining through them to show the golden colour, and add a dripping honey dipper or a piece of comb.",
     "mobbin": null
   },
@@ -372,21 +1139,69 @@
     "name": "Olive oil, cheese and deli",
     "group": "Food and drink",
     "theme": "editorial-drawer-cream-rust",
-    "buy": { "subscribe": { "discount": 10, "every": ["month:1", "month:2"] }, "preorder": true, "tip": "Olive oil and pantry favourites suit a refill plan, while hampers and seasonal cheeses do well as pre-orders for holidays." },
-    "collections": ["Olive oil", "Cheese", "Cured meats", "Olives and antipasti", "Pantry", "Hampers"],
-    "hero": { "title": "Fine food for everyday tables", "text": "Carefully chosen olive oils, cheeses and deli treats from small producers. Perfect for sharing, cooking and gifting.", "button": "Shop the deli" },
-    "trust": ["Chosen from small producers", "Packed cold where needed", "Tasting notes on every product", "Hampers made to order"],
+    "buy": {
+      "subscribe": {
+        "discount": 10,
+        "every": [
+          "month:1",
+          "month:2"
+        ]
+      },
+      "preorder": true,
+      "tip": "Olive oil and pantry favourites suit a refill plan, while hampers and seasonal cheeses do well as pre-orders for holidays."
+    },
+    "collections": [
+      "Olive oil",
+      "Cheese",
+      "Cured meats",
+      "Olives and antipasti",
+      "Pantry",
+      "Hampers"
+    ],
+    "hero": {
+      "title": "Fine food for everyday tables",
+      "text": "Carefully chosen olive oils, cheeses and deli treats from small producers. Perfect for sharing, cooking and gifting.",
+      "button": "Shop the deli"
+    },
+    "trust": [
+      "Chosen from small producers",
+      "Packed cold where needed",
+      "Tasting notes on every product",
+      "Hampers made to order"
+    ],
     "features": [
-      { "title": "Build a sharing board", "text": "Mix cheeses, meats and olives for the perfect spread." },
-      { "title": "Hampers for every occasion", "text": "Beautiful gift hampers, ready to send with your own message." },
-      { "title": "Never run out of oil", "text": "Set your favourite olive oil to arrive on a schedule that suits you." }
+      {
+        "title": "Build a sharing board",
+        "text": "Mix cheeses, meats and olives for the perfect spread."
+      },
+      {
+        "title": "Hampers for every occasion",
+        "text": "Beautiful gift hampers, ready to send with your own message."
+      },
+      {
+        "title": "Never run out of oil",
+        "text": "Set your favourite olive oil to arrive on a schedule that suits you."
+      }
     ],
     "faq": [
-      { "q": "How do I store cheese once it arrives?", "a": "Keep cheese in the fridge wrapped in wax paper, not cling film, so it can breathe. Take it out a little before serving for the best flavour." },
-      { "q": "What makes a good extra virgin olive oil?", "a": "Good extra virgin oil tastes fresh, fruity and sometimes a little peppery. Store it away from light and heat, and use it within a few months of opening." },
-      { "q": "Can you send a hamper as a gift?", "a": "Yes. Add the recipient's address, put your message in the note at checkout, and we will pack it beautifully without prices inside." }
+      {
+        "q": "How do I store cheese once it arrives?",
+        "a": "Keep cheese in the fridge wrapped in wax paper, not cling film, so it can breathe. Take it out a little before serving for the best flavour."
+      },
+      {
+        "q": "What makes a good extra virgin olive oil?",
+        "a": "Good extra virgin oil tastes fresh, fruity and sometimes a little peppery. Store it away from light and heat, and use it within a few months of opening."
+      },
+      {
+        "q": "Can you send a hamper as a gift?",
+        "a": "Yes. Add the recipient's address, put your message in the note at checkout, and we will pack it beautifully without prices inside."
+      }
     ],
-    "cta": { "title": "Bring the deli home", "text": "Put together a sharing board or send a hamper to someone who loves good food.", "button": "Shop hampers" },
+    "cta": {
+      "title": "Bring the deli home",
+      "text": "Put together a sharing board or send a hamper to someone who loves good food.",
+      "button": "Shop hampers"
+    },
     "photo_tip": "Style products on a wooden board with bread and a little oil poured into a dish, using soft side light for rich textures.",
     "mobbin": null
   },
@@ -395,21 +1210,70 @@
     "name": "Juices, soft drinks and craft drinks",
     "group": "Food and drink",
     "theme": "pastel-pop-mint",
-    "buy": { "subscribe": { "discount": 10, "every": ["week:1", "week:2", "week:4"] }, "preorder": true, "tip": "Drinks are bought in cases and finished fast, so a repeat case suits, and limited flavours can launch as pre-orders." },
-    "collections": ["Fresh juices", "Sparkling drinks", "Craft sodas", "Low sugar", "Mixed cases", "Limited flavours"],
-    "hero": { "title": "Refreshing drinks, delivered", "text": "Bright, tasty juices and craft drinks for every fridge. Mix your own case or set up a regular delivery.", "button": "Shop drinks" },
-    "trust": ["Full ingredients on every bottle", "Mix and match your case", "Carefully packed to avoid breaks", "Cancel deliveries anytime"],
+    "buy": {
+      "subscribe": {
+        "discount": 10,
+        "every": [
+          "week:1",
+          "week:2",
+          "week:4"
+        ]
+      },
+      "preorder": true,
+      "tip": "Drinks are bought in cases and finished fast, so a repeat case suits, and limited flavours can launch as pre-orders."
+    },
+    "collections": [
+      "Fresh juices",
+      "Sparkling drinks",
+      "Craft sodas",
+      "Low sugar",
+      "Mixed cases",
+      "Limited flavours"
+    ],
+    "hero": {
+      "title": "Refreshing drinks, delivered",
+      "text": "Bright, tasty juices and craft drinks for every fridge. Mix your own case or set up a regular delivery.",
+      "button": "Shop drinks"
+    },
+    "trust": [
+      "Full ingredients on every bottle",
+      "Mix and match your case",
+      "Carefully packed to avoid breaks",
+      "Cancel deliveries anytime"
+    ],
     "features": [
-      { "title": "Mix your own case", "text": "Pick your favourite flavours and build a case that suits you." },
-      { "title": "Keep the fridge stocked", "text": "Set up a regular case so you always have something cold to drink." },
-      { "title": "New flavours first", "text": "Pre-order limited drinks before they reach the shelves." }
+      {
+        "title": "Mix your own case",
+        "text": "Pick your favourite flavours and build a case that suits you."
+      },
+      {
+        "title": "Keep the fridge stocked",
+        "text": "Set up a regular case so you always have something cold to drink."
+      },
+      {
+        "title": "New flavours first",
+        "text": "Pre-order limited drinks before they reach the shelves."
+      }
     ],
     "faq": [
-      { "q": "Do your drinks need to be kept in the fridge?", "a": "Fresh juices must be kept chilled and enjoyed soon after opening. Shelf-stable drinks can be stored in a cool place and chilled before serving. Each product says which it is." },
-      { "q": "How much sugar is in your drinks?", "a": "Every product page shows the full nutrition information, including sugar, so you can choose what suits you." },
-      { "q": "Can I order for an event or office?", "a": "Yes. Get in touch with how many cases you need and your date, and we will help you plan your order." }
+      {
+        "q": "Do your drinks need to be kept in the fridge?",
+        "a": "Fresh juices must be kept chilled and enjoyed soon after opening. Shelf-stable drinks can be stored in a cool place and chilled before serving. Each product says which it is."
+      },
+      {
+        "q": "How much sugar is in your drinks?",
+        "a": "Every product page shows the full nutrition information, including sugar, so you can choose what suits you."
+      },
+      {
+        "q": "Can I order for an event or office?",
+        "a": "Yes. Get in touch with how many cases you need and your date, and we will help you plan your order."
+      }
     ],
-    "cta": { "title": "Stock up on something good", "text": "Build a mixed case of your favourites, or set it to arrive regularly so you never run dry.", "button": "Build a case" },
+    "cta": {
+      "title": "Stock up on something good",
+      "text": "Build a mixed case of your favourites, or set it to arrive regularly so you never run dry.",
+      "button": "Build a case"
+    },
     "photo_tip": "Photograph bottles and cans with a few drops of condensation and the fresh fruit they are made from, on a bright colourful background.",
     "mobbin": null
   },
@@ -418,21 +1282,70 @@
     "name": "Vitamins and supplements",
     "group": "Health",
     "theme": "bold-block-cobalt-tech",
-    "buy": { "subscribe": { "discount": 15, "every": ["month:1", "month:2", "month:3"] }, "preorder": false, "tip": "Supplements are taken daily and run out on a predictable schedule, so a refill plan is the most natural way to buy." },
-    "collections": ["Daily vitamins", "Minerals", "Omega and oils", "Plant-based", "Kids", "Bundles"],
-    "hero": { "title": "Everyday support, made simple", "text": "Quality vitamins and supplements with clear labels and honest information. Find what fits your routine and refill with ease.", "button": "Shop vitamins" },
-    "trust": ["Full ingredients and doses shown", "Clear, honest labelling", "Refill plans you control", "Friendly help choosing products"],
+    "buy": {
+      "subscribe": {
+        "discount": 15,
+        "every": [
+          "month:1",
+          "month:2",
+          "month:3"
+        ]
+      },
+      "preorder": false,
+      "tip": "Supplements are taken daily and run out on a predictable schedule, so a refill plan is the most natural way to buy."
+    },
+    "collections": [
+      "Daily vitamins",
+      "Minerals",
+      "Omega and oils",
+      "Plant-based",
+      "Kids",
+      "Bundles"
+    ],
+    "hero": {
+      "title": "Everyday support, made simple",
+      "text": "Quality vitamins and supplements with clear labels and honest information. Find what fits your routine and refill with ease.",
+      "button": "Shop vitamins"
+    },
+    "trust": [
+      "Full ingredients and doses shown",
+      "Clear, honest labelling",
+      "Refill plans you control",
+      "Friendly help choosing products"
+    ],
     "features": [
-      { "title": "Know what you are taking", "text": "Every product shows its full ingredients, dose and how to take it." },
-      { "title": "Refill and save", "text": "Set your supplements to arrive before you run out, and save each time." },
-      { "title": "Build your routine", "text": "Bundles that bring your daily essentials together in one order." }
+      {
+        "title": "Know what you are taking",
+        "text": "Every product shows its full ingredients, dose and how to take it."
+      },
+      {
+        "title": "Refill and save",
+        "text": "Set your supplements to arrive before you run out, and save each time."
+      },
+      {
+        "title": "Build your routine",
+        "text": "Bundles that bring your daily essentials together in one order."
+      }
     ],
     "faq": [
-      { "q": "Which supplements are right for me?", "a": "Everyone is different. Each product explains what it contains and how to take it. If you are pregnant, taking medication or have a health condition, please check with your doctor or pharmacist first." },
-      { "q": "Are your products suitable for vegans?", "a": "Many are. Each product page shows whether it is suitable for vegetarians or vegans, along with the full ingredient list." },
-      { "q": "Can I change or cancel my refill plan?", "a": "Yes. Cancel any time from the link on your order confirmation, or message us to change products or skip a delivery." }
+      {
+        "q": "Which supplements are right for me?",
+        "a": "Everyone is different. Each product explains what it contains and how to take it. If you are pregnant, taking medication or have a health condition, please check with your doctor or pharmacist first."
+      },
+      {
+        "q": "Are your products suitable for vegans?",
+        "a": "Many are. Each product page shows whether it is suitable for vegetarians or vegans, along with the full ingredient list."
+      },
+      {
+        "q": "Can I change or cancel my refill plan?",
+        "a": "Yes. Cancel any time from the link on your order confirmation, or message us to change products or skip a delivery."
+      }
     ],
-    "cta": { "title": "Never miss a day", "text": "Set up a refill plan for your daily essentials and they will arrive before you run out.", "button": "Start a plan" },
+    "cta": {
+      "title": "Never miss a day",
+      "text": "Set up a refill plan for your daily essentials and they will arrive before you run out.",
+      "button": "Start a plan"
+    },
     "photo_tip": "Photograph bottles front-on with the label sharp and readable, plus a close-up of a few capsules or tablets on a plain surface.",
     "mobbin": null
   },
@@ -441,21 +1354,70 @@
     "name": "Sports nutrition and protein",
     "group": "Health",
     "theme": "drop-dark-red-night",
-    "buy": { "subscribe": { "discount": 15, "every": ["week:4", "month:1", "month:2"] }, "preorder": true, "tip": "Protein tubs and pre-workout run out on a steady cycle, so refills fit, and new flavour drops can launch as pre-orders." },
-    "collections": ["Protein powder", "Pre-workout", "Bars and snacks", "Hydration", "Recovery", "Shakers and gear"],
-    "hero": { "title": "Fuel your training", "text": "Protein, energy and recovery products with clear labels and great taste. Pick your flavour and keep your stack stocked.", "button": "Shop protein" },
-    "trust": ["Full nutrition label on every product", "Flavours rated by real customers", "Refills on your schedule", "Help choosing the right product"],
+    "buy": {
+      "subscribe": {
+        "discount": 15,
+        "every": [
+          "week:4",
+          "month:1",
+          "month:2"
+        ]
+      },
+      "preorder": true,
+      "tip": "Protein tubs and pre-workout run out on a steady cycle, so refills fit, and new flavour drops can launch as pre-orders."
+    },
+    "collections": [
+      "Protein powder",
+      "Pre-workout",
+      "Bars and snacks",
+      "Hydration",
+      "Recovery",
+      "Shakers and gear"
+    ],
+    "hero": {
+      "title": "Fuel your training",
+      "text": "Protein, energy and recovery products with clear labels and great taste. Pick your flavour and keep your stack stocked.",
+      "button": "Shop protein"
+    },
+    "trust": [
+      "Full nutrition label on every product",
+      "Flavours rated by real customers",
+      "Refills on your schedule",
+      "Help choosing the right product"
+    ],
     "features": [
-      { "title": "Find your flavour", "text": "Try sample sizes before committing to a big tub." },
-      { "title": "Stack and save", "text": "Set your protein and essentials to refill automatically and save each time." },
-      { "title": "New drops", "text": "Pre-order limited flavours and be first to try them." }
+      {
+        "title": "Find your flavour",
+        "text": "Try sample sizes before committing to a big tub."
+      },
+      {
+        "title": "Stack and save",
+        "text": "Set your protein and essentials to refill automatically and save each time."
+      },
+      {
+        "title": "New drops",
+        "text": "Pre-order limited flavours and be first to try them."
+      }
     ],
     "faq": [
-      { "q": "Which protein should I choose?", "a": "It depends on your goals and diet. Each product explains its protein source and nutrition. If you have a health condition, check with a professional before starting." },
-      { "q": "How many servings are in a tub?", "a": "Every product page shows the serving size and number of servings, so you can plan how long it will last." },
-      { "q": "Is this suitable for plant-based diets?", "a": "We offer plant-based options. Look for the plant-based label and check the full ingredient list on each page." }
+      {
+        "q": "Which protein should I choose?",
+        "a": "It depends on your goals and diet. Each product explains its protein source and nutrition. If you have a health condition, check with a professional before starting."
+      },
+      {
+        "q": "How many servings are in a tub?",
+        "a": "Every product page shows the serving size and number of servings, so you can plan how long it will last."
+      },
+      {
+        "q": "Is this suitable for plant-based diets?",
+        "a": "We offer plant-based options. Look for the plant-based label and check the full ingredient list on each page."
+      }
     ],
-    "cta": { "title": "Keep your stack stocked", "text": "Set up a refill for the products you use every week and focus on your training.", "button": "Build my stack" },
+    "cta": {
+      "title": "Keep your stack stocked",
+      "text": "Set up a refill for the products you use every week and focus on your training.",
+      "button": "Build my stack"
+    },
     "photo_tip": "Shoot tubs with bold lighting on a dark background, add a scoop of powder and a filled shaker, and keep the nutrition label readable.",
     "mobbin": null
   },
@@ -464,21 +1426,70 @@
     "name": "Pharmacy and health care",
     "group": "Health",
     "theme": "grocery-quick-clinic-blue",
-    "buy": { "subscribe": { "discount": 5, "every": ["month:1", "month:2", "month:3"] }, "preorder": false, "tip": "Everyday health and personal care items are restocked regularly, so a repeat order helps, but always keep advice from a pharmacist easy to reach." },
-    "collections": ["Everyday health", "First aid", "Personal care", "Baby and mum", "Skin care", "Travel essentials"],
-    "hero": { "title": "Your health essentials, in one place", "text": "Everyday health, personal care and first aid products from your trusted local pharmacy, with friendly advice when you need it.", "button": "Shop essentials" },
-    "trust": ["Friendly advice from our team", "Products from trusted suppliers", "Discreet packaging", "Clear usage information"],
+    "buy": {
+      "subscribe": {
+        "discount": 5,
+        "every": [
+          "month:1",
+          "month:2",
+          "month:3"
+        ]
+      },
+      "preorder": false,
+      "tip": "Everyday health and personal care items are restocked regularly, so a repeat order helps, but always keep advice from a pharmacist easy to reach."
+    },
+    "collections": [
+      "Everyday health",
+      "First aid",
+      "Personal care",
+      "Baby and mum",
+      "Skin care",
+      "Travel essentials"
+    ],
+    "hero": {
+      "title": "Your health essentials, in one place",
+      "text": "Everyday health, personal care and first aid products from your trusted local pharmacy, with friendly advice when you need it.",
+      "button": "Shop essentials"
+    },
+    "trust": [
+      "Friendly advice from our team",
+      "Products from trusted suppliers",
+      "Discreet packaging",
+      "Clear usage information"
+    ],
     "features": [
-      { "title": "Ask our team", "text": "Not sure what to choose? Message us and our team will help you." },
-      { "title": "Repeat your essentials", "text": "Set everyday items to arrive regularly so you are never caught short." },
-      { "title": "Discreet and careful", "text": "Orders are packed privately and handled with care." }
+      {
+        "title": "Ask our team",
+        "text": "Not sure what to choose? Message us and our team will help you."
+      },
+      {
+        "title": "Repeat your essentials",
+        "text": "Set everyday items to arrive regularly so you are never caught short."
+      },
+      {
+        "title": "Discreet and careful",
+        "text": "Orders are packed privately and handled with care."
+      }
     ],
     "faq": [
-      { "q": "Can I get advice before I buy?", "a": "Yes. Contact our team and we will help you choose. For anything serious or ongoing, please speak to your doctor or visit us in person." },
-      { "q": "Do you sell prescription medicines online?", "a": "This shop is for everyday health and personal care products. Please contact the pharmacy directly about prescriptions." },
-      { "q": "Is my order packed discreetly?", "a": "Yes. All orders are sent in plain packaging with no details about what is inside." }
+      {
+        "q": "Can I get advice before I buy?",
+        "a": "Yes. Contact our team and we will help you choose. For anything serious or ongoing, please speak to your doctor or visit us in person."
+      },
+      {
+        "q": "Do you sell prescription medicines online?",
+        "a": "This shop is for everyday health and personal care products. Please contact the pharmacy directly about prescriptions."
+      },
+      {
+        "q": "Is my order packed discreetly?",
+        "a": "Yes. All orders are sent in plain packaging with no details about what is inside."
+      }
     ],
-    "cta": { "title": "Stock up on the basics", "text": "Make sure your first aid box and bathroom cabinet are ready for whatever the day brings.", "button": "Shop now" },
+    "cta": {
+      "title": "Stock up on the basics",
+      "text": "Make sure your first aid box and bathroom cabinet are ready for whatever the day brings.",
+      "button": "Shop now"
+    },
     "photo_tip": "Photograph each product front-on against white in even lighting so the name, size and key information are easy to read.",
     "mobbin": null
   },
@@ -487,21 +1498,70 @@
     "name": "Medical and mobility supplies",
     "group": "Health",
     "theme": "marketplace-dense-clinic-blue",
-    "buy": { "subscribe": { "discount": 5, "every": ["month:1", "month:2", "month:3"] }, "preorder": false, "tip": "Disposables like gloves, dressings and continence products suit repeat orders, while larger mobility aids are one-off buys that need clear advice." },
-    "collections": ["Mobility aids", "Daily living aids", "Bathroom safety", "Wound care", "Gloves and disposables", "Monitors"],
-    "hero": { "title": "Supplies for everyday independence", "text": "Mobility aids, daily living products and care supplies, with clear sizing and friendly help to choose the right one.", "button": "Shop supplies" },
-    "trust": ["Clear sizes and measurements", "Help choosing the right product", "Repeat orders for disposables", "Careful, discreet packing"],
+    "buy": {
+      "subscribe": {
+        "discount": 5,
+        "every": [
+          "month:1",
+          "month:2",
+          "month:3"
+        ]
+      },
+      "preorder": false,
+      "tip": "Disposables like gloves, dressings and continence products suit repeat orders, while larger mobility aids are one-off buys that need clear advice."
+    },
+    "collections": [
+      "Mobility aids",
+      "Daily living aids",
+      "Bathroom safety",
+      "Wound care",
+      "Gloves and disposables",
+      "Monitors"
+    ],
+    "hero": {
+      "title": "Supplies for everyday independence",
+      "text": "Mobility aids, daily living products and care supplies, with clear sizing and friendly help to choose the right one.",
+      "button": "Shop supplies"
+    },
+    "trust": [
+      "Clear sizes and measurements",
+      "Help choosing the right product",
+      "Repeat orders for disposables",
+      "Careful, discreet packing"
+    ],
     "features": [
-      { "title": "Help choosing", "text": "Tell us what you need and we will help you find the right size and fit." },
-      { "title": "Repeat disposables", "text": "Gloves, dressings and pads delivered regularly so you never run low." },
-      { "title": "For carers too", "text": "Practical products that make caring for someone at home easier." }
+      {
+        "title": "Help choosing",
+        "text": "Tell us what you need and we will help you find the right size and fit."
+      },
+      {
+        "title": "Repeat disposables",
+        "text": "Gloves, dressings and pads delivered regularly so you never run low."
+      },
+      {
+        "title": "For carers too",
+        "text": "Practical products that make caring for someone at home easier."
+      }
     ],
     "faq": [
-      { "q": "How do I choose the right size?", "a": "Each product shows its measurements and weight limits. Measure before ordering, and contact us if you would like help choosing." },
-      { "q": "Can I order supplies for someone I care for?", "a": "Yes. Simply add their delivery address at checkout. You can also set up repeat orders on their behalf." },
-      { "q": "Do mobility products come assembled?", "a": "Some arrive ready to use and others need simple assembly. Each product page explains what to expect." }
+      {
+        "q": "How do I choose the right size?",
+        "a": "Each product shows its measurements and weight limits. Measure before ordering, and contact us if you would like help choosing."
+      },
+      {
+        "q": "Can I order supplies for someone I care for?",
+        "a": "Yes. Simply add their delivery address at checkout. You can also set up repeat orders on their behalf."
+      },
+      {
+        "q": "Do mobility products come assembled?",
+        "a": "Some arrive ready to use and others need simple assembly. Each product page explains what to expect."
+      }
     ],
-    "cta": { "title": "Make daily life a little easier", "text": "Find practical supplies for home, travel and care, and set up repeat orders for the essentials.", "button": "Browse supplies" },
+    "cta": {
+      "title": "Make daily life a little easier",
+      "text": "Find practical supplies for home, travel and care, and set up repeat orders for the essentials.",
+      "button": "Browse supplies"
+    },
     "photo_tip": "Show each product clearly on white, then add one photo of it in use at home so shoppers can judge its size and function.",
     "mobbin": null
   },
@@ -510,21 +1570,63 @@
     "name": "Home fitness equipment",
     "group": "Health",
     "theme": "tech-showcase-night-blue",
-    "buy": { "subscribe": null, "preorder": true, "tip": "Equipment is a one-off purchase, but popular items often sell out, so pre-orders on restocks and new models work well." },
-    "collections": ["Weights and dumbbells", "Cardio machines", "Resistance bands", "Yoga and mats", "Benches and racks", "Accessories"],
-    "hero": { "title": "Train at home, your way", "text": "Quality fitness equipment for every space and every level. Build a home gym that fits your goals and your room.", "button": "Shop equipment" },
-    "trust": ["Clear sizes and weight limits", "Warranty on equipment", "Help planning your space", "Setup guides included"],
+    "buy": {
+      "subscribe": null,
+      "preorder": true,
+      "tip": "Equipment is a one-off purchase, but popular items often sell out, so pre-orders on restocks and new models work well."
+    },
+    "collections": [
+      "Weights and dumbbells",
+      "Cardio machines",
+      "Resistance bands",
+      "Yoga and mats",
+      "Benches and racks",
+      "Accessories"
+    ],
+    "hero": {
+      "title": "Train at home, your way",
+      "text": "Quality fitness equipment for every space and every level. Build a home gym that fits your goals and your room.",
+      "button": "Shop equipment"
+    },
+    "trust": [
+      "Clear sizes and weight limits",
+      "Warranty on equipment",
+      "Help planning your space",
+      "Setup guides included"
+    ],
     "features": [
-      { "title": "Fits your space", "text": "Every product shows its size, so you know it will fit before you buy." },
-      { "title": "Back in stock alerts", "text": "Pre-order popular items and get them as soon as they land." },
-      { "title": "Start simple", "text": "Starter bundles with everything you need for your first home workouts." }
+      {
+        "title": "Fits your space",
+        "text": "Every product shows its size, so you know it will fit before you buy."
+      },
+      {
+        "title": "Back in stock alerts",
+        "text": "Pre-order popular items and get them as soon as they land."
+      },
+      {
+        "title": "Start simple",
+        "text": "Starter bundles with everything you need for your first home workouts."
+      }
     ],
     "faq": [
-      { "q": "How much space do I need?", "a": "Each product lists its full dimensions, including space needed while in use. Measure your area first, and ask us if you would like help planning." },
-      { "q": "Does it need assembling?", "a": "Larger items need some assembly and come with clear instructions. Each product page explains what is involved." },
-      { "q": "Is there a warranty?", "a": "Yes. Equipment comes with a warranty. Keep your order details and contact us if anything is not working as it should." }
+      {
+        "q": "How much space do I need?",
+        "a": "Each product lists its full dimensions, including space needed while in use. Measure your area first, and ask us if you would like help planning."
+      },
+      {
+        "q": "Does it need assembling?",
+        "a": "Larger items need some assembly and come with clear instructions. Each product page explains what is involved."
+      },
+      {
+        "q": "Is there a warranty?",
+        "a": "Yes. Equipment comes with a warranty. Keep your order details and contact us if anything is not working as it should."
+      }
     ],
-    "cta": { "title": "Build your home gym", "text": "Start with the essentials and add more as you grow stronger. Your workout, on your schedule.", "button": "Get started" },
+    "cta": {
+      "title": "Build your home gym",
+      "text": "Start with the essentials and add more as you grow stronger. Your workout, on your schedule.",
+      "button": "Get started"
+    },
     "photo_tip": "Photograph equipment in a real home room with good light, and include one shot of someone using it to show scale.",
     "mobbin": null
   },
@@ -533,21 +1635,63 @@
     "name": "Furniture",
     "group": "Home",
     "theme": "floating-panel-champagne",
-    "buy": { "subscribe": null, "preorder": true, "tip": "Furniture is a considered one-off buy, often made to order, so pre-orders with clear lead times and fabric choices suit it best." },
-    "collections": ["Sofas and chairs", "Tables", "Beds", "Storage", "Outdoor", "Made to order"],
-    "hero": { "title": "Furniture made for real living", "text": "Comfortable, well-made pieces designed to last. Choose your size, colour and finish, and make your home truly yours.", "button": "Shop furniture" },
-    "trust": ["Full measurements on every piece", "Fabric and finish samples available", "Careful delivery to your room", "Help planning your space"],
+    "buy": {
+      "subscribe": null,
+      "preorder": true,
+      "tip": "Furniture is a considered one-off buy, often made to order, so pre-orders with clear lead times and fabric choices suit it best."
+    },
+    "collections": [
+      "Sofas and chairs",
+      "Tables",
+      "Beds",
+      "Storage",
+      "Outdoor",
+      "Made to order"
+    ],
+    "hero": {
+      "title": "Furniture made for real living",
+      "text": "Comfortable, well-made pieces designed to last. Choose your size, colour and finish, and make your home truly yours.",
+      "button": "Shop furniture"
+    },
+    "trust": [
+      "Full measurements on every piece",
+      "Fabric and finish samples available",
+      "Careful delivery to your room",
+      "Help planning your space"
+    ],
     "features": [
-      { "title": "Made your way", "text": "Pick the fabric, colour and finish to suit your home." },
-      { "title": "Try samples first", "text": "Order fabric and wood samples to see them in your own light." },
-      { "title": "Delivered with care", "text": "Larger pieces can be brought into the room you choose." }
+      {
+        "title": "Made your way",
+        "text": "Pick the fabric, colour and finish to suit your home."
+      },
+      {
+        "title": "Try samples first",
+        "text": "Order fabric and wood samples to see them in your own light."
+      },
+      {
+        "title": "Delivered with care",
+        "text": "Larger pieces can be brought into the room you choose."
+      }
     ],
     "faq": [
-      { "q": "Will it fit through my door?", "a": "Each piece lists its full dimensions, including the packaged size. Measure doorways, stairs and hallways before ordering, and ask us if you are unsure." },
-      { "q": "How long do made-to-order pieces take?", "a": "Made-to-order items take longer than stock pieces. The expected timing is shown on each product, and we keep you updated along the way." },
-      { "q": "Can I see fabric before ordering?", "a": "Yes. Order samples from the product page so you can see the colour and feel the texture at home." }
+      {
+        "q": "Will it fit through my door?",
+        "a": "Each piece lists its full dimensions, including the packaged size. Measure doorways, stairs and hallways before ordering, and ask us if you are unsure."
+      },
+      {
+        "q": "How long do made-to-order pieces take?",
+        "a": "Made-to-order items take longer than stock pieces. The expected timing is shown on each product, and we keep you updated along the way."
+      },
+      {
+        "q": "Can I see fabric before ordering?",
+        "a": "Yes. Order samples from the product page so you can see the colour and feel the texture at home."
+      }
     ],
-    "cta": { "title": "Create a room you love", "text": "Order samples, check measurements and choose pieces that fit the way you live.", "button": "Order samples" },
+    "cta": {
+      "title": "Create a room you love",
+      "text": "Order samples, check measurements and choose pieces that fit the way you live.",
+      "button": "Order samples"
+    },
     "photo_tip": "Photograph furniture in a styled room with natural light, then add close-ups of fabric, joins and finish details.",
     "mobbin": null
   },
@@ -556,21 +1700,63 @@
     "name": "Home decor",
     "group": "Home",
     "theme": "lookbook-tiles-slate-bone",
-    "buy": { "subscribe": null, "preorder": true, "tip": "Decor is bought for style and gifting, so gift options and pre-orders on seasonal or handmade collections work best." },
-    "collections": ["Cushions and throws", "Vases and pots", "Candles", "Wall art", "Mirrors", "Seasonal decor"],
-    "hero": { "title": "Small touches, big difference", "text": "Decor pieces that bring warmth and personality to your home. Mix textures, colours and styles to make it feel like you.", "button": "Shop decor" },
-    "trust": ["Sizes shown on every piece", "Carefully packed to avoid breaks", "Gift wrapping available", "Help styling your space"],
+    "buy": {
+      "subscribe": null,
+      "preorder": true,
+      "tip": "Decor is bought for style and gifting, so gift options and pre-orders on seasonal or handmade collections work best."
+    },
+    "collections": [
+      "Cushions and throws",
+      "Vases and pots",
+      "Candles",
+      "Wall art",
+      "Mirrors",
+      "Seasonal decor"
+    ],
+    "hero": {
+      "title": "Small touches, big difference",
+      "text": "Decor pieces that bring warmth and personality to your home. Mix textures, colours and styles to make it feel like you.",
+      "button": "Shop decor"
+    },
+    "trust": [
+      "Sizes shown on every piece",
+      "Carefully packed to avoid breaks",
+      "Gift wrapping available",
+      "Help styling your space"
+    ],
     "features": [
-      { "title": "Shop by room", "text": "Find pieces for the living room, bedroom and beyond, styled together." },
-      { "title": "Perfect for gifting", "text": "Ask for gift wrap in the note at checkout for housewarmings and special days." },
-      { "title": "Seasonal collections", "text": "Pre-order new seasonal and handmade pieces before they sell out." }
+      {
+        "title": "Shop by room",
+        "text": "Find pieces for the living room, bedroom and beyond, styled together."
+      },
+      {
+        "title": "Perfect for gifting",
+        "text": "Ask for gift wrap in the note at checkout for housewarmings and special days."
+      },
+      {
+        "title": "Seasonal collections",
+        "text": "Pre-order new seasonal and handmade pieces before they sell out."
+      }
     ],
     "faq": [
-      { "q": "What size is this piece really?", "a": "Each product lists its exact measurements, and our photos include pieces in real rooms so you can judge the size." },
-      { "q": "What if something arrives broken?", "a": "We pack fragile items with care. If anything arrives damaged, send us a photo and we will put it right." },
-      { "q": "Can I send it as a gift?", "a": "Yes. Enter the recipient's address, then ask for gift wrap and add a message in the note at checkout." }
+      {
+        "q": "What size is this piece really?",
+        "a": "Each product lists its exact measurements, and our photos include pieces in real rooms so you can judge the size."
+      },
+      {
+        "q": "What if something arrives broken?",
+        "a": "We pack fragile items with care. If anything arrives damaged, send us a photo and we will put it right."
+      },
+      {
+        "q": "Can I send it as a gift?",
+        "a": "Yes. Enter the recipient's address, then ask for gift wrap and add a message in the note at checkout."
+      }
     ],
-    "cta": { "title": "Refresh your space", "text": "A new cushion, a candle or a vase can change the whole feel of a room. Find yours.", "button": "Explore decor" },
+    "cta": {
+      "title": "Refresh your space",
+      "text": "A new cushion, a candle or a vase can change the whole feel of a room. Find yours.",
+      "button": "Explore decor"
+    },
     "photo_tip": "Style each piece in a real room setting with soft daylight, then add a plain background shot so the details and colour are clear.",
     "mobbin": null
   }
