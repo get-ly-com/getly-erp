@@ -14,6 +14,7 @@ import { parseCsv } from '@/lib/csv';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import m from '@/styles/marketing.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function WhatsAppConsent() {
   return <AppShell><ConsentApp /></AppShell>;
@@ -72,7 +73,7 @@ function ConsentApp() {
   };
 
   const optOut = (r: Row) => run(async () => {
-    if (!window.confirm(`Opt out ${r.name || r.phone}? They won’t get WhatsApp campaigns. Only an owner or admin can undo this.`)) return;
+    if (!(await confirmDialog(`Opt out ${r.name || r.phone}? They won’t get WhatsApp campaigns. Only an owner or admin can undo this.`))) return;
     try { await rpc('marketing', 'wa_set_consent', { p_phone: r.phone, p_status: 'opted_out' }); toast.success('Opted out', { detail: 'They won’t get WhatsApp campaigns.' }); load(); }
     catch (err: any) { toast.error('Couldn’t change it', { detail: err.message }); }
   });

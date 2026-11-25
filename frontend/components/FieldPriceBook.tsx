@@ -6,6 +6,7 @@ import { money } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/field.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // The field price book (migration 895): flat-rate services and marked-up materials, picked into estimates and jobs.
 
@@ -146,8 +147,8 @@ export function JobChargesPanel({ job, editable, onChanged }: { job: any; editab
       .then(() => { setLine({ description: '', quantity: '1', unit_price: '' }); setTyping(false); });
   };
 
-  const remove = (row: any) => {
-    if (row.included_parts > 0 && !window.confirm(`Remove ${row.description}? Its materials go back into stock.`)) return;
+  const remove = async (row: any) => {
+    if (row.included_parts > 0 && !(await confirmDialog(`Remove ${row.description}? Its materials go back into stock.`))) return;
     return act(() => rpc('field', 'job_line_remove', { p_line: row.id }), 'Line removed');
   };
 

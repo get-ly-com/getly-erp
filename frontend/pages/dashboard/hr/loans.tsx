@@ -10,6 +10,7 @@ import { toast } from '@/components/Toast';
 import { formatDate, money } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Staff loans and salary advances. A member asks for a salary advance; HR records any loan, approves it, pays it out
 // and the instalments come off pay each month. Payroll reads what is due with hr.loans_for_payroll and marks it with
@@ -399,12 +400,12 @@ function LoanDrawer({ loan, data, busy, act, onClose, onEdit }: {
     if (mode === 'cancel') doAct(() => rpc('hr', 'loan_cancel', { p_loan: l.id, p_note: f.note || null }), l.is_mine && l.status === 'requested' ? 'Request withdrawn' : 'Loan cancelled');
   };
   const approve = () => doAct(() => rpc('hr', 'loan_decide', { p_loan: l.id, p_approve: true, p_note: null }), 'Approved. Pay it out when the money goes');
-  const remove = () => {
-    if (!window.confirm(`Delete ${KIND[l.kind].toLowerCase()} ${l.number}? This cannot be undone.`)) return;
+  const remove = async () => {
+    if (!(await confirmDialog(`Delete ${KIND[l.kind].toLowerCase()} ${l.number}? This cannot be undone.`))) return;
     act(() => rpc('hr', 'loan_delete', { p_loan: l.id }), 'Loan deleted').then((ok: boolean) => { if (ok) onClose(); });
   };
-  const undo = (r: any) => {
-    if (!window.confirm(`Undo the ${money(r.amount)} repayment of ${formatDate(r.paid_on)}? Its instalments become due again.`)) return;
+  const undo = async (r: any) => {
+    if (!(await confirmDialog(`Undo the ${money(r.amount)} repayment of ${formatDate(r.paid_on)}? Its instalments become due again.`))) return;
     doAct(() => rpc('hr', 'loan_repayment_void', { p_repayment: r.id }), 'Repayment undone');
   };
 

@@ -66,6 +66,15 @@ toast.info('Moved to archive', { action: { label: 'Undo', onClick: restore } });
 ```
 Use a short title ("Saved") and a detail line. Prefer a toast over the green `.notice` for actions that finish in place.
 
+### ConfirmDialog (`components/ConfirmDialog.tsx`)
+Mounted once in `_app`. The only "Are you sure?" box: never call the browser's `window.confirm()`. It returns a promise, so the handler must be `async`.
+```ts
+import { confirmDialog } from '@/components/ConfirmDialog';
+if (!(await confirmDialog('Delete this invoice? This can’t be undone.'))) return;
+await confirmDialog('Send 12 reminders?', { confirmLabel: 'Send reminders' });
+```
+The first sentence (or first line) becomes the title and the rest the detail line. The button takes the opening verb ("Delete", "Void", "Send"); "Cancel ..." questions get "Yes, cancel" and "Go back". Destructive wording (delete, void, remove, can't be undone...) makes the button red and puts focus on the safe button. Override any of it with `{ title, detail, confirmLabel, cancelLabel, danger }`. Escape or clicking outside answers no. Wording rules live in `lib/confirmWording.ts` (tested in `tests/confirm-wording.test.mts`).
+
 ### ErrorNotice (`components/ErrorNotice.tsx`)
 The only error box (ErrorRetry and LoadError were merged into it). `role="alert"`, `.error` token styling, and a "Try again" button when `onRetry` is given. Renders nothing when there is no message or title.
 ```tsx

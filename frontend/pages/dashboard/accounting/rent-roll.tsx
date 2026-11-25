@@ -10,6 +10,7 @@ import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Rent roll: every rental unit, who lives there, the rent, the deposit held and what is overdue.
 // Rent invoices are normal invoices (they show in Invoices, statements and follow-ups). Deposits are
@@ -79,8 +80,8 @@ function RentRollApp() {
     toast.success(`Deposit ${DEPOSIT[deposit.kind].toLowerCase()}: ${money(Number(deposit.amount))}`, { detail: 'Posted to Tenant Deposits' });
     setDeposit(null);
   }); };
-  const bill = () => {
-    if (!window.confirm(`Send rent invoices for ${month} to every current tenant? Each lease is billed once a month, and the invoices post to your books.`)) return;
+  const bill = async () => {
+    if (!(await confirmDialog(`Send rent invoices for ${month} to every current tenant? Each lease is billed once a month, and the invoices post to your books.`))) return;
     act(async () => {
       const r = await rpc<{ invoices: number; total: number }>('accounting', 'run_rent_invoices', { p_month: `${month}-01` });
       toast.success(r.invoices ? `${r.invoices} rent invoices sent` : 'Everyone is already billed for that month', { detail: r.invoices ? `Total ${money(r.total)}` : undefined });

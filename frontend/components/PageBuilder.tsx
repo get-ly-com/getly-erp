@@ -12,6 +12,7 @@ import ReactFlow, {
   Connection,
 } from 'reactflow';
 import 'reactflow/dist/style.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export interface PageSection {
   id: string;
@@ -161,8 +162,8 @@ export const PageBuilder: React.FC<PageBuilderProps> = ({
 
   const [said, setSaid] = useState('');
   const add = (type: string) => { handleAddSection(type); setSaid(`${SECTION_TYPES.find((t) => t.id === type)?.label || 'Section'} added`); };
-  const remove = (id: string, label: string) => {
-    if (!window.confirm(`Remove the ${label} section?`)) return;
+  const remove = async (id: string, label: string) => {
+    if (!(await confirmDialog(`Remove the ${label} section?`))) return;
     handleRemoveSection(id); setSaid(`${label} removed`);
   };
   const hasForm = nodes.some((n) => n.data?.label === 'form');

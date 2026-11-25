@@ -19,6 +19,7 @@ import { RECOMMEND, STAGES, WORK_MODES, WORK_TYPES, daysSince, stageOf, whenText
 import { getSupabase } from '@/lib/supabase';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/people.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function JobPage() {
   return <AppShell><JobApp /></AppShell>;
@@ -64,7 +65,7 @@ function JobApp() {
     }
   };
   const remove = async () => {
-    if (!window.confirm('Delete this job?')) return;
+    if (!(await confirmDialog('Delete this job?'))) return;
     try {
       await rpc('hr', 'delete_job', { p_job: id });
       toast.success('Job deleted');
@@ -250,7 +251,7 @@ function ApplicantDrawer({ applicantId, templates, onClose, onChanged, onMove }:
     });
   };
   const interview = (row: any, status: string) => run(async () => {
-    if (status === 'cancelled' && !window.confirm('Cancel this interview?')) return;
+    if (status === 'cancelled' && !(await confirmDialog('Cancel this interview?'))) return;
     try {
       await rpc('hr', 'set_interview_status', { p_interview: row.id, p_status: status });
       await load();

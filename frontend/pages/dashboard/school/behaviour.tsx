@@ -10,6 +10,7 @@ import { formatDate, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import st from '@/styles/school.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Behaviour log: merits and incidents with a category, points and what was done. Parents can be told,
 // and term totals show on the report card.
@@ -63,7 +64,7 @@ function BehaviourApp() {
   };
 
   const remove = (e: Entry) => run(async () => {
-    if (!window.confirm(`Delete this ${e.kind} for ${e.name}?`)) return;
+    if (!(await confirmDialog(`Delete this ${e.kind} for ${e.name}?`))) return;
     try { await rpc('learning', 'school_behaviour_delete', { p_id: e.id }); toast.success('Deleted'); setForm(null); await load(); }
     catch (err: any) { toast.error('Could not delete', { detail: err.message }); }
   });

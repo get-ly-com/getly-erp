@@ -15,6 +15,7 @@ import { FREQUENCY_LABEL, KIND_LABEL, METHOD_LABEL, WaiverData, WaiverFill, Waiv
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import sc from '@/styles/scheduler.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Waivers and intake forms for studio classes and service bookings. A form is questions plus agreement text and
 // a signature. Each change to the questions or agreement is a new version, and a new version is signed again.
@@ -77,7 +78,7 @@ function Templates({ d, reload }: { d: any; reload: () => void }) {
   const [rules, setRules] = useState<any>(null);
   const { busy, run } = useSubmit();
   const remove = (f: any) => run(async () => {
-    if (!window.confirm(`Delete ${f.title}? This cannot be undone.`)) return;
+    if (!(await confirmDialog(`Delete ${f.title}? This cannot be undone.`))) return;
     if (await act('scheduler', 'waiver_form_delete', { p_form: f.id }, 'Form deleted')) reload();
   });
   const open = (id: string) => setRules(d.forms.find((f: any) => f.id === id) || null);
@@ -175,7 +176,7 @@ function Rules({ form, d, onClose, reload }: { form: any; d: any; onClose: () =>
     if (await act('scheduler', 'waiver_rule_save', { p_data: data }, 'Saved')) { setR({ ...r, service_id: '', class_id: '' }); reload(); }
   });
   const remove = (rule: any) => run(async () => {
-    if (!window.confirm(`Stop asking for ${form.title} on ${rule.target}?`)) return;
+    if (!(await confirmDialog(`Stop asking for ${form.title} on ${rule.target}?`))) return;
     if (await act('scheduler', 'waiver_rule_delete', { p_rule: rule.id }, 'Removed')) reload();
   });
   return (
@@ -311,7 +312,7 @@ function SignedCopy({ id, onClose, onChanged }: { id: string; onClose: () => voi
     if (await act('scheduler', 'waiver_signature_revoke', { p_signature: id, p_reason: reason }, 'Withdrawn')) onChanged?.();
   });
   const remove = () => run(async () => {
-    if (!window.confirm('Delete this signed copy for good? This cannot be undone. Withdrawing keeps a record instead.')) return;
+    if (!(await confirmDialog('Delete this signed copy for good? This cannot be undone. Withdrawing keeps a record instead.'))) return;
     if (await act('scheduler', 'waiver_signature_delete', { p_signature: id }, 'Deleted')) onChanged?.();
   });
   return (

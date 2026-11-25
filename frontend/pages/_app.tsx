@@ -4,6 +4,7 @@ import Head from 'next/head';
 import Router, { useRouter } from 'next/router';
 import { useEffect, useRef, useState } from 'react';
 import { watchInstallPrompt } from '@/components/InstallAppButton';
+import { ConfirmProvider } from '@/components/ConfirmDialog';
 import { ToastProvider } from '@/components/Toast';
 import { startOfflineSync } from '@/lib/offline';
 import { watchSystemTheme } from '@/lib/theme';
@@ -71,6 +72,7 @@ export default function App({ Component, pageProps }: AppProps) {
       <RouteProgress />
       <Component {...pageProps} />
       <ToastProvider />
+      <ConfirmProvider />
     </>
   );
 }

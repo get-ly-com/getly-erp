@@ -8,6 +8,7 @@ import SaveCardOffer from '@/components/SaveCardOffer';
 import Skeleton from '@/components/Skeleton';
 import useSubmit from '@/lib/useSubmit';
 import p from '@/styles/public.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 const WINDOW = 7;
@@ -67,7 +68,7 @@ export default function ManageBooking() {
   };
 
   const move = async (slot: any) => {
-    if (!window.confirm(`Move your booking to ${dayLabel(slot.date, true)} at ${slot.time}?`)) return;
+    if (!(await confirmDialog(`Move your booking to ${dayLabel(slot.date, true)} at ${slot.time}?`))) return;
     setSending(true);
     try {
       const result = await getJson(`${path}/move`, {
@@ -91,7 +92,7 @@ export default function ManageBooking() {
   const cancel = async (event: FormEvent) => {
     event.preventDefault();
     return run(async () => {
-      if (!window.confirm('Cancel this booking?')) return;
+      if (!(await confirmDialog('Cancel this booking?'))) return;
       setSending(true);
       try {
         const result = await getJson(path, {

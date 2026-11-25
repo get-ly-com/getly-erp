@@ -11,6 +11,7 @@ import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Instalment plans for property developers: each buyer pays a unit off in milestones
 // (booking, foundation, structure, possession...). Milestones fall due on a date or when a
@@ -150,8 +151,8 @@ function InstalmentsApp() {
     toast.success(`${m.name} invoiced`);
   });
 
-  const reachOne = (m: Milestone) => {
-    if (!window.confirm(`Mark "${m.name}" reached today and invoice this buyer?`)) return;
+  const reachOne = async (m: Milestone) => {
+    if (!(await confirmDialog(`Mark "${m.name}" reached today and invoice this buyer?`))) return;
     return act(async () => {
       await rpc('accounting', 'reach_sale_stage', { p_milestone: m.id, p_on: today(), p_invoice: true });
       toast.success(`${m.name} invoiced`);

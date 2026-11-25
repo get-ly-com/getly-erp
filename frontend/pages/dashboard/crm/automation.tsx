@@ -14,6 +14,7 @@ import useSubmit from '@/lib/useSubmit';
 import Stat from '@/components/ui/Stat';
 import styles from '@/styles/crm.module.css';
 import ErrorNotice from '@/components/ErrorNotice';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 const ACTION_NAMES: Record<string, string> = { task: 'Task', alert: 'Alert', assign: 'Assign' };
 const statusBadge: Record<string, string> = { done: 'won', failed: 'lost', skipped: '' };
@@ -57,8 +58,8 @@ function AutomationApp() {
     }
   });
 
-  const remove = (rule: any) => {
-    if (window.confirm(`Delete ${rule.name}? Tasks it already created stay.`)) {
+  const remove = async (rule: any) => {
+    if ((await confirmDialog(`Delete ${rule.name}? Tasks it already created stay.`))) {
       run(() => api.delete(`/api/crm/automations/${rule.id}`), 'Rule deleted.');
     }
   };

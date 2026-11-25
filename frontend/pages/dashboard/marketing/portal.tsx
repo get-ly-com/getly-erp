@@ -14,6 +14,7 @@ import { rpc } from '@/lib/db';
 import { dateTimeText } from '@/lib/marketing';
 import useSubmit from '@/lib/useSubmit';
 import m from '@/styles/marketing.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function PortalStaff() {
   return <AppShell><PortalApp /></AppShell>;
@@ -80,7 +81,7 @@ function PortalApp() {
   });
 
   const remove = (user: User) => run(async () => {
-    if (!window.confirm(`Remove portal access for ${user.name}? Their invoices and records stay as they are.`)) return;
+    if (!(await confirmDialog(`Remove portal access for ${user.name}? Their invoices and records stay as they are.`))) return;
     try {
       await rpc('marketing', 'portal_remove', { p_user: user.id });
       toast.info('Removed');
@@ -141,7 +142,7 @@ function PortalApp() {
           {account?.isManager && (
             <div className="form-actions">
               <button className="primary" onClick={() => saveSettings(true)} disabled={busy}>Save</button>
-              <button onClick={() => { if (!data.settings.enabled || window.confirm('Turn the portal off? Everyone is signed out.')) saveSettings(!data.settings.enabled); }} disabled={busy}>{data.settings.enabled ? 'Turn portal off' : 'Turn portal on'}</button>
+              <button onClick={async () => { if (!data.settings.enabled || (await confirmDialog('Turn the portal off? Everyone is signed out.'))) saveSettings(!data.settings.enabled); }} disabled={busy}>{data.settings.enabled ? 'Turn portal off' : 'Turn portal on'}</button>
             </div>
           )}
         </section>

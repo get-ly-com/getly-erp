@@ -11,6 +11,7 @@ import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Season plan: every field's crop for the season with its activity log (planting, spraying with product
 // and rate, fertiliser, irrigation, scouting, harvest). Costs land on the crop cycle; harvest sets the yield.
@@ -38,8 +39,8 @@ function SeasonApp() {
   const area = cycles.reduce((n, c) => n + num(c.area), 0);
   const spent = cycles.reduce((n, c) => n + num(c.costs), 0);
 
-  const remove = (a: any) => {
-    if (!window.confirm(`Remove this ${KIND[a.kind].toLowerCase()} entry? Its cost line is removed too.`)) return;
+  const remove = async (a: any) => {
+    if (!(await confirmDialog(`Remove this ${KIND[a.kind].toLowerCase()} entry? Its cost line is removed too.`))) return;
     run(async () => {
       try { await rpc('projects', 'crop_activity_remove', { p_id: a.id }); toast.success('Activity removed'); await load(); }
       catch (err: any) { toast.error(err.message); }

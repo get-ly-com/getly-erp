@@ -10,6 +10,7 @@ import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Allocations() {
   return <AppShell><AllocationsApp /></AppShell>;
@@ -104,8 +105,8 @@ function AllocationsApp() {
     });
   };
 
-  const remove = (r: Rule) => {
-    if (!window.confirm(`Delete the rule "${r.name}"?`)) return;
+  const remove = async (r: Rule) => {
+    if (!(await confirmDialog(`Delete the rule "${r.name}"?`))) return;
     return act(async () => {
       await rpc('accounting', 'delete_allocation_rule', { p_rule: r.id });
       toast.success('Rule deleted');
@@ -117,9 +118,9 @@ function AllocationsApp() {
     setPreview(await rpc<Preview>('accounting', 'preview_allocations', { p_month: `${period}-01`, p_rule: scope || null }));
   });
 
-  const doRun = () => {
+  const doRun = async () => {
     const rerun = !!preview && preview.already_run.length > 0;
-    if (rerun && !window.confirm('Some of these rules were already run for this month. Reverse those entries and post again?')) return;
+    if (rerun && !(await confirmDialog('Some of these rules were already run for this month. Reverse those entries and post again?'))) return;
     return act(async () => {
       const res = await rpc<{ results: Result[] }>('accounting', 'run_allocations', { p_month: `${period}-01`, p_rule: scope || null, p_rerun: rerun });
       const posted = res.results.filter((r) => !r.skipped);
@@ -130,8 +131,8 @@ function AllocationsApp() {
     });
   };
 
-  const reverse = (r: Run) => {
-    if (!window.confirm(`Reverse the ${r.rule} allocation for ${formatDate(r.period_start)}? A reversing entry is posted on ${formatDate(r.period_end)}.`)) return;
+  const reverse = async (r: Run) => {
+    if (!(await confirmDialog(`Reverse the ${r.rule} allocation for ${formatDate(r.period_start)}? A reversing entry is posted on ${formatDate(r.period_end)}.`))) return;
     return act(async () => {
       await rpc('accounting', 'reverse_allocation_run', { p_run: r.id, p_date: null });
       toast.success('Allocation reversed');
@@ -168,8 +169,8 @@ function AllocationsApp() {
     });
   };
 
-  const deleteStat = (s: Statistic) => {
-    if (!window.confirm(`Delete the statistic "${s.name}" and all its values?`)) return;
+  const deleteStat = async (s: Statistic) => {
+    if (!(await confirmDialog(`Delete the statistic "${s.name}" and all its values?`))) return;
     return act(async () => {
       await rpc('accounting', 'delete_statistic', { p_statistic: s.id });
       toast.success('Statistic deleted');

@@ -11,6 +11,7 @@ import { toast } from '@/components/Toast';
 import { api } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/settings.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Webhooks() {
   return <AppShell><WebhooksApp /></AppShell>;
@@ -66,7 +67,7 @@ function WebhooksApp() {
   const full = hooks.length >= data.limits.webhooks_per_company;
   // run already allows one action at a time
   const newSecret = async (hook: Hook) => {
-    if (!window.confirm(`Make a new signing secret for ${hook.name}? The old one stops working straight away.`)) return;
+    if (!(await confirmDialog(`Make a new signing secret for ${hook.name}? The old one stops working straight away.`))) return;
     await run(async () => {
       const result = await api.post(`/api/integration/webhooks/${hook.id}/secret`, {});
       setSecret({ name: hook.name, secret: result.secret });
@@ -122,7 +123,7 @@ function WebhooksApp() {
                   <button className="small" onClick={() => setEditing(hook)}>Edit</button>
                   <button className="small ghost" onClick={() => run(() => api.post(`/api/integration/webhooks/${hook.id}/enabled`, { enabled: !hook.enabled }), hook.enabled ? 'Webhook turned off' : 'Webhook turned on')}>{hook.enabled ? 'Turn off' : 'Turn on'}</button>
                   <button className="small ghost" disabled={busy} onClick={() => newSecret(hook)}>New secret</button>
-                  <button className="small ghost danger" onClick={() => window.confirm(`Delete ${hook.name} and its log?`) && run(() => api.delete(`/api/integration/webhooks/${hook.id}`), 'Webhook deleted')}>Delete</button>
+                  <button className="small ghost danger" onClick={async () => (await confirmDialog(`Delete ${hook.name} and its log?`)) && run(() => api.delete(`/api/integration/webhooks/${hook.id}`), 'Webhook deleted')}>Delete</button>
                 </span>
               </li>
             ))}

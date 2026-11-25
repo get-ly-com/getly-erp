@@ -12,6 +12,7 @@ import { toast } from '@/components/Toast';
 import { store } from '@/lib/ui';
 import a from '@/styles/analytics.module.css';
 import { api, money } from '@/lib/api';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Goals() {
   return <AppShell><GoalsApp /></AppShell>;
@@ -79,7 +80,7 @@ function GoalsApp() {
   const save = async (metric: string, target: string, months: number) => {
     setNotice('');
     if ((target === '' || Number(target) === 0) && data.goals.some((g: any) => g.metric === metric)
-      && !window.confirm(`Clear the ${metricOf(metric)?.label.toLowerCase()} goal for ${months === 1 ? 'this month' : `${months} months`}?`)) return;
+      && !(await confirmDialog(`Clear the ${metricOf(metric)?.label.toLowerCase()} goal for ${months === 1 ? 'this month' : `${months} months`}?`))) return;
     try {
       const result = await api.post('/api/analytics/goals', { metric, month, target: target === '' ? null : Number(target), months });
       setEditing(null);

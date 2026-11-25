@@ -13,6 +13,7 @@ import Segmented from '@/components/ui/Segmented';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 const FREQUENCIES: Record<string, string> = { weekly: 'Week', monthly: 'Month', quarterly: 'Quarter', yearly: 'Year' };
 const blankLine = { account_id: '', cost_center_id: '', debit: '', credit: '' };
@@ -94,8 +95,8 @@ function RecurringJournalsApp() {
     }
   });
 
-  const remove = (plan: any) => {
-    if (!window.confirm(`Delete the plan ${plan.name}? Entries it already posted stay in the journal.`)) return;
+  const remove = async (plan: any) => {
+    if (!(await confirmDialog(`Delete the plan ${plan.name}? Entries it already posted stay in the journal.`))) return;
     once(async () => {
       try {
         await rpc('accounting', 'recurring_plan_delete', { p_kind: 'journal', p_id: plan.id });

@@ -13,6 +13,7 @@ import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Fleet() {
   return <AppShell><FleetApp /></AppShell>;
@@ -47,8 +48,8 @@ function FleetApp() {
   const close = () => setForm(null);
   const saved = () => { setForm(null); reload(); };
 
-  const invoiceTrip = (t: any) => {
-    if (!window.confirm(`Send ${t.customer} an invoice for ${money(t.revenue)}? It goes into your books straight away.`)) return;
+  const invoiceTrip = async (t: any) => {
+    if (!(await confirmDialog(`Send ${t.customer} an invoice for ${money(t.revenue)}? It goes into your books straight away.`))) return;
     run(async () => {
       try { await call('field', 'invoice_trip', { p_id: t.id, p_confirm: true }); toast.success('Invoice sent'); reload(); }
       catch (err: any) { toast.error('Could not invoice the trip', { detail: err.message }); }

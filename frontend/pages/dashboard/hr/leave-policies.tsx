@@ -10,6 +10,7 @@ import { toast } from '@/components/Toast';
 import { formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Leave policies. How each type of leave is earned (all at the start of the leave year, or monthly), more days after
 // years of service, when the leave year starts, manual adjustments to a balance, and time in lieu from approved
@@ -141,9 +142,9 @@ function LeavePoliciesApp() {
           )}
           <AdjustmentList rows={adjustments} label={ly.label} busy={busy} canManage={data.can_manage}
             onAdd={() => setAdjusting(blankAdjust(data, typeId))}
-            onDelete={(row) => {
+            onDelete={async (row) => {
               const what = row.kind === 'time_in_lieu' ? `this time in lieu for ${row.employee}${row.overtime_request_id ? '? The overtime goes back to the payroll queue and will be paid' : ''}` : `this adjustment for ${row.employee}`;
-              if (!window.confirm(`Remove ${what}?`)) return;
+              if (!(await confirmDialog(`Remove ${what}?`))) return;
               act(() => rpc('hr', 'leave_adjustment_delete', { p_id: row.id }), row.kind === 'time_in_lieu' ? 'Time in lieu removed' : 'Adjustment removed',
                 (res) => `${res.back_to_payroll ? 'The overtime will be paid in the next pay run. ' : ''}${res.left !== null && res.left !== undefined ? `${days(res.left)} left.` : ''}`);
             }} />
@@ -152,8 +153,8 @@ function LeavePoliciesApp() {
 
       {tab === 'policies' && data.can_manage && (
         <Policies data={data} busy={busy}
-          onSaveYear={(month, day) => {
-            if (!window.confirm('Changing when the leave year starts changes every balance for every person, and the years requests count in. Change it?')) return;
+          onSaveYear={async (month, day) => {
+            if (!(await confirmDialog('Changing when the leave year starts changes every balance for every person, and the years requests count in. Change it?'))) return;
             act(() => rpc('hr', 'leave_policy_save_year', { p_month: month, p_day: day }), 'Leave year saved', (res) => `This leave year is ${res.label}, ${formatDate(res.start)} to ${formatDate(res.end)}.`);
           }}
           onSaveType={(id, body) => act(() => rpc('hr', 'leave_policy_save_type', { p_type: id, p_data: body }), id ? 'Policy saved' : 'Leave type added')} />

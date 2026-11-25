@@ -13,6 +13,7 @@ import QuotePricing from '@/components/QuotePricing';
 import { api, formatDate, money, queryId } from '@/lib/api';
 import { quoteBadge, quoteLabel } from '../quotes';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Quote() {
   return <AppShell><QuoteApp /></AppShell>;
@@ -58,13 +59,13 @@ function QuoteApp() {
 
   const setStatus = (status: string) => run(() => api.post(`/api/crm/quotes/${id}/status`, { status }));
 
-  const accept = () => {
+  const accept = async () => {
     const question = `Accept ${quote.quote_number}? ${quote.deal ? 'Its deal is marked won and a' : 'A'} draft invoice is created in Accounting.`;
-    if (window.confirm(question)) run(() => api.post(`/api/crm/quotes/${id}/accept`, {}));
+    if ((await confirmDialog(question))) run(() => api.post(`/api/crm/quotes/${id}/accept`, {}));
   };
 
   const remove = () => once(async () => {
-    if (!window.confirm(`Delete ${quote.quote_number}? This can't be undone.`)) return;
+    if (!(await confirmDialog(`Delete ${quote.quote_number}? This can't be undone.`))) return;
     try {
       await api.delete(`/api/crm/quotes/${id}`);
       router.push('/dashboard/crm/quotes');

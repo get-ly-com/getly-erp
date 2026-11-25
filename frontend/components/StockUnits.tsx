@@ -10,6 +10,7 @@ import { count } from '@/lib/format';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import styles from '@/styles/inventory.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Units of measure and committed stock (migration 893). Stock always moves in the item's base unit;
 // alternate units ("case of 12") only change how an order line is typed in.
@@ -213,7 +214,7 @@ export function UnitsPanel({ item, onChanged }: { item: any; onChanged?: () => v
   useEffect(() => { load(); }, [load]);
 
   const remove = (unit: Unit) => run(async () => {
-    if (!window.confirm(`Remove the ${unit.name} unit? Orders already placed in ${unit.name} keep their quantities.`)) return;
+    if (!(await confirmDialog(`Remove the ${unit.name} unit? Orders already placed in ${unit.name} keep their quantities.`))) return;
     try {
       await rpc('inventory', 'delete_item_unit', { p_id: unit.id });
       await load();

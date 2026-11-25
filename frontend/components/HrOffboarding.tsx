@@ -8,6 +8,7 @@ import { api, formatDate, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/people.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export const LEAVING_REASONS: Record<string, string> = {
   resigned: 'Resigned', dismissed: 'Dismissed', redundancy: 'Redundancy', contract_end: 'Contract ended', retired: 'Retired', other: 'Other'
@@ -78,11 +79,11 @@ export default function EmployeeOffboarding({ employee, onChanged }: { employee:
           </div>
           {!ended && (
             <div className="row-actions">
-              <button className="primary" disabled={busy} onClick={() => {
-                if (window.confirm(`Mark ${name} as left today? Their last day becomes today if it is later.`)) act(() => rpc('hr', 'offboarding_end', { p_employee: employee.id }), `${name} is marked as left`);
+              <button className="primary" disabled={busy} onClick={async () => {
+                if ((await confirmDialog(`Mark ${name} as left today? Their last day becomes today if it is later.`))) act(() => rpc('hr', 'offboarding_end', { p_employee: employee.id }), `${name} is marked as left`);
               }}>Mark as left now</button>
-              <button className="ghost" disabled={busy} onClick={() => {
-                if (window.confirm(`Stop offboarding ${name}? Their last day is cleared and steps not yet done are removed.`)) act(() => rpc('hr', 'offboarding_cancel', { p_employee: employee.id }), 'Offboarding stopped');
+              <button className="ghost" disabled={busy} onClick={async () => {
+                if ((await confirmDialog(`Stop offboarding ${name}? Their last day is cleared and steps not yet done are removed.`))) act(() => rpc('hr', 'offboarding_cancel', { p_employee: employee.id }), 'Offboarding stopped');
               }}>They are staying</button>
             </div>
           )}
@@ -132,8 +133,8 @@ export default function EmployeeOffboarding({ employee, onChanged }: { employee:
                     <td><span className="badge">{row.role}</span></td>
                     <td>{row.last_sign_in_at ? formatDate(row.last_sign_in_at) : <span className="muted">Never</span>}</td>
                     <td className="row-actions">
-                      {row.role !== 'owner' && <button className="small danger" disabled={busy} onClick={() => {
-                        if (window.confirm(`Remove ${row.email} from this company? They lose access straight away.`)) act(() => api.delete(`/api/team/members/${row.user_id}`), 'Access removed');
+                      {row.role !== 'owner' && <button className="small danger" disabled={busy} onClick={async () => {
+                        if ((await confirmDialog(`Remove ${row.email} from this company? They lose access straight away.`))) act(() => api.delete(`/api/team/members/${row.user_id}`), 'Access removed');
                       }}>Remove access</button>}
                     </td>
                   </tr>

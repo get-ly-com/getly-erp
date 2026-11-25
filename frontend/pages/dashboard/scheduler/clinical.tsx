@@ -14,6 +14,7 @@ import { SkeletonTable } from '@/components/Skeleton';
 import Segmented from '@/components/ui/Segmented';
 import Stat from '@/components/ui/Stat';
 import s from '@/styles/scheduler.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Clinical() {
   return <AppShell><ClinicalApp /></AppShell>;
@@ -221,7 +222,7 @@ function Access({ overview, reload }: { overview: any; reload: () => any }) {
                   {!boss && <>
                     {(!m.granted || !m.can_write) && m.role !== 'viewer' && <button disabled={busy} onClick={() => change(() => clinic('grant', { p_user: m.user_id, p_can_write: true }), 'Access given')}>Give read and write</button>}
                     {(!m.granted || m.can_write) && <button disabled={busy} onClick={() => change(() => clinic('grant', { p_user: m.user_id, p_can_write: false }), 'Access set to read only')}>Read only</button>}
-                    {m.granted && <button disabled={busy} className="danger" onClick={() => window.confirm(`Remove clinical access for ${m.email}?`) && change(() => clinic('revoke', { p_user: m.user_id }), 'Access removed')}>Remove</button>}
+                    {m.granted && <button disabled={busy} className="danger" onClick={async () => (await confirmDialog(`Remove clinical access for ${m.email}?`)) && change(() => clinic('revoke', { p_user: m.user_id }), 'Access removed')}>Remove</button>}
                   </>}
                 </td>
               </tr>

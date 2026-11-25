@@ -25,6 +25,7 @@ import { rpc } from '@/lib/db';
 import SavedViews, { Filters } from '@/components/SavedViews';
 import BulkBar, { BulkAction, BulkResult, useSelection } from '@/components/BulkBar';
 import k from '@/styles/accounting.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 const blankLine = { description: '', account_id: '', amount: '', tax_rate_id: '', cost_center_id: '' };
 const blankBill = { vendor_id: '', vendor_ref: '', bill_date: '', due_date: '', notes: '', currency: '', exchange_rate: '1', line_items: [blankLine] };
@@ -120,15 +121,15 @@ function BillsApp() {
     }
   });
 
-  const remove = (bill: any) => {
-    if (window.confirm(`Delete ${bill.bill_number}? This can't be undone.`)) {
+  const remove = async (bill: any) => {
+    if ((await confirmDialog(`Delete ${bill.bill_number}? This can't be undone.`))) {
       setOpenId('');
       run(() => api.delete(`/api/accounting/bills/${bill.id}`), `${bill.bill_number} deleted`, 'The draft is gone for good.');
     }
   };
 
-  const voidBill = (bill: any) => {
-    if (window.confirm(`Void ${bill.bill_number}? Its ledger entry will be reversed.`)) {
+  const voidBill = async (bill: any) => {
+    if ((await confirmDialog(`Void ${bill.bill_number}? Its ledger entry will be reversed.`))) {
       run(() => api.put(`/api/accounting/bills/${bill.id}`, { status: 'void' }), `${bill.bill_number} voided`, 'Its ledger entry was reversed. You no longer owe it.');
     }
   };
@@ -136,14 +137,14 @@ function BillsApp() {
   const approve = (bill: any) =>
     run(() => api.put(`/api/accounting/bills/${bill.id}`, { status: 'open' }), `${bill.bill_number} approved`, `${money(bill.amount, bill.currency)} is now ready to pay.`);
 
-  const voidPayment = (payment: any) => {
-    if (window.confirm('Void this payment? Its ledger entry will be reversed.')) {
+  const voidPayment = async (payment: any) => {
+    if ((await confirmDialog('Void this payment? Its ledger entry will be reversed.'))) {
       run(() => api.post(`/api/accounting/payments/${payment.id}/void`, {}), 'Payment voided', 'Its ledger entry was reversed and the bill is owed again.');
     }
   };
 
-  const voidCredit = (credit: any) => {
-    if (window.confirm(`Void ${credit.credit_number}? Its ledger entry will be reversed.`)) {
+  const voidCredit = async (credit: any) => {
+    if ((await confirmDialog(`Void ${credit.credit_number}? Its ledger entry will be reversed.`))) {
       run(() => api.post(`/api/accounting/vendor-credits/${credit.id}/void`, {}), `${credit.credit_number} voided`, 'Its ledger entry was reversed.');
     }
   };

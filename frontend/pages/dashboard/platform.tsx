@@ -11,6 +11,7 @@ import { PlatformUser, platformApi, randomPassword } from '@/lib/platform';
 import { isLeakedPassword, LEAKED_PASSWORD_MESSAGE } from '@/lib/leakedPassword';
 import useSubmit from '@/lib/useSubmit';
 import a from '@/styles/access.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Platform admin panel: every user and every company on Get-ly, for the platform's own staff.
 // Reached by URL (/dashboard/platform). Anyone not on the platform admin list sees nothing.
@@ -294,7 +295,7 @@ function CompaniesTab() {
                 {['owner', 'admin', 'accountant', 'viewer'].map((r) => <option key={r}>{r}</option>)}
               </select>
               <button className="small ghost danger" disabled={busy}
-                onClick={() => window.confirm(`Remove ${p.email} from ${c.name}?`) && act(() => platformApi.removeMember(c.id, p.user_id), 'Removed')}>Remove</button>
+                onClick={async () => (await confirmDialog(`Remove ${p.email} from ${c.name}?`)) && act(() => platformApi.removeMember(c.id, p.user_id), 'Removed')}>Remove</button>
             </div>
           ))}
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -329,7 +330,7 @@ function AdminsTab() {
           <div key={r.user_id} className={a.rule}>
             <strong>{r.email}</strong>{r.me && <span className="muted">(you)</span>}<span className="muted">since {formatDate(r.added_at)}</span>
             {!r.me && <button className="small ghost danger" disabled={busy}
-              onClick={() => window.confirm(`Remove ${r.email} as a platform admin?`) && act(() => platformApi.removeAdmin(r.user_id), 'Removed')}>Remove</button>}
+              onClick={async () => (await confirmDialog(`Remove ${r.email} as a platform admin?`)) && act(() => platformApi.removeAdmin(r.user_id), 'Removed')}>Remove</button>}
           </div>
         ))}
         <form className={a.row} onSubmit={(e) => { e.preventDefault(); act(async () => { await platformApi.addAdmin(email); setEmail(''); }, 'Platform admin added'); }}>

@@ -11,6 +11,7 @@ import { rpc } from '@/lib/db';
 import { Plan, useComp } from '@/lib/comp';
 import useSubmit from '@/lib/useSubmit';
 import k from '@/styles/compensation.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function CompBenefits() {
   return <AppShell><Benefits /></AppShell>;
@@ -127,7 +128,7 @@ function Benefits() {
                     {data.can_edit && (
                       <>
                         <button type="button" className="ghost small" onClick={() => setForm(toForm(p))}>Edit</button>
-                        <button type="button" className="ghost small" disabled={busy} onClick={(e) => { if (p.is_active && !window.confirm(`Close ${p.name}? Nobody new can join it.`)) return; setForm(null); save(e as any, { ...toForm(p), is_active: !p.is_active }); }}>{p.is_active ? 'Close' : 'Reopen'}</button>
+                        <button type="button" className="ghost small" disabled={busy} onClick={async (e) => { if (p.is_active && !(await confirmDialog(`Close ${p.name}? Nobody new can join it.`))) return; setForm(null); save(e as any, { ...toForm(p), is_active: !p.is_active }); }}>{p.is_active ? 'Close' : 'Reopen'}</button>
                       </>
                     )}
                   </td>

@@ -5,6 +5,7 @@ import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import { money } from '@/lib/planning';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Strategy (migration 950). No outside data and no AI: the owner types in competitors, their prices and market facts,
 // and fixed rules hold them against the books (price position, market share, growth against the market, cheaper
@@ -38,7 +39,7 @@ export default function CeoStrategy() {
     catch (err: any) { toast.error('Not saved', { detail: err.message }); }
   });
   const delComp = (id: string) => busy.run(async () => {
-    if (!window.confirm('Remove this competitor and its prices?')) return;
+    if (!(await confirmDialog('Remove this competitor and its prices?'))) return;
     try { await rpc('analytics', 'ceo_competitor_delete', { p_id: id }); toast.success('Removed'); setComp(null); load(); }
     catch (err: any) { toast.error('Not removed', { detail: err.message }); }
   });
@@ -47,7 +48,7 @@ export default function CeoStrategy() {
     catch (err: any) { toast.error('Not saved', { detail: err.message }); }
   });
   const delFact = (id: string) => busy.run(async () => {
-    if (!window.confirm('Remove this fact?')) return;
+    if (!(await confirmDialog('Remove this fact?'))) return;
     try { await rpc('analytics', 'ceo_market_fact_delete', { p_id: id }); toast.success('Removed'); setFact(null); load(); }
     catch (err: any) { toast.error('Not removed', { detail: err.message }); }
   });

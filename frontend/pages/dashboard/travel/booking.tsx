@@ -10,6 +10,7 @@ import { errorText } from '@/lib/revenue';
 import Icon from '@/components/Icon';
 import tv from '@/styles/travel.module.css';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function BookingPartner() {
   return <AppShell><BookingApp /></AppShell>;
@@ -46,7 +47,7 @@ function BookingApp() {
   };
 
   const remove = () => run(async () => {
-    if (!window.confirm('Disconnect Duffel? Bookings already made stay with their trips.')) return;
+    if (!(await confirmDialog('Disconnect Duffel? Bookings already made stay with their trips.'))) return;
     try {
       await rpc('revenue', 'remove_travel_connector', {});
       toast.success('Duffel disconnected');

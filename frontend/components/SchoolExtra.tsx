@@ -3,6 +3,7 @@ import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import { csvRecords } from '@/lib/csv';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Panels added to the existing school pages: the automatic timetable builder (Timetable page)
 // and live bus tracking (Transport page).
@@ -26,8 +27,8 @@ export function AutoTimetable({ setup, days, onBuilt }: { setup: Setup; days: nu
     try { const r = await task(); toast.success(done(r)); await load(); onBuilt(); } catch (err: any) { toast.error(fail, { detail: err.message }); }
   });
   if (!setup.can_admin) return null;
-  const build = () => {
-    if (!window.confirm(clear ? 'Rebuild: lessons made from this list are cleared first, then placed again. Lessons you placed by hand for other subjects stay.' : 'Fill the empty slots from this list? Lessons already placed stay where they are.')) return;
+  const build = async () => {
+    if (!(await confirmDialog(clear ? 'Rebuild: lessons made from this list are cleared first, then placed again. Lessons you placed by hand for other subjects stay.' : 'Fill the empty slots from this list? Lessons already placed stay where they are.'))) return;
     act(() => call('tt_autobuild', { p_days: days, p_class: null, p_clear: clear, p_confirm: true }),
       (r) => `${r.placed} lessons placed${r.could_not_place.length ? `; could not place ${r.could_not_place.map((x: any) => `${x.missing} ${x.subject} for ${x.class}`).join(', ')}` : ''}`, 'Could not build the timetable');
   };
@@ -109,7 +110,7 @@ export function BusTracking() {
   useEffect(() => { load(); const t = setInterval(load, 30000); return () => clearInterval(t); }, [load]);
   if (!data || data.routes.length === 0) return null;
   const makeLink = (routeId: string, rotate: boolean) => run(async () => {
-    if (rotate && !window.confirm('Make a new tracking link? The old link stops working.')) return;
+    if (rotate && !(await confirmDialog('Make a new tracking link? The old link stops working.'))) return;
     try { const k = await call<string>('bus_key', { p_route: routeId, p_rotate: rotate }); if (k) setLinks({ ...links, [routeId]: `${window.location.origin}/bus/${k}` }); await load(); }
     catch (err: any) { toast.error('Could not make the link', { detail: err.message }); }
   });

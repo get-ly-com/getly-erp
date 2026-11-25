@@ -9,6 +9,7 @@ import { api } from '@/lib/api';
 import ErrorNotice from '@/components/ErrorNotice';
 import Stat from '@/components/ui/Stat';
 import styles from '@/styles/crm.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 const REASONS: Record<string, string> = { email: 'Same email', phone: 'Same phone', name: 'Same name' };
 
@@ -36,7 +37,7 @@ function DuplicatesApp() {
 
   const merge = async (kind: string, group: any, keep: any) => {
     const others = group.rows.filter((row: any) => row.id !== keep.id);
-    if (!window.confirm(`Keep ${keep.name} and merge ${others.map((row: any) => row.name).join(', ')} into it? This can't be undone.`)) return;
+    if (!(await confirmDialog(`Keep ${keep.name} and merge ${others.map((row: any) => row.name).join(', ')} into it? This can't be undone.`))) return;
     setBusy(keep.id);
     try {
       for (const other of others) {

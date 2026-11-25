@@ -9,6 +9,7 @@ import { SkeletonTable } from '@/components/Skeleton';
 import { downloadCsv } from '@/lib/csv';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Reinsurance treaties with bordereaux, and broker and agent commission statements.
 export default function Reinsurance() {
@@ -119,7 +120,7 @@ function ReinsuranceApp() {
             <tbody>{data.bordereaux.map((b: any) => (
               <tr key={b.id}><td>{b.treaty}</td><td className={k.lo}>{formatDate(b.period_from)} – {formatDate(b.period_to)}</td><td className="num">{money(b.premium)}</td><td className={`num ${k.lo}`}>{money(b.commission)}</td>
                 <td className={`num ${k.lo}`}>{money(b.claims)}</td><td className="num">{money(b.balance)}</td><td>{b.status === 'posted' ? 'Posted, not settled' : b.status === 'settled' ? 'Settled' : b.status}</td>
-                <td>{data.is_manager && b.status === 'posted' && <button className="small" onClick={() => { const acc = pickBank(); if (acc && window.confirm(`Settle ${money(b.balance)} with ${b.treaty}? This posts the payment to your books.`)) act(() => rpc('accounting', 'settle_bordereau', { p_id: b.id, p_bank: acc, p_date: today() }), 'Settled'); }}>Settle</button>}</td></tr>
+                <td>{data.is_manager && b.status === 'posted' && <button className="small" onClick={async () => { const acc = pickBank(); if (acc && (await confirmDialog(`Settle ${money(b.balance)} with ${b.treaty}? This posts the payment to your books.`))) act(() => rpc('accounting', 'settle_bordereau', { p_id: b.id, p_bank: acc, p_date: today() }), 'Settled'); }}>Settle</button>}</td></tr>
             ))}</tbody></table>
         </div>
       </>}
@@ -176,7 +177,7 @@ function ReinsuranceApp() {
           <table><thead><tr><th>Broker or agent</th><th>Period</th><th className="num">Total</th><th>Status</th><th /></tr></thead>
             <tbody>{data.statements.map((s: any) => (
               <tr key={s.id}><td>{s.intermediary}</td><td>{formatDate(s.period_from)} – {formatDate(s.period_to)}</td><td className="num">{money(s.total)}</td><td>{s.status === 'paid' ? `Paid ${formatDate(s.paid_on)}` : 'Owed'}</td>
-                <td>{data.is_manager && s.status === 'posted' && <button className="small" onClick={() => { const acc = pickBank(); if (acc && window.confirm(`Pay ${money(s.total)} commission to ${s.intermediary}? This posts the payment to your books.`)) act(() => rpc('accounting', 'pay_commission_statement', { p_id: s.id, p_bank: acc, p_date: today() }), 'Paid'); }}>Pay</button>}</td></tr>
+                <td>{data.is_manager && s.status === 'posted' && <button className="small" onClick={async () => { const acc = pickBank(); if (acc && (await confirmDialog(`Pay ${money(s.total)} commission to ${s.intermediary}? This posts the payment to your books.`))) act(() => rpc('accounting', 'pay_commission_statement', { p_id: s.id, p_bank: acc, p_date: today() }), 'Paid'); }}>Pay</button>}</td></tr>
             ))}</tbody></table>
         </div>
       </>}

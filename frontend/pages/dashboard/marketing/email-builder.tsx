@@ -11,6 +11,7 @@ import { toast } from '@/components/Toast';
 import { rpc, rows } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import m from '@/styles/marketing.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function EmailBuilder() {
   return <AppShell><EmailBuilderApp /></AppShell>;
@@ -142,7 +143,7 @@ function TemplateEditor({ template, onClose, onDone }: { template: Template; onC
                 <strong>{BLOCK_TYPES.find(bt => bt.type === b.type)?.label}</strong>
                 <div style={{ display: 'flex', gap: 8 }}>
                   <button type="button" className="small ghost" aria-expanded={editingBlock === i} onClick={() => setEditingBlock(editingBlock === i ? null : i)} aria-label={`Edit block ${i + 1}`}>Edit</button>
-                  <button type="button" className="small ghost" onClick={() => { if (window.confirm('Remove this block?')) removeBlock(i); }} aria-label={`Remove block ${i + 1}`}>Remove</button>
+                  <button type="button" className="small ghost" onClick={async () => { if ((await confirmDialog('Remove this block?'))) removeBlock(i); }} aria-label={`Remove block ${i + 1}`}>Remove</button>
                 </div>
               </div>
               {editingBlock === i && (

@@ -13,6 +13,7 @@ import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import Segmented from '@/components/ui/Segmented';
 import kit from '@/styles/accounting.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function PaymentRuns() {
   return <AppShell><PaymentRunsApp /></AppShell>;
@@ -210,13 +211,13 @@ function PaymentRunsApp() {
                   {data.is_manager && r.status === 'draft' && <button className="ghost small" disabled={busy} onClick={() => act(() => rpc('accounting', 'ap_set_run_status', { p_run: r.id, p_status: 'approved' }), `${r.run_number} approved`)}>Approve</button>}
                   {data.is_manager && r.status === 'approved' && (
                     <>
-                      <button className="ghost small" disabled={busy} onClick={() => window.confirm(`Post ${r.lines.length} payments totalling ${money(r.total_cash)} on ${formatDate(r.pay_date)}?`) &&
+                      <button className="ghost small" disabled={busy} onClick={async () => (await confirmDialog(`Post ${r.lines.length} payments totalling ${money(r.total_cash)} on ${formatDate(r.pay_date)}?`)) &&
                         act(() => rpc('accounting', 'ap_pay_run', { p_run: r.id }), `${r.run_number} paid and posted. Use Email remittance to tell your suppliers.`)}>Mark paid</button>
                       <button className="ghost small" disabled={busy} onClick={() => act(() => rpc('accounting', 'ap_set_run_status', { p_run: r.id, p_status: 'draft' }), 'Back to draft')}>Unapprove</button>
                     </>
                   )}
                   {data.is_manager && (r.status === 'draft' || r.status === 'approved') && (
-                    <button className="ghost small" disabled={busy} onClick={() => window.confirm(`Cancel ${r.run_number}? Nothing has been posted.`) &&
+                    <button className="ghost small" disabled={busy} onClick={async () => (await confirmDialog(`Cancel ${r.run_number}? Nothing has been posted.`)) &&
                       act(() => rpc('accounting', 'ap_set_run_status', { p_run: r.id, p_status: 'cancelled' }), `${r.run_number} cancelled`)}>Cancel</button>
                   )}
                 </td>

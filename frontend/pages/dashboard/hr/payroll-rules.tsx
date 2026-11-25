@@ -15,6 +15,7 @@ import { rpc } from '@/lib/db';
 import { COUNTRIES, RULE_SOURCES, cash, getPath, setPath } from '@/lib/people';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/people.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function PayrollRules() {
   return <AppShell><RulesApp /></AppShell>;
@@ -147,7 +148,7 @@ function RulesApp() {
 
   // Rule packs keep their own copy of the figures (migration 1128): refresh to Get-ly's latest, or go back once
   const refreshPack = async (pack: any) => {
-    if (!window.confirm(`Replace the figures in "${pack.name}" with Get-ly's latest for ${countryName(pack)}? Your current copy is kept so you can undo. Draft pay runs use the new figures when you recalculate them.`)) return;
+    if (!(await confirmDialog(`Replace the figures in "${pack.name}" with Get-ly's latest for ${countryName(pack)}? Your current copy is kept so you can undo. Draft pay runs use the new figures when you recalculate them.`))) return;
     try {
       await rpc('hr', 'refresh_rule_pack', { p_pack: pack.id });
       toast.success('Pack refreshed', { detail: 'Check the figures, then mark the pack as checked again.' });
@@ -157,7 +158,7 @@ function RulesApp() {
     }
   };
   const undoRefresh = async (pack: any) => {
-    if (!window.confirm(`Put back the figures "${pack.name}" had before it was refreshed?`)) return;
+    if (!(await confirmDialog(`Put back the figures "${pack.name}" had before it was refreshed?`))) return;
     try {
       await rpc('hr', 'undo_rule_pack_refresh', { p_pack: pack.id });
       toast.success('Earlier figures put back');
@@ -424,7 +425,7 @@ function PackForm({ pack, onClose, onSaved }: { pack: any; onClose: () => void; 
     });
   };
   const remove = () => run(async () => {
-    if (!window.confirm(`Delete ${pack.name}?`)) return;
+    if (!(await confirmDialog(`Delete ${pack.name}?`))) return;
     try {
       await rpc('hr', 'delete_rule_pack', { p_pack: pack.id });
       toast.success('Rule pack deleted', { detail: pack.name });

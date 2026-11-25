@@ -14,6 +14,7 @@ import Segmented from '@/components/ui/Segmented';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 const FREQUENCIES: Record<string, string> = { weekly: 'Week', monthly: 'Month', quarterly: 'Quarter', yearly: 'Year' };
 
@@ -105,8 +106,8 @@ function RecurringBillsApp() {
     }
   });
 
-  const remove = (plan: any) => {
-    if (!window.confirm(`Delete the plan ${plan.name}? Bills it already created stay as they are.`)) return;
+  const remove = async (plan: any) => {
+    if (!(await confirmDialog(`Delete the plan ${plan.name}? Bills it already created stay as they are.`))) return;
     once(async () => {
       try {
         await rpc('accounting', 'recurring_plan_delete', { p_kind: 'bill', p_id: plan.id });

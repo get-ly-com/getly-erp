@@ -12,6 +12,7 @@ import { downloadCsv } from '@/lib/csv';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/training-matrix.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Training matrix: people down the side, required training across the top. Each cell is in date, expiring within
 // 60 days, expired, missing or not required. Managers set what each department, job title or role needs and record
@@ -107,7 +108,7 @@ function MatrixApp() {
   };
 
   const removeRequirement = (row: any) => run(async () => {
-    if (!window.confirm(`Stop requiring ${row.name} for ${appliesText(row).toLowerCase()}? Training records are kept.`)) return;
+    if (!(await confirmDialog(`Stop requiring ${row.name} for ${appliesText(row).toLowerCase()}? Training records are kept.`))) return;
     try {
       await rpc('learning', 'delete_requirement', { p_id: row.id });
       toast.success('Requirement removed');
@@ -309,7 +310,7 @@ function CellDrawer({ data, person, col, manager, onClose, onChanged }: {
   useEffect(() => { loadHistory(); }, [person.employee_id, col.key]);
 
   const act = (work: () => Promise<unknown>, done: string, question?: string) => run(async () => {
-    if (question && !window.confirm(question)) return;
+    if (question && !(await confirmDialog(question))) return;
     try {
       await work();
       toast.success(done);

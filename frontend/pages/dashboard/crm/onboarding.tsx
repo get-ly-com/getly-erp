@@ -14,6 +14,7 @@ import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import g from '@/styles/governance.module.css';
 import s from '@/styles/customer-onboarding.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Customer onboarding. Each plan is a project of kind "onboarding", built from a template, so the
 // full task view is also in Projects. Data comes from projects.onboarding_* (migration 853).
@@ -526,8 +527,8 @@ function PlanSettings({ plan, people, onClose, onSaved, onDeleted }: { plan: Det
       } catch (err: any) { setError(err.message); }
     });
   };
-  const cancel = () => {
-    if (!window.confirm('Cancel this onboarding? Its tasks stay, and you can reopen it later.')) return;
+  const cancel = async () => {
+    if (!(await confirmDialog('Cancel this onboarding? Its tasks stay, and you can reopen it later.'))) return;
     run(async () => {
       try { await rpc('projects', 'onboarding_save', { p_id: plan.id, p_data: { status: 'cancelled' } }); toast.success('Plan cancelled'); onSaved(); } catch (err: any) { setError(err.message); }
     });

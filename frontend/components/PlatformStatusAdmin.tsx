@@ -4,6 +4,7 @@ import { toast } from '@/components/Toast';
 import { INCIDENT_IMPACT, INCIDENT_STATUS, Incident, statusApi } from '@/lib/help';
 import useSubmit from '@/lib/useSubmit';
 import a from '@/styles/access.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Platform admin: post and update incidents on the public status page (/status, migration 892). Check results come
 // from the database's own 5-minute job and cannot be edited here.
@@ -99,7 +100,7 @@ export default function PlatformStatusAdmin() {
                     <span className="muted small">{when(u.at)} · {INCIDENT_STATUS[u.status as Incident['status']] || u.status}</span> {u.body}
                     {i.updates.length > 1 && (
                       <button className="small ghost" disabled={busy} aria-label="Delete this update"
-                        onClick={() => window.confirm('Delete this update from the public page?') && act(() => statusApi.deleteUpdate(u.id), 'Update deleted')}>Delete</button>
+                        onClick={async () => (await confirmDialog('Delete this update from the public page?')) && act(() => statusApi.deleteUpdate(u.id), 'Update deleted')}>Delete</button>
                     )}
                   </li>
                 ))}
@@ -107,7 +108,7 @@ export default function PlatformStatusAdmin() {
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                 <button className="small" disabled={busy} onClick={() => setForm({ id: i.id, title: i.title, impact: i.impact, components: i.components, status: i.status, message: '' })}>Post update</button>
                 <button className="small ghost danger" disabled={busy}
-                  onClick={() => window.confirm(`Delete “${i.title}” and all its updates? It disappears from the status page.`) && act(() => statusApi.deleteIncident(i.id), 'Incident deleted')}>Delete incident</button>
+                  onClick={async () => (await confirmDialog(`Delete “${i.title}” and all its updates? It disappears from the status page.`)) && act(() => statusApi.deleteIncident(i.id), 'Incident deleted')}>Delete incident</button>
               </div>
             </div>
           ))}

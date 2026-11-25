@@ -13,6 +13,7 @@ import k from '@/styles/accounting.module.css';
 import { toast } from '@/components/Toast';
 import { api, formatDate, money, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Opens the side panel on click, Enter or Space, so the row works without a mouse
 const openable = (label: string, open: () => void) => ({
@@ -74,7 +75,7 @@ function RevenueApp() {
   });
 
   const cancel = (schedule: any) => once(async () => {
-    if (!window.confirm(`Cancel the schedule for ${schedule.invoice_number}? Whatever is left is earned today.`)) return;
+    if (!(await confirmDialog(`Cancel the schedule for ${schedule.invoice_number}? Whatever is left is earned today.`))) return;
     try {
       await api.post(`/api/accounting/revenue/${schedule.id}/cancel`, {});
       await load();

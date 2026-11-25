@@ -13,6 +13,7 @@ import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Aquaculture, the rest: feed taken out of stock, water quality, fair value of fish in the water (IAS 41),
 // size grading at harvest, and the hatchery (broodstock, spawning, stocking fry).
@@ -199,7 +200,7 @@ function FairValue({ data, onDone }: { data: any; onDone: () => void }) {
   const [preview, setPreview] = useState<any>(null);
   const { busy, run } = useSubmit();
   const go = (post: boolean) => run(async () => {
-    if (post && !window.confirm(`Post ${money(preview?.fair_value)} as the fair value to your books? The change of ${money(preview?.change)} goes to profit and loss.`)) return;
+    if (post && !(await confirmDialog(`Post ${money(preview?.fair_value)} as the fair value to your books? The change of ${money(preview?.change)} goes to profit and loss.`))) return;
     try {
       const r: any = await rpc('projects', 'aqua_fair_value_run', { p_batch: f.batch, p_date: f.date, p_price: Number(f.price), p_cts_pct: Number(f.cts), p_post: post });
       if (post) { toast.success(`Fair value posted: ${money(r.fair_value)} (change ${money(r.change)})`); setPreview(null); onDone(); } else setPreview(r);

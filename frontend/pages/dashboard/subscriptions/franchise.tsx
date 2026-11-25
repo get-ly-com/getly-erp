@@ -9,6 +9,7 @@ import { money } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/subscriptions.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Franchise() {
   return <AppShell><FranchiseApp /></AppShell>;
@@ -187,8 +188,8 @@ function Run({ month, currency, isAdmin, onClose, onDone }: { month: string; cur
     rpc('billing', 'run_royalties', { p_period: `${month}-01`, p_confirm: false }).then(setPreview).catch((err) => setProblem(err.message));
   }, [month]);
   const due = (preview?.rows || []).filter((r: any) => r.result === 'will_invoice');
-  const go = () => {
-    if (!window.confirm(`Raise ${due.length} ${due.length === 1 ? 'invoice' : 'invoices'} for ${money(preview.total, currency)}? They are sent and posted to your books.`)) return;
+  const go = async () => {
+    if (!(await confirmDialog(`Raise ${due.length} ${due.length === 1 ? 'invoice' : 'invoices'} for ${money(preview.total, currency)}? They are sent and posted to your books.`))) return;
     return run(async () => {
       try { const r = await rpc('billing', 'run_royalties', { p_period: `${month}-01`, p_confirm: true }); toast.success(`${r.invoices} ${r.invoices === 1 ? 'invoice' : 'invoices'} raised`); onDone(); }
       catch (err: any) { setProblem(err.message); }

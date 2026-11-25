@@ -9,6 +9,7 @@ import useSubmit from '@/lib/useSubmit';
 import ErrorNotice from '@/components/ErrorNotice';
 import Skeleton from '@/components/Skeleton';
 import ss from '@/styles/social.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // "Connect Facebook / Instagram / LinkedIn / X" on the social Accounts page. Each network needs a
 // developer app (the company's own, or Get-ly's shared one). The client ID is kept in the
@@ -79,7 +80,7 @@ export default function SocialConnect({ onChange }: { onChange?: () => void }) {
     }
   });
   const disconnect = (c: any) => run(async () => {
-    if (!window.confirm(`Disconnect ${c.handle}? Scheduled posts for it will wait for you to post them by hand.`)) return;
+    if (!(await confirmDialog(`Disconnect ${c.handle}? Scheduled posts for it will wait for you to post them by hand.`))) return;
     try {
       setData(await rpc('social', 'disconnect_account', { p_account: c.account_id }));
       toast.success('Disconnected');
@@ -209,7 +210,7 @@ function AppSetup({ network, current, onClose, onSaved }: { network: Network; cu
     });
   };
   const remove = () => run(async () => {
-    if (!window.confirm('Remove this app? Accounts already connected keep working until their sign-in runs out.')) return;
+    if (!(await confirmDialog('Remove this app? Accounts already connected keep working until their sign-in runs out.'))) return;
     try { onSaved(await rpc('social', 'remove_network_app', { p_network: network })); toast.success('App removed'); }
     catch (err: any) { setError(err.message); }
   });

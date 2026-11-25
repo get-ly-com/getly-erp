@@ -13,6 +13,7 @@ import { api, formatDate, today } from '@/lib/api';
 import OfflineBar from '@/components/OfflineBar';
 import { isOffline, recall, remember, runOrQueue } from '@/lib/offline';
 import styles from '@/styles/hr.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Attendance() {
   return <AppShell><AttendanceApp /></AppShell>;
@@ -125,8 +126,8 @@ function AttendanceApp() {
     toast.success('Week approved', { detail: `${result.approved} ${result.approved === 1 ? 'entry' : 'entries'}, ${hoursText(result.hours)} for ${row.name}.` });
   });
 
-  const remove = (entry: any) => {
-    if (!window.confirm('Delete this time entry?')) return;
+  const remove = async (entry: any) => {
+    if (!(await confirmDialog('Delete this time entry?'))) return;
     act(() => api.delete(`/api/hr/attendance/${entry.id}`), { title: 'Time entry deleted' });
   };
 

@@ -11,6 +11,7 @@ import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Loan loss provisions. Loans are aged by how many days their oldest unpaid instalment is late.
 // Each age band has a provision rate you set (from your regulator or your own policy). Posting
@@ -43,10 +44,10 @@ function LoanProvisionsApp() {
     try { await rpc('accounting', 'save_loan_provision_rates', { p_rates: rates }); toast.success('Provision rates saved'); setRates(null); await load(); }
     catch (err: any) { setError(err.message); }
   }); };
-  const post = () => {
+  const post = async () => {
     if (!data) return;
     const change = Number(data.required) - Number(data.allowance);
-    if (!window.confirm(`Bring the Loan Loss Allowance to ${money(data.required)} as of ${formatDate(asOf)}? That posts a change of ${money(change)} to your books.`)) return;
+    if (!(await confirmDialog(`Bring the Loan Loss Allowance to ${money(data.required)} as of ${formatDate(asOf)}? That posts a change of ${money(change)} to your books.`))) return;
     run(async () => {
       try { const r = await rpc<{ change: number }>('accounting', 'post_loan_provision', { p_as_of: asOf }); toast.success('Provision posted', { detail: `Change ${money(r.change)}` }); await load(); }
       catch (err: any) { setError(err.message); }

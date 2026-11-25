@@ -14,6 +14,7 @@ import { SkeletonPage } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, queryId, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function PickListPage() {
   return <AppShell><PickListApp /></AppShell>;
@@ -43,7 +44,7 @@ function PickListApp() {
   if (!list) return <div className={`stack ${styles.screen}`}><InventoryNav />{error ? <ErrorNotice message={error} onRetry={() => load()} /> : <SkeletonPage />}</div>;
 
   const cancel = async () => {
-    if (!window.confirm(`Cancel ${list.number}? ${list.source_ref} goes back to the waiting list.`)) return;
+    if (!(await confirmDialog(`Cancel ${list.number}? ${list.source_ref} goes back to the waiting list.`))) return;
     try {
       await call('cancel_pick_list', { p_id: list.id });
       toast.success(`${list.number} cancelled`);
@@ -213,7 +214,7 @@ function PackSection({ list, onSaved }: { list: any; onSaved: () => Promise<void
               <label>Length (cm)<input type="number" min="0" step="0.1" value={carton.length_cm} onChange={(e) => setCarton(index, { length_cm: e.target.value })} /></label>
               <label>Width (cm)<input type="number" min="0" step="0.1" value={carton.width_cm} onChange={(e) => setCarton(index, { width_cm: e.target.value })} /></label>
               <label>Height (cm)<input type="number" min="0" step="0.1" value={carton.height_cm} onChange={(e) => setCarton(index, { height_cm: e.target.value })} /></label>
-              <button type="button" className="icon-button" aria-label={`Remove carton ${index + 1}`} onClick={() => { if (Object.values(carton.contents).some((v) => Number(v) > 0) && !window.confirm(`Remove carton ${index + 1} and what is in it?`)) return; setCartons(cartons.filter((_, i) => i !== index)); }}>×</button>
+              <button type="button" className="icon-button" aria-label={`Remove carton ${index + 1}`} onClick={async () => { if (Object.values(carton.contents).some((v) => Number(v) > 0) && !(await confirmDialog(`Remove carton ${index + 1} and what is in it?`))) return; setCartons(cartons.filter((_, i) => i !== index)); }}>×</button>
             </div>
             <div className={ops.contents}>
               {list.lines.map((line: any) => (

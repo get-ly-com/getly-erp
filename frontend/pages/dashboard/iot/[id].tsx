@@ -17,6 +17,7 @@ import { rpc } from '@/lib/db';
 import { count } from '@/lib/format';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/iot.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function IotDevicePage() {
   return <AppShell><IotDeviceApp /></AppShell>;
@@ -132,14 +133,14 @@ function IotDeviceApp() {
     }
   });
 
-  const archive = () => {
-    if (device.active && !window.confirm(`Archive ${device.name}? It stops taking readings and its open alerts close. Its history stays.`)) return;
+  const archive = async () => {
+    if (device.active && !(await confirmDialog(`Archive ${device.name}? It stops taking readings and its open alerts close. Its history stays.`))) return;
     act(() => rpc('iot', 'set_device_active', { p_device: device.id, p_active: !device.active }),
       device.active ? 'Device archived' : 'Device restored', device.name);
   };
 
-  const remove = () => {
-    if (!window.confirm(`Delete ${device.name} for good? Its rules and alerts go too.`)) return;
+  const remove = async () => {
+    if (!(await confirmDialog(`Delete ${device.name} for good? Its rules and alerts go too.`))) return;
     run(async () => {
       try {
         await rpc('iot', 'delete_device', { p_device: device.id });
@@ -151,8 +152,8 @@ function IotDeviceApp() {
     });
   };
 
-  const rollKey = () => {
-    if (device.key_active && !window.confirm('Make a new key? The current key stops working at once, so update the device straight after.')) return;
+  const rollKey = async () => {
+    if (device.key_active && !(await confirmDialog('Make a new key? The current key stops working at once, so update the device straight after.'))) return;
     run(async () => {
       try {
         const result = await rpc('iot', 'roll_device_key', { p_device: device.id });
@@ -164,8 +165,8 @@ function IotDeviceApp() {
     });
   };
 
-  const revokeKey = () => {
-    if (!window.confirm('Revoke the key? The device can no longer send readings until you make a new key.')) return;
+  const revokeKey = async () => {
+    if (!(await confirmDialog('Revoke the key? The device can no longer send readings until you make a new key.'))) return;
     act(() => rpc('iot', 'revoke_device_key', { p_device: device.id }), 'Key revoked', 'Readings sent with it are now refused.');
   };
 

@@ -11,6 +11,7 @@ import { toast } from '@/components/Toast';
 import { formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // My details: your own personal details and emergency contacts, private to you and HR. You ask for a change; HR approves
 // it. HR also sees the queue of requests from everyone here. Server side: hr.personal_* in migration 882.
@@ -95,8 +96,8 @@ function MyDetailsApp() {
             <div className="card">
               <div className="row-actions" style={{ justifyContent: 'space-between', flexWrap: 'wrap', marginBottom: 8 }}>
                 <h2 style={{ margin: 0 }}>Waiting for HR</h2>
-                <button className="small ghost" disabled={busy} onClick={() => {
-                  if (window.confirm('Withdraw this change request?')) act(() => rpc('hr', 'personal_withdraw', { p_change: record.pending.id }), 'Request withdrawn');
+                <button className="small ghost" disabled={busy} onClick={async () => {
+                  if ((await confirmDialog('Withdraw this change request?'))) act(() => rpc('hr', 'personal_withdraw', { p_change: record.pending.id }), 'Request withdrawn');
                 }}>Withdraw</button>
               </div>
               <p className="muted small" style={{ marginTop: 0 }}>Sent {formatDate(record.pending.requested_at)}. Your details below change once HR approves.</p>

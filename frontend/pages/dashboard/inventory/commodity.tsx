@@ -13,6 +13,7 @@ import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Commodity() {
   return <AppShell><CommodityApp /></AppShell>;
@@ -39,7 +40,7 @@ function CommodityApp() {
   const noTable = (data?.tables || []).length === 0;
 
   const act = async (id: string, action: string, done: string, ask?: string) => {
-    if (ask && !window.confirm(ask)) return;
+    if (ask && !(await confirmDialog(ask))) return;
     setWorking(id);
     try {
       await inv('warehouse_receipt_action', { p_id: id, p_action: action });

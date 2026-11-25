@@ -14,6 +14,7 @@ import useSubmit from '@/lib/useSubmit';
 import Segmented from '@/components/ui/Segmented';
 import Stat from '@/components/ui/Stat';
 import s from '@/styles/scheduler.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Services() {
   return <AppShell><ServiceList /></AppShell>;
@@ -131,7 +132,7 @@ function ServiceList() {
                     <div className={`row-actions ${s.phoneTargets}`}>
                       <button className="small" aria-label={`Edit ${row.name}`} onClick={() => setEditing({ ...row, price: row.price ?? '', duration_minutes: String(row.duration_minutes), buffer_minutes: String(row.buffer_minutes), capacity: String(row.capacity ?? 1), questions: (row.questions || []).map((q: any) => ({ ...q, options: q.options || [] })), recall_months: recall[row.id] ? String(recall[row.id]) : '' })}>Edit</button>
                       <button className="small" disabled={busy} aria-label={`${row.is_active ? 'Turn off' : 'Turn on'} ${row.name}`} onClick={() => act(() => api.put(`/api/scheduler/services/${row.id}`, { ...row, is_active: !row.is_active }), row.is_active ? `${row.name} turned off` : `${row.name} is bookable`)}>{row.is_active ? 'Turn off' : 'Turn on'}</button>
-                      <button className="small danger" disabled={busy} aria-label={`Delete ${row.name}`} onClick={() => window.confirm(`Delete ${row.name}? People will no longer be able to book it.`) && act(() => api.delete(`/api/scheduler/services/${row.id}`), 'Service deleted')}>Delete</button>
+                      <button className="small danger" disabled={busy} aria-label={`Delete ${row.name}`} onClick={async () => (await confirmDialog(`Delete ${row.name}? People will no longer be able to book it.`)) && act(() => api.delete(`/api/scheduler/services/${row.id}`), 'Service deleted')}>Delete</button>
                     </div>
                   )}
                 </td>
@@ -259,7 +260,7 @@ function QuestionEditor({ questions, onChange }: { questions: any[]; onChange: (
             </label>
             <button type="button" disabled={index === 0} onClick={() => move(index, -1)} aria-label={`Move question ${index + 1} up`}>↑</button>
             <button type="button" disabled={index === questions.length - 1} onClick={() => move(index, 1)} aria-label={`Move question ${index + 1} down`}>↓</button>
-            <button type="button" className="danger" aria-label={`Remove question ${index + 1}`} onClick={() => (!row.label || window.confirm(`Remove the question "${row.label}"?`)) && onChange(questions.filter((_, i) => i !== index))}>Remove</button>
+            <button type="button" className="danger" aria-label={`Remove question ${index + 1}`} onClick={async () => (!row.label || (await confirmDialog(`Remove the question "${row.label}"?`))) && onChange(questions.filter((_, i) => i !== index))}>Remove</button>
           </div>
         </div>
       ))}

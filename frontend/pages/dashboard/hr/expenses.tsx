@@ -15,6 +15,7 @@ import { MobileExpenseForm } from '@/components/MobileForms';
 import { api, formatDate, money, today } from '@/lib/api';
 import { isOfflineNow, keepCopy, readCopy, useStaffQueue } from '@/lib/offlineStaff';
 import styles from '@/styles/hr.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Expenses() {
   return <AppShell><ExpensesApp /></AppShell>;
@@ -114,10 +115,10 @@ function ExpensesApp() {
         : { title: 'Claim not approved', detail: `Claim ${claim.claim_number}. They will see your note.` });
   };
 
-  const pay = (event: FormEvent) => {
+  const pay = async (event: FormEvent) => {
     event.preventDefault();
     const total = (claims || []).filter((claim) => chosen.includes(claim.id)).reduce((sum, claim) => sum + Number(claim.amount), 0);
-    if (!window.confirm(`Pay back ${money(total)} for ${chosen.length} ${chosen.length === 1 ? 'claim' : 'claims'}?`)) return;
+    if (!(await confirmDialog(`Pay back ${money(total)} for ${chosen.length} ${chosen.length === 1 ? 'claim' : 'claims'}?`))) return;
     act(async () => {
       await api.post('/api/hr/expenses/pay', { claim_ids: chosen, ...payment });
       setChosen([]);
@@ -223,10 +224,10 @@ function ExpensesApp() {
           <ClaimTable rows={visible} onReceipt={receipt} actions={(claim) => (
             <div className="row-actions">
               {claim.status === 'submitted' && (manager || claim.employee_id === mine?.id) && (
-                <button className="small always" disabled={busy} onClick={() => window.confirm('Cancel this claim?') && act(() => api.post(`/api/hr/expenses/${claim.id}/cancel`, {}), { title: 'Claim cancelled', detail: `Claim ${claim.claim_number}` })}>Cancel</button>
+                <button className="small always" disabled={busy} onClick={async () => (await confirmDialog('Cancel this claim?')) && act(() => api.post(`/api/hr/expenses/${claim.id}/cancel`, {}), { title: 'Claim cancelled', detail: `Claim ${claim.claim_number}` })}>Cancel</button>
               )}
               {manager && ['approved', 'paid'].includes(claim.status) && (
-                <button className="danger small" disabled={busy} onClick={() => window.confirm('Void this claim? Its entries in Accounting are reversed.') && act(() => api.post(`/api/hr/expenses/${claim.id}/void`, {}), { title: 'Claim voided', detail: 'Its entries in Accounting are reversed.' })}>Void</button>
+                <button className="danger small" disabled={busy} onClick={async () => (await confirmDialog('Void this claim? Its entries in Accounting are reversed.')) && act(() => api.post(`/api/hr/expenses/${claim.id}/void`, {}), { title: 'Claim voided', detail: 'Its entries in Accounting are reversed.' })}>Void</button>
               )}
             </div>
           )} />

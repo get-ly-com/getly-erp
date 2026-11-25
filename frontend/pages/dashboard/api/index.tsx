@@ -11,6 +11,7 @@ import { api } from '@/lib/api';
 import { toast } from '@/components/Toast';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/settings.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Developer API console: usage, charges, keys and spend limit in one place
 export default function DeveloperApi() {
@@ -184,7 +185,7 @@ function Keys({ overview, billing, reload, setError }: { overview: any; billing:
     });
   };
   const revoke = (row: any) => run(async () => {
-    if (!window.confirm(`Revoke ${row.name}? Anything using it stops working straight away.`)) return;
+    if (!(await confirmDialog(`Revoke ${row.name}? Anything using it stops working straight away.`))) return;
     try {
       await api.delete(`/api/integration/api-keys/${row.id}`);
       await reload();

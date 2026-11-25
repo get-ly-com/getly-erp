@@ -11,6 +11,7 @@ import { toast } from '@/components/Toast';
 import { LoadState, MethodSelect, QrCode, Tabs, when } from '@/components/SectorKit';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function ShopParking() {
   return <AppShell><ParkingApp /></AppShell>;
@@ -93,8 +94,8 @@ function Gate({ data, onDone }: { data: any; onDone: () => void }) {
     setCode(c);
     try { setQuote(await rpc('commerce', 'pk_quote', { p_code: c })); setProblem(''); } catch (err: any) { setQuote(null); setProblem(err.message); }
   };
-  const exit = () => {
-    if (!window.confirm(Number(quote.fee) > 0 ? `Take ${amount(quote.fee, cur)} by ${method} and open the gate?` : 'No fee. Let the vehicle out?')) return;
+  const exit = async () => {
+    if (!(await confirmDialog(Number(quote.fee) > 0 ? `Take ${amount(quote.fee, cur)} by ${method} and open the gate?` : 'No fee. Let the vehicle out?'))) return;
     run(async () => {
       try { const r = await rpc('commerce', 'pk_exit', { p_code: quote.code, p_method: method, p_confirm: true }); toast.success('Vehicle out', { detail: r.invoice_number ? `${amount(r.fee, cur)}, ${r.invoice_number}` : 'No charge' }); setQuote(null); setCode(''); onDone(); } catch (err: any) { setProblem(err.message); }
     });
@@ -153,9 +154,9 @@ function Passes({ data, onDone }: { data: any; onDone: () => void }) {
   const [f, setF] = useState({ lot: data.lots[0]?.id || '', plate: '', holder: '', phone: '', from: today, to: month, price: '', method: 'cash' });
   const [problem, setProblem] = useState('');
   const { busy, run } = useSubmit();
-  const submit = (e: FormEvent) => {
+  const submit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!window.confirm(`Sell a pass for ${f.plate} from ${f.from} to ${f.to} for ${amount(f.price || 0, data.currency)}?`)) return;
+    if (!(await confirmDialog(`Sell a pass for ${f.plate} from ${f.from} to ${f.to} for ${amount(f.price || 0, data.currency)}?`))) return;
     run(async () => {
       try { await rpc('commerce', 'pk_sell_pass', { p_lot: f.lot, p_plate: f.plate, p_holder: f.holder, p_phone: f.phone || null, p_from: f.from, p_to: f.to, p_price: Number(f.price || 0), p_method: f.method, p_confirm: true }); toast.success('Pass sold'); setF({ ...f, plate: '', holder: '', phone: '' }); onDone(); } catch (err: any) { setProblem(err.message); }
     });

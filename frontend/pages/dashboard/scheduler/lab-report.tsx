@@ -11,6 +11,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import s from '@/styles/scheduler.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Result entry and the printable lab report. "Print or save as PDF" uses the browser's own PDF printer.
 export default function LabReport() {
@@ -32,8 +33,8 @@ function Report() {
   useEffect(() => { if (id) load(); }, [id]);
 
   const { busy, run } = useSubmit();
-  const save = (release: boolean) => {
-    if (release && !window.confirm('Release this report? Results are locked once it is released.')) return;
+  const save = async (release: boolean) => {
+    if (release && !(await confirmDialog('Release this report? Results are locked once it is released.'))) return;
     return run(async () => {
       try {
         const results = Object.entries(values).map(([rid, v]) => ({ id: rid, value: v.value, comment: v.comment }));

@@ -15,6 +15,7 @@ import { money, queryId } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import { carName, km } from './dealer';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function DealSheet() {
   return <AppShell><DealApp /></AppShell>;
@@ -92,7 +93,7 @@ function DealApp() {
   };
 
   const cancel = () => run(async () => {
-    if (!window.confirm('Cancel this deal? The car goes back on sale and the trade-in is dropped.')) return;
+    if (!(await confirmDialog('Cancel this deal? The car goes back on sale and the trade-in is dropped.'))) return;
     try { setDeal(await rpc('field', 'dealer_cancel_deal', { p_id: deal.id })); toast.success('Deal cancelled'); } catch (err: any) { setError(err.message); }
   });
 

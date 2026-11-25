@@ -9,6 +9,7 @@ import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function ShopModifiers() {
   return <AppShell><ModifiersApp /></AppShell>;
@@ -43,7 +44,7 @@ function ModifiersApp() {
   }, [groups]);
 
   const remove = async (g: any) => {
-    if (!window.confirm(`Delete the ${g.name} options on ${g.item_name}? The till stops asking for them.`)) return;
+    if (!(await confirmDialog(`Delete the ${g.name} options on ${g.item_name}? The till stops asking for them.`))) return;
     try { await rpc('commerce', 'menu_delete_modifier_group', { p_id: g.id }); toast.success('Option group deleted'); load(); }
     catch (err: any) { toast.error('That didn’t delete', { detail: err.message }); }
   };

@@ -15,6 +15,7 @@ import { rpc } from '@/lib/db';
 import { pctText } from '@/lib/marketing';
 import useSubmit from '@/lib/useSubmit';
 import m from '@/styles/marketing.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Events and webinars: in person, online or hybrid. A public page at /event/<key> takes registrations
 // (free or pay-later tickets, custom questions, a waitlist when full). People get a confirmation email
@@ -307,13 +308,13 @@ function EventDrawer({ id, lists, onClose, onChanged, onEdit }: {
     try { await fn(); if (ok) toast.success(ok); await refresh(); } catch (ex: any) { toast.error('That didn’t work', { detail: ex.message }); }
   });
 
-  const setStatus = (status: string) => {
-    if (status === 'cancelled' && !window.confirm('Cancel this event? Everyone registered or waiting gets an email saying it is cancelled. This can’t be undone.')) return;
+  const setStatus = async (status: string) => {
+    if (status === 'cancelled' && !(await confirmDialog('Cancel this event? Everyone registered or waiting gets an email saying it is cancelled. This can’t be undone.'))) return;
     act(() => rpc('marketing', 'event_set_status', { p_id: id, p_status: status }),
       status === 'published' ? 'Registration is open' : status === 'closed' ? 'Registration closed' : status === 'cancelled' ? 'Event cancelled, people told' : 'Moved back to draft');
   };
-  const remove = () => {
-    if (!d || !window.confirm(`Delete ${d.event.title}? Its registrations go too. This can’t be undone.`)) return;
+  const remove = async () => {
+    if (!d || !(await confirmDialog(`Delete ${d.event.title}? Its registrations go too. This can’t be undone.`))) return;
     run(async () => {
       try { await rpc('marketing', 'event_delete', { p_id: id }); toast.success('Event deleted'); onChanged(); onClose(); }
       catch (ex: any) { toast.error('Couldn’t delete', { detail: ex.message }); }
@@ -403,7 +404,7 @@ function EventDrawer({ id, lists, onClose, onChanged, onEdit }: {
                             ? <button className="small ghost" disabled={busy} onClick={() => act(() => rpc('marketing', 'event_registration_action', { p_id: r.id, p_action: 'mark_unpaid' }))}>Mark unpaid</button>
                             : <button className="small" disabled={busy} onClick={() => act(() => rpc('marketing', 'event_registration_action', { p_id: r.id, p_action: 'mark_paid' }), 'Marked paid')}>Mark paid</button>)}
                           {canEdit && r.status !== 'cancelled' && !e.ended && <button className="small ghost" disabled={busy} aria-label={`Cancel ${r.name}`}
-                            onClick={() => { if (window.confirm(`Cancel ${r.name}'s registration? They get an email, and the next person on the waitlist moves in.`)) act(() => rpc('marketing', 'event_registration_action', { p_id: r.id, p_action: 'cancel' }), 'Registration cancelled'); }}>Cancel</button>}
+                            onClick={async () => { if ((await confirmDialog(`Cancel ${r.name}'s registration? They get an email, and the next person on the waitlist moves in.`))) act(() => rpc('marketing', 'event_registration_action', { p_id: r.id, p_action: 'cancel' }), 'Registration cancelled'); }}>Cancel</button>}
                         </td>
                       </tr>
                     ))}

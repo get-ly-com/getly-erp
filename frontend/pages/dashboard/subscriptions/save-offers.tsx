@@ -9,6 +9,7 @@ import { toast } from '@/components/Toast';
 import { formatDate, money } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Save offers: when a customer cancels on their billing page, they first see an offer picked by their reason.
 // A discount for some months, a pause, or a cheaper plan. Every yes and no is counted here.
@@ -61,7 +62,7 @@ function SaveOffersApp() {
     } catch (err: any) { toast.error('That didn’t work', { detail: err.message }); }
   });
   const remove = (o: any) => run(async () => {
-    if (!window.confirm(`Delete "${o.name}"? Its answers stay in the numbers.`)) return;
+    if (!(await confirmDialog(`Delete "${o.name}"? Its answers stay in the numbers.`))) return;
     try {
       await rpc('billing', 'delete_save_offer', { p_id: o.id });
       toast.success('Offer deleted');

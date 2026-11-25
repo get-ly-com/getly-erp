@@ -16,6 +16,7 @@ import { currentTenantId, rpc, rpcMaybe } from '@/lib/db';
 import { DoorPanel, FamilyPanel, NestingPanel, SharePanel, SupplierFeed } from '@/components/RecordsExtras';
 import { getSupabase } from '@/lib/supabase';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Industry records: the checklists, logs and signed records each industry pack declares
 // (HACCP checks, care plans, GMP batch records, meter readings, crate movements, damage photos...).
@@ -300,11 +301,11 @@ function RecordDrawer({ record, rt, canEdit, busy, onClose, onChanged, onEdit, o
   };
 
   // Signing locks the record for good, so say so and ask first.
-  const signNow = () => {
+  const signNow = async () => {
     const text = record.locked
       ? `Add your approval as "${meaning}" to ${rt?.name.toLowerCase()} ${record.number}?`
       : `Sign ${rt?.name.toLowerCase()} ${record.number} as "${meaning}"? It will be locked and can no longer be edited.`;
-    if (window.confirm(text)) onSign(meaning);
+    if ((await confirmDialog(text))) onSign(meaning);
   };
 
   if (!rt) return null;

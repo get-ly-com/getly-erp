@@ -10,6 +10,7 @@ import { currentTenantId, rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import m from '@/styles/marketing.module.css';
 import type { Overview } from './index';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function WhatsAppSettings() {
   return <AppShell><SettingsApp /></AppShell>;
@@ -52,7 +53,7 @@ function SettingsApp() {
   };
 
   const forget = (which: 'token' | 'secret') => run(async () => {
-    if (!window.confirm(which === 'token' ? 'Remove the saved access token?' : 'Remove the saved app secret? Webhooks will be refused until you add it again.')) return;
+    if (!(await confirmDialog(which === 'token' ? 'Remove the saved access token?' : 'Remove the saved app secret? Webhooks will be refused until you add it again.'))) return;
     try {
       await rpc('marketing', 'wa_save_connection', { p_data: { ...form, mode: 'test' }, p_token: which === 'token' ? '' : null, p_app_secret: which === 'secret' ? '' : null });
       toast.success('Removed, and switched to test mode'); load();

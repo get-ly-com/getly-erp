@@ -17,6 +17,7 @@ import { safeHtml } from '@/lib/blogHtml';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import m from '@/styles/marketing.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Blog: posts for search engines and for sharing. Write with the same editor as the knowledge base,
 // add a cover image, author, category, tags and the search title and description, then save a draft,
@@ -213,13 +214,13 @@ function PostEditor({ id, data, blogUrl, onClose, onSaved, onDeleted }: {
   });
 
   const unpublish = () => run(async () => {
-    if (!post || !window.confirm('Take this post off your blog? It goes back to a draft. You can publish it again later.')) return;
+    if (!post || !(await confirmDialog('Take this post off your blog? It goes back to a draft. You can publish it again later.'))) return;
     try { await rpc('marketing', 'blog_set_status', { p_id: post.id, p_status: 'draft' }); toast.success('Moved back to draft'); onSaved(post.id); setPost({ ...post, status: 'draft', live: false }); }
     catch (ex: any) { toast.error('That didn’t work', { detail: ex.message }); }
   });
 
   const remove = () => run(async () => {
-    if (!post || !window.confirm(`Delete “${post.title}”? This can’t be undone.`)) return;
+    if (!post || !(await confirmDialog(`Delete “${post.title}”? This can’t be undone.`))) return;
     try { await rpc('marketing', 'blog_delete', { p_id: post.id }); toast.success('Post deleted'); onDeleted(); }
     catch (ex: any) { toast.error('Couldn’t delete', { detail: ex.message }); }
   });

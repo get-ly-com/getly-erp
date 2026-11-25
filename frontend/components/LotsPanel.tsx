@@ -7,6 +7,7 @@ import { formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import styles from '@/styles/inventory.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 type Lot = { id: string; lot_number: string; expiry_date: string | null; received_on: string; quantity: number;
   location_id: string | null; location: string | null; receipt: string | null; days_left: number | null };
@@ -40,7 +41,7 @@ export default function LotsPanel({ item, places, onChanged }: { item: any; plac
   useEffect(() => { setData(null); load(); }, [load]);
 
   const toggle = () => run(async () => {
-    if (data?.tracks_lots && !window.confirm(`Stop tracking ${item.name} by lot? Goods in stops asking for lot numbers. Lots already recorded stay.`)) return;
+    if (data?.tracks_lots && !(await confirmDialog(`Stop tracking ${item.name} by lot? Goods in stops asking for lot numbers. Lots already recorded stay.`))) return;
     try {
       await rpc('inventory', 'set_tracks_lots', { p_item: item.id, p_on: !data?.tracks_lots });
       toast.success(data?.tracks_lots ? 'Lot tracking turned off' : 'Lot tracking turned on', { detail: data?.tracks_lots ? undefined : 'Goods in will ask for a lot number and expiry' });

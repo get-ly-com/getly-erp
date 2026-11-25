@@ -4,6 +4,7 @@ import { toast } from '@/components/Toast';
 import { formatDate, money } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 type Market = {
   currency: string; location: string | null; count: number; locations: string[]; other_currency: number;
@@ -93,8 +94,8 @@ export default function CompBenchmarks({ canEdit }: { canEdit: boolean }) {
     });
   };
 
-  const clearSource = (source: string | null) => {
-    if (!window.confirm(`Remove all benchmarks${source ? ` from ${source}` : ' with no source'}?`)) return;
+  const clearSource = async (source: string | null) => {
+    if (!(await confirmDialog(`Remove all benchmarks${source ? ` from ${source}` : ' with no source'}?`))) return;
     return run(async () => {
       try {
         const res = await rpc<{ removed: number }>('comp', 'clear_benchmarks', { p_source: source || '' });

@@ -12,6 +12,7 @@ import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import { FREQ, TermsFields, defaultTerms } from '@/components/InstalmentTerms';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function ShopInstalments() {
   return <AppShell><InstalmentsApp /></AppShell>;
@@ -110,10 +111,10 @@ function PlanView({ plan, currency, today, canEdit, onClose, onPaid }: { plan: a
   const [form, setForm] = useState({ amount: suggested ? suggested.toFixed(2) : '', method: 'cash', reference: '' });
   const [problem, setProblem] = useState('');
   const { busy, run } = useSubmit();
-  const submit = (e: FormEvent) => {
+  const submit = async (e: FormEvent) => {
     e.preventDefault();
     const value = Number(form.amount);
-    if (!window.confirm(`Record ${amount(value, currency)} ${form.method} from ${plan.customer} against ${plan.invoice_number}?`)) return undefined;
+    if (!(await confirmDialog(`Record ${amount(value, currency)} ${form.method} from ${plan.customer} against ${plan.invoice_number}?`))) return undefined;
     return run(async () => {
       try {
         await rpc('commerce', 'instalment_receive', { p_plan: plan.id, p_amount: value, p_method: form.method, p_reference: form.reference || null });
@@ -163,9 +164,9 @@ function FromInvoice({ invoices, currency, onClose, onSaved }: { invoices: any[]
   const [problem, setProblem] = useState('');
   const { busy, run } = useSubmit();
   const inv = invoices.find((i) => i.id === invoice);
-  const submit = (e: FormEvent) => {
+  const submit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!window.confirm(`Put ${inv?.number} (${amount(inv?.owed, currency)} owed) on ${form.count} instalments?`)) return undefined;
+    if (!(await confirmDialog(`Put ${inv?.number} (${amount(inv?.owed, currency)} owed) on ${form.count} instalments?`))) return undefined;
     return run(async () => {
       try { await rpc('commerce', 'instalment_from_invoice', { p_invoice: invoice, p_data: form }); toast.success('Plan started'); onSaved(); } catch (err: any) { setProblem(err.message); }
     });

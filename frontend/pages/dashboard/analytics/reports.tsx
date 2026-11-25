@@ -12,6 +12,7 @@ import Skeleton, { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, money } from '@/lib/api';
 import { downloadCsv } from '@/lib/csv';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Reports() {
   return <AppShell><ReportBuilder /></AppShell>;
@@ -117,7 +118,7 @@ function ReportBuilder() {
   };
 
   const remove = async (report: Saved) => {
-    if (!window.confirm(`Delete the report "${report.name}"? This can't be undone.`)) return;
+    if (!(await confirmDialog(`Delete the report "${report.name}"? This can't be undone.`))) return;
     try {
       await api.delete(`/api/analytics/reports/${report.id}`);
       if (openReport?.id === report.id) setOpenReport(null);

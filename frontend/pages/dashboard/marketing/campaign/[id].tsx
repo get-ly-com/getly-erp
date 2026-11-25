@@ -19,6 +19,7 @@ import { rpc } from '@/lib/db';
 import { Audience, CAMPAIGN_STATUS, EmailBlock, SEND_STATUS, Stats, dateTimeText, pct, pctText } from '@/lib/marketing';
 import useSubmit from '@/lib/useSubmit';
 import m from '@/styles/marketing.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function CampaignPage() {
   return <AppShell><CampaignApp /></AppShell>;
@@ -115,7 +116,7 @@ function CampaignApp() {
 
   const stop = () => run(async () => {
     const sending = status === 'sending';
-    if (sending && !window.confirm('Stop this campaign? People who haven’t been sent it yet won’t get it.')) return;
+    if (sending && !(await confirmDialog('Stop this campaign? People who haven’t been sent it yet won’t get it.'))) return;
     try {
       await rpc('marketing', 'cancel_campaign', { p_id: detail!.campaign.id });
       toast.info(sending ? 'Campaign stopped' : 'Back to draft', { detail: sending ? 'Nothing more will be sent.' : 'It won’t go out until you schedule it again.' });
@@ -132,7 +133,7 @@ function CampaignApp() {
   });
 
   const remove = () => run(async () => {
-    if (!window.confirm('Delete this draft?')) return;
+    if (!(await confirmDialog('Delete this draft?'))) return;
     try {
       await rpc('marketing', 'delete_campaign', { p_id: detail!.campaign.id });
       toast.info('Draft deleted');

@@ -18,6 +18,7 @@ import styles from '@/styles/hr.module.css';
 import { api, formatDate, money, today, queryId } from '@/lib/api';
 import { downloadCsv } from '@/lib/csv';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function PayRunPage() {
   return <AppShell><PayRunApp /></AppShell>;
@@ -49,7 +50,7 @@ function PayRunApp() {
   }, [id]);
 
   const act = async (work: () => Promise<unknown>, question?: string, done?: { title: string; detail?: string }) => {
-    if (question && !window.confirm(question)) return;
+    if (question && !(await confirmDialog(question))) return;
     setBusy(true);
     try {
       await work();
@@ -63,7 +64,7 @@ function PayRunApp() {
   };
 
   const remove = async () => {
-    if (!window.confirm('Delete this draft pay run?')) return;
+    if (!(await confirmDialog('Delete this draft pay run?'))) return;
     try {
       await api.delete(`/api/hr/pay-runs/${run.id}`);
       toast.success('Draft deleted', { detail: `Pay run for ${monthName(run.period_start)}` });

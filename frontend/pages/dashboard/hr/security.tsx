@@ -10,6 +10,7 @@ import { LoadState, QrCode, Tabs, when } from '@/components/SectorKit';
 import { Alerts, ClientLinks, here, Licences, PayRules, SiteAreas } from '@/components/SecurityExtra';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function HrSecurity() {
   return <AppShell><SecurityApp /></AppShell>;
@@ -76,7 +77,7 @@ function Roster({ data, onDone }: { data: any; onDone: () => void }) {
       await rpc('hr', 'sg_clock_geo', { p_shift: id, p_action: action, p_lat: pos?.lat ?? null, p_lng: pos?.lng ?? null, p_accuracy: pos?.accuracy ?? null, p_override: override });
       toast.success(action === 'in' ? 'Checked in' : 'Checked out, hours sent to Attendance'); onDone(); } catch (err: any) { toast.error(err.message); }
   });
-  const remove = (id: string) => { if (window.confirm('Remove this shift?')) run(async () => { try { await rpc('hr', 'sg_shift_remove', { p_shift: id }); onDone(); } catch (err: any) { toast.error(err.message); } }); };
+  const remove = async (id: string) => { if ((await confirmDialog('Remove this shift?'))) run(async () => { try { await rpc('hr', 'sg_shift_remove', { p_shift: id }); onDone(); } catch (err: any) { toast.error(err.message); } }); };
   return (
     <div className="stack">
       {data.can_manage && (
@@ -127,8 +128,8 @@ function Sites({ data, onDone }: { data: any; onDone: () => void }) {
       try { await rpc('hr', 'sg_site_save', { p_id: null, p_name: f.name, p_address: f.address, p_customer: f.client, p_rate: Number(f.rate) }); toast.success('Site added'); setF({ ...f, name: '', address: '' }); onDone(); } catch (err: any) { setProblem(err.message); }
     });
   };
-  const bill = (s: any) => {
-    if (!window.confirm(`Invoice ${s.client} for ${s.unbilled_hours} guard-hours at ${amount(s.hourly_rate, data.currency)} = ${amount(Number(s.unbilled_hours) * Number(s.hourly_rate), data.currency)}?`)) return;
+  const bill = async (s: any) => {
+    if (!(await confirmDialog(`Invoice ${s.client} for ${s.unbilled_hours} guard-hours at ${amount(s.hourly_rate, data.currency)} = ${amount(Number(s.unbilled_hours) * Number(s.hourly_rate), data.currency)}?`))) return;
     run(async () => {
       try { const r = await rpc('hr', 'sg_bill_site', { p_site: s.id, p_to: null, p_confirm: true }); toast.success(`Invoice ${r.invoice_number} issued`, { detail: `${r.hours} hours, ${amount(r.amount, data.currency)}` }); onDone(); } catch (err: any) { setProblem(err.message); }
     });

@@ -12,6 +12,7 @@ import { LostReasonSettings, TagSettings } from '@/components/TagSettings';
 import { api } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 import ErrorNotice from '@/components/ErrorNotice';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 const blankPipeline = {
   name: '',
@@ -81,7 +82,7 @@ function SettingsApp() {
   };
 
   const remove = (pipeline: any) => run(async () => {
-    if (!window.confirm(`Delete ${pipeline.name}?`)) return;
+    if (!(await confirmDialog(`Delete ${pipeline.name}?`))) return;
     try {
       await api.delete(`/api/crm/pipelines/${pipeline.id}`);
       setNotice('Pipeline deleted.');

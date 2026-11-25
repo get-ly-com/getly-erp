@@ -16,6 +16,7 @@ import { RC_STATUS, cur, day, errorText, month, pct, pill } from '@/lib/revenue'
 import useSubmit from '@/lib/useSubmit';
 import r from '@/styles/revenue.module.css';
 import { rcLabel } from '../index';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function RevenueContract() {
   return <AppShell><ContractApp /></AppShell>;
@@ -114,7 +115,7 @@ function ContractApp() {
             </>}
             {c.status === 'active' && <button onClick={() => setDialog('modify')}>Change the contract</button>}
             {['draft', 'active', 'completed'].includes(c.status) && <button onClick={() => setDialog('invoice')}>Link an invoice</button>}
-            {['draft', 'active'].includes(c.status) && <button className="danger" disabled={busy} onClick={() => { if (window.confirm('Cancel this revenue contract? Its schedule is removed.')) act('cancel_revenue_contract', { p_id: c.id }, 'Contract cancelled'); }}>Cancel</button>}
+            {['draft', 'active'].includes(c.status) && <button className="danger" disabled={busy} onClick={async () => { if ((await confirmDialog('Cancel this revenue contract? Its schedule is removed.'))) act('cancel_revenue_contract', { p_id: c.id }, 'Contract cancelled'); }}>Cancel</button>}
           </div>
         )}
       </div>
@@ -259,7 +260,7 @@ function ContractApp() {
                       <td><Link href={`/dashboard/accounting/invoice/${i.invoice_id}`}>{i.invoice_number}</Link> <span className={`badge ${i.status}`}>{i.status}</span></td>
                       <td>{day(i.invoice_date)}</td>
                       <td className="num">{cur(i.amount, c.currency)}</td>
-                      <td>{canEdit && <button className="small" disabled={busy} onClick={() => { if (window.confirm(`Unlink ${i.invoice_number}? Its deferral is reversed today.`)) act('unlink_invoice', { p_id: c.id, p_invoice: i.invoice_id }, 'Invoice unlinked'); }}>Unlink</button>}</td>
+                      <td>{canEdit && <button className="small" disabled={busy} onClick={async () => { if ((await confirmDialog(`Unlink ${i.invoice_number}? Its deferral is reversed today.`))) act('unlink_invoice', { p_id: c.id, p_invoice: i.invoice_id }, 'Invoice unlinked'); }}>Unlink</button>}</td>
                     </tr>
                   ))}
                 </tbody>

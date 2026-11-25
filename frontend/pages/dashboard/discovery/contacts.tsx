@@ -12,6 +12,7 @@ import { ApiError } from '@/lib/api';
 import { currentTenantId, rpc } from '@/lib/db';
 import { getSupabase } from '@/lib/supabase';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Find the people at a prospect's company through your own Hunter.io account, check their
 // email, and add the right ones to CRM contacts. You pay Hunter per lookup; Get-ly adds nothing.
@@ -96,8 +97,8 @@ function DiscoveryContacts() {
     });
   };
 
-  const disconnect = () => {
-    if (!window.confirm('Remove the Hunter key? People you already found stay here.')) return;
+  const disconnect = async () => {
+    if (!(await confirmDialog('Remove the Hunter key? People you already found stay here.'))) return;
     busy.run(async () => {
       try { await rpc('discovery', 'save_enrich_connector', { p_secret: '', p_active: false }); toast.success('Hunter disconnected'); await load(); }
       catch (err: any) { toast.error('That didn’t work', { detail: err.message }); }

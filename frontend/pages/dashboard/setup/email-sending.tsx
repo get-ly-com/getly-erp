@@ -10,6 +10,7 @@ import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function EmailSending() {
   return <AppShell><EmailSendingApp /></AppShell>;
@@ -94,7 +95,7 @@ function EmailSendingApp() {
     run(async () => {
       try {
         const changing = data?.domain && data.domain.domain !== form.domain.trim().toLowerCase();
-        if (changing && !window.confirm(`Change the domain to ${form.domain.trim()}? Setup starts again and emails go from the shared Get-ly address until the new domain is verified.`)) return;
+        if (changing && !(await confirmDialog(`Change the domain to ${form.domain.trim()}? Setup starts again and emails go from the shared Get-ly address until the new domain is verified.`))) return;
         take(await rpc<Data>('core', 'email_domain_save', { p_data: form }));
         setFormError('');
         toast.success(data?.domain ? 'Saved' : 'Domain added', { detail: data?.domain ? undefined : 'Add the DNS records shown below.' });
@@ -102,9 +103,9 @@ function EmailSendingApp() {
     });
   };
 
-  const remove = () => {
+  const remove = async () => {
     if (!data?.domain) return;
-    if (!window.confirm(`Remove ${data.domain.domain}? Emails go from the shared Get-ly address straight away. You can add it again later.`)) return;
+    if (!(await confirmDialog(`Remove ${data.domain.domain}? Emails go from the shared Get-ly address straight away. You can add it again later.`))) return;
     act(() => rpc<Data>('core', 'email_domain_remove'), 'Domain removed');
   };
 
@@ -315,7 +316,7 @@ function TeamQueue({ onChange }: { onChange: () => void }) {
   useEffect(() => { load(); }, [load]);
 
   const step = (row: AdminRow, action: 'ready' | 'verified' | 'failed' | 'reset') => run(async () => {
-    if (action === 'verified' && !window.confirm(`Mark ${row.domain} as verified? Only do this once the email service shows it as verified. ${row.company}'s emails switch to it straight away.`)) return;
+    if (action === 'verified' && !(await confirmDialog(`Mark ${row.domain} as verified? Only do this once the email service shows it as verified. ${row.company}'s emails switch to it straight away.`))) return;
     try {
       setList(await rpc<AdminRow[]>('core', 'email_domain_admin_set', { p_id: row.id, p_data: { action, ...draft } }, false));
       toast.success('Saved');

@@ -9,6 +9,7 @@ import { api, formatDate } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 import ErrorNotice from '@/components/ErrorNotice';
 import s from '@/styles/settings.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 const ROLES = ['admin', 'accountant', 'viewer'];
 const ROLE_HELP = [
@@ -61,8 +62,8 @@ function TeamApp() {
     });
   };
 
-  const remove = (member: any) => {
-    if (window.confirm(`Remove ${member.email} from the company?`)) {
+  const remove = async (member: any) => {
+    if ((await confirmDialog(`Remove ${member.email} from the company?`))) {
       run(async () => {
         await api.delete(`/api/team/members/${member.user_id}`);
         toast.success('Removed from the team', { detail: member.email });
@@ -169,7 +170,7 @@ function TeamApp() {
                 <span className={s.rowActions}>
                   <span className="badge pending">invited</span>
                   <span className={s.role}>{item.role}</span>
-                  {manager && <button className="ghost small danger" aria-label={`Cancel invite for ${item.email}`} disabled={busy} onClick={() => { if (window.confirm(`Cancel the invite for ${item.email}? They will not be offered your company.`)) run(() => api.delete(`/api/team/invites/${item.id}`)); }}>Cancel invite</button>}
+                  {manager && <button className="ghost small danger" aria-label={`Cancel invite for ${item.email}`} disabled={busy} onClick={async () => { if ((await confirmDialog(`Cancel the invite for ${item.email}? They will not be offered your company.`))) run(() => api.delete(`/api/team/invites/${item.id}`)); }}>Cancel invite</button>}
                 </span>
               </li>
             ))}

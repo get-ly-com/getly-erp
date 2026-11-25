@@ -8,6 +8,7 @@ import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import k from '@/styles/accounting.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function ClosePage() {
   return <AppShell><MonthEndClose /></AppShell>;
@@ -138,11 +139,11 @@ function MonthEndClose() {
             {closed ? (
               <p>Closed by {who(period.closed_by)} on {formatDate(period.closed_at)}.{' '}
                 <button type="button" className="ghost small" disabled={busy}
-                  onClick={() => window.confirm('Reopen this month? It will need to be reviewed and closed again.') && act('close_reopen', { p_period: period.id }, 'Period reopened. Move the lock date back on the Lock date page if you need to post.')}>Reopen</button></p>
+                  onClick={async () => (await confirmDialog('Reopen this month? It will need to be reviewed and closed again.')) && act('close_reopen', { p_period: period.id }, 'Period reopened. Move the lock date back on the Lock date page if you need to post.')}>Reopen</button></p>
             ) : (
               <div>
                 <button type="button" className="primary" disabled={busy || !data.ready}
-                  onClick={() => window.confirm('Complete the close and lock the ledger through this month?') && act('close_complete', { p_period: period.id }, 'Month closed and ledger locked')}>Complete close and lock the ledger</button>
+                  onClick={async () => (await confirmDialog('Complete the close and lock the ledger through this month?')) && act('close_complete', { p_period: period.id }, 'Month closed and ledger locked')}>Complete close and lock the ledger</button>
                 {!data.ready && <span className="muted"> Every task and reconciliation must be reviewed and every flagged change explained first.</span>}
               </div>
             )}

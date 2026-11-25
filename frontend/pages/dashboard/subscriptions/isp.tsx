@@ -14,6 +14,7 @@ import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import ErrorNotice from '@/components/ErrorNotice';
 import k from '@/styles/subscriptions.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Internet and telecom providers: service plans, subscriber connections, usage and overage billing,
 // suspend and reconnect for non-payment, network assets and outages.
@@ -104,7 +105,7 @@ function Connections({ data, reload }: { data: any; reload: () => Promise<any> }
     return data.connections.filter((x: any) => !w || `${x.customer_name} ${x.address} ${x.username || ''} ${x.device_serial || ''} ${x.ip_address || ''} ${x.account_no || ''}`.toLowerCase().includes(w));
   }, [data.connections, search]);
   const suspend = (x: any) => run(async () => {
-    if (!window.confirm(`Suspend ${x.customer_name} at ${x.address}? Turn the line off on your network as well.`)) return;
+    if (!(await confirmDialog(`Suspend ${x.customer_name} at ${x.address}? Turn the line off on your network as well.`))) return;
     try { await rpc('billing', 'isp_suspend', { p_connection: x.id, p_reason: 'non_payment' }); toast.success('Connection suspended'); await reload(); } catch (err: any) { toast.error(err.message); }
   });
   const reconnect = (x: any) => run(async () => {
@@ -112,11 +113,11 @@ function Connections({ data, reload }: { data: any; reload: () => Promise<any> }
     const override = num(x.overdue) > 0;
     if (override && !isManager) { toast.error(`${x.customer_name} still owes ${money(x.overdue)} past due`, { detail: 'Take the payment first, or ask an owner or admin to reconnect anyway.' }); return; }
     const ask = `${override ? `${x.customer_name} still owes ${money(x.overdue)} past due. Reconnect anyway?` : `Reconnect ${x.customer_name}?`}${fee > 0 ? ` A ${money(fee)} reconnection fee invoice will be sent.` : ''}`;
-    if (!window.confirm(ask)) return;
+    if (!(await confirmDialog(ask))) return;
     try { await rpc('billing', 'isp_reconnect', { p_connection: x.id, p_charge_fee: true, p_override: override }); toast.success('Connection is back on'); await reload(); } catch (err: any) { toast.error(err.message); }
   });
   const disconnect = (x: any) => run(async () => {
-    if (!window.confirm(`Disconnect ${x.customer_name} for good? Use this when the service ends. Cancel their subscription separately.`)) return;
+    if (!(await confirmDialog(`Disconnect ${x.customer_name} for good? Use this when the service ends. Cancel their subscription separately.`))) return;
     try { await rpc('billing', 'isp_disconnect', { p_connection: x.id, p_note: null }); toast.success('Disconnected'); await reload(); } catch (err: any) { toast.error(err.message); }
   });
   const openHistory = async (x: any) => {
@@ -249,7 +250,7 @@ function Usage({ data, reload }: { data: any; reload: () => Promise<any> }) {
     } catch (err: any) { toast.error(err.message); }
   });
   const bill = () => run(async () => {
-    if (!window.confirm(`Send ${over.length} extra-data ${over.length === 1 ? 'invoice' : 'invoices'} for ${money(toBill)}? They are posted to your books.`)) return;
+    if (!(await confirmDialog(`Send ${over.length} extra-data ${over.length === 1 ? 'invoice' : 'invoices'} for ${money(toBill)}? They are posted to your books.`))) return;
     try { const res = await rpc<any>('billing', 'isp_bill_overage', { p_period: period }); toast.success(`${res.invoices} invoices sent for ${money(res.total)}`); await reload(); } catch (err: any) { toast.error(err.message); }
   });
   return (
@@ -296,7 +297,7 @@ function Overdue({ data, reload }: { data: any; reload: () => Promise<any> }) {
   useEffect(() => { load(); }, [data]);
   const { busy, run } = useSubmit();
   const suspend = (x: any) => run(async () => {
-    if (!window.confirm(`Suspend ${x.customer_name}? They owe ${money(x.overdue)}. Turn the line off on your network as well.`)) return;
+    if (!(await confirmDialog(`Suspend ${x.customer_name}? They owe ${money(x.overdue)}. Turn the line off on your network as well.`))) return;
     try { await rpc('billing', 'isp_suspend', { p_connection: x.id, p_reason: 'non_payment' }); toast.success('Connection suspended'); await reload(); } catch (err: any) { toast.error(err.message); }
   });
   const saveSettings = (e: FormEvent) => {
@@ -337,7 +338,7 @@ function Network({ data, reload }: { data: any; reload: () => Promise<any> }) {
   const [outage, setOutage] = useState<any>(null);
   const { busy, run } = useSubmit();
   const resolve = (o: any) => run(async () => {
-    if (!window.confirm('Mark this outage fixed?')) return;
+    if (!(await confirmDialog('Mark this outage fixed?'))) return;
     try { await rpc('billing', 'isp_outage_resolve', { p_outage: o.id }); toast.success('Outage closed', { detail: 'Close the helpdesk ticket and field job when the work is signed off.' }); await reload(); } catch (err: any) { toast.error(err.message); }
   });
   return (

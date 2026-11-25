@@ -12,6 +12,7 @@ import { formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/partners.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Apps() {
   return <AppShell><AppsApp /></AppShell>;
@@ -95,7 +96,7 @@ function AppsApp() {
                   {a.status !== 'coming_soon' && !on && manager && <button className="small" disabled={busy} aria-label={`Switch on ${a.name}`} onClick={() => act('install_app', a, `${a.name} is on`, a.setup_path ? 'Finish setting it up on the next screen' : undefined)}>Switch on</button>}
                   {a.setup_path && (on || a.status !== 'coming_soon') && <Link className="button small always" href={a.setup_path}>{a.setup_label || 'Open'}<Icon name="arrow-right" size={14} /></Link>}
                   {on && canEdit && <button className="small ghost" onClick={() => setNoting(a)}>{a.note ? 'Edit note' : 'Add setup note'}</button>}
-                  {on && manager && <button className="small ghost" disabled={busy} aria-label={`Switch off ${a.name}`} onClick={() => window.confirm(`Switch off ${a.name}?`) && act('uninstall_app', a, `${a.name} is off`, 'Anything already set up keeps working until you change it on its own screen')}>Switch off</button>}
+                  {on && manager && <button className="small ghost" disabled={busy} aria-label={`Switch off ${a.name}`} onClick={async () => (await confirmDialog(`Switch off ${a.name}?`)) && act('uninstall_app', a, `${a.name} is off`, 'Anything already set up keeps working until you change it on its own screen')}>Switch off</button>}
                   {a.status === 'coming_soon' && !a.state && canEdit && <button className="small" disabled={busy} onClick={() => act('request_app', a, 'Thanks, noted', `We’ll let you know when ${a.name} is ready`)}>Ask for it</button>}
                 </div>
               </div>

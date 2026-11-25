@@ -13,6 +13,7 @@ import { api, formatDate, money, today } from '@/lib/api';
 import { rows, rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/manufacturing.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function ManufacturingMaintenance() {
   return <AppShell><MaintenanceApp /></AppShell>;
@@ -71,7 +72,7 @@ function MaintenanceApp() {
 
   const move = (request: any, status: string) => run(async () => {
     if ((status === 'scrapped' || status === 'cancelled') &&
-      !window.confirm(`${status === 'scrapped' ? 'Scrap' : 'Cancel'} ${ref('MR', request.number)} ${request.title}?`)) return;
+      !(await confirmDialog(`${status === 'scrapped' ? 'Scrap' : 'Cancel'} ${ref('MR', request.number)} ${request.title}?`))) return;
     try {
       await rpc('mfg', 'move_request', { p_id: request.id, p_status: status });
       toast.success(`Moved to ${REQUEST_STATUS[status][0].toLowerCase()}`, { detail: `${ref('MR', request.number)} ${request.title}` });

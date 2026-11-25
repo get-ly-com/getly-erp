@@ -11,6 +11,7 @@ import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function SupplierReturns() {
   return <AppShell><SupplierReturnsApp /></AppShell>;
@@ -74,7 +75,7 @@ function SupplierReturnsApp() {
                       {canEdit && x.status === 'draft' && (
                         <div className="row-actions">
                           <button className="small primary" disabled={busy} onClick={() => setShipping(x)}>Ship and credit</button>
-                          <button className="small danger" disabled={busy} onClick={() => { if (window.confirm(`Cancel ${x.number}?`)) run(async () => {
+                          <button className="small danger" disabled={busy} onClick={async () => { if ((await confirmDialog(`Cancel ${x.number}?`))) run(async () => {
                             try { await rpc('inventory', 'cancel_supplier_return', { p_return: x.id }); toast.success('Return cancelled', { detail: x.number }); await load(); }
                             catch (err) { toast.error('That didn’t work', { detail: msg(err) }); }
                           }); }}>Cancel</button>

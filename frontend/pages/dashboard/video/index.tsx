@@ -14,6 +14,7 @@ import Segmented from '@/components/ui/Segmented';
 import { api } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/video.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Meetings() {
   return <AppShell><MeetingsApp /></AppShell>;
@@ -67,7 +68,7 @@ function MeetingsApp() {
   });
 
   const cancel = (meeting: any) => once(async () => {
-    if (!window.confirm(`Cancel "${meeting.title}"? It moves to Past and cancelled.`)) return;
+    if (!(await confirmDialog(`Cancel "${meeting.title}"? It moves to Past and cancelled.`))) return;
     try {
       await api.post(`/api/video/meetings/${meeting.id}/cancel`, {});
       toast.success(`"${meeting.title}" cancelled`);

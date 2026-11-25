@@ -11,6 +11,7 @@ import { toast } from '@/components/Toast';
 import { formatDate, money } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Overtime requests. Everyone asks for overtime before working it (pre-approval) or claims it afterwards. The line
 // manager or HR approves it, at a rate of 1.0 to 2.0 times by day type. Approved hours wait here until payroll picks
@@ -116,12 +117,12 @@ function OvertimeApp() {
   ];
 
   const submit = (r: any) => act(() => rpc('hr', 'overtime_submit', { p_ids: [r.id] }), 'Sent for approval');
-  const cancel = (r: any) => {
-    if (!window.confirm(r.status === 'approved' ? `Cancel ${r.employee}’s approved overtime on ${formatDate(r.work_date)}? It will not be paid.` : 'Cancel this request?')) return;
+  const cancel = async (r: any) => {
+    if (!(await confirmDialog(r.status === 'approved' ? `Cancel ${r.employee}’s approved overtime on ${formatDate(r.work_date)}? It will not be paid.` : 'Cancel this request?'))) return;
     act(() => rpc('hr', 'overtime_cancel', { p_id: r.id }), 'Request cancelled');
   };
-  const remove = (r: any) => {
-    if (!window.confirm(`Delete this request for ${formatDate(r.work_date)}? This cannot be undone.`)) return;
+  const remove = async (r: any) => {
+    if (!(await confirmDialog(`Delete this request for ${formatDate(r.work_date)}? This cannot be undone.`))) return;
     act(() => rpc('hr', 'overtime_delete', { p_id: r.id }), 'Request deleted');
   };
   const changeMonth = (m: string) => { setMonth(m); if (m) load(m); };
@@ -161,8 +162,8 @@ function OvertimeApp() {
       {tab === 'queue' && lead && (
         <Queue rows={queue.filter(match)} picked={picked} setPicked={setPicked} busy={busy}
           onApprove={(ids, one) => setDeciding({ ids, approve: true, one })} onReject={(ids, one) => setDeciding({ ids, approve: false, one })}
-          onBulkApprove={(ids) => {
-            if (!window.confirm(`Approve ${ids.length} ${ids.length === 1 ? 'request' : 'requests'} at the rates shown?`)) return;
+          onBulkApprove={async (ids) => {
+            if (!(await confirmDialog(`Approve ${ids.length} ${ids.length === 1 ? 'request' : 'requests'} at the rates shown?`))) return;
             act(() => rpc('hr', 'overtime_decide', { p_ids: ids, p_approve: true, p_note: null, p_multiplier: null }),
               (res) => `${res.decided} approved`, (res) => (res.skipped ? `${res.skipped} skipped because they changed or are not yours to approve` : undefined))
               .then((ok) => { if (ok) setPicked([]); });

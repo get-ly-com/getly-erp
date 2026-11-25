@@ -12,6 +12,7 @@ import { currentTenantId, rpc } from '@/lib/db';
 import { getSupabase } from '@/lib/supabase';
 import useSubmit from '@/lib/useSubmit';
 import g from '@/styles/governance.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Supplier security reviews: a security profile on each supplier that matters, questionnaires from templates
 // (answered in the app or by the supplier through a private link), evidence with expiry dates, findings and
@@ -408,8 +409,8 @@ function AnswerForm({ assessment, profile, canEdit, canManage, onClose, onChange
       } catch (err: any) { setError(err.message); }
     });
   };
-  const cancel = () => {
-    if (!window.confirm(assessment.method === 'portal' ? 'Cancel this assessment? The supplier’s link will stop working.' : 'Cancel this assessment?')) return;
+  const cancel = async () => {
+    if (!(await confirmDialog(assessment.method === 'portal' ? 'Cancel this assessment? The supplier’s link will stop working.' : 'Cancel this assessment?'))) return;
     run(async () => {
       try { await rpc('grc', 'cancel_vendor_assessment', { p_id: assessment.id }); toast.success('Assessment cancelled'); onChanged(); onClose(); } catch (err: any) { setError(err.message); }
     });

@@ -17,6 +17,7 @@ import { marketingPost } from '@/lib/marketingApi';
 import { RFM_LABEL, dayText, pctText } from '@/lib/marketing';
 import useSubmit from '@/lib/useSubmit';
 import m from '@/styles/marketing.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Personalize: one profile per person across web, email, SMS, WhatsApp, push and apps, and
 // experiences that decide what each person sees on each channel. Segments export to ad platforms.
@@ -78,7 +79,7 @@ function PersonalizeApp() {
     } catch (err: any) { toast.error('Couldn’t change it', { detail: err.message }); }
   });
   const remove = (e: Experience) => run(async () => {
-    if (!window.confirm(`Delete “${e.name}”? Its numbers go with it.`)) return;
+    if (!(await confirmDialog(`Delete “${e.name}”? Its numbers go with it.`))) return;
     try { await rpc('marketing', 'experience_delete', { p_id: e.id }); toast.info('Deleted'); load(); }
     catch (err: any) { toast.error('Couldn’t delete it', { detail: err.message }); }
   });
@@ -458,7 +459,7 @@ function AdAudiences() {
     loadState();
   });
   const disconnect = (p: PlatformDef) => run(async () => {
-    if (!window.confirm(`Disconnect ${p.label}? The saved keys are deleted. Audiences already on ${p.label} stay there.`)) return;
+    if (!(await confirmDialog(`Disconnect ${p.label}? The saved keys are deleted. Audiences already on ${p.label} stay there.`))) return;
     try { await rpc('marketing', 'ad_disconnect', { p_platform: p.key }); toast.info('Disconnected'); loadState(); }
     catch (err: any) { toast.error('Couldn’t disconnect', { detail: err.message }); }
   });

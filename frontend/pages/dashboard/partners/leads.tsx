@@ -11,6 +11,7 @@ import { OfferForm, SHARE_STATUS, ShareBadge, timeLeft } from '@/components/Part
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/partners.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function PartnerLeads() {
   return <AppShell><PartnerLeadsApp /></AppShell>;
@@ -117,7 +118,7 @@ function PartnerLeadsApp() {
                     </td>
                     <td>
                       {account?.canEdit && live(x) && (
-                        <div className="row-actions"><button className="small" disabled={busy} aria-label={`Take back ${x.lead_name} from ${x.partner}`} onClick={() => window.confirm(`Take ${x.lead_name} back from ${x.partner}? They won’t see it any more.`) && withdraw(x)}>Take back</button></div>
+                        <div className="row-actions"><button className="small" disabled={busy} aria-label={`Take back ${x.lead_name} from ${x.partner}`} onClick={async () => (await confirmDialog(`Take ${x.lead_name} back from ${x.partner}? They won’t see it any more.`)) && withdraw(x)}>Take back</button></div>
                       )}
                       {account?.canEdit && !live(x) && x.lead_status !== 'converted' && x.lead_status !== 'disqualified' && (
                         <div className="row-actions"><button className="small" aria-label={`Offer ${x.lead_name} again`} onClick={() => setOffering({ id: x.lead_id, name: x.lead_name })}>Offer again</button></div>

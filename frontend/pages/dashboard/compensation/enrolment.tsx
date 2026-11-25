@@ -8,6 +8,7 @@ import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Benefits enrolment for admins: open a window per plan with coverage tiers and costs, then approve
 // the choices employees make from My benefits.
@@ -210,7 +211,7 @@ function ChangeEnrolment({ enrolment, onClose, onSaved }: { enrolment: Enr; onCl
   const tier = detail?.tiers.find((t) => t.tier === form.tier);
   const save = async (e: FormEvent) => {
     e.preventDefault();
-    if (form.cancel && !window.confirm(`Cancel ${enrolment.employee}'s cover ${form.coverage_end ? `from ${formatDate(form.coverage_end)}` : 'from today'}? This can't be undone. They would need to enrol again.`)) return;
+    if (form.cancel && !(await confirmDialog(`Cancel ${enrolment.employee}'s cover ${form.coverage_end ? `from ${formatDate(form.coverage_end)}` : 'from today'}? This can't be undone. They would need to enrol again.`))) return;
     setBusy(true);
     setError('');
     try {

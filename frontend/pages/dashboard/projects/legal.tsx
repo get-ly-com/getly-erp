@@ -12,6 +12,7 @@ import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
 import { rows, rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Legal practice: client trust money per matter, conflict checks before a new matter, and court dates.
 // Matters are projects; parties are CRM contacts.
@@ -204,12 +205,12 @@ function TrustMoveForm({ kind, accounts, matters, contacts, balances, onClose, o
   const set = (key: string) => (e: any) => setForm({ ...form, [key]: e.target.value });
   const held = num(balances.find((b) => b.project_id === form.matter && b.trust_account_id === form.account)?.balance);
   const currency = accounts.find((a) => a.id === form.account)?.currency;
-  const submit = (e: FormEvent) => {
+  const submit = async (e: FormEvent) => {
     e.preventDefault();
     const amount = Number(form.amount);
     const matter = matters.find((m) => m.id === form.matter);
     const verb = kind === 'deposit' ? 'Receive' : 'Pay out';
-    if (!window.confirm(`${verb} ${money(amount, currency)} ${kind === 'deposit' ? 'into' : 'from'} trust for ${matter?.name}? Trust entries are permanent; a mistake is fixed with an opposite entry.`)) return;
+    if (!(await confirmDialog(`${verb} ${money(amount, currency)} ${kind === 'deposit' ? 'into' : 'from'} trust for ${matter?.name}? Trust entries are permanent; a mistake is fixed with an opposite entry.`))) return;
     run(async () => {
       try {
         await rpc('projects', 'trust_record', {

@@ -12,6 +12,7 @@ import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
 import { rows as readRows, rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Books() {
   return <AppShell><BooksApp /></AppShell>;
@@ -229,7 +230,7 @@ function BookList({ books, accounts, reload, onOpen }: { books: Book[]; accounts
                       <td>{r.method === 'straight_line' ? 'Straight line' : r.method === 'declining_balance' ? 'Reducing balance' : 'No depreciation'}</td>
                       <td className="num">{r.life_months ?? '-'}</td>
                       <td className="num">{r.annual_rate != null ? `${(Number(r.annual_rate) * 100).toFixed(1)}%` : '-'}</td>
-                      <td className="num"><button className="btn small" disabled={busy} aria-label={`Remove rule for ${r.account_code} ${r.account_name}`} onClick={() => window.confirm(`Remove the depreciation rule for ${r.account_code} ${r.account_name}? This book goes back to the asset register's depreciation.`) && saveRule(b.id, r.asset_account_id, null)}>Remove</button></td>
+                      <td className="num"><button className="btn small" disabled={busy} aria-label={`Remove rule for ${r.account_code} ${r.account_name}`} onClick={async () => (await confirmDialog(`Remove the depreciation rule for ${r.account_code} ${r.account_name}? This book goes back to the asset register's depreciation.`)) && saveRule(b.id, r.asset_account_id, null)}>Remove</button></td>
                     </tr>
                   ))}
                 </tbody>
@@ -394,7 +395,7 @@ function Adjustments({ book, accounts, reload }: { book: Book; accounts: Account
                   <td className={`muted ${kit.lo}`}>{e.lines.map((l) => `${l.code} ${Number(l.debit) ? 'Dr' : 'Cr'} ${money(Number(l.debit) || Number(l.credit))}`).join(', ')}</td>
                   <td className="num">{money(e.total)}</td>
                   <td className="num">
-                    {!e.reversed && !e.reversal_of && <button className="btn small" disabled={busy} aria-label={`Reverse adjustment ${e.entry_number}`} onClick={() => window.confirm(`Reverse adjustment #${e.entry_number}? A reversing entry is posted today in ${book.name}.`) && reverse(e.id)}>Reverse</button>}
+                    {!e.reversed && !e.reversal_of && <button className="btn small" disabled={busy} aria-label={`Reverse adjustment ${e.entry_number}`} onClick={async () => (await confirmDialog(`Reverse adjustment #${e.entry_number}? A reversing entry is posted today in ${book.name}.`)) && reverse(e.id)}>Reverse</button>}
                   </td>
                 </tr>
               ))}

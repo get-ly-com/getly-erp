@@ -18,6 +18,7 @@ import { categoryName } from '@/lib/einvoice';
 import useSubmit from '@/lib/useSubmit';
 import e from '@/styles/einvoice.module.css';
 import k from '@/styles/accounting.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // VAT returns worked out from the ledger. Sales tax by address (US-style) is not covered here.
 
@@ -263,7 +264,7 @@ function ReturnView({ id, canEdit, isManager, onBack, onChanged }: { id: string;
   const saveInputs = () => run(async () => {
     try { await rpc('einvoice', 'save_tax_return', { p_id: r.id, p_data: inputs }); toast.success('Saved'); load(); } catch (err: any) { toast.error('Not saved', { detail: err.message }); }
   });
-  const remove = () => window.confirm(`Delete the draft return for ${formatDate(r.period_from)} to ${formatDate(r.period_to)}? You can start it again from the ledger.`) && run(async () => {
+  const remove = async () => (await confirmDialog(`Delete the draft return for ${formatDate(r.period_from)} to ${formatDate(r.period_to)}? You can start it again from the ledger.`)) && run(async () => {
     try { await rpc('einvoice', 'delete_tax_return', { p_id: r.id }); toast.info('Draft deleted'); onChanged(); onBack(); } catch (err: any) { toast.error('Not deleted', { detail: err.message }); }
   });
   const exportCsv = () => {

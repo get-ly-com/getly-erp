@@ -8,6 +8,7 @@ import { qrSvgPath } from '@/lib/qr';
 import { getSupabase } from '@/lib/supabase';
 import useSubmit from '@/lib/useSubmit';
 import p from '@/styles/public.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Public: one person's ticket, found by its private code from the confirmation email. Shows the
 // QR code staff scan (or type) at the door, the online link once registered, and lets them cancel.
@@ -39,7 +40,7 @@ export default function EventTicket() {
   const qr = useMemo(() => { try { return t && t.status === 'registered' ? qrSvgPath(t.code) : null; } catch { return null; } }, [t]);
 
   const cancel = () => run(async () => {
-    if (!window.confirm('Cancel your registration? Your place goes to the next person on the waitlist.')) return;
+    if (!(await confirmDialog('Cancel your registration? Your place goes to the next person on the waitlist.'))) return;
     setError('');
     const { error: err } = await getSupabase().schema('marketing').rpc('event_cancel', { p_code: code });
     if (err) { setError(err.code === 'P0001' ? err.message : 'Could not cancel. Please try again.'); return; }

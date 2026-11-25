@@ -15,6 +15,7 @@ import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, formatDate, money, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Quotes() {
   return <AppShell><QuotesApp /></AppShell>;
@@ -51,7 +52,7 @@ function QuotesApp() {
   const allIn = openRfqs.filter((row) => row.vendors.length > 0 && row.vendors.every((v: any) => v.quote));
   const overdue = openRfqs.filter((row) => row.due_date && row.due_date < today() && row.vendors.some((v: any) => !v.quote));
   const cancel = async (rfq: any) => {
-    if (!window.confirm(`Cancel ${rfq.number}? The request goes back to approved, so you can order it another way.`)) return;
+    if (!(await confirmDialog(`Cancel ${rfq.number}? The request goes back to approved, so you can order it another way.`))) return;
     try {
       await call('cancel_rfq', { p_rfq: rfq.id });
       await reload();

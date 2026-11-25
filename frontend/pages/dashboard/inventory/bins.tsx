@@ -15,6 +15,7 @@ import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Bins() {
   return <AppShell><BinsApp /></AppShell>;
@@ -64,7 +65,7 @@ function BinsApp() {
   });
 
   const toggle = (bin: any) => run(async () => {
-    if (bin.active && !window.confirm(`Retire bin ${bin.code}? Pick lists stop using it. You can bring it back later.`)) return;
+    if (bin.active && !(await confirmDialog(`Retire bin ${bin.code}? Pick lists stop using it. You can bring it back later.`))) return;
     try {
       await call('save_bin', { p_bin: bin.id, p_code: bin.code, p_zone: bin.zone, p_active: !bin.active });
       await reload();

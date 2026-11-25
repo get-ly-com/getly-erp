@@ -12,6 +12,7 @@ import useSubmit from '@/lib/useSubmit';
 import r from '@/styles/revenue.module.css';
 import styles from '@/styles/crm.module.css';
 import ErrorNotice from '@/components/ErrorNotice';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Pricing() {
   return <AppShell><PricingApp /></AppShell>;
@@ -63,7 +64,7 @@ function PricingApp() {
 
   const { busy, run } = useSubmit();
   const remove = (fn: string, id: string, label: string) => run(async () => {
-    if (!window.confirm(`Delete ${label}?`)) return;
+    if (!(await confirmDialog(`Delete ${label}?`))) return;
     try {
       await rpc('revenue', fn, { p_id: id });
       toast.success('Deleted', { detail: label });

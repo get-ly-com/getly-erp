@@ -19,6 +19,7 @@ import { money, queryId } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/field.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // With no signal the full job page can't load, so the technician's phone view of the same job opens
 // instead: it works from the copy kept on the phone.
@@ -505,7 +506,7 @@ function PhotosPanel({ job, editable, onSaved }: { job: any; editable: boolean; 
   };
 
   const remove = (photo: any) => run(async () => {
-    if (!window.confirm('Remove this photo from the job? It can’t be brought back.')) return;
+    if (!(await confirmDialog('Remove this photo from the job? It can’t be brought back.'))) return;
     try {
       const result = await rpc('field', 'remove_photo', { p_photo: photo.id });
       await removeJobFile(result.storage_path).catch(() => undefined);

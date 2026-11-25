@@ -14,6 +14,7 @@ import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/dashboards.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Alerts() {
   return <AppShell><AlertsApp /></AppShell>;
@@ -107,7 +108,7 @@ function AlertsApp() {
   };
 
   const remove = async (x: Rule) => {
-    if (!window.confirm(`Delete the alert "${x.name}"? Its history goes too.`)) return;
+    if (!(await confirmDialog(`Delete the alert "${x.name}"? Its history goes too.`))) return;
     try {
       await rpc('analytics', 'delete_alert', { p_rule: x.id });
       toast.success('Alert deleted');

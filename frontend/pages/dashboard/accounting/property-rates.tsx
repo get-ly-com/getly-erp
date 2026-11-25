@@ -9,6 +9,7 @@ import kit from '@/styles/accounting.module.css';
 import { SkeletonTable } from '@/components/Skeleton';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Property tax and rates: the property register, rating categories and the yearly billing run.
 export default function PropertyRates() {
@@ -121,7 +122,7 @@ function RatesApp() {
             <div className="table-wrap"><table><thead><tr><th>Reference</th><th>Address</th><th>Category</th><th className="num">Yearly</th></tr></thead>
               <tbody>{run.result.lines.slice(0, 50).map((l: any) => <tr key={l.reference}><td>{l.reference}</td><td>{l.address}</td><td>{l.category}</td><td className="num">{money(l.annual)}</td></tr>)}</tbody></table></div>
             <div className="form-actions"><button onClick={() => setRun(null)}>Close</button>
-              {data.can_edit && run.result.bills > 0 && <button className="primary" disabled={busy} onClick={() => window.confirm(`Raise ${run.result.bills * run.result.instalments} invoices now?`) &&
+              {data.can_edit && run.result.bills > 0 && <button className="primary" disabled={busy} onClick={async () => (await confirmDialog(`Raise ${run.result.bills * run.result.instalments} invoices now?`)) &&
                 act(() => rpc('accounting', 'ps_rates_run', { p_fy: Number(run.fy), p_instalments: Number(run.instalments), p_first_due: run.first_due, p_apply: true }), 'Rates billed').then((r) => r && setRun(null))}>Bill now</button>}</div>
           </div>
         )}

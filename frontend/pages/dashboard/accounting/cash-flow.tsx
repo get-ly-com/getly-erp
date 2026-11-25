@@ -9,6 +9,7 @@ import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import { styles as k } from '@/components/AccountingKit';
 import { BarChart } from '@/components/ui/DataViz';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function CashFlowPage() {
   return <AppShell><CashFlow /></AppShell>;
@@ -220,7 +221,7 @@ function ForecastView() {
   });
 
   const remove = (id: string) => run(async () => {
-    if (!window.confirm('Remove this adjustment from the forecast?')) return;
+    if (!(await confirmDialog('Remove this adjustment from the forecast?'))) return;
     try {
       await rpc('accounting', 'delete_cash_forecast_adjustment', { p_id: id });
       toast.success('Adjustment removed');

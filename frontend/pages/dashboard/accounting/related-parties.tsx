@@ -12,6 +12,7 @@ import { toast } from '@/components/Toast';
 import { money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Opens the side panel on click, Enter or Space, so the row works without a mouse
 const openable = (label: string, open: () => void) => ({
@@ -84,7 +85,7 @@ function RelatedPartiesApp() {
   };
 
   const remove = (p: Party) => run(async () => {
-    if (!window.confirm(`Remove ${p.name} from the register?`)) return;
+    if (!(await confirmDialog(`Remove ${p.name} from the register?`))) return;
     try {
       await rpc('accounting', 'delete_related_party', { p_party: p.id });
       toast.success('Removed');

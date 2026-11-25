@@ -9,6 +9,7 @@ import { SkeletonTable } from '@/components/Skeleton';
 import { downloadCsv } from '@/lib/csv';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // IFRS 17 measurement (premium allocation approach) and the solvency return.
 export default function Ifrs17() {
@@ -70,7 +71,7 @@ function Ifrs17App() {
         </div>
         <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
           {r.is_manager && <button onClick={() => setEdit({ ...r.settings, line_overrides: JSON.stringify(r.settings.line_overrides) })}>Assumptions</button>}
-          {r.is_manager && out && <button className="primary" disabled={busy} onClick={() => window.confirm('Post IBNR, risk adjustment and loss component to the measured amounts?') && act(() => rpc('accounting', 'post_ifrs17', { p_as_of: asOf }), 'Measurement posted')}>Post to the books</button>}
+          {r.is_manager && out && <button className="primary" disabled={busy} onClick={async () => (await confirmDialog('Post IBNR, risk adjustment and loss component to the measured amounts?')) && act(() => rpc('accounting', 'post_ifrs17', { p_as_of: asOf }), 'Measurement posted')}>Post to the books</button>}
           {!out && <span className="muted small">Books match the measurement.</span>}
         </div>
         {edit && (

@@ -12,6 +12,7 @@ import { Grant, useComp } from '@/lib/comp';
 import useSubmit from '@/lib/useSubmit';
 import Segmented from '@/components/ui/Segmented';
 import k from '@/styles/compensation.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function CompEquity() {
   return <AppShell><Equity /></AppShell>;
@@ -62,8 +63,8 @@ function Equity() {
     });
   };
 
-  const cancel = (g: Grant) => {
-    if (!window.confirm(`Cancel ${g.person}'s grant? Vesting stops today.`)) return;
+  const cancel = async (g: Grant) => {
+    if (!(await confirmDialog(`Cancel ${g.person}'s grant? Vesting stops today.`))) return;
     return run(async () => {
       try {
         await rpc('comp', 'cancel_grant', { p_grant: g.id, p_date: today() });

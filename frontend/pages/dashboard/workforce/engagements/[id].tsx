@@ -17,6 +17,7 @@ import { rows, rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import ErrorNotice from '@/components/ErrorNotice';
 import s from '@/styles/workforce.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function EngagementPage() {
   return <AppShell><EngagementApp /></AppShell>;
@@ -79,7 +80,7 @@ function EngagementApp() {
   }, [id]);
 
   const removeMilestone = (row: any) => run(async () => {
-    if (!window.confirm(`Remove the milestone ${row.title}? This cannot be undone.`)) return;
+    if (!(await confirmDialog(`Remove the milestone ${row.title}? This cannot be undone.`))) return;
     try {
       await rpc('workforce', 'delete_milestone', { p_milestone: row.id });
       toast.success('Milestone removed', { detail: row.title });

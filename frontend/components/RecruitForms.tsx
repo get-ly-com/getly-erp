@@ -6,6 +6,7 @@ import { rpc } from '@/lib/db';
 import { RECOMMEND, WORK_MODES, WORK_TYPES } from '@/lib/people';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/people.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 const blank = (value: any) => (value === null || value === undefined ? '' : String(value));
 
@@ -148,7 +149,7 @@ export function TemplateForm({ template, starter, onClose, onSaved }: { template
     });
   };
   const remove = () => run(async () => {
-    if (!template || !window.confirm(`Delete the ${template.name} template?`)) return;
+    if (!template || !(await confirmDialog(`Delete the ${template.name} template?`))) return;
     try {
       await rpc('hr', 'delete_offer_template', { p_template: template.id });
       toast.success('Template deleted', { detail: template.name });

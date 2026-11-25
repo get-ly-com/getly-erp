@@ -16,6 +16,7 @@ import { api, formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/projects.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Project templates and copies (migration 894). A template holds stages, milestones, tasks (with a role
 // instead of a person, day offsets instead of dates, checklists and repeat rules) and budget lines.
@@ -79,8 +80,8 @@ function TemplatesApp() {
       await load();
     } catch (err: any) { setError(err.message); }
   });
-  const remove = (t: Template) => {
-    if (!window.confirm(`Delete the template "${t.name}"? Projects made from it keep their tasks. This can’t be undone.`)) return;
+  const remove = async (t: Template) => {
+    if (!(await confirmDialog(`Delete the template "${t.name}"? Projects made from it keep their tasks. This can’t be undone.`))) return;
     return run(async () => {
       try {
         await rpc('projects', 'template_delete', { p_id: t.id });

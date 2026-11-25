@@ -11,6 +11,7 @@ import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Leases() {
   return <AppShell><LeasesApp /></AppShell>;
@@ -95,8 +96,8 @@ function LeasesApp() {
     }
   });
 
-  const remove = (l: Lease) => {
-    if (!window.confirm(`Delete ${l.name}? Its commencement entry is reversed.`)) return;
+  const remove = async (l: Lease) => {
+    if (!(await confirmDialog(`Delete ${l.name}? Its commencement entry is reversed.`))) return;
     return run(async () => {
       try {
         await rpc('accounting', 'delete_lease', { p_lease: l.id });

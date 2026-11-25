@@ -19,6 +19,7 @@ import { formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/field.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function FieldEquipment() {
   return <AppShell><EquipmentApp /></AppShell>;
@@ -210,7 +211,7 @@ function UnitDrawer({ id, canEdit, canManage, onClose, onEdit, onChanged, onDele
   };
 
   const removePhoto = (photo: any) => run(async () => {
-    if (!window.confirm('Remove this photo? It can’t be brought back.')) return;
+    if (!(await confirmDialog('Remove this photo? It can’t be brought back.'))) return;
     try {
       const result = await rpc('field', 'equipment_remove_photo', { p_photo: photo.id });
       await removeEquipmentFiles([result.storage_path]).catch(() => undefined);
@@ -223,7 +224,7 @@ function UnitDrawer({ id, canEdit, canManage, onClose, onEdit, onChanged, onDele
   });
 
   const remove = () => run(async () => {
-    if (!window.confirm(`Delete ${unit.label}? Its photos and links to jobs go too. The jobs stay. This can’t be undone.`)) return;
+    if (!(await confirmDialog(`Delete ${unit.label}? Its photos and links to jobs go too. The jobs stay. This can’t be undone.`))) return;
     try {
       const result = await rpc('field', 'equipment_delete', { p_id: id });
       await removeEquipmentFiles(result.storage_paths || []).catch(() => undefined);

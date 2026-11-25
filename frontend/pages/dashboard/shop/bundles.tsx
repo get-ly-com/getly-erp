@@ -11,6 +11,7 @@ import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/shop.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Shop > Bundles: kits made of other Inventory items. A kit has no stock of its own. When one sells (online, at
 // the register or on an invoice) the stock is taken from its items, and a refund or cancel puts them back.
@@ -39,7 +40,7 @@ function BundlesApp() {
   useEffect(() => { load(); }, [load]);
 
   const remove = async (b: any) => {
-    if (!window.confirm(`Stop selling ${b.name} as a kit? It comes off the web shop. Past orders keep what was in them. The item stays in Inventory with no stock.`)) return;
+    if (!(await confirmDialog(`Stop selling ${b.name} as a kit? It comes off the web shop. Past orders keep what was in them. The item stays in Inventory with no stock.`))) return;
     try {
       await rpc('commerce', 'delete_bundle', { p_item: b.item_id });
       toast.success('Kit removed', { detail: b.name });

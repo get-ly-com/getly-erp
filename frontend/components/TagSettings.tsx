@@ -2,6 +2,7 @@ import { FormEvent, useEffect, useState } from 'react';
 import { TAG_COLORS } from '@/components/Tags';
 import { api } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Tags: anyone who can edit can add or rename; owners and admins can delete
 export function TagSettings() {
@@ -60,7 +61,7 @@ export function TagSettings() {
               {TAG_COLORS.map((option) => <option key={option} value={option}>{option}</option>)}
             </select>
             <button type="button" className="link" onClick={() => rename(tag)}>Rename</button>
-            <button type="button" className="link" onClick={() => window.confirm(`Delete the tag ${tag.name}? It comes off every record.`) && run(() => api.delete(`/api/crm/tags/${tag.id}`))}>Delete</button>
+            <button type="button" className="link" onClick={async () => (await confirmDialog(`Delete the tag ${tag.name}? It comes off every record.`)) && run(() => api.delete(`/api/crm/tags/${tag.id}`))}>Delete</button>
           </span>
         ))}
       </div>

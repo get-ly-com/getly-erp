@@ -10,6 +10,7 @@ import { toast } from '@/components/Toast';
 import { rows, rpc } from '@/lib/db';
 import { lenderWorkbook, type Checks } from '@/lib/lenderPack';
 import { downloadXlsx } from '@/lib/xlsxWrite';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Lender pack: one click turns the books into what a bank asks for with a loan or credit-line
 // application. Built and checked in the database (accounting.lender_pack_create, migration 1060);
@@ -138,7 +139,7 @@ function LenderPacks() {
                 </select></label>
                 <label style={{ flex: 1, minWidth: 200 }}>Who it is for (shown in the log)<input value={note} maxLength={200} placeholder="e.g. Relationship manager, HBL" onChange={(e) => setNote(e.target.value)} /></label>
                 <button className="primary" onClick={() => share(true)}>{live ? 'New link' : 'Create link'}</button>
-                {live && <button className="danger" onClick={() => { if (window.confirm('Turn off the link? Anyone using it loses access at once.')) share(false); }}>Turn off link</button>}
+                {live && <button className="danger" onClick={async () => { if ((await confirmDialog('Turn off the link? Anyone using it loses access at once.'))) share(false); }}>Turn off link</button>}
               </div>
               {live && <p className="muted small" style={{ wordBreak: 'break-all' }}>Live: {typeof window !== 'undefined' ? window.location.origin : ''}/lender/{open.share_token} · until {new Date(String(open.share_expires)).toLocaleString()}. Read-only, no account needed.</p>}
               {warns.length > 0 && <p className="muted small">{warns.length} point{warns.length === 1 ? '' : 's'} to review (not blocking): {warns.map((w) => w.title).join('; ')}.</p>}

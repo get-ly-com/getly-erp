@@ -9,6 +9,7 @@ import { formatDate } from '@/lib/api';
 import { accessApi, ACTIONS, Grant, RoleDraft, SCOPES, TIERS } from '@/lib/access';
 import useSubmit from '@/lib/useSubmit';
 import a from '@/styles/access.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Access Brain: roles, people, controls, reviews and the access log for the open company.
 export default function Access() {
@@ -336,7 +337,7 @@ function RolesTab({ data, run, busy }: Ctx) {
             <button className="primary" disabled={busy || draft.name.trim().length < 2} onClick={save}>Save role</button>
             {draft.id && (
               <button className="ghost danger" disabled={busy}
-                onClick={() => window.confirm(`Delete the role "${draft.name}"? Everyone holding it loses it.`) && run(async () => { await accessApi.deleteRole(draft.id!); setDraft(blank()); }, 'Role deleted')}>
+                onClick={async () => (await confirmDialog(`Delete the role "${draft.name}"? Everyone holding it loses it.`)) && run(async () => { await accessApi.deleteRole(draft.id!); setDraft(blank()); }, 'Role deleted')}>
                 Delete role
               </button>
             )}
@@ -564,7 +565,7 @@ function ControlsTab({ data, run, busy }: Ctx) {
               <label>Reason<input value={glass.reason} onChange={(e) => setGlass({ ...glass, reason: e.target.value })} /></label>
               <label>Minutes<input type="number" min={5} max={240} value={glass.minutes} onChange={(e) => setGlass({ ...glass, minutes: Number(e.target.value) })} /></label>
               <button className="ghost danger" disabled={busy || glass.reason.trim().length < 10}
-                onClick={() => window.confirm('Open break-glass? It is recorded and shown to every admin.') && run(() => accessApi.breakGlass(glass.reason, glass.minutes), 'Break-glass open')}>Open break-glass</button>
+                onClick={async () => (await confirmDialog('Open break-glass? It is recorded and shown to every admin.')) && run(() => accessApi.breakGlass(glass.reason, glass.minutes), 'Break-glass open')}>Open break-glass</button>
             </div>
           </div>
 
@@ -603,7 +604,7 @@ function ControlsTab({ data, run, busy }: Ctx) {
               }), 'Policy saved')}>Save policy</button>
               {data.my_role === 'owner' && (
                 <button className="ghost danger" disabled={busy}
-                  onClick={() => window.confirm(pol.frozen ? 'Unfreeze access for everyone?' : 'Freeze access? Everyone except owners is locked out of permission checks.') && run(() => accessApi.savePolicy({ frozen: !pol.frozen }), pol.frozen ? 'Unfrozen' : 'Frozen')}>
+                  onClick={async () => (await confirmDialog(pol.frozen ? 'Unfreeze access for everyone?' : 'Freeze access? Everyone except owners is locked out of permission checks.')) && run(() => accessApi.savePolicy({ frozen: !pol.frozen }), pol.frozen ? 'Unfrozen' : 'Frozen')}>
                   {pol.frozen ? 'Unfreeze access' : 'Freeze all access'}
                 </button>
               )}
@@ -721,7 +722,7 @@ function TeamsTab({ data, run, busy }: Ctx) {
             {u.members.map((id: string) => (
               <span key={id} className="chip">{email(id)}
                 <button className="ghost small" aria-label={`Remove ${email(id)}`} disabled={busy}
-                  onClick={() => window.confirm(`Remove ${email(id)} from ${u.name}?`) && act(() => accessApi.setMembers(u.id, u.members.filter((x: string) => x !== id)), 'Updated')}>×</button>
+                  onClick={async () => (await confirmDialog(`Remove ${email(id)} from ${u.name}?`)) && act(() => accessApi.setMembers(u.id, u.members.filter((x: string) => x !== id)), 'Updated')}>×</button>
               </span>
             ))}
           </div>
@@ -733,7 +734,7 @@ function TeamsTab({ data, run, busy }: Ctx) {
               </select>
             </label>
             <button className="ghost danger" disabled={busy}
-              onClick={() => window.confirm(`Delete ${u.name}? People stay in the company; only the grouping is removed.`) && act(() => accessApi.deleteUnit(u.id), 'Deleted')}>Delete {u.kind}</button>
+              onClick={async () => (await confirmDialog(`Delete ${u.name}? People stay in the company; only the grouping is removed.`)) && act(() => accessApi.deleteUnit(u.id), 'Deleted')}>Delete {u.kind}</button>
           </div>
         </div>
       ))}
@@ -798,7 +799,7 @@ function AgentsTab({ run, busy }: Ctx) {
                   <button className="primary" disabled={busy}
                     onClick={() => act(() => accessApi.updateApiKey(k.id, e.resources, e.expires ? new Date(`${e.expires}T23:59:00`).toISOString() : null), 'Key updated')}>Save limits</button>
                   <button className="ghost danger" disabled={busy}
-                    onClick={() => window.confirm(`Switch off "${k.name}"? Anything using it stops working. This cannot be undone.`) && act(() => accessApi.updateApiKey(k.id, [], null, true), 'Key switched off')}>Switch off</button>
+                    onClick={async () => (await confirmDialog(`Switch off "${k.name}"? Anything using it stops working. This cannot be undone.`)) && act(() => accessApi.updateApiKey(k.id, [], null, true), 'Key switched off')}>Switch off</button>
                 </div>
               </>
             )}

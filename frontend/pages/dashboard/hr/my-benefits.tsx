@@ -7,6 +7,7 @@ import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, money } from '@/lib/api';
 import { rpc } from '@/lib/db';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // My benefits (employee self service, linked from My work on Today): open enrolment windows I can join,
 // my choices and their cost per pay period, and my dependants.
@@ -96,7 +97,7 @@ function MyBenefitsApp() {
             {mine?.status !== 'approved' && (
               <div className="actions">
                 <button className="primary" disabled={busy} onClick={() => setChoose({ win: w, tier: mine?.tier || w.tiers[0]?.tier || 'employee', deps: [] })}>{mine ? 'Change my choice' : 'Enrol'}</button>
-                {!w.waived && <button className="ghost" disabled={busy} onClick={() => { if (window.confirm(`Opt out of ${w.plan.name}?`)) run(() => rpc('comp', 'my_waive', { p_window: w.id, p_reason: null }), 'You opted out'); }}>Opt out</button>}
+                {!w.waived && <button className="ghost" disabled={busy} onClick={async () => { if ((await confirmDialog(`Opt out of ${w.plan.name}?`))) run(() => rpc('comp', 'my_waive', { p_window: w.id, p_reason: null }), 'You opted out'); }}>Opt out</button>}
               </div>
             )}
           </section>

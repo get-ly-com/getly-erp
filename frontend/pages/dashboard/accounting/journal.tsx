@@ -12,6 +12,7 @@ import k from '@/styles/accounting.module.css';
 import { toast } from '@/components/Toast';
 import { api, formatDate, money, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 const blankLine = { account_id: '', cost_center_id: '', debit: '', credit: '' };
 
@@ -68,7 +69,7 @@ function JournalApp() {
 
   const { busy, run: once } = useSubmit();
   const reverse = (entry: any) => once(async () => {
-    if (!window.confirm(`Reverse entry #${entry.entry_number}? A new entry will cancel it out.`)) return;
+    if (!(await confirmDialog(`Reverse entry #${entry.entry_number}? A new entry will cancel it out.`))) return;
     try {
       await api.post(`/api/accounting/journal/${entry.id}/reverse`, {});
       await load();

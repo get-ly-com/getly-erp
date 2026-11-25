@@ -13,6 +13,7 @@ import { compaLabel, useComp } from '@/lib/comp';
 import useSubmit from '@/lib/useSubmit';
 import Segmented from '@/components/ui/Segmented';
 import k from '@/styles/compensation.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Compensation() {
   return <AppShell><PayBands /></AppShell>;
@@ -46,8 +47,8 @@ function PayBands() {
     });
   };
 
-  const remove = (id: string, code: string) => {
-    if (!window.confirm(`Delete grade ${code}?`)) return;
+  const remove = async (id: string, code: string) => {
+    if (!(await confirmDialog(`Delete grade ${code}?`))) return;
     return run(async () => {
       try {
         await rpc('comp', 'delete_grade', { p_grade: id });

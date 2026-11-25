@@ -15,6 +15,7 @@ import { rpc } from '@/lib/db';
 import { pctText } from '@/lib/marketing';
 import useSubmit from '@/lib/useSubmit';
 import m from '@/styles/marketing.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Refer a friend. Each customer gets a code (an ordinary shop discount code, one use per customer) and a share link
 // /api/r/<code>. The friend gets the discount on their first order; once that order is paid the referrer gets a
@@ -98,9 +99,9 @@ function ReferralsApp() {
     try { await navigator.clipboard.writeText(text); toast.success(`${what} copied`); } catch { toast.error('Copy didn’t work', { detail: text }); }
   };
   const message = (c: Code) => `${st.share_message || `Here is ${offer(st.friend_kind, st.friend_value, cur)} your first order with code ${c.code}.`} ${shareUrl(c.code)}`.trim();
-  const remove = (c: Code) => {
+  const remove = async (c: Code) => {
     const used = c.friends > 0;
-    if (!window.confirm(used ? `Switch off ${c.code}? Friends have used it, so it stays for the history. It stops working at checkout.` : `Delete ${c.code} for ${c.customer}? It hasn’t been used.`)) return;
+    if (!(await confirmDialog(used ? `Switch off ${c.code}? Friends have used it, so it stays for the history. It stops working at checkout.` : `Delete ${c.code} for ${c.customer}? It hasn’t been used.`))) return;
     act(() => rpc('marketing', 'referral_code_delete', { p_id: c.id }), used ? 'Code switched off' : 'Code deleted');
   };
   const bulk = () => act(async () => {
@@ -198,10 +199,10 @@ function ReferralsApp() {
                         <button className="small" disabled={busy} onClick={() => act(() => rpc('marketing', 'referral_action', { p_id: r.id, p_action: 'issue' }), 'Reward given')}>Give reward</button>
                       )}
                       {data.can_edit && r.status === 'pending' && (
-                        <button className="small ghost" disabled={busy} onClick={() => { if (window.confirm('Reject this referral? The customer gets no reward for it.')) act(() => rpc('marketing', 'referral_action', { p_id: r.id, p_action: 'reject' }), 'Referral rejected'); }}>Reject</button>
+                        <button className="small ghost" disabled={busy} onClick={async () => { if ((await confirmDialog('Reject this referral? The customer gets no reward for it.'))) act(() => rpc('marketing', 'referral_action', { p_id: r.id, p_action: 'reject' }), 'Referral rejected'); }}>Reject</button>
                       )}
                       {data.can_edit && r.status === 'rewarded' && !r.reward_used && (
-                        <button className="small ghost danger" disabled={busy} onClick={() => { if (window.confirm(`Take back ${r.reward_code}? It stops working and can’t be given again.`)) act(() => rpc('marketing', 'referral_action', { p_id: r.id, p_action: 'reverse' }), 'Reward taken back'); }}>Take back</button>
+                        <button className="small ghost danger" disabled={busy} onClick={async () => { if ((await confirmDialog(`Take back ${r.reward_code}? It stops working and can’t be given again.`))) act(() => rpc('marketing', 'referral_action', { p_id: r.id, p_action: 'reverse' }), 'Reward taken back'); }}>Take back</button>
                       )}
                     </td>
                   </tr>

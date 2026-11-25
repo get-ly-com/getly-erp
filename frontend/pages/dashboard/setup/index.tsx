@@ -12,6 +12,7 @@ import { countryPack, industryPack, type CountryPack, type IndustryPack, type Ov
 import useSubmit from '@/lib/useSubmit';
 import { industryCatalog, setIndustryCache, type Catalog, type CatalogIndustry, type MyIndustry } from '@/lib/industry';
 import ist from '@/styles/industry.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Setup() {
   return <AppShell><Wizard /></AppShell>;
@@ -33,7 +34,7 @@ function Wizard() {
   const { busy, run } = useSubmit();
   const [hasSample, setHasSample] = useState(false);
   useEffect(() => { rpc<boolean>('accounting', 'has_sample_data').then((v) => setHasSample(v === true)).catch(() => undefined); }, []);
-  const removeSample = () => window.confirm('Remove all sample data? Your own records stay. This can’t be undone.') && run(async () => {
+  const removeSample = async () => (await confirmDialog('Remove all sample data? Your own records stay. This can’t be undone.')) && run(async () => {
     try {
       const r = await rpc<{ left: number }>('accounting', 'remove_sample_data');
       setHasSample(r.left > 0);

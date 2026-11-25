@@ -10,6 +10,7 @@ import { currentTenantId, rpc } from '@/lib/db';
 import { CLASSIFICATIONS, MSIC_HINTS, STATES, TAX_TYPES, UNITS } from '@/lib/myinvois/codes';
 import { qrSvgPath } from '@/lib/qr';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Malaysia LHDN MyInvois, connected directly (supabase-migration-1020, pages/api/myinvois/*).
 // Invoices and credit notes go to LHDN as UBL 2.1 e-invoices; LHDN answers with a UUID, a long ID
@@ -282,7 +283,7 @@ function DocDrawer({ doc, canEdit, isDemo, onClose, onSubmit, reload }: { doc: D
     } catch (err: any) { toast.error('Couldn’t check', { detail: err.message }); }
   });
   const cancel = () => run(async () => {
-    if (!window.confirm('Cancel this e-invoice with LHDN? This can’t be undone. You’d then issue a new one if needed.')) return;
+    if (!(await confirmDialog('Cancel this e-invoice with LHDN? This can’t be undone. You’d then issue a new one if needed.'))) return;
     try {
       const tenant = await currentTenantId();
       await api.post('/api/myinvois/cancel', { tenant, document_id: doc.id, reason });
@@ -423,7 +424,7 @@ function SetupTab({ data, manager, reload }: { data: Overview; manager: boolean;
         {manager && <div className="row-actions">
           <button disabled={busy || secret.client_id.trim().length < 8 || secret.client_secret.trim().length < 8} onClick={() => saveSecret(['client_id', 'client_secret'])}>Save login</button>
           {c.client && <button className="ghost" disabled={busy} onClick={test}>Test the connection</button>}
-          {c.client && <button className="ghost danger" disabled={busy} onClick={() => window.confirm('Remove the saved client ID and secret?') && saveSecret(['client_id', 'client_secret'], true)}>Remove</button>}
+          {c.client && <button className="ghost danger" disabled={busy} onClick={async () => (await confirmDialog('Remove the saved client ID and secret?')) && saveSecret(['client_id', 'client_secret'], true)}>Remove</button>}
         </div>}
       </div>
 
@@ -437,7 +438,7 @@ function SetupTab({ data, manager, reload }: { data: Overview; manager: boolean;
         </div>}
         {manager && <div className="row-actions">
           <button disabled={busy || !secret.cert.includes('BEGIN CERTIFICATE') || !/BEGIN (RSA |ENCRYPTED )?PRIVATE KEY/.test(secret.key)} onClick={() => saveSecret(['cert', 'key'])}>Save certificate</button>
-          {c.certificate && <button className="ghost danger" disabled={busy} onClick={() => window.confirm('Remove the certificate? E-invoices will then go unsigned.') && saveSecret(['cert', 'key'], true)}>Remove</button>}
+          {c.certificate && <button className="ghost danger" disabled={busy} onClick={async () => (await confirmDialog('Remove the certificate? E-invoices will then go unsigned.')) && saveSecret(['cert', 'key'], true)}>Remove</button>}
         </div>}
       </div>
     </>

@@ -14,6 +14,7 @@ import { money } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 import ErrorNotice from '@/components/ErrorNotice';
 import s from '@/styles/scheduler.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 const hidePhone = s.hidePhone;
 
 export default function PatientPage() {
@@ -209,7 +210,7 @@ function FilesTab({ data, canWrite, act, saving, patientId }: Ctx) {
                 <td><Link href={`/dashboard/docs?doc=${f.document_id}`}>{f.name}</Link></td>
                 <td className={hidePhone}>{f.label || '—'}</td>
                 <td className={hidePhone}>{dateText(f.added_at)}</td>
-                <td>{canWrite && <button className="danger" onClick={() => window.confirm('Remove this file from the record? The file stays in Documents.') && act(() => clinic('file_remove', { p_file: f.id }), 'File removed from the record')}>Remove</button>}</td>
+                <td>{canWrite && <button className="danger" onClick={async () => (await confirmDialog('Remove this file from the record? The file stays in Documents.')) && act(() => clinic('file_remove', { p_file: f.id }), 'File removed from the record')}>Remove</button>}</td>
               </tr>
             ))}
           </tbody>
@@ -354,7 +355,7 @@ function TeethTab({ data, canWrite, act, saving, patientId }: Ctx) {
                 <td className={hidePhone}>{t.surfaces || '—'}</td><td>{TOOTH_STATUS[t.status]}</td><td className={hidePhone}>{dateText(t.recorded_at)}</td>
                 <td className="row-actions">{canWrite && <>
                   <button onClick={() => setEntry({ ...t, surfaces: t.surfaces || '', notes: t.notes || '' })}>Edit</button>
-                  <button className="danger" onClick={() => window.confirm('Remove this chart entry?') && act(() => clinic('tooth_remove', { p_entry: t.id }), 'Entry removed')}>Remove</button>
+                  <button className="danger" onClick={async () => (await confirmDialog('Remove this chart entry?')) && act(() => clinic('tooth_remove', { p_entry: t.id }), 'Entry removed')}>Remove</button>
                 </>}</td>
               </tr>
             ))}
@@ -385,10 +386,10 @@ const blankStep = () => ({ description: '', tooth: '', fee: '' });
 function PlansTab({ data, canWrite, act, saving, reload, patientId }: Ctx) {
   const [editing, setEditing] = useState<any>(null);
   const { busy, run } = useSubmit();
-  const invoice = (plan: any) => {
+  const invoice = async (plan: any) => {
     const accepted = plan.steps.filter((s: any) => s.decision === 'accepted' && !s.invoice_id);
     const total = accepted.reduce((sum: number, s: any) => sum + Number(s.fee || 0), 0);
-    if (!window.confirm(`Make a draft invoice for ${accepted.length} accepted step${accepted.length === 1 ? '' : 's'}, ${money(total)} in total? It stays a draft until someone issues it in Invoicing.`)) return;
+    if (!(await confirmDialog(`Make a draft invoice for ${accepted.length} accepted step${accepted.length === 1 ? '' : 's'}, ${money(total)} in total? It stays a draft until someone issues it in Invoicing.`))) return;
     return run(async () => {
       try {
         const out = await clinic('plan_invoice', { p_plan: plan.id });
@@ -485,7 +486,7 @@ function VaccinesTab({ data, canWrite, act, saving, patientId }: Ctx) {
                   <td className={hidePhone}>{v.batch || '—'}</td>
                   <td className="row-actions">{canWrite && <>
                     <button onClick={() => setEntry({ ...v, given_on: v.given_on || '', due_on: v.due_on || '', batch: v.batch || '', notes: v.notes || '' })}>Edit</button>
-                    <button className="danger" aria-label={`Remove ${v.vaccine}`} onClick={() => window.confirm(`Remove the ${v.vaccine} vaccination from this record?`) && act(() => clinic('vaccination_remove', { p_entry: v.id }), 'Removed')}>Remove</button>
+                    <button className="danger" aria-label={`Remove ${v.vaccine}`} onClick={async () => (await confirmDialog(`Remove the ${v.vaccine} vaccination from this record?`)) && act(() => clinic('vaccination_remove', { p_entry: v.id }), 'Removed')}>Remove</button>
                   </>}</td>
                 </tr>
               );

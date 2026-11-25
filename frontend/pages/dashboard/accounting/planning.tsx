@@ -11,6 +11,7 @@ import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Planning() {
   return <AppShell><PlanningApp /></AppShell>;
@@ -122,12 +123,12 @@ function PlanningApp() {
   });
   const refreshDrivers = () => act(() => rpc('accounting', 'fpa_refresh_drivers', { p_version: versionId, p_through: through || null }),
     'Linked drivers filled from actuals');
-  const deletePlan = () => {
-    if (!plan || !window.confirm(`Delete ${plan.name} and all its versions? This can't be undone.`)) return;
+  const deletePlan = async () => {
+    if (!plan || !(await confirmDialog(`Delete ${plan.name} and all its versions? This can't be undone.`))) return;
     act(() => rpc('accounting', 'fpa_delete_plan', { p_id: plan.id }), 'Plan deleted');
   };
-  const deleteVersion = () => {
-    if (!grid || !window.confirm(`Delete version ${grid.version.name}? This can't be undone.`)) return;
+  const deleteVersion = async () => {
+    if (!grid || !(await confirmDialog(`Delete version ${grid.version.name}? This can't be undone.`))) return;
     act(() => rpc('accounting', 'fpa_delete_version', { p_version: versionId }), 'Version deleted');
   };
 
@@ -174,7 +175,7 @@ function PlanningApp() {
                 <>
                   {grid.version.status === 'draft' && <button disabled={busy} onClick={() => setStatus('approved')}>Approve</button>}
                   {grid.version.status === 'approved' && <button disabled={busy} onClick={() => setStatus('draft')}>Back to draft</button>}
-                  {grid.version.status === 'approved' && <button disabled={busy} onClick={() => window.confirm('Lock this version? It can never be changed again.') && setStatus('locked')}>Lock</button>}
+                  {grid.version.status === 'approved' && <button disabled={busy} onClick={async () => (await confirmDialog('Lock this version? It can never be changed again.')) && setStatus('locked')}>Lock</button>}
                   {grid.version.status !== 'draft' && <button disabled={busy} onClick={publish}>Publish to budgets</button>}
                   <button disabled={busy} onClick={() => setCopyForm({ name: `${grid.version.name} copy`, scenario: 'custom' })}>Copy version</button>
                   {draft && <button disabled={busy} onClick={refreshDrivers}>Fill drivers from actuals</button>}
@@ -234,7 +235,7 @@ function PlanningApp() {
 function DriversPanel({ grid, editable, onEdit, onChanged }: { grid: Grid; editable: boolean; onEdit: (d: any) => void; onChanged: () => void }) {
   const { busy, run } = useSubmit();
   const remove = (d: Driver) => run(async () => {
-    if (!window.confirm(`Delete driver ${d.code}?`)) return;
+    if (!(await confirmDialog(`Delete driver ${d.code}?`))) return;
     try {
       await rpc('accounting', 'fpa_delete_driver', { p_id: d.id });
       toast.success('Driver deleted');
@@ -602,7 +603,7 @@ function LineForm({ initial, grid, accounts, costCenters, onClose, onSaved }: {
     }
   });
   const remove = () => run(async () => {
-    if (!window.confirm(`Delete line ${f.code}?`)) return;
+    if (!(await confirmDialog(`Delete line ${f.code}?`))) return;
     try {
       await rpc('accounting', 'fpa_delete_line', { p_id: f.id });
       toast.success('Line deleted');

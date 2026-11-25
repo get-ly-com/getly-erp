@@ -11,6 +11,7 @@ import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Insurance products and policies. A policy has a cover period, a premium split into instalments
 // and the share ceded to reinsurers. Premium instalments become ordinary invoices. The unearned
@@ -52,16 +53,16 @@ function InsuranceApp() {
   const saveProduct = (e: FormEvent) => { e.preventDefault(); act(async () => {
     await rpc('accounting', 'save_ins_product', { p_id: null, p_data: product }); toast.success('Product added'); setProduct(null);
   }); };
-  const savePolicy = (e: FormEvent) => { e.preventDefault(); if (!policy) return;
-    if (!window.confirm(`Issue this policy for ${money(Number(policy.premium))} premium? Any reinsurance share is posted to your books now.`)) return;
+  const savePolicy = async (e: FormEvent) => { e.preventDefault(); if (!policy) return;
+    if (!(await confirmDialog(`Issue this policy for ${money(Number(policy.premium))} premium? Any reinsurance share is posted to your books now.`))) return;
     act(async () => { await rpc('accounting', 'issue_policy', { p_data: { ...policy, end_date: policy.end_date || null } }); toast.success('Policy issued', { detail: 'Invoice premiums when they fall due' }); setPolicy(null); });
   };
-  const invoice = () => {
-    if (!data || !window.confirm(`Raise invoices for ${data.due_now.count} premium instalments due by today (${money(data.due_now.total)})?`)) return;
+  const invoice = async () => {
+    if (!data || !(await confirmDialog(`Raise invoices for ${data.due_now.count} premium instalments due by today (${money(data.due_now.total)})?`))) return;
     act(async () => { const r = await rpc<{ invoices: number; total: number }>('accounting', 'run_premium_invoices', { p_through: today() }); toast.success(`${r.invoices} invoices raised`, { detail: money(r.total) }); });
   };
-  const postUpr = () => {
-    if (!upr || !window.confirm(`Bring the Unearned Premium Reserve to ${money(upr.upr)} as of ${formatDate(asOf)}?`)) return;
+  const postUpr = async () => {
+    if (!upr || !(await confirmDialog(`Bring the Unearned Premium Reserve to ${money(upr.upr)} as of ${formatDate(asOf)}?`))) return;
     act(async () => { const r = await rpc<{ change: number }>('accounting', 'post_unearned_premium', { p_as_of: asOf }); toast.success('Unearned premium posted', { detail: `Change ${money(r.change)}` }); });
   };
   const cancel = (p: Policy) => {

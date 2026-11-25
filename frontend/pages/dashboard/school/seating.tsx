@@ -8,6 +8,7 @@ import { toast } from '@/components/Toast';
 import { formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Exam seating: seat the classes sitting an exam across rooms (mixing classes so neighbours differ), print the room lists and admit cards.
 export default function Seating() {
@@ -35,7 +36,7 @@ function SeatingApp() {
   useEffect(() => { if (exam) rpc<Plan>('learning', 'school_seating', { p_exam: exam }).then(setPlan).catch((e) => setError(e.message)); else setPlan(null); }, [exam]);
   const toggle = (list: string[], set: (v: string[]) => void, id: string) => set(list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
   const build = () => run(async () => {
-    if (plan?.seats.length && !window.confirm('Replace the current seating plan for this exam?')) return;
+    if (plan?.seats.length && !(await confirmDialog('Replace the current seating plan for this exam?'))) return;
     try {
       const r = await rpc<{ seated: number; seats: number }>('learning', 'school_seating_build', { p_exam: exam, p_classes: classes, p_rooms: rooms, p_confirm: true });
       toast.success(`${r.seated} students seated (${r.seats} seats)`);

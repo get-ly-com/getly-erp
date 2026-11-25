@@ -12,6 +12,7 @@ import { formatDate } from '@/lib/api';
 import { currentTenantId, rpc } from '@/lib/db';
 import { getSupabase } from '@/lib/supabase';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Staff documents and right to work: passports, IDs, visas, work permits, right-to-work checks, licences and contracts,
 // with expiry dates, who checked them and how, and follow-up checks. HR managers see everyone; everyone else sees and
@@ -174,8 +175,8 @@ function DocumentsApp() {
     }
   });
 
-  const remove = (d: any) => {
-    if (!window.confirm(`Delete ${docName(d)} for ${d.employee}? The file is deleted too. This cannot be undone.`)) return;
+  const remove = async (d: any) => {
+    if (!(await confirmDialog(`Delete ${docName(d)} for ${d.employee}? The file is deleted too. This cannot be undone.`))) return;
     run(async () => {
       try {
         const result = await rpc('hr', 'staff_document_delete', { p_id: d.id });

@@ -13,6 +13,7 @@ import ps from '@/styles/projects.module.css';
 import { formatDate, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Drawings() {
   return <AppShell><DrawingsApp /></AppShell>;
@@ -130,8 +131,8 @@ function RegisterTab({ rows, projectId, projects, people, canEdit, reload }: {
     if (pickedProjects.length !== 1) { toast.error('Pick drawings from one project for each transmittal'); return; }
     setIssuing(true);
   };
-  const removeRevision = (d: any, r: any) => {
-    if (!window.confirm(`Remove revision ${r.revision} of ${d.number}? The previous revision becomes current again.`)) return;
+  const removeRevision = async (d: any, r: any) => {
+    if (!(await confirmDialog(`Remove revision ${r.revision} of ${d.number}? The previous revision becomes current again.`))) return;
     run(async () => {
       try {
         const res: any = await rpc('projects', 'delete_drawing_revision', { p_id: r.id });
@@ -141,8 +142,8 @@ function RegisterTab({ rows, projectId, projects, people, canEdit, reload }: {
       } catch (err: any) { toast.error(err.message); }
     });
   };
-  const removeDrawing = (d: any) => {
-    if (!window.confirm(`Delete ${d.number} from the register?`)) return;
+  const removeDrawing = async (d: any) => {
+    if (!(await confirmDialog(`Delete ${d.number} from the register?`))) return;
     run(async () => {
       try {
         const res: any = await rpc('projects', 'delete_drawing', { p_id: d.id });
@@ -338,8 +339,8 @@ function RevisionForm({ drawing, onClose, onSaved }: { drawing: any; onClose: ()
 
 function TransmittalsTab({ rows, showProject, reload }: { rows: any[]; showProject: boolean; reload: () => Promise<void> }) {
   const { busy, run } = useSubmit();
-  const remove = (t: any) => {
-    if (!window.confirm(`Delete ${t.code}? Only do this if it was recorded by mistake.`)) return;
+  const remove = async (t: any) => {
+    if (!(await confirmDialog(`Delete ${t.code}? Only do this if it was recorded by mistake.`))) return;
     run(async () => {
       try {
         await rpc('projects', 'delete_transmittal', { p_id: t.id });

@@ -8,6 +8,7 @@ import { toast } from '@/components/Toast';
 import { api } from '@/lib/api';
 import c from '@/styles/chat.module.css';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function ChatSettingsPage() {
   return <AppShell><ChatSettings /></AppShell>;
@@ -91,7 +92,7 @@ function ChatSettings() {
   };
 
   const newKey = () => run(async () => {
-    if (!window.confirm('Get a new chat address? The old link and every embedded chat stop working, and visitors lose access to their earlier chats. You will need to update your website.')) return;
+    if (!(await confirmDialog('Get a new chat address? The old link and every embedded chat stop working, and visitors lose access to their earlier chats. You will need to update your website.'))) return;
     try {
       const { public_key } = await api.post('/api/chatbot/settings/key', {});
       setForm({ ...form, public_key });

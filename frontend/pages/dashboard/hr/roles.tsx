@@ -13,6 +13,7 @@ import { formatDate, money, today } from '@/lib/api';
 import { rpc, rpcMaybe } from '@/lib/db';
 import { WORK_MODES, WORK_TYPES } from '@/lib/people';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Job descriptions and role profiles. Each profile is the written job: purpose, responsibilities, skills, qualifications,
 // competencies, KPIs and hours, with its grade from Compensation and its required training from the training matrix.
@@ -272,11 +273,11 @@ function RoleView({ id, data, manager, busy, act, onBack, onEdit, onDeleted }: {
   // act reloads the overview, and this view reloads whenever the overview changes
   const again = act;
   const remove = async () => {
-    if (!window.confirm(`Delete the ${role.title} profile? Staff on it go back to matching on job title. Approved versions are deleted too. This cannot be undone.`)) return;
+    if (!(await confirmDialog(`Delete the ${role.title} profile? Staff on it go back to matching on job title. Approved versions are deleted too. This cannot be undone.`))) return;
     if (await act(() => rpc('hr', 'role_delete', { p_id: role.id }), 'Role profile deleted', role.title)) onDeleted();
   };
-  const removeTraining = (t: any) => {
-    if (!window.confirm(`Stop requiring ${t.name} for ${role.title}? Training records already kept stay in the training matrix.`)) return;
+  const removeTraining = async (t: any) => {
+    if (!(await confirmDialog(`Stop requiring ${t.name} for ${role.title}? Training records already kept stay in the training matrix.`))) return;
     again(() => rpc('learning', 'delete_requirement', { p_id: t.id }), 'Training requirement removed', t.name);
   };
 

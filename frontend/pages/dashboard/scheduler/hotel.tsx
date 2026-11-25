@@ -15,6 +15,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import Segmented from '@/components/ui/Segmented';
 import Stat from '@/components/ui/Stat';
 import sc from '@/styles/scheduler.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Hotel() {
   return <AppShell><HotelApp /></AppShell>;
@@ -568,7 +569,7 @@ function ChannelForm({ channel, onClose, onSaved }: { channel: any; onClose: () 
         {channel.id && (
           <>
             <label className="check" style={{ marginTop: 12 }}><input type="checkbox" checked={form.is_active} onChange={(e) => set('is_active', e.target.checked)} /> Take bookings from this channel</label>
-            <label className="check"><input type="checkbox" checked={form.new_token} onChange={(e) => set('new_token', e.target.checked && window.confirm('Make a new webhook address? The old one stops working straight away, so update it in the channel too.'))} /> Make a new webhook address (the old one stops working)</label>
+            <label className="check"><input type="checkbox" checked={form.new_token} onChange={async (e) => set('new_token', e.target.checked && (await confirmDialog('Make a new webhook address? The old one stops working straight away, so update it in the channel too.')))} /> Make a new webhook address (the old one stops working)</label>
           </>
         )}
         {error && <p className="error" role="alert">{error}</p>}

@@ -11,6 +11,7 @@ import { rpc } from '@/lib/db';
 import { dayText } from '@/lib/marketing';
 import useSubmit from '@/lib/useSubmit';
 import m from '@/styles/marketing.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Content library: images, reusable blocks and ready-made messages for every channel, in one place.
 // Copy any item into a campaign, journey step or experience.
@@ -122,7 +123,7 @@ function ItemModal({ item, onClose, onDone }: { item: Partial<Item>; onClose: ()
     });
   };
   const remove = () => run(async () => {
-    if (!item.id || !window.confirm(`Delete “${item.name}” from the library?`)) return;
+    if (!item.id || !(await confirmDialog(`Delete “${item.name}” from the library?`))) return;
     try { await rpc('marketing', 'content_delete', { p_id: item.id }); toast.info('Deleted'); onDone(); }
     catch (err: any) { setError(err.message); }
   });

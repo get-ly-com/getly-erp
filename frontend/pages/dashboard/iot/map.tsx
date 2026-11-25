@@ -13,6 +13,7 @@ import Segmented from '@/components/ui/Segmented';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/iot.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Where every tracked device is, and the areas (geofences) rules watch.
 // Drawn as plain SVG with a Web Mercator projection, so no map tiles are loaded.
@@ -113,8 +114,8 @@ function IotMapApp() {
     setEditing({ shape: 'circle', center_lat: Number(lat.toFixed(6)), center_lng: Number(lng.toFixed(6)), radius_m: 300 });
   };
 
-  const remove = (g: any) => {
-    if (!window.confirm(`Delete the area "${g.name}"? Rules that watch it are deleted too. Past alerts stay.`)) return;
+  const remove = async (g: any) => {
+    if (!(await confirmDialog(`Delete the area "${g.name}"? Rules that watch it are deleted too. Past alerts stay.`))) return;
     run(async () => {
       try {
         await rpc('iot', 'delete_geofence', { p_geofence: g.id });

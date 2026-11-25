@@ -8,6 +8,7 @@ import { toast } from '@/components/Toast';
 import { getSupabase } from '@/lib/supabase';
 import useSubmit from '@/lib/useSubmit';
 import a from '@/styles/access.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Two-step sign-in for the signed-in person: set up an authenticator app, and verify a code for this session.
 // Companies can require this for chosen roles on the Access page; until you verify, those roles are blocked.
@@ -64,8 +65,8 @@ function SecurityApp() {
     }, done);
   };
 
-  const remove = (f: Factor) => {
-    if (!window.confirm('Remove this authenticator? Roles that require two-step sign-in will be blocked until you set up another.')) return;
+  const remove = async (f: Factor) => {
+    if (!(await confirmDialog('Remove this authenticator? Roles that require two-step sign-in will be blocked until you set up another.'))) return;
     run(async () => {
       const { error } = await getSupabase().auth.mfa.unenroll({ factorId: f.id });
       if (error) throw error;

@@ -9,6 +9,7 @@ import { SkeletonPage } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, formatDate } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function HrSettings() {
   return <AppShell><SettingsApp /></AppShell>;
@@ -155,7 +156,7 @@ function SettingsApp() {
               <tr key={row.id}>
                 <td>{formatDate(row.holiday_date)}</td>
                 <td>{row.name}</td>
-                <td><div className="row-actions"><button className="danger" aria-label={`Remove holiday ${row.name || ''}`} onClick={() => window.confirm(`Remove the holiday ${row.name || ''}? It stops counting as a day off.`) && run(() => api.delete(`/api/hr/holidays/${row.id}`))}>Remove</button></div></td>
+                <td><div className="row-actions"><button className="danger" aria-label={`Remove holiday ${row.name || ''}`} onClick={async () => (await confirmDialog(`Remove the holiday ${row.name || ''}? It stops counting as a day off.`)) && run(() => api.delete(`/api/hr/holidays/${row.id}`))}>Remove</button></div></td>
               </tr>
             ))}
           </tbody>
@@ -187,7 +188,7 @@ function SettingsApp() {
                       const name = window.prompt('New name', row.name);
                       if (name) run(() => api.put(`/api/hr/departments/${row.id}`, { name }));
                     }}>Rename</button>
-                    <button className="danger" onClick={() => window.confirm(`Delete ${row.name}? People in it will have no department.`) && run(() => api.delete(`/api/hr/departments/${row.id}`))}>Delete</button>
+                    <button className="danger" onClick={async () => (await confirmDialog(`Delete ${row.name}? People in it will have no department.`)) && run(() => api.delete(`/api/hr/departments/${row.id}`))}>Delete</button>
                   </div>
                 </td>
               </tr>
@@ -418,7 +419,7 @@ function Checklists() {
 
   const { busy, run: once } = useSubmit();
   const remove = (row: any) => once(async () => {
-    if (!window.confirm(`Delete the ${row.name} checklist? Steps already started on people stay.`)) return;
+    if (!(await confirmDialog(`Delete the ${row.name} checklist? Steps already started on people stay.`))) return;
     try {
       await api.delete(`/api/hr/checklists/${row.id}`);
       await load();

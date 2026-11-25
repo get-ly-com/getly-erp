@@ -16,6 +16,7 @@ import { formatDate, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import d from '@/styles/docs.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function FileRequests() {
   return <AppShell><RequestsApp /></AppShell>;
@@ -99,7 +100,7 @@ function RequestsApp() {
   };
 
   const cancel = async (request: any) => {
-    if (!window.confirm(`Cancel the request “${request.title}”? The person asked will no longer see it.`)) return;
+    if (!(await confirmDialog(`Cancel the request “${request.title}”? The person asked will no longer see it.`))) return;
     setBusyId(request.id);
     try {
       await rpc('docs', 'request_cancel', { p_request: request.id });

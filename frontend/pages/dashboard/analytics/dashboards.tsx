@@ -16,6 +16,7 @@ import { KINDS, shape, SIZES, TILE_PERIODS, TileKind, TileSize } from '@/lib/das
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/dashboards.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Dashboards() {
   return <AppShell><DashboardsApp /></AppShell>;
@@ -200,7 +201,7 @@ function DashboardView({ id, reports, onChanged }: { id: string; reports: Report
   };
 
   const removeTile = async (tile: Tile) => {
-    if (!window.confirm(`Remove the tile "${tile.title}"?`)) return;
+    if (!(await confirmDialog(`Remove the tile "${tile.title}"?`))) return;
     try {
       await rpc('analytics', 'delete_tile', { p_tile: tile.id });
       load();
@@ -210,7 +211,7 @@ function DashboardView({ id, reports, onChanged }: { id: string; reports: Report
   };
 
   const removeDashboard = async () => {
-    if (!dash || !window.confirm(`Delete the dashboard "${dash.name}"? Its tiles go too. Your saved reports stay.`)) return;
+    if (!dash || !(await confirmDialog(`Delete the dashboard "${dash.name}"? Its tiles go too. Your saved reports stay.`))) return;
     try {
       await rpc('analytics', 'delete_dashboard', { p_dashboard: dash.id });
       toast.success('Dashboard deleted');

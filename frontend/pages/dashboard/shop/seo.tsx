@@ -10,6 +10,7 @@ import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import { publicShopUrl as shopUrl } from '@/lib/shopUrl';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Shop > SEO (1550): how each product looks in Google, with a score; the keywords you want to rank for and
 // where you rank (logged from Google Search Console or a search); keyword ideas from your own products and
@@ -170,7 +171,7 @@ function Keywords({ data, canEdit, onSaved }: { data: Data; canEdit: boolean; on
     catch (err: any) { toast.error('Not logged', { detail: err.message }); }
   });
   const remove = (k: K) => run(async () => {
-    if (!window.confirm(`Stop tracking “${k.keyword}”? Its history goes too.`)) return;
+    if (!(await confirmDialog(`Stop tracking “${k.keyword}”? Its history goes too.`))) return;
     try { await rpc('commerce', 'seo_keyword_delete', { p_id: k.id }); onSaved(); } catch (err: any) { toast.error('Not removed', { detail: err.message }); }
   });
   return (

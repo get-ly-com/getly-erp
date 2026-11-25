@@ -12,6 +12,7 @@ import { toast } from '@/components/Toast';
 import { money, queryId } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function SchoolClass() {
   return <AppShell><ClassApp /></AppShell>;
@@ -67,7 +68,7 @@ function ClassApp() {
   };
 
   const remove = (s: Student) => run(async () => {
-    if (!window.confirm(`Take ${s.name} out of ${className(klass!)}? Their attendance and marks are kept.`)) return;
+    if (!(await confirmDialog(`Take ${s.name} out of ${className(klass!)}? Their attendance and marks are kept.`))) return;
     try {
       await rpc('learning', 'school_unenrol', { p_class: id, p_contact: s.contact_id });
       toast.success('Student taken out of the class', { detail: s.name });

@@ -14,6 +14,7 @@ import { api, formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import styles from '@/styles/account-plans.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function AccountPlansPage() {
   return <AppShell><AccountPlans /></AppShell>;
@@ -350,7 +351,7 @@ function PlanDetail({ id }: { id: string }) {
     await load();
   };
   const remove = async (kind: string, itemId: string, what: string, extra = '') => {
-    if (!window.confirm(`Remove ${what} from this plan?${extra}`)) return;
+    if (!(await confirmDialog(`Remove ${what} from this plan?${extra}`))) return;
     try {
       await rpc('crm', 'delete_account_plan_record', { p_kind: kind, p_id: itemId });
       toast.success('Removed');
@@ -360,7 +361,7 @@ function PlanDetail({ id }: { id: string }) {
     }
   };
   const deletePlan = async () => {
-    if (!window.confirm(`Delete ${plan.title}? Its objectives, stakeholder map, risks and reviews go too. The company, contacts, deals and tasks stay in CRM. This can't be undone.`)) return;
+    if (!(await confirmDialog(`Delete ${plan.title}? Its objectives, stakeholder map, risks and reviews go too. The company, contacts, deals and tasks stay in CRM. This can't be undone.`))) return;
     try {
       await rpc('crm', 'delete_account_plan_record', { p_kind: 'plan', p_id: id });
       toast.success('Plan deleted');

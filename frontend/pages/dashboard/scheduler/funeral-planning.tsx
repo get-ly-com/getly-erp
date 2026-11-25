@@ -14,6 +14,7 @@ import Icon from '@/components/Icon';
 import Segmented from '@/components/ui/Segmented';
 import Stat from '@/components/ui/Stat';
 import s from '@/styles/scheduler.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Funeral home: pre-need (prepaid) plans, the vehicle and venue calendar, and the cemetery / crematorium plot register.
 export default function FuneralPlanning() {
@@ -192,7 +193,7 @@ function Calendar() {
                       {here.length === 0 ? <p className="muted small">Nothing booked</p> : <ul>{here.map((b: any) => {
                         const r = data.resources.find((x: any) => x.id === b.resource_id);
                         return <li key={b.id}><strong>{new Date(b.starts_at).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })}</strong> {b.title} <span className="muted">· {r?.name || '—'}</span>
-                          <button className="ghost small" aria-label={`Remove ${b.title}`} disabled={busy} onClick={() => window.confirm('Remove this booking?') && act(() => rpc('scheduler', 'fn_booking_remove', { p_id: b.id }), 'Booking removed', 'Could not remove')}>Remove</button></li>;
+                          <button className="ghost small" aria-label={`Remove ${b.title}`} disabled={busy} onClick={async () => (await confirmDialog('Remove this booking?')) && act(() => rpc('scheduler', 'fn_booking_remove', { p_id: b.id }), 'Booking removed', 'Could not remove')}>Remove</button></li>;
                       })}</ul>}
                     </li>
                   );
@@ -207,7 +208,7 @@ function Calendar() {
                       const here = data.bookings.filter((b: any) => b.resource_id === r.id && new Date(b.starts_at).getTime() < end && new Date(b.ends_at).getTime() > start);
                       return <td key={start} className="wrap">{here.map((b: any) => (
                         <div key={b.id} className="small"><strong>{new Date(b.starts_at).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })}</strong> {b.title}
-                          <button className="ghost small" aria-label={`Remove ${b.title}`} disabled={busy} onClick={() => window.confirm('Remove this booking?') && act(() => rpc('scheduler', 'fn_booking_remove', { p_id: b.id }), 'Booking removed', 'Could not remove')}>×</button></div>
+                          <button className="ghost small" aria-label={`Remove ${b.title}`} disabled={busy} onClick={async () => (await confirmDialog('Remove this booking?')) && act(() => rpc('scheduler', 'fn_booking_remove', { p_id: b.id }), 'Booking removed', 'Could not remove')}>×</button></div>
                       ))}</td>;
                     })}
                   </tr>
@@ -304,7 +305,7 @@ function Plots() {
                 </form>
               )}
               {open.plot.status === 'reserved' && (
-                <div className="actions"><button className="ghost" disabled={busy} onClick={() => window.confirm('Release this reservation?') && act(() => rpc('scheduler', 'fn_plot_reserve', { p_plot: open.plot.id, p_holder: null, p_phone: null, p_case: null, p_release: true }), () => 'Released', 'Could not release', () => setOpen(null))}>Release the reservation</button></div>
+                <div className="actions"><button className="ghost" disabled={busy} onClick={async () => (await confirmDialog('Release this reservation?')) && act(() => rpc('scheduler', 'fn_plot_reserve', { p_plot: open.plot.id, p_holder: null, p_phone: null, p_case: null, p_release: true }), () => 'Released', 'Could not release', () => setOpen(null))}>Release the reservation</button></div>
               )}
               {['available', 'reserved'].includes(open.plot.status) && (
                 <form className="form-grid" onSubmit={(e) => { e.preventDefault(); act(() => rpc('scheduler', 'fn_interment_add', { p_plot: open.plot.id, p_data: { case_id: open.case_id, name: open.name, interred_on: open.interred_on } }), (r) => `Recorded (${r.interments} of ${r.capacity} places used)`, 'Could not record', () => setOpen(null)); }}>

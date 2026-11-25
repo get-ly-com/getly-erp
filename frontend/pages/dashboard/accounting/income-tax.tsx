@@ -10,6 +10,7 @@ import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function IncomeTax() {
   return <AppShell><IncomeTaxApp /></AppShell>;
@@ -114,7 +115,7 @@ function IncomeTaxApp() {
     });
   };
 
-  const removeDiff = (d: Difference) => window.confirm(`Remove ${d.name}? The next deferred tax run will no longer include it.`) && act(async () => {
+  const removeDiff = async (d: Difference) => (await confirmDialog(`Remove ${d.name}? The next deferred tax run will no longer include it.`)) && act(async () => {
     await rpc('accounting', 'remove_temporary_difference', { p_id: d.id });
     toast.success(`Removed ${d.name}`);
   });
@@ -146,7 +147,7 @@ function IncomeTaxApp() {
     });
   };
 
-  const removeLoss = (l: Loss) => window.confirm(`Remove the ${l.year} tax loss?`) && act(async () => {
+  const removeLoss = async (l: Loss) => (await confirmDialog(`Remove the ${l.year} tax loss?`)) && act(async () => {
     await rpc('accounting', 'remove_tax_loss', { p_id: l.id });
     toast.success(`Removed the ${l.year} loss`);
   });

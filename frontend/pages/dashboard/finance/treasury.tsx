@@ -15,6 +15,7 @@ import {
   compact, daysBetween, effectiveRate, exposures, forecast, isLine, money, shortDay
 } from '@/lib/treasury';
 import s from '@/styles/finance.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Treasury() {
   return <AppShell><TreasuryApp /></AppShell>;
@@ -356,8 +357,8 @@ function DebtView({ data, sofr, reload }: { data: Overview; sofr: number | null;
     return Number.isFinite(r) ? sum + (Number(f.drawn) * r) / 100 : sum;
   }, 0);
 
-  const remove = (f: Facility) => {
-    if (!window.confirm(`Delete the ${f.lender} ${KIND_LABEL[f.kind].toLowerCase()}?`)) return;
+  const remove = async (f: Facility) => {
+    if (!(await confirmDialog(`Delete the ${f.lender} ${KIND_LABEL[f.kind].toLowerCase()}?`))) return;
     run(async () => {
       try {
         await rpc('treasury', 'delete_facility', { p_id: f.id });
@@ -496,8 +497,8 @@ function FxView({ data, market, fx, reload }: { data: Overview; market: Market |
   const rates = market?.fx;
   const board = MAJORS.filter((c) => c !== base && rates?.rates[c]);
 
-  const remove = (id: string) => {
-    if (!window.confirm('Delete this hedge?')) return;
+  const remove = async (id: string) => {
+    if (!(await confirmDialog('Delete this hedge?'))) return;
     run(async () => {
       try {
         await rpc('treasury', 'delete_hedge', { p_id: id });

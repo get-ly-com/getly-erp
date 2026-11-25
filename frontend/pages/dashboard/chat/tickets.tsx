@@ -14,6 +14,7 @@ import Stat from '@/components/ui/Stat';
 import { toast } from '@/components/Toast';
 import { api, isUuid } from '@/lib/api';
 import c from '@/styles/chat.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function ChatTickets() {
   return <AppShell><Tickets /></AppShell>;
@@ -320,8 +321,8 @@ function TicketView({ id, team, overview, personName, onChanged, onGone, onSolve
     });
   };
 
-  const remove = () => {
-    if (!window.confirm(`Delete ticket #${ticket.number}? Its notes go too. This can't be undone.`)) return;
+  const remove = async () => {
+    if (!(await confirmDialog(`Delete ticket #${ticket.number}? Its notes go too. This can't be undone.`))) return;
     act(async () => {
       await api.delete(`/api/chatbot/tickets/${id}`);
       onGone();

@@ -6,6 +6,7 @@ import IntegrationsNav, { IntegrationsLoading, dateTime } from '@/components/Int
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Workflows: "when this happens, and these hold, do this". Runs in the database on every event; rules only.
 
@@ -63,7 +64,7 @@ function Workflows() {
     try { await rpc('core', 'workflow_save', { p_id: w.id, p_data: { ...w, is_active: !w.is_active } }); await load(); } catch (e: any) { setError(e.message); }
   });
   const remove = (w: Workflow) => run(async () => {
-    if (!window.confirm(`Delete the workflow “${w.name}”?`)) return;
+    if (!(await confirmDialog(`Delete the workflow “${w.name}”?`))) return;
     try { await rpc('core', 'workflow_delete', { p_id: w.id }); toast.success('Workflow deleted'); await load(); } catch (e: any) { setError(e.message); }
   });
 

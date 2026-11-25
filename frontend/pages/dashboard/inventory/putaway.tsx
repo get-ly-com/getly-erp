@@ -16,6 +16,7 @@ import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Putaway() {
   return <AppShell><PutawayApp /></AppShell>;
@@ -370,7 +371,7 @@ function RulesCard({ data, reload }: { data: any; reload: () => Promise<void> })
             <button type="button" className="small ghost" disabled={busy || i === list.length - 1} aria-label={`Move ${r.kind} down`} onClick={() => act('putaway_move_rule', { p_id: r.id, p_kind: r.kind, p_up: false })}>Down</button>
           </>}
           <button type="button" className="small" disabled={busy} onClick={() => act('putaway_toggle_rule', { p_id: r.id, p_kind: r.kind, p_active: !r.active })}>{r.active ? 'Turn off' : 'Turn on'}</button>
-          {r.id && <button type="button" className="small ghost" disabled={busy} onClick={() => { if (window.confirm('Delete this rule?')) act('putaway_delete_rule', { p_id: r.id }, 'Rule deleted'); }}>Delete</button>}
+          {r.id && <button type="button" className="small ghost" disabled={busy} onClick={async () => { if ((await confirmDialog('Delete this rule?'))) act('putaway_delete_rule', { p_id: r.id }, 'Rule deleted'); }}>Delete</button>}
         </div>
       )}
     </div>
@@ -385,7 +386,7 @@ function RulesCard({ data, reload }: { data: any; reload: () => Promise<void> })
         </div>
         {manage && <div className="row-actions">
           <button type="button" className="primary small" disabled={busy} onClick={() => setAdding(true)}>Add rule</button>
-          {!rules.some((r) => r.is_default) && <button type="button" className="small ghost" disabled={busy} onClick={() => { if (window.confirm('Go back to the standard rules? Your own list is deleted.')) act('putaway_reset_rules', {}, 'Back to the standard rules'); }}>Use standard rules</button>}
+          {!rules.some((r) => r.is_default) && <button type="button" className="small ghost" disabled={busy} onClick={async () => { if ((await confirmDialog('Go back to the standard rules? Your own list is deleted.'))) act('putaway_reset_rules', {}, 'Back to the standard rules'); }}>Use standard rules</button>}
         </div>}
       </div>
       {ranked.map((r, i) => row(r, i, ranked))}

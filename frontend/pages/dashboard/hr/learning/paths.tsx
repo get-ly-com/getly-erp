@@ -10,6 +10,7 @@ import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/people.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function LearningPaths() {
   return <AppShell><PathsApp /></AppShell>;
@@ -39,8 +40,8 @@ function PathsApp() {
   };
   useEffect(() => { load(); }, []);
 
-  const remove = (path: any) => {
-    if (!window.confirm(`Delete the path "${path.title}"? Courses already given to people stay.`)) return;
+  const remove = async (path: any) => {
+    if (!(await confirmDialog(`Delete the path "${path.title}"? Courses already given to people stay.`))) return;
     run(async () => {
       try {
         await rpc('learning', 'path_delete', { p_path: path.id });

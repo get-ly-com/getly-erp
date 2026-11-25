@@ -10,6 +10,7 @@ import k from '@/styles/accounting.module.css';
 import { downloadCsv } from '@/lib/csv';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Credit risk and capital for banks and co-ops: expected credit loss in three stages, capital adequacy and
 // liquidity, and the returns you send to the regulator.
@@ -94,7 +95,7 @@ function BankRiskApp() {
         <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
           {e.is_manager && <button onClick={() => setSettings({ ...e.settings, products: e.product_params })}>Model settings</button>}
           {e.is_manager && Math.abs(change) >= 0.005 && <button className="primary" disabled={busy}
-            onClick={() => window.confirm(`Bring the allowance to ${money(e.ecl)}? This posts ${money(change)} to your books.`) && act(() => rpc('accounting', 'post_ecl', { p_as_of: asOf }), 'Allowance posted')}>Post allowance</button>}
+            onClick={async () => (await confirmDialog(`Bring the allowance to ${money(e.ecl)}? This posts ${money(change)} to your books.`)) && act(() => rpc('accounting', 'post_ecl', { p_as_of: asOf }), 'Allowance posted')}>Post allowance</button>}
         </div>
         <p className="muted small">Use this or the simpler Loan provisions page, not both: they keep the same allowance account.</p>
         {settings && (

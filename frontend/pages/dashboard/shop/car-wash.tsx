@@ -9,6 +9,7 @@ import { toast } from '@/components/Toast';
 import { LoadState, MethodSelect, Tabs } from '@/components/SectorKit';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function ShopCarWash() {
   return <AppShell><CarWashApp /></AppShell>;
@@ -67,7 +68,7 @@ function Queue({ data, onDone }: { data: any; onDone: () => void }) {
   const move = (id: string, status: string) => run(async () => {
     let bay: string | null = null;
     if (status === 'washing') bay = window.prompt('Which bay?', 'Bay 1');
-    if (status === 'cancelled' && !window.confirm('Take this car off the queue?')) return;
+    if (status === 'cancelled' && !(await confirmDialog('Take this car off the queue?'))) return;
     try { await rpc('commerce', 'cw_move', { p_id: id, p_status: status, p_bay: bay }); onDone(); } catch (err: any) { toast.error(err.message); }
   });
   if (data.packages.length === 0) return <section className="card"><EmptyState compact icon="inbox" title="Add your wash packages first" line="Open Packages and plans." /></section>;
@@ -119,9 +120,9 @@ function Settle({ car, data, onClose, onSaved }: { car: any; data: any; onClose:
   const [code, setCode] = useState(match?.code || '');
   const [problem, setProblem] = useState('');
   const { busy, run } = useSubmit();
-  const submit = (e: FormEvent) => {
+  const submit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!window.confirm(how === 'card' ? `Use card ${code} for car #${car.number}?` : `Take ${amount(car.price, data.currency)} by ${method}?`)) return;
+    if (!(await confirmDialog(how === 'card' ? `Use card ${code} for car #${car.number}?` : `Take ${amount(car.price, data.currency)} by ${method}?`))) return;
     run(async () => {
       try {
         const r = await rpc('commerce', 'cw_settle', { p_id: car.id, p_method: how === 'pay' ? method : null, p_card_code: how === 'card' ? code : null, p_confirm: true });
@@ -150,9 +151,9 @@ function Cards({ data, onDone }: { data: any; onDone: () => void }) {
   const [problem, setProblem] = useState('');
   const { busy, run } = useSubmit();
   const plan = data.plans.find((p: any) => p.id === f.plan);
-  const submit = (e: FormEvent) => {
+  const submit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!window.confirm(`Sell ${plan?.name} to ${f.name} for ${amount(plan?.price, data.currency)}?`)) return;
+    if (!(await confirmDialog(`Sell ${plan?.name} to ${f.name} for ${amount(plan?.price, data.currency)}?`))) return;
     run(async () => {
       try { const c = await rpc('commerce', 'cw_sell_card', { p_plan: f.plan, p_name: f.name, p_phone: f.phone || null, p_plate: f.plate || null, p_method: f.method, p_confirm: true }); toast.success(`Card ${c.code} sold`); setF({ ...f, name: '', phone: '', plate: '' }); onDone(); } catch (err: any) { setProblem(err.message); }
     });

@@ -15,6 +15,7 @@ import { api, money, queryId } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 import styles from '@/styles/crm.module.css';
 import ErrorNotice from '@/components/ErrorNotice';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Company() {
   return <AppShell><CompanyApp /></AppShell>;
@@ -52,7 +53,7 @@ function CompanyApp() {
 
   const { busy, run: once } = useSubmit();
   const remove = () => once(async () => {
-    if (!window.confirm(`Delete ${company.name}? Its contacts, deals and timeline stay.`)) return;
+    if (!(await confirmDialog(`Delete ${company.name}? Its contacts, deals and timeline stay.`))) return;
     try {
       await api.delete(`/api/crm/companies/${id}`);
       toast.success('Company deleted', { detail: company.name });

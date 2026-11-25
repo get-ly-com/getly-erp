@@ -9,6 +9,7 @@ import Skeleton, { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { dayText, moneyText } from '@/lib/marketing';
 import p from '@/styles/portal.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // The portal itself. Everything comes from /api/portal/*, which reads the httpOnly session
 // cookie; the database only ever returns this person's own records.
@@ -255,7 +256,7 @@ function Quotes({ me, onError }: { me: Me; onError: (e: any) => void }) {
   const decide = async (q: any, accept: boolean) => {
     const note = accept ? '' : (window.prompt('Anything you’d like us to know? (optional)') ?? null);
     if (note === null) return;
-    if (accept && !window.confirm(`Accept quote ${q.number} for ${moneyText(q.total, q.currency)}?`)) return;
+    if (accept && !(await confirmDialog(`Accept quote ${q.number} for ${moneyText(q.total, q.currency)}?`))) return;
     setBusy(q.id);
     try {
       await post({ action: 'quote', id: q.id, accept, note });

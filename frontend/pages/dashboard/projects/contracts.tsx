@@ -15,6 +15,7 @@ import { formatDate, money, today } from '@/lib/api';
 import { currentTenantId, rows, rpc } from '@/lib/db';
 import { getSupabase } from '@/lib/supabase';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Contracts() {
   return <AppShell><ContractsApp /></AppShell>;
@@ -176,7 +177,7 @@ function BoqTab({ data, reload }: { data: any; reload: () => Promise<void> }) {
   const cost = data.can_see_cost;
 
   const remove = (row: any) => run(async () => {
-    if (!window.confirm(`Delete "${row.description}"?`)) return;
+    if (!(await confirmDialog(`Delete "${row.description}"?`))) return;
     try {
       await rpc('projects', 'delete_boq_line', { p_id: row.id });
       toast.success('Line deleted');
@@ -522,7 +523,7 @@ function DiaryTab({ data, reload }: { data: any; reload: () => Promise<void> }) 
   }, [diary]);
 
   const remove = (row: any) => run(async () => {
-    if (!window.confirm(`Delete the diary for ${formatDate(row.entry_date)}?`)) return;
+    if (!(await confirmDialog(`Delete the diary for ${formatDate(row.entry_date)}?`))) return;
     try {
       await rpc('projects', 'delete_diary_entry', { p_id: row.id });
       if (row.photos?.length) await getSupabase().storage.from(BUCKET).remove(row.photos);

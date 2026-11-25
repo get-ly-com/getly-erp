@@ -12,6 +12,7 @@ import ps from '@/styles/projects.module.css';
 import { formatDate, money } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function ChangeOrders() {
   return <AppShell><ChangeOrdersApp /></AppShell>;
@@ -66,7 +67,7 @@ function ChangeOrdersApp() {
     } catch (err: any) { toast.error(err.message); }
   });
   const remove = (row: any) => run(async () => {
-    if (!window.confirm(`Delete ${code(row.number)}?`)) return;
+    if (!(await confirmDialog(`Delete ${code(row.number)}?`))) return;
     try {
       await rpc('projects', 'delete_change_order', { p_id: row.id });
       toast.success('Change order deleted');

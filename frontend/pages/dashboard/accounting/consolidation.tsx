@@ -10,6 +10,7 @@ import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Consolidation() {
   return <AppShell><ConsolidationApp /></AppShell>;
@@ -304,8 +305,8 @@ function ConsolidationApp() {
                         {edit && (
                           <>
                             <button type="button" className="ghost small" onClick={() => setImp({ acquisition: a.id, date: period.to, carrying: '', recoverable: '', note: '' })}>Impairment test</button>
-                            <button type="button" className="ghost small" disabled={busy} onClick={() => {
-                              if (window.confirm(`Remove the acquisition of ${a.subsidiary}?`)) act(() => rpc('accounting', 'delete_acquisition', { p_acquisition: a.id }), 'Acquisition removed');
+                            <button type="button" className="ghost small" disabled={busy} onClick={async () => {
+                              if ((await confirmDialog(`Remove the acquisition of ${a.subsidiary}?`))) act(() => rpc('accounting', 'delete_acquisition', { p_acquisition: a.id }), 'Acquisition removed');
                             }}>Remove</button>
                           </>
                         )}
@@ -339,7 +340,7 @@ function ConsolidationApp() {
                         <td className="num">{num(i.recoverable_amount)}</td><td className="num">{num(i.goodwill_before)}</td>
                         <td className="num"><strong>{num(i.impairment_loss)}</strong></td>
                         <td className="num">{edit && <button type="button" className="ghost small" disabled={busy}
-                          aria-label={`Remove impairment test for ${i.subsidiary}`} onClick={() => { if (window.confirm(`Remove the impairment test for ${i.subsidiary}?`)) act(() => rpc('accounting', 'delete_goodwill_impairment', { p_impairment: i.id }), 'Impairment test removed'); }}>Remove</button>}</td>
+                          aria-label={`Remove impairment test for ${i.subsidiary}`} onClick={async () => { if ((await confirmDialog(`Remove the impairment test for ${i.subsidiary}?`))) act(() => rpc('accounting', 'delete_goodwill_impairment', { p_impairment: i.id }), 'Impairment test removed'); }}>Remove</button>}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -391,7 +392,7 @@ function ConsolidationApp() {
                     <td>{formatDate(a.date)}</td><td>{a.memo}</td>
                     <td>{a.lines.map((l) => `${l.code} ${l.debit ? `Dr ${m(l.debit)}` : `Cr ${m(l.credit)}`}`).join(', ')}</td>
                     <td className="num">{edit && <button type="button" className="ghost small" disabled={busy}
-                      aria-label={`Remove adjustment ${a.memo}`} onClick={() => { if (window.confirm(`Remove the adjustment “${a.memo}”?`)) act(() => rpc('accounting', 'delete_consolidation_adjustment', { p_adjustment: a.id }), 'Adjustment removed'); }}>Remove</button>}</td>
+                      aria-label={`Remove adjustment ${a.memo}`} onClick={async () => { if ((await confirmDialog(`Remove the adjustment “${a.memo}”?`))) act(() => rpc('accounting', 'delete_consolidation_adjustment', { p_adjustment: a.id }), 'Adjustment removed'); }}>Remove</button>}</td>
                   </tr>
                 ))}
                 {!(data.adjustments || []).length && <tr><td colSpan={4} className="muted">No adjustments.</td></tr>}

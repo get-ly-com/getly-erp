@@ -18,6 +18,7 @@ import { rpc } from '@/lib/db';
 import { partnerPost } from '@/lib/partnerApi';
 import useSubmit from '@/lib/useSubmit';
 import d from '@/styles/docs.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function ESign() {
   return <AppShell><SignApp /></AppShell>;
@@ -90,7 +91,7 @@ function SignApp() {
   const declined = (list || []).filter((row) => row.status === 'declined');
 
   const removeTemplate = async (template: any) => {
-    if (!window.confirm(`Delete the template “${template.name}”? Requests already sent are not affected.`)) return;
+    if (!(await confirmDialog(`Delete the template “${template.name}”? Requests already sent are not affected.`))) return;
     try {
       await rpc('docs', 'sign_template_delete', { p_template: template.id });
       toast.success('Template deleted', { detail: template.name });

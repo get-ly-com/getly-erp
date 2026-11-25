@@ -11,6 +11,7 @@ import { api, formatDate, money, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 import Segmented from '@/components/ui/Segmented';
 import k from '@/styles/accounting.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 const TABLE_NAMES: Record<string, string> = {
   invoices: 'Invoice',
@@ -115,9 +116,9 @@ function ControlsApp() {
     undoing ? undefined : () => { setLimit(before ?? ''); saveLimit(before ?? '', null, true); }
   );
 
-  const closeYear = () => {
+  const closeYear = async () => {
     const question = `Close the year to ${formatDate(yearEnd)}? Profit moves to Retained Earnings and everything up to that date is locked.`;
-    if (window.confirm(question)) {
+    if ((await confirmDialog(question))) {
       once(async () => {
         try {
           await api.post('/api/accounting/books/close-year', { date: yearEnd });
@@ -181,7 +182,7 @@ function ControlsApp() {
             <div className="form-actions">
               <button className="primary" disabled={busy || !newLock} onClick={() => run(() => api.put('/api/accounting/books/lock', { lock_date: newLock }), `Locked through ${formatDate(newLock)}`, 'Nothing can be posted on or before that date.')}>Lock</button>
               {role === 'owner' && lockDate && (
-                <button disabled={busy} onClick={() => window.confirm('Reopen every period? Anyone who can post will be able to change past months.') && run(() => api.put('/api/accounting/books/lock', { lock_date: null }), 'All periods reopened', 'You can post to any date again.')}>Reopen all</button>
+                <button disabled={busy} onClick={async () => (await confirmDialog('Reopen every period? Anyone who can post will be able to change past months.')) && run(() => api.put('/api/accounting/books/lock', { lock_date: null }), 'All periods reopened', 'You can post to any date again.')}>Reopen all</button>
               )}
             </div>
           </>

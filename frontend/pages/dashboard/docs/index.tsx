@@ -17,6 +17,7 @@ import { formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import d from '@/styles/docs.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Documents() {
   return <AppShell><DocumentsApp /></AppShell>;
@@ -146,7 +147,7 @@ function DocumentsApp() {
   const openDoc = (found || []).concat(all).find((doc) => doc.id === openId) || null;
 
   const deleteFolder = async (folder: Folder) => {
-    if (!window.confirm(`Delete the folder “${folder.name}”? This can’t be undone.`)) return;
+    if (!(await confirmDialog(`Delete the folder “${folder.name}”? This can’t be undone.`))) return;
     try {
       await rpc('docs', 'folder_delete', { p_folder: folder.id });
       toast.success('Folder deleted', { detail: folder.name });
@@ -453,7 +454,7 @@ function DocDrawer({ doc, workspaces, people, canEdit, isManager, onClose, onCha
   };
 
   const unlink = async (link: any) => {
-    if (!window.confirm(`Remove the link to this ${link.record_type}? The file itself stays.`)) return;
+    if (!(await confirmDialog(`Remove the link to this ${link.record_type}? The file itself stays.`))) return;
     try {
       await rpc('docs', 'link_remove', { p_link: link.id });
       setLinks(links.filter((l) => l.id !== link.id));

@@ -12,6 +12,7 @@ import { SkeletonTable } from '@/components/Skeleton';
 import { downloadCsv } from '@/lib/csv';
 import { formatDate, money } from '@/lib/api';
 import { rpc } from '@/lib/db';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Know-your-customer, anti-money-laundering, outgoing transfers and card/ATM files, and members' own web page.
 // Live connections to a card switch, ATM network, SWIFT or a licensed screening provider plug into the files and
@@ -109,7 +110,7 @@ function BankComplianceApp() {
                 <td className={k.lo}>{m.kyc?.next_review ? formatDate(m.kyc.next_review) : '—'}</td>
                 <td className={k.lo}>{m.link ? <button className="small" onClick={() => copyText(publicLink(`/member/${m.link}`))}>Copy link</button> : data.is_manager &&
                   <button className="small" onClick={() => act(() => rpc('accounting', 'member_link', { p_contact: m.contact_id, p_active: true }), 'Web page made')}>Make page</button>}
-                  {m.link && data.is_manager && <button className="small" onClick={() => window.confirm(`Turn off ${m.name}'s web page? The current link stops working.`) && act(() => rpc('accounting', 'member_link', { p_contact: m.contact_id, p_active: false }), 'Link turned off')}>Turn off</button>}</td>
+                  {m.link && data.is_manager && <button className="small" onClick={async () => (await confirmDialog(`Turn off ${m.name}'s web page? The current link stops working.`)) && act(() => rpc('accounting', 'member_link', { p_contact: m.contact_id, p_active: false }), 'Link turned off')}>Turn off</button>}</td>
                 <td><button className="small" aria-label={`KYC for ${m.name}`} onClick={() => setKyc({ contact_id: m.contact_id, name: m.name, status: 'pending', risk_rating: 'medium', ...(m.kyc || {}) })}>KYC</button></td></tr>
             ))}</tbody>
           </table>
@@ -119,7 +120,7 @@ function BankComplianceApp() {
 
       {tab === 'screening' && <>
         <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
-          {data.is_manager && <CsvButton label="Load a watchlist (CSV)" onRows={(rows) => act(() => rpc('accounting', 'import_watchlist', { p_rows: rows, p_replace: window.confirm('Replace the lists in this file? (Cancel adds to them)') }), 'Watchlist loaded')} />}
+          {data.is_manager && <CsvButton label="Load a watchlist (CSV)" onRows={(rows) => act(async () => rpc('accounting', 'import_watchlist', { p_rows: rows, p_replace: (await confirmDialog('Replace the lists in this file? (Cancel adds to them)')) }), 'Watchlist loaded')} />}
           <button onClick={() => act(() => rpc('accounting', 'screen_members'), 'Members screened')}>Screen all members</button>
           <button onClick={() => act(() => rpc('accounting', 'aml_scan', { p_days: 90 }), 'Last 90 days checked')}>Check transactions</button>
         </div>
@@ -173,7 +174,7 @@ function BankComplianceApp() {
                 <td>{o.rail.toUpperCase()}</td><td className="num">{money(o.amount)}</td><td>{o.status}{o.reject_reason && <div className="muted small">{o.reject_reason}</div>}</td>
                 <td>{data.is_manager && o.status === 'draft' && <span className="row" style={{ gap: 6 }}>
                   <button className="small" onClick={() => act(() => rpc('accounting', 'decide_payment_order', { p_order: o.id, p_approve: true }), 'Approved, money taken from the account')}>Approve</button>
-                  <button className="small" onClick={() => window.confirm(`Cancel transfer PO${o.number} of ${money(o.amount)}?`) && act(() => rpc('accounting', 'decide_payment_order', { p_order: o.id, p_approve: false }), 'Cancelled')}>Cancel</button></span>}</td></tr>
+                  <button className="small" onClick={async () => (await confirmDialog(`Cancel transfer PO${o.number} of ${money(o.amount)}?`)) && act(() => rpc('accounting', 'decide_payment_order', { p_order: o.id, p_approve: false }), 'Cancelled')}>Cancel</button></span>}</td></tr>
             ))}</tbody></table>
         </div>
       </>}

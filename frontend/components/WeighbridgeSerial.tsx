@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import { parseScaleLine, steadyFromHistory } from '@/lib/scaleParse';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // A direct cable connection to the weighbridge indicator from this computer, using the browser's
 // serial port support (Chrome or Edge on Windows, Mac, Linux or ChromeOS). The indicator's RS-232 or
@@ -87,9 +88,9 @@ export default function WeighbridgeSerial({ sites, customers, onSaved }: { sites
     port.current = null; setConnected(false); setKg(null); history.current = [];
   };
 
-  const take = (field: 'gross_kg' | 'tare_kg') => {
+  const take = async (field: 'gross_kg' | 'tare_kg') => {
     if (kg === null) return;
-    if (!steady && !window.confirm('The weight is still moving. Take it anyway?')) return;
+    if (!steady && !(await confirmDialog('The weight is still moving. Take it anyway?'))) return;
     setForm((f) => ({ ...f, [field]: String(kg) }));
   };
 

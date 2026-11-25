@@ -13,6 +13,7 @@ import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, formatDate, money } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Locations() {
   return <AppShell><LocationsApp /></AppShell>;
@@ -73,8 +74,8 @@ function LocationsApp() {
   const byValue = [...active].sort((a, b) => Number(b.value) - Number(a.value));
   const shareParts = byValue.slice(0, 3).map((place, i) => ({ label: place.name, amount: Number(place.value || 0), tone: tones[i] as any }));
   if (byValue.length > 3) shareParts.push({ label: 'Other places', amount: byValue.slice(3).reduce((sum, p) => sum + Number(p.value || 0), 0), tone: 'neutral' });
-  const archive = (place: any) => {
-    if (!window.confirm(`Archive ${place.name}? It stops showing in lists and forms. ${Number(place.quantity) ? `Its ${place.quantity} units stay counted until you move them.` : ''}`)) return;
+  const archive = async (place: any) => {
+    if (!(await confirmDialog(`Archive ${place.name}? It stops showing in lists and forms. ${Number(place.quantity) ? `Its ${place.quantity} units stay counted until you move them.` : ''}`))) return;
     save(place, { active: false });
   };
 

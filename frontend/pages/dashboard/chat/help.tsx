@@ -8,6 +8,7 @@ import { toast } from '@/components/Toast';
 import { formatDate } from '@/lib/api';
 import { rows, rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Help centre: articles customers can read at /help/<key>, grouped into topics. The chat bot and the contact form
 // suggest these articles by matching words, so a good article answers questions before they become tickets.
@@ -57,7 +58,7 @@ function HelpAdmin() {
     });
   };
   const removeArticle = (a: Article) => run(async () => {
-    if (!window.confirm(`Delete “${a.title}”?`)) return;
+    if (!(await confirmDialog(`Delete “${a.title}”?`))) return;
     try { await rpc('chat', 'delete_help_article', { p_article: a.id }); toast.success('Article deleted'); await load(); } catch (err: any) { setError(err.message); }
   });
   const addCategory = (e: FormEvent) => {
@@ -67,7 +68,7 @@ function HelpAdmin() {
     });
   };
   const removeCategory = (c: Category) => run(async () => {
-    if (!window.confirm(`Delete the topic “${c.name}”? Its articles stay, without a topic.`)) return;
+    if (!(await confirmDialog(`Delete the topic “${c.name}”? Its articles stay, without a topic.`))) return;
     try { await rpc('chat', 'delete_help_category', { p_category: c.id }); await load(); } catch (err: any) { setError(err.message); }
   });
   const saveSettings = (e: FormEvent) => {

@@ -8,6 +8,7 @@ import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import Modal from '@/components/Modal';
 import s from '@/styles/setup.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Setup > Roles: give team members Access Brain roles for the open company (tenant).
 // Data comes from public.roles_page / roles_page_assign / roles_page_log (migration 610).
@@ -154,7 +155,7 @@ export default function RolesPage() {
                               {expired && <span className="badge danger" style={{ marginLeft: 4 }}>Expired</span>}
                               {canChange(m) && (data.is_owner || !OWNER_ONLY_TIERS.includes(r.tier)) && (
                                 <button className="link danger" style={{ marginLeft: 8 }} disabled={busy}
-                                  onClick={() => { if (confirm(`Remove ${r.name} from ${m.email || 'this person'}?`)) change(m.user_id, r.id, null, true); }}>
+                                  onClick={async () => { if ((await confirmDialog(`Remove ${r.name} from ${m.email || 'this person'}?`))) change(m.user_id, r.id, null, true); }}>
                                   Remove
                                 </button>
                               )}

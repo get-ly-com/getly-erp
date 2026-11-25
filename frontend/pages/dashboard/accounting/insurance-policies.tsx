@@ -13,6 +13,7 @@ import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Policy administration after bind: endorsements (mid-term changes with pro-rata premium) and renewals.
 // Quotes are bound on Rating and quotes; new policies are issued on Insurance.
@@ -37,8 +38,8 @@ function PoliciesApp() {
   const due = policies.filter((p) => p.status === 'active' && p.renewal_status !== 'renewed' && p.renewal_status !== 'lapsed' && p.days_left <= 60);
   const shown = show === 'renewals' ? due : show === 'active' ? policies.filter((p) => p.status === 'active') : policies;
 
-  const mark = (p: any, action: 'invite' | 'lapse') => {
-    if (action === 'lapse' && !window.confirm(`Mark policy ${p.number} as lapsed? It will not be renewed.`)) return;
+  const mark = async (p: any, action: 'invite' | 'lapse') => {
+    if (action === 'lapse' && !(await confirmDialog(`Mark policy ${p.number} as lapsed? It will not be renewed.`))) return;
     run(async () => {
       try { await rpc('accounting', 'ins_policy_renew', { p_policy: p.id, p_data: { action } }); toast.success(action === 'invite' ? 'Marked as invited to renew' : 'Marked as lapsed'); await load(); }
       catch (err: any) { toast.error(err.message); }
@@ -55,9 +56,9 @@ function PoliciesApp() {
       } catch (err: any) { toast.error('Could not endorse the policy', { detail: err.message }); }
     });
   };
-  const saveRenew = (e: FormEvent) => {
+  const saveRenew = async (e: FormEvent) => {
     e.preventDefault();
-    if (!window.confirm(`Renew policy ${renew.policy.number} from ${formatDate(renew.policy.end_date)} for ${money(Number(renew.premium))}? A new policy is issued and its instalments scheduled.`)) return;
+    if (!(await confirmDialog(`Renew policy ${renew.policy.number} from ${formatDate(renew.policy.end_date)} for ${money(Number(renew.premium))}? A new policy is issued and its instalments scheduled.`))) return;
     run(async () => {
       try { await rpc('accounting', 'ins_policy_renew', { p_policy: renew.policy.id, p_data: renew }); toast.success('Policy renewed'); setRenew(null); await load(); }
       catch (err: any) { toast.error('Could not renew', { detail: err.message }); }

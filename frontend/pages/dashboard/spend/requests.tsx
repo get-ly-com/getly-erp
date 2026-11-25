@@ -10,6 +10,7 @@ import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import k from '@/styles/spend.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Spend requests: someone asks for a company card, a budget or a higher card limit, and an owner, admin or
 // accountant approves or declines it. Approving a card adds it, approving a limit raises it on the card.
@@ -55,12 +56,12 @@ function RequestsApp() {
   const toDecide = waiting.filter((r: any) => !r.mine);
 
   const withdraw = (r: any) => run(async () => {
-    if (!window.confirm(`Withdraw request ${r.number}?`)) return;
+    if (!(await confirmDialog(`Withdraw request ${r.number}?`))) return;
     try { await rpc('spend', 'withdraw_spend_request', { p_id: r.id }); toast.success('Request withdrawn'); await load(); }
     catch (err: any) { toast.error('That didn’t work', { detail: err.message }); }
   });
   const remove = (r: any) => run(async () => {
-    if (!window.confirm(`Delete request ${r.number}? This can’t be undone. Any card it set up stays.`)) return;
+    if (!(await confirmDialog(`Delete request ${r.number}? This can’t be undone. Any card it set up stays.`))) return;
     try { await rpc('spend', 'delete_spend_request', { p_id: r.id }); toast.success('Request deleted'); await load(); }
     catch (err: any) { toast.error('That didn’t work', { detail: err.message }); }
   });

@@ -10,6 +10,7 @@ import { toast } from '@/components/Toast';
 import { api } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 import c from '@/styles/chat.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function ChatReplies() {
   return <AppShell><Replies /></AppShell>;
@@ -45,7 +46,7 @@ function Replies() {
 
   const { busy, run: once } = useSubmit();
   const remove = (row: Reply) => once(async () => {
-    if (!window.confirm(`Delete the saved reply /${row.shortcut}? This can't be undone.`)) return;
+    if (!(await confirmDialog(`Delete the saved reply /${row.shortcut}? This can't be undone.`))) return;
     try {
       await api.delete(`/api/chatbot/canned/${row.id}`);
       toast.success(`/${row.shortcut} deleted`);

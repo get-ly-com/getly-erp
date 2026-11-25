@@ -10,6 +10,7 @@ import { toast } from '@/components/Toast';
 import { downloadCsv, parseCsv } from '@/lib/csv';
 import { rows, rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function ShopChannels() {
   return <AppShell><ChannelsApp /></AppShell>;
@@ -186,8 +187,8 @@ function Connect({ channel, isAdmin, onClose, onChanged }: { channel: Channel; i
   const { busy, run } = useSubmit();
   const url = token && typeof window !== 'undefined' ? `${window.location.origin}/api/channels/inbound/${token}` : '';
   const copy = async () => { try { await navigator.clipboard.writeText(url); toast.success('Address copied'); } catch { toast.error('Copy didn’t work. Select the address and copy it.'); } };
-  const rotate = () => {
-    if (!window.confirm('Make a new address? The old one stops working straight away.')) return;
+  const rotate = async () => {
+    if (!(await confirmDialog('Make a new address? The old one stops working straight away.'))) return;
     return run(async () => {
       try { setToken(await rpc('commerce', 'rotate_channel_token', { p_id: channel.id })); toast.success('New address made'); onChanged(); }
       catch (err: any) { toast.error('That didn’t work', { detail: err.message }); }
@@ -308,7 +309,7 @@ function Stock({ channel, canEdit, onClose }: { channel: Channel; canEdit: boole
   const pending = (data?.queue || []).filter((q: any) => q.status === 'pending');
   const download = () => run(async () => {
     downloadCsv(`${channel.name.replace(/\W+/g, '-').toLowerCase()}-stock.csv`, [['sku', 'quantity'], ...pending.map((q: any) => [q.external_sku, q.quantity])]);
-    if (!window.confirm('Did the file download? Mark these stock levels as sent once you have uploaded it to the seller centre.')) return;
+    if (!(await confirmDialog('Did the file download? Mark these stock levels as sent once you have uploaded it to the seller centre.'))) return;
     try { await rpc('commerce', 'mark_stock_pushed', { p_channel: channel.id, p_ids: pending.map((q: any) => q.id) }); toast.success('Marked as sent'); load(); }
     catch (err: any) { toast.error('That didn’t work', { detail: err.message }); }
   });
@@ -367,9 +368,9 @@ function Payout({ channel, currency, onClose, onDone }: { channel: Channel; curr
       .then((list) => { setAccounts(list); if (list[0]) setForm((f) => ({ ...f, account: f.account || list[0].id })); })
       .catch(() => setProblem('Your bank accounts didn’t load'));
   }, []);
-  const submit = (e: FormEvent) => {
+  const submit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!window.confirm(`Record ${amount(form.amount, currency)} paid out by ${channel.name}? This posts to your books.`)) return;
+    if (!(await confirmDialog(`Record ${amount(form.amount, currency)} paid out by ${channel.name}? This posts to your books.`))) return;
     return run(async () => {
       setProblem('');
       try {

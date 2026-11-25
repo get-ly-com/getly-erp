@@ -16,6 +16,7 @@ import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, formatDate, money, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Requests() {
   return <AppShell><RequestsApp /></AppShell>;
@@ -264,7 +265,7 @@ function RequestDrawer({ row, vendors, canApprove, onClose, onEdit, onChanged }:
                 if (result.status === 'approved') toast.info('Approved on its own', { detail: 'It is under the lowest approval limit' });
               }, 'Sent for approval', row.number)}>Send for approval</button>
               <button onClick={() => onEdit(row)}>Edit</button>
-              {row.status === 'draft' && <button className="danger" disabled={busy} onClick={() => window.confirm(`Delete ${row.number}?`) && act(() => call('delete_request', { p_request: row.id }), 'Request deleted').then(onClose)}>Delete</button>}
+              {row.status === 'draft' && <button className="danger" disabled={busy} onClick={async () => (await confirmDialog(`Delete ${row.number}?`)) && act(() => call('delete_request', { p_request: row.id }), 'Request deleted').then(onClose)}>Delete</button>}
             </>
           ) : null}
           {canApprove && (
@@ -282,7 +283,7 @@ function RequestDrawer({ row, vendors, canApprove, onClose, onEdit, onChanged }:
           {row.status === 'approved' && row.rfq && <Link className="button primary" href={`/dashboard/inventory/quotes?open=${row.rfq.id}`}>Compare quotes</Link>}
           {row.status === 'ordered' && row.po_id && <Link className="button" href="/dashboard/accounting/purchase-orders">Open {row.po_number}</Link>}
           {['pending', 'approved'].includes(row.status) && (
-            <button className="ghost" disabled={busy} onClick={() => window.confirm(`Cancel ${row.number}?`) && act(() => call('cancel_request', { p_request: row.id }), 'Request cancelled')}>Cancel request</button>
+            <button className="ghost" disabled={busy} onClick={async () => (await confirmDialog(`Cancel ${row.number}?`)) && act(() => call('cancel_request', { p_request: row.id }), 'Request cancelled')}>Cancel request</button>
           )}
         </DrawerActions>
       )}>

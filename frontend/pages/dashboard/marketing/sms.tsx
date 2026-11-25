@@ -13,6 +13,7 @@ import { currentTenantId, rpc } from '@/lib/db';
 import { getSupabase } from '@/lib/supabase';
 import useSubmit from '@/lib/useSubmit';
 import m from '@/styles/marketing.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // SMS campaigns through the company's own Twilio account. You pay Twilio per text; Get-ly adds nothing.
 // Only numbers that agreed to texts get them, every text says how to stop, and STOP replies opt out.
@@ -90,7 +91,7 @@ function SmsApp() {
       const a = await rpc<{ opted_in: number; estimate: number | null; currency: string }>('marketing', 'sms_audience', { p_tag: c.tag_id });
       const live = data?.connection.mode === 'live';
       const cost = a.estimate != null ? ` About ${money(a.estimate, a.currency)} at Twilio, more if a text is long enough to split.` : '';
-      if (!window.confirm(`${live ? 'Send' : 'Simulate'} "${c.name}" to ${a.opted_in} opted-in ${a.opted_in === 1 ? 'number' : 'numbers'}?${live ? cost : ' Test mode: nobody gets a text.'}`)) return;
+      if (!(await confirmDialog(`${live ? 'Send' : 'Simulate'} "${c.name}" to ${a.opted_in} opted-in ${a.opted_in === 1 ? 'number' : 'numbers'}?${live ? cost : ' Test mode: nobody gets a text.'}`))) return;
       const r = await rpc<{ queued: number; mode: string }>('marketing', 'sms_launch_campaign', { p_id: c.id });
       toast.success(r.mode === 'live' ? 'Sending' : 'Simulating', { detail: `${r.queued} texts queued.` });
       sendBatch().catch(() => undefined).finally(load);
@@ -99,7 +100,7 @@ function SmsApp() {
   });
 
   const remove = (c: Campaign) => run(async () => {
-    if (!window.confirm(`Delete the draft "${c.name}"?`)) return;
+    if (!(await confirmDialog(`Delete the draft "${c.name}"?`))) return;
     try { await rpc('marketing', 'sms_delete_campaign', { p_id: c.id }); toast.info('Draft deleted'); load(); }
     catch (err: any) { toast.error('Couldn’t delete it', { detail: err.message }); }
   });
@@ -364,7 +365,7 @@ function ConsentCard({ canEdit, admin, onChanged }: { canEdit: boolean; admin: b
                   {canEdit && (
                     <td className="row-actions">
                       {r.status === 'opted_in' ? <button className="small" disabled={busy} onClick={() => setStatus(r, 'opted_out')}>Opt out</button>
-                        : admin && <button className="small" disabled={busy} onClick={() => window.confirm('Only do this if the person told you they want texts again. Opt them back in?') && setStatus(r, 'opted_in')}>Opt back in</button>}
+                        : admin && <button className="small" disabled={busy} onClick={async () => (await confirmDialog('Only do this if the person told you they want texts again. Opt them back in?')) && setStatus(r, 'opted_in')}>Opt back in</button>}
                     </td>
                   )}
                 </tr>
@@ -401,7 +402,7 @@ function ConnectionCard({ connection, admin, onSaved }: { connection: Connection
     });
   };
   const forget = () => run(async () => {
-    if (!window.confirm('Remove the saved auth token? Sending switches to test mode.')) return;
+    if (!(await confirmDialog('Remove the saved auth token? Sending switches to test mode.'))) return;
     try { await rpc('marketing', 'sms_save_connection', { p_data: { ...form, mode: 'test' }, p_token: '' }); setForm({ ...form, mode: 'test' }); toast.success('Removed'); onSaved(); }
     catch (err: any) { toast.error('Couldn’t remove it', { detail: err.message }); }
   });

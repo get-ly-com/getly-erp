@@ -9,6 +9,7 @@ import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Custom fields: extra details a company wants on its records. Customers, suppliers, items and employees
 // use core.record_fields (shown on their forms by RecordCustomFields); CRM records keep their own CRM fields.
@@ -57,7 +58,7 @@ function FieldsApp() {
   });
 
   const archive = (f: any, archived: boolean) => run(async () => {
-    if (archived && !window.confirm(`Hide ${f.label} from forms? What people already entered is kept, and you can bring it back.`)) return;
+    if (archived && !(await confirmDialog(`Hide ${f.label} from forms? What people already entered is kept, and you can bring it back.`))) return;
     try { await rpc('core', 'record_field_archive', { p_field: f.id, p_archived: archived }); toast.success(archived ? 'Field hidden' : 'Field back on forms'); await load(); }
     catch (err: any) { toast.error('Could not change it', { detail: err.message }); }
   });

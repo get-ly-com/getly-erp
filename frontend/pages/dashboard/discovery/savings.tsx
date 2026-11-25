@@ -8,6 +8,7 @@ import { downloadCsv } from '@/lib/csv';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import css from '@/styles/discovery-savings.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // "Your current tools vs Get-ly": Get-ly's own sales tool, used from Discovery in the Get-ly company.
 // The salesperson types the prospect's current costs and the Get-ly price they are quoting. Get-ly has
@@ -216,8 +217,8 @@ function DiscoverySavings() {
     toast.info(`Opened ${q.prospect}`);
   };
 
-  const remove = (q: Saved) => {
-    if (!window.confirm(`Remove the saved quote for ${q.prospect}? This can’t be undone.`)) return;
+  const remove = async (q: Saved) => {
+    if (!(await confirmDialog(`Remove the saved quote for ${q.prospect}? This can’t be undone.`))) return;
     busy.run(async () => {
       try {
         await rpc('discovery', 'savings_quote_remove', { p_id: q.id });

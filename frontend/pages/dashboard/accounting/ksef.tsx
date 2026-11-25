@@ -8,6 +8,7 @@ import { api, formatDate, money } from '@/lib/api';
 import { currentTenantId, rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import kit from '@/styles/accounting.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Poland: KSeF (Krajowy System e-Faktur). Invoices go straight from Get-ly to the Ministry of
 // Finance's KSeF 2.0 as FA(3) XML and come back with a KSeF number and the UPO receipt.
@@ -97,7 +98,7 @@ function Ksef() {
     } catch (err: any) { toast.error('Couldn’t check', { detail: err.message }); }
   });
   const disconnect = () => run(async () => {
-    if (!window.confirm(`Disconnect KSeF ${ENV_LABEL[env].toLowerCase()}? The saved token is deleted. Invoices already in KSeF stay there.`)) return;
+    if (!(await confirmDialog(`Disconnect KSeF ${ENV_LABEL[env].toLowerCase()}? The saved token is deleted. Invoices already in KSeF stay there.`))) return;
     try {
       await rpc('einvoice', 'ksef_disconnect', { p_env: env });
       toast.success('Disconnected');

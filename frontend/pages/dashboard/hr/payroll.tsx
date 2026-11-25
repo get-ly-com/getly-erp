@@ -14,6 +14,7 @@ import Skeleton, { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, formatDate, money, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Payroll() {
   return <AppShell><PayrollApp /></AppShell>;
@@ -160,7 +161,7 @@ function Liabilities() {
   const submit = async (event: FormEvent) => {
     event.preventDefault();
     return run(async () => {
-      if (!window.confirm(`Record ${money(form.amount)} of tax and contributions paid?`)) return;
+      if (!(await confirmDialog(`Record ${money(form.amount)} of tax and contributions paid?`))) return;
       setSaving(true);
       try {
         await api.post('/api/hr/liabilities/pay', form);

@@ -15,6 +15,7 @@ import useSubmit from '@/lib/useSubmit';
 import type { LiveQuote } from '@/pages/api/finance/live';
 import s from '@/styles/finance.module.css';
 import d from '@/styles/finance-desk.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Trading desk: the company's holdings at live prices with today's P&L, a watchlist, and orders.
 // Orders are recorded in Get-ly only (treasury.desk_orders). A market order fills at once through
@@ -547,7 +548,7 @@ function Watchlist({ items, quotes, live, base, canEdit, reload, onOrder, compac
                 {canEdit && (
                   <td><div className={s.rowActions}>
                     <button className="small" onClick={() => onOrder({ symbol: r.symbol, side: 'buy' })}>Buy</button>
-                    <button className="small" disabled={busy} onClick={() => { if (window.confirm(`Take ${r.symbol} off the watchlist?`)) remove(r.symbol); }}>Remove</button>
+                    <button className="small" disabled={busy} onClick={async () => { if ((await confirmDialog(`Take ${r.symbol} off the watchlist?`))) remove(r.symbol); }}>Remove</button>
                   </div></td>
                 )}
               </tr>
@@ -567,8 +568,8 @@ function Orders({ orders, live, base, canEdit, reload, onOrder, title }: {
   const { busy, run } = useSubmit();
   const [status, setStatus] = useState<'all' | 'open' | 'filled' | 'cancelled'>('all');
   const shown = status === 'all' ? orders : orders.filter((o) => o.status === status);
-  const cancel = (o: DeskOrder) => {
-    if (!window.confirm(`Cancel the ${o.side} limit order for ${shares(o.quantity)} ${o.symbol}?`)) return;
+  const cancel = async (o: DeskOrder) => {
+    if (!(await confirmDialog(`Cancel the ${o.side} limit order for ${shares(o.quantity)} ${o.symbol}?`))) return;
     run(async () => {
       try {
         await rpc('treasury', 'desk_cancel_order', { p_id: o.id });

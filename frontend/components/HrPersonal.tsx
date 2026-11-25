@@ -8,6 +8,7 @@ import { toast } from '@/components/Toast';
 import { formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Personal details (migration 882). Private to HR and the person: read and changed only through the hr.personal_* RPCs.
 // Staff send change requests from My details; HR approves them, or edits directly from the employee page.
@@ -246,8 +247,8 @@ export function EmployeePersonal({ employeeId }: { employeeId: string }) {
   if (error) return <ErrorNotice title="Personal details didn’t load" message={error} onRetry={load} />;
   if (!record) return <SkeletonTable rows={4} columns={2} />;
   const hr = record.access === 'hr';
-  const erase = () => {
-    if (!window.confirm(`Erase ${record.name}’s personal details, emergency contacts and change history? This cannot be undone.`)) return;
+  const erase = async () => {
+    if (!(await confirmDialog(`Erase ${record.name}’s personal details, emergency contacts and change history? This cannot be undone.`))) return;
     run(async () => {
       try { await rpc('hr', 'personal_erase', { p_employee: employeeId }); toast.success('Personal details erased'); await load(); } catch (err: any) { toast.error('That did not go through', { detail: err.message }); }
     });

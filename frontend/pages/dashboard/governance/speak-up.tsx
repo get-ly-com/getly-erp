@@ -11,6 +11,7 @@ import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import g from '@/styles/governance.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function SpeakUp() {
   return <AppShell><SpeakUpApp /></AppShell>;
@@ -214,10 +215,10 @@ function CaseDetail({ id, people, onChanged, onDeleted }: { id: string; people: 
       } catch (err: any) { toast.error('Couldn’t change the status', { detail: err.message }); }
     });
   };
-  const addNamed = () => {
+  const addNamed = async () => {
     const who = people.find((p) => p.id === named);
     if (!who) return;
-    if (!window.confirm(`Name ${who.name} in this case? They will never be able to see it${who.is_me ? ', and that includes you' : ''}. Names can’t be removed.`)) return;
+    if (!(await confirmDialog(`Name ${who.name} in this case? They will never be able to see it${who.is_me ? ', and that includes you' : ''}. Names can’t be removed.`))) return;
     run(async () => {
       try { await rpc('grc', 'speakup_add_involved', { p_case: id, p_users: [named] }); toast.success(`${who.name} is named in the case`); setNamed(''); if (who.is_me) onDeleted(); else refresh(); }
       catch (err: any) { toast.error('Couldn’t add them', { detail: err.message }); }

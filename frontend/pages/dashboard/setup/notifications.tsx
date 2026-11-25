@@ -8,6 +8,7 @@ import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function NotificationSettings() {
   return <AppShell><Settings /></AppShell>;
@@ -83,7 +84,7 @@ function Settings() {
   });
 
   const reset = () => run(async () => {
-    if (!window.confirm('Go back to the standard settings? Every alert will show in the app and no emails will be sent.')) return;
+    if (!(await confirmDialog('Go back to the standard settings? Every alert will show in the app and no emails will be sent.'))) return;
     try {
       take(await rpc<Prefs>('core', 'notification_prefs_reset'));
       toast.success('Back to the standard settings');

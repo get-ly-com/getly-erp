@@ -12,6 +12,7 @@ import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function EmailTopics() {
   return <AppShell><TopicsApp /></AppShell>;
@@ -58,7 +59,7 @@ function TopicsApp() {
 
   const remove = (t: Topic) => run(async () => {
     const extra = t.campaigns > 0 ? ` ${t.campaigns} campaign${t.campaigns === 1 ? '' : 's'} will have no topic.` : '';
-    if (!window.confirm(`Delete “${t.name}”? The ${t.opted_out} opt-out${t.opted_out === 1 ? '' : 's'} for it go too.${extra}`)) return;
+    if (!(await confirmDialog(`Delete “${t.name}”? The ${t.opted_out} opt-out${t.opted_out === 1 ? '' : 's'} for it go too.${extra}`))) return;
     try {
       setData(await rpc<Data>('marketing', 'topic_delete', { p_id: t.id }));
       if (form.id === t.id) setForm(EMPTY);

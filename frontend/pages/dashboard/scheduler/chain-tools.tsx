@@ -14,6 +14,7 @@ import { toast } from '@/components/Toast';
 import Icon from '@/components/Icon';
 import Stat from '@/components/ui/Stat';
 import sc from '@/styles/scheduler.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Hotel chain tools: central bookings across all properties, groups and blocks, seasonal and yield pricing,
 // loyalty, moving stays between properties, channels per property, and profit and loss per property.
@@ -133,7 +134,7 @@ function Groups({ setup }: { setup: any }) {
   const [pickup, setPickup] = useState<any>(null);
   const { busy, run } = useSubmit();
   const status = (g: any, s: string) => run(async () => {
-    if (!window.confirm(s === 'released' ? `Release the rooms held for ${g.name}? Rooms not yet named go back on sale.` : `Cancel ${g.name}? Rooms not yet named go back on sale.`)) return;
+    if (!(await confirmDialog(s === 'released' ? `Release the rooms held for ${g.name}? Rooms not yet named go back on sale.` : `Cancel ${g.name}? Rooms not yet named go back on sale.`))) return;
     if (await act('scheduler', 'hotel_group_set_status', { p_group: g.id, p_status: s }, 'Done') !== undefined) groups.reload();
   });
   const soon = (groups.data || []).filter((g: any) => !g.released && g.release_on && g.release_on <= addDays(today(), 7)
@@ -231,7 +232,7 @@ function Pricing({ setup, reload }: { setup: any; reload: () => void }) {
   const [result, setResult] = useState<any>(null);
   const { busy, run } = useSubmit();
   const remove = (kind: string, id: string) => run(async () => {
-    if (!window.confirm('Remove this rule?')) return;
+    if (!(await confirmDialog('Remove this rule?'))) return;
     if (await act('scheduler', 'hotel_remove_price_rule', { p_kind: kind, p_id: id }, 'Removed') !== undefined) reload();
   });
   const check = () => run(async () => {

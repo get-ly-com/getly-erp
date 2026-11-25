@@ -10,6 +10,7 @@ import { formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import st from '@/styles/school.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Student health records: allergies, conditions, medication, emergency information and nurse visits.
 // Private: only the school nurse and admins can open this page. Parents see their own child's record on the parent link.
@@ -75,8 +76,8 @@ function HealthApp() {
     act(() => rpc('learning', 'school_nurse_visit_save', { p_data: { ...visit, visited_at: at, contact_id: visit?.contact_id || open!.contact_id } }),
       'Visit recorded', 'Could not save the visit', () => setVisit(null));
   };
-  const removeAll = () => {
-    if (!open || !window.confirm(`Delete ${open.name}'s whole health record, medication and visits? This cannot be undone.`)) return;
+  const removeAll = async () => {
+    if (!open || !(await confirmDialog(`Delete ${open.name}'s whole health record, medication and visits? This cannot be undone.`))) return;
     act(() => rpc('learning', 'school_health_delete', { p_contact: open.contact_id }), 'Health record deleted', 'Could not delete', () => setOpen(null));
   };
 
@@ -205,7 +206,7 @@ function HealthApp() {
                     <td>{m.dose}</td><td>{m.schedule || ''}</td><td className={st.wide}>{m.kept_at || ''}</td>
                     <td><div className="row-actions">
                       <button className="ghost" onClick={() => setMed(Object.fromEntries(Object.entries(m).map(([k, v]) => [k, v ?? ''])) as Record<string, string>)}>Edit</button>
-                      <button className="ghost" disabled={busy} onClick={() => { if (window.confirm(`Remove ${m.name}?`)) act(() => rpc('learning', 'school_medication_delete', { p_id: m.id }), 'Medication removed', 'Could not remove'); }}>Remove</button>
+                      <button className="ghost" disabled={busy} onClick={async () => { if ((await confirmDialog(`Remove ${m.name}?`))) act(() => rpc('learning', 'school_medication_delete', { p_id: m.id }), 'Medication removed', 'Could not remove'); }}>Remove</button>
                     </div></td></tr>
                 ))}</tbody>
               </table></div>
@@ -233,7 +234,7 @@ function HealthApp() {
                   <tr key={v.id}><td className="small">{timeText(v.visited_at)}{v.seen_by && <div className="muted">{v.seen_by}</div>}</td><td className="small">{v.reason}</td>
                     <td className={`small ${st.wide}`}>{v.treatment || ''}{v.medication_given && <div className="muted">Given: {v.medication_given}</div>}</td>
                     <td>{OUTCOMES[v.outcome] || v.outcome}{v.parent_informed && <div className="muted small">Parent told</div>}</td>
-                    <td><button className="ghost" disabled={busy} onClick={() => { if (window.confirm('Delete this visit?')) act(() => rpc('learning', 'school_nurse_visit_delete', { p_id: v.id }), 'Visit deleted', 'Could not delete'); }}>Delete</button></td></tr>
+                    <td><button className="ghost" disabled={busy} onClick={async () => { if ((await confirmDialog('Delete this visit?'))) act(() => rpc('learning', 'school_nurse_visit_delete', { p_id: v.id }), 'Visit deleted', 'Could not delete'); }}>Delete</button></td></tr>
                 ))}</tbody>
               </table></div>
             )}

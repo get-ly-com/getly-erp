@@ -13,6 +13,7 @@ import ps from '@/styles/projects.module.css';
 import { formatDate, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Project meetings and minutes (migration 920): attendees, agenda with minutes, actions that can become
 // project tasks, open actions carried to the next meeting, issued minutes are locked.
@@ -176,8 +177,8 @@ function MeetingDrawer({ id, summary, canEdit, people, onClose, reload, onEdit, 
   const status = (action: string, done: string) => run(async () => {
     try { await rpc('projects', 'meeting_set_status', { p_id: id, p_action: action }); toast.success(done); await refresh(); } catch (err: any) { toast.error(err.message); }
   });
-  const remove = () => {
-    if (!window.confirm(`Delete ${d.code}? Its actions go too. Tasks made from them stay.`)) return;
+  const remove = async () => {
+    if (!(await confirmDialog(`Delete ${d.code}? Its actions go too. Tasks made from them stay.`))) return;
     run(async () => {
       try { await rpc('projects', 'meeting_delete', { p_id: id }); toast.success('Meeting deleted'); onClose(); await reload(); } catch (err: any) { toast.error(err.message); }
     });
@@ -195,8 +196,8 @@ function MeetingDrawer({ id, summary, canEdit, people, onClose, reload, onEdit, 
   const toTask = (a: any) => run(async () => {
     try { await rpc('projects', 'meeting_action_to_task', { p_id: a.id }); toast.success('Task made on the project board'); await refresh(); } catch (err: any) { toast.error(err.message); }
   });
-  const deleteAction = (a: any) => {
-    if (!window.confirm('Remove this action?')) return;
+  const deleteAction = async (a: any) => {
+    if (!(await confirmDialog('Remove this action?'))) return;
     run(async () => {
       try { await rpc('projects', 'meeting_action_delete', { p_id: a.id }); await refresh(); } catch (err: any) { toast.error(err.message); }
     });
@@ -235,7 +236,7 @@ function MeetingDrawer({ id, summary, canEdit, people, onClose, reload, onEdit, 
           {d.status === 'issued' && d.can_manage && <button type="button" disabled={busy} onClick={toggleClient}>{d.client_visible ? 'Hide from client' : 'Show to client'}</button>}
           <button type="button" onClick={() => onNext(d)}>Plan next meeting</button>
           {d.status === 'draft' && d.can_manage && <button type="button" className="primary" disabled={busy}
-            onClick={() => { if (window.confirm('Issue these minutes? They are locked once issued and the people at the meeting get a notification.')) status('issue', 'Minutes issued'); }}>Issue minutes</button>}
+            onClick={async () => { if ((await confirmDialog('Issue these minutes? They are locked once issued and the people at the meeting get a notification.'))) status('issue', 'Minutes issued'); }}>Issue minutes</button>}
         </div>
       )}>
       {!d ? <p className="muted small">Loading</p> : (

@@ -11,6 +11,7 @@ import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/spaces.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Rooms and desks: everyone books meeting rooms, desks, parking and phone booths for a day; managers set up the spaces.
 // The database stops double booking, bookings in the past and bookings further ahead than the rules allow.
@@ -103,9 +104,9 @@ function SpacesApp() {
   const isToday = date === data.today;
   const browserTz = timeZone();
 
-  const cancel = (b: any) => {
+  const cancel = async (b: any) => {
     const who = b.is_mine ? 'your' : `${b.name}’s`;
-    if (!window.confirm(`Cancel ${who} booking of ${b.space}, ${dayText(b.date, { weekday: 'short', day: 'numeric', month: 'short' })}, ${timeText(b).toLowerCase()}?`)) return;
+    if (!(await confirmDialog(`Cancel ${who} booking of ${b.space}, ${dayText(b.date, { weekday: 'short', day: 'numeric', month: 'short' })}, ${timeText(b).toLowerCase()}?`))) return;
     act(() => rpc('hr', 'space_booking_cancel', { p_id: b.id }), () => { setBooking(null); toast.success('Booking cancelled', { detail: b.space }); });
   };
   const checkIn = (b: any) => act(() => rpc('hr', 'space_booking_check_in', { p_id: b.id }), () => toast.success('Checked in', { detail: `${b.space}, ${timeText(b).toLowerCase()}` }));
@@ -521,9 +522,9 @@ function SpaceDrawer({ space, data, busy, onClose, onSave, onDelete }: {
     const { upcoming, department, open_on_date, can_book, ...rest } = form;
     onSave({ ...rest, capacity: Number(form.capacity) || 1, department_id: form.department_id || null });
   };
-  const remove = () => {
+  const remove = async () => {
     if (space.upcoming > 0) { toast.info('This space has upcoming bookings', { detail: 'Turn it off instead, or cancel its bookings first.' }); return; }
-    if (window.confirm(`Delete ${space.name}? Its past bookings go too. To keep the history, turn it off instead.`)) onDelete(space);
+    if ((await confirmDialog(`Delete ${space.name}? Its past bookings go too. To keep the history, turn it off instead.`))) onDelete(space);
   };
 
   return (

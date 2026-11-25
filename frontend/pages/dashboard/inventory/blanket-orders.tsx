@@ -16,6 +16,7 @@ import Stat from '@/components/ui/Stat';
 import { formatDate, money, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 import styles from '@/styles/inventory.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Blanket purchase orders: an agreement with one supplier at fixed prices, called off as normal purchase orders
 
@@ -220,10 +221,10 @@ function OrderDrawer({ order, data, onClose, onEdit, onCallOff, onChanged }: {
           )}
           {((o.status === 'draft' && data.can_edit) || (['active', 'expired'].includes(o.status) && data.can_manage)) && <button disabled={busy} onClick={() => onEdit(o)}>Edit</button>}
           {['active', 'expired'].includes(o.status) && data.can_manage && (
-            <button disabled={busy} onClick={() => window.confirm(`Close ${o.number}? No more call-offs can be made on it.`) && act(() => call('set_blanket_status', { p_id: o.id, p_status: 'closed' }), 'Agreement closed')}>Close</button>
+            <button disabled={busy} onClick={async () => (await confirmDialog(`Close ${o.number}? No more call-offs can be made on it.`)) && act(() => call('set_blanket_status', { p_id: o.id, p_status: 'closed' }), 'Agreement closed')}>Close</button>
           )}
           {o.calloffs.length === 0 && (data.can_manage || (o.status === 'draft' && mine)) && (
-            <button className="danger" disabled={busy} onClick={() => window.confirm(`Delete ${o.number}? This can't be undone.`) && act(() => call('delete_blanket_order', { p_id: o.id }), 'Agreement deleted').then(onClose)}>Delete</button>
+            <button className="danger" disabled={busy} onClick={async () => (await confirmDialog(`Delete ${o.number}? This can't be undone.`)) && act(() => call('delete_blanket_order', { p_id: o.id }), 'Agreement deleted').then(onClose)}>Delete</button>
           )}
         </div>
       )}>

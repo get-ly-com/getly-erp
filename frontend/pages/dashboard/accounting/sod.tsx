@@ -9,6 +9,7 @@ import { toast } from '@/components/Toast';
 import { formatDate, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function SegregationOfDuties() {
   return <AppShell><Sod /></AppShell>;
@@ -353,7 +354,7 @@ function AccessReview({ data, busy, act, dutyName }: { data: Data; busy: boolean
                       <input aria-label={`Note for ${i.email || i.user_id.slice(0, 8)}`} placeholder="Note" value={notes[i.id] || ''} onChange={(e) => setNotes({ ...notes, [i.id]: e.target.value })} />
                       {(['keep', 'change', 'revoke'] as const).map((d) => (
                         <button key={d} type="button" className={d === 'revoke' ? 'small danger' : 'small'} disabled={disabled}
-                          onClick={() => (d !== 'revoke' || window.confirm(`Mark access for ${i.email || 'this person'} to be revoked?`)) && act(() => rpc('accounting', 'sod_sign_review_item', { p_item: i.id, p_decision: d, p_note: notes[i.id] || null }), 'Signed off')}>
+                          onClick={async () => (d !== 'revoke' || (await confirmDialog(`Mark access for ${i.email || 'this person'} to be revoked?`))) && act(() => rpc('accounting', 'sod_sign_review_item', { p_item: i.id, p_decision: d, p_note: notes[i.id] || null }), 'Signed off')}>
                           {d === 'keep' ? 'Keep' : d === 'change' ? 'Needs change' : 'Revoke'}
                         </button>
                       ))}

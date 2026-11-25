@@ -15,6 +15,7 @@ import { api } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 import ss from '@/styles/social.module.css';
 import Segmented from '@/components/ui/Segmented';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function SocialAccounts() {
   return <AppShell><Accounts /></AppShell>;
@@ -118,7 +119,7 @@ function Accounts() {
                           account.is_active ? 'Account turned off' : 'Account turned on')}>
                           {account.is_active ? 'Turn off' : 'Turn on'}
                         </button>
-                        <button className="small ghost danger" disabled={busy} aria-label={`Delete ${account.handle}`} onClick={() => window.confirm(`Remove ${account.handle} from the list? This can’t be undone.`) && act(() => api.delete(`/api/social-media/accounts/${account.id}`), 'Account removed')}>Delete</button>
+                        <button className="small ghost danger" disabled={busy} aria-label={`Delete ${account.handle}`} onClick={async () => (await confirmDialog(`Remove ${account.handle} from the list? This can’t be undone.`)) && act(() => api.delete(`/api/social-media/accounts/${account.id}`), 'Account removed')}>Delete</button>
                       </div>
                     )}
                   </td>

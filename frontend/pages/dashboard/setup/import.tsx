@@ -7,6 +7,7 @@ import { api, today } from '@/lib/api';
 import { DATE_FORMATS, downloadCsv, guessDateFormat, parseCsv, parseStatementDate } from '@/lib/csv';
 import { rows as readRows, rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Moving in from another system: AI reads the first rows of an export and suggests the mapping, the person checks
 // it, then the database checks everything and imports in batches that can be undone. Simple lists can also go
@@ -287,7 +288,7 @@ function Migration() {
   });
 
   const undo = (b: Batch) => run(async () => {
-    if (!window.confirm(`Undo the import of ${b.file_name}? Everything it created is removed (invoices and bills are voided and journal entries reversed). This only works if nothing it created has been used since.`)) return;
+    if (!(await confirmDialog(`Undo the import of ${b.file_name}? Everything it created is removed (invoices and bills are voided and journal entries reversed). This only works if nothing it created has been used since.`))) return;
     try {
       const r = await rpc<{ removed: number; deactivated: number }>('accounting', 'migration_rollback', { p_batch: b.id });
       toast.success('Import undone', { detail: r.deactivated ? `${r.deactivated} records are still linked to voided opening items, so they were hidden instead.` : undefined });

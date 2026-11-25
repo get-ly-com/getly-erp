@@ -13,6 +13,7 @@ import { api, formatDate, money } from '@/lib/api';
 import { currentTenantId, rpc } from '@/lib/db';
 import { getSupabase } from '@/lib/supabase';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Bill inbox: drop in supplier bills (PDF or photo), let AI read them, check side by side, then create the bill.
 export default function BillInbox() {
@@ -67,7 +68,7 @@ function WhatsAppSenders() {
     catch (err: any) { toast.error(err.message); }
   });
   const remove = (p: string) => run(async () => {
-    if (!window.confirm(`Unlink +${p}? Bills sent from it will no longer arrive here.`)) return;
+    if (!(await confirmDialog(`Unlink +${p}? Bills sent from it will no longer arrive here.`))) return;
     try { await rpc('accounting', 'bill_capture_whatsapp_remove', { p_phone: p }); await load(); } catch (err: any) { toast.error(err.message); }
   });
   return (
@@ -159,7 +160,7 @@ function Inbox() {
   });
 
   const newToken = () => run(async () => {
-    if (token && !window.confirm('Make a new inbox address? The old one will stop working.')) return;
+    if (token && !(await confirmDialog('Make a new inbox address? The old one will stop working.'))) return;
     try {
       const d = await rpc<{ token: string }>('accounting', 'bill_capture_new_token');
       setToken(d.token);
@@ -345,7 +346,7 @@ function Review({ id, onClose, onExtract }: { id: string; onClose: () => void; o
     }
     if (!lines.length) { setError('Add at least one line with an amount.'); return; }
     if (lines.some((l) => !l.account_id)) { setError('Choose an expense account for every line (or a default account).'); return; }
-    if (d?.duplicate && !window.confirm(`${d.duplicate.reason} Create it anyway?`)) return;
+    if (d?.duplicate && !(await confirmDialog(`${d.duplicate.reason} Create it anyway?`))) return;
     try {
       // Saves the reviewed fields first, so the inbox keeps what was sent
       await rpc('accounting', 'bill_capture_update', { p_capture: id, p_fields: fields, p_vendor: vendorId, p_po: poId || null, p_account: accountId || null });
@@ -376,7 +377,7 @@ function Review({ id, onClose, onExtract }: { id: string; onClose: () => void; o
     setError('');
     const total = n(fields.total) ?? (fields.lines.reduce((s, l) => s + (n(l.amount) || 0) + (n(l.tax) || 0), 0) || null);
     if (!total || total <= 0) { setError('Enter the total first.'); return; }
-    if (d?.duplicate && !window.confirm(`${d.duplicate.reason} Create it anyway?`)) return;
+    if (d?.duplicate && !(await confirmDialog(`${d.duplicate.reason} Create it anyway?`))) return;
     try {
       await rpc('accounting', 'bill_capture_update', { p_capture: id, p_fields: fields, p_vendor: vendorId || null, p_po: null, p_account: accountId || null });
       const desc = [fields.vendor_name, fields.bill_number && `#${fields.bill_number}`, fields.currency].filter(Boolean).join(' ');

@@ -14,6 +14,7 @@ import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Fishing and aquaculture: vessel trips with catch by species and crew shares; ponds and cages with
 // stocking, feed, deaths, growth samples, feed conversion and harvest into stock at cost per kg.
@@ -212,7 +213,7 @@ function TripDetail({ trip, canPost, onClose, onChanged }: { trip: any; canPost:
   }); };
   const remove = (kind: string, id: string) => run(async () => { try { await rpc('projects', 'fish_line_remove', { p_kind: kind, p_id: id }); await onChanged(); } catch (err: any) { toast.error(err.message); } });
   const settle = () => run(async () => {
-    if (!window.confirm(`Settle this trip? ${money(trip.crew_pool)} is posted to the books as crew wages owed, and the trip is locked.`)) return;
+    if (!(await confirmDialog(`Settle this trip? ${money(trip.crew_pool)} is posted to the books as crew wages owed, and the trip is locked.`))) return;
     try { await rpc('projects', 'fish_trip_settle', { p_trip: trip.id }); toast.success('Trip settled'); await onChanged(); } catch (err: any) { toast.error(err.message); }
   });
   return (
@@ -387,7 +388,7 @@ function BatchDetail({ batch, items, canPost, onClose, onChanged }: { batch: any
   const removeLog = (id: string) => run(async () => { try { await rpc('projects', 'aqua_log_remove', { p_log: id }); await onChanged(); } catch (err: any) { toast.error(err.message); } });
   const harvest = (e: FormEvent) => { e.preventDefault(); run(async () => {
     const whole = Math.round(Number(h.form.kg));
-    if (!window.confirm(`Harvest ${whole} kg into stock at about ${money(num(batch.total_cost) / whole)}/kg? This posts ${money(batch.total_cost)} into inventory and closes the batch.`)) return;
+    if (!(await confirmDialog(`Harvest ${whole} kg into stock at about ${money(num(batch.total_cost) / whole)}/kg? This posts ${money(batch.total_cost)} into inventory and closes the batch.`))) return;
     try { await rpc('projects', 'aqua_harvest', { p_batch: batch.id, p_kg: Number(h.form.kg), p_item: h.form.item, p_date: h.form.date }); toast.success('Harvest received into stock'); await onChanged(); } catch (err: any) { toast.error(err.message); }
   }); };
   const lost = () => run(async () => {

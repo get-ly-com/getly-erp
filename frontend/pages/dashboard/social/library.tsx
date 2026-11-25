@@ -10,6 +10,7 @@ import { toast } from '@/components/Toast';
 import { api } from '@/lib/api';
 import ss from '@/styles/social.module.css';
 import Segmented from '@/components/ui/Segmented';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function SocialLibrary() {
   return <AppShell><Library /></AppShell>;
@@ -46,7 +47,7 @@ function Library() {
   }, []);
 
   const remove = async (row: Snippet) => {
-    if (!window.confirm(`Delete “${row.name}” from the library? Posts that already use it keep their text.`)) return;
+    if (!(await confirmDialog(`Delete “${row.name}” from the library? Posts that already use it keep their text.`))) return;
     setRemoving(row.id || '');
     try {
       await api.delete(`/api/social-media/snippets/${row.id}`);

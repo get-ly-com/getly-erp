@@ -10,6 +10,7 @@ import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Intangibles() {
   return <AppShell><IntangiblesApp /></AppShell>;
@@ -99,10 +100,10 @@ function IntangiblesApp() {
     }
   });
 
-  const saveAction = (event: FormEvent) => {
+  const saveAction = async (event: FormEvent) => {
     event.preventDefault();
     if (!action) return;
-    if (action.kind === 'dispose' && !window.confirm(`Dispose of ${action.a.name}? This posts the gain or loss to your books.`)) return;
+    if (action.kind === 'dispose' && !(await confirmDialog(`Dispose of ${action.a.name}? This posts the gain or loss to your books.`))) return;
     return run(async () => {
       try {
         if (action.kind === 'test') {
@@ -123,7 +124,7 @@ function IntangiblesApp() {
   };
 
   const remove = (a: Intangible) => run(async () => {
-    if (!window.confirm(`Delete ${a.name}? This can't be undone.`)) return;
+    if (!(await confirmDialog(`Delete ${a.name}? This can't be undone.`))) return;
     try {
       await rpc('accounting', 'delete_intangible', { p_id: a.id });
       toast.success('Deleted');

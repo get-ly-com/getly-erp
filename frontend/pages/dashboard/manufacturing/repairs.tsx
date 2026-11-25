@@ -15,6 +15,7 @@ import { api, formatDate, money, today } from '@/lib/api';
 import { rows, rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/manufacturing.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function ManufacturingRepairs() {
   return <AppShell><RepairsApp /></AppShell>;
@@ -95,8 +96,8 @@ function RepairsApp() {
   const clear = () => { setShow('open'); setSearch(''); };
 
   const act = (r: any, action: string) => run(async () => {
-    if (action === 'cancel' && !window.confirm(`Cancel ${ref('RO', r.number)}?`)) return;
-    if (action === 'finish' && linesOf(r.id).some((l) => l.kind === 'part') && !window.confirm('The parts on this repair will be taken out of stock. Continue?')) return;
+    if (action === 'cancel' && !(await confirmDialog(`Cancel ${ref('RO', r.number)}?`))) return;
+    if (action === 'finish' && linesOf(r.id).some((l) => l.kind === 'part') && !(await confirmDialog('The parts on this repair will be taken out of stock. Continue?'))) return;
     try {
       const out = await rpc<any>('mfg', 'repair_action', { p_id: r.id, p_action: action });
       toast.success(DONE_WORDS[action], {

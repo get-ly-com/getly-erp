@@ -10,6 +10,7 @@ import Modal from '@/components/Modal';
 import { api } from '@/lib/api';
 import { toast } from '@/components/Toast';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Inbound() {
   return <AppShell><InboundApp /></AppShell>;
@@ -79,16 +80,16 @@ function InboundApp() {
     setEditing(null);
   });
 
-  const newAddress = (hook: Hook) => {
-    if (!window.confirm(`Make a new address for ${hook.name}? The old one stops working straight away.`)) return;
+  const newAddress = async (hook: Hook) => {
+    if (!(await confirmDialog(`Make a new address for ${hook.name}? The old one stops working straight away.`))) return;
     run(async () => {
       const result = await api.post(`/api/integration/inbound/${hook.id}/token`, {});
       setAddress({ name: hook.name, url: addressFor(result.token) });
     });
   };
 
-  const remove = (hook: Hook) => {
-    if (!window.confirm(`Delete ${hook.name}? Anything posting to it gets "not found" from now on. Leads it already added stay.`)) return;
+  const remove = async (hook: Hook) => {
+    if (!(await confirmDialog(`Delete ${hook.name}? Anything posting to it gets "not found" from now on. Leads it already added stay.`))) return;
     run(() => api.delete(`/api/integration/inbound/${hook.id}`), `${hook.name} deleted`);
   };
 

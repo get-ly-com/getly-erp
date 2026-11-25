@@ -12,6 +12,7 @@ import { toast } from '@/components/Toast';
 import { money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Segments() {
   return <AppShell><SegmentsApp /></AppShell>;
@@ -63,7 +64,7 @@ function SegmentsApp() {
   };
 
   const remove = (s: Segment) => run(async () => {
-    if (!window.confirm(`Delete the segment ${s.name}? Its cost centres become unallocated.`)) return;
+    if (!(await confirmDialog(`Delete the segment ${s.name}? Its cost centres become unallocated.`))) return;
     try {
       await rpc('accounting', 'delete_segment', { p_segment: s.id });
       toast.success('Segment deleted');

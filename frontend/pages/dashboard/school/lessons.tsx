@@ -10,6 +10,7 @@ import { formatDate, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import st from '@/styles/school.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Lesson plans: a plan for each lesson with objectives, activities, resources, how learning is checked and homework.
 // The week view lines plans up with the class timetable so lessons without a plan stand out.
@@ -78,7 +79,7 @@ function LessonsApp() {
   };
 
   const remove = () => form?.id && run(async () => {
-    if (!window.confirm(`Delete the plan "${form.title}"?`)) return;
+    if (!(await confirmDialog(`Delete the plan "${form.title}"?`))) return;
     try { await rpc('learning', 'school_lesson_plan_delete', { p_id: form.id }); toast.success('Plan deleted'); setForm(null); await load(); }
     catch (err: any) { toast.error('Could not delete', { detail: err.message }); }
   });

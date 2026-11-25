@@ -13,6 +13,7 @@ import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function LettersOfCredit() {
   return <AppShell><LcApp /></AppShell>;
@@ -30,7 +31,7 @@ function LcApp() {
   const [search, setSearch] = useState('');
   const [show, setShow] = useState<'open' | 'expiring' | 'closed' | 'all'>('open');
   const act = async (fn: string, params: Record<string, unknown>, done: string, ask?: string) => {
-    if (ask && !window.confirm(ask)) return;
+    if (ask && !(await confirmDialog(ask))) return;
     setWorking(true);
     try {
       await inv(fn, params);

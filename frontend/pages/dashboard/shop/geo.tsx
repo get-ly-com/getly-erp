@@ -8,6 +8,7 @@ import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/shop.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Shop > Geo rules (1550): by the visitor's country (from their internet address), hide products, show a
 // message, or send them to another site, such as your shop for their country.
@@ -49,7 +50,7 @@ function GeoApp() {
     });
   };
   const remove = (r: Rule) => run(async () => {
-    if (!window.confirm(`Delete the rule “${r.name}”?`)) return;
+    if (!(await confirmDialog(`Delete the rule “${r.name}”?`))) return;
     try { await rpc('commerce', 'geo_rule_delete', { p_id: r.id }); load(); } catch (err: any) { toast.error('Not deleted', { detail: err.message }); }
   });
   const edit = (r: Rule) => { setForm({ id: r.id, name: r.name, countries: r.countries.join(', '), mode: r.mode, action: r.action, item_ids: r.item_ids, message: r.message || '', redirect_url: r.redirect_url || '', active: r.active }); setEditing(true); };

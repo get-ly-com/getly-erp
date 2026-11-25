@@ -21,6 +21,7 @@ import useSubmit from '@/lib/useSubmit';
 import { whatsappLink, whatsappNumber } from '@/lib/whatsapp';
 import styles from '@/styles/crm.module.css';
 import ErrorNotice from '@/components/ErrorNotice';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Contact() {
   return <AppShell><ContactApp /></AppShell>;
@@ -54,7 +55,7 @@ function ContactApp() {
 
   const { busy, run: once } = useSubmit();
   const remove = () => once(async () => {
-    if (!window.confirm(`Delete ${contact.name}? Their deals and timeline stay.`)) return;
+    if (!(await confirmDialog(`Delete ${contact.name}? Their deals and timeline stay.`))) return;
     try {
       await api.delete(`/api/crm/contacts/${id}`);
       toast.success('Contact deleted', { detail: contact.name });

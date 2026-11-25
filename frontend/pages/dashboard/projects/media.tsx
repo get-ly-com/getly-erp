@@ -16,6 +16,7 @@ import { parseCsv } from '@/lib/csv';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Media, publishing and film: production budgets, rights and licences, royalties and ad bookings.
 export default function Media() {
@@ -78,7 +79,7 @@ function Productions() {
   }, []);
   const { run } = useSubmit();
   const removeCost = (id: string) => run(async () => {
-    if (!window.confirm('Remove this cost?')) return;
+    if (!(await confirmDialog('Remove this cost?'))) return;
     try { await rpc('projects', 'media_cost_remove', { p_cost: id }); toast.success('Cost removed'); await load(); } catch (err: any) { toast.error(err.message); }
   });
 
@@ -254,7 +255,7 @@ function Rights() {
   const shown = (list || []).filter((r) => (show === 'all' || r.direction === show) && (!words || `${r.title} ${r.party} ${r.territory} ${r.media || ''}`.toLowerCase().includes(words)));
   const clear = () => { setShow('all'); setSearch(''); };
   const invoice = (r: any) => run(async () => {
-    if (!window.confirm(`Invoice ${r.party} ${money(r.fee)} for ${r.title}? The invoice is sent and posted to your books.`)) return;
+    if (!(await confirmDialog(`Invoice ${r.party} ${money(r.fee)} for ${r.title}? The invoice is sent and posted to your books.`))) return;
     try { await rpc('projects', 'media_right_invoice', { p_id: r.id }); toast.success('Invoice created', { detail: 'Find it under Accounting, Invoices.' }); await load(); } catch (err: any) { toast.error(err.message); }
   });
   return (
@@ -543,7 +544,7 @@ function StatementModal({ contract, onClose, onSaved }: { contract: any; onClose
   const { busy, run } = useSubmit();
   useEffect(() => { rpc('projects', 'media_royalty_preview', { p_contract: contract.id, p_through: through }).then(setPreview).catch((err) => toast.error(err.message)); }, [through]);
   const post = () => run(async () => {
-    if (!window.confirm(`Post ${money(preview.payable)} owed to ${contract.payee}? This writes a journal entry to your books.`)) return;
+    if (!(await confirmDialog(`Post ${money(preview.payable)} owed to ${contract.payee}? This writes a journal entry to your books.`))) return;
     try { await rpc('projects', 'media_royalty_post', { p_contract: contract.id, p_through: through }); toast.success('Statement posted'); await onSaved(); onClose(); } catch (err: any) { toast.error(err.message); }
   });
   return (
@@ -575,7 +576,7 @@ function PayModal({ statement, accounts, onClose, onSaved }: { statement: any; a
   const pay = (e: FormEvent) => {
     e.preventDefault();
     run(async () => {
-      if (!window.confirm(`Record ${money(statement.payable)} paid to ${statement.payee}?`)) return;
+      if (!(await confirmDialog(`Record ${money(statement.payable)} paid to ${statement.payee}?`))) return;
       try { await rpc('projects', 'media_royalty_pay', { p_statement: statement.id, p_account: account, p_date: date }); toast.success('Payment recorded'); await onSaved(); onClose(); } catch (err: any) { toast.error(err.message); }
     });
   };
@@ -628,7 +629,7 @@ function Ads() {
   useEffect(() => { load(); }, []);
   const { busy, run } = useSubmit();
   const act = (o: any, fn: string, ask: string, done: string) => run(async () => {
-    if (!window.confirm(ask)) return;
+    if (!(await confirmDialog(ask))) return;
     try { await rpc('projects', fn, { p_io: o.id }); toast.success(done); await load(); } catch (err: any) { toast.error(err.message); }
   });
   const STATUS: Record<string, string> = { booked: 'Booked', invoiced: 'Invoiced', cancelled: 'Cancelled' };

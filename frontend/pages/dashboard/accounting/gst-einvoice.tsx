@@ -11,6 +11,7 @@ import { SUPPLY_TYPES, TRANS_MODES, UNITS } from '@/lib/gstIrp/build';
 import { qrSvgPath } from '@/lib/qr';
 import useSubmit from '@/lib/useSubmit';
 import kit from '@/styles/accounting.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // India GST e-invoicing (supabase-migration-1025): registers B2B, SEZ and export invoices and credit
 // notes with the Invoice Registration Portal (IRP) for an IRN and signed QR code, cancels an IRN within
@@ -105,7 +106,7 @@ function GstEinvoice() {
     } catch (err: any) { toast.error('Not saved', { detail: err.message }); }
   });
   const clearCreds = () => run(async () => {
-    if (!window.confirm(`Remove the saved IRP ${env} API credentials?`)) return;
+    if (!(await confirmDialog(`Remove the saved IRP ${env} API credentials?`))) return;
     try {
       await api.post('/api/gst/credentials', { tenant: await currentTenantId(), environment: env, values: Object.fromEntries(CREDS.map((c) => [c.k, null])) });
       toast.success('Credentials removed'); await load();
@@ -358,7 +359,7 @@ function DocDetail({ d, manager, busy, run, reload }: { d: Doc; manager: boolean
               <option value="1">Duplicate</option><option value="2">Data entry mistake</option><option value="3">Order cancelled</option><option value="4">Other</option></select></label>
             <label>Remark<input value={remark} maxLength={100} onChange={(e) => setRemark(e.target.value)} /></label>
           </div>
-          <div className="row-actions"><button className="danger" disabled={busy} onClick={() => { if (window.confirm(`Cancel the IRN for ${d.number}? This can't be undone.`)) post({ action: 'cancel', reason, remark }, 'IRN cancelled'); }}>Cancel IRN</button></div>
+          <div className="row-actions"><button className="danger" disabled={busy} onClick={async () => { if ((await confirmDialog(`Cancel the IRN for ${d.number}? This can't be undone.`))) post({ action: 'cancel', reason, remark }, 'IRN cancelled'); }}>Cancel IRN</button></div>
         </> : <p className="small muted">{d.ewb_no ? 'An e-way bill was made from this IRN, so it can only be cancelled after the e-way bill is cancelled.' : 'More than 24 hours have passed, so the IRN can’t be cancelled. Issue a credit note instead.'}</p>}
       </>}
     </div>

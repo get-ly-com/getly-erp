@@ -10,6 +10,7 @@ import useSubmit from '@/lib/useSubmit';
 import Segmented from '@/components/ui/Segmented';
 import EInvoiceDownload, { EuSellerForm } from '@/components/EInvoiceDownload';
 import kit from '@/styles/accounting.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // E-invoicing gateway (supabase-migration-119, backend accounting-service/einvoice).
 // ZATCA direct clearance stays on the E-invoicing page; this sends through a certified network.
@@ -98,7 +99,7 @@ function Gateway() {
       await refresh();
     } catch (err: any) { toast.error('Not sent', { detail: err.message }); await refresh(); }
   });
-  const action = (id: string, what: 'retry' | 'refresh' | 'cancel') => (what !== 'cancel' || window.confirm('Cancel this e-invoice submission with the provider?')) && sendTo(`/api/accounting/einvoice/submissions/${id}/${what}`, {},
+  const action = async (id: string, what: 'retry' | 'refresh' | 'cancel') => (what !== 'cancel' || (await confirmDialog('Cancel this e-invoice submission with the provider?'))) && sendTo(`/api/accounting/einvoice/submissions/${id}/${what}`, {},
     what === 'cancel' ? 'Cancelled' : what === 'retry' ? 'Sent again' : 'Status updated');
   const fetchInbound = () => run(async () => {
     try {

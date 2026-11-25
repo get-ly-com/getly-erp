@@ -14,6 +14,7 @@ import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import Stat from '@/components/ui/Stat';
 import sc from '@/styles/scheduler.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Folio() {
   return <AppShell><FolioApp /></AppShell>;
@@ -131,8 +132,8 @@ function FolioApp() {
           ) : <p className="error" role="alert">No {r.room_type} room is free for all these nights. Move another stay, or change this one's dates or type on the Hotel page.</p>}
           {isManager || canEdit ? (
             <div className={sc.phoneTargets} style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-              <button className="small danger" disabled={busy} onClick={() => confirm(`Cancel ${r.guest_name}'s booking?`) && act(() => rpc('scheduler', 'hotel_set_status', { p_id: r.id, p_status: 'cancelled' }), 'Booking cancelled')}>Cancel booking</button>
-              <button className="small danger" disabled={busy} onClick={() => confirm(`Mark ${r.guest_name} as a no-show?`) && act(() => rpc('scheduler', 'hotel_set_status', { p_id: r.id, p_status: 'no_show' }), 'Marked as no-show')}>No-show</button>
+              <button className="small danger" disabled={busy} onClick={async () => (await confirmDialog(`Cancel ${r.guest_name}'s booking?`)) && act(() => rpc('scheduler', 'hotel_set_status', { p_id: r.id, p_status: 'cancelled' }), 'Booking cancelled')}>Cancel booking</button>
+              <button className="small danger" disabled={busy} onClick={async () => (await confirmDialog(`Mark ${r.guest_name} as a no-show?`)) && act(() => rpc('scheduler', 'hotel_set_status', { p_id: r.id, p_status: 'no_show' }), 'Marked as no-show')}>No-show</button>
             </div>
           ) : null}
         </div>
@@ -152,7 +153,7 @@ function FolioApp() {
                 <td style={{ textAlign: 'right' }}>
                   {open && canEdit && (l.kind === 'extra' || isManager) && (
                     <button className="small" disabled={busy} aria-label={`Remove ${l.description}`}
-                      onClick={() => confirm(l.kind === 'room' ? 'Waive this night? It comes off the bill.' : `Remove ${l.description}?`) && act(() => rpc('scheduler', 'hotel_remove_line', { p_line: l.id }), 'Charge removed')}>Remove</button>
+                      onClick={async () => (await confirmDialog(l.kind === 'room' ? 'Waive this night? It comes off the bill.' : `Remove ${l.description}?`)) && act(() => rpc('scheduler', 'hotel_remove_line', { p_line: l.id }), 'Charge removed')}>Remove</button>
                   )}
                 </td>
               </tr>
@@ -185,7 +186,7 @@ function FolioApp() {
                 <td className={sc.num} style={{ textAlign: 'right' }}>{money(p.amount, cur)}</td>
                 <td style={{ textAlign: 'right' }}>
                   {p.ledger_payment_id ? <span className="badge posted">In the books</span> : isManager && ['booked', 'checked_in'].includes(r.status) && (
-                    <button className="small danger" disabled={busy} aria-label={`Remove payment of ${money(p.amount, cur)}`} onClick={() => confirm('Remove this payment? Only do this if the money was given back or never arrived.') && act(() => rpc('scheduler', 'hotel_remove_payment', { p_payment: p.id }), 'Payment removed')}>Remove</button>
+                    <button className="small danger" disabled={busy} aria-label={`Remove payment of ${money(p.amount, cur)}`} onClick={async () => (await confirmDialog('Remove this payment? Only do this if the money was given back or never arrived.')) && act(() => rpc('scheduler', 'hotel_remove_payment', { p_payment: p.id }), 'Payment removed')}>Remove</button>
                   )}
                 </td>
               </tr>

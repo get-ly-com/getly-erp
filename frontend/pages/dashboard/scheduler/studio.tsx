@@ -13,6 +13,7 @@ import Icon from '@/components/Icon';
 import Stat from '@/components/ui/Stat';
 import { toast } from '@/components/Toast';
 import sc from '@/styles/scheduler.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Fitness and studio: class timetable with capacity and waitlist, memberships and class packs,
 // late-cancel and no-show fees, and staff commission and tips. Every place taken is an ordinary
@@ -141,12 +142,12 @@ function Roster({ cls, members, onClose }: { cls: any; members: any; onClose: ()
   });
   const cancel = (b: any) => run(async () => {
     const late = new Date(info.starts_at).getTime() - Date.now() < info.late_cancel_hours * 3600000;
-    if (!window.confirm(late && info.late_cancel_fee > 0 ? `This is inside the ${info.late_cancel_hours}-hour window: the credit is kept and a ${money(info.late_cancel_fee)} late-cancel fee is invoiced. Cancel ${b.name}?` : `Cancel ${b.name}? Any credit goes back and the first person waiting gets the place.`)) return;
+    if (!(await confirmDialog(late && info.late_cancel_fee > 0 ? `This is inside the ${info.late_cancel_hours}-hour window: the credit is kept and a ${money(info.late_cancel_fee)} late-cancel fee is invoiced. Cancel ${b.name}?` : `Cancel ${b.name}? Any credit goes back and the first person waiting gets the place.`))) return;
     const r = await act<any>('scheduler', 'studio_cancel_booking', { p_booking: b.id, p_reason: null }, 'Cancelled');
     if (r) roster.reload();
   });
   const noShow = (b: any) => run(async () => {
-    if (!window.confirm(`Mark ${b.name} as a no-show${info.no_show_fee > 0 ? ` and invoice the ${money(info.no_show_fee)} fee? If they saved a card, it is charged automatically` : ''}?`)) return;
+    if (!(await confirmDialog(`Mark ${b.name} as a no-show${info.no_show_fee > 0 ? ` and invoice the ${money(info.no_show_fee)} fee? If they saved a card, it is charged automatically` : ''}?`))) return;
     if (await act('scheduler', 'studio_no_show', { p_booking: b.id }, 'Marked as no-show')) roster.reload();
   });
   const attended = (b: any) => run(async () => {
@@ -232,7 +233,7 @@ function Members() {
     if (await act('scheduler', 'studio_membership_action', { p_membership: m.id, p_action: kind, p_data: body }, 'Saved')) data.reload();
   });
   const dues = () => run(async () => {
-    if (!window.confirm('Run the dues now? Memberships due today or earlier get a draft invoice and their credits reset; finished freezes, cancellations and expired packs are applied.')) return;
+    if (!(await confirmDialog('Run the dues now? Memberships due today or earlier get a draft invoice and their credits reset; finished freezes, cancellations and expired packs are applied.'))) return;
     const r = await act<any>('scheduler', 'studio_run_dues', { p_date: today() });
     if (r) { window.alert(`${r.renewed} renewed (${money(r.invoiced)} invoiced as drafts), ${r.cancelled} ended, ${r.expired} packs expired, ${r.unfrozen} unfrozen.`); data.reload(); }
   });

@@ -19,6 +19,7 @@ import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import styles from '@/styles/inventory.module.css';
 import abc from '@/styles/abc.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function AbcClassification() {
   return <AppShell><AbcApp /></AppShell>;
@@ -105,7 +106,7 @@ function AbcApp() {
   });
 
   const removeRun = (r: any) => run(async () => {
-    if (!window.confirm(`Delete the snapshot from ${formatDate(r.created_at)}? The classes in it are lost. Manual classes stay.`)) return;
+    if (!(await confirmDialog(`Delete the snapshot from ${formatDate(r.created_at)}? The classes in it are lost. Manual classes stay.`))) return;
     try {
       await rpc('inventory', 'abc_delete_run', { p_run: r.id });
       if (runId === r.id) setRunId(null);

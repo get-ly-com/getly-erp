@@ -8,6 +8,7 @@ import kit from '@/styles/accounting.module.css';
 import { SkeletonTable } from '@/components/Skeleton';
 import { formatDate, money } from '@/lib/api';
 import { rpc } from '@/lib/db';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Capital projects over several years, carrying unspent budget into next year, and transfers between budget lines
 // that go through your approval chain.
@@ -143,7 +144,7 @@ function PlanningApp() {
                 <td>{t.can_decide && <span className="row" style={{ gap: 6 }}>
                   <button className="small" onClick={() => act(() => rpc('accounting', 'ps_transfer_decide', { p_id: t.id, p_approve: true, p_note: null }), 'Approved')}>Approve</button>
                   <button className="small" onClick={() => { const n = window.prompt('Why turn it down?'); if (n) act(() => rpc('accounting', 'ps_transfer_decide', { p_id: t.id, p_approve: false, p_note: n }), 'Turned down'); }}>Turn down</button></span>}
-                  {t.status === 'pending' && t.requested_by === data.me && <button className="small" onClick={() => window.confirm(`Withdraw transfer ${t.number}?`) && act(() => rpc('accounting', 'ps_transfer_decide', { p_id: t.id, p_approve: false, p_note: null }), 'Withdrawn')}>Withdraw</button>}</td></tr>
+                  {t.status === 'pending' && t.requested_by === data.me && <button className="small" onClick={async () => (await confirmDialog(`Withdraw transfer ${t.number}?`)) && act(() => rpc('accounting', 'ps_transfer_decide', { p_id: t.id, p_approve: false, p_note: null }), 'Withdrawn')}>Withdraw</button>}</td></tr>
             ))}</tbody></table>
           {data.transfers.length === 0 && <p className="muted">No transfers yet.</p>}
         </div>

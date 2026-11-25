@@ -9,6 +9,7 @@ import { toast } from '@/components/Toast';
 import { CRM_SAVED, api, formatDate, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 import styles from '@/styles/crm.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 const KINDS = [
   { id: 'note', name: 'Note' },
@@ -212,7 +213,7 @@ function Entry({ item, run, onFinish, onReopen }: {
         {open && <button className="small" onClick={() => onFinish(item)}><Icon name="check" size={14} />Done</button>}
         {item.done_at && item.due_on && item.kind !== 'note' && <button className="small ghost" onClick={() => onReopen(item)}>Reopen</button>}
         <button className="ghost icon-button" aria-label={`Delete ${item.subject}`} title="Delete"
-          onClick={() => window.confirm('Delete this entry?') && run(() => api.delete(`/api/crm/activities/${item.id}`), 'Deleted')}>
+          onClick={async () => (await confirmDialog('Delete this entry?')) && run(() => api.delete(`/api/crm/activities/${item.id}`), 'Deleted')}>
           <Icon name="x" size={14} />
         </button>
       </div>

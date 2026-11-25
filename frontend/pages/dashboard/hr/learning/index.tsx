@@ -14,6 +14,7 @@ import { rpc } from '@/lib/db';
 import { COMPLIANCE, TRAINING_STATES } from '@/lib/people';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/people.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Learning() {
   return <AppShell><LearningApp /></AppShell>;
@@ -203,7 +204,7 @@ function Compliance({ onChanged }: { onChanged: () => void }) {
   const giveMissing = (course: any) => run(async () => {
     const missing = data.people.filter((row: any) => ['missing', 'expired'].includes(row.cells?.[course.id]?.state) && !row.cells?.[course.id]?.assignment_id);
     if (!missing.length) return;
-    if (!window.confirm(`Give ${course.title} to ${missing.length} ${missing.length === 1 ? 'person' : 'people'} who don't have it?`)) return;
+    if (!(await confirmDialog(`Give ${course.title} to ${missing.length} ${missing.length === 1 ? 'person' : 'people'} who don't have it?`))) return;
     try {
       const result = await rpc('learning', 'assign', { p_course: course.id, p_data: { employee_ids: missing.map((row: any) => row.employee_id) } });
       toast.success(`Given to ${result.added} ${result.added === 1 ? 'person' : 'people'}`, { detail: `Due ${formatDate(result.due_date)}.` });

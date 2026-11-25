@@ -9,6 +9,7 @@ import { formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import st from '@/styles/school.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // End of year: move every class up to its next class in one go, graduate the final year, and handle the
 // exceptions (repeat the year, leave, or a different class). Preview first; every run is recorded and the latest can be undone.
@@ -64,7 +65,7 @@ function PromotionApp() {
   const apply = () => run(async () => {
     if (!preview) return;
     const c = preview.counts;
-    if (!window.confirm(`Confirm the end of year: ${c.promote} move up, ${c.repeat} repeat, ${c.graduate} graduate, ${c.leave} leave. Students change class now. You can undo this run afterwards.`)) return;
+    if (!(await confirmDialog(`Confirm the end of year: ${c.promote} move up, ${c.repeat} repeat, ${c.graduate} graduate, ${c.leave} leave. Students change class now. You can undo this run afterwards.`))) return;
     try {
       const r = await rpc<{ promoted: number; repeated: number; graduated: number; left: number }>('learning', 'school_promotion_apply', { p_plan: plan(), p_confirm: true });
       toast.success('End of year done', { detail: `${r.promoted} moved up, ${r.repeated} repeating, ${r.graduated} graduated, ${r.left} left.` });
@@ -74,7 +75,7 @@ function PromotionApp() {
   });
 
   const undo = (r: Run) => run(async () => {
-    if (!window.confirm('Undo this run? Students go back to the classes they were in before it, and its graduates and leavers are taken off the list.')) return;
+    if (!(await confirmDialog('Undo this run? Students go back to the classes they were in before it, and its graduates and leavers are taken off the list.'))) return;
     try { const x = await rpc<{ restored: number }>('learning', 'school_promotion_undo', { p_run: r.id }); toast.success('Run undone', { detail: `${x.restored} class places restored.` }); await load(); }
     catch (err: any) { toast.error('Could not undo', { detail: err.message }); }
   });

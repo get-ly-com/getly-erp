@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Icon from '@/components/Icon';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Team chat huddles: a quick video/voice call in a Jitsi room (meet.jit.si, as meetings use).
 // Starting one posts "Huddle started — join" in the conversation; the card under that message shows
@@ -65,7 +66,7 @@ export function useHuddles(channelId: string, me: string) {
     try { merge(await rpc('discuss', 'huddle_ping', { p_huddle: h.id, p_here: false })); } catch { /* ignore */ }
   };
   const end = async (h: Huddle) => {
-    if (!window.confirm('End this huddle for everyone? People still in the call are told it ended.')) return;
+    if (!(await confirmDialog('End this huddle for everyone? People still in the call are told it ended.'))) return;
     try {
       merge(await rpc('discuss', 'end_huddle', { p_huddle: h.id }));
       setJoined(null);

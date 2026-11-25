@@ -19,6 +19,7 @@ import { quoteBadge, quoteLabel } from '../quotes';
 import useSubmit from '@/lib/useSubmit';
 import styles from '@/styles/crm.module.css';
 import ErrorNotice from '@/components/ErrorNotice';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Deal() {
   return <AppShell><DealApp /></AppShell>;
@@ -93,7 +94,7 @@ function DealApp() {
   });
 
   const remove = () => once(async () => {
-    if (!window.confirm(`Delete ${deal.title}? This can't be undone.`)) return;
+    if (!(await confirmDialog(`Delete ${deal.title}? This can't be undone.`))) return;
     try {
       await api.delete(`/api/crm/deals/${id}`);
       toast.success('Deal deleted', { detail: deal.title });

@@ -11,6 +11,7 @@ import { rpc } from '@/lib/db';
 import { money } from '@/lib/planning';
 import useSubmit from '@/lib/useSubmit';
 import f from '@/styles/frameworks.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Consulting toolkit (migrations 977, 977k): 49 consulting frameworks in six families, each started from the company's own books by fixed rules
 // (analytics.framework -> suggestions), kept and extended by people (intelligence.framework_items). No AI, no outside data.
@@ -136,7 +137,7 @@ function Toolkit() {
     catch (err: any) { toast.error('Not saved', { detail: err.message }); }
   });
   const remove = (id: string) => busy.run(async () => {
-    if (!window.confirm('Remove this item and anything under it?')) return;
+    if (!(await confirmDialog('Remove this item and anything under it?'))) return;
     try { await rpc('analytics', 'framework_item_delete', { p_id: id }); toast.success('Removed'); setDraft(null); reload(); }
     catch (err: any) { toast.error('Not removed', { detail: err.message }); }
   });

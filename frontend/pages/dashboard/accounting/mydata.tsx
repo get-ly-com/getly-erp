@@ -9,6 +9,7 @@ import { api, formatDate, money } from '@/lib/api';
 import { currentTenantId, rpc } from '@/lib/db';
 import { qrSvgPath } from '@/lib/qr';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Greece AADE myDATA, sent straight to AADE (migration 1116, pages/api/einvoice/mydata.ts). The myDATA user name and
 // subscription key go to the server and on into Vault; this screen only sees whether each is set.
@@ -169,7 +170,7 @@ function Screen() {
                   <td>{STATUS[x.status] || x.status}{x.errors?.length ? <div className="error small">{x.errors.map((e) => `${e.code}: ${e.message || ''}`).join(' · ')}</div> : null}</td>
                   <td className="small">{x.official_id || '—'}</td>
                   <td>{x.qr && <Qr text={x.qr} />}</td>
-                  <td>{x.status === 'valid' && canManage && <button className="small" disabled={busy} onClick={() => { if (window.confirm(`Cancel ${x.number} in myDATA? This can't be undone.`)) act('cancel', { submission_id: x.id }); }}>Cancel</button>}</td>
+                  <td>{x.status === 'valid' && canManage && <button className="small" disabled={busy} onClick={async () => { if ((await confirmDialog(`Cancel ${x.number} in myDATA? This can't be undone.`))) act('cancel', { submission_id: x.id }); }}>Cancel</button>}</td>
                 </tr>
               ))}
             </tbody>

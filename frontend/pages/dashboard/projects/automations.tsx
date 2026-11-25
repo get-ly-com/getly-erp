@@ -9,6 +9,7 @@ import { toast } from '@/components/Toast';
 import { formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Task automation rules (migration 920): when something happens to a task, do up to five things.
 // Same design as the CRM automations (crm.save_automation), applied to project tasks.
@@ -79,8 +80,8 @@ function AutomationsApp() {
       await load();
     } catch (err: any) { toast.error(err.message); }
   });
-  const remove = (rule: any) => {
-    if (!window.confirm(`Delete the rule "${rule.name}"? Tasks it already changed stay as they are.`)) return;
+  const remove = async (rule: any) => {
+    if (!(await confirmDialog(`Delete the rule "${rule.name}"? Tasks it already changed stay as they are.`))) return;
     run(async () => {
       try { await rpc('projects', 'task_rule_delete', { p_id: rule.id }); toast.success('Rule deleted'); await load(); } catch (err: any) { toast.error(err.message); }
     });

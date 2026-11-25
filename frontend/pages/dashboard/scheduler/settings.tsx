@@ -8,6 +8,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import useSubmit from '@/lib/useSubmit';
 import Icon from '@/components/Icon';
 import s from '@/styles/scheduler.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Settings() {
   return <AppShell><SettingsApp /></AppShell>;
@@ -65,7 +66,7 @@ function SettingsApp() {
   };
 
   const newLink = () => run(async () => {
-    if (!window.confirm('Make a new booking link? The old link will stop working.')) return;
+    if (!(await confirmDialog('Make a new booking link? The old link will stop working.'))) return;
     try {
       const { booking_key } = await api.post('/api/scheduler/settings/new-key', {});
       setForm({ ...form, booking_key });
@@ -169,7 +170,7 @@ function CalendarFeed({ canEdit, onNotice, onError }: {
 
   const { busy, run: once } = useSubmit();
   const make = () => once(async () => {
-    if (token && !window.confirm('Make a new link? Calendars using the old link will stop updating.')) return;
+    if (token && !(await confirmDialog('Make a new link? Calendars using the old link will stop updating.'))) return;
     try {
       const result = await api.post('/api/scheduler/feed', {});
       setToken(result.token);
@@ -180,7 +181,7 @@ function CalendarFeed({ canEdit, onNotice, onError }: {
   });
 
   const stop = () => once(async () => {
-    if (!window.confirm('Turn off your calendar link? Calendars using it will stop updating.')) return;
+    if (!(await confirmDialog('Turn off your calendar link? Calendars using it will stop updating.'))) return;
     try {
       await api.delete('/api/scheduler/feed');
       setToken(null);
@@ -294,7 +295,7 @@ function BusyCalendar({ canEdit, onNotice, onError }: {
   });
 
   const remove = () => once(async () => {
-    if (!window.confirm('Stop blocking your busy times? Your calendar address will be deleted from get-ly.')) return;
+    if (!(await confirmDialog('Stop blocking your busy times? Your calendar address will be deleted from get-ly.'))) return;
     try {
       show(await api.delete('/api/scheduler/busy-feed'));
       onNotice('Removed. Your own calendar no longer blocks times.');

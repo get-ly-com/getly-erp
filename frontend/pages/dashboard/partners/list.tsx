@@ -13,6 +13,7 @@ import { RegisterForm } from '@/components/PartnersForms';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/partners.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function PartnersList() {
   return <AppShell><PartnersApp /></AppShell>;
@@ -48,7 +49,7 @@ function PartnersApp() {
   const clear = () => { setStatus('all'); setSearch(''); };
 
   const removeTier = (row: any) => run(async () => {
-    if (!window.confirm(`Delete the ${row.name} tier?`)) return;
+    if (!(await confirmDialog(`Delete the ${row.name} tier?`))) return;
     try {
       await rpc('market', 'delete_tier', { p_tier: row.id });
       toast.success('Tier deleted');
@@ -172,7 +173,7 @@ function PartnersApp() {
                   <div className={s.rowMain}><strong>{r.item}</strong><span className={s.sub}>{r.who}</span></div>
                   <div className={s.actions}>
                     <span className={s.num}>{pct(r.commission_pct)}</span>
-                    {canEdit && <button className="small ghost" onClick={() => window.confirm(`Remove the ${pct(r.commission_pct)} rate on ${r.item} for ${r.who}?`) && removeRate(r)} aria-label={`Remove the rate on ${r.item} for ${r.who}`}>Remove</button>}
+                    {canEdit && <button className="small ghost" onClick={async () => (await confirmDialog(`Remove the ${pct(r.commission_pct)} rate on ${r.item} for ${r.who}?`)) && removeRate(r)} aria-label={`Remove the rate on ${r.item} for ${r.who}`}>Remove</button>}
                   </div>
                 </div>
               ))}
@@ -359,7 +360,7 @@ function PortalLink({ partner, canEdit, onClose, onSaved }: { partner: any; canE
     }
   };
   const renew = () => run(async () => {
-    if (!window.confirm('Make a new link? The old one stops working straight away.')) return;
+    if (!(await confirmDialog('Make a new link? The old one stops working straight away.'))) return;
     try {
       const fresh = await rpc<string>('market', 'new_portal_link', { p_partner: partner.id });
       setToken(fresh);

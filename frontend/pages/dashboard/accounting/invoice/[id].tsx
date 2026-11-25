@@ -19,6 +19,7 @@ import { rpc } from '@/lib/db';
 import { qrSvgPath } from '@/lib/qr';
 import useSubmit from '@/lib/useSubmit';
 import docStyles from '@/styles/document.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Invoice() {
   return <AppShell><InvoiceDocument /></AppShell>;
@@ -93,7 +94,7 @@ function InvoiceDocument() {
   const { busy, run: once } = useSubmit();
   // One action at a time, so a double click cannot repeat it
   const run = (question: string, action: () => Promise<unknown>, title: string, detail?: string) => once(async () => {
-    if (!window.confirm(question)) return;
+    if (!(await confirmDialog(question))) return;
     try {
       await action();
       await load();

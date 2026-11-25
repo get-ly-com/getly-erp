@@ -10,6 +10,7 @@ import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function TaxEngine() {
   return <AppShell><Engine /></AppShell>;
@@ -224,7 +225,7 @@ function useSave(onSaved: () => void) {
     }
   });
   const remove = (kind: string, id: string) => run(async () => {
-    if (!window.confirm(`Remove this ${kind}? This can't be undone.`)) return;
+    if (!(await confirmDialog(`Remove this ${kind}? This can't be undone.`))) return;
     try {
       await rpc('accounting', 'tax_engine_delete', { p_kind: kind, p_id: id });
       toast.success('Removed');

@@ -9,6 +9,7 @@ import Skeleton, { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, formatDate, setBaseCurrency, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Currencies() {
   return <AppShell><CurrenciesApp /></AppShell>;
@@ -99,7 +100,7 @@ function CurrenciesApp() {
             <div className="report-filters">
               <label>Currency code<input maxLength={3} value={base} onChange={(e) => setBase(e.target.value.toUpperCase())} /></label>
             </div>
-            <div className="form-actions"><button disabled={busy} onClick={() => window.confirm(`Keep your books in ${base.toUpperCase()}? It can't be changed once anything is recorded.`) && saveBase()}>Set base currency</button></div>
+            <div className="form-actions"><button disabled={busy} onClick={async () => (await confirmDialog(`Keep your books in ${base.toUpperCase()}? It can't be changed once anything is recorded.`)) && saveBase()}>Set base currency</button></div>
           </>
         )}
       </div>

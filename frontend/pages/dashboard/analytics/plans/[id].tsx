@@ -18,6 +18,7 @@ import {
 } from '@/lib/planning';
 import useSubmit from '@/lib/useSubmit';
 import p from '@/styles/planning.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function PlanPage() {
   return <AppShell><Plan /></AppShell>;
@@ -200,7 +201,7 @@ function Plan() {
                   {editable && (
                     <div className="row-actions" style={{ marginTop: 4 }}>
                       <button className="small ghost" onClick={() => setDriver({ ...d })}>Edit</button>
-                      <button className="small ghost" disabled={busy.busy} onClick={() => { if (window.confirm(`Remove the driver “${d.name}”? Its amounts leave the plan.`)) act('The driver wasn’t removed', () => rpc('planning', 'delete_driver', { p_version: v.id, p_driver: d.id }), 'Driver removed'); }}>Remove</button>
+                      <button className="small ghost" disabled={busy.busy} onClick={async () => { if ((await confirmDialog(`Remove the driver “${d.name}”? Its amounts leave the plan.`))) act('The driver wasn’t removed', () => rpc('planning', 'delete_driver', { p_version: v.id, p_driver: d.id }), 'Driver removed'); }}>Remove</button>
                     </div>
                   )}
                 </div>
@@ -264,7 +265,7 @@ function Plan() {
                     {editable && (
                       <td className="row-actions">
                         {!h.employee_id && <button className="small ghost" onClick={() => setHire({ ...h })}>Edit</button>}
-                        <button className="small ghost" disabled={busy.busy} onClick={() => { if (window.confirm(`Remove “${h.title}” from the headcount plan?`)) act('Not removed', () => rpc('planning', 'delete_headcount', { p_version: v.id, p_row: h.id }), 'Removed'); }}>Remove</button>
+                        <button className="small ghost" disabled={busy.busy} onClick={async () => { if ((await confirmDialog(`Remove “${h.title}” from the headcount plan?`))) act('Not removed', () => rpc('planning', 'delete_headcount', { p_version: v.id, p_row: h.id }), 'Removed'); }}>Remove</button>
                       </td>
                     )}
                   </tr>
@@ -278,8 +279,8 @@ function Plan() {
 
       {canEdit && (draft || v.status === 'submitted') && (
         <p className="small" style={{ margin: 0 }}>
-          <button className="link danger" onClick={() => {
-            if (!window.confirm(`Delete “${v.name}”? Its drivers, months and comments go too.`)) return;
+          <button className="link danger" onClick={async () => {
+            if (!(await confirmDialog(`Delete “${v.name}”? Its drivers, months and comments go too.`))) return;
             busy.run(async () => {
               try { await rpc('planning', 'delete_version', { p_version: v.id }); toast.success('Plan deleted'); router.push('/dashboard/analytics/plans'); }
               catch (err: any) { toast.error('Not deleted', { detail: err.message }); }

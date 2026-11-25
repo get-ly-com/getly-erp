@@ -10,6 +10,7 @@ import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Loans you give out. A product sets the interest method (flat or reducing balance), the rate,
 // the number of repayments and how often they fall due. Paying a loan out moves money from the
@@ -55,8 +56,8 @@ function LoansApp() {
   const saveLoan = (e: FormEvent) => { e.preventDefault(); act(async () => {
     await rpc('accounting', 'create_loan', { p_data: loan }); toast.success('Loan created with its repayment schedule', { detail: 'Pay it out when the money leaves the bank' }); setLoan(null);
   }); };
-  const savePayout = (e: FormEvent) => { e.preventDefault(); if (!payout) return;
-    if (!window.confirm(`Pay out ${money(payout.loan.principal)} to ${payout.loan.borrower}? This posts to your books.`)) return;
+  const savePayout = async (e: FormEvent) => { e.preventDefault(); if (!payout) return;
+    if (!(await confirmDialog(`Pay out ${money(payout.loan.principal)} to ${payout.loan.borrower}? This posts to your books.`))) return;
     act(async () => {
       await rpc('accounting', 'disburse_loan', { p_loan: payout.loan.id, p_date: payout.date, p_cash_account: payout.cash });
       toast.success(`Loan ${payout.loan.number} paid out`, { detail: 'Bank down, Loans Receivable up' }); setPayout(null);

@@ -11,6 +11,7 @@ import EmptyState from '@/components/EmptyState';
 import Stat from '@/components/ui/Stat';
 import { toast } from '@/components/Toast';
 import s from '@/styles/scheduler.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Hours() {
   return <AppShell><HoursApp /></AppShell>;
@@ -148,7 +149,7 @@ function HoursApp() {
                 <td>{nameOf(row.user_id)}</td>
                 <td className={`wrap ${s.hidePhone}`}>{row.note || '—'}</td>
                 <td>{data.can_edit && (data.is_manager || row.user_id === data.me) && (
-                  <div className={`row-actions ${s.phoneTargets}`}><button className="danger" aria-label={`Remove day off on ${dayLabel(row.off_date, true)}`} onClick={() => window.confirm(`Remove the day off on ${dayLabel(row.off_date, true)} for ${nameOf(row.user_id)}? Customers will be able to book that day again.`) && act(() => api.delete(`/api/scheduler/days-off/${row.id}`), 'Day off removed')}>Remove</button></div>
+                  <div className={`row-actions ${s.phoneTargets}`}><button className="danger" aria-label={`Remove day off on ${dayLabel(row.off_date, true)}`} onClick={async () => (await confirmDialog(`Remove the day off on ${dayLabel(row.off_date, true)} for ${nameOf(row.user_id)}? Customers will be able to book that day again.`)) && act(() => api.delete(`/api/scheduler/days-off/${row.id}`), 'Day off removed')}>Remove</button></div>
                 )}</td>
               </tr>
             ))}

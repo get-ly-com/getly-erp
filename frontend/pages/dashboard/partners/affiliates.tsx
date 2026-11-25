@@ -12,6 +12,7 @@ import { formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/partners.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Affiliate links for partners: a link with a code (/api/a/<code>) sets a cookie for the cookie days and records the
 // click. Sales come from the cookie at checkout, the link's coupon, a new subscription for a customer the link brought
@@ -102,7 +103,7 @@ function AffiliatesApp() {
   };
   const remove = (l: LinkRow) => run(async () => {
     const used = l.clicks > 0 || l.sales > 0;
-    if (!window.confirm(used ? `Switch off ${l.name}? It has clicks or sales, so it stays in the list for its history. The link stops working.` : `Delete ${l.name}? It has no clicks yet.`)) return;
+    if (!(await confirmDialog(used ? `Switch off ${l.name}? It has clicks or sales, so it stays in the list for its history. The link stops working.` : `Delete ${l.name}? It has no clicks yet.`))) return;
     try {
       const result: any = await rpc('market', 'affiliate_delete_link', { p_id: l.id });
       toast.success(result.deleted ? 'Link deleted' : 'Link switched off');

@@ -17,6 +17,7 @@ import { rpc } from '@/lib/db';
 import { BlockItem, FORM_FIELDS, FormField, PageBlock, dateTimeText, slugify } from '@/lib/marketing';
 import useSubmit from '@/lib/useSubmit';
 import m from '@/styles/marketing.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function LandingPageEditor() {
   return <AppShell><EditorApp /></AppShell>;
@@ -148,7 +149,7 @@ function EditorApp() {
   });
 
   const remove = () => run(async () => {
-    if (!window.confirm('Delete this page? Its leads stay in the CRM.')) return;
+    if (!(await confirmDialog('Delete this page? Its leads stay in the CRM.'))) return;
     try {
       await rpc('marketing', 'delete_page', { p_id: detail!.page.id });
       toast.info('Page deleted');

@@ -11,6 +11,7 @@ import { rpc } from '@/lib/db';
 import { Advance, useSpend } from '@/lib/spend';
 import useSubmit from '@/lib/useSubmit';
 import k from '@/styles/spend.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function SpendAdvances() {
   return <AppShell><Advances /></AppShell>;
@@ -60,8 +61,8 @@ function Advances() {
     });
   };
 
-  const voidIt = (a: Advance) => {
-    if (!window.confirm(`Void the ${money(a.amount)} advance to ${a.person}? Its ledger entries are reversed.`)) return;
+  const voidIt = async (a: Advance) => {
+    if (!(await confirmDialog(`Void the ${money(a.amount)} advance to ${a.person}? Its ledger entries are reversed.`))) return;
     return run(async () => {
       try {
         await rpc('spend', 'void_advance', { p_advance: a.id });

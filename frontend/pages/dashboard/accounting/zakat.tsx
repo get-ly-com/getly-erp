@@ -12,6 +12,7 @@ import { toast } from '@/components/Toast';
 import { formatDate, isUuid, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Zakat worked out from the ledger (migration 849). Managers only. An estimate for a zakat adviser to check.
 
@@ -390,8 +391,8 @@ function Mapping({ data, method, onMethod, onSaved }: { data: Overview; method: 
     }
   });
 
-  const reset = (accountId: string | null) => {
-    if (!accountId && !window.confirm('Put every account back to the starter mapping for this method?')) return;
+  const reset = async (accountId: string | null) => {
+    if (!accountId && !(await confirmDialog('Put every account back to the starter mapping for this method?'))) return;
     run(async () => {
       try {
         await rpc('accounting', 'zakat_reset_mapping', { p_method: method, p_account: accountId });
@@ -535,17 +536,17 @@ function CalcView({ id, overview, onBack, onOpen }: { id: string; overview: Over
     setFiling(null);
   });
 
-  const post = () => window.confirm(`Post ${money(calc.zakat_due, cur)} as zakat expense and zakat payable on ${formatDate(calc.period_end)}?`) && act(async () => {
+  const post = async () => (await confirmDialog(`Post ${money(calc.zakat_due, cur)} as zakat expense and zakat payable on ${formatDate(calc.period_end)}?`)) && act(async () => {
     await rpc('accounting', 'zakat_post_journal', { p_id: calc.id });
     toast.success('Accrual posted', { detail: 'Dr Zakat expense / Cr Zakat payable' });
   });
 
-  const reverse = () => window.confirm('Reverse the zakat accrual? A reversing entry is posted today.') && act(async () => {
+  const reverse = async () => (await confirmDialog('Reverse the zakat accrual? A reversing entry is posted today.')) && act(async () => {
     await rpc('accounting', 'zakat_reverse_journal', { p_id: calc.id });
     toast.success('Accrual reversed');
   });
 
-  const remove = () => window.confirm(`Delete draft version ${calc.version}? This cannot be undone.`) && run(async () => {
+  const remove = async () => (await confirmDialog(`Delete draft version ${calc.version}? This cannot be undone.`)) && run(async () => {
     try {
       await rpc('accounting', 'zakat_delete', { p_kind: 'calc', p_id: calc.id });
       toast.success(`Deleted version ${calc.version}`);
@@ -566,7 +567,7 @@ function CalcView({ id, overview, onBack, onOpen }: { id: string; overview: Over
     });
   };
 
-  const removeAdj = (a: Adjustment) => window.confirm(`Remove the adjustment "${a.reason}"?`) && act(async () => {
+  const removeAdj = async (a: Adjustment) => (await confirmDialog(`Remove the adjustment "${a.reason}"?`)) && act(async () => {
     await rpc('accounting', 'zakat_delete', { p_kind: 'adjustment', p_id: a.id });
     toast.success('Adjustment removed');
   });

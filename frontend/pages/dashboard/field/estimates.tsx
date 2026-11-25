@@ -18,6 +18,7 @@ import { formatDate, money } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import { whatsappLink } from '@/lib/whatsapp';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function FieldEstimates() {
   return <AppShell><EstimatesApp /></AppShell>;
@@ -66,7 +67,7 @@ function EstimatesApp() {
   });
 
   const remove = (estimate: any) => run(async () => {
-    if (!window.confirm(`Delete ${estimate.label}? This can’t be undone.`)) return;
+    if (!(await confirmDialog(`Delete ${estimate.label}? This can’t be undone.`))) return;
     try {
       await rpc('field', 'delete_estimate', { p_estimate: estimate.id });
       toast.success('Estimate deleted');

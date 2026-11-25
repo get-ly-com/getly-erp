@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useState } from 'react';
 import { Tag } from '@/components/Tags';
 import { api } from '@/lib/api';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 type Entity = 'contact' | 'company' | 'lead' | 'deal';
 
@@ -86,8 +87,8 @@ export default function BulkBar({ entity, selected, onDone, onClear, tags = [], 
     event.preventDefault();
     if (!action) return;
     if (custom) {
-      if (custom.confirm && !window.confirm(custom.confirm.replace('{count}', label))) return;
-    } else if (action === 'delete' && !window.confirm(`Delete ${label}? This can't be undone.`)) return;
+      if (custom.confirm && !(await confirmDialog(custom.confirm.replace('{count}', label)))) return;
+    } else if (action === 'delete' && !(await confirmDialog(`Delete ${label}? This can't be undone.`))) return;
     setBusy(true);
     try {
       if (run) {

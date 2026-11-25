@@ -9,6 +9,7 @@ import { toast } from '@/components/Toast';
 import { LoadState, MethodSelect, Tabs, grams, when } from '@/components/SectorKit';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function ShopJewellery() {
   return <AppShell><JewelleryApp /></AppShell>;
@@ -95,9 +96,9 @@ function Sell({ data, onDone }: { data: any; onDone: () => void }) {
     setTag(''); setProblem('');
   };
   const oldValue = quote && !quote.error ? Number(quote.value) : 0;
-  const sell = () => {
+  const sell = async () => {
     const pay = total - oldValue;
-    if (!window.confirm(`Sell ${pieces.length} piece${pieces.length === 1 ? '' : 's'} for ${amount(total, cur)}${oldValue ? `, less old gold ${amount(oldValue, cur)}, collect ${amount(pay, cur)}` : ''} by ${method}?`)) return;
+    if (!(await confirmDialog(`Sell ${pieces.length} piece${pieces.length === 1 ? '' : 's'} for ${amount(total, cur)}${oldValue ? `, less old gold ${amount(oldValue, cur)}, collect ${amount(pay, cur)}` : ''} by ${method}?`))) return;
     run(async () => {
       try {
         const r = await rpc('commerce', 'jw_sell', {
@@ -303,10 +304,10 @@ function OldGold({ data, onDone }: { data: any; onDone: () => void }) {
     const id = setTimeout(() => rpc('commerce', 'jw_buyback_quote', { p_metal: f.metal, p_gross: Number(f.gross), p_purity_pct: Number(f.purity) }).then(setQuote).catch((e: any) => setQuote({ error: e.message })), 300);
     return () => clearTimeout(id);
   }, [f.gross, f.purity, f.metal]);
-  const submit = (e: FormEvent) => {
+  const submit = async (e: FormEvent) => {
     e.preventDefault();
     if (!quote || quote.error) return;
-    if (!window.confirm(`Pay ${f.name} ${amount(quote.value, cur)} by ${f.method} for ${f.gross} g of ${f.metal} at ${f.purity}%?`)) return;
+    if (!(await confirmDialog(`Pay ${f.name} ${amount(quote.value, cur)} by ${f.method} for ${f.gross} g of ${f.metal} at ${f.purity}%?`))) return;
     run(async () => {
       try {
         const r = await rpc('commerce', 'jw_buyback', { p_customer_name: f.name, p_phone: f.phone || null, p_metal: f.metal, p_karat: f.karat, p_gross: Number(f.gross), p_purity_pct: Number(f.purity), p_method: f.method, p_confirm: true });
@@ -410,9 +411,9 @@ function ReceiveForm({ job, currency, onClose, onSaved }: { job: any; currency: 
   const waste = Math.round((Number(job.issued_grams) - pg - Number(ret || 0)) * 1000) / 1000;
   const allowed = Math.round(Number(job.issued_grams) * Number(job.allowed_wastage_pct) * 10) / 1000;
   const setP = (i: number, k: string, v: string) => setPieces(pieces.map((p, j) => (j === i ? { ...p, [k]: v } : p)));
-  const submit = (e: FormEvent) => {
+  const submit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!window.confirm(`Receive ${pieces.length} piece(s), ${grams(ret || 0)} loose back, wastage ${grams(waste)}${Number(labour) ? `, labour bill ${amount(labour, currency)}` : ''}?`)) return;
+    if (!(await confirmDialog(`Receive ${pieces.length} piece(s), ${grams(ret || 0)} loose back, wastage ${grams(waste)}${Number(labour) ? `, labour bill ${amount(labour, currency)}` : ''}?`))) return;
     run(async () => {
       try {
         await rpc('commerce', 'jw_karigar_receive', { p_job: job.id, p_pieces: pieces.filter((p) => p.name && p.gross_weight), p_returned_grams: Number(ret || 0), p_labour: Number(labour || 0), p_accept_excess: accept, p_confirm: true });

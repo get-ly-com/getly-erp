@@ -5,6 +5,7 @@ import { rpc } from '@/lib/db';
 import { nachaAch, pain001, payFileIssues } from '@/lib/payfiles';
 import { bahrainWps, kuwaitWps, bankCsv, cash, countryLabel, downloadText, filingFor, omanWps, qatarSif, qatarSifName, saudiWps, uaeSif } from '@/lib/people';
 import s from '@/styles/people.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 const KIND_WORDS: Record<string, string> = { tax: 'Tax withheld', employee: 'Employee contributions', employer: 'Employer contributions' };
 
@@ -61,8 +62,8 @@ export default function PayRunFiles({ run }: { run: any }) {
   const issues = ['sepa', 'iso', 'nacha'].includes(wps) ? payFileIssues(files, wps as 'sepa' | 'iso' | 'nacha') : [];
   const sepaBlocked = wps === 'sepa' && files.currency !== 'EUR';
 
-  const download = (kind: string) => {
-    if (!posted && !window.confirm('This pay run is still a draft, so the amounts may change. Download anyway?')) return;
+  const download = async (kind: string) => {
+    if (!posted && !(await confirmDialog('This pay run is still a draft, so the amounts may change. Download anyway?'))) return;
     if (kind === 'SA') downloadText(`wps-saudi-${month}.csv`, saudiWps(files));
     if (kind === 'AE') downloadText(`wps-uae-${month}.sif`, uaeSif(files), 'text/plain');
     if (kind === 'OM') downloadText(`wps-oman-${String(company.establishment_id || '').replace(/\W/g, '')}-${month}.csv`, omanWps(files));

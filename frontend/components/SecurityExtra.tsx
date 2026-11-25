@@ -6,6 +6,7 @@ import { formatDate } from '@/lib/api';
 import { downloadCsv } from '@/lib/csv';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Tabs added to the Guarding page: check-in areas, missed-patrol alerts, licences, overtime and night pay, and the client portal.
 
@@ -120,7 +121,7 @@ export function Licences() {
                   <tr key={l.id}><td>{l.guard}</td><td>{l.name}<div className="muted small">{l.kind}{l.required ? ', needed to work' : ''}</div></td><td>{l.number || ''}</td>
                     <td>{l.expires_on ? formatDate(l.expires_on) : '—'}{l.days_left !== null && l.days_left >= 0 && <div className="muted small">{l.days_left} days left</div>}</td>
                     <td><span className={`badge ${LIC_STATE[l.state].badge}`}>{LIC_STATE[l.state].label}</span></td>
-                    <td>{data.can_manage && <button className="ghost small" disabled={busy} onClick={() => window.confirm('Remove this record?') && act(() => rpc('hr', 'sg_licence_save', { p_data: { id: l.id, remove: 'true' } }), 'Removed')}>Remove</button>}</td></tr>
+                    <td>{data.can_manage && <button className="ghost small" disabled={busy} onClick={async () => (await confirmDialog('Remove this record?')) && act(() => rpc('hr', 'sg_licence_save', { p_data: { id: l.id, remove: 'true' } }), 'Removed')}>Remove</button>}</td></tr>
                 ))}</tbody>
               </table></div>
             )}
@@ -165,7 +166,7 @@ export function PayRules() {
     try { setReport(await rpc('hr', 'sg_pay_report', { p_from: range.from, p_to: range.to })); } catch (err: any) { toast.error('Could not work out pay', { detail: err.message }); }
   });
   const send = () => run(async () => {
-    if (!window.confirm('Add each guard’s overtime, night and weekend premiums to their line in the chosen draft pay run? Sending again replaces the earlier amounts.')) return;
+    if (!(await confirmDialog('Add each guard’s overtime, night and weekend premiums to their line in the chosen draft pay run? Sending again replaces the earlier amounts.'))) return;
     try { const r = await rpc<any>('hr', 'sg_pay_to_run', { p_run: range.run, p_from: range.from, p_to: range.to, p_confirm: true }); toast.success(`${r.updated} pay lines updated`, { detail: r.not_in_run.length ? `Not in this run: ${r.not_in_run.join(', ')}` : undefined }); }
     catch (err: any) { toast.error('Could not send to payroll', { detail: err.message }); }
   });
@@ -228,7 +229,7 @@ export function ClientLinks() {
   const { data, error, load } = useLoad(fetcher);
   const { busy, run } = useSubmit();
   const act = (customer: string, off: boolean) => run(async () => {
-    if (off && !window.confirm('Turn off this client’s link? It stops working at once.')) return;
+    if (off && !(await confirmDialog('Turn off this client’s link? It stops working at once.'))) return;
     try { await rpc('hr', 'sg_client_link', { p_customer: customer, p_off: off }); toast.success(off ? 'Link turned off' : 'New link made'); await load(); } catch (err: any) { toast.error(err.message); }
   });
   const origin = typeof window !== 'undefined' ? window.location.origin : '';

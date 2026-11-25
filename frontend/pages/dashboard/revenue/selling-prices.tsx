@@ -14,6 +14,7 @@ import { SSP_METHOD, cur, day, errorText } from '@/lib/revenue';
 import useSubmit from '@/lib/useSubmit';
 import r from '@/styles/revenue.module.css';
 import type { Overview } from './index';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function SellingPrices() {
   return <AppShell><SspApp /></AppShell>;
@@ -38,7 +39,7 @@ function SspApp() {
 
   const { busy, run } = useSubmit();
   const remove = (s: Ssp) => run(async () => {
-    if (!window.confirm(`Delete the selling price for ${s.name}? Contracts already using it keep their numbers.`)) return;
+    if (!(await confirmDialog(`Delete the selling price for ${s.name}? Contracts already using it keep their numbers.`))) return;
     try {
       await rpc('revenue', 'delete_ssp', { p_id: s.id });
       toast.success('Deleted', { detail: s.name });

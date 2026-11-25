@@ -7,6 +7,7 @@ import useSubmit from '@/lib/useSubmit';
 import { CompareBars } from '@/components/ui/DataViz';
 import Stat from '@/components/ui/Stat';
 import m from '@/styles/marketing.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // A/B test for one email campaign: version B (subject and/or content), a test group, and how the
 // winner is picked. The database (marketing.ab_tick) starts the test and sends the winner to the rest.
@@ -81,7 +82,7 @@ export default function AbTestCard({ campaignId, subjectA, blocksA, canEdit, edi
   });
 
   const action = (name: 'unschedule' | 'decide_now') => run(async () => {
-    if (name === 'decide_now' && !window.confirm('Pick the winner now and send it to everyone else?')) return;
+    if (name === 'decide_now' && !(await confirmDialog('Pick the winner now and send it to everyone else?'))) return;
     try {
       take(await rpc<AbTest>('marketing', 'ab_action', { p_campaign: campaignId, p_action: name }));
       toast.info(name === 'unschedule' ? 'Test taken back' : 'Winner picked', { detail: name === 'unschedule' ? 'The campaign is a draft again.' : 'It goes to everyone else within a few minutes.' });

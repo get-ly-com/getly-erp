@@ -8,6 +8,7 @@ import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import Segmented from '@/components/ui/Segmented';
 import { rpc } from '@/lib/db';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Succession planning: key roles, who could step into each, how ready they are, and a 9-box of
 // performance (from the latest completed appraisal unless set by hand) against potential.
@@ -142,7 +143,7 @@ function SuccessionApp() {
                             {r.can_edit && (
                               <>
                                 <button className="ghost small" onClick={() => setSuccForm({ role_id: r.id, role_title: r.title, employee_id: s.employee_id, readiness: s.readiness, flight_risk: s.flight_risk, performance: s.performance ? String(s.performance) : '', potential: String(s.potential), development_note: s.development_note || '' })}>Edit</button>
-                                <button className="ghost small" disabled={busy} onClick={() => { if (window.confirm(`Take ${s.name} off the plan for ${r.title}?`)) run(() => rpc('hr', 'successor_remove', { p_successor: s.id }), 'Successor removed'); }}>Remove</button>
+                                <button className="ghost small" disabled={busy} onClick={async () => { if ((await confirmDialog(`Take ${s.name} off the plan for ${r.title}?`))) run(() => rpc('hr', 'successor_remove', { p_successor: s.id }), 'Successor removed'); }}>Remove</button>
                               </>
                             )}
                           </td>

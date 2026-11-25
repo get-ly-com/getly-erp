@@ -10,6 +10,7 @@ import { formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import st from '@/styles/school.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // School library: the catalogue, books out on loan, returns and overdue reminders to parents.
 export default function Library() {
@@ -56,7 +57,7 @@ function LibraryApp() {
     if (!book) return;
     act(() => rpc('learning', 'school_library_book_save', { p_data: { ...book, copies: Number(book.copies) } }), () => (book.id ? 'Book saved' : 'Book added'), 'Could not save the book', () => setBook(null));
   };
-  const deleteBook = () => book?.id && (window.confirm(`Delete "${book.title}" and its loan history? This cannot be undone.`))
+  const deleteBook = async () => book?.id && ((await confirmDialog(`Delete "${book.title}" and its loan history? This cannot be undone.`)))
     && act(() => rpc('learning', 'school_library_book_delete', { p_id: book.id }), () => 'Book deleted', 'Could not delete', () => setBook(null));
 
   const saveIssue = (event: FormEvent) => {
@@ -65,15 +66,15 @@ function LibraryApp() {
     const p_data = { book_id: issue.book_id, due_on: issue.due_on || null, ...(issue.who === 'student' ? { contact_id: issue.contact_id } : { user_id: issue.user_id }) };
     act(() => rpc<{ due_on: string }>('learning', 'school_library_issue', { p_data }), (r) => `Issued, due back ${formatDate(r.due_on)}`, 'Could not issue the book', () => setIssue(null));
   };
-  const giveBack = (l: Loan, lost = false) => {
-    if (lost && !window.confirm(`Mark "${l.title}" as lost? One copy comes off the catalogue.`)) return;
+  const giveBack = async (l: Loan, lost = false) => {
+    if (lost && !(await confirmDialog(`Mark "${l.title}" as lost? One copy comes off the catalogue.`))) return;
     act(() => rpc<{ late_days: number }>('learning', 'school_library_return', { p_loan: l.id, p_lost: lost }),
       (r) => (lost ? 'Marked as lost' : r.late_days > 0 ? `Returned, ${r.late_days} days late` : 'Returned'), 'Could not return the book');
   };
   const renew = (l: Loan) => act(() => rpc<{ due_on: string }>('learning', 'school_library_renew', { p_loan: l.id }), (r) => `Renewed, now due ${formatDate(r.due_on)}`, 'Could not renew');
-  const removeLoan = (l: Loan) => window.confirm(`Delete this loan of "${l.title}" to ${l.borrower}? Use this only for a loan entered by mistake.`)
+  const removeLoan = async (l: Loan) => (await confirmDialog(`Delete this loan of "${l.title}" to ${l.borrower}? Use this only for a loan entered by mistake.`))
     && act(() => rpc('learning', 'school_library_loan_delete', { p_loan: l.id }), () => 'Loan deleted', 'Could not delete');
-  const remind = () => window.confirm('Send overdue reminders to the parents of students with books past due? Students reminded in the last 3 days are skipped.')
+  const remind = async () => (await confirmDialog('Send overdue reminders to the parents of students with books past due? Students reminded in the last 3 days are skipped.'))
     && act(() => rpc<{ students: number; emails: number; texts: number; nobody_to_send_to: number }>('learning', 'school_library_remind'),
       (r) => (r.students === 0 ? 'Nobody to remind right now'
         : `${r.emails} emails and ${r.texts} texts sent${r.nobody_to_send_to ? `; ${r.nobody_to_send_to} students have no parent contact on file` : ''}`), 'Could not send reminders');

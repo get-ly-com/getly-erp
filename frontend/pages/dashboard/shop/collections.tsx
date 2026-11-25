@@ -10,6 +10,7 @@ import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/shop.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Shop > Collections: groups of products shown on the web shop, each with its own page at /shop/<shop>/c/<address>.
 // A collection holds the products you pick, and can also take every item in an Inventory category.
@@ -42,7 +43,7 @@ function CollectionsApp() {
   useEffect(() => { load(); }, [load]);
 
   const remove = async (c: any) => {
-    if (!window.confirm(`Delete the collection ${c.name}? Its page goes from the web shop. The products stay.`)) return;
+    if (!(await confirmDialog(`Delete the collection ${c.name}? Its page goes from the web shop. The products stay.`))) return;
     try {
       await rpc('commerce', 'delete_collection', { p_id: c.id });
       toast.success('Collection deleted', { detail: c.name });

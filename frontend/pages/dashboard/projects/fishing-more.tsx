@@ -14,6 +14,7 @@ import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc, rpcMaybe } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Fishing, the rest: quotas by species, catch certificates and lot tracing, fish market sale sheets,
 // vessel tracking and paying crew shares through the payroll run.
@@ -97,7 +98,7 @@ function Quotas({ data, onDone }: { data: any; onDone: () => void }) {
   const [edit, setEdit] = useState<any>(null);
   const { busy, run } = useSubmit();
   const remove = (id: string) => run(async () => {
-    if (!window.confirm('Remove this quota? Catch already logged stays, but it no longer counts against a limit.')) return;
+    if (!(await confirmDialog('Remove this quota? Catch already logged stays, but it no longer counts against a limit.'))) return;
     try { await rpc('projects', 'fish_quota_remove', { p_id: id }); toast.success('Quota removed'); onDone(); } catch (err: any) { toast.error(err.message); }
   });
   return (

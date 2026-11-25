@@ -12,6 +12,7 @@ import { toast } from '@/components/Toast';
 import { formatDate, money } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function BillApprovals() {
   return <AppShell><BillApprovalsApp /></AppShell>;
@@ -170,7 +171,7 @@ function BillApprovalsApp() {
                   <>
                     <button className="ghost small" onClick={() => setRule({ id: r.id, min: String(r.min_amount), vendor: r.vendor_id || '',
                       who: r.approver_user ? `user:${r.approver_user}` : `role:${r.approver_role}` })}>Edit</button>
-                    <button className="ghost small" disabled={busy} onClick={() => window.confirm('Delete this rule?') &&
+                    <button className="ghost small" disabled={busy} onClick={async () => (await confirmDialog('Delete this rule?')) &&
                       act(() => rpc('accounting', 'ap_delete_rule', { p_rule: r.id }), 'Rule deleted')}>Delete</button>
                   </>
                 )}</td>

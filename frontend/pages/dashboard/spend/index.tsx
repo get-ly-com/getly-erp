@@ -14,6 +14,7 @@ import { partnerPost } from '@/lib/partnerApi';
 import { Card, useSpend } from '@/lib/spend';
 import useSubmit from '@/lib/useSubmit';
 import k from '@/styles/spend.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Spend() {
   return <AppShell><Cards /></AppShell>;
@@ -38,7 +39,7 @@ function Cards() {
 
   // Freeze, unfreeze or cancel a Stripe-issued card
   const setIssuedStatus = (card: Card, status: 'active' | 'inactive' | 'canceled') => run(async () => {
-    if (status === 'canceled' && !window.confirm(`Cancel ${card.name} ••${card.last4} for good? It can’t be turned back on.`)) return;
+    if (status === 'canceled' && !(await confirmDialog(`Cancel ${card.name} ••${card.last4} for good? It can’t be turned back on.`))) return;
     try {
       await partnerPost('/api/spend/issuing', { action: 'status', card: card.id, status });
       toast.success(status === 'active' ? 'Card unfrozen' : status === 'inactive' ? 'Card frozen' : 'Card cancelled');
@@ -214,7 +215,7 @@ function Cards() {
                     {issued[c.id] && issued[c.id].provider_status !== 'canceled' && <>
                       <button type="button" className="ghost small" disabled={busy} onClick={() => setIssuedStatus(c, issued[c.id].provider_status === 'active' ? 'inactive' : 'active')}>{issued[c.id].provider_status === 'active' ? 'Freeze' : 'Unfreeze'}</button>
                       <button type="button" className="ghost small" onClick={() => setRevealing(c)} title="Show the full number, expiry and CVC in Stripe’s secure display">Reveal</button>
-                      <button type="button" className="ghost small" disabled={busy} onClick={() => { if (window.confirm(`Cancel ${c.name} ••${c.last4} for good? It can't be turned back on.`)) setIssuedStatus(c, 'canceled'); }}>Cancel card</button>
+                      <button type="button" className="ghost small" disabled={busy} onClick={async () => { if ((await confirmDialog(`Cancel ${c.name} ••${c.last4} for good? It can't be turned back on.`))) setIssuedStatus(c, 'canceled'); }}>Cancel card</button>
                     </>}
                     {!issued[c.id] && <>
                     <button type="button" className="ghost small" onClick={() => setForm({ id: c.id, employee_id: c.employee_id, name: c.name, last4: c.last4, network: c.network, card_limit: c.card_limit ? String(c.card_limit) : '' })}>Edit</button>

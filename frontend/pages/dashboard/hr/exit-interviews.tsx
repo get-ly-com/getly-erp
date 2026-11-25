@@ -14,6 +14,7 @@ import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import g from '@/styles/governance.module.css';
 import s from '@/styles/exit-interviews.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Exit interviews. HR sends a leaver a survey when offboarding starts, or records an interview held in person.
 // Only HR managers see individual answers, and never the leaver's own line manager. Analytics hide any group
@@ -487,13 +488,13 @@ function TakeSurvey({ id, onDone }: { id: string; onDone: () => void }) {
     );
   }
 
-  const send = (decline: boolean) => {
+  const send = async (decline: boolean) => {
     if (!decline && !form.primary_reason) {
       setMissing(true);
       document.getElementById('q-reason')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }
-    if (decline && !window.confirm('Skip the exit survey? You will not be asked again.')) return;
+    if (decline && !(await confirmDialog('Skip the exit survey? You will not be asked again.'))) return;
     run(async () => {
       try {
         const r = await rpc<{ status: 'completed' | 'declined' }>('hr', 'exit_interview_submit', { p_id: data.id, p_data: decline ? { decline: true } : form });

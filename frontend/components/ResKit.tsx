@@ -9,6 +9,7 @@ import { formatDate, money } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import { NoMatch, RowSearch, kitTable, useRowSearch } from '@/components/KitTableSearch';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Small building blocks shared by the energy, oil and gas, mining and resource report pages.
 
@@ -32,7 +33,7 @@ export function useOverview(schema: string, fn: string, params: Record<string, u
 export function useAct(reload?: () => Promise<any>) {
   const { busy, run } = useSubmit();
   const act = (task: () => Promise<any>, done?: string | ((r: any) => string), confirm?: string) => run(async () => {
-    if (confirm && !window.confirm(confirm)) return;
+    if (confirm && !(await confirmDialog(confirm))) return;
     try {
       const r = await task();
       if (done) toast.success(typeof done === 'function' ? done(r) : done);

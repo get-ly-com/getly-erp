@@ -9,6 +9,7 @@ import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import { getSupabase } from '@/lib/supabase';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Shared email inbox: email sent to a company address (support@) lands here, the team assigns it,
 // sets it open / pending / closed, adds internal notes and replies. Replies are queued and sent
@@ -246,7 +247,7 @@ function InboxSettings({ data, onClose, onSaved }: { data: any; onClose: () => v
     catch (err: any) { toast.error('Could not save', { detail: err.message }); }
   });
   const rotate = () => run(async () => {
-    if (!window.confirm('Make a new webhook address? The old one stops working, so update your mail provider straight away.')) return;
+    if (!(await confirmDialog('Make a new webhook address? The old one stops working, so update your mail provider straight away.'))) return;
     try { setToken(await rpc('chat', 'email_new_token')); toast.success('New webhook address made'); onSaved(); }
     catch (err: any) { toast.error('Could not change it', { detail: err.message }); }
   });

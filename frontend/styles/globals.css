@@ -569,6 +569,11 @@ th.num { text-align: right; }
 .modal form > .form-actions:last-child, .modal > .form-actions:last-child { margin-bottom: calc(-1 * var(--s-6)); }
 .modal .form-actions:not(:last-child) { margin-bottom: var(--s-4); border-radius: 0; }
 .modal th, .drawer th { position: static; }
+/* Confirm dialog (components/ConfirmDialog.tsx): small, and above any form or drawer it was opened from */
+.confirm-layer .modal-back { z-index: 80; padding-top: 18vh; }
+.confirm-layer .modal { max-width: 440px; }
+.confirm-layer .modal > h2:first-child { font-size: var(--text-lg); margin-bottom: var(--s-2); line-height: 1.35; }
+.confirm-detail { color: var(--text-2); margin: 0; }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes rise-in { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
 

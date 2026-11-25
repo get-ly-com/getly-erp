@@ -13,6 +13,7 @@ import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import g from '@/styles/governance.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Receive one customer payment across many invoices, keep what is left as credit on account,
 // spend that credit later, and charge late fees on overdue invoices (migration 871).
@@ -329,8 +330,8 @@ function CreditTab({ data, canEdit, onDone, preset = '' }: { data: Data; canEdit
       changed();
     } catch (err: any) { toast.error('Couldn’t apply the credit', { detail: err.message }); }
   });
-  const undo = (paymentId: string, number: string) => {
-    if (typeof window !== 'undefined' && !window.confirm(`Take the credit back off ${number}? The invoice is owed again and the amount returns to credit on account.`)) return;
+  const undo = async (paymentId: string, number: string) => {
+    if (typeof window !== 'undefined' && !(await confirmDialog(`Take the credit back off ${number}? The invoice is owed again and the amount returns to credit on account.`))) return;
     run(async () => {
       try { await rpc('accounting', 'ar_unapply', { p_payment: paymentId }); toast.success('Credit returned to account'); changed(); }
       catch (err: any) { toast.error('Couldn’t undo it', { detail: err.message }); }
@@ -480,8 +481,8 @@ function ReceiptsTab({ data, canEdit, onDone }: { data: Data; canEdit: boolean; 
   const shown = matching.filter((r) => inView(r, view));
   const count = (v: typeof view) => matching.filter((r) => inView(r, v)).length;
 
-  const voidIt = (r: Receipt) => {
-    if (typeof window !== 'undefined' && !window.confirm(`Void ${r.number}? Its journal entries are reversed${r.kind === 'receipt' ? ' and the invoices it paid are owed again' : ''}. The record stays in the history.`)) return;
+  const voidIt = async (r: Receipt) => {
+    if (typeof window !== 'undefined' && !(await confirmDialog(`Void ${r.number}? Its journal entries are reversed${r.kind === 'receipt' ? ' and the invoices it paid are owed again' : ''}. The record stays in the history.`))) return;
     run(async () => {
       try { await rpc('accounting', 'ar_void', { p_id: r.id }); toast.success(`${r.number} voided`); onDone(); }
       catch (err: any) { toast.error('Couldn’t void it', { detail: err.message }); }
@@ -599,7 +600,7 @@ function FeesTab({ data, onDone }: { data: Data; onDone: () => void }) {
         await rpc('accounting', 'late_fee_dismiss', { p_id: c.id, p_note: null });
         toast.success('Charge waived');
       } else {
-        if (typeof window !== 'undefined' && !window.confirm(`Delete this charge on ${c.number}? It can be suggested again on the next run.`)) return;
+        if (typeof window !== 'undefined' && !(await confirmDialog(`Delete this charge on ${c.number}? It can be suggested again on the next run.`))) return;
         await rpc('accounting', 'late_fee_delete', { p_id: c.id });
         toast.success('Charge deleted');
       }

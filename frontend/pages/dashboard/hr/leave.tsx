@@ -18,6 +18,7 @@ import { plural } from '@/lib/format';
 import { store } from '@/lib/ui';
 import useSubmit from '@/lib/useSubmit';
 import styles from '@/styles/hr.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Leave() {
   return <AppShell><LeaveApp /></AppShell>;
@@ -296,7 +297,7 @@ function LeaveApp() {
                     <div className="row-actions">
                       {['pending', 'approved'].includes(row.status) && canCancel(row) && (
                         <button className="danger small" disabled={busy} onClick={async () => {
-                          if (window.confirm('Cancel this leave?') && await act(`/api/hr/leave/${row.id}/cancel`)) toast.success('Leave cancelled', { detail: `${fullName(row.employee)}, ${shortDates(row)}` });
+                          if ((await confirmDialog('Cancel this leave?')) && await act(`/api/hr/leave/${row.id}/cancel`)) toast.success('Leave cancelled', { detail: `${fullName(row.employee)}, ${shortDates(row)}` });
                         }}>Cancel</button>
                       )}
                     </div>

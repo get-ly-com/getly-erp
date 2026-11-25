@@ -11,6 +11,7 @@ import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function NrvReview() {
   return <AppShell><Nrv /></AppShell>;
@@ -43,10 +44,10 @@ function Nrv() {
 
   useEffect(() => { load(); }, [load]);
 
-  const writeDown = (item: Item) => {
+  const writeDown = async (item: Item) => {
     const value = Number(nrv[item.id] ?? item.nrv_estimate);
     if (!reason.trim()) { setError('Add a reason before writing stock down'); document.getElementById('nrv-reason')?.focus(); return; }
-    if (!window.confirm(`Write ${item.name} down to ${money(value)} a unit? This posts to Inventory Write-downs. You can reverse it later if the value recovers.`)) return;
+    if (!(await confirmDialog(`Write ${item.name} down to ${money(value)} a unit? This posts to Inventory Write-downs. You can reverse it later if the value recovers.`))) return;
     return run(async () => {
       try {
         const result = await rpc<any>('inventory', 'write_down_to_nrv', { p_item: item.id, p_nrv_per_unit: value, p_date: today(), p_reason: reason });
@@ -59,10 +60,10 @@ function Nrv() {
     });
   };
 
-  const reverse = (item: Item) => {
+  const reverse = async (item: Item) => {
     const value = Number(nrv[item.id] ?? item.nrv_estimate);
     if (!reason.trim()) { setError('Add a reason before reversing a write-down'); document.getElementById('nrv-reason')?.focus(); return; }
-    if (!window.confirm(`Reverse the write-down on ${item.name}? This posts a credit to Inventory Write-downs.`)) return;
+    if (!(await confirmDialog(`Reverse the write-down on ${item.name}? This posts a credit to Inventory Write-downs.`))) return;
     return run(async () => {
       try {
         const result = await rpc<any>('inventory', 'reverse_nrv_writedown', { p_item: item.id, p_nrv_per_unit: value, p_date: today(), p_reason: reason });

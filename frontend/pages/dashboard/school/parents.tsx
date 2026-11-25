@@ -11,6 +11,7 @@ import { toast } from '@/components/Toast';
 import { formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Each parent gets a private link showing only their own children: attendance, report cards and fees.
 export default function Parents() {
@@ -84,7 +85,7 @@ function ParentsApp() {
 
   const relink = (g: Guardian, off: boolean) => run(async () => {
     const question = off ? `Switch off ${g.name}'s link? It stops working straight away.` : `Make a new link for ${g.name}? The old link stops working.`;
-    if (!window.confirm(question)) return;
+    if (!(await confirmDialog(question))) return;
     try {
       await rpc('learning', 'school_guardian_link', { p_guardian: g.id, p_off: off });
       toast.success(off ? 'Link switched off' : 'New link made', { detail: off ? undefined : 'Copy it and send it to the parent.' });

@@ -7,6 +7,7 @@ import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { rpc, rows } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 type Operation = { sequence: number; work_centre_id: string; setup_hours: number; run_hours_per_unit: number;
   queue_days: number; move_days: number; scrap_pct: number; note: string };
@@ -64,7 +65,7 @@ function Routings() {
   };
 
   const remove = (r: Routing) => run(async () => {
-    if (!window.confirm(`Delete the routing "${r.name}"?`)) return;
+    if (!(await confirmDialog(`Delete the routing "${r.name}"?`))) return;
     try {
       await rpc('mfg', 'routing_delete', { p_id: r.id });
       toast.success('Routing deleted');

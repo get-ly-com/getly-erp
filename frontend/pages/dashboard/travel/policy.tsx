@@ -11,6 +11,7 @@ import useSubmit from '@/lib/useSubmit';
 import r from '@/styles/revenue.module.css';
 import type { TravelData } from './index';
 import tv from '@/styles/travel.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function TravelPolicy() {
   return <AppShell><PolicyApp /></AppShell>;
@@ -135,7 +136,7 @@ function PerDiems({ data, onSaved }: { data: TravelData; onSaved: () => void }) 
                     value={edits[p.id] ?? String(Number(p.daily_rate))} onChange={(e) => setEdits({ ...edits, [p.id]: e.target.value })}
                     onBlur={() => { if (edits[p.id] !== undefined && Number(edits[p.id]) !== Number(p.daily_rate)) save(p.id, { ...p, daily_rate: edits[p.id] }, 'Rate saved'); }} />
                 ) : cur(p.daily_rate, c)}</td>
-                <td>{data.can_manage && <button className="small danger" disabled={busy} aria-label={`Remove rate for ${p.city || p.country_name}`} onClick={() => { if (window.confirm(`Remove the per-diem rate for ${p.city || p.country_name}?`)) remove(p.id); }}>Remove</button>}</td>
+                <td>{data.can_manage && <button className="small danger" disabled={busy} aria-label={`Remove rate for ${p.city || p.country_name}`} onClick={async () => { if ((await confirmDialog(`Remove the per-diem rate for ${p.city || p.country_name}?`))) remove(p.id); }}>Remove</button>}</td>
               </tr>
             ))}
             {data.can_manage && (
@@ -187,7 +188,7 @@ function CityTiers({ data, onSaved }: { data: TravelData; onSaved: () => void })
                   </select>
                 ) : `Tier ${t.tier}`}</td>
                 <td className="num">{cap(t.tier)}</td>
-                <td>{data.can_manage && <button className="small danger" disabled={busy} aria-label={`Remove ${t.city}`} onClick={() => { if (window.confirm(`Remove ${t.city}? It falls back to tier ${p.default_tier}.`)) remove(t.id); }}>Remove</button>}</td>
+                <td>{data.can_manage && <button className="small danger" disabled={busy} aria-label={`Remove ${t.city}`} onClick={async () => { if ((await confirmDialog(`Remove ${t.city}? It falls back to tier ${p.default_tier}.`))) remove(t.id); }}>Remove</button>}</td>
               </tr>
             ))}
             {data.can_manage && (

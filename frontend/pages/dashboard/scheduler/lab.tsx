@@ -14,6 +14,7 @@ import { SkeletonTable } from '@/components/Skeleton';
 import Segmented from '@/components/ui/Segmented';
 import Stat from '@/components/ui/Stat';
 import s from '@/styles/scheduler.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Lab() {
   return <AppShell><LabApp /></AppShell>;
@@ -128,7 +129,7 @@ function Samples({ canWrite }: { canWrite: boolean }) {
                 <td className={`row-actions ${s.phoneTargets}`}>
                   {canWrite && (NEXT[o.status] || []).map(([next, label]) => <button key={next} disabled={busy} aria-label={`${label}: ${o.order_number}`} onClick={() => move(o.id, next)}>{label}</button>)}
                   <Link href={`/dashboard/scheduler/lab-report?id=${o.id}`}>{o.status === 'reported' ? 'Report' : canWrite ? 'Enter results' : 'Results'}</Link>
-                  {canWrite && !['reported', 'cancelled'].includes(o.status) && <button className="danger" disabled={busy} aria-label={`Cancel ${o.order_number}`} onClick={() => window.confirm(`Cancel ${o.order_number}? This cannot be undone.`) && move(o.id, 'cancelled')}>Cancel</button>}
+                  {canWrite && !['reported', 'cancelled'].includes(o.status) && <button className="danger" disabled={busy} aria-label={`Cancel ${o.order_number}`} onClick={async () => (await confirmDialog(`Cancel ${o.order_number}? This cannot be undone.`)) && move(o.id, 'cancelled')}>Cancel</button>}
                 </td>
               </tr>
             ))}

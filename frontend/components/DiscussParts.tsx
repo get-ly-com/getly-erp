@@ -8,6 +8,7 @@ import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/discuss.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Shared by the Team chat page: the shapes the database sends, small helpers and the dialogs.
 // Every call goes to a discuss.* database function, which checks membership itself.
@@ -357,7 +358,7 @@ export function ChannelDetails({ channel, title, people, me, companyRole, onClos
                 {isChannel && canManage && m.user_id !== me && !channel.is_default && (
                   <button type="button" className="small ghost" disabled={busy}
                     aria-label={`Remove ${nameOf(people, m.user_id)} from this channel`}
-                    onClick={() => { if (window.confirm(`Remove ${nameOf(people, m.user_id)} from #${channel.name}? They can be added back later.`)) call('remove_member', { p_user: m.user_id }, `${nameOf(people, m.user_id)} removed`, loadMembers); }}>Remove</button>
+                    onClick={async () => { if ((await confirmDialog(`Remove ${nameOf(people, m.user_id)} from #${channel.name}? They can be added back later.`))) call('remove_member', { p_user: m.user_id }, `${nameOf(people, m.user_id)} removed`, loadMembers); }}>Remove</button>
                 )}
               </li>
             ))}
@@ -388,11 +389,11 @@ export function ChannelDetails({ channel, title, people, me, companyRole, onClos
           <span style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             {!channel.is_default && channel.kind !== 'dm' && (
               <button type="button" className="danger" disabled={busy}
-                onClick={() => { if (window.confirm(isChannel ? `Leave #${channel.name}?${channel.is_private ? ' It is private, so you will need an invite to come back.' : ''}` : 'Leave this conversation?')) call('leave_channel', {}, isChannel ? `You left #${channel.name}` : 'You left the conversation', onLeft); }}>Leave</button>
+                onClick={async () => { if ((await confirmDialog(isChannel ? `Leave #${channel.name}?${channel.is_private ? ' It is private, so you will need an invite to come back.' : ''}` : 'Leave this conversation?'))) call('leave_channel', {}, isChannel ? `You left #${channel.name}` : 'You left the conversation', onLeft); }}>Leave</button>
             )}
             {isChannel && !channel.is_default && canManage && (
               <button type="button" disabled={busy}
-                onClick={() => { if (channel.archived || window.confirm(`Archive #${channel.name}? Nobody can post in it until it is unarchived.`)) call('archive_channel', { p_archive: !channel.archived }, channel.archived ? 'Channel brought back' : 'Channel archived'); }}>
+                onClick={async () => { if (channel.archived || (await confirmDialog(`Archive #${channel.name}? Nobody can post in it until it is unarchived.`))) call('archive_channel', { p_archive: !channel.archived }, channel.archived ? 'Channel brought back' : 'Channel archived'); }}>
                 {channel.archived ? 'Unarchive' : 'Archive'}
               </button>
             )}

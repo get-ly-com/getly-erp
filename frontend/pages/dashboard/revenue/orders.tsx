@@ -12,6 +12,7 @@ import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import { ORDER_STATUS, cur, day, errorText, pill } from '@/lib/revenue';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Orders() {
   return <AppShell><OrdersApp /></AppShell>;
@@ -118,7 +119,7 @@ function OrdersApp() {
                         {o.revenue_contract_id && <Link className="button small" href={`/dashboard/revenue/contracts/${o.revenue_contract_id}`}>Revenue</Link>}
                         {canEdit && o.status === 'open' && <>
                           <button className="small" disabled={busy} onClick={() => act('invoice_order', o, 'Invoice drafted', `${name} is ready to send from Accounting`)}>Create invoice</button>
-                          <button className="small danger" disabled={busy} onClick={() => { if (window.confirm(`Cancel ${name}?`)) act('cancel_order', o, 'Order cancelled', name); }}>Cancel</button>
+                          <button className="small danger" disabled={busy} onClick={async () => { if ((await confirmDialog(`Cancel ${name}?`))) act('cancel_order', o, 'Order cancelled', name); }}>Cancel</button>
                         </>}
                       </div>
                     </td>

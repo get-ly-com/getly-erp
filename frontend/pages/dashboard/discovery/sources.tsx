@@ -11,6 +11,7 @@ import { currentTenantId, rpc } from '@/lib/db';
 import { getSupabase } from '@/lib/supabase';
 import useSubmit from '@/lib/useSubmit';
 import { GROUPS, SOURCES, type SourceDef } from '@/lib/discoverySources/catalogue';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Data sources for Discovery: public registers, maps, buying signals and contact lookups.
 // Free sources work straight away; the rest use your own key, so you pay the provider directly.
@@ -193,8 +194,8 @@ function SettingsForm({ def, row, onClose, onSaved }: { def: SourceDef; row?: Ro
     });
   };
 
-  const removeKey = () => {
-    if (!window.confirm(`Remove the ${def.name} key? The source turns off. Prospects already found stay.`)) return;
+  const removeKey = async () => {
+    if (!(await confirmDialog(`Remove the ${def.name} key? The source turns off. Prospects already found stay.`))) return;
     busy.run(async () => {
       try { await rpc('discovery', 'save_source_connector', { p_code: def.code, p_active: null, p_config: null, p_daily_cap: null, p_secret: '' }); toast.success('Key removed'); onSaved(); }
       catch (err: any) { setError(err.message); }

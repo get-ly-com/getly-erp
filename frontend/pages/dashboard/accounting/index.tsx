@@ -26,6 +26,7 @@ import BulkBar, { BulkAction, BulkResult, useSelection } from '@/components/Bulk
 import PreparedNote from '@/components/PreparedNote';
 import Segmented from '@/components/ui/Segmented';
 import k from '@/styles/accounting.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 const blankLine = { description: '', quantity: '1', unit_price: '', tax_rate_id: '' };
 // New lines start on the company's standard rate (the highest active one, e.g. UAE VAT 5%) so tax is not forgotten
@@ -166,15 +167,15 @@ function AccountingApp() {
     }
   });
 
-  const remove = (path: string, label: string, title: string) => {
-    if (window.confirm(`Delete this ${label}? This can't be undone.`)) {
+  const remove = async (path: string, label: string, title: string) => {
+    if ((await confirmDialog(`Delete this ${label}? This can't be undone.`))) {
       run(() => api.delete(path), title, 'It is gone for good.');
       setOpenId('');
     }
   };
 
-  const voidInvoice = (invoice: any) => {
-    if (window.confirm(`Void ${invoice.invoice_number}? Its ledger entries will be reversed.`)) {
+  const voidInvoice = async (invoice: any) => {
+    if ((await confirmDialog(`Void ${invoice.invoice_number}? Its ledger entries will be reversed.`))) {
       run(() => api.put(`/api/accounting/invoices/${invoice.id}`, { status: 'void' }), `${invoice.invoice_number} voided`, 'Its ledger entries were reversed. The customer no longer owes it.');
     }
   };

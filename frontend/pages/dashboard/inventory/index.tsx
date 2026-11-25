@@ -24,6 +24,7 @@ import { api, formatDate, money } from '@/lib/api';
 import { count } from '@/lib/format';
 import useSubmit from '@/lib/useSubmit';
 import styles from '@/styles/inventory.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 const blankItem = {
   sku: '', name: '', barcode: '', unit: 'units', category_id: '', vendor_id: '',
@@ -94,7 +95,7 @@ function InventoryApp() {
   }, []);
 
   const remove = (item: any) => run(async () => {
-    if (!window.confirm(`Delete ${item.name} and its history? This can't be undone.`)) return;
+    if (!(await confirmDialog(`Delete ${item.name} and its history? This can't be undone.`))) return;
     try {
       await api.delete(`/api/inventory/items/${item.id}`);
       setOpen(null);
@@ -681,8 +682,8 @@ function Categories({ rows, onClose, onSaved }: { rows: any[]; onClose: () => vo
     if (await run(() => api.put(`/api/inventory/categories/${editing.id}`, { name: editing.name }))) setEditing(null);
   };
 
-  const remove = (row: any) => {
-    if (!window.confirm(`Delete the category ${row.name}? Its ${row.items} items stay, without a category.`)) return;
+  const remove = async (row: any) => {
+    if (!(await confirmDialog(`Delete the category ${row.name}? Its ${row.items} items stay, without a category.`))) return;
     run(() => api.delete(`/api/inventory/categories/${row.id}`));
   };
 

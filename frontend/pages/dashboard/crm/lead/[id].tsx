@@ -17,6 +17,7 @@ import useSubmit from '@/lib/useSubmit';
 import { whatsappLink, whatsappNumber } from '@/lib/whatsapp';
 import styles from '@/styles/crm.module.css';
 import ErrorNotice from '@/components/ErrorNotice';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Lead() {
   return <AppShell><LeadApp /></AppShell>;
@@ -63,7 +64,7 @@ function LeadApp() {
   const setStatus = (status: string) => run(() => api.put(`/api/crm/leads/${id}`, { status }), status === 'working' ? 'Marked as working' : 'Saved');
 
   const remove = () => once(async () => {
-    if (!window.confirm(`Delete ${lead.name}? This can't be undone.`)) return;
+    if (!(await confirmDialog(`Delete ${lead.name}? This can't be undone.`))) return;
     try {
       await api.delete(`/api/crm/leads/${id}`);
       toast.success('Lead deleted', { detail: lead.name });
@@ -73,8 +74,8 @@ function LeadApp() {
     }
   });
 
-  const merge = (other: any) => {
-    if (window.confirm(`Merge ${other.name} into ${lead.name}? ${other.name} is removed and its timeline moves here.`)) {
+  const merge = async (other: any) => {
+    if ((await confirmDialog(`Merge ${other.name} into ${lead.name}? ${other.name} is removed and its timeline moves here.`))) {
       run(() => api.post(`/api/crm/leads/${id}/merge`, { drop_id: other.id }), `Merged ${other.name} in`);
     }
   };

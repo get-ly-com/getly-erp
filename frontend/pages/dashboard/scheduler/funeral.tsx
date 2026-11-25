@@ -14,6 +14,7 @@ import Icon from '@/components/Icon';
 import Segmented from '@/components/ui/Segmented';
 import Stat from '@/components/ui/Stat';
 import s from '@/styles/scheduler.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function SchedulerFuneral() {
   return <AppShell><FuneralApp /></AppShell>;
@@ -161,8 +162,8 @@ function CaseView({ c, currency, onClose, onChanged }: { c: any; currency: strin
   const call = (fn: string, args: any, ok?: string) => run(async () => {
     try { await rpc('scheduler', fn, { p_case: c.id, ...args }); if (ok) toast.success(ok); setProblem(''); onChanged(); } catch (err: any) { setProblem(err.message); }
   });
-  const invoice = () => {
-    if (!window.confirm(`Invoice ${c.family_contact} for ${amount(c.total, currency)}${Number(deposit) ? ` and record a deposit of ${amount(deposit, currency)}` : ''}?`)) return;
+  const invoice = async () => {
+    if (!(await confirmDialog(`Invoice ${c.family_contact} for ${amount(c.total, currency)}${Number(deposit) ? ` and record a deposit of ${amount(deposit, currency)}` : ''}?`))) return;
     call('fn_case_invoice', { p_deposit: Number(deposit || 0), p_method: method, p_confirm: true }, 'Invoice issued');
   };
   return (
@@ -181,7 +182,7 @@ function CaseView({ c, currency, onClose, onChanged }: { c: any; currency: strin
         <thead><tr><th>Item</th><th className="num">Qty</th><th className="num">Price</th><th className="num">Total</th><th /></tr></thead>
         <tbody>{c.lines.map((l: any) => (
           <tr key={l.id}><td>{l.description}</td><td className="num">{Number(l.quantity)}</td><td className="num">{amount(l.unit_price, currency)}</td><td className="num">{amount(Number(l.quantity) * Number(l.unit_price), currency)}</td>
-            <td>{c.status === 'open' && <button type="button" className="small" disabled={busy} aria-label={`Remove ${l.description}`} onClick={() => window.confirm(`Remove "${l.description}" from the charges?`) && call('fn_line', { p_line: l.id, p_description: null, p_quantity: null, p_unit_price: null }, 'Charge removed')}>Remove</button>}</td></tr>
+            <td>{c.status === 'open' && <button type="button" className="small" disabled={busy} aria-label={`Remove ${l.description}`} onClick={async () => (await confirmDialog(`Remove "${l.description}" from the charges?`)) && call('fn_line', { p_line: l.id, p_description: null, p_quantity: null, p_unit_price: null }, 'Charge removed')}>Remove</button>}</td></tr>
         ))}<tr><td colSpan={3}><strong>Total</strong></td><td className="num"><strong>{amount(c.total, currency)}</strong></td><td /></tr></tbody>
       </table></div>
       {c.status === 'open' && (
@@ -205,7 +206,7 @@ function CaseView({ c, currency, onClose, onChanged }: { c: any; currency: strin
       {problem && <p className="error" role="alert">{problem}</p>}
       <div className="form-actions">
         {c.status === 'open' && <button type="button" className="primary" disabled={busy || Number(c.total) <= 0} aria-busy={busy} onClick={invoice}>{busy ? 'Working…' : 'Invoice the family'}</button>}
-        {c.status === 'invoiced' && <button type="button" disabled={busy} onClick={() => window.confirm(`Close case #${c.number}?`) && call('fn_case_close', {}, 'Case closed')}>Close case</button>}
+        {c.status === 'invoiced' && <button type="button" disabled={busy} onClick={async () => (await confirmDialog(`Close case #${c.number}?`)) && call('fn_case_close', {}, 'Case closed')}>Close case</button>}
         <button type="button" onClick={onClose}>Close</button>
       </div>
     </Modal>

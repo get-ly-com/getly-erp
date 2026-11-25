@@ -10,6 +10,7 @@ import { toast } from '@/components/Toast';
 import { formatDate } from '@/lib/api';
 import { partnerPost } from '@/lib/partnerApi';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 type Addr = { name?: string; company?: string; street1?: string; street2?: string; city?: string; state?: string; zip?: string; country?: string; phone?: string; email?: string };
 type Connection = {
@@ -103,7 +104,7 @@ function CourierSetup({ conn, onClose, onSaved }: { conn: Connection; onClose: (
     });
   };
   const remove = () => run(async () => {
-    if (!window.confirm('Disconnect the courier? Labels already bought stay on their orders, but you will track and cancel them on the courier’s site.')) return;
+    if (!(await confirmDialog('Disconnect the courier? Labels already bought stay on their orders, but you will track and cancel them on the courier’s site.'))) return;
     try {
       await call('remove_carrier_connection');
       onSaved(await call<Connection>('carrier_connection'));
@@ -263,7 +264,7 @@ export function CourierTracking({ list, onChanged }: { list: any; onChanged: () 
     } catch (err: any) { setError(err.message); }
   });
   const cancel = (l: Label) => run(async () => {
-    if (!window.confirm(`Cancel label ${l.tracking_number}? ${list.source_ref} goes back to packed so you can ship it again.`)) return;
+    if (!(await confirmDialog(`Cancel label ${l.tracking_number}? ${list.source_ref} goes back to packed so you can ship it again.`))) return;
     try {
       await partnerPost('/api/inventory/courier', { action: 'cancel', label: l.id });
       toast.success('Label cancelled', { detail: `${list.source_ref} is back to packed` });

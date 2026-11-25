@@ -17,6 +17,7 @@ import Icon from '@/components/Icon';
 import Segmented from '@/components/ui/Segmented';
 import Stat from '@/components/ui/Stat';
 import s from '@/styles/scheduler.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // One inpatient stay: nursing chart (vitals, medicines given, notes), charges, bed transfers and discharge.
 // Opening this page is logged against the patient, like every clinical record.
@@ -209,7 +210,7 @@ function StayApp() {
               {data.charges.map((c) => (
                 <tr key={c.id}>
                   <td className="wrap">{c.description}</td><td className={`num ${s.hidePhone}`}>{Number(c.quantity)}</td><td className={`num ${s.hidePhone}`}>{money(c.unit_price, data.currency)}</td><td className="num">{money(c.total, data.currency)}</td>
-                  <td>{writable && ['service', 'pharmacy', 'theatre'].includes(c.kind) && <button className="ghost small" disabled={busy} aria-label={`Remove ${c.description}`} onClick={() => window.confirm(`Remove the charge "${c.description}"?`) && removeCharge(c.id)}>Remove</button>}</td>
+                  <td>{writable && ['service', 'pharmacy', 'theatre'].includes(c.kind) && <button className="ghost small" disabled={busy} aria-label={`Remove ${c.description}`} onClick={async () => (await confirmDialog(`Remove the charge "${c.description}"?`)) && removeCharge(c.id)}>Remove</button>}</td>
                 </tr>
               ))}
             </tbody>

@@ -12,6 +12,7 @@ import { formatDate, money, today } from '@/lib/api';
 import { currentTenantId, rpc } from '@/lib/db';
 import { getSupabase } from '@/lib/supabase';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function DocumentsSetup() {
   return <AppShell><DocumentsApp /></AppShell>;
@@ -87,7 +88,7 @@ function DocumentsApp() {
   };
 
   const reset = () => run(async () => {
-    if (!window.confirm('Go back to the plain letterhead? Your logo, addresses, bank details and document options will be removed.')) return;
+    if (!(await confirmDialog('Go back to the plain letterhead? Your logo, addresses, bank details and document options will be removed.'))) return;
     try {
       const res = await rpc<{ removed_logo: string | null; branding: Branding }>('accounting', 'reset_document_branding', {});
       removeLogo(res.removed_logo);

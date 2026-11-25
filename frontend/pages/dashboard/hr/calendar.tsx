@@ -11,6 +11,7 @@ import { formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/calendar.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Team calendar. One view of what HR already keeps: approved leave, public holidays, birthdays, work anniversaries,
 // rota shifts, room bookings, visitors, training due dates, approved overtime and company events. Everything is read
@@ -285,7 +286,7 @@ function CalendarApp() {
         <EventDrawer start={editing} depts={depts} busy={busy} onClose={() => setEditing(null)}
           onSave={async (form) => { if (await act(() => rpc('hr', 'calendar_event_save', { p_data: form }), form.id ? 'Event saved' : 'Event added')) setEditing(null); }}
           onDelete={editing.id ? async () => {
-            if (!window.confirm(`Delete “${editing.title}”? It disappears from everyone’s calendar. This cannot be undone.`)) return;
+            if (!(await confirmDialog(`Delete “${editing.title}”? It disappears from everyone’s calendar. This cannot be undone.`))) return;
             if (await act(() => rpc('hr', 'calendar_event_delete', { p_id: editing.id }), 'Event deleted')) setEditing(null);
           } : undefined} />
       )}
@@ -587,12 +588,12 @@ function SubscribeDrawer({ profile, busy, items, range, onClose, onNew, onStop }
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
   const make = async () => {
-    if (profile?.has_feed && !window.confirm('Make a new link? Your old link stops working, so calendars using it stop updating.')) return;
+    if (profile?.has_feed && !(await confirmDialog('Make a new link? Your old link stops working, so calendars using it stop updating.'))) return;
     const result = await onNew();
     if (result && result.token) setToken(result.token);
   };
   const stop = async () => {
-    if (!window.confirm('Stop your subscribe link? Calendars using it stop updating.')) return;
+    if (!(await confirmDialog('Stop your subscribe link? Calendars using it stop updating.'))) return;
     if (await onStop()) setToken('');
   };
   const copy = async () => {

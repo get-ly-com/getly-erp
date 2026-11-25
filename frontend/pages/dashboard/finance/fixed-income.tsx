@@ -18,6 +18,7 @@ import { money, shortDay } from '@/lib/treasury';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/finance.module.css';
 import f from '@/styles/finance-fixed-income.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function FixedIncome() {
   return <AppShell><FixedIncomeApp /></AppShell>;
@@ -188,8 +189,8 @@ function HoldingsView({ rows, etfs, matured, base, marked, canEdit, onEdit, relo
   const { busy, run } = useSubmit();
   const chosen = rows.find((r) => r.id === chosenId) || rows[0];
 
-  const remove = (h: Holding) => {
-    if (!window.confirm(`Delete ${h.name}?`)) return;
+  const remove = async (h: Holding) => {
+    if (!(await confirmDialog(`Delete ${h.name}?`))) return;
     run(async () => {
       try {
         await rpc('treasury', 'bond_delete', { p_id: h.id });

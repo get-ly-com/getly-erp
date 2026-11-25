@@ -5,6 +5,7 @@ import { currentTenantId, rpc } from '@/lib/db';
 import { safeFileName } from '@/lib/people';
 import { getSupabase } from '@/lib/supabase';
 import RecordComments, { COMMENT_RECORD_TYPES, CommentRecordType } from '@/components/RecordComments';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Files attached to a core record (customer, vendor, deal, quote, purchase order, inventory item, bill, invoice).
 // Files sit in the private record-files bucket at <tenant>/<record type>/<record id>/<uuid>-<file name>.
@@ -109,7 +110,7 @@ export default function Attachments({ recordType, recordId, title = 'Files', com
   };
 
   const remove = async (f: FileRow) => {
-    if (!window.confirm(`Delete ${f.file_name}? This cannot be undone.`)) return;
+    if (!(await confirmDialog(`Delete ${f.file_name}? This cannot be undone.`))) return;
     setBusy(true);
     try {
       const result = await rpc('core', 'attachment_delete', { p_id: f.id });

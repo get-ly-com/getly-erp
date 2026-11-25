@@ -4,6 +4,7 @@ import { toast } from '@/components/Toast';
 import { formatDate, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // The expiry is stored as midnight after the chosen day, so the last working day is the day before it
 const lastDay = (stored: string | null) => {
@@ -75,8 +76,8 @@ export default function ProjectClientShare({ projectId, onClose }: { projectId: 
               </div>
               {info.expired && <p className="small" style={{ margin: 0, color: 'var(--danger)' }}>This link expired. Pick a new expiry date and save to bring it back.</p>}
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                <button type="button" disabled={busy} onClick={() => { if (window.confirm('Make a new link? The current one stops working.')) link(true); }}>New link</button>
-                <button type="button" disabled={busy} onClick={() => { if (window.confirm('Turn the link off? Anyone using it loses access.')) link(false); }}>Turn off link</button>
+                <button type="button" disabled={busy} onClick={async () => { if ((await confirmDialog('Make a new link? The current one stops working.'))) link(true); }}>New link</button>
+                <button type="button" disabled={busy} onClick={async () => { if ((await confirmDialog('Turn the link off? Anyone using it loses access.'))) link(false); }}>Turn off link</button>
               </div>
             </>
           ) : (

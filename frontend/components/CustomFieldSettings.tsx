@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useState } from 'react';
 import { api } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 const ENTITIES = [
   { id: 'lead', name: 'Leads' },
@@ -56,7 +57,7 @@ export default function CustomFieldSettings() {
   };
 
   const remove = (field: any) => run(async () => {
-    if (!window.confirm(`Delete ${field.label}? What people entered in it is deleted too.`)) return;
+    if (!(await confirmDialog(`Delete ${field.label}? What people entered in it is deleted too.`))) return;
     try {
       await api.delete(`/api/crm/custom-fields/${field.id}`);
       await load();

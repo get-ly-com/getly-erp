@@ -14,6 +14,7 @@ import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
 import { rows, rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Farm: crop cycles per field (planting to harvest, costs and yield) and the livestock register.
 export default function Farm() {
@@ -216,7 +217,7 @@ function CropCosts({ cycle, onClose, onChanged }: { cycle: any; onClose: () => v
     });
   };
   const remove = (cost: any) => run(async () => {
-    if (!window.confirm(`Remove the ${cost.category} cost of ${money(cost.amount)}?`)) return;
+    if (!(await confirmDialog(`Remove the ${cost.category} cost of ${money(cost.amount)}?`))) return;
     try { await rpc('projects', 'crop_cost_remove', { p_cost: cost.id }); await onChanged(); } catch (err: any) { toast.error(err.message); }
   });
   const net = num(cycle.sale_value) - num(cycle.total_cost);
@@ -382,9 +383,9 @@ function AnimalHistory({ animal, onClose, onChanged }: { animal: any; onClose: (
   useEffect(() => { load(); }, [animal.id]);
   useEffect(() => { if (form.kind === 'sale' && contacts.length === 0) rows('crm', 'contacts', (q) => q.select('id,name').order('name').limit(1000)).then(setContacts).catch(() => undefined); }, [form.kind]);
   const alive = animal.status === 'alive';
-  const add = (e: FormEvent) => {
+  const add = async (e: FormEvent) => {
     e.preventDefault();
-    if ((form.kind === 'sale' || form.kind === 'death') && !window.confirm(`Mark ${animal.tag} as ${form.kind === 'sale' ? 'sold' : 'died'}? It leaves the herd count.`)) return;
+    if ((form.kind === 'sale' || form.kind === 'death') && !(await confirmDialog(`Mark ${animal.tag} as ${form.kind === 'sale' ? 'sold' : 'died'}? It leaves the herd count.`))) return;
     run(async () => {
       try {
         await rpc('projects', 'animal_event_add', {

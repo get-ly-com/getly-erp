@@ -10,6 +10,7 @@ import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function EmployeeBenefits() {
   return <AppShell><EmployeeBenefitsApp /></AppShell>;
@@ -89,7 +90,7 @@ function EmployeeBenefitsApp() {
   };
 
   const reverse = (v: Valuation) => run(async () => {
-    if (!window.confirm(`Reverse the valuation dated ${formatDate(v.date)}? A mirror entry is posted today.`)) return;
+    if (!(await confirmDialog(`Reverse the valuation dated ${formatDate(v.date)}? A mirror entry is posted today.`))) return;
     try {
       await rpc('accounting', 'reverse_benefit_valuation', { p_valuation: v.id, p_date: today() });
       toast.success('Valuation reversed');
@@ -119,7 +120,7 @@ function EmployeeBenefitsApp() {
   };
 
   const reversePa = (m: Movement) => run(async () => {
-    if (!window.confirm(`Reverse the plan asset record dated ${formatDate(m.date)}? A mirror entry is posted today.`)) return;
+    if (!(await confirmDialog(`Reverse the plan asset record dated ${formatDate(m.date)}? A mirror entry is posted today.`))) return;
     try {
       await rpc('accounting', 'reverse_plan_assets', { p_movement: m.id, p_date: today() });
       toast.success('Plan asset record reversed');

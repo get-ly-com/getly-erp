@@ -16,6 +16,7 @@ import Stat from '@/components/ui/Stat';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import m from '@/styles/marketing.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Social listening: brand, keyword and competitor monitors. They read what reaches the social inbox
 // (comments on posts published from Get-ly, X mentions, and mentions added by hand) and flag every
@@ -279,7 +280,7 @@ function MonitorForm({ initial, people, canDelete, onClose, onSaved }: {
     });
   };
   const remove = () => run(async () => {
-    if (!initial || !window.confirm(`Delete the monitor “${initial.name}”? Its matches go too. The messages stay in the inbox.`)) return;
+    if (!initial || !(await confirmDialog(`Delete the monitor “${initial.name}”? Its matches go too. The messages stay in the inbox.`))) return;
     try { await rpc('social', 'listen_delete', { p_id: initial.id }); toast.success('Monitor deleted'); onSaved(); }
     catch (ex: any) { toast.error('Couldn’t delete', { detail: ex.message }); }
   });

@@ -12,6 +12,7 @@ import Stat from '@/components/ui/Stat';
 import { rpc, rpcMaybe } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import shopCss from '@/styles/shop.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Click and collect (migration 855). Web shop orders with "Collect in store" land here:
 // to pick -> ready (pickup code and ready message) -> collected (code checked) or not collected (cancel and restock, or more days).
@@ -182,7 +183,7 @@ function ClickCollectApp() {
                               {canEdit && o.status === 'ready' && <button type="button" className="small" disabled={busy} onClick={() => act('cc_resend', { p_id: o.id }, 'Ready message sent again')}>Resend</button>}
                               <button type="button" className="small" onClick={() => setHistory(o)}>History</button>
                               {data.can_manage && (o.status === 'collected' || o.status === 'not_collected') && (
-                                <button type="button" className="small" disabled={busy} onClick={() => { if (window.confirm(`Remove collection record for order #${o.number}? The order stays in Orders.`)) act('cc_delete', { p_id: o.id }, 'Record removed'); }}>Remove</button>
+                                <button type="button" className="small" disabled={busy} onClick={async () => { if ((await confirmDialog(`Remove collection record for order #${o.number}? The order stays in Orders.`))) act('cc_delete', { p_id: o.id }, 'Record removed'); }}>Remove</button>
                               )}
                             </td>
                           </tr>
@@ -371,7 +372,7 @@ function Setup({ data, onSaved, onEdit, reload }: { data: Data; onSaved: (d: Dat
     });
   };
   const remove = (st: Store) => run(async () => {
-    if (!window.confirm(`Remove ${st.name} from click and collect?`)) return;
+    if (!(await confirmDialog(`Remove ${st.name} from click and collect?`))) return;
     try {
       const r = await rpc('commerce', 'cc_delete_store', { p_id: st.id });
       toast.success(r.result === 'deleted' ? 'Store removed' : 'Store switched off. Its past orders stay in the list.');

@@ -12,6 +12,7 @@ import { toast } from '@/components/Toast';
 import { api, formatDate } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 import c from '@/styles/chat.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function ChatAnswers() {
   return <AppShell><Answers /></AppShell>;
@@ -62,7 +63,7 @@ function Answers() {
 
   const { busy, run: once } = useSubmit();
   const remove = (row: Answer) => once(async () => {
-    if (!window.confirm(`Delete the answer to "${row.question}"? The bot stops using it. This can't be undone.`)) return;
+    if (!(await confirmDialog(`Delete the answer to "${row.question}"? The bot stops using it. This can't be undone.`))) return;
     try {
       await api.delete(`/api/chatbot/answers/${row.id}`);
       toast.success('Answer deleted');

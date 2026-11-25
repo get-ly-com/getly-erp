@@ -14,6 +14,7 @@ import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/dashboards.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Schedules() {
   return <AppShell><SchedulesApp /></AppShell>;
@@ -94,7 +95,7 @@ function SchedulesApp() {
   };
 
   const remove = async (x: Schedule) => {
-    if (!window.confirm(`Stop and delete the schedule "${x.name}"? Its send history goes too.`)) return;
+    if (!(await confirmDialog(`Stop and delete the schedule "${x.name}"? Its send history goes too.`))) return;
     try {
       await rpc('analytics', 'delete_schedule', { p_schedule: x.id });
       load();

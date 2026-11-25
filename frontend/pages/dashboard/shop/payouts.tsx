@@ -10,6 +10,7 @@ import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/shop.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Payout matching (commerce.import_payout, migration 1510). Download the payout or transactions file from your
 // payment gateway (Stripe, Adyen, Checkout.com, Tap, PayPal and others all export CSV), drop it here, and each line is
@@ -119,8 +120,8 @@ function PayoutsApp() {
     } catch (err: any) { setProblem(err.message); }
   });
 
-  const undo = (b: any) => {
-    if (!window.confirm(`Undo the posting of ${b.batch}? A reversing entry cancels out entry #${b.entry_number}, and you can post the payout again.`)) return;
+  const undo = async (b: any) => {
+    if (!(await confirmDialog(`Undo the posting of ${b.batch}? A reversing entry cancels out entry #${b.entry_number}, and you can post the payout again.`))) return;
     return run(async () => {
       setProblem('');
       try {

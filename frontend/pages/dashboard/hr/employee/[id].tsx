@@ -21,6 +21,7 @@ import peopleStyles from '@/styles/people.module.css';
 import { getSupabase } from '@/lib/supabase';
 import useSubmit from '@/lib/useSubmit';
 import styles from '@/styles/hr.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function EmployeePage() {
   return <AppShell><EmployeeApp /></AppShell>;
@@ -70,7 +71,7 @@ function EmployeeApp() {
 
   const { busy, run: once } = useSubmit();
   const remove = () => once(async () => {
-    if (!window.confirm(`Delete ${fullName(person)} and their leave history? This can't be undone.`)) return;
+    if (!(await confirmDialog(`Delete ${fullName(person)} and their leave history? This can't be undone.`))) return;
     try {
       await api.delete(`/api/hr/employees/${person.id}`);
       toast.success('Employee deleted', { detail: `${fullName(person)} is off the people list.` });
@@ -441,7 +442,7 @@ function EmployeeDocuments({ employee, manager }: { employee: any; manager: bool
   };
 
   const remove = async (doc: any) => {
-    if (!window.confirm(`Delete ${doc.name}? This can't be undone.`)) return;
+    if (!(await confirmDialog(`Delete ${doc.name}? This can't be undone.`))) return;
     setError('');
     try {
       const { error: removeError } = await getSupabase().storage.from(DOCUMENT_BUCKET).remove([doc.storage_path]);
@@ -538,7 +539,7 @@ function EmployeeGoals({ employee }: { employee: any }) {
   }, [employee.id]);
 
   const remove = (goal: any) => run(async () => {
-    if (!window.confirm(`Delete the goal "${goal.title}" and its check-ins? This can't be undone.`)) return;
+    if (!(await confirmDialog(`Delete the goal "${goal.title}" and its check-ins? This can't be undone.`))) return;
     try {
       await rpc('hr', 'goal_delete', { p_goal: goal.id });
       await load();

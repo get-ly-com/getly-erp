@@ -24,6 +24,7 @@ import { PosFeature, PosProfile, addDays, findFeature, parseFeatures } from '@/l
 import core from '@/styles/core.module.css';
 import s from '@/styles/shop.module.css';
 import Segmented from '@/components/ui/Segmented';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function ShopRegister() {
   return <AppShell><RegisterApp /></AppShell>;
@@ -387,7 +388,7 @@ function RegisterApp() {
       {waiting.filter((w) => w.problem).map((w) => (
         <p key={w.id} className="error small">
           Sale from {new Date(w.at).toLocaleString()} ({amount(w.total, cur)}) was refused: {w.problem}{' '}
-          <button className="small ghost" onClick={() => { if (window.confirm('Remove this sale from the waiting list? It will not be recorded.')) dropSale(w.id); }}>Remove</button>
+          <button className="small ghost" onClick={async () => { if ((await confirmDialog('Remove this sale from the waiting list? It will not be recorded.'))) dropSale(w.id); }}>Remove</button>
         </p>
       ))}
     </div>
@@ -532,7 +533,7 @@ function RegisterApp() {
                   <button type="button" className={`primary ${s.payButton}`} disabled={!ready || busy} onClick={sell}>
                     {due === 0 ? 'Complete sale' : mode === 'card' ? `Record card payment of ${amount(due, cur)}` : `Take ${amount(due, cur)}`}
                   </button>
-                  <button type="button" disabled={busy} onClick={() => { if (cart.length === 0 || window.confirm('Clear this sale? The items come off the screen.')) reset(); }}>Clear</button>
+                  <button type="button" disabled={busy} onClick={async () => { if (cart.length === 0 || (await confirmDialog('Clear this sale? The items come off the screen.'))) reset(); }}>Clear</button>
                   {account?.isManager && !rxLines.length && !cdLines.length && !gift && !redeemPoints && (
                     <button type="button" onClick={() => setInstalments(true)} title="Owners and admins can sell on credit">Sell on instalments</button>
                   )}
@@ -880,9 +881,9 @@ function InstalmentSale({ customer, total, currency, lines, onClose, onDone }: {
   const [form, setForm] = useState<any>(defaultTerms());
   const [problem, setProblem] = useState('');
   const { busy, run } = useSubmit();
-  const submit = (event: FormEvent) => {
+  const submit = async (event: FormEvent) => {
     event.preventDefault();
-    if (!window.confirm(`Sell ${amount(total, currency)} to ${customer?.name} on ${form.count} instalments? The goods leave now and the balance is owed.`)) return undefined;
+    if (!(await confirmDialog(`Sell ${amount(total, currency)} to ${customer?.name} on ${form.count} instalments? The goods leave now and the balance is owed.`))) return undefined;
     return run(async () => {
       try { onDone(await rpc('commerce', 'instalment_sale', { p_data: { ...form, customer_id: customer?.id, lines } })); } catch (err: any) { setProblem(err.message); }
     });

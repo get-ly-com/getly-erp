@@ -5,6 +5,7 @@ import { MethodSelect } from '@/components/SectorKit';
 import { money } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // The parts of an inpatient stay added in migration 300: medicine orders and doses, vital trends with
 // early-warning scores, deposits, insurance, pharmacy stock, theatre bookings and lab results.
@@ -175,7 +176,7 @@ export default function HospitalExtra({ stayId, writable, currency, onChange }: 
           </form>
         )}
         {Number(x.deposit_held) > 0 && (
-          <form className="form-grid" onSubmit={(e) => { e.preventDefault(); if (window.confirm(`Refund ${money(Number(refund.amount), currency)} to the patient? This posts to the books.`)) act(() => call('deposit_refund', { p_stay: stayId, p_amount: Number(refund.amount), p_method: refund.method }), 'Deposit refunded', 'Could not refund', () => setRefund({ amount: '', method: 'cash' })); }}>
+          <form className="form-grid" onSubmit={async (e) => { e.preventDefault(); if ((await confirmDialog(`Refund ${money(Number(refund.amount), currency)} to the patient? This posts to the books.`))) act(() => call('deposit_refund', { p_stay: stayId, p_amount: Number(refund.amount), p_method: refund.method }), 'Deposit refunded', 'Could not refund', () => setRefund({ amount: '', method: 'cash' })); }}>
             <label>Refund amount<input type="number" min="0.01" step="0.01" max={x.deposit_held} required value={refund.amount} onChange={(e) => setRefund({ ...refund, amount: e.target.value })} /></label>
             <MethodSelect label="Refund by" value={refund.method} onChange={(v) => setRefund({ ...refund, method: v })} />
             <div className="actions"><button className="ghost" disabled={busy}>Refund (owners and admins)</button></div>

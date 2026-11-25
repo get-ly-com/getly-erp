@@ -9,6 +9,7 @@ import k from '@/styles/accounting.module.css';
 import { SkeletonTable } from '@/components/Skeleton';
 import { formatDate, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Permits online: the public application page, automatic renewal reminder emails, and inspections.
 export default function Inspections() {
@@ -77,7 +78,7 @@ function InspectionsApp() {
                 <td>{STATUS[i.status]}{i.findings && <div className="muted small">{i.findings}</div>}</td>
                 <td>{i.status === 'scheduled' && <span className="row" style={{ gap: 6 }}>
                   <button className="small" onClick={() => setResult({ id: i.id, permit: i.permit, result: 'passed' })}>Record result</button>
-                  <button className="small" onClick={() => window.confirm(`Cancel the ${i.kind} for ${i.permit}?`) && act(() => rpc('accounting', 'ps_inspection_save', { p_data: { id: i.id, scheduled_on: i.scheduled_on, kind: i.kind, inspector: i.inspector, status: 'cancelled' } }), 'Visit cancelled')}>Cancel</button></span>}</td></tr>
+                  <button className="small" onClick={async () => (await confirmDialog(`Cancel the ${i.kind} for ${i.permit}?`)) && act(() => rpc('accounting', 'ps_inspection_save', { p_data: { id: i.id, scheduled_on: i.scheduled_on, kind: i.kind, inspector: i.inspector, status: 'cancelled' } }), 'Visit cancelled')}>Cancel</button></span>}</td></tr>
             ))}</tbody></table>
           {data.inspections.length === 0 && <p className="muted">No visits booked yet.</p>}
         </div>

@@ -11,6 +11,7 @@ import { CRM_SAVED, money } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import styles from '@/styles/crm-territories.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function TerritoriesPage() {
   return <AppShell><Territories /></AppShell>;
@@ -110,7 +111,7 @@ function Territories() {
     const ask = mode === 'unassigned'
       ? 'Route every open lead and account that has no owner or no territory? People who already own records keep them.'
       : 'Match every open lead and account to a territory again with the current rules? Owners are not changed.';
-    if (!window.confirm(ask)) return;
+    if (!(await confirmDialog(ask))) return;
     try {
       const r = await rpc<any>('crm', 'rerun_territory_routing', { p_mode: mode });
       toast.success('Routing done', { detail: `${r.leads_placed} leads and ${r.accounts_placed} accounts placed in a territory, ${r.leads_owned + r.accounts_owned} given an owner` });
@@ -123,7 +124,7 @@ function Territories() {
 
   const remove = (t: Territory) => run(async () => {
     const kids = data?.territories.filter((x) => x.parent_id === t.id).length || 0;
-    if (!window.confirm(`Delete ${t.name}?${kids ? ' Its sub-territories move up a level.' : ''} Its leads and accounts keep their owners but lose the territory. This can't be undone.`)) return;
+    if (!(await confirmDialog(`Delete ${t.name}?${kids ? ' Its sub-territories move up a level.' : ''} Its leads and accounts keep their owners but lose the territory. This can't be undone.`))) return;
     try {
       await rpc('crm', 'delete_territory', { p_id: t.id });
       toast.success('Territory deleted');

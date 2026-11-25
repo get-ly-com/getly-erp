@@ -14,6 +14,7 @@ import Icon from '@/components/Icon';
 import EmptyState from '@/components/EmptyState';
 import Segmented from '@/components/ui/Segmented';
 import s from '@/styles/scheduler.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // The ward round: today's drug round, early-warning scores, the theatre list, lab results coming in, and how each ward bills.
 export default function WardRound() {
@@ -161,7 +162,7 @@ function Theatre() {
                     <td><span className={`badge ${b.status === 'booked' ? 'scheduled' : b.status === 'done' ? 'done' : 'cancelled'}`}>{b.status === 'booked' ? 'Booked' : b.status === 'done' ? 'Done' : 'Cancelled'}</span></td>
                     <td>{data.can_write && b.status === 'booked' && <div className="row-actions">
                       <button className="small" disabled={busy} onClick={() => act(() => call('theatre_status', { p_booking: b.id, p_status: 'done' }), 'Marked done. Theatre time added to the stay.', 'Could not update')}>Done</button>
-                      <button className="ghost small" disabled={busy} onClick={() => window.confirm(`Cancel the operation "${b.procedure}" for ${b.patient}? This cannot be undone.`) && act(() => call('theatre_status', { p_booking: b.id, p_status: 'cancelled' }), 'Cancelled', 'Could not cancel')}>Cancel</button></div>}</td>
+                      <button className="ghost small" disabled={busy} onClick={async () => (await confirmDialog(`Cancel the operation "${b.procedure}" for ${b.patient}? This cannot be undone.`)) && act(() => call('theatre_status', { p_booking: b.id, p_status: 'cancelled' }), 'Cancelled', 'Could not cancel')}>Cancel</button></div>}</td>
                   </tr>
                 ))}</tbody>
               </table></div>
@@ -218,7 +219,7 @@ function Results() {
     } catch (err: any) { toast.error('Could not import', { detail: err.message }); }
   });
   const rotate = () => run(async () => {
-    if (key?.key && !window.confirm('Make a new key? Anything using the old key stops working.')) return;
+    if (key?.key && !(await confirmDialog('Make a new key? Anything using the old key stops working.'))) return;
     try { setKey(await call('feed_key', { p_rotate: true })); toast.success('New key made'); } catch (err: any) { toast.error('Could not make a key', { detail: err.message }); }
   });
   const base = (process.env.NEXT_PUBLIC_SUPABASE_URL || '').replace(/\/$/, '');

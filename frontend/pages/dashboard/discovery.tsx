@@ -10,6 +10,7 @@ import { ApiError } from '@/lib/api';
 import { currentTenantId, rpc } from '@/lib/db';
 import { getSupabase } from '@/lib/supabase';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Discovery finds companies showing a buying signal in public feeds and, with Research, on the public
 // web (Claude with Anthropic's web search and fetch tools, see /api/discovery/research). It scores
@@ -365,7 +366,7 @@ function Sources({ data, manager, onChanged }: { data: Data; manager: boolean; o
   });
 
   const remove = (s: Source) => busy.run(async () => {
-    if (!window.confirm(`Remove ${s.name}? Prospects you haven’t sent to CRM are removed with it.`)) return;
+    if (!(await confirmDialog(`Remove ${s.name}? Prospects you haven’t sent to CRM are removed with it.`))) return;
     try { await rpc('discovery', 'delete_source', { p_source: s.id }); onChanged(); }
     catch (err: any) { toast.error('Not removed', { detail: err.message }); }
   });

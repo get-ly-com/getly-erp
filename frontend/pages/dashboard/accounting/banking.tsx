@@ -14,6 +14,7 @@ import { currentTenantId, rpc } from '@/lib/db';
 import { getSupabase } from '@/lib/supabase';
 import useSubmit from '@/lib/useSubmit';
 import Segmented from '@/components/ui/Segmented';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Banking() {
   return <AppShell><BankingApp /></AppShell>;
@@ -195,8 +196,8 @@ function StatementLines({ accountId, accounts }: { accountId: string; accounts: 
         </span>
         <div className="row-actions">
           {hitCount > 0 && (
-            <button disabled={busy} onClick={() => {
-              if (window.confirm(`Post ${hitCount} lines using your bank rules?`)) {
+            <button disabled={busy} onClick={async () => {
+              if ((await confirmDialog(`Post ${hitCount} lines using your bank rules?`))) {
                 const before = unmatchedIn(lines);
                 once(async () => {
                   try {
@@ -427,8 +428,8 @@ function Reconcile({ accountId }: { accountId: string }) {
     }
   });
 
-  const unclear = (item: any) => {
-    if (window.confirm('Unclear this item? If it was posted from a statement line, that entry is reversed.')) {
+  const unclear = async (item: any) => {
+    if ((await confirmDialog('Unclear this item? If it was posted from a statement line, that entry is reversed.'))) {
       run(() => api.post(`/api/accounting/bank/lines/${item.bank_line_id}/unmatch`, {}), 'Item uncleared', 'It is back in the list of items not cleared yet.');
     }
   };
@@ -621,8 +622,8 @@ function Rules({ accounts }: { accounts: any[] }) {
                         position: String(rule.position)
                       })}>Edit</button>
                       <button disabled={busy} onClick={() => setActive(rule, !rule.is_active)}>{rule.is_active ? 'Pause' : 'Resume'}</button>
-                      <button className="small danger" onClick={() => {
-                        if (window.confirm(`Delete the rule "${rule.name}"? Lines already posted stay as they are.`)) {
+                      <button className="small danger" onClick={async () => {
+                        if ((await confirmDialog(`Delete the rule "${rule.name}"? Lines already posted stay as they are.`))) {
                           run(() => api.delete(`/api/accounting/bank/rules/${rule.id}`), 'Rule deleted', 'Lines it already posted stay as they are.');
                         }
                       }}>Delete</button>
@@ -784,7 +785,7 @@ function Feeds({ onSynced }: { onSynced: (accountId?: string) => void }) {
   });
 
   const remove = (feed: any) => run(async () => {
-    if (!window.confirm(`Stop syncing ${feed.bank_name} ${feed.account_name}? Lines already imported stay in your books.`)) return;
+    if (!(await confirmDialog(`Stop syncing ${feed.bank_name} ${feed.account_name}? Lines already imported stay in your books.`))) return;
     try { await rpc('accounting', 'remove_feed', { p_feed: feed.id }); await load(); }
     catch (err: any) { toast.error('Not removed', { detail: err.message }); }
   });

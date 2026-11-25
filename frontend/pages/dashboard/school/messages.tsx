@@ -9,6 +9,7 @@ import { toast } from '@/components/Toast';
 import { formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Messages to parents: announcements to a class, a year or the whole school (email, text and the parent link),
 // and the same-day absence alert setting.
@@ -55,7 +56,7 @@ function MessagesApp() {
     run(async () => {
       const who = form.audience === 'school' ? 'the whole school' : form.audience === 'year' ? form.year_label : data?.classes.find((c) => c.id === form.class_id)?.name;
       const ways = [form.send_email && 'email', form.send_sms && 'text', form.in_portal && 'the parent link'].filter(Boolean).join(', ');
-      if (!window.confirm(`Send "${form.title}" to parents in ${who} by ${ways}? Emails and texts cannot be called back once sent.`)) return;
+      if (!(await confirmDialog(`Send "${form.title}" to parents in ${who} by ${ways}? Emails and texts cannot be called back once sent.`))) return;
       try {
         const r = await rpc<{ students: number; emails: number; texts: number }>('learning', 'school_announcement_send', { p_data: form });
         toast.success('Message sent', { detail: `${plural(r.students, 'student')}: ${plural(r.emails, 'email')} and ${plural(r.texts, 'text')} queued.` });
@@ -66,7 +67,7 @@ function MessagesApp() {
   };
 
   const remove = (a: Announcement) => run(async () => {
-    if (!window.confirm(`Take "${a.title}" off the parent link? Emails and texts already sent stay sent.`)) return;
+    if (!(await confirmDialog(`Take "${a.title}" off the parent link? Emails and texts already sent stay sent.`))) return;
     try { await rpc('learning', 'school_announcement_delete', { p_id: a.id }); toast.success('Message removed'); await load(); }
     catch (err: any) { toast.error('Could not remove the message', { detail: err.message }); }
   });

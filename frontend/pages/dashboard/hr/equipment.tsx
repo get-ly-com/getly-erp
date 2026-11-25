@@ -11,6 +11,7 @@ import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Equipment issued to staff: laptops, phones, keys, vehicles, tools, PPE and uniforms. Managers keep the items, issue
 // them and record returns; everyone sees what is issued to them and acknowledges it. The full history is kept.
@@ -112,8 +113,8 @@ function EquipmentApp() {
     : [['mine', 'My equipment'], ['history', 'History']];
 
   const ack = (i: any) => act(() => rpc('hr', 'equipment_acknowledge', { p_issue: i.id }), 'Thanks, you have acknowledged it', itemLabel(i));
-  const removeIssue = (i: any) => {
-    if (!window.confirm(`Delete this issue record of ${i.item} to ${i.employee}? Only do this if it was recorded by mistake. ${i.open ? 'The item goes back in store.' : i.tracking === 'quantity' ? 'The quantity goes back into stock.' : ''}`)) return;
+  const removeIssue = async (i: any) => {
+    if (!(await confirmDialog(`Delete this issue record of ${i.item} to ${i.employee}? Only do this if it was recorded by mistake. ${i.open ? 'The item goes back in store.' : i.tracking === 'quantity' ? 'The quantity goes back into stock.' : ''}`))) return;
     act(() => rpc('hr', 'equipment_issue_delete', { p_id: i.id }), 'Issue record deleted');
   };
 
@@ -214,7 +215,7 @@ function EquipmentApp() {
       {item && manager && <ItemDrawer item={item} data={data} busy={busy} onClose={() => setItem(null)}
         onSave={async (form) => { if (await act(() => rpc('hr', 'equipment_item_save', { p_data: form }), form.id ? 'Item saved' : 'Item added', form.name)) setItem(null); }}
         onDelete={item.id ? async () => {
-          if (!window.confirm(`Delete ${item.name}? This cannot be undone.`)) return;
+          if (!(await confirmDialog(`Delete ${item.name}? This cannot be undone.`))) return;
           if (await act(() => rpc('hr', 'equipment_item_delete', { p_id: item.id }), 'Item deleted', item.name)) setItem(null);
         } : undefined} />}
       {issuing && manager && <IssueDrawer start={issuing} data={data} busy={busy} onClose={() => setIssuing(null)}

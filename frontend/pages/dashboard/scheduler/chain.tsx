@@ -15,6 +15,7 @@ import Segmented from '@/components/ui/Segmented';
 import Stat from '@/components/ui/Stat';
 import { CompareBars } from '@/components/ui/DataViz';
 import sc from '@/styles/scheduler.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function HotelChain() {
   return <AppShell><ChainApp /></AppShell>;
@@ -370,9 +371,9 @@ function PushForm({ plan, chain, onClose, onSaved }: { plan: any; chain: any; on
   const [rate, setRate] = useState('');
   const [active, setActive] = useState(true);
   const toggle = (id: string) => setChosen((c) => (c.includes(id) ? c.filter((x) => x !== id) : [...c, id]));
-  const submit = (e: FormEvent) => {
+  const submit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!active && !window.confirm(`Stop selling ${plan.name} at ${chosen.length} ${chosen.length === 1 ? 'property' : 'properties'}?`)) return;
+    if (!active && !(await confirmDialog(`Stop selling ${plan.name} at ${chosen.length} ${chosen.length === 1 ? 'property' : 'properties'}?`))) return;
     run(async () => {
       try {
         const out = await rpc('scheduler', 'hotel_push_rate', { p_plan: plan.id, p_properties: chosen, p_rate: rate === '' ? null : Number(rate), p_active: active });

@@ -10,6 +10,7 @@ import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import { CompareBars } from '@/components/ui/DataViz';
 import k from '@/styles/compensation.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function CompReviews() {
   return <AppShell><Reviews /></AppShell>;
@@ -185,17 +186,17 @@ function Reviews() {
                   {cycle.status === 'planning' && (
                     <>
                       <button type="button" disabled={busy} onClick={() => act('Suggestions reapplied', () => rpc('comp', 'resuggest', { p_cycle: cycle.id }))}>Reapply suggestions</button>
-                      <button className="primary" disabled={busy} onClick={() => window.confirm('Approve this cycle? Proposals are locked after this.') && act('Cycle approved', () => rpc('comp', 'approve_cycle', { p_cycle: cycle.id }))}>Approve</button>
+                      <button className="primary" disabled={busy} onClick={async () => (await confirmDialog('Approve this cycle? Proposals are locked after this.')) && act('Cycle approved', () => rpc('comp', 'approve_cycle', { p_cycle: cycle.id }))}>Approve</button>
                     </>
                   )}
                   {cycle.status === 'approved' && (
                     <button className="primary" disabled={busy || cycle.effective_date > today()} title={cycle.effective_date > today() ? `Available from ${formatDate(cycle.effective_date)}` : undefined}
-                      onClick={() => window.confirm('Apply these pay changes? Each person\'s pay in HR is updated and bonuses go to payroll.') && act('Pay changes applied', () => rpc('comp', 'apply_cycle', { p_cycle: cycle.id }))}>
+                      onClick={async () => (await confirmDialog('Apply these pay changes? Each person\'s pay in HR is updated and bonuses go to payroll.')) && act('Pay changes applied', () => rpc('comp', 'apply_cycle', { p_cycle: cycle.id }))}>
                       {cycle.effective_date > today() ? `Apply from ${formatDate(cycle.effective_date)}` : 'Apply pay changes'}
                     </button>
                   )}
                   {['draft', 'planning', 'approved'].includes(cycle.status) && (
-                    <button type="button" className="ghost" disabled={busy} onClick={() => window.confirm('Cancel this cycle?') && act('Cycle cancelled', () => rpc('comp', 'cancel_cycle', { p_cycle: cycle.id }))}>Cancel cycle</button>
+                    <button type="button" className="ghost" disabled={busy} onClick={async () => (await confirmDialog('Cancel this cycle?')) && act('Cycle cancelled', () => rpc('comp', 'cancel_cycle', { p_cycle: cycle.id }))}>Cancel cycle</button>
                   )}
                 </div>
               )}

@@ -12,6 +12,7 @@ import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Aircraft() {
   return <AppShell><AircraftApp /></AppShell>;
@@ -55,10 +56,10 @@ function AircraftApp() {
   const act = (fn: () => Promise<any>, ok: string) => run(async () => {
     try { await fn(); toast.success(ok); reload(); } catch (err: any) { toast.error('That did not work', { detail: err.message }); }
   });
-  const invoice = (c: any) => {
+  const invoice = async (c: any) => {
     const hours = c.bill_on === 'quoted' || c.flown_hours == null ? Number(c.est_hours) : Number(c.flown_hours);
     const total = hours * Number(c.hourly_rate) + Number(c.fees);
-    if (!window.confirm(`Send ${c.customer} an invoice for ${money(total)} (${num(hours)} h at ${money(c.hourly_rate)} plus ${money(c.fees)} fees)? It goes into your books straight away.`)) return;
+    if (!(await confirmDialog(`Send ${c.customer} an invoice for ${money(total)} (${num(hours)} h at ${money(c.hourly_rate)} plus ${money(c.fees)} fees)? It goes into your books straight away.`))) return;
     act(() => call('field', 'invoice_charter', { p_id: c.id, p_confirm: true }), 'Invoice sent');
   };
   const markDone = (m: any) => {
@@ -151,7 +152,7 @@ function AircraftApp() {
                     {c.status === 'quote' && <button className="small" disabled={busy} aria-label={`Book charter ${c.number}`} onClick={() => act(() => call('field', 'set_charter_status', { p_id: c.id, p_status: 'booked' }), 'Charter booked')}>Book</button>}
                     {c.status === 'booked' && <button className="small" onClick={() => setForm({ kind: 'flights', row: { charter_id: c.id, aircraft_id: c.aircraft_id, flight_date: c.depart_on <= today() ? c.depart_on : today(), passengers: c.passengers ?? '' } })}>Log flight</button>}
                     {c.status === 'flown' && <button className="small" disabled={busy} aria-busy={busy} onClick={() => invoice(c)} aria-label={`Invoice charter ${c.number}`}>Invoice</button>}
-                    {(c.status === 'quote' || c.status === 'booked') && <button className="small ghost danger" disabled={busy} aria-label={`Cancel charter ${c.number}`} onClick={() => window.confirm(`Cancel charter #${c.number}? It can’t be booked again.`) && act(() => call('field', 'set_charter_status', { p_id: c.id, p_status: 'cancelled' }), 'Charter cancelled')}>Cancel</button>}
+                    {(c.status === 'quote' || c.status === 'booked') && <button className="small ghost danger" disabled={busy} aria-label={`Cancel charter ${c.number}`} onClick={async () => (await confirmDialog(`Cancel charter #${c.number}? It can’t be booked again.`)) && act(() => call('field', 'set_charter_status', { p_id: c.id, p_status: 'cancelled' }), 'Charter cancelled')}>Cancel</button>}
                   </div></td></tr>
               ))}</tbody>
             </table></div>

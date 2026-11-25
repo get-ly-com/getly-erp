@@ -6,6 +6,7 @@ import { currentTenantId, rpc } from '@/lib/db';
 import { getSupabase } from '@/lib/supabase';
 import useSubmit from '@/lib/useSubmit';
 import styles from '@/styles/core.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Notes and action items for one meeting. An action with a contact becomes a CRM task on that
 // contact when saved, so whatever was agreed on the call shows up on their record.
@@ -70,7 +71,7 @@ export default function MeetingOutcome({ meeting, onClose, record }: { meeting: 
   };
 
   const removeRecording = async (recording: any) => {
-    if (!window.confirm('Delete this recording? This can’t be undone.')) return;
+    if (!(await confirmDialog('Delete this recording? This can’t be undone.'))) return;
     try {
       const result = await rpc<{ path: string }>('scheduler', 'delete_meeting_recording', { p_recording: recording.id });
       await getSupabase().storage.from('meeting-audio').remove([result.path]).catch(() => null);

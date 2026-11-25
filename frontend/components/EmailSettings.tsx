@@ -5,6 +5,7 @@ import { api } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import { toast } from '@/components/Toast';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 const blankTemplate = { name: '', subject: '', body: '' };
 
@@ -31,7 +32,7 @@ export default function EmailSettings() {
 
   const { busy, run: once } = useSubmit();
   const remove = (template: any) => once(async () => {
-    if (!window.confirm(`Delete the template ${template.name}?`)) return;
+    if (!(await confirmDialog(`Delete the template ${template.name}?`))) return;
     try {
       await api.delete(`/api/crm/email-templates/${template.id}`);
       await load();

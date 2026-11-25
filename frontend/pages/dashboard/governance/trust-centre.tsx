@@ -8,6 +8,7 @@ import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import g from '@/styles/governance.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Trust centre: a public page per company (/trust-centre/<token>) that shows only the items and answers the
 // company publishes. Answer bank: approved answers for customers' security questionnaires, with matching for a
@@ -218,8 +219,8 @@ function SettingsForm({ data, onClose, onSaved }: { data: Data; onClose: () => v
       catch (err: any) { setError(err.message); }
     });
   };
-  const newLink = () => {
-    if (!window.confirm('Make a new link? The old link stops working straight away, so anyone you sent it to will need the new one.')) return;
+  const newLink = async () => {
+    if (!(await confirmDialog('Make a new link? The old link stops working straight away, so anyone you sent it to will need the new one.'))) return;
     run(async () => {
       try { await rpc('grc', 'trust_centre_new_link', {}); toast.success('New link made'); onSaved(); } catch (err: any) { setError(err.message); }
     });

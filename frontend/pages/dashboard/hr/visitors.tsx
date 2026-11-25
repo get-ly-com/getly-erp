@@ -11,6 +11,7 @@ import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/visitors.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Visitors: a reception desk log. Hosts pre-register the people they expect; reception signs them in and out,
 // signs in walk-ins and prints the fire roll call of everyone on site. Members see only their own visitors.
@@ -111,17 +112,17 @@ function VisitorsApp() {
     act(() => rpc('hr', 'visitor_sign_in', { p_id: v.id, p_data: {} }), () => toast.success('Signed in', { detail: `${v.visitor_name} is on site` }));
   };
   const signOut = (v: any) => act(() => rpc('hr', 'visitor_sign_out', { p_id: v.id }), () => toast.success('Signed out', { detail: `${v.visitor_name} has left` }));
-  const signOutAll = () => {
+  const signOutAll = async () => {
     const n = data.on_site.length;
-    if (!window.confirm(`Sign out all ${n} ${n === 1 ? 'visitor' : 'visitors'} still on site? Use this at the end of the day once the building is clear.`)) return;
+    if (!(await confirmDialog(`Sign out all ${n} ${n === 1 ? 'visitor' : 'visitors'} still on site? Use this at the end of the day once the building is clear.`))) return;
     act(() => rpc('hr', 'visitor_sign_out', { p_id: null }), (count) => toast.success('Everyone signed out', { detail: `${count} ${count === 1 ? 'visitor' : 'visitors'}` }));
   };
-  const cancel = (v: any) => {
-    if (!window.confirm(`Cancel the visit from ${v.visitor_name}?`)) return;
+  const cancel = async (v: any) => {
+    if (!(await confirmDialog(`Cancel the visit from ${v.visitor_name}?`))) return;
     act(() => rpc('hr', 'visitor_cancel', { p_id: v.id }), () => { setForm(null); toast.success('Visit cancelled', { detail: v.visitor_name }); });
   };
-  const remove = (v: any) => {
-    if (!window.confirm(`Delete the record of ${v.visitor_name}? This cannot be undone.`)) return;
+  const remove = async (v: any) => {
+    if (!(await confirmDialog(`Delete the record of ${v.visitor_name}? This cannot be undone.`))) return;
     act(() => rpc('hr', 'visitor_delete', { p_id: v.id }), () => { setForm(null); toast.success('Visitor record deleted', { detail: v.visitor_name }); });
   };
   const edit = (v: any) => setForm(visitorForm(v));

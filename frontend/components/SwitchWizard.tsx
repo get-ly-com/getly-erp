@@ -15,6 +15,7 @@ import {
 import useSubmit from '@/lib/useSubmit';
 import { readXlsx } from '@/lib/xlsx';
 import s from '@/styles/settings.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Switch from another system in one go: drop every export from QuickBooks, Xero, Sage, Tally, Odoo
 // or a spreadsheet, check what each file is and which column is which (rules first, Claude for the
@@ -182,7 +183,7 @@ export default function SwitchWizard() {
   });
 
   const undo = (item: PastImport | { id: string }) => run(async () => {
-    if (!window.confirm('Undo this whole import? Its invoices and bills are voided, the opening balances are reversed, and the records it added are removed or switched off.')) return;
+    if (!(await confirmDialog('Undo this whole import? Its invoices and bills are voided, the opening balances are reversed, and the records it added are removed or switched off.'))) return;
     setError('');
     try {
       const r = await rpc<any>('public', 'switch_import_undo', { p_import: item.id });

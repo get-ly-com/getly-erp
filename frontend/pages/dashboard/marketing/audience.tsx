@@ -14,6 +14,7 @@ import { rpc } from '@/lib/db';
 import { dayText } from '@/lib/marketing';
 import useSubmit from '@/lib/useSubmit';
 import m from '@/styles/marketing.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Unsubscribes() {
   return <AppShell><UnsubscribesApp /></AppShell>;
@@ -45,7 +46,7 @@ function UnsubscribesApp() {
   }, [search, load]);
 
   const remove = (row: Row) => run(async () => {
-    if (!window.confirm(`Allow emails to ${row.address} again?`)) return;
+    if (!(await confirmDialog(`Allow emails to ${row.address} again?`))) return;
     try {
       await rpc('marketing', 'remove_suppression', { p_email: row.address });
       toast.info('Taken off the list', { detail: `${row.address} can get campaigns again.` });

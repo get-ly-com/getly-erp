@@ -14,6 +14,7 @@ import { formatDate, money, queryId, today } from '@/lib/api';
 import { rows, rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/manufacturing.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function ManufacturingOrder() {
   return <AppShell><OrderApp /></AppShell>;
@@ -122,7 +123,7 @@ function OrderApp() {
   const plannedTotal = steps.reduce((sum, step) => sum + Number(step.planned_minutes || 0), 0);
 
   const act = (action: string) => run(async () => {
-    if (action === 'cancel' && !window.confirm(`Cancel ${label}? Its parts go back to being free for other orders.`)) return;
+    if (action === 'cancel' && !(await confirmDialog(`Cancel ${label}? Its parts go back to being free for other orders.`))) return;
     try {
       await rpc('mfg', 'order_action', { p_order: order.id, p_action: action });
       toast.success(ACTION_WORDS[action][0], { detail: `${label} · ${ACTION_WORDS[action][1]}` });

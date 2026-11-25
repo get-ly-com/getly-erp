@@ -15,6 +15,7 @@ import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import styles from '@/styles/inventory.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function DropShip() {
   return <AppShell><DropShipApp /></AppShell>;
@@ -223,7 +224,7 @@ function DropShipApp() {
                       <td><span className={`badge ${r.active ? 'approved' : 'cancelled'}`}>{r.active ? 'On' : 'Off'}</span></td>
                       <td>{data.can_manage && <div className="row-actions">
                         <button className="small" onClick={() => setRule(r)}>Edit</button>
-                        <button className="small danger" disabled={busy} onClick={() => { if (window.confirm('Remove this drop-ship setting? Open drop ships are not affected.')) act('drop_ship_delete_rule', { p_id: r.id }, 'Setting removed', r.item || r.vendor); }}>Remove</button>
+                        <button className="small danger" disabled={busy} onClick={async () => { if ((await confirmDialog('Remove this drop-ship setting? Open drop ships are not affected.'))) act('drop_ship_delete_rule', { p_id: r.id }, 'Setting removed', r.item || r.vendor); }}>Remove</button>
                       </div>}</td>
                     </tr>
                   ))}
@@ -276,7 +277,7 @@ function Actions({ d, manager, busy, act, onConfirm, onShip, onDeliver }: { d: D
         const reason = window.prompt(`Why is ${d.number} cancelled?`);
         if (reason) act('drop_ship_cancel', { p_id: d.id, p_reason: reason }, 'Drop ship cancelled', d.number);
       }}>Cancel</button>}
-      {manager && d.status === 'cancelled' && <button className="small danger" disabled={busy} onClick={() => { if (window.confirm(`Delete ${d.number}? This can't be undone.`)) act('drop_ship_delete', { p_id: d.id }, 'Deleted', d.number); }}>Delete</button>}
+      {manager && d.status === 'cancelled' && <button className="small danger" disabled={busy} onClick={async () => { if ((await confirmDialog(`Delete ${d.number}? This can't be undone.`))) act('drop_ship_delete', { p_id: d.id }, 'Deleted', d.number); }}>Delete</button>}
     </div>
   );
 }

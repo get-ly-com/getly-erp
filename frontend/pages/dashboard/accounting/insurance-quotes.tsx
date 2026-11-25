@@ -9,6 +9,7 @@ import { copyText, publicLink, Tabs, useAccountingData, useAction } from '@/comp
 import { SkeletonTable } from '@/components/Skeleton';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Rating, quotes (by staff or online) and policyholders' own web page.
 export default function InsuranceQuotes() {
@@ -100,7 +101,7 @@ function QuotesApp() {
                 <td>{['quoted', 'accepted'].includes(q.status) && <span className="row" style={{ gap: 6 }}>
                   {data.is_manager && <button className="small" onClick={() => { const start = window.prompt('Cover starts (YYYY-MM-DD)', today()); if (!start) return; const n = window.prompt('Number of instalments', '1');
                     act(() => rpc('accounting', 'ins_quote_convert', { p_quote: q.id, p_start: start, p_instalments: Number(n || 1) }), 'Policy issued'); }}>Issue policy</button>}
-                  <button className="small" onClick={() => { if (window.confirm(`Decline quote ${q.number} for ${q.name}?`)) act(() => rpc('accounting', 'ins_quote_decline', { p_quote: q.id }), 'Quote closed'); }}>Decline</button></span>}</td></tr>
+                  <button className="small" onClick={async () => { if ((await confirmDialog(`Decline quote ${q.number} for ${q.name}?`))) act(() => rpc('accounting', 'ins_quote_decline', { p_quote: q.id }), 'Quote closed'); }}>Decline</button></span>}</td></tr>
             ))}</tbody></table>
           )}
           {data.quotes.length === 0 && <EmptyState compact icon="invoice" title="No quotes yet" line="Price a product for a customer in seconds." action={{ label: 'New quote', onClick: () => setQuote({ answers: {} }) }} />}
@@ -155,7 +156,7 @@ function QuotesApp() {
           <h2>Online quote page</h2>
           {data.portal?.quote_token ? <p>Anyone with this link can price the products marked online and accept a quote: <button className="small" onClick={() => copyText(publicLink(`/quote/${data.portal.quote_token}`))}>Copy link</button></p>
             : <p className="muted">Not published.</p>}
-          {data.is_manager && <button onClick={() => { if (data.portal?.quote_token && !window.confirm('Take the online quote page down? The current link stops working.')) return; act(() => rpc('accounting', 'ins_portal_settings_save', { p_data: { publish: !data.portal?.quote_token } }), data.portal?.quote_token ? 'Page taken down' : 'Page published'); }}>
+          {data.is_manager && <button onClick={async () => { if (data.portal?.quote_token && !(await confirmDialog('Take the online quote page down? The current link stops working.'))) return; act(() => rpc('accounting', 'ins_portal_settings_save', { p_data: { publish: !data.portal?.quote_token } }), data.portal?.quote_token ? 'Page taken down' : 'Page published'); }}>
             {data.portal?.quote_token ? 'Take the page down' : 'Publish the quote page'}</button>}
         </div>
         <div className="card table-wrap">
@@ -165,7 +166,7 @@ function QuotesApp() {
             <tbody>{data.holders.map((h: any) => (
               <tr key={h.contact_id}><td>{h.name}<div className="muted small">{h.email}</div></td><td className="num">{h.policies}</td>
                 <td className="row" style={{ gap: 6 }}>{h.link && <button className="small" onClick={() => copyText(publicLink(`/policyholder/${h.link}`))}>Copy link</button>}
-                  {data.is_manager && <button className="small" onClick={() => { if (h.link && !window.confirm(`Turn off the page for ${h.name}? Their link stops working.`)) return; act(() => rpc('accounting', 'policyholder_link', { p_contact: h.contact_id, p_active: !h.link }), h.link ? 'Link turned off' : 'Page made'); }}>{h.link ? 'Turn off' : 'Make page'}</button>}</td></tr>
+                  {data.is_manager && <button className="small" onClick={async () => { if (h.link && !(await confirmDialog(`Turn off the page for ${h.name}? Their link stops working.`))) return; act(() => rpc('accounting', 'policyholder_link', { p_contact: h.contact_id, p_active: !h.link }), h.link ? 'Link turned off' : 'Page made'); }}>{h.link ? 'Turn off' : 'Make page'}</button>}</td></tr>
             ))}</tbody></table>
         </div>
         {data.web_claims.length > 0 && (

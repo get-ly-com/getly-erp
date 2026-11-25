@@ -10,6 +10,7 @@ import { formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/people.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Announcements() {
   return <AppShell><AnnouncementsApp /></AppShell>;
@@ -51,8 +52,8 @@ function AnnouncementsApp() {
       setError(err.message);
     }
   });
-  const remove = (a: any) => {
-    if (!window.confirm(`Delete "${a.title}"? Read receipts go with it.`)) return;
+  const remove = async (a: any) => {
+    if (!(await confirmDialog(`Delete "${a.title}"? Read receipts go with it.`))) return;
     run(async () => {
       try {
         await rpc('hr', 'announcement_delete', { p_announcement: a.id });

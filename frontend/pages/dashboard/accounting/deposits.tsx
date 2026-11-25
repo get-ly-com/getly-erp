@@ -10,6 +10,7 @@ import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Member deposits for banks, co-ops and savings groups. Savings and fixed deposit products carry
 // a yearly rate the institution sets. Money in or out above the approval limit waits for a
@@ -65,8 +66,8 @@ function DepositsApp() {
   const saveAccount = (e: FormEvent) => { e.preventDefault(); act(async () => {
     await rpc('accounting', 'open_deposit_account', { p_data: account }); toast.success('Account opened'); setAccount(null);
   }); };
-  const saveTxn = (e: FormEvent) => { e.preventDefault(); if (!txn) return;
-    if (!window.confirm(`Record a ${txn.kind} of ${money(Number(txn.amount))} on account ${txn.account.number}? This posts to your books unless it needs approval.`)) return;
+  const saveTxn = async (e: FormEvent) => { e.preventDefault(); if (!txn) return;
+    if (!(await confirmDialog(`Record a ${txn.kind} of ${money(Number(txn.amount))} on account ${txn.account.number}? This posts to your books unless it needs approval.`))) return;
     act(async () => {
       const r = await rpc<{ status: string }>('accounting', 'request_deposit_txn', { p_data: { account_id: txn.account.id, kind: txn.kind, amount: txn.amount,
         txn_date: txn.txn_date, cash_account_id: txn.cash_account_id, reference: txn.reference } });
@@ -75,12 +76,12 @@ function DepositsApp() {
       setTxn(null);
     });
   };
-  const check = (p: Pending, approve: boolean) => {
-    if (!window.confirm(`${approve ? 'Approve' : 'Reject'} the ${p.kind} of ${money(p.amount)} on account ${p.account}?`)) return;
+  const check = async (p: Pending, approve: boolean) => {
+    if (!(await confirmDialog(`${approve ? 'Approve' : 'Reject'} the ${p.kind} of ${money(p.amount)} on account ${p.account}?`))) return;
     act(async () => { await rpc('accounting', 'check_deposit_txn', { p_txn: p.id, p_approve: approve, p_note: null }); toast.success(approve ? 'Approved and posted' : 'Rejected'); });
   };
-  const saveInterest = (e: FormEvent) => { e.preventDefault(); if (!interest) return;
-    if (!window.confirm(interest.mode === 'accrue' ? `Work out interest through ${formatDate(interest.date)} and post it to your books?` : 'Credit all accrued interest to member accounts?')) return;
+  const saveInterest = async (e: FormEvent) => { e.preventDefault(); if (!interest) return;
+    if (!(await confirmDialog(interest.mode === 'accrue' ? `Work out interest through ${formatDate(interest.date)} and post it to your books?` : 'Credit all accrued interest to member accounts?'))) return;
     act(async () => {
       if (interest.mode === 'accrue') {
         const r = await rpc<{ accounts: number; total: number }>('accounting', 'accrue_deposit_interest', { p_through: interest.date });
@@ -92,12 +93,12 @@ function DepositsApp() {
       setInterest(null);
     });
   };
-  const checkRun = (r: Run, approve: boolean) => {
-    if (!window.confirm(`${approve ? 'Approve' : 'Reject'} crediting ${money(r.total)} of interest to ${r.accounts} accounts?`)) return;
+  const checkRun = async (r: Run, approve: boolean) => {
+    if (!(await confirmDialog(`${approve ? 'Approve' : 'Reject'} crediting ${money(r.total)} of interest to ${r.accounts} accounts?`))) return;
     act(async () => { await rpc('accounting', 'check_interest_posting', { p_run: r.id, p_approve: approve }); toast.success(approve ? 'Interest credited' : 'Rejected'); });
   };
-  const closeAccount = (a: Account) => {
-    if (!window.confirm(`Close account ${a.number}?`)) return;
+  const closeAccount = async (a: Account) => {
+    if (!(await confirmDialog(`Close account ${a.number}?`))) return;
     act(async () => { await rpc('accounting', 'close_deposit_account', { p_account: a.id }); toast.success('Account closed'); });
   };
   const showStatement = async (id: string) => {

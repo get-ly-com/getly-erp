@@ -10,6 +10,7 @@ import { toast } from '@/components/Toast';
 import { formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Kudos: a praise wall every member can post to, tagged with the company values, and a monthly leaderboard.
 // Owners and admins can also share a kudos in Announcements. Server side: hr.kudos_* in migration 882.
@@ -141,8 +142,8 @@ function KudosApp() {
                   onClick={() => act(() => rpc('hr', 'kudos_react', { p_kudos: k.id }), '')}>
                   <Icon name="party" size={14} /> {k.applauded ? 'Applauded' : 'Applaud'}{k.applause ? ` (${k.applause})` : ''}
                 </button>
-                {k.can_delete && <button className="small ghost" disabled={busy} onClick={() => {
-                  if (window.confirm(`Delete this kudos?${k.announced ? ' Its announcement is deleted too.' : ''}`)) act(() => rpc('hr', 'kudos_delete', { p_kudos: k.id }), 'Kudos deleted');
+                {k.can_delete && <button className="small ghost" disabled={busy} onClick={async () => {
+                  if ((await confirmDialog(`Delete this kudos?${k.announced ? ' Its announcement is deleted too.' : ''}`))) act(() => rpc('hr', 'kudos_delete', { p_kudos: k.id }), 'Kudos deleted');
                 }}>Delete</button>}
               </div>
             </article>
@@ -290,8 +291,8 @@ function ValuesDrawer({ values, busy, act, onClose }: { values: any[]; busy: boo
                   <div><ValueTag v={v} />{!v.is_active && <span className="muted small"> Retired</span>}</div>
                   <div className="row-actions">
                     <button className="small" disabled={busy} onClick={() => setEdit({ id: v.id, name: v.name, description: v.description || '', color: v.color, is_active: v.is_active, position: v.position })}>Edit</button>
-                    <button className="small ghost" disabled={busy} onClick={() => {
-                      if (window.confirm(v.total ? `“${v.name}” is on ${v.total} kudos, so it is retired rather than deleted. Carry on?` : `Delete “${v.name}”?`)) {
+                    <button className="small ghost" disabled={busy} onClick={async () => {
+                      if ((await confirmDialog(v.total ? `“${v.name}” is on ${v.total} kudos, so it is retired rather than deleted. Carry on?` : `Delete “${v.name}”?`))) {
                         act(() => rpc('hr', 'kudos_value_delete', { p_id: v.id }), v.total ? 'Value retired' : 'Value deleted');
                       }
                     }}>{v.total ? 'Retire' : 'Delete'}</button>

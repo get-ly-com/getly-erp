@@ -9,6 +9,7 @@ import Skeleton, { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, formatDate, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 const TABS = ['Companies', 'Intercompany', 'Profit and loss', 'Balance sheet'];
 const KINDS: Record<string, string> = { loan: 'Loan', charge: 'Charge for goods or services', repayment: 'Repayment' };
@@ -113,8 +114,8 @@ function Companies({ overview, onSaved }: { overview: any; onSaved: () => void }
     }
   });
 
-  const remove = (company: any) => {
-    if (window.confirm(`Take ${company.name} out of ${group.name}? Its books are not changed.`)) {
+  const remove = async (company: any) => {
+    if ((await confirmDialog(`Take ${company.name} out of ${group.name}? Its books are not changed.`))) {
       run(() => api.delete(`/api/accounting/group/companies/${company.id}`), 'Company removed', `${company.name} is out of ${group.name}. Its books are unchanged.`);
     }
   };
@@ -218,7 +219,7 @@ function Intercompany({ overview, onSaved }: { overview: any; onSaved: () => voi
 
   const { busy, run: once } = useSubmit();
   const voidEntry = (entry: any) => once(async () => {
-    if (!window.confirm(`Void "${entry.memo}"? Both companies' ledger entries will be reversed.`)) return;
+    if (!(await confirmDialog(`Void "${entry.memo}"? Both companies' ledger entries will be reversed.`))) return;
     try {
       await api.post(`/api/accounting/group/intercompany/${entry.id}/void`, {});
       setError('');

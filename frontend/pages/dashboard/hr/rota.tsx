@@ -14,6 +14,7 @@ import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import hr from '@/styles/hr.module.css';
 import s from '@/styles/rota.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Staff rota: managers plan the week from shift templates, copy last week and publish it.
 // People and approved leave come from HR; staff see their own published shifts and can ask for open ones.
@@ -336,7 +337,7 @@ function ShiftDrawer({ shift, data, busy, onClose, onSave, onDelete }: {
   return (
     <Drawer open title={shift.id ? 'Change shift' : form.employee_id ? 'Add a shift' : 'Add an open shift'} subtitle={dayName(form.date, { weekday: 'long', day: 'numeric', month: 'long' })} onClose={onClose}
       footer={<>
-        {shift.id && <button type="button" className="danger" disabled={busy} onClick={() => { if (window.confirm('Delete this shift?')) onDelete(shift.id); }}>Delete</button>}
+        {shift.id && <button type="button" className="danger" disabled={busy} onClick={async () => { if ((await confirmDialog('Delete this shift?'))) onDelete(shift.id); }}>Delete</button>}
         <button type="button" onClick={onClose}>Cancel</button>
         <button className="primary" form="rota-shift" disabled={busy}>Save shift</button>
       </>}>
@@ -388,8 +389,8 @@ function SetupDrawer({ data, busy, act, onClose }: { data: any; busy: boolean; a
     event.preventDefault();
     act(() => rpc('hr', 'rota_template_save', { p_data: form }), () => { toast.success(form.id ? 'Template changed' : 'Template added', { detail: form.name }); setForm(blankTemplate); });
   };
-  const removeTemplate = (t: any) => {
-    if (!window.confirm(`Delete the ${t.name} template? Shifts made from it keep their times.`)) return;
+  const removeTemplate = async (t: any) => {
+    if (!(await confirmDialog(`Delete the ${t.name} template? Shifts made from it keep their times.`))) return;
     act(() => rpc('hr', 'rota_template_delete', { p_id: t.id }), () => toast.success('Template deleted', { detail: t.name }));
   };
   const saveRules = (event: FormEvent) => {

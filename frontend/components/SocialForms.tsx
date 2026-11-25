@@ -6,6 +6,7 @@ import { withTracking } from '@/lib/campaign';
 import { getSupabase } from '@/lib/supabase';
 import useSubmit from '@/lib/useSubmit';
 import ss from '@/styles/social.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // A small tile with the platform's initial, in its own colour, so posts read at a glance
 export function PlatformMark({ platform, large = false }: { platform: string; large?: boolean }) {
@@ -383,7 +384,7 @@ export function PostView({ post, overview, onClose, onEdit, onChanged }: {
   };
 
   const remove = () => run(async () => {
-    if (!window.confirm(`Delete “${post.title}”? This can’t be undone. Anything already on the platforms stays there.`)) return;
+    if (!(await confirmDialog(`Delete “${post.title}”? This can’t be undone. Anything already on the platforms stays there.`))) return;
     setError('');
     try {
       const result = await api.delete(`/api/social-media/posts/${post.id}`);

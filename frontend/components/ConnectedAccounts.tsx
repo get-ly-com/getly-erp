@@ -5,6 +5,7 @@ import { toast } from '@/components/Toast';
 import { connectApi } from '@/lib/connectClient';
 import useSubmit from '@/lib/useSubmit';
 import p from '@/styles/planning.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Ready-made connectors that use Get-ly's own apps, so nobody has to make a developer app:
 // bank feeds (Plaid, GoCardless), Gmail and Outlook (send as yourself) and Slack (agent
@@ -48,7 +49,7 @@ export default function ConnectedAccounts({ manager, demo }: { manager: boolean;
     catch (err: any) { toast.error('Couldn’t start connecting', { detail: err.message }); }
   });
   const disconnect = (provider: string, name: string) => busy.run(async () => {
-    if (!window.confirm(`Disconnect ${name}? Get-ly forgets the sign-in. Nothing already sent is changed.`)) return;
+    if (!(await confirmDialog(`Disconnect ${name}? Get-ly forgets the sign-in. Nothing already sent is changed.`))) return;
     try { await connectApi('disconnect', { provider }); toast.success('Disconnected'); await load(); }
     catch (err: any) { toast.error('Not disconnected', { detail: err.message }); }
   });

@@ -16,6 +16,7 @@ import { rpc } from '@/lib/db';
 import { dayText, moneyText, pctText } from '@/lib/marketing';
 import useSubmit from '@/lib/useSubmit';
 import m from '@/styles/marketing.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Attribution() {
   return <AppShell><AttributionApp /></AppShell>;
@@ -77,7 +78,7 @@ function AttributionApp() {
     });
   };
   const removeSpend = (id: string, label: string) => run(async () => {
-    if (!window.confirm(`Remove ${label}? This can’t be undone.`)) return;
+    if (!(await confirmDialog(`Remove ${label}? This can’t be undone.`))) return;
     try {
       await rpc('marketing', 'delete_spend', { p_id: id });
       toast.info('Spend removed');

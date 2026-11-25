@@ -14,6 +14,7 @@ import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import m from '@/styles/marketing.module.css';
 import type { Overview } from './index';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function WhatsAppTemplates() {
   return <AppShell><TemplatesApp /></AppShell>;
@@ -39,7 +40,7 @@ function TemplatesApp() {
   useEffect(() => { load(); }, [load]);
 
   const remove = (t: Template) => run(async () => {
-    if (!window.confirm(`Remove ${t.name}?`)) return;
+    if (!(await confirmDialog(`Remove ${t.name}?`))) return;
     try { await rpc('marketing', 'wa_delete_template', { p_id: t.id }); toast.success('Template removed'); load(); } catch (err: any) { toast.error('Couldn’t remove it', { detail: err.message }); }
   });
 

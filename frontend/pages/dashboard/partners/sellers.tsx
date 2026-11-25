@@ -18,6 +18,7 @@ import { count } from '@/lib/format';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/partners.module.css';
 import Skeleton from '@/components/Skeleton';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Sellers() {
   return <AppShell><SellersApp /></AppShell>;
@@ -386,8 +387,8 @@ function KycPanel({ seller, tenantId, canEdit, isManager, onClose, onSaved }: { 
     window.open(data.signedUrl, '_blank', 'noopener');
   };
 
-  const remove = (doc: any) => {
-    if (!window.confirm(`Remove ${doc.file_name}?`)) return;
+  const remove = async (doc: any) => {
+    if (!(await confirmDialog(`Remove ${doc.file_name}?`))) return;
     act(async () => {
       const path = await rpc<string>('market', 'remove_seller_document', { p_document: doc.id });
       await getSupabase().storage.from('seller-kyc').remove([path]).catch(() => undefined);

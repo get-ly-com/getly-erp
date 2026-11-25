@@ -12,6 +12,7 @@ import { gocardlessApi } from '@/lib/connectClient';
 import { rpc } from '@/lib/db';
 import { isMt940, isoDate, num, parseCsv, parseMt940, parseOfx, type Parsed } from '@/lib/statements';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function BankFeeds() {
   return <AppShell><Feeds /></AppShell>;
@@ -214,7 +215,7 @@ function Feeds() {
   });
 
   const disconnect = (id: string) => run(async () => {
-    if (!window.confirm('Stop this bank feed? Lines already imported stay in your books.')) return;
+    if (!(await confirmDialog('Stop this bank feed? Lines already imported stay in your books.'))) return;
     try { await rpc('accounting', 'disconnect_feed', { p_connection: id }); await refresh(); }
     catch (err: any) { toast.error('Not disconnected', { detail: err.message }); }
   });
@@ -252,7 +253,7 @@ function Feeds() {
   });
 
   const removeRule = (id: string) => run(async () => {
-    if (!window.confirm('Delete this rule? Lines it already posted stay posted.')) return;
+    if (!(await confirmDialog('Delete this rule? Lines it already posted stay posted.'))) return;
     try { await rpc('accounting', 'delete_feed_rule', { p_id: id }); await refresh(); }
     catch (err: any) { toast.error('Not deleted', { detail: err.message }); }
   });

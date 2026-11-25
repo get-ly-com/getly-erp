@@ -15,6 +15,7 @@ import { marketingPost } from '@/lib/marketingApi';
 import { RFM_LABEL, dayText, pctText } from '@/lib/marketing';
 import useSubmit from '@/lib/useSubmit';
 import m from '@/styles/marketing.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Journeys: automated, multi-step, cross-channel. Something starts it (a form, a segment, an event
 // on your site or app, a purchase, or you), then emails, texts, waits and yes/no branches run by
@@ -369,7 +370,7 @@ function JourneyDrawer({ journey, onClose, onChanged }: { journey: Journey; onCl
     } catch (err: any) { toast.error('Couldn’t add them', { detail: err.message }); }
   });
   const remove = () => run(async () => {
-    if (!window.confirm(`Delete “${journey.name}”? Everyone in it stops and its history is removed.`)) return;
+    if (!(await confirmDialog(`Delete “${journey.name}”? Everyone in it stops and its history is removed.`))) return;
     try { await rpc('marketing', 'journey_delete', { p_id: journey.id }); toast.info('Deleted'); onClose(); onChanged(); }
     catch (err: any) { toast.error('Couldn’t delete it', { detail: err.message }); }
   });

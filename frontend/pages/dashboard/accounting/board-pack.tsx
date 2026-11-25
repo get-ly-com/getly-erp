@@ -8,6 +8,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import { toast } from '@/components/Toast';
 import { currentTenantId, rows, rpc } from '@/lib/db';
 import { getSupabase } from '@/lib/supabase';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function BoardPackPage() {
   return <AppShell><BoardPacks /></AppShell>;
@@ -92,7 +93,7 @@ function BoardPacks() {
           {open && <>
             <button onClick={() => window.print()}>Download PDF</button>
             <button onClick={() => share(30)}>{open.share_token ? 'New share link' : 'Share link'}</button>
-            {open.share_token && <button className="danger" onClick={() => { if (window.confirm('Turn off the share link? Anyone using it loses access.')) share(0); }}>Turn off link</button>}
+            {open.share_token && <button className="danger" onClick={async () => { if ((await confirmDialog('Turn off the share link? Anyone using it loses access.'))) share(0); }}>Turn off link</button>}
           </>}
         </div>
         {open?.share_token && open.share_expires && new Date(open.share_expires) > new Date() && (

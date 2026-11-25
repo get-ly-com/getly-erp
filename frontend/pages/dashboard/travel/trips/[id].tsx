@@ -18,6 +18,7 @@ import { CLASS_LABEL, TRIP_STATUS, cur, day, errorText, pill } from '@/lib/reven
 import useSubmit from '@/lib/useSubmit';
 import r from '@/styles/revenue.module.css';
 import { tripLabel, type TravelData } from '../index';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Trip() {
   return <AppShell><TripApp /></AppShell>;
@@ -125,7 +126,7 @@ function TripApp() {
             </>}
             {['approved', 'booked'].includes(t.status) && <button className={t.status === 'approved' ? 'primary' : ''} onClick={() => setDialog('book')}>{t.status === 'booked' ? 'Change booking' : 'Add booking'}</button>}
             {['approved', 'booked'].includes(t.status) && <button disabled={busy} onClick={() => act('complete', {}, 'Trip marked done', 'Link the expense claims to compare with the estimate')}>Mark done</button>}
-            {!['completed', 'cancelled'].includes(t.status) && <button className="danger" disabled={busy} onClick={() => { if (window.confirm(`Cancel ${tripLabel(t.number)} to ${t.destination_city}? This can't be undone; make a new request to travel later.`)) act('cancel', {}, 'Trip cancelled'); }}>Cancel trip</button>}
+            {!['completed', 'cancelled'].includes(t.status) && <button className="danger" disabled={busy} onClick={async () => { if ((await confirmDialog(`Cancel ${tripLabel(t.number)} to ${t.destination_city}? This can't be undone; make a new request to travel later.`))) act('cancel', {}, 'Trip cancelled'); }}>Cancel trip</button>}
           </div>
         )}
       </div>
@@ -211,7 +212,7 @@ function TripApp() {
                     <td className={tv.optCol}>{CATEGORIES[e.category || 'other']}</td>
                     <td className="num">{cur(e.amount, c)}</td>
                     <td><span className={`badge ${e.status === 'submitted' ? 'pending' : e.status}`}>{e.status}</span></td>
-                    <td>{doer && <button className="small" disabled={busy} aria-label={`Unlink claim ${e.claim_number}`} onClick={() => { if (window.confirm(`Unlink claim #${e.claim_number} from this trip? The claim itself stays in HR.`)) call('unlink_trip_expense', { p_claim: e.claim_id }, 'Claim unlinked'); }}>Unlink</button>}</td>
+                    <td>{doer && <button className="small" disabled={busy} aria-label={`Unlink claim ${e.claim_number}`} onClick={async () => { if ((await confirmDialog(`Unlink claim #${e.claim_number} from this trip? The claim itself stays in HR.`))) call('unlink_trip_expense', { p_claim: e.claim_id }, 'Claim unlinked'); }}>Unlink</button>}</td>
                   </tr>
                 ))}
               </tbody>

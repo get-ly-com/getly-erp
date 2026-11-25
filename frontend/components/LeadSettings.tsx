@@ -3,6 +3,7 @@ import { useTeam } from '@/components/CrmForms';
 import { toast } from '@/components/Toast';
 import { api } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 const RULE_KINDS = [
   { id: 'email', name: 'Has an email' },
@@ -60,7 +61,7 @@ export default function LeadSettings() {
   };
 
   const newKey = () => run(async () => {
-    if (!window.confirm('Create a new form address? The old address stops working, including on your website.')) return;
+    if (!(await confirmDialog('Create a new form address? The old address stops working, including on your website.'))) return;
     try {
       await api.post('/api/crm/lead-settings/form-key', {});
       setNotice('New form address created.');

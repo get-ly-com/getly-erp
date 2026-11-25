@@ -12,6 +12,7 @@ import { rpc } from '@/lib/db';
 import { cur, day, errorText } from '@/lib/revenue';
 import useSubmit from '@/lib/useSubmit';
 import r from '@/styles/revenue.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Fulfilment() {
   return <AppShell><FulfilmentApp /></AppShell>;
@@ -138,7 +139,7 @@ function FulfilmentApp() {
                                 <div className="row-actions">
                                   {d.status === 'picking' && <>
                                     <button className="small primary" disabled={busy} onClick={() => setDelivering({ order: o, dn: d })}>Mark delivered</button>
-                                    <button className="small danger" disabled={busy} onClick={() => { if (window.confirm(`Cancel ${d.number}? The goods go back to owed.`)) act('cancel_delivery', { p_delivery: d.id }, 'Delivery note cancelled', d.number); }}>Cancel</button>
+                                    <button className="small danger" disabled={busy} onClick={async () => { if ((await confirmDialog(`Cancel ${d.number}? The goods go back to owed.`))) act('cancel_delivery', { p_delivery: d.id }, 'Delivery note cancelled', d.number); }}>Cancel</button>
                                   </>}
                                   {d.status === 'delivered' && (!d.invoice_id || d.invoice_status === 'void') && (
                                     <button className="small" disabled={busy} onClick={() => act('invoice_delivery', { p_delivery: d.id }, 'Invoice drafted', `${d.number} is ready to send from Accounting`)}>Invoice delivery</button>

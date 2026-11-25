@@ -14,6 +14,7 @@ import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Sites and production for mining, oil and gas, and energy: daily output per site, machine hours
 // (which drive maintenance by running hours), safety incidents, royalties posted to the books, and meter billing.
@@ -103,7 +104,7 @@ function Production({ data, reload }: P) {
   const log = data.production.filter((p: any) => !words || `${p.site} ${p.shift || ''} ${p.grade || ''}`.toLowerCase().includes(words));
   const totalValue = data.sites.reduce((sum: number, s: any) => sum + num(s.period_value), 0);
   const remove = (p: any) => run(async () => {
-    if (!window.confirm(`Remove ${qty(p.quantity)} ${p.unit} logged for ${p.site} on ${formatDate(p.log_date)}?`)) return;
+    if (!(await confirmDialog(`Remove ${qty(p.quantity)} ${p.unit} logged for ${p.site} on ${formatDate(p.log_date)}?`))) return;
     try { await rpc('mfg', 'res_production_remove', { p_id: p.id }); await reload(); } catch (err: any) { toast.error(err.message); }
   });
   return (
@@ -412,7 +413,7 @@ function Royalties({ data, reload, range }: P & { range: { from: string; to: str
   const { busy, run } = useSubmit();
   const work = () => run(async () => { try { setPreview(await rpc('mfg', 'res_levy_run', { p_from: range.from, p_to: range.to, p_post: false })); } catch (err: any) { toast.error(err.message); } });
   const post = () => run(async () => {
-    if (!window.confirm(`Post ${money(preview.total)} of royalties and levies for ${formatDate(range.from)} to ${formatDate(range.to)} to the books? This records the expense and the amount owed.`)) return;
+    if (!(await confirmDialog(`Post ${money(preview.total)} of royalties and levies for ${formatDate(range.from)} to ${formatDate(range.to)} to the books? This records the expense and the amount owed.`))) return;
     try { await rpc('mfg', 'res_levy_run', { p_from: range.from, p_to: range.to, p_post: true }); toast.success('Royalties posted'); setPreview(null); await reload(); } catch (err: any) { toast.error(err.message); }
   });
   useEffect(() => { setPreview(null); }, [range.from, range.to]);
@@ -493,7 +494,7 @@ function Meters({ data, reload }: P) {
     acc[m.customer_id].amount += num(m.unbilled) * num(m.tariff); return acc;
   }, {})) as any[];
   const bill = (c: any) => run(async () => {
-    if (!window.confirm(`Send an invoice to ${c.name} for about ${money(c.amount)} of unbilled readings? It goes to receivables straight away.`)) return;
+    if (!(await confirmDialog(`Send an invoice to ${c.name} for about ${money(c.amount)} of unbilled readings? It goes to receivables straight away.`))) return;
     try { await rpc('mfg', 'res_energy_invoice', { p_customer: c.id }); toast.success(`Invoice sent to ${c.name}`); await reload(); } catch (err: any) { toast.error(err.message); }
   });
   const unbilled = byCustomer.reduce((sum, c) => sum + c.amount, 0);

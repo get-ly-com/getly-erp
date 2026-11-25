@@ -15,6 +15,7 @@ import { toast } from '@/components/Toast';
 import { api, formatDate, money, queryId } from '@/lib/api';
 import { downloadCsv } from '@/lib/csv';
 import styles from '@/styles/inventory.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function CountSheet() {
   return <AppShell><CountSheetApp /></AppShell>;
@@ -146,9 +147,7 @@ function CountSheetApp() {
   const progress = total ? Math.round((countedLines / total) * 100) : 0;
 
   const apply = () => run(async () => {
-    if (!window.confirm(
-      `Apply count ${sheet.number}? ${changes.length} ${changes.length === 1 ? 'item changes' : 'items change'}, about ${money(estimate)} in value. This can't be undone, but a new count can correct it.`
-    )) return;
+    if (!(await confirmDialog(`Apply count ${sheet.number}? ${changes.length} ${changes.length === 1 ? 'item changes' : 'items change'}, about ${money(estimate)} in value. This can't be undone, but a new count can correct it.`))) return;
     // Only typed changes are saved first, so tallies phones sent since this page loaded are kept
     if (dirty) await save();
     const result = await api.post(`/api/inventory/counts/${id}/apply`, {});
@@ -158,7 +157,7 @@ function CountSheetApp() {
   });
 
   const cancel = () => run(async () => {
-    if (!window.confirm(`Cancel count ${sheet.number}? Nothing will change.`)) return;
+    if (!(await confirmDialog(`Cancel count ${sheet.number}? Nothing will change.`))) return;
     await api.post(`/api/inventory/counts/${id}/cancel`, {});
     toast.info('Count cancelled', { detail: 'Nothing was changed.' });
     await load();

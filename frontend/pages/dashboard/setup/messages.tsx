@@ -13,6 +13,7 @@ import { rpc } from '@/lib/db';
 import { CHANNEL_LABELS, OUTBOX_STATUS, delayLabel, pushMessages } from '@/lib/msgClient';
 import useSubmit from '@/lib/useSubmit';
 import c from '@/styles/core.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function MessagesPage() {
   return <AppShell><Messages /></AppShell>;
@@ -139,7 +140,7 @@ function Messages() {
   });
 
   const remove = (rule: Rule) => run(async () => {
-    if (!window.confirm(`Delete the message "${rule.name}"? Messages already sent stay in the list below.`)) return;
+    if (!(await confirmDialog(`Delete the message "${rule.name}"? Messages already sent stay in the list below.`))) return;
     try {
       setData(await rpc<Overview>('core', 'msg_rule_delete', { p_id: rule.id }));
       toast.info('Message deleted');

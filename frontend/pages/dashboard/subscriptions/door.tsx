@@ -13,6 +13,7 @@ import useSubmit from '@/lib/useSubmit';
 import ErrorNotice from '@/components/ErrorNotice';
 import Segmented from '@/components/ui/Segmented';
 import s from '@/styles/subscriptions.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Door() {
   return <AppShell><DoorApp /></AppShell>;
@@ -156,7 +157,7 @@ function CardForm({ member, onClose, onSaved }: { member: any; onClose: () => vo
             {!pass.is_active && <p className="error">This card is switched off.</p>}
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
               <button onClick={() => printCard(member.name)}>Print card</button>
-              <button disabled={busy} onClick={() => confirm('Make a new code? The old card stops working.') && save({ p_new_code: true }, 'New card made')}>Replace lost card</button>
+              <button disabled={busy} onClick={async () => (await confirmDialog('Make a new code? The old card stops working.')) && save({ p_new_code: true }, 'New card made')}>Replace lost card</button>
               <button disabled={busy} onClick={() => save({ p_active: !pass.is_active }, pass.is_active ? 'Card switched off' : 'Card switched on')}>{pass.is_active ? 'Switch card off' : 'Switch card on'}</button>
             </div>
             <form onSubmit={submitPin} className="form-grid" style={{ alignItems: 'end' }}>

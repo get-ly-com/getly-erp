@@ -11,6 +11,7 @@ import { toast } from '@/components/Toast';
 import { downloadCsv, parseCsv } from '@/lib/csv';
 import { formatDate, money, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Telecom: network system connections (cut-off commands, usage, call records, alerts), call rating,
 // numbers and porting, SIM and eSIM stock, IP pools, regulator return and telecom levies, subscriber usage pages.
@@ -168,7 +169,7 @@ function Calls({ d, reload }: P) {
     if (r) { toast.success(`${r.rated} priced${r.no_rate ? `, ${r.no_rate} with no matching rate` : ''}`); reload(); }
   });
   const bill = () => run(async () => {
-    if (!window.confirm('Send invoices for this month\'s calls and texts? Each line gets one invoice, and nothing is billed twice.')) return;
+    if (!(await confirmDialog('Send invoices for this month\'s calls and texts? Each line gets one invoice, and nothing is billed twice.'))) return;
     const r: any = await act('billing', 'isp_cdr_bill', { p_period: period });
     if (r) { toast.success(`${r.invoices} invoice${r.invoices === 1 ? '' : 's'} for ${money(r.total)}`); reload(); }
   });
@@ -239,7 +240,7 @@ function Numbers({ d, reload }: P) {
     if (await act('billing', 'isp_number_assign', { p_number: assign.id, p_connection: assign.connection }, 'Number given to the line') !== undefined) { setAssign(null); reload(); }
   });
   const release = (n: any) => run(async () => {
-    if (!window.confirm(`Take ${n.number} off ${n.customer}? It rests before it can be reused.`)) return;
+    if (!(await confirmDialog(`Take ${n.number} off ${n.customer}? It rests before it can be reused.`))) return;
     if (await act('billing', 'isp_number_assign', { p_number: n.id, p_connection: null }, 'Number released') !== undefined) reload();
   });
   const savePort = (e: FormEvent) => run(async () => {
@@ -313,7 +314,7 @@ function Sims({ d, reload }: P) {
   const addOne = () => run(async () => {
     const iccid = window.prompt('ICCID printed on the SIM card');
     if (!iccid) return;
-    const esim = window.confirm('Is this an eSIM? OK for eSIM, Cancel for a plastic SIM.');
+    const esim = (await confirmDialog('Is this an eSIM? OK for eSIM, Cancel for a plastic SIM.'));
     const code = esim ? window.prompt('eSIM activation code (LPA:…), optional') || '' : '';
     if (await act('billing', 'isp_sims_add', { p_rows: [{ iccid, kind: esim ? 'esim' : 'physical', activation_code: code }] }, 'SIM added')) reload();
   });
@@ -368,7 +369,7 @@ function Ip({ d, reload }: P) {
     if (ip) { toast.success(`${ip} given out`); setAssign(null); reload(); }
   });
   const release = (a: any) => run(async () => {
-    if (!window.confirm(`Free ${a.ip}?`)) return;
+    if (!(await confirmDialog(`Free ${a.ip}?`))) return;
     if (await act('billing', 'isp_ip_release', { p_assignment: a.id }, 'Address freed') !== undefined) reload();
   });
   return (
@@ -507,7 +508,7 @@ function Portal({ d, reload }: P) {
         { label: 'Subscriber', render: (c) => <><strong>{c.name}</strong>{c.account_no && <span className="muted"> · {c.account_no}</span>}</> },
         { label: 'Address', render: (c) => c.address },
         { label: 'Page', render: (c) => (c.has_portal ? 'Shared' : 'Not shared yet') },
-        { label: '', render: (c) => <><button disabled={busy} onClick={() => link(c)}>Copy link</button> {c.has_portal && <button disabled={busy} onClick={() => window.confirm('Make a new link? The old one stops working.') && link(c, true)}>New link</button>}</> }
+        { label: '', render: (c) => <><button disabled={busy} onClick={() => link(c)}>Copy link</button> {c.has_portal && <button disabled={busy} onClick={async () => (await confirmDialog('Make a new link? The old one stops working.')) && link(c, true)}>New link</button>}</> }
       ]} />
     </div>
   );

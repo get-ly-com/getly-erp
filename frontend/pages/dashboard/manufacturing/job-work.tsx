@@ -12,6 +12,7 @@ import { api, formatDate, money, today } from '@/lib/api';
 import { rows, rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/manufacturing.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function ManufacturingJobWork() {
   return <AppShell><JobWorkApp /></AppShell>;
@@ -288,7 +289,7 @@ function JobDetail({ job, canEdit, lookups, onEdit, onClose, onChanged }: { job:
               {canEdit && unwritten > 0 && <button type="button" disabled={busy} aria-busy={busy || undefined} onClick={() => setConfirm('writeoff')}>Write off {qty(unwritten)} wasted</button>}
               {canEdit && o.status === 'open' && <button type="button" disabled={busy} aria-busy={busy || undefined} onClick={() => setStatus('returned')}>Mark returned</button>}
               {canEdit && !closed && <button type="button" onClick={onEdit}>Edit</button>}
-              {canEdit && !closed && <button type="button" className="danger" disabled={busy} aria-busy={busy || undefined} onClick={() => { if (window.confirm(`Cancel ${ref('JW', o.number)} ${o.process}?`)) setStatus('cancelled'); }}>Cancel job work</button>}
+              {canEdit && !closed && <button type="button" className="danger" disabled={busy} aria-busy={busy || undefined} onClick={async () => { if ((await confirmDialog(`Cancel ${ref('JW', o.number)} ${o.process}?`))) setStatus('cancelled'); }}>Cancel job work</button>}
             </div>
           </div>
           {confirm && (

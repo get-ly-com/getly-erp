@@ -13,6 +13,7 @@ import { rpc } from '@/lib/db';
 import { TRAINING_STATES } from '@/lib/people';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/people.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function CoursePage() {
   return <AppShell><CourseApp /></AppShell>;
@@ -41,7 +42,7 @@ function CourseApp() {
 
   const { busy, run } = useSubmit();
   const act = (work: () => Promise<unknown>, done?: string, question?: string) => run(async () => {
-    if (question && !window.confirm(question)) return;
+    if (question && !(await confirmDialog(question))) return;
     try {
       await work();
       await load();

@@ -13,6 +13,7 @@ import ps from '@/styles/projects.module.css';
 import { formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Submittals() {
   return <AppShell><SubmittalsApp /></AppShell>;
@@ -171,8 +172,8 @@ function SubmittalDrawer({ row, canEdit, people, onClose, onEdit, reload }: {
       await reload();
     } catch (err: any) { toast.error(err.message); }
   });
-  const remove = () => {
-    if (!window.confirm(`Delete ${row.code}? Its files are removed too.`)) return;
+  const remove = async () => {
+    if (!(await confirmDialog(`Delete ${row.code}? Its files are removed too.`))) return;
     run(async () => {
       try {
         const res: any = await rpc('projects', 'delete_submittal', { p_id: row.id });

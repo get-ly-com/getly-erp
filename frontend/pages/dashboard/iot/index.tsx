@@ -15,6 +15,7 @@ import { rpc } from '@/lib/db';
 import { count } from '@/lib/format';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/iot.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function IotOverview() {
   return <AppShell><IotOverviewApp /></AppShell>;
@@ -93,8 +94,8 @@ function IotOverviewApp() {
     }
   });
 
-  const purge = () => {
-    if (!window.confirm('Remove all practice devices, readings, rules and alerts? Real devices and their readings stay.')) return;
+  const purge = async () => {
+    if (!(await confirmDialog('Remove all practice devices, readings, rules and alerts? Real devices and their readings stay.'))) return;
     run(async () => {
       try {
         const result = await rpc('iot', 'purge_simulated');

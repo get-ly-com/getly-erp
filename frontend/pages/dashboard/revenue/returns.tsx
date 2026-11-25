@@ -11,6 +11,7 @@ import { rpc } from '@/lib/db';
 import { cur, day, errorText } from '@/lib/revenue';
 import useSubmit from '@/lib/useSubmit';
 import r from '@/styles/revenue.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Returns() {
   return <AppShell><ReturnsApp /></AppShell>;
@@ -95,7 +96,7 @@ function ReturnsApp() {
                         <div className="row-actions">
                           {x.status === 'requested' && <>
                             <button className="small primary" disabled={busy} onClick={() => setReceiving(x)}>Receive</button>
-                            <button className="small danger" disabled={busy} onClick={() => { if (window.confirm(`Cancel ${x.number}?`)) act('cancel_return', { p_return: x.id }, 'Return cancelled', x.number); }}>Cancel</button>
+                            <button className="small danger" disabled={busy} onClick={async () => { if ((await confirmDialog(`Cancel ${x.number}?`))) act('cancel_return', { p_return: x.id }, 'Return cancelled', x.number); }}>Cancel</button>
                           </>}
                           {x.status === 'received' && (
                             <button className="small" disabled={busy} onClick={() => act('credit_return', { p_return: x.id, p_date: today() }, 'Credit note issued', `${x.number} credited on ${x.invoice_number}`)}>Issue credit note</button>

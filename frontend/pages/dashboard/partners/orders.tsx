@@ -16,6 +16,7 @@ import { rpc } from '@/lib/db';
 import { partnerPost } from '@/lib/partnerApi';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/partners.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Sends Stripe transfers for payouts that are due (all, or one) and reports what happened
 async function sendStripeTransfers(payout?: string) {
@@ -71,7 +72,7 @@ function OrdersApp() {
   );
 
   const refund = (o: any) => run(async () => {
-    if (!window.confirm(`Mark ${o.number} as refunded? Its sales and fees come off the sellers’ balances and stock goes back.`)) return;
+    if (!(await confirmDialog(`Mark ${o.number} as refunded? Its sales and fees come off the sellers’ balances and stock goes back.`))) return;
     try {
       await rpc('market', 'refund_order', { p_order: o.id });
       toast.success('Order refunded', { detail: `Refund ${cash(o.total, cur)} to ${o.buyer_name} from where they paid` });
@@ -85,7 +86,7 @@ function OrdersApp() {
     await load();
   });
   const voidPayout = (p: any) => run(async () => {
-    if (!window.confirm(`Void payout ${p.number}? Its draft bill is voided and the sales go back on ${p.seller}’s balance.`)) return;
+    if (!(await confirmDialog(`Void payout ${p.number}? Its draft bill is voided and the sales go back on ${p.seller}’s balance.`))) return;
     try {
       await rpc('market', 'void_payout', { p_payout: p.id });
       toast.success('Payout voided');

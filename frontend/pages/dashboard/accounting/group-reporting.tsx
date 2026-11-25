@@ -10,6 +10,7 @@ import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function GroupReporting() {
   return <AppShell><GroupReportingApp /></AppShell>;
@@ -260,7 +261,7 @@ function GroupReportingApp() {
                   <td className="num">{m.kind === 'buyback' ? '-' : ''}{shares(m.shares)}</td>
                   <td className="muted">{m.note}</td>
                   <td className="num"><button type="button" className="ghost small" disabled={busy}
-                    onClick={() => window.confirm(`Remove this ${(KIND[m.kind] || "movement").toLowerCase()} of ${shares(m.shares)} shares? EPS is recalculated without it.`) && act(() => rpc('accounting', 'delete_share_movement', { p_movement: m.id }), 'Movement removed')}>Remove</button></td>
+                    onClick={async () => (await confirmDialog(`Remove this ${(KIND[m.kind] || "movement").toLowerCase()} of ${shares(m.shares)} shares? EPS is recalculated without it.`)) && act(() => rpc('accounting', 'delete_share_movement', { p_movement: m.id }), 'Movement removed')}>Remove</button></td>
                 </tr>
               ))}
             </tbody>
@@ -319,7 +320,7 @@ function GroupReportingApp() {
                   <td className="muted">{i.kind === 'option' ? `Exercise ${i.exercise_price}, market ${i.market_price}` : `Add-back ${money(i.profit_addback)}`}</td>
                   <td>{formatDate(i.issued_on)}{i.ends_on ? ` to ${formatDate(i.ends_on)}` : ' onwards'}</td>
                   <td className="num"><button type="button" className="ghost small" disabled={busy}
-                    onClick={() => window.confirm(`Remove ${i.name}? Diluted EPS is recalculated without it.`) && act(() => rpc('accounting', 'delete_dilutive_instrument', { p_instrument: i.id }), 'Removed')}>Remove</button></td>
+                    onClick={async () => (await confirmDialog(`Remove ${i.name}? Diluted EPS is recalculated without it.`)) && act(() => rpc('accounting', 'delete_dilutive_instrument', { p_instrument: i.id }), 'Removed')}>Remove</button></td>
                 </tr>
               ))}
             </tbody>

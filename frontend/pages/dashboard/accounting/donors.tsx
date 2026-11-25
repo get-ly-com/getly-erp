@@ -12,6 +12,7 @@ import { toast } from '@/components/Toast';
 import { formatDate, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Donors: donor 360, pledges and recurring gifts, numbered donation receipts and UK Gift Aid.
 // Gifts post to the books as a settled invoice on the fund's cost center, so Funds shows them as income.
@@ -49,8 +50,8 @@ function DonorsApp() {
     });
   };
   const openClaim = () => rpc<any[]>('accounting', 'gift_aid_claim', { p_mark: false }).then(setClaim).catch((err) => toast.error(err.message));
-  const markClaimed = () => {
-    if (!window.confirm('Mark every gift on this schedule as claimed? Do this after you submit the claim to HMRC.')) return;
+  const markClaimed = async () => {
+    if (!(await confirmDialog('Mark every gift on this schedule as claimed? Do this after you submit the claim to HMRC.'))) return;
     run(async () => {
       try { await rpc('accounting', 'gift_aid_claim', { p_mark: true }); toast.success('Gift Aid marked as claimed'); setClaim(null); await load(); }
       catch (err: any) { toast.error(err.message); }
@@ -165,8 +166,8 @@ function Donor360({ id, data, onClose, onEdit, onChanged }: { id: string; data: 
   const load = () => rpc('accounting', 'donor_360', { p_donor: id }).then(setView).catch((err) => toast.error(err.message));
   useEffect(() => { load(); }, [id]);
   const refresh = async () => { await load(); await onChanged(); };
-  const act = (name: string, params: any, done: string, ask?: string) => {
-    if (ask && !window.confirm(ask)) return;
+  const act = async (name: string, params: any, done: string, ask?: string) => {
+    if (ask && !(await confirmDialog(ask))) return;
     run(async () => { try { await rpc('accounting', name, params); toast.success(done); await refresh(); } catch (err: any) { toast.error(err.message); } });
   };
   const savePledge = (e: FormEvent) => {

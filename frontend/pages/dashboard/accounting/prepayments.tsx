@@ -10,6 +10,7 @@ import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Prepayments() {
   return <AppShell><PrepaymentsApp /></AppShell>;
@@ -81,16 +82,16 @@ function PrepaymentsApp() {
     toast.success(n ? `Released ${n} month${n === 1 ? '' : 's'} to expense` : 'Nothing due to release');
   });
 
-  const cancel = (p: Prepayment) => {
-    if (!window.confirm(`Write off the ${money(p.remaining)} still unreleased on ${p.name} to expense today?`)) return;
+  const cancel = async (p: Prepayment) => {
+    if (!(await confirmDialog(`Write off the ${money(p.remaining)} still unreleased on ${p.name} to expense today?`))) return;
     return act(async () => {
       const left = await rpc<number>('accounting', 'cancel_prepayment', { p_prepayment: p.id, p_date: today() });
       toast.success(`Written off ${money(left)}`);
     });
   };
 
-  const remove = (p: Prepayment) => {
-    if (!window.confirm(`Delete ${p.name}? Its posting will be removed.`)) return;
+  const remove = async (p: Prepayment) => {
+    if (!(await confirmDialog(`Delete ${p.name}? Its posting will be removed.`))) return;
     return act(async () => {
       await rpc('accounting', 'delete_prepayment', { p_prepayment: p.id });
       toast.success('Prepayment deleted');

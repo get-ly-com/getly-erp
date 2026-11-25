@@ -7,6 +7,7 @@ import { AdminArticle, HelpSupport, helpApi } from '@/lib/help';
 import useSubmit from '@/lib/useSubmit';
 import a from '@/styles/access.module.css';
 import s from '@/styles/help.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Platform admin: the help articles Get-ly users see in the Help drawer (migration 892), and where "Contact support"
 // points. Every save is written to the platform audit log.
@@ -42,8 +43,8 @@ export default function PlatformHelpAdmin() {
       } catch (err: any) { toast.error(err.message); }
     });
   };
-  const remove = (row: Partial<AdminArticle>) => {
-    if (!row.id || !window.confirm(`Delete “${row.title}”? People will no longer see it in Help.`)) return;
+  const remove = async (row: Partial<AdminArticle>) => {
+    if (!row.id || !(await confirmDialog(`Delete “${row.title}”? People will no longer see it in Help.`))) return;
     run(async () => {
       try { await helpApi.adminDelete(row.id!); toast.success('Article deleted'); setEdit(null); await load(); } catch (err: any) { toast.error(err.message); }
     });

@@ -15,6 +15,7 @@ import useSubmit from '@/lib/useSubmit';
 import Segmented from '@/components/ui/Segmented';
 import Stat from '@/components/ui/Stat';
 import ss from '@/styles/social.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function SocialInbox() {
   return <AppShell><Inbox /></AppShell>;
@@ -82,7 +83,7 @@ function Inbox() {
     }
   });
   const remove = (item: any) => run(async () => {
-    if (!window.confirm('Remove this message from the inbox? This can’t be undone.')) return;
+    if (!(await confirmDialog('Remove this message from the inbox? This can’t be undone.'))) return;
     try {
       await rpc('social', 'delete_inbox_item', { p_item: item.id });
       await load();

@@ -4,6 +4,7 @@ import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import styles from '@/styles/core.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Card and wallet payments through the company's OWN gateway account, used by the till AND by every
 // invoice "Pay now" link (migration 953). Suggests the partners that work in the company's countries;
@@ -117,7 +118,7 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
   };
 
   const remove = () => run(async () => {
-    if (!window.confirm('Turn off card payments at the till? The saved key is deleted.')) return;
+    if (!(await confirmDialog('Turn off card payments at the till? The saved key is deleted.'))) return;
     try { await rpc('commerce', 'remove_card_connector'); toast.success('Card payments turned off'); setData(null); load(); }
     catch (err: any) { toast.error('Couldn’t turn it off', { detail: err.message }); }
   });

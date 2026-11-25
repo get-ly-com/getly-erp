@@ -12,6 +12,7 @@ import { toast } from '@/components/Toast';
 import { api, formatDate, money, today } from '@/lib/api';
 import { parseCsv } from '@/lib/csv';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Media: royalty terms and automatic sales, statements by email and the author page, production costs into the books,
 // rights availability, ad traffic and make-goods, and residuals.
@@ -143,7 +144,7 @@ function Statements() {
     if (!tok) return;
     const msg: any = await act('projects', 'media_statement_email', { p_statement: s.id, p_portal_url: `${origin()}/royalties/${tok}` });
     if (!msg) return;
-    if (!window.confirm(`Send the statement to ${msg.to}?`)) return;
+    if (!(await confirmDialog(`Send the statement to ${msg.to}?`))) return;
     try {
       await api.post('/api/crm/emails', { contact_id: msg.contact_id, subject: msg.subject, body: msg.body });
       await act('projects', 'media_statement_emailed', { p_statement: s.id }, `Statement sent to ${msg.to}`);
@@ -176,7 +177,7 @@ function Statements() {
           <Table search="Search contracts" empty="No contracts." rows={extra.data.contracts} columns={[
             { label: 'Author', render: (c) => `${c.payee} · ${c.title}` },
             { label: 'Page', render: (c) => (c.has_portal ? 'Shared' : 'Not shared yet') },
-            { label: '', render: (c) => <><button type="button" disabled={busy} onClick={() => portal(c.id)} aria-label={`Copy author page link for ${c.payee}`}>Copy link</button> {c.has_portal && <button type="button" disabled={busy} aria-label={`Make a new author page link for ${c.payee}`} onClick={() => window.confirm('Make a new link? The old one stops working.') && portal(c.id, true)}>New link</button>}</> }
+            { label: '', render: (c) => <><button type="button" disabled={busy} onClick={() => portal(c.id)} aria-label={`Copy author page link for ${c.payee}`}>Copy link</button> {c.has_portal && <button type="button" disabled={busy} aria-label={`Make a new author page link for ${c.payee}`} onClick={async () => (await confirmDialog('Make a new link? The old one stops working.')) && portal(c.id, true)}>New link</button>}</> }
           ]} />
         </>
       )}
@@ -447,7 +448,7 @@ function Residuals() {
             <Field label="To"><input type="date" value={runFor.to} onChange={(e) => { setPreview(null); setRunFor({ ...runFor, to: e.target.value }); }} /></Field>
             {runFor.basis === 'manual' && <Field label="Receipts for the period"><input type="number" step="0.01" value={runFor.base} onChange={(e) => { setPreview(null); setRunFor({ ...runFor, base: e.target.value }); }} /></Field>}
             {preview && <p aria-live="polite">Based on {money(preview.base_amount)}: <strong>{money(preview.amount)}</strong> owed.</p>}
-            <div className="actions"><button type="button" onClick={doPreview} disabled={busy}>Preview</button><button type="button" className="primary" disabled={busy || !preview} aria-busy={busy || undefined} onClick={() => { if (window.confirm(`Put ${money(preview?.amount)} owed to ${runFor.payee} in the books?`)) doPost(); }}>{busy ? 'Posting…' : 'Put in the books'}</button></div>
+            <div className="actions"><button type="button" onClick={doPreview} disabled={busy}>Preview</button><button type="button" className="primary" disabled={busy || !preview} aria-busy={busy || undefined} onClick={async () => { if ((await confirmDialog(`Put ${money(preview?.amount)} owed to ${runFor.payee} in the books?`))) doPost(); }}>{busy ? 'Posting…' : 'Put in the books'}</button></div>
           </div>
         </Modal>
       )}

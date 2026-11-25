@@ -5,6 +5,7 @@ import { rpc } from '@/lib/db';
 import { APPROVAL_STATUS, cur, day, errorText, pct, pill } from '@/lib/revenue';
 import useSubmit from '@/lib/useSubmit';
 import r from '@/styles/revenue.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // The pricing side of a quote: its price book, how each line stands against the rules and floor,
 // discount approval, saved versions, and turning an accepted quote into an order.
@@ -135,8 +136,8 @@ export default function QuotePricing({ quote, onChanged }: { quote: any; onChang
             {data.order.status === 'open' && <> · <button className="small" disabled={busy} onClick={() => act(() => rpc('revenue', 'invoice_order', { p_order: data.order!.id }), 'Invoice drafted', 'Find it in Accounting')}>Create invoice</button></>}
           </span>
         ) : quote.status === 'sent' && (
-          <button disabled={busy} onClick={() => {
-            if (window.confirm(`Accept ${quote.quote_number} as a sales order? The deal is marked won and a revenue contract is drafted. You create the invoice from the order.`)) {
+          <button disabled={busy} onClick={async () => {
+            if ((await confirmDialog(`Accept ${quote.quote_number} as a sales order? The deal is marked won and a revenue contract is drafted. You create the invoice from the order.`))) {
               act(() => rpc('revenue', 'order_from_quote', { p_quote: quote.id }), 'Order created', 'Invoice it when you are ready');
             }
           }}>Accept as an order</button>

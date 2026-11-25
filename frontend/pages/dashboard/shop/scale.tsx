@@ -11,6 +11,7 @@ import { rpc } from '@/lib/db';
 import { ScaleSettings, parseScaleBarcode, samePlu, weighedLine } from '@/lib/scaleLabels';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/shop.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function ShopScale() {
   return <AppShell><ScaleApp /></AppShell>;
@@ -146,9 +147,9 @@ function ItemForm({ item, info, currency, onClose, onSaved }: { item: any; info:
   const [problem, setProblem] = useState('');
   const { busy, run } = useSubmit();
   const stepPrice = form.by_weight && Number(form.price_per_kg) > 0 ? Math.ceil(Number(form.price_per_kg) * Number(form.step_grams) / 1000 * 100) / 100 : null;
-  const submit = (e: FormEvent) => {
+  const submit = async (e: FormEvent) => {
     e.preventDefault();
-    if (form.by_weight && !info?.by_weight && !window.confirm(`${item.name} will count its stock in ${form.step_grams} g steps and its till price becomes ${amount(stepPrice, currency)} per step. Set its stock in Inventory in ${form.step_grams} g steps too. Go ahead?`)) return undefined;
+    if (form.by_weight && !info?.by_weight && !(await confirmDialog(`${item.name} will count its stock in ${form.step_grams} g steps and its till price becomes ${amount(stepPrice, currency)} per step. Set its stock in Inventory in ${form.step_grams} g steps too. Go ahead?`))) return undefined;
     return run(async () => {
       try { await rpc('commerce', 'save_grocery_item', { p_item: item.id, p_data: { ...form, content_qty: form.content_qty === '' ? null : form.content_qty } }); toast.success('Saved'); onSaved(); } catch (err: any) { setProblem(err.message); }
     });

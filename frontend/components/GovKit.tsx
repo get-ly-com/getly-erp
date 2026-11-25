@@ -7,6 +7,7 @@ import Segmented from '@/components/ui/Segmented';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { rpc } from '@/lib/db';
 import g from '@/styles/governance.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Shared parts for the Governance pages
 
@@ -162,7 +163,7 @@ export function PersonSelect({ people, value, onChange, label = 'Owner', allowNo
   );
 }
 
-export const confirmDelete = (what: string) => typeof window !== 'undefined' && window.confirm(`Delete ${what}? This can’t be undone.`);
+export const confirmDelete = async (what: string) => typeof window !== 'undefined' && (await confirmDialog(`Delete ${what}? This can’t be undone.`));
 
 // Monthly bars, stacked by series. values: [{label, parts: number[]}]
 // Hover or arrow keys read one period out; "Show as table" gives the same numbers as a list.

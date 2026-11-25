@@ -12,6 +12,7 @@ import Stat from '@/components/ui/Stat';
 import { CRM_SAVED, formatDate, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function CallsPage() {
   return <AppShell><Calls /></AppShell>;
@@ -48,7 +49,7 @@ function Calls() {
   const remove = async (call: any) => {
     const name = call.contact || call.company || 'this contact';
     const task = call.task_id && !call.task_done ? ' Its open follow-up task is removed too.' : call.task_id ? ' Its finished follow-up task stays.' : '';
-    if (!window.confirm(`Delete this call with ${name}? It is also taken off their timeline.${task} This can't be undone.`)) return;
+    if (!(await confirmDialog(`Delete this call with ${name}? It is also taken off their timeline.${task} This can't be undone.`))) return;
     setDeleting(call.id);
     try {
       await rpc('crm', 'delete_call', { p_id: call.id });

@@ -14,6 +14,7 @@ import Segmented from '@/components/ui/Segmented';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/iot.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function IotRules() {
   return <AppShell><IotRulesApp /></AppShell>;
@@ -81,8 +82,8 @@ function IotRulesApp() {
     }
   });
 
-  const remove = (rule: any) => {
-    if (!window.confirm(`Delete the rule "${rule.name}"? Its open alert closes. Past alerts stay.`)) return;
+  const remove = async (rule: any) => {
+    if (!(await confirmDialog(`Delete the rule "${rule.name}"? Its open alert closes. Past alerts stay.`))) return;
     run(async () => {
       try {
         await rpc('iot', 'delete_rule', { p_rule: rule.id });

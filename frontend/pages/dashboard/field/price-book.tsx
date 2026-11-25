@@ -14,6 +14,7 @@ import { money } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/field.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function FieldPriceBookPage() {
   return <AppShell><PriceBookApp /></AppShell>;
@@ -53,7 +54,7 @@ function PriceBookApp() {
     || [m.name, m.sku].some((v) => String(v || '').toLowerCase().includes(q))), [data, q]);
 
   const removeService = (sv: any) => run(async () => {
-    if (!window.confirm(`Delete ${sv.code} ${sv.name}? Estimates and jobs that already use it keep their lines.`)) return;
+    if (!(await confirmDialog(`Delete ${sv.code} ${sv.name}? Estimates and jobs that already use it keep their lines.`))) return;
     try {
       await rpc('field', 'pb_delete_service', { p_id: sv.id });
       toast.success('Service deleted');
@@ -63,7 +64,7 @@ function PriceBookApp() {
     }
   });
   const removeMaterial = (m: any) => run(async () => {
-    if (!window.confirm(`Take ${m.name} out of the price book? The stock item stays in Inventory.`)) return;
+    if (!(await confirmDialog(`Take ${m.name} out of the price book? The stock item stays in Inventory.`))) return;
     try {
       await rpc('field', 'pb_delete_material', { p_id: m.id });
       toast.success('Material removed');

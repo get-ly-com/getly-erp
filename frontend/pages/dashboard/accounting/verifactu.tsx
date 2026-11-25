@@ -9,6 +9,7 @@ import { api, formatDate, money } from '@/lib/api';
 import { currentTenantId, rpc } from '@/lib/db';
 import { qrSvgPath } from '@/lib/qr';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Spain VERI*FACTU, sent straight to the AEAT (migration 1115, pages/api/einvoice/verifactu.ts). The company's
 // certificate (.p12/.pfx) and its password go to the server and on into Vault; this screen only sees whether each is set.
@@ -174,7 +175,7 @@ function Screen() {
                   <td>{STATUS[x.status] || x.status}{x.errors?.length ? <div className="error small">{x.errors.map((e) => `${e.code}: ${e.message || e.plain || ''}`).join(' · ')}</div> : null}</td>
                   <td className="small">{x.official_id || '—'}</td>
                   <td>{x.qr && <Qr text={x.qr} />}</td>
-                  <td>{x.status === 'valid' && canManage && <button className="small" disabled={busy} onClick={() => { if (window.confirm(`Send a cancellation record for ${x.number}? This can't be undone.`)) act('cancel', x.invoice_id); }}>Cancel record</button>}</td>
+                  <td>{x.status === 'valid' && canManage && <button className="small" disabled={busy} onClick={async () => { if ((await confirmDialog(`Send a cancellation record for ${x.number}? This can't be undone.`))) act('cancel', x.invoice_id); }}>Cancel record</button>}</td>
                 </tr>
               ))}
             </tbody>

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { confirmDialog } from '@/components/ConfirmDialog';
 // Shape of one testimonial on the shop home page
 type Testimonial = { text: string; author: string; role?: string; photo_url?: string; stars?: number };
 
@@ -63,7 +64,7 @@ export default function TestimonialsAdmin() {
   };
 
   const handleDeleteTestimonial = async (id: string) => {
-    if (!confirm('Delete this testimonial?')) return;
+    if (!(await confirmDialog('Delete this testimonial?'))) return;
 
     try {
       // TODO: Implement actual API call to delete testimonial

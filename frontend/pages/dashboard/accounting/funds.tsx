@@ -13,6 +13,7 @@ import { toast } from '@/components/Toast';
 import { formatDate, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Restricted and unrestricted funds. Each fund is backed by its own cost center, so donations and
 // programme costs are tagged on the invoice, bill or journal line itself and the books stay one set.
@@ -59,10 +60,10 @@ function FundsApp() {
     });
   };
 
-  const tag = (event: FormEvent) => {
+  const tag = async (event: FormEvent) => {
     event.preventDefault();
     const fund = report?.funds.find((f) => f.id === tagFund);
-    if (!fund || !window.confirm(`Post a moving entry that puts entry ${tagging.entry_number} on ${fund.name}? It nets to zero on every account; the original entry is not changed.`)) return;
+    if (!fund || !(await confirmDialog(`Post a moving entry that puts entry ${tagging.entry_number} on ${fund.name}? It nets to zero on every account; the original entry is not changed.`))) return;
     run(async () => {
       try {
         await rpc('accounting', 'fund_tag_entry', { p_entry: tagging.id, p_fund: tagFund });

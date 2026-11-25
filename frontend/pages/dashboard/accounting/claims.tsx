@@ -10,6 +10,7 @@ import { toast } from '@/components/Toast';
 import { formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Insurance claims: notify, set a reserve (Claims Expense against Claims Reserve), approve or
 // reject, then pay. Above the claim approval limit, the approver must be someone other than the
@@ -47,19 +48,19 @@ function ClaimsApp() {
   const saveNotify = (e: FormEvent) => { e.preventDefault(); act(async () => {
     await rpc('accounting', 'notify_claim', { p_data: notify }); toast.success('Claim recorded', { detail: 'Set a reserve for what you expect to pay' }); setNotify(null);
   }); };
-  const saveReserve = (e: FormEvent) => { e.preventDefault(); if (!reserve) return;
-    if (!window.confirm(`Set the reserve on claim ${reserve.claim.number} to ${money(Number(reserve.amount))}? The change posts to your books.`)) return;
+  const saveReserve = async (e: FormEvent) => { e.preventDefault(); if (!reserve) return;
+    if (!(await confirmDialog(`Set the reserve on claim ${reserve.claim.number} to ${money(Number(reserve.amount))}? The change posts to your books.`))) return;
     act(async () => { await rpc('accounting', 'set_claim_reserve', { p_claim: reserve.claim.id, p_reserve: Number(reserve.amount), p_note: reserve.note }); toast.success('Reserve set'); setReserve(null); });
   };
-  const saveDecide = (e: FormEvent) => { e.preventDefault(); if (!decide) return;
-    if (!window.confirm(decide.approve ? `Approve claim ${decide.claim.number} for ${money(Number(decide.amount))}?` : `Reject claim ${decide.claim.number}? Its reserve is released.`)) return;
+  const saveDecide = async (e: FormEvent) => { e.preventDefault(); if (!decide) return;
+    if (!(await confirmDialog(decide.approve ? `Approve claim ${decide.claim.number} for ${money(Number(decide.amount))}?` : `Reject claim ${decide.claim.number}? Its reserve is released.`))) return;
     act(async () => {
       await rpc('accounting', 'decide_claim', { p_claim: decide.claim.id, p_approve: decide.approve, p_amount: decide.approve ? Number(decide.amount) : null, p_note: decide.note });
       toast.success(decide.approve ? 'Claim approved' : 'Claim rejected'); setDecide(null);
     });
   };
-  const savePay = (e: FormEvent) => { e.preventDefault(); if (!pay) return;
-    if (!window.confirm(`Pay ${money(pay.claim.approved_amount || 0)} to ${pay.claim.insured}? This posts to your books.`)) return;
+  const savePay = async (e: FormEvent) => { e.preventDefault(); if (!pay) return;
+    if (!(await confirmDialog(`Pay ${money(pay.claim.approved_amount || 0)} to ${pay.claim.insured}? This posts to your books.`))) return;
     act(async () => {
       const r = await rpc<{ recoverable: number }>('accounting', 'pay_claim', { p_claim: pay.claim.id, p_date: pay.date, p_cash_account: pay.cash, p_reference: pay.reference });
       toast.success('Claim paid', Number(r.recoverable) > 0 ? { detail: `${money(r.recoverable)} recoverable from reinsurers` } : undefined); setPay(null);

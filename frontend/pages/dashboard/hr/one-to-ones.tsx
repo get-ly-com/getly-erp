@@ -12,6 +12,7 @@ import { toast } from '@/components/Toast';
 import { formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // 1:1 check-ins. A manager and a report meet on a cadence. Both add to a shared agenda beforehand, keep shared notes,
 // agree actions (open ones carry over to the next meeting) and link the report's goals. Each person also has a private
@@ -339,8 +340,8 @@ function SeriesDrawer({ id, today, onClose, onChanged, onOpenMeeting }: {
       toast.error('That did not go through', { detail: err.message });
     }
   });
-  const remove = () => {
-    if (!window.confirm(`Delete the 1:1 with ${d.employee} and every meeting, note and action in it? This cannot be undone.`)) return;
+  const remove = async () => {
+    if (!(await confirmDialog(`Delete the 1:1 with ${d.employee} and every meeting, note and action in it? This cannot be undone.`))) return;
     run(async () => {
       try {
         await rpc('hr', 'oo_series_delete', { p_series: id });
@@ -485,12 +486,12 @@ function MeetingDrawer({ id, today, onClose, onChanged }: { id: string; today: s
 
   const other = m.role === 'manager' ? m.employee : m.manager;
   const addItem = (topic: string, body: string) => act(() => rpc('hr', 'oo_agenda_save', { p_meeting: id, p_data: { topic, body } }), 'Added to the agenda');
-  const setStatus = (status: string) => {
-    if (status === 'cancelled' && !window.confirm('Cancel this meeting? The next date moves on by the cadence.')) return;
+  const setStatus = async (status: string) => {
+    if (status === 'cancelled' && !(await confirmDialog('Cancel this meeting? The next date moves on by the cadence.'))) return;
     act(() => rpc('hr', 'oo_meeting_status', { p_meeting: id, p_status: status }), status === 'held' ? 'Marked as held. Open actions carry over to the next meeting.' : status === 'cancelled' ? 'Meeting cancelled' : 'Meeting reopened');
   };
-  const remove = () => {
-    if (!window.confirm(`Delete the meeting on ${formatDate(m.meet_on)} with its agenda, notes and actions? This cannot be undone.`)) return;
+  const remove = async () => {
+    if (!(await confirmDialog(`Delete the meeting on ${formatDate(m.meet_on)} with its agenda, notes and actions? This cannot be undone.`))) return;
     run(async () => {
       try {
         await rpc('hr', 'oo_meeting_delete', { p_meeting: id });
@@ -594,7 +595,7 @@ function MeetingDrawer({ id, today, onClose, onChanged }: { id: string; today: s
                       {a.overdue && <span className="badge overdue">Overdue</span>}
                     </div>
                   </div>
-                  {!a.carried && <button className="small ghost" disabled={busy} aria-label={`Delete ${a.title}`} onClick={() => { if (window.confirm('Delete this action?')) act(() => rpc('hr', 'oo_action_delete', { p_action: a.id }), 'Action deleted'); }}>Delete</button>}
+                  {!a.carried && <button className="small ghost" disabled={busy} aria-label={`Delete ${a.title}`} onClick={async () => { if ((await confirmDialog('Delete this action?'))) act(() => rpc('hr', 'oo_action_delete', { p_action: a.id }), 'Action deleted'); }}>Delete</button>}
                 </li>
               ))}
             </ul>

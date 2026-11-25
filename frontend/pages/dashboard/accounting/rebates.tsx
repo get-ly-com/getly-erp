@@ -14,6 +14,7 @@ import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import g from '@/styles/governance.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Rebates() {
   return <AppShell><RebatesApp /></AppShell>;
@@ -231,8 +232,8 @@ function AgreementDetail({ agreement, data, canManage, onChanged, onDeleted }: {
   const setStatus = (status: Status, done: string) => run(async () => {
     try { await rpc('accounting', 'rebate_set_status', { p_id: agreement.id, p_status: status }); toast.success(done); onChanged(); } catch (err: any) { toast.error('Couldn’t change it', { detail: err.message }); }
   });
-  const cancel = () => {
-    if (typeof window !== 'undefined' && !window.confirm(`Cancel ${agreement.reference}? Any accrual is reversed today.`)) return;
+  const cancel = async () => {
+    if (typeof window !== 'undefined' && !(await confirmDialog(`Cancel ${agreement.reference}? Any accrual is reversed today.`))) return;
     setStatus('cancelled', 'Agreement cancelled');
   };
   const remove = () => {
@@ -241,8 +242,8 @@ function AgreementDetail({ agreement, data, canManage, onChanged, onDeleted }: {
       try { await rpc('accounting', 'rebate_delete', { p_id: agreement.id }); toast.success('Agreement deleted'); onDeleted(); } catch (err: any) { toast.error('Couldn’t delete it', { detail: err.message }); }
     });
   };
-  const voidClaim = (c: Claim) => {
-    if (typeof window !== 'undefined' && !window.confirm('Void this claim? Its vendor credits or credit notes are voided, or its cash journal reversed, and the agreement reopens.')) return;
+  const voidClaim = async (c: Claim) => {
+    if (typeof window !== 'undefined' && !(await confirmDialog('Void this claim? Its vendor credits or credit notes are voided, or its cash journal reversed, and the agreement reopens.'))) return;
     run(async () => {
       try { await rpc('accounting', 'rebate_void_claim', { p_claim: c.id }); toast.success('Claim voided', { detail: 'Accrue again to put the estimate back on the books.' }); onChanged(); } catch (err: any) { toast.error('Couldn’t void it', { detail: err.message }); }
     });

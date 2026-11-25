@@ -17,6 +17,7 @@ import d from '@/styles/docs.module.css';
 import Icon from '@/components/Icon';
 import { SIGNER_STATUS } from '@/components/DocsUi';
 import { contractLabel, type Clm, type KeyDate } from './index';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function ContractPage() {
   return <AppShell><ContractApp /></AppShell>;
@@ -128,7 +129,7 @@ function ContractApp() {
             <button onClick={() => { setBody(c.body); setEditing(true); }}>Edit the text</button>
             <button onClick={() => setDialog('details')}>Edit details</button>
             <button className="danger" disabled={busy} onClick={async () => {
-              if (!window.confirm('Delete this draft? This can’t be undone.')) return;
+              if (!(await confirmDialog('Delete this draft? This can’t be undone.'))) return;
               try { await rpc('revenue', 'delete_contract', { p_id: c.id }); router.push('/dashboard/docs/contracts'); } catch (err) { toast.error('Could not delete', { detail: errorText(err) }); }
             }}>Delete</button>
           </>}
@@ -138,10 +139,10 @@ function ContractApp() {
             <button onClick={() => setDialog('paper')}>Signed on paper</button>
           </>}
           {canEdit && c.status === 'out_for_signature' && <button onClick={() => setDialog('paper')}>Signed on paper</button>}
-          {canEdit && ['in_review', 'approved', 'out_for_signature'].includes(c.status) && <button disabled={busy} onClick={() => { if (window.confirm('Move this contract back to draft? Approvals and any signing in progress start again.')) status('draft', {}, 'Back to draft'); }}>Back to draft</button>}
+          {canEdit && ['in_review', 'approved', 'out_for_signature'].includes(c.status) && <button disabled={busy} onClick={async () => { if ((await confirmDialog('Move this contract back to draft? Approvals and any signing in progress start again.'))) status('draft', {}, 'Back to draft'); }}>Back to draft</button>}
           {canEdit && c.status === 'active' && <>
             <button onClick={() => setDialog('details')}>Edit details</button>
-            {c.end_date && <button disabled={busy} onClick={() => { if (window.confirm(`Renew for ${c.renewal_months} months now?`)) status('renew', {}, 'Renewed'); }}>Renew now</button>}
+            {c.end_date && <button disabled={busy} onClick={async () => { if ((await confirmDialog(`Renew for ${c.renewal_months} months now?`))) status('renew', {}, 'Renewed'); }}>Renew now</button>}
             <button className="danger" onClick={() => setDialog('end')}>End contract</button>
           </>}
           {canEdit && c.status === 'expired' && c.end_date && <button disabled={busy} onClick={() => status('renew', {}, 'Renewed')}>Renew</button>}
@@ -246,7 +247,7 @@ function ContractApp() {
                       <td>{o.status === 'done' ? <span className="badge paid">Done {day(o.done_at)}</span> : <span className={o.due_date < today() ? `${d.flag} ${d.flagBad}` : ''}>{o.due_date < today() && <Icon name="warn" size={14} />}<span>{o.due_date < today() && 'Overdue: '}{day(o.due_date)}<span className="small" style={{ display: 'block' }}>{inDays(o.due_date)}</span></span></span>}</td>
                       <td>{canEdit && o.status === 'open' && <div className="row-actions">
                         <button className="small" disabled={busy} onClick={() => act('complete_contract_obligation', { p_id: o.id }, 'Marked done', o.repeat !== 'none' ? 'The next one is scheduled' : undefined)}>Done</button>
-                        <button className="small danger" disabled={busy} onClick={() => { if (window.confirm(`Remove “${o.title}”? This can’t be undone.`)) act('delete_contract_obligation', { p_id: o.id }, 'Removed'); }}>Remove</button>
+                        <button className="small danger" disabled={busy} onClick={async () => { if ((await confirmDialog(`Remove “${o.title}”? This can’t be undone.`))) act('delete_contract_obligation', { p_id: o.id }, 'Removed'); }}>Remove</button>
                       </div>}</td>
                     </tr>
                   ))}

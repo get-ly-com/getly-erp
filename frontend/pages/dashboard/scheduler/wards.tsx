@@ -16,6 +16,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import Stat from '@/components/ui/Stat';
 import { ShareBar } from '@/components/ui/DataViz';
 import s from '@/styles/scheduler.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Hospital wards: the bed board (free, occupied, cleaning), admitting a patient into a bed, and ward setup.
 // Every call goes through scheduler.hosp_* functions, which use the same clinical access rules and log each read.
@@ -94,7 +95,7 @@ function WardsApp() {
           <p className="muted">See every bed at a glance, admit patients, and move them between beds. Bed days are charged to the stay and billed on one invoice at discharge.</p>
         </div>
         <div className="row-actions">
-          {board?.can_write && <button disabled={busy} aria-busy={busy} onClick={() => window.confirm('Post bed charges for every patient up to yesterday? Days already charged are skipped.') && postCharges()}>Post bed charges up to yesterday</button>}
+          {board?.can_write && <button disabled={busy} aria-busy={busy} onClick={async () => (await confirmDialog('Post bed charges for every patient up to yesterday? Days already charged are skipped.')) && postCharges()}>Post bed charges up to yesterday</button>}
           {board?.can_manage && <button className="primary" onClick={() => setWardForm({ name: '', daily_rate: 0, add_beds: '10' })}><Icon name="plus" size={16} />Add a ward</button>}
         </div>
       </div>
@@ -186,7 +187,7 @@ function WardsApp() {
           <p>This bed is <strong>{STATE_TEXT[bedMenu.state].toLowerCase()}</strong>.</p>
           <div className="actions">
             {bedMenu.state !== 'free' && <button className="primary" disabled={busy} onClick={() => setStatus(bedMenu, 'free')}>Mark as clean and free</button>}
-            {bedMenu.state !== 'out_of_service' && <button disabled={busy} onClick={() => window.confirm(`Take bed ${bedMenu.label} out of service? Nobody can be admitted into it until it is marked free.`) && setStatus(bedMenu, 'out_of_service')}>Take out of service</button>}
+            {bedMenu.state !== 'out_of_service' && <button disabled={busy} onClick={async () => (await confirmDialog(`Take bed ${bedMenu.label} out of service? Nobody can be admitted into it until it is marked free.`)) && setStatus(bedMenu, 'out_of_service')}>Take out of service</button>}
             <button className="ghost" onClick={() => setBedMenu(null)}>Close</button>
           </div>
         </Modal>

@@ -10,6 +10,7 @@ import { toast } from '@/components/Toast';
 import { formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Jewellery, the rest: hallmarking with HUID and tag printing, tax on making charges, gold savings
 // schemes, repair and custom orders, live rate feed and purity tester results.
@@ -172,7 +173,7 @@ function Schemes({ data, onDone }: { data: any; onDone: () => void }) {
   const [pay, setPay] = useState<any>(null);
   const { busy, run } = useSubmit();
   const close = (a: any) => run(async () => {
-    if (!window.confirm(`Close scheme S-${a.number} and pay back ${amount(a.paid, data.currency)} in cash?`)) return;
+    if (!(await confirmDialog(`Close scheme S-${a.number} and pay back ${amount(a.paid, data.currency)} in cash?`))) return;
     try { await rpc('commerce', 'jw_scheme_close', { p_account: a.id, p_method: 'cash' }); toast.success('Scheme closed and refunded'); onDone(); } catch (err: any) { toast.error(err.message); }
   });
   return (
@@ -222,7 +223,7 @@ function RedeemSale({ data, onDone }: { data: any; onDone: () => void }) {
       </div>
       {a && <div className="field"><span>Pieces</span>{data.items.map((i: any) => <label key={i.id} style={{ display: 'flex', gap: 6 }}><input type="checkbox" checked={picked.includes(i.id)} onChange={() => setPicked(picked.includes(i.id) ? picked.filter((x) => x !== i.id) : [...picked, i.id])} />{i.tag}, {i.name}, {grams(i.net_weight)}</label>)}</div>}
       <div style={{ display: 'flex', justifyContent: 'flex-end' }}><button className="primary" disabled={busy || !a || picked.length === 0} onClick={() => run(async () => {
-        if (!window.confirm(`Sell ${picked.length} piece(s) to ${a.customer}, using scheme S-${a.number}?`)) return;
+        if (!(await confirmDialog(`Sell ${picked.length} piece(s) to ${a.customer}, using scheme S-${a.number}?`))) return;
         try {
           const r: any = await rpc('commerce', 'jw_sell_full', { p_items: picked, p_customer_name: a.customer, p_phone: a.phone, p_method: method, p_old_gold: null, p_confirm: true, p_scheme_account: a.id, p_order: null, p_extra_lines: null });
           toast.success(`${r.invoice_number}: ${amount(r.amount, data.currency)}, scheme paid ${amount(r.scheme_value, data.currency)}, collect ${amount(r.to_collect, data.currency)}`); setPicked([]); setAcct(''); onDone();
@@ -299,7 +300,7 @@ function Orders({ data, onDone }: { data: any; onDone: () => void }) {
   const [deliver, setDeliver] = useState<any>(null);
   const { busy, run } = useSubmit();
   const move = (o: any, status: string, job?: string) => run(async () => {
-    if (status === 'cancelled' && !window.confirm(`Cancel order J-${o.number}${num(o.advance_paid) ? ` and refund the advance of ${amount(o.advance_paid, data.currency)}` : ''}?`)) return;
+    if (status === 'cancelled' && !(await confirmDialog(`Cancel order J-${o.number}${num(o.advance_paid) ? ` and refund the advance of ${amount(o.advance_paid, data.currency)}` : ''}?`))) return;
     try { await rpc('commerce', 'jw_order_status', { p_order: o.id, p_status: status, p_karigar_job: job || null }); onDone(); } catch (err: any) { toast.error(err.message); }
   });
   return (

@@ -14,6 +14,7 @@ import ps from '@/styles/projects.module.css';
 import { formatDate, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Site inspections with checklists (migration 920). Follows submittals (899) and snags (750):
 // failed items can raise snags on the RFIs & snags page.
@@ -82,8 +83,8 @@ function InspectionsApp() {
   const install = (key: string) => run(async () => {
     try { await rpc('projects', 'inspection_starter_install', { p_key: key }); toast.success('Template added'); await load(); } catch (err: any) { toast.error(err.message); }
   });
-  const deleteTpl = (t: any) => {
-    if (!window.confirm(`Delete the template "${t.name}"? Inspections already made from it keep their checklist.`)) return;
+  const deleteTpl = async (t: any) => {
+    if (!(await confirmDialog(`Delete the template "${t.name}"? Inspections already made from it keep their checklist.`))) return;
     run(async () => {
       try { await rpc('projects', 'inspection_template_delete', { p_id: t.id }); toast.success('Template deleted'); await load(); } catch (err: any) { toast.error(err.message); }
     });
@@ -251,8 +252,8 @@ function InspectionDrawer({ row, canEdit, people, onClose, reload }: {
   const act = (action: string, done: string) => run(async () => {
     try { await rpc('projects', 'inspection_action', { p_id: row.id, p_action: action }); toast.success(done); await reload(); } catch (err: any) { toast.error(err.message); }
   });
-  const remove = () => {
-    if (!window.confirm(`Delete ${row.code}? Its photos are removed too. Snags raised from it stay.`)) return;
+  const remove = async () => {
+    if (!(await confirmDialog(`Delete ${row.code}? Its photos are removed too. Snags raised from it stay.`))) return;
     run(async () => {
       try {
         const res: any = await rpc('projects', 'inspection_delete', { p_id: row.id });

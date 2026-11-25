@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import EngagementNav from '@/components/EngagementNav';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function LandingPages() {
   const [pages, setPages] = useState<any[]>([]);
@@ -27,7 +28,7 @@ export default function LandingPages() {
   }, []);
 
   const handleDelete = async (id: string) => {
-    if (!window.confirm('Delete this landing page?')) return;
+    if (!(await confirmDialog('Delete this landing page?'))) return;
 
     try {
       const response = await fetch(`/api/engagement/landing-pages?id=${id}`, {

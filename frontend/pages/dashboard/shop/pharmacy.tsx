@@ -10,6 +10,7 @@ import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import NewPrescription from '@/components/NewPrescription';
 import s from '@/styles/shop.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function ShopPharmacy() {
   return <AppShell><PharmacyApp /></AppShell>;
@@ -357,9 +358,9 @@ function DrugForm({ item, drug, onClose, onSaved }: { item: any; drug: any; onCl
     is_generic: !!drug?.is_generic, needs_rx: !!drug?.needs_rx, controlled: !!drug?.controlled });
   const [problem, setProblem] = useState('');
   const { busy, run } = useSubmit();
-  const submit = (e: FormEvent) => {
+  const submit = async (e: FormEvent) => {
     e.preventDefault();
-    if (form.controlled && !drug?.controlled && !window.confirm(`Start a controlled-drug register for ${item.name}? It opens at the ${item.quantity} in stock now, and its lines can never be deleted.`)) return undefined;
+    if (form.controlled && !drug?.controlled && !(await confirmDialog(`Start a controlled-drug register for ${item.name}? It opens at the ${item.quantity} in stock now, and its lines can never be deleted.`))) return undefined;
     return run(async () => {
       try { await rpc('commerce', 'pharmacy_save_drug', { p_item: item.id, p_data: form }); toast.success('Saved'); onSaved(); } catch (err: any) { setProblem(err.message); }
     });

@@ -21,6 +21,7 @@ import { api, formatDate, money, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import { usePrefill } from '@/lib/prefill';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 const blankLine = { description: '', account_id: '', quantity: '1', unit_price: '', tax_rate_id: '', cost_center_id: '' };
 const blankOrder = { vendor_id: '', order_date: '', expected_date: '', notes: '', currency: '', exchange_rate: '1', line_items: [blankLine] };
@@ -114,8 +115,8 @@ function OrdersApp() {
     if (note !== null) run(() => api.post(`/api/accounting/purchase-orders/${order.id}/decide`, { approve: false, note }), 'Order rejected', `${order.po_number} went back to whoever raised it`);
   };
 
-  const remove = (order: any) => {
-    if (window.confirm(`Delete ${order.po_number}? This can't be undone.`)) {
+  const remove = async (order: any) => {
+    if ((await confirmDialog(`Delete ${order.po_number}? This can't be undone.`))) {
       run(() => api.delete(`/api/accounting/purchase-orders/${order.id}`), 'Order deleted', `${order.po_number} is gone`);
     }
   };

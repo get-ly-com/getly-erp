@@ -16,6 +16,7 @@ import { rpc } from '@/lib/db';
 import { monthRange } from '@/lib/format';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/partners.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Commissions() {
   return <AppShell><CommissionsApp /></AppShell>;
@@ -78,7 +79,7 @@ function CommissionsApp() {
     }
   });
   const voidIt = (x: any) => run(async () => {
-    if (!window.confirm(`Void statement ${x.number}? Its commission goes back to be put on another statement${x.bill_id ? ', and its draft bill is voided' : ''}.`)) return;
+    if (!(await confirmDialog(`Void statement ${x.number}? Its commission goes back to be put on another statement${x.bill_id ? ', and its draft bill is voided' : ''}.`))) return;
     try {
       await rpc('market', 'void_statement', { p_statement: x.id });
       toast.success('Statement voided');

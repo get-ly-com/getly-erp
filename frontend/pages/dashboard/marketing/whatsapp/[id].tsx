@@ -14,6 +14,7 @@ import { CAMPAIGN_STATUS, MESSAGE_STATUS, WhatsAppTabs, money, sendBatch, useSen
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import m from '@/styles/marketing.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function WhatsAppCampaign() {
   return <AppShell><CampaignApp /></AppShell>;
@@ -56,7 +57,7 @@ function CampaignApp() {
   const launch = () => run(async () => {
     if (!data) return;
     const how = data.connection_mode === 'live' ? `This sends a real WhatsApp message to ${data.recipients} people.` : `Test mode: ${data.recipients} messages will be simulated and nobody gets one.`;
-    if (!window.confirm(`${how} Send now?`)) return;
+    if (!(await confirmDialog(`${how} Send now?`))) return;
     try {
       const r = await rpc<{ queued: number }>('marketing', 'wa_launch_campaign', { p_id: id });
       toast.success(`${r.queued} messages queued`, { detail: 'They go out in batches while this page is open, and every minute in the background.' });
@@ -66,7 +67,7 @@ function CampaignApp() {
   });
 
   const remove = () => run(async () => {
-    if (!window.confirm('Remove this draft?')) return;
+    if (!(await confirmDialog('Remove this draft?'))) return;
     try { await rpc('marketing', 'wa_delete_campaign', { p_id: id }); router.push('/dashboard/marketing/whatsapp'); } catch (err: any) { toast.error('Couldn’t remove it', { detail: err.message }); }
   });
 

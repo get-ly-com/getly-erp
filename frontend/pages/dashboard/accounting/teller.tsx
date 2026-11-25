@@ -10,6 +10,7 @@ import { toast } from '@/components/Toast';
 import { formatDate, money } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // The teller's till for the day. Open it with the starting cash, take member deposits and
 // withdrawals through it, then close it with a cash count. Any difference posts to Cash Over and Short.
@@ -44,9 +45,9 @@ function TellerApp() {
   const saveOpen = (e: FormEvent) => { e.preventDefault(); if (!opening) return; act(async () => {
     await rpc('accounting', 'open_teller_session', { p_cash_account: opening.cash, p_opening: Number(opening.amount) }); toast.success('Till opened'); setOpening(null);
   }); };
-  const saveTxn = (e: FormEvent) => { e.preventDefault(); if (!data?.mine) return;
+  const saveTxn = async (e: FormEvent) => { e.preventDefault(); if (!data?.mine) return;
     const acct = data.accounts.find((a) => a.id === txn.account_id);
-    if (!window.confirm(`${txn.kind === 'deposit' ? 'Take in' : 'Pay out'} ${money(Number(txn.amount))} for account ${acct?.number} (${acct?.member})?`)) return;
+    if (!(await confirmDialog(`${txn.kind === 'deposit' ? 'Take in' : 'Pay out'} ${money(Number(txn.amount))} for account ${acct?.number} (${acct?.member})?`))) return;
     act(async () => {
       const r = await rpc<{ status: string }>('accounting', 'request_deposit_txn', { p_data: { ...txn, session_id: data.mine!.id } });
       toast.success(r.status === 'pending' ? 'Waiting for approval' : 'Posted', r.status === 'pending' ? { detail: `Above ${money(data.approval_limit)}: a manager must approve it on the Deposits page` } : undefined);
@@ -54,9 +55,9 @@ function TellerApp() {
     });
   };
   const counted = closing ? NOTES.reduce((n, k) => n + Number(k) * Number(closing.counts[k] || 0), 0) + Number(closing.other || 0) : 0;
-  const saveClose = (e: FormEvent) => { e.preventDefault(); if (!data?.mine || !closing) return;
+  const saveClose = async (e: FormEvent) => { e.preventDefault(); if (!data?.mine || !closing) return;
     const diff = counted - Number(data.mine.expected);
-    if (!window.confirm(`Close the till with ${money(counted)} counted?${Math.abs(diff) >= 0.005 ? ` The ${diff < 0 ? 'shortage' : 'overage'} of ${money(Math.abs(diff))} posts to Cash Over and Short.` : ''}`)) return;
+    if (!(await confirmDialog(`Close the till with ${money(counted)} counted?${Math.abs(diff) >= 0.005 ? ` The ${diff < 0 ? 'shortage' : 'overage'} of ${money(Math.abs(diff))} posts to Cash Over and Short.` : ''}`))) return;
     const count: Record<string, number> = {};
     NOTES.forEach((k) => { if (Number(closing.counts[k])) count[k] = Number(closing.counts[k]); });
     if (Number(closing.other)) count.other = Number(closing.other);

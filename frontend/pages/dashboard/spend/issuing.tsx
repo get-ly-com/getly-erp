@@ -9,6 +9,7 @@ import SpendNav from '@/components/SpendNav';
 import { toast } from '@/components/Toast';
 import { currentTenantId, rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function CardIssuing() {
   return <AppShell><IssuingApp /></AppShell>;
@@ -55,7 +56,7 @@ function IssuingApp() {
   };
 
   const remove = () => run(async () => {
-    if (!window.confirm('Disconnect Stripe Issuing? Cards already issued keep working in Stripe, but Get-ly will stop approving their purchases.')) return;
+    if (!(await confirmDialog('Disconnect Stripe Issuing? Cards already issued keep working in Stripe, but Get-ly will stop approving their purchases.'))) return;
     try {
       await rpc('spend', 'remove_issuing_connector', {});
       toast.success('Stripe Issuing disconnected');

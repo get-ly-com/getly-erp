@@ -11,6 +11,7 @@ import { formatDate, money, queryId, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import { INCOTERMS, PF_PILL, PF_STATUS, SHIPPING, termsText } from '@/lib/proforma';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // One proforma invoice, laid out like the invoice so it prints the same way.
 // Advances are a record of money received; they reach the ledger only when the proforma is converted.
@@ -50,7 +51,7 @@ function ProformaDocument() {
   }, [id]);
 
   const act = (question: string | null, action: () => Promise<unknown>, title: string, detail?: string) => run(async () => {
-    if (question && !window.confirm(question)) return;
+    if (question && !(await confirmDialog(question))) return;
     try {
       await action();
       await load();

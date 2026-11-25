@@ -11,6 +11,7 @@ import { toast } from '@/components/Toast';
 import { downloadCsv, parseCsv } from '@/lib/csv';
 import { rows, rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function ShopShipping() {
   return <AppShell><ShippingApp /></AppShell>;
@@ -87,8 +88,8 @@ function ShippingApp() {
   }, []);
   useEffect(() => { load(); }, [load]);
 
-  const act = (id: string, action: string, ok: string, ask?: string) => {
-    if (ask && !window.confirm(ask)) return;
+  const act = async (id: string, action: string, ok: string, ask?: string) => {
+    if (ask && !(await confirmDialog(ask))) return;
     return run(async () => {
       try { await rpc('commerce', 'shipment_action', { p_id: id, p_action: action }); toast.success(ok); load(); }
       catch (err: any) { toast.error('That didn’t work', { detail: err.message }); }
@@ -363,8 +364,8 @@ function Review({ id, currency, onClose, onDone }: { id: string; currency: strin
   const fees = postable.reduce((s: number, l: any) => s + Number(l.fee), 0);
   const short = data.lines.filter((l: any) => l.flag === 'short').reduce((s: number, l: any) => s + Number(l.expected) - Number(l.paid) - Number(l.fee), 0);
   const isAdmin = account?.role === 'owner' || account?.role === 'admin';
-  const post = () => {
-    if (!window.confirm(`Post ${postable.length} parcels? ${amount(paid, currency)} to the bank and ${amount(fees, currency)} courier fees will clear Courier COD Clearing. This posts to your books.`)) return;
+  const post = async () => {
+    if (!(await confirmDialog(`Post ${postable.length} parcels? ${amount(paid, currency)} to the bank and ${amount(fees, currency)} courier fees will clear Courier COD Clearing. This posts to your books.`))) return;
     return run(async () => {
       try { const res = await rpc('commerce', 'post_cod_remittance', { p_id: id, p_account: bank }); toast.success(`${res.posted} parcels posted`, Number(res.shortfall) > 0 ? { detail: `${amount(res.shortfall, currency)} is still owed by the courier` } : undefined); onDone(); }
       catch (err: any) { setProblem(err.message); }

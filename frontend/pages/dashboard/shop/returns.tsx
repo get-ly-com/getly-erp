@@ -10,6 +10,7 @@ import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import s from '@/styles/shop.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Returns desk: online orders come back at the till. Find the order (number, name, email or phone) or pick a
 // return the shopper requested on the shop's site, then refund in one step through commerce.refund_order:
@@ -140,7 +141,7 @@ function ReturnsApp() {
                     <td className="row-actions">{canEdit && r.status === 'requested' && (
                       <>
                         <button className="small primary" onClick={() => open(r.order_id, r)}>Refund</button>{' '}
-                        <button className="small" onClick={() => { if (window.confirm(`Decline return ${r.code}? The shopper keeps the items and gets no refund.`)) decide(r.id, 'declined'); }}>Decline</button>
+                        <button className="small" onClick={async () => { if ((await confirmDialog(`Decline return ${r.code}? The shopper keeps the items and gets no refund.`))) decide(r.id, 'declined'); }}>Decline</button>
                       </>
                     )}</td>
                   </tr>

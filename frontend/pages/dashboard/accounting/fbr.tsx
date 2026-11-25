@@ -10,6 +10,7 @@ import { PROVINCES, SCENARIOS } from '@/lib/fbr/di';
 import { qrSvgPath } from '@/lib/qr';
 import useSubmit from '@/lib/useSubmit';
 import kit from '@/styles/accounting.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Pakistan FBR: Digital Invoicing for sales-tax-registered businesses and POS reporting for
 // Tier-1 retailers (supabase-migration-1005). Tokens are saved to Vault through /api/fbr/token and
@@ -81,7 +82,7 @@ function Fbr() {
     } catch (err: any) { toast.error('Not saved', { detail: err.message }); }
   });
   const removeToken = (k: 'di' | 'pos') => run(async () => {
-    if (!window.confirm(`Remove the saved ${k === 'di' ? 'Digital Invoicing' : 'POS'} ${env} token?`)) return;
+    if (!(await confirmDialog(`Remove the saved ${k === 'di' ? 'Digital Invoicing' : 'POS'} ${env} token?`))) return;
     try { await api.post('/api/fbr/token', { tenant: await currentTenantId(), environment: env, kind: k, token: null }); toast.success('Token removed'); await load(); }
     catch (err: any) { toast.error('Not removed', { detail: err.message }); }
   });

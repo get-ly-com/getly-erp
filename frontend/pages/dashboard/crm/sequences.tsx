@@ -15,6 +15,7 @@ import useSubmit from '@/lib/useSubmit';
 import Stat from '@/components/ui/Stat';
 import styles from '@/styles/crm.module.css';
 import ErrorNotice from '@/components/ErrorNotice';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 type Step = {
   kind: 'email' | 'task' | 'wait' | 'sms' | 'whatsapp'; task_kind?: string; template_id?: string; subject?: string; body?: string; wait_days?: number | string;
@@ -89,7 +90,7 @@ function SequencesApp() {
   useEffect(() => { if (sequences) load(); }, [filter]);
 
   const act = (row: any, action: string) => run(async () => {
-    if (action === 'remove' && !window.confirm(`Take ${row.contact_name} out of ${row.sequence_name}?`)) return;
+    if (action === 'remove' && !(await confirmDialog(`Take ${row.contact_name} out of ${row.sequence_name}?`))) return;
     try {
       await rpc('crm', 'set_sequence_enrollment', { p_enrollment: row.id, p_action: action });
       await load();

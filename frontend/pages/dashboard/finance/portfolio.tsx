@@ -14,6 +14,7 @@ import { AssetClass, CLASSES, CLASS_LABEL, PortfolioData, Quote, analyse } from 
 import { money, shortDay } from '@/lib/treasury';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/finance.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 export default function Portfolio() {
   return <AppShell><PortfolioApp /></AppShell>;
@@ -354,8 +355,8 @@ function GrowthChart({ points, benchmark }: { points: { date: string; port: numb
 
 function TradesView({ data, canEdit, reload }: { data: PortfolioData; canEdit: boolean; reload: () => void }) {
   const { busy, run } = useSubmit();
-  const remove = (id: string, label: string) => {
-    if (!window.confirm(`Delete this trade: ${label}?`)) return;
+  const remove = async (id: string, label: string) => {
+    if (!(await confirmDialog(`Delete this trade: ${label}?`))) return;
     run(async () => {
       try {
         await rpc('treasury', 'delete_trade', { p_id: id });

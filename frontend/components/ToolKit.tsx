@@ -5,6 +5,7 @@ import { parseCsv } from '@/lib/csv';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import { NoMatch, RowSearch, kitTable, useRowSearch } from '@/components/KitTableSearch';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Small shared pieces for the sector "more tools" pages: a plain table, a button that opens a form, and a CSV import.
 
@@ -63,8 +64,8 @@ export function FormButton({ label, title, fields, initial, run, okText, intro, 
 export function ConfirmButton({ label, confirm, run, okText, onDone, small = true }: { label: string; confirm?: string; run: () => Promise<any>; okText: string; onDone: (r: any) => void; small?: boolean }) {
   const { busy, run: go } = useSubmit();
   return (
-    <button className={small ? 'small' : 'primary'} disabled={busy} onClick={() => {
-      if (confirm && !window.confirm(confirm)) return;
+    <button className={small ? 'small' : 'primary'} disabled={busy} onClick={async () => {
+      if (confirm && !(await confirmDialog(confirm))) return;
       go(async () => {
         try { const r = await run(); toast.success(okText); onDone(r); } catch (err: any) { toast.error('That didn’t work', { detail: err.message }); }
       });

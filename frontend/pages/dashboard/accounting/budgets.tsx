@@ -11,6 +11,7 @@ import { api, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 import { CompareBars } from '@/components/ui/DataViz';
 import k from '@/styles/accounting.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -68,7 +69,7 @@ function BudgetsApp() {
 
   const { busy, run: once } = useSubmit();
   const remove = () => once(async () => {
-    if (!window.confirm(`Delete ${selected.name}? This can't be undone.`)) return;
+    if (!(await confirmDialog(`Delete ${selected.name}? This can't be undone.`))) return;
     try {
       await api.delete(`/api/accounting/budgets/${budgetId}`);
       toast.success('Budget deleted', { detail: `${selected.name} ${selected.fiscal_year} is gone` });

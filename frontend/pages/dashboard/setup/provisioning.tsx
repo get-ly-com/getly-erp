@@ -9,6 +9,7 @@ import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import g from '@/styles/governance.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // User provisioning (SCIM 2.0) for Google Workspace, Microsoft Entra ID, Okta and other identity providers.
 // The provider adds and removes people through /api/scim/v2 with a token made here. Adding someone sends them a
@@ -58,12 +59,12 @@ function ProvisioningApp() {
   if (!data) return <div className="stack">{head}{error ? <ErrorNotice message={error} onRetry={load} /> : <SkeletonTable rows={5} />}</div>;
 
   const live = data.tokens.filter((t) => !t.revoked_at);
-  const revoke = (t: Token) => {
-    if (!window.confirm(`Revoke ${t.name}? The identity provider stops syncing straight away. People already added stay in the company.`)) return;
+  const revoke = async (t: Token) => {
+    if (!(await confirmDialog(`Revoke ${t.name}? The identity provider stops syncing straight away. People already added stay in the company.`))) return;
     run(async () => { try { await rpc('core', 'scim_token_revoke', { p_id: t.id }); toast.success('Token revoked'); load(); } catch (err: any) { toast.error('Couldn’t revoke it', { detail: err.message }); } });
   };
-  const unlink = (u: User) => {
-    if (!window.confirm(`Forget ${u.user_name} here? This only removes the sync record. It doesn’t remove them from the company.`)) return;
+  const unlink = async (u: User) => {
+    if (!(await confirmDialog(`Forget ${u.user_name} here? This only removes the sync record. It doesn’t remove them from the company.`))) return;
     run(async () => { try { await rpc('core', 'scim_unlink', { p_id: u.id }); toast.success('Sync record removed'); load(); } catch (err: any) { toast.error('Couldn’t remove it', { detail: err.message }); } });
   };
 

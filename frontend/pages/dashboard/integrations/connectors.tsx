@@ -13,6 +13,7 @@ import { rpc } from '@/lib/db';
 import { intelligence } from '@/lib/intelligence';
 import useSubmit from '@/lib/useSubmit';
 import p from '@/styles/planning.module.css';
+import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Ready-made connectors. Each one says plainly whether it is connected. QuickBooks, Xero and
 // Shopify use the company's own app from the provider's developer site; Stripe uses a read-only
@@ -60,7 +61,7 @@ function Connectors() {
   });
 
   const disconnect = (provider: Provider) => busy.run(async () => {
-    if (!window.confirm(`Disconnect ${PROVIDERS[provider].name}? The app details and sign-in are deleted. Records you already imported stay.`)) return;
+    if (!(await confirmDialog(`Disconnect ${PROVIDERS[provider].name}? The app details and sign-in are deleted. Records you already imported stay.`))) return;
     try { await rpc('planning', 'disconnect', { p_provider: provider }); toast.success('Disconnected'); load(); }
     catch (err: any) { toast.error('Not disconnected', { detail: err.message }); }
   });
