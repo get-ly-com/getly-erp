@@ -1,0 +1,60 @@
+{
+  "trade_code": "banking_11.capital_markets.private_equity",
+  "trade_name": "Private equity",
+  "sector": "banking_11",
+  "sector_name": "Banking, Financial Services & Capital Markets",
+  "industry": "Capital Markets",
+  "pack": "services",
+  "sequences": [
+    {
+      "position": 1,
+      "name": "Initial pitch - Private equity",
+      "kind": "email",
+      "wait_days": 0,
+      "subject": "Streamline your Private equity operations with our solution",
+      "body": "Hi {{first_name}},\n\nI work with Private equity professionals who are looking to operate more efficiently and scale their business.\n\nour solution is specifically designed to help Private equity teams:\n- Reduce operational overhead\n- Improve team collaboration and communication\n- Scale faster without proportional cost increases\n\nWould you be open to a 15-minute conversation about how our solution can help your Private equity business grow?\n\nBest regards,\n{{sender}}"
+    },
+    {
+      "position": 2,
+      "name": "3-day reminder - Private equity",
+      "kind": "wait",
+      "wait_days": 3
+    },
+    {
+      "position": 3,
+      "name": "3-day follow-up - Private equity",
+      "kind": "email",
+      "wait_days": 0,
+      "subject": "RE: Private equity growth opportunity - Quick follow-up",
+      "body": "Hi {{first_name}},\n\nI wanted to follow up on my previous email about our solution for your Private equity business.\n\nI know you're busy, so I'll keep this brief. The Private equity professionals we work with save an average of 10+ hours per week using our solution.\n\nWould Tuesday or Wednesday work for a quick 15-minute call?\n\nBest,\n{{sender}}"
+    },
+    {
+      "position": 4,
+      "name": "7-day reminder - Private equity",
+      "kind": "wait",
+      "wait_days": 4
+    },
+    {
+      "position": 5,
+      "name": "7-day escalation - Private equity",
+      "kind": "email",
+      "wait_days": 0,
+      "subject": "Last chance - Private equity opportunity",
+      "body": "Hi {{first_name}},\n\nI haven't heard back from you, and I wanted to make sure this didn't get lost in your inbox.\n\nI've been helping Private equity businesses like yours optimize operations using our solution. The results have been impressive for most teams.\n\nWould you like to hear more about how our solution can help your Private equity business?\n\nBest regards,\n{{sender}}"
+    },
+    {
+      "position": 6,
+      "name": "14-day reminder - Private equity",
+      "kind": "wait",
+      "wait_days": 7
+    },
+    {
+      "position": 7,
+      "name": "14-day final notice - Private equity",
+      "kind": "email",
+      "wait_days": 0,
+      "subject": "We're closing this opportunity - Private equity program",
+      "body": "Hi {{first_name}},\n\nThis is my final attempt to reach you about our solution for your Private equity business.\n\nIf you'd like to learn more, please reply within the next 48 hours.\n\nIf not, I'll remove you from our follow-up list.\n\nBest,\n{{sender}}"
+    }
+  ]
+}

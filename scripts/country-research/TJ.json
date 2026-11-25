@@ -1,0 +1,70 @@
+{
+ "country": "TJ",
+ "taxes": [
+  {
+   "code": "VAT",
+   "kind": "vat",
+   "name": "Value Added Tax",
+   "rates": [
+    {
+     "from": null,
+     "rate": 14,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 7,
+     "category": "reduced",
+     "note": "construction, hotel/catering"
+    },
+    {
+     "from": null,
+     "rate": 5,
+     "category": "reduced",
+     "note": "agricultural products, education, sanatorium medical services"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "zero",
+     "note": "exports"
+    }
+   ],
+   "filing_frequency": null,
+   "reverse_charge_b2b": null,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": 18,
+  "note": "13% production of goods; 18% natural resources and all other; 20% credit/financial institutions and mobile operators. Small business regime 6% of gross income or 18% of profit (VAT-exempt).",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "12% residents on employment income; 20% non-residents on employment; 15% other income.",
+  "social_security": [
+   {
+    "name": "Social tax",
+    "employer_rate": 20,
+    "employee_rate": 2,
+    "note": "State Tax Committee booklet 2025"
+   }
+  ]
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": "e-VAT invoice (State Tax Committee)",
+  "format": null,
+  "mandate": "e-VAT invoice service exists; all returns e-filed; scope of mandate not confirmed",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://trykintsugi.com/sales-tax-guides/europe/tajikistan (VAT 14% through 2026, 13% from 2027; search result only)",
+  "https://lookuptax.com/tax-changes/tajikistan/vat-rate-13pc-2027 (Law 2168 of 14 May 2025; search result only)",
+  "https://www.britacom.org/zt/BRPolicies/Tajikistan/Booklets/202507/P020250722313254587327.pdf (State Tax Committee 'Tax system of the Republic of Tajikistan' booklet, Jul 2025; VAT, CIT, PIT, social tax; checked 2026-11-18)"
+ ],
+ "verify_notes": "2026-11-18: official Tax Committee booklet (Jul 2025) opened: VAT 14/7/5/0, CIT 13/18/20, PIT 12/20/15, social tax 20% employer + 2% employee. VAT cut to 13% from 2027-01-01 (Law 2168) reported but not confirmed from opened source. VAT threshold and filing frequency not found.",
+ "confidence": "high"
+}

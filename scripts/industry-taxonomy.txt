@@ -1,0 +1,1530 @@
+// Global industry taxonomy. Edit here, then run: python scripts/industry-taxonomy.py
+// "# Sector | ISIC Rev.5 sections" ; "## Industry | default pack" ; "item | pack override"
+// Pack codes must exist in accounting.industry_packs (unknown ones are dropped by the migration).
+
+# Agriculture, Farming, Forestry & Agribusiness | A
+## Crop Production | agriculture
+Grain farming
+Wheat farming
+Rice farming
+Corn and maize farming
+Barley and oats farming
+Soybean farming
+Cotton farming
+Sugarcane farming
+Sugar beet farming
+Vegetable farming
+Fruit farming
+Citrus farming
+Date farming
+Olive farming
+Coffee plantations
+Tea plantations
+Cocoa farming
+Tobacco farming
+Spice farming
+Medicinal plant farming
+Flower farming
+Seed production
+## Animal Husbandry & Livestock | dairy_poultry
+Cattle farming
+Dairy farming
+Beef production
+Sheep farming
+Goat farming
+Poultry farming
+Chicken farming
+Turkey farming
+Duck farming
+Pig farming
+Camel farming
+Horse breeding
+Rabbit farming
+Beekeeping and honey production
+Livestock breeding
+Animal feed production | process_mfg
+## Aquaculture & Fisheries | aquaculture
+Commercial fishing | fishing
+Marine fisheries | fishing
+Freshwater fisheries | fishing
+Fish farming
+Shrimp farming
+Oyster farming
+Mussel farming
+Crab farming
+Seaweed farming
+Fish hatcheries
+Seafood processing | food_processing
+Fishing equipment and supplies | trading
+## Forestry & Timber | agriculture
+Commercial forestry
+Timber production
+Logging
+Wood harvesting
+Reforestation
+Forest management
+Pulpwood production
+Bamboo production
+Forestry consulting | services
+Forest conservation | nonprofit
+## Agricultural Technology (AgTech) | saas
+Precision agriculture
+Smart farming
+Agricultural drones
+Farm management software
+Automated irrigation
+Agricultural robotics
+Soil analytics
+Crop monitoring
+Vertical farming | agriculture
+Hydroponics | agriculture
+Aeroponics | agriculture
+Greenhouse technology | agriculture
+Agricultural biotechnology
+## Agricultural Services | agriculture
+Farm consulting | services
+Agricultural equipment rental | equipment_rental
+Irrigation services | trades
+Soil testing | diagnostic_lab
+Crop spraying
+Harvesting services
+Agricultural logistics | fleet_logistics
+Commodity trading | commodity_trading
+Agricultural insurance | insurer
+
+# Mining, Minerals, Metals & Natural Resources | B
+## Oil & Gas | oil_gas
+Oil exploration
+Oil drilling
+Onshore oil extraction
+Offshore oil extraction
+Natural gas exploration
+Natural gas extraction
+LNG production
+LNG terminals
+Oilfield services
+Oilfield equipment | trading
+Pipeline operations
+Oil storage | warehousing
+Petroleum refining | process_mfg
+Petrochemical feedstocks | plastics_chemicals
+Oil trading | commodity_trading
+## Mining | mining
+Coal mining
+Iron ore mining
+Copper mining
+Gold mining
+Silver mining
+Platinum mining
+Lithium mining
+Cobalt mining
+Nickel mining
+Uranium mining
+Bauxite mining
+Zinc mining
+Lead mining
+Tin mining
+Diamond mining
+Gemstone mining
+## Industrial Minerals | mining
+Limestone
+Gypsum
+Phosphate
+Potash
+Salt
+Silica
+Quartz
+Kaolin
+Clay
+Feldspar
+Graphite
+Rare earth elements
+## Mining Services | mining
+Geological exploration | engineering_consult
+Mine engineering | engineering_consult
+Drilling contractors
+Blasting services
+Mineral processing | process_mfg
+Mining equipment rental | equipment_rental
+Mine safety | services
+Mine rehabilitation
+Mineral testing | diagnostic_lab
+Mining logistics | fleet_logistics
+## Precious Metals & Mineral Trading | jewellery_gold
+Bullion trading
+Gold refining
+Silver refining
+Precious metal recycling | waste_recycling
+Diamond trading
+Gemstone wholesale
+Mineral brokerage | commodity_trading
+
+# Energy, Electricity, Utilities & Renewables | D
+## Conventional Energy | energy
+Oil-fired power generation
+Gas-fired power generation
+Coal-fired power generation
+Nuclear power generation
+Thermal power plants
+Combined-cycle power plants
+## Renewable Energy | energy
+Solar photovoltaic
+Solar thermal
+Wind energy
+Offshore wind
+Onshore wind
+Hydroelectric power
+Geothermal energy
+Biomass energy
+Biogas
+Tidal energy
+Wave energy
+Green hydrogen
+## Electricity Infrastructure | energy
+Power generation
+Electricity transmission
+Electricity distribution
+Electrical substations
+Smart grids
+Grid management
+Power trading | commodity_trading
+Energy storage
+Battery storage
+Microgrids
+## Utilities | water_utility
+Electricity utilities | energy
+Gas utilities | energy
+Water utilities
+Wastewater utilities
+District heating | energy
+District cooling | energy
+Energy distribution | energy
+## Energy Services | engineering_consult
+Energy consulting | services
+Energy auditing | services
+Energy efficiency
+Energy management systems | saas
+Energy equipment installation | trades
+Solar installation | trades
+EV charging infrastructure | energy
+Carbon management | services
+Energy procurement | services
+Energy brokerage | services
+
+# Manufacturing & Industrial Production | C
+## Food & Beverage Manufacturing | food_processing
+Meat processing
+Poultry processing
+Seafood processing
+Dairy manufacturing
+Cheese production
+Milk processing
+Bakery products | bakery_catering
+Bread production | bakery_catering
+Confectionery
+Chocolate manufacturing
+Sugar manufacturing
+Edible oils
+Frozen food
+Canned food
+Ready-made meals
+Snacks
+Baby food
+Bottled water | beverage_bottling
+Soft drinks | beverage_bottling
+Juice manufacturing | beverage_bottling
+Coffee processing
+Tea processing
+Food ingredients
+Food additives
+## Textiles & Apparel | garments
+Textile manufacturing
+Yarn production
+Fabric production
+Knitting
+Weaving
+Dyeing and finishing
+Garment manufacturing
+Sportswear
+Workwear
+Uniform manufacturing
+Footwear manufacturing
+Leather goods
+Bags and luggage
+Home textiles
+Technical textiles
+## Chemical Manufacturing | plastics_chemicals
+Industrial chemicals
+Basic chemicals
+Petrochemicals
+Specialty chemicals
+Fertilizers
+Agrochemicals
+Industrial gases
+Paints and coatings
+Adhesives
+Sealants
+Detergents
+Cleaning chemicals
+Cosmetics ingredients
+Lubricants
+Synthetic materials
+## Pharmaceutical & Medical Manufacturing | pharma_mfg
+Pharmaceutical drugs
+Generic medicines
+Biotechnology products
+Vaccines
+Active pharmaceutical ingredients
+Medical devices | manufacturing
+Diagnostic equipment | manufacturing
+Surgical instruments | manufacturing
+Hospital equipment | manufacturing
+Dental equipment | manufacturing
+Orthopedic implants | manufacturing
+Prosthetics | make_to_order
+Medical consumables
+## Automotive Manufacturing | manufacturing
+Passenger vehicles
+Commercial vehicles
+Electric vehicles
+Hybrid vehicles
+Trucks
+Buses
+Motorcycles
+Automotive engines
+Automotive batteries
+Auto parts
+Tires
+Vehicle electronics
+Automotive interiors
+Vehicle assembly
+## Aerospace & Defense Manufacturing | manufacturing
+Aircraft manufacturing
+Aircraft components
+Helicopters
+Drones
+Aerospace engines
+Spacecraft
+Satellites
+Avionics
+Defense electronics
+Military vehicles
+Naval systems
+Radar systems
+## Electronics & Electrical Manufacturing | manufacturing
+Semiconductor manufacturing
+Microchips
+Printed circuit boards
+Consumer electronics
+Computers
+Servers
+Smartphones
+Telecommunications equipment
+Sensors
+Industrial electronics
+Batteries
+Power electronics
+Electrical motors
+Transformers
+Cables and wiring
+Lighting systems
+## Industrial Machinery | manufacturing
+Agricultural machinery
+Construction machinery
+Mining machinery
+Manufacturing machinery
+Packaging machinery
+Textile machinery
+Food processing machinery
+Pumps
+Compressors
+Valves
+Hydraulic systems
+Pneumatic systems
+Robotics
+CNC machinery
+Industrial automation
+## Construction Materials | process_mfg
+Cement
+Concrete
+Steel | steel_fabrication
+Aluminum | steel_fabrication
+Glass
+Bricks
+Ceramics
+Tiles
+Marble
+Granite
+Insulation
+Roofing materials
+Pipes
+Building chemicals | plastics_chemicals
+## Other Manufacturing | manufacturing
+Furniture | furniture
+Home appliances
+Office equipment
+Paper products | print_packaging
+Packaging | print_packaging
+Printing products | print_packaging
+Plastic products | plastics_chemicals
+Rubber products | plastics_chemicals
+Toys
+Musical instruments
+Jewelry | jewellery_gold
+Watches
+Sporting goods
+Household products
+Industrial safety equipment
+
+# Construction, Infrastructure & Engineering | F
+## Building Construction | construction
+Residential construction
+Commercial construction
+Industrial construction
+High-rise construction
+Office buildings
+Retail buildings
+Hotels
+Hospitals
+Schools
+Warehouses
+Data centers
+Mixed-use developments
+## Civil Engineering | construction
+Roads
+Highways
+Bridges
+Tunnels
+Railways
+Airports
+Seaports
+Dams
+Canals
+Water infrastructure
+Drainage systems
+Flood protection
+## Specialized Construction | trades
+Electrical contracting
+Plumbing
+HVAC installation
+Fire protection systems
+Elevators and escalators
+Roofing
+Flooring
+Painting
+Waterproofing
+Glazing
+Steel fabrication | steel_fabrication
+Facade installation
+Insulation
+Landscaping
+## Engineering Services | engineering_consult
+Structural engineering
+Mechanical engineering
+Electrical engineering
+Civil engineering
+Chemical engineering
+Environmental engineering
+Geotechnical engineering
+Architectural engineering
+Industrial engineering
+MEP engineering
+BIM engineering
+Project engineering
+## Construction Support | construction
+Architecture | engineering_consult
+Interior design | engineering_consult
+Quantity surveying | engineering_consult
+Cost estimation | engineering_consult
+Project management
+Construction management
+Site supervision
+Building inspection | engineering_consult
+Building materials supply | hardware_building
+Equipment rental | equipment_rental
+Demolition
+Renovation | trades
+Maintenance | trades
+
+# Real Estate, Property & Facilities Management | L
+## Residential Real Estate | property_mgmt
+Apartments
+Villas
+Townhouses
+Residential compounds
+Affordable housing | real_estate_dev
+Luxury housing | real_estate_dev
+Student accommodation
+Senior living | elder_care
+Co-living
+## Commercial Real Estate | property_mgmt
+Office buildings
+Shopping malls
+Retail properties
+Business parks
+Industrial properties
+Warehouses
+Logistics parks
+Data center properties
+## Hospitality Real Estate | hospitality
+Hotels
+Resorts
+Serviced apartments
+Vacation properties
+Holiday homes
+Timeshare properties | property_mgmt
+## Real Estate Services | property_mgmt
+Property brokerage
+Real estate agencies
+Property valuation
+Property development | real_estate_dev
+Property investment
+Real estate investment trusts
+Real estate financing | microfinance
+Property auctions
+Leasing
+Property management
+## Facilities Management | cleaning_facility
+Building maintenance
+Hard facilities management
+Soft facilities management
+Cleaning
+Security | security_services
+Landscaping
+HVAC maintenance | trades
+Energy management
+Integrated facilities management
+Workplace management | coworking
+
+# Wholesale, Retail, E-Commerce & Distribution | G
+## Wholesale Trade | trading
+Food wholesale
+Beverage wholesale
+Agricultural wholesale | commodity_trading
+Industrial equipment wholesale
+Electronics wholesale | electronics
+Pharmaceutical wholesale
+Medical supplies wholesale
+Construction materials wholesale | hardware_building
+Textile wholesale
+Automotive parts wholesale | auto_parts
+Chemical wholesale
+Consumer goods wholesale
+## Retail Trade | retail
+Supermarkets | grocery
+Hypermarkets | grocery
+Convenience stores | grocery
+Grocery stores | grocery
+Department stores
+Fashion stores | fashion
+Footwear stores | fashion
+Electronics stores | electronics
+Furniture stores | furniture
+Home improvement stores | hardware_building
+Pharmacies | pharmacy
+Optical stores | optical
+Jewelry stores | jewellery_gold
+Automotive dealerships | car_dealer
+Specialty retailers
+Discount retailers
+## E-Commerce | ecommerce_brand
+Online marketplaces
+Direct-to-consumer brands
+B2B e-commerce
+B2C e-commerce
+C2C marketplaces
+Social commerce
+Subscription commerce
+Digital product stores
+Cross-border e-commerce
+Dropshipping
+Online grocery | grocery
+## Distribution | trading
+Authorized distributors
+Exclusive distributors
+Importers | import_export
+Exporters | import_export
+Regional distributors
+National distributors
+Master distributors
+Sales agents
+Franchise distribution | franchise
+Dealer networks
+
+# Transportation, Logistics & Supply Chain | H
+## Road Transportation | fleet_logistics
+Freight trucking
+Local delivery | courier_transport
+Long-distance trucking
+Refrigerated transport
+Heavy haulage
+Tanker transport
+Passenger buses | courier_transport
+Taxis | courier_transport
+Ride-hailing | courier_transport
+Car rental | car_rental
+School transport | school
+Last-mile delivery | courier_transport
+## Air Transportation | air_charter
+Commercial airlines
+Cargo airlines
+Air charter
+Private aviation
+Helicopter transport
+Air ambulance
+Airport operations
+Ground handling
+Aviation maintenance | auto_workshop
+## Maritime Transportation | fleet_logistics
+Container shipping
+Bulk shipping
+Oil tankers
+LNG carriers
+Passenger shipping
+Cruise operations | travel_agency
+Ferry services
+Port operations | warehousing
+Ship management
+Shipbuilding | manufacturing
+Ship repair | auto_workshop
+## Rail Transportation | fleet_logistics
+Passenger rail
+Freight rail
+High-speed rail
+Urban rail
+Metro systems
+Tram systems
+Railway infrastructure | construction
+## Logistics & Supply Chain | warehousing
+Freight forwarding | import_export
+Customs clearance | import_export
+Third-party logistics (3PL)
+Fourth-party logistics (4PL)
+Contract logistics
+Warehousing
+Cold chain logistics
+Inventory management
+Fulfillment centers
+Distribution centers
+Reverse logistics
+Supply chain consulting | services
+Procurement logistics
+Cross-border logistics | import_export
+## Courier & Delivery | courier_transport
+Express delivery
+Parcel delivery
+Postal services
+Same-day delivery
+Food delivery | cloud_kitchen
+Medical delivery
+E-commerce fulfillment | warehousing
+Document courier
+
+# Information Technology, Software & Digital Services | J
+## Software Development | saas
+Enterprise software
+SaaS
+PaaS
+IaaS
+Desktop software
+Mobile applications
+Web applications
+ERP software
+CRM software
+HRMS software
+Accounting software
+Project management software
+Supply chain software
+Industry-specific software
+Low-code platforms
+No-code platforms
+## Artificial Intelligence | saas
+Generative AI
+Machine learning
+Deep learning
+Natural language processing
+Computer vision
+AI agents
+Robotics AI
+Predictive analytics
+AI automation
+AI infrastructure
+AI model development
+AI consulting | it_msp
+AI governance | services
+AI cybersecurity | it_msp
+## Cloud Computing | it_msp
+Public cloud
+Private cloud
+Hybrid cloud
+Cloud hosting
+Cloud migration
+Cloud security
+Cloud infrastructure
+Cloud storage
+Serverless computing
+Managed cloud services
+## Cybersecurity | it_msp
+Network security
+Endpoint security
+Application security
+Cloud security
+Identity and access management
+Security operations centers
+Penetration testing
+Vulnerability management
+Digital forensics
+Threat intelligence
+Data protection
+Governance, risk and compliance
+## IT Infrastructure | it_msp
+Data centers
+Server infrastructure
+Network infrastructure
+IT hardware | electronics
+Storage systems
+Virtualization
+IT asset management
+IT maintenance
+Managed IT services
+IT support
+Infrastructure monitoring
+## Data & Analytics | services
+Business intelligence
+Data engineering
+Data science
+Big data
+Data warehousing
+Data governance
+Data integration
+Data visualization
+Predictive analytics
+Data management
+## Software Services | it_msp
+Custom software development
+Software testing
+Quality assurance
+DevOps
+DevSecOps
+API development
+System integration
+Software implementation
+Technical support
+IT consulting
+Digital transformation
+## Emerging Technology | saas
+Blockchain
+Web3
+Internet of Things
+Edge computing
+Quantum computing
+Digital twins
+Augmented reality
+Virtual reality
+Mixed reality
+Spatial computing
+Autonomous systems
+
+# Telecommunications, Media & Digital Communications | J
+## Telecommunications | isp_telecom
+Mobile network operators
+Fixed-line operators
+Internet service providers
+Fiber broadband
+Satellite communications
+5G networks
+6G research
+Telecom infrastructure
+Tower companies
+Network equipment | electronics
+Managed telecom services
+## Media & Broadcasting | media
+Television broadcasting
+Radio broadcasting
+Cable television
+Satellite television
+Digital broadcasting
+News broadcasting
+Sports broadcasting
+Streaming platforms
+## Digital Media | media
+Online publications
+Digital news
+Podcasts
+Video platforms
+Influencer media
+Social media platforms
+Digital content networks
+Online communities
+## Advertising Technology | agency
+AdTech | saas
+Marketing technology | saas
+Programmatic advertising
+Advertising networks
+Demand-side platforms | saas
+Supply-side platforms | saas
+Digital media buying
+Audience analytics
+## Content Production | media
+Film production
+Television production
+Video production
+Animation
+Motion graphics
+Photography | photography_studio
+Audio production
+Post-production
+Music production
+
+# Banking, Financial Services & Capital Markets | K
+## Banking | bank_coop
+Commercial banking
+Retail banking
+Corporate banking
+Investment banking
+Private banking
+Islamic banking
+Digital banking
+Challenger banks
+SME banking
+Microfinance | microfinance
+Central banking | public_sector
+## Financial Technology (FinTech) | saas
+Payment gateways
+Digital wallets
+Mobile payments
+Payment processing
+Open banking
+Embedded finance
+Buy now, pay later | microfinance
+Digital lending | microfinance
+Crowdfunding
+Financial APIs
+RegTech
+WealthTech
+## Capital Markets | services
+Stock exchanges
+Bond markets
+Brokerage firms
+Securities trading
+Commodity exchanges | commodity_trading
+Derivatives
+Foreign exchange
+Asset management
+Hedge funds
+Private equity
+Venture capital
+Family offices
+## Financial Services | accounting_firm
+Accounting
+Bookkeeping
+Auditing
+Tax advisory
+Financial planning | services
+Wealth management | services
+Corporate finance | services
+Treasury management | services
+Credit rating | services
+Financial research | services
+Debt collection | services
+Financial restructuring | services
+## Islamic Finance | bank_coop
+Sharia-compliant banking
+Sukuk
+Takaful | insurer
+Islamic asset management
+Islamic investment funds
+Murabaha financing
+Ijara financing
+Islamic microfinance | microfinance
+
+# Insurance, Risk Management & Actuarial Services | K
+## Insurance | insurer
+Life insurance
+Health insurance
+Property insurance
+Casualty insurance
+Motor insurance
+Marine insurance
+Aviation insurance
+Travel insurance
+Commercial insurance
+Industrial insurance
+Cyber insurance
+Professional indemnity
+Reinsurance
+Takaful insurance
+## Insurance Services | insurance_agency
+Insurance brokerage
+Insurance underwriting | insurer
+Claims management
+Actuarial consulting | services
+Risk assessment | services
+Insurance technology (InsurTech) | saas
+
+# Healthcare, Medical Services & Life Sciences | Q
+## Hospitals | hospital
+General hospitals
+Private hospitals
+Public hospitals
+Teaching hospitals
+Specialty hospitals
+Rehabilitation hospitals
+Children's hospitals
+Maternity hospitals
+Emergency hospitals
+## Medical Clinics | healthcare
+General practice
+Family medicine
+Internal medicine
+Cardiology
+Dermatology
+Orthopedics
+Neurology
+Ophthalmology | optical
+ENT
+Dentistry | dental
+Gynecology
+Pediatrics
+Psychiatry
+Physiotherapy | physiotherapy
+Fertility clinics
+Aesthetic medicine | salon_spa
+Veterinary clinics | veterinary
+## Diagnostics | diagnostic_lab
+Medical laboratories
+Pathology
+Radiology
+MRI centers
+CT scanning
+Ultrasound
+Molecular diagnostics
+Genetic testing
+Medical screening
+## Pharmaceutical Services | pharmacy
+Retail pharmacies
+Hospital pharmacies
+Pharmaceutical distribution | trading
+Pharmaceutical research | pharma_mfg
+Drug development | pharma_mfg
+Clinical trials | diagnostic_lab
+Contract manufacturing | pharma_mfg
+Pharmacovigilance | pharma_mfg
+## Biotechnology & Life Sciences | pharma_mfg
+Medical biotechnology
+Industrial biotechnology
+Agricultural biotechnology | agriculture
+Genetic engineering
+Genomics
+Proteomics
+Cell therapy
+Gene therapy
+Biomanufacturing
+Bioinformatics | saas
+Synthetic biology
+## Healthcare Technology | saas
+HealthTech
+Telemedicine | healthcare
+Electronic health records
+Hospital management systems
+Medical AI
+Remote patient monitoring | home_healthcare
+Wearable health devices | manufacturing
+Digital therapeutics
+Healthcare analytics
+## Care Services | home_healthcare
+Home healthcare
+Elderly care | elder_care
+Nursing care | elder_care
+Long-term care | elder_care
+Assisted living | elder_care
+Hospice care | elder_care
+Rehabilitation | physiotherapy
+Mental health services | healthcare
+Occupational therapy | physiotherapy
+
+# Education, Training & Human Development | P
+## Early Education | childcare
+Nurseries
+Daycare
+Preschools
+Kindergarten
+Early childhood education
+## Primary & Secondary Education | school
+Primary schools
+Middle schools
+Secondary schools
+International schools
+Private schools
+Public schools
+Special education
+## Higher Education | education
+Universities
+Colleges
+Business schools
+Engineering schools
+Medical schools
+Research institutions
+Online universities
+## Vocational & Professional Training | training_institute
+Technical training
+Trade schools
+Apprenticeships
+Professional certification
+Corporate training
+Leadership development
+Language training
+Safety training
+IT training
+Driving schools | driving_school
+Tutoring centres | tutoring
+## Education Technology | saas
+Learning management systems
+Online learning platforms
+Virtual classrooms
+AI tutoring
+Educational software
+Digital assessments
+E-learning marketplaces
+Educational content | media
+## Specialized Education | training_institute
+Aviation training
+Maritime training
+Healthcare training
+Financial training
+Coding academies
+Robotics education
+Entrepreneurship education
+Special-needs education
+
+# Professional, Scientific & Technical Services | M
+## Legal Services | legal
+Corporate law
+Commercial law
+Litigation
+Arbitration
+Intellectual property law
+Employment law
+Tax law
+Real estate law
+Immigration law
+Regulatory compliance
+## Consulting | services
+Management consulting
+Strategy consulting
+Business consulting
+Financial consulting
+Technology consulting | it_msp
+HR consulting
+Operations consulting
+Procurement consulting
+Risk consulting
+Sustainability consulting
+Digital transformation consulting
+Government consulting
+## Accounting & Tax | accounting_firm
+Accounting firms
+Bookkeeping firms
+Auditing firms
+Tax preparation
+Tax advisory
+Payroll accounting
+Forensic accounting
+Corporate reporting
+## Architecture & Design | engineering_consult
+Architectural services
+Interior architecture
+Landscape architecture
+Urban planning
+Industrial design
+Product design
+Graphic design | agency
+UX/UI design | agency
+Packaging design | agency
+Fashion design | fashion
+## Scientific & Research Services | diagnostic_lab
+Scientific research
+Laboratory testing
+Materials testing
+Environmental testing
+Market research | services
+Consumer research | services
+Industrial research
+Contract research organizations
+Research and development
+## Engineering & Technical Consulting | engineering_consult
+Technical engineering
+Surveying
+Geology
+Geophysics
+Inspection
+Certification
+Quality assurance
+Technical documentation
+Calibration services
+
+# Administrative, Business Support & Outsourcing | N
+## Business Process Outsourcing | services
+Customer support outsourcing
+Call centers
+Contact centers
+Back-office outsourcing
+Data entry
+Document processing
+Claims processing
+Finance and accounting outsourcing | accounting_firm
+HR outsourcing | recruitment
+Procurement outsourcing
+## Human Resources | recruitment
+Recruitment
+Executive search
+Staffing agencies
+Temporary staffing
+Permanent recruitment
+Payroll services | accounting_firm
+HR management
+Employer of record
+Professional employer organizations
+Employee benefits administration
+## Business Administration | services
+Virtual assistants
+Office administration
+Document management
+Corporate secretarial services
+Business registration
+PRO services
+Government transaction services
+Corporate support
+Co-working spaces | coworking
+## Security Services | security_services
+Guarding
+Corporate security
+Event security
+Cash-in-transit
+Security consulting
+Security systems | trades
+Surveillance installation | trades
+Access control | trades
+## Cleaning & Maintenance | cleaning_facility
+Commercial cleaning
+Industrial cleaning
+Residential cleaning
+Deep cleaning
+Pest control | trades
+Waste management | waste_recycling
+Equipment maintenance | trades
+Building maintenance
+Laundry and dry cleaning | laundry_repair
+Repair shops | laundry_repair
+
+# Marketing, Advertising, Sales & Public Relations | M
+## Digital Marketing | agency
+Search engine optimization
+Search engine marketing
+Social media marketing
+Content marketing
+Email marketing
+Affiliate marketing
+Influencer marketing
+Performance marketing
+Mobile marketing
+Conversion optimization
+## Advertising | agency
+Creative agencies
+Advertising agencies
+Media buying
+Outdoor advertising
+Television advertising
+Radio advertising
+Print advertising | print_packaging
+Digital advertising
+Experiential advertising
+## Public Relations | agency
+Corporate PR
+Crisis communications
+Media relations
+Investor relations
+Government relations
+Reputation management
+Public affairs
+## Sales Services | agency
+Sales outsourcing
+Lead generation
+Appointment setting
+Telemarketing
+Business development
+Channel management
+Sales enablement
+CRM consulting | it_msp
+## Market Intelligence | services
+Market research
+Competitor intelligence
+Customer analytics
+Brand research
+Consumer behavior analysis
+Industry research
+Pricing intelligence
+
+# Hospitality, Tourism, Travel & Leisure | I
+## Accommodation | hospitality
+Luxury hotels | hotel_chain
+Business hotels | hotel_chain
+Boutique hotels
+Resorts
+Motels
+Hostels
+Serviced apartments
+Vacation rentals
+Guesthouses
+Eco-lodges
+## Food & Beverage Services | restaurant
+Restaurants
+Fine dining
+Casual dining
+Fast food | franchise
+Cafes
+Coffee shops
+Bakeries | bakery_catering
+Catering | bakery_catering
+Food trucks
+Cloud kitchens | cloud_kitchen
+Buffets
+Institutional catering | bakery_catering
+Corporate catering | bakery_catering
+## Travel Services | travel_agency
+Travel agencies
+Tour operators
+Corporate travel management
+Online travel agencies
+Airline booking
+Cruise booking
+Destination management
+Visa assistance
+Travel insurance services | insurance_agency
+## Tourism | travel_agency
+Adventure tourism
+Cultural tourism
+Medical tourism
+Religious tourism
+Ecotourism
+Luxury tourism
+Business tourism
+Sports tourism
+Heritage tourism
+Desert tourism
+Marine tourism
+## Entertainment & Recreation | events_venue
+Theme parks
+Water parks
+Amusement parks
+Gaming centers
+Bowling centers
+Cinemas
+Sports facilities
+Recreation centers
+Outdoor activities
+Event venues
+Parking facilities | parking
+
+# Sports, Fitness & Wellness | R
+## Sports Organizations | nonprofit
+Professional sports clubs | gym_fitness
+Amateur sports clubs
+Sports federations
+Sports academies | training_institute
+Sports leagues
+Sports associations
+Sports management | services
+## Fitness | gym_fitness
+Gyms
+Fitness studios
+Personal training
+CrossFit facilities
+Yoga studios
+Pilates studios
+Martial arts schools
+Swimming schools
+Online fitness
+## Sports Products & Services | retail
+Sports equipment
+Sports apparel | fashion
+Sports nutrition
+Sports technology | saas
+Sports analytics | saas
+Sports broadcasting | media
+Sports sponsorship | agency
+Sports event management | events_venue
+## Wellness | salon_spa
+Spas
+Massage therapy
+Wellness centers
+Meditation centers
+Holistic wellness
+Corporate wellness
+Retreat centers
+Recovery centers
+Beauty salons
+Barbershops
+
+# Entertainment, Arts, Culture & Creative Industries | R
+## Film, Music & Performing Arts | media
+Film and cinema
+Television and streaming
+Music recording
+Music publishing
+Live music | events_venue
+Concert promotion | events_venue
+Performing arts | events_venue
+Theatre | events_venue
+Dance
+Comedy
+## Culture & Heritage | nonprofit
+Museums
+Art galleries | retail
+Cultural institutions
+Fine arts
+## Digital & Interactive Entertainment | saas
+Photography | photography_studio
+Animation | media
+Video games
+Esports | events_venue
+Digital entertainment
+## Publishing | media
+Publishing
+Books and literature | bookstore_stationery
+Digital publishing
+## Creative Business Services | agency
+Fashion and creative arts | fashion
+Event production | events_venue
+Talent management
+Artist management
+Intellectual property licensing | legal
+
+# Automotive, Mobility & Vehicle Services | G
+## Vehicle Sales & Finance | car_dealer
+Vehicle manufacturing | manufacturing
+Vehicle dealerships
+Used vehicle dealerships
+Vehicle leasing | car_rental
+Vehicle rental | car_rental
+Vehicle financing | microfinance
+## Vehicle Care | auto_workshop
+Vehicle repair
+Vehicle servicing
+Automotive diagnostics
+Tire services
+Auto body repair
+Automotive detailing | car_wash
+Vehicle washing | car_wash
+Vehicle inspection
+Roadside assistance
+## Mobility Services | fleet_logistics
+Spare parts distribution | auto_parts
+Fleet management
+Electric vehicle charging | energy
+Automotive software | saas
+Autonomous mobility | saas
+Parking operations | parking
+
+# Environmental Services, Waste & Sustainability | E
+## Environmental Services | engineering_consult
+Environmental consulting
+Environmental impact assessments
+Environmental monitoring
+Environmental engineering
+Pollution control
+Soil remediation
+Water remediation
+Air quality management
+## Waste Management | waste_recycling
+Municipal waste collection
+Industrial waste management
+Hazardous waste management
+Medical waste management
+Electronic waste
+Plastic recycling
+Metal recycling
+Paper recycling
+Organic waste processing
+Waste-to-energy | energy
+## Water & Sanitation | water_utility
+Water treatment
+Desalination
+Wastewater treatment
+Sewage management
+Water distribution
+Water infrastructure | construction
+Industrial water services
+## Climate & Sustainability | services
+Carbon accounting
+Carbon credits | commodity_trading
+Carbon capture | energy
+Climate technology | saas
+ESG consulting
+Sustainability reporting
+Renewable energy consulting
+Circular economy | waste_recycling
+Green building certification | engineering_consult
+Environmental compliance
+
+# Government, Public Administration & Defense | O
+## Government | public_sector
+Central government
+Regional government
+Municipal government
+Local administration
+Government agencies
+Public authorities
+Regulatory authorities
+Tax authorities
+Customs authorities
+## Public Services | public_sector
+Public infrastructure
+Public transportation | fleet_logistics
+Public utilities | water_utility
+Public healthcare | hospital
+Public education | school
+Social welfare
+Civil services
+Emergency services
+## Defense & Security | public_sector
+Military administration
+Defense procurement
+Defense manufacturing | manufacturing
+Military logistics | fleet_logistics
+Defense technology | saas
+Border security
+National security
+Intelligence services
+Aerospace defense | manufacturing
+## International Organizations | nonprofit
+Intergovernmental organizations
+Development agencies
+Multilateral institutions
+International aid agencies
+Regional development organizations
+
+# Nonprofit, NGOs, Associations & Social Enterprises | S
+## Charities & Foundations | nonprofit
+Charitable organizations
+Humanitarian organizations
+Development NGOs
+Environmental NGOs
+Educational foundations
+Healthcare foundations
+Foundations
+Research foundations
+International aid organizations
+## Community & Faith | community_religious
+Religious organizations
+Community organizations
+Volunteer organizations | nonprofit
+Advocacy organizations | nonprofit
+Funeral services | funeral
+## Member Organizations | nonprofit
+Professional associations
+Trade associations
+Chambers of commerce
+Labor unions
+Cooperatives | bank_coop
+## Social Enterprise | nonprofit
+Social enterprises
+Microfinance organizations | microfinance
+
+# Legal, Security, Compliance & Regulatory Technology | M
+## Compliance Services | legal
+Corporate compliance
+Regulatory consulting
+Anti-money laundering services
+Know-your-customer services
+Fraud prevention
+Forensic investigation
+Corporate investigations | security_services
+Intellectual property protection
+Data privacy consulting
+Information security compliance | it_msp
+Certification and accreditation | engineering_consult
+Standards compliance | engineering_consult
+Corporate due diligence
+Background verification | recruitment
+## Compliance Technology | saas
+Governance, risk and compliance software
+Legal technology
+Electronic discovery
+
+# Specialized, Emerging & Future Industries | C,J,M
+## Space Economy | manufacturing
+Satellite manufacturing
+Satellite communications | isp_telecom
+Space launch services
+Space exploration
+Earth observation | saas
+Space data analytics | saas
+Space tourism | travel_agency
+## Robotics | manufacturing
+Industrial robotics
+Service robotics
+Medical robotics
+Agricultural robotics
+Autonomous robotics
+Warehouse robotics
+Humanoid robotics
+## Advanced Materials | process_mfg
+Nanomaterials
+Graphene
+Advanced composites
+Smart materials
+Lightweight materials
+Biomaterials
+Semiconductor materials
+## Advanced Computing | saas
+Quantum computing
+Neuromorphic computing
+High-performance computing
+Edge AI
+Specialized AI chips | manufacturing
+Photonic computing
+## Future Mobility | manufacturing
+Autonomous vehicles
+Electric aviation
+Urban air mobility | air_charter
+Flying taxis | air_charter
+Hydrogen transportation | fleet_logistics
+Autonomous maritime transport | fleet_logistics
+## Digital Assets & Emerging Finance | saas
+Digital asset infrastructure
+Tokenization
+Blockchain infrastructure
+Digital custody
+Decentralized finance
+Digital identity
+## Bioeconomy | process_mfg
+Synthetic biology | pharma_mfg
+Biomanufacturing | pharma_mfg
+Biofuels | energy
+Bioplastics | plastics_chemicals
+Cellular agriculture | food_processing
+Alternative proteins | food_processing
+Precision fermentation | food_processing
+## Smart Infrastructure | saas
+Smart cities
+Smart buildings
+Intelligent transportation
+Smart utilities
+Infrastructure analytics
+Urban technology
+## Personalization Industries | services
+Personalized medicine | healthcare
+Personalized nutrition
+Personalized education | tutoring
+Personalized manufacturing | make_to_order
+AI-powered personal services | saas
+## Other Emerging Markets | services
+Carbon removal | energy
+Climate adaptation
+Ocean technology | saas
+Deep-sea exploration | mining
+Water technology | water_utility
+Longevity technology | healthcare
+Assistive technology | manufacturing
+Digital human services | saas

@@ -1,0 +1,73 @@
+{
+ "country": "TM",
+ "taxes": [
+  {
+   "code": "VAT",
+   "kind": "vat",
+   "name": "Value Added Tax",
+   "rates": [
+    {
+     "from": null,
+     "rate": 15,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "zero"
+    }
+   ],
+   "filing_frequency": "monthly (return and payment by 25th of following month)",
+   "reverse_charge_b2b": null,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": 8,
+  "note": "8% resident legal entities (except >50% state-owned). 20% other legal entities (incl. state-owned, foreign branches). 50% state credit institutions, state insurers, communications/standardisation services. SMEs (private) 2% of gross income. Youth enterprises reduced 50%/25%. Petroleum-law contractors separate regime.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "Flat 10% PIT on wages (2% for individual entrepreneurs under simplified regime).",
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "Mandatory pension insurance (local employees only; foreign employees exempt; +3.5% harmful conditions)",
+    "employee_pct": null,
+    "employer_pct": 20
+   }
+  ]
+ },
+ "withholding": [
+  {
+   "service": "Non-resident income from Turkmen sources (no PE)",
+   "rate": 15,
+   "note": "Excl. VAT; 6% on ship/aircraft leases without crew"
+  },
+  {
+   "service": "Dividends to legal entities",
+   "rate": 15,
+   "note": "Dividend tax"
+  },
+  {
+   "service": "Dividends to individuals",
+   "rate": 10,
+   "note": "Dividend tax"
+  }
+ ],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": null,
+ "sources": [
+  "https://ticaret.gov.tr/data/5b8a43335c7495406a226c85/Raporlar/Doing_Business_in_Turkmenistan__1742882750.pdf (Doing Business in Turkmenistan 2025, Turkmen Expert Group, hosted by Turkish Ministry of Trade: tax schedule appendix - VAT 15%/0% monthly, profit tax 8%/20%/50%, SME 2%, WHT 15%/6%, dividend 15%/10%, PIT 10%, employer pension 20%; read 2026-11-21)",
+  "https://gsl.org/en/taxes/turkmenistan/ (GSL Law & Consulting: VAT 15%, CIT 8%/20%, PIT 10%, employer pension 20% locals only, foreigners exempt, voluntary employee min 2%, WHT 15%; undated; read 2026-11-21)",
+  "PwC taxsummaries Turkmenistan pages return 404; Deloitte Turkmenistan 2025/2026 highlights PDFs 404 (checked 2026-11-21)"
+ ],
+ "verify_notes": "Closed gaps: VAT 15%, CIT 8%/20%(/50%), employer pension 20% and WHT now from two opened sources incl. a 2025 guide. Still not from official (Tax Service of Turkmenistan) or Big4 source, hence medium. Employee contribution: voluntary only (min 2%), set null. VAT registration threshold, fiscal year and e-invoicing not confirmed.",
+ "confidence": "medium"
+}

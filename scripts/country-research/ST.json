@@ -1,0 +1,70 @@
+{
+ "country": "ST",
+ "taxes": [
+  {
+   "code": "VAT",
+   "kind": "vat",
+   "name": "Imposto sobre o Valor Acrescentado (from 2023-06-01)",
+   "rates": [
+    {
+     "from": "2023-06-01",
+     "rate": 15,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 7,
+     "category": "simplified regime (turnover up to STN 1,000,000)"
+    }
+   ],
+   "filing_frequency": null,
+   "reverse_charge_b2b": null,
+   "registration_threshold": 1000000
+  }
+ ],
+ "corporate_tax": {
+  "rate": 25,
+  "note": "IRC 25%; 10% reduced rate for approved new investments (Immigrant Invest, Apr 2026).",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "IRS progressive 2026 annual bands (STN): 0% to 11,700; 10% to 50,000; 13% to 100,000; 15% to 150,000; 20% to 240,000; 25% above. Monthly employment withholding 8%-23%.",
+  "social_security": [
+   {
+    "name": "INSS (2026 guide: employee 4%, employer 6%; older 2023 guide said 6%/8% - conflict)",
+    "employee_pct": 4,
+    "employer_pct": 6
+   }
+  ]
+ },
+ "withholding": [
+  {
+   "type": "business/professional income (residents)",
+   "rate": 15
+  },
+  {
+   "type": "capital income",
+   "rate": 15
+  },
+  {
+   "type": "certain payments (IP, rentals, fees to entertainers)",
+   "rate": 20
+  }
+ ],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none_confirmed",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://www.rivermate.com/guides/sao-tome-and-principe/taxes (search result only)",
+  "https://www.globalexpansion.com/hubfs/Countrypedia%20PDFs/In%20use/Sao%20Tome%20and%20Principe%20-%20Global%20Employer%20Guide.pdf (social security 8%/6%, Apr 2023; search result only)",
+  "https://immigrantinvest.com/blog/sao-tome-and-principe-taxes (dated 2026-04-02; VAT 15%/7%, threshold, IRC 25%, IRS bands, INSS 4%/6%, WHT; opened, checked 2026-11-18)",
+  "https://www.imf.org/en/news/articles/2025/12/19/pr-25438-dem-rep-of-stp-imf-completes-2nd-rev-under-ecf-arrange-appr-req-ext-and-aug-of-arrange (VAT administration in place; no rates; opened, checked 2026-11-18)"
+ ],
+ "verify_notes": "VAT (from 2023-06-01) existence supported by IMF Dec 2025 and a 2025 thesis; rates, CIT, IRS, INSS from one opened 2026 secondary guide (not Big4/official). INSS rate conflicts with 2023 guide (6%/8%). DGCI not opened.",
+ "confidence": "medium"
+}

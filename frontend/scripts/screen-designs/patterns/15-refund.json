@@ -1,0 +1,87 @@
+{
+  "id": 15,
+  "slug": "refund",
+  "name": "Refund",
+  "references": [
+    {
+      "app": "Shopify",
+      "mobbin_url": "https://mobbin.com/screens/fec8d8f8-d8e0-45d0-b596-5cd804b9ccde?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp",
+      "idea": "Refund page: line items with qty steppers, 'Reason for refund' box, summary card with refund method, amount and 'available for refund'"
+    },
+    {
+      "app": "Stripe",
+      "mobbin_url": "https://mobbin.com/screens/c3813cc0-16e8-45ef-8633-f21fe4f16652?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp",
+      "idea": "Partial refund pill on the payment, activity timeline of refund attempts and failures, payment breakdown with refunded amount"
+    },
+    {
+      "app": "Shopify",
+      "mobbin_url": "https://mobbin.com/screens/f1d0e0ac-666a-4f11-8575-deff6c2e42a6?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp",
+      "idea": "Compact dialog: big 'Refund total' figure plus a required reason select before confirming"
+    }
+  ],
+  "triggers": {
+    "nameWords": [
+      "refund",
+      "refunds",
+      "credit note",
+      "reimbursement",
+      "money back",
+      "chargeback"
+    ],
+    "fieldHints": [
+      "refund.*amount|amount refunded",
+      "reason",
+      "approved by|approval",
+      "method|paid back"
+    ]
+  },
+  "list": {
+    "view": "ledger",
+    "groupBy": "month",
+    "sort": "newest"
+  },
+  "summary": [
+    {
+      "label": "Refunded this month",
+      "calc": "sum_metric"
+    },
+    {
+      "label": "Awaiting approval",
+      "calc": "open"
+    },
+    {
+      "label": "Done this month",
+      "calc": "done_month"
+    },
+    {
+      "label": "Declined",
+      "calc": "failed"
+    }
+  ],
+  "detail": {
+    "blocks": [
+      "metric_tiles",
+      "properties_row",
+      "stepper",
+      "facts",
+      "notes",
+      "signatures",
+      "history"
+    ]
+  },
+  "form": {
+    "style": "single",
+    "first": "measure"
+  },
+  "stages": [
+    "Requested",
+    "Approved",
+    "Paid"
+  ],
+  "copy": {
+    "primaryVerb": "Issue refund",
+    "emptyTitle": "No refunds yet",
+    "emptyLine": "Record the amount, the reason and who approved it - totals keep themselves.",
+    "nextUp": "Needs approval - check the reason and approve or decline"
+  }
+}

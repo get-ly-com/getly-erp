@@ -1,0 +1,414 @@
+{
+"sector": "hospitality_18",
+"name": "Hospitality, Tourism, Travel & Leisure",
+"items": [
+{
+"code": "hospitality_18.accommodation",
+"name": "Accommodation",
+"pack": "hospitality",
+"level": 2
+},
+{
+"code": "hospitality_18.accommodation.luxury_hotels",
+"name": "Luxury hotels",
+"industry": "Accommodation",
+"pack": "hotel_chain",
+"level": 3
+},
+{
+"code": "hospitality_18.accommodation.business_hotels",
+"name": "Business hotels",
+"industry": "Accommodation",
+"pack": "hotel_chain",
+"level": 3
+},
+{
+"code": "hospitality_18.accommodation.boutique_hotels",
+"name": "Boutique hotels",
+"industry": "Accommodation",
+"pack": "hospitality",
+"level": 3
+},
+{
+"code": "hospitality_18.accommodation.resorts",
+"name": "Resorts",
+"industry": "Accommodation",
+"pack": "hospitality",
+"level": 3
+},
+{
+"code": "hospitality_18.accommodation.motels",
+"name": "Motels",
+"industry": "Accommodation",
+"pack": "hospitality",
+"level": 3
+},
+{
+"code": "hospitality_18.accommodation.hostels",
+"name": "Hostels",
+"industry": "Accommodation",
+"pack": "hospitality",
+"level": 3
+},
+{
+"code": "hospitality_18.accommodation.serviced_apartments",
+"name": "Serviced apartments",
+"industry": "Accommodation",
+"pack": "hospitality",
+"level": 3
+},
+{
+"code": "hospitality_18.accommodation.vacation_rentals",
+"name": "Vacation rentals",
+"industry": "Accommodation",
+"pack": "hospitality",
+"level": 3
+},
+{
+"code": "hospitality_18.accommodation.guesthouses",
+"name": "Guesthouses",
+"industry": "Accommodation",
+"pack": "hospitality",
+"level": 3
+},
+{
+"code": "hospitality_18.accommodation.eco_lodges",
+"name": "Eco-lodges",
+"industry": "Accommodation",
+"pack": "hospitality",
+"level": 3
+},
+{
+"code": "hospitality_18.food_beverage_services",
+"name": "Food & Beverage Services",
+"pack": "restaurant",
+"level": 2
+},
+{
+"code": "hospitality_18.food_beverage_services.restaurants",
+"name": "Restaurants",
+"industry": "Food & Beverage Services",
+"pack": "restaurant",
+"level": 3
+},
+{
+"code": "hospitality_18.food_beverage_services.fine_dining",
+"name": "Fine dining",
+"industry": "Food & Beverage Services",
+"pack": "restaurant",
+"level": 3
+},
+{
+"code": "hospitality_18.food_beverage_services.casual_dining",
+"name": "Casual dining",
+"industry": "Food & Beverage Services",
+"pack": "restaurant",
+"level": 3
+},
+{
+"code": "hospitality_18.food_beverage_services.fast_food",
+"name": "Fast food",
+"industry": "Food & Beverage Services",
+"pack": "franchise",
+"level": 3
+},
+{
+"code": "hospitality_18.food_beverage_services.cafes",
+"name": "Cafes",
+"industry": "Food & Beverage Services",
+"pack": "restaurant",
+"level": 3
+},
+{
+"code": "hospitality_18.food_beverage_services.coffee_shops",
+"name": "Coffee shops",
+"industry": "Food & Beverage Services",
+"pack": "restaurant",
+"level": 3
+},
+{
+"code": "hospitality_18.food_beverage_services.bakeries",
+"name": "Bakeries",
+"industry": "Food & Beverage Services",
+"pack": "bakery_catering",
+"level": 3
+},
+{
+"code": "hospitality_18.food_beverage_services.catering",
+"name": "Catering",
+"industry": "Food & Beverage Services",
+"pack": "bakery_catering",
+"level": 3
+},
+{
+"code": "hospitality_18.food_beverage_services.food_trucks",
+"name": "Food trucks",
+"industry": "Food & Beverage Services",
+"pack": "restaurant",
+"level": 3
+},
+{
+"code": "hospitality_18.food_beverage_services.cloud_kitchens",
+"name": "Cloud kitchens",
+"industry": "Food & Beverage Services",
+"pack": "cloud_kitchen",
+"level": 3
+},
+{
+"code": "hospitality_18.food_beverage_services.buffets",
+"name": "Buffets",
+"industry": "Food & Beverage Services",
+"pack": "restaurant",
+"level": 3
+},
+{
+"code": "hospitality_18.food_beverage_services.institutional_catering",
+"name": "Institutional catering",
+"industry": "Food & Beverage Services",
+"pack": "bakery_catering",
+"level": 3
+},
+{
+"code": "hospitality_18.food_beverage_services.corporate_catering",
+"name": "Corporate catering",
+"industry": "Food & Beverage Services",
+"pack": "bakery_catering",
+"level": 3
+},
+{
+"code": "hospitality_18.travel_services",
+"name": "Travel Services",
+"pack": "travel_agency",
+"level": 2
+},
+{
+"code": "hospitality_18.travel_services.travel_agencies",
+"name": "Travel agencies",
+"industry": "Travel Services",
+"pack": "travel_agency",
+"level": 3
+},
+{
+"code": "hospitality_18.travel_services.tour_operators",
+"name": "Tour operators",
+"industry": "Travel Services",
+"pack": "travel_agency",
+"level": 3
+},
+{
+"code": "hospitality_18.travel_services.corporate_travel_management",
+"name": "Corporate travel management",
+"industry": "Travel Services",
+"pack": "travel_agency",
+"level": 3
+},
+{
+"code": "hospitality_18.travel_services.online_travel_agencies",
+"name": "Online travel agencies",
+"industry": "Travel Services",
+"pack": "travel_agency",
+"level": 3
+},
+{
+"code": "hospitality_18.travel_services.airline_booking",
+"name": "Airline booking",
+"industry": "Travel Services",
+"pack": "travel_agency",
+"level": 3
+},
+{
+"code": "hospitality_18.travel_services.cruise_booking",
+"name": "Cruise booking",
+"industry": "Travel Services",
+"pack": "travel_agency",
+"level": 3
+},
+{
+"code": "hospitality_18.travel_services.destination_management",
+"name": "Destination management",
+"industry": "Travel Services",
+"pack": "travel_agency",
+"level": 3
+},
+{
+"code": "hospitality_18.travel_services.visa_assistance",
+"name": "Visa assistance",
+"industry": "Travel Services",
+"pack": "travel_agency",
+"level": 3
+},
+{
+"code": "hospitality_18.travel_services.travel_insurance_services",
+"name": "Travel insurance services",
+"industry": "Travel Services",
+"pack": "insurance_agency",
+"level": 3
+},
+{
+"code": "hospitality_18.tourism",
+"name": "Tourism",
+"pack": "travel_agency",
+"level": 2
+},
+{
+"code": "hospitality_18.tourism.adventure_tourism",
+"name": "Adventure tourism",
+"industry": "Tourism",
+"pack": "travel_agency",
+"level": 3
+},
+{
+"code": "hospitality_18.tourism.cultural_tourism",
+"name": "Cultural tourism",
+"industry": "Tourism",
+"pack": "travel_agency",
+"level": 3
+},
+{
+"code": "hospitality_18.tourism.medical_tourism",
+"name": "Medical tourism",
+"industry": "Tourism",
+"pack": "travel_agency",
+"level": 3
+},
+{
+"code": "hospitality_18.tourism.religious_tourism",
+"name": "Religious tourism",
+"industry": "Tourism",
+"pack": "travel_agency",
+"level": 3
+},
+{
+"code": "hospitality_18.tourism.ecotourism",
+"name": "Ecotourism",
+"industry": "Tourism",
+"pack": "travel_agency",
+"level": 3
+},
+{
+"code": "hospitality_18.tourism.luxury_tourism",
+"name": "Luxury tourism",
+"industry": "Tourism",
+"pack": "travel_agency",
+"level": 3
+},
+{
+"code": "hospitality_18.tourism.business_tourism",
+"name": "Business tourism",
+"industry": "Tourism",
+"pack": "travel_agency",
+"level": 3
+},
+{
+"code": "hospitality_18.tourism.sports_tourism",
+"name": "Sports tourism",
+"industry": "Tourism",
+"pack": "travel_agency",
+"level": 3
+},
+{
+"code": "hospitality_18.tourism.heritage_tourism",
+"name": "Heritage tourism",
+"industry": "Tourism",
+"pack": "travel_agency",
+"level": 3
+},
+{
+"code": "hospitality_18.tourism.desert_tourism",
+"name": "Desert tourism",
+"industry": "Tourism",
+"pack": "travel_agency",
+"level": 3
+},
+{
+"code": "hospitality_18.tourism.marine_tourism",
+"name": "Marine tourism",
+"industry": "Tourism",
+"pack": "travel_agency",
+"level": 3
+},
+{
+"code": "hospitality_18.entertainment_recreation",
+"name": "Entertainment & Recreation",
+"pack": "events_venue",
+"level": 2
+},
+{
+"code": "hospitality_18.entertainment_recreation.theme_parks",
+"name": "Theme parks",
+"industry": "Entertainment & Recreation",
+"pack": "events_venue",
+"level": 3
+},
+{
+"code": "hospitality_18.entertainment_recreation.water_parks",
+"name": "Water parks",
+"industry": "Entertainment & Recreation",
+"pack": "events_venue",
+"level": 3
+},
+{
+"code": "hospitality_18.entertainment_recreation.amusement_parks",
+"name": "Amusement parks",
+"industry": "Entertainment & Recreation",
+"pack": "events_venue",
+"level": 3
+},
+{
+"code": "hospitality_18.entertainment_recreation.gaming_centers",
+"name": "Gaming centers",
+"industry": "Entertainment & Recreation",
+"pack": "events_venue",
+"level": 3
+},
+{
+"code": "hospitality_18.entertainment_recreation.bowling_centers",
+"name": "Bowling centers",
+"industry": "Entertainment & Recreation",
+"pack": "events_venue",
+"level": 3
+},
+{
+"code": "hospitality_18.entertainment_recreation.cinemas",
+"name": "Cinemas",
+"industry": "Entertainment & Recreation",
+"pack": "events_venue",
+"level": 3
+},
+{
+"code": "hospitality_18.entertainment_recreation.sports_facilities",
+"name": "Sports facilities",
+"industry": "Entertainment & Recreation",
+"pack": "events_venue",
+"level": 3
+},
+{
+"code": "hospitality_18.entertainment_recreation.recreation_centers",
+"name": "Recreation centers",
+"industry": "Entertainment & Recreation",
+"pack": "events_venue",
+"level": 3
+},
+{
+"code": "hospitality_18.entertainment_recreation.outdoor_activities",
+"name": "Outdoor activities",
+"industry": "Entertainment & Recreation",
+"pack": "events_venue",
+"level": 3
+},
+{
+"code": "hospitality_18.entertainment_recreation.event_venues",
+"name": "Event venues",
+"industry": "Entertainment & Recreation",
+"pack": "events_venue",
+"level": 3
+},
+{
+"code": "hospitality_18.entertainment_recreation.parking_facilities",
+"name": "Parking facilities",
+"industry": "Entertainment & Recreation",
+"pack": "parking",
+"level": 3
+}
+]
+}

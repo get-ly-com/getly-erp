@@ -1,0 +1,1701 @@
+[
+ {
+  "n": 1,
+  "key": "womenswear",
+  "name": "Womenswear",
+  "group": "Fashion\r",
+  "collections": [
+   "New in",
+   "Dresses",
+   "Tops and blouses",
+   "Knitwear",
+   "Trousers and skirts",
+   "The edit"
+  ],
+  "subscribe": false,
+  "preorder": true,
+  "hero": "Pieces you will reach for again and again"
+ },
+ {
+  "n": 2,
+  "key": "menswear",
+  "name": "Menswear",
+  "group": "Fashion\r",
+  "collections": [
+   "New in",
+   "Shirts",
+   "T-shirts and polos",
+   "Trousers and chinos",
+   "Jackets and coats",
+   "Essentials"
+  ],
+  "subscribe": false,
+  "preorder": false,
+  "hero": "Well made clothes, easy to wear"
+ },
+ {
+  "n": 3,
+  "key": "kidswear",
+  "name": "Kids clothing",
+  "group": "Fashion\r",
+  "collections": [
+   "Baby",
+   "Toddler",
+   "Girls",
+   "Boys",
+   "School essentials",
+   "Gifts"
+  ],
+  "subscribe": false,
+  "preorder": false,
+  "hero": "Comfy clothes for busy little people"
+ },
+ {
+  "n": 4,
+  "key": "modest-fashion",
+  "name": "Modest fashion and abayas",
+  "group": "Fashion\r",
+  "collections": [
+   "New abayas",
+   "Everyday abayas",
+   "Occasion wear",
+   "Kaftans and jalabiyas",
+   "Hijabs and shaylas",
+   "Eid collection"
+  ],
+  "subscribe": false,
+  "preorder": true,
+  "hero": "Graceful pieces for every day and every occasion"
+ },
+ {
+  "n": 5,
+  "key": "streetwear",
+  "name": "Streetwear and limited drops",
+  "group": "Fashion\r",
+  "collections": [
+   "Latest drop",
+   "Hoodies",
+   "Tees",
+   "Bottoms",
+   "Headwear",
+   "Archive"
+  ],
+  "subscribe": false,
+  "preorder": true,
+  "hero": "The new drop is here"
+ },
+ {
+  "n": 6,
+  "key": "lingerie",
+  "name": "Lingerie and sleepwear",
+  "group": "Fashion\r",
+  "collections": [
+   "Bras",
+   "Briefs",
+   "Sets",
+   "Sleepwear",
+   "Loungewear",
+   "Gifts"
+  ],
+  "subscribe": false,
+  "preorder": false,
+  "hero": "Feel good from the very first layer"
+ },
+ {
+  "n": 7,
+  "key": "activewear",
+  "name": "Activewear and yoga wear",
+  "group": "Fashion\r",
+  "collections": [
+   "Leggings",
+   "Sports bras",
+   "Tops and tanks",
+   "Shorts",
+   "Outer layers",
+   "Yoga essentials"
+  ],
+  "subscribe": false,
+  "preorder": false,
+  "hero": "Made to move with you"
+ },
+ {
+  "n": 8,
+  "key": "shoes",
+  "name": "Shoes and trainers",
+  "group": "Fashion\r",
+  "collections": [
+   "New in",
+   "Trainers",
+   "Boots",
+   "Sandals",
+   "Smart shoes",
+   "Kids"
+  ],
+  "subscribe": false,
+  "preorder": false,
+  "hero": "Shoes for every step of your day"
+ },
+ {
+  "n": 9,
+  "key": "bags",
+  "name": "Bags and leather goods",
+  "group": "Fashion\r",
+  "collections": [
+   "Handbags",
+   "Totes",
+   "Crossbody bags",
+   "Wallets and purses",
+   "Work bags",
+   "Small leather goods"
+  ],
+  "subscribe": false,
+  "preorder": true,
+  "hero": "Carry something made to last"
+ },
+ {
+  "n": 10,
+  "key": "jewellery",
+  "name": "Jewellery",
+  "group": "Fashion\r",
+  "collections": [
+   "Rings",
+   "Necklaces",
+   "Earrings",
+   "Bracelets",
+   "Gifts",
+   "Engraved pieces"
+  ],
+  "subscribe": false,
+  "preorder": true,
+  "hero": "Jewellery to wear every day and keep forever"
+ },
+ {
+  "n": 11,
+  "key": "watches",
+  "name": "Watches",
+  "group": "Fashion\r",
+  "collections": [
+   "Men's watches",
+   "Women's watches",
+   "Automatic",
+   "Smart and sport",
+   "Straps",
+   "Limited editions"
+  ],
+  "subscribe": false,
+  "preorder": true,
+  "hero": "Timepieces worth keeping"
+ },
+ {
+  "n": 12,
+  "key": "eyewear",
+  "name": "Eyewear and sunglasses",
+  "group": "Fashion\r",
+  "collections": [
+   "Sunglasses",
+   "Optical frames",
+   "Blue light glasses",
+   "Kids",
+   "Cases and accessories"
+  ],
+  "subscribe": false,
+  "preorder": false,
+  "hero": "Frames that suit you"
+ },
+ {
+  "n": 13,
+  "key": "accessories",
+  "name": "Hats, scarves and accessories",
+  "group": "Fashion\r",
+  "collections": [
+   "Hats and caps",
+   "Scarves",
+   "Gloves",
+   "Belts",
+   "Hair accessories",
+   "Gift ideas"
+  ],
+  "subscribe": false,
+  "preorder": false,
+  "hero": "The finishing touch for every outfit"
+ },
+ {
+  "n": 14,
+  "key": "vintage",
+  "name": "Vintage and pre-loved clothing",
+  "group": "Fashion\r",
+  "collections": [
+   "Just in",
+   "Denim",
+   "Jackets",
+   "Knitwear",
+   "Dresses",
+   "Accessories"
+  ],
+  "subscribe": false,
+  "preorder": false,
+  "hero": "One of a kind finds, ready for a second life"
+ },
+ {
+  "n": 15,
+  "key": "bridal",
+  "name": "Bridal and occasion wear",
+  "group": "Fashion\r",
+  "collections": [
+   "Wedding dresses",
+   "Bridesmaids",
+   "Mother of the bride",
+   "Evening gowns",
+   "Veils and accessories",
+   "Party dresses"
+  ],
+  "subscribe": false,
+  "preorder": true,
+  "hero": "The dress for your most special day"
+ },
+ {
+  "n": 16,
+  "key": "tailoring",
+  "name": "Tailoring and made-to-measure",
+  "group": "Fashion\r",
+  "collections": [
+   "Suits",
+   "Shirts",
+   "Trousers",
+   "Blazers",
+   "Wedding tailoring",
+   "Fabrics"
+  ],
+  "subscribe": false,
+  "preorder": true,
+  "hero": "Tailoring made to your measurements"
+ },
+ {
+  "n": 17,
+  "key": "swimwear",
+  "name": "Swimwear",
+  "group": "Fashion\r",
+  "collections": [
+   "Swimsuits",
+   "Bikinis",
+   "Mix and match",
+   "Cover-ups",
+   "Men's swim shorts",
+   "Kids swim"
+  ],
+  "subscribe": false,
+  "preorder": false,
+  "hero": "Swimwear you will feel great in"
+ },
+ {
+  "n": 18,
+  "key": "basics",
+  "name": "Socks, underwear and basics",
+  "group": "Fashion\r",
+  "collections": [
+   "Socks",
+   "Underwear",
+   "T-shirts",
+   "Vests",
+   "Multipacks",
+   "Refill plans"
+  ],
+  "subscribe": true,
+  "preorder": false,
+  "hero": "Everyday basics, done properly"
+ },
+ {
+  "n": 19,
+  "key": "makeup",
+  "name": "Makeup and cosmetics",
+  "group": "Beauty\r",
+  "collections": [
+   "Face",
+   "Eyes",
+   "Lips",
+   "Cheeks",
+   "Brushes and tools",
+   "Gift sets"
+  ],
+  "subscribe": true,
+  "preorder": true,
+  "hero": "Find your shade, find your look"
+ },
+ {
+  "n": 20,
+  "key": "skincare",
+  "name": "Skincare",
+  "group": "Beauty\r",
+  "collections": [
+   "Cleansers",
+   "Serums",
+   "Moisturisers",
+   "Sun care",
+   "Masks and treatments",
+   "Routine sets"
+  ],
+  "subscribe": true,
+  "preorder": false,
+  "hero": "Simple skincare for a routine you will love"
+ },
+ {
+  "n": 21,
+  "key": "haircare",
+  "name": "Haircare",
+  "group": "Beauty\r",
+  "collections": [
+   "Shampoo",
+   "Conditioner",
+   "Treatments and masks",
+   "Styling",
+   "Curly hair",
+   "Tools and brushes"
+  ],
+  "subscribe": true,
+  "preorder": false,
+  "hero": "Haircare for your hair type"
+ },
+ {
+  "n": 22,
+  "key": "fragrance",
+  "name": "Perfume and fragrance",
+  "group": "Beauty\r",
+  "collections": [
+   "For her",
+   "For him",
+   "Unisex",
+   "Discovery sets",
+   "Body mists",
+   "Gift sets"
+  ],
+  "subscribe": false,
+  "preorder": true,
+  "hero": "Find a scent that feels like you"
+ },
+ {
+  "n": 23,
+  "key": "oud-bakhoor",
+  "name": "Oud, bakhoor and attar",
+  "group": "Beauty\r",
+  "collections": [
+   "Oud oils",
+   "Bakhoor",
+   "Attar",
+   "Incense burners",
+   "Home fragrance",
+   "Gift sets"
+  ],
+  "subscribe": true,
+  "preorder": false,
+  "hero": "Rich, traditional scents for home and body"
+ },
+ {
+  "n": 24,
+  "key": "nails",
+  "name": "Nail polish and nail care",
+  "group": "Beauty\r",
+  "collections": [
+   "Nail polish",
+   "Gel colours",
+   "Base and top coats",
+   "Nail care",
+   "Tools",
+   "Gift sets"
+  ],
+  "subscribe": false,
+  "preorder": false,
+  "hero": "Colour at your fingertips"
+ },
+ {
+  "n": 25,
+  "key": "mens-grooming",
+  "name": "Men's grooming and shaving",
+  "group": "Beauty\r",
+  "collections": [
+   "Razors and blades",
+   "Shave care",
+   "Beard care",
+   "Skin care",
+   "Body care",
+   "Starter kits"
+  ],
+  "subscribe": true,
+  "preorder": false,
+  "hero": "A better shave, on your schedule"
+ },
+ {
+  "n": 26,
+  "key": "natural-beauty",
+  "name": "Natural and organic beauty",
+  "group": "Beauty\r",
+  "collections": [
+   "Face care",
+   "Body care",
+   "Hair care",
+   "Gentle for sensitive skin",
+   "Refills",
+   "Gift sets"
+  ],
+  "subscribe": true,
+  "preorder": false,
+  "hero": "Simple skincare made with care"
+ },
+ {
+  "n": 27,
+  "key": "beauty-tools",
+  "name": "Beauty tools and devices",
+  "group": "Beauty\r",
+  "collections": [
+   "Hair stylers",
+   "Skin devices",
+   "Brushes and sponges",
+   "Replacement heads",
+   "Travel size",
+   "Gift ideas"
+  ],
+  "subscribe": true,
+  "preorder": true,
+  "hero": "Salon results, from home"
+ },
+ {
+  "n": 28,
+  "key": "korean-beauty",
+  "name": "Korean and Asian beauty",
+  "group": "Beauty\r",
+  "collections": [
+   "Cleansers",
+   "Toners and essences",
+   "Serums",
+   "Sheet masks",
+   "Sun care",
+   "Routine sets"
+  ],
+  "subscribe": true,
+  "preorder": true,
+  "hero": "Your glow starts here"
+ },
+ {
+  "n": 29,
+  "key": "coffee",
+  "name": "Coffee roaster",
+  "group": "Food and drink\r",
+  "collections": [
+   "House blends",
+   "Single origin",
+   "Espresso",
+   "Decaf",
+   "Brewing gear",
+   "Gift boxes"
+  ],
+  "subscribe": true,
+  "preorder": true,
+  "hero": "Freshly roasted, sent to your door"
+ },
+ {
+  "n": 30,
+  "key": "tea",
+  "name": "Tea",
+  "group": "Food and drink\r",
+  "collections": [
+   "Black tea",
+   "Green tea",
+   "Herbal blends",
+   "Loose leaf",
+   "Teaware",
+   "Gift sets"
+  ],
+  "subscribe": true,
+  "preorder": false,
+  "hero": "A better cup, every day"
+ },
+ {
+  "n": 31,
+  "key": "bakery",
+  "name": "Bakery",
+  "group": "Food and drink\r",
+  "collections": [
+   "Bread",
+   "Pastries",
+   "Cakes and tarts",
+   "Cookies",
+   "Weekend specials",
+   "Party boxes"
+  ],
+  "subscribe": true,
+  "preorder": true,
+  "hero": "Baked fresh, made with love"
+ },
+ {
+  "n": 32,
+  "key": "chocolate",
+  "name": "Chocolate and sweets",
+  "group": "Food and drink\r",
+  "collections": [
+   "Chocolate bars",
+   "Truffles and pralines",
+   "Gift boxes",
+   "Sweets and candy",
+   "Seasonal treats",
+   "Dairy free"
+  ],
+  "subscribe": true,
+  "preorder": true,
+  "hero": "Little moments of sweetness"
+ },
+ {
+  "n": 33,
+  "key": "dates-nuts",
+  "name": "Dates, nuts and dried fruit",
+  "group": "Food and drink\r",
+  "collections": [
+   "Premium dates",
+   "Roasted nuts",
+   "Dried fruit",
+   "Stuffed dates",
+   "Gift boxes",
+   "Bulk packs"
+  ],
+  "subscribe": true,
+  "preorder": true,
+  "hero": "Nature's sweetest snacks"
+ },
+ {
+  "n": 34,
+  "key": "spices",
+  "name": "Spices and seasonings",
+  "group": "Food and drink\r",
+  "collections": [
+   "Whole spices",
+   "Ground spices",
+   "Spice blends",
+   "Chilli and heat",
+   "Refill pouches",
+   "Gift sets"
+  ],
+  "subscribe": true,
+  "preorder": false,
+  "hero": "Bring big flavour to your kitchen"
+ },
+ {
+  "n": 35,
+  "key": "grocery",
+  "name": "Grocery and convenience",
+  "group": "Food and drink\r",
+  "collections": [
+   "Fresh produce",
+   "Dairy and eggs",
+   "Pantry staples",
+   "Snacks and drinks",
+   "Household",
+   "Weekly deals"
+  ],
+  "subscribe": true,
+  "preorder": false,
+  "hero": "Your weekly shop, made easy"
+ },
+ {
+  "n": 36,
+  "key": "butcher",
+  "name": "Butcher and halal meat",
+  "group": "Food and drink\r",
+  "collections": [
+   "Lamb",
+   "Beef",
+   "Chicken",
+   "Mince and burgers",
+   "Marinated and ready to cook",
+   "Family boxes"
+  ],
+  "subscribe": true,
+  "preorder": true,
+  "hero": "Quality meat, cut to order"
+ },
+ {
+  "n": 37,
+  "key": "seafood",
+  "name": "Fish and seafood",
+  "group": "Food and drink\r",
+  "collections": [
+   "Fresh fish",
+   "Prawns and shellfish",
+   "Fillets and steaks",
+   "Smoked fish",
+   "Frozen",
+   "Fish boxes"
+  ],
+  "subscribe": true,
+  "preorder": true,
+  "hero": "Fresh from the sea to your table"
+ },
+ {
+  "n": 38,
+  "key": "organic-produce",
+  "name": "Organic fruit and vegetables",
+  "group": "Food and drink\r",
+  "collections": [
+   "Veg boxes",
+   "Fruit",
+   "Vegetables",
+   "Salad and herbs",
+   "Seasonal picks",
+   "Add-ons"
+  ],
+  "subscribe": true,
+  "preorder": false,
+  "hero": "Seasonal, organic, picked fresh"
+ },
+ {
+  "n": 39,
+  "key": "meal-kits",
+  "name": "Meal kits and ready meals",
+  "group": "Food and drink\r",
+  "collections": [
+   "This week's menu",
+   "Quick and easy",
+   "Family favourites",
+   "Vegetarian",
+   "Ready to heat",
+   "Desserts and sides"
+  ],
+  "subscribe": true,
+  "preorder": false,
+  "hero": "Dinner, sorted"
+ },
+ {
+  "n": 40,
+  "key": "cakes",
+  "name": "Cakes and desserts",
+  "group": "Food and drink\r",
+  "collections": [
+   "Birthday cakes",
+   "Celebration cakes",
+   "Cupcakes",
+   "Cheesecakes",
+   "Desserts",
+   "Custom orders"
+  ],
+  "subscribe": false,
+  "preorder": true,
+  "hero": "Cakes made for celebrating"
+ },
+ {
+  "n": 41,
+  "key": "honey",
+  "name": "Honey and bee products",
+  "group": "Food and drink\r",
+  "collections": [
+   "Raw honey",
+   "Comb honey",
+   "Flavoured honey",
+   "Beeswax products",
+   "Seasonal harvest",
+   "Gift sets"
+  ],
+  "subscribe": true,
+  "preorder": true,
+  "hero": "Pure honey, gently gathered"
+ },
+ {
+  "n": 42,
+  "key": "deli",
+  "name": "Olive oil, cheese and deli",
+  "group": "Food and drink\r",
+  "collections": [
+   "Olive oil",
+   "Cheese",
+   "Cured meats",
+   "Olives and antipasti",
+   "Pantry",
+   "Hampers"
+  ],
+  "subscribe": true,
+  "preorder": true,
+  "hero": "Fine food for everyday tables"
+ },
+ {
+  "n": 43,
+  "key": "juices",
+  "name": "Juices, soft drinks and craft drinks",
+  "group": "Food and drink\r",
+  "collections": [
+   "Fresh juices",
+   "Sparkling drinks",
+   "Craft sodas",
+   "Low sugar",
+   "Mixed cases",
+   "Limited flavours"
+  ],
+  "subscribe": true,
+  "preorder": true,
+  "hero": "Refreshing drinks, delivered"
+ },
+ {
+  "n": 44,
+  "key": "supplements",
+  "name": "Vitamins and supplements",
+  "group": "Health\r",
+  "collections": [
+   "Daily vitamins",
+   "Minerals",
+   "Omega and oils",
+   "Plant-based",
+   "Kids",
+   "Bundles"
+  ],
+  "subscribe": true,
+  "preorder": false,
+  "hero": "Everyday support, made simple"
+ },
+ {
+  "n": 45,
+  "key": "sports-nutrition",
+  "name": "Sports nutrition and protein",
+  "group": "Health\r",
+  "collections": [
+   "Protein powder",
+   "Pre-workout",
+   "Bars and snacks",
+   "Hydration",
+   "Recovery",
+   "Shakers and gear"
+  ],
+  "subscribe": true,
+  "preorder": true,
+  "hero": "Fuel your training"
+ },
+ {
+  "n": 46,
+  "key": "pharmacy",
+  "name": "Pharmacy and health care",
+  "group": "Health\r",
+  "collections": [
+   "Everyday health",
+   "First aid",
+   "Personal care",
+   "Baby and mum",
+   "Skin care",
+   "Travel essentials"
+  ],
+  "subscribe": true,
+  "preorder": false,
+  "hero": "Your health essentials, in one place"
+ },
+ {
+  "n": 47,
+  "key": "medical-supplies",
+  "name": "Medical and mobility supplies",
+  "group": "Health\r",
+  "collections": [
+   "Mobility aids",
+   "Daily living aids",
+   "Bathroom safety",
+   "Wound care",
+   "Gloves and disposables",
+   "Monitors"
+  ],
+  "subscribe": true,
+  "preorder": false,
+  "hero": "Supplies for everyday independence"
+ },
+ {
+  "n": 48,
+  "key": "fitness-equipment",
+  "name": "Home fitness equipment",
+  "group": "Health\r",
+  "collections": [
+   "Weights and dumbbells",
+   "Cardio machines",
+   "Resistance bands",
+   "Yoga and mats",
+   "Benches and racks",
+   "Accessories"
+  ],
+  "subscribe": false,
+  "preorder": true,
+  "hero": "Train at home, your way"
+ },
+ {
+  "n": 49,
+  "key": "furniture",
+  "name": "Furniture",
+  "group": "Home\r",
+  "collections": [
+   "Sofas and chairs",
+   "Tables",
+   "Beds",
+   "Storage",
+   "Outdoor",
+   "Made to order"
+  ],
+  "subscribe": false,
+  "preorder": true,
+  "hero": "Furniture made for real living"
+ },
+ {
+  "n": 50,
+  "key": "home-decor",
+  "name": "Home decor",
+  "group": "Home\r",
+  "collections": [
+   "Cushions and throws",
+   "Vases and pots",
+   "Candles",
+   "Wall art",
+   "Mirrors",
+   "Seasonal decor"
+  ],
+  "subscribe": false,
+  "preorder": true,
+  "hero": "Small touches, big difference"
+ },
+ {
+  "n": 51,
+  "key": "bedding",
+  "name": "Bedding, towels and linen",
+  "group": "Home\r",
+  "collections": [
+   "Bed linen",
+   "Duvets and pillows",
+   "Bath towels",
+   "Throws and blankets",
+   "Kids bedding",
+   "Table linen"
+  ],
+  "subscribe": false,
+  "preorder": false,
+  "hero": "Soft linen for slow mornings"
+ },
+ {
+  "n": 52,
+  "key": "kitchenware",
+  "name": "Kitchenware and cookware",
+  "group": "Home\r",
+  "collections": [
+   "Pots and pans",
+   "Knives and boards",
+   "Bakeware",
+   "Utensils and tools",
+   "Storage",
+   "Tableware"
+  ],
+  "subscribe": false,
+  "preorder": false,
+  "hero": "Tools for the cook in every home"
+ },
+ {
+  "n": 53,
+  "key": "rugs",
+  "name": "Rugs and carpets",
+  "group": "Home\r",
+  "collections": [
+   "Living room rugs",
+   "Runners",
+   "Handwoven",
+   "Washable rugs",
+   "Outdoor rugs",
+   "Custom sizes"
+  ],
+  "subscribe": false,
+  "preorder": true,
+  "hero": "The rug that pulls the room together"
+ },
+ {
+  "n": 54,
+  "key": "candles",
+  "name": "Candles and home fragrance",
+  "group": "Home\r",
+  "collections": [
+   "Candles",
+   "Reed diffusers",
+   "Room sprays",
+   "Refills",
+   "Gift sets",
+   "Seasonal scents"
+  ],
+  "subscribe": true,
+  "preorder": false,
+  "hero": "Scents that make the house feel like home"
+ },
+ {
+  "n": 55,
+  "key": "lighting",
+  "name": "Lighting",
+  "group": "Home\r",
+  "collections": [
+   "Ceiling lights",
+   "Floor lamps",
+   "Table lamps",
+   "Wall lights",
+   "Outdoor lighting",
+   "Bulbs"
+  ],
+  "subscribe": false,
+  "preorder": false,
+  "hero": "Light every room the way you like it"
+ },
+ {
+  "n": 56,
+  "key": "plants",
+  "name": "Plants and garden",
+  "group": "Home\r",
+  "collections": [
+   "Indoor plants",
+   "Easy care",
+   "Pet friendly",
+   "Outdoor and garden",
+   "Pots and planters",
+   "Plant care"
+  ],
+  "subscribe": true,
+  "preorder": false,
+  "hero": "Grow something good at home"
+ },
+ {
+  "n": 57,
+  "key": "flowers",
+  "name": "Flowers and bouquets",
+  "group": "Home\r",
+  "collections": [
+   "Bouquets",
+   "Seasonal flowers",
+   "Birthday",
+   "Sympathy",
+   "Plants and dried flowers",
+   "Flower subscription"
+  ],
+  "subscribe": true,
+  "preorder": true,
+  "hero": "Fresh flowers, arranged by hand"
+ },
+ {
+  "n": 58,
+  "key": "art-prints",
+  "name": "Art and prints",
+  "group": "Home\r",
+  "collections": [
+   "New prints",
+   "Limited editions",
+   "Framed art",
+   "Botanical",
+   "Abstract",
+   "Gallery wall sets"
+  ],
+  "subscribe": false,
+  "preorder": true,
+  "hero": "Art you will love living with"
+ },
+ {
+  "n": 59,
+  "key": "stationery",
+  "name": "Stationery and notebooks",
+  "group": "Home\r",
+  "collections": [
+   "Notebooks",
+   "Planners and diaries",
+   "Pens and pencils",
+   "Cards and wrap",
+   "Desk accessories",
+   "Personalised"
+  ],
+  "subscribe": false,
+  "preorder": true,
+  "hero": "Paper goods that make you want to write"
+ },
+ {
+  "n": 60,
+  "key": "party",
+  "name": "Party supplies and balloons",
+  "group": "Home\r",
+  "collections": [
+   "Balloons",
+   "Birthday",
+   "Tableware",
+   "Decorations",
+   "Party bags",
+   "Themed kits"
+  ],
+  "subscribe": false,
+  "preorder": false,
+  "hero": "Everything you need for the party"
+ },
+ {
+  "n": 61,
+  "key": "gift-hampers",
+  "name": "Gift boxes and hampers",
+  "group": "Home\r",
+  "collections": [
+   "Birthday boxes",
+   "Thank you gifts",
+   "Hampers",
+   "Build your own box",
+   "Corporate gifts",
+   "Seasonal"
+  ],
+  "subscribe": false,
+  "preorder": true,
+  "hero": "Thoughtful gifts, beautifully packed"
+ },
+ {
+  "n": 62,
+  "key": "islamic-gifts",
+  "name": "Prayer essentials and Islamic gifts",
+  "group": "Home\r",
+  "collections": [
+   "Prayer mats",
+   "Tasbih",
+   "Quran and books",
+   "Attar and oud",
+   "Ramadan and Eid",
+   "Gift sets"
+  ],
+  "subscribe": false,
+  "preorder": true,
+  "hero": "Prayer essentials and meaningful gifts"
+ },
+ {
+  "n": 63,
+  "key": "toys",
+  "name": "Toys and games",
+  "group": "Kids\r",
+  "collections": [
+   "New in",
+   "By age",
+   "Building and puzzles",
+   "Board games",
+   "Outdoor play",
+   "Gifts under a budget"
+  ],
+  "subscribe": false,
+  "preorder": true,
+  "hero": "Toys that spark big imaginations"
+ },
+ {
+  "n": 64,
+  "key": "baby",
+  "name": "Baby gear and nursery",
+  "group": "Kids\r",
+  "collections": [
+   "Nappies and wipes",
+   "Feeding",
+   "Nursery",
+   "Prams and car seats",
+   "Baby clothing",
+   "Gifts for new parents"
+  ],
+  "subscribe": true,
+  "preorder": false,
+  "hero": "Everything for the early days"
+ },
+ {
+  "n": 65,
+  "key": "school",
+  "name": "School supplies and uniforms",
+  "group": "Kids\r",
+  "collections": [
+   "Uniforms",
+   "School bags",
+   "Stationery packs",
+   "Lunch boxes and bottles",
+   "Shoes",
+   "Back to school bundles"
+  ],
+  "subscribe": false,
+  "preorder": true,
+  "hero": "Ready for the new term"
+ },
+ {
+  "n": 66,
+  "key": "phones",
+  "name": "Phones and accessories",
+  "group": "Electronics\r",
+  "collections": [
+   "Phones",
+   "Cases and covers",
+   "Chargers and cables",
+   "Screen protectors",
+   "Power banks",
+   "Wearables"
+  ],
+  "subscribe": false,
+  "preorder": true,
+  "hero": "Phones and the gear that goes with them"
+ },
+ {
+  "n": 67,
+  "key": "computers",
+  "name": "Computers and laptops",
+  "group": "Electronics\r",
+  "collections": [
+   "Laptops",
+   "Desktops",
+   "Monitors",
+   "Keyboards and mice",
+   "Storage",
+   "Bags and docks"
+  ],
+  "subscribe": false,
+  "preorder": true,
+  "hero": "The right computer for how you work"
+ },
+ {
+  "n": 68,
+  "key": "gaming",
+  "name": "Gaming",
+  "group": "Electronics\r",
+  "collections": [
+   "Consoles",
+   "Games",
+   "Pre-orders",
+   "Controllers",
+   "Headsets",
+   "Gaming chairs and desks"
+  ],
+  "subscribe": false,
+  "preorder": true,
+  "hero": "Level up your setup"
+ },
+ {
+  "n": 69,
+  "key": "audio",
+  "name": "Headphones and audio",
+  "group": "Electronics\r",
+  "collections": [
+   "Headphones",
+   "Earbuds",
+   "Speakers",
+   "Turntables",
+   "Home audio",
+   "Cables and accessories"
+  ],
+  "subscribe": false,
+  "preorder": false,
+  "hero": "Hear every detail"
+ },
+ {
+  "n": 70,
+  "key": "smart-home",
+  "name": "Smart home and gadgets",
+  "group": "Electronics\r",
+  "collections": [
+   "Smart lighting",
+   "Plugs and switches",
+   "Security and cameras",
+   "Speakers and displays",
+   "Starter kits",
+   "Gadgets"
+  ],
+  "subscribe": false,
+  "preorder": false,
+  "hero": "Make your home a little smarter"
+ },
+ {
+  "n": 71,
+  "key": "cameras",
+  "name": "Cameras and photography",
+  "group": "Electronics\r",
+  "collections": [
+   "Cameras",
+   "Lenses",
+   "Tripods and supports",
+   "Lighting",
+   "Bags",
+   "Memory and batteries"
+  ],
+  "subscribe": false,
+  "preorder": true,
+  "hero": "Capture it the way you see it"
+ },
+ {
+  "n": 72,
+  "key": "books",
+  "name": "Books",
+  "group": "Hobbies\r",
+  "collections": [
+   "New releases",
+   "Bestsellers",
+   "Fiction",
+   "Non-fiction",
+   "Children's books",
+   "Coming soon"
+  ],
+  "subscribe": false,
+  "preorder": true,
+  "hero": "Your next favourite book is here"
+ },
+ {
+  "n": 73,
+  "key": "music",
+  "name": "Musical instruments",
+  "group": "Hobbies\r",
+  "collections": [
+   "Guitars",
+   "Keyboards and pianos",
+   "Drums and percussion",
+   "Wind and brass",
+   "Strings and accessories",
+   "Beginner kits"
+  ],
+  "subscribe": false,
+  "preorder": false,
+  "hero": "Find the instrument that fits you"
+ },
+ {
+  "n": 74,
+  "key": "crafts",
+  "name": "Craft, fabric and sewing",
+  "group": "Hobbies\r",
+  "collections": [
+   "Fabric by the metre",
+   "Yarn and wool",
+   "Sewing notions",
+   "Craft kits",
+   "Patterns",
+   "Haberdashery"
+  ],
+  "subscribe": false,
+  "preorder": false,
+  "hero": "Everything you need to make something"
+ },
+ {
+  "n": 75,
+  "key": "art-supplies",
+  "name": "Art supplies",
+  "group": "Hobbies\r",
+  "collections": [
+   "Paints",
+   "Brushes",
+   "Paper and sketchbooks",
+   "Pencils and pens",
+   "Canvas and easels",
+   "Starter sets"
+  ],
+  "subscribe": true,
+  "preorder": false,
+  "hero": "Supplies for every kind of artist"
+ },
+ {
+  "n": 76,
+  "key": "sports-gear",
+  "name": "Sports gear",
+  "group": "Hobbies\r",
+  "collections": [
+   "Team sports",
+   "Running",
+   "Gym and training",
+   "Racket sports",
+   "Kids kit",
+   "New season"
+  ],
+  "subscribe": false,
+  "preorder": true,
+  "hero": "Gear up for your next game"
+ },
+ {
+  "n": 77,
+  "key": "bikes",
+  "name": "Bikes and cycling",
+  "group": "Hobbies\r",
+  "collections": [
+   "Road bikes",
+   "Mountain bikes",
+   "City and commuter",
+   "Kids bikes",
+   "Parts and spares",
+   "Helmets and clothing"
+  ],
+  "subscribe": false,
+  "preorder": true,
+  "hero": "Find the bike that fits your ride"
+ },
+ {
+  "n": 78,
+  "key": "outdoor",
+  "name": "Outdoor and camping",
+  "group": "Hobbies\r",
+  "collections": [
+   "Tents and shelters",
+   "Sleeping",
+   "Camp kitchen",
+   "Jackets and layers",
+   "Backpacks",
+   "Trip essentials"
+  ],
+  "subscribe": false,
+  "preorder": true,
+  "hero": "Everything for your next night outside"
+ },
+ {
+  "n": 79,
+  "key": "fishing",
+  "name": "Fishing and tackle",
+  "group": "Hobbies\r",
+  "collections": [
+   "Rods",
+   "Reels",
+   "Line and hooks",
+   "Lures and bait",
+   "Tackle boxes",
+   "Clothing and accessories"
+  ],
+  "subscribe": false,
+  "preorder": false,
+  "hero": "Tackle for every kind of angler"
+ },
+ {
+  "n": 80,
+  "key": "collectibles",
+  "name": "Collectibles and trading cards",
+  "group": "Hobbies\r",
+  "collections": [
+   "New releases",
+   "Sealed boxes and packs",
+   "Singles",
+   "Graded cards",
+   "Figures and memorabilia",
+   "Sleeves and storage"
+  ],
+  "subscribe": false,
+  "preorder": true,
+  "hero": "Your next pull starts here"
+ },
+ {
+  "n": 81,
+  "key": "pets",
+  "name": "Pet food and supplies",
+  "group": "Pets\r",
+  "collections": [
+   "Dog food",
+   "Cat food",
+   "Treats and chews",
+   "Litter and hygiene",
+   "Toys",
+   "Beds and accessories"
+  ],
+  "subscribe": true,
+  "preorder": false,
+  "hero": "Happy pets, full bowls"
+ },
+ {
+  "n": 82,
+  "key": "aquarium",
+  "name": "Aquarium and fishkeeping",
+  "group": "Pets\r",
+  "collections": [
+   "Tanks and setups",
+   "Filters and pumps",
+   "Lighting",
+   "Fish food",
+   "Water care",
+   "Plants and decor"
+  ],
+  "subscribe": true,
+  "preorder": false,
+  "hero": "A healthy tank starts here"
+ },
+ {
+  "n": 83,
+  "key": "car-parts",
+  "name": "Car parts and accessories",
+  "group": "Auto\r",
+  "collections": [
+   "Service parts",
+   "Brakes",
+   "Lighting",
+   "Car care",
+   "Interior accessories",
+   "Tools and garage"
+  ],
+  "subscribe": false,
+  "preorder": false,
+  "hero": "The right part for your car"
+ },
+ {
+  "n": 84,
+  "key": "motorbike",
+  "name": "Motorbike gear and parts",
+  "group": "Auto\r",
+  "collections": [
+   "Helmets",
+   "Jackets and trousers",
+   "Gloves and boots",
+   "Service parts",
+   "Luggage",
+   "Accessories"
+  ],
+  "subscribe": false,
+  "preorder": true,
+  "hero": "Ride ready, every time"
+ },
+ {
+  "n": 85,
+  "key": "office",
+  "name": "Office supplies",
+  "group": "Business\r",
+  "collections": [
+   "Paper and notebooks",
+   "Pens and writing",
+   "Ink and toner",
+   "Filing and storage",
+   "Desk accessories",
+   "Kitchen and breakroom"
+  ],
+  "subscribe": true,
+  "preorder": false,
+  "hero": "Keep your office running smoothly"
+ },
+ {
+  "n": 86,
+  "key": "packaging",
+  "name": "Packaging and shipping supplies",
+  "group": "Business\r",
+  "collections": [
+   "Cardboard boxes",
+   "Mailers and bags",
+   "Tape and labels",
+   "Protective packing",
+   "Eco packaging",
+   "Custom printed"
+  ],
+  "subscribe": true,
+  "preorder": false,
+  "hero": "Packaging that gets it there safely"
+ },
+ {
+  "n": 87,
+  "key": "cleaning",
+  "name": "Cleaning and hygiene supplies",
+  "group": "Business\r",
+  "collections": [
+   "Surface cleaners",
+   "Paper and towels",
+   "Hand care",
+   "Bin bags",
+   "Floor care",
+   "Eco refills"
+  ],
+  "subscribe": true,
+  "preorder": false,
+  "hero": "Clean spaces, sorted"
+ },
+ {
+  "n": 88,
+  "key": "hardware",
+  "name": "Tools and hardware",
+  "group": "Business\r",
+  "collections": [
+   "Power tools",
+   "Hand tools",
+   "Fixings and fasteners",
+   "Blades and bits",
+   "Storage",
+   "Workwear"
+  ],
+  "subscribe": false,
+  "preorder": false,
+  "hero": "Tools for every job"
+ },
+ {
+  "n": 89,
+  "key": "building",
+  "name": "Building materials",
+  "group": "Business\r",
+  "collections": [
+   "Timber and sheet",
+   "Bricks and blocks",
+   "Cement and aggregates",
+   "Insulation",
+   "Plumbing and drainage",
+   "Roofing"
+  ],
+  "subscribe": false,
+  "preorder": false,
+  "hero": "Materials for every build"
+ },
+ {
+  "n": 90,
+  "key": "safety",
+  "name": "Safety gear and workwear",
+  "group": "Business\r",
+  "collections": [
+   "Hi-vis clothing",
+   "Work boots",
+   "Gloves",
+   "Head and eye protection",
+   "Hearing protection",
+   "Workwear"
+  ],
+  "subscribe": false,
+  "preorder": false,
+  "hero": "Kit your team out for the job"
+ },
+ {
+  "n": 91,
+  "key": "restaurant-supplies",
+  "name": "Restaurant and cafe supplies",
+  "group": "Business\r",
+  "collections": [
+   "Takeaway packaging",
+   "Cups and lids",
+   "Tableware",
+   "Kitchen tools",
+   "Cleaning",
+   "Front of house"
+  ],
+  "subscribe": true,
+  "preorder": false,
+  "hero": "Everything your kitchen runs on"
+ },
+ {
+  "n": 92,
+  "key": "salon-supplies",
+  "name": "Salon and barber supplies",
+  "group": "Business\r",
+  "collections": [
+   "Hair care",
+   "Colour",
+   "Clippers and blades",
+   "Styling tools",
+   "Towels and capes",
+   "Salon furniture"
+  ],
+  "subscribe": true,
+  "preorder": false,
+  "hero": "Supplies for busy chairs"
+ },
+ {
+  "n": 93,
+  "key": "uniforms",
+  "name": "Uniforms and branded clothing",
+  "group": "Business\r",
+  "collections": [
+   "Polos and t-shirts",
+   "Shirts and blouses",
+   "Jackets and fleeces",
+   "Aprons and tunics",
+   "School uniforms",
+   "Logo printing"
+  ],
+  "subscribe": false,
+  "preorder": true,
+  "hero": "Uniforms your team will love to wear"
+ },
+ {
+  "n": 94,
+  "key": "printing",
+  "name": "Custom printing and personalised gifts",
+  "group": "Business\r",
+  "collections": [
+   "Business cards",
+   "Flyers and posters",
+   "Stickers and labels",
+   "Mugs and gifts",
+   "Invitations",
+   "Banners and signs"
+  ],
+  "subscribe": false,
+  "preorder": true,
+  "hero": "Make it yours, we will print it"
+ },
+ {
+  "n": 95,
+  "key": "digital",
+  "name": "Digital downloads and courses",
+  "group": "Digital\r",
+  "collections": [
+   "Templates",
+   "Courses",
+   "Guides and ebooks",
+   "Printables",
+   "Bundles",
+   "Free resources"
+  ],
+  "subscribe": false,
+  "preorder": false,
+  "hero": "Buy it once, use it for good"
+ },
+ {
+  "n": 96,
+  "key": "print-on-demand",
+  "name": "Print on demand merch",
+  "group": "Digital\r",
+  "collections": [
+   "T-shirts",
+   "Hoodies",
+   "Mugs",
+   "Posters and prints",
+   "Stickers",
+   "Limited drops"
+  ],
+  "subscribe": false,
+  "preorder": true,
+  "hero": "Original designs, printed just for you"
+ },
+ {
+  "n": 97,
+  "key": "phone-cases",
+  "name": "Phone cases and tech accessories",
+  "group": "Electronics\r",
+  "collections": [
+   "Phone cases",
+   "Screen protectors",
+   "Chargers and cables",
+   "Earbuds and audio",
+   "Stands and mounts",
+   "Gift picks"
+  ],
+  "subscribe": false,
+  "preorder": true,
+  "hero": "Protect your phone in style"
+ },
+ {
+  "n": 98,
+  "key": "perfume-oils",
+  "name": "Perfume oils and body mists",
+  "group": "Beauty\r",
+  "collections": [
+   "Perfume oils",
+   "Body mists",
+   "Discovery sets",
+   "Gift sets",
+   "Travel sizes",
+   "Bestsellers"
+  ],
+  "subscribe": false,
+  "preorder": false,
+  "hero": "Find a scent that feels like you"
+ },
+ {
+  "n": 99,
+  "key": "textiles",
+  "name": "Fabrics and textiles wholesale",
+  "group": "Business\r",
+  "collections": [
+   "Cotton",
+   "Linen",
+   "Silk and satin",
+   "Knits and jersey",
+   "Upholstery",
+   "Swatch packs"
+  ],
+  "subscribe": false,
+  "preorder": true,
+  "hero": "Fabrics by the metre and by the roll"
+ },
+ {
+  "n": 100,
+  "key": "electronics-parts",
+  "name": "Electronic components and parts",
+  "group": "Electronics",
+  "collections": [
+   "Resistors and capacitors",
+   "Microcontrollers",
+   "Sensors and modules",
+   "Connectors and cables",
+   "Power supplies",
+   "Tools and kits"
+  ],
+  "subscribe": false,
+  "preorder": false,
+  "hero": "Parts for your next build"
+ }
+]

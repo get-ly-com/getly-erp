@@ -1,0 +1,355 @@
+{
+  "schema_version": 1,
+  "country": "MA",
+  "name": "Morocco",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "MAD",
+    "languages": [
+      "ar",
+      "fr",
+      "en"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1 234,56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Africa/Casablanca"
+  },
+  "gaap": {
+    "framework": "Moroccan GAAP (PCGM)",
+    "ifrs_status": "not_permitted",
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "5141",
+      "name": "Cash and banks (Trésorerie - actif)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "3431",
+      "name": "Customers - trade receivables",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "3455",
+      "name": "State - VAT receivable (TVA récupérable)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "3300",
+      "name": "Inventories - goods",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "2310",
+      "name": "Tangible fixed assets",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "2813",
+      "name": "Accumulated depreciation - tangible assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2311",
+      "name": "Intangible assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "4411",
+      "name": "Suppliers - trade payables",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "4430",
+      "name": "Accrued expenses payable",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "4432",
+      "name": "Employees - payroll payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "4444",
+      "name": "Social organisations (CNSS) payable",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "4455",
+      "name": "State - VAT payable (TVA facturée)",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "4456",
+      "name": "State - corporate tax payable (IS)",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "5100",
+      "name": "Bank loans - short-term",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "4700",
+      "name": "Suspense and other current liabilities",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "1411",
+      "name": "Long-term bank debt",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "4180",
+      "name": "Provision for end-of-service indemnity",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "1111",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "1190",
+      "name": "Retained earnings and reserves",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "7111",
+      "name": "Sales of goods",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "7124",
+      "name": "Sales of services",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "6111",
+      "name": "Purchases of goods",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6120",
+      "name": "Change in inventory of goods",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6171",
+      "name": "Salaries and wages",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6161",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "6100",
+      "name": "Other external expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6131",
+      "name": "Depreciation expense",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6331",
+      "name": "Interest expense",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "6381",
+      "name": "Foreign exchange losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "6700",
+      "name": "Corporate income tax expense (IS)",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "TVA",
+      "name": "Taxe sur la valeur ajoutée (VAT)",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 20,
+          "from": "2019-01-01"
+        },
+        {
+          "category": "reduced",
+          "rate": 14,
+          "from": "2019-01-01"
+        },
+        {
+          "category": "reduced",
+          "rate": 10,
+          "from": "2019-01-01"
+        },
+        {
+          "category": "reduced",
+          "rate": 7,
+          "from": "2019-01-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "2019-01-01"
+        },
+        {
+          "category": "exempt",
+          "rate": 0,
+          "from": "2019-01-01"
+        }
+      ],
+      "registration_threshold": null,
+      "filing_frequency": null,
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "Services by non-residents",
+      "rate": 10,
+      "note": "Retenue à la source; verify current rate and treaty relief"
+    },
+    {
+      "service": "Fees to residents (services, professional fees)",
+      "rate": 10,
+      "note": "Verify; rate and scope may vary by service type"
+    },
+    {
+      "service": "Rental income",
+      "rate": 10,
+      "note": "Verify"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 20,
+    "threshold": null,
+    "note": "Standard CIT (IS) rate; reduced rates exist for SMEs and certain bands, and rates vary by taxable profit band. Verify current rate schedule."
+  },
+  "einvoicing": {
+    "mandate": "planned",
+    "system": "DGI e-invoicing (planned)",
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "Seller ICE number",
+    "Seller IF and RC numbers",
+    "Seller TVA ID (identifiant fiscal)",
+    "Buyer ICE for B2B where applicable",
+    "Invoice date and sequential number",
+    "Tax rate and tax amount per line"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "CNSS (pension and family allowances)",
+        "employer_pct": null,
+        "employee_pct": null
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": "IR (progressive) - rates and bands not entered"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-01-11",
+      "name": "Anniversary of the Manifesto of Independence"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Labour Day"
+    },
+    {
+      "date": "2027-07-30",
+      "name": "Throne Day"
+    },
+    {
+      "date": "2027-08-14",
+      "name": "Oued Eddahab Day"
+    },
+    {
+      "date": "2027-08-20",
+      "name": "Revolution of the King and the People"
+    },
+    {
+      "date": "2027-08-21",
+      "name": "Youth Day"
+    },
+    {
+      "date": "2027-11-06",
+      "name": "Green March Day"
+    },
+    {
+      "date": "2027-11-18",
+      "name": "Independence Day"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [],
+    "iban": null
+  },
+  "sources": [
+    "https://www.tax.gov.ma",
+    "https://www.cgem.ma",
+    "https://www.cnss.ma"
+  ],
+  "verify_notes": [
+    "Standard VAT 20% and reduced 14/10/7% are from memory; confirm current rates and effective dates with DGI.",
+    "Corporate tax 20% is the standard rate; SME/band rates and thresholds not verified; threshold left null.",
+    "Withholding rates (10%) are unverified; treaty relief and scope not confirmed.",
+    "CNSS contribution rates, end-of-service rules, and IR bands not entered; confirm.",
+    "Holidays: Islamic holidays (Eid al-Fitr, Eid al-Adha, Islamic New Year, Mawlid, Ashura) are lunar and omitted; Throne Day and Revolution holidays are fixed per Moroccan calendar but confirm 2027 observance.",
+    "E-invoicing timeline unconfirmed; mandate status set to planned without dates.",
+    "Banking formats and IBAN usage not verified; left null/empty.",
+    "Local CoA codes follow the PCGM class structure as recalled; verify against the official Plan Comptable Général Marocain before use."
+  ]
+}

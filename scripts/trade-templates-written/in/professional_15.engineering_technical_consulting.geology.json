@@ -1,0 +1,383 @@
+[
+ {
+  "key": "invoice_sent",
+  "body": {
+   "body": "Hello {name},\n\nPlease find invoice {invoice_no} for {total}, due on {due_date}.\nYou can pay online with the link below.\n\nThank you for choosing {company}.",
+   "subject": "Invoice {invoice_no} from {company}"
+  },
+  "kind": "email",
+  "title": "Invoice sent",
+  "module_key": "accounting"
+ },
+ {
+  "key": "receipt",
+  "body": {
+   "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.",
+   "subject": "Thank you, payment received"
+  },
+  "kind": "email",
+  "title": "Payment receipt",
+  "module_key": "accounting"
+ },
+ {
+  "key": "reminder_1",
+  "body": {
+   "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you and please ignore this.",
+   "subject": "Reminder: invoice {invoice_no} is due"
+  },
+  "kind": "email",
+  "title": "Payment reminder (friendly)",
+  "module_key": "accounting"
+ },
+ {
+  "key": "reminder_2",
+  "body": {
+   "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today or reply if there is a problem with the invoice.",
+   "subject": "Invoice {invoice_no} is now overdue"
+  },
+  "kind": "email",
+  "title": "Payment reminder (overdue)",
+  "module_key": "accounting"
+ },
+ {
+  "key": "reminder_final",
+  "body": {
+   "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days we will pause further work and may pass the debt to collection.",
+   "subject": "Final notice: invoice {invoice_no}"
+  },
+  "kind": "email",
+  "title": "Final notice",
+  "module_key": "accounting"
+ },
+ {
+  "key": "common",
+  "body": {
+   "replies": [
+    "Thanks, I am looking into this now.",
+    "Could you send your order number so I can check?",
+    "Sorry for the trouble. Here is what we will do: ...",
+    "Glad that is sorted. Anything else?"
+   ]
+  },
+  "kind": "canned",
+  "title": "Saved replies",
+  "module_key": "chat"
+ },
+ {
+  "key": "auto_reply",
+  "body": {
+   "body": "Thanks for your message to {company}. We are closed now and will reply when we open at {open_time}."
+  },
+  "kind": "sms",
+  "title": "Out-of-hours reply",
+  "module_key": "chat"
+ },
+ {
+  "key": "renewal_due",
+  "body": {
+   "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}. Reply if you would like to change anything before then.",
+   "subject": "Your agreement renews on {renewal_date}"
+  },
+  "kind": "email",
+  "title": "Renewal coming up",
+  "module_key": "contracts"
+ },
+ {
+  "key": "birthday",
+  "body": {
+   "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday.",
+   "subject": "Happy birthday from {company}"
+  },
+  "kind": "email",
+  "title": "Birthday greeting",
+  "module_key": "crm"
+ },
+ {
+  "key": "review_ask",
+  "body": {
+   "body": "Hello {name},\n\nWould you take a minute to tell others about your experience with {company}? It helps a small business a lot.",
+   "subject": "How did we do?"
+  },
+  "kind": "email",
+  "title": "Ask for a review",
+  "module_key": "crm"
+ },
+ {
+  "key": "thank_you",
+  "body": {
+   "body": "Hello {name},\n\nThank you for your order. We hope everything was as you expected. Reply any time if not.",
+   "subject": "Thank you from {company}"
+  },
+  "kind": "email",
+  "title": "Thank you after Order",
+  "module_key": "crm"
+ },
+ {
+  "key": "welcome",
+  "body": {
+   "body": "Dear {name},\n\nThank you for instructing {company}. Our engagement letter, fees and the team working for you are attached.",
+   "subject": "Welcome to {company}"
+  },
+  "kind": "email",
+  "title": "Welcome new Client",
+  "module_key": "crm"
+ },
+ {
+  "key": "win_back",
+  "body": {
+   "body": "Hello {name},\n\nIt has been a while since your last order. Here is what is new, and we would love to see you again.",
+   "subject": "We miss you at {company}"
+  },
+  "kind": "email",
+  "title": "Win back a lapsed Client",
+  "module_key": "crm"
+ },
+ {
+  "key": "thank_you_sms",
+  "body": {
+   "body": "Thanks for your order with {company}, {name}. Reply here if you need anything."
+  },
+  "kind": "sms",
+  "title": "Thank-you text",
+  "module_key": "crm"
+ },
+ {
+  "key": "first_touch",
+  "body": {
+   "body": "Hello {name},\n\nI noticed {reason}. {company} helps businesses like yours with this. Would a short call this week be useful?",
+   "subject": "A quick idea for {lead_company}"
+  },
+  "kind": "email",
+  "title": "First touch to a lead",
+  "module_key": "discovery"
+ },
+ {
+  "key": "follow_up",
+  "body": {
+   "body": "Hello {name},\n\nJust following up on my last note. If now is not the right time, reply and I will check back later.",
+   "subject": "Following up"
+  },
+  "kind": "email",
+  "title": "Lead follow-up",
+  "module_key": "discovery"
+ },
+ {
+  "key": "newsletter",
+  "body": {
+   "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nSee you soon.",
+   "subject": "News from {company} this month"
+  },
+  "kind": "email",
+  "title": "Monthly newsletter",
+  "module_key": "marketing"
+ },
+ {
+  "key": "offer",
+  "body": {
+   "body": "Hello {name},\n\n{offer_text}\n\nOffer ends {end_date}.",
+   "subject": "{offer_title} at {company}"
+  },
+  "kind": "email",
+  "title": "Seasonal offer",
+  "module_key": "marketing"
+ },
+ {
+  "key": "offer_sms",
+  "body": {
+   "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+  },
+  "kind": "sms",
+  "title": "Offer text",
+  "module_key": "marketing"
+ },
+ {
+  "key": "deadline",
+  "body": {
+   "body": "{company}: we need {document} from you by {date} to meet your deadline."
+  },
+  "kind": "sms",
+  "title": "Deadline reminder",
+  "module_key": "projects"
+ },
+ {
+  "key": "pack_message",
+  "body": {
+   "body": "{company}: revision {rev} of {drawing} is issued for {purpose}."
+  },
+  "kind": "sms",
+  "title": "Drawing issue",
+  "module_key": "projects"
+ },
+ {
+  "key": "quote_follow",
+  "body": {
+   "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. Happy to adjust it to fit what you need.",
+   "subject": "Any questions about your quote?"
+  },
+  "kind": "email",
+  "title": "Quote follow-up",
+  "module_key": "revenue"
+ },
+ {
+  "key": "quote_sent",
+  "body": {
+   "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} is attached and is valid until {valid_until}. Reply or click accept to go ahead.",
+   "subject": "Your quote from {company}"
+  },
+  "kind": "email",
+  "title": "Quote sent",
+  "module_key": "revenue"
+ },
+ {
+  "key": "confirmed",
+  "body": {
+   "body": "Hello {name},\n\nYour order is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.",
+   "subject": "Your order is booked for {date}"
+  },
+  "kind": "email",
+  "title": "Booking confirmed",
+  "module_key": "scheduler"
+ },
+ {
+  "key": "no_show",
+  "body": {
+   "body": "Hello {name},\n\nWe had you booked for {time} today. Would you like to book another time?",
+   "subject": "We missed you today"
+  },
+  "kind": "email",
+  "title": "Missed booking",
+  "module_key": "scheduler"
+ },
+ {
+  "key": "recall",
+  "body": {
+   "body": "Dear {name},\n\nIt is time to book your next {service}. Book a time that suits you here: {link}\n\n{company}",
+   "subject": "Time to book your next {service}"
+  },
+  "kind": "email",
+  "title": "Time to book again",
+  "module_key": "scheduler"
+ },
+ {
+  "key": "reminder",
+  "body": {
+   "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}",
+   "subject": "Reminder: {service} on {date}"
+  },
+  "kind": "email",
+  "title": "Appointment reminder email",
+  "module_key": "scheduler"
+ },
+ {
+  "key": "reminder_24h",
+  "body": {
+   "body": "Reminder: your order with {company} is tomorrow at {time}. Reply C to confirm or R to rearrange."
+  },
+  "kind": "sms",
+  "title": "Reminder 24 hours before",
+  "module_key": "scheduler"
+ },
+ {
+  "key": "reminder_2h",
+  "body": {
+   "body": "See you at {time} today at {company}."
+  },
+  "kind": "sms",
+  "title": "Reminder 2 hours before",
+  "module_key": "scheduler"
+ },
+ {
+  "key": "trade_faq",
+  "body": {
+   "replies": [
+    "How soon can you start? It depends on access and permits. We give a date in the quote.",
+    "Do you need site access? Yes, for fieldwork. We plan it with the owner.",
+    "What does it cost? It depends on site size and methods. We quote after scoping.",
+    "Do you work with our engineers? Yes, we can agree scope with them directly."
+   ]
+  },
+  "kind": "canned",
+  "title": "Answers to common questions",
+  "module_key": "chat"
+ },
+ {
+  "key": "send_assay_qaqc",
+  "body": {
+   "body": "Hello {name},\n\nHere are the details of your assay qaqc with us:\n\nBatch: {f:batch}\nFailed: {f:failed}\nBlanks: {f:blanks}\nStandards: {f:standards}\nDuplicates: {f:duplicates}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+   "subject": "Your assay qaqc details from {company}"
+  },
+  "kind": "email",
+  "title": "Send: assay qaqc",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_drill_fluids_disposal",
+  "body": {
+   "body": "Hello {name},\n\nHere are the details of your drill cuttings and fluids disposal with us:\n\nSite: {f:site}\nWaste: {f:waste}\nCarrier: {f:carrier}\nTransfer note: {f:transfer_note}\nCollected on: {f:collected_on}\nTonnes: {f:tonnes}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+   "subject": "Your drill cuttings and fluids disposal details from {company}"
+  },
+  "kind": "email",
+  "title": "Send: drill cuttings and fluids disposal",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_drilling_subcontracts",
+  "body": {
+   "body": "Hello {name},\n\nHere are the details of your drilling and lab subcontracts with us:\n\nSubcontractor: {f:subcontractor}\nScope: {f:scope}\nRates agreed: {f:rates_agreed}\nSigned on: {f:signed_on}\nValue: {f:value}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+   "subject": "Your drilling and lab subcontracts details from {company}"
+  },
+  "kind": "email",
+  "title": "Send: drilling and lab subcontracts",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_exploration_permits",
+  "body": {
+   "body": "Hello {name},\n\nHere are the details of your exploration permits with us:\n\nPermit: {f:permit}\nAuthority: {f:authority}\nExpires on: {f:expires}\nLandholder access agreed: {f:land_access}\nArea hectares: {f:area_ha}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+   "subject": "Your exploration permits details from {company}"
+  },
+  "kind": "email",
+  "title": "Send: exploration permits",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_field_geologist_competence",
+  "body": {
+   "body": "Hello {name},\n\nHere are the details of your field geologist competence with us:\n\nGeologist: {f:geologist}\nCourse: {f:course}\nExpires on: {f:expires_on}\nPassed: {f:passed}\nHours: {f:hours}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+   "subject": "Your field geologist competence details from {company}"
+  },
+  "kind": "email",
+  "title": "Send: field geologist competence",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_geologist_registrations",
+  "body": {
+   "body": "Hello {name},\n\nHere are the details of your professional registrations with us:\n\nGeologist: {f:geologist}\nBody: {f:body}\nRenewal due: {f:renewal_due}\nCompetent person status: {f:competent_person}\nCPD hours logged: {f:cpd_hours}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+   "subject": "Your professional registrations details from {company}"
+  },
+  "kind": "email",
+  "title": "Send: professional registrations",
+  "module_key": "crm"
+ },
+ {
+  "key": "send_sample_chain_of_custody",
+  "body": {
+   "body": "Hello {name},\n\nHere are the details of your sample chain of custody with us:\n\nSample ID: {f:sample_id}\nLab: {f:lab}\nDispatched on: {f:dispatched_on}\nSamples: {f:samples}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+   "subject": "Your sample chain of custody details from {company}"
+  },
+  "kind": "email",
+  "title": "Send: sample chain of custody",
+  "module_key": "crm"
+ },
+ {
+  "key": "trade_welcome",
+  "body": {
+   "body": "Hello {name},\n\nFor developers, engineers and landowners planning to build, dig or extract. We investigate the ground and report in plain terms your designers can use.\n\nWhat you get with us:\n- Desk study first: Geological maps, records and history reviewed before fieldwork.\n- Targeted fieldwork: Boreholes, trial pits or sampling placed where they answer your questions.\n- Clear logs and report: Findings and their design implications set out clearly.\n- Advice for next steps: What further testing, if any, your designers need.\n\nReply any time if you have a question.\n\n{company}",
+   "subject": "Know what is under your site before you design the foundations"
+  },
+  "kind": "email",
+  "title": "Welcome, in your words",
+  "module_key": "crm"
+ }
+]
