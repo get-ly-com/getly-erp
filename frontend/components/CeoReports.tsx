@@ -127,7 +127,7 @@ export default function CeoReports({ base = '', title = 'Reports', initialRole =
         </p>
       )}
 
-      <Drawer open={!!open} title={(report && report.key === open?.key && report.param ? report.title : open?.title) || ''} subtitle={open?.question} onClose={() => setOpen(null)} width={880}
+      <Drawer open={!!open} title={(report && report.key === open?.key && (report.param || open?.title === open?.key) ? report.title : open?.title) || ''} subtitle={open?.question || (report as any)?.question} onClose={() => setOpen(null)} width={880}
         footer={report && report.rows.length > 0 ? <button type="button" className="btn ghost" onClick={saveCsv}>Download CSV</button> : undefined}>
         {reportError ? <ErrorNotice message={reportError} onRetry={() => open && show(open)} />
           : !report ? <SkeletonStats />
