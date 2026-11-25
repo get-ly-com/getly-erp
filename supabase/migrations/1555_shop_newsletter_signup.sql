@@ -1,3 +1,4 @@
+-- SUPERSEDED: do not apply. Replaced by supabase-migration-1574-cookie-consent-newsletter-safe.sql (security review 2026-11-25).
 -- Newsletter signup table for shop homepage sections (migration 1555)
 
 -- Table to store newsletter signups per shop/tenant

@@ -1,3 +1,4 @@
+-- SUPERSEDED: do not apply. Replaced by supabase-migration-1574-cookie-consent-newsletter-safe.sql (security review 2026-11-25).
 -- Migration 1546: Cookie Consent Management
 -- Tracks user consent for analytics and marketing pixels (GA4, GTM, Meta, TikTok)
 -- Author: Claude Haiku 4.5

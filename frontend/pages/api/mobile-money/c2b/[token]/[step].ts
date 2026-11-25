@@ -16,7 +16,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   const { token, step } = req.query;
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return res.status(405).json({ error: 'Use POST' }); }
   if (!validToken(token) || (step !== 'confirm' && step !== 'validate')) return res.status(404).json({ error: 'Not found' });
-  if (!callerAllowed(req)) return res.status(403).json({ error: 'Not allowed' });
+  if (!callerAllowed(req, 'mpesa')) return res.status(403).json({ error: 'Not allowed' });
   const body = typeof req.body === 'object' && req.body ? req.body : {};
   const p = parseC2B(body);
   const db = serviceClient();

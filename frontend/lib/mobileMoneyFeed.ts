@@ -31,9 +31,19 @@ export async function mmSrv<T = any>(db: SupabaseClient, name: string, params: R
 const TOKEN = /^[0-9a-f]{64}$/;
 export const validToken = (t: unknown): t is string => typeof t === 'string' && TOKEN.test(t);
 
-// Optional source allow-list, for the day Safaricom or MTN publish their ranges ("1.2.3.0/24,5.6.7.8")
-export function callerAllowed(req: NextApiRequest): boolean {
-  const list = (process.env.MOBILE_MONEY_CALLBACK_IPS || '').split(',').map((s) => s.trim()).filter(Boolean);
+// Source allow-list for callbacks ("1.2.3.0/24,5.6.7.8"; "*" switches the check off).
+// M-Pesa C2B callbacks are unsigned, so by default only Safaricom's callback ranges may post them
+// (196.201.212-214.0/24: widely documented by integrators, not published by Safaricom; override with
+// MPESA_CALLBACK_IPS if Safaricom moves). MoMo callbacks re-ask MTN for the real status, so they stay open
+// unless MOBILE_MONEY_CALLBACK_IPS is set. A refused callback loses no money: the payment still went
+// through, it just isn't matched automatically (security review 2026-11-25).
+const MPESA_DEFAULT = '196.201.212.0/24,196.201.213.0/24,196.201.214.0/24';
+export function callerAllowed(req: NextApiRequest, provider: 'mpesa' | 'momo' = 'momo'): boolean {
+  const raw = provider === 'mpesa'
+    ? (process.env.MPESA_CALLBACK_IPS || process.env.MOBILE_MONEY_CALLBACK_IPS || MPESA_DEFAULT)
+    : (process.env.MOBILE_MONEY_CALLBACK_IPS || '');
+  if (raw.trim() === '*') return true;
+  const list = raw.split(',').map((s) => s.trim()).filter(Boolean);
   if (!list.length) return true;
   const ip = clientIp(req).replace(/^::ffff:/, '');
   const toNum = (a: string) => a.split('.').reduce((n, p) => (n << 8) + (Number(p) & 255), 0) >>> 0;

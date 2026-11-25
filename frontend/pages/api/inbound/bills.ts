@@ -1,3 +1,4 @@
+import { assertPublic } from '@/lib/publicAddress';
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { timingSafeEqual } from 'crypto';
 import { fileInbound, serviceDb } from '@/lib/billRead';
@@ -55,6 +56,8 @@ function parse(body: any): { to: string[]; from: string; attachments: Att[] } {
 async function bytesOf(a: Att): Promise<Buffer | null> {
   if (a.content) return Buffer.from(a.content, 'base64');
   if (a.url && /^https:\/\//.test(a.url)) {
+    // Only public hosts: never let an attachment link reach internal addresses (security review 2026-11-25)
+    try { await assertPublic(new URL(a.url)); } catch { return null; }
     const headers: Record<string, string> = {};
     if (process.env.RESEND_API_KEY && /(^|\.)resend\.(com|dev)$/.test(new URL(a.url).hostname)) headers.Authorization = `Bearer ${process.env.RESEND_API_KEY}`;
     const r = await fetch(a.url, { headers, signal: AbortSignal.timeout(20000) }).catch(() => null);

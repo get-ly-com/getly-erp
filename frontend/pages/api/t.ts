@@ -50,7 +50,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   if (req.method === 'GET') {
     const key = String(req.query.k || '');
     if (!/^[A-Za-z0-9_-]{8,64}$/.test(key)) return res.status(400).send('// missing site key');
-    const origin = `https://${req.headers['x-forwarded-host'] || req.headers.host}`;
+    // Never build the script's address from a request header: a cached copy must not point anywhere else (security review 2026-11-25)
+    const origin = (process.env.APP_ORIGIN || 'https://app.get-ly.com').replace(/\/+$/, '');
     res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
     res.setHeader('Cache-Control', 'public, max-age=3600');
     return res.status(200).send(SCRIPT(key, origin));

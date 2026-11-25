@@ -80,7 +80,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   const countryRaw = String(req.query.country || '').trim().toUpperCase();
   const country = /^[A-Z]{2}$/.test(countryRaw) ? countryRaw : '';
   if (!SLUG.test(slug)) return res.status(400).json({ error: 'Unknown shop' });
-  if (await overLimit(req, res, 'shopaddr', 60, 60)) return;
+  if (await overLimit(req, res, 'shopaddr', 30, 60)) return;
+  // Also a daily cap per address, so one caller can't burn a shop's Places quota
+  if (await overLimit(req, res, 'shopaddr-day', 400, 86400)) return;
   let ctx;
   try { ctx = await contextFor(slug); } catch { return res.status(200).json({ on: false, items: [] }); }
   if (ctx.provider === 'off') return res.status(200).json({ on: false, items: [] });
