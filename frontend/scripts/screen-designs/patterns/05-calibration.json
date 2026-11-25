@@ -1,0 +1,95 @@
+{
+  "id": 5,
+  "slug": "calibration",
+  "name": "Calibration",
+  "references": [
+    {
+      "app": "Stripe",
+      "mobbin_url": "https://mobbin.com/screens/3b7adccc-a527-4c37-b52f-5cd5ff9d7bea",
+      "idea": "Threshold set as a trigger value with a frequency selector: tolerance and cycle are captured in one short form"
+    },
+    {
+      "app": "Plane",
+      "mobbin_url": "https://mobbin.com/screens/d18d5652-5486-4b57-a4be-e3441169470e",
+      "idea": "Cycle panel with date range, a Yet-to-start pill and a progress breakdown on the right"
+    },
+    {
+      "app": "Plane",
+      "mobbin_url": "https://mobbin.com/screens/0a108358-c1d9-4945-8830-641504f45c2d",
+      "idea": "Ring percent beside the cycle name and a trailing/ahead line so lateness is obvious"
+    }
+  ],
+  "triggers": {
+    "nameWords": [
+      "calibration",
+      "calibrate",
+      "verification",
+      "scale check",
+      "thermometer check",
+      "probe check",
+      "gauge check",
+      "weights check",
+      "torque check",
+      "meter check",
+      "instrument check",
+      "test equipment"
+    ],
+    "fieldHints": [
+      "error|deviation|offset|drift",
+      "tolerance|accuracy|±",
+      "calibrated|calibration date",
+      "next due|due date|interval",
+      "certificate|cert no|standard"
+    ]
+  },
+  "list": {
+    "view": "wallet",
+    "groupBy": "none",
+    "sort": "expiry"
+  },
+  "summary": [
+    {
+      "label": "Due in 30 days",
+      "calc": "expiring_30"
+    },
+    {
+      "label": "Overdue",
+      "calc": "expired"
+    },
+    {
+      "label": "In calibration",
+      "calc": "valid"
+    },
+    {
+      "label": "Out of tolerance",
+      "calc": "failed"
+    }
+  ],
+  "detail": {
+    "blocks": [
+      "properties_row",
+      "expiry_ring",
+      "metric_tiles",
+      "facts",
+      "notes",
+      "photos",
+      "signatures",
+      "history"
+    ]
+  },
+  "form": {
+    "style": "sections",
+    "first": "measure"
+  },
+  "stages": [
+    "Due",
+    "Calibrated",
+    "Verified"
+  ],
+  "copy": {
+    "primaryVerb": "Log calibration",
+    "emptyTitle": "No calibrations recorded",
+    "emptyLine": "Record the error found and the next due date; each instrument then counts down to its next check.",
+    "nextUp": "Calibration is due: check this instrument before it is used again."
+  }
+}

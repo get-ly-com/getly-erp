@@ -1,0 +1,91 @@
+{
+  "id": 18,
+  "slug": "near-miss",
+  "name": "Near miss / safety observation",
+  "references": [
+    {
+      "app": "Jira",
+      "mobbin_url": "https://mobbin.com/screens/fd1ae7e1-e8e7-4f55-beba-635b8ca02e42?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp",
+      "idea": "'Submit a form, track requests' - a short intake form on one side, a tracked list on the other"
+    },
+    {
+      "app": "Jira",
+      "mobbin_url": "https://mobbin.com/screens/f19dd390-f093-459e-b969-53aff80b390a?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp",
+      "idea": "Reusable intake forms as cards anyone can fill - reporting is quick and low-friction"
+    },
+    {
+      "app": "incident.io",
+      "mobbin_url": "https://mobbin.com/screens/f0f12826-61d2-4dd0-a57e-c84f3db62f88?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp",
+      "idea": "Reported event as the first entry of a time-stamped activity feed with who reported it"
+    }
+  ],
+  "triggers": {
+    "nameWords": [
+      "near miss",
+      "near misses",
+      "near-miss",
+      "safety observation",
+      "observations",
+      "unsafe act",
+      "unsafe condition",
+      "hazard report",
+      "good catch",
+      "stop card"
+    ],
+    "fieldHints": [
+      "near miss|unsafe",
+      "location|area",
+      "potential|could have",
+      "action taken|immediate action"
+    ]
+  },
+  "list": {
+    "view": "cards",
+    "groupBy": "week",
+    "sort": "newest"
+  },
+  "summary": [
+    {
+      "label": "This week",
+      "calc": "this_week"
+    },
+    {
+      "label": "Open actions",
+      "calc": "open"
+    },
+    {
+      "label": "High potential",
+      "calc": "by_severity_high"
+    },
+    {
+      "label": "Closed this month",
+      "calc": "done_month"
+    }
+  ],
+  "detail": {
+    "blocks": [
+      "properties_row",
+      "photos",
+      "facts",
+      "notes",
+      "checklist",
+      "signatures",
+      "history"
+    ]
+  },
+  "form": {
+    "style": "single",
+    "first": "when"
+  },
+  "stages": [
+    "Reported",
+    "Actioned",
+    "Closed"
+  ],
+  "copy": {
+    "primaryVerb": "Report near miss",
+    "emptyTitle": "No near misses reported",
+    "emptyLine": "Thirty seconds to log what nearly happened - it is how accidents get prevented.",
+    "nextUp": "Action needed - fix the hazard and close the observation"
+  }
+}

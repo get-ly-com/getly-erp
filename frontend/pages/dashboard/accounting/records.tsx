@@ -2,7 +2,6 @@ import { FormEvent, useEffect, useMemo, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
 import { DrawerHero, DrawerSection, FilterPills, PageHead, rowOpener } from '@/components/AccountingKit';
 import ErrorNotice from '@/components/ErrorNotice';
-import Stat from '@/components/ui/Stat';
 import x from '@/styles/industryScreens.module.css';
 import AppShell from '@/components/AppShell';
 import Drawer from '@/components/Drawer';
@@ -17,6 +16,9 @@ import { DoorPanel, FamilyPanel, NestingPanel, SharePanel, SupplierFeed } from '
 import { getSupabase } from '@/lib/supabase';
 import useSubmit from '@/lib/useSubmit';
 import { confirmDialog } from '@/components/ConfirmDialog';
+import { fullDesign } from '@/lib/screenPatterns';
+import type { PView } from '@/lib/screenPatterns';
+import { PatternBlocks, PatternForm, PatternList, SummaryStrip, VIEW_LABEL, patternCss as pc } from '@/components/records/PatternViews';
 
 // Industry records: the checklists, logs and signed records each industry pack declares
 // (HACCP checks, care plans, GMP batch records, meter readings, crate movements, damage photos...).
@@ -74,6 +76,12 @@ function RecordsApp() {
   }, [type]);
 
   const rt: RecType | undefined = useMemo(() => (start?.types || []).find((t: RecType) => t.code === type), [start, type]);
+  // Each screen gets one of 50 patterns (lib/screenPatterns.ts): its own list view, summary, form and record layout.
+  const design = useMemo(() => (rt ? fullDesign(rt as any) : null), [rt]);
+  const [view, setView] = useState<PView>('table');
+  const [step, setStep] = useState(0);
+  useEffect(() => { if (design) setView(design.pattern.list.view); }, [design]);
+  const views: PView[] = design ? Array.from(new Set<PView>([design.pattern.list.view, ...(design.dateKey && design.pattern.list.view !== 'calendar' ? ['calendar' as PView] : []), 'table'])) : ['table'];
 
   const load = async () => {
     if (!type) return;
@@ -131,20 +139,12 @@ function RecordsApp() {
       <AccountingNav />
       <PageHead title={rt?.name || 'Industry records'} line={rt ? `${rt.pack_name}. ${rt.sign ? 'Signing a record locks it; every change is kept in its history.' : 'Every change is kept in its history.'}` : 'Checklists, logs and signed records for your industry.'}>
         {canEdit && rt?.code === 'supplier_rate' && <button onClick={() => setFeeding(true)}>Supplier feed</button>}
-        {canEdit && rt?.code === 'supplier_rate' && <button onClick={() => setFeeding(true)}>Supplier feed</button>}
         {canEdit && rt && <button onClick={() => setImporting(true)}>Import CSV</button>}
-        {canEdit && rt && <button className="primary" onClick={() => setEditing({ status: 'open', data: {} })}>New {rt.name.toLowerCase()}</button>}
+        {canEdit && rt && <button className="primary" onClick={() => { setStep(0); setEditing({ status: 'open', data: {} }); }}>{design?.pattern.copy.primaryVerb || `New ${rt.name.toLowerCase()}`}</button>}
       </PageHead>
       {error && <ErrorNotice title="Records didn’t load" message={error} onRetry={() => { setError(''); if (start) load(); else boot(); }} />}
 
-      {rt && rows && rows.length > 0 && (
-        <section className={x.attention} aria-label="What needs attention">
-          <Stat label="Past due" value={lateCount} tone={lateCount ? 'bad' : 'good'} note={lateCount ? 'Open past their due date' : 'Nothing overdue'} />
-          <Stat label="Open" value={openCount} note="Still to finish" />
-          {failedCount > 0 && <Stat label="Failed" value={failedCount} tone="bad" note="Need follow-up" />}
-          {rt.sign && <Stat label="Done, not signed" value={unsigned} tone={unsigned ? 'warn' : undefined} note={unsigned ? 'Sign to lock them' : 'All signed'} />}
-        </section>
-      )}
+      {rt && design && rows && rows.length > 0 && <div className={pc.p}><SummaryStrip rows={rows} d={design} rt={rt as any} /></div>}
 
       {(start?.types || []).length > 1 && (
         <label className="field" style={{ maxWidth: 360 }}>Record type
@@ -172,36 +172,28 @@ function RecordsApp() {
         <FilterPills<Status> value={status} onChange={setStatus} label="Show"
           options={(['all', 'late', 'open', 'done', 'failed', 'cancelled'] as Status[]).filter((id) => id !== 'late' || lateCount > 0).map((id) => ({ id, label: id === 'all' ? 'All' : id === 'late' ? 'Past due' : STATUS[id], count: id === 'all' ? rows?.length : id === 'late' ? lateCount : (rows || []).filter((r) => r.status === id).length }))} />
         <span className="sr-only" role="status" aria-live="polite">{rows ? `${shown.length} ${shown.length === 1 ? 'record' : 'records'} shown` : ''}</span>
+        {design && views.length > 1 && (
+          <div className={pc.seg} role="group" aria-label="View" style={{ marginLeft: 'auto' }}>
+            {views.map((v) => <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)}>{VIEW_LABEL[v]}</button>)}
+          </div>)}
       </div>
 
       {!rows || !rt ? (error ? null : <SkeletonTable rows={5} columns={5} />) : shown.length === 0 ? (
-        <div className="card"><EmptyState compact icon="docs" title={filtered ? 'No records match' : `No ${rt.name.toLowerCase()} records yet`}
-          line={filtered ? 'Nothing matches this search or filter.' : 'Add the first one, or import a CSV.'}
-          action={filtered ? { label: 'Clear filters', onClick: clearFilters } : canEdit ? { label: `New ${rt.name.toLowerCase()}`, onClick: () => setEditing({ status: 'open', data: {} }) } : undefined} /></div>
-      ) : (
-        <div className="card table-wrap">
-          <table>
-            <thead><tr><th>No.</th>{rt.link !== 'none' && <th>{rt.link === 'item' ? 'Item' : 'Customer'}</th>}
-              {rt.fields.slice(0, 3).map((f, i) => <th key={f.key} className={i ? x.lowValue : undefined}>{f.label}</th>)}{rt.delta && <th className="num">{rt.delta.label}</th>}<th>Status</th><th className={x.lowValue}>Due</th></tr></thead>
-            <tbody>{shown.map((r) => (
-              <tr key={r.id} {...rowOpener(() => setOpenId(r.id))} aria-label={`Open ${rt.name.toLowerCase()} ${r.number}`}>
-                <td><strong>{r.number}</strong>{r.locked && <span className="badge success" style={{ marginLeft: 6 }}>Signed</span>}</td>
-                {rt.link !== 'none' && <td>{rt.link === 'item' ? (r.item || '—') : (r.customer || '—')}</td>}
-                {rt.fields.slice(0, 3).map((f, i) => <td key={f.key} className={`wrap ${i ? x.lowValue : ''}`}>{show(f, r.data?.[f.key])}</td>)}
-                {rt.delta && <td className="num">{r.data?._usage ?? '—'}</td>}
-                <td><span className={`badge ${r.status === 'done' ? 'success' : r.status === 'failed' || isLate(r) ? 'danger' : ''}`}>{isLate(r) ? 'Past due' : STATUS[r.status]}</span></td>
-                <td className={`small ${x.lowValue}`}>{r.due_on ? <span className={isLate(r) ? x.due : undefined}>{formatDate(r.due_on)}</span> : <span className="muted">Added {formatDate(r.created_at)}</span>}</td>
-              </tr>
-            ))}</tbody>
-          </table>
-        </div>
-      )}
+        <div className="card"><EmptyState compact icon="docs" title={filtered ? 'No records match' : design?.pattern.copy.emptyTitle || `No ${rt.name.toLowerCase()} records yet`}
+          line={filtered ? 'Nothing matches this search or filter.' : `${design?.pattern.copy.emptyLine || 'Add the first one'} You can also import a CSV.`}
+          action={filtered ? { label: 'Clear filters', onClick: clearFilters } : canEdit ? { label: design?.pattern.copy.primaryVerb || `New ${rt.name.toLowerCase()}`, onClick: () => setEditing({ status: 'open', data: {} }) } : undefined} /></div>
+      ) : design ? (
+        <div className={pc.p}><PatternList view={view} rows={shown} rt={rt as any} d={design} onOpen={setOpenId} /></div>
+      ) : null}
 
       {editing && rt && (
         <Modal title={editing.id ? `Edit ${rt.name.toLowerCase()} ${editing.number}` : `New ${rt.name.toLowerCase()}`} onClose={() => setEditing(null)}>
           <form className="stack" onSubmit={save}>
+            {design ? (
+              <PatternForm rt={rt as any} d={design} data={editing.data || {}} step={step} setStep={setStep}
+                onSet={(k, val) => setEditing((e: any) => ({ ...e, data: { ...e.data, [k]: val } }))}>
             {rt.link === 'customer' && (
-              <label className="field">Customer
+              <label className="field" style={{ gridColumn: '1 / -1' }}>Customer
                 <select required value={editing.customer_id || ''} onChange={(e) => setEditing({ ...editing, customer_id: e.target.value })}>
                   <option value="">Choose…</option>
                   {start.customers.map((c: any) => <option key={c.id} value={c.id}>{c.name}{c.phone ? ` · ${c.phone}` : ''}</option>)}
@@ -210,7 +202,7 @@ function RecordsApp() {
               </label>
             )}
             {rt.link === 'item' && (
-              <label className="field">Item
+              <label className="field" style={{ gridColumn: '1 / -1' }}>Item
                 <select required value={editing.item_id || ''} onChange={(e) => setEditing({ ...editing, item_id: e.target.value })}>
                   <option value="">Choose…</option>
                   {start.items.map((i: any) => <option key={i.id} value={i.id}>{i.name}{i.sku ? ` · ${i.sku}` : ''}</option>)}
@@ -218,28 +210,16 @@ function RecordsApp() {
                 {start.items.length === 0 && <span className="muted small">Add the item first under Inventory.</span>}
               </label>
             )}
-            {rt.fields.map((f) => {
-              const v = editing.data?.[f.key];
-              const set = (val: any) => setEditing({ ...editing, data: { ...editing.data, [f.key]: val } });
-              if (f.type === 'check') return <label key={f.key} className="check"><input type="checkbox" checked={!!v} onChange={(e) => set(e.target.checked)} /> {f.label}</label>;
-              return (
-                <label key={f.key} className="field">{f.label}{f.required ? <span aria-hidden="true"> *</span> : ' (optional)'}
-                  {f.type === 'longtext' ? <textarea rows={4} required={f.required} value={v ?? ''} onChange={(e) => set(e.target.value)} />
-                    : f.type === 'select' ? (
-                      <select required={f.required} value={v ?? ''} onChange={(e) => set(e.target.value)}>
-                        <option value="">Choose…</option>{(f.options || []).map((o) => <option key={o} value={o}>{o}</option>)}
-                      </select>)
-                    : <input type={f.type === 'number' ? 'number' : f.type === 'date' ? 'date' : f.type === 'datetime' ? 'datetime-local' : 'text'} step={f.type === 'number' ? 'any' : undefined}
-                        required={f.required} value={f.type === 'datetime' && v ? String(v).slice(0, 16).replace(' ', 'T') : v ?? ''} onChange={(e) => set(f.type === 'number' && e.target.value !== '' ? Number(e.target.value) : e.target.value)} />}
-                </label>
-              );
-            })}
+              </PatternForm>
+            ) : null}
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12 }}>
             <label className="field">Due or review date (optional)<input type="date" value={editing.due_on || ''} onChange={(e) => setEditing({ ...editing, due_on: e.target.value })} /></label>
             <label className="field">Status
               <select value={editing.status} onChange={(e) => setEditing({ ...editing, status: e.target.value })}>
                 {Object.entries(STATUS).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
               </select>
             </label>
+            </div>
             <div className="actions"><button type="button" onClick={() => setEditing(null)}>Cancel</button><button className="primary" disabled={busy}>{busy ? 'Saving…' : 'Save'}</button></div>
           </form>
         </Modal>
@@ -248,14 +228,14 @@ function RecordsApp() {
       {feeding && <SupplierFeed onClose={() => setFeeding(false)} onDone={load} />}
       {importing && rt && <ImportCsv rt={rt} onClose={() => setImporting(false)} onDone={() => { setImporting(false); load(); }} />}
 
-      <RecordDrawer record={open} rt={rt} canEdit={canEdit} busy={busy} onClose={() => setOpenId(null)} onChanged={load}
-        onEdit={() => { setEditing({ ...open }); setOpenId(null); }} onSign={sign} />
+      <RecordDrawer record={open} rt={rt} design={design} peers={rows || []} canEdit={canEdit} busy={busy} onClose={() => setOpenId(null)} onChanged={load}
+        onEdit={() => { setStep(0); setEditing({ ...open }); setOpenId(null); }} onSign={sign} />
     </div>
   );
 }
 
-function RecordDrawer({ record, rt, canEdit, busy, onClose, onChanged, onEdit, onSign }: {
-  record: any | null; rt?: RecType; canEdit: boolean; busy: boolean; onClose: () => void; onChanged: () => void; onEdit: () => void; onSign: (meaning: string) => void;
+function RecordDrawer({ record, rt, design, peers, canEdit, busy, onClose, onChanged, onEdit, onSign }: {
+  record: any | null; rt?: RecType; design: ReturnType<typeof fullDesign> | null; peers: any[]; canEdit: boolean; busy: boolean; onClose: () => void; onChanged: () => void; onEdit: () => void; onSign: (meaning: string) => void;
 }) {
   const [history, setHistory] = useState<any[] | null>(null);
   const [historyError, setHistoryError] = useState('');
@@ -317,7 +297,7 @@ function RecordDrawer({ record, rt, canEdit, busy, onClose, onChanged, onEdit, o
     : record.status === 'failed' ? { tone: 'danger', text: 'Marked failed. Record the follow-up, or add a new record once it is fixed.' }
     : rt.sign && record.status === 'done' && !record.locked ? { tone: 'warn', text: 'Done but not signed. Sign it to lock it.' }
     : record.locked ? { tone: 'good', text: 'Signed and locked. To correct it, add a new record.' }
-    : record.status === 'open' ? { tone: '', text: record.due_on ? `Due ${formatDate(record.due_on)}.` : 'Open. Set a due date so it shows up when late.' }
+    : record.status === 'open' ? { tone: '', text: `${design?.pattern.copy.nextUp ? design.pattern.copy.nextUp + ' ' : ''}${record.due_on ? `Due ${formatDate(record.due_on)}.` : 'Set a due date so it shows up when late.'}` }
     : null;
 
   return (
@@ -346,14 +326,8 @@ function RecordDrawer({ record, rt, canEdit, busy, onClose, onChanged, onEdit, o
 
           {next && <p className={`${x.callout} ${next.tone ? x[next.tone] : ''}`} role="note">{next.text}</p>}
 
-          <DrawerSection title="Details">
-            <dl className={x.facts}>
-              {rt.fields.map((f) => (
-                <div key={f.key}><dt>{f.label}</dt>
-                  <dd className={f.type === 'number' ? x.num : undefined} style={{ whiteSpace: f.type === 'longtext' ? 'pre-wrap' : undefined }}>{show(f, record.data?.[f.key])}</dd></div>))}
-              {rt.delta && <div><dt>{rt.delta.label}</dt><dd className={x.num}>{record.data?._usage ?? 'First reading'}{record.data?._previous != null && <span className="muted"> (last reading {record.data._previous})</span>}</dd></div>}
-            </dl>
-          </DrawerSection>
+          {design ? <PatternBlocks r={record} rt={rt as any} d={design} peers={peers} /> : null}
+          {rt.delta && <p className="small muted" style={{ margin: 0 }}>{rt.delta.label}: <strong>{record.data?._usage ?? 'First reading'}</strong>{record.data?._previous != null && <> (last reading {record.data._previous})</>}</p>}
 
           {record.signatures?.length > 0 && (
             <DrawerSection title="Signatures">
