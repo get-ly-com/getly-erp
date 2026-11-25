@@ -1,4 +1,4 @@
-import { createHmac, createPrivateKey, createSign, randomBytes } from 'crypto';
+import { createHmac, createPrivateKey, createSign, randomBytes, timingSafeEqual } from 'crypto';
 import { publicUrl } from '@/lib/publicAddress';
 import { RouteError } from '@/lib/serverDb';
 import { EXTRA_ADAPTERS } from '@/lib/payExtra';
@@ -295,7 +295,10 @@ function jwtSign(secret: string, payload: Record<string, unknown>) {
 // Only trust an answer whose signature checks out against the merchant secret
 function jwtRead(secret: string, token: string) {
   const [head, body, sig] = String(token || '').split('.');
-  if (!head || !body || !sig || b64url(createHmac('sha256', secret).update(`${head}.${body}`).digest()) !== sig) throw new RouteError('2C2P sent an answer that could not be verified', 502);
+  const want = Buffer.from(b64url(createHmac('sha256', secret).update(`${head}.${body}`).digest()));
+  const got = Buffer.from(String(sig || ''));
+  // Timing-safe: a plain !== leaks how much of the signature matched
+  if (!head || !body || !sig || want.length !== got.length || !timingSafeEqual(want, got)) throw new RouteError('2C2P sent an answer that could not be verified', 502);
   return JSON.parse(Buffer.from(body.replace(/-/g, '+').replace(/_/g, '/'), 'base64').toString('utf8'));
 }
 

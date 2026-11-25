@@ -1,81 +1,45 @@
-import { NextApiRequest, NextApiResponse } from 'next';
+import type { NextApiRequest, NextApiResponse } from 'next';
 import { createClient } from '@supabase/supabase-js';
+import { overLimit } from '@/lib/serverDb';
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
-const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
-const resendKey = process.env.RESEND_KEY || '';
+// POST /api/shop/newsletter-signup { email, name?, tenantId }
+// Public (shoppers are not signed in), so it does as little as possible with as little power as possible:
+//   * rate limited per caller address, shared across servers
+//   * the public key only, never the service-role key; marketing.newsletter_signup checks the shop itself
+//   * no email is sent from here: welcome emails go through the shop's own sending setup, so this route
+//     can't be used to send Get-ly-branded mail to any address (security review 2026-11-25)
 
-export default async function handler(
-  req: NextApiRequest,
-  res: NextApiResponse
-) {
-  if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'Method not allowed' });
-  }
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
 
-  const { email, name, tenantId } = req.body;
+export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+  res.setHeader('Cache-Control', 'no-store');
+  if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return res.status(405).json({ error: 'Method not allowed' }); }
+  if (await overLimit(req, res, 'newsletter-signup', 5, 60)) return;
 
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return res.status(400).json({ error: 'Invalid email address' });
-  }
+  const body = typeof req.body === 'string' ? (() => { try { return JSON.parse(req.body); } catch { return {}; } })() : (req.body || {});
+  const email = String(body.email || '').trim().toLowerCase();
+  const name = body.name ? String(body.name).trim().slice(0, 120) : null;
+  const tenant = String(body.tenantId || req.headers['x-tenant-id'] || '').trim();
+
+  if (!EMAIL.test(email) || email.length > 254) return res.status(400).json({ error: 'Invalid email address' });
+  if (!UUID.test(tenant)) return res.status(400).json({ error: 'Missing shop' });
+
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
+  if (!url || !key) return res.status(503).json({ error: 'Sign-ups aren’t switched on yet' });
 
   try {
-    // Get tenant from request (from shop cookie or header)
-    // For now, we'll extract from query or body - in production, verify auth
-    const tenant = tenantId || req.headers['x-tenant-id'] as string;
-
-    if (!tenant) {
-      return res.status(400).json({ error: 'Missing tenant ID' });
+    const db = createClient(url, key, { auth: { persistSession: false } });
+    const { data, error } = await db.schema('marketing').rpc('newsletter_signup', { p_tenant_id: tenant, p_email: email, p_name: name });
+    if (error) {
+      console.error('Newsletter signup RPC error:', error.code, error.message);
+      return res.status(error.code === 'PGRST202' ? 503 : 400).json({ error: error.code === 'PGRST202' ? 'Sign-ups aren’t switched on yet' : 'That didn’t work. Please try again.' });
     }
-
-    const supabase = createClient(supabaseUrl, supabaseKey);
-
-    // Call the newsletter signup RPC
-    const { data, error: rpcError } = await supabase
-      .rpc('newsletter_signup', {
-        p_tenant_id: tenant,
-        p_email: email.toLowerCase(),
-        p_name: name || null
-      });
-
-    if (rpcError) {
-      console.error('RPC error:', rpcError);
-      return res.status(400).json({ error: rpcError.message });
-    }
-
-    if (data?.error) {
-      return res.status(400).json({ error: data.error });
-    }
-
-    // Send welcome email via Resend
-    if (resendKey) {
-      try {
-        await fetch('https://api.resend.com/emails', {
-          method: 'POST',
-          headers: {
-            'Authorization': `Bearer ${resendKey}`,
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            from: 'noreply@get-ly.com',
-            to: email,
-            subject: 'Welcome to our newsletter',
-            html: `
-              <h2>Welcome!</h2>
-              <p>Thanks for joining our list. We'll keep you updated with news about new products and exclusive offers.</p>
-              <p>Best regards,<br>The team</p>
-            `
-          })
-        }).catch(err => console.error('Resend error:', err));
-      } catch (err) {
-        console.error('Email sending failed:', err);
-        // Don't fail the signup if email fails
-      }
-    }
-
-    return res.status(200).json(data);
-  } catch (error) {
-    console.error('Newsletter signup error:', error);
-    return res.status(500).json({ error: 'Internal server error' });
+    if ((data as any)?.error) return res.status(400).json({ error: String((data as any).error).slice(0, 200) });
+    return res.status(200).json({ success: true });
+  } catch (err) {
+    console.error('Newsletter signup error:', err);
+    return res.status(500).json({ error: 'Something went wrong. Please try again.' });
   }
 }

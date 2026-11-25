@@ -1,6 +1,6 @@
 import { usageLimitMessage, aiKey } from '@/lib/claude';
 import type { NextApiRequest, NextApiResponse } from 'next';
-import { RouteError, limit, sendError, subOf, tokenOf, userClient } from '@/lib/serverDb';
+import { RouteError, limit, limitShared, sendError, subOf, tokenOf, userClient } from '@/lib/serverDb';
 
 // POST /api/onboarding/research { website, name?, hints?, competitors?: string[] }
 //   -> { profile, competitors, edge, sources, searches }
@@ -78,6 +78,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const { data: who } = await userClient(token).auth.getUser(token);
     if (!who?.user) throw new RouteError('Sign in first', 401);
     limit(`onboard-research:${subOf(token)}`, 3);
+    // Runs on Get-ly's own Claude key: cap each person per day and everyone together per day, across all servers
+    await limitShared(`onboard-research-day:${subOf(token)}`, 5, 86400);
+    await limitShared('onboard-research-all', 300, 86400);
 
     const site = domainOf(String(req.body?.website || ''));
     if (!site || !site.includes('.')) throw new RouteError('Enter your website, like acme.com', 400);

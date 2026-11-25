@@ -41,8 +41,10 @@ CREATE INDEX IF NOT EXISTS idx_cookie_consents_expires_at ON marketing.cookie_co
 -- GRANT PERMISSIONS
 -- ============================================================================
 
-GRANT SELECT, INSERT, UPDATE ON marketing.cookie_consents TO authenticated;
-GRANT SELECT, INSERT, UPDATE ON marketing.cookie_consents TO anon;
+-- No direct table access: visitors' IPs and emails are personal data. Reads and writes go only through
+-- the SECURITY DEFINER functions below (security review 2026-11-25).
+ALTER TABLE marketing.cookie_consents ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON marketing.cookie_consents FROM anon, authenticated;
 
 -- ============================================================================
 -- RPC: SET_COOKIE_CONSENT
