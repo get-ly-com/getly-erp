@@ -122,7 +122,7 @@ export function CookieConsent() {
   const loadTikTokPixel = () => {
     if ((window as any).ttq) return; // Already loaded
 
-    (window as any).ttq = window.ttq || [];
+    (window as any).ttq = (window as any).ttq || [];
     (window as any).ttq.track('PageView');
 
     const script = document.createElement('script');

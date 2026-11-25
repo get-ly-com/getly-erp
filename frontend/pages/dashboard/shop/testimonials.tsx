@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Testimonial } from '@/components/ShopSections';
+// Shape of one testimonial on the shop home page
+type Testimonial = { text: string; author: string; role?: string; photo_url?: string; stars?: number };
 
 /**
  * Shop Testimonials Admin Page
@@ -385,7 +386,7 @@ const styles = {
     width: '50px',
     height: '50px',
     borderRadius: '50%',
-    objectFit: 'cover'
+    objectFit: 'cover' as const
   },
   role: {
     fontSize: '0.9rem',

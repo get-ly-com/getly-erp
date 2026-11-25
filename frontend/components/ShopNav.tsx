@@ -7,6 +7,8 @@ import s from '@/styles/shop.module.css';
 export const SECTIONS = [
   { name: 'Overview', path: '/dashboard/shop' },
   { name: 'Register', path: '/dashboard/shop/register' },
+  { name: 'Till setup by industry', path: '/dashboard/shop/pos-industry' },
+  { name: 'Tickets and rentals', path: '/dashboard/shop/tickets' },
   { name: 'Orders', path: '/dashboard/shop/orders' },
   { name: 'Returns', path: '/dashboard/shop/returns' },
   { name: 'Customers', path: '/dashboard/shop/customers' },
@@ -140,6 +142,20 @@ export function fbrBlock(fbr: any, cur: string) {
     <p><small>Verify this invoice on FBR’s Tax Asaan app${fbr.environment === 'sandbox' ? ' · FBR sandbox (test)' : ''}</small></p></div>`;
 }
 
+// Industry details kept with a till sale (ticket, rental, warranty, serials, gift note, receipt note)
+function extraBlock(x: any) {
+  if (!x) return '';
+  const date = (v: string) => { try { return new Date(v).toLocaleDateString(); } catch { return v; } };
+  const rows: string[] = [];
+  if (x.ticket) rows.push(`<p style="margin-top:10px;font-size:15px"><strong>Ticket ${esc(x.ticket)}</strong>${x.pickup_on ? ` · ready by ${esc(date(x.pickup_on))}` : ''}</p>`);
+  if (x.rental_return_on) rows.push(`<p style="margin-top:6px"><strong>Due back ${esc(date(x.rental_return_on))}</strong></p>`);
+  if (Number(x.warranty_months) > 0) rows.push(`<p style="margin-top:6px">Warranty: ${esc(x.warranty_months)} months</p>`);
+  if (Array.isArray(x.serials) && x.serials.length) rows.push(`<p style="margin-top:6px"><small>${x.serials.map((v: any) => `${esc(v.item || '')} ${esc(v.serial)}`).join('<br>')}</small></p>`);
+  if (x.gift_note) rows.push(`<p style="margin-top:10px;font-style:italic">${esc(x.gift_note)}</p>`);
+  if (x.receipt_note) rows.push(`<p style="margin-top:10px"><small>${esc(x.receipt_note)}</small></p>`);
+  return rows.join('');
+}
+
 export function printReceipt(detail: any) {
   const o = detail.order;
   const cur = o.currency;
@@ -166,6 +182,7 @@ export function printReceipt(detail: any) {
     </table>
     ${o.points_earned > 0 ? `<p style="margin-top:10px">${esc(o.customer_name)} earned ${esc(o.points_earned)} points</p>` : ''}
     ${fbrBlock(detail.fbr, cur)}
+    ${extraBlock(detail.extra)}
     <p style="margin-top:14px">Thank you</p></body></html>`;
   const win = window.open('', '_blank', 'width=380,height=640');
   if (!win) return false;

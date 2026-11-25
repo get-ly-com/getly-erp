@@ -19,6 +19,8 @@ import { ScaleSettings, parseScaleBarcode, samePlu, weighedLine } from '@/lib/sc
 import { getSupabase } from '@/lib/supabase';
 import { QueuedSale, cacheRegister, cachedRegister, dropSale, flushSales, isNetworkError, newSaleId, queueSale, queuedSales } from '@/lib/offlineSales';
 import useSubmit from '@/lib/useSubmit';
+import { pushMessages } from '@/lib/msgClient';
+import { PosFeature, PosProfile, addDays, findFeature, parseFeatures } from '@/lib/posIndustry';
 import core from '@/styles/core.module.css';
 import s from '@/styles/shop.module.css';
 import Segmented from '@/components/ui/Segmented';
@@ -67,6 +69,11 @@ function RegisterApp() {
   const [choosing, setChoosing] = useState<Item | null>(null);
   const searchBox = useRef<HTMLInputElement>(null);
   const { busy, run } = useSubmit();
+  // Industry profile (Shop → Till setup by industry): which extra checks and details this till asks for
+  const [profile, setProfile] = useState<PosProfile | null>(null);
+  const [extra, setExtra] = useState<Extra>(emptyExtra);
+  useEffect(() => { rpc<PosProfile>('commerce', 'pos_profile_get').then(setProfile).catch(() => setProfile(null)); }, []);
+  const feats = useMemo(() => parseFeatures(profile?.features), [profile]);
 
   const [waiting, setWaiting] = useState<QueuedSale[]>([]);
   const [cardOn, setCardOn] = useState<{ provider: string; mode: string } | null>(null);
@@ -236,7 +243,9 @@ function RegisterApp() {
   const cdLines = cart.filter((l) => drugs.get(l.item.id)?.controlled);
   const pharmacyProblem = rxLines.length === 0 ? '' : !pharmacy?.level || pharmacy.level === 'read'
     ? 'Prescription medicines can only be sold by pharmacy staff' : !customer ? 'Choose the customer for the prescription' : !rxId ? 'Choose the prescription' : '';
-  const ready = cart.length > 0 && !pointsProblem && short === 0 && !pharmacyProblem;
+  const ageRule = findFeature(feats, 'age_check');
+  const ageProblem = ageRule && cart.length > 0 && !extra.ageChecked ? `Check the customer’s ID: they must be ${ageRule.minAge} or older` : '';
+  const ready = cart.length > 0 && !pointsProblem && short === 0 && !pharmacyProblem && !ageProblem;
 
   const applyAll = () => {
     const pct = Math.min(100, Math.max(0, Number(allPct) || 0));
@@ -252,6 +261,7 @@ function RegisterApp() {
 
   const reset = () => {
     setCart([]); setCustomer(null); setRedeem(''); setRxId(''); setTendered(''); setCardPart(''); setMode('cash'); setProblem(''); setAllPct(''); setGift(null);
+    setExtra(emptyExtra);
   };
 
   const posCharge = async (body: Record<string, unknown>) => {
@@ -294,6 +304,7 @@ function RegisterApp() {
     const keepOffline = async () => {
       if (rxLines.length || cdLines.length) { setProblem('Prescription and controlled medicines need a connection, so the register and prescription stay right.'); return; }
       if (giftUsed > 0) { setProblem('Gift cards need a connection. Take cash, or wait until you are back online.'); return; }
+      if (extra.ticket || extra.rental) { setProblem('Tickets and rentals need a connection so the customer gets their updates.'); return; }
       if (cardAmount > 0) { setProblem('Card payments need a connection. Take cash, or wait until you are back online.'); return; }
       queueSale({ id, tenant: await currentTenantId(), data: saleData, at: new Date().toISOString(), total });
       setDone({ offline: true, number: 'offline', due: total, change: Math.max(0, cents(cashTaken - total)), points_earned: 0 });
@@ -325,7 +336,19 @@ function RegisterApp() {
           toast.error('Sale done, but not yet in the pharmacy records', { detail: `${err.message} Open Pharmacy, Controlled drugs to record it.` });
         }
       }
-      setDone(result);
+      // Industry details (serials, ID check, tickets, rentals...) go on the sale; then send any receipt or updates now
+      const extraData = result?.id ? extraPayload(extra, feats, cart) : null;
+      let ticket: string | null = null;
+      if (extraData) {
+        try {
+          const saved: any = await rpc('commerce', 'pos_sale_extras_save', { p_order: result.id, p_data: extraData });
+          ticket = saved?.ticket || null;
+        } catch (err: any) {
+          toast.error('Sale done, but the extra details were not saved', { detail: err.message });
+        }
+      }
+      if (result?.id) pushMessages();
+      setDone(result ? { ...result, extra: extraData ? { ...extraData, ticket, receipt_note: profile?.receipt_note || null } : (profile?.receipt_note ? { receipt_note: profile.receipt_note } : null) } : result);
       reset();
       celebrate({});
       load();
@@ -340,6 +363,11 @@ function RegisterApp() {
       <div>
         <h1>Register</h1>
         <p className="muted">Scan or search, take the money, print the receipt. Keeps selling when the internet drops. <span className={s.reader}>{cardOn ? `Card payments: on${cardOn.mode === 'test' ? ' (test mode)' : ''}` : 'Card payments: recorded by hand'}</span></p>
+        <p className="muted small">
+          {profile?.industry
+            ? <>Set up for <Link href="/dashboard/shop/pos-industry">{profile.industry.name}</Link>{Number(profile.open_tickets) > 0 || Number(profile.rentals_out) > 0 ? <> · <Link href="/dashboard/shop/tickets">{Number(profile.open_tickets) || 0} open tickets, {Number(profile.rentals_out) || 0} rentals out</Link></> : null}</>
+            : <Link href="/dashboard/shop/pos-industry">Set the till up for your industry</Link>}
+        </p>
       </div>
       {data?.shift && <Link href="/dashboard/shop/shifts" className="button">Close register</Link>}
     </div>
@@ -377,6 +405,14 @@ function RegisterApp() {
               placeholder="Scan a barcode or type a name, then press Enter" aria-label="Find a product" />
             <ScanWithCamera onCode={onScan} label="Camera" />
           </div>
+          {(profile?.quick_keys || []).length > 0 && (
+            <div className={s.quick} role="group" aria-label="Quick keys">
+              {(profile?.quick_keys || []).map((k) => (
+                <button key={k} type="button" className={`always small ${search.trim().toLowerCase() === k.toLowerCase() ? 'primary' : ''}`}
+                  onClick={() => { setSearch(search.trim().toLowerCase() === k.toLowerCase() ? '' : k); searchBox.current?.focus(); }}>{k}</button>
+              ))}
+            </div>
+          )}
           {items.length === 0 ? (
             <EmptyState compact icon="inventory" title="No items to sell" line="Add items with a price in Inventory and they show up here." action={{ label: 'Go to Inventory', href: '/dashboard/inventory' }} />
           ) : matches.length === 0 ? <EmptyState compact icon="search" title={`Nothing matches “${search}”`} line="Check the spelling or scan the barcode again." action={{ label: 'Clear search', onClick: () => { setSearch(''); searchBox.current?.focus(); } }} /> : (
@@ -452,6 +488,7 @@ function RegisterApp() {
               {rxLines.length === 0 && cdLines.length > 0 && <p className="muted small">Controlled drug: this sale is written to the controlled-drug register.</p>}
               {canEdit && <GiftCardBox gift={gift} onChange={setGift} maxUse={dueBeforeGift} currency={cur} />}
               {canEdit && customer && !gift && <StoreCreditButton customerId={customer.id} maxUse={dueBeforeGift} currency={cur} onUse={setGift} />}
+              {feats.length > 0 && <IndustryBox feats={feats} extra={extra} onChange={setExtra} cart={cart} customer={customer} />}
 
               <div className={s.totals}>
                 <div><span>Subtotal{discount > 0 ? ` (after ${amount(discount, cur)} off)` : ''}</span><span>{amount(subtotal, cur)}</span></div>
@@ -462,6 +499,7 @@ function RegisterApp() {
               </div>
               <ErrorNotice message={pointsProblem} />
               <ErrorNotice message={pharmacyProblem} />
+              <ErrorNotice message={ageProblem} />
 
               {due > 0 && (
                 <>
@@ -680,7 +718,7 @@ function SaleDone({ sale, currency, onClose }: { sale: any; currency: string; on
   const print = () => run(async () => {
     try {
       const detail = await orderWithFbr(sale.id);
-      if (!printReceipt(detail)) toast.error('The receipt window was blocked', { detail: 'Allow pop-ups for this site, then try again' });
+      if (!printReceipt({ ...detail, extra: sale.extra || null })) toast.error('The receipt window was blocked', { detail: 'Allow pop-ups for this site, then try again' });
     } catch (err: any) {
       toast.error('Receipt didn’t load', { detail: err.message });
     }
@@ -702,6 +740,9 @@ function SaleDone({ sale, currency, onClose }: { sale: any; currency: string; on
         {Number(sale.change) > 0 && <div className={s.grand}><span>Change to give</span><span>{amount(sale.change, currency)}</span></div>}
         {Number(sale.points_earned) > 0 && <div><span>Points earned</span><span>{sale.points_earned}</span></div>}
         <div><span>Invoice</span><span>{sale.invoice_number}</span></div>
+        {sale.extra?.ticket && <div className={s.grand}><span>Ticket</span><span>{sale.extra.ticket}</span></div>}
+        {sale.extra?.rental_return_on && <div><span>Due back</span><span>{new Date(sale.extra.rental_return_on).toLocaleDateString()}</span></div>}
+        {Number(sale.extra?.warranty_months) > 0 && <div><span>Warranty</span><span>{sale.extra.warranty_months} months</span></div>}
         {fbr && fbr.status !== 'demo' && <div><span>FBR invoice</span><span>{fbr.fbr_number || (fbr.status === 'rejected' ? 'FBR rejected it: see the FBR page' : 'Waiting to report')}</span></div>}
       </div>
       <div className="form-actions">
@@ -905,5 +946,140 @@ function ModifierPicker({ item, groups, currency, onClose, onPick }: { item: Ite
         </div>
       </form>
     </Modal>
+  );
+}
+
+// ---------- Industry details at the till (lib/posIndustry, migration 1573) ----------
+type Extra = {
+  ageChecked: boolean;
+  serials: Record<string, string>;
+  warranty: string;
+  ticket: boolean;
+  ticketDetails: string;
+  pickupOn: string;
+  rental: boolean;
+  returnOn: string;
+  measurements: Record<string, string>;
+  delivery: boolean;
+  deliveryOn: string;
+  deliveryAddress: string;
+  giftNote: string;
+  phone: string;
+};
+const emptyExtra: Extra = {
+  ageChecked: false, serials: {}, warranty: '', ticket: false, ticketDetails: '', pickupOn: '', rental: false, returnOn: '',
+  measurements: {}, delivery: false, deliveryOn: '', deliveryAddress: '', giftNote: '', phone: ''
+};
+const lineKey = (l: Line) => l.weighed?.code || `${l.item.id}:${l.mods?.ids.join(',') || ''}`;
+
+// What the database keeps for this sale, or null when the industry asked for nothing
+function extraPayload(e: Extra, feats: PosFeature[], cart: Line[]) {
+  const has = (code: string) => !!findFeature(feats, code);
+  const serials = has('serials')
+    ? cart.flatMap((l) => (e.serials[lineKey(l)] || '').split(',').map((x) => x.trim()).filter(Boolean).map((serial) => ({ item_id: l.item.id, item: l.item.name, serial })))
+    : [];
+  const warranty = findFeature(feats, 'warranty');
+  const ticket = findFeature(feats, 'service_ticket');
+  const rental = findFeature(feats, 'rental');
+  const age = findFeature(feats, 'age_check');
+  const measurements = has('measurements') ? Object.fromEntries(Object.entries(e.measurements).filter(([, v]) => v.trim())) : {};
+  const data: Record<string, unknown> = {};
+  if (age && e.ageChecked) { data.age_checked = true; data.min_age = age.minAge; }
+  if (serials.length) data.serials = serials;
+  if (warranty) { const m = e.warranty === '' ? warranty.months : Number(e.warranty); if (m > 0) data.warranty_months = Math.min(240, Math.round(m)); }
+  if (ticket && e.ticket) { data.ticket = true; data.ticket_label = ticket.label; data.ticket_details = e.ticketDetails.trim(); data.pickup_on = e.pickupOn || addDays(ticket.days || 3); }
+  if (rental && e.rental) data.rental_return_on = e.returnOn || addDays(rental.days || 1);
+  if (Object.keys(measurements).length) data.measurements = measurements;
+  if (has('delivery') && e.delivery) { data.delivery_on = e.deliveryOn || null; data.delivery_address = e.deliveryAddress.trim(); }
+  if (has('gift_note') && e.giftNote.trim()) data.gift_note = e.giftNote.trim();
+  if (e.phone.trim()) data.phone = e.phone.trim();
+  return Object.keys(data).length ? data : null;
+}
+
+function IndustryBox({ feats, extra, onChange, cart, customer }: { feats: PosFeature[]; extra: Extra; onChange: (e: Extra) => void; cart: Line[]; customer: any }) {
+  const set = (patch: Partial<Extra>) => onChange({ ...extra, ...patch });
+  const age = findFeature(feats, 'age_check');
+  const serials = findFeature(feats, 'serials');
+  const warranty = findFeature(feats, 'warranty');
+  const ticket = findFeature(feats, 'service_ticket');
+  const rental = findFeature(feats, 'rental');
+  const measure = findFeature(feats, 'measurements');
+  const delivery = findFeature(feats, 'delivery');
+  const gift = findFeature(feats, 'gift_note');
+  if (!age && !serials && !warranty && !ticket && !rental && !measure && !delivery && !gift) return null;
+  const needsPhone = (extra.ticket || extra.rental) && !customer?.phone;
+  return (
+    <fieldset className="stack" style={{ border: '1px solid var(--border, #ddd)', borderRadius: 8, padding: '8px 10px', gap: 8 }}>
+      <legend className="small"><strong>Details for this sale</strong></legend>
+      {age && (
+        <label className={s.inlineCheck}>
+          <input type="checkbox" checked={extra.ageChecked} onChange={(e) => set({ ageChecked: e.target.checked })} />
+          I checked ID: the customer is {age.minAge} or older
+        </label>
+      )}
+      {serials && cart.filter((l) => !l.weighed).map((l) => (
+        <label key={lineKey(l)} className="small">Serial or IMEI: {l.item.name}{l.quantity > 1 ? ` (${l.quantity}, separate with commas)` : ''}
+          <input value={extra.serials[lineKey(l)] || ''} maxLength={400} placeholder="Optional"
+            onChange={(e) => set({ serials: { ...extra.serials, [lineKey(l)]: e.target.value } })} />
+        </label>
+      ))}
+      {warranty && (
+        <label className={s.inlineCheck}>Warranty (months)
+          <input type="number" min="0" max="240" step="1" style={{ width: 80 }} value={extra.warranty === '' ? String(warranty.months) : extra.warranty}
+            onChange={(e) => set({ warranty: e.target.value })} />
+        </label>
+      )}
+      {ticket && (
+        <>
+          <label className={s.inlineCheck}>
+            <input type="checkbox" checked={extra.ticket} onChange={(e) => set({ ticket: e.target.checked, pickupOn: extra.pickupOn || addDays(ticket.days || 3) })} />
+            Customer leaves it with us ({ticket.label.toLowerCase()} ticket)
+          </label>
+          {extra.ticket && (
+            <>
+              <label className="small">What needs doing<textarea rows={2} maxLength={1000} value={extra.ticketDetails} onChange={(e) => set({ ticketDetails: e.target.value })} /></label>
+              <label className={s.inlineCheck}>Ready by<input type="date" value={extra.pickupOn} onChange={(e) => set({ pickupOn: e.target.value })} /></label>
+            </>
+          )}
+        </>
+      )}
+      {rental && (
+        <>
+          <label className={s.inlineCheck}>
+            <input type="checkbox" checked={extra.rental} onChange={(e) => set({ rental: e.target.checked, returnOn: extra.returnOn || addDays(rental.days || 1) })} />
+            This is a rental
+          </label>
+          {extra.rental && <label className={s.inlineCheck}>Due back<input type="date" value={extra.returnOn} onChange={(e) => set({ returnOn: e.target.value })} /></label>}
+        </>
+      )}
+      {measure && (measure.fields || []).length > 0 && (
+        <details>
+          <summary className="small">Measurements</summary>
+          <div className="form-grid">
+            {(measure.fields || []).map((f) => (
+              <label key={f} className="small">{f}<input value={extra.measurements[f] || ''} maxLength={40}
+                onChange={(e) => set({ measurements: { ...extra.measurements, [f]: e.target.value } })} /></label>
+            ))}
+          </div>
+        </details>
+      )}
+      {delivery && (
+        <>
+          <label className={s.inlineCheck}><input type="checkbox" checked={extra.delivery} onChange={(e) => set({ delivery: e.target.checked })} />Deliver this order</label>
+          {extra.delivery && (
+            <>
+              <label className={s.inlineCheck}>Delivery date<input type="date" value={extra.deliveryOn} onChange={(e) => set({ deliveryOn: e.target.value })} /></label>
+              <label className="small">Address<textarea rows={2} maxLength={500} value={extra.deliveryAddress} onChange={(e) => set({ deliveryAddress: e.target.value })} /></label>
+            </>
+          )}
+        </>
+      )}
+      {gift && <label className="small">Gift note on the receipt<textarea rows={2} maxLength={500} value={extra.giftNote} onChange={(e) => set({ giftNote: e.target.value })} /></label>}
+      {(needsPhone || (!customer && (ticket || rental))) && (
+        <label className="small">Customer mobile for updates{needsPhone ? '' : ' (optional)'}
+          <input type="tel" value={extra.phone} maxLength={30} placeholder="+971 50 123 4567" onChange={(e) => set({ phone: e.target.value })} />
+        </label>
+      )}
+    </fieldset>
   );
 }
