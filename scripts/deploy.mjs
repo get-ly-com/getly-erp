@@ -115,7 +115,8 @@ async function main() {
   // sessions have not committed yet can never break the production build.
   // One --head deploy at a time (each needs a full checkout and an upload): a second one waits, and if the
   // running one is already shipping this same commit there is nothing to do, since it carries everything committed.
-  const lockFile = join(root, '.git', 'getly-deploy.lock');
+  // In a git worktree .git is a file; the lock lives in the shared git folder so every checkout waits on the same one
+  const lockFile = join(execSync('git rev-parse --path-format=absolute --git-common-dir', { cwd: root }).toString().trim(), 'getly-deploy.lock');
   const alive = (pid) => { try { process.kill(pid, 0); return true; } catch { return false; } };
   const readLock = () => { try { return JSON.parse(readFileSync(lockFile, 'utf8')); } catch { return null; } };
   const waitedSince = Date.now();
