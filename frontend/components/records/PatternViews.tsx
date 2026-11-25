@@ -14,6 +14,8 @@ import p from '@/styles/screenPatterns.module.css';
 type Rt = { name: string; link: string; fields: DField[] };
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(' ');
 const fieldOf = (rt: Rt, k: string | null) => (k ? rt.fields.find((f) => f.key === k) : undefined);
+// Countdown ring fill: expired is a full red ring; otherwise the share of the term used, or days left out of a year.
+const ringFill = (left: number | null, pct?: number | null) => (left != null && left < 0 ? 100 : pct ?? (left == null ? 0 : Math.max(0, Math.min(100, (left / 365) * 100))));
 const toneCls = (t: string) => (t === 'good' ? p.good : t === 'bad' ? p.bad : t === 'warn' ? p.warn : '');
 
 export function show(f: DField | undefined, v: any): string {
@@ -357,7 +359,7 @@ function CardsView({ rows, rt, d, onOpen, wallet }: VP & { wallet?: boolean }) {
         return (
           <button key={r.id} type="button" className={p.card} onClick={() => onOpen(r.id)} style={{ gap: 10, padding: 14 }}>
             <span style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-              {wallet && <span className={cx(p.ring, toneCls(t))} style={{ ['--p' as any]: left == null ? 0 : Math.max(0, Math.min(100, (left / 365) * 100)) }} aria-hidden><span>{left == null ? '—' : left < 0 ? '!' : left > 999 ? '1y+' : left}</span></span>}
+              {wallet && <span className={cx(p.ring, toneCls(t))} style={{ ['--p' as any]: ringFill(left) }} aria-hidden><span>{left == null ? '—' : left < 0 ? '!' : left > 999 ? '1y+' : left}</span></span>}
               <span className={p.rowMain}><span className={cx(p.strong, p.ellip)}>{headline(rt, d, r)}</span><span className={cx(p.line2, p.ellip)}>{who(rt, d, r) || r.number}</span></span>
             </span>
             {pct != null && <span className={cx(p.term, toneCls(t))} aria-hidden><i style={{ width: `${pct}%` }} /></span>}
@@ -497,7 +499,7 @@ export function PatternBlocks({ r, rt, d, peers }: { r: Rec; rt: Rt; d: FullDesi
       const total = startV ? daysUntil(r.data?.[endK], new Date(String(startV).slice(0, 10) + 'T00:00:00')) : null;
       const pct = total && left != null ? Math.min(100, Math.max(0, ((total - left) / total) * 100)) : null;
       out.push(<div key={b} style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-        <span className={cx(p.ring, toneCls(t))} style={{ ['--p' as any]: pct ?? (left == null ? 0 : Math.max(0, Math.min(100, (left / 365) * 100))) }} aria-hidden><span>{left == null ? '—' : left < 0 ? '!' : left > 999 ? '1y+' : left}</span></span>
+        <span className={cx(p.ring, toneCls(t))} style={{ ['--p' as any]: ringFill(left, pct) }} aria-hidden><span>{left == null ? '—' : left < 0 ? '!' : left > 999 ? '1y+' : left}</span></span>
         <div style={{ display: 'grid', gap: 4, flex: 1 }}><span className={p.strong}>{left == null ? `No ${fieldOf(rt, endK)?.label.toLowerCase()} set` : left < 0 ? `Expired ${-left} days ago` : left === 0 ? 'Ends today' : `${left} days left`}</span>
           <span className={p.line2}>{startV ? `${formatDate(startV)} → ` : ''}{fieldOf(rt, endK)?.label} {show(fieldOf(rt, endK), r.data?.[endK])}</span>
           {pct != null && <span className={cx(p.term, toneCls(t))}><i style={{ width: `${pct}%` }} /></span>}</div></div>);

@@ -75,6 +75,9 @@
 .laneHead { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; font-weight: 550; padding: 4px 2px; }
 .laneHead span:last-child { color: var(--txt2); font-weight: 400; }
 .card { display: grid; gap: 6px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r); background: var(--bg, transparent); cursor: pointer; text-align: left; color: inherit; font: inherit; width: 100%; box-shadow: none; min-height: 44px; }
+/* cards are buttons: undo the global button centring so content reads left to right */
+.card, .row { justify-content: stretch; justify-items: stretch; align-content: start; }
+.card > span, .row > span { justify-self: stretch; }
 .card:hover { border-color: color-mix(in srgb, var(--text) 30%, var(--line)); }
 .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .cardTop { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--txt2); }
@@ -90,6 +93,7 @@
 .ring > span { position: relative; z-index: 1; color: var(--text); }
 .ring.good { color: var(--good); } .ring.warn { color: var(--warn); } .ring.bad { color: var(--danger); }
 .ring.good::before, .ring.warn::before, .ring.bad::before { display: none; }
+.ring.bad > span { color: var(--danger); }
 .term { height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
 .term > i { display: block; height: 100%; background: var(--text); }
 .term.warn > i { background: var(--warn); } .term.bad > i { background: var(--danger); }
