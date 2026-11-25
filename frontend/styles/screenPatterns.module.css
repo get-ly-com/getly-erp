@@ -1,7 +1,7 @@
 /* Screen patterns: the 50 record layouts. Rules (house style, after Linear / Stripe / Vercel / Attio):
    monochrome; colour only means status; 1px hairlines; 6px corners; 13px dense rows; tabular numbers;
    no gradients, no shadows on resting surfaces, no emoji, no tinted hero blocks. */
-.p { --line: var(--border); --soft: var(--surface); --txt2: var(--muted); --r: 6px; font-size: 13px; }
+.p { --line: var(--border); --soft: var(--surface); --txt2: var(--muted); --r: 6px; font-size: 13px; min-width: 0; max-width: 100%; }
 
 /* status dot + label, the only colour in a row */
 .dot { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 12.5px; color: var(--text); }
@@ -70,7 +70,7 @@
 .mark::before { display: none; }
 
 /* board */
-.board { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 1fr); gap: 12px; overflow-x: auto; padding-bottom: 4px; }
+.board { max-width: 100%; min-width: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 1fr); gap: 12px; overflow-x: auto; padding-bottom: 4px; }
 .lane { display: grid; align-content: start; gap: 6px; min-width: 0; }
 .laneHead { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; font-weight: 550; padding: 4px 2px; }
 .laneHead span:last-child { color: var(--txt2); font-weight: 400; }
