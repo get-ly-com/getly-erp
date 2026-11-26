@@ -40,10 +40,6 @@ function ColdEmailDetailContent() {
     }
   }, [id, account?.tenant]);
 
-export default function ColdEmailCampaignDetailPage() {
-  return <AppShell><ColdEmailDetailContent /></AppShell>;
-}
-
   async function loadCampaign() {
     setLoading(true);
     try {
@@ -337,4 +333,8 @@ export default function ColdEmailCampaignDetailPage() {
       )}
     </div>
   );
+}
+
+export default function ColdEmailCampaignDetailPage() {
+  return <AppShell><ColdEmailDetailContent /></AppShell>;
 }
