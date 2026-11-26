@@ -1,0 +1,37 @@
+{
+  "display_information": {
+    "name": "Get-ly",
+    "description": "Get-ly alerts and one-tap approvals in Slack",
+    "background_color": "#111827"
+  },
+  "features": {
+    "bot_user": {
+      "display_name": "Get-ly",
+      "always_online": false
+    }
+  },
+  "oauth_config": {
+    "redirect_urls": [
+      "https://api.get-ly.com/saas/integrations/link-callback"
+    ],
+    "scopes": {
+      "bot": [
+        "chat:write",
+        "channels:read",
+        "groups:read"
+      ],
+      "user": [
+        "identity.basic"
+      ]
+    }
+  },
+  "settings": {
+    "interactivity": {
+      "is_enabled": true,
+      "request_url": "https://api.get-ly.com/api/connect/slack-interact"
+    },
+    "org_deploy_enabled": false,
+    "socket_mode_enabled": false,
+    "token_rotation_enabled": false
+  }
+}

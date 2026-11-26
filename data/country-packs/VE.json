@@ -1,0 +1,349 @@
+{
+  "schema_version": 1,
+  "country": "VE",
+  "name": "Venezuela",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "VES",
+    "languages": [
+      "es"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1.234,56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "America/Caracas"
+  },
+  "gaap": {
+    "framework": "VEN-NIF (local GAAP based on IFRS, via FCCPC)",
+    "ifrs_status": "required",
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "1101",
+      "name": "Caja y bancos (cash and banks)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1102",
+      "name": "Bancos en moneda extranjera",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1201",
+      "name": "Cuentas por cobrar clientes",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1251",
+      "name": "IVA credito fiscal (input VAT)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1252",
+      "name": "Anticipos y gastos pagados por anticipado",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1400",
+      "name": "Inventarios",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1500",
+      "name": "Propiedad, planta y equipo",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1800",
+      "name": "Depreciacion acumulada y intangibles",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2001",
+      "name": "Cuentas por pagar proveedores",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2100",
+      "name": "Gastos acumulados por pagar",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2160",
+      "name": "Sueldos y salarios por pagar",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2170",
+      "name": "Seguridad social por pagar (IVSS, FAOV, INCES)",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2201",
+      "name": "IVA debito fiscal (output VAT)",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2400",
+      "name": "ISLR por pagar (income tax payable)",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2500",
+      "name": "Prestamos bancarios corto plazo",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2550",
+      "name": "Otros pasivos corrientes",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2600",
+      "name": "Prestamos bancarios largo plazo",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2700",
+      "name": "Prestaciones sociales y provisiones",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "3100",
+      "name": "Capital social",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3200",
+      "name": "Reservas y resultados acumulados",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4001",
+      "name": "Ingresos por ventas",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4101",
+      "name": "Ingresos financieros e ingresos diversos",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "5001",
+      "name": "Costo de ventas",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6001",
+      "name": "Gastos de administracion y ventas",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6101",
+      "name": "Sueldos y salarios",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6201",
+      "name": "Alquileres y servicios publicos",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "7101",
+      "name": "Diferencial cambiario (FX gain/loss)",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "7201",
+      "name": "Gastos financieros",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8001",
+      "name": "Gasto de ISLR",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "IVA",
+      "name": "Impuesto al Valor Agregado (IVA)",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 16,
+          "from": "1997-01-01"
+        },
+        {
+          "category": "reduced",
+          "rate": 8,
+          "from": "1997-01-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "1997-01-01"
+        },
+        {
+          "category": "exempt",
+          "rate": null,
+          "from": null
+        }
+      ],
+      "registration_threshold": null,
+      "filing_frequency": "monthly",
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "Retencion de IVA (contracted services/ goods, government agents)",
+      "rate": null,
+      "note": "Typically 75% or 100% of IVA charged by special contributors; verify current rules"
+    },
+    {
+      "service": "Retencion ISLR on services",
+      "rate": null,
+      "note": "Rates vary by payee type and concept (ARI decree); verify"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 34,
+    "threshold": null,
+    "note": "ISLR for legal entities 34%; individuals progressive 6%-34%. Verify current rates and any surcharges for hydrocarbons/mining (not modeled)."
+  },
+  "einvoicing": {
+    "mandate": "phased",
+    "system": "SENIAT digital invoicing (imprenta digital / control numbers)",
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "RIF of seller",
+    "RIF of buyer for B2B",
+    "control number (numero de control)",
+    "invoice number and date",
+    "taxable base and IVA amount per line",
+    "fiscal printer or authorized printer (imprenta autorizada) invoice"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "IVSS (health/pension/unemployment, employer+employee contributions)",
+        "employer_pct": null,
+        "employee_pct": null
+      },
+      {
+        "name": "FAOV (housing)",
+        "employer_pct": 2,
+        "employee_pct": 1
+      },
+      {
+        "name": "INCES",
+        "employer_pct": 2,
+        "employee_pct": 0.5
+      }
+    ],
+    "end_of_service": "Prestaciones sociales: 15 days per quarter plus additional days per year of service (LOTTT); verify",
+    "income_tax": "ISLR withholding on salaries (progressive, UT-based); verify"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "Año Nuevo"
+    },
+    {
+      "date": "2027-02-27",
+      "name": "Carnaval Shrove Monday/Tuesday (not fixed; remove)"
+    },
+    {
+      "date": "2027-04-19",
+      "name": "Jueves Santo (lunar, remove)"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Día del Trabajador"
+    },
+    {
+      "date": "2027-06-24",
+      "name": "Batalla de Carabobo"
+    },
+    {
+      "date": "2027-07-05",
+      "name": "Día de la Independencia"
+    },
+    {
+      "date": "2027-07-24",
+      "name": "Natalicio de Simón Bolívar"
+    },
+    {
+      "date": "2027-10-12",
+      "name": "Día de la Resistencia Indígena"
+    },
+    {
+      "date": "2027-12-24",
+      "name": "Nochebuena (not official holiday; remove)"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Navidad"
+    },
+    {
+      "date": "2027-12-31",
+      "name": "Fin de Año (not official holiday; remove)"
+    }
+  ],
+  "banking": {
+    "iban": false,
+    "payment_file_formats": []
+  },
+  "sources": [
+    "https://www.seniat.gob.ve",
+    "https://www.bcv.org.ve"
+  ],
+  "verify_notes": [
+    "Holidays list contains draft entries flagged 'remove' (Carnaval, Jueves Santo, Nochebuena, Fin de Año) that must be deleted before use; only fixed-date entries should remain.",
+    "VES currency: Venezuela has had heavy currency redenomination and dual USD/VES usage; confirm the active currency and rate source (BCV) before go-live.",
+    "IVA rates (16% standard, 8% reduced) and exempt category were not verified as current for 2026-11-10; confirm no reforms since last check.",
+    "E-invoicing: SENIAT digital invoicing rollout status and dates unconfirmed; mandate set to 'phased' but no start date.",
+    "Withholding rates for IVA and ISLR are left null; verify current decree-based percentages.",
+    "Payroll contribution rates for IVSS and end-of-service (prestaciones) computation not confirmed; employer/employee IVSS rates left null.",
+    "Corporate tax 34% is the general ISLR rate; verify sector surcharges and any changes; no threshold identified.",
+    "Bank IBAN not used in Venezuela; payment file formats not confirmed, left empty."
+  ]
+}

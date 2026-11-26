@@ -1,0 +1,10 @@
+{
+  "timestamp": "2026-11-23T16:07:46.525216",
+  "status": "GENERATION_COMPLETE",
+  "total_trades": 1339,
+  "total_sequences": 1339,
+  "total_steps": 9373,
+  "total_emails": 5356,
+  "files_generated": 1339,
+  "ready_to_load": true
+}

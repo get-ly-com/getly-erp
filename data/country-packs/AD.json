@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "country": "AD",
+  "name": "Andorra",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "EUR",
+    "languages": [
+      "ca",
+      "es",
+      "fr",
+      "pt",
+      "en"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1,234.56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Europe/Andorra"
+  },
+  "gaap": {
+    "framework": "IFRS_SME",
+    "ifrs_status": "permitted",
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "5700",
+      "name": "Banks (current accounts)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "5720",
+      "name": "Cash in hand",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "4300",
+      "name": "Trade debtors (customers)",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "4700",
+      "name": "Input VAT (IGI recoverable)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "3000",
+      "name": "Inventories",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "2100",
+      "name": "Tangible fixed assets",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "2800",
+      "name": "Accumulated depreciation of tangible assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2000",
+      "name": "Intangible assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "4000",
+      "name": "Trade creditors (suppliers)",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "4750",
+      "name": "Output IGI payable",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "4760",
+      "name": "Income tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "4770",
+      "name": "Social security payable",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "4650",
+      "name": "Salaries payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "5200",
+      "name": "Accrued expenses",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "1600",
+      "name": "Long-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "1480",
+      "name": "Provision for staff severance / end-of-service",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "1000",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "1100",
+      "name": "Legal and statutory reserves",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "1200",
+      "name": "Retained earnings / profit and loss brought forward",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "7000",
+      "name": "Sales of goods and services",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "7600",
+      "name": "Interest and other financial income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "6000",
+      "name": "Cost of goods sold (purchases and variation of stock)",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6200",
+      "name": "Staff costs (wages and social security)",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6100",
+      "name": "External services and rent",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "6400",
+      "name": "Other operating expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6810",
+      "name": "Depreciation and amortisation charge",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6600",
+      "name": "Interest expense on loans",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "6880",
+      "name": "Foreign exchange losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "8000",
+      "name": "Income tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "IGI",
+      "name": "Impost General Indirecte (IGI)",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 4.5,
+          "from": "2013-01-01"
+        },
+        {
+          "category": "reduced",
+          "rate": 2.5,
+          "from": "2013-01-01"
+        },
+        {
+          "category": "reduced_low",
+          "rate": 1,
+          "from": "2013-01-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "2013-01-01"
+        },
+        {
+          "category": "exempt",
+          "rate": null,
+          "from": null
+        }
+      ],
+      "registration_threshold": null,
+      "filing_frequency": null,
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "non_resident_services",
+      "rate": null,
+      "note": "Unverified; check Andorran withholding rules for non-residents"
+    },
+    {
+      "service": "professional_fees",
+      "rate": null,
+      "note": "Unverified"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 10,
+    "threshold": null,
+    "note": "Andorran corporate income tax (Impost sobre societats) general rate believed 10%; verify reduced rates for financial institutions (year-based) and any thresholds"
+  },
+  "einvoicing": {
+    "mandate": "planned",
+    "system": null,
+    "format": null,
+    "from": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "Sequential invoice number",
+    "Issue date",
+    "Seller name, address and NRT (tax ID)",
+    "Buyer name and address (and NRT for B2B)",
+    "Description and quantity of goods/services",
+    "Taxable base, IGI rate and IGI amount per line or total"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "CASS (social security)",
+        "employer_pct": null,
+        "employee_pct": null
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": null
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "Cap d'any (New Year's Day)"
+    },
+    {
+      "date": "2027-03-14",
+      "name": "Dia de la Constitució"
+    },
+    {
+      "date": "2027-09-08",
+      "name": "Mare de Déu de Meritxell"
+    },
+    {
+      "date": "2027-09-08",
+      "name": "National Day (Mare de Déu de Meritxell)"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Nadal (Christmas Day)"
+    },
+    {
+      "date": "2027-12-26",
+      "name": "Sant Esteve (St Stephen's Day)"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [],
+    "iban": true
+  },
+  "sources": [
+    "https://www.aeat.ad",
+    "https://www.govern.ad",
+    "https://www.bancsabadell.ad"
+  ],
+  "verify_notes": [
+    "IGI standard rate 4.5% and reduced rates 2.5%/1% from 2013 are from memory; verify current rates and effective dates (rate changes may have occurred after 2013)",
+    "Corporate tax rate 10% and threshold unknown; verify reduced rates for banks/financial entities",
+    "Chart of accounts codes are the PGC-Andorra style but not verified against the official plan; verify codes",
+    "Withholding rates and payroll contribution rates (CASS) left null; verify",
+    "Holiday list: 8 Sep is shown twice (Meritxell); verify whether the official 2027 list treats it as one holiday, and confirm Constitution Day date, plus Carnival/Easter not included as lunar",
+    "E-invoicing status unknown; no mandate confirmed",
+    "Source URLs are placeholders for official tax authority (AEAT Andorra / Govern) and need verification; the bank URL is not an authority source and should be removed or replaced",
+    "Currency set to EUR is assumed (Andorra uses EUR, no national currency); confirm"
+  ]
+}

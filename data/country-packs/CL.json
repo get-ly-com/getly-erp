@@ -1,0 +1,349 @@
+{
+  "schema_version": 1,
+  "country": "CL",
+  "name": "Chile",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "CLP",
+    "languages": [
+      "es"
+    ],
+    "date_format": "DD-MM-YYYY",
+    "number_format": "1.234,56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "America/Santiago"
+  },
+  "gaap": {
+    "framework": "IFRS",
+    "ifrs_status": "required",
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "1101",
+      "name": "Caja y bancos (Cash and banks)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1102",
+      "name": "Cuentas corrientes bancarias",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1201",
+      "name": "Deudores por venta (Trade receivables)",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1205",
+      "name": "Documentos por cobrar",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1240",
+      "name": "Crédito fiscal IVA (Input VAT)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1260",
+      "name": "Pagos anticipados (Prepaid expenses)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1300",
+      "name": "Existencias (Inventory)",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1500",
+      "name": "Propiedades, planta y equipo (PPE)",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1590",
+      "name": "Depreciación acumulada (Accumulated depreciation)",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "1600",
+      "name": "Activos intangibles (Intangibles)",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2101",
+      "name": "Proveedores (Trade payables)",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2105",
+      "name": "Gastos devengados (Accrued expenses)",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2110",
+      "name": "Remuneraciones por pagar (Payroll payable)",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2120",
+      "name": "Cotizaciones previsionales por pagar (Social security payable)",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2130",
+      "name": "IVA débito fiscal (Output VAT payable)",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2140",
+      "name": "Impuesto a la renta por pagar (Income tax payable)",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2201",
+      "name": "Préstamos bancarios corto plazo (Short-term loans)",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2250",
+      "name": "Otros pasivos corrientes (Other current liabilities)",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2301",
+      "name": "Préstamos bancarios largo plazo (Long-term debt)",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2400",
+      "name": "Provisión indemnización años de servicio (Severance provision)",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "3101",
+      "name": "Capital pagado (Share capital)",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3201",
+      "name": "Utilidades acumuladas (Retained earnings)",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "3202",
+      "name": "Reservas (Reserves)",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4101",
+      "name": "Ingresos por ventas (Sales revenue)",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4201",
+      "name": "Ingresos financieros (Interest and other income)",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "5101",
+      "name": "Costo de ventas (Cost of sales)",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6101",
+      "name": "Gastos de administración y ventas (Operating expenses)",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6201",
+      "name": "Remuneraciones (Salaries)",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6202",
+      "name": "Arriendos y servicios básicos (Rent and utilities)",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "7101",
+      "name": "Diferencias de cambio (FX gains and losses)",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "7201",
+      "name": "Gastos financieros (Finance costs)",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8101",
+      "name": "Gasto por impuesto a la renta (Income tax expense)",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "IVA",
+      "name": "Impuesto al Valor Agregado (IVA)",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 19,
+          "from": "1992-01-01"
+        },
+        {
+          "category": "exempt",
+          "rate": 0,
+          "from": "1992-01-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "1992-01-01"
+        }
+      ],
+      "registration_threshold": null,
+      "filing_frequency": "monthly",
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "Honorarios (professional fees, issued by individuals/companies)",
+      "rate": 15.25,
+      "note": "Rate step-up schedule 2019-2028 per Ley 21.133; verify 2026 rate"
+    },
+    {
+      "service": "Dividends (to non-residents)",
+      "rate": 35,
+      "note": "Verify treaty reductions and 2026 rules"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 27,
+    "threshold": null,
+    "note": "Partially integrated regime (Ley 21.210 / 2020 reform); 27% first-category tax; verify SME regimes (Pro-Pyme) and 2026 changes"
+  },
+  "einvoicing": {
+    "mandate": "live",
+    "system": "SII electronic tax documents (DTE)",
+    "from": null,
+    "format": "SII XML DTE",
+    "aggregator_supported": true
+  },
+  "invoice_requirements": [
+    "RUT of issuer",
+    "RUT of buyer for B2B",
+    "folio (sequential number, CAF authorized)",
+    "date of issue",
+    "net amount, IVA amount, total",
+    "description of goods/services",
+    "electronic signature (firma electrónica)"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "AFP pension fund",
+        "employee_pct": 10,
+        "employer_pct": null
+      },
+      {
+        "name": "Health (Fonasa/Isapre) 7% employee",
+        "employee_pct": 7,
+        "employer_pct": null
+      },
+      {
+        "name": "Unemployment insurance (Seguro de Cesantía)",
+        "employee_pct": 0.6,
+        "employer_pct": 2.4
+      }
+    ],
+    "end_of_service": "Indemnización por años de servicio: 30 days' salary per year of service, capped at 330 days, if contractually agreed",
+    "income_tax": "Impuesto Único de Segunda Categoría (progressive, monthly)"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "Año Nuevo"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Día del Trabajo"
+    },
+    {
+      "date": "2027-05-21",
+      "name": "Día de las Glorias Navales"
+    },
+    {
+      "date": "2027-09-18",
+      "name": "Independencia Nacional"
+    },
+    {
+      "date": "2027-09-19",
+      "name": "Glorias del Ejército"
+    },
+    {
+      "date": "2027-12-08",
+      "name": "Inmaculada Concepción"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Navidad"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [
+      "SII/bank-specific payroll files (verify)"
+    ],
+    "iban": false
+  },
+  "sources": [
+    "https://www.sii.cl",
+    "https://www.previsionsocial.gob.cl"
+  ],
+  "verify_notes": [
+    "Corporate tax: 27% first category (Ley 21.210); confirm 2026 SME/Pro-Pyme regime and any changes.",
+    "Withholding rates for honorarios (15.25%) follow Ley 21.133 schedule; confirm 2026 step value and dividend WHT rates.",
+    "Holidays: only fixed-date ones listed. Good Friday, Holy Saturday, Corpus Christi, Sts Peter & Paul, Virgin of Carmen? (Carmen is fixed 16-Jul, not listed here - verify), Reformation Day, All Saints, Immaculate Conception included; Catholic lunar holidays omitted/verify; 2027 Día Nacional de los Pueblos Indígenas date (June solstice, varies) omitted.",
+    "E-invoicing: DTE via SII is mandatory; from-date left null; verify whether any new phase applies by 2026.",
+    "Payroll social security employer/employee splits for AFP and health set to null where employer contribution varies; verify SIS and mutual insurance rates.",
+    "Banking: IBAN not used in Chile; payment file formats unverified.",
+    "VAT registration threshold and reduced rates not confirmed; none listed.",
+    "Holiday list omits 2027 Carmen (16 Jul) and 2027 Assumption (15 Aug)? Verify these fixed-date holidays; Assumption (15-Aug) is fixed and should be checked."
+  ]
+}

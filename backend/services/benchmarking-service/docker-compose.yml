@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: benchmarking_db
+    environment:
+      POSTGRES_DB: getly_benchmarking
+      POSTGRES_USER: benchmarking
+      POSTGRES_PASSWORD: dev_password
+    ports:
+      - "5433:5432"
+    volumes:
+      - benchmarking_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U benchmarking"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  benchmarking-service:
+    build: .
+    container_name: benchmarking_service
+    environment:
+      NODE_ENV: development
+      PORT: 3003
+      DATABASE_URL: postgresql://benchmarking:dev_password@postgres:5432/getly_benchmarking
+      LOG_LEVEL: info
+    ports:
+      - "3003:3003"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./src:/app/src
+      - /app/node_modules
+    command: npm run dev
+
+volumes:
+  benchmarking_db:
