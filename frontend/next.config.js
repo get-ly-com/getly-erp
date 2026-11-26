@@ -26,6 +26,8 @@ const isProd = process.env.NODE_ENV === 'production';
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // On-premises builds (GETLY_ONPREM=1): a self-contained server for scripts/onprem/release.mjs, in its own folder
+  ...(process.env.GETLY_ONPREM ? { output: 'standalone', distDir: '.next-onprem' } : {}),
   // proxy.ts handles trailing slashes, so get-ly.com/store/... (which adds them) can pass shop pages on to this app
   skipTrailingSlashRedirect: true,
   env: {
