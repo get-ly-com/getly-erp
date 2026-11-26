@@ -41,7 +41,10 @@ async function attestation(m: Manifest, b: any, ip: string) {
   if (!m.cvm || b.state?.phase !== 'boot') return null;
   if (!b.attest?.report) return new Refusal('attestation_missing', 'stop');
   const expectReportData = checkinBinding({ install_id: m.install_id, nonce: b.nonce, eph_pub: b.eph_pub, fp: b.fp }).toString('hex');
-  const v: any = await verifyReport(Buffer.from(String(b.attest.report), 'base64'), { chains: AMD_CHAINS, getVcek, expectReportData });
+  const report = Buffer.from(String(b.attest.report), 'base64');
+  const aux = b.attest.aux ? Buffer.from(String(b.attest.aux), 'base64') : null;
+  if (report.length > 4096 || (aux && aux.length > 32768)) return new Refusal('attestation_failed', 'shred');
+  const v: any = await verifyReport(report, { chains: AMD_CHAINS, getVcek, expectReportData, aux });
   if (!v.ok) {
     if (/Could not get a chip certificate/.test(v.reason)) throw new RouteError('AMD’s key service is not answering. Try again in a few minutes.', 503);
     await db('guard_event', { p_install: m.install_id, p_layer: 2, p_kind: 'attestation_failed', p_severity: 'critical', p_detail: v, p_ip: ip }).catch(() => {});
