@@ -1,0 +1,45 @@
+{
+ "country": "AF",
+ "taxes": [
+  {
+   "code": "BRT",
+   "kind": "sales",
+   "name": "Business Receipts Tax",
+   "rates": [
+    {
+     "from": null,
+     "rate": 4,
+     "category": "standard"
+    }
+   ],
+   "filing_frequency": null,
+   "reverse_charge_b2b": null,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": 20,
+  "note": "20% on net taxable income (Income Tax Law art. 4). Secondary sources only.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "Not confirmed.",
+  "end_of_service": null,
+  "social_security": []
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": null,
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": null,
+ "sources": [
+  "https://www.britacom.org/zt/BRPolicies/Afghanistan (search snippet mentions 10% VAT, 2025, not opened)",
+  "https://tradingeconomics.com/afghanistan/corporate-tax-rate (CIT 20%, Dec 2025, search snippet only)"
+ ],
+ "verify_notes": "PwC has no Afghanistan page (404). BRT vs VAT status unclear (VAT reported 10% but implementation unconfirmed). No payroll, WHT, fiscal year (solar year) confirmed. Nothing read from an official source.",
+ "confidence": "low"
+}

@@ -1,0 +1,521 @@
+{
+"sector": "specialized_26",
+"name": "Specialized, Emerging & Future Industries",
+"items": [
+{
+"code": "specialized_26.space_economy",
+"name": "Space Economy",
+"pack": "manufacturing",
+"level": 2
+},
+{
+"code": "specialized_26.space_economy.satellite_manufacturing",
+"name": "Satellite manufacturing",
+"industry": "Space Economy",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "specialized_26.space_economy.satellite_communications",
+"name": "Satellite communications",
+"industry": "Space Economy",
+"pack": "isp_telecom",
+"level": 3
+},
+{
+"code": "specialized_26.space_economy.space_launch_services",
+"name": "Space launch services",
+"industry": "Space Economy",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "specialized_26.space_economy.space_exploration",
+"name": "Space exploration",
+"industry": "Space Economy",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "specialized_26.space_economy.earth_observation",
+"name": "Earth observation",
+"industry": "Space Economy",
+"pack": "saas",
+"level": 3
+},
+{
+"code": "specialized_26.space_economy.space_data_analytics",
+"name": "Space data analytics",
+"industry": "Space Economy",
+"pack": "saas",
+"level": 3
+},
+{
+"code": "specialized_26.space_economy.space_tourism",
+"name": "Space tourism",
+"industry": "Space Economy",
+"pack": "travel_agency",
+"level": 3
+},
+{
+"code": "specialized_26.robotics",
+"name": "Robotics",
+"pack": "manufacturing",
+"level": 2
+},
+{
+"code": "specialized_26.robotics.industrial_robotics",
+"name": "Industrial robotics",
+"industry": "Robotics",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "specialized_26.robotics.service_robotics",
+"name": "Service robotics",
+"industry": "Robotics",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "specialized_26.robotics.medical_robotics",
+"name": "Medical robotics",
+"industry": "Robotics",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "specialized_26.robotics.agricultural_robotics",
+"name": "Agricultural robotics",
+"industry": "Robotics",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "specialized_26.robotics.autonomous_robotics",
+"name": "Autonomous robotics",
+"industry": "Robotics",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "specialized_26.robotics.warehouse_robotics",
+"name": "Warehouse robotics",
+"industry": "Robotics",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "specialized_26.robotics.humanoid_robotics",
+"name": "Humanoid robotics",
+"industry": "Robotics",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "specialized_26.advanced_materials",
+"name": "Advanced Materials",
+"pack": "process_mfg",
+"level": 2
+},
+{
+"code": "specialized_26.advanced_materials.nanomaterials",
+"name": "Nanomaterials",
+"industry": "Advanced Materials",
+"pack": "process_mfg",
+"level": 3
+},
+{
+"code": "specialized_26.advanced_materials.graphene",
+"name": "Graphene",
+"industry": "Advanced Materials",
+"pack": "process_mfg",
+"level": 3
+},
+{
+"code": "specialized_26.advanced_materials.advanced_composites",
+"name": "Advanced composites",
+"industry": "Advanced Materials",
+"pack": "process_mfg",
+"level": 3
+},
+{
+"code": "specialized_26.advanced_materials.smart_materials",
+"name": "Smart materials",
+"industry": "Advanced Materials",
+"pack": "process_mfg",
+"level": 3
+},
+{
+"code": "specialized_26.advanced_materials.lightweight_materials",
+"name": "Lightweight materials",
+"industry": "Advanced Materials",
+"pack": "process_mfg",
+"level": 3
+},
+{
+"code": "specialized_26.advanced_materials.biomaterials",
+"name": "Biomaterials",
+"industry": "Advanced Materials",
+"pack": "process_mfg",
+"level": 3
+},
+{
+"code": "specialized_26.advanced_materials.semiconductor_materials",
+"name": "Semiconductor materials",
+"industry": "Advanced Materials",
+"pack": "process_mfg",
+"level": 3
+},
+{
+"code": "specialized_26.advanced_computing",
+"name": "Advanced Computing",
+"pack": "saas",
+"level": 2
+},
+{
+"code": "specialized_26.advanced_computing.quantum_computing",
+"name": "Quantum computing",
+"industry": "Advanced Computing",
+"pack": "saas",
+"level": 3
+},
+{
+"code": "specialized_26.advanced_computing.neuromorphic_computing",
+"name": "Neuromorphic computing",
+"industry": "Advanced Computing",
+"pack": "saas",
+"level": 3
+},
+{
+"code": "specialized_26.advanced_computing.high_performance_computing",
+"name": "High-performance computing",
+"industry": "Advanced Computing",
+"pack": "saas",
+"level": 3
+},
+{
+"code": "specialized_26.advanced_computing.edge_ai",
+"name": "Edge AI",
+"industry": "Advanced Computing",
+"pack": "saas",
+"level": 3
+},
+{
+"code": "specialized_26.advanced_computing.specialized_ai_chips",
+"name": "Specialized AI chips",
+"industry": "Advanced Computing",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "specialized_26.advanced_computing.photonic_computing",
+"name": "Photonic computing",
+"industry": "Advanced Computing",
+"pack": "saas",
+"level": 3
+},
+{
+"code": "specialized_26.future_mobility",
+"name": "Future Mobility",
+"pack": "manufacturing",
+"level": 2
+},
+{
+"code": "specialized_26.future_mobility.autonomous_vehicles",
+"name": "Autonomous vehicles",
+"industry": "Future Mobility",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "specialized_26.future_mobility.electric_aviation",
+"name": "Electric aviation",
+"industry": "Future Mobility",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "specialized_26.future_mobility.urban_air_mobility",
+"name": "Urban air mobility",
+"industry": "Future Mobility",
+"pack": "air_charter",
+"level": 3
+},
+{
+"code": "specialized_26.future_mobility.flying_taxis",
+"name": "Flying taxis",
+"industry": "Future Mobility",
+"pack": "air_charter",
+"level": 3
+},
+{
+"code": "specialized_26.future_mobility.hydrogen_transportation",
+"name": "Hydrogen transportation",
+"industry": "Future Mobility",
+"pack": "fleet_logistics",
+"level": 3
+},
+{
+"code": "specialized_26.future_mobility.autonomous_maritime_transport",
+"name": "Autonomous maritime transport",
+"industry": "Future Mobility",
+"pack": "fleet_logistics",
+"level": 3
+},
+{
+"code": "specialized_26.digital_assets_emerging_finance",
+"name": "Digital Assets & Emerging Finance",
+"pack": "saas",
+"level": 2
+},
+{
+"code": "specialized_26.digital_assets_emerging_finance.digital_asset_infrastructure",
+"name": "Digital asset infrastructure",
+"industry": "Digital Assets & Emerging Finance",
+"pack": "saas",
+"level": 3
+},
+{
+"code": "specialized_26.digital_assets_emerging_finance.tokenization",
+"name": "Tokenization",
+"industry": "Digital Assets & Emerging Finance",
+"pack": "saas",
+"level": 3
+},
+{
+"code": "specialized_26.digital_assets_emerging_finance.blockchain_infrastructure",
+"name": "Blockchain infrastructure",
+"industry": "Digital Assets & Emerging Finance",
+"pack": "saas",
+"level": 3
+},
+{
+"code": "specialized_26.digital_assets_emerging_finance.digital_custody",
+"name": "Digital custody",
+"industry": "Digital Assets & Emerging Finance",
+"pack": "saas",
+"level": 3
+},
+{
+"code": "specialized_26.digital_assets_emerging_finance.decentralized_finance",
+"name": "Decentralized finance",
+"industry": "Digital Assets & Emerging Finance",
+"pack": "saas",
+"level": 3
+},
+{
+"code": "specialized_26.digital_assets_emerging_finance.digital_identity",
+"name": "Digital identity",
+"industry": "Digital Assets & Emerging Finance",
+"pack": "saas",
+"level": 3
+},
+{
+"code": "specialized_26.bioeconomy",
+"name": "Bioeconomy",
+"pack": "process_mfg",
+"level": 2
+},
+{
+"code": "specialized_26.bioeconomy.synthetic_biology",
+"name": "Synthetic biology",
+"industry": "Bioeconomy",
+"pack": "pharma_mfg",
+"level": 3
+},
+{
+"code": "specialized_26.bioeconomy.biomanufacturing",
+"name": "Biomanufacturing",
+"industry": "Bioeconomy",
+"pack": "pharma_mfg",
+"level": 3
+},
+{
+"code": "specialized_26.bioeconomy.biofuels",
+"name": "Biofuels",
+"industry": "Bioeconomy",
+"pack": "energy",
+"level": 3
+},
+{
+"code": "specialized_26.bioeconomy.bioplastics",
+"name": "Bioplastics",
+"industry": "Bioeconomy",
+"pack": "plastics_chemicals",
+"level": 3
+},
+{
+"code": "specialized_26.bioeconomy.cellular_agriculture",
+"name": "Cellular agriculture",
+"industry": "Bioeconomy",
+"pack": "food_processing",
+"level": 3
+},
+{
+"code": "specialized_26.bioeconomy.alternative_proteins",
+"name": "Alternative proteins",
+"industry": "Bioeconomy",
+"pack": "food_processing",
+"level": 3
+},
+{
+"code": "specialized_26.bioeconomy.precision_fermentation",
+"name": "Precision fermentation",
+"industry": "Bioeconomy",
+"pack": "food_processing",
+"level": 3
+},
+{
+"code": "specialized_26.smart_infrastructure",
+"name": "Smart Infrastructure",
+"pack": "saas",
+"level": 2
+},
+{
+"code": "specialized_26.smart_infrastructure.smart_cities",
+"name": "Smart cities",
+"industry": "Smart Infrastructure",
+"pack": "saas",
+"level": 3
+},
+{
+"code": "specialized_26.smart_infrastructure.smart_buildings",
+"name": "Smart buildings",
+"industry": "Smart Infrastructure",
+"pack": "saas",
+"level": 3
+},
+{
+"code": "specialized_26.smart_infrastructure.intelligent_transportation",
+"name": "Intelligent transportation",
+"industry": "Smart Infrastructure",
+"pack": "saas",
+"level": 3
+},
+{
+"code": "specialized_26.smart_infrastructure.smart_utilities",
+"name": "Smart utilities",
+"industry": "Smart Infrastructure",
+"pack": "saas",
+"level": 3
+},
+{
+"code": "specialized_26.smart_infrastructure.infrastructure_analytics",
+"name": "Infrastructure analytics",
+"industry": "Smart Infrastructure",
+"pack": "saas",
+"level": 3
+},
+{
+"code": "specialized_26.smart_infrastructure.urban_technology",
+"name": "Urban technology",
+"industry": "Smart Infrastructure",
+"pack": "saas",
+"level": 3
+},
+{
+"code": "specialized_26.personalization_industries",
+"name": "Personalization Industries",
+"pack": "services",
+"level": 2
+},
+{
+"code": "specialized_26.personalization_industries.personalized_medicine",
+"name": "Personalized medicine",
+"industry": "Personalization Industries",
+"pack": "healthcare",
+"level": 3
+},
+{
+"code": "specialized_26.personalization_industries.personalized_nutrition",
+"name": "Personalized nutrition",
+"industry": "Personalization Industries",
+"pack": "services",
+"level": 3
+},
+{
+"code": "specialized_26.personalization_industries.personalized_education",
+"name": "Personalized education",
+"industry": "Personalization Industries",
+"pack": "tutoring",
+"level": 3
+},
+{
+"code": "specialized_26.personalization_industries.personalized_manufacturing",
+"name": "Personalized manufacturing",
+"industry": "Personalization Industries",
+"pack": "make_to_order",
+"level": 3
+},
+{
+"code": "specialized_26.personalization_industries.ai_powered_personal_services",
+"name": "AI-powered personal services",
+"industry": "Personalization Industries",
+"pack": "saas",
+"level": 3
+},
+{
+"code": "specialized_26.other_emerging_markets",
+"name": "Other Emerging Markets",
+"pack": "services",
+"level": 2
+},
+{
+"code": "specialized_26.other_emerging_markets.carbon_removal",
+"name": "Carbon removal",
+"industry": "Other Emerging Markets",
+"pack": "energy",
+"level": 3
+},
+{
+"code": "specialized_26.other_emerging_markets.climate_adaptation",
+"name": "Climate adaptation",
+"industry": "Other Emerging Markets",
+"pack": "services",
+"level": 3
+},
+{
+"code": "specialized_26.other_emerging_markets.ocean_technology",
+"name": "Ocean technology",
+"industry": "Other Emerging Markets",
+"pack": "saas",
+"level": 3
+},
+{
+"code": "specialized_26.other_emerging_markets.deep_sea_exploration",
+"name": "Deep-sea exploration",
+"industry": "Other Emerging Markets",
+"pack": "mining",
+"level": 3
+},
+{
+"code": "specialized_26.other_emerging_markets.water_technology",
+"name": "Water technology",
+"industry": "Other Emerging Markets",
+"pack": "water_utility",
+"level": 3
+},
+{
+"code": "specialized_26.other_emerging_markets.longevity_technology",
+"name": "Longevity technology",
+"industry": "Other Emerging Markets",
+"pack": "healthcare",
+"level": 3
+},
+{
+"code": "specialized_26.other_emerging_markets.assistive_technology",
+"name": "Assistive technology",
+"industry": "Other Emerging Markets",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "specialized_26.other_emerging_markets.digital_human_services",
+"name": "Digital human services",
+"industry": "Other Emerging Markets",
+"pack": "saas",
+"level": 3
+}
+]
+}

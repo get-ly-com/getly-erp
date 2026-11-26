@@ -1,0 +1,364 @@
+{
+"sector": "education_14",
+"name": "Education, Training & Human Development",
+"items": [
+{
+"code": "education_14.early_education",
+"name": "Early Education",
+"pack": "childcare",
+"level": 2
+},
+{
+"code": "education_14.early_education.nurseries",
+"name": "Nurseries",
+"industry": "Early Education",
+"pack": "childcare",
+"level": 3
+},
+{
+"code": "education_14.early_education.daycare",
+"name": "Daycare",
+"industry": "Early Education",
+"pack": "childcare",
+"level": 3
+},
+{
+"code": "education_14.early_education.preschools",
+"name": "Preschools",
+"industry": "Early Education",
+"pack": "childcare",
+"level": 3
+},
+{
+"code": "education_14.early_education.kindergarten",
+"name": "Kindergarten",
+"industry": "Early Education",
+"pack": "childcare",
+"level": 3
+},
+{
+"code": "education_14.early_education.early_childhood_education",
+"name": "Early childhood education",
+"industry": "Early Education",
+"pack": "childcare",
+"level": 3
+},
+{
+"code": "education_14.primary_secondary_education",
+"name": "Primary & Secondary Education",
+"pack": "school",
+"level": 2
+},
+{
+"code": "education_14.primary_secondary_education.primary_schools",
+"name": "Primary schools",
+"industry": "Primary & Secondary Education",
+"pack": "school",
+"level": 3
+},
+{
+"code": "education_14.primary_secondary_education.middle_schools",
+"name": "Middle schools",
+"industry": "Primary & Secondary Education",
+"pack": "school",
+"level": 3
+},
+{
+"code": "education_14.primary_secondary_education.secondary_schools",
+"name": "Secondary schools",
+"industry": "Primary & Secondary Education",
+"pack": "school",
+"level": 3
+},
+{
+"code": "education_14.primary_secondary_education.international_schools",
+"name": "International schools",
+"industry": "Primary & Secondary Education",
+"pack": "school",
+"level": 3
+},
+{
+"code": "education_14.primary_secondary_education.private_schools",
+"name": "Private schools",
+"industry": "Primary & Secondary Education",
+"pack": "school",
+"level": 3
+},
+{
+"code": "education_14.primary_secondary_education.public_schools",
+"name": "Public schools",
+"industry": "Primary & Secondary Education",
+"pack": "school",
+"level": 3
+},
+{
+"code": "education_14.primary_secondary_education.special_education",
+"name": "Special education",
+"industry": "Primary & Secondary Education",
+"pack": "school",
+"level": 3
+},
+{
+"code": "education_14.higher_education",
+"name": "Higher Education",
+"pack": "education",
+"level": 2
+},
+{
+"code": "education_14.higher_education.universities",
+"name": "Universities",
+"industry": "Higher Education",
+"pack": "education",
+"level": 3
+},
+{
+"code": "education_14.higher_education.colleges",
+"name": "Colleges",
+"industry": "Higher Education",
+"pack": "education",
+"level": 3
+},
+{
+"code": "education_14.higher_education.business_schools",
+"name": "Business schools",
+"industry": "Higher Education",
+"pack": "education",
+"level": 3
+},
+{
+"code": "education_14.higher_education.engineering_schools",
+"name": "Engineering schools",
+"industry": "Higher Education",
+"pack": "education",
+"level": 3
+},
+{
+"code": "education_14.higher_education.medical_schools",
+"name": "Medical schools",
+"industry": "Higher Education",
+"pack": "education",
+"level": 3
+},
+{
+"code": "education_14.higher_education.research_institutions",
+"name": "Research institutions",
+"industry": "Higher Education",
+"pack": "education",
+"level": 3
+},
+{
+"code": "education_14.higher_education.online_universities",
+"name": "Online universities",
+"industry": "Higher Education",
+"pack": "education",
+"level": 3
+},
+{
+"code": "education_14.vocational_professional_training",
+"name": "Vocational & Professional Training",
+"pack": "training_institute",
+"level": 2
+},
+{
+"code": "education_14.vocational_professional_training.technical_training",
+"name": "Technical training",
+"industry": "Vocational & Professional Training",
+"pack": "training_institute",
+"level": 3
+},
+{
+"code": "education_14.vocational_professional_training.trade_schools",
+"name": "Trade schools",
+"industry": "Vocational & Professional Training",
+"pack": "training_institute",
+"level": 3
+},
+{
+"code": "education_14.vocational_professional_training.apprenticeships",
+"name": "Apprenticeships",
+"industry": "Vocational & Professional Training",
+"pack": "training_institute",
+"level": 3
+},
+{
+"code": "education_14.vocational_professional_training.professional_certification",
+"name": "Professional certification",
+"industry": "Vocational & Professional Training",
+"pack": "training_institute",
+"level": 3
+},
+{
+"code": "education_14.vocational_professional_training.corporate_training",
+"name": "Corporate training",
+"industry": "Vocational & Professional Training",
+"pack": "training_institute",
+"level": 3
+},
+{
+"code": "education_14.vocational_professional_training.leadership_development",
+"name": "Leadership development",
+"industry": "Vocational & Professional Training",
+"pack": "training_institute",
+"level": 3
+},
+{
+"code": "education_14.vocational_professional_training.language_training",
+"name": "Language training",
+"industry": "Vocational & Professional Training",
+"pack": "training_institute",
+"level": 3
+},
+{
+"code": "education_14.vocational_professional_training.safety_training",
+"name": "Safety training",
+"industry": "Vocational & Professional Training",
+"pack": "training_institute",
+"level": 3
+},
+{
+"code": "education_14.vocational_professional_training.it_training",
+"name": "IT training",
+"industry": "Vocational & Professional Training",
+"pack": "training_institute",
+"level": 3
+},
+{
+"code": "education_14.vocational_professional_training.driving_schools",
+"name": "Driving schools",
+"industry": "Vocational & Professional Training",
+"pack": "driving_school",
+"level": 3
+},
+{
+"code": "education_14.vocational_professional_training.tutoring_centres",
+"name": "Tutoring centres",
+"industry": "Vocational & Professional Training",
+"pack": "tutoring",
+"level": 3
+},
+{
+"code": "education_14.education_technology",
+"name": "Education Technology",
+"pack": "saas",
+"level": 2
+},
+{
+"code": "education_14.education_technology.learning_management_systems",
+"name": "Learning management systems",
+"industry": "Education Technology",
+"pack": "saas",
+"level": 3
+},
+{
+"code": "education_14.education_technology.online_learning_platforms",
+"name": "Online learning platforms",
+"industry": "Education Technology",
+"pack": "saas",
+"level": 3
+},
+{
+"code": "education_14.education_technology.virtual_classrooms",
+"name": "Virtual classrooms",
+"industry": "Education Technology",
+"pack": "saas",
+"level": 3
+},
+{
+"code": "education_14.education_technology.ai_tutoring",
+"name": "AI tutoring",
+"industry": "Education Technology",
+"pack": "saas",
+"level": 3
+},
+{
+"code": "education_14.education_technology.educational_software",
+"name": "Educational software",
+"industry": "Education Technology",
+"pack": "saas",
+"level": 3
+},
+{
+"code": "education_14.education_technology.digital_assessments",
+"name": "Digital assessments",
+"industry": "Education Technology",
+"pack": "saas",
+"level": 3
+},
+{
+"code": "education_14.education_technology.e_learning_marketplaces",
+"name": "E-learning marketplaces",
+"industry": "Education Technology",
+"pack": "saas",
+"level": 3
+},
+{
+"code": "education_14.education_technology.educational_content",
+"name": "Educational content",
+"industry": "Education Technology",
+"pack": "media",
+"level": 3
+},
+{
+"code": "education_14.specialized_education",
+"name": "Specialized Education",
+"pack": "training_institute",
+"level": 2
+},
+{
+"code": "education_14.specialized_education.aviation_training",
+"name": "Aviation training",
+"industry": "Specialized Education",
+"pack": "training_institute",
+"level": 3
+},
+{
+"code": "education_14.specialized_education.maritime_training",
+"name": "Maritime training",
+"industry": "Specialized Education",
+"pack": "training_institute",
+"level": 3
+},
+{
+"code": "education_14.specialized_education.healthcare_training",
+"name": "Healthcare training",
+"industry": "Specialized Education",
+"pack": "training_institute",
+"level": 3
+},
+{
+"code": "education_14.specialized_education.financial_training",
+"name": "Financial training",
+"industry": "Specialized Education",
+"pack": "training_institute",
+"level": 3
+},
+{
+"code": "education_14.specialized_education.coding_academies",
+"name": "Coding academies",
+"industry": "Specialized Education",
+"pack": "training_institute",
+"level": 3
+},
+{
+"code": "education_14.specialized_education.robotics_education",
+"name": "Robotics education",
+"industry": "Specialized Education",
+"pack": "training_institute",
+"level": 3
+},
+{
+"code": "education_14.specialized_education.entrepreneurship_education",
+"name": "Entrepreneurship education",
+"industry": "Specialized Education",
+"pack": "training_institute",
+"level": 3
+},
+{
+"code": "education_14.specialized_education.special_needs_education",
+"name": "Special-needs education",
+"industry": "Specialized Education",
+"pack": "training_institute",
+"level": 3
+}
+]
+}

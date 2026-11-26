@@ -1,0 +1,48 @@
+"""Build in/<code>.json for advanced_materials trades from the nanomaterials input plus per-trade rows. Prints md5 per trade."""
+import json, os, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, HERE)
+from jbh import h
+G = 'specialized_26.advanced_materials.'
+base = json.load(open(os.path.join(ROOT, 'in', G + 'nanomaterials.json'), encoding='utf-8'))
+TAIL = "\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}"
+def SEND(key, thing, fields):
+    return {"key": key, "body": {"body": "Hello {name},\n\nHere are the details of your %s with us:\n\n" % thing + "\n".join(fields) + TAIL,
+            "subject": "Your %s details from {company}" % thing}, "kind": "email", "title": "Send: " + thing, "module_key": "crm"}
+def FAQ(a, b, cost):
+    return {"key": "trade_faq", "body": {"replies": [a, b, "What does %s cost? It depends on scope, volumes and timeline. After a short call we send a written quote for your case. Typical starting points: [your pricing guide]." % cost, "How quickly will we hear back? We reply [within 1 working day]. We serve [your area or regions served] and can meet in person or online."]}, "kind": "canned", "title": "Answers to common questions", "module_key": "chat"}
+def WEL(intro, items, subj):
+    return {"key": "trade_welcome", "body": {"body": "Hello {name},\n\n" + intro + "\n\nWhat you get with us:\n" + "\n".join("- " + i for i in items) + "\n\nReply any time if you have a question.\n\n{company}", "subject": subj}, "kind": "email", "title": "Welcome, in your words", "module_key": "crm"}
+D = {
+'graphene': [FAQ("How much graphene do we need to add? It depends on the matrix and goal. We suggest a starting range after the call.", "Is graphene safe to handle? We provide safety data sheets and handling guidance for each grade.", "a graphene sample"),
+  SEND('send_customer_returns', 'customer returns', ["Customer: {f:customer}", "Batch: {f:batch}", "Issue: {f:issue}", "Returned on: {f:returned}", "Units returned: {f:units}", "Credit given: {f:credit}"]),
+  SEND('send_joint_development_agreements', 'joint development agreements', ["Partner: {f:partner}", "Application: {f:application}", "Value: {f:value}", "IP ownership: {f:ip_ownership}", "End on: {f:end_on}"]),
+  WEL("For product developers adding graphene to coatings, plastics, concrete, batteries or inks. Request characterised samples and formulation help.", ["Characterised material: Each grade comes with layer count, flake size and surface area data.", "Dispersion support: We help you get the material into your matrix with the right loading and mixing method.", "Grade matched to the goal: Conductivity, barrier or strength each need a different grade; we help you choose.", "Scale-up supply: Once trials work, we plan volumes and consistent batches."], "Graphene that actually performs in your product")],
+'advanced_composites': [FAQ("Can you work from a sketch? Yes. We can help turn a sketch or a metal part into a composite design.", "What volumes do you take? From one-off prototypes to [your production range]. Tell us your yearly quantity.", "a composite part"),
+  SEND('send_customer_concessions', 'customer rejections and concessions', ["Customer: {f:customer}", "Part number: {f:part}", "Defect: {f:defect}", "Raised on: {f:raised}", "Parts affected: {f:parts_affected}", "Disposition: {f:disposition}"]),
+  WEL("For engineers and buyers sourcing carbon, glass or aramid parts. Send a drawing or sketch and we come back with a quote and tooling options.", ["Lay-up advice before you pay: We suggest fibre, resin and process (prepreg, infusion, RTM) based on load and volume.", "Tooling options compared: Soft tooling for prototypes, metal tools for series, with costs shown side by side.", "Inspection on every batch: Dimensional checks and [your NDT methods] reports go with the parts.", "Prototype to series: Same team takes your part from first article to repeat production."], "Lighter, stiffer parts made to your drawing")],
+'smart_materials': [FAQ("Is this ready for mass production? Some smart materials are, some are not. We tell you which category yours falls in.", "Do you sign an NDA? Yes. We can sign one before you share details.", "a smart materials consultation"),
+  SEND('send_development_nda_agreements', 'development and nda agreements', ["Device maker or OEM: {f:customer}", "Agreement: {f:agreement}", "Target application: {f:application}", "Value: {f:value}", "End on: {f:end_on}", "Signed: {f:signed}"]),
+  SEND('send_development_projects', 'development projects', ["Customer: {f:customer}", "Application: {f:application}", "Due date: {f:due_date}", "Prototype units: {f:prototype_units}"]),
+  WEL("For product teams exploring shape-memory alloys, piezoelectrics, electrochromic films or self-healing coatings. Book a consultation to test your idea.", ["Idea to material shortlist: We match your function (actuate, sense, change colour, heal) to real materials.", "Lifetime and cost checked: We look at cycle life, temperature range and price per part.", "Prototype support: We help build a test part so you see the effect in your product.", "Supply path: We point to samples and volume options you can actually order."], "Make your product sense, move or repair itself")],
+'lightweight_materials': [FAQ("Do you supply small runs? Yes. See [your minimum order] for each material.", "Can you help with design? We give material and process advice; final design approval stays with your engineers.", "a lightweight materials quote"),
+  SEND('send_customer_rejections', 'customer rejections', ["Customer: {f:customer}", "Cast or lot: {f:cast}", "Reason: {f:reason}", "Rejected on: {f:rejected}", "Kg rejected: {f:kg_rejected}", "Credit given: {f:credit}"]),
+  SEND('send_customer_weight_targets', 'customer weight targets', ["Component: {f:component}", "Target mass (kg): {f:target_mass_kg}", "Achieved mass (kg): {f:achieved_mass_kg}", "Met: {f:met}"]),
+  WEL("For engineers and buyers replacing steel or heavy plastic. Tell us the part and the target and we quote the right lightweight material.", ["Weight versus cost shown: We compare options for your part with weight saved and cost per unit.", "Process fit checked: We check forming, joining and finishing so the material works in your plant.", "Stock and lead times clear: Sizes and quantities are confirmed before you commit.", "Cut to size: Plates, profiles and panels supplied ready to use."], "Cut weight without losing strength or blowing the budget")],
+'biomaterials': [FAQ("Is your material approved for implants? Regulatory status depends on the material and the device. We share the documentation we have; approval of your device stays with you.", "Can we get small quantities? Yes, sample and pilot quantities are available. See [your minimum order].", "a biomaterial sample"),
+  SEND('send_donor_tissue_consent', 'donor tissue consent and traceability', ["Donor code: {f:donor}", "Tissue: {f:tissue}", "Consent obtained: {f:consent_obtained}", "HTA or tissue establishment licence: {f:hta_licence}", "Donor screening tests passed: {f:tests_passed}", "Units derived: {f:units_derived}"]),
+  SEND('send_supplier_qualification', 'supplier qualification', ["Supplier: {f:supplier}", "Material: {f:material}", "Audit score: {f:audit_score}", "Approved: {f:approved}"]),
+  WEL("For medical device makers and research labs looking for scaffolds, hydrogels, resorbable polymers or coatings. Request samples and data sheets.", ["Batch records you can file: Each lot ships with a certificate of analysis and traceability records.", "Material matched to the use: We help pick degradation rate, stiffness and porosity for your application.", "Research and clinical grades: Start with research grade, move to [your clinical grade options] when you are ready.", "Custom formulations: We adjust molecular weight, crosslinking or shape for your project."], "Biomaterials you can trust in your next device or study")],
+'semiconductor_materials': [FAQ("Can you supply research quantities? Yes. See [your minimum order] by product.", "Do you ship internationally? We ship to [your regions served]. Some materials have export rules we check with you.", "a materials quote"),
+  SEND('send_customer_rma', 'customer rma and returns', ["Customer fab: {f:customer}", "Lot: {f:lot}", "Issue: {f:issue}", "Returned on: {f:returned}", "Wafers returned: {f:wafers}", "Credit given: {f:credit}"]),
+  WEL("For fabs, foundries and university cleanrooms buying wafers, targets, precursors or high-purity chemicals. Get a quote and confirmed lead times.", ["Specs confirmed in writing: Purity, dimensions and packaging are agreed before you order.", "Lead times you can plan on: We confirm stock and delivery dates with each quote.", "Small and large orders: Research quantities and production volumes from one supplier.", "Certificates with every lot: A certificate of analysis ships with each delivery for your incoming inspection."], "Fab materials that arrive on spec and on time")],
+}
+print('nanomaterials', h(base))
+for t, rows in D.items():
+    out = [r for r in base if not r['key'].startswith('send_') and r['key'] not in ('trade_faq', 'trade_welcome')]
+    out += rows
+    order = {(r['module_key']): i for i, r in enumerate(base)}
+    out.sort(key=lambda r: (min(i for i, b in enumerate(base) if b['module_key'] == r['module_key']), r['key'] if r['module_key'] == 'crm' and r['kind'] == 'email' else '', [b['key'] for b in base].index(r['key']) if r['key'] in [b['key'] for b in base] else 0))
+    json.dump(out, open(os.path.join(ROOT, 'in', G + t + '.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+    print(t, len(out), h(out))

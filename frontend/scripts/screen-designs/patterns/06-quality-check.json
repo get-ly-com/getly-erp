@@ -1,0 +1,97 @@
+{
+  "id": 6,
+  "slug": "quality-check",
+  "name": "Quality check",
+  "references": [
+    {
+      "app": "Stripe",
+      "mobbin_url": "https://mobbin.com/screens/5d86895e-92e1-41e6-9ad0-a640887cc15b",
+      "idea": "Stacked successful vs failed bars and an error-distribution chart: reject rate shown as a share of volume"
+    },
+    {
+      "app": "Shopify",
+      "mobbin_url": "https://mobbin.com/screens/fec8d8f8-d8e0-45d0-b596-5cd804b9ccde",
+      "idea": "Per-line quantity stepper (5 / 10), a restock tick and a required reason, with the total summarised on the right"
+    },
+    {
+      "app": "Shopify",
+      "mobbin_url": "https://mobbin.com/screens/e2350c50-c672-43c1-a0ec-c2ebc9270b60",
+      "idea": "Trend chart above KPI tiles with sparklines so a spike in rejects is visible straight away"
+    }
+  ],
+  "triggers": {
+    "nameWords": [
+      "quality check",
+      "qc",
+      "quality control",
+      "qa check",
+      "batch check",
+      "final inspection",
+      "goods in",
+      "goods-in",
+      "incoming inspection",
+      "defect",
+      "reject",
+      "first article",
+      "line check",
+      "finish check",
+      "packing check"
+    ],
+    "fieldHints": [
+      "defect|reject|rework|scrap",
+      "qty (checked|inspected|sampled)",
+      "batch|lot",
+      "pass|fail|accept",
+      "aql|tolerance"
+    ]
+  },
+  "list": {
+    "view": "chart",
+    "groupBy": "day",
+    "sort": "newest"
+  },
+  "summary": [
+    {
+      "label": "Pass rate",
+      "calc": "pass_rate"
+    },
+    {
+      "label": "Rejects",
+      "calc": "sum_metric"
+    },
+    {
+      "label": "Failed batches",
+      "calc": "failed"
+    },
+    {
+      "label": "Checks today",
+      "calc": "today"
+    }
+  ],
+  "detail": {
+    "blocks": [
+      "properties_row",
+      "metric_tiles",
+      "checklist",
+      "photos",
+      "notes",
+      "signatures",
+      "history"
+    ]
+  },
+  "form": {
+    "style": "sections",
+    "first": "measure"
+  },
+  "stages": [
+    "Sampled",
+    "Checked",
+    "Released"
+  ],
+  "copy": {
+    "primaryVerb": "Record check",
+    "emptyTitle": "No quality checks yet",
+    "emptyLine": "Log quantity checked and defects found; the reject rate is tracked on the chart.",
+    "nextUp": "Batch failed: quarantine it and record rework or scrap."
+  }
+}

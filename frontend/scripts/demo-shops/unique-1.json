@@ -1,0 +1,677 @@
+{
+ "womenswear": {
+  "brand": "Fern and Thread",
+  "tagline": "Small runs of easy pieces, cut to flatter real bodies",
+  "lead": "guide",
+  "guide": {
+   "title": "Finding your size without a fitting room",
+   "text": "Measure your bust, waist and hips with a soft tape over light clothing, then compare with the size chart on each piece. If you sit between two sizes, go up for wrap and fitted styles and down for relaxed knits. Check the fabric too: linen and cotton have little stretch, jersey and viscose give more. Not sure? Leave a note at checkout and we will check the garment measurements for you."
+  },
+  "steps": {
+   "title": "How ordering works here",
+   "cards": [
+    {
+     "title": "Pick your size and colour",
+     "text": "Use the size chart on each piece, then choose your size and colour from the options."
+    },
+    {
+     "title": "Pre-order small runs",
+     "text": "Some new pieces are made in small batches. Pre-order and we show you the expected ship date."
+    },
+    {
+     "title": "Track it, return it easily",
+     "text": "Follow your parcel with the tracking link. Not quite right? Ask for a return from our returns page."
+    }
+   ],
+   "about": "Choose your size and colour, pre-order new runs with an expected ship date, pay by card, bank transfer or on delivery, then track your order with the link we send."
+  }
+ },
+ "menswear": {
+  "brand": "Harbour Row Outfitters",
+  "tagline": "Honest shirts, chinos and jackets that fit the first time",
+  "lead": "steps",
+  "guide": {
+   "title": "Shirt and trouser fit, made simple",
+   "text": "For shirts, measure around your neck and chest and check the chart. A regular fit leaves room to move, a slim fit sits closer at the waist. For chinos, measure your waist where you wear your belt and your inside leg from crotch to ankle. Waxed and cotton jackets wear in over time, so take your usual size for a comfortable layer over a jumper."
+  },
+  "steps": {
+   "title": "Three easy steps",
+   "cards": [
+    {
+     "title": "Find your fit",
+     "text": "Each product shows a size chart and fit notes, so you know how it will sit before you buy."
+    },
+    {
+     "title": "Delivery or pickup",
+     "text": "Have it delivered, or collect from us in a time slot that suits you."
+    },
+    {
+     "title": "Track and return",
+     "text": "Follow your parcel with the tracking link, and use the returns page if something needs changing."
+    }
+   ],
+   "about": "Choose your size and colour, pick delivery or collection, pay by card, bank transfer or on delivery, and track your order from the link we send."
+  }
+ },
+ "kidswear": {
+  "brand": "Little Acorn Clothing",
+  "tagline": "Soft, hard-wearing clothes sized for how kids really grow",
+  "lead": "guide",
+  "guide": {
+   "title": "Buying the right size for growing kids",
+   "text": "Kids sizes go by age, but height is the better guide. Measure your child standing against a wall without shoes and check the height on our size chart. If they are near the top of a range, size up so it lasts the season. Organic cotton can shrink a little on a hot wash, so wash cool. Buying a gift? Add the child's age in the checkout note and we will help you pick."
+  },
+  "steps": {
+   "title": "Shopping for little ones",
+   "cards": [
+    {
+     "title": "Check height, not just age",
+     "text": "Our size chart lists height ranges, so clothes fit now and leave a little room to grow."
+    },
+    {
+     "title": "Save favourites for later",
+     "text": "Add pieces to your saved items list while you compare sizes and colours."
+    },
+    {
+     "title": "Easy tracking and returns",
+     "text": "Follow your parcel with the tracking link and use the returns page if a size is off."
+    }
+   ],
+   "about": "Choose size and colour, pay by card, bank transfer or on delivery, choose delivery or pickup, then follow your order with the tracking link."
+  }
+ },
+ "modest-fashion": {
+  "brand": "Noor Atelier",
+  "tagline": "Abayas made in your length, for every day and every Eid",
+  "lead": "collections",
+  "guide": {
+   "title": "Getting your abaya length right",
+   "text": "Measure from the top of your shoulder down to the floor while wearing the shoes you plan to wear. Pick the length option that matches, or the next one shorter if you prefer it to skim the floor. For hijabs, jersey drapes easily without pins, while chiffon gives a lighter, more formal look. Ordering for Eid? Pre-order early and check the expected ship date on the piece."
+  },
+  "steps": {
+   "title": "From fabric to your door",
+   "cards": [
+    {
+     "title": "Choose length and colour",
+     "text": "Pick from the length and colour options on each abaya, kaftan and hijab."
+    },
+    {
+     "title": "Pre-order for Eid",
+     "text": "Made-to-order pieces show an expected ship date, so you can plan ahead for the occasion."
+    },
+    {
+     "title": "Track or collect",
+     "text": "Follow your order with the tracking link, or collect from us in a time slot."
+    }
+   ],
+   "about": "Choose your length and colour, pre-order made-to-order pieces with an expected ship date, pay by card, bank transfer or on delivery, then track or collect."
+  }
+ },
+ "streetwear": {
+  "brand": "Concrete Saints",
+  "tagline": "Short runs, real heat. When a drop is gone, it is gone",
+  "lead": "featured",
+  "guide": {
+   "title": "Sizing boxy, oversized fits",
+   "text": "Our hoodies and tees are cut boxy and long on purpose. For the true oversized look, take your normal size. For a closer fit, size down one. Lay a favourite hoodie flat, measure pit to pit and compare with the chart on each product. Drops are limited, so if your size has sold out, turn on the email me when it is back alert and we will tell you if more lands."
+  },
+  "steps": {
+   "title": "How a drop works",
+   "cards": [
+    {
+     "title": "Watch the latest drop",
+     "text": "New pieces land in Latest drop. Save the ones you want so you can move fast."
+    },
+    {
+     "title": "Pre-order the next one",
+     "text": "Some drops open for pre-order first, with the expected ship date shown on the product."
+    },
+    {
+     "title": "Missed your size?",
+     "text": "Tap email me when it is back and we will let you know if more stock comes in."
+    }
+   ],
+   "about": "Save what you want, buy once or pre-order upcoming drops with an expected ship date, pay by card, bank transfer or on delivery, and track your parcel."
+  }
+ },
+ "lingerie": {
+  "brand": "Velvet Hour",
+  "tagline": "Bras fitted with care, sleepwear made for slow mornings",
+  "lead": "guide",
+  "guide": {
+   "title": "Finding your bra size at home",
+   "text": "Measure snugly around your ribcage just under your bust for the band, then loosely around the fullest part for the cup. The difference gives your cup size on our chart. A good band sits level and firm on the loosest hook, as it relaxes over time. If the cup gapes, try a cup size down. If it cuts in, go up. Sleepwear is cut relaxed, so take your usual size."
+  },
+  "steps": {
+   "title": "Shopping in comfort",
+   "cards": [
+    {
+     "title": "Measure and choose",
+     "text": "Use the fit guide, then pick band, cup and colour from the options on each piece."
+    },
+    {
+     "title": "Buying a gift?",
+     "text": "Leave a note at checkout if you would like it packed as a gift or need help with sizing."
+    },
+    {
+     "title": "Track and change sizes",
+     "text": "Follow your order with the tracking link and request a return if the fit is not right."
+    }
+   ],
+   "about": "Choose your size and colour, add any gift wishes in the checkout note, pay by card, bank transfer or on delivery, then track your order."
+  }
+ },
+ "activewear": {
+  "brand": "Stride and Stretch",
+  "tagline": "Kit tested on the mat and the track, not just on the rail",
+  "lead": "steps",
+  "guide": {
+   "title": "Choosing the right support",
+   "text": "Match your sports bra to how you move: light support for yoga and walking, medium for gym classes, high for running and jumping. For leggings, check the rise and inside leg on the size chart and read the fabric note. Thicker, squat-proof fabrics suit training, softer brushed ones suit yoga and lounging. Wash cool and skip fabric softener to keep the stretch."
+  },
+  "steps": {
+   "title": "Gear up in three steps",
+   "cards": [
+    {
+     "title": "Pick your support level",
+     "text": "Each bra lists its support level, so you can match it to your workout."
+    },
+    {
+     "title": "Choose size and colour",
+     "text": "Use the size chart on each item, pick your options and add them to your basket."
+    },
+    {
+     "title": "Track and swap sizes",
+     "text": "Follow your parcel and use our returns page if the fit is not quite right."
+    }
+   ],
+   "about": "Choose your size and colour, pay by card, bank transfer or on delivery, pick delivery or pickup, and follow your order with the tracking link."
+  }
+ },
+ "shoes": {
+  "brand": "Cobble Lane Footwear",
+  "tagline": "Shoes fitted by the half size, from school runs to weddings",
+  "lead": "guide",
+  "guide": {
+   "title": "Getting your shoe size right online",
+   "text": "Measure your feet in the evening, when they are at their largest. Stand on paper, mark your heel and longest toe, and measure in centimetres. Compare with the size chart on each pair, as sizes vary between styles. Between sizes? Go half a size up for trainers and boots and stay true for sandals. Wide feet? Check the fit notes on each product before you choose."
+  },
+  "steps": {
+   "title": "Finding your pair",
+   "cards": [
+    {
+     "title": "Measure, then choose",
+     "text": "Pick your size from the options using the chart for that exact style."
+    },
+    {
+     "title": "Pickup or delivery",
+     "text": "Collect from us in a time slot that suits you, or have your shoes delivered."
+    },
+    {
+     "title": "Return unworn pairs",
+     "text": "Tried them indoors and they pinch? Request a return from our returns page."
+    }
+   ],
+   "about": "Choose your size and colour, pick delivery or collection, pay by card, bank transfer or on delivery, and track your order with the link we send."
+  }
+ },
+ "bags": {
+  "brand": "Saddle and Seam",
+  "tagline": "Leather bags cut and stitched to last years, not seasons",
+  "lead": "featured",
+  "guide": {
+   "title": "Choosing a bag that works every day",
+   "text": "Start with what you carry. If your laptop goes everywhere, check the inside measurements of our work bags against your device. For daily errands, a crossbody keeps your hands free. Full grain leather darkens and softens with use, which is part of its charm. Keep it out of long spells of sun and rain, wipe it with a dry cloth and condition it a few times a year."
+  },
+  "steps": {
+   "title": "How it works",
+   "cards": [
+    {
+     "title": "Pick style and colour",
+     "text": "Choose leather colour and size from the options on each bag."
+    },
+    {
+     "title": "Pre-order small batches",
+     "text": "Some bags are made in small runs. Pre-order to reserve one, with the expected ship date shown."
+    },
+    {
+     "title": "Track, then review",
+     "text": "Follow your order with the tracking link, then leave a review once it has worn in."
+    }
+   ],
+   "about": "Choose your style and colour, buy now or pre-order small batches with an expected ship date, pay by card, bank transfer or on delivery, and track your order."
+  }
+ },
+ "jewellery": {
+  "brand": "Wren and Gold",
+  "tagline": "Everyday pieces and engraved keepsakes, made to be worn",
+  "lead": "guide",
+  "guide": {
+   "title": "Ring sizes and gifts without guesswork",
+   "text": "To find a ring size, wrap a strip of paper around the finger, mark where it meets and measure in millimetres, then compare with our size chart. Fingers swell when warm, so measure at the end of the day. Buying a surprise? Borrow a ring they already wear on the same finger and measure its inside width. For engraving, type your words in the checkout note and keep them short."
+  },
+  "steps": {
+   "title": "From choosing to keeping",
+   "cards": [
+    {
+     "title": "Choose metal and size",
+     "text": "Pick metal, ring size or chain length from the options on each piece."
+    },
+    {
+     "title": "Add engraving in the note",
+     "text": "Engraved pieces are made to order. Pre-order and add your wording in the checkout note."
+    },
+    {
+     "title": "Track your parcel",
+     "text": "Follow your order with the tracking link until it arrives at your door."
+    }
+   ],
+   "about": "Choose your metal and size, pre-order engraved pieces with your words in the checkout note, pay by card, bank transfer or on delivery, then track your order."
+  }
+ },
+ "watches": {
+  "brand": "Meridian Hours",
+  "tagline": "Considered watches and straps, chosen by people who wear them",
+  "lead": "collections",
+  "guide": {
+   "title": "Picking a watch that suits your wrist",
+   "text": "Measure your wrist with a soft tape or a strip of paper. Wrists under 16 cm suit cases of about 34 to 38 mm, larger wrists carry 40 mm and up. Check the lug width on the product so replacement straps will fit. Automatic watches wind as you wear them and may need a gentle hand wind if left off for a day or two. Keep them away from strong magnets."
+  },
+  "steps": {
+   "title": "Buying a timepiece",
+   "cards": [
+    {
+     "title": "Check case and strap size",
+     "text": "Each listing shows case diameter and lug width, so you can match it to your wrist."
+    },
+    {
+     "title": "Reserve limited editions",
+     "text": "Limited pieces open for pre-order, with the expected ship date shown on the product."
+    },
+    {
+     "title": "Track or collect",
+     "text": "Use your tracking link, or collect from us in a time slot you choose."
+    }
+   ],
+   "about": "Choose your watch and strap, pre-order limited editions with an expected ship date, pay by card, bank transfer or on delivery, then track or collect your order."
+  }
+ },
+ "eyewear": {
+  "brand": "Lumen and Lens",
+  "tagline": "Frames picked for your face shape, with honest advice",
+  "lead": "guide",
+  "guide": {
+   "title": "Choosing frames that fit your face",
+   "text": "Look inside the arm of a pair you already like and you will see three numbers, such as 52 18 140. They are the lens width, bridge and arm length in millimetres. Compare them with the sizes listed on each frame for a similar fit. Round faces suit angular frames, square faces suit softer shapes. Still unsure? Leave a note at checkout and we will get back to you."
+  },
+  "steps": {
+   "title": "How to get your frames",
+   "cards": [
+    {
+     "title": "Compare frame sizes",
+     "text": "Match the three numbers on your current pair to the sizes shown on each frame."
+    },
+    {
+     "title": "Choose colour and finish",
+     "text": "Pick from the colour options and add a case from our accessories."
+    },
+    {
+     "title": "Track and return",
+     "text": "Follow your order with the tracking link and request a return if the frames do not suit."
+    }
+   ],
+   "about": "Choose your frame and colour, pay by card, bank transfer or on delivery, pick delivery or pickup, and track your order with the link we send."
+  }
+ },
+ "accessories": {
+  "brand": "Button and Brim",
+  "tagline": "Hats, scarves and little extras that finish an outfit",
+  "lead": "featured",
+  "guide": {
+   "title": "Sizing hats and choosing a scarf",
+   "text": "Measure around your head just above the ears and across the forehead, then pick the hat size from our chart. Between sizes? Go up and tuck a little tissue in the band. For scarves, wool is warmest, silk is light and dresses up a coat, and cotton suits milder days. Belts are sized by waist, so choose one size up from your trouser size for a neat buckle."
+  },
+  "steps": {
+   "title": "Finishing touches, simply",
+   "cards": [
+    {
+     "title": "Pick your size and shade",
+     "text": "Choose sizes and colours from the options on each item."
+    },
+    {
+     "title": "Gift it with a note",
+     "text": "Buying for someone? Add a message in the checkout note and we will pop it in the parcel."
+    },
+    {
+     "title": "Track and return",
+     "text": "Follow your parcel with the tracking link and use the returns page if needed."
+    }
+   ],
+   "about": "Choose your size and colour, add a gift message in the checkout note, pay by card, bank transfer or on delivery, then track your order."
+  }
+ },
+ "vintage": {
+  "brand": "Second Bloom Vintage",
+  "tagline": "Every piece is one of one, checked, cleaned and measured",
+  "lead": "featured",
+  "guide": {
+   "title": "Buying vintage that actually fits",
+   "text": "Vintage sizes rarely match today's labels, so go by the measurements we list for each piece. Lay a similar item you own flat and measure pit to pit, waist and length, then compare. Older wool and denim may show small signs of wear, which we note in each description. Hand wash or cool wash and dry flat to keep them going for a few more decades."
+  },
+  "steps": {
+   "title": "How one-off finds work",
+   "cards": [
+    {
+     "title": "Check the measurements",
+     "text": "Each item lists its real measurements, so compare them with a piece you own."
+    },
+    {
+     "title": "Do not wait too long",
+     "text": "Save finds to your list while you decide, but there is only one of each."
+    },
+    {
+     "title": "Track and return",
+     "text": "Follow your parcel and use the returns page if it does not fit as you hoped."
+    }
+   ],
+   "about": "Check the measurements, buy your one-off find, pay by card, bank transfer or on delivery, choose delivery or pickup, and follow your order with the tracking link."
+  }
+ },
+ "bridal": {
+  "brand": "Ivory and Vow",
+  "tagline": "Gowns for the bride and everyone beside her, ordered calmly",
+  "lead": "steps",
+  "guide": {
+   "title": "Ordering your dress in good time",
+   "text": "Most gowns are made to order, so start looking six to nine months before the day. Measure bust, waist, hips and hollow to hem in the shoes you will wear, and pick the size that fits your largest measurement. Leave time for alterations with a local tailor. For bridesmaids, order together so colours come from the same batch, and list names and sizes in the checkout note."
+  },
+  "steps": {
+   "title": "Your dress, step by step",
+   "cards": [
+    {
+     "title": "Measure and choose",
+     "text": "Use the size chart on each gown and pick your size and colour from the options."
+    },
+    {
+     "title": "Pre-order with a ship date",
+     "text": "Made-to-order gowns show an expected ship date, so you can plan fittings around it."
+    },
+    {
+     "title": "Track or collect",
+     "text": "Follow your order with the tracking link, or collect from us in a time slot."
+    }
+   ],
+   "about": "Choose size and colour, pre-order made-to-order gowns with an expected ship date, pay by card, bank transfer or on delivery, then track or collect your dress."
+  }
+ },
+ "tailoring": {
+  "brand": "Chalk and Cloth",
+  "tagline": "Suits cut to your numbers, in fabrics you can feel good about",
+  "lead": "guide",
+  "guide": {
+   "title": "Taking your measurements for tailoring",
+   "text": "Ask someone to help and wear a thin shirt. Measure your chest at the fullest point, waist at the navel, seat at the widest point, and sleeve from shoulder seam to wrist bone. Keep the tape snug, not tight. Write the numbers in the checkout note with your usual off-the-peg size and how you like your fit. We read every note before cutting begins."
+  },
+  "steps": {
+   "title": "How made-to-measure works",
+   "cards": [
+    {
+     "title": "Choose cloth and style",
+     "text": "Pick your suit, shirt or blazer, then choose fabric and colour from the options."
+    },
+    {
+     "title": "Send your measurements",
+     "text": "Add your measurements in the checkout note and pre-order, with an expected ship date shown."
+    },
+    {
+     "title": "Track your tailoring",
+     "text": "Follow your order with the tracking link and message us if anything needs changing."
+    }
+   ],
+   "about": "Choose cloth and style, add your measurements in the checkout note, pre-order with an expected ship date, pay by card, bank transfer or on delivery, then track it."
+  }
+ },
+ "swimwear": {
+  "brand": "Saltwater Cove",
+  "tagline": "Mix and match swim that fits every shape on the beach",
+  "lead": "collections",
+  "guide": {
+   "title": "Finding swimwear that stays put",
+   "text": "Swimwear should feel snug when dry, as the fabric relaxes in water. Choose bikini tops by your bra size and bottoms by your hip measurement on our chart. Mix and match pieces let you take a different size top and bottom. Rinse in cool fresh water after every swim and dry flat in the shade, as chlorine, sun cream and heat wear out the stretch faster."
+  },
+  "steps": {
+   "title": "Pick, mix, swim",
+   "cards": [
+    {
+     "title": "Size top and bottom apart",
+     "text": "Mix and match pieces let you choose a different size for each half."
+    },
+    {
+     "title": "Add a cover-up",
+     "text": "Finish the look with a cover-up, or add swim shorts and kids swim for the family."
+    },
+    {
+     "title": "Track and return",
+     "text": "Follow your parcel and use the returns page if the fit is not right."
+    }
+   ],
+   "about": "Choose sizes for each piece, pay by card, bank transfer or on delivery, pick delivery or pickup, and track your order with the link we send."
+  }
+ },
+ "basics": {
+  "brand": "Daily Drawer",
+  "tagline": "Socks and basics on a refill plan, so the drawer never runs low",
+  "lead": "steps",
+  "guide": {
+   "title": "How many basics do you really need?",
+   "text": "A good rule is one pair of socks and underwear for each day between washes, plus a few spares. Most socks wear through in six to twelve months, and underwear in about a year. Pick your size from the chart on each pack and stick with fabrics you like: cotton breathes, bamboo feels soft and merino socks stay warm. A refill plan keeps the drawer topped up."
+  },
+  "steps": {
+   "title": "Set it and forget it",
+   "cards": [
+    {
+     "title": "Choose packs and sizes",
+     "text": "Pick your multipacks, sizes and colours from the options."
+    },
+    {
+     "title": "Subscribe and save",
+     "text": "Choose how often you want a refill. Cancel from the link on your order confirmation."
+    },
+    {
+     "title": "Change or skip by message",
+     "text": "Need a different size or want to skip one? Message us and we will sort it."
+    }
+   ],
+   "about": "Buy once or subscribe and save on a refill you choose, pay by card, bank transfer or on delivery, track every parcel, and message us to change or skip."
+  }
+ },
+ "makeup": {
+  "brand": "Petal and Pigment",
+  "tagline": "Shade help that actually helps, and refills you never forget",
+  "lead": "guide",
+  "guide": {
+   "title": "Matching your foundation shade",
+   "text": "Look at the veins on your inner wrist in daylight. Green suggests warm undertones, blue suggests cool, and a mix means neutral. Pick the depth closest to your jawline, not your hand, then the undertone. If you are between two shades, the lighter one is easier to warm up with bronzer. Unsure? Write the shade you wear now in the checkout note and we will check it."
+  },
+  "steps": {
+   "title": "Beauty your way",
+   "cards": [
+    {
+     "title": "Find your shade",
+     "text": "Use our shade guide, then pick your shade from the options on each product."
+    },
+    {
+     "title": "Subscribe to favourites",
+     "text": "Set a repeat on everyday items and save. Cancel from the link on your order confirmation."
+    },
+    {
+     "title": "Pre-order new launches",
+     "text": "New shades open for pre-order, with the expected ship date shown on the product."
+    }
+   ],
+   "about": "Choose your shade, buy once, subscribe and save on a repeat you pick, or pre-order new launches, then pay by card, bank transfer or on delivery and track it."
+  }
+ },
+ "skincare": {
+  "brand": "Morning Dew Skin",
+  "tagline": "Short routines, clear labels, and refills when you need them",
+  "lead": "steps",
+  "guide": {
+   "title": "Building a simple routine",
+   "text": "Start with three steps: a gentle cleanser, a moisturiser for your skin type and a daily sunscreen. Add one serum at a time and give it four weeks before you judge it. Patch test anything new on your inner arm for a day first. Store products away from heat and sunlight, close lids tightly, and check the open jar symbol on the pack for how long it keeps."
+  },
+  "steps": {
+   "title": "Your routine, on repeat",
+   "cards": [
+    {
+     "title": "Pick your routine",
+     "text": "Choose single products or a routine set for your skin type."
+    },
+    {
+     "title": "Subscribe and save",
+     "text": "Choose how often to refill. Cancel any time from the link on your order confirmation."
+    },
+    {
+     "title": "Skip by message",
+     "text": "Still halfway through a bottle? Message us to change or skip your next refill."
+    }
+   ],
+   "about": "Buy once or subscribe and save on a refill you pick, pay by card, bank transfer or on delivery, track your order, and message us to change or skip."
+  }
+ },
+ "haircare": {
+  "brand": "Curl and Comb",
+  "tagline": "Haircare matched to your texture, from fine to coily",
+  "lead": "collections",
+  "guide": {
+   "title": "Know your hair type first",
+   "text": "Look at a strand that has dried naturally. Straight hair falls flat, wavy forms loose S shapes, curly makes springy loops and coily forms tight coils. Then think about thickness: fine hair suits light formulas, thick hair can take richer masks. Wash less often if your scalp feels dry and more often if it gets oily. Once you find a pair you love, put it on repeat."
+  },
+  "steps": {
+   "title": "Haircare on repeat",
+   "cards": [
+    {
+     "title": "Find your hair type",
+     "text": "Browse by hair type and choose your size from the options on each product."
+    },
+    {
+     "title": "Subscribe to staples",
+     "text": "Put shampoo and conditioner on a repeat that suits you, and save each time."
+    },
+    {
+     "title": "Cancel or change easily",
+     "text": "Cancel from your order confirmation link, or message us to change or skip."
+    }
+   ],
+   "about": "Buy once or subscribe and save on a repeat you choose, pay by card, bank transfer or on delivery, track every order, and message us to change or skip."
+  }
+ },
+ "fragrance": {
+  "brand": "Sillage Room",
+  "tagline": "Discovery sets first, full bottles once you have fallen in love",
+  "lead": "guide",
+  "guide": {
+   "title": "Choosing a scent you will love",
+   "text": "Start with a discovery set and wear one scent a day on skin, not paper. Perfume changes over a few hours as the top notes fade and the heart and base come through. Notice which families you like, whether fresh, floral, woody or amber, then pick a full bottle. Store bottles in a cool, dark cupboard rather than the bathroom so the scent stays true for longer."
+  },
+  "steps": {
+   "title": "From sample to signature",
+   "cards": [
+    {
+     "title": "Try a discovery set",
+     "text": "Sample several scents at home before you commit to a full bottle."
+    },
+    {
+     "title": "Pre-order new releases",
+     "text": "New scents open for pre-order, with the expected ship date shown on each product."
+    },
+    {
+     "title": "Gift it with a message",
+     "text": "Add a gift message in the checkout note and we will tuck it inside."
+    }
+   ],
+   "about": "Try a discovery set, buy a full bottle or pre-order new releases with an expected ship date, pay by card, bank transfer or on delivery, then track your order."
+  }
+ },
+ "oud-bakhoor": {
+  "brand": "Majlis Scents",
+  "tagline": "Traditional oud, attar and bakhoor, kept topped up for your home",
+  "lead": "featured",
+  "guide": {
+   "title": "Burning bakhoor the right way",
+   "text": "Light a charcoal disc in your burner and wait until it turns grey all over, about ten minutes. Place one small piece of bakhoor on top and let the smoke fill the room slowly. Use less than you think, as a little goes a long way. Keep bakhoor in its sealed tin away from heat so it stays moist and fragrant. Oud oils and attar keep best upright in a cool cupboard."
+  },
+  "steps": {
+   "title": "Scents for home, on repeat",
+   "cards": [
+    {
+     "title": "Choose your scent",
+     "text": "Pick oud oils, attar or bakhoor and choose the size from the options."
+    },
+    {
+     "title": "Subscribe for refills",
+     "text": "Set a repeat on bakhoor and charcoal so you never run out, and save every time."
+    },
+    {
+     "title": "Change or cancel",
+     "text": "Cancel from your order confirmation link, or message us to change or skip a refill."
+    }
+   ],
+   "about": "Buy once or subscribe and save on refills you choose, pay by card, bank transfer or on delivery, pick delivery or pickup, and track your order."
+  }
+ },
+ "nails": {
+  "brand": "Lacquer Lane",
+  "tagline": "Bright polish, gentle care and gel colours for nails done at home",
+  "lead": "collections",
+  "guide": {
+   "title": "Making a manicure last longer",
+   "text": "Start with clean, dry nails and gently push back the cuticles. Apply a thin base coat, then two thin coats of colour rather than one thick one, and finish with a top coat brushed over the tip of the nail. Let each coat dry for a couple of minutes. Gel colours need a lamp to set. Store bottles upright and out of sunlight so the polish stays smooth."
+  },
+  "steps": {
+   "title": "Colour in three steps",
+   "cards": [
+    {
+     "title": "Pick your shades",
+     "text": "Browse polish and gel colours and add your favourites to your saved items."
+    },
+    {
+     "title": "Add base and top coats",
+     "text": "Round out your kit with a base coat, top coat and a few simple tools."
+    },
+    {
+     "title": "Track or collect",
+     "text": "Follow your parcel with the tracking link, or collect from us in a time slot."
+    }
+   ],
+   "about": "Choose your shades, pay by card, bank transfer or on delivery, pick delivery or pickup with a time slot, and track your order with the link we send."
+  }
+ },
+ "mens-grooming": {
+  "brand": "Ridge and Lather",
+  "tagline": "Sharp blades and rich lather, sent when you need more",
+  "lead": "steps",
+  "guide": {
+   "title": "Getting a closer, kinder shave",
+   "text": "Shave after a warm shower when the hair is soft. Use a shave cream or soap with a brush to lift the hairs, and shave with the grain first. Change your blade every five to seven shaves, or sooner if it tugs. Rinse the razor in hot water and let it dry upright. For beards, a little oil after washing keeps the hair soft and easier to shape."
+  },
+  "steps": {
+   "title": "A better shave, on repeat",
+   "cards": [
+    {
+     "title": "Start with a kit",
+     "text": "Pick a starter kit or a razor, then choose your blades and shave care."
+    },
+    {
+     "title": "Subscribe to blades",
+     "text": "Choose how often fresh blades arrive and save each time. Cancel from your confirmation link."
+    },
+    {
+     "title": "Change by message",
+     "text": "Shaving more or less? Message us to change or skip your next delivery."
+    }
+   ],
+   "about": "Buy once or subscribe and save on blades you choose, pay by card, bank transfer or on delivery, track every order, and message us to change or skip."
+  }
+ }
+}

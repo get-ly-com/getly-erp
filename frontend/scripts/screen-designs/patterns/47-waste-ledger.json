@@ -1,0 +1,93 @@
+{
+  "id": 47,
+  "slug": "waste-ledger",
+  "name": "Waste / disposal ledger",
+  "references": [
+    {
+      "app": "Shopify",
+      "mobbin_url": "https://mobbin.com/screens/9628dd30-7311-4334-b9d2-6b93bd89eecc",
+      "idea": "Quantity change with a reason picker (Damaged, Theft or loss) showing before -> after"
+    },
+    {
+      "app": "Square",
+      "mobbin_url": "https://mobbin.com/screens/3f6ed962-fa18-48ae-b2c2-1b50ff21eb45",
+      "idea": "Grouped summary with a bold running total line at the bottom"
+    },
+    {
+      "app": "Fresha",
+      "mobbin_url": "https://mobbin.com/screens/7d400db8-b7e8-4df3-b2e3-b6cfdb2d8205",
+      "idea": "Each movement as a row with who did it and the amount on the right"
+    }
+  ],
+  "triggers": {
+    "nameWords": [
+      "waste",
+      "disposal",
+      "wastage",
+      "spoilage",
+      "mortality",
+      "litter",
+      "effluent",
+      "consignment",
+      "scrap",
+      "write-off",
+      "manure",
+      "carcass"
+    ],
+    "fieldHints": [
+      "tonnes|kg|litres|quantity",
+      "waste code|ewc",
+      "carrier|collected by|facility",
+      "consignment|note ref"
+    ]
+  },
+  "list": {
+    "view": "ledger",
+    "groupBy": "month",
+    "sort": "newest"
+  },
+  "summary": [
+    {
+      "label": "Total disposed",
+      "calc": "sum_metric"
+    },
+    {
+      "label": "This month",
+      "calc": "done_month"
+    },
+    {
+      "label": "Missing paperwork",
+      "calc": "unsigned"
+    },
+    {
+      "label": "Open",
+      "calc": "open"
+    }
+  ],
+  "detail": {
+    "blocks": [
+      "properties_row",
+      "metric_tiles",
+      "facts",
+      "checklist",
+      "photos",
+      "signatures",
+      "history"
+    ]
+  },
+  "form": {
+    "style": "sections",
+    "first": "measure"
+  },
+  "stages": [
+    "Recorded",
+    "Collected",
+    "Disposed"
+  ],
+  "copy": {
+    "primaryVerb": "Record disposal",
+    "emptyTitle": "No waste recorded yet",
+    "emptyLine": "Record each load with its weight, carrier and note number.",
+    "nextUp": "Attach the consignment note and carrier check."
+  }
+}
