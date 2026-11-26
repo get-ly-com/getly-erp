@@ -10,7 +10,8 @@ import inspector from 'node:inspector';
 import { spawn, execFileSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { LABEL_BOOT, aesDecrypt, newWrapPair, openSealed, sha256, signObj, verifyObj } from './crypto.mjs';
+import { LABEL_BOOT, aesDecrypt, checkinBinding, newWrapPair, openSealed, sha256, signObj, verifyObj } from './crypto.mjs';
+import { cvmAvailable, snpReport } from './attest.mjs';
 
 const HOME = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const at = (...p) => path.join(HOME, ...p);
@@ -136,12 +137,19 @@ async function checkin(state) {
   const eph = newWrapPair();
   const body = { fp: fingerprint(), eph_pub: eph.pub, ts: Date.now(), nonce: randomBytes(16).toString('hex'), state };
   const signed = { install_id: manifest.install_id, ...body, release_hash: manifest.release_hash };
-  const res = await post('checkin', { manifest, manifest_sig, ...body, sig: signObj(signed, installKey) });
+  let attest;
+  if (config.cvm && state.phase === 'boot') {
+    // Layer 2: proof from the CPU that this is a genuine, non-debug confidential VM, made for this check-in only
+    const { report, aux, provider } = snpReport(checkinBinding({ install_id: manifest.install_id, nonce: body.nonce, eph_pub: body.eph_pub, fp: body.fp }));
+    attest = { provider, report: report.toString('base64'), aux: aux ? aux.toString('base64') : null };
+  }
+  const res = await post('checkin', { manifest, manifest_sig, ...body, attest, sig: signObj(signed, installKey) });
   const l = res.licence;
   if (!l || l.install_id !== manifest.install_id || l.nonce !== body.nonce || !verifyObj(l, res.licence_sig, config.licence_pub)) {
     throw new Error('Licence from Get-ly did not verify');
   }
-  if (l.action === 'shred') return shred(`licence refused: ${l.status}`, l.status === 'machine' ? 9 : 18);
+  if (l.action === 'shred') return shred(`licence refused: ${l.status}`, l.status === 'machine' ? 9 : /^(attestation|measurement|chip)/.test(l.status) ? 2 : 18);
+  if (l.action === 'stop') { console.error(`Get-ly refused to start: ${l.status}. Your data is untouched.`); stopping = true; try { child?.kill('SIGTERM'); } catch {} wipeRunDir(); setTimeout(() => process.exit(7), 250); return null; }
   if (l.action !== 'run') throw new Error(`Licence not issued (${l.status})`);
   licence = l;
   const key = res.key_box ? openSealed(eph.privateKey, res.key_box, LABEL_BOOT) : null;
@@ -223,6 +231,10 @@ async function main() {
   }
   const faults = integrityFaults();
   if (faults.length) return shred(`files changed: ${faults.join(', ')}`, 4);
+  if (config.cvm && !cvmAvailable()) {
+    console.error('This package only runs inside an AMD SEV-SNP confidential VM (Linux 6.7+). Nothing was changed.');
+    process.exit(8);
+  }
 
   let key;
   try { key = await checkin({ phase: 'boot', node: process.version, platform: process.platform }); }
