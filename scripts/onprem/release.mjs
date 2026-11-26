@@ -40,22 +40,28 @@ fs.mkdirSync(path.join(out, 'guard'), { recursive: true });
 
 // 1. Collect the app, drop source maps, stamp every script with this build's watermark
 const files = [];
-const walk = (dir) => {
+// Symlinks (Next's Turbopack links hashed package names to real packages) are copied as real files at the link's place
+const walk = (dir, rel, seen = new Set()) => {
+  const real = fs.realpathSync(dir);
+  if (seen.has(real)) return;
+  seen = new Set(seen).add(real);
   for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, ent.name);
-    if (ent.isDirectory()) walk(full);
-    else if (ent.isFile() && !ent.name.endsWith('.map')) {
+    const relPath = rel ? `${rel}/${ent.name}` : ent.name;
+    const st = ent.isSymbolicLink() ? fs.statSync(full) : null;
+    if (ent.isDirectory() || st?.isDirectory()) walk(full, relPath, seen);
+    else if ((ent.isFile() || st?.isFile()) && !ent.name.endsWith('.map')) {
       let data = fs.readFileSync(full);
       if (/\.(c|m)?js$/.test(ent.name)) {
         const text = data.toString('utf8');
         const stamp = `/*gw:${watermark}*/`;
         data = Buffer.from(text.startsWith('#!') ? text.replace(/^(#![^\n]*\n)/, `$1${stamp}`) : stamp + text);
       }
-      files.push({ p: path.relative(appDir, full).split(path.sep).join('/'), mode: fs.statSync(full).mode & 0o777, data });
+      files.push({ p: relPath, mode: fs.statSync(full).mode & 0o777, data });
     }
   }
 };
-walk(appDir);
+walk(appDir, '');
 files.push({ p: '.getly-watermark', mode: 0o444, data: Buffer.from(`${installId}\n${watermark}\n`) });
 
 // 2. Pack, compress, encrypt with a fresh code key that only Get-ly's server can unwrap
