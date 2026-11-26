@@ -1,0 +1,91 @@
+{
+  "id": 46,
+  "slug": "chain-of-custody",
+  "name": "Chain of custody / handover",
+  "references": [
+    {
+      "app": "Fresha",
+      "mobbin_url": "https://mobbin.com/screens/7d400db8-b7e8-4df3-b2e3-b6cfdb2d8205",
+      "idea": "Activity feed where each step names the person, the action and the amount, newest first"
+    },
+    {
+      "app": "Shopify",
+      "mobbin_url": "https://mobbin.com/screens/ff2a3672-d8ec-48fd-9453-c520ed701c6d",
+      "idea": "Timeline of releases, holds and transfers with exact times beside each"
+    },
+    {
+      "app": "Docusign",
+      "mobbin_url": "https://mobbin.com/screens/efb73333-97ea-46e1-98dd-791147007d5b",
+      "idea": "Recipient cards with a role (Needs to sign) so every handover has a named signer"
+    }
+  ],
+  "triggers": {
+    "nameWords": [
+      "custody",
+      "chain of custody",
+      "handover",
+      "hand over",
+      "handoff",
+      "shift handover",
+      "sample custody",
+      "evidence",
+      "key handover",
+      "transfer of"
+    ],
+    "fieldHints": [
+      "from|released by|handed",
+      "to|received by|collected by",
+      "seal|tag|certificate",
+      "time|date issued"
+    ]
+  },
+  "list": {
+    "view": "timeline",
+    "groupBy": "day",
+    "sort": "newest"
+  },
+  "summary": [
+    {
+      "label": "Unsigned",
+      "calc": "unsigned"
+    },
+    {
+      "label": "In transit",
+      "calc": "open"
+    },
+    {
+      "label": "Today",
+      "calc": "today"
+    },
+    {
+      "label": "Completed this month",
+      "calc": "done_month"
+    }
+  ],
+  "detail": {
+    "blocks": [
+      "properties_row",
+      "timeline",
+      "signatures",
+      "facts",
+      "photos",
+      "notes",
+      "history"
+    ]
+  },
+  "form": {
+    "style": "sections",
+    "first": "who"
+  },
+  "stages": [
+    "Released",
+    "In transit",
+    "Received"
+  ],
+  "copy": {
+    "primaryVerb": "Record handover",
+    "emptyTitle": "No handovers yet",
+    "emptyLine": "Record who handed what to whom, with both signatures.",
+    "nextUp": "Waiting for the receiver to sign."
+  }
+}

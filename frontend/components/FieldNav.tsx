@@ -1,0 +1,42 @@
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+
+export const SECTIONS = [
+  { name: 'Jobs', path: '/dashboard/field' },
+  { name: 'Estimates', path: '/dashboard/field/estimates' },
+  { name: 'Estimate follow-ups', path: '/dashboard/field/estimate-follow-ups' },
+  { name: 'Online booking', path: '/dashboard/field/booking' },
+  { name: 'Price book', path: '/dashboard/field/price-book' },
+  { name: 'Equipment', path: '/dashboard/field/equipment' },
+  { name: 'Dispatch', path: '/dashboard/field/dispatch' },
+  { name: 'Routes', path: '/dashboard/field/routes' },
+  { name: 'Live map', path: '/dashboard/field/live-map' },
+  { name: 'My day', path: '/dashboard/field/my-jobs' },
+  { name: 'Proof of delivery', path: '/dashboard/field/deliver' },
+  { name: 'Vehicles', path: '/dashboard/field/vehicles' },
+  { name: 'Fleet', path: '/dashboard/field/fleet' },
+  { name: 'Fleet tools', path: '/dashboard/field/fleet-tools' },
+  { name: 'Transport', path: '/dashboard/field/transport' },
+  { name: 'Aircraft', path: '/dashboard/field/aircraft' },
+  { name: 'Aircraft tools', path: '/dashboard/field/aircraft-tools' },
+  { name: 'Agreements', path: '/dashboard/field/agreements' },
+  { name: 'Workshop', path: '/dashboard/field/workshop' },
+  { name: 'Repair orders', path: '/dashboard/field/repair-orders' },
+  { name: 'Car sales', path: '/dashboard/field/dealer' },
+  { name: 'Car sales tools', path: '/dashboard/field/dealer-tools' },
+  { name: 'Reports', path: '/dashboard/field/reports' },
+  { name: 'Settings', path: '/dashboard/field/settings' }
+];
+
+export default function FieldNav() {
+  const { pathname } = useRouter();
+  // A job's own page belongs to the job list
+  const current = pathname === '/dashboard/field/jobs/[id]' ? '/dashboard/field' : pathname === '/dashboard/field/deal' ? '/dashboard/field/dealer' : pathname;
+  return (
+    <nav className="subnav" aria-label="Field service">
+      {SECTIONS.map(({ name, path }) => (
+        <Link key={path} href={path} className={current === path ? 'active' : ''} aria-current={current === path ? 'page' : undefined}>{name}</Link>
+      ))}
+    </nav>
+  );
+}

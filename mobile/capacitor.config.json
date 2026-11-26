@@ -1,0 +1,46 @@
+{
+  "appId": "com.getly.app",
+  "appName": "Get-ly",
+  "webDir": "www",
+  "backgroundColor": "#f7f7f9",
+  "server": {
+    "url": "https://api.get-ly.com/saas/today",
+    "errorPath": "index.html",
+    "androidScheme": "https",
+    "allowNavigation": [
+      "api.get-ly.com",
+      "get-ly.com",
+      "www.get-ly.com"
+    ]
+  },
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "ios": {
+    "contentInset": "automatic",
+    "limitsNavigationsToAppBoundDomains": true
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "launchAutoHide": true,
+      "backgroundColor": "#5145e5",
+      "showSpinner": false,
+      "androidScaleType": "CENTER_CROP"
+    },
+    "StatusBar": {
+      "overlaysWebView": false,
+      "style": "DEFAULT",
+      "backgroundColor": "#5145e5"
+    },
+    "PushNotifications": {
+      "presentationOptions": [
+        "badge",
+        "sound",
+        "alert"
+      ]
+    }
+  }
+}

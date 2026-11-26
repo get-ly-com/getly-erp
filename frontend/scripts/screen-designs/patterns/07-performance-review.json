@@ -1,0 +1,101 @@
+{
+  "id": 7,
+  "slug": "performance-review",
+  "name": "Performance review / appraisal",
+  "references": [
+    {
+      "app": "Gusto",
+      "mobbin_url": "https://mobbin.com/screens/e72f45c1-f14f-43fa-89d8-25c94f7fefe2",
+      "idea": "Five labelled segments (Terrible to Great) as one connected control, then an optional comment box"
+    },
+    {
+      "app": "Gusto",
+      "mobbin_url": "https://mobbin.com/screens/fd254564-eb5b-4b85-9fea-cb7389c82178",
+      "idea": "Person profile in stacked cards (Role, Manager, Department, Start date) each with its own Edit link"
+    },
+    {
+      "app": "Gusto",
+      "mobbin_url": "https://mobbin.com/screens/688aa532-3e18-4518-b767-f34e8676488a",
+      "idea": "Step 4 of 4 progress bar and a review summary before submit"
+    },
+    {
+      "app": "Square",
+      "mobbin_url": "https://mobbin.com/screens/1425b7ea-2a5a-4826-8978-0d97a20165c9",
+      "idea": "Numbered 1 to 7 scale with end labels explained and a why field underneath"
+    }
+  ],
+  "triggers": {
+    "nameWords": [
+      "performance review",
+      "appraisal",
+      "annual review",
+      "probation review",
+      "one to one",
+      "1:1",
+      "1-to-1",
+      "supervision",
+      "competency",
+      "staff review",
+      "objectives review",
+      "mid-year",
+      "360"
+    ],
+    "fieldHints": [
+      "rating|score|grade",
+      "objective|goal",
+      "strengths|development|improve",
+      "reviewer|manager|appraiser",
+      "next review"
+    ]
+  },
+  "list": {
+    "view": "roster",
+    "groupBy": "party",
+    "sort": "due"
+  },
+  "summary": [
+    {
+      "label": "Due this month",
+      "calc": "open"
+    },
+    {
+      "label": "Overdue",
+      "calc": "late"
+    },
+    {
+      "label": "Average rating",
+      "calc": "avg_metric"
+    },
+    {
+      "label": "Awaiting sign-off",
+      "calc": "unsigned"
+    }
+  ],
+  "detail": {
+    "blocks": [
+      "properties_row",
+      "metric_tiles",
+      "stepper",
+      "facts",
+      "notes",
+      "signatures",
+      "history"
+    ]
+  },
+  "form": {
+    "style": "wizard",
+    "first": "who"
+  },
+  "stages": [
+    "Self review",
+    "Manager review",
+    "Discussed",
+    "Signed off"
+  ],
+  "copy": {
+    "primaryVerb": "Start review",
+    "emptyTitle": "No reviews yet",
+    "emptyLine": "Rate each person on one shared scale and agree objectives; both sides sign at the end.",
+    "nextUp": "Review is waiting for sign-off from the employee or manager."
+  }
+}

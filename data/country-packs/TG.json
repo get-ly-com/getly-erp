@@ -1,0 +1,346 @@
+{
+  "schema_version": 1,
+  "country": "TG",
+  "name": "Togo",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "XOF",
+    "languages": [
+      "fr"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1 234,56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Africa/Lome"
+  },
+  "gaap": {
+    "framework": "SYSCOHADA (OHADA Revised Chart of Accounts)",
+    "ifrs_status": "not_permitted",
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "512",
+      "name": "Banks (current accounts)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "57",
+      "name": "Cash in hand",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "411",
+      "name": "Trade receivables (customers)",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "418",
+      "name": "Customers - doubtful and other receivables",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "445",
+      "name": "VAT recoverable (input VAT)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "486",
+      "name": "Prepaid expenses",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "31",
+      "name": "Goods inventory",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "21",
+      "name": "Intangible fixed assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "22",
+      "name": "Land and buildings",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "24",
+      "name": "Equipment and vehicles",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "28",
+      "name": "Accumulated depreciation and amortisation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "401",
+      "name": "Trade payables (suppliers)",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "408",
+      "name": "Suppliers - invoices not yet received",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "42",
+      "name": "Staff - remuneration payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "431",
+      "name": "Social security organisations payable (CNSS)",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "443",
+      "name": "VAT collected (output VAT)",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "444",
+      "name": "State - corporate income tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "16",
+      "name": "Long-term borrowings and debt",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "52",
+      "name": "Short-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "19",
+      "name": "Provisions for contingencies and charges",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "101",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "11",
+      "name": "Reserves and retained earnings",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "70",
+      "name": "Sales of goods and services",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "77",
+      "name": "Other income and financial income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "60",
+      "name": "Purchases of goods and change in inventory",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "61",
+      "name": "Transport and external services",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "63",
+      "name": "Taxes and duties (non-income)",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "66",
+      "name": "Staff costs (salaries)",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "64",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "681",
+      "name": "Depreciation and amortisation charges",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "676",
+      "name": "Foreign exchange losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "67",
+      "name": "Financial expenses (interest)",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "87",
+      "name": "Income tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "TVA",
+      "name": "Taxe sur la valeur ajoutée (VAT)",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 18,
+          "from": "2018-01-01"
+        },
+        {
+          "category": "reduced",
+          "rate": null,
+          "from": null
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": null
+        },
+        {
+          "category": "exempt",
+          "rate": 0,
+          "from": null
+        }
+      ],
+      "registration_threshold": null,
+      "filing_frequency": null,
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "non_resident_services",
+      "rate": null,
+      "note": "Rate unverified; typically 12% under Togo CGI, confirm"
+    },
+    {
+      "service": "dividends",
+      "rate": null,
+      "note": "Unverified"
+    },
+    {
+      "service": "professional_fees_resident",
+      "rate": null,
+      "note": "Unverified"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 27,
+    "threshold": null,
+    "note": "Standard CIT rate believed 27% (verify; includes contribution). Minimum tax and regime changes unverified."
+  },
+  "einvoicing": {
+    "mandate": "unknown",
+    "system": null,
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "seller NIF",
+    "seller RCCM number",
+    "invoice date and sequential number",
+    "buyer identification",
+    "VAT amount per line",
+    "VAT rate"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "CNSS (pension and family benefits)",
+        "employer_pct": null,
+        "employee_pct": null
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": "IRPP progressive (rates unverified)"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-01-13",
+      "name": "Liberation Day (Fête de la Libération)"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Labour Day"
+    },
+    {
+      "date": "2027-06-25",
+      "name": "Anniversary of 1967 Revolution"
+    },
+    {
+      "date": "2027-08-15",
+      "name": "Assumption"
+    },
+    {
+      "date": "2027-10-16",
+      "name": "Ouidah / Voodoo Day"
+    },
+    {
+      "date": "2027-11-01",
+      "name": "All Saints' Day"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Day"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [],
+    "iban": false
+  },
+  "sources": [],
+  "verify_notes": [
+    "x"
+  ]
+}

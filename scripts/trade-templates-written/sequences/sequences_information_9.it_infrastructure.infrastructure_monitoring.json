@@ -1,0 +1,60 @@
+{
+  "trade_code": "information_9.it_infrastructure.infrastructure_monitoring",
+  "trade_name": "Infrastructure monitoring",
+  "sector": "information_9",
+  "sector_name": "Information Technology, Software & Digital Services",
+  "industry": "IT Infrastructure",
+  "pack": "it_msp",
+  "sequences": [
+    {
+      "position": 1,
+      "name": "Initial pitch - Infrastructure monitoring",
+      "kind": "email",
+      "wait_days": 0,
+      "subject": "10x your development velocity with our solution",
+      "body": "Hi {{first_name}},\n\nI work with Infrastructure monitoring teams that are dealing with technical debt, slow deployment cycles, and team collaboration challenges.\n\nour solution is built specifically for Infrastructure monitoring teams to:\n- Reduce deployment time from days to minutes\n- Cut development cycle time by 50%\n- Eliminate context-switching overhead\n\nWould you be open to a 15-minute conversation about how our solution can accelerate your Infrastructure monitoring team's output?\n\n{{sender}}"
+    },
+    {
+      "position": 2,
+      "name": "3-day reminder - Infrastructure monitoring",
+      "kind": "wait",
+      "wait_days": 3
+    },
+    {
+      "position": 3,
+      "name": "3-day follow-up - Infrastructure monitoring",
+      "kind": "email",
+      "wait_days": 0,
+      "subject": "RE: Accelerate your Infrastructure monitoring development - Quick follow-up",
+      "body": "Hi {{first_name}},\n\nFollowing up on my previous email about our solution for Infrastructure monitoring teams.\n\nThe Infrastructure monitoring developers I talk to spend about 40% of their time on non-coding tasks. our solution reduces that to 15%.\n\nThat's real development velocity increase.\n\nAre you available for a quick 15-minute call this week to explore this for your Infrastructure monitoring team?\n\nBest,\n{{sender}}"
+    },
+    {
+      "position": 4,
+      "name": "7-day reminder - Infrastructure monitoring",
+      "kind": "wait",
+      "wait_days": 4
+    },
+    {
+      "position": 5,
+      "name": "7-day escalation - Infrastructure monitoring",
+      "kind": "email",
+      "wait_days": 0,
+      "subject": "See how Infrastructure monitoring teams are shipping faster",
+      "body": "Hi {{first_name}},\n\nI haven't heard back, but I wanted to share a case study we just published.\n\nA Infrastructure monitoring team that implemented our solution went from 3-week to 1-week deployment cycles. That's 2 weeks per cycle freed up for feature development.\n\nOver a year, that's massive productivity gain.\n\nInterested in learning how our solution could do the same for your Infrastructure monitoring team?\n\n{{sender}}"
+    },
+    {
+      "position": 6,
+      "name": "14-day reminder - Infrastructure monitoring",
+      "kind": "wait",
+      "wait_days": 7
+    },
+    {
+      "position": 7,
+      "name": "14-day final notice - Infrastructure monitoring",
+      "kind": "email",
+      "wait_days": 0,
+      "subject": "Final opportunity - Infrastructure monitoring development acceleration",
+      "body": "Hi {{first_name}},\n\nThis is my final email about the our solution Infrastructure monitoring program.\n\nIf you want to explore how to increase your Infrastructure monitoring team's velocity, please reply within 48 hours and I'll prioritize getting you scheduled.\n\nIf not, I'll remove you from this campaign and focus on other Infrastructure monitoring teams.\n\nBest,\n{{sender}}"
+    }
+  ]
+}

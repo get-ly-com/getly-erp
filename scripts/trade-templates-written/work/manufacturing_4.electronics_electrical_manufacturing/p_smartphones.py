@@ -1,0 +1,38 @@
+P = dict(
+    short='handset', Short='Handset', things='handsets', Things='Handsets',
+    inv_check='model numbers or unit counts', work='production runs',
+    floor='the assembly line', ref='model number', job='production run',
+    agreement='handset supply agreement', renew_items='models, markets or volumes',
+    team='from the assembly line to the packing hall',
+    reviewers='Brands and carriers choosing a phone maker', review_on='spec advice, pilot runs and launch',
+    hope='We hope the handsets reached your stores in good shape.',
+    welcome='Your project lead will confirm the build plan, and every batch ships with its test and inspection record.',
+    wb_subject='A new phone on the way?',
+    win_back='If you are planning a new model or a refresh for your market, send the target spec and volumes and we will plan the build.',
+    lead_kind='brand or carrier', ft_subject='Own-brand phones for {lead_company}',
+    ft_line='builds own-brand phones for brands, carriers and distributors in that position.',
+    ft_send='your target spec and volumes',
+    offer_act='Reply with your target spec to use it.',
+    quote_items='spec, software, packaging, pilot size or volumes',
+    next_step='we will book the pilot run',
+    call_title='Phone spec call', engineer='our project lead',
+    call_topic='specs, volumes and your target market',
+    recall_why='A regular review keeps your models, forecasts and certifications on track.',
+    remind_bring='Please have your target spec, price point and markets to hand.',
+    packed='tested, boxed for your market',
+)
+
+T = {
+'trade_faq': ('Phone buyer questions', [
+ "What is the minimum phone order? Production starts at [your minimum order].",
+ "Who handles certification? We coordinate testing for your markets. Approval decisions sit with each authority.",
+ "How long from order to delivery? Usually [your lead time] after spec sign-off.",
+ "Will you sign an NDA on our phone plans? Yes, before you share any product plans.",
+ "Do you supply phones for our market? We supply [your client regions]. Tell us where the phone will be sold and we explain which certifications and bands it would need."]),
+'trade_welcome': ('Welcome, in your words', 'Your own-brand phone, built for your market',
+ "Hello {name},\n\nWe build phones for brands, carriers and distributors selling under their own name. Book a call to go through specs, volumes and target market.\n\nWhat you get with us:\n- Specs matched to your price point: We help you choose parts that hit your target cost.\n- Software and branding: Ask about [your software options] such as boot screen and preloaded apps.\n- Packaging for your market: Boxes, manuals and chargers suit the countries you sell in.\n- Pilot run before volume: Check [your pilot quantity] units before full production.\n\nReply any time with a question.\n\n{company}"),
+'send_carrier_and_brand_supply_agreements': ('Send: handset supply agreement', 'Your handset supply agreement summary',
+ "Hello {name},\n\nHere is a summary of your carrier or brand supply agreement with us:\n\nBrand or carrier: {f:customer}\nContract type: {f:contract_type}\nContract value: {f:contract_value}\nStart date: {f:starts_on}\nRenewal due: {f:renewal_due}\nScope and service levels: {f:key_terms}\nNotice period: {f:notice}\nSigned by both parties: {f:signed}\n\nIf anything differs from your copy, reply and we will correct it.\n\n{company}"),
+'send_rma_failure_analysis': ('Send: handset RMA and failure analysis', 'Failure analysis for RMA {f:rma_no}',
+ "Hello {name},\n\nHere is what we found on the handsets you returned:\n\nRMA number: {f:rma_no}\nHandset: {f:product}\nFinding: {f:finding}\nDate received: {f:received}\nUnits: {f:units}\n8D raised: {f:eight_d}\n\nIf you want the teardown photos or test logs, reply and we will send them.\n\n{company}"),
+}

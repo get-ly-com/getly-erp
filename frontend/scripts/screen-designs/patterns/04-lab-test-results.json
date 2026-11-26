@@ -1,0 +1,100 @@
+{
+  "id": 4,
+  "slug": "lab-test-results",
+  "name": "Lab test / sample results",
+  "references": [
+    {
+      "app": "Stripe",
+      "mobbin_url": "https://mobbin.com/screens/3b7adccc-a527-4c37-b52f-5cd5ff9d7bea",
+      "idea": "Alert built on a measured meter with a trigger value: the limit is stored next to the measure it watches"
+    },
+    {
+      "app": "Shopify",
+      "mobbin_url": "https://mobbin.com/screens/e2350c50-c672-43c1-a0ec-c2ebc9270b60",
+      "idea": "Line chart of one measure over time sitting above compact KPI tiles with sparklines"
+    },
+    {
+      "app": "Stripe",
+      "mobbin_url": "https://mobbin.com/screens/5d86895e-92e1-41e6-9ad0-a640887cc15b",
+      "idea": "Successful vs failed bars plus a health list naming exactly which result failed and when"
+    }
+  ],
+  "triggers": {
+    "nameWords": [
+      "lab test",
+      "lab result",
+      "sample",
+      "sample result",
+      "water test",
+      "water quality",
+      "soil test",
+      "analysis",
+      "assay",
+      "microbiology",
+      "swab",
+      "ph test",
+      "chlorine",
+      "legionella",
+      "specimen",
+      "test result",
+      "moisture test",
+      "brix"
+    ],
+    "fieldHints": [
+      "result|reading|value",
+      "limit|min|max|range|spec",
+      "ppm|mg/l|cfu|ph|%",
+      "sample (id|no|point)",
+      "lab|method"
+    ]
+  },
+  "list": {
+    "view": "chart",
+    "groupBy": "month",
+    "sort": "newest"
+  },
+  "summary": [
+    {
+      "label": "In range",
+      "calc": "in_range_rate"
+    },
+    {
+      "label": "Latest result",
+      "calc": "latest_metric"
+    },
+    {
+      "label": "Out of range",
+      "calc": "failed"
+    },
+    {
+      "label": "Samples this week",
+      "calc": "this_week"
+    }
+  ],
+  "detail": {
+    "blocks": [
+      "properties_row",
+      "metric_tiles",
+      "facts",
+      "notes",
+      "photos",
+      "signatures",
+      "history"
+    ]
+  },
+  "form": {
+    "style": "sections",
+    "first": "measure"
+  },
+  "stages": [
+    "Sampled",
+    "Tested",
+    "Reviewed"
+  ],
+  "copy": {
+    "primaryVerb": "Log result",
+    "emptyTitle": "No results logged",
+    "emptyLine": "Record each sample's value; anything outside its limits is flagged red on the chart.",
+    "nextUp": "Result is out of range: retest or record the corrective action."
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "trade_code": "healthcare_13.biotechnology_life_sciences.bioinformatics",
+  "trade_name": "Bioinformatics",
+  "sector": "healthcare_13",
+  "sector_name": "Healthcare, Medical Services & Life Sciences",
+  "industry": "Biotechnology & Life Sciences",
+  "pack": "saas",
+  "sequences": [
+    {
+      "position": 1,
+      "name": "Initial pitch - Bioinformatics",
+      "kind": "email",
+      "wait_days": 0,
+      "subject": "Improve patient outcomes while reducing administrative burden",
+      "body": "Hi {{first_name}},\n\nI work with Bioinformatics providers who are juggling patient care, compliance, and administrative overhead all at once.\n\nThe our solution solution we've developed specifically for Bioinformatics helps:\n- Reduce patient intake time from 15 mins to 2 mins\n- Eliminate manual data entry and compliance errors\n- Improve patient satisfaction scores by 25%\n\nWould you be interested in a 15-minute conversation to see how other Bioinformatics providers are freeing up time for what matters most—patient care?\n\n{{sender}}"
+    },
+    {
+      "position": 2,
+      "name": "3-day reminder - Bioinformatics",
+      "kind": "wait",
+      "wait_days": 3
+    },
+    {
+      "position": 3,
+      "name": "3-day follow-up - Bioinformatics",
+      "kind": "email",
+      "wait_days": 0,
+      "subject": "RE: Streamline your Bioinformatics practice - Quick follow-up",
+      "body": "Hi {{first_name}},\n\nFollowing up on my previous email about our solution for Bioinformatics.\n\nI know you're focused on patient care, so I'll be brief: our Bioinformatics clients save an average of 8 hours per week on administrative tasks after implementing our solution.\n\nThat's 400+ hours per year you could reinvest in patient care or practice growth.\n\nWould Tuesday or Wednesday work for a quick 15-minute call?\n\nBest,\n{{sender}}"
+    },
+    {
+      "position": 4,
+      "name": "7-day reminder - Bioinformatics",
+      "kind": "wait",
+      "wait_days": 4
+    },
+    {
+      "position": 5,
+      "name": "7-day escalation - Bioinformatics",
+      "kind": "email",
+      "wait_days": 0,
+      "subject": "See the Bioinformatics transformation in action",
+      "body": "Hi {{first_name}},\n\nI haven't heard back, but I wanted to make sure you have the information you need.\n\nWe've just released a walkthrough video showing exactly how our solution streamlines Bioinformatics operations while improving compliance.\n\nThe Bioinformatics team featured in the video reduced their administrative time by 60% in the first month alone.\n\nInterested in seeing how this could work for your Bioinformatics practice?\n\n{{sender}}"
+    },
+    {
+      "position": 6,
+      "name": "14-day reminder - Bioinformatics",
+      "kind": "wait",
+      "wait_days": 7
+    },
+    {
+      "position": 7,
+      "name": "14-day final notice - Bioinformatics",
+      "kind": "email",
+      "wait_days": 0,
+      "subject": "Final notice - Bioinformatics efficiency program",
+      "body": "Hi {{first_name}},\n\nThis is my last attempt to reach you about the our solution Bioinformatics program.\n\nIf you've decided this isn't right for your practice right now, that's completely understandable. But if you're still interested, please reply within the next 48 hours.\n\nAfter that, I'll need to close out this opportunity and focus on other Bioinformatics providers.\n\nBest,\n{{sender}}"
+    }
+  ]
+}
