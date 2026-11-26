@@ -58,26 +58,43 @@ export function vcekUrl(product, rep) {
 // AMD stores r and s as 72-byte little-endian fields; P-384 needs 48-byte big-endian values
 const be48 = (le72) => Buffer.from(le72.subarray(0, 48)).reverse();
 
-export function checkChain(vcekDer, chain, now = new Date()) {
-  const ark = new X509Certificate(chain.ark);
-  const ask = new X509Certificate(chain.ask);
-  const vcek = new X509Certificate(vcekDer);
+// signerPem is the AMD certificate that signs this kind of key: ASK for chip keys (VCEK), ASVK for cloud keys (VLEK)
+export function checkChain(keyDer, signerPem, arkPem, now = new Date()) {
+  const ark = new X509Certificate(arkPem);
+  const signer = new X509Certificate(signerPem);
+  const key = new X509Certificate(keyDer);
   if (!ark.verify(ark.publicKey)) return 'AMD root certificate is not self-signed';
-  if (!ask.verify(ark.publicKey)) return 'AMD signing certificate is not signed by the AMD root';
-  if (!vcek.verify(ask.publicKey)) return 'Chip certificate is not signed by AMD';
-  if (now < new Date(vcek.validFrom) || now > new Date(vcek.validTo)) return 'Chip certificate is outside its validity dates';
+  if (!signer.verify(ark.publicKey)) return 'AMD signing certificate is not signed by the AMD root';
+  if (!key.verify(signer.publicKey)) return 'Report key certificate is not signed by AMD';
+  if (now < new Date(key.validFrom) || now > new Date(key.validTo)) return 'Report key certificate is outside its validity dates';
   return null;
 }
 
-export function signatureOk(rep, vcekDer) {
+// Certificate table that comes with an extended report: { guid, offset, length } entries, ended by an all-zero entry
+const VLEK_GUID = 'a8074bc2-a25a-483e-aae6-39c045a0b8a1';
+const guidOf = (e) => [Buffer.from(e.subarray(0, 4)).reverse(), Buffer.from(e.subarray(4, 6)).reverse(), Buffer.from(e.subarray(6, 8)).reverse(), e.subarray(8, 10), e.subarray(10, 16)].map(hex).join('-');
+export function certFromTable(aux, guid) {
+  if (!aux) return null;
+  const t = Buffer.from(aux);
+  for (let off = 0; off + 24 <= t.length; off += 24) {
+    const e = t.subarray(off, off + 24);
+    if (e.every((x) => x === 0)) break;
+    const at = e.readUInt32LE(16), len = e.readUInt32LE(20);
+    if (guidOf(e) === guid && at + len <= t.length) return t.subarray(at, at + len);
+  }
+  return null;
+}
+
+export function signatureOk(rep, keyDer) {
   if (rep.sigAlgo !== 1) return false;
-  const vcek = new X509Certificate(vcekDer);
-  return cryptoVerify('sha384', rep.signed, { key: vcek.publicKey, dsaEncoding: 'ieee-p1363' }, Buffer.concat([be48(rep.r), be48(rep.s)]));
+  const cert = new X509Certificate(keyDer);
+  return cryptoVerify('sha384', rep.signed, { key: cert.publicKey, dsaEncoding: 'ieee-p1363' }, Buffer.concat([be48(rep.r), be48(rep.s)]));
 }
 
 // Full check. getVcek(url) returns the chip certificate (DER) for a URL, from cache or AMD's key service.
+// aux is the certificate table from an extended report; cloud VMs signed with a VLEK (AWS) carry their key there.
 // expectReportData is the 64-byte value (hex) the box was told to put in the report for this check-in.
-export async function verifyReport(reportBuf, { chains, getVcek, expectReportData, allowedVmpls = [0], now = new Date() }) {
+export async function verifyReport(reportBuf, { chains, getVcek, expectReportData, aux = null, allowedVmpls = [0], now = new Date() }) {
   let rep;
   try { rep = parseReport(reportBuf); } catch (err) { return { ok: false, reason: err.message }; }
   const summary = { measurement: rep.measurement, chip_id: hex(rep.chipId).slice(0, 32), vmpl: rep.vmpl, version: rep.version,
@@ -85,23 +102,37 @@ export async function verifyReport(reportBuf, { chains, getVcek, expectReportDat
   const fail = (reason) => ({ ok: false, reason, ...summary });
 
   if (rep.version < 2) return fail('Report version too old');
-  if (rep.signingKey !== 0) return fail('Report is signed by a VLEK; only chip (VCEK) signed reports are accepted');
+  if (rep.signingKey > 1) return fail('Report is signed by an unknown key type');
   if (rep.policy & POLICY_DEBUG) return fail('VM was started in debug mode: the host can read its memory');
   if (rep.policy & POLICY_MIGRATE_MA) return fail('VM allows a migration agent: its memory can be exported');
   if (!allowedVmpls.includes(rep.vmpl)) return fail(`Report came from privilege level ${rep.vmpl}`);
   if (expectReportData && rep.reportData !== expectReportData.toLowerCase()) return fail('Report was not made for this check-in');
-  if (rep.chipId.every((x) => x === 0)) return fail('Chip id is hidden; this platform is not supported yet');
+  if (rep.signingKey === 1) {
+    const vlek = certFromTable(aux, VLEK_GUID);
+    if (!vlek) return fail('Cloud-signed (VLEK) report came without its certificate');
+    let lastErr = 'No AMD product line matched this report';
+    for (const product of productsFor(rep)) {
+      const chain = chains[product];
+      if (!chain?.asvk) continue;
+      const err = checkChain(vlek, chain.asvk, chain.ark, now);
+      if (err) { lastErr = err; continue; }
+      if (!signatureOk(rep, vlek)) return fail('Report signature does not match the cloud key certificate');
+      return { ok: true, product, signer: 'VLEK', ...summary };
+    }
+    return fail(lastErr);
+  }
 
+  if (rep.chipId.every((x) => x === 0)) return fail('Chip id is hidden and no cloud key came with the report');
   for (const product of productsFor(rep)) {
     const chain = chains[product];
     if (!chain) continue;
     let der;
     try { der = await getVcek(vcekUrl(product, rep)); } catch { continue; }
     if (!der) continue;
-    const chainErr = checkChain(der, chain, now);
+    const chainErr = checkChain(der, chain.ask, chain.ark, now);
     if (chainErr) return fail(chainErr);
     if (!signatureOk(rep, der)) return fail('Report signature does not match the chip certificate');
-    return { ok: true, product, ...summary };
+    return { ok: true, product, signer: 'VCEK', ...summary };
   }
   return fail('Could not get a chip certificate from AMD for this report');
 }

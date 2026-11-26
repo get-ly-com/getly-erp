@@ -6,7 +6,7 @@ import { REPORT_LEN, parseReport, verifyReport, vcekUrl } from '../lib/guardSnp.
 
 // Fake, test-only AMD chain (tests/fixtures/snp). Real AMD-signed reports are tested on a confidential VM.
 const fx = (f) => fs.readFileSync(new URL(`./fixtures/snp/${f}`, import.meta.url));
-const chains = { Genoa: { ark: fx('ark.pem').toString(), ask: fx('ask.pem').toString() } };
+const chains = { Genoa: { ark: fx('ark.pem').toString(), ask: fx('ask.pem').toString(), asvk: fx('ask.pem').toString() } };
 const vcekDer = fx('vcek.der');
 const vcekKey = createPrivateKey(fx('vcek.key'));
 
@@ -37,8 +37,8 @@ test('a genuine report for this check-in passes', async () => {
   assert.equal(r.measurement.length, 96);
 });
 
-test('debug-mode VM, migration agent, wrong privilege level and VLEK are refused', async () => {
-  for (const [args, why] of [[{ policy: 0x30000n | (1n << 19n) }, /debug/], [{ policy: 0x30000n | (1n << 18n) }, /migration/], [{ vmpl: 1 }, /privilege/], [{ signingKey: 1 }, /VLEK/]]) {
+test('debug-mode VM, migration agent, wrong privilege level and unknown key types are refused', async () => {
+  for (const [args, why] of [[{ policy: 0x30000n | (1n << 19n) }, /debug/], [{ policy: 0x30000n | (1n << 18n) }, /migration/], [{ vmpl: 1 }, /privilege/], [{ signingKey: 2 }, /unknown key/]]) {
     const { b, reportData } = fakeReport(args);
     const r = await verifyReport(b, opts(reportData));
     assert.equal(r.ok, false); assert.match(r.reason, why);
@@ -69,11 +69,31 @@ test('a chip certificate not issued under the pinned root is refused', async () 
 test('pinned real AMD roots are intact', () => {
   const src = fs.readFileSync(new URL('../lib/amdRoots.ts', import.meta.url), 'utf8');
   const pems = src.match(/-----BEGIN CERTIFICATE-----[\s\S]+?-----END CERTIFICATE-----/g);
-  assert.equal(pems.length, 6);
-  for (let i = 0; i < 6; i += 2) {
-    const ask = new X509Certificate(pems[i]), ark = new X509Certificate(pems[i + 1]);
-    assert.ok(ark.verify(ark.publicKey) && ask.verify(ark.publicKey));
+  assert.equal(pems.length, 9);
+  for (let i = 0; i < 9; i += 3) {
+    const [ask, asvk, ark] = pems.slice(i, i + 3).map((p) => new X509Certificate(p));
+    assert.ok(ark.verify(ark.publicKey) && ask.verify(ark.publicKey) && asvk.verify(ark.publicKey));
   }
+});
+
+// Certificate table as AWS hands it over: one VLEK entry, then an all-zero terminator
+function certTable(der, guidBytes = Buffer.from('c24b07a85aa23e48aae639c045a0b8a1', 'hex')) {
+  const head = Buffer.alloc(48);
+  guidBytes.copy(head, 0); head.writeUInt32LE(48, 16); head.writeUInt32LE(der.length, 20);
+  return Buffer.concat([head, der]);
+}
+
+test('a cloud (VLEK) report passes with its certificate and fails without it', async () => {
+  const { b, reportData } = fakeReport({ signingKey: 1 });
+  b.fill(0, 0x1a0, 0x1e0);
+  const sig = sign('sha384', b.subarray(0, 0x2a0), { key: vcekKey, dsaEncoding: 'ieee-p1363' });
+  Buffer.from(sig.subarray(0, 48)).reverse().copy(b, 0x2a0); Buffer.from(sig.subarray(48)).reverse().copy(b, 0x2e8);
+  const ok = await verifyReport(b, opts(reportData, { aux: certTable(vcekDer) }));
+  assert.equal(ok.ok, true, ok.reason); assert.equal(ok.signer, 'VLEK');
+  const none = await verifyReport(b, opts(reportData));
+  assert.equal(none.ok, false); assert.match(none.reason, /without its certificate/);
+  const wrongGuid = await verifyReport(b, opts(reportData, { aux: certTable(vcekDer, Buffer.alloc(16, 7)) }));
+  assert.equal(wrongGuid.ok, false);
 });
 
 test('chip certificate address uses product, chip id and reported TCB', () => {
