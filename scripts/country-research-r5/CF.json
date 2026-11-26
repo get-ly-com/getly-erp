@@ -1,0 +1,75 @@
+{
+ "country": "CF",
+ "taxes": [
+  {
+   "code": "TVA",
+   "kind": "vat",
+   "name": "Taxe sur la valeur ajoutee",
+   "rates": [
+    {
+     "from": null,
+     "rate": 19,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 5,
+     "category": "reduced (listed products)"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "zero (exports, international transport)"
+    }
+   ],
+   "filing_frequency": "monthly",
+   "reverse_charge_b2b": true,
+   "registration_threshold": 30000000
+  }
+ ],
+ "corporate_tax": {
+  "rate": 30,
+  "note": "CGI art. 133: 30% (20% agricultural activities); minimum tax 1.85% of turnover (0.3% agricultural) under art. 133 bis.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "IRPP salaries (CGI art. 86) annual net income after 30% professional abatement: 0% to XAF 378,000; then 8%, 15% (378,001-1,680,000), 28% (1,680,001-3,360,000), 40% (3,360,001-5,040,000); top band above 5,040,000 rate unreadable in source.",
+  "end_of_service": null,
+  "social_security": []
+ },
+ "withholding": [
+  {
+   "service": "Dividends / investment income (IRCM)",
+   "rate": 15,
+   "note": "CGI art. 84 / 166 bis"
+  },
+  {
+   "service": "Services paid abroad",
+   "rate": 15,
+   "note": "Final; subject to treaties"
+  },
+  {
+   "service": "Local purchases, services, rent, imports (precompte)",
+   "rate": 3,
+   "note": "Creditable advance"
+  },
+  {
+   "service": "VAT withholding by designated large clients",
+   "rate": 10,
+   "note": "10% of price excl. VAT (art. 273 bis)"
+  }
+ ],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": null,
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://finances.gouv.cf/sites/default/files/2023-05/CGI%20RCA%202017%20mise%20%C3%A0%20jour%202023.pdf (Official CGI, 2023 update by DGID: CIT 30%/20% agri, minimum 1.85%, VAT 19/5/0, VAT liability above XAF 30m turnover, monthly VAT return, WHT 15%/15%/3%, IRPP scale; read 2026-11-21)"
+ ],
+ "verify_notes": "CNSS employer/employee rates still not confirmed (SSA profiles blocked; only aggregator figures ~4-7.5%); social_security left empty. CGI text is the 2023 update; finance laws 2024-2026 may have changed rates. VAT 'reverse_charge' reflects self-assessment on supplies by non-established persons (art. 273). E-invoicing unknown.",
+ "confidence": "medium"
+}

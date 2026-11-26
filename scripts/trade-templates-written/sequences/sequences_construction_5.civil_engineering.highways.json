@@ -1,0 +1,60 @@
+{
+  "trade_code": "construction_5.civil_engineering.highways",
+  "trade_name": "Highways",
+  "sector": "construction_5",
+  "sector_name": "Construction, Infrastructure & Engineering",
+  "industry": "Civil Engineering",
+  "pack": "construction",
+  "sequences": [
+    {
+      "position": 1,
+      "name": "Initial pitch - Highways",
+      "kind": "email",
+      "wait_days": 0,
+      "subject": "Reduce construction project delays by 40%",
+      "body": "Hi {{first_name}},\n\nI'm reaching out because I work with Highways professionals who are constantly battling project delays, budget overruns, and coordination chaos.\n\nHere's what we're seeing with our our solution solution:\n- Projects delivered on schedule 95% of the time\n- Real-time visibility across all Highways phases\n- Automated reporting that saves 10+ hours per week\n\nI think there's a great opportunity for Highways teams like yours to operate more efficiently. Would you be open to a quick 15-minute conversation about Highways project management?\n\nLooking forward to connecting!\n{{sender}}"
+    },
+    {
+      "position": 2,
+      "name": "3-day reminder - Highways",
+      "kind": "wait",
+      "wait_days": 3
+    },
+    {
+      "position": 3,
+      "name": "3-day follow-up - Highways",
+      "kind": "email",
+      "wait_days": 0,
+      "subject": "RE: Highways project delays - Your invitation to explore solutions",
+      "body": "Hi {{first_name}},\n\nI wanted to follow up on my previous email about improving your Highways operations.\n\nThe Highways professionals we work with tell us their biggest pain point is coordinating between multiple teams and keeping projects on track. Sound familiar?\n\nThat's exactly what our solution solves for Highways businesses.\n\nAre you available for a brief 15-minute call this week? I can walk you through how other Highways teams are cutting delays in half.\n\nBest,\n{{sender}}"
+    },
+    {
+      "position": 4,
+      "name": "7-day reminder - Highways",
+      "kind": "wait",
+      "wait_days": 4
+    },
+    {
+      "position": 5,
+      "name": "7-day escalation - Highways",
+      "kind": "email",
+      "wait_days": 0,
+      "subject": "See how Highways teams are beating deadlines",
+      "body": "Hi {{first_name}},\n\nI realize I haven't heard back from you, and that's okay. Highways is busy.\n\nBut I wanted to share something with you: We just released a case study showing how a Highways team reduced project delays by 40% using our solution.\n\nThe results:\n✓ 40% fewer delays\n✓ 30% reduction in budget overruns\n✓ 50% faster project delivery\n\nInterested in seeing how our solution could work for your Highways projects?\n\n{{sender}}"
+    },
+    {
+      "position": 6,
+      "name": "14-day reminder - Highways",
+      "kind": "wait",
+      "wait_days": 7
+    },
+    {
+      "position": 7,
+      "name": "14-day final notice - Highways",
+      "kind": "email",
+      "wait_days": 0,
+      "subject": "This Highways opportunity is closing",
+      "body": "Hi {{first_name}},\n\nI'm going to be direct: I'm closing out the Highways program I mentioned to you, and I wanted to give you one final opportunity to explore how our solution can transform your Highways operations.\n\nWe have limited spots for Highways businesses right now, and I'd hate for you to miss out if this is a fit for your team.\n\nReply to this email within 48 hours if you'd like to explore this further. Otherwise, I'll assume now isn't the right time.\n\nBest,\n{{sender}}"
+    }
+  ]
+}

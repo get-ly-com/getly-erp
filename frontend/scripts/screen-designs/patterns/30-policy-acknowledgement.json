@@ -1,0 +1,13 @@
+{ "id": 30, "slug": "policy-acknowledgement", "name": "Policy acknowledgement / attestation",
+  "references": [
+    { "app": "Vanta", "mobbin_url": "https://mobbin.com/screens/f3a19a36-cbd8-4959-89bd-9124542c0b37?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp", "idea": "Policy page shows Draft state with 'Submit for approval', last edited by and date, and a 'Renew annually' recurrence line" },
+    { "app": "Vanta", "mobbin_url": "https://mobbin.com/screens/c1b82d05-6d17-453c-8beb-bf6e757f24b5?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp", "idea": "Per-person status pill (Tasks complete / No tasks) across the whole staff list, filterable to find who has not attested" },
+    { "app": "Vanta", "mobbin_url": "https://mobbin.com/screens/e6dd67af-62df-470e-8240-f01b7d46768f?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp", "idea": "'Launch policies and procedures 4 of 4 complete' counter turns the rollout into a visible completion count" }
+  ],
+  "triggers": { "nameWords": ["policy attestation","policy attestations","attestation","acknowledgement","acknowledgment","read and sign","policy sign-off","code of conduct","declaration","policy read"], "fieldHints": ["policy|document|version", "staff|employees|headcount", "attested|acknowledged|signed|read", "due date|deadline"] },
+  "list": { "view": "gauge", "groupBy": "title", "sort": "due" },
+  "summary": [ { "label": "Attestation rate", "calc": "pass_rate" }, { "label": "Still to sign", "calc": "unsigned" }, { "label": "Overdue", "calc": "late" }, { "label": "Due this week", "calc": "this_week" } ],
+  "detail": { "blocks": ["properties_row","metric_tiles","checklist","signatures","facts","notes","history"] },
+  "form": { "style": "single", "first": "checks" },
+  "stages": ["Published","Collecting","Complete"],
+  "copy": { "primaryVerb": "Send for attestation", "emptyTitle": "No policies sent for attestation", "emptyLine": "Publish a policy, set a due date, and track how many staff have read and signed it.", "nextUp": "Some staff have not attested yet. Send a reminder before the due date." } }

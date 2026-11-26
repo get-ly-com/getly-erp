@@ -1,0 +1,94 @@
+{
+  "id": 50,
+  "slug": "reconciliation-ledger",
+  "name": "Financial reconciliation / periodic return / ledger (balance, variance)",
+  "references": [
+    {
+      "app": "Xero",
+      "mobbin_url": "https://mobbin.com/screens/b433257a-a7a0-4249-a4a5-04e2681d1432",
+      "idea": "Statement balance vs balance in books side by side at the top; count of items left to reconcile"
+    },
+    {
+      "app": "Xero",
+      "mobbin_url": "https://mobbin.com/screens/2b57df0e-4fe6-48ed-af7c-9c2409253c47",
+      "idea": "Selected items must match the amount; red 'Total is out by' variance blocks Reconcile"
+    },
+    {
+      "app": "Square",
+      "mobbin_url": "https://mobbin.com/screens/3f6ed962-fa18-48ae-b2c2-1b50ff21eb45",
+      "idea": "Collapsible summary lines ending in a bold net total"
+    }
+  ],
+  "triggers": {
+    "nameWords": [
+      "reconciliation",
+      "reconcile",
+      "ledger",
+      "return",
+      "vat return",
+      "float",
+      "cash up",
+      "till",
+      "balance",
+      "statement",
+      "settlement",
+      "loss reconciliation",
+      "client money"
+    ],
+    "fieldHints": [
+      "period",
+      "expected|book|system",
+      "actual|counted|statement",
+      "variance|difference|loss|tolerance"
+    ]
+  },
+  "list": {
+    "view": "ledger",
+    "groupBy": "month",
+    "sort": "newest"
+  },
+  "summary": [
+    {
+      "label": "Balance",
+      "calc": "sum_metric"
+    },
+    {
+      "label": "Out of tolerance",
+      "calc": "failed"
+    },
+    {
+      "label": "Due",
+      "calc": "late"
+    },
+    {
+      "label": "Signed off this month",
+      "calc": "done_month"
+    }
+  ],
+  "detail": {
+    "blocks": [
+      "properties_row",
+      "metric_tiles",
+      "checklist",
+      "facts",
+      "notes",
+      "signatures",
+      "history"
+    ]
+  },
+  "form": {
+    "style": "sections",
+    "first": "when"
+  },
+  "stages": [
+    "Draft",
+    "Reconciled",
+    "Signed off"
+  ],
+  "copy": {
+    "primaryVerb": "Reconcile period",
+    "emptyTitle": "Nothing reconciled yet",
+    "emptyLine": "Pick a period, enter the expected and actual figures, and sign it off.",
+    "nextUp": "There is a variance. Explain it or adjust before signing off."
+  }
+}

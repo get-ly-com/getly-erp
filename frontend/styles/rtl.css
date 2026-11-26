@@ -1,0 +1,269 @@
+/* RTL (Right-to-Left) Support for Arabic */
+
+/* Global RTL adjustments */
+html[dir="rtl"],
+html[dir="rtl"] body {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="ltr"],
+html[dir="ltr"] body {
+  direction: ltr;
+  text-align: left;
+}
+
+/* Flexbox auto-flips in RTL, but we need to handle margin/padding directions */
+html[dir="rtl"] {
+  --margin-start: auto;
+  --margin-end: 0;
+  --padding-start: 0;
+  --padding-end: auto;
+}
+
+html[dir="ltr"] {
+  --margin-start: 0;
+  --margin-end: auto;
+  --padding-start: auto;
+  --padding-end: 0;
+}
+
+/* Handle border-left/border-right for RTL */
+html[dir="rtl"] .next li {
+  border-left: none;
+  border-right: 3px solid var(--muted);
+}
+
+html[dir="rtl"] .next li.bad {
+  border-right-color: var(--danger);
+}
+
+html[dir="rtl"] .next li.warn {
+  border-right-color: var(--warn);
+}
+
+html[dir="rtl"] .next li.info {
+  border-right-color: var(--series-1, var(--muted));
+}
+
+/* Icons and other elements that flip in RTL */
+html[dir="rtl"] [class*="icon"] {
+  transform: scaleX(-1);
+}
+
+/* Skip transform for specific icons that shouldn't flip */
+html[dir="rtl"] [class*="icon-chevron"],
+html[dir="rtl"] [class*="icon-arrow"] {
+  transform: none;
+}
+
+/* Text alignment helpers */
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
+
+html[dir="rtl"] .text-left {
+  text-align: right;
+}
+
+html[dir="rtl"] .text-right {
+  text-align: left;
+}
+
+/* Margin helpers */
+.ml-auto {
+  margin-left: auto;
+}
+
+.mr-auto {
+  margin-right: auto;
+}
+
+html[dir="rtl"] .ml-auto {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+html[dir="rtl"] .mr-auto {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+/* Padding helpers */
+.pl-4 {
+  padding-left: 1rem;
+}
+
+.pr-4 {
+  padding-right: 1rem;
+}
+
+html[dir="rtl"] .pl-4 {
+  padding-left: 0;
+  padding-right: 1rem;
+}
+
+html[dir="rtl"] .pr-4 {
+  padding-left: 1rem;
+  padding-right: 0;
+}
+
+/* ===== CRITICAL RTL FIXES ===== */
+
+/* SIDEBAR POSITIONING - Flip to right side in RTL */
+html[dir="rtl"] .shell {
+  grid-template-columns: minmax(0, 1fr) var(--sidebar-w);
+}
+
+html[dir="rtl"] .shell.is-collapsed {
+  grid-template-columns: minmax(0, 1fr) var(--sidebar-rail);
+}
+
+/* SIDEBAR BORDER - Flip from right to left */
+html[dir="rtl"] .sidebar {
+  border-right: none;
+  border-left: 1px solid var(--border);
+}
+
+/* SIDEBAR NAV SECTIONS - Flip border and margins */
+html[dir="rtl"] .sidebar-nav .side-sections {
+  border-left: none;
+  border-right: 1px solid var(--border);
+  margin-left: 0;
+  margin-right: 19px;
+  padding-left: 10px;
+  padding-right: 0;
+}
+
+html[dir="rtl"] .sidebar-nav .side-sections.nested {
+  margin-left: 0;
+  margin-right: 6px;
+  padding-left: 10px;
+  padding-right: 0;
+}
+
+/* SIDEBAR PADDING - Flip left/right padding in collapsed mode */
+html[dir="rtl"] .shell.is-collapsed .sidebar-top,
+html[dir="rtl"] .shell.is-collapsed .sidebar-nav,
+html[dir="rtl"] .shell.is-collapsed .sidebar-foot {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+/* SIDEBAR TOOLTIP POSITIONING - Move to right side in RTL */
+html[dir="rtl"] .shell.is-collapsed .sidebar-nav .side-link[data-tip]:hover::after {
+  left: auto;
+  right: calc(var(--sidebar-rail) + 6px);
+}
+
+/* SHELL BODY - Ensure proper order flip */
+html[dir="rtl"] .shell-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* DRAWER MENU - RTL positioning */
+html[dir="rtl"] .shell .sidebar-scrim {
+  left: auto;
+  right: 0;
+}
+
+/* General left/right flip for RTL */
+html[dir="rtl"] [style*="left"] {
+  /* This will be handled by dir attribute on elements */
+}
+
+html[dir="rtl"] [style*="right"] {
+  /* This will be handled by dir attribute on elements */
+}
+
+/* Flexbox auto-reverses in RTL, additional fixes */
+html[dir="rtl"] .topbar {
+  flex-direction: row-reverse;
+}
+
+html[dir="rtl"] .topbar-actions {
+  flex-direction: row-reverse;
+}
+
+/* ===== COMPREHENSIVE RTL UI FIXES ===== */
+
+/* Ensure sidebar grid is properly flipped - more explicit */
+html[dir="rtl"] .shell {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-auto-flow: column;
+}
+
+/* Force sidebar to appear on right in RTL */
+html[dir="rtl"] .shell > .sidebar {
+  order: 2;
+  margin-left: auto;
+  margin-right: 0;
+}
+
+html[dir="rtl"] .shell > .shell-body {
+  order: 1;
+  margin-left: 0;
+  margin-right: auto;
+}
+
+/* Mobile/responsive RTL adjustments */
+@media (max-width: 900px) {
+  html[dir="rtl"] .shell.drawer-open {
+    grid-template-columns: 1fr;
+  }
+
+  html[dir="rtl"] .shell.drawer-open > .sidebar {
+    position: fixed;
+    right: 0;
+    left: auto;
+    top: 0;
+    bottom: 0;
+    z-index: 999;
+  }
+}
+
+/* Input and form element RTL adjustments */
+html[dir="rtl"] input[type="text"],
+html[dir="rtl"] input[type="email"],
+html[dir="rtl"] input[type="search"],
+html[dir="rtl"] textarea,
+html[dir="rtl"] select {
+  text-align: right;
+  direction: rtl;
+}
+
+/* Button text alignment for RTL */
+html[dir="rtl"] button {
+  text-align: right;
+}
+
+/* List items and menu items - proper RTL spacing */
+html[dir="rtl"] li,
+html[dir="rtl"] [role="menuitem"] {
+  text-align: right;
+}
+
+/* Popover and dropdown positioning */
+html[dir="rtl"] .popover-wrap {
+  text-align: right;
+}
+
+html[dir="rtl"] .popover.menu {
+  left: auto;
+  right: 0;
+  text-align: right;
+}
+
+/* Ensure all text content is right-aligned in RTL */
+html[dir="rtl"] p,
+html[dir="rtl"] span,
+html[dir="rtl"] div:not([class*="icon"]) {
+  text-align: inherit;
+}

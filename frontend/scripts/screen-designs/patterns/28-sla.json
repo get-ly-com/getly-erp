@@ -1,0 +1,13 @@
+{ "id": 28, "slug": "sla", "name": "SLA",
+  "references": [
+    { "app": "Linear", "mobbin_url": "https://mobbin.com/screens/de982f0f-b83f-4901-9d09-9f47c09c54f0?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp", "idea": "SLA targets as readable rules: When priority is Urgent, then add SLA of 24 hours; durations picked from a short list" },
+    { "app": "Intercom", "mobbin_url": "https://mobbin.com/screens/63c7f9f2-bb3f-47df-808d-afedb30766a9?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp", "idea": "Headline tiles for median first response and time to close, with the trend charted underneath and change vs previous period" },
+    { "app": "Vanta", "mobbin_url": "https://mobbin.com/screens/eb1d71b4-2b3c-4a83-8435-bdc0e7cbb9e2?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp", "idea": "'Needs attention' card splits Overdue vs Due soon, with an Edit SLAs button next to the list" }
+  ],
+  "triggers": { "nameWords": ["sla","slas","service level","sla performance","sla credit","kpi performance","on-time performance","response times","uptime"], "fieldHints": ["target|sla|agreed", "actual|achieved|on time", "due|orders due|tickets", "breach|errors|missed|credit"] },
+  "list": { "view": "gauge", "groupBy": "party", "sort": "newest" },
+  "summary": [ { "label": "Within target", "calc": "pass_rate" }, { "label": "Breached", "calc": "sla_breached" }, { "label": "Average result", "calc": "avg_metric" }, { "label": "Latest", "calc": "latest_metric" } ],
+  "detail": { "blocks": ["metric_tiles","properties_row","facts","notes","history"] },
+  "form": { "style": "single", "first": "measure" },
+  "stages": ["Measuring","Met","Breached"],
+  "copy": { "primaryVerb": "Log SLA result", "emptyTitle": "No SLA results logged", "emptyLine": "Log each period's target against what was achieved to see where service slips.", "nextUp": "Target missed. Note the cause and any service credit owed." } }

@@ -1,0 +1,425 @@
+[
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "invoice_sent",
+    "title": "Invoice sent",
+    "body": {
+      "subject": "Invoice {invoice_no} from {company}",
+      "body": "Hello {name},\n\nPlease find invoice {invoice_no} for {total}, due on {due_date}.\nYou can pay online with the link below.\n\nThank you for choosing {company}."
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "receipt",
+    "title": "Payment receipt",
+    "body": {
+      "subject": "Thank you, payment received",
+      "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}."
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_1",
+    "title": "Payment reminder (friendly)",
+    "body": {
+      "subject": "Reminder: invoice {invoice_no} is due",
+      "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you and please ignore this."
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_2",
+    "title": "Payment reminder (overdue)",
+    "body": {
+      "subject": "Invoice {invoice_no} is now overdue",
+      "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today or reply if there is a problem with the invoice."
+    }
+  },
+  {
+    "module_key": "accounting",
+    "kind": "email",
+    "key": "reminder_final",
+    "title": "Final notice",
+    "body": {
+      "subject": "Final notice: invoice {invoice_no}",
+      "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days we will pause further work and may pass the debt to collection."
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "canned",
+    "key": "common",
+    "title": "Saved replies",
+    "body": {
+      "replies": [
+        "Thanks, I am looking into this now.",
+        "Could you send your appointment number so I can check?",
+        "Sorry for the trouble. Here is what we will do: ...",
+        "Glad that is sorted. Anything else?"
+      ]
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "sms",
+    "key": "auto_reply",
+    "title": "Out-of-hours reply",
+    "body": {
+      "body": "Thanks for your message to {company}. We are closed now and will reply when we open at {open_time}."
+    }
+  },
+  {
+    "module_key": "contracts",
+    "kind": "email",
+    "key": "renewal_due",
+    "title": "Renewal coming up",
+    "body": {
+      "subject": "Your agreement renews on {renewal_date}",
+      "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}. Reply if you would like to change anything before then."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "birthday",
+    "title": "Birthday greeting",
+    "body": {
+      "subject": "Happy birthday from {company}",
+      "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "review_ask",
+    "title": "Ask for a review",
+    "body": {
+      "subject": "How did we do?",
+      "body": "Hello {name},\n\nWould you take a minute to tell others about your experience with {company}? It helps a small business a lot."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "thank_you",
+    "title": "Thank you after Appointment",
+    "body": {
+      "subject": "Thank you from {company}",
+      "body": "Hello {name},\n\nThank you for your appointment. We hope everything was as you expected. Reply any time if not."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "welcome",
+    "title": "Welcome new Client",
+    "body": {
+      "subject": "Welcome to {company}",
+      "body": "Hello {name},\n\nWelcome to {company}. Your membership is active. Book your free induction and download the app to book classes."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "win_back",
+    "title": "Win back a lapsed Client",
+    "body": {
+      "subject": "We miss you at {company}",
+      "body": "Hello {name},\n\nIt has been a while since your last appointment. Here is what is new, and we would love to see you again."
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "sms",
+    "key": "thank_you_sms",
+    "title": "Thank-you text",
+    "body": {
+      "body": "Thanks for your appointment with {company}, {name}. Reply here if you need anything."
+    }
+  },
+  {
+    "module_key": "discovery",
+    "kind": "email",
+    "key": "first_touch",
+    "title": "First touch to a lead",
+    "body": {
+      "subject": "A quick idea for {lead_company}",
+      "body": "Hello {name},\n\nI noticed {reason}. {company} helps businesses like yours with this. Would a short call this week be useful?"
+    }
+  },
+  {
+    "module_key": "discovery",
+    "kind": "email",
+    "key": "follow_up",
+    "title": "Lead follow-up",
+    "body": {
+      "subject": "Following up",
+      "body": "Hello {name},\n\nJust following up on my last note. If now is not the right time, reply and I will check back later."
+    }
+  },
+  {
+    "module_key": "ecommerce",
+    "kind": "email",
+    "key": "abandoned",
+    "title": "Left in basket",
+    "body": {
+      "subject": "You left something in your basket",
+      "body": "Hello {name},\n\nYour basket is saved. Complete your appointment here: {basket_link}"
+    }
+  },
+  {
+    "module_key": "ecommerce",
+    "kind": "email",
+    "key": "order_confirm",
+    "title": "Online Appointment confirmed",
+    "body": {
+      "subject": "Your appointment {order_no} is confirmed",
+      "body": "Hello {name},\n\nThank you for your appointment. We will tell you when it ships."
+    }
+  },
+  {
+    "module_key": "ecommerce",
+    "kind": "email",
+    "key": "shipped",
+    "title": "Appointment shipped",
+    "body": {
+      "subject": "Your appointment is on the way",
+      "body": "Hello {name},\n\nYour appointment {order_no} has shipped. Track it here: {tracking_link}"
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "email",
+    "key": "newsletter",
+    "title": "Monthly newsletter",
+    "body": {
+      "subject": "News from {company} this month",
+      "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nSee you soon."
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "email",
+    "key": "offer",
+    "title": "Seasonal offer",
+    "body": {
+      "subject": "{offer_title} at {company}",
+      "body": "Hello {name},\n\n{offer_text}\n\nOffer ends {end_date}."
+    }
+  },
+  {
+    "module_key": "marketing",
+    "kind": "sms",
+    "key": "offer_sms",
+    "title": "Offer text",
+    "body": {
+      "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+    }
+  },
+  {
+    "module_key": "revenue",
+    "kind": "email",
+    "key": "quote_follow",
+    "title": "Quote follow-up",
+    "body": {
+      "subject": "Any questions about your quote?",
+      "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. Happy to adjust it to fit what you need."
+    }
+  },
+  {
+    "module_key": "revenue",
+    "kind": "email",
+    "key": "quote_sent",
+    "title": "Quote sent",
+    "body": {
+      "subject": "Your quote from {company}",
+      "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} is attached and is valid until {valid_until}. Reply or click accept to go ahead."
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "confirmed",
+    "title": "Booking confirmed",
+    "body": {
+      "subject": "Your appointment is booked for {date}",
+      "body": "Hello {name},\n\nYour appointment is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link."
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "no_show",
+    "title": "Missed booking",
+    "body": {
+      "subject": "We missed you today",
+      "body": "Hello {name},\n\nWe had you booked for {time} today. Would you like to book another time?"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "recall",
+    "title": "Time to book again",
+    "body": {
+      "subject": "Time to book your next {service}",
+      "body": "Dear {name},\n\nIt is time to book your next {service}. Book a time that suits you here: {link}\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "email",
+    "key": "reminder",
+    "title": "Appointment reminder email",
+    "body": {
+      "subject": "Reminder: {service} on {date}",
+      "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "sms",
+    "key": "reminder_24h",
+    "title": "Class reminder",
+    "body": {
+      "body": "{company}: you are booked into {class} tomorrow at {time}. Cancel by {cutoff} to avoid a fee."
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "sms",
+    "key": "reminder_2h",
+    "title": "Reminder 2 hours before",
+    "body": {
+      "body": "See you at {time} today at {company}."
+    }
+  },
+  {
+    "module_key": "scheduler",
+    "kind": "sms",
+    "key": "pack_message",
+    "title": "Rebook",
+    "body": {
+      "body": "{company}: time for your next service? Book here: {link}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_course_enrolment",
+    "title": "Send: course enrolment",
+    "body": {
+      "subject": "Your course enrolment details from {company}",
+      "body": "Hello {name},\n\nHere are the details of your course enrolment with us:\n\nStudent: {f:student}\nCourse: {f:course}\nStart date: {f:start_date}\nDays: {f:days}\nDonation amount: {f:donation}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_donations_and_dana",
+    "title": "Send: donations and dana received",
+    "body": {
+      "subject": "Your donations and dana received details from {company}",
+      "body": "Hello {name},\n\nHere are the details of your donations and dana received with us:\n\nDonor: {f:donor}\nDate: {f:date}\nAmount: {f:amount}\nPurpose: {f:purpose}\nGift aid declared: {f:gift_aid}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_participant_data_wellbeing_consent",
+    "title": "Send: participant data consent",
+    "body": {
+      "subject": "Your participant data consent details from {company}",
+      "body": "Hello {name},\n\nHere are the details of your participant data consent with us:\n\nParticipant: {f:person}\nConsent for: {f:purpose}\nCaptured via: {f:captured_via}\nConsent date: {f:consent_date}\nConsent withdrawn: {f:withdrawn}\nParticipants covered: {f:participants_covered}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_participant_wellbeing_screening",
+    "title": "Send: participant wellbeing screening",
+    "body": {
+      "subject": "Your participant wellbeing screening details from {company}",
+      "body": "Hello {name},\n\nHere are the details of your participant wellbeing screening with us:\n\nParticipant: {f:participant}\nDate: {f:screening_date}\nFlags: {f:flags}\nMental health history declared: {f:mental_health_history}\nCleared: {f:cleared}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_retreat_cancellations",
+    "title": "Send: retreat cancellations and refunds",
+    "body": {
+      "subject": "Your retreat cancellations and refunds details from {company}",
+      "body": "Hello {name},\n\nHere are the details of your retreat cancellations and refunds with us:\n\nParticipant: {f:participant}\nRetreat: {f:retreat}\nDate: {f:date}\nRefund: {f:refund}\nReason: {f:reason}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_session_attendance",
+    "title": "Send: session attendance",
+    "body": {
+      "subject": "Your session attendance details from {company}",
+      "body": "Hello {name},\n\nHere are the details of your session attendance with us:\n\nAttendee: {f:attendee}\nPractice: {f:practice}\nSession date: {f:session_date}\nMinutes: {f:minutes}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_silent_retreat_roster",
+    "title": "Send: silent retreat roster",
+    "body": {
+      "subject": "Your silent retreat roster details from {company}",
+      "body": "Hello {name},\n\nHere are the details of your silent retreat roster with us:\n\nParticipant: {f:participant}\nArrival date: {f:arrival_date}\nDays in silence: {f:days_in_silence}\nRoom: {f:room}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_teacher_schedule",
+    "title": "Send: teacher schedule",
+    "body": {
+      "subject": "Your teacher schedule details from {company}",
+      "body": "Hello {name},\n\nHere are the details of your teacher schedule with us:\n\nTeacher: {f:teacher}\nWeek: {f:week}\nSessions led: {f:sessions_led}\nStyle: {f:style}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "send_venue_teacher_agreements",
+    "title": "Send: venue hire and teacher agreements",
+    "body": {
+      "subject": "Your venue hire and teacher agreements details from {company}",
+      "body": "Hello {name},\n\nHere are the details of your venue hire and teacher agreements with us:\n\nVenue or teacher: {f:counterparty}\nAgreement: {f:agreement}\nTerms (dana, fee, accommodation): {f:terms}\nStart date: {f:start_date}\nEnd date: {f:end_date}\nFee: {f:fee}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}"
+    }
+  },
+  {
+    "module_key": "chat",
+    "kind": "canned",
+    "key": "trade_faq",
+    "title": "Answers to common questions",
+    "body": {
+      "replies": [
+        "Do I need experience? No. The intro is for complete beginners.",
+        "How much are classes? The intro is free. Courses and drop-ins are [your pricing].",
+        "Is it religious? [your approach]. You do not need any beliefs to take part.",
+        "Can it help with anxiety? Many people find it calming, but it is not a treatment. If you are struggling, please also speak to your doctor.",
+        "Can I join online? Yes, [your online options]."
+      ]
+    }
+  },
+  {
+    "module_key": "crm",
+    "kind": "email",
+    "key": "trade_welcome",
+    "title": "Welcome, in your words",
+    "body": {
+      "subject": "A quieter mind, even on busy days",
+      "body": "Hello {name},\n\nMeditation for complete beginners near [your area] and online. Start with a free intro session where you learn one simple technique you can use at home.\n\nWhat you get with us:\n- Plain, practical teaching: Techniques explained simply, with no prior belief needed.\n- A group to practise with: Regular sessions make it easier to keep going.\n- Chairs as well as cushions: Sit however is comfortable for your body.\n- Courses that build: [your course format] so each week adds one skill.\n\nReply any time if you have a question.\n\n{company}"
+    }
+  }
+]

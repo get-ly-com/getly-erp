@@ -1,0 +1,60 @@
+{
+  "trade_code": "agriculture_1.animal_husbandry_livestock.camel_farming",
+  "trade_name": "Camel farming",
+  "sector": "agriculture_1",
+  "sector_name": "Agriculture, Farming, Forestry & Agribusiness",
+  "industry": "Animal Husbandry & Livestock",
+  "pack": "dairy_poultry",
+  "sequences": [
+    {
+      "position": 1,
+      "name": "Initial pitch - Camel farming",
+      "kind": "email",
+      "wait_days": 0,
+      "subject": "Maximize Your Camel farming Operations with our solution",
+      "body": "Hi {{first_name}},\n\nI hope this email finds you well. I noticed you're in the Camel farming business, and I wanted to reach out about how our solution can help streamline your operations.\n\nMany {{industry_name}} operations struggle with yield optimization, weather-dependent outcomes, and managing seasonal workforce demands.\n\nOur our solution solution is specifically designed to help Camel farming businesses like yours:\n- Increase operational efficiency by up to 35%\n- Reduce administrative burden and costs\n- Scale faster without hiring more overhead\n\nWould you be open to a brief 15-minute call next week to explore how this could work for your Camel farming operations?\n\nLooking forward to connecting!\nBest regards,\n{{sender}}"
+    },
+    {
+      "position": 2,
+      "name": "3-day reminder - Camel farming",
+      "kind": "wait",
+      "wait_days": 3
+    },
+    {
+      "position": 3,
+      "name": "3-day follow-up - Camel farming",
+      "kind": "email",
+      "wait_days": 0,
+      "subject": "RE: Camel farming efficiency gains - Quick follow-up",
+      "body": "Hi {{first_name}},\n\nI wanted to follow up on my previous email. I know you're busy running Camel farming operations, so I'll keep this brief.\n\nThe reason I reached out is that we've seen Camel farming businesses reduce their operational costs by an average of 25% using our solution.\n\nIf you're open to exploring how this could apply to your Camel farming business, I'm happy to find a time that works for you.\n\nWould Tuesday or Wednesday next week work better for a quick 15-minute conversation?\n\nBest,\n{{sender}}"
+    },
+    {
+      "position": 4,
+      "name": "7-day reminder - Camel farming",
+      "kind": "wait",
+      "wait_days": 4
+    },
+    {
+      "position": 5,
+      "name": "7-day escalation - Camel farming",
+      "kind": "email",
+      "wait_days": 0,
+      "subject": "Last chance - Camel farming growth opportunity",
+      "body": "Hi {{first_name}},\n\nI haven't heard back from you, and I wanted to make sure this didn't get lost in your inbox.\n\nI've been helping Camel farming businesses like yours optimize their operations using our solution. The results have been impressive:\n\n✓ Faster decision-making\n✓ Better resource allocation\n✓ Increased profitability\n\nWould you like me to send you a 2-minute video showing exactly how our solution works for Camel farming businesses? No pressure to respond if this isn't a fit right now.\n\nBest regards,\n{{sender}}"
+    },
+    {
+      "position": 6,
+      "name": "14-day reminder - Camel farming",
+      "kind": "wait",
+      "wait_days": 7
+    },
+    {
+      "position": 7,
+      "name": "14-day final notice - Camel farming",
+      "kind": "email",
+      "wait_days": 0,
+      "subject": "We're closing this opportunity - Camel farming program",
+      "body": "Hi {{first_name}},\n\nThis is my last attempt to reach you. We've been working with Camel farming businesses to implement our solution with great results.\n\nIf you'd like to learn more about how we can help your Camel farming business, please reply within the next 48 hours, and I'll prioritize getting you scheduled.\n\nIf not, I'll remove you from our follow-up list.\n\nThe choice is yours.\n\nBest,\n{{sender}}"
+    }
+  ]
+}

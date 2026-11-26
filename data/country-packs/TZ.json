@@ -1,0 +1,364 @@
+{
+  "schema_version": 1,
+  "country": "TZ",
+  "name": "Tanzania",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "TZS",
+    "languages": [
+      "sw",
+      "en"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1,234.56",
+    "fiscal_year_start": "07-01",
+    "week_start": "monday",
+    "timezone": "Africa/Dar_es_Salaam"
+  },
+  "gaap": {
+    "framework": "IFRS",
+    "ifrs_status": "required",
+    "local_book_needed": false
+  },
+  "coa": [
+    {
+      "code": "1100",
+      "name": "Cash at bank - TZS",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1110",
+      "name": "Cash at bank - foreign currency",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1120",
+      "name": "Cash in hand",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1200",
+      "name": "Trade receivables",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1250",
+      "name": "VAT recoverable (input VAT)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1260",
+      "name": "Prepayments and other receivables",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1400",
+      "name": "Inventories",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1500",
+      "name": "Property, plant and equipment",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1580",
+      "name": "Accumulated depreciation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "1800",
+      "name": "Intangible assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2000",
+      "name": "Trade payables",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2100",
+      "name": "Accrued expenses",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2160",
+      "name": "PAYE and salaries payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2170",
+      "name": "NSSF / WCF / SDL payable",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2200",
+      "name": "VAT payable (output VAT)",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2400",
+      "name": "Corporate income tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2500",
+      "name": "Short-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2550",
+      "name": "Other current liabilities / withholding tax payable",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2600",
+      "name": "Long-term loans",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2700",
+      "name": "Provision for gratuity / end-of-service",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "3100",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3200",
+      "name": "Retained earnings and reserves",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4000",
+      "name": "Sales revenue",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4100",
+      "name": "Interest and other income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "5000",
+      "name": "Cost of sales",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6000",
+      "name": "Administrative and operating expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6100",
+      "name": "Salaries and wages",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6200",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "7100",
+      "name": "Foreign exchange gains and losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "7200",
+      "name": "Interest and finance costs",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8000",
+      "name": "Income tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "VAT",
+      "name": "Value Added Tax",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 18,
+          "from": "1998-07-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "1998-07-01"
+        },
+        {
+          "category": "exempt",
+          "rate": 0,
+          "from": "1998-07-01"
+        }
+      ],
+      "registration_threshold": 200000000,
+      "filing_frequency": "monthly",
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "resident_services_contractors",
+      "rate": 5,
+      "note": "Withholding on payments to resident suppliers above threshold; verify current rate and thresholds"
+    },
+    {
+      "service": "non_resident_services",
+      "rate": 15,
+      "note": "Verify; treaty relief may apply"
+    },
+    {
+      "service": "rent_paid_to_residents",
+      "rate": 10,
+      "note": "Verify rate and applicability"
+    },
+    {
+      "service": "dividends_non_resident",
+      "rate": 10,
+      "note": "Verify"
+    },
+    {
+      "service": "interest_non_resident",
+      "rate": 10,
+      "note": "Verify"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 30,
+    "threshold": null,
+    "note": "Standard resident company rate; listed companies 30% with 25% reduction for listing on DSE (verify); small-business thresholds not confirmed."
+  },
+  "einvoicing": {
+    "mandate": "phased",
+    "system": "TRA EFD / VFD (Electronic Fiscal Device) and e-invoicing",
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "seller TIN",
+    "seller VRN if VAT-registered",
+    "buyer TIN for B2B where applicable",
+    "sequential invoice number",
+    "tax amount per line",
+    "EFD/VFD receipt verification code"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "NSSF",
+        "employer_pct": 10,
+        "employee_pct": 10
+      },
+      {
+        "name": "WCF (Workers Compensation Fund)",
+        "employer_pct": 0.5,
+        "employee_pct": 0
+      },
+      {
+        "name": "SDL (Skills Development Levy)",
+        "employer_pct": 3.5,
+        "employee_pct": 0
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": "PAYE progressive bands, verify current schedule"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-01-12",
+      "name": "Zanzibar Revolution Day"
+    },
+    {
+      "date": "2027-04-07",
+      "name": "Karume Day"
+    },
+    {
+      "date": "2027-04-26",
+      "name": "Union Day"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Labour Day"
+    },
+    {
+      "date": "2027-07-07",
+      "name": "Saba Saba (Dar es Salaam Trade Fair)"
+    },
+    {
+      "date": "2027-12-09",
+      "name": "Independence Day"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Day"
+    },
+    {
+      "date": "2027-12-26",
+      "name": "Boxing Day"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [],
+    "iban": false
+  },
+  "sources": [
+    "https://www.tra.go.tz",
+    "https://www.nssf.or.tz",
+    "https://www.bot.go.tz"
+  ],
+  "verify_notes": [
+    "VAT standard rate 18% and registration threshold TZS 200m are from memory; verify against VAT Act current schedule.",
+    "Fiscal year start 01 July assumed (Tanzania government and most companies); verify.",
+    "Withholding rates and services list are unconfirmed; verify each.",
+    "Corporate tax rate 30% and listed-company reduction unverified; small business rules unconfirmed.",
+    "Payroll: NSSF 10%+10%, WCF and SDL rates, and PAYE bands need verification; end-of-service not a statutory separate scheme (null).",
+    "E-invoicing: VFD/EFD is in use but full e-invoicing mandate date unknown; mandate set to phased pending confirmation.",
+    "Holidays: only fixed-date ones listed; Eid al-Fitr, Eid al-Adha, Easter, Maulid and Zanzibar holidays are lunar or unconfirmed and omitted. Saba Saba and Zanzibar Revolution Day dates need verification. Karume Day is Zanzibar-specific; confirm applicability."
+  ]
+}

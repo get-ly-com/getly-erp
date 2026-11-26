@@ -1,0 +1,68 @@
+{
+ "country": "SS",
+ "taxes": [
+  {
+   "code": "ST",
+   "kind": "sales_tax",
+   "name": "Sales Tax (no VAT)",
+   "rates": [
+    {
+     "from": null,
+     "rate": 18,
+     "category": "standard"
+    }
+   ],
+   "filing_frequency": null,
+   "reverse_charge_b2b": false,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": 30,
+  "note": "Flat 30% BPT from Financial Act 2021/22 (insurance 10%; petroleum excluded). Financial Act 2024/25: 4% advance BPT on imports (creditable); 30% on rental investment income for real-estate businesses.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "PIT monthly (Financial Act 2023/24, unchanged in 2024/25), applied to whole income at that level, not graduated: up to SSP 20,000 exempt; 20,001-40,000 5%; 40,001-57,000 10%; 57,001-90,000 15%; above 90,000 20%.",
+  "end_of_service": null,
+  "social_security": []
+ },
+ "withholding": [
+  {
+   "service": "Payments to resident government contractors",
+   "rate": 15,
+   "note": "FA 2024/25"
+  },
+  {
+   "service": "Payments to non-resident government contractors",
+   "rate": 20,
+   "note": "FA 2024/25"
+  },
+  {
+   "service": "Technical/consultancy fees to non-residents",
+   "rate": 20,
+   "note": "FA 2021/22"
+  },
+  {
+   "service": "Mobile money commissions to dealers",
+   "rate": 10,
+   "note": "FA 2024/25"
+  }
+ ],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "07-01",
+ "sources": [
+  "https://www.ey.com/en_gl/technical/tax-alerts/south-sudan-enacts-financial-act-2023-2024 (EY: sales tax 18% retained, PIT bands; read 2026-11-21)",
+  "https://taxnews.ey.com/news/2024-2303-south-sudan-enacts-financial-act-2024-2025 (EY 2024-12-16: 4% advance BPT, 30% rental, WHT 15%/20%/10%; read 2026-11-21)",
+  "https://taxnews.ey.com/news/2022-1141 (EY 2022: flat 30% BPT, 20% non-resident fees; read 2026-11-21)",
+  "https://kpmg.com/ke/en/insights/2025/01/enactment-of-the-south-sudan-financial-act-2024-2025.html (KPMG: FA 2024/25 effective 2024-12-02; read 2026-11-21)"
+ ],
+ "verify_notes": "No VAT; sales tax 18% per 2023/24 Act. Draft Finance Bill 2025/26 exists but enactment not confirmed. Social security (private-sector) rates not found. Dividend/interest/royalty WHT rates not confirmed. Fiscal year 07-01 is the government year; business year not confirmed.",
+ "confidence": "medium"
+}
