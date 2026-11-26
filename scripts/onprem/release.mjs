@@ -2,6 +2,7 @@
 // Build one customer's protected on-premises package.
 //   node scripts/onprem/release.mjs --customer "Acme Holdings" --app <built app folder> --entry server.js
 //        [--port 3000] [--keys D:\getly-guard-keys] [--url https://app.get-ly.com] [--out dist/onprem]
+//        [--cvm [--measurement <96 hex>]...]   only run inside an AMD SEV-SNP confidential VM; optionally only these images
 // The app folder is the built, self-contained server (for Next.js: .next/standalone with static files copied in).
 // Output: dist/onprem/<install-id>/ with the encrypted app, the guard, a signed manifest and a firewall script.
 import fs from 'node:fs';
@@ -21,6 +22,10 @@ const entry = arg('entry', 'server.js');
 const port = Number(arg('port', '3000'));
 const keysDir = path.resolve(arg('keys', 'D:/getly-guard-keys'));
 const guardUrl = arg('url', 'https://app.get-ly.com').replace(/\/+$/, '');
+const cvm = process.argv.includes('--cvm');
+const measurements = process.argv.flatMap((a, i) => (a === '--measurement' ? [String(process.argv[i + 1] || '').toLowerCase()] : []));
+if (measurements.some((x) => !/^[0-9a-f]{96}$/.test(x))) die('--measurement must be 96 hex characters (the SEV-SNP launch digest)');
+if (measurements.length && !cvm) die('--measurement needs --cvm');
 if (!fs.existsSync(path.join(appDir, entry))) die(`No ${entry} in ${appDir}`);
 
 const keysTs = fs.readFileSync(path.join(root, 'frontend/lib/guardKeys.ts'), 'utf8');
@@ -69,10 +74,10 @@ fs.mkdirSync(path.join(out, '.guard'), { recursive: true });
 fs.writeFileSync(path.join(out, '.guard', 'install.key'), install.priv, { mode: 0o600 });
 
 // 4. Guard files and config
-for (const f of ['loader.mjs', 'crypto.mjs']) fs.copyFileSync(path.join(root, 'onprem/guard', f), path.join(out, 'guard', f));
+for (const f of ['loader.mjs', 'crypto.mjs', 'attest.mjs']) fs.copyFileSync(path.join(root, 'onprem/guard', f), path.join(out, 'guard', f));
 const decoys = ['getly-core-rules.key', 'licence-master.pem', 'db-root-credentials.txt'];
 const config = {
-  install_id: installId, guard_url: guardUrl, entry, port, honey_port: 5433, decoys,
+  install_id: installId, guard_url: guardUrl, entry, port, honey_port: 5433, decoys, cvm,
   licence_pub: pubOf('GUARD_LICENCE_PUB'), release_pub: pubOf('GUARD_RELEASE_PUB')
 };
 fs.writeFileSync(path.join(out, 'guard', 'config.json'), JSON.stringify(config, null, 2));
@@ -88,11 +93,12 @@ for (const d of decoys) {
 
 // 6. Signed manifest: hashes of everything the guard must find unchanged
 const hashes = {};
-for (const f of ['guard/loader.mjs', 'guard/crypto.mjs', 'guard/config.json', 'firewall.sh']) hashes[f] = sha256(fs.readFileSync(path.join(out, f)));
+for (const f of ['guard/loader.mjs', 'guard/crypto.mjs', 'guard/attest.mjs', 'guard/config.json', 'firewall.sh']) hashes[f] = sha256(fs.readFileSync(path.join(out, f)));
 const app_hash = sha256(enc);
 const manifest = {
   install_id: installId, customer, watermark, install_pub: install.pub, wrapped_key, app_hash, files: hashes,
-  guard_url: guardUrl, created: new Date().toISOString(), release_hash: sha256(canonical({ hashes, app_hash }))
+  guard_url: guardUrl, created: new Date().toISOString(), release_hash: sha256(canonical({ hashes, app_hash })),
+  ...(cvm ? { cvm: true, measurements } : {})
 };
 fs.writeFileSync(path.join(out, 'manifest.json'), JSON.stringify({ manifest, manifest_sig: signObj(manifest, releaseKey) }, null, 2));
 fs.writeFileSync(path.join(out, 'README.txt'), readme());
@@ -100,6 +106,7 @@ fs.writeFileSync(path.join(out, 'README.txt'), readme());
 console.log(`Package ready: ${out}`);
 console.log(`  install id   ${installId}`);
 console.log(`  watermark    ${watermark}`);
+console.log(`  confidential VM ${cvm ? (measurements.length ? `required, ${measurements.length} approved image(s)` : 'required, image pinned at first boot') : 'not required'}`);
 console.log(`  app files    ${files.length} (${(enc.length / 1048576).toFixed(1)} MB encrypted)`);
 console.log('Record the install id and watermark against this customer. A leaked copy carries the watermark in every script.');
 

@@ -4,7 +4,9 @@
 import type { NextApiRequest } from 'next';
 import { RouteError, clientIp, userClient } from '@/lib/serverDb';
 import { serverKey } from '@/lib/zatca/server';
-import { LABEL_BOOT, LABEL_RELEASE, openSealed, sealTo, signObj, verifyObj } from '@/lib/guardCrypto.mjs';
+import { LABEL_BOOT, LABEL_RELEASE, checkinBinding, openSealed, sealTo, signObj, verifyObj } from '@/lib/guardCrypto.mjs';
+import { verifyReport } from '@/lib/guardSnp.mjs';
+import { AMD_CHAINS } from '@/lib/amdRoots';
 import { GUARD_RELEASE_PUB } from '@/lib/guardKeys';
 
 const MAX_SKEW_MS = 5 * 60 * 1000;
@@ -13,7 +15,44 @@ const ID = /^[a-z0-9-]{8,64}$/;
 export type Manifest = {
   install_id: string; customer: string; watermark: string; install_pub: string; wrapped_key: { eph: string; box: string };
   app_hash: string; files: Record<string, string>; guard_url: string; created: string; release_hash: string;
+  cvm?: boolean; measurements?: string[];
 };
+
+// Chip certificates from AMD's key service, cached in memory and in the database (they never change for a chip + TCB)
+const vcekMemo = new Map<string, Buffer>();
+async function getVcek(url: string): Promise<Buffer | null> {
+  const hit = vcekMemo.get(url);
+  if (hit) return hit;
+  const cached = await db<string | null>('guard_vcek_get', { p_url: url }).catch(() => null);
+  if (cached) { const der = Buffer.from(cached, 'base64'); vcekMemo.set(url, der); return der; }
+  const res = await fetch(url, { signal: AbortSignal.timeout(10000) });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`AMD key service answered ${res.status}`);
+  const der = Buffer.from(await res.arrayBuffer());
+  vcekMemo.set(url, der);
+  await db('guard_vcek_put', { p_url: url, p_der: der.toString('base64') }).catch(() => {});
+  return der;
+}
+
+class Refusal { constructor(public reason: string, public action: 'shred' | 'stop') {} }
+
+// Layer 2: a boot inside a confidential VM must prove it with an AMD-signed report made for this check-in
+async function attestation(m: Manifest, b: any, ip: string) {
+  if (!m.cvm || b.state?.phase !== 'boot') return null;
+  if (!b.attest?.report) return new Refusal('attestation_missing', 'stop');
+  const expectReportData = checkinBinding({ install_id: m.install_id, nonce: b.nonce, eph_pub: b.eph_pub, fp: b.fp }).toString('hex');
+  const v: any = await verifyReport(Buffer.from(String(b.attest.report), 'base64'), { chains: AMD_CHAINS, getVcek, expectReportData });
+  if (!v.ok) {
+    if (/Could not get a chip certificate/.test(v.reason)) throw new RouteError('AMD’s key service is not answering. Try again in a few minutes.', 503);
+    await db('guard_event', { p_install: m.install_id, p_layer: 2, p_kind: 'attestation_failed', p_severity: 'critical', p_detail: v, p_ip: ip }).catch(() => {});
+    return new Refusal('attestation_failed', 'shred');
+  }
+  if (m.measurements?.length && !m.measurements.includes(v.measurement)) {
+    await db('guard_event', { p_install: m.install_id, p_layer: 2, p_kind: 'measurement_not_approved', p_severity: 'critical', p_detail: v, p_ip: ip }).catch(() => {});
+    return new Refusal('measurement_not_approved', 'shred');
+  }
+  return { measurement: v.measurement, chip_id: v.chip_id, product: v.product, tcb: v.tcb };
+}
 
 const env = (name: string) => {
   const v = (process.env[name] || '').replace(/\\n/g, '\n').trim();
@@ -46,18 +85,20 @@ export async function checkin(req: NextApiRequest) {
   if (typeof b.fp !== 'string' || b.fp.length !== 64 || typeof b.nonce !== 'string' || b.nonce.length < 16) throw new RouteError('Bad check-in', 400);
 
   const ip = clientIp(req);
+  const now = Date.now();
+  const refuse = (reason: string, action: string) => {
+    const licence = { install_id: m.install_id, status: reason, action, issued: now, nonce: b.nonce };
+    return { licence, licence_sig: signObj(licence, env('GUARD_LICENCE_KEY')) };
+  };
+  const att = await attestation(m, b, ip);
+  if (att instanceof Refusal) return refuse(att.reason, att.action);
+
   const r = await db<any>('guard_checkin', {
     p_install: m.install_id, p_customer: String(m.customer).slice(0, 200), p_watermark: m.watermark, p_pub: m.install_pub,
-    p_release: m.release_hash, p_fp: b.fp, p_ip: ip, p_nonce: b.nonce
+    p_release: m.release_hash, p_fp: b.fp, p_ip: ip, p_nonce: b.nonce, p_attest: att
   });
-
-  const now = Date.now();
-  if (!r?.ok) {
-    // Revoked, already shredded, copied to another machine or a reused identity: tell the box to destroy its code copy
-    const reason = String(r?.reason || 'refused');
-    const licence = { install_id: m.install_id, status: reason, action: reason === 'replay' ? 'retry' : 'shred', issued: now, nonce: b.nonce };
-    return { licence, licence_sig: signObj(licence, env('GUARD_LICENCE_KEY')) };
-  }
+  // Revoked, already shredded, copied to another machine or VM image, or a reused identity: destroy the code copy
+  if (!r?.ok) { const reason = String(r?.reason || 'refused'); return refuse(reason, reason === 'replay' ? 'retry' : 'shred'); }
 
   const licence = {
     install_id: m.install_id, status: 'active', action: 'run', issued: now, nonce: b.nonce, fp: b.fp,

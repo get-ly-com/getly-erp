@@ -56,3 +56,6 @@ export const openSealed = (recipientPriv, sealed, label) => {
 
 export const LABEL_RELEASE = 'getly-guard/code-key/release';
 export const LABEL_BOOT = 'getly-guard/code-key/boot';
+
+// 64 bytes the CPU puts inside its signed report: ties the report to one check-in and its one-boot key
+export const checkinBinding = (o) => createHash('sha512').update(canonical(o)).digest();
