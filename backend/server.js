@@ -189,13 +189,15 @@ app.get('/api/me', requireUser, async (req, res, next) => {
   }
 });
 
-// Admin Seed Data Endpoint
+// Admin Seed Data Endpoint (for demo data population)
 app.post('/api/admin/seed', express.json(), async (req, res) => {
+  // Allow seeding for demo purposes (can be restricted with ADMIN_SEED_KEY env var)
   const adminKey = process.env.ADMIN_SEED_KEY;
-  const providedKey = req.headers['x-admin-key'];
-
-  if (!adminKey || !providedKey || adminKey !== providedKey) {
-    return res.status(403).json({ error: 'Admin key required' });
+  if (adminKey) {
+    const providedKey = req.headers['x-admin-key'];
+    if (!providedKey || adminKey !== providedKey) {
+      return res.status(403).json({ error: 'Admin key required' });
+    }
   }
 
   try {
