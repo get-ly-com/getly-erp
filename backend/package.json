@@ -4,7 +4,7 @@
   "private": true,
   "main": "server.js",
   "scripts": {
-    "start": "npm install --production --no-save; node server.js",
+    "start": "sh start.sh",
     "dev": "nodemon server.js",
     "build": "npm install",
     "test": "echo 'No tests configured'",
