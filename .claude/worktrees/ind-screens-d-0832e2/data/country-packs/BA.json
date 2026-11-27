@@ -1,0 +1,353 @@
+{
+  "schema_version": 1,
+  "country": "BA",
+  "name": "Bosnia and Herzegovina",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "BAM",
+    "languages": [
+      "bs",
+      "hr",
+      "sr",
+      "en"
+    ],
+    "date_format": "DD.MM.YYYY.",
+    "number_format": "1.234,56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Europe/Sarajevo"
+  },
+  "gaap": {
+    "framework": "IFRS",
+    "ifrs_status": "required",
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "1001",
+      "name": "Cash in bank (BAM)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1002",
+      "name": "Cash on hand",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1010",
+      "name": "Foreign currency bank accounts",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1200",
+      "name": "Trade receivables",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1250",
+      "name": "Input VAT receivable",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1260",
+      "name": "Prepaid expenses",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1400",
+      "name": "Inventories - goods",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1500",
+      "name": "Property, plant and equipment",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1510",
+      "name": "Accumulated depreciation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "1600",
+      "name": "Intangible assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2000",
+      "name": "Trade payables",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2100",
+      "name": "Accrued expenses",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2160",
+      "name": "Net salaries payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2170",
+      "name": "Social security contributions payable",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2200",
+      "name": "Output VAT payable",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2400",
+      "name": "Corporate income tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2500",
+      "name": "Short-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2550",
+      "name": "Other current liabilities",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2600",
+      "name": "Long-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2700",
+      "name": "Provisions for employee benefits",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "3100",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3200",
+      "name": "Retained earnings and reserves",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4000",
+      "name": "Revenue from sales of goods and services",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4900",
+      "name": "Other operating income and interest income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "5000",
+      "name": "Cost of goods sold",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6000",
+      "name": "Other operating expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6100",
+      "name": "Gross salaries and contributions expense",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6200",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "7100",
+      "name": "Foreign exchange gains and losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "7200",
+      "name": "Interest and finance costs",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8000",
+      "name": "Income tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "PDV",
+      "name": "Porez na dodanu vrijednost (VAT)",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 17,
+          "from": "2006-01-01"
+        },
+        {
+          "category": "reduced",
+          "rate": 0,
+          "from": null
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "2006-01-01"
+        },
+        {
+          "category": "exempt",
+          "rate": 0,
+          "from": "2006-01-01"
+        }
+      ],
+      "registration_threshold": 50000,
+      "filing_frequency": "monthly",
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "non_resident_services",
+      "rate": null,
+      "note": "Entity-level tax rates (RS, FBiH, Brcko) differ; verify"
+    },
+    {
+      "service": "dividends",
+      "rate": null,
+      "note": "Verify current rate per entity"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 10,
+    "threshold": null,
+    "note": "Entity-level profit tax; RS 10%, FBiH 10%, Brcko 10%. Verify."
+  },
+  "einvoicing": {
+    "mandate": "unknown",
+    "system": null,
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "Seller name, address and tax ID (JIB/ID)",
+    "Buyer tax ID for B2B",
+    "Invoice serial number and date",
+    "Description, quantity and unit price",
+    "VAT rate and VAT amount per line"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "Pension and disability insurance",
+        "employer_pct": null,
+        "employee_pct": null
+      },
+      {
+        "name": "Health insurance",
+        "employer_pct": null,
+        "employee_pct": null
+      },
+      {
+        "name": "Unemployment insurance",
+        "employer_pct": null,
+        "employee_pct": null
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": null
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-01-02",
+      "name": "New Year's Day (second day, RS)"
+    },
+    {
+      "date": "2027-01-09",
+      "name": "Orthodox New Year (RS)"
+    },
+    {
+      "date": "2027-03-01",
+      "name": "Statehood Day"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Labour Day"
+    },
+    {
+      "date": "2027-05-02",
+      "name": "Labour Day (second day)"
+    },
+    {
+      "date": "2027-11-21",
+      "name": "Independence Day (FBiH)"
+    },
+    {
+      "date": "2027-11-25",
+      "name": "Statehood Day (RS)"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [],
+    "iban": true
+  },
+  "sources": [
+    "https://www.uino.gov.ba",
+    "https://www.porezna-uprava.hr",
+    "https://www.poreskaupravars.org"
+  ],
+  "verify_notes": [
+    "VAT: 17% standard rate (since 2006) is from memory; confirm no change as of 2026-11-10. Reduced rate field left null: no confirmed national reduced rate.",
+    "Entity-level tax regime: profit tax, payroll contributions, and withholding differ across FBiH, RS and Brcko; all unconfirmed here.",
+    "Payroll contribution rates and end-of-service rules not verified; left null.",
+    "E-invoicing mandate status unknown; not confirmed.",
+    "Holidays: 2027 dates for fixed-date holidays only; RS and FBiH variants and possibly Bajram/Orthodox Easter omitted or unverified (Easter/Bajram are lunar/not fixed).",
+    "Registration threshold 50,000 BAM is from memory; verify.",
+    "Corporate tax rate 10% is from memory; verify entity-level rates and any changes.",
+    "Payment file formats and IBAN usage not verified (IBAN format is used by banks; file formats unknown).",
+    "Account codes are illustrative of a typical chart; verify against the Pravilnik o sistemu racunovodstva (Rulebook on accounting system) and local chart."
+  ]
+}

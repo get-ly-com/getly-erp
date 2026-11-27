@@ -1,0 +1,44 @@
+{
+ "country": "CF",
+ "taxes": [
+  {
+   "code": "TVA",
+   "kind": "vat",
+   "name": "Taxe sur la valeur ajoutee",
+   "rates": [
+    {
+     "from": null,
+     "rate": 19,
+     "category": "standard"
+    }
+   ],
+   "filing_frequency": "monthly",
+   "reverse_charge_b2b": null,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": 30,
+  "note": "30% (CGI art. 97); minimum tax 1% of turnover.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "Not researched.",
+  "end_of_service": null,
+  "social_security": []
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://www.healyconsultants.com/central-african-republic-company-registration/accounting-legal (VAT 19% monthly, CIT 30%, CNSS 19% employer, search snippet, checked 2026-11-18)"
+ ],
+ "verify_notes": "Secondary consultancy sources via search only. CNSS ~19% employer from single source, not stored.",
+ "confidence": "low"
+}

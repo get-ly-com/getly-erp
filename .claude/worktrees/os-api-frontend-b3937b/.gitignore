@@ -1,0 +1,30 @@
+node_modules/
+.env
+.env.local
+.env.*.local
+dist/
+build/
+.next/
+out/
+.DS_Store
+*.log
+.git/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.cache/
+.vercel/
+.railway/
+
+# Demo sign-ins for the QA test company (never commit)
+demo-logins.local.md
+
+# Supabase CLI temp files (project ref, pooler URL)
+supabase/.temp/
+
+# Local secret notes and production env files
+*.local.md
+.env.production
+.env.*.local

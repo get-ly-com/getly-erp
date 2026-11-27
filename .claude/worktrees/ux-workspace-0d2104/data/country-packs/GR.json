@@ -1,0 +1,378 @@
+{
+  "schema_version": 1,
+  "country": "GR",
+  "name": "Greece",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "EUR",
+    "languages": [
+      "el",
+      "en"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1.234,56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Europe/Athens"
+  },
+  "gaap": {
+    "framework": "IFRS",
+    "ifrs_status": "required",
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "10",
+      "name": "Cash on hand",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "12",
+      "name": "Bank accounts",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "14",
+      "name": "Customers (trade receivables)",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "16",
+      "name": "Other receivables",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "18",
+      "name": "Input VAT (deductible)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "20",
+      "name": "Prepaid expenses",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "30",
+      "name": "Merchandise inventory",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "21",
+      "name": "Property, plant and equipment",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "28",
+      "name": "Accumulated depreciation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "27",
+      "name": "Intangible assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "40",
+      "name": "Suppliers (trade payables)",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "49",
+      "name": "Accrued expenses",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "42",
+      "name": "Salaries payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "43",
+      "name": "Social security payable (EFKA)",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "44",
+      "name": "Output VAT payable",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "45",
+      "name": "Income tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "15",
+      "name": "Short-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "48",
+      "name": "Other current liabilities",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "17",
+      "name": "Long-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "47",
+      "name": "Provision for staff indemnity (end of service)",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "50",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "55",
+      "name": "Statutory reserves",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "56",
+      "name": "Retained earnings",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "70",
+      "name": "Sales of goods and services",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "75",
+      "name": "Other income and interest income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "60",
+      "name": "Cost of goods sold",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "62",
+      "name": "Third-party fees and services",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "64",
+      "name": "Taxes and duties (non-income)",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "63",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "61",
+      "name": "Employee salaries and wages",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "65",
+      "name": "Depreciation expense",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "66",
+      "name": "Interest expense",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "67",
+      "name": "Foreign exchange losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "69",
+      "name": "Income tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "VAT",
+      "name": "Φόρος Προστιθέμενης Αξίας (VAT)",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 24,
+          "from": "2016-06-01"
+        },
+        {
+          "category": "reduced",
+          "rate": 13,
+          "from": "2016-06-01"
+        },
+        {
+          "category": "reduced_super",
+          "rate": 6,
+          "from": "2016-06-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "2016-06-01"
+        },
+        {
+          "category": "exempt",
+          "rate": null,
+          "from": null
+        }
+      ],
+      "registration_threshold": null,
+      "filing_frequency": "monthly",
+      "reverse_charge_b2b": true
+    }
+  ],
+  "withholding": [
+    {
+      "service": "fees_to_individuals_and_legal_entities",
+      "rate": 20,
+      "note": "Withholding on fees for services; verify scope and exemptions"
+    },
+    {
+      "service": "royalties",
+      "rate": 20,
+      "note": "Verify rate and treaty relief"
+    },
+    {
+      "service": "interest_and_dividends_to_non_residents",
+      "rate": 15,
+      "note": "Verify current rate; dividends 5% for individuals per some rules"
+    },
+    {
+      "service": "non_resident_services",
+      "rate": 20,
+      "note": "Verify whether same as domestic fee rate"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 22,
+    "threshold": null,
+    "note": "Standard CIT rate 22% for 2025 onward; verify any future changes (planned reduction to 20% from 2026 was announced - verify)."
+  },
+  "einvoicing": {
+    "mandate": "phased",
+    "system": "myDATA (AADE)",
+    "format": "AADE myDATA XML schema",
+    "from": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "Sequential invoice number",
+    "Issue date",
+    "Seller AFM (tax ID)",
+    "Buyer AFM for B2B",
+    "Seller and buyer name and address",
+    "Description of goods/services",
+    "Net amount, VAT rate and VAT amount per line",
+    "Total amount"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "EFKA (main pension and health)",
+        "employer_pct": null,
+        "employee_pct": null
+      }
+    ],
+    "end_of_service": "Statutory severance (apozimiosi) based on years of service; verify tables",
+    "income_tax": "Progressive personal income tax withheld at source; verify brackets"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-01-06",
+      "name": "Epiphany"
+    },
+    {
+      "date": "2027-03-25",
+      "name": "Independence Day"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Labour Day"
+    },
+    {
+      "date": "2027-08-15",
+      "name": "Assumption of Mary"
+    },
+    {
+      "date": "2027-10-28",
+      "name": "Ochi Day"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Day"
+    },
+    {
+      "date": "2027-12-26",
+      "name": "Synaxis of the Holy Mother of God"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [
+      "SEPA credit transfer XML (pain.001)"
+    ],
+    "iban": true
+  },
+  "sources": [
+    "https://www.aade.gr",
+    "https://www.gov.gr",
+    "https://www.efka.gov.gr"
+  ],
+  "verify_notes": [
+    "VAT: standard 24%, reduced 13%, super-reduced 6% per Law 4172/2013 as amended; confirm no changes after 2016 and whether reduced rates apply to 2026-11-10.",
+    "Exempt category rate left null; exempt supplies have no rate.",
+    "Payroll EFKA employer/employee contribution percentages not filled; verify current totals.",
+    "myDATA e-invoicing mandate phase-in dates and B2B e-invoicing (Peppol/AADE) timeline unconfirmed.",
+    "Withholding rates and scope (fees, royalties, non-resident services) need verification.",
+    "CIT: planned reduction to 20% reportedly from 2026; not confirmed, so 22% kept.",
+    "Holidays: 2027 Orthodox Easter Monday and Clean Monday are lunar and omitted; Pentecost Monday also omitted. Synaxis date (26 Dec) and Dec 26 as holiday to verify.",
+    "VAT registration threshold: none (all taxable persons register); verify small enterprise exemption."
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "id": 10,
+  "slug": "clinical-assessment",
+  "name": "Medical / clinical assessment",
+  "references": [
+    {
+      "app": "Gusto",
+      "mobbin_url": "https://mobbin.com/screens/e72f45c1-f14f-43fa-89d8-25c94f7fefe2",
+      "idea": "Segmented scored scale: each observation answered with one tap on a labelled band"
+    },
+    {
+      "app": "Stripe",
+      "mobbin_url": "https://mobbin.com/screens/5d86895e-92e1-41e6-9ad0-a640887cc15b",
+      "idea": "Health panel listing the single failing item with time, beside the trend charts"
+    },
+    {
+      "app": "incident.io",
+      "mobbin_url": "https://mobbin.com/screens/5b78fe4a-fbe2-4a71-9529-3001806fd5d5",
+      "idea": "Escalation levels described in plain words so a score maps straight to a response"
+    }
+  ],
+  "triggers": {
+    "nameWords": [
+      "clinical assessment",
+      "news2",
+      "early warning",
+      "observations",
+      "obs chart",
+      "vital signs",
+      "vitals",
+      "triage",
+      "pain score",
+      "falls risk",
+      "waterlow",
+      "braden",
+      "must score",
+      "nutrition screening",
+      "mental health assessment",
+      "health assessment",
+      "care assessment",
+      "examination"
+    ],
+    "fieldHints": [
+      "score|total",
+      "pulse|heart rate|bp|blood pressure|temp|spo2|resp",
+      "pain|gcs|avpu",
+      "weight|bmi",
+      "assessed by|clinician|nurse"
+    ]
+  },
+  "list": {
+    "view": "chart",
+    "groupBy": "party",
+    "sort": "newest"
+  },
+  "summary": [
+    {
+      "label": "High scores",
+      "calc": "by_severity_high"
+    },
+    {
+      "label": "Latest score",
+      "calc": "latest_metric"
+    },
+    {
+      "label": "Reassess due",
+      "calc": "late"
+    },
+    {
+      "label": "Assessed today",
+      "calc": "today"
+    }
+  ],
+  "detail": {
+    "blocks": [
+      "properties_row",
+      "metric_tiles",
+      "checklist",
+      "facts",
+      "notes",
+      "signatures",
+      "history"
+    ]
+  },
+  "form": {
+    "style": "sections",
+    "first": "measure"
+  },
+  "stages": [
+    "Assessed",
+    "Escalated",
+    "Reviewed"
+  ],
+  "copy": {
+    "primaryVerb": "Record assessment",
+    "emptyTitle": "No assessments yet",
+    "emptyLine": "Record each observation; the total score is charted over time and high scores are flagged.",
+    "nextUp": "Score is high: escalate to the clinician and reassess on time."
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "country": "Guinea-Bissau",
+  "country_code": "GW",
+  "tax_data": {
+    "vat": {
+      "rate": "19%",
+      "standard_rate_applies": true,
+      "reduced_rates": ["10%", "5% (simplified regime)"],
+      "zero_rated": "Exports",
+      "confidence": "high",
+      "source": "IMF 2025 Selected Issues Paper, Government Circular No. 20/GDGCI/2024 (effective 1 January 2025)"
+    },
+    "cit": {
+      "rate": "25%",
+      "rate_name": "Industrial Contribution",
+      "confidence": "high",
+      "source": "IMF 2025 Selected Issues Paper, multiple secondary sources"
+    },
+    "payroll_tax": {
+      "employer_contributions": "Not clearly established",
+      "notes": "Employer social security contributions (INSS) and employee IRPS withholding required but specific rates not confirmed",
+      "confidence": "low",
+      "source": "Rivermate guide (secondary)"
+    },
+    "withholding_tax": {
+      "dividends": "Not established",
+      "interest": "Not established",
+      "royalties": "Not established",
+      "confidence": "low",
+      "notes": "No specific withholding tax rates found in authoritative sources"
+    },
+    "e_invoicing": {
+      "required": "Not established",
+      "confidence": "low",
+      "notes": "No e-invoicing mandate confirmed in search results"
+    },
+    "threshold": {
+      "vat_registration": "XOF 10 million (taxable supplies in 12 months)",
+      "confidence": "medium",
+      "source": "VATupdate secondary sources"
+    },
+    "reverse_charge": {
+      "applicable": "Not established",
+      "confidence": "low",
+      "notes": "No reverse charge rules documented in search results"
+    },
+    "filing_frequency": {
+      "vat": "Monthly",
+      "cit_annual": "Due 31 March (estimated)",
+      "confidence": "low",
+      "notes": "VAT monthly filing confirmed; CIT deadline from secondary source (TaxAtlas) requires verification"
+    }
+  },
+  "last_updated": "2026-11-16",
+  "research_notes": "Guinea-Bissau introduced a new VAT regime effective 1 January 2025, replacing the prior sales tax. VAT rate is 19% standard. CIT is 25%. Limited official documentation available; secondary sources and IMF data used. PwC Worldwide Tax Summaries entry not available in search results."
+}

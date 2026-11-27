@@ -1,0 +1,93 @@
+{
+  "id": 19,
+  "slug": "case",
+  "name": "Dispute / grievance / HR case",
+  "references": [
+    {
+      "app": "incident.io",
+      "mobbin_url": "https://mobbin.com/screens/fe969887-afe1-41ae-991e-cda75c5a50d7?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp",
+      "idea": "Roles block (lead, reporter, participants) plus timestamps and durations panel beside a dated case log"
+    },
+    {
+      "app": "Zendesk",
+      "mobbin_url": "https://mobbin.com/screens/f8ab840b-59a8-46d2-b8ee-49e5c3f3372b?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp",
+      "idea": "Case rail: requester, assignee, followers, type and priority - who is involved is always visible"
+    },
+    {
+      "app": "Vanta",
+      "mobbin_url": "https://mobbin.com/screens/efa9818c-ed89-4685-b189-eb6c7c89b2ee?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp",
+      "idea": "Side sheet with ID, owner, note and a History tab - a record auditors can trust"
+    }
+  ],
+  "triggers": {
+    "nameWords": [
+      "grievance",
+      "grievances",
+      "dispute",
+      "disputes",
+      "hr case",
+      "disciplinary",
+      "employee relations",
+      "investigation",
+      "whistleblow",
+      "harassment",
+      "appeal"
+    ],
+    "fieldHints": [
+      "complainant|raised by",
+      "respondent|against",
+      "hearing|meeting",
+      "outcome|decision|appeal"
+    ]
+  },
+  "list": {
+    "view": "table",
+    "groupBy": "status",
+    "sort": "oldest"
+  },
+  "summary": [
+    {
+      "label": "Open cases",
+      "calc": "open"
+    },
+    {
+      "label": "Overdue",
+      "calc": "late"
+    },
+    {
+      "label": "Awaiting signature",
+      "calc": "unsigned"
+    },
+    {
+      "label": "Closed this month",
+      "calc": "done_month"
+    }
+  ],
+  "detail": {
+    "blocks": [
+      "properties_row",
+      "stepper",
+      "timeline",
+      "facts",
+      "notes",
+      "signatures",
+      "history"
+    ]
+  },
+  "form": {
+    "style": "sections",
+    "first": "who"
+  },
+  "stages": [
+    "Raised",
+    "Investigating",
+    "Hearing",
+    "Decided"
+  ],
+  "copy": {
+    "primaryVerb": "Open case",
+    "emptyTitle": "No open cases",
+    "emptyLine": "Keep every step, meeting and decision on one confidential record.",
+    "nextUp": "Next step due - hold the meeting or record the decision"
+  }
+}

@@ -1,0 +1,341 @@
+{
+  "schema_version": 1,
+  "country": "NG",
+  "name": "Nigeria",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "NGN",
+    "languages": [
+      "en"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1,234.56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Africa/Lagos"
+  },
+  "gaap": {
+    "framework": "IFRS",
+    "ifrs_status": "required",
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "1010",
+      "name": "Cash and bank balances",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1020",
+      "name": "Foreign currency accounts",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1100",
+      "name": "Trade receivables",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1150",
+      "name": "Other receivables and prepayments",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1160",
+      "name": "Input VAT recoverable",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1200",
+      "name": "Inventory",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1500",
+      "name": "Property, plant and equipment at cost",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1590",
+      "name": "Accumulated depreciation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "1600",
+      "name": "Intangible assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2010",
+      "name": "Trade payables",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2100",
+      "name": "Accrued expenses",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2160",
+      "name": "Salaries and wages payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2170",
+      "name": "Pension and NHF contributions payable",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2200",
+      "name": "Output VAT payable",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2210",
+      "name": "WHT payable",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2400",
+      "name": "Company income tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2500",
+      "name": "Short-term bank borrowings",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2600",
+      "name": "Long-term loans",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2700",
+      "name": "Provision for end of service / gratuity",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "3100",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3200",
+      "name": "Retained earnings and reserves",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4000",
+      "name": "Sales revenue",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4100",
+      "name": "Other income and interest income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "5000",
+      "name": "Cost of sales",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6000",
+      "name": "Administrative and operating expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6100",
+      "name": "Salaries and staff costs",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6200",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "7100",
+      "name": "Foreign exchange gains and losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "7200",
+      "name": "Finance costs",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8000",
+      "name": "Income tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "VAT",
+      "name": "Value Added Tax",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 7.5,
+          "from": "2020-02-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "2020-02-01"
+        },
+        {
+          "category": "exempt",
+          "rate": 0,
+          "from": "2020-02-01"
+        }
+      ],
+      "registration_threshold": 25000000,
+      "filing_frequency": "monthly",
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "Dividends, interest, rent, royalties, construction (corporate)",
+      "rate": 10,
+      "note": "WHT regime under Companies Income Tax / WHT Regulations; verify current rate schedule"
+    },
+    {
+      "service": "Professional, technical and management fees (corporate)",
+      "rate": 10,
+      "note": "Verify; individuals/other categories differ"
+    },
+    {
+      "service": "Directors fees",
+      "rate": 10,
+      "note": "Verify"
+    },
+    {
+      "service": "Contracts (other)",
+      "rate": 5,
+      "note": "Verify; commonly 5% for some categories"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 30,
+    "threshold": null,
+    "note": "CIT standard rate 30% for large companies; Nigeria Tax Act 2025 reforms (effective 2026) may change rates and small company thresholds, e.g. proposed 0% for small companies and 4% development levy. Verify."
+  },
+  "einvoicing": {
+    "mandate": "planned",
+    "system": "NRS e-invoicing (Nigeria Revenue Service)",
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "seller TIN",
+    "seller name and address",
+    "buyer TIN for B2B where applicable",
+    "sequential invoice number",
+    "invoice date",
+    "description of goods or services",
+    "VAT amount per line"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "Pension (Contributory Pension Scheme)",
+        "employer_pct": 10,
+        "employee_pct": 8
+      },
+      {
+        "name": "National Housing Fund",
+        "employer_pct": 0,
+        "employee_pct": 2.5
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": "PAYE (progressive, state-administered); rates changed under 2025 tax reform, verify"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Workers' Day"
+    },
+    {
+      "date": "2027-06-12",
+      "name": "Democracy Day"
+    },
+    {
+      "date": "2027-10-01",
+      "name": "Independence Day"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Day"
+    },
+    {
+      "date": "2027-12-26",
+      "name": "Boxing Day"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [
+      "NIBSS NIP",
+      "SWIFT MT103"
+    ],
+    "iban": false
+  },
+  "sources": [
+    "https://www.firs.gov.ng",
+    "https://www.nrs.gov.ng",
+    "https://www.cbn.gov.ng"
+  ],
+  "verify_notes": [
+    "VAT 7.5% standard since 2020-02-01; Nigeria Tax Act 2025 may alter VAT scope/exemptions; verify current rate and zero/exempt lists.",
+    "Zero/exempt category lists (e.g. basic food, medicine, education) not fully captured; verify against VAT Act schedules.",
+    "CIT 30% and small company thresholds subject to 2025 tax reform effective 2026; verify.",
+    "WHT rates are indicative only; verify full schedule and rates for individuals.",
+    "e-invoicing: NRS mandate status and start date unknown as of 2026-11-10; mandate set to planned, not confirmed.",
+    "End-of-service: no statutory gratuity rule captured; set null, verify.",
+    "Pension rates (10% employer/8% employee) and NHF 2.5% are statutory minimums; verify current.",
+    "PAYE rates and bands changed under 2025 reform; not captured.",
+    "Holidays: Eid al-Fitr, Eid al-Adha and Easter depend on lunar/religious calendar and are omitted; Christmas/Boxing Day etc. are fixed; verify any additional government-declared days for 2027."
+  ]
+}

@@ -1,0 +1,353 @@
+{
+  "schema_version": 1,
+  "country": "SN",
+  "name": "Senegal",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "XOF",
+    "languages": [
+      "fr",
+      "wo"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1 234,56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Africa/Dakar"
+  },
+  "gaap": {
+    "framework": "SYSCOHADA (Revised 2017)",
+    "ifrs_status": "not_permitted",
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "512",
+      "name": "Banks (current accounts)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "571",
+      "name": "Cash in hand",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "411",
+      "name": "Trade receivables (customers)",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "418",
+      "name": "Doubtful and other customer receivables",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "445",
+      "name": "VAT recoverable (input VAT)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "486",
+      "name": "Prepaid expenses",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "31",
+      "name": "Goods inventory",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "2",
+      "name": "Fixed assets (tangible and intangible, gross)",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "28",
+      "name": "Accumulated depreciation and amortisation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "401",
+      "name": "Trade payables (suppliers)",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "408",
+      "name": "Supplier invoices not yet received",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "422",
+      "name": "Staff - remuneration due",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "431",
+      "name": "Social security organisations (CSS/IPRES)",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "4441",
+      "name": "VAT payable (output VAT)",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "441",
+      "name": "State - corporate income tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "16",
+      "name": "Long-term borrowings",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "52",
+      "name": "Short-term bank loans and overdrafts",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "19",
+      "name": "Provisions for risks and charges (incl. end-of-service)",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "101",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "11",
+      "name": "Reserves",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "12",
+      "name": "Retained earnings / profit brought forward",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "701",
+      "name": "Sales of goods",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "706",
+      "name": "Sales of services",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "771",
+      "name": "Interest and other financial income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "601",
+      "name": "Purchases of goods",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6031",
+      "name": "Change in inventory of goods",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "604",
+      "name": "Purchases of non-stocked supplies and services",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "622",
+      "name": "Fees and commissions",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "641",
+      "name": "Staff remuneration (salaries)",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "645",
+      "name": "Social security charges (employer)",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "614",
+      "name": "Rent and leases",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "605",
+      "name": "Electricity, water and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "676",
+      "name": "Foreign exchange losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "671",
+      "name": "Interest expense on borrowings",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "891",
+      "name": "Income tax expense (IS)",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "TVA",
+      "name": "Taxe sur la valeur ajoutée (VAT)",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 18,
+          "from": "1995-01-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "1995-01-01"
+        },
+        {
+          "category": "exempt",
+          "rate": null,
+          "from": null
+        }
+      ],
+      "registration_threshold": null,
+      "filing_frequency": null,
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "Withholding on services and fees paid to non-residents",
+      "rate": null,
+      "note": "Rate and regime to verify (commonly 20% under CGI, reduced by treaty)"
+    },
+    {
+      "service": "Withholding on services by residents (retenue à la source)",
+      "rate": null,
+      "note": "Rates to verify; varies by beneficiary status and service type"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 30,
+    "threshold": null,
+    "note": "Standard CIT (impôt sur les sociétés) rate believed to be 30%; verify current rate and any minimum tax (IMF/minimum forfaitaire) and sector regimes."
+  },
+  "einvoicing": {
+    "mandate": "planned",
+    "system": null,
+    "format": null,
+    "from": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "Seller name, address and tax ID (NINEA)",
+    "Seller RCCM registration number",
+    "Buyer identification for B2B",
+    "Sequential invoice number and invoice date",
+    "Quantity, unit price and description per line",
+    "VAT rate and VAT amount per line",
+    "Total excluding and including VAT"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "IPRES (pension, retirement)",
+        "employee_pct": null,
+        "employer_pct": null
+      },
+      {
+        "name": "CSS (family, occupational injury, health)",
+        "employee_pct": null,
+        "employer_pct": null
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": "Progressive IRPP (salary tax), rates to verify"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-04-04",
+      "name": "Independence Day"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Labour Day"
+    },
+    {
+      "date": "2027-08-15",
+      "name": "Assumption Day"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Day"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [],
+    "iban": false
+  },
+  "sources": [
+    "https://www.impots.gouv.sn",
+    "https://www.sn.undp.org"
+  ],
+  "verify_notes": [
+    "Senegal uses SYSCOHADA/OHADA; IFRS not permitted for statutory books; local book needed. Verify.",
+    "VAT standard rate 18% believed current; verify and confirm 1995 'from' date.",
+    "Exempt VAT category rate left null: exempt activities list not verified.",
+    "Corporate tax 30% and minimum tax regime unverified.",
+    "Withholding rates and payroll contribution percentages unknown; left null.",
+    "Holidays: Independence Day (4 Apr) and Labour Day fixed; Assumption (15 Aug) fixed. Islamic/Christian movable holidays (Tamkharit, Magal, Korité, Tabaski, Easter Monday, Ascension) omitted as lunar/movable.",
+    "E-invoicing mandate status for Senegal unknown; set to planned pending verification (possible DGID e-invoicing rollout).",
+    "Bank formats and IBAN usage unverified; UEMOA uses RIB, not IBAN by default."
+  ]
+}

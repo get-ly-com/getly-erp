@@ -1,0 +1,37 @@
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+
+export const SECTIONS = [
+  { name: 'Projects', path: '/dashboard/projects' },
+  { name: 'My tasks', path: '/dashboard/projects/my-tasks' },
+  { name: 'Timesheet', path: '/dashboard/projects/timesheet' },
+  { name: 'Workload', path: '/dashboard/projects/workload' },
+  { name: 'Approvals', path: '/dashboard/projects/approvals' },
+  { name: 'Contracts', path: '/dashboard/projects/contracts' },
+  { name: 'Change orders', path: '/dashboard/projects/change-orders' },
+  { name: 'RFIs & snags', path: '/dashboard/projects/site-issues' },
+  { name: 'Submittals', path: '/dashboard/projects/submittals' },
+  { name: 'Drawings', path: '/dashboard/projects/drawings' },
+  { name: 'Inspections', path: '/dashboard/projects/inspections' },
+  { name: 'Meetings', path: '/dashboard/projects/meetings' },
+  { name: 'Templates', path: '/dashboard/projects/templates' },
+  { name: 'Automations', path: '/dashboard/projects/automations' },
+  { name: 'Job cost', path: '/dashboard/projects/job-cost' },
+  { name: 'Legal', path: '/dashboard/projects/legal' },
+  { name: 'Farm', path: '/dashboard/projects/farm' },
+  { name: 'Fishing', path: '/dashboard/projects/fishing' },
+  { name: 'Media', path: '/dashboard/projects/media' }
+];
+
+export default function ProjectsNav() {
+  const { pathname } = useRouter();
+  // A project's own page belongs to the list
+  const current = pathname === '/dashboard/projects/[id]' ? '/dashboard/projects' : pathname;
+  return (
+    <nav className="subnav">
+      {SECTIONS.map(({ name, path }) => (
+        <Link key={path} href={path} className={current === path ? 'active' : ''}>{name}</Link>
+      ))}
+    </nav>
+  );
+}

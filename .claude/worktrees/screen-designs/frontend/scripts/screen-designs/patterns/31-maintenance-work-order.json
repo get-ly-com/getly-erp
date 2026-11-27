@@ -1,0 +1,13 @@
+{ "id": 31, "slug": "maintenance-work-order", "name": "Maintenance work order",
+  "references": [
+    { "app": "incident.io", "mobbin_url": "https://mobbin.com/screens/4342b0ab-2225-4fe7-ae32-ffecee7c3a1f?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp", "idea": "Board lanes Triage / Investigating / Fixing / Monitoring with a count per lane; compact cards show ref number, age clock and a coloured severity chip" },
+    { "app": "Plane", "mobbin_url": "https://mobbin.com/screens/53b63656-978a-4fcd-a919-94783b987230?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp", "idea": "Same items as a grouped list by state with priority pill, assignee avatar and an inline '+ New work item' at the foot of each group" },
+    { "app": "Plane", "mobbin_url": "https://mobbin.com/screens/46a39686-195e-4591-ad0a-e3ac5938e67f?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp", "idea": "Work item detail opens with one properties row (state, priority, assignee, start, due) above description and an activity/worklog feed" }
+  ],
+  "triggers": { "nameWords": ["work order","work orders","job card","job cards","maintenance request","maintenance requests","maintenance jobs","breakdown","breakdown call outs","breakdown callouts","maintenance callouts","fault call-outs","repair request","defect report","villa maintenance jobs"], "fieldHints": ["equipment|asset|tag","priority","labour hours|labor hours","fault|defect","closed|completed"] },
+  "list": { "view": "board", "groupBy": "status", "sort": "due" },
+  "summary": [ { "label": "Open", "calc": "open" }, { "label": "Overdue", "calc": "late" }, { "label": "Closed this month", "calc": "done_month" }, { "label": "Labour hours", "calc": "sum_metric" } ],
+  "detail": { "blocks": ["properties_row","stepper","facts","checklist","photos","notes","signatures","history"] },
+  "form": { "style": "sections", "first": "who" },
+  "stages": ["Raised","Assigned","In progress","Closed"],
+  "copy": { "primaryVerb": "Raise work order", "emptyTitle": "No work orders yet", "emptyLine": "Raise a work order when equipment breaks or needs attention, then move it across the board until it is closed.", "nextUp": "Assign a technician and set a due date so this work order does not stall." } }

@@ -1,0 +1,351 @@
+{
+  "schema_version": 1,
+  "country": "MD",
+  "name": "Moldova",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "MDL",
+    "languages": [
+      "ro",
+      "ru"
+    ],
+    "date_format": "DD.MM.YYYY",
+    "number_format": "1 234,56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Europe/Chisinau"
+  },
+  "gaap": {
+    "framework": "IFRS_SME",
+    "ifrs_status": "required",
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "1111",
+      "name": "Cash in hand (MDL)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1112",
+      "name": "Bank accounts (MDL)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1113",
+      "name": "Bank accounts (foreign currency)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "2111",
+      "name": "Trade receivables",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "2411",
+      "name": "Other receivables",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "2131",
+      "name": "Input VAT recoverable",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "2211",
+      "name": "Prepaid expenses",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "2121",
+      "name": "Raw materials and goods (inventory)",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "2710",
+      "name": "Property, plant and equipment (cost)",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "2810",
+      "name": "Accumulated depreciation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2790",
+      "name": "Intangible assets (net)",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "4210",
+      "name": "Trade payables",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "4310",
+      "name": "Accrued liabilities",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "4410",
+      "name": "Salaries payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "4450",
+      "name": "Social security and health insurance payable",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "4411",
+      "name": "VAT payable (output VAT)",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "4421",
+      "name": "Income tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "4520",
+      "name": "Short-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "4540",
+      "name": "Other current liabilities",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "4610",
+      "name": "Long-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "4710",
+      "name": "Provisions",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "5110",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "5120",
+      "name": "Retained earnings and reserves",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "6010",
+      "name": "Sales revenue",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "6090",
+      "name": "Interest and other income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "7110",
+      "name": "Cost of goods sold",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "8110",
+      "name": "Administrative and selling expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "8210",
+      "name": "Salaries and related expenses",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "8220",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "8310",
+      "name": "Interest expense",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8320",
+      "name": "Foreign exchange losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "8910",
+      "name": "Income tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "VAT",
+      "name": "Taxa pe valoarea adăugată (VAT)",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 20,
+          "from": "2016-01-01"
+        },
+        {
+          "category": "reduced",
+          "rate": 8,
+          "from": "2016-01-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "2016-01-01"
+        },
+        {
+          "category": "exempt",
+          "rate": null,
+          "from": null
+        }
+      ],
+      "registration_threshold": 3000000,
+      "filing_frequency": "monthly",
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "non_resident_income (services, royalties, interest, dividends)",
+      "rate": null,
+      "note": "Rates vary by income type and treaty; verify"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 12,
+    "threshold": null,
+    "note": "Standard CIT 12%; micro-enterprise and other regimes exist; verify current thresholds and any changes"
+  },
+  "einvoicing": {
+    "mandate": "phased",
+    "system": "e-Factura (MF)",
+    "format": null,
+    "from": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "seller name and address",
+    "seller fiscal code (IDNO)",
+    "buyer name and address",
+    "buyer fiscal code (IDNO) for B2B",
+    "invoice number and sequential series",
+    "invoice date",
+    "description of goods/services",
+    "quantity and unit price",
+    "VAT rate and VAT amount",
+    "total amount"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "Social insurance (CNAS/pension)",
+        "employer_pct": null,
+        "employee_pct": null
+      },
+      {
+        "name": "Medical insurance (CNAM)",
+        "employer_pct": null,
+        "employee_pct": null
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": null
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-01-07",
+      "name": "Orthodox Christmas"
+    },
+    {
+      "date": "2027-03-08",
+      "name": "International Women's Day"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Labour Day"
+    },
+    {
+      "date": "2027-05-09",
+      "name": "Europe Day"
+    },
+    {
+      "date": "2027-08-27",
+      "name": "Independence Day"
+    },
+    {
+      "date": "2027-08-31",
+      "name": "Day of Language"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Day"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [],
+    "iban": true
+  },
+  "sources": [
+    "https://www.fisc.md",
+    "https://www.cnas.md",
+    "https://mef.gov.md"
+  ],
+  "verify_notes": [
+    "VAT standard 20% and reduced 8% (some goods/services at 5% for bread, medicines, etc.) — verify current reduced-rate list and any 2025-2026 changes.",
+    "Registration threshold 3,000,000 MDL: confirm current value and whether it applies to turnover over 12 months.",
+    "Filing frequency set to monthly as starting assumption; verify.",
+    "Reverse-charge rule and exempt categories left null — not confirmed.",
+    "Payroll social security/medical contribution rates and income tax (12% personal income tax reference) not verified; left null.",
+    "Withholding rates left null; verify by income type and treaty.",
+    "e-Factura mandate phasing, start dates and format not confirmed; left null.",
+    "Holidays list is fixed-date only; Orthodox Easter and other moveable holidays omitted. Day of Language and Orthodox Christmas (Jan 7) dates should be verified."
+  ]
+}

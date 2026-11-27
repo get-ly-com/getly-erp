@@ -1,0 +1,337 @@
+{
+  "schema_version": 1,
+  "country": "TN",
+  "name": "Tunisia",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "TND",
+    "languages": [
+      "ar",
+      "fr",
+      "en"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1 234,567",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Africa/Tunis"
+  },
+  "gaap": {
+    "framework": "IFRS_SME",
+    "ifrs_status": "permitted",
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "5100",
+      "name": "Cash and banks (Caisse et banques)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "3010",
+      "name": "Trade receivables (Clients)",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "3400",
+      "name": "Other receivables (Autres débiteurs)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "4300",
+      "name": "Input VAT recoverable (TVA déductible)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "3200",
+      "name": "Inventories (Stocks)",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "2100",
+      "name": "Property, plant and equipment (Immobilisations corporelles)",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "2810",
+      "name": "Accumulated depreciation (Amortissements)",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2100-I",
+      "name": "Intangible assets (Immobilisations incorporelles)",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "4010",
+      "name": "Trade payables (Fournisseurs)",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "4200",
+      "name": "Accrued liabilities (Charges à payer)",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "4210",
+      "name": "Salaries payable (Personnel, rémunérations dues)",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "4220",
+      "name": "Social security payable (CNSS à payer)",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "4300-O",
+      "name": "Output VAT payable (TVA collectée)",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "4400",
+      "name": "Corporate income tax payable (IS à payer)",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "5010",
+      "name": "Short-term bank loans (Crédits à court terme)",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "4500",
+      "name": "Other current liabilities (Autres dettes)",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "5200",
+      "name": "Long-term bank loans (Emprunts à long terme)",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "4700",
+      "name": "Provisions for end-of-service and risks (Provisions)",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "1010",
+      "name": "Share capital (Capital social)",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "1100",
+      "name": "Retained earnings and reserves (Réserves et report à nouveau)",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "7010",
+      "name": "Sales revenue (Ventes de marchandises et services)",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "7500",
+      "name": "Other income, interest and gains (Autres produits)",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "6010",
+      "name": "Cost of goods sold (Coût des ventes)",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6020",
+      "name": "Other operating expenses (Autres charges d'exploitation)",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6110",
+      "name": "Salaries and wages (Salaires et traitements)",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6120",
+      "name": "Social security charges (Charges sociales patronales)",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6210",
+      "name": "Rent and utilities (Loyers et charges locatives)",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "6700",
+      "name": "Interest and bank charges (Charges financières)",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "6800",
+      "name": "Foreign exchange losses (Pertes de change)",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "8100",
+      "name": "Corporate income tax expense (Impôt sur les bénéfices)",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "TVA",
+      "name": "Taxe sur la valeur ajoutée (VAT)",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 19,
+          "from": "1995-01-01"
+        },
+        {
+          "category": "reduced",
+          "rate": 13,
+          "from": "1995-01-01"
+        },
+        {
+          "category": "reduced",
+          "rate": 7,
+          "from": "1995-01-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "1995-01-01"
+        },
+        {
+          "category": "exempt",
+          "rate": null,
+          "from": null
+        }
+      ],
+      "registration_threshold": null,
+      "filing_frequency": "monthly",
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "Withholding on services and fees to residents",
+      "rate": null,
+      "note": "Rate to verify (retenue à la source, commonly 15% for certain services; unverified)"
+    },
+    {
+      "service": "Non-resident services",
+      "rate": null,
+      "note": "Verify"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 15,
+    "threshold": null,
+    "note": "Standard CIT rate; sector-specific rates (banks, telecoms, export, etc.) differ. Verify."
+  },
+  "einvoicing": {
+    "mandate": "planned",
+    "system": "TEIF / national e-invoicing platform",
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "seller tax ID (matricule fiscal)",
+    "buyer tax ID for B2B",
+    "invoice date and sequential number",
+    "VAT rate and amount per line"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "CNSS",
+        "employer_pct": null,
+        "employee_pct": null
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": "progressive IRPP schedule; verify"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-03-20",
+      "name": "Independence Day"
+    },
+    {
+      "date": "2027-04-09",
+      "name": "Martyrs' Day"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Labour Day"
+    },
+    {
+      "date": "2027-07-25",
+      "name": "Republic Day"
+    },
+    {
+      "date": "2027-08-13",
+      "name": "Women's Day"
+    },
+    {
+      "date": "2027-10-15",
+      "name": "Evacuation Day"
+    },
+    {
+      "date": "2027-12-31",
+      "name": "Revolution and Youth Day"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [],
+    "iban": null
+  },
+  "sources": [
+    "https://www.impots.gov.tn",
+    "https://www.cnss.tn",
+    "https://www.bct.gov.tn"
+  ],
+  "verify_notes": [
+    "VAT rates 19/13/7 entered from memory; confirm current standard rate and any 2024-2026 changes with impots.gov.tn (Code TVA). Reduced 13% rate scope and 7% scope need confirmation.",
+    "Registration threshold, filing frequency and reverse-charge rules not confirmed.",
+    "CIT 15% standard rate entered from memory; confirm sector rates and any changes.",
+    "Withholding rates left null; confirm retenue à la source rates.",
+    "CNSS contribution rates and end-of-service rules not verified; payroll left null.",
+    "Banking: payment file formats and IBAN usage not verified. Holidays: Islamic holidays (Eid al-Fitr, Eid al-Adha, Mawlid, Islamic New Year) omitted as lunar; dates change yearly and need official announcement. Fixed-date 2027 list also needs verification (e.g., Martyrs' Day and Evacuation Day dates)."
+  ]
+}

@@ -1,0 +1,947 @@
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+import { KeyboardEvent, ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import ErrorNotice from '@/components/ErrorNotice';
+import AppShell, { useAccount } from '@/components/AppShell';
+import Drawer from '@/components/Drawer';
+import EmptyState from '@/components/EmptyState';
+import { HuddleButton, HuddleCard, useHuddles } from '@/components/Huddle';
+import Icon from '@/components/Icon';
+import Modal from '@/components/Modal';
+import { Avatar } from '@/components/ProjectForms';
+import Skeleton from '@/components/Skeleton';
+import Segmented from '@/components/ui/Segmented';
+import { toast } from '@/components/Toast';
+import {
+  Body, BrowseChannels, Channel, ChannelDetails, Glyph, Home, Message, NewChannel, NewDirect, Person, QUICK_EMOJI,
+  channelTitle, dayLabel, fullTime, nameOf, sameDay, timeLabel, toDisplay, toWire
+} from '@/components/DiscussParts';
+import { queryId } from '@/lib/api';
+import { rpc } from '@/lib/db';
+import useSubmit from '@/lib/useSubmit';
+import s from '@/styles/discuss.module.css';
+
+// Team chat: channels and direct messages for the people in this company.
+// Live updates: every few seconds, while the tab is visible, the page asks for the change counter
+// (discuss.current_seq) and, when it moved, fetches only what changed (discuss.changes).
+
+const POLL_MS = 3500;
+const PAGE = 50;
+// Messages from one person this close together share one header
+const GROUP_MS = 5 * 60 * 1000;
+const NO_CHANNEL = '00000000-0000-0000-0000-000000000000';
+
+export default function DiscussPage() {
+  return <AppShell><DiscussApp /></AppShell>;
+}
+
+type Stream = { channelId: string; list: Message[]; hasMore: boolean; hasLater: boolean; loading: boolean };
+
+const isWide = () => typeof window !== 'undefined' && window.matchMedia('(min-width: 721px)').matches;
+const newClientId = () => (typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`);
+
+// Put messages in id order, newer copies winning, deleted ones left out
+const merge = (list: Message[], incoming: Message[]) => {
+  const byId = new Map<number, Message>(list.map((m) => [m.id, m]));
+  incoming.forEach((m) => {
+    const old = byId.get(m.id);
+    if (!old || (m.seq || 0) >= (old.seq || 0)) byId.set(m.id, m);
+  });
+  // A sent message replaces its stand-in
+  const clientIds = new Set(incoming.map((m) => m.client_id).filter(Boolean));
+  return Array.from(byId.values())
+    .filter((m) => !(m.pending && m.client_id && clientIds.has(m.client_id) && m.id < 0))
+    .filter((m) => !m.deleted)
+    .sort((a, b) => (a.id < 0 ? Infinity : a.id) - (b.id < 0 ? Infinity : b.id));
+};
+
+function DiscussApp() {
+  const router = useRouter();
+  const account = useAccount();
+  const activeId = router.isReady ? queryId(router.query.c as string | undefined) : undefined;
+
+  const [home, setHome] = useState<Home | null>(null);
+  const [error, setError] = useState('');
+  const [stream, setStream] = useState<Stream | null>(null);
+  const [pinned, setPinned] = useState<Message[]>([]);
+  const [dialog, setDialog] = useState<'browse' | 'create' | 'direct' | 'details' | null>(null);
+  const [showPins, setShowPins] = useState(false);
+  const [filter, setFilter] = useState('');
+  const [view, setView] = useState<'all' | 'unread' | 'mentions'>('all');
+  const seqRef = useRef(0);
+  const homeTimer = useRef<ReturnType<typeof setTimeout>>();
+
+  const people = useMemo(() => new Map<string, Person>((home?.people || []).map((p) => [p.user_id, p])), [home?.people]);
+  const me = home?.me || '';
+  const companyRole = home?.role || account?.role || 'member';
+  const active = home?.channels.find((c) => c.id === activeId) || null;
+
+  const loadHome = useCallback(async () => {
+    try {
+      const next = await rpc<Home>('discuss', 'home');
+      setHome(next);
+      if (!seqRef.current) seqRef.current = next.seq;
+      setError('');
+    } catch (err: any) {
+      setError(err.message);
+    }
+  }, []);
+
+  // The list is fetched again shortly after changes, at most once per burst
+  const refreshHome = useCallback(() => {
+    clearTimeout(homeTimer.current);
+    homeTimer.current = setTimeout(loadHome, 250);
+  }, [loadHome]);
+
+  useEffect(() => {
+    rpc('discuss', 'ensure_general').catch(() => undefined).finally(loadHome);
+    return () => clearTimeout(homeTimer.current);
+  }, [loadHome]);
+
+  // On a wide screen, open #general when no conversation is chosen. On a phone the list is the first screen.
+  useEffect(() => {
+    if (!home || !router.isReady || activeId || !isWide()) return;
+    const first = home.channels.find((c) => c.is_default) || home.channels[0];
+    if (first) router.replace(`/saas/discuss?c=${first.id}`, undefined, { shallow: true });
+  }, [home, activeId, router.isReady]);
+
+  const open = (id: string) => {
+    setDialog(null);
+    router.push(`/saas/discuss?c=${id}`, undefined, { shallow: true });
+  };
+
+  // ---------- Messages of the open conversation ----------
+
+  const readMark = useRef(0);
+
+  const loadLatest = useCallback(async (channelId: string) => {
+    setStream((cur) => (cur?.channelId === channelId ? { ...cur, loading: true } : { channelId, list: [], hasMore: false, hasLater: false, loading: true }));
+    try {
+      const page = await rpc<any>('discuss', 'messages', { p_channel: channelId, p_parent: null, p_before: null, p_around: null, p_limit: PAGE });
+      setStream({ channelId, list: merge([], page.messages), hasMore: page.has_more, hasLater: false, loading: false });
+    } catch (err: any) {
+      setStream({ channelId, list: [], hasMore: false, hasLater: false, loading: false });
+      toast.error('Could not open the conversation', { detail: err.message });
+    }
+  }, []);
+
+  const activeKnown = !!active;
+  useEffect(() => {
+    if (!activeId || activeId === NO_CHANNEL || !activeKnown) {
+      setStream(null);
+      setPinned([]);
+      return;
+    }
+    readMark.current = home?.channels.find((c) => c.id === activeId)?.last_read_id || 0;
+    setShowPins(false);
+    loadLatest(activeId);
+    rpc<Message[]>('discuss', 'pinned', { p_channel: activeId }).then(setPinned).catch(() => setPinned([]));
+  }, [activeId, activeKnown]);
+
+  const loadOlder = async () => {
+    if (!stream || !stream.hasMore || stream.loading) return;
+    const first = stream.list.find((m) => m.id > 0);
+    if (!first) return;
+    setStream({ ...stream, loading: true });
+    try {
+      const page = await rpc<any>('discuss', 'messages', { p_channel: stream.channelId, p_parent: null, p_before: first.id, p_around: null, p_limit: PAGE });
+      setStream((cur) => cur && cur.channelId === stream.channelId
+        ? { ...cur, list: merge(cur.list, page.messages), hasMore: page.has_more, loading: false } : cur);
+    } catch (err: any) {
+      setStream((cur) => cur && { ...cur, loading: false });
+      toast.error('Could not load earlier messages', { detail: err.message });
+    }
+  };
+
+  const [flash, setFlash] = useState<number | null>(null);
+  const jumpTo = async (id: number) => {
+    if (!stream) return;
+    setShowPins(false);
+    if (!stream.list.some((m) => m.id === id)) {
+      try {
+        const page = await rpc<any>('discuss', 'messages', { p_channel: stream.channelId, p_parent: null, p_before: null, p_around: id, p_limit: PAGE });
+        setStream({ channelId: stream.channelId, list: merge([], page.messages), hasMore: page.has_more, hasLater: page.has_later, loading: false });
+      } catch (err: any) {
+        toast.error('Could not find that message', { detail: err.message });
+        return;
+      }
+    }
+    setFlash(id);
+    setTimeout(() => setFlash(null), 2200);
+  };
+
+  const replaceMessage = (message: Message) => {
+    setStream((cur) => (cur && cur.channelId === message.channel_id ? { ...cur, list: merge(cur.list, [message]) } : cur));
+    setPinned((list) => {
+      const rest = list.filter((m) => m.id !== message.id);
+      return message.pinned && !message.deleted ? [message, ...rest] : rest;
+    });
+  };
+
+  // ---------- Live updates ----------
+
+  const activeRef = useRef(activeId);
+  activeRef.current = activeId;
+  const laterRef = useRef(false);
+  laterRef.current = !!stream?.hasLater;
+
+  useEffect(() => {
+    if (!home) return;
+    let stopped = false;
+    let busy = false;
+    const poll = async () => {
+      if (busy || stopped || document.hidden) return;
+      busy = true;
+      try {
+        const now = await rpc<number>('discuss', 'current_seq', {}, false);
+        if (Number(now) > seqRef.current) {
+          let more = true;
+          let touched = false;
+          while (more && !stopped) {
+            const change = await rpc<any>('discuss', 'changes', { p_since: seqRef.current });
+            seqRef.current = Number(change.seq);
+            more = !!change.more;
+            const mine = (change.messages as Message[]).filter((m) => m.channel_id === activeRef.current && !m.parent_id);
+            if (mine.length && !laterRef.current) {
+              setStream((cur) => (cur && cur.channelId === activeRef.current ? { ...cur, list: merge(cur.list, mine) } : cur));
+            }
+            if (mine.length) {
+              setPinned((list) => {
+                let next = list;
+                mine.forEach((m) => {
+                  next = next.filter((p) => p.id !== m.id);
+                  if (m.pinned && !m.deleted) next = [m, ...next];
+                });
+                return next;
+              });
+            }
+            if (change.messages.length || change.channels.length) touched = true;
+          }
+          if (touched) refreshHome();
+        }
+      } catch {
+        // A missed poll is fine; the next one catches up
+      } finally {
+        busy = false;
+      }
+    };
+    const timer = setInterval(poll, POLL_MS);
+    const onVisible = () => {
+      rpc('discuss', 'heartbeat', { p_state: document.hidden ? 'away' : 'online' }).catch(() => undefined);
+      if (!document.hidden) poll();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    const beat = setInterval(() => { if (!document.hidden) rpc('discuss', 'heartbeat', { p_state: 'online' }).catch(() => undefined); }, 60000);
+    rpc('discuss', 'heartbeat', { p_state: 'online' }).catch(() => undefined);
+    return () => {
+      stopped = true;
+      clearInterval(timer);
+      clearInterval(beat);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, [!!home]);
+
+  // Seen messages count as read
+  const lastId = stream && stream.channelId === activeId && !stream.hasLater
+    ? stream.list.reduce((max, m) => (m.id > max ? m.id : max), 0) : 0;
+  useEffect(() => {
+    if (!active || !lastId || lastId <= active.last_read_id || document.hidden) return;
+    rpc('discuss', 'mark_read', { p_channel: active.id, p_message: lastId }).catch(() => undefined);
+    setHome((cur) => cur && {
+      ...cur,
+      channels: cur.channels.map((c) => (c.id === active.id ? { ...c, unread: 0, mentions: 0, last_read_id: Math.max(c.last_read_id, lastId) } : c))
+    });
+  }, [active?.id, lastId]);
+
+  // ---------- Sending ----------
+
+  const send = async (channel: Channel, text: string) => {
+    const body = toWire(text, home?.people || []);
+    const clientId = newClientId();
+    const stub: Message = {
+      id: -Date.now(), channel_id: channel.id, parent_id: null, user_id: me, kind: 'text', body, attachments: [], mentions: [],
+      client_id: clientId, created_at: new Date().toISOString(), edited_at: null, deleted: false, pinned: false, pinned_by: null,
+      reply_count: 0, seq: 0, reactions: [], pending: true
+    };
+    if (stream?.hasLater) await loadLatest(channel.id);
+    setStream((cur) => (cur && cur.channelId === channel.id ? { ...cur, list: [...cur.list, stub] } : cur));
+    try {
+      const saved = await rpc<Message>('discuss', 'post_message', {
+        p_channel: channel.id, p_body: body, p_parent: null, p_attachments: [], p_client_id: clientId
+      });
+      setStream((cur) => (cur && cur.channelId === channel.id ? { ...cur, list: merge(cur.list.filter((m) => m.client_id !== clientId), [saved]) } : cur));
+      refreshHome();
+    } catch (err: any) {
+      setStream((cur) => cur && { ...cur, list: cur.list.map((m) => (m.client_id === clientId ? { ...m, pending: false, failed: true } : m)) });
+      toast.error('Your message wasn’t sent', { detail: err.message });
+    }
+  };
+
+  const retry = (message: Message) => {
+    if (!active) return;
+    setStream((cur) => cur && { ...cur, list: cur.list.filter((m) => m.client_id !== message.client_id) });
+    send(active, toDisplay(message.body, people));
+  };
+
+  // ---------- Layout ----------
+
+  if (!home) {
+    return (
+      <div className="stack">
+        <Head onCreate={() => undefined} />
+        {error ? <ErrorNotice message={error} onRetry={() => { setError(''); loadHome(); }} /> : (
+          <div className={s.frame} aria-busy="true" aria-label="Loading Team chat">
+            <aside className={s.side}>
+              <div className={s.sideBody}>{[70, 55, 62, 48].map((w, i) => <Skeleton key={i} width={`${w}%`} height={14} style={{ margin: '10px 12px' }} />)}</div>
+            </aside>
+            <section className={s.pane}><div style={{ padding: 20, display: 'grid', gap: 18 }}>{[1, 2, 3].map((i) => <Skeleton key={i} height={40} />)}</div></section>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  const channels = home.channels.filter((c) => c.kind === 'channel' && !c.archived).sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+  const archived = home.channels.filter((c) => c.kind === 'channel' && c.archived);
+  const directs = home.channels.filter((c) => c.kind !== 'channel');
+  const q = filter.trim().toLowerCase().replace(/^#/, '');
+  const unreadOf = (c: Channel) => (c.muted ? 0 : c.unread);
+  const inView = (c: Channel) => view === 'all' || (view === 'unread' ? unreadOf(c) > 0 || c.mentions > 0 : c.mentions > 0);
+  const match = (c: Channel) => inView(c) && (!q || channelTitle(c, people, me).toLowerCase().includes(q));
+  const live = home.channels.filter((c) => !c.archived);
+  const unreadChats = live.filter((c) => unreadOf(c) > 0 || c.mentions > 0);
+  const unreadTotal = live.reduce((sum, c) => sum + unreadOf(c), 0);
+  const mentionChats = live.filter((c) => c.mentions > 0);
+  const mentionTotal = mentionChats.reduce((sum, c) => sum + c.mentions, 0);
+  const filtering = view !== 'all' || !!q;
+  const clearFilters = () => { setView('all'); setFilter(''); };
+  const nothingShown = filtering && !home.channels.some(match);
+  // Mentions first, then the conversation with the most unread
+  const nextUp = [...unreadChats].sort((a, b) => (b.mentions - a.mentions) || (unreadOf(b) - unreadOf(a)))[0];
+  const title = active ? channelTitle(active, people, me) : '';
+  const showingConversation = !!activeId;
+
+  return (
+    <div className="stack">
+      <Head onCreate={() => setDialog('create')} />
+      <p className={s.summary} role="status" aria-live="polite" aria-atomic="true">
+        <span>
+          <strong>{unreadChats.length === 0 ? 'You are all caught up' : `${unreadTotal} unread in ${unreadChats.length} ${unreadChats.length === 1 ? 'conversation' : 'conversations'}`}</strong>
+          {mentionTotal > 0 && <> · {mentionTotal} {mentionTotal === 1 ? 'mention' : 'mentions'} of you</>}
+        </span>
+        {nextUp && nextUp.id !== activeId && (
+          <span className={s.summaryLinks}>
+            <button type="button" className="small" onClick={() => open(nextUp.id)}>
+              Open {nextUp.kind === 'channel' ? '#' : ''}{channelTitle(nextUp, people, me)}{nextUp.mentions ? ` (${nextUp.mentions} @)` : ''}
+            </button>
+          </span>
+        )}
+      </p>
+      <div className={`${s.frame} ${showingConversation ? s.isOpen : ''}`}>
+        <aside className={s.side} aria-label="Conversations">
+          <div className={s.sideTop}>
+            <input type="search" aria-label="Find a conversation" placeholder="Find a conversation" value={filter} onChange={(e) => setFilter(e.target.value)} />
+          </div>
+          <div className={s.sideFilter}>
+            <Segmented label="Show conversations" value={view} onChange={setView} size="sm"
+              options={[
+                { value: 'all', label: `All ${live.length}` },
+                { value: 'unread', label: `Unread ${unreadChats.length}` },
+                { value: 'mentions', label: `@ ${mentionChats.length}` }
+              ]} />
+          </div>
+          <nav className={s.sideBody} aria-label="Channels and direct messages">
+            {nothingShown && (
+              <div className={s.sideEmpty}>
+                <span>{view === 'all' ? 'No conversation has that name.' : view === 'unread' ? 'Nothing unread here.' : 'Nobody has mentioned you.'}</span>
+                <button type="button" className="small" onClick={clearFilters}>Clear filters</button>
+              </div>
+            )}
+            <SideGroup label="Channels" action={{ label: 'Browse channels', onClick: () => setDialog('browse') }}>
+              {channels.filter(match).map((c) => <SideRow key={c.id} channel={c} title={c.name || ''} active={c.id === activeId} people={people} me={me} />)}
+              <li><button type="button" className={s.sideAdd} onClick={() => setDialog('browse')}><Icon name="plus" size={14} /> Browse channels</button></li>
+            </SideGroup>
+            <SideGroup label="Direct messages" action={{ label: 'New message', onClick: () => setDialog('direct') }}>
+              {directs.filter(match).map((c) => <SideRow key={c.id} channel={c} title={channelTitle(c, people, me)} active={c.id === activeId} people={people} me={me} />)}
+              <li><button type="button" className={s.sideAdd} onClick={() => setDialog('direct')}><Icon name="plus" size={14} /> Message a teammate</button></li>
+            </SideGroup>
+            {archived.length > 0 && (
+              <SideGroup label="Archived">
+                {archived.filter(match).map((c) => <SideRow key={c.id} channel={c} title={c.name || ''} active={c.id === activeId} people={people} me={me} />)}
+              </SideGroup>
+            )}
+          </nav>
+        </aside>
+
+        <section className={s.pane} aria-label={active ? `Conversation: ${active.kind === 'channel' ? '#' : ''}${title}` : 'Conversation'}>
+          {active ? (
+            <Conversation
+              key={active.id}
+              channel={active}
+              title={title}
+              stream={stream?.channelId === active.id ? stream : null}
+              pinned={pinned}
+              people={people}
+              me={me}
+              companyRole={companyRole}
+              readMark={readMark.current}
+              flash={flash}
+              onBack={() => router.push('/saas/discuss', undefined, { shallow: true })}
+              onOlder={loadOlder}
+              onLatest={() => loadLatest(active.id)}
+              onSend={(text) => send(active, text)}
+              onRetry={retry}
+              onReplace={replaceMessage}
+              onPins={() => setShowPins(true)}
+              onDetails={() => setDialog('details')}
+              onUnarchived={loadHome}
+            />
+          ) : activeId && activeId !== NO_CHANNEL ? (
+            <NotJoined channelId={activeId} onBack={() => router.push('/saas/discuss', undefined, { shallow: true })} onJoined={async () => { await loadHome(); }} />
+          ) : (
+            <div className={s.center}>
+              <EmptyState icon="chat" title="Pick a conversation" line="Choose a channel on the left, or start a new one for your team."
+                action={{ label: 'New channel', onClick: () => setDialog('create') }} secondary={{ label: 'Browse channels', onClick: () => setDialog('browse') }} />
+            </div>
+          )}
+        </section>
+      </div>
+
+      {dialog === 'browse' && <BrowseChannels onClose={() => setDialog(null)} onCreate={() => setDialog('create')} onOpen={async (id) => { await loadHome(); open(id); }} />}
+      {dialog === 'create' && <NewChannel people={home.people} me={me} onClose={() => setDialog(null)} onCreated={async (c) => { await loadHome(); open(c.id); }} />}
+      {dialog === 'direct' && <NewDirect people={home.people} me={me} onClose={() => setDialog(null)} onOpened={async (c) => { await loadHome(); open(c.id); }} />}
+      {dialog === 'details' && active && (
+        <ChannelDetails channel={active} title={title} people={people} me={me} companyRole={companyRole}
+          onClose={() => setDialog(null)} onChanged={loadHome}
+          onLeft={() => { setDialog(null); router.push('/saas/discuss', undefined, { shallow: true }); }} />
+      )}
+
+      <Drawer open={showPins && !!active} title="Pinned messages" subtitle={active ? `${active.kind === 'channel' ? '#' : ''}${title}` : undefined} onClose={() => setShowPins(false)}>
+        {pinned.length === 0 ? (
+          <EmptyState compact icon="star" title="Nothing pinned yet" line="Pin a message to keep it handy for everyone here. Hover a message and choose the pin." />
+        ) : (
+          <ul className={s.pinList}>
+            {pinned.map((m) => (
+              <li key={m.id} className={s.pinItem}>
+                <div className={s.pinHead}>
+                  <Avatar name={nameOf(people, m.user_id)} size={22} />
+                  <strong>{nameOf(people, m.user_id)}</strong>
+                  <time dateTime={m.created_at} className="muted">{dayLabel(m.created_at)}, {timeLabel(m.created_at)}</time>
+                </div>
+                <div className={s.text}><Body body={m.body} people={people} me={me} /></div>
+                <div style={{ display: 'flex', gap: 8 }}>
+                  <button type="button" className="small" onClick={() => jumpTo(m.id)}>Show in conversation</button>
+                  {active && !active.archived && (
+                    <button type="button" className="small ghost" onClick={async () => {
+                      try { replaceMessage(await rpc<Message>('discuss', 'set_pin', { p_message: m.id, p_pinned: false })); toast.success('Unpinned'); } catch (err: any) { toast.error('Could not unpin', { detail: err.message }); }
+                    }}>Unpin</button>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Drawer>
+    </div>
+  );
+}
+
+function Head({ onCreate }: { onCreate: () => void }) {
+  return (
+    <div className="page-head">
+      <div>
+        <h1>Team chat</h1>
+        <p className="muted">Talk with your team in channels and direct messages.</p>
+      </div>
+      <button type="button" onClick={onCreate}><Icon name="plus" size={15} /> New channel</button>
+    </div>
+  );
+}
+
+// ---------- Side list ----------
+
+function SideGroup({ label, action, children }: { label: string; action?: { label: string; onClick: () => void }; children: ReactNode }) {
+  return (
+    <div className={s.group}>
+      <div className={s.groupHead}>
+        <span>{label}</span>
+        {action && <button type="button" className={s.iconButton} aria-label={action.label} title={action.label} onClick={action.onClick}><Icon name="plus" size={14} /></button>}
+      </div>
+      <ul className={s.rows}>{children}</ul>
+    </div>
+  );
+}
+
+function SideRow({ channel, title, active, people, me }: { channel: Channel; title: string; active: boolean; people: Map<string, Person>; me: string }) {
+  const unread = channel.muted ? 0 : channel.unread;
+  const other = channel.kind === 'dm' ? people.get(channel.member_ids.find((id) => id !== me) || '') : undefined;
+  const label = `${channel.kind === 'channel' ? `${title} channel` : title}${unread ? `, ${unread} unread` : ''}${channel.mentions ? `, ${channel.mentions} mentioning you` : ''}${channel.muted ? ', muted' : ''}`;
+  return (
+    <li>
+      <Link href={`/saas/discuss?c=${channel.id}`} shallow scroll={false} aria-label={label} aria-current={active ? 'page' : undefined}
+        className={`${s.row} ${active ? s.rowActive : ''} ${unread ? s.rowUnread : ''} ${channel.muted ? s.rowMuted : ''}`}>
+        <span className={s.rowIcon} aria-hidden="true">
+          {channel.kind === 'channel' ? <Glyph name={channel.is_private ? 'lock' : 'hash'} size={15} />
+            : channel.kind === 'dm' ? (
+              <span className={s.dmFace}>
+                <Avatar name={title} size={20} />
+                <i className={`${s.presence} ${other?.presence === 'online' ? s.online : other?.presence === 'away' ? s.away : ''}`} />
+              </span>
+            ) : <Glyph name="people" size={15} />}
+        </span>
+        <span className={s.rowName}>{title}</span>
+        {channel.muted && <span aria-hidden="true"><Glyph name="mute" size={13} /></span>}
+        {channel.mentions > 0 ? <span className={s.mentionBadge} aria-hidden="true">@{channel.mentions}</span>
+          : unread > 0 ? <span className={s.unreadBadge} aria-hidden="true">{unread > 99 ? '99+' : unread}</span> : null}
+      </Link>
+    </li>
+  );
+}
+
+function NotJoined({ channelId, onBack, onJoined }: { channelId: string; onBack: () => void; onJoined: () => Promise<void> }) {
+  const { busy, run } = useSubmit();
+  const join = () => run(async () => {
+    try {
+      await rpc('discuss', 'join_channel', { p_channel: channelId });
+      await onJoined();
+    } catch (err: any) {
+      toast.error('Could not open that channel', { detail: err.message });
+    }
+  });
+  return (
+    <div className={s.center}>
+      <EmptyState icon="chat" title="You’re not in this conversation" line="Join the channel to read and post. Private channels need an invite."
+        action={{ label: busy ? 'Joining…' : 'Join channel', onClick: join }} secondary={{ label: 'Back to your list', onClick: onBack }} />
+    </div>
+  );
+}
+
+// ---------- Conversation ----------
+
+function Conversation({ channel, title, stream, pinned, people, me, companyRole, readMark, flash, onBack, onOlder, onLatest, onSend, onRetry, onReplace, onPins, onDetails, onUnarchived }: {
+  channel: Channel; title: string; stream: Stream | null; pinned: Message[]; people: Map<string, Person>; me: string; companyRole: string;
+  readMark: number; flash: number | null;
+  onBack: () => void; onOlder: () => void; onLatest: () => void; onSend: (text: string) => void; onRetry: (m: Message) => void;
+  onReplace: (m: Message) => void; onPins: () => void; onDetails: () => void; onUnarchived: () => Promise<void>;
+}) {
+  const scroller = useRef<HTMLDivElement>(null);
+  const stick = useRef(true);
+  const prevHeight = useRef<number | null>(null);
+  const lastCount = useRef(0);
+  const [below, setBelow] = useState(0);
+  const [editing, setEditing] = useState<number | null>(null);
+  const [selected, setSelected] = useState<number | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState<Message | null>(null);
+  const isAdmin = companyRole === 'owner' || companyRole === 'admin';
+  const canManage = channel.my_role === 'admin' || isAdmin;
+  const list = stream?.list || [];
+  const prefix = channel.kind === 'channel' ? '#' : '';
+  const huddles = useHuddles(channel.id, me);
+
+  const onScroll = () => {
+    const el = scroller.current;
+    if (!el) return;
+    stick.current = el.scrollHeight - el.scrollTop - el.clientHeight < 120;
+    if (stick.current) setBelow(0);
+    if (el.scrollTop < 60 && stream?.hasMore && !stream.loading) {
+      prevHeight.current = el.scrollHeight - el.scrollTop;
+      onOlder();
+    }
+  };
+
+  // Keep the reader's place: stay at the bottom for new messages, hold still when older ones load above
+  useLayoutEffect(() => {
+    const el = scroller.current;
+    if (!el) return;
+    const grew = list.length - lastCount.current;
+    lastCount.current = list.length;
+    if (prevHeight.current !== null) {
+      el.scrollTop = el.scrollHeight - prevHeight.current;
+      prevHeight.current = null;
+      return;
+    }
+    const last = list[list.length - 1];
+    if (stick.current || last?.user_id === me && last?.pending) {
+      el.scrollTop = el.scrollHeight;
+      stick.current = true;
+    } else if (grew > 0) {
+      setBelow((n) => n + grew);
+    }
+  }, [list]);
+
+  useEffect(() => {
+    if (!flash) return;
+    const el = document.getElementById(`msg-${flash}`);
+    if (el) {
+      stick.current = false;
+      el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
+  }, [flash, list]);
+
+  const toBottom = () => {
+    if (stream?.hasLater) onLatest();
+    const el = scroller.current;
+    if (el) el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
+    stick.current = true;
+    setBelow(0);
+  };
+
+  const act = async (fn: string, params: Record<string, unknown>, done?: string) => {
+    try {
+      const result = await rpc<any>('discuss', fn, params);
+      onReplace(result.message || result);
+      if (done) toast.success(done);
+    } catch (err: any) {
+      toast.error('That didn’t work', { detail: err.message });
+    }
+  };
+
+  const lastMine = [...list].reverse().find((m) => m.user_id === me && m.kind === 'text' && m.id > 0);
+  const firstUnread = list.find((m) => m.id > readMark && m.kind === 'text' && m.user_id !== me && m.id > 0)?.id;
+
+  return (
+    <div className={s.conversation}>
+      <header className={s.convHead}>
+        <button type="button" className={`${s.iconButton} ${s.back}`} aria-label="Back to conversations" onClick={onBack}><Icon name="chevron-left" size={18} /></button>
+        <div className={s.convTitleBox}>
+          <h2 className={s.convTitle}>
+            {channel.kind === 'channel' ? <Glyph name={channel.is_private ? 'lock' : 'hash'} size={17} /> : null}
+            <span>{title}</span>
+            {channel.archived && <span className="badge">Archived</span>}
+          </h2>
+          {(channel.topic || channel.kind === 'channel') && (
+            <p className={s.topic}>{channel.topic || <button type="button" className="link" onClick={onDetails}>Add a topic</button>}</p>
+          )}
+        </div>
+        <div className={s.convActions}>
+          <HuddleButton huddles={huddles} disabled={!!channel.archived} />
+          <button type="button" className="ghost small" onClick={onDetails} aria-label={`${channel.member_count} members. Open details`}>
+            <Glyph name="people" size={15} /> {channel.member_count}
+          </button>
+          <button type="button" className="ghost small" onClick={onPins} aria-label={`${pinned.length} pinned messages`}>
+            <Glyph name="pin" size={15} /> {pinned.length}
+          </button>
+          <button type="button" className={s.iconButton} aria-label="Conversation details" title="Details" onClick={onDetails}><Icon name="settings" size={16} /></button>
+        </div>
+      </header>
+
+      <div className={s.stream} ref={scroller} onScroll={onScroll} role="log" aria-live="polite" aria-relevant="additions" aria-label={`Messages in ${prefix}${title}`}>
+        {!stream || (stream.loading && !list.length) ? (
+          <div style={{ padding: 20, display: 'grid', gap: 18 }} aria-hidden="true">
+            {[1, 2, 3, 4].map((i) => (
+              <div key={i} style={{ display: 'flex', gap: 12 }}><Skeleton width={36} height={36} radius={10} /><div style={{ flex: 1, display: 'grid', gap: 6 }}><Skeleton width="30%" height={12} /><Skeleton width={`${50 + i * 9}%`} height={14} /></div></div>
+            ))}
+          </div>
+        ) : (
+          <>
+            {stream.hasMore ? (
+              <div className={s.olderRow}><button type="button" className="small ghost" disabled={stream.loading} onClick={() => { const el = scroller.current; if (el) prevHeight.current = el.scrollHeight - el.scrollTop; onOlder(); }}>{stream.loading ? 'Loading…' : 'Load earlier messages'}</button></div>
+            ) : (
+              <div className={s.intro}>
+                <span className={s.introIcon} aria-hidden="true">{channel.kind === 'channel' ? <Glyph name={channel.is_private ? 'lock' : 'hash'} size={22} /> : <Avatar name={title} size={44} />}</span>
+                <h3>{channel.kind === 'channel' ? `Welcome to #${title}` : title}</h3>
+                <p className="muted">
+                  {channel.kind === 'channel'
+                    ? channel.is_default ? 'Everyone in the company is here. Share news and say hello.' : `This is the very start of #${title}.${channel.topic ? ` ${channel.topic}.` : ''}`
+                    : 'This is the start of your conversation. Only the people here can see it.'}
+                </p>
+              </div>
+            )}
+            {list.map((m, i) => {
+              const prev = list[i - 1];
+              const newDay = !prev || !sameDay(prev.created_at, m.created_at);
+              const grouped = !newDay && prev && prev.kind === 'text' && m.kind === 'text' && prev.user_id === m.user_id
+                && new Date(m.created_at).getTime() - new Date(prev.created_at).getTime() < GROUP_MS && m.id !== firstUnread;
+              return (
+                <div key={m.client_id && m.pending ? m.client_id : m.id}>
+                  {newDay && <div className={s.day} role="separator" aria-label={dayLabel(m.created_at)}><span>{dayLabel(m.created_at)}</span></div>}
+                  {m.id === firstUnread && <div className={s.newLine} role="separator" aria-label="New messages"><span>New</span></div>}
+                  {m.kind === 'system' ? (
+                    <div className={s.system}><strong>{nameOf(people, m.user_id)}</strong> {m.body} · <time dateTime={m.created_at} title={fullTime(m.created_at)}>{timeLabel(m.created_at)}</time></div>
+                  ) : (<>
+                    <MessageRow
+                      message={m}
+                      grouped={!!grouped}
+                      people={people}
+                      me={me}
+                      flash={flash === m.id}
+                      selected={selected === m.id}
+                      editing={editing === m.id}
+                      canAct={!channel.archived && m.id > 0}
+                      canDelete={m.user_id === me || isAdmin}
+                      onSelect={() => setSelected((cur) => (cur === m.id ? null : m.id))}
+                      onReact={(emoji) => act('toggle_reaction', { p_message: m.id, p_emoji: emoji })}
+                      onPin={() => act('set_pin', { p_message: m.id, p_pinned: !m.pinned }, m.pinned ? 'Unpinned' : 'Pinned to this conversation')}
+                      onEdit={() => setEditing(m.id)}
+                      onCancelEdit={() => setEditing(null)}
+                      onSaveEdit={async (text) => { await act('edit_message', { p_message: m.id, p_body: toWire(text, Array.from(people.values())) }); setEditing(null); }}
+                      onDelete={() => setConfirmDelete(m)}
+                      onRetry={() => onRetry(m)}
+                    />
+                    {huddles.byMessage.get(m.id) && <HuddleCard huddle={huddles.byMessage.get(m.id)!} huddles={huddles} nameOf={(id) => nameOf(people, id)} />}
+                  </>)}
+                </div>
+              );
+            })}
+            {stream.hasLater && <div className={s.olderRow}><button type="button" className="small" onClick={toBottom}>Show newest messages</button></div>}
+          </>
+        )}
+      </div>
+
+      {(below > 0 || stream?.hasLater) && (
+        <button type="button" className={s.jump} onClick={toBottom}>
+          <Icon name="chevron-down" size={14} /> {below > 0 ? `${below} new ${below === 1 ? 'message' : 'messages'}` : 'Jump to newest'}
+        </button>
+      )}
+
+      {channel.archived ? (
+        <div className={s.archived}>
+          <span>This channel is archived. You can read it, but nobody can post.</span>
+          {canManage && (
+            <button type="button" className="small" onClick={async () => {
+              try { await rpc('discuss', 'archive_channel', { p_channel: channel.id, p_archive: false }); toast.success('Channel brought back'); await onUnarchived(); } catch (err: any) { toast.error('Could not unarchive', { detail: err.message }); }
+            }}>Unarchive</button>
+          )}
+        </div>
+      ) : (
+        <Composer
+          key={channel.id}
+          channelId={channel.id}
+          placeholder={`Message ${prefix}${title}`}
+          people={Array.from(people.values()).filter((p) => p.user_id !== me)}
+          allowChannel={channel.kind === 'channel'}
+          onSend={(text) => { stick.current = true; onSend(text); }}
+          onEditLast={lastMine ? () => setEditing(lastMine.id) : undefined}
+        />
+      )}
+
+      {confirmDelete && (
+        <Modal title="Delete this message?" onClose={() => setConfirmDelete(null)}>
+          <p className="muted" style={{ marginTop: 0 }}>It will be removed for everyone. This can’t be undone.</p>
+          <blockquote className={s.quote}><Body body={confirmDelete.body} people={people} me={me} /></blockquote>
+          <div className="form-actions">
+            <button type="button" autoFocus onClick={() => setConfirmDelete(null)}>Cancel</button>
+            <button type="button" className="danger primary always" onClick={async () => {
+              const m = confirmDelete;
+              setConfirmDelete(null);
+              await act('delete_message', { p_message: m.id }, 'Message deleted');
+            }}>Delete</button>
+          </div>
+        </Modal>
+      )}
+    </div>
+  );
+}
+
+function MessageRow({ message: m, grouped, people, me, flash, selected, editing, canAct, canDelete, onSelect, onReact, onPin, onEdit, onCancelEdit, onSaveEdit, onDelete, onRetry }: {
+  message: Message; grouped: boolean; people: Map<string, Person>; me: string; flash: boolean; selected: boolean; editing: boolean;
+  canAct: boolean; canDelete: boolean;
+  onSelect: () => void; onReact: (emoji: string) => void; onPin: () => void; onEdit: () => void; onCancelEdit: () => void;
+  onSaveEdit: (text: string) => Promise<void>; onDelete: () => void; onRetry: () => void;
+}) {
+  const [picking, setPicking] = useState(false);
+  const author = nameOf(people, m.user_id);
+  const mine = m.user_id === me;
+  const mentionsMe = m.mentions?.includes(me);
+  const reactedNames = (users: string[]) => users.map((id) => (id === me ? 'You' : nameOf(people, id))).join(', ');
+
+  return (
+    <article id={m.id > 0 ? `msg-${m.id}` : undefined}
+      className={`${s.msg} ${grouped ? s.msgGrouped : ''} ${flash ? s.msgFlash : ''} ${selected ? s.msgSelected : ''} ${m.pinned ? s.msgPinned : ''} ${mentionsMe ? s.msgMention : ''} ${m.pending ? s.msgPending : ''}`}
+      aria-label={`${author}, ${timeLabel(m.created_at)}`}
+      onClick={(e) => { if ((e.target as HTMLElement).closest('button, a, textarea')) return; onSelect(); }}>
+      <div className={s.gutter}>
+        {grouped ? <time className={s.hoverTime} dateTime={m.created_at} title={fullTime(m.created_at)}>{timeLabel(m.created_at)}</time> : <Avatar name={author} size={36} />}
+      </div>
+      <div className={s.msgMain}>
+        {!grouped && (
+          <div className={s.msgHead}>
+            <strong>{author}</strong>
+            <time dateTime={m.created_at} title={fullTime(m.created_at)}>{timeLabel(m.created_at)}</time>
+            {m.pinned && <span className={s.pinTag}><Glyph name="pin" size={12} /> Pinned</span>}
+          </div>
+        )}
+        {grouped && m.pinned && <span className={s.pinTag}><Glyph name="pin" size={12} /> Pinned</span>}
+        {editing ? (
+          <EditBox initial={toDisplay(m.body, people)} onCancel={onCancelEdit} onSave={onSaveEdit} />
+        ) : (
+          <div className={s.text}>
+            <Body body={m.body} people={people} me={me} />
+            {m.edited_at && <span className={s.edited} title={`Edited ${fullTime(m.edited_at)}`}> (edited)</span>}
+          </div>
+        )}
+        {m.pending && <span className={s.status}>Sending…</span>}
+        {m.failed && <span className={`${s.status} ${s.statusBad}`}>Not sent. <button type="button" className="link" onClick={onRetry}>Try again</button></span>}
+        {m.reactions.length > 0 && (
+          <div className={s.reactions}>
+            {m.reactions.map((r) => (
+              <button key={r.emoji} type="button" className={s.reaction} aria-pressed={r.mine} disabled={!canAct}
+                title={`${reactedNames(r.users)} reacted with ${r.emoji}`} aria-label={`${r.emoji} ${r.count}. ${reactedNames(r.users)}. ${r.mine ? 'Remove your reaction' : 'Add yours'}`}
+                onClick={() => onReact(r.emoji)}>
+                <span aria-hidden="true">{r.emoji}</span><span className={s.reactionCount}>{r.count}</span>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {canAct && !editing && (
+        <div className={s.tools} role="toolbar" aria-label={`Actions for message from ${author}`}>
+          {QUICK_EMOJI.slice(0, 3).map((emoji) => (
+            <button key={emoji} type="button" className={s.tool} aria-label={`React with ${emoji}`} onClick={() => onReact(emoji)}><span aria-hidden="true">{emoji}</span></button>
+          ))}
+          <span className={s.pickerWrap}>
+            <button type="button" className={s.tool} aria-label="More reactions" aria-expanded={picking} onClick={() => setPicking((v) => !v)}><Glyph name="smile" size={16} /></button>
+            {picking && (
+              <span className={s.picker} role="menu" onKeyDown={(e) => { if (e.key === 'Escape') setPicking(false); }}>
+                {QUICK_EMOJI.map((emoji) => (
+                  <button key={emoji} type="button" role="menuitem" className={s.tool} aria-label={`React with ${emoji}`} onClick={() => { setPicking(false); onReact(emoji); }}><span aria-hidden="true">{emoji}</span></button>
+                ))}
+              </span>
+            )}
+          </span>
+          <button type="button" className={s.tool} aria-label={m.pinned ? 'Unpin message' : 'Pin message'} title={m.pinned ? 'Unpin' : 'Pin'} onClick={onPin}><Glyph name="pin" size={16} /></button>
+          {mine && <button type="button" className={s.tool} aria-label="Edit message" title="Edit" onClick={onEdit}><Glyph name="pencil" size={16} /></button>}
+          {canDelete && <button type="button" className={`${s.tool} ${s.toolDanger}`} aria-label="Delete message" title="Delete" onClick={onDelete}><Glyph name="trash" size={16} /></button>}
+        </div>
+      )}
+    </article>
+  );
+}
+
+function EditBox({ initial, onCancel, onSave }: { initial: string; onCancel: () => void; onSave: (text: string) => Promise<void> }) {
+  const [text, setText] = useState(initial);
+  const { busy, run } = useSubmit();
+  const box = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => {
+    const el = box.current;
+    if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+  }, []);
+  const save = () => (text.trim() ? run(() => onSave(text)) : undefined);
+  return (
+    <div className={s.editBox}>
+      <textarea ref={box} aria-label="Edit message" value={text} rows={Math.min(8, text.split('\n').length + 1)} onChange={(e) => setText(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === 'Escape') { e.preventDefault(); onCancel(); }
+          if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); save(); }
+        }} />
+      <div className={s.editActions}>
+        <span className="muted">Escape to cancel · Enter to save</span>
+        <button type="button" className="small" onClick={onCancel}>Cancel</button>
+        <button type="button" className="small primary always" disabled={busy || !text.trim()} onClick={save}>Save</button>
+      </div>
+    </div>
+  );
+}
+
+// ---------- Composer ----------
+
+// Drafts survive moving between conversations
+const drafts = new Map<string, string>();
+
+function Composer({ channelId, placeholder, people, allowChannel, onSend, onEditLast }: {
+  channelId: string; placeholder: string; people: Person[]; allowChannel: boolean;
+  onSend: (text: string) => void; onEditLast?: () => void;
+}) {
+  const [text, setText] = useState(() => drafts.get(channelId) || '');
+  const [mention, setMention] = useState<{ query: string; start: number } | null>(null);
+  const [pick, setPick] = useState(0);
+  const box = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    if (isWide()) box.current?.focus();
+  }, [channelId]);
+
+  // Grow with the text, up to about eight lines
+  useLayoutEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = `${Math.min(el.scrollHeight, 200)}px`;
+  }, [text]);
+
+  const options = useMemo(() => {
+    if (!mention) return [];
+    const q = mention.query.toLowerCase();
+    const list: { id: string; label: string; note?: string }[] = people
+      .filter((p) => p.name.toLowerCase().startsWith(q) || p.name.toLowerCase().includes(` ${q}`) || p.email.toLowerCase().startsWith(q))
+      .slice(0, 6).map((p) => ({ id: p.user_id, label: p.name, note: p.email }));
+    if (allowChannel && 'channel'.startsWith(q)) list.push({ id: 'channel', label: 'channel', note: 'Tell everyone here' });
+    return list;
+  }, [mention, people, allowChannel]);
+
+  const update = (value: string, caret: number) => {
+    setText(value);
+    drafts.set(channelId, value);
+    const before = value.slice(0, caret);
+    const found = /(^|\s)@([^\s@]{0,30}(?: [^\s@]{0,20})?)$/.exec(before);
+    if (found) {
+      setMention({ query: found[2], start: caret - found[2].length - 1 });
+      setPick(0);
+    } else setMention(null);
+  };
+
+  const choose = (label: string) => {
+    if (!mention) return;
+    const el = box.current;
+    const caret = el?.selectionStart ?? text.length;
+    const next = `${text.slice(0, mention.start)}@${label} ${text.slice(caret)}`;
+    setText(next);
+    drafts.set(channelId, next);
+    setMention(null);
+    const pos = mention.start + label.length + 2;
+    requestAnimationFrame(() => { el?.focus(); el?.setSelectionRange(pos, pos); });
+  };
+
+  const submit = () => {
+    if (!text.trim()) return;
+    onSend(text);
+    setText('');
+    drafts.delete(channelId);
+    setMention(null);
+  };
+
+  const onKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
+    if (mention && options.length) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); setPick((p) => (p + 1) % options.length); return; }
+      if (e.key === 'ArrowUp') { e.preventDefault(); setPick((p) => (p - 1 + options.length) % options.length); return; }
+      if (e.key === 'Enter' || e.key === 'Tab') { e.preventDefault(); choose(options[pick].label); return; }
+      if (e.key === 'Escape') { e.preventDefault(); setMention(null); return; }
+    }
+    if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
+      e.preventDefault();
+      submit();
+      return;
+    }
+    if (e.key === 'ArrowUp' && !text && onEditLast) {
+      e.preventDefault();
+      onEditLast();
+    }
+  };
+
+  const listId = `mentions-${channelId}`;
+  return (
+    <form className={s.composer} onSubmit={(e) => { e.preventDefault(); submit(); }}>
+      {mention && options.length > 0 && (
+        <ul className={s.mentionList} role="listbox" id={listId} aria-label="People to mention">
+          {options.map((o, i) => (
+            <li key={o.id} role="option" aria-selected={i === pick} id={`${listId}-${i}`}
+              className={i === pick ? s.mentionActive : ''} onMouseDown={(e) => { e.preventDefault(); choose(o.label); }}>
+              {o.id === 'channel' ? <span className={s.atIcon} aria-hidden="true">@</span> : <Avatar name={o.label} size={22} />}
+              <strong>{o.label}</strong>{o.note && <span className="muted">{o.note}</span>}
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className={s.composerBox}>
+        <textarea ref={box} rows={1} value={text} placeholder={placeholder} aria-label={placeholder} maxLength={8000}
+          role="combobox" aria-expanded={!!(mention && options.length)} aria-controls={listId} aria-autocomplete="list"
+          aria-activedescendant={mention && options.length ? `${listId}-${pick}` : undefined}
+          onChange={(e) => update(e.target.value, e.target.selectionStart)} onKeyDown={onKeyDown}
+          onBlur={() => setTimeout(() => setMention(null), 120)} />
+        <button type="submit" className={`primary always ${s.send}`} aria-label="Send message" disabled={!text.trim()}><Glyph name="send" size={16} /></button>
+      </div>
+      <div className={s.hint} aria-hidden="true"><span className="kbd">Enter</span> to send · <span className="kbd">Shift</span>+<span className="kbd">Enter</span> for a new line · <span className="kbd">@</span> to mention</div>
+    </form>
+  );
+}

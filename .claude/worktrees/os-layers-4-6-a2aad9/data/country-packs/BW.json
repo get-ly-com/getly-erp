@@ -1,0 +1,337 @@
+{
+  "schema_version": 1,
+  "country": "BW",
+  "name": "Botswana",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "BWP",
+    "languages": [
+      "en",
+      "tn"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1,234.56",
+    "fiscal_year_start": "04-01",
+    "week_start": "monday",
+    "timezone": "Africa/Gaborone"
+  },
+  "gaap": {
+    "framework": "IFRS",
+    "ifrs_status": "required",
+    "local_book_needed": false
+  },
+  "coa": [
+    {
+      "code": "1010",
+      "name": "Cash on hand",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1020",
+      "name": "Bank current accounts",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1030",
+      "name": "Bank savings accounts",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1100",
+      "name": "Trade debtors",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1150",
+      "name": "Allowance for doubtful debts",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1200",
+      "name": "Other receivables and deposits",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1210",
+      "name": "Prepayments",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1220",
+      "name": "VAT input (refundable)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1300",
+      "name": "Inventories",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1500",
+      "name": "Property, plant and equipment",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1590",
+      "name": "Accumulated depreciation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "1600",
+      "name": "Intangible assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2010",
+      "name": "Trade creditors",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2100",
+      "name": "Accruals",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2160",
+      "name": "Salaries and wages payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2170",
+      "name": "PAYE and social security payable",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2200",
+      "name": "VAT output payable",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2400",
+      "name": "Corporate income tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2500",
+      "name": "Short-term borrowings",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2550",
+      "name": "Other current liabilities",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2600",
+      "name": "Long-term borrowings",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2700",
+      "name": "Provision for end-of-service / severance",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "3100",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3200",
+      "name": "Retained earnings",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4000",
+      "name": "Sales revenue",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4100",
+      "name": "Other income and interest income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "5000",
+      "name": "Cost of sales",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6000",
+      "name": "Operating expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6100",
+      "name": "Salaries and wages",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6200",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "7100",
+      "name": "Foreign exchange gains and losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "7200",
+      "name": "Finance costs",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8000",
+      "name": "Income tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "VAT",
+      "name": "Value Added Tax",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 14,
+          "from": "2003-04-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "2003-04-01"
+        },
+        {
+          "category": "exempt",
+          "rate": 0,
+          "from": "2003-04-01"
+        }
+      ],
+      "registration_threshold": null,
+      "filing_frequency": null,
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "non_resident_services",
+      "rate": null,
+      "note": "Rate not verified"
+    },
+    {
+      "service": "dividends",
+      "rate": null,
+      "note": "Rate not verified"
+    },
+    {
+      "service": "interest",
+      "rate": null,
+      "note": "Rate not verified"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 22,
+    "threshold": null,
+    "note": "Standard CIT rate believed 22%; verify current rate and any change for 2026"
+  },
+  "einvoicing": {
+    "mandate": "none",
+    "system": null,
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "seller TIN",
+    "seller VAT registration number",
+    "buyer details for tax invoices",
+    "tax amount per line"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "Pension fund (contributory, if applicable)",
+        "employer_pct": null,
+        "employee_pct": null
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": "PAYE (progressive bands; rates not verified)"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-07-01",
+      "name": "Sir Seretse Khama Day"
+    },
+    {
+      "date": "2027-09-30",
+      "name": "Botswana Day"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Day"
+    },
+    {
+      "date": "2027-12-26",
+      "name": "Boxing Day"
+    }
+  ],
+  "banking": {
+    "iban": false,
+    "payment_file_formats": []
+  },
+  "sources": [
+    "https://www.bra.org.bw",
+    "https://www.bank.bw"
+  ],
+  "verify_notes": [
+    "VAT standard rate 14% (since 2003-04-01) believed current as of 2026-11-10; confirm no change in budget legislation.",
+    "Registration threshold and filing frequency not verified; left null.",
+    "Withholding rates for services, dividends and interest not verified; left null.",
+    "CIT rate 22% from memory; threshold and any 2026 changes unverified.",
+    "PAYE bands, pension/social security contribution rates and end-of-service rules not verified; left null.",
+    "e-invoicing: no mandate believed in place; status unverified.",
+    "2027 holidays: fixed-date only. Easter, Ascension-equivalent, Good Friday, Easter Monday, Labour Day-linked and Presidents' Day-linked moveable dates omitted (lunar/moveable). Verify exact fixed-date list and any proclaimed additional holidays (e.g. Sir Seretse Khama Day 1 July, Botswana Day 30 Sept, Labour Day 1 May was omitted as the date needs checking against 2027 proclamations; 2 Jan/Boxing Day substitution rules unverified)."
+  ]
+}

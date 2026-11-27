@@ -1,0 +1,93 @@
+{
+  "id": 16,
+  "slug": "return-rma",
+  "name": "Return / RMA",
+  "references": [
+    {
+      "app": "Shopify",
+      "mobbin_url": "https://mobbin.com/screens/e7cd8f5e-1ffb-465d-a147-17ceea8c867f?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp",
+      "idea": "Order header with 'Partially refunded' + 'Unfulfilled' pills, items grouped in Unfulfilled / Removed cards with counts"
+    },
+    {
+      "app": "Shopify",
+      "mobbin_url": "https://mobbin.com/screens/ed22dc70-0f9f-468f-9aa9-3e3dc43cc7c0?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp",
+      "idea": "Orders table with separate payment and fulfilment status badges per row"
+    },
+    {
+      "app": "Shopify",
+      "mobbin_url": "https://mobbin.com/screens/e53a5210-9e2c-405c-ab2d-87de1432dd5e?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp",
+      "idea": "Return rules: return window, starting from 'item delivered', restocking fee - the policy drives the record"
+    }
+  ],
+  "triggers": {
+    "nameWords": [
+      "product return",
+      "customer return",
+      "goods return",
+      "returns and exchanges",
+      "return authorisation",
+      "return authorization",
+      "rma log",
+      "rmas",
+      "returned goods",
+      "exchanges"
+    ],
+    "fieldHints": [
+      "rma|return (no|number|ref)",
+      "condition",
+      "restock|refurb|scrap",
+      "serial|lot"
+    ]
+  },
+  "list": {
+    "view": "stepper",
+    "groupBy": "status",
+    "sort": "oldest"
+  },
+  "summary": [
+    {
+      "label": "Open returns",
+      "calc": "open"
+    },
+    {
+      "label": "Late",
+      "calc": "late"
+    },
+    {
+      "label": "Closed this month",
+      "calc": "done_month"
+    },
+    {
+      "label": "This week",
+      "calc": "this_week"
+    }
+  ],
+  "detail": {
+    "blocks": [
+      "stepper",
+      "properties_row",
+      "facts",
+      "photos",
+      "checklist",
+      "notes",
+      "signatures",
+      "history"
+    ]
+  },
+  "form": {
+    "style": "wizard",
+    "first": "who"
+  },
+  "stages": [
+    "Requested",
+    "Received",
+    "Inspected",
+    "Refunded"
+  ],
+  "copy": {
+    "primaryVerb": "Start return",
+    "emptyTitle": "No returns in progress",
+    "emptyLine": "Each return moves from requested to received, inspected and refunded.",
+    "nextUp": "Item received - inspect it and choose restock, repair or scrap"
+  }
+}

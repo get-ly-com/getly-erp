@@ -1,0 +1,102 @@
+{
+  "id": 9,
+  "slug": "compliance-check",
+  "name": "Compliance check / regulatory return",
+  "references": [
+    {
+      "app": "Mercury",
+      "mobbin_url": "https://mobbin.com/screens/ab6875f2-7151-4ee6-b060-11532184152a",
+      "idea": "Plain-language yes/no regulatory checklist under a progress bar, one decision per screen"
+    },
+    {
+      "app": "incident.io",
+      "mobbin_url": "https://mobbin.com/screens/06523c4e-18ca-452b-8b4c-d89c9feb5daa",
+      "idea": "Required steps grouped by phase, each with a due-in countdown and an owner"
+    },
+    {
+      "app": "Stripe",
+      "mobbin_url": "https://mobbin.com/screens/088a7afd-c8e7-4731-a9f3-4f3cdbb8294c",
+      "idea": "Controls list with Active/Inactive pills so gaps in coverage are obvious"
+    }
+  ],
+  "triggers": {
+    "nameWords": [
+      "compliance",
+      "regulatory",
+      "regulatory return",
+      "tax return",
+      "filing",
+      "statutory",
+      "licence check",
+      "license check",
+      "gdpr",
+      "dpia",
+      "vat return",
+      "annual return",
+      "declaration",
+      "due diligence",
+      "kyc",
+      "aml",
+      "certification check",
+      "accreditation"
+    ],
+    "fieldHints": [
+      "compliant|non.?compliant",
+      "due|deadline|filed|submitted",
+      "regulator|authority",
+      "reference|return no",
+      "evidence|attached"
+    ]
+  },
+  "list": {
+    "view": "checklist",
+    "groupBy": "status",
+    "sort": "due"
+  },
+  "summary": [
+    {
+      "label": "Due in 30 days",
+      "calc": "expiring_30"
+    },
+    {
+      "label": "Overdue",
+      "calc": "late"
+    },
+    {
+      "label": "Compliant",
+      "calc": "pass_rate"
+    },
+    {
+      "label": "Filed this month",
+      "calc": "done_month"
+    }
+  ],
+  "detail": {
+    "blocks": [
+      "properties_row",
+      "checklist",
+      "term_bar",
+      "facts",
+      "notes",
+      "photos",
+      "signatures",
+      "history"
+    ]
+  },
+  "form": {
+    "style": "wizard",
+    "first": "checks"
+  },
+  "stages": [
+    "Due",
+    "Prepared",
+    "Submitted",
+    "Accepted"
+  ],
+  "copy": {
+    "primaryVerb": "Start check",
+    "emptyTitle": "No compliance checks yet",
+    "emptyLine": "Work through each requirement, attach evidence and record when it was filed.",
+    "nextUp": "Filing deadline is close: finish the open items and submit."
+  }
+}

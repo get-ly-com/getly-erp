@@ -1,0 +1,13 @@
+{ "id": 39, "slug": "meeting-minutes", "name": "Meeting / minutes with actions",
+  "references": [
+    { "app": "Calendly", "mobbin_url": "https://mobbin.com/screens/6fc83e69-b982-4945-bc3d-462e50aebfb7?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp", "idea": "Recap page: Summary, then Action items grouped by owner with a count, then Discussion; a right rail holds date, time, location and attendees" },
+    { "app": "Notion", "mobbin_url": "https://mobbin.com/screens/ef26f2c9-b9db-42ff-b4d8-64ff27490b93?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp", "idea": "Meetings list split into Upcoming events, Today and Yesterday, each with its time, so past minutes and future meetings sit in one place" },
+    { "app": "Notion", "mobbin_url": "https://mobbin.com/screens/fec09ec2-fba4-45b2-98ad-28e6366bd642?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp", "idea": "Minutes laid out under clear headings with each point as a bullet and decisions kept separate from discussion" }
+  ],
+  "triggers": { "nameWords": ["meeting","meetings","minutes","board meeting minutes","committee minutes","credit committee minutes","general meeting minutes","monitoring minutes","stakeholder meetings","community engagement meeting","sharia board meetings","committee votes","review meetings","client meetings"], "fieldHints": ["held|meeting date","attendees|present","agenda|topic","decision|agreement|resolution","actions|action owner"] },
+  "list": { "view": "agenda", "groupBy": "month", "sort": "newest" },
+  "summary": [ { "label": "Meetings this month", "calc": "done_month" }, { "label": "Open actions", "calc": "open" }, { "label": "Unsigned minutes", "calc": "unsigned" }, { "label": "Next meeting", "calc": "next_up" } ],
+  "detail": { "blocks": ["properties_row","notes","checklist","facts","signatures","history"] },
+  "form": { "style": "sections", "first": "when" },
+  "stages": ["Scheduled","Held","Minutes approved"],
+  "copy": { "primaryVerb": "Record minutes", "emptyTitle": "No meetings recorded", "emptyLine": "Record each meeting with who attended, what was decided and the actions with an owner each.", "nextUp": "Minutes are not approved yet and actions are still open." } }

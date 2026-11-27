@@ -1,0 +1,373 @@
+{
+"sector": "wholesale_7",
+"name": "Wholesale, Retail, E-Commerce & Distribution",
+"items": [
+{
+"code": "wholesale_7.wholesale_trade",
+"name": "Wholesale Trade",
+"pack": "trading",
+"level": 2
+},
+{
+"code": "wholesale_7.wholesale_trade.food_wholesale",
+"name": "Food wholesale",
+"industry": "Wholesale Trade",
+"pack": "trading",
+"level": 3
+},
+{
+"code": "wholesale_7.wholesale_trade.beverage_wholesale",
+"name": "Beverage wholesale",
+"industry": "Wholesale Trade",
+"pack": "trading",
+"level": 3
+},
+{
+"code": "wholesale_7.wholesale_trade.agricultural_wholesale",
+"name": "Agricultural wholesale",
+"industry": "Wholesale Trade",
+"pack": "commodity_trading",
+"level": 3
+},
+{
+"code": "wholesale_7.wholesale_trade.industrial_equipment_wholesale",
+"name": "Industrial equipment wholesale",
+"industry": "Wholesale Trade",
+"pack": "trading",
+"level": 3
+},
+{
+"code": "wholesale_7.wholesale_trade.electronics_wholesale",
+"name": "Electronics wholesale",
+"industry": "Wholesale Trade",
+"pack": "electronics",
+"level": 3
+},
+{
+"code": "wholesale_7.wholesale_trade.pharmaceutical_wholesale",
+"name": "Pharmaceutical wholesale",
+"industry": "Wholesale Trade",
+"pack": "trading",
+"level": 3
+},
+{
+"code": "wholesale_7.wholesale_trade.medical_supplies_wholesale",
+"name": "Medical supplies wholesale",
+"industry": "Wholesale Trade",
+"pack": "trading",
+"level": 3
+},
+{
+"code": "wholesale_7.wholesale_trade.construction_materials_wholesale",
+"name": "Construction materials wholesale",
+"industry": "Wholesale Trade",
+"pack": "hardware_building",
+"level": 3
+},
+{
+"code": "wholesale_7.wholesale_trade.textile_wholesale",
+"name": "Textile wholesale",
+"industry": "Wholesale Trade",
+"pack": "trading",
+"level": 3
+},
+{
+"code": "wholesale_7.wholesale_trade.automotive_parts_wholesale",
+"name": "Automotive parts wholesale",
+"industry": "Wholesale Trade",
+"pack": "auto_parts",
+"level": 3
+},
+{
+"code": "wholesale_7.wholesale_trade.chemical_wholesale",
+"name": "Chemical wholesale",
+"industry": "Wholesale Trade",
+"pack": "trading",
+"level": 3
+},
+{
+"code": "wholesale_7.wholesale_trade.consumer_goods_wholesale",
+"name": "Consumer goods wholesale",
+"industry": "Wholesale Trade",
+"pack": "trading",
+"level": 3
+},
+{
+"code": "wholesale_7.retail_trade",
+"name": "Retail Trade",
+"pack": "retail",
+"level": 2
+},
+{
+"code": "wholesale_7.retail_trade.supermarkets",
+"name": "Supermarkets",
+"industry": "Retail Trade",
+"pack": "grocery",
+"level": 3
+},
+{
+"code": "wholesale_7.retail_trade.hypermarkets",
+"name": "Hypermarkets",
+"industry": "Retail Trade",
+"pack": "grocery",
+"level": 3
+},
+{
+"code": "wholesale_7.retail_trade.convenience_stores",
+"name": "Convenience stores",
+"industry": "Retail Trade",
+"pack": "grocery",
+"level": 3
+},
+{
+"code": "wholesale_7.retail_trade.grocery_stores",
+"name": "Grocery stores",
+"industry": "Retail Trade",
+"pack": "grocery",
+"level": 3
+},
+{
+"code": "wholesale_7.retail_trade.department_stores",
+"name": "Department stores",
+"industry": "Retail Trade",
+"pack": "retail",
+"level": 3
+},
+{
+"code": "wholesale_7.retail_trade.fashion_stores",
+"name": "Fashion stores",
+"industry": "Retail Trade",
+"pack": "fashion",
+"level": 3
+},
+{
+"code": "wholesale_7.retail_trade.footwear_stores",
+"name": "Footwear stores",
+"industry": "Retail Trade",
+"pack": "fashion",
+"level": 3
+},
+{
+"code": "wholesale_7.retail_trade.electronics_stores",
+"name": "Electronics stores",
+"industry": "Retail Trade",
+"pack": "electronics",
+"level": 3
+},
+{
+"code": "wholesale_7.retail_trade.furniture_stores",
+"name": "Furniture stores",
+"industry": "Retail Trade",
+"pack": "furniture",
+"level": 3
+},
+{
+"code": "wholesale_7.retail_trade.home_improvement_stores",
+"name": "Home improvement stores",
+"industry": "Retail Trade",
+"pack": "hardware_building",
+"level": 3
+},
+{
+"code": "wholesale_7.retail_trade.pharmacies",
+"name": "Pharmacies",
+"industry": "Retail Trade",
+"pack": "pharmacy",
+"level": 3
+},
+{
+"code": "wholesale_7.retail_trade.optical_stores",
+"name": "Optical stores",
+"industry": "Retail Trade",
+"pack": "optical",
+"level": 3
+},
+{
+"code": "wholesale_7.retail_trade.jewelry_stores",
+"name": "Jewelry stores",
+"industry": "Retail Trade",
+"pack": "jewellery_gold",
+"level": 3
+},
+{
+"code": "wholesale_7.retail_trade.automotive_dealerships",
+"name": "Automotive dealerships",
+"industry": "Retail Trade",
+"pack": "car_dealer",
+"level": 3
+},
+{
+"code": "wholesale_7.retail_trade.specialty_retailers",
+"name": "Specialty retailers",
+"industry": "Retail Trade",
+"pack": "retail",
+"level": 3
+},
+{
+"code": "wholesale_7.retail_trade.discount_retailers",
+"name": "Discount retailers",
+"industry": "Retail Trade",
+"pack": "retail",
+"level": 3
+},
+{
+"code": "wholesale_7.e_commerce",
+"name": "E-Commerce",
+"pack": "ecommerce_brand",
+"level": 2
+},
+{
+"code": "wholesale_7.e_commerce.online_marketplaces",
+"name": "Online marketplaces",
+"industry": "E-Commerce",
+"pack": "ecommerce_brand",
+"level": 3
+},
+{
+"code": "wholesale_7.e_commerce.direct_to_consumer_brands",
+"name": "Direct-to-consumer brands",
+"industry": "E-Commerce",
+"pack": "ecommerce_brand",
+"level": 3
+},
+{
+"code": "wholesale_7.e_commerce.b2b_e_commerce",
+"name": "B2B e-commerce",
+"industry": "E-Commerce",
+"pack": "ecommerce_brand",
+"level": 3
+},
+{
+"code": "wholesale_7.e_commerce.b2c_e_commerce",
+"name": "B2C e-commerce",
+"industry": "E-Commerce",
+"pack": "ecommerce_brand",
+"level": 3
+},
+{
+"code": "wholesale_7.e_commerce.c2c_marketplaces",
+"name": "C2C marketplaces",
+"industry": "E-Commerce",
+"pack": "ecommerce_brand",
+"level": 3
+},
+{
+"code": "wholesale_7.e_commerce.social_commerce",
+"name": "Social commerce",
+"industry": "E-Commerce",
+"pack": "ecommerce_brand",
+"level": 3
+},
+{
+"code": "wholesale_7.e_commerce.subscription_commerce",
+"name": "Subscription commerce",
+"industry": "E-Commerce",
+"pack": "ecommerce_brand",
+"level": 3
+},
+{
+"code": "wholesale_7.e_commerce.digital_product_stores",
+"name": "Digital product stores",
+"industry": "E-Commerce",
+"pack": "ecommerce_brand",
+"level": 3
+},
+{
+"code": "wholesale_7.e_commerce.cross_border_e_commerce",
+"name": "Cross-border e-commerce",
+"industry": "E-Commerce",
+"pack": "ecommerce_brand",
+"level": 3
+},
+{
+"code": "wholesale_7.e_commerce.dropshipping",
+"name": "Dropshipping",
+"industry": "E-Commerce",
+"pack": "ecommerce_brand",
+"level": 3
+},
+{
+"code": "wholesale_7.e_commerce.online_grocery",
+"name": "Online grocery",
+"industry": "E-Commerce",
+"pack": "grocery",
+"level": 3
+},
+{
+"code": "wholesale_7.distribution",
+"name": "Distribution",
+"pack": "trading",
+"level": 2
+},
+{
+"code": "wholesale_7.distribution.authorized_distributors",
+"name": "Authorized distributors",
+"industry": "Distribution",
+"pack": "trading",
+"level": 3
+},
+{
+"code": "wholesale_7.distribution.exclusive_distributors",
+"name": "Exclusive distributors",
+"industry": "Distribution",
+"pack": "trading",
+"level": 3
+},
+{
+"code": "wholesale_7.distribution.importers",
+"name": "Importers",
+"industry": "Distribution",
+"pack": "import_export",
+"level": 3
+},
+{
+"code": "wholesale_7.distribution.exporters",
+"name": "Exporters",
+"industry": "Distribution",
+"pack": "import_export",
+"level": 3
+},
+{
+"code": "wholesale_7.distribution.regional_distributors",
+"name": "Regional distributors",
+"industry": "Distribution",
+"pack": "trading",
+"level": 3
+},
+{
+"code": "wholesale_7.distribution.national_distributors",
+"name": "National distributors",
+"industry": "Distribution",
+"pack": "trading",
+"level": 3
+},
+{
+"code": "wholesale_7.distribution.master_distributors",
+"name": "Master distributors",
+"industry": "Distribution",
+"pack": "trading",
+"level": 3
+},
+{
+"code": "wholesale_7.distribution.sales_agents",
+"name": "Sales agents",
+"industry": "Distribution",
+"pack": "trading",
+"level": 3
+},
+{
+"code": "wholesale_7.distribution.franchise_distribution",
+"name": "Franchise distribution",
+"industry": "Distribution",
+"pack": "franchise",
+"level": 3
+},
+{
+"code": "wholesale_7.distribution.dealer_networks",
+"name": "Dealer networks",
+"industry": "Distribution",
+"pack": "trading",
+"level": 3
+}
+]
+}

@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "country": "SA",
+  "name": "Saudi Arabia",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "SAR",
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1,234.56",
+    "fiscal_year_start": "01-01",
+    "week_start": "sunday",
+    "timezone": "Asia/Riyadh"
+  },
+  "gaap": {
+    "framework": "IFRS",
+    "ifrs_status": "required",
+    "local_book_needed": false
+  },
+  "coa": [
+    {
+      "code": "1110",
+      "name": "Cash on hand",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1120",
+      "name": "Bank accounts - SAR",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1130",
+      "name": "Bank accounts - foreign currency",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1200",
+      "name": "Trade receivables",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1210",
+      "name": "Allowance for doubtful debts",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1250",
+      "name": "Prepayments and other receivables",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1260",
+      "name": "Input VAT recoverable",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1400",
+      "name": "Inventory",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1500",
+      "name": "Property, plant and equipment",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1510",
+      "name": "Accumulated depreciation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "1600",
+      "name": "Intangible assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2000",
+      "name": "Trade payables",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2100",
+      "name": "Accrued expenses",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2160",
+      "name": "Salaries and wages payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2170",
+      "name": "GOSI payable",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2200",
+      "name": "Output VAT payable",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2400",
+      "name": "Zakat and income tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2500",
+      "name": "Short-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2550",
+      "name": "Other current liabilities",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2600",
+      "name": "Long-term loans",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2700",
+      "name": "End-of-service benefits provision",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "3100",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3200",
+      "name": "Retained earnings and reserves",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4000",
+      "name": "Sales revenue",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "5000",
+      "name": "Cost of sales",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6000",
+      "name": "General and administrative expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6100",
+      "name": "Salaries and employee benefits",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6200",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "7100",
+      "name": "Other income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "7200",
+      "name": "Finance costs and foreign exchange differences",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8000",
+      "name": "Zakat and income tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "VAT",
+      "name": "Value Added Tax",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 15,
+          "from": "2020-07-01"
+        },
+        {
+          "category": "standard",
+          "rate": 5,
+          "from": "2018-01-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "2018-01-01"
+        },
+        {
+          "category": "exempt",
+          "rate": 0,
+          "from": "2018-01-01"
+        }
+      ],
+      "registration_threshold": 375000,
+      "filing_frequency": "monthly_or_quarterly",
+      "reverse_charge_b2b": true
+    }
+  ],
+  "withholding": [
+    {
+      "service": "royalties_to_non_residents",
+      "rate": 15,
+      "note": "Verify; applies to non-resident payments under WHT regime"
+    },
+    {
+      "service": "management_and_technical_services_to_non_residents",
+      "rate": 20,
+      "note": "Verify; applies to non-resident payments"
+    },
+    {
+      "service": "interest_to_non_residents",
+      "rate": 20,
+      "note": "Verify; treaty rates may reduce"
+    },
+    {
+      "service": "dividends_to_non_residents",
+      "rate": 5,
+      "note": "Verify; applies to non-resident dividends"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 20,
+    "threshold": null,
+    "note": "Foreign-owned share of company taxed at 20% (CIT); Saudi/GCC-owned share subject to Zakat at 2.5% of zakat base. Rates and bases to verify."
+  },
+  "einvoicing": {
+    "mandate": "live",
+    "system": "ZATCA Fatoora e-invoicing (Phase 1 and Phase 2 integration)",
+    "from": "2021-12-04",
+    "format": "UBL 2.1 XML (ZATCA profile)",
+    "aggregator_supported": true
+  },
+  "invoice_requirements": [
+    "seller VAT number",
+    "buyer VAT number for B2B",
+    "tax amount per line",
+    "QR code (Phase 1)",
+    "UUID and ICV invoice counter (Phase 2)",
+    "Arabic and English invoice text (verify)"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "GOSI - Saudi nationals (pension, occupational hazards, unemployment)",
+        "employer_pct": 11.75,
+        "employee_pct": 9.75
+      },
+      {
+        "name": "GOSI - expatriates (occupational hazards only)",
+        "employer_pct": 2,
+        "employee_pct": 0
+      }
+    ],
+    "end_of_service": "Half month wage per year for first 5 years, full month per year thereafter",
+    "income_tax": "none"
+  },
+  "holidays": [
+    {
+      "date": "2026-09-23",
+      "name": "Saudi National Day"
+    },
+    {
+      "date": "2027-09-23",
+      "name": "Saudi National Day"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [
+      "SARIE",
+      "WPS SIF",
+      "SWIFT MT103"
+    ],
+    "iban": true
+  },
+  "sources": [
+    "https://zatca.gov.sa",
+    "https://www.gosi.gov.sa",
+    "https://mhrsd.gov.sa"
+  ],
+  "verify_notes": [
+    "placeholder"
+  ]
+}

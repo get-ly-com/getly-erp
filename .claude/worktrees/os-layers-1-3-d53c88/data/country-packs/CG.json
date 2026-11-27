@@ -1,0 +1,337 @@
+{
+  "schema_version": 1,
+  "country": "CG",
+  "name": "Congo",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "XAF",
+    "languages": [
+      "fr",
+      "en"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1 234,56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Africa/Brazzaville"
+  },
+  "gaap": {
+    "framework": "OHADA (SYSCOHADA revised)",
+    "ifrs_status": "not_permitted",
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "5010",
+      "name": "Cash at bank (BEAC/commercial banks)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "5710",
+      "name": "Cash in hand (caisse)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "4110",
+      "name": "Customers (trade receivables)",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "4090",
+      "name": "Other receivables",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "4450",
+      "name": "VAT recoverable (input VAT)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "3100",
+      "name": "Prepaid expenses",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "3100-INV",
+      "name": "Merchandise inventory",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "2310",
+      "name": "Land and buildings",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "2340",
+      "name": "Transport equipment and vehicles",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "2810",
+      "name": "Accumulated depreciation - tangible assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2010",
+      "name": "Intangible assets (software, patents)",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "4010",
+      "name": "Suppliers (trade payables)",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "4080",
+      "name": "Accrued expenses payable",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "4210",
+      "name": "Personnel - salaries payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "4310",
+      "name": "Social security payable (CNSS)",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "4440",
+      "name": "VAT collected (output VAT)",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "4441",
+      "name": "Income tax payable (IS)",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "5210",
+      "name": "Short-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "4490",
+      "name": "Other current liabilities (withholding taxes payable)",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "1610",
+      "name": "Long-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "1900",
+      "name": "Provisions for employee end-of-service",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "1010",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "1190",
+      "name": "Retained earnings and reserves",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "7010",
+      "name": "Sales of goods and services",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "7710",
+      "name": "Interest and financial income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "6010",
+      "name": "Purchases of goods (cost of sales)",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6310",
+      "name": "Transport and external services",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6640",
+      "name": "Rent",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "6330",
+      "name": "Utilities (water, electricity)",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "6610",
+      "name": "Staff salaries and wages",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6720",
+      "name": "Interest expense on loans",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "6780",
+      "name": "Exchange losses (FX differences)",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "8700",
+      "name": "Corporate income tax expense (IS)",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "TVA",
+      "name": "Taxe sur la valeur ajoutée (VAT)",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 18,
+          "from": "2010-01-01"
+        },
+        {
+          "category": "reduced",
+          "rate": null,
+          "from": null
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": null
+        },
+        {
+          "category": "exempt",
+          "rate": 0,
+          "from": null
+        }
+      ],
+      "registration_threshold": null,
+      "filing_frequency": null,
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "non_resident_services",
+      "rate": null,
+      "note": "Rate unverified"
+    },
+    {
+      "service": "dividends",
+      "rate": null,
+      "note": "Rate unverified"
+    },
+    {
+      "service": "professional_fees",
+      "rate": null,
+      "note": "Rate unverified"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 28,
+    "threshold": null,
+    "note": "Impôt sur les sociétés, standard rate believed 28%; verify, plus minimum tax and any sector rates"
+  },
+  "einvoicing": {
+    "mandate": "unknown",
+    "system": null,
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "seller NIF",
+    "seller RCCM number",
+    "buyer NIF for B2B",
+    "invoice date and sequential number",
+    "VAT rate and amount per line"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "CNSS (pension and family benefits)",
+        "employer_pct": null,
+        "employee_pct": null
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": null
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-08-15",
+      "name": "Independence Day"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Day"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [],
+    "iban": false
+  },
+  "sources": [
+    "https://www.impots.cg",
+    "https://www.ohada.org",
+    "https://www.cnss.cg"
+  ],
+  "verify_notes": [
+    "Congo uses SYSCOHADA (OHADA) accounting, not IFRS; local codes and names are from the SYSCOHADA framework and need checking against the official plan comptable.",
+    "VAT standard rate 18% from memory; confirm current rate and whether any reduced rate applies.",
+    "Registration threshold, filing frequency and reverse-charge rules not verified.",
+    "Corporate tax 28% and minimum tax not verified; sector regimes unknown.",
+    "Withholding rates unknown; left null.",
+    "CNSS contribution rates, end-of-service rules and income tax (IRPP/PAYE) not verified; left null.",
+    "E-invoicing mandate status unknown; no verified go-live date.",
+    "Holidays: only fixed-date ones listed. Easter Monday, Ascension, Whit Monday, Assumption-related and Eid dates are lunar/not fixed and omitted. 2027 Independence Day is 15 August; Republic Day 15 Aug and Christmas listed; verify others (e.g. Labour Day 1 May, Congo Republic Day) for 2027."
+  ]
+}

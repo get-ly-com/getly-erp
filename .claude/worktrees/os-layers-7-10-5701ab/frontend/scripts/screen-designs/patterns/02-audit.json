@@ -1,0 +1,96 @@
+{
+  "id": 2,
+  "slug": "audit",
+  "name": "Audit",
+  "references": [
+    {
+      "app": "Stripe",
+      "mobbin_url": "https://mobbin.com/screens/9b66e823-c791-4a83-a084-bc933ec67242",
+      "idea": "Audit-ready statement: sections on the left, a period summary on the right with every figure traceable to its source"
+    },
+    {
+      "app": "incident.io",
+      "mobbin_url": "https://mobbin.com/screens/0342ef33-24a6-47bd-8cb2-93dfedf5a9aa",
+      "idea": "Findings table with status, severity badge, follow-up count (1/1, 0/2) and last updated"
+    },
+    {
+      "app": "incident.io",
+      "mobbin_url": "https://mobbin.com/screens/06523c4e-18ca-452b-8b4c-d89c9feb5daa",
+      "idea": "Follow-up actions grouped by phase, each with a due-in chip and an owner to assign"
+    }
+  ],
+  "triggers": {
+    "nameWords": [
+      "audit",
+      "internal audit",
+      "site audit",
+      "hygiene audit",
+      "food safety audit",
+      "process audit",
+      "supplier audit",
+      "5s audit",
+      "fire audit",
+      "stock audit",
+      "mock audit"
+    ],
+    "fieldHints": [
+      "score|%|percent",
+      "finding|non.?conformit|nc\\b",
+      "auditor",
+      "corrective|capa",
+      "major|minor|observation"
+    ]
+  },
+  "list": {
+    "view": "table",
+    "groupBy": "month",
+    "sort": "newest"
+  },
+  "summary": [
+    {
+      "label": "Average score",
+      "calc": "avg_metric"
+    },
+    {
+      "label": "Open findings",
+      "calc": "open"
+    },
+    {
+      "label": "Actions overdue",
+      "calc": "late"
+    },
+    {
+      "label": "Audits this month",
+      "calc": "done_month"
+    }
+  ],
+  "detail": {
+    "blocks": [
+      "properties_row",
+      "metric_tiles",
+      "checklist",
+      "timeline",
+      "facts",
+      "notes",
+      "photos",
+      "signatures",
+      "history"
+    ]
+  },
+  "form": {
+    "style": "sections",
+    "first": "who"
+  },
+  "stages": [
+    "Planned",
+    "Fieldwork",
+    "Findings raised",
+    "Closed"
+  ],
+  "copy": {
+    "primaryVerb": "Start audit",
+    "emptyTitle": "No audits recorded",
+    "emptyLine": "Log each audit with its score and findings so trends and open actions stay visible.",
+    "nextUp": "Findings are open: assign each corrective action an owner and a due date."
+  }
+}

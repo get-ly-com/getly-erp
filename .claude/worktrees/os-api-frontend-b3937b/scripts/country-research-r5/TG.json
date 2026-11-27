@@ -1,0 +1,82 @@
+{
+ "country": "TG",
+ "taxes": [
+  {
+   "code": "TVA",
+   "kind": "vat",
+   "name": "Taxe sur la valeur ajoutee (TVA)",
+   "rates": [
+    {
+     "from": null,
+     "rate": 18,
+     "category": "standard"
+    }
+   ],
+   "filing_frequency": null,
+   "reverse_charge_b2b": null,
+   "registration_threshold": 100000000
+  }
+ ],
+ "corporate_tax": {
+  "rate": 27,
+  "note": "27% for resident companies since 1 Jan 2019 (was 28%; new CGI/LPF adopted Nov 2018 per official government portal; OTR tax inspector 2019: 'Le taux de l'IS au Togo est de 27%'; impot minimum forfaitaire 1% of turnover in loss years). No CIT rate change reported in LF 2026 coverage. Branch profit remittance 13%. LF 2026 adds XOF 120,000 credit per disabled employee hired (offsets CIT).",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": null,
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "CNSS (family 3%, occupational risk 2%, pension 12.5%/4%); floor SMIG XOF 52,500/month, no ceiling stated",
+    "employee_pct": 4,
+    "employer_pct": 17.5
+   }
+  ]
+ },
+ "withholding": [
+  {
+   "service": "Dividends",
+   "rate": 13,
+   "note": "7% for WAEMU-listed companies (Healy, secondary)"
+  },
+  {
+   "service": "Royalties to non-residents",
+   "rate": 20,
+   "note": "Healy, secondary"
+  },
+  {
+   "service": "Interest",
+   "rate": 6,
+   "note": "6% to companies, 13% to individuals (Healy, secondary)"
+  },
+  {
+   "service": "Branch profit remittance",
+   "rate": 13,
+   "note": "Healy, secondary"
+  },
+  {
+   "service": "Betting/gaming winnings over XOF 500,000 per bet",
+   "rate": 5,
+   "note": "Final WHT introduced by LF 2026 (Togo First)"
+  }
+ ],
+ "einvoicing": {
+  "system": "Certified electronic invoicing (facture certifiee) introduced by LF 2026",
+  "format": null,
+  "mandate": "planned",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": null,
+ "sources": [
+  "https://www.trade.gov/country-commercial-guides/togo-selling-factors-and-techniques (US Commercial Guide, last published 2026-06-17: VAT standard 18%, registration above XOF 100 million turnover; read 2026-11-21)",
+  "https://www.healyconsultants.com/togo-company-registration/accounting-legal (CIT 27% since 2019, VAT 18%, WHT rates, 3% payroll tax; undated; read 2026-11-21)",
+  "https://www.cleiss.fr/docs/cotisations/togo.html (CNSS at 1 Jan 2026: employer 17.5%, employee 4%; read 2026-11-21)",
+  "https://www.togofirst.com/en/economic-governance/0701-17926-togo-introduces-electronic-invoicing-and-new-taxes-in-2026-budget (LF 2026 introduces certified electronic invoicing, 5% WHT on winnings; no start date; read 2026-11-21)",
+  "https://support.payspace.com/portal/en/kb/articles/togo-finance-law-2026 (LF 2026: IRPP brackets and CNSS unchanged from 2025, but figures not shown; read 2026-11-21)",
+  "https://www.itu.int/en/ITU-D/Regulatory-Market/Documents/Events2019/Togo/Ses2.1_KOLANI_Taxation_FR.pdf (presentation by OTR Inspecteur des Impots, Chef de Division du Contentieux fiscal, ITU summit Lome Sept 2019: IS rate 27%, IMF 1% of turnover, VAT 18%; read 2026-11-22)",
+  "https://www.republicoftogo.com/Toutes-les-rubriques/Politique/L-Etat-dessert-l-etau-fiscal-sur-les-entreprises (official government portal 2018-11-09: new CGI/LPF adopted, IS from 28% to 27%, target floor 25%; read 2026-11-22)"
+ ],
+ "verify_notes": "Closed gaps: VAT 18% and XOF 100m threshold now from an opened 2026 US government guide; e-invoicing introduced by LF 2026 (mandate 'planned', no start date found). CIT 27% now confirmed by official sources (OTR inspector's 2019 presentation and official government portal on the 2018 CGI reform); these are dated 2018-2019, no later change found (PwC 2026 Togo facts PDF and OTR CGI 2025 returned 403/404). Still missing: IRPP brackets not found; WHT from undated secondary source; VAT filing frequency, reduced rates and fiscal year not confirmed. Employer also owes 3% payroll tax per Healy (not modelled, unconfirmed).",
+ "confidence": "high"
+}

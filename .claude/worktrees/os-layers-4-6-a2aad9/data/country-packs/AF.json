@@ -1,0 +1,293 @@
+{
+  "schema_version": 1,
+  "country": "AF",
+  "name": "Afghanistan",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "AFN",
+    "languages": [
+      "ps",
+      "fa",
+      "en"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1,234.56",
+    "fiscal_year_start": "03-21",
+    "week_start": "saturday",
+    "timezone": "Asia/Kabul"
+  },
+  "gaap": {
+    "framework": "IFRS_SME",
+    "ifrs_status": null,
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "1010",
+      "name": "Cash in hand (AFN)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1020",
+      "name": "Bank accounts (AFN/USD)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1100",
+      "name": "Trade receivables",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1150",
+      "name": "Other receivables and advances",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1160",
+      "name": "Input tax receivable",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1200",
+      "name": "Inventory",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1300",
+      "name": "Property, plant and equipment",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1390",
+      "name": "Accumulated depreciation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "1400",
+      "name": "Intangible assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2000",
+      "name": "Trade payables",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2100",
+      "name": "Accrued expenses",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2160",
+      "name": "Salaries payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2170",
+      "name": "Social security payable",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2200",
+      "name": "Sales tax payable (output)",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2400",
+      "name": "Income tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2500",
+      "name": "Short-term loans",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2550",
+      "name": "Other current liabilities",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2600",
+      "name": "Long-term debt",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2700",
+      "name": "End-of-service provision",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "3100",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3200",
+      "name": "Retained earnings",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4000",
+      "name": "Sales revenue",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4100",
+      "name": "Other income and interest income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "5000",
+      "name": "Cost of goods sold",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6000",
+      "name": "General and administrative expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6100",
+      "name": "Salaries and wages",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6200",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "7100",
+      "name": "Foreign exchange gains and losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "7200",
+      "name": "Finance costs",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8000",
+      "name": "Income tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "GST",
+      "name": "Goods and Services Tax (sales tax on goods and services)",
+      "kind": "sales_tax",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 10,
+          "from": "2017-01-01"
+        }
+      ],
+      "registration_threshold": null,
+      "filing_frequency": null,
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "Withholding on payments to contractors and services",
+      "rate": null,
+      "note": "Rate not confirmed; Afghan Income Tax Law provides withholding on certain payments"
+    },
+    {
+      "service": "Withholding on rent",
+      "rate": null,
+      "note": "Not confirmed"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 20,
+    "threshold": null,
+    "note": "Business income tax rate for companies per Income Tax Law (verify current progressive/flat structure and any 2025+ amendments)"
+  },
+  "einvoicing": {
+    "mandate": "none",
+    "system": null,
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "seller name and address",
+    "seller tax ID (NTN) if registered",
+    "invoice date and sequential number",
+    "description, quantity, unit price",
+    "tax amount per line"
+  ],
+  "payroll": {
+    "social_security": [],
+    "end_of_service": null,
+    "income_tax": null
+  },
+  "holidays": [
+    {
+      "date": "2027-03-21",
+      "name": "Nowruz"
+    },
+    {
+      "date": "2027-04-28",
+      "name": "Victory Day (Jihad Day)"
+    },
+    {
+      "date": "2027-08-19",
+      "name": "Independence Day"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [],
+    "iban": false
+  },
+  "sources": [
+    "https://mof.gov.af",
+    "https://www.ardg.af"
+  ],
+  "verify_notes": [
+    "No national VAT in Afghanistan; the GST entry (10%) is a sales-tax-style placeholder from the 2017 Gst law draft; not confirmed as enacted, so verify whether GST is in force before use.",
+    "Corporate income tax rate of 20% is unverified; the Income Tax Law has progressive and sector rules; confirm current rates and thresholds.",
+    "Calendar: Afghanistan uses the solar Hijri calendar; Nowruz 2027-03-21 and Independence 2027-08-19 are fixed to solar calendar but confirm Gregorian conversion; Victory Day 2027-04-28 date also needs verification.",
+    "Islamic lunar holidays (Eid al-Fitr, Eid al-Adha, Ashura, Mawlid) omitted because dates are not fixed.",
+    "Fiscal year start 03-21 assumed from Hijri solar year; confirm for tax purposes.",
+    "Payroll social security, end-of-service, and withholding rates not confirmed; left null.",
+    "E-invoicing: no mandate known; status unknown beyond 'none' assumption.",
+    "Banking: IBAN not used in Afghanistan; payment file formats not confirmed; local book requirement and IFRS-for-SMEs status unverified."
+  ]
+}

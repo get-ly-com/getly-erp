@@ -1,0 +1,469 @@
+{
+"sector": "transportation_8",
+"name": "Transportation, Logistics & Supply Chain",
+"items": [
+{
+"code": "transportation_8.road_transportation",
+"name": "Road Transportation",
+"pack": "fleet_logistics",
+"level": 2
+},
+{
+"code": "transportation_8.road_transportation.freight_trucking",
+"name": "Freight trucking",
+"industry": "Road Transportation",
+"pack": "fleet_logistics",
+"level": 3
+},
+{
+"code": "transportation_8.road_transportation.local_delivery",
+"name": "Local delivery",
+"industry": "Road Transportation",
+"pack": "courier_transport",
+"level": 3
+},
+{
+"code": "transportation_8.road_transportation.long_distance_trucking",
+"name": "Long-distance trucking",
+"industry": "Road Transportation",
+"pack": "fleet_logistics",
+"level": 3
+},
+{
+"code": "transportation_8.road_transportation.refrigerated_transport",
+"name": "Refrigerated transport",
+"industry": "Road Transportation",
+"pack": "fleet_logistics",
+"level": 3
+},
+{
+"code": "transportation_8.road_transportation.heavy_haulage",
+"name": "Heavy haulage",
+"industry": "Road Transportation",
+"pack": "fleet_logistics",
+"level": 3
+},
+{
+"code": "transportation_8.road_transportation.tanker_transport",
+"name": "Tanker transport",
+"industry": "Road Transportation",
+"pack": "fleet_logistics",
+"level": 3
+},
+{
+"code": "transportation_8.road_transportation.passenger_buses",
+"name": "Passenger buses",
+"industry": "Road Transportation",
+"pack": "courier_transport",
+"level": 3
+},
+{
+"code": "transportation_8.road_transportation.taxis",
+"name": "Taxis",
+"industry": "Road Transportation",
+"pack": "courier_transport",
+"level": 3
+},
+{
+"code": "transportation_8.road_transportation.ride_hailing",
+"name": "Ride-hailing",
+"industry": "Road Transportation",
+"pack": "courier_transport",
+"level": 3
+},
+{
+"code": "transportation_8.road_transportation.car_rental",
+"name": "Car rental",
+"industry": "Road Transportation",
+"pack": "car_rental",
+"level": 3
+},
+{
+"code": "transportation_8.road_transportation.school_transport",
+"name": "School transport",
+"industry": "Road Transportation",
+"pack": "school",
+"level": 3
+},
+{
+"code": "transportation_8.road_transportation.last_mile_delivery",
+"name": "Last-mile delivery",
+"industry": "Road Transportation",
+"pack": "courier_transport",
+"level": 3
+},
+{
+"code": "transportation_8.air_transportation",
+"name": "Air Transportation",
+"pack": "air_charter",
+"level": 2
+},
+{
+"code": "transportation_8.air_transportation.commercial_airlines",
+"name": "Commercial airlines",
+"industry": "Air Transportation",
+"pack": "air_charter",
+"level": 3
+},
+{
+"code": "transportation_8.air_transportation.cargo_airlines",
+"name": "Cargo airlines",
+"industry": "Air Transportation",
+"pack": "air_charter",
+"level": 3
+},
+{
+"code": "transportation_8.air_transportation.air_charter",
+"name": "Air charter",
+"industry": "Air Transportation",
+"pack": "air_charter",
+"level": 3
+},
+{
+"code": "transportation_8.air_transportation.private_aviation",
+"name": "Private aviation",
+"industry": "Air Transportation",
+"pack": "air_charter",
+"level": 3
+},
+{
+"code": "transportation_8.air_transportation.helicopter_transport",
+"name": "Helicopter transport",
+"industry": "Air Transportation",
+"pack": "air_charter",
+"level": 3
+},
+{
+"code": "transportation_8.air_transportation.air_ambulance",
+"name": "Air ambulance",
+"industry": "Air Transportation",
+"pack": "air_charter",
+"level": 3
+},
+{
+"code": "transportation_8.air_transportation.airport_operations",
+"name": "Airport operations",
+"industry": "Air Transportation",
+"pack": "air_charter",
+"level": 3
+},
+{
+"code": "transportation_8.air_transportation.ground_handling",
+"name": "Ground handling",
+"industry": "Air Transportation",
+"pack": "air_charter",
+"level": 3
+},
+{
+"code": "transportation_8.air_transportation.aviation_maintenance",
+"name": "Aviation maintenance",
+"industry": "Air Transportation",
+"pack": "auto_workshop",
+"level": 3
+},
+{
+"code": "transportation_8.maritime_transportation",
+"name": "Maritime Transportation",
+"pack": "fleet_logistics",
+"level": 2
+},
+{
+"code": "transportation_8.maritime_transportation.container_shipping",
+"name": "Container shipping",
+"industry": "Maritime Transportation",
+"pack": "fleet_logistics",
+"level": 3
+},
+{
+"code": "transportation_8.maritime_transportation.bulk_shipping",
+"name": "Bulk shipping",
+"industry": "Maritime Transportation",
+"pack": "fleet_logistics",
+"level": 3
+},
+{
+"code": "transportation_8.maritime_transportation.oil_tankers",
+"name": "Oil tankers",
+"industry": "Maritime Transportation",
+"pack": "fleet_logistics",
+"level": 3
+},
+{
+"code": "transportation_8.maritime_transportation.lng_carriers",
+"name": "LNG carriers",
+"industry": "Maritime Transportation",
+"pack": "fleet_logistics",
+"level": 3
+},
+{
+"code": "transportation_8.maritime_transportation.passenger_shipping",
+"name": "Passenger shipping",
+"industry": "Maritime Transportation",
+"pack": "fleet_logistics",
+"level": 3
+},
+{
+"code": "transportation_8.maritime_transportation.cruise_operations",
+"name": "Cruise operations",
+"industry": "Maritime Transportation",
+"pack": "travel_agency",
+"level": 3
+},
+{
+"code": "transportation_8.maritime_transportation.ferry_services",
+"name": "Ferry services",
+"industry": "Maritime Transportation",
+"pack": "fleet_logistics",
+"level": 3
+},
+{
+"code": "transportation_8.maritime_transportation.port_operations",
+"name": "Port operations",
+"industry": "Maritime Transportation",
+"pack": "warehousing",
+"level": 3
+},
+{
+"code": "transportation_8.maritime_transportation.ship_management",
+"name": "Ship management",
+"industry": "Maritime Transportation",
+"pack": "fleet_logistics",
+"level": 3
+},
+{
+"code": "transportation_8.maritime_transportation.shipbuilding",
+"name": "Shipbuilding",
+"industry": "Maritime Transportation",
+"pack": "manufacturing",
+"level": 3
+},
+{
+"code": "transportation_8.maritime_transportation.ship_repair",
+"name": "Ship repair",
+"industry": "Maritime Transportation",
+"pack": "auto_workshop",
+"level": 3
+},
+{
+"code": "transportation_8.rail_transportation",
+"name": "Rail Transportation",
+"pack": "fleet_logistics",
+"level": 2
+},
+{
+"code": "transportation_8.rail_transportation.passenger_rail",
+"name": "Passenger rail",
+"industry": "Rail Transportation",
+"pack": "fleet_logistics",
+"level": 3
+},
+{
+"code": "transportation_8.rail_transportation.freight_rail",
+"name": "Freight rail",
+"industry": "Rail Transportation",
+"pack": "fleet_logistics",
+"level": 3
+},
+{
+"code": "transportation_8.rail_transportation.high_speed_rail",
+"name": "High-speed rail",
+"industry": "Rail Transportation",
+"pack": "fleet_logistics",
+"level": 3
+},
+{
+"code": "transportation_8.rail_transportation.urban_rail",
+"name": "Urban rail",
+"industry": "Rail Transportation",
+"pack": "fleet_logistics",
+"level": 3
+},
+{
+"code": "transportation_8.rail_transportation.metro_systems",
+"name": "Metro systems",
+"industry": "Rail Transportation",
+"pack": "fleet_logistics",
+"level": 3
+},
+{
+"code": "transportation_8.rail_transportation.tram_systems",
+"name": "Tram systems",
+"industry": "Rail Transportation",
+"pack": "fleet_logistics",
+"level": 3
+},
+{
+"code": "transportation_8.rail_transportation.railway_infrastructure",
+"name": "Railway infrastructure",
+"industry": "Rail Transportation",
+"pack": "construction",
+"level": 3
+},
+{
+"code": "transportation_8.logistics_supply_chain",
+"name": "Logistics & Supply Chain",
+"pack": "warehousing",
+"level": 2
+},
+{
+"code": "transportation_8.logistics_supply_chain.freight_forwarding",
+"name": "Freight forwarding",
+"industry": "Logistics & Supply Chain",
+"pack": "import_export",
+"level": 3
+},
+{
+"code": "transportation_8.logistics_supply_chain.customs_clearance",
+"name": "Customs clearance",
+"industry": "Logistics & Supply Chain",
+"pack": "import_export",
+"level": 3
+},
+{
+"code": "transportation_8.logistics_supply_chain.third_party_logistics_3pl",
+"name": "Third-party logistics (3PL)",
+"industry": "Logistics & Supply Chain",
+"pack": "warehousing",
+"level": 3
+},
+{
+"code": "transportation_8.logistics_supply_chain.fourth_party_logistics_4pl",
+"name": "Fourth-party logistics (4PL)",
+"industry": "Logistics & Supply Chain",
+"pack": "warehousing",
+"level": 3
+},
+{
+"code": "transportation_8.logistics_supply_chain.contract_logistics",
+"name": "Contract logistics",
+"industry": "Logistics & Supply Chain",
+"pack": "warehousing",
+"level": 3
+},
+{
+"code": "transportation_8.logistics_supply_chain.warehousing",
+"name": "Warehousing",
+"industry": "Logistics & Supply Chain",
+"pack": "warehousing",
+"level": 3
+},
+{
+"code": "transportation_8.logistics_supply_chain.cold_chain_logistics",
+"name": "Cold chain logistics",
+"industry": "Logistics & Supply Chain",
+"pack": "warehousing",
+"level": 3
+},
+{
+"code": "transportation_8.logistics_supply_chain.inventory_management",
+"name": "Inventory management",
+"industry": "Logistics & Supply Chain",
+"pack": "warehousing",
+"level": 3
+},
+{
+"code": "transportation_8.logistics_supply_chain.fulfillment_centers",
+"name": "Fulfillment centers",
+"industry": "Logistics & Supply Chain",
+"pack": "warehousing",
+"level": 3
+},
+{
+"code": "transportation_8.logistics_supply_chain.distribution_centers",
+"name": "Distribution centers",
+"industry": "Logistics & Supply Chain",
+"pack": "warehousing",
+"level": 3
+},
+{
+"code": "transportation_8.logistics_supply_chain.reverse_logistics",
+"name": "Reverse logistics",
+"industry": "Logistics & Supply Chain",
+"pack": "warehousing",
+"level": 3
+},
+{
+"code": "transportation_8.logistics_supply_chain.supply_chain_consulting",
+"name": "Supply chain consulting",
+"industry": "Logistics & Supply Chain",
+"pack": "services",
+"level": 3
+},
+{
+"code": "transportation_8.logistics_supply_chain.procurement_logistics",
+"name": "Procurement logistics",
+"industry": "Logistics & Supply Chain",
+"pack": "warehousing",
+"level": 3
+},
+{
+"code": "transportation_8.logistics_supply_chain.cross_border_logistics",
+"name": "Cross-border logistics",
+"industry": "Logistics & Supply Chain",
+"pack": "import_export",
+"level": 3
+},
+{
+"code": "transportation_8.courier_delivery",
+"name": "Courier & Delivery",
+"pack": "courier_transport",
+"level": 2
+},
+{
+"code": "transportation_8.courier_delivery.express_delivery",
+"name": "Express delivery",
+"industry": "Courier & Delivery",
+"pack": "courier_transport",
+"level": 3
+},
+{
+"code": "transportation_8.courier_delivery.parcel_delivery",
+"name": "Parcel delivery",
+"industry": "Courier & Delivery",
+"pack": "courier_transport",
+"level": 3
+},
+{
+"code": "transportation_8.courier_delivery.postal_services",
+"name": "Postal services",
+"industry": "Courier & Delivery",
+"pack": "courier_transport",
+"level": 3
+},
+{
+"code": "transportation_8.courier_delivery.same_day_delivery",
+"name": "Same-day delivery",
+"industry": "Courier & Delivery",
+"pack": "courier_transport",
+"level": 3
+},
+{
+"code": "transportation_8.courier_delivery.food_delivery",
+"name": "Food delivery",
+"industry": "Courier & Delivery",
+"pack": "cloud_kitchen",
+"level": 3
+},
+{
+"code": "transportation_8.courier_delivery.medical_delivery",
+"name": "Medical delivery",
+"industry": "Courier & Delivery",
+"pack": "courier_transport",
+"level": 3
+},
+{
+"code": "transportation_8.courier_delivery.e_commerce_fulfillment",
+"name": "E-commerce fulfillment",
+"industry": "Courier & Delivery",
+"pack": "warehousing",
+"level": 3
+},
+{
+"code": "transportation_8.courier_delivery.document_courier",
+"name": "Document courier",
+"industry": "Courier & Delivery",
+"pack": "courier_transport",
+"level": 3
+}
+]
+}

@@ -1,0 +1,385 @@
+[
+  {
+    "key": "invoice_sent",
+    "body": {
+      "body": "Hello {name},\n\nPlease find invoice {invoice_no} for {total}, due on {due_date}.\nYou can pay online with the link below.\n\nThank you for choosing {company}.",
+      "subject": "Invoice {invoice_no} from {company}"
+    },
+    "kind": "email",
+    "title": "Invoice sent",
+    "module_key": "accounting"
+  },
+  {
+    "key": "receipt",
+    "body": {
+      "body": "Hello {name},\n\nWe received {amount} on {date} against invoice {invoice_no}. Your balance is now {balance}.",
+      "subject": "Thank you, payment received"
+    },
+    "kind": "email",
+    "title": "Payment receipt",
+    "module_key": "accounting"
+  },
+  {
+    "key": "reminder_1",
+    "body": {
+      "body": "Hello {name},\n\nA quick reminder that invoice {invoice_no} for {total} is due on {due_date}. If you have already paid, thank you and please ignore this.",
+      "subject": "Reminder: invoice {invoice_no} is due"
+    },
+    "kind": "email",
+    "title": "Payment reminder (friendly)",
+    "module_key": "accounting"
+  },
+  {
+    "key": "reminder_2",
+    "body": {
+      "body": "Hello {name},\n\nInvoice {invoice_no} for {total} was due on {due_date} and is now {days_overdue} days overdue. Please pay today or reply if there is a problem with the invoice.",
+      "subject": "Invoice {invoice_no} is now overdue"
+    },
+    "kind": "email",
+    "title": "Payment reminder (overdue)",
+    "module_key": "accounting"
+  },
+  {
+    "key": "reminder_final",
+    "body": {
+      "body": "Hello {name},\n\nWe have not received payment for invoice {invoice_no} ({total}). Unless it is paid within 7 days we will pause further work and may pass the debt to collection.",
+      "subject": "Final notice: invoice {invoice_no}"
+    },
+    "kind": "email",
+    "title": "Final notice",
+    "module_key": "accounting"
+  },
+  {
+    "key": "common",
+    "body": {
+      "replies": [
+        "Thanks, I am looking into this now.",
+        "Could you send your visit number so I can check?",
+        "Sorry for the trouble. Here is what we will do: ...",
+        "Glad that is sorted. Anything else?"
+      ]
+    },
+    "kind": "canned",
+    "title": "Saved replies",
+    "module_key": "chat"
+  },
+  {
+    "key": "trade_faq",
+    "body": {
+      "replies": [
+        "How long is the consultation? Usually [your consultation length].",
+        "What will it cost? See [your price list]. Tests are quoted before they are done.",
+        "Do I need a referral? [your referral policy].",
+        "Will you replace my GP? No. We work alongside your GP.",
+        "Can a relative come? Yes, many patients bring someone."
+      ]
+    },
+    "kind": "canned",
+    "title": "Answers to common questions",
+    "module_key": "chat"
+  },
+  {
+    "key": "auto_reply",
+    "body": {
+      "body": "Thanks for your message to {company}. We are closed now and will reply when we open at {open_time}."
+    },
+    "kind": "sms",
+    "title": "Out-of-hours reply",
+    "module_key": "chat"
+  },
+  {
+    "key": "renewal_due",
+    "body": {
+      "body": "Hello {name},\n\nYour agreement with {company} renews on {renewal_date}. Reply if you would like to change anything before then.",
+      "subject": "Your agreement renews on {renewal_date}"
+    },
+    "kind": "email",
+    "title": "Renewal coming up",
+    "module_key": "contracts"
+  },
+  {
+    "key": "birthday",
+    "body": {
+      "body": "Hello {name},\n\nEveryone at {company} wishes you a happy birthday.",
+      "subject": "Happy birthday from {company}"
+    },
+    "kind": "email",
+    "title": "Birthday greeting",
+    "module_key": "crm"
+  },
+  {
+    "key": "review_ask",
+    "body": {
+      "body": "Dear {name},\n\nWe hope your recent visit went well. Your feedback helps us improve care. It takes one minute.",
+      "subject": "How was your visit?"
+    },
+    "kind": "email",
+    "title": "Ask for feedback",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_adverse_drug_reactions",
+    "body": {
+      "body": "Hello {name},\n\nHere are the details of your adverse drug reactions with us:\n\nPatient: {f:patient}\nDrug: {f:drug}\nReaction: {f:reaction}\nSeverity: {f:severity}\nReported to regulator: {f:reported}\nDays admitted: {f:days_admitted}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+      "subject": "Your adverse drug reactions details from {company}"
+    },
+    "kind": "email",
+    "title": "Send: adverse drug reactions",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_clinic_appointments",
+    "body": {
+      "body": "Hello {name},\n\nHere are the details of your clinic appointments with us:\n\nPatient: {f:patient}\nReason: {f:reason}\nAppointment date: {f:slot}\nPhysician: {f:physician}\nTests ordered: {f:labs_ordered}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+      "subject": "Your clinic appointments details from {company}"
+    },
+    "kind": "email",
+    "title": "Send: clinic appointments",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_lab_trend_monitoring",
+    "body": {
+      "body": "Hello {name},\n\nHere are the details of your lab trend monitoring with us:\n\nTest: {f:test}\nUnit: {f:unit}\nFlag: {f:flag}\nSample date: {f:sample_date}\nResult: {f:result}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+      "subject": "Your lab trend monitoring details from {company}"
+    },
+    "kind": "email",
+    "title": "Send: lab trend monitoring",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_medication_reconciliation",
+    "body": {
+      "body": "Hello {name},\n\nHere are the details of your medication reconciliation with us:\n\nPharmacist reviewed: {f:pharmacist_reviewed}\nReview date: {f:review_date}\nMedicines listed: {f:medicines_listed}\nDiscrepancies found: {f:discrepancies_found}\nInteractions flagged: {f:interactions_flagged}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+      "subject": "Your medication reconciliation details from {company}"
+    },
+    "kind": "email",
+    "title": "Send: medication reconciliation",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_payer_referral_agreements",
+    "body": {
+      "body": "Hello {name},\n\nHere are the details of your payer and referral agreements with us:\n\nPayer or referring hospital: {f:party}\nAgreement type: {f:agreement_type}\nFee schedule terms: {f:fee_terms}\nAnnual value: {f:contract_value}\nRenewal date: {f:renewal_on}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+      "subject": "Your payer and referral agreements details from {company}"
+    },
+    "kind": "email",
+    "title": "Send: payer and referral agreements",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_problem_lists",
+    "body": {
+      "body": "Hello {name},\n\nHere are the details of your problem lists with us:\n\nProblem: {f:problem}\nStatus: {f:status}\nOnset: {f:onset}\nPriority: {f:priority}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+      "subject": "Your problem lists details from {company}"
+    },
+    "kind": "email",
+    "title": "Send: problem lists",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_records_sharing_consents",
+    "body": {
+      "body": "Hello {name},\n\nHere are the details of your records sharing and access requests with us:\n\nRequest type: {f:request_type}\nPatient consent held: {f:consent_given}\nReceived on: {f:received_on}\nRequests: {f:requests}\nCompleted on: {f:completed_on}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+      "subject": "Your records sharing and access requests details from {company}"
+    },
+    "kind": "email",
+    "title": "Send: records sharing and access requests",
+    "module_key": "crm"
+  },
+  {
+    "key": "send_specialist_referrals",
+    "body": {
+      "body": "Hello {name},\n\nHere are the details of your specialist referrals with us:\n\nSpecialty: {f:specialty}\nUrgency: {f:urgency}\nReferral date: {f:referral_date}\nWait days: {f:wait_days}\nReason: {f:reason}\n\nIf anything is not right, reply to this email and we will put it right.\n\n{company}",
+      "subject": "Your specialist referrals details from {company}"
+    },
+    "kind": "email",
+    "title": "Send: specialist referrals",
+    "module_key": "crm"
+  },
+  {
+    "key": "thank_you",
+    "body": {
+      "body": "Hello {name},\n\nThank you for your visit. We hope everything was as you expected. Reply any time if not.",
+      "subject": "Thank you from {company}"
+    },
+    "kind": "email",
+    "title": "Thank you after Visit",
+    "module_key": "crm"
+  },
+  {
+    "key": "trade_welcome",
+    "body": {
+      "body": "Hello {name},\n\nFor adults with several conditions, many medicines or symptoms no one has explained. A longer consultation with an internal medicine specialist.\n\nWhat you get with us:\n- A full review of your history: We go through every condition and result together.\n- Medicine review: We check for overlaps and interactions in what you take.\n- Targeted tests: Only the tests that help answer your question.\n- A plan your other doctors can follow: A clear letter for your GP and specialists.\n\nReply any time if you have a question.\n\n{company}",
+      "subject": "One doctor who looks at the whole picture"
+    },
+    "kind": "email",
+    "title": "Welcome, in your words",
+    "module_key": "crm"
+  },
+  {
+    "key": "welcome",
+    "body": {
+      "body": "Dear {name},\n\nThank you for registering with {company}. Please complete your medical history form before your first visit, and bring a list of any medicines you take.",
+      "subject": "Welcome to {company}"
+    },
+    "kind": "email",
+    "title": "Welcome new Patient",
+    "module_key": "crm"
+  },
+  {
+    "key": "win_back",
+    "body": {
+      "body": "Hello {name},\n\nIt has been a while since your last visit. Here is what is new, and we would love to see you again.",
+      "subject": "We miss you at {company}"
+    },
+    "kind": "email",
+    "title": "Win back a lapsed Patient",
+    "module_key": "crm"
+  },
+  {
+    "key": "pack_message",
+    "body": {
+      "body": "{company}: please call us about your recent results. This is a routine follow-up."
+    },
+    "kind": "sms",
+    "title": "Test results call",
+    "module_key": "crm"
+  },
+  {
+    "key": "thank_you_sms",
+    "body": {
+      "body": "Thanks for your visit with {company}, {name}. Reply here if you need anything."
+    },
+    "kind": "sms",
+    "title": "Thank-you text",
+    "module_key": "crm"
+  },
+  {
+    "key": "first_touch",
+    "body": {
+      "body": "Hello {name},\n\nI noticed {reason}. {company} helps businesses like yours with this. Would a short call this week be useful?",
+      "subject": "A quick idea for {lead_company}"
+    },
+    "kind": "email",
+    "title": "First touch to a lead",
+    "module_key": "discovery"
+  },
+  {
+    "key": "follow_up",
+    "body": {
+      "body": "Hello {name},\n\nJust following up on my last note. If now is not the right time, reply and I will check back later.",
+      "subject": "Following up"
+    },
+    "kind": "email",
+    "title": "Lead follow-up",
+    "module_key": "discovery"
+  },
+  {
+    "key": "newsletter",
+    "body": {
+      "body": "Hello {name},\n\nHere is what is new at {company} this month: {news}.\n\nSee you soon.",
+      "subject": "News from {company} this month"
+    },
+    "kind": "email",
+    "title": "Monthly newsletter",
+    "module_key": "marketing"
+  },
+  {
+    "key": "offer",
+    "body": {
+      "body": "Hello {name},\n\n{offer_text}\n\nOffer ends {end_date}.",
+      "subject": "{offer_title} at {company}"
+    },
+    "kind": "email",
+    "title": "Seasonal offer",
+    "module_key": "marketing"
+  },
+  {
+    "key": "offer_sms",
+    "body": {
+      "body": "{company}: {offer_title}. Ends {end_date}. Reply STOP to opt out."
+    },
+    "kind": "sms",
+    "title": "Offer text",
+    "module_key": "marketing"
+  },
+  {
+    "key": "quote_follow",
+    "body": {
+      "body": "Hello {name},\n\nI wanted to check whether you had any questions about quote {quote_no}. Happy to adjust it to fit what you need.",
+      "subject": "Any questions about your quote?"
+    },
+    "kind": "email",
+    "title": "Quote follow-up",
+    "module_key": "revenue"
+  },
+  {
+    "key": "quote_sent",
+    "body": {
+      "body": "Hello {name},\n\nThank you for asking. Your quote {quote_no} for {total} is attached and is valid until {valid_until}. Reply or click accept to go ahead.",
+      "subject": "Your quote from {company}"
+    },
+    "kind": "email",
+    "title": "Quote sent",
+    "module_key": "revenue"
+  },
+  {
+    "key": "confirmed",
+    "body": {
+      "body": "Hello {name},\n\nYour visit is booked for {date} at {time}. Add it to your calendar with the link below. To change it, use the same link.",
+      "subject": "Your visit is booked for {date}"
+    },
+    "kind": "email",
+    "title": "Booking confirmed",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "no_show",
+    "body": {
+      "body": "Hello {name},\n\nWe had you booked for {time} today. Would you like to book another time?",
+      "subject": "We missed you today"
+    },
+    "kind": "email",
+    "title": "Missed booking",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "recall",
+    "body": {
+      "body": "Dear {name},\n\nIt is time to book your next {service}. Book a time that suits you here: {link}\n\n{company}",
+      "subject": "Time to book your next {service}"
+    },
+    "kind": "email",
+    "title": "Time to book again",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "reminder",
+    "body": {
+      "body": "Dear {name},\n\nThis is a reminder of your {service} on {date} at {time}.\n\nIf you need to change or cancel, please reply to this email.\n\n{company}",
+      "subject": "Reminder: {service} on {date}"
+    },
+    "kind": "email",
+    "title": "Appointment reminder email",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "reminder_24h",
+    "body": {
+      "body": "Reminder: your appointment at {company} is tomorrow at {time}. Reply C to confirm or call us to change it. Please arrive 10 minutes early."
+    },
+    "kind": "sms",
+    "title": "Appointment reminder",
+    "module_key": "scheduler"
+  },
+  {
+    "key": "reminder_2h",
+    "body": {
+      "body": "See you at {time} today at {company}."
+    },
+    "kind": "sms",
+    "title": "Reminder 2 hours before",
+    "module_key": "scheduler"
+  }
+]

@@ -1,0 +1,13 @@
+{ "id": 33, "slug": "field-service-visit", "name": "Field service visit / job",
+  "references": [
+    { "app": "Square", "mobbin_url": "https://mobbin.com/screens/9ea0f032-7670-46da-ad18-1836c114f9df?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp", "idea": "Client view leads with a customer block (name, company, phone, address), then the service date and line items, then attachments" },
+    { "app": "Plane", "mobbin_url": "https://mobbin.com/screens/46a39686-195e-4591-ad0a-e3ac5938e67f?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp", "idea": "One properties row (state, priority, assignee, dates) on top; worklog and history tabs below for the visit trail" },
+    { "app": "Square", "mobbin_url": "https://mobbin.com/screens/e4629006-2c2f-4d76-8831-14670eccf307?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp", "idea": "Week schedule by team member shows who is out on which day, used to plan technician visits" }
+  ],
+  "triggers": { "nameWords": ["field service visits","service visits","site visit","home visits","pest control visits","call-out","callout","callouts","service call","installation day","meter install appointment","home survey appointment","engineer visit","maintenance visit"], "fieldHints": ["customer|client|site","address|postcode","technician|engineer","arrival|time window","visit"] },
+  "list": { "view": "agenda", "groupBy": "day", "sort": "due" },
+  "summary": [ { "label": "Today", "calc": "today" }, { "label": "This week", "calc": "this_week" }, { "label": "Late", "calc": "late" }, { "label": "Unsigned", "calc": "unsigned" } ],
+  "detail": { "blocks": ["properties_row","stepper","facts","checklist","photos","notes","signatures","history"] },
+  "form": { "style": "sections", "first": "who" },
+  "stages": ["Booked","On site","Completed"],
+  "copy": { "primaryVerb": "Book visit", "emptyTitle": "No visits booked", "emptyLine": "Book a visit with the customer, site and time window; the engineer completes it on site with photos and a customer signature.", "nextUp": "Visit is due. Confirm arrival, record the work done and get the customer to sign." } }

@@ -1,0 +1,11 @@
+node_modules
+**/node_modules
+.git
+.env*
+*.local.md
+demo-logins.local.md
+.next
+**/.next
+supabase/.temp
+parked
+scripts/trade-templates-written

@@ -1,0 +1,29 @@
+{
+ "country": "VA",
+ "taxes": [],
+ "corporate_tax": {
+  "rate": null,
+  "note": "No corporate income tax regime for commercial business found in any opened source; not confirmed.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": null,
+  "end_of_service": null,
+  "social_security": []
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Economy_of_Vatican_City (fiscal year: calendar year; Italian tax exemptions mentioned, no tax rates; read 2026-11-21)",
+  "https://www.vatican.va/roman_curia/secretariat_state/2015/documents/rc-seg-st-20150401_convenzione-materia-fiscale-italia-dalla-torre_it.html (2015 Holy See-Italy tax convention: Italian residents with financial assets in Vatican pay Italian tax on financial income; Lateran Treaty arts.16-17 tax provisions; no VAT or domestic tax rates; read 2026-11-21)"
+ ],
+ "verify_notes": "Vatican City State is believed to levy no VAT, corporate tax or personal income tax, and Holy See salaries are exempt from Italian tax under Lateran Treaty art.17 (secondary search results only; official text opened does not state rates). Fondo Pensioni contribution rates not found. Nothing quantitative confirmed; keep pack as starter.",
+ "confidence": "low"
+}

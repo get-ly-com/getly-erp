@@ -1,0 +1,315 @@
+{
+  "schema_version": 1,
+  "country": "GA",
+  "name": "Gabon",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "XAF",
+    "languages": [
+      "fr"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1 234,56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Africa/Libreville"
+  },
+  "gaap": {
+    "framework": "SYSCOA (OHADA)",
+    "ifrs_status": null,
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "512",
+      "name": "Banques (bank accounts)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "571",
+      "name": "Caisse (cash in hand)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "411",
+      "name": "Clients (trade receivables)",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "418",
+      "name": "Clients - produits à recevoir",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "445",
+      "name": "Etat - TVA récupérable (input VAT)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "486",
+      "name": "Charges constatées d'avance (prepaid expenses)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "31",
+      "name": "Marchandises (merchandise inventory)",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "21",
+      "name": "Immobilisations corporelles (PPE)",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "28",
+      "name": "Amortissements (accumulated depreciation)",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "401",
+      "name": "Fournisseurs (trade payables)",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "408",
+      "name": "Fournisseurs - factures non parvenues (accrued)",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "421",
+      "name": "Personnel - rémunérations dues (payroll payable)",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "431",
+      "name": "Sécurité sociale (CNSS) payable",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "4457",
+      "name": "Etat - TVA facturée (output VAT)",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "444",
+      "name": "Etat - impôt sur les bénéfices (income tax payable)",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "519",
+      "name": "Concours bancaires courants (short-term bank loans)",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "419",
+      "name": "Clients créditeurs / other current liabilities",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "16",
+      "name": "Emprunts et dettes assimilées (long-term debt)",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "191",
+      "name": "Provisions pour indemnités de fin de carrière",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "101",
+      "name": "Capital social (share capital)",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "11",
+      "name": "Réserves et report à nouveau (reserves & retained earnings)",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "70",
+      "name": "Ventes de marchandises et services (revenue)",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "77",
+      "name": "Produits financiers et gains (other income, interest)",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "60",
+      "name": "Achats et variations de stocks (cost of sales)",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "61",
+      "name": "Services extérieurs (operating expenses)",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "66",
+      "name": "Charges de personnel (salaries)",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "622",
+      "name": "Locations et charges locatives (rent & utilities)",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "676",
+      "name": "Différences de change (FX gains/losses)",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "67",
+      "name": "Frais financiers (finance costs)",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "89",
+      "name": "Impôt sur les bénéfices (income tax expense)",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "TVA",
+      "name": "Taxe sur la valeur ajoutée (VAT)",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 18,
+          "from": "2025-01-01"
+        },
+        {
+          "category": "reduced",
+          "rate": null,
+          "from": null
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": null
+        },
+        {
+          "category": "exempt",
+          "rate": 0,
+          "from": null
+        }
+      ],
+      "registration_threshold": null,
+      "filing_frequency": null,
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "non_resident_services",
+      "rate": null,
+      "note": "Rate unverified"
+    },
+    {
+      "service": "dividends",
+      "rate": null,
+      "note": "Rate unverified"
+    },
+    {
+      "service": "interest",
+      "rate": null,
+      "note": "Rate unverified"
+    }
+  ],
+  "corporate_tax": {
+    "rate": null,
+    "threshold": null,
+    "note": "Standard CIT believed 30%; unverified, confirm with DGI"
+  },
+  "einvoicing": {
+    "mandate": "unknown",
+    "system": null,
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "seller NIF",
+    "buyer NIF for B2B",
+    "VAT rate and amount per line"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "CNSS",
+        "employee_pct": null,
+        "employer_pct": null
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": null
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-08-17",
+      "name": "Independence Day"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Day"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [],
+    "iban": false
+  },
+  "sources": [
+    "https://www.impots.ga",
+    "https://www.cnss.ga"
+  ],
+  "verify_notes": [
+    "VAT standard rate 18% with from-date 2025-01-01 is unverified; confirm current rate and effective date with DGI.",
+    "No reduced VAT rate, zero/exempt categories and registration threshold confirmed; left null.",
+    "Corporate income tax rate left null (believed 30%) pending verification.",
+    "Withholding rates unverified; left null.",
+    "CNSS contribution rates and end-of-service rules not verified; left null.",
+    "E-invoicing mandate status unknown; no system or format recorded.",
+    "Holidays limited to fixed-date ones (1 Jan, 17 Aug, 25 Dec); Easter Monday, Ascension, Whit Monday and Eid/Lunar holidays omitted as lunar.",
+    "Gabon is OHADA/SYSCOA, not IFRS; ifrs_code mapping is approximate. Banking formats and IBAN usage unverified (Gabon uses RIB-style accounts)."
+  ]
+}

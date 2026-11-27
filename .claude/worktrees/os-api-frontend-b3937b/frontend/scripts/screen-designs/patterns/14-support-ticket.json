@@ -1,0 +1,93 @@
+{
+  "id": 14,
+  "slug": "support-ticket",
+  "name": "Support ticket / service request",
+  "references": [
+    {
+      "app": "Intercom",
+      "mobbin_url": "https://mobbin.com/screens/fb119e4e-a4e3-4aa2-a2a2-397271aff8a0?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp",
+      "idea": "Three-pane inbox: saved views with counts, open queue sorted by last activity, details panel with assignee and team"
+    },
+    {
+      "app": "Zendesk",
+      "mobbin_url": "https://mobbin.com/screens/f2e7d89f-72b1-4da1-8820-fd9bd4df3350?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp",
+      "idea": "Queue split into Urgent / Normal priority bands, open-ticket counter tiles (You, Groups) above"
+    },
+    {
+      "app": "Linear",
+      "mobbin_url": "https://mobbin.com/screens/e142df2a-3527-499c-8f81-1b715947ac0c?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp",
+      "idea": "Issues grouped In progress / Todo / Backlog / Done with ID, assignee avatar and due date on one dense row"
+    }
+  ],
+  "triggers": {
+    "nameWords": [
+      "support ticket",
+      "service request",
+      "service requests",
+      "help desk",
+      "helpdesk",
+      "work request",
+      "maintenance request",
+      "job ticket",
+      "service ticket",
+      "tickets"
+    ],
+    "fieldHints": [
+      "priority",
+      "assign(ed|ee)|technician",
+      "category|request type",
+      "requested by|requester"
+    ]
+  },
+  "list": {
+    "view": "board",
+    "groupBy": "status",
+    "sort": "due"
+  },
+  "summary": [
+    {
+      "label": "Open",
+      "calc": "open"
+    },
+    {
+      "label": "Overdue",
+      "calc": "late"
+    },
+    {
+      "label": "SLA breached",
+      "calc": "sla_breached"
+    },
+    {
+      "label": "Solved this month",
+      "calc": "done_month"
+    }
+  ],
+  "detail": {
+    "blocks": [
+      "properties_row",
+      "term_bar",
+      "timeline",
+      "facts",
+      "notes",
+      "photos",
+      "signatures",
+      "history"
+    ]
+  },
+  "form": {
+    "style": "single",
+    "first": "who"
+  },
+  "stages": [
+    "New",
+    "Assigned",
+    "In progress",
+    "Solved"
+  ],
+  "copy": {
+    "primaryVerb": "New ticket",
+    "emptyTitle": "Queue is clear",
+    "emptyLine": "New requests land here, sorted by what is due first.",
+    "nextUp": "Unassigned - pick an owner so the clock starts"
+  }
+}

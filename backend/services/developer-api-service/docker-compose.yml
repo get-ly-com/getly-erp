@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  developer-api-service:
+    build: .
+    ports:
+      - "3002:3002"
+    environment:
+      - NODE_ENV=development
+      - PORT=3002
+      - LOG_LEVEL=debug
+      - SUPABASE_URL=${SUPABASE_URL}
+      - SUPABASE_ANON_KEY=${SUPABASE_ANON_KEY}
+      - SUPABASE_SERVICE_KEY=${SUPABASE_SERVICE_KEY}
+      - WEBHOOK_SECRET=${WEBHOOK_SECRET}
+      - PROVISIONING_SERVICE_URL=http://provisioning-service:3001
+    volumes:
+      - ./src:/app/src
+      - /app/node_modules
+    depends_on:
+      - provisioning-service
+    networks:
+      - getly-network
+    restart: unless-stopped
+
+  provisioning-service:
+    build:
+      context: ../provisioning-service
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=development
+      - PORT=3001
+      - SUPABASE_URL=${SUPABASE_URL}
+      - SUPABASE_SERVICE_KEY=${SUPABASE_SERVICE_KEY}
+      - DEVELOPER_API_URL=http://developer-api-service:3002
+    networks:
+      - getly-network
+    restart: unless-stopped
+
+networks:
+  getly-network:
+    driver: bridge

@@ -1,0 +1,93 @@
+{
+  "id": 12,
+  "slug": "incident",
+  "name": "Incident",
+  "references": [
+    {
+      "app": "incident.io",
+      "mobbin_url": "https://mobbin.com/screens/f874dea4-2433-4c08-97b2-c0b351e9e506?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp",
+      "idea": "Right properties panel: status pill, severity with bars icon, declared at, live duration, lead and reporter"
+    },
+    {
+      "app": "incident.io",
+      "mobbin_url": "https://mobbin.com/screens/f0f12826-61d2-4dd0-a57e-c84f3db62f88?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp",
+      "idea": "Activity timeline with time-stamped events (reported, paused, update) and 'next update expected' line"
+    },
+    {
+      "app": "incident.io",
+      "mobbin_url": "https://mobbin.com/screens/826e987d-8afd-42d9-a562-9d8049b1b596?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp",
+      "idea": "Post-incident tab: follow-ups checklist with 0/1 completed counter above the timeline"
+    }
+  ],
+  "triggers": {
+    "nameWords": [
+      "incident",
+      "incidents",
+      "accident",
+      "accidents",
+      "injury",
+      "injuries",
+      "adverse event",
+      "outage",
+      "breach log"
+    ],
+    "fieldHints": [
+      "severity|seriousness",
+      "injur",
+      "root cause|cause",
+      "reportable|riddor|osha"
+    ]
+  },
+  "list": {
+    "view": "timeline",
+    "groupBy": "severity",
+    "sort": "severity"
+  },
+  "summary": [
+    {
+      "label": "Open incidents",
+      "calc": "open"
+    },
+    {
+      "label": "High severity",
+      "calc": "by_severity_high"
+    },
+    {
+      "label": "This week",
+      "calc": "this_week"
+    },
+    {
+      "label": "Closed this month",
+      "calc": "done_month"
+    }
+  ],
+  "detail": {
+    "blocks": [
+      "properties_row",
+      "stepper",
+      "timeline",
+      "facts",
+      "checklist",
+      "notes",
+      "photos",
+      "signatures",
+      "history"
+    ]
+  },
+  "form": {
+    "style": "sections",
+    "first": "when"
+  },
+  "stages": [
+    "Reported",
+    "Investigating",
+    "Fixed",
+    "Reviewed"
+  ],
+  "copy": {
+    "primaryVerb": "Report incident",
+    "emptyTitle": "No incidents reported",
+    "emptyLine": "Log what happened, how serious it was and who is on it - the timeline builds itself.",
+    "nextUp": "Investigation open - record the cause and the follow-up actions"
+  }
+}

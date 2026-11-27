@@ -1,0 +1,359 @@
+{
+  "schema_version": 1,
+  "country": "ZM",
+  "name": "Zambia",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "ZMW",
+    "languages": [
+      "en"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1,234.56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Africa/Lusaka"
+  },
+  "gaap": {
+    "framework": "IFRS",
+    "ifrs_status": "required",
+    "local_book_needed": false
+  },
+  "coa": [
+    {
+      "code": "1010",
+      "name": "Cash at bank",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1020",
+      "name": "Cash in hand",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1030",
+      "name": "Mobile money wallets",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1100",
+      "name": "Trade debtors",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1150",
+      "name": "Other receivables and prepayments",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1160",
+      "name": "VAT input receivable",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1200",
+      "name": "Inventories",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1300",
+      "name": "Property, plant and equipment at cost",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1390",
+      "name": "Accumulated depreciation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "1400",
+      "name": "Intangible assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2010",
+      "name": "Trade creditors",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2050",
+      "name": "Accrued expenses",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2060",
+      "name": "PAYE payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2065",
+      "name": "NAPSA payable",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2070",
+      "name": "NHIMA payable",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2080",
+      "name": "VAT output payable",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2090",
+      "name": "Withholding tax payable",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2100",
+      "name": "Corporate income tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2200",
+      "name": "Short-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2300",
+      "name": "Long-term loans",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2400",
+      "name": "Provision for leave and end-of-service",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "3100",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3200",
+      "name": "Retained earnings",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4000",
+      "name": "Sales revenue",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4100",
+      "name": "Interest and other income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "5000",
+      "name": "Cost of sales",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6010",
+      "name": "Administrative and other operating expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6100",
+      "name": "Salaries and wages",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6200",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "7100",
+      "name": "Foreign exchange gains and losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "7200",
+      "name": "Finance costs",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8000",
+      "name": "Income tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "VAT",
+      "name": "Value Added Tax",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 16,
+          "from": "2021-01-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "2021-01-01"
+        },
+        {
+          "category": "exempt",
+          "rate": null,
+          "from": "2021-01-01"
+        }
+      ],
+      "registration_threshold": null,
+      "filing_frequency": "monthly",
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "management_and_professional_fees",
+      "rate": 20,
+      "note": "Resident; verify"
+    },
+    {
+      "service": "royalties",
+      "rate": 20,
+      "note": "verify"
+    },
+    {
+      "service": "rent",
+      "rate": 10,
+      "note": "verify"
+    },
+    {
+      "service": "non_resident_services",
+      "rate": 20,
+      "note": "verify"
+    },
+    {
+      "service": "dividends",
+      "rate": 20,
+      "note": "verify"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 30,
+    "threshold": null,
+    "note": "Standard rate; mining and other sector rates differ; verify"
+  },
+  "einvoicing": {
+    "mandate": "unknown",
+    "system": null,
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "seller TPIN",
+    "buyer TPIN for B2B",
+    "VAT amount per line",
+    "sequential invoice number",
+    "invoice date"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "NAPSA",
+        "employee_pct": 5,
+        "employer_pct": 5
+      },
+      {
+        "name": "NHIMA",
+        "employee_pct": 1,
+        "employer_pct": 1
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": "PAYE progressive bands; verify current bands"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-03-08",
+      "name": "Women's Day"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Labour Day"
+    },
+    {
+      "date": "2027-05-25",
+      "name": "Africa Day"
+    },
+    {
+      "date": "2027-07-01",
+      "name": "Heroes Day"
+    },
+    {
+      "date": "2027-07-02",
+      "name": "Unity Day"
+    },
+    {
+      "date": "2027-10-24",
+      "name": "Independence Day"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Day"
+    }
+  ],
+  "banking": {
+    "iban": false,
+    "payment_file_formats": []
+  },
+  "sources": [
+    "https://www.zra.org.zm",
+    "https://www.napsa.co.zm"
+  ],
+  "verify_notes": [
+    "VAT standard rate 16% from 2021-01-01 and registration threshold/filing details not confirmed; exempt rate left null.",
+    "Zambia e-invoicing mandate status unknown; not confirmed as live or planned.",
+    "Withholding rates and corporate tax 30% are from memory; verify against current ZRA schedules.",
+    "PAYE bands not provided; income_tax left as description only.",
+    "NHIMA rates and end-of-service treatment unknown; end_of_service left null.",
+    "Holidays are fixed-date only; Easter, Good Friday, Eid and other lunar/variable dates omitted.",
+    "Chart of accounts is a starter mapping, not an official ZRA or statutory template.",
+    "Banking: IBAN not used in Zambia; payment file formats not confirmed."
+  ]
+}

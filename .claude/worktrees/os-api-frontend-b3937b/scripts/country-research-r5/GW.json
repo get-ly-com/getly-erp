@@ -1,0 +1,55 @@
+{
+ "country": "GW",
+ "taxes": [
+  {
+   "code": "IVA",
+   "kind": "vat",
+   "name": "Imposto sobre o Valor Acrescentado (from January 2025, replacing IGV)",
+   "rates": [
+    {
+     "from": "2025-01-01",
+     "rate": 19,
+     "category": "standard"
+    }
+   ],
+   "filing_frequency": null,
+   "reverse_charge_b2b": null,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": 25,
+  "note": "Contribuicao Industrial 25% (IMF 2025). Minimum tax not confirmed.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "IMF lists PIT top rate 20%; brackets (imposto profissional) not confirmed.",
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "INSS social security",
+    "employee_pct": 8,
+    "employer_pct": 14
+   },
+   {
+    "name": "Work-accident insurance 2-10% by sector (employer)",
+    "employee_pct": null,
+    "employer_pct": null
+   }
+  ]
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": null,
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://www.imf.org/-/media/files/publications/selected-issues-papers/2025/english/sipea2025109.pdf.md (IMF 2025 Selected Issues: VAT 19% launched January 2025, CIT 25%, PIT 20%, social security 14% employer / 8% employee, work accident 2-10%; read 2026-11-21)"
+ ],
+ "verify_notes": "All three headline figures from one opened IMF 2025 paper (not DGCI/INSS directly). Reduced VAT rate (10% in earlier round) not confirmed, removed. VAT threshold, filing frequency, WHT, PIT brackets not found. Fiscal year assumed calendar (from earlier round, not re-confirmed).",
+ "confidence": "high"
+}

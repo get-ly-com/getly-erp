@@ -1,0 +1,142 @@
+{
+  "government_23.defense_security.military_logistics": {
+    "expected_rows": 35,
+    "loaded_rows": 35,
+    "status": "LOADED \u2713"
+  },
+  "government_23.defense_security.defense_technology": {
+    "expected_rows": 35,
+    "status": "READY_FOR_LOAD",
+    "sql_file": "sql_load_01_defense_technology.sql"
+  },
+  "government_23.defense_security.defense_manufacturing": {
+    "expected_rows": 35,
+    "status": "READY_FOR_LOAD",
+    "sql_file": "sql_load_02_defense_manufacturing.sql"
+  },
+  "government_23.defense_security.defense_procurement": {
+    "expected_rows": 35,
+    "status": "READY_FOR_LOAD",
+    "sql_file": "sql_load_03_defense_procurement.sql"
+  },
+  "government_23.defense_security.military_administration": {
+    "expected_rows": 35,
+    "status": "READY_FOR_LOAD",
+    "sql_file": "sql_load_04_military_administration.sql"
+  },
+  "government_23.defense_security.border_security": {
+    "expected_rows": 35,
+    "status": "READY_FOR_LOAD",
+    "sql_file": "sql_load_05_border_security.sql"
+  },
+  "government_23.defense_security.national_security": {
+    "expected_rows": 35,
+    "status": "READY_FOR_LOAD",
+    "sql_file": "sql_load_06_national_security.sql"
+  },
+  "government_23.defense_security.intelligence_services": {
+    "expected_rows": 35,
+    "status": "READY_FOR_LOAD",
+    "sql_file": "sql_load_07_intelligence_services.sql"
+  },
+  "government_23.defense_security.aerospace_defense": {
+    "expected_rows": 35,
+    "status": "READY_FOR_LOAD",
+    "sql_file": "sql_load_08_aerospace_defense.sql"
+  },
+  "government_23.government.central_government": {
+    "expected_rows": 40,
+    "status": "READY_FOR_LOAD",
+    "sql_file": "sql_load_09_central_government.sql"
+  },
+  "government_23.government.regional_government": {
+    "expected_rows": 39,
+    "status": "READY_FOR_LOAD",
+    "sql_file": "sql_load_10_regional_government.sql"
+  },
+  "government_23.government.municipal_government": {
+    "expected_rows": 32,
+    "status": "READY_FOR_LOAD",
+    "sql_file": "sql_load_11_municipal_government.sql"
+  },
+  "government_23.government.local_administration": {
+    "expected_rows": 40,
+    "status": "READY_FOR_LOAD",
+    "sql_file": "sql_load_12_local_administration.sql"
+  },
+  "government_23.government.government_agencies": {
+    "expected_rows": 39,
+    "status": "READY_FOR_LOAD",
+    "sql_file": "sql_load_13_government_agencies.sql"
+  },
+  "government_23.government.public_authorities": {
+    "expected_rows": 35,
+    "status": "READY_FOR_LOAD",
+    "sql_file": "sql_load_14_public_authorities.sql"
+  },
+  "government_23.government.regulatory_authorities": {
+    "expected_rows": 39,
+    "status": "READY_FOR_LOAD",
+    "sql_file": "sql_load_15_regulatory_authorities.sql"
+  },
+  "government_23.government.tax_authorities": {
+    "expected_rows": 40,
+    "status": "READY_FOR_LOAD",
+    "sql_file": "sql_load_16_tax_authorities.sql"
+  },
+  "government_23.government.customs_authorities": {
+    "expected_rows": 36,
+    "status": "READY_FOR_LOAD",
+    "sql_file": "sql_load_17_customs_authorities.sql"
+  },
+  "government_23.international_organizations.multilateral_institutions": {
+    "expected_rows": 39,
+    "status": "READY_FOR_LOAD",
+    "sql_file": "sql_load_18_multilateral_institutions.sql"
+  },
+  "government_23.international_organizations.international_aid_agencies": {
+    "expected_rows": 37,
+    "status": "READY_FOR_LOAD",
+    "sql_file": "sql_load_19_international_aid_agencies.sql"
+  },
+  "government_23.international_organizations.regional_development_organizations": {
+    "expected_rows": 40,
+    "status": "READY_FOR_LOAD",
+    "sql_file": "sql_load_20_regional_development_organizations.sql"
+  },
+  "government_23.public_services.public_transportation": {
+    "expected_rows": 35,
+    "status": "READY_FOR_LOAD",
+    "sql_file": "sql_load_21_public_transportation.sql"
+  },
+  "government_23.public_services.public_utilities": {
+    "expected_rows": 46,
+    "status": "READY_FOR_LOAD",
+    "sql_file": "sql_load_22_public_utilities.sql"
+  },
+  "government_23.public_services.public_healthcare": {
+    "expected_rows": 37,
+    "status": "READY_FOR_LOAD",
+    "sql_file": "sql_load_23_public_healthcare.sql"
+  },
+  "government_23.public_services.public_education": {
+    "expected_rows": 38,
+    "status": "READY_FOR_LOAD",
+    "sql_file": "sql_load_24_public_education.sql"
+  },
+  "government_23.public_services.social_welfare": {
+    "expected_rows": 41,
+    "status": "READY_FOR_LOAD",
+    "sql_file": "sql_load_25_social_welfare.sql"
+  },
+  "government_23.public_services.civil_services": {
+    "expected_rows": 35,
+    "status": "READY_FOR_LOAD",
+    "sql_file": "sql_load_26_civil_services.sql"
+  },
+  "government_23.public_services.emergency_services": {
+    "expected_rows": 36,
+    "status": "READY_FOR_LOAD",
+    "sql_file": "sql_load_27_emergency_services.sql"
+  }
+}

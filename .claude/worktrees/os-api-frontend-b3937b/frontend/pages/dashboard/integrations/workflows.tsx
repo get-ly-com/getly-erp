@@ -1,0 +1,191 @@
+import { FormEvent, useCallback, useEffect, useState } from 'react';
+import AppShell from '@/components/AppShell';
+import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
+import IntegrationsNav, { IntegrationsLoading, dateTime } from '@/components/IntegrationsNav';
+import { toast } from '@/components/Toast';
+import { rpc } from '@/lib/db';
+import useSubmit from '@/lib/useSubmit';
+import { confirmDialog } from '@/components/ConfirmDialog';
+
+// Workflows: "when this happens, and these hold, do this". Runs in the database on every event; rules only.
+
+type Cond = { field: string; op: string; value: string };
+type Action = { type: 'notify'; roles: string[]; users: string[]; title: string; body: string; link: string } | { type: 'webhook'; url: string };
+type Workflow = { id: string; name: string; event_type: string; conditions: Cond[]; actions: Action[]; is_active: boolean; runs: number; last_run_at: string | null; has_secret: boolean; failed: number };
+type Overview = { workflows: Workflow[]; runs: { workflow: string; outcome: string; detail: any; at: string }[]; events: Record<string, string[]>; people: { id: string; role: string; email: string }[] };
+type Draft = { id: string | null; name: string; event_type: string; conditions: Cond[]; actions: Action[]; is_active: boolean; webhook_secret: string; has_secret: boolean };
+
+const EVENT_LABEL: Record<string, string> = {
+  'invoice.created': 'An invoice is created', 'invoice.sent': 'An invoice is sent', 'invoice.void': 'An invoice is voided',
+  'payment.received': 'A customer payment comes in', 'payment.made': 'A supplier is paid', 'payment.voided': 'A payment is voided',
+  'bill.created': 'A bill is entered', 'bill.open': 'A bill is approved', 'bill.void': 'A bill is voided',
+  'po.draft': 'A purchase order is drafted', 'po.pending': 'A purchase order waits for approval', 'po.approved': 'A purchase order is approved',
+  'po.rejected': 'A purchase order is rejected', 'po.billed': 'A purchase order is billed',
+  'quote.draft': 'A quote is drafted', 'quote.sent': 'A quote is sent', 'quote.accepted': 'A quote is accepted', 'quote.declined': 'A quote is declined',
+  'request.draft': 'A purchase request is drafted', 'request.pending': 'A purchase request waits for approval', 'request.approved': 'A purchase request is approved',
+  'request.rejected': 'A purchase request is rejected', 'request.cancelled': 'A purchase request is cancelled',
+  'job.completed': 'A field job is completed', 'job.invoiced': 'A field job is invoiced', 'stock.low': 'Stock runs low'
+};
+const OPS: [string, string][] = [['equals', 'is'], ['not_equals', 'is not'], ['contains', 'contains'], ['greater_than', 'is more than'], ['less_than', 'is less than'], ['is_set', 'is filled in'], ['is_empty', 'is empty']];
+const ROLES = ['owner', 'admin', 'accountant', 'member', 'viewer'];
+const NEW: Draft = { id: null, name: '', event_type: 'invoice.created', conditions: [], actions: [{ type: 'notify', roles: ['owner'], users: [], title: '', body: '', link: '' }], is_active: true, webhook_secret: '', has_secret: false };
+const nice = (k: string) => k.replace(/_/g, ' ');
+
+export default function WorkflowsPage() {
+  return <AppShell><Workflows /></AppShell>;
+}
+
+function Workflows() {
+  const [data, setData] = useState<Overview | null>(null);
+  const [error, setError] = useState('');
+  const [draft, setDraft] = useState<Draft | null>(null);
+  const { busy, run } = useSubmit();
+
+  const load = useCallback(async () => {
+    try { setData(await rpc<Overview>('core', 'workflows_overview')); setError(''); } catch (e: any) { setError(e.message); }
+  }, []);
+  useEffect(() => { load(); }, [load]);
+
+  const save = (event: FormEvent) => {
+    event.preventDefault();
+    if (!draft) return;
+    return run(async () => {
+      try {
+        const { id, has_secret, ...rest } = draft;
+        await rpc('core', 'workflow_save', { p_id: id, p_data: { ...rest, name: rest.name || EVENT_LABEL[rest.event_type] || rest.event_type } });
+        toast.success('Workflow saved');
+        setDraft(null);
+        await load();
+      } catch (e: any) { setError(e.message); }
+    });
+  };
+  const toggle = (w: Workflow) => run(async () => {
+    try { await rpc('core', 'workflow_save', { p_id: w.id, p_data: { ...w, is_active: !w.is_active } }); await load(); } catch (e: any) { setError(e.message); }
+  });
+  const remove = (w: Workflow) => run(async () => {
+    if (!(await confirmDialog(`Delete the workflow “${w.name}”?`))) return;
+    try { await rpc('core', 'workflow_delete', { p_id: w.id }); toast.success('Workflow deleted'); await load(); } catch (e: any) { setError(e.message); }
+  });
+
+  if (!data) return <div className="stack"><IntegrationsNav />{error ? <ErrorNotice message={error} onRetry={load} /> : <IntegrationsLoading />}</div>;
+
+  const events = Array.from(new Set([...Object.keys(EVENT_LABEL), ...Object.keys(data.events)])).sort((a, b) => (EVENT_LABEL[a] || a).localeCompare(EVENT_LABEL[b] || b));
+  const fields = draft ? Array.from(new Set(['amount', ...(data.events[draft.event_type] || [])])) : [];
+  const setCond = (i: number, c: Partial<Cond>) => draft && setDraft({ ...draft, conditions: draft.conditions.map((x, n) => (n === i ? { ...x, ...c } : x)) });
+  const setAct = (i: number, a: any) => draft && setDraft({ ...draft, actions: draft.actions.map((x, n) => (n === i ? { ...x, ...a } : x)) as Action[] });
+
+  return (
+    <div className="stack">
+      <IntegrationsNav />
+      <div className="page-head">
+        <div><h1>Workflows</h1><p className="muted">When something happens in Get-ly, tell the right people or send it to another app. Runs the moment it happens.</p></div>
+        {!draft && <button type="button" className="primary" onClick={() => setDraft(NEW)}>New workflow</button>}
+      </div>
+      <ErrorNotice message={error} />
+
+      {draft && (
+        <form className="card stack" onSubmit={save}>
+          <label>Name<input value={draft.name} maxLength={120} placeholder={EVENT_LABEL[draft.event_type]} onChange={(e) => setDraft({ ...draft, name: e.target.value })} /></label>
+          <label><strong>When</strong>
+            <select value={draft.event_type} onChange={(e) => setDraft({ ...draft, event_type: e.target.value, conditions: [] })}>
+              {events.map((e) => <option key={e} value={e}>{EVENT_LABEL[e] || e}</option>)}
+            </select>
+          </label>
+
+          <div className="stack">
+            <strong>Only if</strong>
+            {draft.conditions.length === 0 && <p className="muted small" style={{ margin: 0 }}>Every time. Add a condition to narrow it down.</p>}
+            {draft.conditions.map((c, i) => (
+              <div key={i} style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+                <select aria-label="Field" value={c.field} onChange={(e) => setCond(i, { field: e.target.value })}>
+                  <option value="">Choose…</option>
+                  {fields.map((f) => <option key={f} value={f}>{nice(f)}</option>)}
+                </select>
+                <select aria-label="Test" value={c.op} onChange={(e) => setCond(i, { op: e.target.value })}>{OPS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
+                {!['is_set', 'is_empty'].includes(c.op) && <input aria-label="Value" value={c.value} onChange={(e) => setCond(i, { value: e.target.value })} style={{ maxWidth: 200 }} />}
+                <button type="button" className="ghost small" onClick={() => setDraft({ ...draft, conditions: draft.conditions.filter((_, n) => n !== i) })}>Remove</button>
+              </div>
+            ))}
+            {draft.conditions.length < 10 && <div><button type="button" className="ghost small" onClick={() => setDraft({ ...draft, conditions: [...draft.conditions, { field: fields[0] || '', op: 'equals', value: '' }] })}>Add a condition</button></div>}
+          </div>
+
+          <div className="stack">
+            <strong>Then</strong>
+            {draft.actions.map((a, i) => (
+              <div key={i} className="card stack" style={{ padding: 12 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                  <select aria-label="Action" value={a.type} onChange={(e) => setAct(i, e.target.value === 'webhook' ? { type: 'webhook', url: '' } : { type: 'notify', roles: ['owner'], users: [], title: '', body: '', link: '' })}>
+                    <option value="notify">Notify people in Get-ly</option>
+                    <option value="webhook">Send to another app (webhook)</option>
+                  </select>
+                  {draft.actions.length > 1 && <button type="button" className="ghost small" onClick={() => setDraft({ ...draft, actions: draft.actions.filter((_, n) => n !== i) })}>Remove</button>}
+                </div>
+                {a.type === 'notify' ? (
+                  <>
+                    <fieldset style={{ border: 0, padding: 0, margin: 0 }}><legend className="small">Who</legend>
+                      <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+                        {ROLES.map((r) => <label key={r} className="check"><input type="checkbox" checked={a.roles.includes(r)} onChange={(e) => setAct(i, { roles: e.target.checked ? [...a.roles, r] : a.roles.filter((x) => x !== r) })} /> Every {r}</label>)}
+                      </div>
+                      <select multiple aria-label="Or these people" value={a.users} onChange={(e) => setAct(i, { users: Array.from(e.target.selectedOptions).map((o) => o.value) })} style={{ marginTop: 6, minHeight: 70 }}>
+                        {data.people.map((p) => <option key={p.id} value={p.id}>{p.email} ({p.role})</option>)}
+                      </select>
+                    </fieldset>
+                    <label>Title<input required value={a.title} maxLength={200} placeholder="Invoice {{number}} is over 10,000" onChange={(e) => setAct(i, { title: e.target.value })} /></label>
+                    <label>Message (optional)<input value={a.body} maxLength={500} onChange={(e) => setAct(i, { body: e.target.value })} /></label>
+                    <p className="muted small" style={{ margin: 0 }}>Put a field in double braces to fill it in: {fields.slice(0, 6).map((f) => `{{${f}}}`).join(' ')}</p>
+                  </>
+                ) : (
+                  <>
+                    <label>Address<input required type="url" value={a.url} placeholder="https://hooks.example.com/getly" onChange={(e) => setAct(i, { url: e.target.value })} /></label>
+                    <label>Signing secret {draft.has_secret ? '(saved; type a new one to change it)' : '(optional, 16+ characters)'}
+                      <input type="password" autoComplete="new-password" value={draft.webhook_secret} onChange={(e) => setDraft({ ...draft, webhook_secret: e.target.value })} /></label>
+                    <p className="muted small" style={{ margin: 0 }}>Get-ly sends JSON with an X-Getly-Signature header: sha256= and the HMAC-SHA256 of the body with this secret.</p>
+                  </>
+                )}
+              </div>
+            ))}
+            {draft.actions.length < 5 && <div><button type="button" className="ghost small" onClick={() => setDraft({ ...draft, actions: [...draft.actions, { type: 'notify', roles: ['owner'], users: [], title: '', body: '', link: '' }] })}>Add an action</button></div>}
+          </div>
+
+          <label className="check"><input type="checkbox" checked={draft.is_active} onChange={(e) => setDraft({ ...draft, is_active: e.target.checked })} /> On</label>
+          <div className="row-actions">
+            <button type="submit" className="primary" disabled={busy}>{busy ? 'Saving…' : 'Save workflow'}</button>
+            <button type="button" className="ghost" onClick={() => setDraft(null)}>Cancel</button>
+          </div>
+        </form>
+      )}
+
+      <div className="card table-wrap">
+        {data.workflows.length === 0 ? <EmptyState compact title="No workflows yet" line="For example: when a quote is accepted, tell every admin." action={{ label: 'New workflow', onClick: () => setDraft(NEW) }} /> : (
+          <table>
+            <thead><tr><th>Workflow</th><th>When</th><th className="num">Runs</th><th>Last run</th><th /></tr></thead>
+            <tbody>{data.workflows.map((w) => (
+              <tr key={w.id}>
+                <td>{w.name}{!w.is_active && <span className="badge void" style={{ marginLeft: 6 }}>Off</span>}{w.failed > 0 && <div className="error small">{w.failed} failed this week</div>}</td>
+                <td className="small">{EVENT_LABEL[w.event_type] || w.event_type}{w.conditions.length ? ` · ${w.conditions.length} condition${w.conditions.length > 1 ? 's' : ''}` : ''}</td>
+                <td className="num">{w.runs}</td>
+                <td className="small">{w.last_run_at ? dateTime(w.last_run_at) : '—'}</td>
+                <td className="num" style={{ whiteSpace: 'nowrap' }}>
+                  <button type="button" className="ghost small" onClick={() => setDraft({ ...w, webhook_secret: '', actions: w.actions.map((a: any) => (a.type === 'notify' ? { roles: [], users: [], body: '', link: '', ...a } : a)) })}>Edit</button>
+                  <button type="button" className="ghost small" disabled={busy} onClick={() => toggle(w)}>{w.is_active ? 'Turn off' : 'Turn on'}</button>
+                  <button type="button" className="ghost small" disabled={busy} onClick={() => remove(w)}>Delete</button>
+                </td>
+              </tr>
+            ))}</tbody>
+          </table>
+        )}
+      </div>
+
+      {data.runs.length > 0 && (
+        <div className="card">
+          <h2>Recent runs</h2>
+          <ul className="small">{data.runs.map((r, i) => (
+            <li key={i}>{dateTime(r.at)} · {r.workflow}: {r.outcome === 'failed' ? <span className="error">failed, {r.detail?.error}</span>
+              : (r.detail?.actions || []).map((a: any) => (a.type === 'notify' ? `notified ${a.people}` : `sent to ${a.url}`)).join(', ')}</li>
+          ))}</ul>
+        </div>
+      )}
+    </div>
+  );
+}

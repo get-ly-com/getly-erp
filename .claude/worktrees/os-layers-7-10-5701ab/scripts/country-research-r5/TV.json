@@ -1,0 +1,47 @@
+{
+ "country": "TV",
+ "taxes": [
+  {
+   "code": "TCT",
+   "kind": "gst",
+   "name": "Tuvalu Consumption Tax",
+   "rates": [
+    {
+     "from": null,
+     "rate": 7,
+     "category": "standard"
+    }
+   ],
+   "filing_frequency": "quarterly",
+   "reverse_charge_b2b": null,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": null,
+  "note": "Guides cite 30% (residents) / up to 40% (non-residents); not confirmed from any opened official or Big4 source.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": null,
+  "end_of_service": null,
+  "social_security": []
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": null,
+ "sources": [
+  "https://www.imf.org/-/media/files/publications/dp/2022/english/fftrmpicea.pdf.md (IMF 2022 Pacific tax paper: Tuvalu VAT/consumption tax rate 7.0%; read 2026-11-21)",
+  "https://tuvalu.tradeportal.org/media/ConsumptionTaxRegulations2009_1.pdf (Consumption Tax Regulation 2009: original rate 3%, superseded; read 2026-11-21)",
+  "https://www.imf.org/-/media/files/publications/cr/2025/english/1tuvea2025001-source-pdf.pdf.md (IMF 2025 Article IV: TCT late-filing penalty July 2024; no rates given; read 2026-11-21)",
+  "https://pacliirms.paclii.org/tv/legis/consol_act_2022/cta2602228.pdf (Consumption Tax Act - 403 this session; quarterly periods per earlier round)"
+ ],
+ "verify_notes": "Consumption tax 7% supported by IMF 2022 paper only (statute allows 3-10% by regulation; 2009 regulation set 3%); no 2025-2026 rate source. CIT, PIT, TNPF rates (guides: 10% employer/13% employee, conflicting) not confirmed; PacLII blocked (403), no PwC/Deloitte coverage. Quarterly filing from earlier round's reading of the Act, not re-opened.",
+ "confidence": "low"
+}

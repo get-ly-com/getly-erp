@@ -1,0 +1,40 @@
+{
+ "country": "GL",
+ "taxes": [],
+ "corporate_tax": {
+  "rate": 25,
+  "note": "25% from 1 Jan 2020; 6% surcharge on under-prepaid tax (effective 26.5%), oil/mineral licensees generally exempt. Greenland has no VAT.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "A-tax withheld at source (rates not re-checked). Employee pension contribution 11% from 2025 for fully liable persons.",
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "Labour market contribution (employer; 2.1% for 2025 income year, 1.1% otherwise)",
+    "employee_pct": 0,
+    "employer_pct": 1.1
+   },
+   {
+    "name": "Mandatory pension (employee)",
+    "employee_pct": 11,
+    "employer_pct": 0
+   }
+  ]
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://taxsummaries.pwc.com/greenland/corporate/taxes-on-corporate-income (CIT 25%, surcharge; checked 2026-11-18)",
+  "https://taxsummaries.pwc.com/greenland/individual/other-taxes (no VAT, employer 1.1%/2.1% for 2025, employee pension 11% from 2025, no employee SS; checked 2026-11-18)"
+ ],
+ "verify_notes": "Confirmed (PwC): no VAT, CIT 25%, employer contribution, employee pension 11%. 2026 employer rate 1.1% vs 2.1% ambiguous on page. A-tax rates and WHT not researched.",
+ "confidence": "high"
+}

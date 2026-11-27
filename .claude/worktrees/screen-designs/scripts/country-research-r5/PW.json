@@ -1,0 +1,58 @@
+{
+ "country": "PW",
+ "taxes": [
+  {
+   "code": "PGST",
+   "kind": "gst",
+   "name": "Palau Goods and Services Tax",
+   "rates": [
+    {
+     "from": "2023-01-01",
+     "rate": 10,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "zero"
+    }
+   ],
+   "filing_frequency": "monthly (inferred: first return for January 2023 due March 2023)",
+   "reverse_charge_b2b": null,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": 12,
+  "note": "Business Profits Tax 12% for PGST-registered businesses and financial institutions (tax reform launched 2023-01-01). Medium-sized businesses stay under Business Gross Revenue Tax; small businesses pay an annual fee.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "Wages and salaries tax: USD 0-8,000 at 8%, 8,000-40,000 at 10%, above 40,000 at 12% (per 2021 reform). Palauans earning under USD 15,000 get a full refund; USD 15,000-30,000 get a flat USD 480 refund.",
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "Republic of Palau Social Security (RoPSSA)",
+    "employee_pct": 7,
+    "employer_pct": 7
+   }
+  ]
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://www.palaugov.pw/executive-branch/ministries/finance/brt/pgst-after-reg/ (official BRT: PGST at 10% or 0%, compulsory registration from 2023-01-01, first return January 2023, BPT return with Dec 31 stocktake; read 2026-11-21)",
+  "https://pitiviti.org/storage/dm/2026/05/palau-review-2025-20260501234627571.pdf (Palau Economic Review 2025, Jan 2026, GSUSA/EconMAP for Ministry of Finance: PGST 10%, BPT 12%, wage tax 8/10/12%, RoPSSA rate raised 6->7% in 2017, 7->9% reform not enacted; read 2026-11-21)",
+  "https://islandtimes.org/palau-social-security-reform-model-projects-long-term-funding-pressures/ (Island Times 2026-05-29: employee and employer contributions each 7%; read 2026-11-21)",
+  "https://islandtimes.org/retirement-age-to-gradually-rise-to-65-social-security-contributions-to-increase/ (Island Times 2025-07-18: proposed rise 7%->8% from 2025-10-01, proposal only; read 2026-11-21)"
+ ],
+ "verify_notes": "PGST 10% official. BPT 12% and wage tax bands from Jan 2026 Economic Review. RoPSSA 7%/7%: the proposed 8% (FY2026 budget) is not confirmed enacted and the Jan 2026 review says reform was not enacted; May 2026 article still shows 7% each. PGST registration threshold not found (null). Filing frequency monthly is inferred. Health Care Fund (reported 2.5% employer + 2.5% employee) seen only in search snippets, not opened, so not included. Fiscal year 01-01 inferred from the Dec 31 BPT stocktake; government year is 10-01. No withholding regime researched; no e-invoicing found.",
+ "confidence": "high"
+}

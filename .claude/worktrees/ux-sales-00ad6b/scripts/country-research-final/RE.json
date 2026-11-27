@@ -1,0 +1,50 @@
+{
+  "country": "Réunion",
+  "country_code": "RE",
+  "confidence": "medium",
+  "last_updated": "2026-11-16",
+  "sources": [
+    "French tax authority (impots.gouv.fr)",
+    "Rivermate",
+    "VAT Update reports",
+    "French overseas VAT guidelines"
+  ],
+  "VAT": {
+    "standard_rate": "8.5%",
+    "reduced_rates": "2.1%, 1.75%, 1.05%",
+    "note": "Réunion as French overseas department has separate overseas VAT regime from metropolitan France (20%)"
+  },
+  "CIT": {
+    "headline_rate": "25%",
+    "note": "Réunion follows French corporate tax framework; confirm with French tax authority for overseas department variations"
+  },
+  "Payroll": {
+    "employer_contribution": "Likely follows French rates; 42-45% typical",
+    "employee_contribution": "Likely follows French rates; 7-10% typical",
+    "note": "Verify with French tax authority for overseas-specific rates"
+  },
+  "Withholding": {
+    "status": "Likely follows French withholding rules",
+    "note": "Verify with French tax authority (impots.gouv.fr)"
+  },
+  "E_invoicing": {
+    "status": "B2B transactions in scope (within Reunion and with mainland France)",
+    "implementation_date": "September 1, 2026 (large businesses)",
+    "SME_timeline": "2027 (timeline varies; check impots.gouv.fr)",
+    "reporting": "B2C transactions generally e-reported rather than e-invoiced",
+    "note": "Classification varies (e-invoicing vs. e-reporting); confirm with French tax authority"
+  },
+  "Threshold": {
+    "VAT_registration_threshold": "EUR 15,000 (estimated, follows French resident rules)",
+    "note": "Verify with French tax authority for overseas department specifics"
+  },
+  "Reverse_charge": {
+    "status": "Not specified in available sources",
+    "note": "Likely follows French rules; verify with impots.gouv.fr"
+  },
+  "Filing_frequency": {
+    "CIT_return": "Likely 5 months after tax year end (French standard)",
+    "VAT": "Monthly or quarterly (likely varies by turnover)",
+    "e_reporting": "From September 1, 2026"
+  }
+}

@@ -1,0 +1,327 @@
+{
+  "schema_version": 1,
+  "country": "GQ",
+  "name": "Equatorial Guinea",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "XAF",
+    "languages": [
+      "es",
+      "fr",
+      "pt"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1 234,56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Africa/Malabo"
+  },
+  "gaap": {
+    "framework": "OHADA (Uniform Act on Accounting; SYSCOHADA)",
+    "ifrs_status": "not_permitted",
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "5010",
+      "name": "Cash at bank - XAF",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "5710",
+      "name": "Cash in hand",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "4110",
+      "name": "Trade receivables - clients",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "4090",
+      "name": "Other receivables",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "4450",
+      "name": "VAT recoverable (input VAT)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "3100",
+      "name": "Inventories - merchandise",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "2100",
+      "name": "Property, plant and equipment",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "2800",
+      "name": "Accumulated depreciation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2100-INT",
+      "name": "Intangible assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "4010",
+      "name": "Trade payables - suppliers",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "4280",
+      "name": "Accrued liabilities",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "4210",
+      "name": "Payroll payable (salaries due)",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "4370",
+      "name": "Social security payable (CNSS)",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "4450-OUT",
+      "name": "VAT collected (output VAT)",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "4490",
+      "name": "Corporate income tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "5210",
+      "name": "Short-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "4380",
+      "name": "Other current liabilities",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "1610",
+      "name": "Long-term bank debt",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "1420",
+      "name": "Provision for end-of-service indemnities",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "1010",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "1190",
+      "name": "Retained earnings and reserves",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "7010",
+      "name": "Sales of goods and services",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "7710",
+      "name": "Interest and other financial income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "6010",
+      "name": "Cost of goods sold",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6110",
+      "name": "Staff costs - salaries",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6310",
+      "name": "Rent and leasing",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "6250",
+      "name": "Utilities (water, electricity)",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "6610",
+      "name": "Other operating expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6660",
+      "name": "Interest and bank charges",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "6780",
+      "name": "Foreign exchange losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "8700",
+      "name": "Corporate income tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "IVA",
+      "name": "Impuesto sobre el Valor Añadido (VAT)",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 15,
+          "from": null
+        },
+        {
+          "category": "reduced",
+          "rate": null,
+          "from": null
+        },
+        {
+          "category": "zero",
+          "rate": null,
+          "from": null
+        },
+        {
+          "category": "exempt",
+          "rate": null,
+          "from": null
+        }
+      ],
+      "registration_threshold": null,
+      "filing_frequency": null,
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "non_resident_services",
+      "rate": null,
+      "note": "Unverified; rate and existence to confirm"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 35,
+    "threshold": null,
+    "note": "Rate believed 35% for companies; unverified. Confirm current rate and any minimum tax."
+  },
+  "einvoicing": {
+    "mandate": "unknown",
+    "system": null,
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "seller NIF",
+    "invoice number and date",
+    "buyer identification",
+    "tax amount per line (to verify)"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "CNSS (Caja Nacional de Seguridad Social)",
+        "employer_pct": null,
+        "employee_pct": null
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": null
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Labour Day"
+    },
+    {
+      "date": "2027-08-03",
+      "name": "Armed Forces Day"
+    },
+    {
+      "date": "2027-08-15",
+      "name": "Assumption of Mary"
+    },
+    {
+      "date": "2027-10-12",
+      "name": "Hispanic Day / Día de la Hispanidad"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Day"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [],
+    "iban": false
+  },
+  "sources": [
+    "https://www.ohada.org",
+    "https://www.impuestos.gq",
+    "https://www.gob.gq"
+  ],
+  "verify_notes": [
+    "VAT standard rate 15% and effective date unverified; reduced/zero/exempt rates left null.",
+    "Corporate income tax rate (35%) unverified; confirm current rate and minimum tax.",
+    "Registration threshold, filing frequency and reverse-charge rules unknown.",
+    "CNSS contribution rates and end-of-service rules unknown; left null.",
+    "Withholding tax on non-resident services: existence and rate unverified.",
+    "E-invoicing mandate status unknown.",
+    "Holidays: 2027 fixed-date list is from general knowledge; Equatorial Guinea-specific dates (e.g. Armed Forces Day, Hispanic Day) need official confirmation. Lunar holidays (Easter, Eid, etc.) omitted.",
+    "COA codes follow OHADA-style numbering as a starter; local chart codes not verified against official Plan General de Contabilidad."
+  ]
+}

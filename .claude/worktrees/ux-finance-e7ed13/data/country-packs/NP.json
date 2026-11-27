@@ -1,0 +1,342 @@
+{
+  "schema_version": 1,
+  "country": "NP",
+  "name": "Nepal",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "NPR",
+    "languages": [
+      "ne",
+      "en"
+    ],
+    "date_format": "YYYY-MM-DD",
+    "number_format": "1,23,45,678.00",
+    "fiscal_year_start": "07-16",
+    "week_start": "sunday",
+    "timezone": "Asia/Kathmandu"
+  },
+  "gaap": {
+    "framework": "Nepal Financial Reporting Standards (NFRS)",
+    "ifrs_status": "required",
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "1001",
+      "name": "Cash in hand",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1010",
+      "name": "Bank accounts (NPR)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1020",
+      "name": "Bank accounts (foreign currency)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1100",
+      "name": "Trade receivables",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1150",
+      "name": "Other receivables and staff advances",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1160",
+      "name": "Prepayments",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1170",
+      "name": "VAT input credit receivable",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1200",
+      "name": "Inventory",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1500",
+      "name": "Property, plant and equipment (cost)",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1590",
+      "name": "Accumulated depreciation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "1600",
+      "name": "Intangible assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2000",
+      "name": "Trade payables",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2100",
+      "name": "Accrued expenses",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2150",
+      "name": "Salary payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2160",
+      "name": "Social security payable (SSF/CIT)",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2200",
+      "name": "VAT output payable",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2210",
+      "name": "TDS payable",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2300",
+      "name": "Income tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2400",
+      "name": "Short-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2500",
+      "name": "Long-term loans",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2600",
+      "name": "Provision for gratuity and leave encashment",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "3100",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3200",
+      "name": "Retained earnings and reserves",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4000",
+      "name": "Sales revenue",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4100",
+      "name": "Interest and other income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "5000",
+      "name": "Cost of goods sold",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6000",
+      "name": "Administrative and general expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6100",
+      "name": "Salaries and wages",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6200",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "7100",
+      "name": "Foreign exchange gains and losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "7200",
+      "name": "Finance costs (interest)",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8000",
+      "name": "Income tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "VAT",
+      "name": "Value Added Tax",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 13,
+          "from": "2014-07-17"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "2014-07-17"
+        },
+        {
+          "category": "exempt",
+          "rate": 0,
+          "from": "2014-07-17"
+        }
+      ],
+      "registration_threshold": 5000000,
+      "filing_frequency": "monthly",
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "Contract/service payments (TDS, company)",
+      "rate": 15,
+      "note": "Verify; rate varies by payee type and service"
+    },
+    {
+      "service": "Interest payments",
+      "rate": 5,
+      "note": "Verify; resident vs non-resident differ"
+    },
+    {
+      "service": "Dividends",
+      "rate": 5,
+      "note": "Verify current rate"
+    },
+    {
+      "service": "Rent",
+      "rate": 10,
+      "note": "Verify; applies to entities (individual rules differ)"
+    },
+    {
+      "service": "Non-resident payments",
+      "rate": null,
+      "note": "Unknown; verify"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 25,
+    "threshold": null,
+    "note": "Standard rate for companies; banks, insurers, hydropower and other sectors differ. Verify."
+  },
+  "einvoicing": {
+    "mandate": "unknown",
+    "system": null,
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "Seller name, address and PAN/VAT number",
+    "Buyer PAN/VAT number for B2B",
+    "Sequential invoice number",
+    "Invoice date (BS and/or AD)",
+    "Description, quantity, unit price",
+    "Taxable value and VAT amount"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "Social Security Fund (SSF)",
+        "employer_pct": 20,
+        "employee_pct": 11
+      }
+    ],
+    "end_of_service": "Gratuity and leave encashment per Labour Act 2074; verify",
+    "income_tax": "Progressive individual rates; verify slabs"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-14",
+      "name": "Maghe Sankranti"
+    },
+    {
+      "date": "2027-02-18",
+      "name": "Democracy Day (Prajatantra Diwas)"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Labour Day"
+    },
+    {
+      "date": "2027-05-29",
+      "name": "Republic Day (Gananta Diwas)"
+    }
+  ],
+  "banking": {
+    "iban": false,
+    "payment_file_formats": [
+      "Bank-specific bulk upload (verify)"
+    ]
+  },
+  "sources": [
+    "https://ird.gov.np",
+    "https://www.lawcommission.gov.np"
+  ],
+  "verify_notes": [
+    "Standard VAT 13% since 2014-07-17 assumed unchanged; confirm current rate and any reduced/zero categories (none populated).",
+    "VAT registration threshold NPR 5,000,000 and filing frequency unverified.",
+    "Nepal fiscal year (Shrawan 1 to Ashad end) is approx. 07-17 to 07-16; exact AD dates vary yearly. Not a fixed MM-DD.",
+    "2027 holidays listed are assumed fixed or BS-based; AD dates vary by year and are unverified. Lunar festivals (Dashain, Tihar, Holi, Buddha Jayanti, Eid) omitted.",
+    "Corporate tax 25%, WHT rates, SSF rates and gratuity rules unverified.",
+    "E-invoicing mandate status unknown; no system or format populated.",
+    "Bank IBAN usage and payment file formats unverified.",
+    "Chart of accounts is a starter mapping, not an official statutory chart; codes are illustrative."
+  ]
+}

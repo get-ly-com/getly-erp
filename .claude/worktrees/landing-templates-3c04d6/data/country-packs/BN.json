@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "country": "BN",
+  "name": "Brunei",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "BND",
+    "languages": [
+      "ms",
+      "en"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1,234.56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Asia/Brunei"
+  },
+  "gaap": {
+    "framework": "IFRS_SME",
+    "ifrs_status": null,
+    "local_book_needed": null
+  },
+  "coa": [
+    {
+      "code": "1100",
+      "name": "Cash at bank - BND",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1110",
+      "name": "Cash at bank - foreign currency",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1120",
+      "name": "Cash on hand",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1200",
+      "name": "Trade debtors",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1250",
+      "name": "Prepayments and input tax",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1400",
+      "name": "Inventory",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1500",
+      "name": "Property, plant and equipment",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1800",
+      "name": "Accumulated depreciation and amortisation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2000",
+      "name": "Trade creditors",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2100",
+      "name": "Accrued expenses",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2160",
+      "name": "Salaries payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2170",
+      "name": "Social security payable (TAP/SCP)",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2200",
+      "name": "Sales tax payable",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2400",
+      "name": "Income tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2500",
+      "name": "Bank overdraft and short-term loans",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2550",
+      "name": "Other current liabilities",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2600",
+      "name": "Long-term loans",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2700",
+      "name": "End-of-service provision",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "3100",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3200",
+      "name": "Retained earnings",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4000",
+      "name": "Sales revenue",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4100",
+      "name": "Other income and interest income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "5000",
+      "name": "Cost of sales",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6000",
+      "name": "General and administrative expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6100",
+      "name": "Staff salaries and benefits",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6200",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "7100",
+      "name": "Foreign exchange gains and losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "7200",
+      "name": "Finance costs",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8000",
+      "name": "Income tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [],
+  "withholding": [],
+  "corporate_tax": {
+    "rate": null,
+    "threshold": null,
+    "note": "Brunei has no general corporate income tax for most companies; petroleum companies taxed separately under Income Tax Act (Cap 35) - rates unverified. Confirm."
+  },
+  "einvoicing": {
+    "mandate": "none",
+    "system": null,
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "Tabung Amanah Pekerja (TAP) - citizens and PR",
+        "employer_pct": null,
+        "employee_pct": null
+      },
+      {
+        "name": "Supplemental Contributory Pension (SCP) - eligible citizens",
+        "employer_pct": null,
+        "employee_pct": null
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": "none"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-02-23",
+      "name": "National Day"
+    },
+    {
+      "date": "2027-07-15",
+      "name": "Birthday of His Majesty the Sultan (fixed date)"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Day"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [],
+    "iban": false
+  },
+  "sources": [
+    "https://www.mof.gov.bn",
+    "https://www.rmi.gov.bn",
+    "https://www.iras.gov.bn"
+  ],
+  "verify_notes": [
+    "No national VAT/GST in Brunei (none in force as of this pack); taxes left empty. Verify no GST introduced by 2026-11-10.",
+    "Corporate income tax: Brunei has no general CIT for most companies; petroleum taxed separately - rate and thresholds left null, verify.",
+    "Withholding tax rates on royalties, interest, management fees and non-resident services not captured; verify under Income Tax Act.",
+    "Statutory payroll rates for TAP and SCP and end-of-service/gratuity rules not verified; left null.",
+    "Holiday list: 2027-02-23 National Day, 2027-07-15 Sultan's Birthday, 2027-01-01 and 2027-12-25 fixed; Hari Raya/Islamic and other lunar holidays omitted (dates not fixed); verify official 2027 gazette.",
+    "Coa is a starter set; confirm local statutory chart and codes with a Brunei accountant. Verify IFRS for SMEs vs full IFRS status (ifrs_status left null).",
+    "E-invoicing: no mandate known; verify status by 2026-11-10.",
+    "Banking: payment file formats and IBAN usage not verified; left empty/false guess-free."
+  ]
+}

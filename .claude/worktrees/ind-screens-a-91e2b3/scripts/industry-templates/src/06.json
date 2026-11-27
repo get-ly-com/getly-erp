@@ -1,0 +1,337 @@
+{
+"sector": "real_6",
+"name": "Real Estate, Property & Facilities Management",
+"items": [
+{
+"code": "real_6.residential_real_estate",
+"name": "Residential Real Estate",
+"pack": "property_mgmt",
+"level": 2
+},
+{
+"code": "real_6.residential_real_estate.apartments",
+"name": "Apartments",
+"industry": "Residential Real Estate",
+"pack": "property_mgmt",
+"level": 3
+},
+{
+"code": "real_6.residential_real_estate.villas",
+"name": "Villas",
+"industry": "Residential Real Estate",
+"pack": "property_mgmt",
+"level": 3
+},
+{
+"code": "real_6.residential_real_estate.townhouses",
+"name": "Townhouses",
+"industry": "Residential Real Estate",
+"pack": "property_mgmt",
+"level": 3
+},
+{
+"code": "real_6.residential_real_estate.residential_compounds",
+"name": "Residential compounds",
+"industry": "Residential Real Estate",
+"pack": "property_mgmt",
+"level": 3
+},
+{
+"code": "real_6.residential_real_estate.affordable_housing",
+"name": "Affordable housing",
+"industry": "Residential Real Estate",
+"pack": "real_estate_dev",
+"level": 3
+},
+{
+"code": "real_6.residential_real_estate.luxury_housing",
+"name": "Luxury housing",
+"industry": "Residential Real Estate",
+"pack": "real_estate_dev",
+"level": 3
+},
+{
+"code": "real_6.residential_real_estate.student_accommodation",
+"name": "Student accommodation",
+"industry": "Residential Real Estate",
+"pack": "property_mgmt",
+"level": 3
+},
+{
+"code": "real_6.residential_real_estate.senior_living",
+"name": "Senior living",
+"industry": "Residential Real Estate",
+"pack": "elder_care",
+"level": 3
+},
+{
+"code": "real_6.residential_real_estate.co_living",
+"name": "Co-living",
+"industry": "Residential Real Estate",
+"pack": "property_mgmt",
+"level": 3
+},
+{
+"code": "real_6.commercial_real_estate",
+"name": "Commercial Real Estate",
+"pack": "property_mgmt",
+"level": 2
+},
+{
+"code": "real_6.commercial_real_estate.office_buildings",
+"name": "Office buildings",
+"industry": "Commercial Real Estate",
+"pack": "property_mgmt",
+"level": 3
+},
+{
+"code": "real_6.commercial_real_estate.shopping_malls",
+"name": "Shopping malls",
+"industry": "Commercial Real Estate",
+"pack": "property_mgmt",
+"level": 3
+},
+{
+"code": "real_6.commercial_real_estate.retail_properties",
+"name": "Retail properties",
+"industry": "Commercial Real Estate",
+"pack": "property_mgmt",
+"level": 3
+},
+{
+"code": "real_6.commercial_real_estate.business_parks",
+"name": "Business parks",
+"industry": "Commercial Real Estate",
+"pack": "property_mgmt",
+"level": 3
+},
+{
+"code": "real_6.commercial_real_estate.industrial_properties",
+"name": "Industrial properties",
+"industry": "Commercial Real Estate",
+"pack": "property_mgmt",
+"level": 3
+},
+{
+"code": "real_6.commercial_real_estate.warehouses",
+"name": "Warehouses",
+"industry": "Commercial Real Estate",
+"pack": "property_mgmt",
+"level": 3
+},
+{
+"code": "real_6.commercial_real_estate.logistics_parks",
+"name": "Logistics parks",
+"industry": "Commercial Real Estate",
+"pack": "property_mgmt",
+"level": 3
+},
+{
+"code": "real_6.commercial_real_estate.data_center_properties",
+"name": "Data center properties",
+"industry": "Commercial Real Estate",
+"pack": "property_mgmt",
+"level": 3
+},
+{
+"code": "real_6.hospitality_real_estate",
+"name": "Hospitality Real Estate",
+"pack": "hospitality",
+"level": 2
+},
+{
+"code": "real_6.hospitality_real_estate.hotels",
+"name": "Hotels",
+"industry": "Hospitality Real Estate",
+"pack": "hospitality",
+"level": 3
+},
+{
+"code": "real_6.hospitality_real_estate.resorts",
+"name": "Resorts",
+"industry": "Hospitality Real Estate",
+"pack": "hospitality",
+"level": 3
+},
+{
+"code": "real_6.hospitality_real_estate.serviced_apartments",
+"name": "Serviced apartments",
+"industry": "Hospitality Real Estate",
+"pack": "hospitality",
+"level": 3
+},
+{
+"code": "real_6.hospitality_real_estate.vacation_properties",
+"name": "Vacation properties",
+"industry": "Hospitality Real Estate",
+"pack": "hospitality",
+"level": 3
+},
+{
+"code": "real_6.hospitality_real_estate.holiday_homes",
+"name": "Holiday homes",
+"industry": "Hospitality Real Estate",
+"pack": "hospitality",
+"level": 3
+},
+{
+"code": "real_6.hospitality_real_estate.timeshare_properties",
+"name": "Timeshare properties",
+"industry": "Hospitality Real Estate",
+"pack": "property_mgmt",
+"level": 3
+},
+{
+"code": "real_6.real_estate_services",
+"name": "Real Estate Services",
+"pack": "property_mgmt",
+"level": 2
+},
+{
+"code": "real_6.real_estate_services.property_brokerage",
+"name": "Property brokerage",
+"industry": "Real Estate Services",
+"pack": "property_mgmt",
+"level": 3
+},
+{
+"code": "real_6.real_estate_services.real_estate_agencies",
+"name": "Real estate agencies",
+"industry": "Real Estate Services",
+"pack": "property_mgmt",
+"level": 3
+},
+{
+"code": "real_6.real_estate_services.property_valuation",
+"name": "Property valuation",
+"industry": "Real Estate Services",
+"pack": "property_mgmt",
+"level": 3
+},
+{
+"code": "real_6.real_estate_services.property_development",
+"name": "Property development",
+"industry": "Real Estate Services",
+"pack": "real_estate_dev",
+"level": 3
+},
+{
+"code": "real_6.real_estate_services.property_investment",
+"name": "Property investment",
+"industry": "Real Estate Services",
+"pack": "property_mgmt",
+"level": 3
+},
+{
+"code": "real_6.real_estate_services.real_estate_investment_trusts",
+"name": "Real estate investment trusts",
+"industry": "Real Estate Services",
+"pack": "property_mgmt",
+"level": 3
+},
+{
+"code": "real_6.real_estate_services.real_estate_financing",
+"name": "Real estate financing",
+"industry": "Real Estate Services",
+"pack": "microfinance",
+"level": 3
+},
+{
+"code": "real_6.real_estate_services.property_auctions",
+"name": "Property auctions",
+"industry": "Real Estate Services",
+"pack": "property_mgmt",
+"level": 3
+},
+{
+"code": "real_6.real_estate_services.leasing",
+"name": "Leasing",
+"industry": "Real Estate Services",
+"pack": "property_mgmt",
+"level": 3
+},
+{
+"code": "real_6.real_estate_services.property_management",
+"name": "Property management",
+"industry": "Real Estate Services",
+"pack": "property_mgmt",
+"level": 3
+},
+{
+"code": "real_6.facilities_management",
+"name": "Facilities Management",
+"pack": "cleaning_facility",
+"level": 2
+},
+{
+"code": "real_6.facilities_management.building_maintenance",
+"name": "Building maintenance",
+"industry": "Facilities Management",
+"pack": "cleaning_facility",
+"level": 3
+},
+{
+"code": "real_6.facilities_management.hard_facilities_management",
+"name": "Hard facilities management",
+"industry": "Facilities Management",
+"pack": "cleaning_facility",
+"level": 3
+},
+{
+"code": "real_6.facilities_management.soft_facilities_management",
+"name": "Soft facilities management",
+"industry": "Facilities Management",
+"pack": "cleaning_facility",
+"level": 3
+},
+{
+"code": "real_6.facilities_management.cleaning",
+"name": "Cleaning",
+"industry": "Facilities Management",
+"pack": "cleaning_facility",
+"level": 3
+},
+{
+"code": "real_6.facilities_management.security",
+"name": "Security",
+"industry": "Facilities Management",
+"pack": "security_services",
+"level": 3
+},
+{
+"code": "real_6.facilities_management.landscaping",
+"name": "Landscaping",
+"industry": "Facilities Management",
+"pack": "cleaning_facility",
+"level": 3
+},
+{
+"code": "real_6.facilities_management.hvac_maintenance",
+"name": "HVAC maintenance",
+"industry": "Facilities Management",
+"pack": "trades",
+"level": 3
+},
+{
+"code": "real_6.facilities_management.energy_management",
+"name": "Energy management",
+"industry": "Facilities Management",
+"pack": "cleaning_facility",
+"level": 3
+},
+{
+"code": "real_6.facilities_management.integrated_facilities_management",
+"name": "Integrated facilities management",
+"industry": "Facilities Management",
+"pack": "cleaning_facility",
+"level": 3
+},
+{
+"code": "real_6.facilities_management.workplace_management",
+"name": "Workplace management",
+"industry": "Facilities Management",
+"pack": "coworking",
+"level": 3
+}
+]
+}

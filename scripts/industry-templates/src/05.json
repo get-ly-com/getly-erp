@@ -1,0 +1,477 @@
+{
+"sector": "construction_5",
+"name": "Construction, Infrastructure & Engineering",
+"items": [
+{
+"code": "construction_5.building_construction",
+"name": "Building Construction",
+"pack": "construction",
+"level": 2
+},
+{
+"code": "construction_5.building_construction.residential_construction",
+"name": "Residential construction",
+"industry": "Building Construction",
+"pack": "construction",
+"level": 3
+},
+{
+"code": "construction_5.building_construction.commercial_construction",
+"name": "Commercial construction",
+"industry": "Building Construction",
+"pack": "construction",
+"level": 3
+},
+{
+"code": "construction_5.building_construction.industrial_construction",
+"name": "Industrial construction",
+"industry": "Building Construction",
+"pack": "construction",
+"level": 3
+},
+{
+"code": "construction_5.building_construction.high_rise_construction",
+"name": "High-rise construction",
+"industry": "Building Construction",
+"pack": "construction",
+"level": 3
+},
+{
+"code": "construction_5.building_construction.office_buildings",
+"name": "Office buildings",
+"industry": "Building Construction",
+"pack": "construction",
+"level": 3
+},
+{
+"code": "construction_5.building_construction.retail_buildings",
+"name": "Retail buildings",
+"industry": "Building Construction",
+"pack": "construction",
+"level": 3
+},
+{
+"code": "construction_5.building_construction.hotels",
+"name": "Hotels",
+"industry": "Building Construction",
+"pack": "construction",
+"level": 3
+},
+{
+"code": "construction_5.building_construction.hospitals",
+"name": "Hospitals",
+"industry": "Building Construction",
+"pack": "construction",
+"level": 3
+},
+{
+"code": "construction_5.building_construction.schools",
+"name": "Schools",
+"industry": "Building Construction",
+"pack": "construction",
+"level": 3
+},
+{
+"code": "construction_5.building_construction.warehouses",
+"name": "Warehouses",
+"industry": "Building Construction",
+"pack": "construction",
+"level": 3
+},
+{
+"code": "construction_5.building_construction.data_centers",
+"name": "Data centers",
+"industry": "Building Construction",
+"pack": "construction",
+"level": 3
+},
+{
+"code": "construction_5.building_construction.mixed_use_developments",
+"name": "Mixed-use developments",
+"industry": "Building Construction",
+"pack": "construction",
+"level": 3
+},
+{
+"code": "construction_5.civil_engineering",
+"name": "Civil Engineering",
+"pack": "construction",
+"level": 2
+},
+{
+"code": "construction_5.civil_engineering.roads",
+"name": "Roads",
+"industry": "Civil Engineering",
+"pack": "construction",
+"level": 3
+},
+{
+"code": "construction_5.civil_engineering.highways",
+"name": "Highways",
+"industry": "Civil Engineering",
+"pack": "construction",
+"level": 3
+},
+{
+"code": "construction_5.civil_engineering.bridges",
+"name": "Bridges",
+"industry": "Civil Engineering",
+"pack": "construction",
+"level": 3
+},
+{
+"code": "construction_5.civil_engineering.tunnels",
+"name": "Tunnels",
+"industry": "Civil Engineering",
+"pack": "construction",
+"level": 3
+},
+{
+"code": "construction_5.civil_engineering.railways",
+"name": "Railways",
+"industry": "Civil Engineering",
+"pack": "construction",
+"level": 3
+},
+{
+"code": "construction_5.civil_engineering.airports",
+"name": "Airports",
+"industry": "Civil Engineering",
+"pack": "construction",
+"level": 3
+},
+{
+"code": "construction_5.civil_engineering.seaports",
+"name": "Seaports",
+"industry": "Civil Engineering",
+"pack": "construction",
+"level": 3
+},
+{
+"code": "construction_5.civil_engineering.dams",
+"name": "Dams",
+"industry": "Civil Engineering",
+"pack": "construction",
+"level": 3
+},
+{
+"code": "construction_5.civil_engineering.canals",
+"name": "Canals",
+"industry": "Civil Engineering",
+"pack": "construction",
+"level": 3
+},
+{
+"code": "construction_5.civil_engineering.water_infrastructure",
+"name": "Water infrastructure",
+"industry": "Civil Engineering",
+"pack": "construction",
+"level": 3
+},
+{
+"code": "construction_5.civil_engineering.drainage_systems",
+"name": "Drainage systems",
+"industry": "Civil Engineering",
+"pack": "construction",
+"level": 3
+},
+{
+"code": "construction_5.civil_engineering.flood_protection",
+"name": "Flood protection",
+"industry": "Civil Engineering",
+"pack": "construction",
+"level": 3
+},
+{
+"code": "construction_5.specialized_construction",
+"name": "Specialized Construction",
+"pack": "trades",
+"level": 2
+},
+{
+"code": "construction_5.specialized_construction.electrical_contracting",
+"name": "Electrical contracting",
+"industry": "Specialized Construction",
+"pack": "trades",
+"level": 3
+},
+{
+"code": "construction_5.specialized_construction.plumbing",
+"name": "Plumbing",
+"industry": "Specialized Construction",
+"pack": "trades",
+"level": 3
+},
+{
+"code": "construction_5.specialized_construction.hvac_installation",
+"name": "HVAC installation",
+"industry": "Specialized Construction",
+"pack": "trades",
+"level": 3
+},
+{
+"code": "construction_5.specialized_construction.fire_protection_systems",
+"name": "Fire protection systems",
+"industry": "Specialized Construction",
+"pack": "trades",
+"level": 3
+},
+{
+"code": "construction_5.specialized_construction.elevators_and_escalators",
+"name": "Elevators and escalators",
+"industry": "Specialized Construction",
+"pack": "trades",
+"level": 3
+},
+{
+"code": "construction_5.specialized_construction.roofing",
+"name": "Roofing",
+"industry": "Specialized Construction",
+"pack": "trades",
+"level": 3
+},
+{
+"code": "construction_5.specialized_construction.flooring",
+"name": "Flooring",
+"industry": "Specialized Construction",
+"pack": "trades",
+"level": 3
+},
+{
+"code": "construction_5.specialized_construction.painting",
+"name": "Painting",
+"industry": "Specialized Construction",
+"pack": "trades",
+"level": 3
+},
+{
+"code": "construction_5.specialized_construction.waterproofing",
+"name": "Waterproofing",
+"industry": "Specialized Construction",
+"pack": "trades",
+"level": 3
+},
+{
+"code": "construction_5.specialized_construction.glazing",
+"name": "Glazing",
+"industry": "Specialized Construction",
+"pack": "trades",
+"level": 3
+},
+{
+"code": "construction_5.specialized_construction.steel_fabrication",
+"name": "Steel fabrication",
+"industry": "Specialized Construction",
+"pack": "steel_fabrication",
+"level": 3
+},
+{
+"code": "construction_5.specialized_construction.facade_installation",
+"name": "Facade installation",
+"industry": "Specialized Construction",
+"pack": "trades",
+"level": 3
+},
+{
+"code": "construction_5.specialized_construction.insulation",
+"name": "Insulation",
+"industry": "Specialized Construction",
+"pack": "trades",
+"level": 3
+},
+{
+"code": "construction_5.specialized_construction.landscaping",
+"name": "Landscaping",
+"industry": "Specialized Construction",
+"pack": "trades",
+"level": 3
+},
+{
+"code": "construction_5.engineering_services",
+"name": "Engineering Services",
+"pack": "engineering_consult",
+"level": 2
+},
+{
+"code": "construction_5.engineering_services.structural_engineering",
+"name": "Structural engineering",
+"industry": "Engineering Services",
+"pack": "engineering_consult",
+"level": 3
+},
+{
+"code": "construction_5.engineering_services.mechanical_engineering",
+"name": "Mechanical engineering",
+"industry": "Engineering Services",
+"pack": "engineering_consult",
+"level": 3
+},
+{
+"code": "construction_5.engineering_services.electrical_engineering",
+"name": "Electrical engineering",
+"industry": "Engineering Services",
+"pack": "engineering_consult",
+"level": 3
+},
+{
+"code": "construction_5.engineering_services.civil_engineering",
+"name": "Civil engineering",
+"industry": "Engineering Services",
+"pack": "engineering_consult",
+"level": 3
+},
+{
+"code": "construction_5.engineering_services.chemical_engineering",
+"name": "Chemical engineering",
+"industry": "Engineering Services",
+"pack": "engineering_consult",
+"level": 3
+},
+{
+"code": "construction_5.engineering_services.environmental_engineering",
+"name": "Environmental engineering",
+"industry": "Engineering Services",
+"pack": "engineering_consult",
+"level": 3
+},
+{
+"code": "construction_5.engineering_services.geotechnical_engineering",
+"name": "Geotechnical engineering",
+"industry": "Engineering Services",
+"pack": "engineering_consult",
+"level": 3
+},
+{
+"code": "construction_5.engineering_services.architectural_engineering",
+"name": "Architectural engineering",
+"industry": "Engineering Services",
+"pack": "engineering_consult",
+"level": 3
+},
+{
+"code": "construction_5.engineering_services.industrial_engineering",
+"name": "Industrial engineering",
+"industry": "Engineering Services",
+"pack": "engineering_consult",
+"level": 3
+},
+{
+"code": "construction_5.engineering_services.mep_engineering",
+"name": "MEP engineering",
+"industry": "Engineering Services",
+"pack": "engineering_consult",
+"level": 3
+},
+{
+"code": "construction_5.engineering_services.bim_engineering",
+"name": "BIM engineering",
+"industry": "Engineering Services",
+"pack": "engineering_consult",
+"level": 3
+},
+{
+"code": "construction_5.engineering_services.project_engineering",
+"name": "Project engineering",
+"industry": "Engineering Services",
+"pack": "engineering_consult",
+"level": 3
+},
+{
+"code": "construction_5.construction_support",
+"name": "Construction Support",
+"pack": "construction",
+"level": 2
+},
+{
+"code": "construction_5.construction_support.architecture",
+"name": "Architecture",
+"industry": "Construction Support",
+"pack": "engineering_consult",
+"level": 3
+},
+{
+"code": "construction_5.construction_support.interior_design",
+"name": "Interior design",
+"industry": "Construction Support",
+"pack": "engineering_consult",
+"level": 3
+},
+{
+"code": "construction_5.construction_support.quantity_surveying",
+"name": "Quantity surveying",
+"industry": "Construction Support",
+"pack": "engineering_consult",
+"level": 3
+},
+{
+"code": "construction_5.construction_support.cost_estimation",
+"name": "Cost estimation",
+"industry": "Construction Support",
+"pack": "engineering_consult",
+"level": 3
+},
+{
+"code": "construction_5.construction_support.project_management",
+"name": "Project management",
+"industry": "Construction Support",
+"pack": "construction",
+"level": 3
+},
+{
+"code": "construction_5.construction_support.construction_management",
+"name": "Construction management",
+"industry": "Construction Support",
+"pack": "construction",
+"level": 3
+},
+{
+"code": "construction_5.construction_support.site_supervision",
+"name": "Site supervision",
+"industry": "Construction Support",
+"pack": "construction",
+"level": 3
+},
+{
+"code": "construction_5.construction_support.building_inspection",
+"name": "Building inspection",
+"industry": "Construction Support",
+"pack": "engineering_consult",
+"level": 3
+},
+{
+"code": "construction_5.construction_support.building_materials_supply",
+"name": "Building materials supply",
+"industry": "Construction Support",
+"pack": "hardware_building",
+"level": 3
+},
+{
+"code": "construction_5.construction_support.equipment_rental",
+"name": "Equipment rental",
+"industry": "Construction Support",
+"pack": "equipment_rental",
+"level": 3
+},
+{
+"code": "construction_5.construction_support.demolition",
+"name": "Demolition",
+"industry": "Construction Support",
+"pack": "construction",
+"level": 3
+},
+{
+"code": "construction_5.construction_support.renovation",
+"name": "Renovation",
+"industry": "Construction Support",
+"pack": "trades",
+"level": 3
+},
+{
+"code": "construction_5.construction_support.maintenance",
+"name": "Maintenance",
+"industry": "Construction Support",
+"pack": "trades",
+"level": 3
+}
+]
+}

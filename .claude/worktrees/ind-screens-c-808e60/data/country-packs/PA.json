@@ -1,0 +1,353 @@
+{
+  "schema_version": 1,
+  "country": "PA",
+  "name": "Panama",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "USD",
+    "languages": [
+      "es",
+      "en"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1,234.56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "America/Panama"
+  },
+  "gaap": {
+    "framework": "IFRS",
+    "ifrs_status": "required",
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "1101",
+      "name": "Caja y bancos (Cash and banks)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1102",
+      "name": "Inversiones temporales (Short-term investments)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1201",
+      "name": "Cuentas por cobrar clientes (Trade receivables)",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1251",
+      "name": "ITBMS por recuperar (Input ITBMS receivable)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1252",
+      "name": "Gastos pagados por anticipado (Prepaid expenses)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1400",
+      "name": "Inventarios (Inventory)",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1500",
+      "name": "Propiedad, mobiliario y equipo (PPE)",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1580",
+      "name": "Depreciacion acumulada (Accumulated depreciation)",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "1600",
+      "name": "Activos intangibles (Intangible assets)",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2101",
+      "name": "Cuentas por pagar proveedores (Trade payables)",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2102",
+      "name": "Gastos acumulados por pagar (Accrued expenses)",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2103",
+      "name": "Prestaciones laborales por pagar (Payroll payable)",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2104",
+      "name": "Cuotas CSS y SE por pagar (Social security payable)",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2201",
+      "name": "ITBMS por pagar (Output ITBMS payable)",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2401",
+      "name": "Impuesto sobre la renta por pagar (Income tax payable)",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2501",
+      "name": "Prestamos bancarios corto plazo (Short-term bank loans)",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2551",
+      "name": "Otros pasivos corrientes (Other current liabilities)",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2601",
+      "name": "Prestamos bancarios largo plazo (Long-term bank loans)",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2701",
+      "name": "Provision prima de antiguedad / indemnizacion (Severance and seniority provision)",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "3101",
+      "name": "Capital social (Share capital)",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3201",
+      "name": "Utilidades retenidas (Retained earnings)",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "3202",
+      "name": "Reserva legal (Legal reserve)",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4101",
+      "name": "Ingresos por ventas (Sales revenue)",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4102",
+      "name": "Ingresos por intereses y otros (Interest and other income)",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "5101",
+      "name": "Costo de ventas (Cost of sales)",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6101",
+      "name": "Gastos de salarios (Salaries expense)",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6201",
+      "name": "Alquiler y servicios publicos (Rent and utilities)",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "6001",
+      "name": "Gastos operativos generales (General operating expenses)",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "7101",
+      "name": "Diferencial cambiario (Foreign exchange gains/losses)",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "7201",
+      "name": "Gastos financieros (Finance costs)",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8001",
+      "name": "Impuesto sobre la renta gasto (Income tax expense)",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "ITBMS",
+      "name": "Impuesto de Transferencia de Bienes Muebles y Servicios (ITBMS)",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 7,
+          "from": "1992-10-01"
+        },
+        {
+          "category": "reduced",
+          "rate": 0,
+          "from": null
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": null
+        },
+        {
+          "category": "exempt",
+          "rate": 0,
+          "from": null
+        }
+      ],
+      "registration_threshold": null,
+      "filing_frequency": null,
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "Payments to non-residents / services rendered in Panama (general)",
+      "rate": 12.5,
+      "note": "Withholding on income-source payments to non-residents; verify exact categories"
+    },
+    {
+      "service": "Services to government/ state entities (ITBMS withholding agents)",
+      "rate": null,
+      "note": "ITBMS withholding by government agents; rates and categories unverified"
+    },
+    {
+      "service": "Dividends",
+      "rate": null,
+      "note": "Rate unverified"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 25,
+    "threshold": null,
+    "note": "Standard rate on taxable income; verify preferential regimes, minimum tax (CAIR) and any 2026 changes"
+  },
+  "einvoicing": {
+    "mandate": "phased",
+    "system": "DGI electronic invoicing (factura electronica)",
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "seller RUC and DV",
+    "buyer RUC/cedula for B2B",
+    "ITBMS amount shown separately",
+    "sequential invoice number"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "Caja de Seguro Social (CSS) - employee share",
+        "employee_pct": 9.75,
+        "employer_pct": null
+      },
+      {
+        "name": "CSS - employer share",
+        "employee_pct": null,
+        "employer_pct": 12.25
+      },
+      {
+        "name": "Seguro Educativo",
+        "employee_pct": 1.25,
+        "employer_pct": 1.5
+      }
+    ],
+    "end_of_service": "Prima de antiguedad: 1 week salary per year worked (verify)",
+    "income_tax": null
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "Ano Nuevo (New Year's Day)"
+    },
+    {
+      "date": "2027-01-09",
+      "name": "Dia de los Martires"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Dia del Trabajo (Labour Day)"
+    },
+    {
+      "date": "2027-11-03",
+      "name": "Separacion de Colombia (Separation Day)"
+    },
+    {
+      "date": "2027-11-05",
+      "name": "Dia de la Bandera (Flag Day)"
+    },
+    {
+      "date": "2027-11-10",
+      "name": "Primer Grito de Independencia"
+    },
+    {
+      "date": "2027-12-08",
+      "name": "Inmaculada Concepcion"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Navidad (Christmas)"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [],
+    "iban": false
+  },
+  "sources": [
+    "https://dgi.mef.gob.pa",
+    "https://www.css.gob.pa"
+  ],
+  "verify_notes": [
+    "ITBMS standard 7% since 1992; reduced/zero/exempt categories and their rates unverified - rate fields left null where unknown",
+    "Corporate income tax 25% - verify preferential regimes, CAIR minimum tax and thresholds",
+    "Withholding rates (12.5% non-resident general) unverified; government ITBMS withholding not confirmed",
+    "CSS/Seguro Educativo percentages and prima de antiguedad rules need confirmation",
+    "E-invoicing mandate phasing and start date not confirmed; treated as phased with from=null",
+    "Banking formats and IBAN usage not verified for Panama (IBAN not commonly used)",
+    "Holidays: 2027 fixed-date only; Carnival and Good Friday (lunar/Easter-based) omitted; 2027-11-10 Primer Grito is fixed but verify observance; check 2027 decree changes",
+    "Local book required and chart of accounts is illustrative, not the official statutory plan - verify with a Panamanian accountant"
+  ]
+}

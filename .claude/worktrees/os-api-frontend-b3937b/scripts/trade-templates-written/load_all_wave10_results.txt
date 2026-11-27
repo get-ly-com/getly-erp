@@ -1,0 +1,680 @@
+LOADING WAVE 10 BATCH 2 TEMPLATES (Construction & Available Trades)
+====================================================================
+
+Found 130 JSON files to load:
+
+Loading banking_11.banking.central_banking...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.banking.challenger_banks...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.banking.commercial_banking...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.banking.corporate_banking...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.banking.digital_banking...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.banking.investment_banking...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.banking.islamic_banking...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.banking.microfinance...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.banking.private_banking...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.banking.retail_banking...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.banking.sme_banking...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.capital_markets.asset_management...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.capital_markets.bond_markets...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.capital_markets.brokerage_firms...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.capital_markets.commodity_exchanges...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.capital_markets.derivatives...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.capital_markets.family_offices...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.capital_markets.foreign_exchange...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.capital_markets.hedge_funds...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.capital_markets.private_equity...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.capital_markets.securities_trading...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.capital_markets.stock_exchanges...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.capital_markets.venture_capital...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.financial_services.accounting...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.financial_services.auditing...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.financial_services.bookkeeping...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.financial_services.corporate_finance...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.financial_services.credit_rating...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.financial_services.debt_collection...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.financial_services.financial_planning...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.financial_services.financial_research...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.financial_services.financial_restructuring...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.financial_services.tax_advisory...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.financial_services.treasury_management...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.financial_services.wealth_management...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.financial_technology_fintech.buy_now_pay_later...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.financial_technology_fintech.crowdfunding...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.financial_technology_fintech.digital_lending...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.financial_technology_fintech.digital_wallets...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.financial_technology_fintech.embedded_finance...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.financial_technology_fintech.financial_apis...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.financial_technology_fintech.mobile_payments...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.financial_technology_fintech.open_banking...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.financial_technology_fintech.payment_gateways...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.financial_technology_fintech.payment_processing...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.financial_technology_fintech.regtech...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.financial_technology_fintech.wealthtech...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.islamic_finance.ijara_financing...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.islamic_finance.islamic_asset_management...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.islamic_finance.islamic_investment_funds...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.islamic_finance.islamic_microfinance...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.islamic_finance.murabaha_financing...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.islamic_finance.sharia_compliant_banking...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.islamic_finance.sukuk...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading banking_11.islamic_finance.takaful...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.building_construction.commercial_construction...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.building_construction.data_centers...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.building_construction.high_rise_construction...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.building_construction.hospitals...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.building_construction.hotels...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.building_construction.industrial_construction...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.building_construction.mixed_use_developments...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.building_construction.office_buildings...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.building_construction.residential_construction...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.building_construction.retail_buildings...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.building_construction.schools...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.building_construction.warehouses...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.civil_engineering.airports...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.civil_engineering.bridges...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.civil_engineering.canals...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.civil_engineering.dams...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.civil_engineering.drainage_systems...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.civil_engineering.flood_protection...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.civil_engineering.highways...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.civil_engineering.railways...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.civil_engineering.roads...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.civil_engineering.seaports...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.civil_engineering.tunnels...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.civil_engineering.water_infrastructure...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.construction_support.architecture...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.construction_support.building_inspection...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.construction_support.building_materials_supply...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.construction_support.construction_management...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.construction_support.cost_estimation...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.construction_support.demolition...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.construction_support.equipment_rental...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.construction_support.interior_design...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.construction_support.maintenance...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.construction_support.project_management...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.construction_support.quantity_surveying...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.construction_support.renovation...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.construction_support.site_supervision...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.engineering_services.architectural_engineering...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.engineering_services.bim_engineering...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.engineering_services.chemical_engineering...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.engineering_services.civil_engineering...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.engineering_services.electrical_engineering...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.engineering_services.environmental_engineering...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.engineering_services.geotechnical_engineering...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.engineering_services.industrial_engineering...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.engineering_services.mechanical_engineering...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.engineering_services.mep_engineering...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.engineering_services.project_engineering...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.engineering_services.structural_engineering...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.specialized_construction.electrical_contracting...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.specialized_construction.elevators_and_escalators...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.specialized_construction.facade_installation...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.specialized_construction.fire_protection_systems...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.specialized_construction.flooring...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.specialized_construction.glazing...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.specialized_construction.hvac_installation...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.specialized_construction.insulation...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.specialized_construction.landscaping...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.specialized_construction.painting...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.specialized_construction.plumbing...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.specialized_construction.roofing...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.specialized_construction.steel_fabrication...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading construction_5.specialized_construction.waterproofing...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading education_14.education_technology.ai_tutoring...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading education_14.education_technology.digital_assessments...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading education_14.education_technology.e_learning_marketplaces...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading education_14.education_technology.educational_content...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading education_14.education_technology.educational_software...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading education_14.education_technology.learning_management_systems...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading education_14.education_technology.online_learning_platforms...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading education_14.education_technology.virtual_classrooms...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading education_14.vocational_professional_training.it_training...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading education_14.vocational_professional_training.language_training...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading education_14.vocational_professional_training.safety_training...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+Loading education_14.vocational_professional_training.tutoring_centres...
+  Error (404): Could not find the function public.load_written_templates(p_code, p_json) in the schema cache
+  ✗ Failed to load
+
+
+
+====================================================================
+FINAL RESULTS BY CATEGORY
+====================================================================
+
+BANKING (55 trades):
+  - central_banking: FAILED (0 rows)
+  - challenger_banks: FAILED (0 rows)
+  - commercial_banking: FAILED (0 rows)
+  - corporate_banking: FAILED (0 rows)
+  - digital_banking: FAILED (0 rows)
+  - investment_banking: FAILED (0 rows)
+  - islamic_banking: FAILED (0 rows)
+  - microfinance: FAILED (0 rows)
+  - private_banking: FAILED (0 rows)
+  - retail_banking: FAILED (0 rows)
+  - sme_banking: FAILED (0 rows)
+  - asset_management: FAILED (0 rows)
+  - bond_markets: FAILED (0 rows)
+  - brokerage_firms: FAILED (0 rows)
+  - commodity_exchanges: FAILED (0 rows)
+  - derivatives: FAILED (0 rows)
+  - family_offices: FAILED (0 rows)
+  - foreign_exchange: FAILED (0 rows)
+  - hedge_funds: FAILED (0 rows)
+  - private_equity: FAILED (0 rows)
+  - securities_trading: FAILED (0 rows)
+  - stock_exchanges: FAILED (0 rows)
+  - venture_capital: FAILED (0 rows)
+  - accounting: FAILED (0 rows)
+  - auditing: FAILED (0 rows)
+  - bookkeeping: FAILED (0 rows)
+  - corporate_finance: FAILED (0 rows)
+  - credit_rating: FAILED (0 rows)
+  - debt_collection: FAILED (0 rows)
+  - financial_planning: FAILED (0 rows)
+  - financial_research: FAILED (0 rows)
+  - financial_restructuring: FAILED (0 rows)
+  - tax_advisory: FAILED (0 rows)
+  - treasury_management: FAILED (0 rows)
+  - wealth_management: FAILED (0 rows)
+  - buy_now_pay_later: FAILED (0 rows)
+  - crowdfunding: FAILED (0 rows)
+  - digital_lending: FAILED (0 rows)
+  - digital_wallets: FAILED (0 rows)
+  - embedded_finance: FAILED (0 rows)
+  - financial_apis: FAILED (0 rows)
+  - mobile_payments: FAILED (0 rows)
+  - open_banking: FAILED (0 rows)
+  - payment_gateways: FAILED (0 rows)
+  - payment_processing: FAILED (0 rows)
+  - regtech: FAILED (0 rows)
+  - wealthtech: FAILED (0 rows)
+  - ijara_financing: FAILED (0 rows)
+  - islamic_asset_management: FAILED (0 rows)
+  - islamic_investment_funds: FAILED (0 rows)
+  - islamic_microfinance: FAILED (0 rows)
+  - murabaha_financing: FAILED (0 rows)
+  - sharia_compliant_banking: FAILED (0 rows)
+  - sukuk: FAILED (0 rows)
+  - takaful: FAILED (0 rows)
+  Category Total: 0 rows
+
+CONSTRUCTION (63 trades):
+  - commercial_construction: FAILED (0 rows)
+  - data_centers: FAILED (0 rows)
+  - high_rise_construction: FAILED (0 rows)
+  - hospitals: FAILED (0 rows)
+  - hotels: FAILED (0 rows)
+  - industrial_construction: FAILED (0 rows)
+  - mixed_use_developments: FAILED (0 rows)
+  - office_buildings: FAILED (0 rows)
+  - residential_construction: FAILED (0 rows)
+  - retail_buildings: FAILED (0 rows)
+  - schools: FAILED (0 rows)
+  - warehouses: FAILED (0 rows)
+  - airports: FAILED (0 rows)
+  - bridges: FAILED (0 rows)
+  - canals: FAILED (0 rows)
+  - dams: FAILED (0 rows)
+  - drainage_systems: FAILED (0 rows)
+  - flood_protection: FAILED (0 rows)
+  - highways: FAILED (0 rows)
+  - railways: FAILED (0 rows)
+  - roads: FAILED (0 rows)
+  - seaports: FAILED (0 rows)
+  - tunnels: FAILED (0 rows)
+  - water_infrastructure: FAILED (0 rows)
+  - architecture: FAILED (0 rows)
+  - building_inspection: FAILED (0 rows)
+  - building_materials_supply: FAILED (0 rows)
+  - construction_management: FAILED (0 rows)
+  - cost_estimation: FAILED (0 rows)
+  - demolition: FAILED (0 rows)
+  - equipment_rental: FAILED (0 rows)
+  - interior_design: FAILED (0 rows)
+  - maintenance: FAILED (0 rows)
+  - project_management: FAILED (0 rows)
+  - quantity_surveying: FAILED (0 rows)
+  - renovation: FAILED (0 rows)
+  - site_supervision: FAILED (0 rows)
+  - architectural_engineering: FAILED (0 rows)
+  - bim_engineering: FAILED (0 rows)
+  - chemical_engineering: FAILED (0 rows)
+  - civil_engineering: FAILED (0 rows)
+  - electrical_engineering: FAILED (0 rows)
+  - environmental_engineering: FAILED (0 rows)
+  - geotechnical_engineering: FAILED (0 rows)
+  - industrial_engineering: FAILED (0 rows)
+  - mechanical_engineering: FAILED (0 rows)
+  - mep_engineering: FAILED (0 rows)
+  - project_engineering: FAILED (0 rows)
+  - structural_engineering: FAILED (0 rows)
+  - electrical_contracting: FAILED (0 rows)
+  - elevators_and_escalators: FAILED (0 rows)
+  - facade_installation: FAILED (0 rows)
+  - fire_protection_systems: FAILED (0 rows)
+  - flooring: FAILED (0 rows)
+  - glazing: FAILED (0 rows)
+  - hvac_installation: FAILED (0 rows)
+  - insulation: FAILED (0 rows)
+  - landscaping: FAILED (0 rows)
+  - painting: FAILED (0 rows)
+  - plumbing: FAILED (0 rows)
+  - roofing: FAILED (0 rows)
+  - steel_fabrication: FAILED (0 rows)
+  - waterproofing: FAILED (0 rows)
+  Category Total: 0 rows
+
+EDUCATION (12 trades):
+  - ai_tutoring: FAILED (0 rows)
+  - digital_assessments: FAILED (0 rows)
+  - e_learning_marketplaces: FAILED (0 rows)
+  - educational_content: FAILED (0 rows)
+  - educational_software: FAILED (0 rows)
+  - learning_management_systems: FAILED (0 rows)
+  - online_learning_platforms: FAILED (0 rows)
+  - virtual_classrooms: FAILED (0 rows)
+  - it_training: FAILED (0 rows)
+  - language_training: FAILED (0 rows)
+  - safety_training: FAILED (0 rows)
+  - tutoring_centres: FAILED (0 rows)
+  Category Total: 0 rows
+
+====================================================================
+SUMMARY:                              
+  Total files: 130
+  Successfully loaded: 0/130
+  Verified with check.py: 0/130
+  Total rows loaded: 0
+====================================================================
+
+NOTE: Automotive trades NOT FOUND in out/ directory
+      (construction_5.*, banking_11.*, and education_14.* only)

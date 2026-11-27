@@ -1,0 +1,46 @@
+{
+ "country": "BI",
+ "taxes": [
+  {
+   "code": "TVA",
+   "kind": "vat",
+   "name": "Taxe sur la Valeur Ajoutee",
+   "rates": [
+    {
+     "from": null,
+     "rate": 18,
+     "category": "standard"
+    }
+   ],
+   "filing_frequency": null,
+   "reverse_charge_b2b": null,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": 30,
+  "note": "30% reported by aggregators; 1% of turnover minimum when loss-making (unconfirmed).",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "Not confirmed.",
+  "end_of_service": null,
+  "social_security": []
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": null,
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": null,
+ "sources": [
+  "https://taxratesbycountry.com/vat-rate-burundi/ (aggregator, search snippet only)",
+  "https://www.healyconsultants.com/burundi-company-registration/accounting-legal/ (search snippet: reduced 10% claimed)",
+  "https://www.dlapiperafrica.com/export/sites/africa/burundi/downloads/2026/Reformes-budgetaires.pdf_2063069264.pdf (2026 budget reforms; image PDF, unreadable; checked 2026-11-18)"
+ ],
+ "verify_notes": "No PwC page; OBR not opened. Reduced 10% VAT disputed. Payroll/INSS not confirmed. 2026-11-18: VAT 18% consistent; LookupTax claims 10% reduced and BIF 25m threshold (not opened). INSS rates conflict across secondary sources. No official source readable.",
+ "confidence": "low"
+}

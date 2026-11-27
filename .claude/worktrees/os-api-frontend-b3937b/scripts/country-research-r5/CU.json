@@ -1,0 +1,51 @@
+{
+ "country": "CU",
+ "taxes": [
+  {
+   "code": "IV",
+   "kind": "sales_tax",
+   "name": "Impuesto sobre las Ventas / Impuesto sobre los Servicios",
+   "rates": [
+    {
+     "from": null,
+     "rate": 10,
+     "category": "standard"
+    }
+   ],
+   "filing_frequency": "monthly",
+   "reverse_charge_b2b": null,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": 35,
+  "note": "Impuesto sobre Utilidades 35% general (special conditions for foreign investment and local development projects). Also 5% Impuesto por la Utilizacion de la Fuerza de Trabajo. Rates for 2026 per Ley 181 (2026 budget, Gaceta Oficial 29 Dec 2025) under Ley 113.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "Impuesto sobre los Ingresos Personales progressive from 5% (up to CUP 25,000) to 50% (above CUP 1,000,000); intermediate brackets not confirmed.",
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "Contribucion a la Seguridad Social (employer 14% = 12.5% budget + 1.5% short-term benefits); Contribucion Especial (worker) 5% up to CUP 15,000/month, 10% on excess",
+    "employee_pct": 5,
+    "employer_pct": 14
+   }
+  ]
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": null,
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://www.periodicocubano.com/gaceta-oficial-publica-los-17-impuestos-que-se-cobraran-en-cuba-durante-el-2026/?amp=1 (Periodico Cubano 30 Dec 2025 summarising Gaceta Oficial 29 Dec 2025: utilidades 35%, ventas/servicios 10%, SS 14% (12.5+1.5), contribucion especial 5%/10%, fuerza de trabajo 5%, PIT 5-50%; read 2026-11-21)",
+  "https://en.cibercuba.com/noticias/2026-01-02-u1-e209363-s27061-nid317728-presupuesto-2026-cuba-ley-181-consolida-sistema (Ley 181 2026 budget; search result only)"
+ ],
+ "verify_notes": "Only a news summary of the Gaceta opened; Gaceta Oficial No. 99 / ONAT not opened, so kept medium. Employee 5% contribution: article does not say explicitly who pays (worker contribution under Ley 105 believed); 10% applies on excess over CUP 15,000/month. PIT intermediate brackets, WHT, thresholds not confirmed. E-invoicing unknown.",
+ "confidence": "medium"
+}

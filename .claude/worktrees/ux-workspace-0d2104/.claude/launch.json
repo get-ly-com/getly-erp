@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "ux-workspace", "runtimeExecutable": "npx", "runtimeArgs": ["next", "dev", "frontend", "-p", "3107"], "port": 3107 }
+  ]
+}

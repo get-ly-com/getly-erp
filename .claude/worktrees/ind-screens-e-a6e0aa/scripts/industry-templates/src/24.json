@@ -1,0 +1,177 @@
+{
+"sector": "nonprofit_24",
+"name": "Nonprofit, NGOs, Associations & Social Enterprises",
+"items": [
+{
+"code": "nonprofit_24.charities_foundations",
+"name": "Charities & Foundations",
+"pack": "nonprofit",
+"level": 2
+},
+{
+"code": "nonprofit_24.charities_foundations.charitable_organizations",
+"name": "Charitable organizations",
+"industry": "Charities & Foundations",
+"pack": "nonprofit",
+"level": 3
+},
+{
+"code": "nonprofit_24.charities_foundations.humanitarian_organizations",
+"name": "Humanitarian organizations",
+"industry": "Charities & Foundations",
+"pack": "nonprofit",
+"level": 3
+},
+{
+"code": "nonprofit_24.charities_foundations.development_ngos",
+"name": "Development NGOs",
+"industry": "Charities & Foundations",
+"pack": "nonprofit",
+"level": 3
+},
+{
+"code": "nonprofit_24.charities_foundations.environmental_ngos",
+"name": "Environmental NGOs",
+"industry": "Charities & Foundations",
+"pack": "nonprofit",
+"level": 3
+},
+{
+"code": "nonprofit_24.charities_foundations.educational_foundations",
+"name": "Educational foundations",
+"industry": "Charities & Foundations",
+"pack": "nonprofit",
+"level": 3
+},
+{
+"code": "nonprofit_24.charities_foundations.healthcare_foundations",
+"name": "Healthcare foundations",
+"industry": "Charities & Foundations",
+"pack": "nonprofit",
+"level": 3
+},
+{
+"code": "nonprofit_24.charities_foundations.foundations",
+"name": "Foundations",
+"industry": "Charities & Foundations",
+"pack": "nonprofit",
+"level": 3
+},
+{
+"code": "nonprofit_24.charities_foundations.research_foundations",
+"name": "Research foundations",
+"industry": "Charities & Foundations",
+"pack": "nonprofit",
+"level": 3
+},
+{
+"code": "nonprofit_24.charities_foundations.international_aid_organizations",
+"name": "International aid organizations",
+"industry": "Charities & Foundations",
+"pack": "nonprofit",
+"level": 3
+},
+{
+"code": "nonprofit_24.community_faith",
+"name": "Community & Faith",
+"pack": "community_religious",
+"level": 2
+},
+{
+"code": "nonprofit_24.community_faith.religious_organizations",
+"name": "Religious organizations",
+"industry": "Community & Faith",
+"pack": "community_religious",
+"level": 3
+},
+{
+"code": "nonprofit_24.community_faith.community_organizations",
+"name": "Community organizations",
+"industry": "Community & Faith",
+"pack": "community_religious",
+"level": 3
+},
+{
+"code": "nonprofit_24.community_faith.volunteer_organizations",
+"name": "Volunteer organizations",
+"industry": "Community & Faith",
+"pack": "nonprofit",
+"level": 3
+},
+{
+"code": "nonprofit_24.community_faith.advocacy_organizations",
+"name": "Advocacy organizations",
+"industry": "Community & Faith",
+"pack": "nonprofit",
+"level": 3
+},
+{
+"code": "nonprofit_24.community_faith.funeral_services",
+"name": "Funeral services",
+"industry": "Community & Faith",
+"pack": "funeral",
+"level": 3
+},
+{
+"code": "nonprofit_24.member_organizations",
+"name": "Member Organizations",
+"pack": "nonprofit",
+"level": 2
+},
+{
+"code": "nonprofit_24.member_organizations.professional_associations",
+"name": "Professional associations",
+"industry": "Member Organizations",
+"pack": "nonprofit",
+"level": 3
+},
+{
+"code": "nonprofit_24.member_organizations.trade_associations",
+"name": "Trade associations",
+"industry": "Member Organizations",
+"pack": "nonprofit",
+"level": 3
+},
+{
+"code": "nonprofit_24.member_organizations.chambers_of_commerce",
+"name": "Chambers of commerce",
+"industry": "Member Organizations",
+"pack": "nonprofit",
+"level": 3
+},
+{
+"code": "nonprofit_24.member_organizations.labor_unions",
+"name": "Labor unions",
+"industry": "Member Organizations",
+"pack": "nonprofit",
+"level": 3
+},
+{
+"code": "nonprofit_24.member_organizations.cooperatives",
+"name": "Cooperatives",
+"industry": "Member Organizations",
+"pack": "bank_coop",
+"level": 3
+},
+{
+"code": "nonprofit_24.social_enterprise",
+"name": "Social Enterprise",
+"pack": "nonprofit",
+"level": 2
+},
+{
+"code": "nonprofit_24.social_enterprise.social_enterprises",
+"name": "Social enterprises",
+"industry": "Social Enterprise",
+"pack": "nonprofit",
+"level": 3
+},
+{
+"code": "nonprofit_24.social_enterprise.microfinance_organizations",
+"name": "Microfinance organizations",
+"industry": "Social Enterprise",
+"pack": "microfinance",
+"level": 3
+}
+]
+}

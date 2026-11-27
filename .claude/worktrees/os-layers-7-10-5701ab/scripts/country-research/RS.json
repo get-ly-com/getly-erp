@@ -1,0 +1,61 @@
+{
+ "country": "RS",
+ "taxes": [
+  {
+   "code": "PDV",
+   "kind": "vat",
+   "name": "Porez na dodatu vrednost (PDV)",
+   "rates": [
+    {
+     "from": null,
+     "rate": 20,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 10,
+     "category": "reduced"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "zero"
+    }
+   ],
+   "filing_frequency": "monthly",
+   "reverse_charge_b2b": true,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": 15,
+  "note": "Flat 15% CIT.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "10% salary tax withheld by employer.",
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "Social contributions total (pension, health, unemployment); base capped at 5x average monthly salary",
+    "employee_pct": 19.9,
+    "employer_pct": 15.15
+   }
+  ]
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": "SEF (Sistem elektronskih faktura)",
+  "format": "UBL",
+  "mandate": null,
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://taxsummaries.pwc.com/serbia/corporate/other-taxes (VAT 20/10/0, monthly or quarterly below RSD 50m, recipient-liable VAT on foreign supplies, SSC 19.9%/15.15%, 10% salary tax; page reviewed 2026-08-07, checked 2026-11-18)",
+  "https://taxsummaries.pwc.com/serbia/corporate/taxes-on-corporate-income (CIT 15%, checked 2026-11-18)"
+ ],
+ "verify_notes": "Confirmed (PwC, reviewed Aug 2026): VAT 20%/10%/0%, filing monthly (quarterly if turnover < RSD 50m), CIT 15%, SSC employee 19.9% / employer 15.15%, salary tax 10%. Domestic registration threshold not given by source so null. Reverse charge true on the basis of recipient liability for unregistered foreign suppliers. Withholding rates not read, left empty. SEF e-invoicing not confirmed from an opened source; mandate/from null.",
+ "confidence": "high"
+}

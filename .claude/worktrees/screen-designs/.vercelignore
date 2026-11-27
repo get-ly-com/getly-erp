@@ -1,0 +1,8 @@
+# The phone app project is built separately, never part of the website upload
+/mobile
+
+# Local secrets: never upload
+.env*
+!.env.example
+*.local.md
+demo-logins.local.md

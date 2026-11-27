@@ -1,0 +1,339 @@
+{
+  "schema_version": 1,
+  "country": "CD",
+  "name": "DR Congo",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "CDF",
+    "languages": [
+      "fr",
+      "ln",
+      "kg",
+      "sw",
+      "en"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1 234,56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Africa/Kinshasa"
+  },
+  "gaap": {
+    "framework": "OHADA (SYSCOHADA revised)",
+    "ifrs_status": "not_permitted",
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "5010",
+      "name": "Cash at bank - CDF",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "5710",
+      "name": "Cash in hand",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "4110",
+      "name": "Trade receivables - customers",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "4090",
+      "name": "Other receivables",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "4450",
+      "name": "VAT recoverable (input VAT)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "3110",
+      "name": "Inventories - goods for resale",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "2210",
+      "name": "Property, plant and equipment",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "2815",
+      "name": "Accumulated depreciation - PPE",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2110",
+      "name": "Intangible assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "4010",
+      "name": "Trade payables - suppliers",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "4290",
+      "name": "Accrued liabilities",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "4210",
+      "name": "Payroll payable (salaries due)",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "4370",
+      "name": "Social security payable (INSS)",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "4450_OUT",
+      "name": "VAT collected (output VAT)",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "4411",
+      "name": "Income tax payable (IRPP/IS)",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "5210",
+      "name": "Short-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "4480",
+      "name": "Other current liabilities",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "1610",
+      "name": "Long-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "4190",
+      "name": "Provisions for employee end-of-service",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "1010",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "1190",
+      "name": "Retained earnings and reserves",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "7010",
+      "name": "Sales of goods and services",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "7710",
+      "name": "Interest and other financial income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "6010",
+      "name": "Cost of goods sold",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6310",
+      "name": "Operating expenses - general",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6410",
+      "name": "Salaries and wages",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6240",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "6780",
+      "name": "Foreign exchange losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "6710",
+      "name": "Interest and finance charges",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8410",
+      "name": "Income tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "TVA",
+      "name": "Taxe sur la valeur ajoutée (VAT)",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 16,
+          "from": "2012-01-01"
+        },
+        {
+          "category": "reduced",
+          "rate": null,
+          "from": null
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": null
+        },
+        {
+          "category": "exempt",
+          "rate": null,
+          "from": null
+        }
+      ],
+      "registration_threshold": null,
+      "filing_frequency": null,
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "Non-resident services",
+      "rate": null,
+      "note": "Verify; WHT regime under CGI"
+    },
+    {
+      "service": "Dividends",
+      "rate": null,
+      "note": "Verify"
+    },
+    {
+      "service": "Interest",
+      "rate": null,
+      "note": "Verify"
+    },
+    {
+      "service": "Employment income (IPR, progressive)",
+      "rate": null,
+      "note": "PAYE-type; verify bracket table"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 30,
+    "threshold": null,
+    "note": "Standard CIT rate believed 30%; verify sector reductions and minimum tax (impôt minimum)."
+  },
+  "einvoicing": {
+    "mandate": "planned",
+    "system": null,
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "NIF (seller tax ID)",
+    "RCCM number",
+    "Invoice date and sequential number",
+    "Buyer name and address",
+    "Description, quantity, unit price",
+    "VAT amount per line"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "INSS (Institut National de Sécurité Sociale)",
+        "employer_pct": null,
+        "employee_pct": null
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": "IPR progressive (verify brackets)"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-04",
+      "name": "Martyrs' Day (Journée des Martyrs de l'Indépendance)"
+    },
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-01-16",
+      "name": "Laurent-Désiré Kabila Memorial Day"
+    },
+    {
+      "date": "2027-06-30",
+      "name": "Independence Day"
+    },
+    {
+      "date": "2027-08-01",
+      "name": "Parents' Day"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Day"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [],
+    "iban": false
+  },
+  "sources": [
+    "https://www.impots.cd",
+    "https://www.inss.cd"
+  ],
+  "verify_notes": [
+    "No IFRS: OHADA/SYSCOHADA applies; verify local statutory chart codes (codes above are illustrative placeholders, not official).",
+    "VAT standard 16% from 2012 believed correct; reduced/zero/exempt categories and registration threshold unverified.",
+    "CIT 30% and minimum tax unverified; sector reductions possible.",
+    "WHT rates, PAYE/IPR brackets, INSS rates and end-of-service rules all unverified; left null.",
+    "Holidays: 2027 dates assume fixed civic dates; Martyrs' Day, Kabila Memorial, Parents' Day dates should be checked against current decrees.",
+    "Not verified: e-invoicing mandate status (set planned, unconfirmed); bank IBAN not used in DRC, payment formats unknown.",
+    "Fiscal year assumed calendar year (01-01); verify.",
+    "Currency CDF assumed; USD commonly used in practice, confirm invoicing currency rules."
+  ]
+}

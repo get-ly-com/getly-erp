@@ -1,0 +1,98 @@
+{
+ "country": "BY",
+ "taxes": [
+  {
+   "code": "VAT",
+   "kind": "vat",
+   "name": "Value Added Tax (NDS)",
+   "rates": [
+    {
+     "from": null,
+     "rate": 20,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 10,
+     "category": "reduced (agricultural produce, listed foods and children's goods, medicines)"
+    },
+    {
+     "from": null,
+     "rate": 25,
+     "category": "increased (telecom services)"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "zero (exports)"
+    }
+   ],
+   "filing_frequency": "monthly or quarterly (taxpayer choice), by 20th; pay by 22nd",
+   "reverse_charge_b2b": true,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": 20,
+  "note": "20% general rate (B1 Doing Business 2025; Bank of Scotland trade guide Nov 2026). Banks/insurers 25% reported by secondary sources; 2026 amendments adjust rates for specific categories (not detailed). investinbelarus.by still shows 18% (stale).",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "2026: labour income 13% up to BYN 350,000/yr, 25% BYN 350,001-600,000, 30% above (president.gov.by).",
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "FSZN pension insurance (28% employer + 1% employee withheld)",
+    "employee_pct": 1,
+    "employer_pct": 28
+   },
+   {
+    "name": "FSZN social insurance (temporary disability, maternity, etc.)",
+    "employee_pct": null,
+    "employer_pct": 6
+   }
+  ]
+ },
+ "withholding": [
+  {
+   "service": "Dividends to non-residents",
+   "rate": 25,
+   "note": "Treaty relief available"
+  },
+  {
+   "service": "Interest to non-residents",
+   "rate": 10,
+   "note": "Treaty relief available"
+  },
+  {
+   "service": "Royalties and other income incl. services",
+   "rate": 15,
+   "note": "Treaty relief available"
+  },
+  {
+   "service": "Disposal of shares in Belarusian companies",
+   "rate": 15,
+   "note": "Statutory table"
+  },
+  {
+   "service": "Transport/freight charges",
+   "rate": 6,
+   "note": "Statutory table"
+  }
+ ],
+ "einvoicing": {
+  "system": "Electronic VAT invoice portal (ESChF) of the Ministry of Taxes and Levies",
+  "format": "ESChF XML with digital signature",
+  "mandate": "live",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://b1.ru/local/assets/doing-business-belarus-2025-eng.pdf (B1 Doing Business in Belarus 2025: CIT 20%, VAT 20/10/25/0, WHT table, PIT 13%, SSC 35% = pension 29% incl. 1% employee + social 6%, VAT returns monthly/quarterly, mandatory electronic VAT invoices for all VAT payers, CIT tax period calendar year; read 2026-11-21)",
+  "https://www.bankofscotlandtrade.co.uk/en/market-potential/belarus/taxes (trade guide updated Nov 2026: CIT 20%, VAT 20%, FSZN 34% employer/1% employee; seen via search read 2026-11-21, opened in earlier round)",
+  "https://president.gov.by/en/events/utverzdeny-izmenenia-nalogovogo-zakonodatel-stva-1767167458 (official: 2026 PIT 13/25/30 bands; opened 2026-11-18, earlier round)"
+ ],
+ "verify_notes": "Core figures from B1 (ex-EY Belarus) 2025 guide, consistent with Nov 2026 trade guide; nalog.gov.by not opened. Mapping of B1 rate table read from flattened PDF layout (values consistent with SSC total 35%). Belgosstrakh accident insurance (~0.6%) not confirmed. No VAT registration threshold (all entities registered for all taxes on state registration). 2026 category-specific CIT changes not detailed. E-invoice start date not confirmed.",
+ "confidence": "high"
+}

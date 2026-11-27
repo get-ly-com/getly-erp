@@ -1,0 +1,89 @@
+{
+ "country": "AG",
+ "taxes": [
+  {
+   "code": "ABST",
+   "kind": "sales",
+   "name": "Antigua and Barbuda Sales Tax",
+   "rates": [
+    {
+     "from": null,
+     "rate": 17,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 14,
+     "category": "reduced"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "zero"
+    }
+   ],
+   "filing_frequency": "monthly",
+   "reverse_charge_b2b": null,
+   "registration_threshold": {
+    "amount": 300000,
+    "currency": "XCD"
+   }
+  }
+ ],
+ "corporate_tax": {
+  "rate": 25,
+  "note": "25% standard; 22.5% qualifying mortgage banks; 10% insurers, certain financial institutions, petroleum and telecom companies. No capital gains tax.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "No personal income tax on individuals.",
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "Social security (ceiling XCD 6,500/month)",
+    "employee_pct": 7,
+    "employer_pct": 9
+   },
+   {
+    "name": "Medical Benefits Scheme",
+    "employee_pct": 3.5,
+    "employer_pct": 3.5
+   }
+  ]
+ },
+ "withholding": [
+  {
+   "service": "Dividends",
+   "rate": 0,
+   "note": "No WHT"
+  },
+  {
+   "service": "Interest to non-residents",
+   "rate": 25,
+   "note": "Treaty reductions"
+  },
+  {
+   "service": "Royalties to non-residents",
+   "rate": 25,
+   "note": "Treaty reductions"
+  },
+  {
+   "service": "Technical fees to non-residents",
+   "rate": 25,
+   "note": "Treaty reductions"
+  }
+ ],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": null,
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": null,
+ "sources": [
+  "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-antiguaandbarbudahighlights-2026.pdf (Deloitte A&B Highlights 2026, updated Jan 2026: ABST 17%/14% hotels, threshold XCD 300k, CIT, SS, WHT; read 2026-11-18)"
+ ],
+ "verify_notes": "Deloitte 2026 is secondary; IRD not opened. Some sites still cite 15% ABST; Deloitte 2026 says 17%. Professional services register regardless of threshold. Tax year follows company fiscal year.",
+ "confidence": "high"
+}

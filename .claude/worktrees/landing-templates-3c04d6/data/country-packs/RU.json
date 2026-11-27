@@ -1,0 +1,410 @@
+{
+  "schema_version": 1,
+  "country": "RU",
+  "name": "Russia",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "RUB",
+    "languages": [
+      "ru",
+      "en"
+    ],
+    "date_format": "DD.MM.YYYY",
+    "number_format": "1 234,56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Europe/Moscow"
+  },
+  "gaap": {
+    "framework": "RAS (Russian Accounting Standards, PBU)",
+    "ifrs_status": "not_permitted",
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "01",
+      "name": "Fixed assets",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "02",
+      "name": "Accumulated depreciation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "04",
+      "name": "Intangible assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "10",
+      "name": "Materials",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "41",
+      "name": "Goods for resale",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "50",
+      "name": "Cash in hand",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "51",
+      "name": "Current account (settlement accounts)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "62",
+      "name": "Trade receivables (buyers and customers)",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "68",
+      "name": "Calculations for taxes and fees (receivable/overpaid)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "19",
+      "name": "VAT on purchased assets (input VAT)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "60",
+      "name": "Trade payables (suppliers and contractors)",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "68.01",
+      "name": "Income tax payable (VAT and other taxes payable)",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "68.04",
+      "name": "Corporate income tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "69",
+      "name": "Social insurance and pension contributions payable",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "70",
+      "name": "Payroll payable to employees",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "71",
+      "name": "Settlements with accountable persons",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "66",
+      "name": "Short-term loans and borrowings",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "67",
+      "name": "Long-term loans and borrowings",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "96",
+      "name": "Provisions for future expenses",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "80",
+      "name": "Authorised (share) capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "84",
+      "name": "Retained earnings (uncovered loss)",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "83",
+      "name": "Additional capital",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "90",
+      "name": "Sales revenue",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "91",
+      "name": "Other income and expenses (incl. interest income)",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "90.02",
+      "name": "Cost of sales",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "26",
+      "name": "General and administrative expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "44",
+      "name": "Selling expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "20",
+      "name": "Main production costs",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "25",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "70.01",
+      "name": "Salaries and wages expense",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "99",
+      "name": "Profit and loss (income tax expense)",
+      "type": "expense",
+      "ifrs_code": "8000"
+    },
+    {
+      "code": "91.02",
+      "name": "Other expenses incl. interest expense",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "91.01",
+      "name": "Exchange rate differences",
+      "type": "expense",
+      "ifrs_code": "7100"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "VAT",
+      "name": "Value Added Tax (НДС)",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 22,
+          "from": "2026-01-01"
+        },
+        {
+          "category": "standard",
+          "rate": 20,
+          "from": "2019-01-01"
+        },
+        {
+          "category": "standard",
+          "rate": 18,
+          "from": "2004-01-01"
+        },
+        {
+          "category": "reduced",
+          "rate": 10,
+          "from": "2019-01-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "2019-01-01"
+        },
+        {
+          "category": "exempt",
+          "rate": 0,
+          "from": "2019-01-01"
+        }
+      ],
+      "registration_threshold": 20000000,
+      "filing_frequency": "quarterly",
+      "reverse_charge_b2b": false
+    }
+  ],
+  "withholding": [
+    {
+      "service": "dividends_non_resident",
+      "rate": 15,
+      "note": "Standard rate; treaty rates may apply"
+    },
+    {
+      "service": "royalties_non_resident",
+      "rate": 20,
+      "note": "Standard rate; treaty rates may apply"
+    },
+    {
+      "service": "interest_non_resident",
+      "rate": 20,
+      "note": "Standard rate; treaty rates may apply"
+    },
+    {
+      "service": "services_non_resident",
+      "rate": 20,
+      "note": "Only certain income types; verify"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 25,
+    "threshold": null,
+    "note": "Standard rate; reduced 0%/3% for some categories not covered. Threshold not applicable (VAT threshold is separate)."
+  },
+  "einvoicing": {
+    "mandate": "phased",
+    "system": "Mandatory electronic invoicing (ЭСФ / Честный знак for marked goods; ЭДО via operators)",
+    "format": "Russian XML (ФНС UPD/ЭСФ format)",
+    "from": null,
+    "aggregator_supported": true
+  },
+  "invoice_requirements": [
+    "Seller INN and KPP",
+    "Buyer INN and KPP for B2B",
+    "Invoice serial and sequential number",
+    "Invoice date",
+    "Description of goods/services",
+    "Quantity and unit",
+    "Price excluding VAT",
+    "VAT rate and VAT amount",
+    "Total including VAT",
+    "Seller and buyer names and addresses"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "Pension fund (ОПС) - employer",
+        "employer_pct": 22,
+        "employee_pct": null
+      },
+      {
+        "name": "Social insurance (ФСС) - employer",
+        "employer_pct": 2.9,
+        "employee_pct": null
+      },
+      {
+        "name": "Medical insurance (ФОМС) - employer",
+        "employer_pct": 5.1,
+        "employee_pct": null
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": "Personal income tax (НДФЛ) 13% resident / 15% non-resident (progressive for high earners; verify)"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Holiday"
+    },
+    {
+      "date": "2027-01-02",
+      "name": "New Year's Holiday"
+    },
+    {
+      "date": "2027-01-03",
+      "name": "New Year's Holiday"
+    },
+    {
+      "date": "2027-01-04",
+      "name": "New Year's Holiday"
+    },
+    {
+      "date": "2027-01-05",
+      "name": "New Year's Holiday"
+    },
+    {
+      "date": "2027-01-06",
+      "name": "New Year's Holiday"
+    },
+    {
+      "date": "2027-01-07",
+      "name": "Orthodox Christmas"
+    },
+    {
+      "date": "2027-02-23",
+      "name": "Defender of the Fatherland Day"
+    },
+    {
+      "date": "2027-03-08",
+      "name": "International Women's Day"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Spring and Labour Day"
+    },
+    {
+      "date": "2027-05-09",
+      "name": "Victory Day"
+    },
+    {
+      "date": "2027-06-12",
+      "name": "Russia Day"
+    },
+    {
+      "date": "2027-11-04",
+      "name": "Day of National Unity"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [
+      "Russian 1C payment order (платёжное поручение) exchange format"
+    ],
+    "iban": false
+  },
+  "sources": [
+    "https://www.nalog.gov.ru",
+    "https://www.consultant.ru",
+    "https://www.cbr.ru"
+  ],
+  "verify_notes": [
+    "VAT standard rate raised from 20% to 22% from 2026-01-01 per federal law; confirm current status and that it is the effective rate as of 2026-11-10.",
+    "Pension/social contribution rates (22%/2.9%/5.1%) and SME reduced-rate regimes are subject to change; verify current employer rates and any reduced rates for SMEs and IT sector.",
+    "Dates in holidays: 2027 holiday schedule for working days (transfers of weekend days) not confirmed; only fixed-date holidays listed. Ortodox Christmas 2027-01-07 included as fixed-date.",
+    "Corporate income tax reduced rates and 0%/3% regimes for certain categories not modelled.",
+    "Input e-invoicing (ЭСФ) mandate phase-in dates and Честный знак marking scope unverified; einvoicing.from left null.",
+    "Withholding rates shown are standard; applicable double tax treaty rates not modelled. 'services_non_resident' scope needs verification.",
+    "Personal income tax is progressive for high earners (15% above 5M RUB); progressive scale not modelled.",
+    "VAT registration threshold of 20M RUB (turnover over 3 months) to verify; applies to exemption eligibility, not a registration threshold per se.",
+    "Chart of accounts is a starter subset of the RAS Plan of Accounts; account 68 sub-accounts and 19 usage need validation against company practice."
+  ]
+}

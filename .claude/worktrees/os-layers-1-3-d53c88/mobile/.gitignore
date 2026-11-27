@@ -1,0 +1,10 @@
+node_modules/
+# Signing keys and Firebase files belong to the founder, never in git
+*.keystore
+*.jks
+keystore.properties
+google-services.json
+GoogleService-Info.plist
+# Local build output log
+android/build-log.txt
+android/build-err.txt

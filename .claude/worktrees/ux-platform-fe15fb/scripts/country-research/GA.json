@@ -1,0 +1,72 @@
+{
+ "country": "GA",
+ "taxes": [
+  {
+   "code": "TVA",
+   "kind": "vat",
+   "name": "Taxe sur la valeur ajoutee",
+   "rates": [
+    {
+     "from": null,
+     "rate": 18,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 10,
+     "category": "reduced"
+    },
+    {
+     "from": null,
+     "rate": 5,
+     "category": "reduced"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "zero"
+    }
+   ],
+   "filing_frequency": null,
+   "reverse_charge_b2b": null,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": 30,
+  "note": "30% standard; 35% oil and mining. Minimum tax (IMF) 1% of turnover, floor XAF 500,000; new SMEs exempt 3 years.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "PIT and TCTS withheld monthly, remitted before the 15th of the following month (rates not confirmed).",
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "CNSS (ceiling XAF 1.5m/month)",
+    "employee_pct": 2.5,
+    "employer_pct": 16
+   },
+   {
+    "name": "CNAMGS (ceiling XAF 2.5m/month)",
+    "employee_pct": 2,
+    "employer_pct": 4.1
+   }
+  ]
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://taxsummaries.pwc.com/gabon/corporate/other-taxes (VAT 18/10/5/0, employer 20.1% split; reviewed 2026-08-06, checked 2026-11-18)",
+  "https://taxsummaries.pwc.com/gabon/corporate/taxes-on-corporate-income (CIT 30%/35%, IMF 1%, XAF 500,000; checked 2026-11-18)",
+  "https://taxsummaries.pwc.com/gabon/individual/other-taxes (employee CNSS 2.5%, CNAMGS 2%; checked 2026-11-18)"
+ ],
+ "verify_notes": "Confirmed (PwC 2026): VAT rates, CIT, employer 20.1% (CNSS 16 = 8+3+5; CNAMGS 4.1 = 0.6+2+1.5), employee 2.5%+2%. PIT/TCTS rates, VAT filing, threshold, WHT not confirmed. Fiscal year assumed calendar (not stated on page).",
+ "confidence": "high"
+}

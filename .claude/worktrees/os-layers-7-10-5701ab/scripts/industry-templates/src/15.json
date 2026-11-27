@@ -1,0 +1,448 @@
+{
+"sector": "professional_15",
+"name": "Professional, Scientific & Technical Services",
+"items": [
+{
+"code": "professional_15.legal_services",
+"name": "Legal Services",
+"pack": "legal",
+"level": 2
+},
+{
+"code": "professional_15.legal_services.corporate_law",
+"name": "Corporate law",
+"industry": "Legal Services",
+"pack": "legal",
+"level": 3
+},
+{
+"code": "professional_15.legal_services.commercial_law",
+"name": "Commercial law",
+"industry": "Legal Services",
+"pack": "legal",
+"level": 3
+},
+{
+"code": "professional_15.legal_services.litigation",
+"name": "Litigation",
+"industry": "Legal Services",
+"pack": "legal",
+"level": 3
+},
+{
+"code": "professional_15.legal_services.arbitration",
+"name": "Arbitration",
+"industry": "Legal Services",
+"pack": "legal",
+"level": 3
+},
+{
+"code": "professional_15.legal_services.intellectual_property_law",
+"name": "Intellectual property law",
+"industry": "Legal Services",
+"pack": "legal",
+"level": 3
+},
+{
+"code": "professional_15.legal_services.employment_law",
+"name": "Employment law",
+"industry": "Legal Services",
+"pack": "legal",
+"level": 3
+},
+{
+"code": "professional_15.legal_services.tax_law",
+"name": "Tax law",
+"industry": "Legal Services",
+"pack": "legal",
+"level": 3
+},
+{
+"code": "professional_15.legal_services.real_estate_law",
+"name": "Real estate law",
+"industry": "Legal Services",
+"pack": "legal",
+"level": 3
+},
+{
+"code": "professional_15.legal_services.immigration_law",
+"name": "Immigration law",
+"industry": "Legal Services",
+"pack": "legal",
+"level": 3
+},
+{
+"code": "professional_15.legal_services.regulatory_compliance",
+"name": "Regulatory compliance",
+"industry": "Legal Services",
+"pack": "legal",
+"level": 3
+},
+{
+"code": "professional_15.consulting",
+"name": "Consulting",
+"pack": "services",
+"level": 2
+},
+{
+"code": "professional_15.consulting.management_consulting",
+"name": "Management consulting",
+"industry": "Consulting",
+"pack": "services",
+"level": 3
+},
+{
+"code": "professional_15.consulting.strategy_consulting",
+"name": "Strategy consulting",
+"industry": "Consulting",
+"pack": "services",
+"level": 3
+},
+{
+"code": "professional_15.consulting.business_consulting",
+"name": "Business consulting",
+"industry": "Consulting",
+"pack": "services",
+"level": 3
+},
+{
+"code": "professional_15.consulting.financial_consulting",
+"name": "Financial consulting",
+"industry": "Consulting",
+"pack": "services",
+"level": 3
+},
+{
+"code": "professional_15.consulting.technology_consulting",
+"name": "Technology consulting",
+"industry": "Consulting",
+"pack": "it_msp",
+"level": 3
+},
+{
+"code": "professional_15.consulting.hr_consulting",
+"name": "HR consulting",
+"industry": "Consulting",
+"pack": "services",
+"level": 3
+},
+{
+"code": "professional_15.consulting.operations_consulting",
+"name": "Operations consulting",
+"industry": "Consulting",
+"pack": "services",
+"level": 3
+},
+{
+"code": "professional_15.consulting.procurement_consulting",
+"name": "Procurement consulting",
+"industry": "Consulting",
+"pack": "services",
+"level": 3
+},
+{
+"code": "professional_15.consulting.risk_consulting",
+"name": "Risk consulting",
+"industry": "Consulting",
+"pack": "services",
+"level": 3
+},
+{
+"code": "professional_15.consulting.sustainability_consulting",
+"name": "Sustainability consulting",
+"industry": "Consulting",
+"pack": "services",
+"level": 3
+},
+{
+"code": "professional_15.consulting.digital_transformation_consulting",
+"name": "Digital transformation consulting",
+"industry": "Consulting",
+"pack": "services",
+"level": 3
+},
+{
+"code": "professional_15.consulting.government_consulting",
+"name": "Government consulting",
+"industry": "Consulting",
+"pack": "services",
+"level": 3
+},
+{
+"code": "professional_15.accounting_tax",
+"name": "Accounting & Tax",
+"pack": "accounting_firm",
+"level": 2
+},
+{
+"code": "professional_15.accounting_tax.accounting_firms",
+"name": "Accounting firms",
+"industry": "Accounting & Tax",
+"pack": "accounting_firm",
+"level": 3
+},
+{
+"code": "professional_15.accounting_tax.bookkeeping_firms",
+"name": "Bookkeeping firms",
+"industry": "Accounting & Tax",
+"pack": "accounting_firm",
+"level": 3
+},
+{
+"code": "professional_15.accounting_tax.auditing_firms",
+"name": "Auditing firms",
+"industry": "Accounting & Tax",
+"pack": "accounting_firm",
+"level": 3
+},
+{
+"code": "professional_15.accounting_tax.tax_preparation",
+"name": "Tax preparation",
+"industry": "Accounting & Tax",
+"pack": "accounting_firm",
+"level": 3
+},
+{
+"code": "professional_15.accounting_tax.tax_advisory",
+"name": "Tax advisory",
+"industry": "Accounting & Tax",
+"pack": "accounting_firm",
+"level": 3
+},
+{
+"code": "professional_15.accounting_tax.payroll_accounting",
+"name": "Payroll accounting",
+"industry": "Accounting & Tax",
+"pack": "accounting_firm",
+"level": 3
+},
+{
+"code": "professional_15.accounting_tax.forensic_accounting",
+"name": "Forensic accounting",
+"industry": "Accounting & Tax",
+"pack": "accounting_firm",
+"level": 3
+},
+{
+"code": "professional_15.accounting_tax.corporate_reporting",
+"name": "Corporate reporting",
+"industry": "Accounting & Tax",
+"pack": "accounting_firm",
+"level": 3
+},
+{
+"code": "professional_15.architecture_design",
+"name": "Architecture & Design",
+"pack": "engineering_consult",
+"level": 2
+},
+{
+"code": "professional_15.architecture_design.architectural_services",
+"name": "Architectural services",
+"industry": "Architecture & Design",
+"pack": "engineering_consult",
+"level": 3
+},
+{
+"code": "professional_15.architecture_design.interior_architecture",
+"name": "Interior architecture",
+"industry": "Architecture & Design",
+"pack": "engineering_consult",
+"level": 3
+},
+{
+"code": "professional_15.architecture_design.landscape_architecture",
+"name": "Landscape architecture",
+"industry": "Architecture & Design",
+"pack": "engineering_consult",
+"level": 3
+},
+{
+"code": "professional_15.architecture_design.urban_planning",
+"name": "Urban planning",
+"industry": "Architecture & Design",
+"pack": "engineering_consult",
+"level": 3
+},
+{
+"code": "professional_15.architecture_design.industrial_design",
+"name": "Industrial design",
+"industry": "Architecture & Design",
+"pack": "engineering_consult",
+"level": 3
+},
+{
+"code": "professional_15.architecture_design.product_design",
+"name": "Product design",
+"industry": "Architecture & Design",
+"pack": "engineering_consult",
+"level": 3
+},
+{
+"code": "professional_15.architecture_design.graphic_design",
+"name": "Graphic design",
+"industry": "Architecture & Design",
+"pack": "agency",
+"level": 3
+},
+{
+"code": "professional_15.architecture_design.ux_ui_design",
+"name": "UX/UI design",
+"industry": "Architecture & Design",
+"pack": "agency",
+"level": 3
+},
+{
+"code": "professional_15.architecture_design.packaging_design",
+"name": "Packaging design",
+"industry": "Architecture & Design",
+"pack": "agency",
+"level": 3
+},
+{
+"code": "professional_15.architecture_design.fashion_design",
+"name": "Fashion design",
+"industry": "Architecture & Design",
+"pack": "fashion",
+"level": 3
+},
+{
+"code": "professional_15.scientific_research_services",
+"name": "Scientific & Research Services",
+"pack": "diagnostic_lab",
+"level": 2
+},
+{
+"code": "professional_15.scientific_research_services.scientific_research",
+"name": "Scientific research",
+"industry": "Scientific & Research Services",
+"pack": "diagnostic_lab",
+"level": 3
+},
+{
+"code": "professional_15.scientific_research_services.laboratory_testing",
+"name": "Laboratory testing",
+"industry": "Scientific & Research Services",
+"pack": "diagnostic_lab",
+"level": 3
+},
+{
+"code": "professional_15.scientific_research_services.materials_testing",
+"name": "Materials testing",
+"industry": "Scientific & Research Services",
+"pack": "diagnostic_lab",
+"level": 3
+},
+{
+"code": "professional_15.scientific_research_services.environmental_testing",
+"name": "Environmental testing",
+"industry": "Scientific & Research Services",
+"pack": "diagnostic_lab",
+"level": 3
+},
+{
+"code": "professional_15.scientific_research_services.market_research",
+"name": "Market research",
+"industry": "Scientific & Research Services",
+"pack": "services",
+"level": 3
+},
+{
+"code": "professional_15.scientific_research_services.consumer_research",
+"name": "Consumer research",
+"industry": "Scientific & Research Services",
+"pack": "services",
+"level": 3
+},
+{
+"code": "professional_15.scientific_research_services.industrial_research",
+"name": "Industrial research",
+"industry": "Scientific & Research Services",
+"pack": "diagnostic_lab",
+"level": 3
+},
+{
+"code": "professional_15.scientific_research_services.contract_research_organizations",
+"name": "Contract research organizations",
+"industry": "Scientific & Research Services",
+"pack": "diagnostic_lab",
+"level": 3
+},
+{
+"code": "professional_15.scientific_research_services.research_and_development",
+"name": "Research and development",
+"industry": "Scientific & Research Services",
+"pack": "diagnostic_lab",
+"level": 3
+},
+{
+"code": "professional_15.engineering_technical_consulting",
+"name": "Engineering & Technical Consulting",
+"pack": "engineering_consult",
+"level": 2
+},
+{
+"code": "professional_15.engineering_technical_consulting.technical_engineering",
+"name": "Technical engineering",
+"industry": "Engineering & Technical Consulting",
+"pack": "engineering_consult",
+"level": 3
+},
+{
+"code": "professional_15.engineering_technical_consulting.surveying",
+"name": "Surveying",
+"industry": "Engineering & Technical Consulting",
+"pack": "engineering_consult",
+"level": 3
+},
+{
+"code": "professional_15.engineering_technical_consulting.geology",
+"name": "Geology",
+"industry": "Engineering & Technical Consulting",
+"pack": "engineering_consult",
+"level": 3
+},
+{
+"code": "professional_15.engineering_technical_consulting.geophysics",
+"name": "Geophysics",
+"industry": "Engineering & Technical Consulting",
+"pack": "engineering_consult",
+"level": 3
+},
+{
+"code": "professional_15.engineering_technical_consulting.inspection",
+"name": "Inspection",
+"industry": "Engineering & Technical Consulting",
+"pack": "engineering_consult",
+"level": 3
+},
+{
+"code": "professional_15.engineering_technical_consulting.certification",
+"name": "Certification",
+"industry": "Engineering & Technical Consulting",
+"pack": "engineering_consult",
+"level": 3
+},
+{
+"code": "professional_15.engineering_technical_consulting.quality_assurance",
+"name": "Quality assurance",
+"industry": "Engineering & Technical Consulting",
+"pack": "engineering_consult",
+"level": 3
+},
+{
+"code": "professional_15.engineering_technical_consulting.technical_documentation",
+"name": "Technical documentation",
+"industry": "Engineering & Technical Consulting",
+"pack": "engineering_consult",
+"level": 3
+},
+{
+"code": "professional_15.engineering_technical_consulting.calibration_services",
+"name": "Calibration services",
+"industry": "Engineering & Technical Consulting",
+"pack": "engineering_consult",
+"level": 3
+}
+]
+}

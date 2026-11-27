@@ -1,0 +1,92 @@
+{
+ "country": "KM",
+ "taxes": [
+  {
+   "code": "TC",
+   "kind": "vat",
+   "name": "Taxe sur la consommation",
+   "rates": [
+    {
+     "from": null,
+     "rate": 10,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 7.5,
+     "category": "reduced"
+    },
+    {
+     "from": null,
+     "rate": 5,
+     "category": "reduced"
+    },
+    {
+     "from": null,
+     "rate": 3,
+     "category": "reduced"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "zero"
+    },
+    {
+     "from": null,
+     "rate": 25,
+     "category": "higher"
+    }
+   ],
+   "filing_frequency": null,
+   "reverse_charge_b2b": null,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": 35,
+  "note": "IS 35% (CGI 2023 art.33); 50% for public/state-owned companies with turnover above KMF 500m. Minimum tax 1.5% of prior-year turnover (art.35); 3% for companies keeping accounts abroad (art.36).",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "IRPP barème (CGI art.97): 5% KMF 150,001-500,000; 10% 500,001-1,000,000; 15% 1,000,001-1,500,000; 20% 1,500,001-2,500,000; 25% 2,500,001-3,500,000; 30% above.",
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "CNSPS (Caisse Nationale de Solidarite et de Prevoyance Sociale) - rates not confirmed",
+    "employee_pct": null,
+    "employer_pct": null
+   }
+  ]
+ },
+ "withholding": [
+  {
+   "service": "Dividends/securities income to companies",
+   "rate": 10,
+   "note": "CGI art.109"
+  },
+  {
+   "service": "Payments to non-residents (TRE: royalties, fees etc.)",
+   "rate": 10,
+   "note": "Taxe sur les remunerations exterieures, CGI art.128"
+  },
+  {
+   "service": "Capital gains on securities (RCM)",
+   "rate": 15,
+   "note": "CGI art.72/72bis"
+  }
+ ],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://justice.gouv.km/wp-content/uploads/2025/03/comores-cgi-2023.pdf (CGI 2023 official: IS 35%/50% art.33, minimum 1.5% art.35, TC 10% with 0/3/5/7.5/25% exceptions art.152, IRPP barème art.97, WHT 10% art.109, TRE 10% art.128; read 2026-11-21)",
+  "https://finances.gouv.km/wp-content/uploads/2026/02/Rapport-sur-les-Depenses-Fiscales-2024-1-1-5.pdf (Ministry of Finance tax expenditure report 2024, published 2026: benchmark TC rate 10%; read 2026-11-21)"
+ ],
+ "verify_notes": "TC 10% and IS 35% confirmed from official CGI 2023 and 2024 tax-expenditure report; Finance Laws 2025/2026 (Loi 25-020/AU) not read (PDF too large), may amend. Social security (CNSPS) rates not found in any source. TC registration threshold, filing frequency and reverse charge not confirmed (earlier round's monthly/false not re-verified, set null).",
+ "confidence": "medium"
+}

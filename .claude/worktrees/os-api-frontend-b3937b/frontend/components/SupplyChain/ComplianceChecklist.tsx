@@ -1,0 +1,3 @@
+﻿export default function ComplianceChecklist({items}: any) {
+  return <div style={{display:'grid', gap:'0.75rem'}}>{items.map((item:any)=><label key={item.id} style={{display:'flex', alignItems:'start', gap:'0.75rem', padding:'1rem', background:item.completed ? '#f0fdf4' : '#fafafa', border:'1px solid #e5e7eb', borderRadius:'0.5rem', cursor:'pointer'}}><input type="checkbox" checked={item.completed} style={{marginTop:'0.25rem', cursor:'pointer'}}/><div><div style={{fontWeight:'600', fontSize:'0.875rem'}}>{item.name}</div><div style={{fontSize:'0.75rem', color:'#6b7280', marginTop:'0.25rem'}}>{item.description}</div></div></label>)}</div>;
+}

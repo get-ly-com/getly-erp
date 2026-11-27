@@ -1,0 +1,338 @@
+{
+  "schema_version": 1,
+  "country": "NE",
+  "name": "Niger",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "XOF",
+    "languages": [
+      "fr",
+      "ha",
+      "ber"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1 234,56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Africa/Niamey"
+  },
+  "gaap": {
+    "framework": "SYSCOA (OHADA-style, Niger uses OHADA Uniform Acts; SYSCOA chart)",
+    "ifrs_status": "not_permitted",
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "5210",
+      "name": "Caisse (cash on hand)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "5211",
+      "name": "Banques (bank accounts)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "4110",
+      "name": "Clients (trade receivables)",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "4090",
+      "name": "Autres créances (other receivables)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "4450",
+      "name": "TVA récupérable (input VAT)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "3100",
+      "name": "Marchandises (merchandise inventory)",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "2310",
+      "name": "Terrains et constructions (land and buildings)",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "2340",
+      "name": "Matériel et outillage (equipment)",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "2810",
+      "name": "Amortissements (accumulated depreciation)",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2100",
+      "name": "Logiciels et immobilisations incorporelles (intangibles)",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "4010",
+      "name": "Fournisseurs (trade payables)",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "4280",
+      "name": "Dettes sur immobilisations et charges à payer (accrued liabilities)",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "4210",
+      "name": "Personnel – rémunérations dues (payroll payable)",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "4310",
+      "name": "Sécurité sociale (social security payable)",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "4441",
+      "name": "TVA facturée (output VAT)",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "4470",
+      "name": "Impôt sur les bénéfices à payer (income tax payable)",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "5010",
+      "name": "Emprunts à court terme (short-term loans)",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "4490",
+      "name": "Autres dettes courantes (other current liabilities)",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "1610",
+      "name": "Emprunts à long terme (long-term debt)",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "1510",
+      "name": "Provisions pour risques et charges (provisions)",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "1011",
+      "name": "Capital social (share capital)",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "1190",
+      "name": "Réserves et report à nouveau (reserves and retained earnings)",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "7011",
+      "name": "Ventes de marchandises (sales of goods)",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "7060",
+      "name": "Prestations de services (service revenue)",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "7710",
+      "name": "Produits financiers (interest and other finance income)",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "6011",
+      "name": "Achats de marchandises (cost of goods purchased)",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6031",
+      "name": "Variation de stocks (change in inventory)",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6610",
+      "name": "Charges de personnel – salaires (salaries)",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6240",
+      "name": "Locations et charges locatives (rent and utilities)",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "6330",
+      "name": "Autres services extérieurs (other operating expenses)",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6810",
+      "name": "Dotations aux amortissements (depreciation charge)",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6711",
+      "name": "Intérêts des emprunts (interest expense)",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "6760",
+      "name": "Pertes de change (FX losses)",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "8810",
+      "name": "Impôt sur les bénéfices (income tax expense)",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "TVA",
+      "name": "Taxe sur la valeur ajoutée (VAT)",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 19,
+          "from": "2019-01-01"
+        },
+        {
+          "category": "reduced",
+          "rate": null,
+          "from": null
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": null
+        },
+        {
+          "category": "exempt",
+          "rate": null,
+          "from": null
+        }
+      ],
+      "registration_threshold": null,
+      "filing_frequency": null,
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "retenue à la source (general withholding on services/payments to non-residents)",
+      "rate": null,
+      "note": "Rate not verified; confirm with DGI Niger"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 30,
+    "threshold": null,
+    "note": "Verify current CIT rate and any mining/sector surcharges with DGI Niger"
+  },
+  "einvoicing": {
+    "mandate": "unknown",
+    "system": null,
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "seller NIF",
+    "seller RCCM number",
+    "invoice date and sequential number",
+    "buyer identification",
+    "VAT rate and amount per line"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "CNSS (Caisse nationale de sécurité sociale)",
+        "employer_pct": null,
+        "employee_pct": null
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": null
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-04-03",
+      "name": "Journée internationale de la femme (verify)"
+    },
+    {
+      "date": "2027-08-03",
+      "name": "Independence Day"
+    },
+    {
+      "date": "2027-12-18",
+      "name": "Republic Day"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [],
+    "iban": false
+  },
+  "sources": [
+    "https://www.impots.gouv.ne",
+    "https://www.ohada.org",
+    "https://www.cnss.ne"
+  ],
+  "verify_notes": [
+    "Niger VAT standard rate listed as 19% from 2019-01-01 from memory; verify against Code général des impôts. Reduced/zero/exempt rates unknown, left null.",
+    "Registration threshold, filing frequency and reverse-charge rules unknown.",
+    "Corporate income tax 30% from memory; verify current rate and sector surcharges.",
+    "Withholding rates unknown; left null.",
+    "Payroll: CNSS contribution rates, end-of-service and income tax (ITS/IRPP) unknown; left null.",
+    "E-invoicing mandate status unknown; no verified rollout found.",
+    "Holidays: 2027-04-03 (Women's Day) and 2027-12-18 (Republic Day) are from memory; Eid, Tabaski, Mawlid and Easter are lunar and omitted. Confirm all dates.",
+    "Banking: IBAN not used in Niger (BCEAO/UEMOA uses RIB); payment formats unknown. Chart codes are a SYSCOA-style starter, not verified against the official plan."
+  ]
+}

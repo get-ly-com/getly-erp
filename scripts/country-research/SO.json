@@ -1,0 +1,46 @@
+{
+ "country": "SO",
+ "taxes": [
+  {
+   "code": "ST",
+   "kind": "sales",
+   "name": "Sales Tax",
+   "rates": [
+    {
+     "from": null,
+     "rate": 5,
+     "category": "standard"
+    }
+   ],
+   "filing_frequency": null,
+   "reverse_charge_b2b": false,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": null,
+  "note": "Income Tax Act effective 11 May 2025; corporate rate unconfirmed (sources cite 10-15% or legacy 30%).",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": null,
+  "end_of_service": null,
+  "social_security": []
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": null,
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://tradingeconomics.com/somalia/sales-tax-rate (5% Dec 2025, inconsistent)",
+  "https://www.vatcalc.com/somalia/somalia-split-payments-sales-tax/ (sales tax)",
+  "https://revenuedirectorate.gov.so/sites/default/files/Annual%20Revenue%20Performance_2025_FINAL11_1.pdf (sales tax revenue 2025)"
+ ],
+ "verify_notes": "No VAT. Sales tax ~5% not confirmed from an official schedule. CIT under 2025 Income Tax Act not confirmed. Payroll unknown.",
+ "confidence": "low"
+}

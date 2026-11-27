@@ -1,0 +1,320 @@
+{
+  "schema_version": 1,
+  "country": "FO",
+  "name": "Faroe Islands",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "DKK",
+    "languages": [
+      "fo",
+      "da",
+      "en"
+    ],
+    "date_format": "DD-MM-YYYY",
+    "number_format": "1.234,56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Atlantic/Faroe"
+  },
+  "gaap": {
+    "framework": "IFRS",
+    "ifrs_status": "required",
+    "local_book_needed": false
+  },
+  "coa": [
+    {
+      "code": "1000",
+      "name": "Cash and bank",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1100",
+      "name": "Bank deposits",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1200",
+      "name": "Trade receivables",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1250",
+      "name": "Input VAT receivable",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1260",
+      "name": "Prepaid expenses",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1400",
+      "name": "Inventory",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1500",
+      "name": "Property, plant and equipment",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1800",
+      "name": "Accumulated depreciation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "1810",
+      "name": "Intangible assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2000",
+      "name": "Trade payables",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2100",
+      "name": "Accrued liabilities",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2160",
+      "name": "Salaries payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2170",
+      "name": "Social security payable",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2200",
+      "name": "Output VAT payable",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2400",
+      "name": "Income tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2500",
+      "name": "Short-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2550",
+      "name": "Other current liabilities",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2600",
+      "name": "Long-term debt",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2700",
+      "name": "Provisions",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "3100",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3200",
+      "name": "Retained earnings and reserves",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4000",
+      "name": "Sales revenue",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4100",
+      "name": "Other income and interest income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "5000",
+      "name": "Cost of sales",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6000",
+      "name": "Operating expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6100",
+      "name": "Salaries and wages",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6200",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "7100",
+      "name": "Foreign exchange gains and losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "7200",
+      "name": "Finance costs",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8000",
+      "name": "Income tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "VAT",
+      "name": "Merverðisgjald (VAT)",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 25,
+          "from": "2008-01-01"
+        },
+        {
+          "category": "reduced",
+          "rate": null,
+          "from": null
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": null
+        },
+        {
+          "category": "exempt",
+          "rate": null,
+          "from": null
+        }
+      ],
+      "registration_threshold": null,
+      "filing_frequency": null,
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "dividends",
+      "rate": null,
+      "note": "Rate not verified"
+    },
+    {
+      "service": "interest",
+      "rate": null,
+      "note": "Rate not verified"
+    },
+    {
+      "service": "royalties",
+      "rate": null,
+      "note": "Rate not verified"
+    }
+  ],
+  "corporate_tax": {
+    "rate": null,
+    "threshold": null,
+    "note": "Faroese corporate tax rate not verified; believed to be 18-20% range but unconfirmed. Do not use until verified."
+  },
+  "einvoicing": {
+    "mandate": "unknown",
+    "system": null,
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "seller name and address",
+    "seller VAT number (MVG-nr.)",
+    "buyer details",
+    "invoice date",
+    "sequential invoice number",
+    "description and quantity of goods or services",
+    "taxable amount and VAT rate",
+    "VAT amount"
+  ],
+  "payroll": {
+    "social_security": [],
+    "end_of_service": null,
+    "income_tax": null
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "Nýggjársdagur (New Year's Day)"
+    },
+    {
+      "date": "2027-04-26",
+      "name": "Flaggdagur (Flag Day)"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Jólanøttin (Christmas Day)"
+    },
+    {
+      "date": "2027-12-26",
+      "name": "Annar jóladagur (Boxing Day)"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [],
+    "iban": true
+  },
+  "sources": [
+    "https://www.skattur.fo",
+    "https://www.logting.fo"
+  ],
+  "verify_notes": [
+    "Faroe Islands is a self-governing territory of Denmark, not in the EU; VAT (MVG) is local, rate 25% believed current but unverified; confirm reduced rates and effective date.",
+    "Currency assumed DKK (Faroese krona is pegged to DKK); confirm local book currency.",
+    "Corporate tax rate, thresholds and withholding rates not verified; left null.",
+    "Payroll social security, end-of-service and income tax rules not verified; left empty.",
+    "E-invoicing mandate status unknown; left as unknown.",
+    "Holidays: only fixed-date ones listed; Easter, Ascension, Whit Monday, Constitution Day (Ólavsøka 28-29 July) and similar are omitted or unverified; Ólavsøka is fixed-date but verify its 2027 status.",
+    "Chart of accounts is an illustrative starter, not an official Faroese statutory chart; verify codes and the Faroese accounting act requirements.",
+    "Filing frequency, registration threshold and reverse charge rules for VAT unknown; left null."
+  ]
+}

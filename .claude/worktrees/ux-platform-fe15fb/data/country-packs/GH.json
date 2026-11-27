@@ -1,0 +1,338 @@
+{
+  "schema_version": 1,
+  "country": "GH",
+  "name": "Ghana",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "GHS",
+    "languages": [
+      "en"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1,234.56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Africa/Accra"
+  },
+  "gaap": {
+    "framework": "IFRS",
+    "ifrs_status": "required",
+    "local_book_needed": false
+  },
+  "coa": [
+    {
+      "code": "1010",
+      "name": "Cash and bank balances",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1020",
+      "name": "Mobile money wallets",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1100",
+      "name": "Trade receivables",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1150",
+      "name": "Other receivables and prepayments",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1160",
+      "name": "VAT input receivable",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1300",
+      "name": "Inventories",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1500",
+      "name": "Property, plant and equipment",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1590",
+      "name": "Accumulated depreciation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "1600",
+      "name": "Intangible assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2000",
+      "name": "Trade payables",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2100",
+      "name": "Accrued expenses",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2150",
+      "name": "Salaries and wages payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2170",
+      "name": "SSNIT and Tier-2 contributions payable",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2200",
+      "name": "VAT output payable",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2210",
+      "name": "Withholding tax payable",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2400",
+      "name": "Income tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2500",
+      "name": "Short-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2600",
+      "name": "Long-term loans",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2700",
+      "name": "End-of-service and other provisions",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "3100",
+      "name": "Stated capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3200",
+      "name": "Retained earnings and reserves",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4000",
+      "name": "Sales revenue",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4100",
+      "name": "Interest and other income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "5000",
+      "name": "Cost of sales",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6000",
+      "name": "General and administrative expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6100",
+      "name": "Salaries and wages",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6200",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "7100",
+      "name": "Foreign exchange gains and losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "7200",
+      "name": "Interest and finance charges",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8000",
+      "name": "Income tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "VAT",
+      "name": "Value Added Tax (incl. NHIL and GETFund levies)",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 15,
+          "from": "2026-01-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": null
+        },
+        {
+          "category": "exempt",
+          "rate": 0,
+          "from": null
+        }
+      ],
+      "registration_threshold": null,
+      "filing_frequency": "monthly",
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "dividends",
+      "rate": null,
+      "note": "Rate not verified"
+    },
+    {
+      "service": "interest",
+      "rate": null,
+      "note": "Rate not verified"
+    },
+    {
+      "service": "management_and_professional_services",
+      "rate": null,
+      "note": "Rate not verified"
+    },
+    {
+      "service": "resident_contractors",
+      "rate": null,
+      "note": "Rate not verified"
+    },
+    {
+      "service": "non_resident_services",
+      "rate": null,
+      "note": "Rate not verified"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 25,
+    "threshold": null,
+    "note": "Standard resident company rate; reduced rates exist for certain sectors (e.g. agriculture, tourism, mining) - verify"
+  },
+  "einvoicing": {
+    "mandate": "phased",
+    "system": "GRA e-VAT / e-invoicing",
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "seller TIN",
+    "buyer TIN for B2B",
+    "VAT amount per line",
+    "sequential invoice number"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "SSNIT Tier 1 (pension)",
+        "employer_pct": 13,
+        "employee_pct": 5.5
+      },
+      {
+        "name": "Tier 2 occupational pension (trustee)",
+        "employer_pct": null,
+        "employee_pct": null
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": "PAYE, progressive bands"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-03-06",
+      "name": "Independence Day"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Workers' Day"
+    },
+    {
+      "date": "2027-07-01",
+      "name": "Republic Day"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Day"
+    },
+    {
+      "date": "2027-12-26",
+      "name": "Boxing Day"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [],
+    "iban": false
+  },
+  "sources": [
+    "https://gra.gov.gh",
+    "https://www.ssnit.org.gh"
+  ],
+  "verify_notes": [
+    "VAT: 15% standard is the combined rate (VAT 12.5% + NHIL 2.5% + GETFund 2.5%) effective 2026-01-01 per GRA; confirm the effective date and whether levies are still separately reported.",
+    "Zero and exempt 'from' dates left null; verify current zero-rated and exempt schedules.",
+    "Registration threshold, filing frequency and reverse charge not verified.",
+    "Withholding tax rates all null; verify with GRA.",
+    "Corporate tax 25% standard rate; sector reduced rates and thresholds not verified.",
+    "E-invoicing mandate status, system name and start date unknown; verify with GRA.",
+    "Payroll: SSNIT rates 13% employer / 5.5% employee to verify; Tier 2 rates unknown; end-of-service not applicable to standard SSNIT framework, left null.",
+    "Public holidays: 2027 dates are fixed-date ones only. Eid al-Fitr, Eid al-Adha, Easter and other lunar/variable holidays omitted; Republic Day is 1 July per statute but confirm current observance status."
+  ]
+}

@@ -1,0 +1,93 @@
+{
+ "country": "BT",
+ "taxes": [
+  {
+   "code": "GST",
+   "kind": "gst",
+   "name": "Goods and Services Tax",
+   "rates": [
+    {
+     "from": "2026-01-01",
+     "rate": 5,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "zero (exports)"
+    }
+   ],
+   "filing_frequency": null,
+   "reverse_charge_b2b": null,
+   "registration_threshold": 5000000
+  }
+ ],
+ "corporate_tax": {
+  "rate": 22,
+  "note": "Income Tax Act of Bhutan 2025, from income year 2026: companies and bodies of persons 22%; trusts 30%; significant economic presence 22% or 5% of turnover.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "From income year 2026 (DRC notification 16 Dec 2025): 0% to Nu 300,000; 5% to 500,000; 10% + Nu 10,000 to 750,000; 15% + 35,000 to 1,200,000; 20% + 102,500 to 2,000,000; 25% + 262,500 to 3,500,000; 30% + 637,500 above. Employer TDS per Annexure I of the Rules.",
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "Provident Fund (private sector, Labour Act minimum; employer matches)",
+    "employee_pct": 5,
+    "employer_pct": 5
+   }
+  ]
+ },
+ "withholding": [
+  {
+   "service": "Contract/service fees",
+   "rate": 2,
+   "note": "5% for non-residents"
+  },
+  {
+   "service": "Royalties",
+   "rate": 5,
+   "note": "Residents and non-residents"
+  },
+  {
+   "service": "Rent",
+   "rate": 5,
+   "note": "Residents and non-residents"
+  },
+  {
+   "service": "Interest",
+   "rate": 10,
+   "note": "Residents and non-residents"
+  },
+  {
+   "service": "Dividends",
+   "rate": 10,
+   "note": "Resident and non-resident individuals only"
+  },
+  {
+   "service": "Lottery/gambling winnings",
+   "rate": 20,
+   "note": ""
+  },
+  {
+   "service": "Other investment income",
+   "rate": 5,
+   "note": ""
+  }
+ ],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": null,
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://www.drc.gov.bt/wp-content/uploads/2025/12/Public-Notification-on-new-Income-Tax-Act.docx-1.pdf (DRC official notification 16 Dec 2025: Income Tax Act 2025 from 1 Jan 2026, CIT 22%, PIT slabs, TDS rates, income year 2026; read 2026-11-21)",
+  "https://kpmg.com/us/en/taxnewsflash/news/2025/10/tnf-bhutan-new-gst-regime-to-replace-existing-sales-tax-framework.html (KPMG Oct 2025: GST 5% from 1 Jan 2026, BTN 5m threshold; no e-invoicing mandate described; read 2026-11-21)",
+  "https://www.bbs.bt/233364/ (BBS news, ~Sep 2025: private employers must match minimum 5% provident fund contribution; read 2026-11-21)"
+ ],
+ "verify_notes": "GST filing frequency and reverse charge not confirmed. PF 5%/5% is the Labour Act minimum for private employers from a news article (NPPF rules not opened); civil service rates differ. E-invoicing: none described by KPMG, left null. Threshold BTN 5m is the 12-month test (also BTN 2.5m in 6 months).",
+ "confidence": "high"
+}

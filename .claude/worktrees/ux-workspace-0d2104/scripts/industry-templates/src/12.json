@@ -1,0 +1,158 @@
+{
+"sector": "insurance_12",
+"name": "Insurance, Risk Management & Actuarial Services",
+"items": [
+{
+"code": "insurance_12.insurance",
+"name": "Insurance",
+"pack": "insurer",
+"level": 2
+},
+{
+"code": "insurance_12.insurance.life_insurance",
+"name": "Life insurance",
+"industry": "Insurance",
+"pack": "insurer",
+"level": 3
+},
+{
+"code": "insurance_12.insurance.health_insurance",
+"name": "Health insurance",
+"industry": "Insurance",
+"pack": "insurer",
+"level": 3
+},
+{
+"code": "insurance_12.insurance.property_insurance",
+"name": "Property insurance",
+"industry": "Insurance",
+"pack": "insurer",
+"level": 3
+},
+{
+"code": "insurance_12.insurance.casualty_insurance",
+"name": "Casualty insurance",
+"industry": "Insurance",
+"pack": "insurer",
+"level": 3
+},
+{
+"code": "insurance_12.insurance.motor_insurance",
+"name": "Motor insurance",
+"industry": "Insurance",
+"pack": "insurer",
+"level": 3
+},
+{
+"code": "insurance_12.insurance.marine_insurance",
+"name": "Marine insurance",
+"industry": "Insurance",
+"pack": "insurer",
+"level": 3
+},
+{
+"code": "insurance_12.insurance.aviation_insurance",
+"name": "Aviation insurance",
+"industry": "Insurance",
+"pack": "insurer",
+"level": 3
+},
+{
+"code": "insurance_12.insurance.travel_insurance",
+"name": "Travel insurance",
+"industry": "Insurance",
+"pack": "insurer",
+"level": 3
+},
+{
+"code": "insurance_12.insurance.commercial_insurance",
+"name": "Commercial insurance",
+"industry": "Insurance",
+"pack": "insurer",
+"level": 3
+},
+{
+"code": "insurance_12.insurance.industrial_insurance",
+"name": "Industrial insurance",
+"industry": "Insurance",
+"pack": "insurer",
+"level": 3
+},
+{
+"code": "insurance_12.insurance.cyber_insurance",
+"name": "Cyber insurance",
+"industry": "Insurance",
+"pack": "insurer",
+"level": 3
+},
+{
+"code": "insurance_12.insurance.professional_indemnity",
+"name": "Professional indemnity",
+"industry": "Insurance",
+"pack": "insurer",
+"level": 3
+},
+{
+"code": "insurance_12.insurance.reinsurance",
+"name": "Reinsurance",
+"industry": "Insurance",
+"pack": "insurer",
+"level": 3
+},
+{
+"code": "insurance_12.insurance.takaful_insurance",
+"name": "Takaful insurance",
+"industry": "Insurance",
+"pack": "insurer",
+"level": 3
+},
+{
+"code": "insurance_12.insurance_services",
+"name": "Insurance Services",
+"pack": "insurance_agency",
+"level": 2
+},
+{
+"code": "insurance_12.insurance_services.insurance_brokerage",
+"name": "Insurance brokerage",
+"industry": "Insurance Services",
+"pack": "insurance_agency",
+"level": 3
+},
+{
+"code": "insurance_12.insurance_services.insurance_underwriting",
+"name": "Insurance underwriting",
+"industry": "Insurance Services",
+"pack": "insurer",
+"level": 3
+},
+{
+"code": "insurance_12.insurance_services.claims_management",
+"name": "Claims management",
+"industry": "Insurance Services",
+"pack": "insurance_agency",
+"level": 3
+},
+{
+"code": "insurance_12.insurance_services.actuarial_consulting",
+"name": "Actuarial consulting",
+"industry": "Insurance Services",
+"pack": "services",
+"level": 3
+},
+{
+"code": "insurance_12.insurance_services.risk_assessment",
+"name": "Risk assessment",
+"industry": "Insurance Services",
+"pack": "services",
+"level": 3
+},
+{
+"code": "insurance_12.insurance_services.insurance_technology_insurtech",
+"name": "Insurance technology (InsurTech)",
+"industry": "Insurance Services",
+"pack": "saas",
+"level": 3
+}
+]
+}

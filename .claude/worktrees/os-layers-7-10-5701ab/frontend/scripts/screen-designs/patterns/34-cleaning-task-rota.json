@@ -1,0 +1,12 @@
+{ "id": 34, "slug": "cleaning-task-rota", "name": "Cleaning / task rota",
+  "references": [
+    { "app": "incident.io", "mobbin_url": "https://mobbin.com/screens/c96587dc-7b3f-4613-9dce-89388b43be3e?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp", "idea": "'3 open tasks' header with a Show completed toggle; completed rows get a green Completed chip instead of disappearing" },
+    { "app": "Asana", "mobbin_url": "https://mobbin.com/screens/f7ec8174-d020-4121-8a8d-5464b4cf7a29?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp", "idea": "Checkbox list grouped into sections, assignee avatar and due date per row, 'Today' highlighted in green and overdue dates in red" }
+  ],
+  "triggers": { "nameWords": ["cleaning schedule","cleaning rota","cleaning log","cleaning","housekeeping schedule","housekeeping inspections","hygiene","duty rota","task rota","sanitation","sterilisation","deep clean"], "fieldHints": ["area|room|zone","cleaned|done","cleaned by|done by","chemical|product","checked by"] },
+  "list": { "view": "checklist", "groupBy": "day", "sort": "due" },
+  "summary": [ { "label": "Due today", "calc": "today" }, { "label": "Missed", "calc": "late" }, { "label": "Done this month", "calc": "done_month" } ],
+  "detail": { "blocks": ["properties_row","checklist","facts","photos","notes","signatures","history"] },
+  "form": { "style": "single", "first": "checks" },
+  "stages": ["To do","Done","Checked"],
+  "copy": { "primaryVerb": "Tick off task", "emptyTitle": "Nothing on the rota yet", "emptyLine": "Add each cleaning or routine task with who does it and when, then tick it off as it is done.", "nextUp": "This task is due today. Tick it off and add who did it." } }

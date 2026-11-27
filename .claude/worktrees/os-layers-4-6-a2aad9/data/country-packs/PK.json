@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "country": "PK",
+  "name": "Pakistan",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "PKR",
+    "languages": [
+      "en",
+      "ur"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1,234,567.89",
+    "fiscal_year_start": "07-01",
+    "week_start": "monday",
+    "timezone": "Asia/Karachi"
+  },
+  "gaap": {
+    "framework": "IFRS",
+    "ifrs_status": "required",
+    "local_book_needed": false
+  },
+  "coa": [
+    {
+      "code": "1001",
+      "name": "Cash in hand",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1010",
+      "name": "Bank - current accounts",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1020",
+      "name": "Bank - savings accounts",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1100",
+      "name": "Trade debtors",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1110",
+      "name": "Allowance for doubtful debts",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1200",
+      "name": "Advances, deposits and prepayments",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1210",
+      "name": "Sales tax input (receivable)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1220",
+      "name": "Withholding tax recoverable",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1300",
+      "name": "Stores, spares and loose tools",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1310",
+      "name": "Stock in trade - raw materials",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1320",
+      "name": "Stock in trade - finished goods",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1500",
+      "name": "Property, plant and equipment - cost",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1510",
+      "name": "Accumulated depreciation - PPE",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "1600",
+      "name": "Intangible assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2010",
+      "name": "Trade creditors",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2100",
+      "name": "Accrued expenses",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2160",
+      "name": "Salaries and wages payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2170",
+      "name": "Employees' provident/social security payable",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2200",
+      "name": "Sales tax payable",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2210",
+      "name": "Withholding tax payable",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2400",
+      "name": "Provision for taxation",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2500",
+      "name": "Short-term running finance / borrowings",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2600",
+      "name": "Long-term loans",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2700",
+      "name": "Provision for gratuity / end-of-service",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "3100",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3200",
+      "name": "Unappropriated profit / reserves",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4000",
+      "name": "Sales revenue",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "5000",
+      "name": "Cost of sales",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6000",
+      "name": "Administrative and general expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6010",
+      "name": "Selling and distribution expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6100",
+      "name": "Salaries, wages and benefits",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6200",
+      "name": "Rent, utilities and power",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "7100",
+      "name": "Other income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "7200",
+      "name": "Finance costs and exchange loss",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8000",
+      "name": "Taxation (current and deferred)",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "GST",
+      "name": "Sales Tax (GST)",
+      "kind": "gst",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 18,
+          "from": "2018-07-01"
+        },
+        {
+          "category": "reduced",
+          "rate": 0,
+          "from": null
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": null
+        },
+        {
+          "category": "exempt",
+          "rate": 0,
+          "from": null
+        }
+      ],
+      "registration_threshold": null,
+      "filing_frequency": "monthly",
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "Withholding on goods/services (Section 153, varies by category)",
+      "rate": null,
+      "note": "Rates vary by payment type and filer status (filer vs non-filer); not captured as single rate"
+    },
+    {
+      "service": "Payments to non-residents / royalties / fees for services (Section 152)",
+      "rate": null,
+      "note": "Rate depends on payment type and treaty; verify"
+    },
+    {
+      "service": "Salary withholding (Section 149)",
+      "rate": null,
+      "note": "Slab-based income tax, not flat rate"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 29,
+    "threshold": null,
+    "note": "Companies standard rate 29% under Income Tax Ordinance 2001 (Finance Act 2025 schedule); banks and certain sectors differ; verify current year rate"
+  },
+  "einvoicing": {
+    "mandate": "phased",
+    "system": "FBR Digital Invoicing (IRIS/POS integration)",
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "seller NTN",
+    "seller STRN (sales tax registration number) where registered",
+    "buyer NTN/CNIC where applicable",
+    "invoice serial number",
+    "tax amount per line",
+    "FBR invoice reference for digitally integrated sellers"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "EOBI (Employees' Old-Age Benefits Institution)",
+        "employer_pct": null,
+        "employee_pct": null
+      },
+      {
+        "name": "Provident fund (employer-employee, where applicable)",
+        "employer_pct": null,
+        "employee_pct": null
+      }
+    ],
+    "end_of_service": "Gratuity per employer scheme / Gratuity Act; details unknown, verify",
+    "income_tax": "Slab-based salary income tax (Section 149), withheld monthly"
+  },
+  "holidays": [
+    {
+      "date": "2026-02-05",
+      "name": "Kashmir Solidarity Day"
+    },
+    {
+      "date": "2026-03-23",
+      "name": "Pakistan Day"
+    },
+    {
+      "date": "2026-05-01",
+      "name": "Labour Day"
+    },
+    {
+      "date": "2026-08-14",
+      "name": "Independence Day"
+    },
+    {
+      "date": "2026-11-09",
+      "name": "Iqbal Day"
+    },
+    {
+      "date": "2026-12-25",
+      "name": "Quaid-e-Azam Day / Christmas Day"
+    },
+    {
+      "date": "2027-02-05",
+      "name": "Kashmir Solidarity Day"
+    },
+    {
+      "date": "2027-03-23",
+      "name": "Pakistan Day"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Labour Day"
+    },
+    {
+      "date": "2027-08-14",
+      "name": "Independence Day"
+    },
+    {
+      "date": "2027-11-09",
+      "name": "Iqbal Day"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Quaid-e-Azam Day / Christmas Day"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [],
+    "iban": true
+  },
+  "sources": [
+    "https://www.fbr.gov.pk",
+    "https://www.fbr.gov.pk/categ/sales-tax/"
+  ],
+  "verify_notes": [
+    "Sales tax: the 18% standard rate was introduced effective 2018-07-01 under the Sales Tax Act 1990 (as amended). Confirm no change to the standard rate as of 2026-11-10.",
+    "Sales tax reduced/zero/exempt categories: Schedule I/II/III of Sales Tax Act 1990 lists many goods and services with reduced, zero or exempt treatment. Rates and from-dates not captured; left as null. Provincial sales tax on services (SRB/KPRA/PRA/BRA) is separate and not modelled.",
+    "Sales tax registration threshold not captured (null); verify turnover-based registration rules.",
+    "Sales tax filing frequency 'monthly' is typical for registered persons but has exceptions (tiers, e-filing); verify.",
+    "Reverse charge for B2B: unknown, not captured.",
+    "Corporate tax 29% standard company rate: verify current Finance Act rate for tax year 2027 and any changes to super tax or minimum tax regimes.",
+    "Withholding: no single rate applicable; Section 153 rates vary by category and filer/non-filer status; Section 152 non-resident rates depend on treaties. All left null.",
+    "E-invoicing: FBR digital invoicing integration is being phased in; the start date, mandatory scope, format and aggregator status are unknown. Mandate set to 'phased' but unverified.",
+    "Payroll: EOBI employer/employee contribution percentages not captured; verify current rates and ceilings. Provident fund and gratuity rules depend on employer scheme; end_of_service left as a general description.",
+    "Payment file formats and IBAN usage for Pakistan not confirmed; left empty and iban set to true based on general practice (IBAN used in Pakistan for some transfers, verify).",
+    "Holidays: Eid al-Fitr, Eid al-Adha, Ashura, Chehlum, Eid Milad-un-Nabi, and Islamic New Year are lunar and omitted. Dates for Kashmir Solidarity Day, Pakistan Day, Labour Day, Independence Day, Iqbal Day and Quaid-e-Azam Day are fixed but government may shift or add holidays (e.g., Christmas listed on 25 Dec). Verify annually.",
+    "Fiscal year: Pakistan government fiscal year runs 1 July to 30 June; company fiscal year is often same or calendar year. Set to 07-01; verify per entity.",
+    "Locale: languages set to en and ur; number format 1,234,567.89 uses lakh grouping in practice (12,34,567.89); verify preferred display.",
+    "COA: local codes are illustrative and not from an official chart; verify against the company's statutory chart and Companies Act 2017 presentation requirements.",
+    "Sources: the URLs listed are the FBR main site; specific Sales Tax Act and Income Tax Ordinance pages should be added after verification.",
+    "Gaap: IFRS adopted for listed and public-interest companies in Pakistan via ICAP/SECP; IFRS for SMEs may apply to some entities; verify per entity category.",
+    "Date as of 2026-11-10: the Iqbal Day holiday (2026-11-09) is one day before the reference date; included for completeness.",
+    "Corporate tax threshold: null; no general threshold identified."
+  ]
+}

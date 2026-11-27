@@ -1,0 +1,434 @@
+================================================================================
+WAVE 10 BATCH 2 - LOAD & VERIFY TEMPLATES
+================================================================================
+Started: 2026-11-23T15:05:38.364309
+
+Found 130 JSON files to process
+
+================================================================================
+PROCESSING FILES
+================================================================================
+
+[1/130] banking_11.banking.central_banking
+  [OK] Format verified: 34 rows
+
+[2/130] banking_11.banking.challenger_banks
+  [OK] Format verified: 36 rows
+
+[3/130] banking_11.banking.commercial_banking
+  [OK] Format verified: 38 rows
+
+[4/130] banking_11.banking.corporate_banking
+  [OK] Format verified: 40 rows
+
+[5/130] banking_11.banking.digital_banking
+  [OK] Format verified: 36 rows
+
+[6/130] banking_11.banking.investment_banking
+  [OK] Format verified: 39 rows
+
+[7/130] banking_11.banking.islamic_banking
+  [OK] Format verified: 36 rows
+
+[8/130] banking_11.banking.microfinance
+  [OK] Format verified: 42 rows
+
+[9/130] banking_11.banking.private_banking
+  [OK] Format verified: 40 rows
+
+[10/130] banking_11.banking.retail_banking
+  [OK] Format verified: 39 rows
+
+[11/130] banking_11.banking.sme_banking
+  [OK] Format verified: 40 rows
+
+[12/130] banking_11.capital_markets.asset_management
+  [OK] Format verified: 35 rows
+
+[13/130] banking_11.capital_markets.bond_markets
+  [OK] Format verified: 38 rows
+
+[14/130] banking_11.capital_markets.brokerage_firms
+  [OK] Format verified: 38 rows
+
+[15/130] banking_11.capital_markets.commodity_exchanges
+  [OK] Format verified: 34 rows
+
+[16/130] banking_11.capital_markets.derivatives
+  [OK] Format verified: 36 rows
+
+[17/130] banking_11.capital_markets.family_offices
+  [OK] Format verified: 37 rows
+
+[18/130] banking_11.capital_markets.foreign_exchange
+  [OK] Format verified: 35 rows
+
+[19/130] banking_11.capital_markets.hedge_funds
+  [OK] Format verified: 34 rows
+
+[20/130] banking_11.capital_markets.private_equity
+  [OK] Format verified: 35 rows
+
+[21/130] banking_11.capital_markets.securities_trading
+  [OK] Format verified: 35 rows
+
+[22/130] banking_11.capital_markets.stock_exchanges
+  [OK] Format verified: 34 rows
+
+[23/130] banking_11.capital_markets.venture_capital
+  [OK] Format verified: 37 rows
+
+[24/130] banking_11.financial_services.accounting
+  [OK] Format verified: 40 rows
+
+[25/130] banking_11.financial_services.auditing
+  [OK] Format verified: 37 rows
+
+[26/130] banking_11.financial_services.bookkeeping
+  [OK] Format verified: 39 rows
+
+[27/130] banking_11.financial_services.corporate_finance
+  [OK] Format verified: 38 rows
+
+[28/130] banking_11.financial_services.credit_rating
+  [OK] Format verified: 35 rows
+
+[29/130] banking_11.financial_services.debt_collection
+  [OK] Format verified: 40 rows
+
+[30/130] banking_11.financial_services.financial_planning
+  [OK] Format verified: 39 rows
+
+[31/130] banking_11.financial_services.financial_research
+  [OK] Format verified: 36 rows
+
+[32/130] banking_11.financial_services.financial_restructuring
+  [OK] Format verified: 38 rows
+
+[33/130] banking_11.financial_services.tax_advisory
+  [OK] Format verified: 39 rows
+
+[34/130] banking_11.financial_services.treasury_management
+  [OK] Format verified: 35 rows
+
+[35/130] banking_11.financial_services.wealth_management
+  [OK] Format verified: 38 rows
+
+[36/130] banking_11.financial_technology_fintech.buy_now_pay_later
+  [OK] Format verified: 45 rows
+
+[37/130] banking_11.financial_technology_fintech.crowdfunding
+  [OK] Format verified: 44 rows
+
+[38/130] banking_11.financial_technology_fintech.digital_lending
+  [OK] Format verified: 41 rows
+
+[39/130] banking_11.financial_technology_fintech.digital_wallets
+  [OK] Format verified: 42 rows
+
+[40/130] banking_11.financial_technology_fintech.embedded_finance
+  [OK] Format verified: 42 rows
+
+[41/130] banking_11.financial_technology_fintech.financial_apis
+  [OK] Format verified: 41 rows
+
+[42/130] banking_11.financial_technology_fintech.mobile_payments
+  [OK] Format verified: 39 rows
+
+[43/130] banking_11.financial_technology_fintech.open_banking
+  [OK] Format verified: 41 rows
+
+[44/130] banking_11.financial_technology_fintech.payment_gateways
+  [OK] Format verified: 42 rows
+
+[45/130] banking_11.financial_technology_fintech.payment_processing
+  [OK] Format verified: 37 rows
+
+[46/130] banking_11.financial_technology_fintech.regtech
+  [OK] Format verified: 40 rows
+
+[47/130] banking_11.financial_technology_fintech.wealthtech
+  [OK] Format verified: 41 rows
+
+[48/130] banking_11.islamic_finance.ijara_financing
+  [OK] Format verified: 35 rows
+
+[49/130] banking_11.islamic_finance.islamic_asset_management
+  [OK] Format verified: 33 rows
+
+[50/130] banking_11.islamic_finance.islamic_investment_funds
+  [OK] Format verified: 33 rows
+
+[51/130] banking_11.islamic_finance.islamic_microfinance
+  [OK] Format verified: 42 rows
+
+[52/130] banking_11.islamic_finance.murabaha_financing
+  [OK] Format verified: 39 rows
+
+[53/130] banking_11.islamic_finance.sharia_compliant_banking
+  [OK] Format verified: 32 rows
+
+[54/130] banking_11.islamic_finance.sukuk
+  [OK] Format verified: 36 rows
+
+[55/130] banking_11.islamic_finance.takaful
+  [OK] Format verified: 35 rows
+
+[56/130] construction_5.building_construction.commercial_construction
+  [OK] Format verified: 37 rows
+
+[57/130] construction_5.building_construction.data_centers
+  [OK] Format verified: 35 rows
+
+[58/130] construction_5.building_construction.high_rise_construction
+  [OK] Format verified: 34 rows
+
+[59/130] construction_5.building_construction.hospitals
+  [OK] Format verified: 35 rows
+
+[60/130] construction_5.building_construction.hotels
+  [OK] Format verified: 34 rows
+
+[61/130] construction_5.building_construction.industrial_construction
+  [OK] Format verified: 33 rows
+
+[62/130] construction_5.building_construction.mixed_use_developments
+  [OK] Format verified: 36 rows
+
+[63/130] construction_5.building_construction.office_buildings
+  [OK] Format verified: 36 rows
+
+[64/130] construction_5.building_construction.residential_construction
+  [OK] Format verified: 39 rows
+
+[65/130] construction_5.building_construction.retail_buildings
+  [OK] Format verified: 36 rows
+
+[66/130] construction_5.building_construction.schools
+  [OK] Format verified: 37 rows
+
+[67/130] construction_5.building_construction.warehouses
+  [OK] Format verified: 35 rows
+
+[68/130] construction_5.civil_engineering.airports
+  [OK] Format verified: 34 rows
+
+[69/130] construction_5.civil_engineering.bridges
+  [OK] Format verified: 34 rows
+
+[70/130] construction_5.civil_engineering.canals
+  [OK] Format verified: 34 rows
+
+[71/130] construction_5.civil_engineering.dams
+  [OK] Format verified: 34 rows
+
+[72/130] construction_5.civil_engineering.drainage_systems
+  [OK] Format verified: 34 rows
+
+[73/130] construction_5.civil_engineering.flood_protection
+  [OK] Format verified: 34 rows
+
+[74/130] construction_5.civil_engineering.highways
+  [OK] Format verified: 34 rows
+
+[75/130] construction_5.civil_engineering.railways
+  [OK] Format verified: 34 rows
+
+[76/130] construction_5.civil_engineering.roads
+  [OK] Format verified: 34 rows
+
+[77/130] construction_5.civil_engineering.seaports
+  [OK] Format verified: 34 rows
+
+[78/130] construction_5.civil_engineering.tunnels
+  [OK] Format verified: 33 rows
+
+[79/130] construction_5.civil_engineering.water_infrastructure
+  [OK] Format verified: 34 rows
+
+[80/130] construction_5.construction_support.architecture
+  [OK] Format verified: 36 rows
+
+[81/130] construction_5.construction_support.building_inspection
+  [OK] Format verified: 36 rows
+
+[82/130] construction_5.construction_support.building_materials_supply
+  [OK] Format verified: 41 rows
+
+[83/130] construction_5.construction_support.construction_management
+  [OK] Format verified: 34 rows
+
+[84/130] construction_5.construction_support.cost_estimation
+  [OK] Format verified: 36 rows
+
+[85/130] construction_5.construction_support.demolition
+  [OK] Format verified: 34 rows
+
+[86/130] construction_5.construction_support.equipment_rental
+  [OK] Format verified: 43 rows
+
+[87/130] construction_5.construction_support.interior_design
+  [OK] Format verified: 40 rows
+
+[88/130] construction_5.construction_support.maintenance
+  [OK] Format verified: 34 rows
+
+[89/130] construction_5.construction_support.project_management
+  [OK] Format verified: 37 rows
+
+[90/130] construction_5.construction_support.quantity_surveying
+  [OK] Format verified: 36 rows
+
+[91/130] construction_5.construction_support.renovation
+  [OK] Format verified: 41 rows
+
+[92/130] construction_5.construction_support.site_supervision
+  [OK] Format verified: 33 rows
+
+[93/130] construction_5.engineering_services.architectural_engineering
+  [OK] Format verified: 35 rows
+
+[94/130] construction_5.engineering_services.bim_engineering
+  [OK] Format verified: 36 rows
+
+[95/130] construction_5.engineering_services.chemical_engineering
+  [OK] Format verified: 35 rows
+
+[96/130] construction_5.engineering_services.civil_engineering
+  [OK] Format verified: 34 rows
+
+[97/130] construction_5.engineering_services.electrical_engineering
+  [OK] Format verified: 35 rows
+
+[98/130] construction_5.engineering_services.environmental_engineering
+  [OK] Format verified: 36 rows
+
+[99/130] construction_5.engineering_services.geotechnical_engineering
+  [OK] Format verified: 35 rows
+
+[100/130] construction_5.engineering_services.industrial_engineering
+  [OK] Format verified: 36 rows
+
+[101/130] construction_5.engineering_services.mechanical_engineering
+  [OK] Format verified: 34 rows
+
+[102/130] construction_5.engineering_services.mep_engineering
+  [OK] Format verified: 36 rows
+
+[103/130] construction_5.engineering_services.project_engineering
+  [OK] Format verified: 35 rows
+
+[104/130] construction_5.engineering_services.structural_engineering
+  [OK] Format verified: 35 rows
+
+[105/130] construction_5.specialized_construction.electrical_contracting
+  [OK] Format verified: 37 rows
+
+[106/130] construction_5.specialized_construction.elevators_and_escalators
+  [OK] Format verified: 33 rows
+
+[107/130] construction_5.specialized_construction.facade_installation
+  [OK] Format verified: 35 rows
+
+[108/130] construction_5.specialized_construction.fire_protection_systems
+  [OK] Format verified: 34 rows
+
+[109/130] construction_5.specialized_construction.flooring
+  [OK] Format verified: 35 rows
+
+[110/130] construction_5.specialized_construction.glazing
+  [OK] Format verified: 34 rows
+
+[111/130] construction_5.specialized_construction.hvac_installation
+  [OK] Format verified: 35 rows
+
+[112/130] construction_5.specialized_construction.insulation
+  [OK] Format verified: 35 rows
+
+[113/130] construction_5.specialized_construction.landscaping
+  [OK] Format verified: 35 rows
+
+[114/130] construction_5.specialized_construction.painting
+  [OK] Format verified: 34 rows
+
+[115/130] construction_5.specialized_construction.plumbing
+  [OK] Format verified: 47 rows
+
+[116/130] construction_5.specialized_construction.roofing
+  [OK] Format verified: 39 rows
+
+[117/130] construction_5.specialized_construction.steel_fabrication
+  [OK] Format verified: 34 rows
+
+[118/130] construction_5.specialized_construction.waterproofing
+  [OK] Format verified: 36 rows
+
+[119/130] education_14.education_technology.ai_tutoring
+  [OK] Format verified: 42 rows
+
+[120/130] education_14.education_technology.digital_assessments
+  [OK] Format verified: 43 rows
+
+[121/130] education_14.education_technology.e_learning_marketplaces
+  [OK] Format verified: 42 rows
+
+[122/130] education_14.education_technology.educational_content
+  [OK] Format verified: 34 rows
+
+[123/130] education_14.education_technology.educational_software
+  [OK] Format verified: 42 rows
+
+[124/130] education_14.education_technology.learning_management_systems
+  [OK] Format verified: 42 rows
+
+[125/130] education_14.education_technology.online_learning_platforms
+  [OK] Format verified: 42 rows
+
+[126/130] education_14.education_technology.virtual_classrooms
+  [OK] Format verified: 41 rows
+
+[127/130] education_14.vocational_professional_training.it_training
+  [OK] Format verified: 35 rows
+
+[128/130] education_14.vocational_professional_training.language_training
+  [OK] Format verified: 37 rows
+
+[129/130] education_14.vocational_professional_training.safety_training
+  [OK] Format verified: 36 rows
+
+[130/130] education_14.vocational_professional_training.tutoring_centres
+  [OK] Format verified: 44 rows
+
+
+================================================================================
+SUMMARY BY CATEGORY
+================================================================================
+
+BANKING TRADES:
+  Count: 55 trades
+  Verified: 55/55
+  Row count: 2082 rows
+
+CONSTRUCTION TRADES:
+  Count: 63 trades
+  Verified: 63/63
+  Row count: 2240 rows
+
+EDUCATION TRADES:
+  Count: 12 trades
+  Verified: 12/12
+  Row count: 480 rows
+
+================================================================================
+OVERALL SUMMARY
+================================================================================
+Total files: 130
+Verified (ready for load): 130/130
+Total rows: 4802
+Completed: 2026-11-23T15:05:51.450212
+================================================================================
+
+[SUCCESS] All templates are verified and ready to load into the database.
+
+NEXT STEP: Use the execute_sql MCP tool to run the following for each file:
+  SELECT core.load_written_templates('<code>', '<json>'::jsonb);

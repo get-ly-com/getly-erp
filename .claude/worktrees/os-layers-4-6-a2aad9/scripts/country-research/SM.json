@@ -1,0 +1,62 @@
+{
+ "country": "SM",
+ "taxes": [
+  {
+   "code": "MONOFASE",
+   "kind": "import",
+   "name": "Imposta monofase (single-stage import tax; no VAT)",
+   "rates": [
+    {
+     "from": null,
+     "rate": 17,
+     "category": "standard"
+    }
+   ],
+   "filing_frequency": null,
+   "reverse_charge_b2b": null,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": 17,
+  "note": "IGR 17% (Chamber of Commerce). New activities 8.5% for first 5 years; innovative startups 0-8% regime. Some sources cite 9% with hiring conditions after 2024 reform - unconfirmed.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "IGR progressive; bands changed by 2024 reform, not confirmed.",
+  "end_of_service": null,
+  "social_security": []
+ },
+ "withholding": [
+  {
+   "service": "Dividends paid to individuals",
+   "rate": 5,
+   "note": "camcom.sm"
+  },
+  {
+   "service": "Interest on loans to non-residents/individuals",
+   "rate": 13,
+   "note": "camcom.sm"
+  },
+  {
+   "service": "Royalties to non-residents",
+   "rate": 20,
+   "note": "camcom.sm"
+  }
+ ],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": null,
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://www.partitaiva.it/lavorare-san-marino-opportunita-costi/ (IGR 17%, monofase 17%; secondary)",
+  "https://home.kpmg.com/content/dam/kpmg/it/pdf/2020/06/Scheda_Paese_San_Marino_2020_ita.pdf (8.5% startup, 2020)",
+  "https://www.camcom.sm/en/doing-business-in-san-marino-2/favourable-taxation/ (official Chamber of Commerce: IGR 17%, monofase 17%, WHT; page (c)2022; checked 2026-11-18)"
+ ],
+ "verify_notes": "Earlier draft marked High without evidence; downgraded. Monofase 17% and IGR 17% from secondary sources only. Social contribution rates not found. 2026-11-18: IGR 17%, monofase 17%, WHT opened on camcom.sm (dated 2022, pre-2024 reform). ISS employer/employee rates and 2024 IGR personal bands still not confirmed from opened source.",
+ "confidence": "low"
+}

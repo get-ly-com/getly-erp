@@ -1,0 +1,69 @@
+{
+ "country": "BH",
+ "taxes": [
+  {
+   "code": "VAT",
+   "kind": "vat",
+   "name": "Value Added Tax",
+   "rates": [
+    {
+     "from": null,
+     "rate": 10,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "zero"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "exempt"
+    }
+   ],
+   "filing_frequency": null,
+   "reverse_charge_b2b": null,
+   "registration_threshold": {
+    "amount": 37500,
+    "currency": "BHD"
+   }
+  }
+ ],
+ "corporate_tax": {
+  "rate": 0,
+  "note": "No general CIT. 46% on oil and gas profits. 15% DMTT for MNE groups with revenue >= EUR 750m from FY starting 1 Jan 2025.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "No personal income tax.",
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "SIO social insurance, Bahrainis (employer 18% from 2026; ceiling BHD 4,000)",
+    "employee_pct": null,
+    "employer_pct": 18
+   },
+   {
+    "name": "SIO, expatriates",
+    "employee_pct": null,
+    "employer_pct": 3
+   }
+  ]
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": null,
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://taxsummaries.pwc.com/bahrain/corporate/other-taxes (VAT 10%, BHD 37,500 threshold, SIO employer rates; reviewed 26 Jul 2026, read 2026-11-18)",
+  "https://taxsummaries.pwc.com/bahrain/corporate/taxes-on-corporate-income (no CIT, oil 46%, DMTT; read 2026-11-18)"
+ ],
+ "verify_notes": "Employee SIO shares not stated in source (left null). VAT filing frequency not confirmed. No PIT not re-read.",
+ "confidence": "high"
+}

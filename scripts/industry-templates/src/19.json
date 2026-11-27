@@ -1,0 +1,268 @@
+{
+"sector": "sports_19",
+"name": "Sports, Fitness & Wellness",
+"items": [
+{
+"code": "sports_19.sports_organizations",
+"name": "Sports Organizations",
+"pack": "nonprofit",
+"level": 2
+},
+{
+"code": "sports_19.sports_organizations.professional_sports_clubs",
+"name": "Professional sports clubs",
+"industry": "Sports Organizations",
+"pack": "gym_fitness",
+"level": 3
+},
+{
+"code": "sports_19.sports_organizations.amateur_sports_clubs",
+"name": "Amateur sports clubs",
+"industry": "Sports Organizations",
+"pack": "nonprofit",
+"level": 3
+},
+{
+"code": "sports_19.sports_organizations.sports_federations",
+"name": "Sports federations",
+"industry": "Sports Organizations",
+"pack": "nonprofit",
+"level": 3
+},
+{
+"code": "sports_19.sports_organizations.sports_academies",
+"name": "Sports academies",
+"industry": "Sports Organizations",
+"pack": "training_institute",
+"level": 3
+},
+{
+"code": "sports_19.sports_organizations.sports_leagues",
+"name": "Sports leagues",
+"industry": "Sports Organizations",
+"pack": "nonprofit",
+"level": 3
+},
+{
+"code": "sports_19.sports_organizations.sports_associations",
+"name": "Sports associations",
+"industry": "Sports Organizations",
+"pack": "nonprofit",
+"level": 3
+},
+{
+"code": "sports_19.sports_organizations.sports_management",
+"name": "Sports management",
+"industry": "Sports Organizations",
+"pack": "services",
+"level": 3
+},
+{
+"code": "sports_19.fitness",
+"name": "Fitness",
+"pack": "gym_fitness",
+"level": 2
+},
+{
+"code": "sports_19.fitness.gyms",
+"name": "Gyms",
+"industry": "Fitness",
+"pack": "gym_fitness",
+"level": 3
+},
+{
+"code": "sports_19.fitness.fitness_studios",
+"name": "Fitness studios",
+"industry": "Fitness",
+"pack": "gym_fitness",
+"level": 3
+},
+{
+"code": "sports_19.fitness.personal_training",
+"name": "Personal training",
+"industry": "Fitness",
+"pack": "gym_fitness",
+"level": 3
+},
+{
+"code": "sports_19.fitness.crossfit_facilities",
+"name": "CrossFit facilities",
+"industry": "Fitness",
+"pack": "gym_fitness",
+"level": 3
+},
+{
+"code": "sports_19.fitness.yoga_studios",
+"name": "Yoga studios",
+"industry": "Fitness",
+"pack": "gym_fitness",
+"level": 3
+},
+{
+"code": "sports_19.fitness.pilates_studios",
+"name": "Pilates studios",
+"industry": "Fitness",
+"pack": "gym_fitness",
+"level": 3
+},
+{
+"code": "sports_19.fitness.martial_arts_schools",
+"name": "Martial arts schools",
+"industry": "Fitness",
+"pack": "gym_fitness",
+"level": 3
+},
+{
+"code": "sports_19.fitness.swimming_schools",
+"name": "Swimming schools",
+"industry": "Fitness",
+"pack": "gym_fitness",
+"level": 3
+},
+{
+"code": "sports_19.fitness.online_fitness",
+"name": "Online fitness",
+"industry": "Fitness",
+"pack": "gym_fitness",
+"level": 3
+},
+{
+"code": "sports_19.sports_products_services",
+"name": "Sports Products & Services",
+"pack": "retail",
+"level": 2
+},
+{
+"code": "sports_19.sports_products_services.sports_equipment",
+"name": "Sports equipment",
+"industry": "Sports Products & Services",
+"pack": "retail",
+"level": 3
+},
+{
+"code": "sports_19.sports_products_services.sports_apparel",
+"name": "Sports apparel",
+"industry": "Sports Products & Services",
+"pack": "fashion",
+"level": 3
+},
+{
+"code": "sports_19.sports_products_services.sports_nutrition",
+"name": "Sports nutrition",
+"industry": "Sports Products & Services",
+"pack": "retail",
+"level": 3
+},
+{
+"code": "sports_19.sports_products_services.sports_technology",
+"name": "Sports technology",
+"industry": "Sports Products & Services",
+"pack": "saas",
+"level": 3
+},
+{
+"code": "sports_19.sports_products_services.sports_analytics",
+"name": "Sports analytics",
+"industry": "Sports Products & Services",
+"pack": "saas",
+"level": 3
+},
+{
+"code": "sports_19.sports_products_services.sports_broadcasting",
+"name": "Sports broadcasting",
+"industry": "Sports Products & Services",
+"pack": "media",
+"level": 3
+},
+{
+"code": "sports_19.sports_products_services.sports_sponsorship",
+"name": "Sports sponsorship",
+"industry": "Sports Products & Services",
+"pack": "agency",
+"level": 3
+},
+{
+"code": "sports_19.sports_products_services.sports_event_management",
+"name": "Sports event management",
+"industry": "Sports Products & Services",
+"pack": "events_venue",
+"level": 3
+},
+{
+"code": "sports_19.wellness",
+"name": "Wellness",
+"pack": "salon_spa",
+"level": 2
+},
+{
+"code": "sports_19.wellness.spas",
+"name": "Spas",
+"industry": "Wellness",
+"pack": "salon_spa",
+"level": 3
+},
+{
+"code": "sports_19.wellness.massage_therapy",
+"name": "Massage therapy",
+"industry": "Wellness",
+"pack": "salon_spa",
+"level": 3
+},
+{
+"code": "sports_19.wellness.wellness_centers",
+"name": "Wellness centers",
+"industry": "Wellness",
+"pack": "salon_spa",
+"level": 3
+},
+{
+"code": "sports_19.wellness.meditation_centers",
+"name": "Meditation centers",
+"industry": "Wellness",
+"pack": "salon_spa",
+"level": 3
+},
+{
+"code": "sports_19.wellness.holistic_wellness",
+"name": "Holistic wellness",
+"industry": "Wellness",
+"pack": "salon_spa",
+"level": 3
+},
+{
+"code": "sports_19.wellness.corporate_wellness",
+"name": "Corporate wellness",
+"industry": "Wellness",
+"pack": "salon_spa",
+"level": 3
+},
+{
+"code": "sports_19.wellness.retreat_centers",
+"name": "Retreat centers",
+"industry": "Wellness",
+"pack": "salon_spa",
+"level": 3
+},
+{
+"code": "sports_19.wellness.recovery_centers",
+"name": "Recovery centers",
+"industry": "Wellness",
+"pack": "salon_spa",
+"level": 3
+},
+{
+"code": "sports_19.wellness.beauty_salons",
+"name": "Beauty salons",
+"industry": "Wellness",
+"pack": "salon_spa",
+"level": 3
+},
+{
+"code": "sports_19.wellness.barbershops",
+"name": "Barbershops",
+"industry": "Wellness",
+"pack": "salon_spa",
+"level": 3
+}
+]
+}

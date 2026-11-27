@@ -1,0 +1,341 @@
+{
+  "schema_version": 1,
+  "country": "MM",
+  "name": "Myanmar",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "MMK",
+    "languages": [
+      "my",
+      "en"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1,234.56",
+    "fiscal_year_start": "04-01",
+    "week_start": "monday",
+    "timezone": "Asia/Yangon"
+  },
+  "gaap": {
+    "framework": "Myanmar Financial Reporting Standards (MFRS)",
+    "ifrs_status": null,
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "1001",
+      "name": "Cash on hand",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1010",
+      "name": "Bank accounts (MMK)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1020",
+      "name": "Bank accounts (foreign currency)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1100",
+      "name": "Trade receivables",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1150",
+      "name": "Other receivables",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1160",
+      "name": "Prepayments",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1170",
+      "name": "Commercial tax recoverable (input VAT)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1300",
+      "name": "Inventory",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1500",
+      "name": "Property, plant and equipment",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1590",
+      "name": "Accumulated depreciation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "1600",
+      "name": "Intangible assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2000",
+      "name": "Trade payables",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2100",
+      "name": "Accrued expenses",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2150",
+      "name": "Salaries and wages payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2160",
+      "name": "Social security payable (SSB)",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2200",
+      "name": "Commercial tax payable",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2400",
+      "name": "Income tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2500",
+      "name": "Short-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2550",
+      "name": "Other current liabilities",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2600",
+      "name": "Long-term loans",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2700",
+      "name": "Provision for end-of-service benefits",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "3100",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3200",
+      "name": "Retained earnings and reserves",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4000",
+      "name": "Sales revenue",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4100",
+      "name": "Other income and interest income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "5000",
+      "name": "Cost of sales",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6000",
+      "name": "Operating expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6100",
+      "name": "Salaries and wages",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6200",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "7100",
+      "name": "Foreign exchange gains and losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "7200",
+      "name": "Finance costs",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8000",
+      "name": "Income tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "CT",
+      "name": "Commercial Tax",
+      "kind": "sales_tax",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 5,
+          "from": "2011-01-01"
+        }
+      ],
+      "registration_threshold": null,
+      "filing_frequency": null,
+      "reverse_charge_b2b": null
+    },
+    {
+      "code": "CT_SPECIAL",
+      "name": "Commercial Tax (specified goods/services)",
+      "kind": "other",
+      "rates": [
+        {
+          "category": "reduced",
+          "rate": null,
+          "from": null
+        }
+      ],
+      "registration_threshold": null,
+      "filing_frequency": null,
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "Commercial tax withholding (government/public contracts)",
+      "rate": null,
+      "note": "Rate and scope unverified"
+    },
+    {
+      "service": "Income tax withholding on payments to non-residents/contractors",
+      "rate": null,
+      "note": "Unverified; Myanmar Income Tax Law 2016 provisions"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 25,
+    "threshold": null,
+    "note": "Standard corporate income tax rate per Myanmar Income Tax Law; verify current rates for small enterprises and any 2026 changes."
+  },
+  "einvoicing": {
+    "mandate": "none",
+    "system": null,
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "seller name and address",
+    "seller TIN",
+    "invoice number and date",
+    "buyer name and address",
+    "description of goods/services",
+    "quantity and unit price",
+    "commercial tax amount shown separately where registered"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "Social Security Board (SSB) contribution",
+        "employer_pct": null,
+        "employee_pct": null
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": "Progressive personal income tax (rates unverified)"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-04",
+      "name": "Independence Day"
+    },
+    {
+      "date": "2027-02-12",
+      "name": "Union Day"
+    },
+    {
+      "date": "2027-03-02",
+      "name": "Peasants' Day"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Labour Day"
+    },
+    {
+      "date": "2027-07-19",
+      "name": "Martyrs' Day"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Day"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [
+      "unverified"
+    ],
+    "iban": false
+  },
+  "sources": [
+    "https://www.mof.gov.mm",
+    "https://www.ird.gov.mm"
+  ],
+  "verify_notes": [
+    "No national VAT/GST: Myanmar levies Commercial Tax (sales-type), modelled as kind sales_tax; standard 5% rate from 2011 is unverified and needs confirmation against current Commercial Tax Law notifications.",
+    "Reduced-rate Commercial Tax categories and their rates are not verified; left null.",
+    "Corporate income tax 25% and absence of small-business threshold unverified.",
+    "Withholding rates and scope not verified; left null.",
+    "Payroll: SSB contribution rates, end-of-service rules and personal income tax brackets not verified; left null.",
+    "E-invoicing: no mandate identified; status should be confirmed as of 2026-11-10.",
+    "Holidays: 2027 dates for fixed-date holidays listed from general knowledge; Independence Day, Union Day, Peasants' Day, Labour Day, Martyrs' Day, Christmas must be confirmed. Lunar holidays (Thingyan, Full Moon of Tabaung/Kason etc.) omitted; Myanmar Buddhist and Islamic holidays excluded.",
+    "Banking payment file formats and IBAN usage not verified; left null/unknown. Fiscal year start 1 April assumed from Myanmar fiscal year; confirm."
+  ]
+}

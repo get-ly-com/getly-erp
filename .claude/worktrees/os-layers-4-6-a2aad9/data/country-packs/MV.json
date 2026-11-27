@@ -1,0 +1,294 @@
+{
+  "schema_version": 1,
+  "country": "MV",
+  "name": "Maldives",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "MVR",
+    "languages": [
+      "dv",
+      "en"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1,234.56",
+    "fiscal_year_start": "01-01",
+    "week_start": "friday",
+    "timezone": "Indian/Maldives"
+  },
+  "gaap": {
+    "framework": "IFRS_SME",
+    "ifrs_status": null,
+    "local_book_needed": null
+  },
+  "coa": [
+    {
+      "code": "1100",
+      "name": "Cash and bank",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1150",
+      "name": "Petty cash",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1200",
+      "name": "Trade receivables",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1250",
+      "name": "Prepayments and input GST/TGST",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1400",
+      "name": "Inventory",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1500",
+      "name": "Property, plant and equipment",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1800",
+      "name": "Accumulated depreciation and intangibles",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2000",
+      "name": "Trade payables",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2100",
+      "name": "Accrued expenses",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2160",
+      "name": "Salaries payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2170",
+      "name": "Pension contributions payable (MFC)",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2200",
+      "name": "Output tax payable (TGST)",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2400",
+      "name": "Income tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2500",
+      "name": "Short-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2550",
+      "name": "Other current liabilities",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2600",
+      "name": "Long-term loans",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2700",
+      "name": "Employee end-of-service provision",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "3100",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3200",
+      "name": "Retained earnings and reserves",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4000",
+      "name": "Sales revenue",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4100",
+      "name": "Other income and interest income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "5000",
+      "name": "Cost of sales",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6000",
+      "name": "Operating expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6100",
+      "name": "Salaries and wages",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6200",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "7100",
+      "name": "Foreign exchange gains and losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "7200",
+      "name": "Finance costs",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8000",
+      "name": "Income tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "GST",
+      "name": "Goods and Services Tax (GST, 8%)",
+      "kind": "gst",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 8,
+          "from": "2011-01-01"
+        }
+      ],
+      "registration_threshold": null,
+      "reverse_charge_b2b": null,
+      "filing_frequency": null
+    },
+    {
+      "code": "TGST",
+      "name": "Tourism Goods and Services Tax (TGST, 10%)",
+      "kind": "gst",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 10,
+          "from": null
+        }
+      ],
+      "registration_threshold": null,
+      "reverse_charge_b2b": null,
+      "filing_frequency": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "non_resident_services",
+      "rate": null,
+      "note": "Withholding tax on payments to non-residents; rate unverified"
+    }
+  ],
+  "corporate_tax": {
+    "rate": null,
+    "threshold": null,
+    "note": "No corporate income tax assumed for resident companies; unverified, check Maldives Inland Revenue Authority (MIRA)"
+  },
+  "einvoicing": {
+    "mandate": "unknown",
+    "system": null,
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "seller TIN/registration number",
+    "buyer details for B2B",
+    "GST amount shown separately"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "Maldives Pension Administration Office (MPS) contribution",
+        "employee_pct": null,
+        "employer_pct": null
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": null
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-07-26",
+      "name": "Independence Day"
+    },
+    {
+      "date": "2027-11-11",
+      "name": "Republic Day"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [],
+    "iban": null
+  },
+  "sources": [
+    "https://www.mira.gov.mv",
+    "https://www.treasury.gov.mv"
+  ],
+  "verify_notes": [
+    "Standard GST rate 8% (from 2011) and TGST 10% recalled from memory; confirm current rates and effective dates with MIRA before use",
+    "Maldives GST was reportedly raised/restructured in 2025 (unverified); the 8% 'standard' category may be outdated as of 2026-11-10",
+    "TGST 'from' date unknown; reduced, zero and exempt rate categories not populated",
+    "Registration threshold, filing frequency, and reverse-charge rules unknown",
+    "Corporate income tax status and rate unknown; withholding rates unknown",
+    "E-invoicing mandate status unknown",
+    "Pension (MPS) contribution rates and end-of-service rules unknown; IFRS status for SMEs unverified",
+    "Holidays: only fixed-date ones listed (1 Jan, 26 Jul, 11 Nov); Islamic holidays such as Eid al-Fitr and Eid al-Adha are lunar and omitted; Ramadan not listed; verify 2027 dates with official gazette"
+  ]
+}

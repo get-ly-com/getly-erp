@@ -1,0 +1,345 @@
+{
+  "schema_version": 1,
+  "country": "BD",
+  "name": "Bangladesh",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "BDT",
+    "languages": [
+      "bn",
+      "en"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1,23,45,678.90",
+    "fiscal_year_start": "07-01",
+    "week_start": "sunday",
+    "timezone": "Asia/Dhaka"
+  },
+  "gaap": {
+    "framework": "IFRS_SME",
+    "ifrs_status": "required",
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "1001",
+      "name": "Cash in hand",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1002",
+      "name": "Bank accounts",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1100",
+      "name": "Accounts receivable",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1150",
+      "name": "Advances, deposits and prepayments",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1160",
+      "name": "VAT receivable (input VAT)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1200",
+      "name": "Inventories",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1500",
+      "name": "Property, plant and equipment",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1580",
+      "name": "Accumulated depreciation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "1600",
+      "name": "Intangible assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2001",
+      "name": "Accounts payable (trade creditors)",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2100",
+      "name": "Accrued expenses",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2110",
+      "name": "Salaries and wages payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2120",
+      "name": "Provident fund and social security payable",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2200",
+      "name": "VAT payable (output VAT)",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2210",
+      "name": "Advance income tax (AIT) payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2220",
+      "name": "Tax deducted at source payable",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2300",
+      "name": "Short-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2400",
+      "name": "Long-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2500",
+      "name": "Gratuity and end-of-service provision",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "3001",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3100",
+      "name": "Retained earnings",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "3200",
+      "name": "General reserve",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4001",
+      "name": "Sales revenue",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4100",
+      "name": "Other income and interest income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "5001",
+      "name": "Cost of goods sold",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6001",
+      "name": "General and administrative expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6101",
+      "name": "Salaries and wages",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6201",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "7101",
+      "name": "Foreign exchange gain/loss",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "7201",
+      "name": "Bank charges and interest expense",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8001",
+      "name": "Income tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "VAT",
+      "name": "Value Added Tax (VAT)",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 15,
+          "from": "2019-07-01"
+        },
+        {
+          "category": "reduced",
+          "rate": null,
+          "from": null
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": null
+        },
+        {
+          "category": "exempt",
+          "rate": 0,
+          "from": null
+        }
+      ],
+      "registration_threshold": 3000000,
+      "filing_frequency": "monthly",
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "Supplies of goods",
+      "rate": 4,
+      "note": "Source tax (VAT/AIT) rates vary by payment type; verify"
+    },
+    {
+      "service": "Services",
+      "rate": null,
+      "note": "Varies by service category; verify current S.R.O."
+    },
+    {
+      "service": "Contracts",
+      "rate": null,
+      "note": "Varies by contract type; verify"
+    },
+    {
+      "service": "Professional/other payments to residents",
+      "rate": null,
+      "note": "Verify current AIT schedule"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 27.5,
+    "threshold": null,
+    "note": "Standard rate for non-listed companies; reduced rates apply to listed companies, certain sectors, and small/cottage units. Verify FY2026-27 Finance Act."
+  },
+  "einvoicing": {
+    "mandate": "phased",
+    "system": "NBR e-invoicing (Mushak-6.3 / e-VAT system)",
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "seller BIN",
+    "buyer BIN for B2B",
+    "Mushak-6.3 invoice serial number",
+    "VAT amount per line",
+    "sequential invoice numbering"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "Provident fund (employee contribution, if applicable)",
+        "employer_pct": null,
+        "employee_pct": null
+      }
+    ],
+    "end_of_service": "Gratuity per Labour Act 2006 (as amended 2013); verify formula",
+    "income_tax": "Progressive income tax on salaries; verify slabs for FY2026-27"
+  },
+  "holidays": [
+    {
+      "date": "2027-02-21",
+      "name": "International Mother Language Day"
+    },
+    {
+      "date": "2027-03-26",
+      "name": "Independence Day"
+    },
+    {
+      "date": "2027-04-14",
+      "name": "Bengali New Year (Pohela Boishakh)"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "May Day"
+    },
+    {
+      "date": "2027-08-15",
+      "name": "National Mourning Day (note: holiday status was revoked in 2024; verify)"
+    },
+    {
+      "date": "2027-12-16",
+      "name": "Victory Day"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Day"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [],
+    "iban": false
+  },
+  "sources": [
+    "https://www.nbr.gov.bd",
+    "https://www.bangladesh.gov.bd"
+  ],
+  "verify_notes": [
+    "VAT standard 15% from 2019-07-01 per VAT and SD Act 2012; confirm no change for 2026-27.",
+    "Reduced/zero/exempt VAT rates and their from-dates not confirmed; left null.",
+    "Registration threshold 3,000,000 BDT annual turnover (verify current figure).",
+    "Corporate tax 27.5% is the non-listed company rate; verify sector and listed-company rates.",
+    "AIT/withholding rates and services list not verified; left null where unknown.",
+    "e-invoicing: NBR phased rollout; start date and format not confirmed.",
+    "Holidays: Eid al-Fitr, Eid al-Adha, Buddha Purnima, and other lunar holidays omitted (dates not fixed); National Mourning Day 2027-08-15 status uncertain; Christmas and other religious holidays subject to official gazette.",
+    "Payroll social security, provident fund percentages and gratuity formula not verified; bank payment formats and IBAN usage unknown."
+  ]
+}

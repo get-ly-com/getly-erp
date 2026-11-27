@@ -1,0 +1,72 @@
+{
+ "country": "TD",
+ "taxes": [
+  {
+   "code": "VAT",
+   "kind": "vat",
+   "name": "Taxe sur la valeur ajoutee",
+   "rates": [
+    {
+     "from": null,
+     "rate": 18,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 9,
+     "category": "reduced"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "zero"
+    }
+   ],
+   "filing_frequency": "monthly",
+   "reverse_charge_b2b": null,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": 35,
+  "note": "CIT 35%; minimum tax 1.5% of turnover paid monthly",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "Progressive IRPP on annual employment income XAF: 0-800,000 0%; 800,001-6,000,000 10.5%; 6,000,001-7,500,000 15%; 7,500,001-9,000,000 20%; 9,000,001-12,000,000 25%; >12,000,000 30%.",
+  "social_security": [
+   {
+    "name": "CNPS (employer capped XAF 82,500/month, employee XAF 17,500)",
+    "employee_pct": 3.5,
+    "employer_pct": 16.5
+   },
+   {
+    "name": "Payroll tax (employer)",
+    "employee_pct": null,
+    "employer_pct": 7.5
+   },
+   {
+    "name": "Apprenticeship tax FONAP (employer)",
+    "employee_pct": null,
+    "employer_pct": 1.2
+   }
+  ]
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none_confirmed",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://taxsummaries.pwc.com/chad/corporate/other-taxes (VAT 18/9/0, CNPS, payroll tax; reviewed 2024-08-12)",
+  "https://taxsummaries.pwc.com/chad/corporate/taxes-on-corporate-income (CIT 35%, minimum tax 1.5%; reviewed 2024-08-12)",
+  "https://taxsummaries.pwc.com/chad/corporate/other-taxes (re-opened 2026-11-18; VAT 18/9/0, CNPS 16.5%/3.5%, payroll tax 7.5%; still last reviewed 2024-08-12; checked 2026-11-18)",
+  "https://taxsummaries.pwc.com/chad/individual/taxes-on-personal-income (opened: IRPP bands; last reviewed 2024-08-12; checked 2026-11-18)"
+ ],
+ "verify_notes": "Re-opened PwC 2026-11-18: figures unchanged but page last reviewed Aug 2024, no 2025-2026 source found. Still missing: current-year source, PIT bands, VAT threshold, WHT, e-invoicing. 3rd pass 2026-11-18: PIT bands added from PwC (reviewed Aug 2024). No 2025-2026 source found for VAT, CIT or CNPS. Kept medium.",
+ "confidence": "medium"
+}

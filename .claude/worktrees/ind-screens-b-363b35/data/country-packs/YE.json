@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "country": "YE",
+  "name": "Yemen",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "YER",
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1,234.56",
+    "fiscal_year_start": "01-01",
+    "week_start": "saturday",
+    "timezone": "Asia/Aden"
+  },
+  "gaap": {
+    "framework": "IFRS_SME",
+    "ifrs_status": null,
+    "local_book_needed": null
+  },
+  "coa": [
+    {
+      "code": "1101",
+      "name": "Cash on hand",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1102",
+      "name": "Bank accounts (YER)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1103",
+      "name": "Bank accounts (foreign currency)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1200",
+      "name": "Trade receivables",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1250",
+      "name": "Input tax receivable",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1260",
+      "name": "Prepayments and other receivables",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1400",
+      "name": "Inventory",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1500",
+      "name": "Property, plant and equipment",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1800",
+      "name": "Accumulated depreciation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "1810",
+      "name": "Intangible assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2000",
+      "name": "Trade payables",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2100",
+      "name": "Accrued expenses",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2160",
+      "name": "Salaries payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2170",
+      "name": "Social security payable",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2200",
+      "name": "Sales tax payable",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2400",
+      "name": "Income tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2500",
+      "name": "Short-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2550",
+      "name": "Other current liabilities",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2600",
+      "name": "Long-term loans",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2700",
+      "name": "End-of-service benefit provision",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "3100",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3200",
+      "name": "Retained earnings and reserves",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4000",
+      "name": "Sales revenue",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4100",
+      "name": "Other income and interest income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "5000",
+      "name": "Cost of sales",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6000",
+      "name": "General and administrative expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6100",
+      "name": "Salaries and wages",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6200",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "7100",
+      "name": "Foreign exchange gains and losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "7200",
+      "name": "Finance costs",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8000",
+      "name": "Income tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "GST",
+      "name": "General Sales Tax (no national VAT)",
+      "kind": "sales_tax",
+      "rates": [],
+      "registration_threshold": null,
+      "reverse_charge_b2b": null,
+      "filing_frequency": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "Withholding tax on payments for goods and services",
+      "rate": null,
+      "note": "Rate and scope unverified; Income Tax Law provides withholding regimes."
+    }
+  ],
+  "corporate_tax": {
+    "rate": null,
+    "threshold": null,
+    "note": "Income Tax Law (Law No. 31 of 1991 as amended) typically sets 15% for companies in Yemen, but current rate, banding and any 2026 changes unverified."
+  },
+  "einvoicing": {
+    "mandate": "none",
+    "system": null,
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "Social Insurance Organisation (employee/employer rates unverified)",
+        "employer_pct": null,
+        "employee_pct": null
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": null
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-05-22",
+      "name": "National Unity Day"
+    },
+    {
+      "date": "2027-09-26",
+      "name": "September 26 Revolution Day"
+    },
+    {
+      "date": "2027-10-14",
+      "name": "October 14 Revolution Day"
+    },
+    {
+      "date": "2027-11-30",
+      "name": "Independence Day"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [],
+    "iban": null
+  },
+  "sources": [
+    "https://www.mof-ye.org",
+    "https://www.taxyemen.gov.ye"
+  ],
+  "verify_notes": [
+    "No national VAT in Yemen to my knowledge; GST-style sales tax entry is a placeholder with no rates. Verify whether any general sales tax applies.",
+    "Corporate income tax rate left null; believed 15% under the Income Tax Law but not verified for 2026-11-10.",
+    "Withholding rates and services unverified; left null.",
+    "Payroll social insurance rates and end-of-service rules unverified; left null.",
+    "Banking formats and IBAN usage unknown; left null.",
+    "E-invoicing mandate assumed none but not verified.",
+    "Holidays are fixed-date Gregorian dates from memory; verify official 2027 decrees, and Islamic holidays (e.g., Eid, Islamic New Year, Mawlid) are excluded because they are lunar.",
+    "Currency YER is assumed; Yemen has had split central bank/exchange rate issues, so verify the operative currency and FX regime.",
+    "Fiscal year start 01-01 and Saturday week start assumed; not verified against Yemeni sources."
+  ]
+}

@@ -1,0 +1,97 @@
+{
+ "country": "SD",
+ "taxes": [
+  {
+   "code": "VAT",
+   "kind": "vat",
+   "name": "Value Added Tax",
+   "rates": [
+    {
+     "from": null,
+     "rate": 17,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 40,
+     "category": "telecom sales"
+    },
+    {
+     "from": null,
+     "rate": 30,
+     "category": "cigarettes"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "exempt/zero"
+    }
+   ],
+   "filing_frequency": null,
+   "reverse_charge_b2b": null,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": 15,
+  "note": "Sectoral BPT (2023 system): industrial, trading, real-estate rental, insurance, fund management and service companies 15%; telecom 7%; banks 30%; tobacco 40%; oil and gas and subcontractors 35%; investment-law exempt companies 5% social development tax. Trading Economics reports 35% as the highest rate.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "Employment income progressive 0% to 15% (bands not confirmed).",
+  "end_of_service": null,
+  "social_security": []
+ },
+ "withholding": [
+  {
+   "service": "Dividends",
+   "rate": 0,
+   "note": "Britacom 2023 system"
+  },
+  {
+   "service": "Interest",
+   "rate": 7,
+   "note": ""
+  },
+  {
+   "service": "Royalties",
+   "rate": 15,
+   "note": ""
+  },
+  {
+   "service": "Management/professional service fees (non-residents)",
+   "rate": 15,
+   "note": ""
+  },
+  {
+   "service": "Payments to resident subcontractors",
+   "rate": 5,
+   "note": "advance"
+  },
+  {
+   "service": "Imports by taxable persons",
+   "rate": 2,
+   "note": "advance"
+  },
+  {
+   "service": "Government payments to taxable persons",
+   "rate": 1,
+   "note": ""
+  }
+ ],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://www.britacom.org/zt/BRPolicies/Sudan/Excel/ExcelFile/202508/P020250820627478752495.pdf (BRITACOM Sudan tax table, 'current tax system 2023', posted Aug 2025: VAT 17%/40%/30%, sectoral CIT, WHT; read 2026-11-21)",
+  "https://tradingeconomics.com/sudan/corporate-tax-rate (35% top rate, citing Sudan Chamber of Taxation; read 2026-11-21)",
+  "https://tradingeconomics.com/sudan/sales-tax-rate (17%, citing Sudan Chamber of Taxation; read 2026-11-21)"
+ ],
+ "verify_notes": "Taxation Chamber site not reached. CIT stored as 15% (general commercial/industrial/services rate) per BRITACOM; 35% is the oil/top rate. Social insurance (NPSIF) employer/employee rates not confirmed from any opened page (older SSA profiles conflict). PIT bands, VAT threshold, filing frequency unknown. Wartime conditions may affect administration.",
+ "confidence": "medium"
+}

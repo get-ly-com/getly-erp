@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-11-23T16:06:50.925747",
+  "status": "LOADER_GENERATED",
+  "total_sequences": 1339,
+  "total_steps": 9373,
+  "output_file": "scripts\\trade-templates-written\\load_followup_sequences.sql",
+  "loader_type": "PL/pgSQL batch loader",
+  "instructions": [
+    "1. Ensure you have connection to the multi-saas-production database",
+    "2. Run: psql -f load_followup_sequences.sql",
+    "3. Or copy-paste the SQL into your database client",
+    "4. Sequences will be created for GETLY AI tenant"
+  ]
+}

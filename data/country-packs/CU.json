@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "country": "CU",
+  "name": "Cuba",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "CUP",
+    "languages": [
+      "es"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1,234.56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "America/Havana"
+  },
+  "gaap": {
+    "framework": "local GAAP (Normas Cubanas de Contabilidad, NCC)",
+    "ifrs_status": "not_permitted",
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "1101",
+      "name": "Caja y bancos (cash and bank, CUP)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1102",
+      "name": "Bank accounts in foreign currency (CUC/USD)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1201",
+      "name": "Accounts receivable - customers",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1250",
+      "name": "Other receivables and prepayments",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1251",
+      "name": "Input tax recoverable",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1400",
+      "name": "Inventories - merchandise and raw materials",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1500",
+      "name": "Property, plant and equipment",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1800",
+      "name": "Accumulated depreciation and amortization",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2101",
+      "name": "Accounts payable - suppliers",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2110",
+      "name": "Accrued expenses",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2160",
+      "name": "Salaries payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2170",
+      "name": "Social security contributions payable",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2200",
+      "name": "Sales tax / VAT payable",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2400",
+      "name": "Income tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2500",
+      "name": "Short-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2550",
+      "name": "Other current liabilities",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2600",
+      "name": "Long-term debt",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2700",
+      "name": "Provisions and employee end-of-service obligations",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "3100",
+      "name": "Capital social (share capital / state equity contribution)",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3200",
+      "name": "Reservas y resultados acumulados",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4000",
+      "name": "Ingresos por ventas (sales revenue)",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4100",
+      "name": "Otros ingresos e intereses",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "5000",
+      "name": "Costo de ventas (cost of sales)",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6000",
+      "name": "Gastos de operación (operating expenses)",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6100",
+      "name": "Gastos de salarios (salaries and wages)",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6200",
+      "name": "Alquileres y servicios públicos (rent and utilities)",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "7100",
+      "name": "Diferencias de cambio (FX gains/losses)",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "7200",
+      "name": "Gastos financieros (finance costs)",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8000",
+      "name": "Impuesto sobre utilidades (income tax expense)",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "ITBIS_CU",
+      "name": "Impuesto sobre las Ventas (ISV) - turnover tax on sales",
+      "kind": "sales_tax",
+      "rates": [],
+      "registration_threshold": null,
+      "reverse_charge_b2b": null,
+      "filing_frequency": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "non_resident_services",
+      "rate": null,
+      "note": "Unverified; Cuba withholding regime for foreign payees to be confirmed"
+    }
+  ],
+  "corporate_tax": {
+    "rate": null,
+    "threshold": null,
+    "note": "Utilidades tax rate for state and non-state entities differs (commonly cited 15% for state entities, 35% for private MSMEs); unverified, confirm with ONAT"
+  },
+  "einvoicing": {
+    "mandate": "none",
+    "system": null,
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "seller NIT/RNE registration number",
+    "invoice number and date",
+    "buyer identification",
+    "description and quantity",
+    "taxable amount and tax amount"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "Social security (employer contribution, Seguridad Social)",
+        "employer_pct": null,
+        "employee_pct": null
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": null
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "Triunfo de la Revolución (Liberation Day)"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Día Internacional de los Trabajadores (Labour Day)"
+    },
+    {
+      "date": "2027-07-26",
+      "name": "Día de la Rebeldía Nacional (National Rebellion Day)"
+    },
+    {
+      "date": "2027-10-10",
+      "name": "Inicio de las Guerras de Independencia (Independence War Start)"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Navidad (Christmas Day)"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [],
+    "iban": false
+  },
+  "sources": [
+    "https://www.onat.gob.cu",
+    "https://www.mfp.gob.cu",
+    "https://www.bc.gob.cu"
+  ],
+  "verify_notes": [
+    "Cuba's currency situation is unsettled: CUP is the legal currency, CUC was withdrawn in 2021, and foreign-currency rules changed repeatedly; confirm the currency and any dual-currency rules.",
+    "No national VAT/GST confirmed. Cuba uses the Impuesto sobre las Ventas (ISV, turnover tax) applied to some goods and services, with rates and scope not verified here; rates left empty.",
+    "Income tax (utilidades) rates and thresholds not verified; the 15%/35% figures are unconfirmed.",
+    "Holidays are fixed-date only and based on commonly listed national holidays; 2027 dates not officially verified. Labour and Christmas dates in particular need confirmation.",
+    "Payroll social security rates, end-of-service rules and income tax on wages not verified.",
+    "E-invoicing: no mandate identified; status recorded as none but needs confirmation.",
+    "Banking: IBAN not used; payment file formats unknown; SWIFT usage and local bank systems need confirmation.",
+    "Local GAAP (NCC) chart of accounts is a starter mapping only; official codes and statutory format need verification against the Ministry of Finance and Prices (MFP) plan.",
+    "Fiscal year start 01-01 is assumed (calendar year) and not verified."
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "id": 44,
+  "slug": "meter-reading",
+  "name": "Meter / usage reading (delta)",
+  "references": [
+    {
+      "app": "Vercel",
+      "mobbin_url": "https://mobbin.com/screens/fd0e54a5-45cc-4a47-be0d-3fdb7e804ec7",
+      "idea": "Usage per line with sparkline, used/included figure and charge, plus daily/weekly/monthly toggle"
+    },
+    {
+      "app": "Stripe",
+      "mobbin_url": "https://mobbin.com/screens/837a1c85-1863-4e88-b896-2b613a5b5333",
+      "idea": "Meter usage cards: aggregate usage number above a monthly line"
+    }
+  ],
+  "triggers": {
+    "nameWords": [
+      "meter",
+      "meter reading",
+      "hour meter",
+      "odometer",
+      "usage reading",
+      "consumption",
+      "metering",
+      "hours meter",
+      "counter reading"
+    ],
+    "fieldHints": [
+      "reading|meter|kwh|m³|hours|km",
+      "previous|last",
+      "usage|consumption",
+      "leak|estimated"
+    ]
+  },
+  "list": {
+    "view": "ledger",
+    "groupBy": "month",
+    "sort": "newest"
+  },
+  "summary": [
+    {
+      "label": "Latest reading",
+      "calc": "latest_metric"
+    },
+    {
+      "label": "Used this period",
+      "calc": "sum_metric"
+    },
+    {
+      "label": "Average use",
+      "calc": "avg_metric"
+    },
+    {
+      "label": "Flagged",
+      "calc": "failed"
+    }
+  ],
+  "detail": {
+    "blocks": [
+      "properties_row",
+      "metric_tiles",
+      "facts",
+      "notes",
+      "photos",
+      "history"
+    ]
+  },
+  "form": {
+    "style": "single",
+    "first": "measure"
+  },
+  "stages": [
+    "Read",
+    "Checked",
+    "Billed"
+  ],
+  "copy": {
+    "primaryVerb": "Add reading",
+    "emptyTitle": "No meter readings yet",
+    "emptyLine": "Add the opening reading. Each new one shows usage since the last.",
+    "nextUp": "Usage jumped since the last reading. Check for a leak or misread."
+  }
+}

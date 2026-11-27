@@ -1,0 +1,58 @@
+{
+ "country": "LA",
+ "taxes": [
+  {
+   "code": "VAT",
+   "kind": "vat",
+   "name": "Value Added Tax",
+   "rates": [
+    {
+     "from": null,
+     "rate": 10,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "zero"
+    }
+   ],
+   "filing_frequency": "monthly",
+   "reverse_charge_b2b": false,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": 20,
+  "note": "20% headline CIT (PwC, reviewed 2026-08-07).",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "Monthly PIT (LAK): 0% to 2.5m; 5% to 5m; 10% to 15m; 15% to 25m; 20% to 65m; 25% above.",
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "Social security (base capped at LAK 4.5m)",
+    "employee_pct": 5.5,
+    "employer_pct": 6
+   }
+  ]
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://taxsummaries.pwc.com/quick-charts/corporate-income-tax-cit-rates (CIT 20%, checked 2026-11-18)",
+  "https://taxsummaries.pwc.com/quick-charts/value-added-tax-vat-rates (VAT 10%, checked 2026-11-18)",
+  "https://taxsummaries.pwc.com/lao-pdr/individual/other-taxes (SS 5.5%/6%, cap LAK 4.5m, reviewed 2026-08-07, checked 2026-11-18)",
+  "https://taxsummaries.pwc.com/lao-pdr/individual/taxes-on-personal-income (PIT bands, checked 2026-11-18)"
+ ],
+ "verify_notes": "PwC confirms VAT 10%, CIT 20%, SS and PIT bands. Withholding, thresholds, filing, e-invoicing not checked.",
+ "confidence": "high"
+}

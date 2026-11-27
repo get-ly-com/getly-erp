@@ -1,0 +1,367 @@
+{
+  "schema_version": 1,
+  "country": "VN",
+  "name": "Vietnam",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "VND",
+    "languages": [
+      "vi",
+      "en"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1.234.567,89",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Asia/Ho_Chi_Minh"
+  },
+  "gaap": {
+    "framework": "VAS (Vietnamese Accounting Standards, Circular 200/2014/TT-BTC)",
+    "ifrs_status": "not_permitted",
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "111",
+      "name": "Cash on hand",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "112",
+      "name": "Bank deposits",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "131",
+      "name": "Trade receivables",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "133",
+      "name": "Deductible VAT",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "138",
+      "name": "Other receivables",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "142",
+      "name": "Prepaid expenses",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "151",
+      "name": "Goods in transit",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "152",
+      "name": "Raw materials",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "155",
+      "name": "Finished goods",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "156",
+      "name": "Merchandise inventory",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "211",
+      "name": "Tangible fixed assets (cost)",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "213",
+      "name": "Intangible fixed assets (cost)",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "214",
+      "name": "Accumulated depreciation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "331",
+      "name": "Trade payables",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "333",
+      "name": "Taxes payable to State budget",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "3331",
+      "name": "Output VAT payable",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "334",
+      "name": "Payables to employees",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "338",
+      "name": "Other payables (social insurance, union fees)",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "335",
+      "name": "Accrued expenses",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "341",
+      "name": "Loans and finance leases",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "342",
+      "name": "Long-term loans",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "352",
+      "name": "Provision for severance allowance",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "411",
+      "name": "Owner's equity / share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "421",
+      "name": "Retained earnings",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "511",
+      "name": "Revenue from sales and services",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "515",
+      "name": "Financial income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "632",
+      "name": "Cost of goods sold",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "635",
+      "name": "Financial expenses",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "641",
+      "name": "Selling expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "642",
+      "name": "General and administrative expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6411",
+      "name": "Staff costs (salaries and allowances)",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6412",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "4131",
+      "name": "Foreign exchange differences",
+      "type": "equity",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "821",
+      "name": "Corporate income tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "VAT",
+      "name": "Value Added Tax (GTGT)",
+      "kind": "vat",
+      "filing_frequency": "monthly",
+      "registration_threshold": null,
+      "reverse_charge_b2b": true,
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 10,
+          "from": "1999-01-01"
+        },
+        {
+          "category": "reduced",
+          "rate": 8,
+          "from": "2025-07-01"
+        },
+        {
+          "category": "reduced",
+          "rate": 5,
+          "from": "2025-07-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "1999-01-01"
+        },
+        {
+          "category": "exempt",
+          "rate": 0,
+          "from": "1999-01-01"
+        }
+      ]
+    }
+  ],
+  "withholding": [
+    {
+      "service": "foreign_contractor_withholding_(FCT)",
+      "rate": null,
+      "note": "Varies by service type; verify under Circular 103/2014 and successors"
+    },
+    {
+      "service": "domestic_services_(PIT_withholding)",
+      "rate": 10,
+      "note": "Common rate for certain income; verify"
+    },
+    {
+      "service": "royalties_and_interest_to_non_residents",
+      "rate": null,
+      "note": "Varies; verify"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 20,
+    "threshold": null,
+    "note": "Standard CIT rate; reduced rates may apply to certain sectors and SMEs in some cases. Verify."
+  },
+  "einvoicing": {
+    "mandate": "live",
+    "system": "Tax authority e-invoice system (GDT, via certified providers)",
+    "from": "2022-07-01",
+    "format": "Structured XML e-invoice per Decree 123/2020",
+    "aggregator_supported": true
+  },
+  "invoice_requirements": [
+    "Seller name, address and tax code (MST)",
+    "Buyer tax code for B2B",
+    "Invoice serial and sequential number",
+    "Date of issue",
+    "Description, quantity, unit price",
+    "VAT rate and VAT amount per line",
+    "Total amount in words",
+    "Signatures or e-signature"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "Social insurance (BHXH)",
+        "employer_pct": 17.5,
+        "employee_pct": 8
+      },
+      {
+        "name": "Health insurance (BHYT)",
+        "employer_pct": 3,
+        "employee_pct": 1.5
+      },
+      {
+        "name": "Unemployment insurance (BHTN)",
+        "employer_pct": 1,
+        "employee_pct": 1
+      }
+    ],
+    "end_of_service": "Severance allowance: 1 month average salary per year of service (for indefinite contracts, with conditions)",
+    "income_tax": "Progressive personal income tax, 5% to 35% bands"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-04-30",
+      "name": "Reunification Day"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "International Labour Day"
+    },
+    {
+      "date": "2027-09-02",
+      "name": "National Day"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [
+      "Vietnamese bank-specific bulk transfer templates (Excel/CSV)",
+      "SWIFT MT103"
+    ],
+    "iban": false
+  },
+  "sources": [
+    "https://www.gdt.gov.vn",
+    "https://thuvienphapluat.vn"
+  ],
+  "verify_notes": [
+    "VAT: Decree 72/2024 cut 10% to 8% from 2025-07-01 through 2026-12-31 (Resolution 174/2024). Confirm whether the 8% rate is still in force on 2026-11-10 and whether it reverts to 10% on 2027-01-01. Rate row shown as 8% from 2025-07-01 is an assumption to verify. The 5% reduced row is also unverified.",
+    "VAT registration threshold: none set in the national rules, so left null; verify for small business exemption.",
+    "Corporate income tax: 20% standard rate; SME and sector incentives may apply. Verify.",
+    "Withholding rates are indicative only and vary by service type; FCT and non-resident rates left partly null.",
+    "E-invoicing: mandate live under Decree 123/2020 (phased from 2022, with transition to full coverage). Confirm current deadlines and provider rules.",
+    "Lunar holidays (Tet, Hung Kings Day) omitted; dates set by government annually. Substitute holidays may apply; verify for 2027.",
+    "Severance and social insurance rates were set by law and may have changed; verify current contribution rates and caps.",
+    "Chart of accounts uses VAS Circular 200 codes; 4131 mapped to ifrs_code 7100 but typed equity per local practice; verify classification, since the 7100 mapping requires it to be an FX line."
+  ]
+}

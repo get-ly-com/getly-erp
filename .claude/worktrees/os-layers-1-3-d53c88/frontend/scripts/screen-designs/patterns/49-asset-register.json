@@ -1,0 +1,87 @@
+{
+  "id": 49,
+  "slug": "asset-register",
+  "name": "Asset / general register (dense table)",
+  "references": [
+    {
+      "app": "Square",
+      "mobbin_url": "https://mobbin.com/screens/7b51f4e2-1398-4032-b3f3-64429057b4cf",
+      "idea": "Dense table with thumbnail, category, location, status pill and row actions; quick-create row at top"
+    },
+    {
+      "app": "Shopify",
+      "mobbin_url": "https://mobbin.com/screens/d9deb551-88bf-4c93-91b3-43ef6659ccef",
+      "idea": "Plain inventory table with right-aligned number columns and export/import"
+    },
+    {
+      "app": "Vanta",
+      "mobbin_url": "https://mobbin.com/screens/d33c50cb-a1db-4dbd-a420-49bbf678ba3d",
+      "idea": "OK vs Needs attention tiles above a filterable table with owner and status"
+    }
+  ],
+  "triggers": {
+    "nameWords": [
+      "asset register",
+      "register",
+      "inventory",
+      "equipment list",
+      "fleet list",
+      "asset list",
+      "schedule of",
+      "catalogue",
+      "directory"
+    ],
+    "fieldHints": [
+      "asset tag|serial|id",
+      "location|site|system",
+      "criticality|condition",
+      "install|purchase|year"
+    ]
+  },
+  "list": {
+    "view": "table",
+    "groupBy": "none",
+    "sort": "newest"
+  },
+  "summary": [
+    {
+      "label": "Total",
+      "calc": "total_records"
+    },
+    {
+      "label": "Active",
+      "calc": "open"
+    },
+    {
+      "label": "Needs attention",
+      "calc": "failed"
+    },
+    {
+      "label": "Added this month",
+      "calc": "done_month"
+    }
+  ],
+  "detail": {
+    "blocks": [
+      "properties_row",
+      "facts",
+      "photos",
+      "notes",
+      "history"
+    ]
+  },
+  "form": {
+    "style": "single",
+    "first": "who"
+  },
+  "stages": [
+    "Active",
+    "Retired"
+  ],
+  "copy": {
+    "primaryVerb": "Add entry",
+    "emptyTitle": "Register is empty",
+    "emptyLine": "Add the first entry. Everything stays in one searchable list.",
+    "nextUp": "Fill in the missing details for this entry."
+  }
+}

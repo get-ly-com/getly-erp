@@ -1,0 +1,12 @@
+{ "id": 22, "slug": "competence-matrix", "name": "Competence / skills matrix",
+  "references": [
+    { "app": "incident.io", "mobbin_url": "https://mobbin.com/screens/790a7e42-46d7-4614-86a7-c5e5184804f1?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp", "idea": "Team members table with tick / cross columns per capability (On-call, Response) so gaps show at a glance" },
+    { "app": "Attio", "mobbin_url": "https://mobbin.com/screens/875fe7d7-a2e0-4521-bfc8-78a654b163d9?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp", "idea": "Each person row carries a colour-dotted level (Very strong, Good, Weak) that sorts and scans like a heat column" }
+  ],
+  "triggers": { "nameWords": ["competence","competency","competency matrix","skills matrix","skills","authorisation","authorization","operator training","qualified operators","sign-off matrix"], "fieldHints": ["skill|competen|task|machine|equipment", "level|grade|authorised|signed off", "assessor|supervisor"] },
+  "list": { "view": "roster", "groupBy": "party", "sort": "newest" },
+  "summary": [ { "label": "Authorised", "calc": "valid" }, { "label": "Gaps open", "calc": "open" }, { "label": "Expiring in 30 days", "calc": "expiring_30" }, { "label": "Expired", "calc": "expired" } ],
+  "detail": { "blocks": ["properties_row","metric_tiles","checklist","expiry_ring","facts","notes","signatures","history"] },
+  "form": { "style": "sections", "first": "who" },
+  "stages": ["Training","Supervised","Competent"],
+  "copy": { "primaryVerb": "Sign off skill", "emptyTitle": "No skills signed off yet", "emptyLine": "Record who is competent on which task or machine, and who assessed them.", "nextUp": "Not yet signed off. An assessor needs to confirm competence." } }

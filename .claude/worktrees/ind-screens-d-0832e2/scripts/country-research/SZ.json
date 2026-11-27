@@ -1,0 +1,56 @@
+{
+ "country": "SZ",
+ "taxes": [
+  {
+   "code": "VAT",
+   "kind": "vat",
+   "name": "Value Added Tax",
+   "rates": [
+    {
+     "from": null,
+     "rate": 15,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "zero"
+    }
+   ],
+   "filing_frequency": null,
+   "reverse_charge_b2b": null,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": 25,
+  "note": "Flat 25% (reduced from 27.5% for years commencing after 1 July 2024)",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "PAYE monthly; SZL 0-100k 20%, 100-150k 25%, 150-200k 30%, above 200k 33%; rebate SZL 8,200 (10,900 over 60); no tax up to SZL 41,000",
+  "social_security": [
+   {
+    "name": "Eswatini National Provident Fund (ENPF) statutory contributions (rates not confirmed)",
+    "employee_pct": null,
+    "employer_pct": null
+   }
+  ]
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none_confirmed",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "07-01",
+ "sources": [
+  "https://taxsummaries.pwc.com/eswatini/corporate/other-taxes (VAT 15%, ENPF, PAYE; reviewed 2026-11-17, checked 2026-11-18)",
+  "https://taxsummaries.pwc.com/eswatini/corporate/taxes-on-corporate-income (CIT flat 25%; reviewed 2026-11-17)",
+  "https://taxsummaries.pwc.com/eswatini/individual/taxes-on-personal-income (PIT bands; reviewed 2026-11-17)"
+ ],
+ "verify_notes": "VAT 15%, CIT 25%, PIT bands confirmed via PwC reviewed Nov 2026. Not confirmed: VAT threshold, filing frequency, reverse charge, ENPF rates, WHT (earlier draft: non-resident 15% div / 10% int / 15% royalty, not re-verified). Fiscal year 1 July taken from tax-year convention in earlier draft, not re-verified.",
+ "confidence": "high"
+}

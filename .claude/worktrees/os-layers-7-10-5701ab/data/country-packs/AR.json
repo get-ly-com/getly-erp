@@ -1,0 +1,383 @@
+{
+  "schema_version": 1,
+  "country": "AR",
+  "name": "Argentina",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "ARS",
+    "languages": [
+      "es"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1.234,56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "America/Argentina/Buenos_Aires"
+  },
+  "gaap": {
+    "framework": "IFRS",
+    "ifrs_status": "required",
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "1.1.01",
+      "name": "Caja",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1.1.02",
+      "name": "Bancos cuenta corriente",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1.1.03",
+      "name": "Inversiones temporarias",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1.2.01",
+      "name": "Deudores por ventas",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1.2.02",
+      "name": "Previsión para incobrables",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1.2.03",
+      "name": "Otros créditos",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1.2.04",
+      "name": "IVA crédito fiscal",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1.2.05",
+      "name": "Anticipos de impuesto a las ganancias",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1.3.01",
+      "name": "Bienes de cambio",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1.4.01",
+      "name": "Bienes de uso",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1.4.02",
+      "name": "Amortización acumulada bienes de uso",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "1.4.03",
+      "name": "Activos intangibles",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2.1.01",
+      "name": "Proveedores",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2.1.02",
+      "name": "Provisiones y gastos a pagar",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2.1.03",
+      "name": "Sueldos a pagar",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2.1.04",
+      "name": "Cargas sociales a pagar",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2.1.05",
+      "name": "IVA débito fiscal",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2.1.06",
+      "name": "Retenciones a depositar",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2.1.07",
+      "name": "Impuesto a las ganancias a pagar",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2.2.01",
+      "name": "Préstamos bancarios corto plazo",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2.2.02",
+      "name": "Préstamos bancarios largo plazo",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2.2.03",
+      "name": "Previsión para indemnizaciones",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "3.1.01",
+      "name": "Capital social",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3.2.01",
+      "name": "Resultados acumulados",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4.1.01",
+      "name": "Ventas de bienes y servicios",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4.1.02",
+      "name": "Intereses ganados",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "5.1.01",
+      "name": "Costo de mercaderías vendidas",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6.1.01",
+      "name": "Gastos de comercialización y administración",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6.1.02",
+      "name": "Sueldos y cargas sociales",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6.1.03",
+      "name": "Alquileres y servicios públicos",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "7.1.01",
+      "name": "Diferencias de cambio",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "7.2.01",
+      "name": "Intereses y gastos financieros",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8.1.01",
+      "name": "Impuesto a las ganancias",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "IVA",
+      "name": "Impuesto al Valor Agregado",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 21,
+          "from": "1995-01-01"
+        },
+        {
+          "category": "reduced",
+          "rate": 10.5,
+          "from": "1995-01-01"
+        },
+        {
+          "category": "reduced",
+          "rate": 5,
+          "from": "2026-01-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "1995-01-01"
+        },
+        {
+          "category": "exempt",
+          "rate": 0,
+          "from": "1995-01-01"
+        }
+      ],
+      "registration_threshold": null,
+      "filing_frequency": "monthly",
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "Retención IVA / ganancias (régimen general)",
+      "rate": null,
+      "note": "Regime-based (RG 830, RG 2126 etc.); rates vary by activity and taxpayer status; verify"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 35,
+    "threshold": null,
+    "note": "Impuesto a las ganancias, companies; dividends taxed separately (7% / 13% for distributions from 2023 onward per Law 27.430 as amended; verify)"
+  },
+  "einvoicing": {
+    "mandate": "live",
+    "system": "AFIP/ARCA Factura Electrónica (CAE)",
+    "from": null,
+    "format": "AFIP/ARCA JSON/XML (WSFEv1)",
+    "aggregator_supported": true
+  },
+  "invoice_requirements": [
+    "CUIT of seller and buyer",
+    "Invoice type (A/B/C/M)",
+    "Punto de venta and sequential number",
+    "CAE authorization code and expiry",
+    "Tax breakdown by VAT rate",
+    "Date of issue"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "Jubilación (SIPA)",
+        "employer_pct": 10.17,
+        "employee_pct": 11
+      },
+      {
+        "name": "Obra social",
+        "employer_pct": 6,
+        "employee_pct": 3
+      },
+      {
+        "name": "PAMI",
+        "employer_pct": 1.5,
+        "employee_pct": 0
+      },
+      {
+        "name": "Asignaciones familiares",
+        "employer_pct": 7.5,
+        "employee_pct": 0
+      },
+      {
+        "name": "Fondo Nacional de Empleo",
+        "employer_pct": 1.5,
+        "employee_pct": 0
+      }
+    ],
+    "end_of_service": "Indemnización por despido: one month of best monthly salary per year of service (Ley 20.744); no general end-of-service fund",
+    "income_tax": "Impuesto a las ganancias on employees (4th category), progressive"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "Año Nuevo"
+    },
+    {
+      "date": "2027-03-24",
+      "name": "Día Nacional de la Memoria, por la Verdad y la Justicia"
+    },
+    {
+      "date": "2027-04-02",
+      "name": "Día del Veterano y de los Caídos en la Guerra de Malvinas"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Día del Trabajador"
+    },
+    {
+      "date": "2027-05-25",
+      "name": "Revolución de Mayo"
+    },
+    {
+      "date": "2027-06-17",
+      "name": "Paso a la Inmortalidad del General Martín Miguel de Güemes (movable, verify)"
+    },
+    {
+      "date": "2027-06-20",
+      "name": "Paso a la Inmortalidad del General Manuel Belgrano"
+    },
+    {
+      "date": "2027-07-09",
+      "name": "Día de la Independencia"
+    },
+    {
+      "date": "2027-12-08",
+      "name": "Inmaculada Concepción de María"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Navidad"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [
+      "SWIFT MT103",
+      "Banco Galicia / bank-specific TXT"
+    ],
+    "iban": false
+  },
+  "sources": [
+    "https://www.afip.gob.ar",
+    "https://www.arca.gob.ar",
+    "https://www.argentina.gob.ar/normativa"
+  ],
+  "verify_notes": [
+    "Reduced IVA 5% from 2026-01-01 is uncertain/unverified; confirm current reduced rates (10.5% and 5%) and their effective dates.",
+    "Corporate income tax 35% and dividend rates (7%/13%) need verification against current law.",
+    "Withholding rates are null: regime-based and frequently changed (RG 830, RG 2126).",
+    "Payroll contribution percentages are approximate and change often; verify SIPA, obra social, PAMI, FNE, asignaciones.",
+    "Holidays: movable holidays (Güemes 17 June, Belgrano 20 June, Carnival, Good Friday, Malvinas dates) may move; Nov 2027 bridge days not included.",
+    "Dates for e-invoicing go-live and CAE format details not confirmed; mandate treated as live (AFIP/ARCA).",
+    "Payment formats and IBAN usage not verified; CBU used instead of IBAN.",
+    "No local-book details confirmed; IFRS adoption via CNV/IASB for listed entities; SMEs may use FACPCE norms (not verified)."
+  ]
+}

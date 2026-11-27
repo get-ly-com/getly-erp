@@ -1,0 +1,27 @@
+{
+  "name": "Get-ly",
+  "short_name": "Get-ly",
+  "description": "Accounting, CRM, inventory, HR and more for your business.",
+  "id": "/saas/accounting",
+  "start_url": "/dashboard/today",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["business", "productivity", "finance"],
+  "prefer_related_applications": false,
+  "background_color": "#f7f7f9",
+  "theme_color": "#5145e5",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Clock in or out", "short_name": "Clock in", "url": "/dashboard/hr/attendance", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "My day", "short_name": "My day", "url": "/dashboard/field/my-jobs", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Today", "short_name": "Today", "url": "/dashboard/today", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ]
+}

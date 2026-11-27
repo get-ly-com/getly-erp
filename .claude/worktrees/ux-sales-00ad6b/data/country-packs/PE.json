@@ -1,0 +1,365 @@
+{
+  "schema_version": 1,
+  "country": "PE",
+  "name": "Peru",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "PEN",
+    "languages": [
+      "es",
+      "en"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1,234.56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "America/Lima"
+  },
+  "gaap": {
+    "framework": "IFRS",
+    "ifrs_status": "required",
+    "local_book_needed": false
+  },
+  "coa": [
+    {
+      "code": "10",
+      "name": "Efectivo y equivalentes de efectivo (Cash and banks)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "12",
+      "name": "Cuentas por cobrar comerciales - terceros (Trade receivables)",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "16",
+      "name": "Cuentas por cobrar diversas - terceros (Other receivables)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "40",
+      "name": "Crédito fiscal IGV (Input VAT)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "18",
+      "name": "Servicios y otros contratados por anticipado (Prepaid expenses)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "20",
+      "name": "Mercaderías (Merchandise inventory)",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "33",
+      "name": "Inmuebles, maquinaria y equipo (PPE)",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "39",
+      "name": "Depreciación acumulada (Accumulated depreciation)",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "34",
+      "name": "Intangibles (Intangible assets)",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "42",
+      "name": "Cuentas por pagar comerciales - terceros (Trade payables)",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "41",
+      "name": "Remuneraciones y participaciones por pagar (Payroll payable)",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "40.1",
+      "name": "Tributos por pagar - EsSalud / ONP / AFP (Social security payable)",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "40.2",
+      "name": "IGV por pagar (Output VAT payable)",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "40.3",
+      "name": "Impuesto a la renta por pagar (Income tax payable)",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "45",
+      "name": "Obligaciones financieras corto plazo (Short-term bank loans)",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "46",
+      "name": "Otras cuentas por pagar (Other current liabilities)",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "47",
+      "name": "Obligaciones financieras largo plazo (Long-term debt)",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "48",
+      "name": "Provisión beneficios sociales - CTS (Employee benefits / CTS provision)",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "50",
+      "name": "Capital social (Share capital)",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "58",
+      "name": "Reservas y resultados acumulados (Reserves and retained earnings)",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "70",
+      "name": "Ventas - mercaderías y servicios (Revenue)",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "75",
+      "name": "Otros ingresos de gestión e ingresos financieros (Other income and interest income)",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "69",
+      "name": "Costo de ventas (Cost of sales)",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "63",
+      "name": "Gastos de administración (Administrative expenses)",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "64",
+      "name": "Gastos de ventas (Selling expenses)",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "621",
+      "name": "Remuneraciones al personal (Salaries and wages)",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "627",
+      "name": "Alquileres y servicios públicos (Rent and utilities)",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "67",
+      "name": "Gastos financieros (Finance costs)",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "776",
+      "name": "Diferencia de cambio (Foreign exchange gains and losses)",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "88",
+      "name": "Gasto por impuesto a la renta (Income tax expense)",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "IGV",
+      "name": "Impuesto General a las Ventas (IGV) incl. IPM",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 18,
+          "from": "2011-01-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "2011-01-01"
+        },
+        {
+          "category": "exempt",
+          "rate": 0,
+          "from": "2011-01-01"
+        }
+      ],
+      "registration_threshold": null,
+      "filing_frequency": "monthly",
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "Non-resident services (retención IR 5ta/4ta/ non-domiciled)",
+      "rate": 30,
+      "note": "Default rate for non-domiciled income; reduced rates and treaty rules apply. Verify."
+    },
+    {
+      "service": "Services subject to 4ta categoría (professional fees)",
+      "rate": 8,
+      "note": "Applies to fees above threshold; verify current rule and thresholds."
+    },
+    {
+      "service": "Rent paid to individuals / 4ta categoría rent",
+      "rate": 5,
+      "note": "Verify."
+    },
+    {
+      "service": "Retención IGV on certain sales/services (SPOT)",
+      "rate": null,
+      "note": "Rates vary by SPOT annex; unknown here."
+    }
+  ],
+  "corporate_tax": {
+    "rate": 29.5,
+    "threshold": null,
+    "note": "General corporate rate 29.5% (domiciled). Reduced rates may apply to small firms (MYPE) and specific regimes; verify."
+  },
+  "einvoicing": {
+    "mandate": "live",
+    "system": "SUNAT CPE (Comprobantes de Pago Electrónicos)",
+    "from": null,
+    "format": "UBL 2.1 XML",
+    "aggregator_supported": true
+  },
+  "invoice_requirements": [
+    "RUC of issuer",
+    "Buyer RUC or DNI for B2B/B2C as applicable",
+    "Series and sequential number",
+    "Issue date",
+    "Description and quantity",
+    "Unit price and taxable value",
+    "IGV amount shown separately",
+    "Total amount",
+    "Electronic signature / SUNAT CPE validation"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "ESSALUD (employer health contribution)",
+        "employer_pct": 9,
+        "employee_pct": 0
+      },
+      {
+        "name": "ONP (public pension system)",
+        "employer_pct": 0,
+        "employee_pct": 13
+      },
+      {
+        "name": "AFP (private pension system, approx.)",
+        "employer_pct": 0,
+        "employee_pct": 10
+      }
+    ],
+    "end_of_service": "CTS: deposited twice yearly (May and November), half a month's salary per semester (verify)",
+    "income_tax": "5th category income tax (progressive, verify rates)"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "Año Nuevo"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Día del Trabajo"
+    },
+    {
+      "date": "2027-06-29",
+      "name": "San Pedro y San Pablo"
+    },
+    {
+      "date": "2027-07-28",
+      "name": "Fiestas Patrias"
+    },
+    {
+      "date": "2027-07-29",
+      "name": "Fiestas Patrias"
+    },
+    {
+      "date": "2027-08-30",
+      "name": "Santa Rosa de Lima"
+    },
+    {
+      "date": "2027-10-08",
+      "name": "Combate de Angamos"
+    },
+    {
+      "date": "2027-11-01",
+      "name": "Todos los Santos"
+    },
+    {
+      "date": "2027-12-08",
+      "name": "Inmaculada Concepción"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Navidad"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [
+      "SUNAT PDT bank debit",
+      "BCP/Interbank bulk payment file (verify)",
+      "SWIFT MT103"
+    ],
+    "iban": false
+  },
+  "sources": [
+    "https://www.sunat.gob.pe",
+    "https://www.gob.pe/sunat",
+    "https://www.gob.pe/mtpe"
+  ],
+  "verify_notes": [
+    "IGV 18% includes 2% IPM (municipal promotion tax) for the standard rate; confirm whether to model 18% or 16%+2% split.",
+    "Holiday 2027-10-08 and 2027-06-29 etc. are fixed-date; Carnival, Holy Thursday/Friday, Inti Raymi are not included (movable/unconfirmed).",
+    "Withholding rates and thresholds (4ta, 5ta, non-resident 30%) need verification against current SUNAT tables.",
+    "CTS deposit timing and payroll contribution rates (ONP/AFP, AFP commissions) need confirmation; AFP rates vary by fund.",
+    "E-invoicing mandate date/phase for each taxpayer category is not confirmed; set from=null.",
+    "Corporate tax rate 29.5% and MYPE/special regime rules need verification; threshold unknown.",
+    "Registration threshold and reverse charge (B2B) for IGV not confirmed; left null.",
+    "Account codes are indicative PCGE-style local codes; verify against the company's own chart."
+  ]
+}

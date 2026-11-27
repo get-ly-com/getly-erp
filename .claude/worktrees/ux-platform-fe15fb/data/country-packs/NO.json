@@ -1,0 +1,360 @@
+{
+  "schema_version": 1,
+  "country": "NO",
+  "name": "Norway",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "NOK",
+    "languages": [
+      "no",
+      "nb",
+      "en"
+    ],
+    "date_format": "DD.MM.YYYY",
+    "number_format": "1 234,56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Europe/Oslo"
+  },
+  "gaap": {
+    "framework": "IFRS",
+    "ifrs_status": "permitted",
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "1000",
+      "name": "Bank deposits",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1010",
+      "name": "Cash in hand",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1500",
+      "name": "Accounts receivable",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1570",
+      "name": "Other receivables",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1400",
+      "name": "Prepaid expenses",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1410",
+      "name": "Input VAT receivable",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1450",
+      "name": "Inventory of goods",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1200",
+      "name": "Machinery and equipment",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1100",
+      "name": "Buildings and land",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1290",
+      "name": "Accumulated depreciation - PPE",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "1050",
+      "name": "Intangible assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2400",
+      "name": "Accounts payable",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2940",
+      "name": "Accrued expenses",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2770",
+      "name": "Holiday pay liability",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2600",
+      "name": "Tax withheld from salaries",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2740",
+      "name": "Output VAT (utgående merverdiavgift)",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2500",
+      "name": "Corporate tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2250",
+      "name": "Bank loans short-term",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2290",
+      "name": "Other current liabilities",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2100",
+      "name": "Long-term bank loans",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2960",
+      "name": "Provisions for pension and other obligations",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "2010",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "2080",
+      "name": "Other paid-in equity",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "2050",
+      "name": "Retained earnings",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "3000",
+      "name": "Sales revenue",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "8000",
+      "name": "Other operating income and interest income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4000",
+      "name": "Cost of goods sold",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "5000",
+      "name": "Wages and salaries",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6300",
+      "name": "Rent",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "6000",
+      "name": "Other operating expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "8300",
+      "name": "Tax on ordinary result",
+      "type": "expense",
+      "ifrs_code": "8000"
+    },
+    {
+      "code": "8150",
+      "name": "Interest expense",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8160",
+      "name": "Foreign exchange losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "MVA",
+      "name": "Merverdiavgift (VAT)",
+      "kind": "vat",
+      "filing_frequency": null,
+      "registration_threshold": 50000,
+      "reverse_charge_b2b": true,
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 25,
+          "from": "2016-01-01"
+        },
+        {
+          "category": "reduced",
+          "rate": 15,
+          "from": "2016-01-01"
+        },
+        {
+          "category": "reduced",
+          "rate": 12,
+          "from": "2016-01-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "2016-01-01"
+        },
+        {
+          "category": "exempt",
+          "rate": 0,
+          "from": "2016-01-01"
+        }
+      ]
+    }
+  ],
+  "withholding": [
+    {
+      "service": "non_resident_entertainment_and_artist_fees",
+      "rate": 15,
+      "note": "Withholding tax on certain payments to non-residents; verify scope and treaty relief"
+    },
+    {
+      "service": "dividends_to_non_residents",
+      "rate": 25,
+      "note": "Standard rate; treaty reduction likely"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 22,
+    "threshold": null,
+    "note": "Ordinary corporate income tax rate; no small-company threshold assumed"
+  },
+  "einvoicing": {
+    "mandate": "live",
+    "system": "Peppol BIS Billing 3.0 (public sector mandate); B2B voluntary",
+    "format": "peppol_bis_3",
+    "from": null,
+    "aggregator_supported": true
+  },
+  "invoice_requirements": [
+    "seller name and address",
+    "org number (organisasjonsnummer)",
+    "VAT registration number (MVA-nr.)",
+    "invoice date",
+    "sequential invoice number",
+    "buyer name and address",
+    "description and quantity of goods/services",
+    "VAT rate and VAT amount per rate",
+    "total excluding and including VAT",
+    "payment terms and due date"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "Folketrygdavgift (National Insurance) employee",
+        "employee_pct": 8.2,
+        "employer_pct": null
+      },
+      {
+        "name": "Arbeidsgiveravgift (employer social security contribution)",
+        "employee_pct": null,
+        "employer_pct": 14.1
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": "Progressive municipal and national income tax withheld (forskuddstrekk)"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Labour Day"
+    },
+    {
+      "date": "2027-05-17",
+      "name": "Constitution Day"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Day"
+    },
+    {
+      "date": "2027-12-26",
+      "name": "Second Day of Christmas"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [
+      "DNB/Nets BBS",
+      "pain.001 (ISO 20022)",
+      "camt.053"
+    ],
+    "iban": true
+  },
+  "sources": [
+    "https://www.skatteetaten.no",
+    "https://www.regnskapsregler.no",
+    "https://www.regjeringen.no"
+  ],
+  "verify_notes": [
+    "Standard VAT 25%, reduced 15% (food) and 12% (passenger transport, cinema, hotels) rates believed current; verify against Skatteetaten. Registration threshold NOK 50,000 is from memory; verify.",
+    "Corporate tax 22% and employer contribution 14.1% (zone-dependent rates exist) need verification; the 14.1% is the standard zone rate.",
+    "Holidays: Easter, Ascension, Whit Monday and Maundy Thursday/Good Friday are lunar and omitted. 2027 Easter Sunday is 28 March, so Maundy Thursday 25 Mar, Good Friday 26 Mar, Easter Monday 29 Mar, Ascension 6 May, Whit Monday 17 May are not included; verify. Also 2027 Constitution Day falls on a Monday.",
+    "Tax account codes and COA names are illustrative starter mappings based on the Norwegian NS 4102 chart; verify against the company's standard chart (Norsk standard kontoplan) and local book requirements (Bokføringsloven).",
+    "ifrs_code mapping duplicates some local codes (e.g. 2770 used twice, 1200 used for both receivable-related and PPE); fix before go-live.",
+    "E-invoicing: mandatory for public sector suppliers via EHF/Peppol BIS 3.0; B2B mandate not in force; verify timeline as of 2026-11-10.",
+    "Withholding rates (15% on non-resident artist/entertainment fees, 25% on dividends) and end-of-service rules (none statutory; defined by collective agreements/pension schemes) need verification; end_of_service left null.",
+    "Payment file formats (DNB/Nets BBS, pain.001, camt.053) are common but not verified against the user's bank list."
+  ]
+}

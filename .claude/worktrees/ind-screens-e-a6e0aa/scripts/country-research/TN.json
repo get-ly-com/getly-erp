@@ -1,0 +1,81 @@
+{
+ "country": "TN",
+ "taxes": [
+  {
+   "code": "VAT",
+   "kind": "vat",
+   "name": "Taxe sur la valeur ajoutee",
+   "rates": [
+    {
+     "from": null,
+     "rate": 19,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 13,
+     "category": "reduced"
+    },
+    {
+     "from": null,
+     "rate": 7,
+     "category": "reduced"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "zero"
+    }
+   ],
+   "filing_frequency": "monthly",
+   "reverse_charge_b2b": null,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": 20,
+  "note": "General 20% (Finance Law 2025, up from 15%); 10% craft/agri/fishing/regional development; 35% telecoms, hydrocarbons, hypermarkets, car dealers, investment cos; 40% banks/insurers. Minimum tax 0.2% of turnover (min TND 500). 4% permanent contribution for banks/insurers/telecom/car dealers from 2026.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "PIT 2025-2026: 0% to TND 5,000; then 15/25/30/33/36/38%; 40% above TND 70,000; plus 0.5% social solidarity contribution FY23-FY26 (1% from 2027)",
+  "social_security": [
+   {
+    "name": "CNSS",
+    "employee_pct": 9.68,
+    "employer_pct": 17.07
+   },
+   {
+    "name": "Work accident contribution (employer, 0.4-4% by sector)",
+    "employee_pct": null,
+    "employer_pct": null
+   },
+   {
+    "name": "Vocational training tax TFP (employer; 1% manufacturing)",
+    "employee_pct": null,
+    "employer_pct": 2
+   },
+   {
+    "name": "FOPROLOS social lodging tax (employer)",
+    "employee_pct": null,
+    "employer_pct": 1
+   }
+  ]
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none_confirmed",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://taxsummaries.pwc.com/tunisia/corporate/other-taxes (VAT 19/13/7, monthly filing, CNSS 17.07/9.68 from 2025, TFP 2%, FOPROLOS 1%; reviewed 2026-06-29)",
+  "https://taxsummaries.pwc.com/tunisia/corporate/taxes-on-corporate-income (CIT 20/10/35/40, minimum tax; reviewed 2026-06-29)",
+  "https://taxsummaries.pwc.com/tunisia/individual/taxes-on-personal-income (PIT bands 2025-2026)"
+ ],
+ "verify_notes": "Confirmed via PwC 2026. Not confirmed: VAT registration threshold, reverse charge, WHT rates, e-invoicing scope (El Fatoora exists, not checked).",
+ "confidence": "high"
+}

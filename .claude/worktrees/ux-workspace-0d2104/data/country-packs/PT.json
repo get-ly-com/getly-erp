@@ -1,0 +1,365 @@
+{
+  "schema_version": 1,
+  "country": "PT",
+  "name": "Portugal",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "EUR",
+    "languages": [
+      "pt",
+      "en"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1 234,56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Europe/Lisbon"
+  },
+  "gaap": {
+    "framework": "SNC (Sistema de Normalização Contabilística)",
+    "ifrs_status": "permitted",
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "11",
+      "name": "Caixa (Cash in hand)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "12",
+      "name": "Depósitos bancários (Bank deposits)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "21",
+      "name": "Clientes (Trade receivables)",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "24",
+      "name": "Estado e outros entes públicos - IVA dedutível (Input VAT)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "28",
+      "name": "Diferimentos - Prepaid expenses",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "32",
+      "name": "Mercadorias (Merchandise inventory)",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "43",
+      "name": "Ativos fixos tangíveis (Tangible fixed assets)",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "4312",
+      "name": "Depreciações acumuladas - tangíveis (Accumulated depreciation)",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "44",
+      "name": "Ativos intangíveis (Intangible assets)",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "22",
+      "name": "Fornecedores (Trade payables)",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2682",
+      "name": "Acréscimos de gastos - Accrued expenses",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2421",
+      "name": "Remunerações a pagar (Salaries payable)",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2422",
+      "name": "Segurança Social a pagar (Social security payable)",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2432",
+      "name": "IVA liquidado (Output VAT payable)",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2412",
+      "name": "Imposto sobre o rendimento - IRC a pagar (Corporate income tax payable)",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "25",
+      "name": "Empréstimos bancários de curto prazo (Short-term bank loans)",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "26",
+      "name": "Outras dívidas a pagar - curto prazo (Other current liabilities)",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "27",
+      "name": "Empréstimos bancários de médio/longo prazo (Long-term bank loans)",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "29",
+      "name": "Provisões (Provisions)",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "51",
+      "name": "Capital (Share capital)",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "59",
+      "name": "Resultados transitados e reservas (Retained earnings and reserves)",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "71",
+      "name": "Vendas de mercadorias e prestações de serviços (Sales and services)",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "78",
+      "name": "Outros rendimentos e ganhos e juros obtidos (Other income, interest and gains)",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "61",
+      "name": "Custo das mercadorias vendidas (Cost of goods sold)",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "62",
+      "name": "Fornecimentos e serviços externos (External supplies and services)",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "63",
+      "name": "Gastos com o pessoal - Remunerações (Salaries and wages)",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6230",
+      "name": "Rendas e alugueres (Rent and leases)",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "6240",
+      "name": "Eletricidade, água e comunicações (Utilities)",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "68",
+      "name": "Diferenças de câmbio (Foreign exchange gains and losses)",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "69",
+      "name": "Gastos e perdas de financiamento (Finance costs)",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8212",
+      "name": "Imposto sobre o rendimento do período - IRC (Income tax expense)",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "IVA",
+      "name": "Imposto sobre o Valor Acrescentado (VAT)",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 23,
+          "from": "1986-01-01"
+        },
+        {
+          "category": "reduced",
+          "rate": 13,
+          "from": "1986-01-01"
+        },
+        {
+          "category": "intermediate",
+          "rate": 6,
+          "from": "2012-07-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "1986-01-01"
+        },
+        {
+          "category": "exempt",
+          "rate": 0,
+          "from": "1986-01-01"
+        }
+      ],
+      "registration_threshold": 15000,
+      "filing_frequency": "monthly",
+      "reverse_charge_b2b": true
+    }
+  ],
+  "withholding": [
+    {
+      "service": "services_by_residents_and_non_residents_royalties_and_fees",
+      "rate": 25,
+      "note": "Retenção na fonte IRS/IRC on certain income; verify category split"
+    },
+    {
+      "service": "professional_services_individuals",
+      "rate": 23,
+      "note": "IRS withholding on independent work; rate varies by activity, verify"
+    },
+    {
+      "service": "dividends_to_non_residents",
+      "rate": 25,
+      "note": "Reduced by treaty; verify"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 21,
+    "threshold": null,
+    "note": "IRC standard rate 21%; municipal surcharge (derrama municipal) up to 1.5% and state surcharge (derrama estadual) 3%/5%/9% on profit brackets above EUR 1.5m/7.5m/35m; SME reduced rate 16% on first EUR 50,000 (verify current bracket)"
+  },
+  "einvoicing": {
+    "mandate": "phased",
+    "system": "Portal das Finanças e-Fatura / SAF-T(PT)",
+    "format": "SAF-T (PT) XML; invoices issued via certified software",
+    "from": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "Supplier name, address and NIF (tax ID)",
+    "Buyer NIF for B2B",
+    "Sequential invoice number and series",
+    "Invoice date and time",
+    "Product/service description and quantity",
+    "Unit price excluding VAT and discounts",
+    "VAT rate and VAT amount per line",
+    "Total payable",
+    "ATCUD and QR code (certified software)"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "Segurança Social (TSU)",
+        "employer_pct": 23.75,
+        "employee_pct": 11
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": "IRS withholding tables (progressive, annual tables)"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "Ano Novo (New Year's Day)"
+    },
+    {
+      "date": "2027-04-25",
+      "name": "Dia da Liberdade (Freedom Day)"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Dia do Trabalhador (Labour Day)"
+    },
+    {
+      "date": "2027-06-10",
+      "name": "Dia de Portugal, de Camões e das Comunidades Portuguesas"
+    },
+    {
+      "date": "2027-08-15",
+      "name": "Assunção de Nossa Senhora (Assumption)"
+    },
+    {
+      "date": "2027-10-05",
+      "name": "Implantação da República (Republic Day)"
+    },
+    {
+      "date": "2027-11-01",
+      "name": "Dia de Todos os Santos (All Saints' Day)"
+    },
+    {
+      "date": "2027-12-01",
+      "name": "Restauração da Independência (Restoration of Independence)"
+    },
+    {
+      "date": "2027-12-08",
+      "name": "Imaculada Conceição (Immaculate Conception)"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Natal (Christmas Day)"
+    }
+  ],
+  "banking": {
+    "iban": true,
+    "payment_file_formats": [
+      "SEPA pain.001 (ISO 20022 XML)",
+      "SEPA pain.008 (direct debit)"
+    ]
+  },
+  "sources": [
+    "https://info.portaldasfinancas.gov.pt",
+    "https://www.portugal.gov.pt",
+    "https://www.seg-social.pt"
+  ],
+  "verify_notes": [
+    "Carnival, Good Friday and Corpus Christi are lunar/Easter-based and omitted from 2027 list; Good Friday/Corpus Christi are official national holidays (Corpus Christi is a public holiday, not fixed) - verify 2027 dates.",
+    "Municipal holidays (local saints' days, e.g. Lisbon 13 June) omitted; verify per municipality.",
+    "e-invoicing mandate timing and B2B e-invoicing obligations under the planned reform are unconfirmed; from date left null.",
+    "Withholding rates (25%/23%) and categories are indicative; verify against current IRS/IRC codes.",
+    "IRC SME reduced rate bracket and surcharge thresholds unverified as of 2026-11-10.",
+    "VAT registration threshold (EUR 15,000) and intermediate 6% rate 'from' date unverified; reduced 13% and 6% categories need product-level mapping.",
+    "Payroll TSU rates (employer 23.75%, employee 11%) and end-of-service rules (not statutory separate scheme; indemnização by dismissal only) need verification.",
+    "Local statutory chart (POC/SNC) account codes are indicative; confirm against current Portaria/SNC codes."
+  ]
+}

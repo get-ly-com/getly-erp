@@ -1,0 +1,172 @@
+================================================================================
+WAVE 10 BATCH 2 - LOAD EXECUTION REPORT
+================================================================================
+
+Execution Date: 2026-11-23T15:08:19.480024
+
+TEMPLATES TO LOAD:
+--------------------------------------------------------------------------------
+Total Templates:      130
+Banking Trades:       55
+Construction Trades:  63
+Education Trades:     12
+Total Rows:           4,802
+
+EXECUTION STATUS:
+--------------------------------------------------------------------------------
+Step 1: SQL Execution
+  File: sql_batches/load_batch_01.sql
+  Size: 1.4 MB
+  Status: Ready for execution via execute_sql MCP
+
+Step 2: Verification
+  Run: python check.py <trade_code>
+  For each of the 130 trades
+
+INSTRUCTIONS:
+--------------------------------------------------------------------------------
+1. Read sql_batches/load_batch_01.sql
+2. Execute via Supabase execute_sql MCP tool
+3. For each trade, verify with: python check.py <code>
+4. Run verify_all_loads.py to generate final report
+
+TRADES BY CATEGORY:
+--------------------------------------------------------------------------------
+
+BANKING (55 trades, 2082 rows):
+  - banking_11.banking.central_banking
+  - banking_11.banking.challenger_banks
+  - banking_11.banking.commercial_banking
+  - banking_11.banking.corporate_banking
+  - banking_11.banking.digital_banking
+  - banking_11.banking.investment_banking
+  - banking_11.banking.islamic_banking
+  - banking_11.banking.microfinance
+  - banking_11.banking.private_banking
+  - banking_11.banking.retail_banking
+  - banking_11.banking.sme_banking
+  - banking_11.capital_markets.asset_management
+  - banking_11.capital_markets.bond_markets
+  - banking_11.capital_markets.brokerage_firms
+  - banking_11.capital_markets.commodity_exchanges
+  - banking_11.capital_markets.derivatives
+  - banking_11.capital_markets.family_offices
+  - banking_11.capital_markets.foreign_exchange
+  - banking_11.capital_markets.hedge_funds
+  - banking_11.capital_markets.private_equity
+  - banking_11.capital_markets.securities_trading
+  - banking_11.capital_markets.stock_exchanges
+  - banking_11.capital_markets.venture_capital
+  - banking_11.financial_services.accounting
+  - banking_11.financial_services.auditing
+  - banking_11.financial_services.bookkeeping
+  - banking_11.financial_services.corporate_finance
+  - banking_11.financial_services.credit_rating
+  - banking_11.financial_services.debt_collection
+  - banking_11.financial_services.financial_planning
+  - banking_11.financial_services.financial_research
+  - banking_11.financial_services.financial_restructuring
+  - banking_11.financial_services.tax_advisory
+  - banking_11.financial_services.treasury_management
+  - banking_11.financial_services.wealth_management
+  - banking_11.financial_technology_fintech.buy_now_pay_later
+  - banking_11.financial_technology_fintech.crowdfunding
+  - banking_11.financial_technology_fintech.digital_lending
+  - banking_11.financial_technology_fintech.digital_wallets
+  - banking_11.financial_technology_fintech.embedded_finance
+  - banking_11.financial_technology_fintech.financial_apis
+  - banking_11.financial_technology_fintech.mobile_payments
+  - banking_11.financial_technology_fintech.open_banking
+  - banking_11.financial_technology_fintech.payment_gateways
+  - banking_11.financial_technology_fintech.payment_processing
+  - banking_11.financial_technology_fintech.regtech
+  - banking_11.financial_technology_fintech.wealthtech
+  - banking_11.islamic_finance.ijara_financing
+  - banking_11.islamic_finance.islamic_asset_management
+  - banking_11.islamic_finance.islamic_investment_funds
+  - banking_11.islamic_finance.islamic_microfinance
+  - banking_11.islamic_finance.murabaha_financing
+  - banking_11.islamic_finance.sharia_compliant_banking
+  - banking_11.islamic_finance.sukuk
+  - banking_11.islamic_finance.takaful
+
+CONSTRUCTION (63 trades, 2240 rows):
+  - construction_5.building_construction.commercial_construction
+  - construction_5.building_construction.data_centers
+  - construction_5.building_construction.high_rise_construction
+  - construction_5.building_construction.hospitals
+  - construction_5.building_construction.hotels
+  - construction_5.building_construction.industrial_construction
+  - construction_5.building_construction.mixed_use_developments
+  - construction_5.building_construction.office_buildings
+  - construction_5.building_construction.residential_construction
+  - construction_5.building_construction.retail_buildings
+  - construction_5.building_construction.schools
+  - construction_5.building_construction.warehouses
+  - construction_5.civil_engineering.airports
+  - construction_5.civil_engineering.bridges
+  - construction_5.civil_engineering.canals
+  - construction_5.civil_engineering.dams
+  - construction_5.civil_engineering.drainage_systems
+  - construction_5.civil_engineering.flood_protection
+  - construction_5.civil_engineering.highways
+  - construction_5.civil_engineering.railways
+  - construction_5.civil_engineering.roads
+  - construction_5.civil_engineering.seaports
+  - construction_5.civil_engineering.tunnels
+  - construction_5.civil_engineering.water_infrastructure
+  - construction_5.construction_support.architecture
+  - construction_5.construction_support.building_inspection
+  - construction_5.construction_support.building_materials_supply
+  - construction_5.construction_support.construction_management
+  - construction_5.construction_support.cost_estimation
+  - construction_5.construction_support.demolition
+  - construction_5.construction_support.equipment_rental
+  - construction_5.construction_support.interior_design
+  - construction_5.construction_support.maintenance
+  - construction_5.construction_support.project_management
+  - construction_5.construction_support.quantity_surveying
+  - construction_5.construction_support.renovation
+  - construction_5.construction_support.site_supervision
+  - construction_5.engineering_services.architectural_engineering
+  - construction_5.engineering_services.bim_engineering
+  - construction_5.engineering_services.chemical_engineering
+  - construction_5.engineering_services.civil_engineering
+  - construction_5.engineering_services.electrical_engineering
+  - construction_5.engineering_services.environmental_engineering
+  - construction_5.engineering_services.geotechnical_engineering
+  - construction_5.engineering_services.industrial_engineering
+  - construction_5.engineering_services.mechanical_engineering
+  - construction_5.engineering_services.mep_engineering
+  - construction_5.engineering_services.project_engineering
+  - construction_5.engineering_services.structural_engineering
+  - construction_5.specialized_construction.electrical_contracting
+  - construction_5.specialized_construction.elevators_and_escalators
+  - construction_5.specialized_construction.facade_installation
+  - construction_5.specialized_construction.fire_protection_systems
+  - construction_5.specialized_construction.flooring
+  - construction_5.specialized_construction.glazing
+  - construction_5.specialized_construction.hvac_installation
+  - construction_5.specialized_construction.insulation
+  - construction_5.specialized_construction.landscaping
+  - construction_5.specialized_construction.painting
+  - construction_5.specialized_construction.plumbing
+  - construction_5.specialized_construction.roofing
+  - construction_5.specialized_construction.steel_fabrication
+  - construction_5.specialized_construction.waterproofing
+
+EDUCATION (12 trades, 480 rows):
+  - education_14.education_technology.ai_tutoring
+  - education_14.education_technology.digital_assessments
+  - education_14.education_technology.e_learning_marketplaces
+  - education_14.education_technology.educational_content
+  - education_14.education_technology.educational_software
+  - education_14.education_technology.learning_management_systems
+  - education_14.education_technology.online_learning_platforms
+  - education_14.education_technology.virtual_classrooms
+  - education_14.vocational_professional_training.it_training
+  - education_14.vocational_professional_training.language_training
+  - education_14.vocational_professional_training.safety_training
+  - education_14.vocational_professional_training.tutoring_centres
+
+================================================================================

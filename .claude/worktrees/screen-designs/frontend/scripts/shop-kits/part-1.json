@@ -1,0 +1,1664 @@
+[
+  {
+    "key": "womenswear",
+    "name": "Womenswear",
+    "group": "Fashion",
+    "theme": "editorial-drawer-champagne",
+    "buy": {
+      "subscribe": null,
+      "preorder": true,
+      "tip": "Sell most pieces to buy now, and open pre-orders on new season styles so you can gauge demand before reordering stock."
+    },
+    "collections": [
+      "New in",
+      "Dresses",
+      "Tops and blouses",
+      "Knitwear",
+      "Trousers and skirts",
+      "The edit"
+    ],
+    "hero": {
+      "title": "Pieces you will reach for again and again",
+      "text": "Easy dresses, soft knits and tailored trousers, chosen to mix together and made to last well beyond one season.",
+      "button": "Shop new in"
+    },
+    "trust": [
+      "Easy returns and exchanges",
+      "Secure checkout",
+      "Size help from real people",
+      "Carefully packed and tracked"
+    ],
+    "features": [
+      {
+        "title": "Honest sizing",
+        "text": "Every product page shows measurements and how the piece fits, so you can order the right size first time."
+      },
+      {
+        "title": "Fabrics that last",
+        "text": "We choose cloth that keeps its shape and colour, wash after wash."
+      },
+      {
+        "title": "Styled for real life",
+        "text": "Each collection is put together so pieces work for the office, the weekend and everything between."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How do I find my size?",
+        "a": "Check the size guide on each product page. It lists body and garment measurements. If you are between sizes, message us and we will tell you how that style fits."
+      },
+      {
+        "q": "Can I return something that does not fit?",
+        "a": "Yes. Send it back unworn with its tags on and we will exchange or refund it. Our returns page explains the steps."
+      },
+      {
+        "q": "How do pre-orders work?",
+        "a": "Pre-order styles are paid for now and sent as soon as they arrive with us. The expected dispatch window is shown on the product page."
+      }
+    ],
+    "cta": {
+      "title": "New pieces land often",
+      "text": "Browse what is new, save your favourites, and ask to be emailed when a sold-out size is back.",
+      "button": "Shop new in"
+    },
+    "photo_tip": "Shoot each piece on a model and flat on a plain background in soft daylight, and add a close-up of the fabric and any details.",
+    "mobbin": "https://mobbin.com/screens/fff66c41-3b85-4f60-87d6-dfb8770d0e6c"
+  },
+  {
+    "key": "menswear",
+    "name": "Menswear",
+    "group": "Fashion",
+    "theme": "floating-panel-slate-bone",
+    "buy": {
+      "subscribe": null,
+      "preorder": false,
+      "tip": "Keep it simple with buy now; men tend to rebuy the same fit, so make reordering a favourite style quick and easy."
+    },
+    "collections": [
+      "New in",
+      "Shirts",
+      "T-shirts and polos",
+      "Trousers and chinos",
+      "Jackets and coats",
+      "Essentials"
+    ],
+    "hero": {
+      "title": "Well made clothes, easy to wear",
+      "text": "Shirts, trousers and outerwear in fits that work. Find yours once, then come back for more colours.",
+      "button": "Shop the range"
+    },
+    "trust": [
+      "Easy returns and exchanges",
+      "Secure checkout",
+      "Clear fit guides",
+      "Carefully packed and tracked"
+    ],
+    "features": [
+      {
+        "title": "Fits you can trust",
+        "text": "Every style lists chest, length and waist measurements, plus how it compares to our other fits."
+      },
+      {
+        "title": "Built to last",
+        "text": "Strong stitching, good fabrics and buttons that stay on. Clothes that look better with wear."
+      },
+      {
+        "title": "Easy to put together",
+        "text": "A tight palette means almost everything we sell works with everything else."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How do your sizes compare to other shops?",
+        "a": "Each product page has a size chart with garment measurements. Measure a piece you already like and compare. Our team is happy to help if you are unsure."
+      },
+      {
+        "q": "Can I exchange for a different size?",
+        "a": "Yes. Return the item unworn with tags attached and we will send the size you need, subject to stock."
+      },
+      {
+        "q": "How should I care for my clothes?",
+        "a": "Care instructions are on the label and product page. Washing cool and drying flat keeps colour and shape for longer."
+      }
+    ],
+    "cta": {
+      "title": "Found your fit?",
+      "text": "Save the styles you like, and tap Email me when it is back on any size that has sold out.",
+      "button": "Shop menswear"
+    },
+    "photo_tip": "Photograph each item on a model and folded on a neutral surface, with close-ups of the collar, cuffs and fabric texture.",
+    "mobbin": "https://mobbin.com/screens/fff66c41-3b85-4f60-87d6-dfb8770d0e6c"
+  },
+  {
+    "key": "kidswear",
+    "name": "Kids clothing",
+    "group": "Fashion",
+    "theme": "pastel-pop-lilac",
+    "buy": {
+      "subscribe": null,
+      "preorder": false,
+      "tip": "Buy now works best; parents shop as children grow, so highlight size ranges and multipacks rather than subscriptions."
+    },
+    "collections": [
+      "Baby",
+      "Toddler",
+      "Girls",
+      "Boys",
+      "School essentials",
+      "Gifts"
+    ],
+    "hero": {
+      "title": "Comfy clothes for busy little people",
+      "text": "Soft, sturdy clothes made for climbing, painting and growing. Easy to wash, easy to wear, easy to love.",
+      "button": "Shop by age"
+    },
+    "trust": [
+      "Gentle on little skin",
+      "Easy returns and exchanges",
+      "Secure checkout",
+      "Gift wrapping available"
+    ],
+    "features": [
+      {
+        "title": "Made for play",
+        "text": "Reinforced knees, soft seams and fabrics that stand up to muddy parks and messy lunches."
+      },
+      {
+        "title": "Shop by age",
+        "text": "Every piece is sized by age and height, so finding the right fit takes seconds."
+      },
+      {
+        "title": "Ready to gift",
+        "text": "Ask for gift wrap and add a message in the note at checkout for birthdays and new babies."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Which size should I choose?",
+        "a": "Our sizes go by age and height. If your child is tall for their age, go by height. Many parents size up so clothes last a little longer."
+      },
+      {
+        "q": "Will the clothes shrink in the wash?",
+        "a": "Follow the care label and wash cool. Our fabrics are chosen to hold their shape, but tumble drying on high heat can shrink any cotton."
+      },
+      {
+        "q": "Can I send an item as a gift?",
+        "a": "Yes. Add their address, then ask for gift wrap and add your message in the note at checkout. Prices are left off the packing slip."
+      }
+    ],
+    "cta": {
+      "title": "Growing fast?",
+      "text": "Shop the next size up, save favourites for later, and get an email when a sold-out size returns.",
+      "button": "Shop kids"
+    },
+    "photo_tip": "Lay clothes flat on a bright plain background and add a few photos of children wearing them in natural light so parents can see the fit.",
+    "mobbin": "https://mobbin.com/screens/708093c9-43a1-4775-8efa-d4e07b036957"
+  },
+  {
+    "key": "modest-fashion",
+    "name": "Modest fashion and abayas",
+    "group": "Fashion",
+    "theme": "lookbook-tiles-champagne",
+    "buy": {
+      "subscribe": null,
+      "preorder": true,
+      "tip": "Open pre-orders for Eid and occasion collections so customers can reserve their size early, and keep everyday pieces on buy now."
+    },
+    "collections": [
+      "New abayas",
+      "Everyday abayas",
+      "Occasion wear",
+      "Kaftans and jalabiyas",
+      "Hijabs and shaylas",
+      "Eid collection"
+    ],
+    "hero": {
+      "title": "Graceful pieces for every day and every occasion",
+      "text": "Flowing abayas, kaftans and matching shaylas in beautiful fabrics, cut for comfort and made to be worn with confidence.",
+      "button": "Shop the collection"
+    },
+    "trust": [
+      "Easy returns and exchanges",
+      "Secure checkout",
+      "Length and size help",
+      "Carefully packed and tracked"
+    ],
+    "features": [
+      {
+        "title": "Choose your length",
+        "text": "Most styles come in several lengths so the hem falls just right for your height."
+      },
+      {
+        "title": "Fabrics that flow",
+        "text": "Breathable crepes, soft nidha and light chiffons, chosen for warm days and long evenings."
+      },
+      {
+        "title": "Matching sets",
+        "text": "Many abayas come with a matching shayla, so your look is ready the moment it arrives."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How do I choose the right length?",
+        "a": "Measure from the top of your shoulder to the floor while wearing the shoes you plan to wear. Pick the length on the product page that matches, or message us for help."
+      },
+      {
+        "q": "Is the fabric see-through?",
+        "a": "Each product page describes the fabric weight and whether a lining or inner slip is recommended. We are happy to send extra photos if you are unsure."
+      },
+      {
+        "q": "Can I pre-order for Eid?",
+        "a": "Yes. Pre-order styles are reserved in your size and sent as soon as they are ready. The expected dispatch window is shown on each product page."
+      }
+    ],
+    "cta": {
+      "title": "Find your next favourite piece",
+      "text": "Browse new arrivals and occasion wear, and ask for an email when a sold-out size is back.",
+      "button": "Shop the collection"
+    },
+    "photo_tip": "Photograph each piece on a model in full length with natural light, plus close-ups of the fabric, embroidery and sleeve details.",
+    "mobbin": null
+  },
+  {
+    "key": "streetwear",
+    "name": "Streetwear and limited drops",
+    "group": "Fashion",
+    "theme": "drop-dark-acid-night",
+    "buy": {
+      "subscribe": null,
+      "preorder": true,
+      "tip": "Use pre-order for upcoming drops to build hype and lock in sizes, and sell in limited runs so each release feels special."
+    },
+    "collections": [
+      "Latest drop",
+      "Hoodies",
+      "Tees",
+      "Bottoms",
+      "Headwear",
+      "Archive"
+    ],
+    "hero": {
+      "title": "The new drop is here",
+      "text": "Limited runs, heavyweight blanks and graphics you will not see everywhere. When it is gone, it is gone.",
+      "button": "Enter the drop"
+    },
+    "trust": [
+      "Limited runs, no restocks",
+      "Secure checkout",
+      "Carefully packed and tracked",
+      "Real people on support"
+    ],
+    "features": [
+      {
+        "title": "Small batch only",
+        "text": "Every drop is made in limited numbers, so what you wear stays rare."
+      },
+      {
+        "title": "Heavyweight quality",
+        "text": "Thick cotton, solid prints and stitching built to take daily wear."
+      },
+      {
+        "title": "Early access",
+        "text": "Join the list to hear about drops before anyone else and get first shot at sizes."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Will this drop be restocked?",
+        "a": "Most drops are one-off runs. Some core pieces come back, but if you love something, grab it while it is live. Join the list to hear about any restocks."
+      },
+      {
+        "q": "How do pre-orders work?",
+        "a": "Pre-order pieces are paid now and made or shipped once the run is ready. The expected dispatch window is listed on each product."
+      },
+      {
+        "q": "How do your pieces fit?",
+        "a": "Most of our tops are cut boxy and slightly oversized. Size charts with measurements are on every product page. Size down for a closer fit."
+      }
+    ],
+    "cta": {
+      "title": "Never miss a drop",
+      "text": "Pre-order the next release, and tap Email me when it is back on anything that sells out.",
+      "button": "Shop the drop"
+    },
+    "photo_tip": "Shoot pieces on models outdoors with strong light and contrast, plus flat lays on a dark background showing the print up close.",
+    "mobbin": "https://mobbin.com/screens/ba0cc5cf-fca6-4f2b-a7fe-210de23462b6"
+  },
+  {
+    "key": "lingerie",
+    "name": "Lingerie and sleepwear",
+    "group": "Fashion",
+    "theme": "lookbook-tiles-plum",
+    "buy": {
+      "subscribe": null,
+      "preorder": false,
+      "tip": "Buy now suits this category; focus on fit help, discreet packaging and gift options rather than repeat deliveries."
+    },
+    "collections": [
+      "Bras",
+      "Briefs",
+      "Sets",
+      "Sleepwear",
+      "Loungewear",
+      "Gifts"
+    ],
+    "hero": {
+      "title": "Feel good from the very first layer",
+      "text": "Soft lingerie, comfy loungewear and sleepwear made to fit beautifully and feel even better.",
+      "button": "Find your fit"
+    },
+    "trust": [
+      "Discreet packaging",
+      "Secure checkout",
+      "Friendly fit advice",
+      "Gift wrapping available"
+    ],
+    "features": [
+      {
+        "title": "Fit made simple",
+        "text": "Our fit guide walks you through measuring at home, so you find the right size with confidence."
+      },
+      {
+        "title": "Soft on skin",
+        "text": "Gentle fabrics, smooth seams and comfortable bands you can wear all day."
+      },
+      {
+        "title": "Lovely to give",
+        "text": "Ask for gift wrap and add a message in the note at checkout. Prices never appear on the packing slip."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How do I measure my bra size?",
+        "a": "Measure around your ribcage just under the bust, then around the fullest part of the bust. Our fit guide turns those numbers into your size. We are happy to help by message too."
+      },
+      {
+        "q": "Can I return lingerie?",
+        "a": "For hygiene reasons some items can only be returned unworn with tags and hygiene liners in place. Our returns page lists exactly what can be sent back."
+      },
+      {
+        "q": "Is the parcel discreet?",
+        "a": "Yes. Orders arrive in plain packaging with no product names on the outside."
+      }
+    ],
+    "cta": {
+      "title": "Treat yourself or someone special",
+      "text": "Save the sets you love, and ask to be emailed when your size is back in stock.",
+      "button": "Shop now"
+    },
+    "photo_tip": "Photograph pieces on a model and laid flat on a soft plain background, with close-ups of lace, straps and fabric texture.",
+    "mobbin": null
+  },
+  {
+    "key": "activewear",
+    "name": "Activewear and yoga wear",
+    "group": "Fashion",
+    "theme": "high-street-olive-outdoor",
+    "buy": {
+      "subscribe": null,
+      "preorder": false,
+      "tip": "Buy now works best; highlight multipacks of basics and bundle sets so customers kit out a full workout in one go."
+    },
+    "collections": [
+      "Leggings",
+      "Sports bras",
+      "Tops and tanks",
+      "Shorts",
+      "Outer layers",
+      "Yoga essentials"
+    ],
+    "hero": {
+      "title": "Made to move with you",
+      "text": "Stretchy, breathable activewear for yoga, running, the gym and lazy Sundays. Comfortable from warm-up to cool-down.",
+      "button": "Shop activewear"
+    },
+    "trust": [
+      "Easy returns and exchanges",
+      "Secure checkout",
+      "Squat-tested fabrics",
+      "Carefully packed and tracked"
+    ],
+    "features": [
+      {
+        "title": "Stretch that stays",
+        "text": "Four-way stretch fabrics that hold their shape and stay opaque when you bend and move."
+      },
+      {
+        "title": "Breathable and quick drying",
+        "text": "Lightweight cloth that wicks sweat away so you stay comfortable through every session."
+      },
+      {
+        "title": "Pockets where you need them",
+        "text": "Phone and key pockets on leggings and shorts, so you can leave the bag behind."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Are the leggings see-through?",
+        "a": "Our leggings are made from thick, opaque fabric and tested in deep squats. Each product page describes the fabric weight and feel."
+      },
+      {
+        "q": "What support level are your sports bras?",
+        "a": "Each sports bra is labelled light, medium or high support, with suggested activities, so you can choose for yoga, gym or running."
+      },
+      {
+        "q": "How should I wash activewear?",
+        "a": "Wash cool, inside out, without fabric softener, and hang to dry. This keeps the stretch and colour for longer."
+      }
+    ],
+    "cta": {
+      "title": "Ready for your next workout?",
+      "text": "Find your fit, save your favourites, and get an email when a sold-out colour is back.",
+      "button": "Shop activewear"
+    },
+    "photo_tip": "Shoot pieces on models mid-movement in bright light, plus flat lays showing pockets, waistbands and fabric up close.",
+    "mobbin": null
+  },
+  {
+    "key": "shoes",
+    "name": "Shoes and trainers",
+    "group": "Fashion",
+    "theme": "high-street-ink-paper",
+    "buy": {
+      "subscribe": null,
+      "preorder": false,
+      "tip": "Buy now with clear size help is key; consider pre-orders only for limited trainer releases."
+    },
+    "collections": [
+      "New in",
+      "Trainers",
+      "Boots",
+      "Sandals",
+      "Smart shoes",
+      "Kids"
+    ],
+    "hero": {
+      "title": "Shoes for every step of your day",
+      "text": "Trainers, boots and everyday shoes chosen for comfort and style. Find your size, then find your favourite.",
+      "button": "Shop shoes"
+    },
+    "trust": [
+      "Easy returns and exchanges",
+      "Secure checkout",
+      "Help with sizing",
+      "Boxed and tracked"
+    ],
+    "features": [
+      {
+        "title": "Size help on every pair",
+        "text": "We tell you if a style runs small, large or true to size, so you can order with confidence."
+      },
+      {
+        "title": "Comfort first",
+        "text": "Cushioned insoles and quality materials that feel good from the first wear."
+      },
+      {
+        "title": "Try at home",
+        "text": "Wear them indoors on a clean floor. If they are not right, send them back in the box."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Do your shoes run true to size?",
+        "a": "Each product page tells you how that style fits. If you are between sizes or have wide feet, check the notes or message us for advice."
+      },
+      {
+        "q": "Can I return shoes I have tried on?",
+        "a": "Yes, as long as they have only been tried indoors, are unmarked and come back in the original box. See our returns page for details."
+      },
+      {
+        "q": "How do I keep my trainers clean?",
+        "a": "Brush off dirt when dry and wipe with a damp cloth and mild soap. Avoid the washing machine unless the care label says it is safe."
+      }
+    ],
+    "cta": {
+      "title": "Find your next pair",
+      "text": "Save the pairs you love, and tap Email me when it is back to hear when your size returns.",
+      "button": "Shop shoes"
+    },
+    "photo_tip": "Photograph each pair from the side, front, back and sole on a clean white background, plus one photo on foot.",
+    "mobbin": null
+  },
+  {
+    "key": "bags",
+    "name": "Bags and leather goods",
+    "group": "Fashion",
+    "theme": "gallery-scroll-champagne",
+    "buy": {
+      "subscribe": null,
+      "preorder": true,
+      "tip": "Offer pre-order for handmade or personalised pieces, and keep popular styles on buy now, inviting initials and gift messages in the checkout note."
+    },
+    "collections": [
+      "Handbags",
+      "Totes",
+      "Crossbody bags",
+      "Wallets and purses",
+      "Work bags",
+      "Small leather goods"
+    ],
+    "hero": {
+      "title": "Carry something made to last",
+      "text": "Leather bags and small goods crafted with care, designed for everyday life and built to age beautifully.",
+      "button": "Shop bags"
+    },
+    "trust": [
+      "Quality materials",
+      "Secure checkout",
+      "Gift wrapping available",
+      "Carefully packed and tracked"
+    ],
+    "features": [
+      {
+        "title": "Crafted with care",
+        "text": "Strong stitching, sturdy hardware and leather that softens and gains character over time."
+      },
+      {
+        "title": "Make it yours",
+        "text": "Many pieces can be personalised with initials, making them a lovely gift."
+      },
+      {
+        "title": "Sized for real life",
+        "text": "We list dimensions and what fits inside, from laptops to water bottles."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Will my laptop fit?",
+        "a": "Each product page lists inside dimensions and what the bag holds. If you need a specific laptop size, check the measurements or message us."
+      },
+      {
+        "q": "How do I care for leather?",
+        "a": "Keep it away from heat and long spells of rain, wipe with a soft dry cloth and use a leather conditioner now and then to keep it supple."
+      },
+      {
+        "q": "How long do personalised or pre-order pieces take?",
+        "a": "Personalised and made-to-order items take a little longer. The expected dispatch window is shown on the product page before you buy."
+      }
+    ],
+    "cta": {
+      "title": "Looking for the perfect gift?",
+      "text": "Add initials or a gift wrap request in the note at checkout and we will do the rest.",
+      "button": "Shop gifts"
+    },
+    "photo_tip": "Shoot each bag from the front, side and inside on a plain background, and add one photo being carried for a sense of size.",
+    "mobbin": null
+  },
+  {
+    "key": "jewellery",
+    "name": "Jewellery",
+    "group": "Fashion",
+    "theme": "luxury-quiet-gold-noir",
+    "buy": {
+      "subscribe": null,
+      "preorder": true,
+      "tip": "Use pre-order for made-to-order and engraved pieces, and push gift wrap and gift notes since so much jewellery is bought as a present."
+    },
+    "collections": [
+      "Rings",
+      "Necklaces",
+      "Earrings",
+      "Bracelets",
+      "Gifts",
+      "Engraved pieces"
+    ],
+    "hero": {
+      "title": "Jewellery to wear every day and keep forever",
+      "text": "Delicate rings, necklaces and earrings, finished by hand and made to be loved for years.",
+      "button": "Shop jewellery"
+    },
+    "trust": [
+      "Gift box with every order",
+      "Secure checkout",
+      "Help choosing sizes",
+      "Insured, tracked delivery"
+    ],
+    "features": [
+      {
+        "title": "Finished by hand",
+        "text": "Every piece is checked and polished by hand before it is packed."
+      },
+      {
+        "title": "Ready to give",
+        "text": "Each order arrives in a gift box. Add a handwritten note at checkout."
+      },
+      {
+        "title": "Personal touches",
+        "text": "Many pieces can be engraved with initials, dates or a short message."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How do I find my ring size?",
+        "a": "Use our printable ring sizer, or measure a ring that already fits and compare it to our size guide. If you are buying a surprise, we can help you choose."
+      },
+      {
+        "q": "What metals do you use?",
+        "a": "Each product page lists the metal, plating and stones used. If you have sensitive skin, look for the metals marked as suitable for everyday wear."
+      },
+      {
+        "q": "How long do engraved or made-to-order pieces take?",
+        "a": "These take a little longer because they are made for you. The expected dispatch window is shown on each product page."
+      }
+    ],
+    "cta": {
+      "title": "Find a gift they will treasure",
+      "text": "Browse our gift edit, add your engraving and message in the note at checkout, and we will wrap it.",
+      "button": "Shop gifts"
+    },
+    "photo_tip": "Photograph pieces on a clean background with soft diffused light, add a macro shot of the detail, and one photo being worn for scale.",
+    "mobbin": null
+  },
+  {
+    "key": "watches",
+    "name": "Watches",
+    "group": "Fashion",
+    "theme": "collectible-spec-slate-bone",
+    "buy": {
+      "subscribe": null,
+      "preorder": true,
+      "tip": "Offer pre-order on limited editions and new releases, and sell straps as add-ons so customers can change the look."
+    },
+    "collections": [
+      "Men's watches",
+      "Women's watches",
+      "Automatic",
+      "Smart and sport",
+      "Straps",
+      "Limited editions"
+    ],
+    "hero": {
+      "title": "Timepieces worth keeping",
+      "text": "Watches chosen for their design, build and character. Clear specs, careful packing and help whenever you need it.",
+      "button": "Shop watches"
+    },
+    "trust": [
+      "Genuine products only",
+      "Secure checkout",
+      "Insured, tracked delivery",
+      "Help with strap sizing"
+    ],
+    "features": [
+      {
+        "title": "Full specs, plainly listed",
+        "text": "Case size, movement, water resistance and strap width on every product page."
+      },
+      {
+        "title": "Swap your strap",
+        "text": "Change the look in minutes with our range of leather, metal and fabric straps."
+      },
+      {
+        "title": "Presented properly",
+        "text": "Every watch arrives boxed with its papers, ready to keep or give."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What case size suits my wrist?",
+        "a": "Measure around your wrist with a strip of paper. Smaller wrists usually suit smaller cases. Each product page lists the case size, and we are happy to advise."
+      },
+      {
+        "q": "Is the watch water resistant?",
+        "a": "Water resistance is listed on each product page. Some watches handle splashes only, while others are made for swimming. Check before wearing in water."
+      },
+      {
+        "q": "Can you adjust a metal bracelet?",
+        "a": "Many bracelets can be adjusted at home with a simple tool, or at any local watch shop. Let us know your wrist size and we can advise."
+      }
+    ],
+    "cta": {
+      "title": "Find the watch for you",
+      "text": "Save the pieces you like, and pre-order limited editions before they are gone.",
+      "button": "Shop watches"
+    },
+    "photo_tip": "Photograph each watch face-on, at an angle and from the back on a plain background, with one wrist shot and a close-up of the dial.",
+    "mobbin": null
+  },
+  {
+    "key": "eyewear",
+    "name": "Eyewear and sunglasses",
+    "group": "Fashion",
+    "theme": "gallery-scroll-slate-bone",
+    "buy": {
+      "subscribe": null,
+      "preorder": false,
+      "tip": "Buy now works best; help shoppers pick by face shape and frame size, and sell cases and cleaning kits as add-ons."
+    },
+    "collections": [
+      "Sunglasses",
+      "Optical frames",
+      "Blue light glasses",
+      "Kids",
+      "Cases and accessories"
+    ],
+    "hero": {
+      "title": "Frames that suit you",
+      "text": "Sunglasses and frames in shapes for every face. Clear measurements, easy returns and friendly help choosing.",
+      "button": "Find your frames"
+    },
+    "trust": [
+      "Easy returns and exchanges",
+      "Secure checkout",
+      "Help choosing frames",
+      "Case with every pair"
+    ],
+    "features": [
+      {
+        "title": "Shop by face shape",
+        "text": "Our guide shows which shapes suit round, square, oval and heart-shaped faces."
+      },
+      {
+        "title": "Measurements on every frame",
+        "text": "Lens width, bridge and arm length listed so you can compare with a pair you already own."
+      },
+      {
+        "title": "Protect your eyes",
+        "text": "Lens details are on every sunglasses page, so you know what you are buying."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How do I know a frame will fit?",
+        "a": "Look inside the arm of a pair you own for three numbers: lens width, bridge and arm length. Compare them with the measurements on our product pages."
+      },
+      {
+        "q": "Can I add my prescription?",
+        "a": "Each optical frame page explains whether prescription lenses are available and how to send us your details. Ask us if you are not sure."
+      },
+      {
+        "q": "What does the lens rating mean?",
+        "a": "Every sunglasses page lists the lens type and protection details. If you are unsure which suits your needs, our team can explain the options."
+      }
+    ],
+    "cta": {
+      "title": "Not sure which shape suits you?",
+      "text": "Send us a photo and we will suggest frames that flatter your face.",
+      "button": "Ask for advice"
+    },
+    "photo_tip": "Photograph frames from the front, side and at an angle on a white background, and add a photo being worn so shoppers can judge size.",
+    "mobbin": null
+  },
+  {
+    "key": "accessories",
+    "name": "Hats, scarves and accessories",
+    "group": "Fashion",
+    "theme": "gallery-scroll-sage-florist",
+    "buy": {
+      "subscribe": null,
+      "preorder": false,
+      "tip": "Buy now suits accessories; lean on gift wrap and bundles, as these are popular presents and easy add-ons."
+    },
+    "collections": [
+      "Hats and caps",
+      "Scarves",
+      "Gloves",
+      "Belts",
+      "Hair accessories",
+      "Gift ideas"
+    ],
+    "hero": {
+      "title": "The finishing touch for every outfit",
+      "text": "Hats, scarves, belts and little extras that make any look your own. Perfect for treating yourself or someone else.",
+      "button": "Shop accessories"
+    },
+    "trust": [
+      "Easy returns and exchanges",
+      "Secure checkout",
+      "Gift wrapping available",
+      "Carefully packed and tracked"
+    ],
+    "features": [
+      {
+        "title": "Small things, big difference",
+        "text": "The quickest way to refresh an outfit without buying a whole new wardrobe."
+      },
+      {
+        "title": "Gifts made easy",
+        "text": "Ask for gift wrap and add a message in the note at checkout. A scarf or hat always fits."
+      },
+      {
+        "title": "Soft, warm materials",
+        "text": "Wool, cotton and cosy knits chosen for comfort through every season."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How do I choose a hat size?",
+        "a": "Measure around your head just above your ears and eyebrows. Compare that with the size guide on the product page. Many of our hats are adjustable."
+      },
+      {
+        "q": "How do I care for a wool scarf?",
+        "a": "Hand wash in cool water with a gentle wool wash, press out the water with a towel and dry flat."
+      },
+      {
+        "q": "Can I send something as a gift?",
+        "a": "Yes. Add their address, then ask for gift wrap and add your message in the note at checkout."
+      }
+    ],
+    "cta": {
+      "title": "Looking for a little gift?",
+      "text": "Browse our gift ideas, ask for wrapping in the note at checkout, and we will post it for you.",
+      "button": "Shop gift ideas"
+    },
+    "photo_tip": "Photograph each piece flat and being worn in soft daylight, and add a close-up of the knit, weave or pattern.",
+    "mobbin": null
+  },
+  {
+    "key": "vintage",
+    "name": "Vintage and pre-loved clothing",
+    "group": "Fashion",
+    "theme": "zine-mono-cream-rust",
+    "buy": {
+      "subscribe": null,
+      "preorder": false,
+      "tip": "Every item is one of a kind, so buy now is the only option; build excitement with regular new-stock days and a mailing list."
+    },
+    "collections": [
+      "Just in",
+      "Denim",
+      "Jackets",
+      "Knitwear",
+      "Dresses",
+      "Accessories"
+    ],
+    "hero": {
+      "title": "One of a kind finds, ready for a second life",
+      "text": "Hand-picked vintage and pre-loved clothing, cleaned, checked and measured. When it is gone, it is gone.",
+      "button": "Shop just in"
+    },
+    "trust": [
+      "Every item checked and cleaned",
+      "Secure checkout",
+      "Honest condition notes",
+      "Carefully packed and tracked"
+    ],
+    "features": [
+      {
+        "title": "Measured by hand",
+        "text": "Vintage sizes vary, so we list real measurements for every single piece."
+      },
+      {
+        "title": "Honest condition",
+        "text": "Any wear, marks or repairs are noted and photographed. No surprises."
+      },
+      {
+        "title": "Better for the planet",
+        "text": "Buying pre-loved keeps good clothes in use and out of landfill."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How do vintage sizes compare to today?",
+        "a": "Older labels often run small, so we ignore the label and list measurements for each item. Measure something similar you own and compare."
+      },
+      {
+        "q": "Are the clothes cleaned?",
+        "a": "Yes. Every piece is checked and cleaned before it is listed, and any wear is described in the condition notes."
+      },
+      {
+        "q": "Can I return a vintage item?",
+        "a": "Our returns page explains what can be sent back. Because each piece is unique, please check the measurements and condition notes carefully before buying."
+      }
+    ],
+    "cta": {
+      "title": "New finds every week",
+      "text": "Every piece is one of a kind, so save the ones you love and check back often.",
+      "button": "Shop new finds"
+    },
+    "photo_tip": "Photograph each item front and back on a hanger or mannequin in daylight, with close-ups of labels, fabric and any wear.",
+    "mobbin": null
+  },
+  {
+    "key": "bridal",
+    "name": "Bridal and occasion wear",
+    "group": "Fashion",
+    "theme": "gift-soft-champagne",
+    "buy": {
+      "subscribe": null,
+      "preorder": true,
+      "tip": "Most gowns are made to order, so pre-order is essential; show lead times clearly and invite customers to book a consultation."
+    },
+    "collections": [
+      "Wedding dresses",
+      "Bridesmaids",
+      "Mother of the bride",
+      "Evening gowns",
+      "Veils and accessories",
+      "Party dresses"
+    ],
+    "hero": {
+      "title": "The dress for your most special day",
+      "text": "Bridal gowns, bridesmaid dresses and occasion wear, made with care for the moments you will remember forever.",
+      "button": "Explore bridal"
+    },
+    "trust": [
+      "Made with care",
+      "Secure checkout",
+      "Help with sizing and fit",
+      "Carefully packed and tracked"
+    ],
+    "features": [
+      {
+        "title": "Made for you",
+        "text": "Many styles are made to order in your size, so the dress feels like yours from day one."
+      },
+      {
+        "title": "Personal advice",
+        "text": "Book a call with our team to talk through styles, fabrics and timings."
+      },
+      {
+        "title": "Dress the whole party",
+        "text": "Coordinate bridesmaids and family in matching colours and fabrics."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How early should I order my dress?",
+        "a": "Made-to-order gowns take time. Each product page shows the expected lead time, so order well ahead of your date and leave room for alterations."
+      },
+      {
+        "q": "How do I take my measurements?",
+        "a": "Our measuring guide shows you how to measure bust, waist, hips and hollow to hem. Ask a friend to help, and contact us if anything is unclear."
+      },
+      {
+        "q": "Can I order fabric swatches?",
+        "a": "Yes. Swatches help you check colour and feel before you order. Ask our team which colours and fabrics are available for your chosen style."
+      }
+    ],
+    "cta": {
+      "title": "Let us help you find the one",
+      "text": "Book a free chat with our team to talk through styles, sizing and your wedding date.",
+      "button": "Book a chat"
+    },
+    "photo_tip": "Photograph gowns on a model or mannequin in full length with soft natural light, plus close-ups of lace, beading and the back.",
+    "mobbin": null
+  },
+  {
+    "key": "tailoring",
+    "name": "Tailoring and made-to-measure",
+    "group": "Fashion",
+    "theme": "floating-panel-ink-paper",
+    "buy": {
+      "subscribe": null,
+      "preorder": true,
+      "tip": "Every piece is made to order, so treat each purchase as a pre-order with clear lead times and a simple measuring step."
+    },
+    "collections": [
+      "Suits",
+      "Shirts",
+      "Trousers",
+      "Blazers",
+      "Wedding tailoring",
+      "Fabrics"
+    ],
+    "hero": {
+      "title": "Tailoring made to your measurements",
+      "text": "Suits, shirts and trousers cut to fit you. Choose your fabric, send your measurements and we will do the rest.",
+      "button": "Start your order"
+    },
+    "trust": [
+      "Made to your measurements",
+      "Secure checkout",
+      "Help with measuring",
+      "Alterations support"
+    ],
+    "features": [
+      {
+        "title": "Choose your fabric",
+        "text": "Pick from wools, linens and cottons for every season and occasion."
+      },
+      {
+        "title": "Measure with help",
+        "text": "Our step-by-step guide and friendly team make measuring at home simple."
+      },
+      {
+        "title": "Your details, your way",
+        "text": "Choose lapels, buttons and linings, and add your monogram in the note at checkout."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How do I take my measurements?",
+        "a": "Follow our measuring guide with a soft tape and a friend to help. You can also send measurements from a garment that fits you well. We check every order before cutting."
+      },
+      {
+        "q": "What if it does not fit perfectly?",
+        "a": "Our alterations policy explains how we help if something needs adjusting. Contact us and we will work with you to get the fit right."
+      },
+      {
+        "q": "How long does a made-to-measure order take?",
+        "a": "Each piece is made for you, so it takes longer than ready-to-wear. The expected lead time is shown before you order."
+      }
+    ],
+    "cta": {
+      "title": "Ready for a suit that truly fits?",
+      "text": "Book a call to choose your fabric and talk through your measurements with our team.",
+      "button": "Book a call"
+    },
+    "photo_tip": "Photograph finished garments on a model or form against a plain backdrop, with close-ups of fabric, stitching and lining.",
+    "mobbin": null
+  },
+  {
+    "key": "swimwear",
+    "name": "Swimwear",
+    "group": "Fashion",
+    "theme": "pastel-pop-basket-orange",
+    "buy": {
+      "subscribe": null,
+      "preorder": false,
+      "tip": "Buy now is best; sell mix-and-match tops and bottoms separately so shoppers can get the right size for each."
+    },
+    "collections": [
+      "Swimsuits",
+      "Bikinis",
+      "Mix and match",
+      "Cover-ups",
+      "Men's swim shorts",
+      "Kids swim"
+    ],
+    "hero": {
+      "title": "Swimwear you will feel great in",
+      "text": "Flattering swimsuits, bikinis and cover-ups for beach days, pool days and holidays. Mix and match to find your fit.",
+      "button": "Shop swimwear"
+    },
+    "trust": [
+      "Easy returns and exchanges",
+      "Secure checkout",
+      "Mix and match sizing",
+      "Carefully packed and tracked"
+    ],
+    "features": [
+      {
+        "title": "Mix and match sizes",
+        "text": "Buy tops and bottoms separately, so each part fits perfectly."
+      },
+      {
+        "title": "Made for the water",
+        "text": "Fabrics chosen to hold their shape and colour in the pool and the sea."
+      },
+      {
+        "title": "Beach to bar",
+        "text": "Light cover-ups and kaftans that take you from the sand to lunch."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How do I choose my swimwear size?",
+        "a": "Use the size guide on each product page. Because tops and bottoms are sold separately in many styles, you can choose a different size for each."
+      },
+      {
+        "q": "Can I return swimwear?",
+        "a": "Swimwear can be returned unworn with tags and the hygiene liner in place. Our returns page has the full details."
+      },
+      {
+        "q": "How do I make my swimwear last?",
+        "a": "Rinse in cool fresh water after every swim, wash gently by hand and dry in the shade. Avoid wringing it out."
+      }
+    ],
+    "cta": {
+      "title": "Holiday coming up?",
+      "text": "Shop new prints now, and ask for an email when a sold-out size is back.",
+      "button": "Shop swimwear"
+    },
+    "photo_tip": "Photograph swimwear on models in bright natural light, plus flat lays on a plain background showing front, back and straps.",
+    "mobbin": null
+  },
+  {
+    "key": "basics",
+    "name": "Socks, underwear and basics",
+    "group": "Fashion",
+    "theme": "bold-block-ink-paper",
+    "buy": {
+      "subscribe": {
+        "discount": 10,
+        "every": [
+          "month:2",
+          "month:3"
+        ]
+      },
+      "preorder": false,
+      "tip": "Socks and underwear wear out and get replaced, so a refill subscription every couple of months suits regular buyers."
+    },
+    "collections": [
+      "Socks",
+      "Underwear",
+      "T-shirts",
+      "Vests",
+      "Multipacks",
+      "Refill plans"
+    ],
+    "hero": {
+      "title": "Everyday basics, done properly",
+      "text": "Soft socks, comfy underwear and plain tees that last. Stock up once, or set up a refill and never run low again.",
+      "button": "Shop basics"
+    },
+    "trust": [
+      "Soft, durable fabrics",
+      "Secure checkout",
+      "Cancel refills anytime",
+      "Carefully packed and tracked"
+    ],
+    "features": [
+      {
+        "title": "Built for every day",
+        "text": "Reinforced heels, soft waistbands and fabrics that stay comfortable wash after wash."
+      },
+      {
+        "title": "Refills on your schedule",
+        "text": "Choose how often you want fresh basics. Cancel whenever you like."
+      },
+      {
+        "title": "Multipacks that save",
+        "text": "Stock up on your favourites in mixed colours and save compared with buying singles."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How does the refill plan work?",
+        "a": "Pick your basics, choose how often you want them and we will send a fresh pack on schedule. Cancel any time from the link on your order confirmation, or message us to change or skip a delivery."
+      },
+      {
+        "q": "Which size should I choose?",
+        "a": "Each product page has a size chart. If you are between sizes in underwear, size up for comfort. For socks, go by your shoe size."
+      },
+      {
+        "q": "Can I return underwear?",
+        "a": "For hygiene reasons, underwear can only be returned unopened in its original packaging. Socks and tees follow our normal returns policy."
+      }
+    ],
+    "cta": {
+      "title": "Never run out of the basics",
+      "text": "Set up a refill plan in a minute and get fresh socks and underwear on your schedule.",
+      "button": "Start a refill"
+    },
+    "photo_tip": "Photograph multipacks fanned out on a plain background in bright even light, and add one photo of each item being worn.",
+    "mobbin": "https://mobbin.com/screens/cdc7eae1-abeb-42d2-b392-d36773904da9"
+  },
+  {
+    "key": "makeup",
+    "name": "Makeup and cosmetics",
+    "group": "Beauty",
+    "theme": "swatch-grid-cookie-pink",
+    "buy": {
+      "subscribe": {
+        "discount": 10,
+        "every": [
+          "month:1",
+          "month:2"
+        ]
+      },
+      "preorder": true,
+      "tip": "Subscribe and save suits everyday refills like mascara, foundation and remover, and pre-orders let fans claim new shades before launch."
+    },
+    "collections": [
+      "Face",
+      "Eyes",
+      "Lips",
+      "Cheeks",
+      "Brushes and tools",
+      "Gift sets"
+    ],
+    "hero": {
+      "title": "Find your shade, find your look",
+      "text": "Foundations, lipsticks, palettes and more in shades for every skin tone. Swatched on real skin so you can choose with confidence.",
+      "button": "Shop makeup"
+    },
+    "trust": [
+      "Shades for every skin tone",
+      "Secure checkout",
+      "Real skin swatches",
+      "Gift wrapping available"
+    ],
+    "features": [
+      {
+        "title": "See the real shade",
+        "text": "Every colour is swatched on several skin tones, so what you see is what you get."
+      },
+      {
+        "title": "Shade matching help",
+        "text": "Not sure of your match? Send us a photo in daylight and we will suggest shades."
+      },
+      {
+        "title": "Ready to gift",
+        "text": "Gift sets and wrapping make it easy to treat someone you love."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How do I find my foundation shade?",
+        "a": "Look at the swatches on skin tones close to yours and check your undertone: warm, cool or neutral. You can also send us a photo in natural light for a suggestion."
+      },
+      {
+        "q": "Is your makeup suitable for sensitive skin?",
+        "a": "Each product page lists the full ingredients. If you have sensitive skin, patch test on your inner arm first and check the ingredients list."
+      },
+      {
+        "q": "Can I return makeup I have opened?",
+        "a": "For hygiene reasons, opened makeup usually cannot be returned. Our returns page explains the details, and we are happy to help you choose before you buy."
+      }
+    ],
+    "cta": {
+      "title": "Find your new favourite shade",
+      "text": "Browse every shade, save the ones you love, and tap Email me when it is back on any sold-out colour.",
+      "button": "Shop makeup"
+    },
+    "photo_tip": "Photograph each product closed and open on a clean background, and add swatches on several skin tones in natural light.",
+    "mobbin": null
+  },
+  {
+    "key": "skincare",
+    "name": "Skincare",
+    "group": "Beauty",
+    "theme": "luxury-quiet-sage-florist",
+    "buy": {
+      "subscribe": {
+        "discount": 10,
+        "every": [
+          "month:1",
+          "month:2",
+          "month:3"
+        ]
+      },
+      "preorder": false,
+      "tip": "Cleansers, serums and moisturisers run out on a steady cycle, so a refill subscription keeps routines going and customers coming back."
+    },
+    "collections": [
+      "Cleansers",
+      "Serums",
+      "Moisturisers",
+      "Sun care",
+      "Masks and treatments",
+      "Routine sets"
+    ],
+    "hero": {
+      "title": "Simple skincare for a routine you will love",
+      "text": "Gentle cleansers, serums and moisturisers with clear ingredient lists. Build a routine that suits your skin.",
+      "button": "Build your routine"
+    },
+    "trust": [
+      "Full ingredients listed",
+      "Secure checkout",
+      "Cancel refills anytime",
+      "Friendly skin advice"
+    ],
+    "features": [
+      {
+        "title": "Shop by skin type",
+        "text": "Filter for dry, oily, combination or sensitive skin and find what suits you."
+      },
+      {
+        "title": "Refill and save",
+        "text": "Subscribe to your favourites and get them on your schedule. Cancel anytime."
+      },
+      {
+        "title": "Clear ingredients",
+        "text": "Every product lists its full ingredients and how to use it in your routine."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Which products suit my skin type?",
+        "a": "Each product page says which skin types it suits. Start with a cleanser, moisturiser and daily sun care, then add treatments. Our team is happy to suggest a routine."
+      },
+      {
+        "q": "Should I patch test?",
+        "a": "Yes, especially with new active ingredients. Apply a little to your inner arm or behind the ear and wait before using it on your face."
+      },
+      {
+        "q": "How does the subscription work?",
+        "a": "Choose how often you want each product and we will send it on schedule. Cancel any time from the link on your order confirmation, or message us to change or skip a delivery."
+      }
+    ],
+    "cta": {
+      "title": "Never run out of your favourites",
+      "text": "Subscribe to your daily essentials and they will arrive just as you need them.",
+      "button": "Subscribe and save"
+    },
+    "photo_tip": "Photograph bottles and jars on a light, natural surface with soft side light, and add a texture shot of the product on skin or glass.",
+    "mobbin": "https://mobbin.com/screens/f55b5ee3-2bf9-4578-85d2-252371536bd1"
+  },
+  {
+    "key": "haircare",
+    "name": "Haircare",
+    "group": "Beauty",
+    "theme": "bold-block-berry-block",
+    "buy": {
+      "subscribe": {
+        "discount": 10,
+        "every": [
+          "month:1",
+          "month:2"
+        ]
+      },
+      "preorder": false,
+      "tip": "Shampoo and conditioner are bought again and again, so a monthly or two-monthly refill plan fits naturally."
+    },
+    "collections": [
+      "Shampoo",
+      "Conditioner",
+      "Treatments and masks",
+      "Styling",
+      "Curly hair",
+      "Tools and brushes"
+    ],
+    "hero": {
+      "title": "Haircare for your hair type",
+      "text": "Shampoos, conditioners and treatments for straight, wavy, curly and coily hair. Find what works and set up a refill.",
+      "button": "Shop by hair type"
+    },
+    "trust": [
+      "Shop by hair type",
+      "Secure checkout",
+      "Cancel refills anytime",
+      "Friendly hair advice"
+    ],
+    "features": [
+      {
+        "title": "Made for your hair",
+        "text": "Filter by hair type and concern, from frizz and dryness to fine or coloured hair."
+      },
+      {
+        "title": "Refills on repeat",
+        "text": "Get your shampoo and conditioner on your schedule. Cancel whenever you like."
+      },
+      {
+        "title": "Routines made simple",
+        "text": "Bundles pair the right wash, care and styling products for your hair."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How do I know my hair type?",
+        "a": "Look at your hair when it dries naturally: straight, wavy, curly or coily. Our guide explains each type, and you can message us for help choosing products."
+      },
+      {
+        "q": "Are your products safe for coloured hair?",
+        "a": "Each product page says whether it is suitable for coloured or treated hair. Look for colour-safe in the description."
+      },
+      {
+        "q": "How does the refill plan work?",
+        "a": "Choose your products and how often you want them, and we will send them on schedule. Cancel any time from the link on your order confirmation, or message us to change or skip a delivery."
+      }
+    ],
+    "cta": {
+      "title": "Never run out of shampoo again",
+      "text": "Set up a refill and your haircare will arrive just as you need it.",
+      "button": "Start a refill"
+    },
+    "photo_tip": "Photograph bottles on a bold plain background in bright light, and add before-and-after or texture shots on real hair.",
+    "mobbin": "https://mobbin.com/screens/e7623ac1-5b57-4f90-ae0c-96cffdd1cf7b"
+  },
+  {
+    "key": "fragrance",
+    "name": "Perfume and fragrance",
+    "group": "Beauty",
+    "theme": "luxury-quiet-champagne",
+    "buy": {
+      "subscribe": null,
+      "preorder": true,
+      "tip": "Offer sample sizes so shoppers can try before committing, use pre-order for new scent launches, and push gift wrap for presents."
+    },
+    "collections": [
+      "For her",
+      "For him",
+      "Unisex",
+      "Discovery sets",
+      "Body mists",
+      "Gift sets"
+    ],
+    "hero": {
+      "title": "Find a scent that feels like you",
+      "text": "Fresh, floral, woody and warm fragrances. Try a discovery set first, then choose your signature bottle.",
+      "button": "Discover scents"
+    },
+    "trust": [
+      "Genuine fragrances only",
+      "Secure checkout",
+      "Samples to try first",
+      "Gift wrapping available"
+    ],
+    "features": [
+      {
+        "title": "Try before you commit",
+        "text": "Discovery sets and samples let you wear a scent for a few days before buying the full size."
+      },
+      {
+        "title": "Shop by scent family",
+        "text": "Filter by fresh, floral, woody, spicy or sweet to find what you love."
+      },
+      {
+        "title": "Beautifully wrapped",
+        "text": "Ask for gift wrap and add a message in the note at checkout. Perfect for birthdays."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How do I choose a perfume online?",
+        "a": "Start with scents you already love and look at their notes. Then browse the same scent family here, or order a discovery set to try a few at home."
+      },
+      {
+        "q": "How long will the fragrance last?",
+        "a": "This depends on the strength and your skin. Each product page lists the type and notes. Applying to pulse points after moisturising helps it last longer."
+      },
+      {
+        "q": "Can I return perfume?",
+        "a": "Unopened bottles in their sealed packaging can usually be returned. Opened fragrance cannot, which is why we offer samples first. See our returns page."
+      }
+    ],
+    "cta": {
+      "title": "Not sure where to start?",
+      "text": "Try a discovery set and find your signature scent from the comfort of home.",
+      "button": "Shop discovery sets"
+    },
+    "photo_tip": "Photograph bottles on a clean surface with soft side light and gentle reflections, and add a styled shot with the scent notes.",
+    "mobbin": null
+  },
+  {
+    "key": "oud-bakhoor",
+    "name": "Oud, bakhoor and attar",
+    "group": "Beauty",
+    "theme": "lookbook-tiles-gold-noir",
+    "buy": {
+      "subscribe": {
+        "discount": 10,
+        "every": [
+          "month:1",
+          "month:2"
+        ]
+      },
+      "preorder": false,
+      "tip": "Bakhoor is burned regularly at home, so a refill plan suits loyal customers, while oud oils and attars sell well as gifts."
+    },
+    "collections": [
+      "Oud oils",
+      "Bakhoor",
+      "Attar",
+      "Incense burners",
+      "Home fragrance",
+      "Gift sets"
+    ],
+    "hero": {
+      "title": "Rich, traditional scents for home and body",
+      "text": "Fine oud oils, fragrant bakhoor and long-lasting attars, chosen with care for welcoming guests and special days.",
+      "button": "Shop the collection"
+    },
+    "trust": [
+      "Carefully sourced scents",
+      "Secure checkout",
+      "Gift boxes available",
+      "Carefully packed and tracked"
+    ],
+    "features": [
+      {
+        "title": "Chosen with care",
+        "text": "Each oud, attar and bakhoor is selected for its depth, richness and lasting scent."
+      },
+      {
+        "title": "Perfect for gifting",
+        "text": "Elegant gift boxes for Eid, weddings and visits to family and friends."
+      },
+      {
+        "title": "Refill your bakhoor",
+        "text": "Set up a refill so your favourite bakhoor arrives before you run out."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is the difference between oud oil and attar?",
+        "a": "Oud oil comes from agarwood and has a deep, woody scent. Attar is a concentrated oil-based perfume that may blend flowers, spices and woods. Both are applied in small amounts to skin."
+      },
+      {
+        "q": "How do I burn bakhoor?",
+        "a": "Heat a charcoal disc in a burner until it glows, then place a small piece of bakhoor on top. Let the smoke fill the room or perfume your clothes. Never leave it unattended."
+      },
+      {
+        "q": "How long does attar last on skin?",
+        "a": "Attars are oil-based and usually last well on skin and clothes. Apply a small amount to pulse points. Each product page describes its strength."
+      }
+    ],
+    "cta": {
+      "title": "Looking for a special gift?",
+      "text": "Our gift sets bring together oud, attar and bakhoor in a beautiful box, ready to give.",
+      "button": "Shop gift sets"
+    },
+    "photo_tip": "Photograph bottles and bakhoor on dark wood or brass with warm low light, and add a shot of smoke rising from a burner.",
+    "mobbin": null
+  },
+  {
+    "key": "nails",
+    "name": "Nail polish and nail care",
+    "group": "Beauty",
+    "theme": "swatch-grid-lilac",
+    "buy": {
+      "subscribe": null,
+      "preorder": false,
+      "tip": "Buy now is best; show every shade swatched on nails and sell bundles of base, colour and top coat together."
+    },
+    "collections": [
+      "Nail polish",
+      "Gel colours",
+      "Base and top coats",
+      "Nail care",
+      "Tools",
+      "Gift sets"
+    ],
+    "hero": {
+      "title": "Colour at your fingertips",
+      "text": "Nail polishes in every shade, plus base coats, top coats and care to keep nails strong. Salon looks, done at home.",
+      "button": "Shop colours"
+    },
+    "trust": [
+      "Every shade swatched",
+      "Secure checkout",
+      "Gift wrapping available",
+      "Carefully packed and tracked"
+    ],
+    "features": [
+      {
+        "title": "See every shade",
+        "text": "Each colour is shown painted on real nails so you know exactly what you will get."
+      },
+      {
+        "title": "Complete your manicure",
+        "text": "Pair your colour with a base and top coat for a smoother finish that lasts longer."
+      },
+      {
+        "title": "Care for your nails",
+        "text": "Cuticle oils, strengtheners and files to keep nails healthy between colours."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How do I make my manicure last longer?",
+        "a": "Start with clean, dry nails, use a base coat, apply thin layers of colour and finish with a top coat. Reapply the top coat every few days."
+      },
+      {
+        "q": "Do I need a lamp for gel colours?",
+        "a": "Each product page says whether a polish needs a lamp to cure or dries in air. Check before you buy if you do not have a lamp."
+      },
+      {
+        "q": "Will the shade look the same as online?",
+        "a": "We swatch every colour on real nails in natural light, but screens vary a little. Check the swatch photos for the truest view."
+      }
+    ],
+    "cta": {
+      "title": "New shades every season",
+      "text": "Save the colours you love, and ask for an email when a sold-out shade is back.",
+      "button": "Shop nails"
+    },
+    "photo_tip": "Photograph bottles on a plain background and add swatches painted on real nails in natural daylight.",
+    "mobbin": null
+  },
+  {
+    "key": "mens-grooming",
+    "name": "Men's grooming and shaving",
+    "group": "Beauty",
+    "theme": "bold-block-cobalt-tech",
+    "buy": {
+      "subscribe": {
+        "discount": 15,
+        "every": [
+          "month:1",
+          "month:2",
+          "month:3"
+        ]
+      },
+      "preorder": false,
+      "tip": "Blades, shave gel and face wash run out regularly, so a refill subscription with a starter kit is the natural way to sell."
+    },
+    "collections": [
+      "Razors and blades",
+      "Shave care",
+      "Beard care",
+      "Skin care",
+      "Body care",
+      "Starter kits"
+    ],
+    "hero": {
+      "title": "A better shave, on your schedule",
+      "text": "Sharp blades, smooth shave gels and simple skin care for men. Start with a kit and get refills when you need them.",
+      "button": "Get started"
+    },
+    "trust": [
+      "Cancel anytime",
+      "Secure checkout",
+      "Straightforward products",
+      "Carefully packed and tracked"
+    ],
+    "features": [
+      {
+        "title": "Pick your products",
+        "text": "Choose blades, shave care and skin care for your routine. Nothing you do not need."
+      },
+      {
+        "title": "Set your schedule",
+        "text": "Decide how often refills arrive. Cancel whenever you like, or message us to change it."
+      },
+      {
+        "title": "Beard or no beard",
+        "text": "Oils, balms and trimmers for beards, or blades and gels for a clean shave."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How often should I change my razor blade?",
+        "a": "It depends on how often you shave and how thick your hair is. Change the blade when it starts to pull or feel less smooth. Our refill plan lets you choose a schedule to match."
+      },
+      {
+        "q": "How does the refill subscription work?",
+        "a": "Pick your products and how often you want them. We send refills on that schedule. Cancel any time from the link on your order confirmation, or message us to change or skip one."
+      },
+      {
+        "q": "How do I avoid razor bumps?",
+        "a": "Soften hair with warm water first, use a shave gel, shave with the grain using a sharp blade and finish with a soothing balm."
+      }
+    ],
+    "cta": {
+      "title": "Start with a starter kit",
+      "text": "Get a handle, blades and shave care in one box, then set up refills when you are ready.",
+      "button": "Shop starter kits"
+    },
+    "photo_tip": "Photograph products on a bold plain background in bright light, and add a lifestyle shot in a bathroom setting.",
+    "mobbin": "https://mobbin.com/screens/f410c284-e2c5-4a24-933a-f0ae3680a221"
+  }
+]

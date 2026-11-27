@@ -1,0 +1,60 @@
+{
+  "trade_code": "agriculture_1.agricultural_services.soil_testing",
+  "trade_name": "Soil testing",
+  "sector": "agriculture_1",
+  "sector_name": "Agriculture, Farming, Forestry & Agribusiness",
+  "industry": "Agricultural Services",
+  "pack": "diagnostic_lab",
+  "sequences": [
+    {
+      "position": 1,
+      "name": "Initial pitch - Soil testing",
+      "kind": "email",
+      "wait_days": 0,
+      "subject": "Maximize Your Soil testing Operations with our solution",
+      "body": "Hi {{first_name}},\n\nI hope this email finds you well. I noticed you're in the Soil testing business, and I wanted to reach out about how our solution can help streamline your operations.\n\nMany {{industry_name}} operations struggle with yield optimization, weather-dependent outcomes, and managing seasonal workforce demands.\n\nOur our solution solution is specifically designed to help Soil testing businesses like yours:\n- Increase operational efficiency by up to 35%\n- Reduce administrative burden and costs\n- Scale faster without hiring more overhead\n\nWould you be open to a brief 15-minute call next week to explore how this could work for your Soil testing operations?\n\nLooking forward to connecting!\nBest regards,\n{{sender}}"
+    },
+    {
+      "position": 2,
+      "name": "3-day reminder - Soil testing",
+      "kind": "wait",
+      "wait_days": 3
+    },
+    {
+      "position": 3,
+      "name": "3-day follow-up - Soil testing",
+      "kind": "email",
+      "wait_days": 0,
+      "subject": "RE: Soil testing efficiency gains - Quick follow-up",
+      "body": "Hi {{first_name}},\n\nI wanted to follow up on my previous email. I know you're busy running Soil testing operations, so I'll keep this brief.\n\nThe reason I reached out is that we've seen Soil testing businesses reduce their operational costs by an average of 25% using our solution.\n\nIf you're open to exploring how this could apply to your Soil testing business, I'm happy to find a time that works for you.\n\nWould Tuesday or Wednesday next week work better for a quick 15-minute conversation?\n\nBest,\n{{sender}}"
+    },
+    {
+      "position": 4,
+      "name": "7-day reminder - Soil testing",
+      "kind": "wait",
+      "wait_days": 4
+    },
+    {
+      "position": 5,
+      "name": "7-day escalation - Soil testing",
+      "kind": "email",
+      "wait_days": 0,
+      "subject": "Last chance - Soil testing growth opportunity",
+      "body": "Hi {{first_name}},\n\nI haven't heard back from you, and I wanted to make sure this didn't get lost in your inbox.\n\nI've been helping Soil testing businesses like yours optimize their operations using our solution. The results have been impressive:\n\n✓ Faster decision-making\n✓ Better resource allocation\n✓ Increased profitability\n\nWould you like me to send you a 2-minute video showing exactly how our solution works for Soil testing businesses? No pressure to respond if this isn't a fit right now.\n\nBest regards,\n{{sender}}"
+    },
+    {
+      "position": 6,
+      "name": "14-day reminder - Soil testing",
+      "kind": "wait",
+      "wait_days": 7
+    },
+    {
+      "position": 7,
+      "name": "14-day final notice - Soil testing",
+      "kind": "email",
+      "wait_days": 0,
+      "subject": "We're closing this opportunity - Soil testing program",
+      "body": "Hi {{first_name}},\n\nThis is my last attempt to reach you. We've been working with Soil testing businesses to implement our solution with great results.\n\nIf you'd like to learn more about how we can help your Soil testing business, please reply within the next 48 hours, and I'll prioritize getting you scheduled.\n\nIf not, I'll remove you from our follow-up list.\n\nThe choice is yours.\n\nBest,\n{{sender}}"
+    }
+  ]
+}

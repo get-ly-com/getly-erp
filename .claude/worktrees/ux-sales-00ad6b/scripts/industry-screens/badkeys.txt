@@ -1,0 +1,1 @@
+(^|_)(no|number|num|id|code|year|temp|temperature|ph|pct|percent|rate|score|angle|reading|cfu|grade|age|speed|pressure|ratio|level|index|rating|db|dba|c|f|kw|voltage|lux|ppm|ppb|mm|nps|bmi|duration|lead_time|latitude|longitude|version|month|week|day|size|weight_g|density|moisture|brix|ec)$|_per_|tooth|_no_|serial

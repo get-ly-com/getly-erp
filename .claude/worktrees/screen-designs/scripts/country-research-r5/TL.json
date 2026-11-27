@@ -1,0 +1,116 @@
+{
+ "country": "TL",
+ "taxes": [
+  {
+   "code": "ST",
+   "kind": "sales_tax",
+   "name": "Sales tax on imported goods (no VAT in force)",
+   "rates": [
+    {
+     "from": null,
+     "rate": 2.5,
+     "category": "standard"
+    }
+   ],
+   "filing_frequency": null,
+   "reverse_charge_b2b": null,
+   "registration_threshold": null
+  },
+  {
+   "code": "SVT",
+   "kind": "sales_tax",
+   "name": "Services tax (hotel, restaurant/bar, telecom services)",
+   "rates": [
+    {
+     "from": null,
+     "rate": 5,
+     "category": "standard"
+    }
+   ],
+   "filing_frequency": "monthly, by 15th of following month",
+   "reverse_charge_b2b": null,
+   "registration_threshold": 500
+  }
+ ],
+ "corporate_tax": {
+  "rate": 10,
+  "note": "10% CIT, branch and capital gains. Monthly instalments 0.5% of turnover if turnover > USD 1m, else quarterly 0.5%. Return due end of 3rd month after year end.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "Wage income tax (residents): 0% on first USD 500/month, 10% above. Non-residents flat 10%. Other income: 0% to USD 6,000/year, 10% above. Employer withholds and remits monthly by the 15th.",
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "Social security contribution (on contributory incidence basis; declaration by 10th of following month)",
+    "employee_pct": 4,
+    "employer_pct": 6
+   }
+  ]
+ },
+ "withholding": [
+  {
+   "service": "Dividends to non-residents",
+   "rate": 10,
+   "note": "0% to residents"
+  },
+  {
+   "service": "Interest to non-residents",
+   "rate": 10,
+   "note": "0% to residents"
+  },
+  {
+   "service": "Royalties",
+   "rate": 10,
+   "note": "Residents and non-residents"
+  },
+  {
+   "service": "Technical service fees to non-residents",
+   "rate": 10,
+   "note": "0% to residents"
+  },
+  {
+   "service": "Construction or building activities",
+   "rate": 2,
+   "note": "Residents and non-residents"
+  },
+  {
+   "service": "Construction consulting services",
+   "rate": 4,
+   "note": ""
+  },
+  {
+   "service": "Air or sea transport services",
+   "rate": 2.64,
+   "note": ""
+  },
+  {
+   "service": "Mining or mining support services",
+   "rate": 4.5,
+   "note": ""
+  },
+  {
+   "service": "Rental of land and buildings",
+   "rate": 10,
+   "note": ""
+  },
+  {
+   "service": "Other Timor-Leste source payments to non-residents without PE",
+   "rate": 10,
+   "note": ""
+  }
+ ],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-timorlestehighlights-2026.pdf (Deloitte Timor-Leste Highlights 2026, updated Feb 2026: no VAT (planned Jan 2027), 2.5% sales tax on imports, 5% services tax over USD 500/month, CIT 10%, WIT bands, SS 6% employer/4% employee, WHT, calendar tax year; read 2026-11-21)"
+ ],
+ "verify_notes": "All prior gaps closed from Deloitte 2026 (secondary; ATTL site not opened). VAT planned for January 2027 - revisit then. Services tax threshold is USD 500 monthly turnover (stored as 500, USD). No e-invoicing mandate mentioned; mandate 'none' means none found.",
+ "confidence": "high"
+}

@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "country": "JM",
+  "name": "Jamaica",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "JMD",
+    "languages": [
+      "en"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1,234.56",
+    "fiscal_year_start": "04-01",
+    "week_start": "monday",
+    "timezone": "America/Jamaica"
+  },
+  "gaap": {
+    "framework": "IFRS",
+    "ifrs_status": "required",
+    "local_book_needed": false
+  },
+  "coa": [
+    {
+      "code": "1010",
+      "name": "Cash and bank balances",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "1100",
+      "name": "Trade receivables",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "1150",
+      "name": "Other receivables and prepayments",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1160",
+      "name": "GCT input tax recoverable",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "1300",
+      "name": "Inventory",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "1500",
+      "name": "Property, plant and equipment",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "1590",
+      "name": "Accumulated depreciation",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "1600",
+      "name": "Intangible assets",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "2010",
+      "name": "Trade payables",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "2100",
+      "name": "Accrued liabilities",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "2160",
+      "name": "Payroll payable",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "2170",
+      "name": "Statutory deductions payable (NIS, NHT, EDC, HEART)",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "2200",
+      "name": "GCT output tax payable",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "2400",
+      "name": "Income tax payable",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "2500",
+      "name": "Bank overdraft and short-term loans",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "2550",
+      "name": "Other current liabilities",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "2600",
+      "name": "Long-term loans",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "2700",
+      "name": "Provision for gratuity and severance",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "3100",
+      "name": "Share capital",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "3200",
+      "name": "Retained earnings and reserves",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "4000",
+      "name": "Sales revenue",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "4100",
+      "name": "Other income and interest income",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "5000",
+      "name": "Cost of sales",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "6000",
+      "name": "Operating expenses",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "6100",
+      "name": "Salaries and wages",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "6200",
+      "name": "Rent and utilities",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "7100",
+      "name": "Foreign exchange gains and losses",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "7200",
+      "name": "Finance costs",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "8000",
+      "name": "Income tax expense",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "GCT",
+      "name": "General Consumption Tax",
+      "kind": "gst",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 15,
+          "from": "2016-04-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "2016-04-01"
+        },
+        {
+          "category": "exempt",
+          "rate": 0,
+          "from": "2016-04-01"
+        }
+      ],
+      "registration_threshold": 10000000,
+      "filing_frequency": "monthly",
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "Interest and dividends (resident)",
+      "rate": null,
+      "note": "Verify current rates with TAJ"
+    },
+    {
+      "service": "Professional and management fees",
+      "rate": null,
+      "note": "Verify; contractor withholding regime"
+    },
+    {
+      "service": "Non-resident payments",
+      "rate": null,
+      "note": "Verify"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 25,
+    "threshold": null,
+    "note": "Standard rate for companies; verify any changes or sector-specific rates"
+  },
+  "einvoicing": {
+    "mandate": "none",
+    "system": null,
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [
+    "seller TRN",
+    "buyer TRN for B2B where applicable",
+    "GCT amount shown separately",
+    "invoice date",
+    "sequential invoice number"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "NIS (National Insurance Scheme)",
+        "employee_pct": null,
+        "employer_pct": null
+      },
+      {
+        "name": "NHT (National Housing Trust)",
+        "employee_pct": null,
+        "employer_pct": null
+      },
+      {
+        "name": "Education Tax (EDC)",
+        "employee_pct": null,
+        "employer_pct": null
+      },
+      {
+        "name": "HEART/NTA levy",
+        "employee_pct": null,
+        "employer_pct": null
+      }
+    ],
+    "end_of_service": null,
+    "income_tax": null
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-08-06",
+      "name": "Independence Day"
+    },
+    {
+      "date": "2027-10-18",
+      "name": "Emancipation Day"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Day"
+    },
+    {
+      "date": "2027-12-28",
+      "name": "Boxing Day (observed)"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [],
+    "iban": false
+  },
+  "sources": [
+    "https://www.taj.gov.jm",
+    "https://www.jamaicatax.gov.jm",
+    "https://www.moj.gov.jm/public-holidays"
+  ],
+  "verify_notes": [
+    "GCT standard rate 15% (since 2016-04-01) and corporate tax 25% need confirming against current TAJ guidance; GCT zero/exempt lists not enumerated.",
+    "GCT registration threshold JMD 10M is from memory; verify current figure and reverse-charge treatment (set to null).",
+    "Payroll statutory rates (NIS, NHT, EDC, HEART) left null; verify current employee/employer percentages and wage ceilings.",
+    "Withholding rates left null; verify with TAJ.",
+    "e-invoicing: no mandate confirmed as of 2026-11-10; marked none, but verify.",
+    "Bank payment file formats and IBAN usage not confirmed; left empty/false.",
+    "Holidays: Boxing Day 2027 falls on Saturday 26 Dec so observed Tuesday 28 Dec is an assumption; Emancipation/Independence Day dates are fixed but verify gazette. Lunar holidays (Good Friday, Easter Monday, Labour Day-fixed May 23 not included) omitted."
+  ]
+}

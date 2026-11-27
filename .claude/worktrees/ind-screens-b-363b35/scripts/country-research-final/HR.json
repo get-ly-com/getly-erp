@@ -1,0 +1,72 @@
+{
+  "country": "Croatia",
+  "country_code": "HR",
+  "tax_data": {
+    "vat": {
+      "rate_standard": "25%",
+      "rate_reduced": "13% and 5%",
+      "confidence": "high",
+      "source": "PwC Worldwide Tax Summaries; EU VAT Directive alignment"
+    },
+    "cit": {
+      "rate_standard": "18%",
+      "rate_small_business": "10% (for companies with revenue EUR 1M or less)",
+      "confidence": "high",
+      "source": "PwC Worldwide Tax Summaries"
+    },
+    "payroll_tax": {
+      "employer_contributions": "Established but specific rates not found",
+      "notes": "Employers must contribute to pension and health insurance. Exact rates require verification from Croatian tax authority",
+      "confidence": "low",
+      "source": "Not confirmed in authoritative sources reviewed"
+    },
+    "withholding_tax": {
+      "non_resident_corporations": {
+        "dividends": "10%",
+        "interest": "15%",
+        "royalties": "15%"
+      },
+      "resident_corporations": {
+        "dividends": "0%",
+        "interest": "0%",
+        "royalties": "0%"
+      },
+      "individuals": {
+        "dividends": "12%",
+        "interest": "12%",
+        "royalties": "Up to 24%"
+      },
+      "confidence": "high",
+      "source": "PwC Worldwide Tax Summaries"
+    },
+    "e_invoicing": {
+      "required": "Mandatory e-filing for CIT since 1 January 2025",
+      "e_receipt_system": "Launched 1 July 2025",
+      "confidence": "high",
+      "source": "CMS Law, VAT Update"
+    },
+    "threshold": {
+      "vat_exemption_small_business": "EUR 60,000 annual turnover",
+      "vat_exemption_increased_from": "EUR 40,000 (effective 1 January 2025)",
+      "vat_quarterly_filing_cutoff": "EUR 110,000 prior-year supplies",
+      "confidence": "high",
+      "source": "Fonoa, Taxually, PwC"
+    },
+    "reverse_charge": {
+      "scope": "VAT grouping rules changed 19 November 2025",
+      "change": "Only Irish-established entities can be VAT group members; intra-entity services now subject to reverse charge",
+      "applicable_transactions": "Intra-entity services within VAT groups",
+      "confidence": "medium",
+      "notes": "This Croatian data reflects EU-wide reverse charge framework. Specific Croatian reverse charge details require verification from Porezna uprava"
+    },
+    "filing_frequency": {
+      "cit_return": "Within 4 months of year-end",
+      "cit_advance_payments": "Monthly instalments due by month-end",
+      "vat_filing": "Monthly (default) or Quarterly (if prior-year supplies below EUR 110,000)",
+      "confidence": "high",
+      "source": "PwC Worldwide Tax Summaries; Lookuptax (verified Oct 2026)"
+    }
+  },
+  "last_updated": "2026-11-16",
+  "research_notes": "Croatia is an EU member. CIT is 18% standard, 10% for small businesses. VAT is 25% standard with 13% and 5% reduced rates. VAT threshold increased to EUR 60,000 from EUR 40,000 effective 1 Jan 2025. Quarterly VAT filing available if prior-year supplies below EUR 110,000. Mandatory e-filing for CIT since 1 Jan 2025. Reverse charge applies to certain intra-entity VAT group transactions."
+}

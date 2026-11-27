@@ -1,0 +1,3 @@
+﻿export default function FinancingOffers({offers}: any) {
+  return <div>{offers.map((o:any)=><div key={o.id} style={{padding:'1rem', background:'#f0f9ff', border:'1px solid #bfdbfe', borderRadius:'0.75rem', marginBottom:'1rem'}}><div style={{fontWeight:'600', marginBottom:'0.5rem'}}>Finance this PO at {o.rate}%</div><div style={{fontSize:'0.875rem', color:'#1e40af', marginBottom:'0.75rem'}}>Amount: \, Term: {o.term}d</div><button style={{padding:'0.5rem 1rem', background:'#3b82f6', color:'white', border:'none', borderRadius:'0.375rem', cursor:'pointer', fontWeight:'600'}}>Accept Offer</button></div>)}</div>;
+}

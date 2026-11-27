@@ -1,0 +1,31 @@
+.brief { border-left: 3px solid var(--link); }
+.headline { font-size: 1.05rem; font-weight: 600; margin: 0; color: var(--text); }
+.points { margin: var(--s-4) 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.points li { font-size: var(--text-sm); color: var(--text-2); }
+.points strong { color: var(--text); margin-right: 6px; }
+
+.agents { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--s-4); }
+.agent { display: flex; flex-direction: column; gap: 10px; }
+.agentHead { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.agentHead h3 { margin: 0; font-size: 1rem; }
+.duty { margin: 0; font-size: var(--text-sm); color: var(--text-2); }
+.rule { margin: 0; font-size: var(--text-xs); color: var(--muted); }
+.numbers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: var(--sunken); border-radius: var(--r-md); padding: 8px; }
+.numbers div { display: flex; flex-direction: column; }
+.numbers b { font-size: 1rem; color: var(--text); }
+.numbers span { font-size: var(--text-xs); color: var(--muted); }
+.last { font-size: var(--text-xs); color: var(--muted); }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
+.details { font-size: var(--text-xs); color: var(--muted); }
+.details summary { cursor: pointer; }
+.details code { font-size: var(--text-xs); }
+
+.items { display: grid; gap: 10px; }
+.item { display: flex; flex-direction: column; gap: 6px; border: 1px solid var(--border); border-radius: var(--r-md); padding: 12px; background: var(--surface); }
+.itemHead { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.itemHead strong { color: var(--text); }
+.body { margin: 0; font-size: var(--text-sm); color: var(--text-2); white-space: pre-wrap; }
+.evidence { margin: 0; padding-left: 18px; font-size: var(--text-xs); color: var(--muted); }
+.filters { display: flex; gap: 6px; flex-wrap: wrap; }
+.filters button[aria-pressed='true'] { background: var(--accent-soft); }
+.note { font-size: var(--text-xs); color: var(--muted); }

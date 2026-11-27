@@ -1,0 +1,75 @@
+{
+ "country": "SO",
+ "taxes": [
+  {
+   "code": "ST",
+   "kind": "sales_tax",
+   "name": "Sales Tax (no VAT)",
+   "rates": [
+    {
+     "from": null,
+     "rate": 5,
+     "category": "standard"
+    }
+   ],
+   "filing_frequency": null,
+   "reverse_charge_b2b": false,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": 15,
+  "note": "Income Tax Act 2025 (in force 11 May 2025): resident corporations USD 150 flat if sales < USD 10,000; 1.5% of turnover if sales USD 10,000-50,000; 15% of taxable profit if sales > USD 50,000. Non-residents 18% flat. Minimum tax on 5% of income if in loss.",
+  "threshold": 50000
+ },
+ "payroll": {
+  "income_tax": "PAYE (ITA 2025) monthly: USD 0-100 0%; 100-500 6%; 500-1,500 12%; above 1,500 18%. Non-residents 18% flat; residents under 18 20% flat.",
+  "end_of_service": null,
+  "social_security": []
+ },
+ "withholding": [
+  {
+   "service": "Dividends to resident individuals",
+   "rate": 5,
+   "note": "final tax; ITA 2025"
+  },
+  {
+   "service": "Service fees",
+   "rate": 10,
+   "note": "ITA 2025 First Schedule"
+  },
+  {
+   "service": "Royalties",
+   "rate": 15,
+   "note": "table layout garbled; order-based reading"
+  },
+  {
+   "service": "Returns on debt claims (Murabaha profit)",
+   "rate": 10,
+   "note": "table layout garbled; order-based reading"
+  },
+  {
+   "service": "Rental income, immovable",
+   "rate": 5,
+   "note": ""
+  },
+  {
+   "service": "Insurance premiums",
+   "rate": 5,
+   "note": ""
+  }
+ ],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": "none",
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://mof.gov.so/sites/default/files/Publications/Somalia%20Income%20Tax%20Manual_English%20Version.pdf (official MoF Income Tax Manual Nov 2025: corporate 15%/1.5%/USD150, non-resident 18%, PIT bands, WHT; read 2026-11-21)"
+ ],
+ "verify_notes": "Corporate, PIT and WHT from official Nov 2025 manual (WHT table PDF layout garbled; dividend 5% and service 10% clear, royalty 15% and debt 10% inferred from column order). Sales tax 5% NOT confirmed this round (vatcalc 403); kept from earlier round. No social security scheme confirmed either way. Tax year assumed calendar.",
+ "confidence": "low"
+}

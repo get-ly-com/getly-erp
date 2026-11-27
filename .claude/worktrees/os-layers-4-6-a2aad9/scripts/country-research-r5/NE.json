@@ -1,0 +1,53 @@
+{
+ "country": "NE",
+ "taxes": [
+  {
+   "code": "TVA",
+   "kind": "vat",
+   "name": "Taxe sur la valeur ajoutee",
+   "rates": [
+    {
+     "from": null,
+     "rate": 19,
+     "category": "standard"
+    }
+   ],
+   "filing_frequency": null,
+   "reverse_charge_b2b": null,
+   "registration_threshold": null
+  }
+ ],
+ "corporate_tax": {
+  "rate": 30,
+  "note": "30% standard (aggregator); minimum flat tax 1% of turnover reported. New Code general des impots (Ordonnance 2025-22 of 14 Jul 2025) in force 1 Jan 2026 reportedly raised the minimum tax and capped head-office/technical fees deduction at 10% of the fees within 0.5% of turnover (art. 28).",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "IUTS withheld by employer; scale under new 2026 CGI not confirmed.",
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "CNSS: pensions 6.25%/5.25%, family 8.40%, AT/MP 1.75%, ANPE 1%; ceiling FCFA 500,000/month",
+    "employee_pct": 5.25,
+    "employer_pct": 17.4
+   }
+  ]
+ },
+ "withholding": [],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": null,
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://www.imf.org/-/media/files/publications/selected-issues-papers/2025/english/sipea2025040.pdf.md (IMF 2025 Selected Issues, Niger: standard VAT rate 19%; read 2026-11-21)",
+  "https://www.cleiss.fr/docs/cotisations/niger.html (CLEISS: CNSS rates at 1 Jan 2024, employer 17.40%, employee 5.25%, ceiling 500,000 FCFA; read 2026-11-21)",
+  "https://taxatlas.io/country/niger/corporate-tax (aggregator: CIT 30%, minimum flat tax 1%; read 2026-11-21)",
+  "https://cms.law/fr/fra/legal-updates/lois-de-finances-2026-en-afrique-de-l-ouest-et-centrale (CMS: new CGI Ordonnance 2025-22 in force 1 Jan 2026, art. 28 fee cap, minimum tax and IRVM changes without figures; read 2026-11-21)"
+ ],
+ "verify_notes": "VAT 19% confirmed by IMF 2025 paper (rate predates new CGI; not re-checked against Ordonnance 2025-22). CNSS from CLEISS dated 1 Jan 2024 (no newer schedule). CIT 30% aggregator only - the new CGI (in force 1 Jan 2026) text could not be found, and its IS rate, minimum tax, IRVM and IUTS changes are unconfirmed. KPMG notes Ordinance 2025-3 (Nov 2025) solidarity-fund levies on imports/exports/investment income, rates not stated. E-invoicing unknown.",
+ "confidence": "medium"
+}

@@ -1,0 +1,282 @@
+{
+  "schema_version": 1,
+  "country": "KM",
+  "name": "Comoros",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "KMF",
+    "languages": [
+      "fr",
+      "ar",
+      "en"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1 234,56",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "Indian/Comoro"
+  },
+  "gaap": {
+    "framework": "SYSCOA (OHADA-based local GAAP)",
+    "ifrs_status": null,
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "512",
+      "name": "Banques (bank accounts)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "571",
+      "name": "Caisse (cash on hand)",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "411",
+      "name": "Clients (trade receivables)",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "4096",
+      "name": "Fournisseurs débiteurs (other receivables)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "445",
+      "name": "Etat - TVA récupérable (input VAT)",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "311",
+      "name": "Marchandises (merchandise inventory)",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "211",
+      "name": "Immobilisations incorporelles (intangible assets)",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "213",
+      "name": "Immobilisations corporelles (tangible assets)",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "281",
+      "name": "Amortissements (accumulated depreciation)",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "401",
+      "name": "Fournisseurs (trade payables)",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "428",
+      "name": "Personnel - charges à payer (accrued payroll)",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "431",
+      "name": "Sécurité sociale (social security payable)",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "4457",
+      "name": "Etat - TVA collectée (output VAT)",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "444",
+      "name": "Etat - impôt sur les bénéfices (income tax payable)",
+      "type": "liability",
+      "ifrs_code": "2400"
+    },
+    {
+      "code": "519",
+      "name": "Concours bancaires (short-term bank loans)",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "168",
+      "name": "Emprunts (long-term loans)",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "153",
+      "name": "Provisions pour indemnités de fin de service",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "101",
+      "name": "Capital social (share capital)",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "106",
+      "name": "Réserves (reserves)",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "118",
+      "name": "Report à nouveau (retained earnings)",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "701",
+      "name": "Ventes de marchandises (sales of goods)",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "706",
+      "name": "Prestations de services (service revenue)",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "771",
+      "name": "Produits financiers (interest and other financial income)",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "601",
+      "name": "Achats de marchandises (cost of goods purchased)",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "604",
+      "name": "Achats de matières et fournitures",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "641",
+      "name": "Rémunérations du personnel (salaries)",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "622",
+      "name": "Locations et charges locatives (rent)",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "605",
+      "name": "Eau, électricité, gaz (utilities)",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "618",
+      "name": "Services extérieurs (other operating expenses)",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "671",
+      "name": "Intérêts des emprunts (interest expense)",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "676",
+      "name": "Différences de change (FX losses and gains)",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "891",
+      "name": "Impôt sur les bénéfices (income tax expense)",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "TVA",
+      "name": "Taxe sur la valeur ajoutée (VAT)",
+      "kind": "vat",
+      "rates": [],
+      "registration_threshold": null,
+      "reverse_charge_b2b": null,
+      "filing_frequency": null
+    }
+  ],
+  "withholding": [],
+  "corporate_tax": {
+    "rate": null,
+    "threshold": null,
+    "note": "Not verified. Comoros corporate income tax (IS) rate and regime unknown from this session; to confirm with DGI."
+  },
+  "einvoicing": {
+    "mandate": "unknown",
+    "system": null,
+    "from": null,
+    "format": null,
+    "aggregator_supported": null
+  },
+  "invoice_requirements": [],
+  "payroll": {
+    "social_security": [],
+    "end_of_service": null,
+    "income_tax": null
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2027-07-06",
+      "name": "Independence Day"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Day"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [],
+    "iban": null
+  },
+  "sources": [
+    "https://www.impots.km",
+    "https://www.comores-droit.com"
+  ],
+  "verify_notes": [
+    "VAT: Comoros standard rate and whether a national VAT applies were not confirmed; rates left empty. Verify current rate with DGI before use.",
+    "Corporate income tax rate and thresholds unknown; left null.",
+    "Withholding, payroll social security (CNSS), end-of-service and income tax rules unknown; left null/empty.",
+    "E-invoicing mandate status unknown; set to unknown.",
+    "Holidays: only fixed-date entries listed (1 Jan, 6 Jul, 25 Dec). Lunar Islamic holidays (Eid al-Fitr, Eid al-Adha, Mawlid, etc.) omitted as dates are not fixed; verify 2027 dates. Other national holidays not confirmed.",
+    "GAAP: Comoros uses SYSCOA/OHADA-style chart; IFRS status unknown, set null. Confirm local statutory book requirements.",
+    "COA codes are indicative SYSCOA-style accounts; verify against the official plan comptable before use.",
+    "Banking: payment file formats and IBAN usage unknown; left empty/null. Currency KMF assumed from ISO 4217 standard."
+  ]
+}

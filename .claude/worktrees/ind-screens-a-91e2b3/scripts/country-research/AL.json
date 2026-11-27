@@ -1,0 +1,98 @@
+{
+ "country": "AL",
+ "taxes": [
+  {
+   "code": "TVSH",
+   "kind": "vat",
+   "name": "Tatimi mbi Vleren e Shtuar",
+   "rates": [
+    {
+     "from": null,
+     "rate": 20,
+     "category": "standard"
+    },
+    {
+     "from": null,
+     "rate": 10,
+     "category": "reduced"
+    },
+    {
+     "from": null,
+     "rate": 6,
+     "category": "reduced"
+    },
+    {
+     "from": null,
+     "rate": 0,
+     "category": "zero"
+    }
+   ],
+   "filing_frequency": "monthly",
+   "reverse_charge_b2b": null,
+   "registration_threshold": {
+    "amount": 10000000,
+    "currency": "ALL"
+   }
+  }
+ ],
+ "corporate_tax": {
+  "rate": 15,
+  "note": "15% standard; 5% for agricultural co-operatives and certified agro-tourism through 2029 (software 5% ended 2025). Local income taxes ALL 20,000-550,000.",
+  "threshold": null
+ },
+ "payroll": {
+  "income_tax": "PIT on employment income (from 1 Jan 2025): 13% up to ALL 2,040,000 annual tax base; 23% above. Employer withholds.",
+  "end_of_service": null,
+  "social_security": [
+   {
+    "name": "Social insurance (capped at maximum insurable salary)",
+    "employee_pct": 9.5,
+    "employer_pct": 15
+   },
+   {
+    "name": "Health insurance (no cap)",
+    "employee_pct": 1.7,
+    "employer_pct": 1.7
+   }
+  ]
+ },
+ "withholding": [
+  {
+   "service": "Dividends",
+   "rate": 8,
+   "note": "non-treaty"
+  },
+  {
+   "service": "Interest",
+   "rate": 15,
+   "note": "gross, non-treaty"
+  },
+  {
+   "service": "Royalties",
+   "rate": 15,
+   "note": "gross, non-treaty"
+  },
+  {
+   "service": "Technical/management/installation/supervisory services, board fees",
+   "rate": 15,
+   "note": "non-residents, non-treaty"
+  }
+ ],
+ "einvoicing": {
+  "system": null,
+  "format": null,
+  "mandate": null,
+  "from": null,
+  "aggregator_supported": null
+ },
+ "fiscal_year_start": "01-01",
+ "sources": [
+  "https://taxsummaries.pwc.com/albania/corporate/other-taxes (VAT, threshold, monthly filing, employer SS; reviewed 22 Jul 2026, read 2026-11-18)",
+  "https://taxsummaries.pwc.com/albania/corporate/taxes-on-corporate-income (CIT 15%; read 2026-11-18)",
+  "https://taxsummaries.pwc.com/albania/individual/other-taxes (SS 9.5%+1.7% employee, 15%+1.7% employer; reviewed 22 Jul 2026; checked 2026-11-18)",
+  "https://taxsummaries.pwc.com/albania/individual/taxes-on-personal-income (PIT 13%/23%; reviewed 22 Jul 2026; checked 2026-11-18)",
+  "https://taxsummaries.pwc.com/albania/corporate/withholding-taxes (WHT 8/15/15/15; checked 2026-11-18)"
+ ],
+ "verify_notes": "2nd pass 2026-11-18: VAT, CIT, PIT, SS and WHT confirmed from PwC pages opened. Still open: e-invoicing (fiscalisation) details not read; reverse charge not confirmed; monthly PIT table garbled on source.",
+ "confidence": "high"
+}

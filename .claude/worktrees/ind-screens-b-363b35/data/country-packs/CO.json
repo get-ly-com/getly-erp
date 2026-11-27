@@ -1,0 +1,342 @@
+{
+  "schema_version": 1,
+  "country": "CO",
+  "name": "Colombia",
+  "status": "starter",
+  "verified_by": null,
+  "generated_at": "2026-11-10",
+  "locale": {
+    "currency": "COP",
+    "languages": [
+      "es"
+    ],
+    "date_format": "DD/MM/YYYY",
+    "number_format": "1.234.567,89",
+    "fiscal_year_start": "01-01",
+    "week_start": "monday",
+    "timezone": "America/Bogota"
+  },
+  "gaap": {
+    "framework": "IFRS_SME",
+    "ifrs_status": "required",
+    "local_book_needed": true
+  },
+  "coa": [
+    {
+      "code": "110505",
+      "name": "Caja general",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "111005",
+      "name": "Bancos moneda nacional",
+      "type": "asset",
+      "ifrs_code": "1000"
+    },
+    {
+      "code": "130505",
+      "name": "Clientes nacionales",
+      "type": "asset",
+      "ifrs_code": "1200"
+    },
+    {
+      "code": "135515",
+      "name": "Anticipo de impuestos y retenciones a favor",
+      "type": "asset",
+      "ifrs_code": "1250"
+    },
+    {
+      "code": "140505",
+      "name": "Inventario mercancias no fabricadas",
+      "type": "asset",
+      "ifrs_code": "1400"
+    },
+    {
+      "code": "150405",
+      "name": "Maquinaria y equipo",
+      "type": "asset",
+      "ifrs_code": "1500"
+    },
+    {
+      "code": "159205",
+      "name": "Depreciacion acumulada propiedades planta y equipo",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "160505",
+      "name": "Amortizacion acumulada intangibles",
+      "type": "asset",
+      "ifrs_code": "1800"
+    },
+    {
+      "code": "220505",
+      "name": "Proveedores nacionales",
+      "type": "liability",
+      "ifrs_code": "2000"
+    },
+    {
+      "code": "233595",
+      "name": "Costos y gastos por pagar",
+      "type": "liability",
+      "ifrs_code": "2100"
+    },
+    {
+      "code": "238305",
+      "name": "Obligaciones laborales (nomina por pagar)",
+      "type": "liability",
+      "ifrs_code": "2160"
+    },
+    {
+      "code": "237005",
+      "name": "Aportes de seguridad social por pagar",
+      "type": "liability",
+      "ifrs_code": "2170"
+    },
+    {
+      "code": "240805",
+      "name": "IVA por pagar (IVA generado)",
+      "type": "liability",
+      "ifrs_code": "2200"
+    },
+    {
+      "code": "240505",
+      "name": "Retencion en la fuente por pagar",
+      "type": "liability",
+      "ifrs_code": "2550"
+    },
+    {
+      "code": "211005",
+      "name": "Obligaciones financieras corto plazo",
+      "type": "liability",
+      "ifrs_code": "2500"
+    },
+    {
+      "code": "220005",
+      "name": "Obligaciones financieras largo plazo",
+      "type": "liability",
+      "ifrs_code": "2600"
+    },
+    {
+      "code": "270505",
+      "name": "Cesantias consolidadas",
+      "type": "liability",
+      "ifrs_code": "2700"
+    },
+    {
+      "code": "311505",
+      "name": "Capital suscrito y pagado",
+      "type": "equity",
+      "ifrs_code": "3100"
+    },
+    {
+      "code": "337005",
+      "name": "Utilidades acumuladas y reservas",
+      "type": "equity",
+      "ifrs_code": "3200"
+    },
+    {
+      "code": "413505",
+      "name": "Ingresos operacionales venta de bienes",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "421005",
+      "name": "Ingresos financieros intereses",
+      "type": "revenue",
+      "ifrs_code": "4000"
+    },
+    {
+      "code": "610505",
+      "name": "Costo de ventas mercancias",
+      "type": "expense",
+      "ifrs_code": "5000"
+    },
+    {
+      "code": "510506",
+      "name": "Sueldos",
+      "type": "expense",
+      "ifrs_code": "6100"
+    },
+    {
+      "code": "510530",
+      "name": "Arrendamientos",
+      "type": "expense",
+      "ifrs_code": "6200"
+    },
+    {
+      "code": "521005",
+      "name": "Gastos administrativos y generales",
+      "type": "expense",
+      "ifrs_code": "6000"
+    },
+    {
+      "code": "530505",
+      "name": "Gastos financieros intereses",
+      "type": "expense",
+      "ifrs_code": "7200"
+    },
+    {
+      "code": "530520",
+      "name": "Diferencia en cambio perdida",
+      "type": "expense",
+      "ifrs_code": "7100"
+    },
+    {
+      "code": "540505",
+      "name": "Impuesto de renta corriente",
+      "type": "expense",
+      "ifrs_code": "8000"
+    }
+  ],
+  "taxes": [
+    {
+      "code": "IVA",
+      "name": "Impuesto sobre las ventas (IVA)",
+      "kind": "vat",
+      "rates": [
+        {
+          "category": "standard",
+          "rate": 19,
+          "from": "2017-01-01"
+        },
+        {
+          "category": "reduced",
+          "rate": 5,
+          "from": "2017-01-01"
+        },
+        {
+          "category": "zero",
+          "rate": 0,
+          "from": "2017-01-01"
+        },
+        {
+          "category": "exempt",
+          "rate": null,
+          "from": null
+        }
+      ],
+      "registration_threshold": null,
+      "filing_frequency": null,
+      "reverse_charge_b2b": null
+    }
+  ],
+  "withholding": [
+    {
+      "service": "Retencion en la fuente - servicios generales",
+      "rate": null,
+      "note": "Varies by concept and threshold; verify UVT-based rules"
+    },
+    {
+      "service": "Retencion en la fuente - honorarios",
+      "rate": null,
+      "note": "Varies by concept and threshold"
+    },
+    {
+      "service": "Retencion en la fuente - compras",
+      "rate": null,
+      "note": "Varies by concept and threshold"
+    }
+  ],
+  "corporate_tax": {
+    "rate": 35,
+    "threshold": null,
+    "note": "General corporate income tax rate; verify surcharges and special regimes"
+  },
+  "einvoicing": {
+    "mandate": "live",
+    "system": "DIAN factura electronica",
+    "format": "UBL 2.1 (DIAN XML)",
+    "from": null,
+    "aggregator_supported": true
+  },
+  "invoice_requirements": [
+    "NIT seller",
+    "NIT or ID buyer",
+    "invoice number with DIAN resolution range",
+    "issue date",
+    "description of goods/services",
+    "tax amount per line",
+    "CUFE electronic validation code"
+  ],
+  "payroll": {
+    "social_security": [
+      {
+        "name": "Salud",
+        "employer_pct": 8.5,
+        "employee_pct": 4
+      },
+      {
+        "name": "Pension",
+        "employer_pct": 12,
+        "employee_pct": 4
+      },
+      {
+        "name": "ARL",
+        "employer_pct": 0.522,
+        "employee_pct": 0
+      },
+      {
+        "name": "Caja de compensacion familiar",
+        "employer_pct": 4,
+        "employee_pct": 0
+      },
+      {
+        "name": "ICBF",
+        "employer_pct": 3,
+        "employee_pct": 0
+      },
+      {
+        "name": "SENA",
+        "employer_pct": 2,
+        "employee_pct": 0
+      }
+    ],
+    "end_of_service": "Cesantias: one month salary per year of service (paid by Feb 14 to fund); interest on cesantias 12% annual; prima de servicios two installments per year; vacations 15 working days per year",
+    "income_tax": "Retencion en la fuente on salaries per UVT table"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "Ano Nuevo"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "Dia del Trabajo"
+    },
+    {
+      "date": "2027-07-20",
+      "name": "Dia de la Independencia"
+    },
+    {
+      "date": "2027-08-07",
+      "name": "Batalla de Boyaca"
+    },
+    {
+      "date": "2027-12-08",
+      "name": "Inmaculada Concepcion"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Navidad"
+    }
+  ],
+  "banking": {
+    "payment_file_formats": [
+      "PSE",
+      "Bancolombia multicash",
+      "SWIFT MT103"
+    ],
+    "iban": false
+  },
+  "sources": [
+    "https://www.dian.gov.co",
+    "https://www.suin-juriscol.gov.co",
+    "https://www.minhacienda.gov.co"
+  ],
+  "verify_notes": [
+    "x"
+  ]
+}
