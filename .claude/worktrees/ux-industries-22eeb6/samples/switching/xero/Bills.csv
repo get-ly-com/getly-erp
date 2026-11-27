@@ -1,3 +1,0 @@
-*ContactName,EmailAddress,*InvoiceNumber,Reference,*InvoiceDate,*DueDate,Total,InvoiceAmountPaid,InvoiceAmountDue,*Description,*Quantity,*UnitAmount,*AccountCode,*TaxType,Currency,Status
-PC Complete,,PC-881,,5 Oct 2026,4 Nov 2026,800.00,0.00,800.00,Laptop repair,1,800.00,429,20% (VAT on Expenses),GBP,AUTHORISED
-City Landlords,,RENT-OCT,,1 Oct 2026,15 Oct 2026,900.00,500.00,400.00,October rent,1,900.00,469,20% (VAT on Expenses),GBP,AUTHORISED

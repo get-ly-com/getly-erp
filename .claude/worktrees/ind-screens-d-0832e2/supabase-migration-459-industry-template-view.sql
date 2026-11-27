@@ -1,2 +1,0 @@
--- 459: core.industry_template(code) feeds /saas/industries/<code>, one screen per industry and sub-industry.
--- Applied live via MCP; see the function in the database for the full body (template + pack + siblings).

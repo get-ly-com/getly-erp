@@ -1,3 +1,0 @@
-.field { color: var(--danger); font-size: var(--text-sm); }
-.block { display: block; margin: var(--s-2) 0 0; }
-.field:empty { display: none; }

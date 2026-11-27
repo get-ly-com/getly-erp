@@ -1,7 +1,0 @@
-<?xml version='1.0' encoding='utf-8'?>
-<resources>
-    <string name="app_name">Get-ly</string>
-    <string name="title_activity_main">Get-ly</string>
-    <string name="package_name">com.getly.app</string>
-    <string name="custom_url_scheme">com.getly.app</string>
-</resources>

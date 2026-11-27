@@ -1,2 +1,0 @@
--- 462: balance {count: true, label} = number of records per customer/item (for screens whose numbers are
---   measurements, scores or IDs that must not be added up). Applied live via MCP; body as in 460 plus the count case.

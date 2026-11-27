@@ -1,7 +1,0 @@
--- 188: food-app orders that arrive through a sales channel are already invoiced and paid into
--- Marketplace Clearing. Applied live as 188_food_app_no_double_billing. It patches:
---  * commerce.delivery_action: send_to_kitchen links the ticket's items to the channel's sale and
---    labels the bill "(paid in app)"; done closes that bill.
---  * commerce.pay_tab: refuses payment on a bill that belongs to an app-billed order.
---  * Back-fills tickets already in the kitchen.
--- See the applied migration in Supabase for the exact patch text (pg_get_functiondef + replace).

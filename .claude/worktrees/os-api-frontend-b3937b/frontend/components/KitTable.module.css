@@ -1,9 +1,0 @@
-/* Shared by the simple tables in ResKit, ToolKit and IndustryTools. Theme tokens only. */
-.bar { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); align-items: center; margin-bottom: var(--s-3); }
-.bar input[type='search'] { flex: 1 1 220px; min-width: 0; }
-.count { color: var(--muted); font-variant-numeric: tabular-nums; }
-.table td, .table th { font-variant-numeric: tabular-nums; }
-@media (max-width: 640px) {
-  .hidePhone { display: none; }
-  .bar input, .bar button { min-height: 44px; }
-}

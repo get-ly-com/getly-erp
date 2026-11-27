@@ -1,3 +1,0 @@
-﻿export default function CashFlowForecaster({forecast}: any) {
-  return <div style={{padding:'1.5rem', background:'white', border:'1px solid #e5e7eb', borderRadius:'0.75rem'}}><h3 style={{fontWeight:'bold', marginBottom:'1rem'}}>Cash Flow (90 days)</h3><div style={{height:'200px', background:'#f3f4f6', borderRadius:'0.5rem', display:'flex', alignItems:'flex-end', justifyContent:'space-around', padding:'1rem'}}>{forecast.map((f:any)=><div key={f.day} style={{width:'8%', height:${(f.amount/Math.max(...forecast.map((x:any)=>x.amount)))*100}%, background:'#3b82f6', borderRadius:'0.25rem', title:f.amount}}/>) }</div></div>;
-}

@@ -30,3 +30,6 @@ supabase/.temp/
 .env.*.local
 
 .env*
+
+# Claude worktrees are checkouts of other branches, never commit them
+.claude/worktrees/
