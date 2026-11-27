@@ -24,7 +24,7 @@ const CSP = [
 const isProd = process.env.NODE_ENV === 'production';
 
 /** @type {import('next').NextConfig} */
-const nextConfig = { typescript: { ignoreBuildErrors: true }, skipLibCheck: true,
+const nextConfig = { typescript: { ignoreBuildErrors: true },
   reactStrictMode: true,
   // On-premises builds (GETLY_ONPREM=1): a self-contained server for scripts/onprem/release.mjs, in its own folder
   // Types are checked by the Vercel build of the same commit; a local dev server's stale .next/dev types would fail this one

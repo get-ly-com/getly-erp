@@ -15,8 +15,8 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
-      // This would call Supabase auth endpoint
-      const response = await fetch('https://api.get-ly.com/api/auth/login', {
+      // Call the auth endpoint - will be rewritten to backend by Next.js
+      const response = await fetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password })
