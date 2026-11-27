@@ -1,8 +1,4 @@
-try {
-  require('dotenv').config();
-} catch (e) {
-  console.log('Note: dotenv not available, using environment variables directly');
-}
+require('dotenv').config();
 const express = require('express');
 const httpProxy = require('express-http-proxy');
 const cors = require('cors');

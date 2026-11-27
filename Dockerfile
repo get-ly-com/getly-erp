@@ -2,21 +2,20 @@ FROM node:20-alpine
 
 WORKDIR /app
 
-# Copy monorepo structure
-COPY package*.json ./
-COPY backend/package.json ./backend/
-COPY backend/server.js ./backend/
-COPY backend/start.sh ./backend/
+# Nothing is written outside /app at run time, so the app does not run as root (see USER below)
+RUN chown node:node /app
 
-# Install root dependencies
+COPY --chown=node:node package*.json ./
+
 RUN npm ci --only=production
 
-# Install backend dependencies  
-WORKDIR /app/backend
-RUN npm ci --only=production
-
-WORKDIR /app
+COPY --chown=node:node . .
 
 EXPOSE 3000
 
-CMD ["npm", "run", "start", "--prefix", "backend"]
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+  CMD node -e "require('http').get('http://localhost:' + (process.env.PORT || 3000) + '/health', (r) => {if (r.statusCode !== 200) throw new Error(r.statusCode)})" || exit 1
+
+USER node
+
+CMD ["npm", "start"]

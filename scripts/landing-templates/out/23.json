@@ -1,0 +1,3407 @@
+{
+ "government_23.defense_security.aerospace_defense": [
+  {
+   "key": "request_capability_brief",
+   "goal": "Request a capability brief",
+   "title": "Aerospace and defense components built to your drawing and your paperwork",
+   "description": "Precision aerospace and defense parts with full traceability, first article inspection and documentation packs. Send your drawing and get a capability brief.",
+   "thanks": "We will review your drawing, material spec and quantities, then send a capability brief with lead time options and any questions from our engineers [within 2 working days]. If export controls apply, we will tell you what we need from you before quoting.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Flight-ready parts with the paperwork already done",
+     "text": "For programme and supply chain managers sourcing aerospace or defense parts. Send a drawing and get a capability brief, no commitment to order.",
+     "button": "Get my capability brief"
+    },
+    {
+     "type": "text",
+     "heading": "Why sourcing flight parts is slow",
+     "text": "You find a shop that can hold the tolerance, then the first article report comes back incomplete. Or the material certs do not trace back to the mill, and the batch sits in quarantine.\n\nMeanwhile your build schedule slips, and nobody can tell you where your parts are on the shop floor."
+    },
+    {
+     "type": "features",
+     "heading": "What changes when you work with us",
+     "items": [
+      {
+       "title": "Traceability you can audit",
+       "text": "Every part links to its material cert, heat lot, operator and inspection record, ready to send with the shipment."
+      },
+      {
+       "title": "First article reports that pass first time",
+       "text": "Inspection is planned against your drawing balloons before the first chip is cut."
+      },
+      {
+       "title": "Clear view of your order",
+       "text": "You get routing status by operation, so you know when parts leave machining, finishing and inspection."
+      },
+      {
+       "title": "Handling of controlled data",
+       "text": "Drawings are stored with access limited to named staff, in line with [your export control process]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your drawing and spec",
+       "text": "Use the form to tell us the part, material, quantity and target date. Attach files after we reply on a secure channel."
+      },
+      {
+       "title": "Get a capability brief",
+       "text": "Our engineers confirm what we can make, the inspection plan and realistic lead time."
+      },
+      {
+       "title": "Approve and receive parts",
+       "text": "Once you place the order, parts ship with the full documentation pack you asked for."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What other programmes say",
+     "text": "Add 2-3 short quotes from buyers or quality managers, with job title and sector, plus the quality approvals you actually hold, listed exactly as on the certificate.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can you work to our quality clauses?",
+       "text": "Send them with your request. We will confirm which clauses we already meet and flag any we need to discuss before quoting."
+      },
+      {
+       "title": "Do you handle export controlled drawings?",
+       "text": "Tell us the classification up front. We follow [your export control process] and will confirm what we need before you share files."
+      },
+      {
+       "title": "What volumes do you take on?",
+       "text": "We focus on [your typical batch sizes]. If your quantity is outside that, we will say so in our first reply."
+      },
+      {
+       "title": "How long does a capability brief take?",
+       "text": "Usually [within 2 working days] once we have the drawing and material spec."
+      },
+      {
+       "title": "Which materials and processes do you cover?",
+       "text": "[your materials and processes]. Ask if yours is not listed."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask now, decide later",
+     "text": "A capability brief costs you nothing and does not commit you to an order. We reply [within 2 working days].",
+     "button": "Get my capability brief"
+    },
+    {
+     "type": "form",
+     "heading": "Get a capability brief for your part",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my capability brief",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "government_23.defense_security.border_security": [
+  {
+   "key": "book_site_assessment",
+   "goal": "Book a site assessment",
+   "title": "Border and checkpoint security assessment for ports, crossings and perimeters",
+   "description": "Assessment of screening lanes, perimeter detection and checkpoint flow for border sites. Book a site assessment and get a written findings report.",
+   "thanks": "We will contact you [within 2 working days] to agree a date, the areas in scope and site access rules. After the visit you receive a written report with findings and options, ranked by priority.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Faster crossings without gaps in your perimeter",
+     "text": "For border agencies, port operators and contractors running checkpoints. Book a site assessment and get a written report you can take to budget holders.",
+     "button": "Book my assessment"
+    },
+    {
+     "type": "text",
+     "heading": "Where border sites lose time and control",
+     "text": "Queues build at screening lanes while detection kit sits idle on the perimeter. Alerts come from several systems, and nobody sees them on one screen.\n\nWhen something goes wrong, piecing together who crossed, when and through which lane takes days."
+    },
+    {
+     "type": "features",
+     "heading": "What the assessment covers",
+     "items": [
+      {
+       "title": "Lane flow mapped hour by hour",
+       "text": "We observe peak and quiet periods and show where vehicles and people wait, and why."
+      },
+      {
+       "title": "Perimeter blind spots found",
+       "text": "Fences, cameras and sensors are checked against the ground, including night and weather conditions."
+      },
+      {
+       "title": "One view of alerts",
+       "text": "We show how detections, gate events and lane logs can feed one incident record."
+      },
+      {
+       "title": "Options sized to your budget",
+       "text": "Each finding comes with small, medium and larger steps, so you can phase the work."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book the assessment",
+       "text": "Send the form with the site type and what worries you most."
+      },
+      {
+       "title": "We visit the site",
+       "text": "Our team walks lanes, perimeter and control room with your staff, following your access rules."
+      },
+      {
+       "title": "You get a written report",
+       "text": "Findings, priorities and options, ready for your planning cycle."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Work for other border sites",
+     "text": "Add a short description of 1-2 past assessments you are allowed to mention, with the site type and region only, and any clearances your staff actually hold.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do your staff hold the clearances we need?",
+       "text": "Tell us the level required. We will confirm which team members hold [your clearance levels] before any visit."
+      },
+      {
+       "title": "How long does the visit take?",
+       "text": "Usually [number of days] on site, depending on the number of lanes and perimeter length."
+      },
+      {
+       "title": "Do you sell equipment as well?",
+       "text": "[your position on equipment supply]. The report stays neutral on brands either way."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on site size and travel. We confirm a fixed fee in writing before you commit."
+      },
+      {
+       "title": "Which regions do you cover?",
+       "text": "[your service area]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "No commitment until you approve the scope",
+     "text": "We agree scope and fee in writing before anything happens. Expect a reply [within 2 working days].",
+     "button": "Book my assessment"
+    },
+    {
+     "type": "form",
+     "heading": "Book a border site assessment",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my assessment",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "government_23.defense_security.defense_manufacturing": [
+  {
+   "key": "request_quote",
+   "goal": "Request a manufacturing quote",
+   "title": "Defense manufacturing to drawing, with controlled build and full inspection records",
+   "description": "Contract manufacturing for defense primes and suppliers: machined parts, assemblies and builds to print with traceable records. Send your package for a quote.",
+   "thanks": "We will review your technical package and reply [within 3 working days] with a quote, lead time and any questions on spec, materials or inspection. Nothing is booked until you sign a purchase order.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Build to print, delivered on your schedule",
+     "text": "For defense primes and tier suppliers who need a reliable build partner. Send your package and get a quote with lead time, no obligation.",
+     "button": "Get my quote"
+    },
+    {
+     "type": "text",
+     "heading": "What goes wrong with build partners",
+     "text": "Quotes arrive late, then the lead time quietly doubles once the order lands. Concessions pile up because a revision change never reached the shop floor.\n\nYou spend your week chasing updates instead of planning your own build."
+    },
+    {
+     "type": "features",
+     "heading": "Why buyers choose us",
+     "items": [
+      {
+       "title": "Revision control on the shop floor",
+       "text": "Operators work from the released revision only, and superseded drawings are pulled the moment a change lands."
+      },
+      {
+       "title": "Lead times you can plan on",
+       "text": "Capacity is checked against our live schedule before we quote, not after."
+      },
+      {
+       "title": "Complete build records",
+       "text": "Serial numbers, material certs and inspection results are tied to each unit."
+      },
+      {
+       "title": "Clear change requests",
+       "text": "Any deviation comes to you as a written request before work continues."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your package",
+       "text": "Tell us the parts, quantities and dates using the form."
+      },
+      {
+       "title": "Get your quote",
+       "text": "We confirm price, lead time and inspection plan in writing."
+      },
+      {
+       "title": "Receive your build",
+       "text": "Parts arrive with the records your contract asks for."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Proof that buyers look for",
+     "text": "Add 2-3 quotes from supply chain managers, with job title and sector, and the quality approvals you actually hold, named exactly as certified.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can you take a small first batch?",
+       "text": "Yes, if it fits our process. Many buyers start with [your typical trial quantity] to check us."
+      },
+      {
+       "title": "How do you protect our drawings?",
+       "text": "Access is limited to named staff and stored per [your data handling process]."
+      },
+      {
+       "title": "What are your lead times?",
+       "text": "They depend on material and capacity. We confirm them in the quote, based on our live schedule."
+      },
+      {
+       "title": "Can you source the material?",
+       "text": "We can buy to your spec from [your approved suppliers] or work with free-issue material."
+      },
+      {
+       "title": "What if a part fails inspection?",
+       "text": "We tell you right away and agree the fix with you before shipping."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A quote is free and binding on nothing",
+     "text": "Send the package now and decide once you see price and lead time. We reply [within 3 working days].",
+     "button": "Get my quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a quote for your build",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "government_23.defense_security.defense_procurement": [
+  {
+   "key": "book_bid_review",
+   "goal": "Book a bid review",
+   "title": "Defense procurement support: tender reviews, compliance checks and bid preparation",
+   "description": "Help for suppliers bidding on defense contracts. Book a bid review and get a clear read on compliance gaps and submission risks.",
+   "thanks": "We will contact you [within 1 working day] to confirm the tender, deadline and what you want reviewed. You then receive a written review listing compliance gaps and points to fix before submission.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Submit defense bids that pass the compliance check",
+     "text": "For suppliers and smaller firms bidding on defense contracts. Book a review of your bid before the deadline, no obligation to continue.",
+     "button": "Book my bid review"
+    },
+    {
+     "type": "text",
+     "heading": "Why good suppliers lose defense tenders",
+     "text": "The tender pack runs to hundreds of pages, and one missed mandatory clause can disqualify the whole bid. Pricing schedules must follow exact formats.\n\nYou learn what went wrong only after the award, if you are told at all."
+    },
+    {
+     "type": "features",
+     "heading": "What the review gives you",
+     "items": [
+      {
+       "title": "Every mandatory requirement checked",
+       "text": "We build a compliance matrix against the tender and mark each answer as met, partial or missing."
+      },
+      {
+       "title": "Pricing schedule checked for format",
+       "text": "We confirm your figures sit in the right fields and add up as the buyer expects."
+      },
+      {
+       "title": "Clear fix list before the deadline",
+       "text": "You get a ranked list of changes, so your team works on what matters most."
+      },
+      {
+       "title": "Confidential handling",
+       "text": "Your bid stays with named reviewers and is deleted after [your retention period]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book the review",
+       "text": "Send the form with the tender reference and deadline."
+      },
+      {
+       "title": "We review your draft",
+       "text": "Our reviewers go through the bid against the tender documents."
+      },
+      {
+       "title": "You fix and submit",
+       "text": "Use the written review to tighten your bid before it goes in."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Bid support others relied on",
+     "text": "Add 2-3 quotes from suppliers you helped, with company type and contract area, if they agree to be named.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How close to the deadline can we come to you?",
+       "text": "Ideally [number of days] before. Tell us your date and we will say honestly if it is enough time."
+      },
+      {
+       "title": "Do you write bids or just review them?",
+       "text": "[your services]. The review is the usual first step."
+      },
+      {
+       "title": "Can you guarantee we win?",
+       "text": "No one can. We help you avoid avoidable mistakes and present your offer clearly."
+      },
+      {
+       "title": "What does a review cost?",
+       "text": "It depends on tender size. We confirm the fee in writing before we start."
+      },
+      {
+       "title": "Do you sign a confidentiality agreement?",
+       "text": "Yes, we can sign yours or use ours before you share anything."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Find out where your bid stands",
+     "text": "A first call costs nothing. We reply [within 1 working day] so you keep time before the deadline.",
+     "button": "Book my bid review"
+    },
+    {
+     "type": "form",
+     "heading": "Book a review of your defense bid",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my bid review",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "government_23.defense_security.defense_technology": [
+  {
+   "key": "book_demo",
+   "goal": "Book a technical demo",
+   "title": "Defense technology demo: see the system working on your use case",
+   "description": "Technical demonstrations of our defense technology for programme teams and integrators. Book a demo tailored to your operational need.",
+   "thanks": "We will reply [within 2 working days] to agree a date, attendees and the scenario you want to see. Classified details are discussed only through the channel your organisation specifies.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "See it work on your mission scenario",
+     "text": "For programme teams, integrators and evaluators. Book a demo built around your use case, with our engineers in the room.",
+     "button": "Book my demo"
+    },
+    {
+     "type": "text",
+     "heading": "Why technology evaluations stall",
+     "text": "Vendor demos show a polished scenario that looks nothing like your field conditions. Integration questions get answered with slides.\n\nMonths pass before you learn whether the system will talk to what you already run."
+    },
+    {
+     "type": "features",
+     "heading": "What you get from the demo",
+     "items": [
+      {
+       "title": "Your scenario, not ours",
+       "text": "Tell us the conditions you care about and we set up the demo around them."
+      },
+      {
+       "title": "Engineers answering, not sales",
+       "text": "The people who build the system run the session and take the hard questions."
+      },
+      {
+       "title": "Integration questions answered on the day",
+       "text": "We show the interfaces and data formats the system supports, with documentation."
+      },
+      {
+       "title": "A written follow-up",
+       "text": "You receive notes on what was shown, open questions and next steps for a trial."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request the demo",
+       "text": "Send the form with your use case and preferred dates."
+      },
+      {
+       "title": "We prepare your scenario",
+       "text": "Our engineers set up the demo and confirm the agenda with you."
+      },
+      {
+       "title": "Evaluate with your team",
+       "text": "Watch the system run, ask questions and decide if a trial makes sense."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Evaluations so far",
+     "text": "Add a short summary of trials or programmes you are allowed to mention, with sector only, and any approvals you actually hold, named exactly.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can the demo run at our site?",
+       "text": "[your on-site demo options]. Remote and on-site sessions are both open to discuss."
+      },
+      {
+       "title": "Is the system export controlled?",
+       "text": "Tell us your country and end use. We will confirm what applies under [your export control process]."
+      },
+      {
+       "title": "How long is a demo?",
+       "text": "Usually [length], plus time for questions."
+      },
+      {
+       "title": "What does a trial look like?",
+       "text": "We agree scope, duration and success criteria with you in writing."
+      },
+      {
+       "title": "Can it integrate with our current systems?",
+       "text": "Tell us what you run and we will show the supported interfaces."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A demo commits you to nothing",
+     "text": "See the system first, then decide. We reply [within 2 working days].",
+     "button": "Book my demo"
+    },
+    {
+     "type": "form",
+     "heading": "Book a demo on your use case",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my demo",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "government_23.defense_security.intelligence_services": [
+  {
+   "key": "request_briefing",
+   "goal": "Request a confidential briefing",
+   "title": "Intelligence analysis support: open source research, risk reporting and analyst training",
+   "description": "Open source intelligence, threat reporting and analyst training for agencies and corporate security teams. Request a confidential briefing on your requirement.",
+   "thanks": "A cleared member of our team will contact you [within 1 working day] through the channel you choose to agree the scope of a briefing. We do not ask for sensitive detail by email.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Clear, sourced answers to the questions that keep you up",
+     "text": "For agencies and corporate security teams who need reliable open source analysis. Request a confidential briefing, with no commitment to a contract.",
+     "button": "Request my briefing"
+    },
+    {
+     "type": "text",
+     "heading": "Why intelligence work falls behind",
+     "text": "Your analysts are buried in feeds and alerts, and the reports that reach decision makers are late or vague. Sources are not always recorded, so findings are hard to defend.\n\nHiring and training analysts takes longer than the threats wait."
+    },
+    {
+     "type": "features",
+     "heading": "How we support your team",
+     "items": [
+      {
+       "title": "Every finding sourced",
+       "text": "Reports list where each piece of information came from and how confident we are in it."
+      },
+      {
+       "title": "Reporting on your cycle",
+       "text": "Daily, weekly or on-demand reporting, matched to how your decision makers work."
+      },
+      {
+       "title": "Analyst training that sticks",
+       "text": "Exercises built on realistic scenarios from your sector, not generic case studies."
+      },
+      {
+       "title": "Strict handling rules",
+       "text": "Requests and reports are kept to named staff under [your information handling policy]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send a short request",
+       "text": "Use the form to tell us your organisation and the general area. Keep details for the call."
+      },
+      {
+       "title": "Confidential briefing",
+       "text": "We discuss your requirement on a secure channel and agree scope."
+      },
+      {
+       "title": "Start receiving reporting",
+       "text": "You get sourced reports or training on the schedule agreed."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Who trusts our work",
+     "text": "Add 1-2 short quotes from clients who agree to be named by sector only, and the vetting levels your staff actually hold.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do you only use open sources?",
+       "text": "We work with [your source types] and always within the law of [your jurisdiction]."
+      },
+      {
+       "title": "Who will see our request?",
+       "text": "Only named staff with [your clearance levels]. We confirm names before work starts."
+      },
+      {
+       "title": "Can you work to our deadline?",
+       "text": "Tell us the date. We will say honestly what is possible in that time."
+      },
+      {
+       "title": "How is pricing set?",
+       "text": "By scope and reporting frequency. We confirm it in writing before work starts."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A briefing is confidential and free",
+     "text": "Nothing is shared and nothing is agreed until you approve scope. Reply [within 1 working day].",
+     "button": "Request my briefing"
+    },
+    {
+     "type": "form",
+     "heading": "Request a confidential briefing",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company"
+     ],
+     "button": "Request my briefing",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "government_23.defense_security.military_administration": [
+  {
+   "key": "book_demo",
+   "goal": "Book a records system demo",
+   "title": "Personnel, training and readiness records for military units in one place",
+   "description": "Software and support for military administration: personnel records, training, leave and readiness reporting. Book a demo for your unit or command.",
+   "thanks": "We will contact you [within 2 working days] to arrange a demo with your administration team. Bring your current reports and we will show how they would look in the system.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Readiness reports in minutes, not days of spreadsheets",
+     "text": "For unit administrators and command staff who manage personnel and training records. Book a demo using your own report formats.",
+     "button": "Book my demo"
+    },
+    {
+     "type": "text",
+     "heading": "Where unit admin time goes",
+     "text": "Personnel data lives in several spreadsheets, and nobody trusts which one is current. Training expiry dates are missed until someone is not cleared to deploy.\n\nEvery readiness return means days of copying and checking by hand."
+    },
+    {
+     "type": "features",
+     "heading": "What your admin staff get",
+     "items": [
+      {
+       "title": "One record per service member",
+       "text": "Postings, qualifications, medicals and leave in a single record with change history."
+      },
+      {
+       "title": "Expiry warnings ahead of time",
+       "text": "Training and qualification renewals flag weeks before they lapse."
+      },
+      {
+       "title": "Readiness returns from live data",
+       "text": "Reports draw on current records, in the format your command requires."
+      },
+      {
+       "title": "Access by role",
+       "text": "Clerks, commanders and medical staff see only what their role allows."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book the demo",
+       "text": "Send the form with your unit type and current tools."
+      },
+      {
+       "title": "See it with your formats",
+       "text": "We show the system using sample data shaped like your returns."
+      },
+      {
+       "title": "Plan a pilot",
+       "text": "Agree a pilot with one unit before any wider decision."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Units already using it",
+     "text": "Add 1-2 short quotes from administrators who can be named by role, and the security accreditation the system actually holds.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can it be hosted on our network?",
+       "text": "[your hosting options]. We discuss your security requirements before any setup."
+      },
+      {
+       "title": "Can we import existing records?",
+       "text": "Yes, from spreadsheets and [supported systems]. We check data quality with you first."
+      },
+      {
+       "title": "How long does a pilot take?",
+       "text": "Usually [pilot length] for one unit."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on the number of personnel and hosting. We quote in writing after the demo."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See it before you decide anything",
+     "text": "A demo is free and does not commit your unit. We reply [within 2 working days].",
+     "button": "Book my demo"
+    },
+    {
+     "type": "form",
+     "heading": "Book a demo for your unit",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my demo",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "government_23.defense_security.military_logistics": [
+  {
+   "key": "request_quote",
+   "goal": "Request a logistics quote",
+   "title": "Military logistics: secure transport, storage and supply for defense consignments",
+   "description": "Movement and storage of defense equipment and supplies, with tracked custody from depot to destination. Request a quote for your consignment.",
+   "thanks": "We will review your consignment details and reply [within 1 working day] with a quote, route options and the documents we need from you. Sensitive cargo details are confirmed by phone, not email.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Your consignment delivered, with custody proven at every handover",
+     "text": "For defense logistics officers, contractors and suppliers moving equipment or supplies. Request a quote with route options, no obligation.",
+     "button": "Get my quote"
+    },
+    {
+     "type": "text",
+     "heading": "What goes wrong in defense logistics",
+     "text": "Handovers between carriers leave gaps in the custody record. Paperwork for controlled goods is wrong or late, and the load waits at the gate.\n\nWhen you ask where a consignment is, you get an estimate instead of an answer."
+    },
+    {
+     "type": "features",
+     "heading": "What you get with us",
+     "items": [
+      {
+       "title": "Chain of custody signed at every step",
+       "text": "Each handover is signed and timed, so the record holds up to audit."
+      },
+      {
+       "title": "Documents prepared before loading",
+       "text": "Movement and customs papers for controlled goods are checked against [your regulations] before dispatch."
+      },
+      {
+       "title": "Live position on request",
+       "text": "You can see where your consignment is and when it is expected."
+      },
+      {
+       "title": "Secure storage between moves",
+       "text": "Goods are held in [your storage facilities] with access logging."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the consignment details",
+       "text": "Use the form for origin, destination, type of goods and dates."
+      },
+      {
+       "title": "Get route and price",
+       "text": "We confirm the route, timing, security level and price in writing."
+      },
+      {
+       "title": "Track to delivery",
+       "text": "Follow custody records until the consignee signs."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Moves we have handled",
+     "text": "Add 2-3 quotes from logistics officers or contractors, named by role, and the security approvals your company actually holds.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do you carry controlled or dangerous goods?",
+       "text": "[your permitted cargo types]. Tell us the classification and we will confirm."
+      },
+      {
+       "title": "Which routes do you cover?",
+       "text": "[your service area and routes]."
+      },
+      {
+       "title": "How fast can you move at short notice?",
+       "text": "It depends on cargo and route. Tell us the deadline and we will say what is realistic."
+      },
+      {
+       "title": "What happens if a load is delayed?",
+       "text": "You are told right away, with the reason and a new time."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask for a quote with no commitment",
+     "text": "You only book once you accept the route and price. We reply [within 1 working day].",
+     "button": "Get my quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a quote for your consignment",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "government_23.defense_security.national_security": [
+  {
+   "key": "book_consultation",
+   "goal": "Book a security consultation",
+   "title": "National security consulting: threat assessment, resilience planning and exercises",
+   "description": "Risk assessment, resilience planning and crisis exercises for government bodies and critical national infrastructure operators. Book a consultation.",
+   "thanks": "We will contact you [within 2 working days] to agree a consultation date and who should attend. After the session you get a short written note of the priorities we discussed.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Know your biggest risks and how you would respond",
+     "text": "For government bodies and operators of critical national infrastructure. Book a consultation to review your threat picture and response plans.",
+     "button": "Book my consultation"
+    },
+    {
+     "type": "text",
+     "heading": "Why resilience plans fail on the day",
+     "text": "Plans sit in a folder and were last tested years ago. Different teams hold different pictures of the threat, and nobody owns the gaps between them.\n\nWhen a real incident comes, people find out their role in the moment."
+    },
+    {
+     "type": "features",
+     "heading": "What we help you do",
+     "items": [
+      {
+       "title": "A shared threat picture",
+       "text": "We bring your teams together around one assessment of the risks that matter."
+      },
+      {
+       "title": "Plans people can actually follow",
+       "text": "Response plans rewritten as clear roles, triggers and first actions."
+      },
+      {
+       "title": "Exercises that test the gaps",
+       "text": "Tabletop and live exercises built around the scenarios you are most exposed to."
+      },
+      {
+       "title": "A clear action list",
+       "text": "After each exercise, you get owners and dates for every gap found."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book the consultation",
+       "text": "Send the form with your organisation type and main concern."
+      },
+      {
+       "title": "Talk through your risks",
+       "text": "We meet your team, on site or securely online, to review where you stand."
+      },
+      {
+       "title": "Agree the next step",
+       "text": "Choose an assessment, plan review or exercise, with scope and fee in writing."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Organisations we have supported",
+     "text": "Add short quotes from clients who agree to be named by sector, and the clearances your consultants actually hold.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do your consultants hold security clearance?",
+       "text": "We confirm [your clearance levels] for each consultant before any sensitive discussion."
+      },
+      {
+       "title": "Can you work with several agencies at once?",
+       "text": "Yes. Many exercises bring together [the bodies you usually work with]."
+      },
+      {
+       "title": "How long does an exercise take to prepare?",
+       "text": "Usually [preparation time], depending on scale."
+      },
+      {
+       "title": "How is the work priced?",
+       "text": "By scope. We confirm the fee in writing before you commit."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A first consultation commits you to nothing",
+     "text": "Talk it through, then decide. We reply [within 2 working days].",
+     "button": "Book my consultation"
+    },
+    {
+     "type": "form",
+     "heading": "Book a security consultation",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my consultation",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "government_23.government.central_government": [
+  {
+   "key": "book_discovery_call",
+   "goal": "Book a discovery call",
+   "title": "Delivery support for central government departments: services, systems and change",
+   "description": "Help for ministries and departments to deliver policy into working services, with clear governance and reporting. Book a discovery call.",
+   "thanks": "We will reply [within 2 working days] to set up a discovery call with you and your programme lead. If you are working to a procurement framework, tell us which one so we can check eligibility first.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Turn policy into a service that works for citizens",
+     "text": "For ministry and department programme leads. Book a discovery call about your delivery challenge, with no obligation and no sales pitch.",
+     "button": "Book my discovery call"
+    },
+    {
+     "type": "text",
+     "heading": "Why departmental programmes drift",
+     "text": "Ministers announce a policy, then delivery splits across teams, suppliers and old systems. Reporting to the board shows green until it suddenly shows red.\n\nCitizens meet the gaps first, as long waits and forms that go nowhere."
+    },
+    {
+     "type": "features",
+     "heading": "How we help departments deliver",
+     "items": [
+      {
+       "title": "Plans tied to ministerial commitments",
+       "text": "Each workstream traces back to the policy goal it delivers."
+      },
+      {
+       "title": "Honest status reporting",
+       "text": "Board reports built from delivery data, so risks show early."
+      },
+      {
+       "title": "Services tested with real users",
+       "text": "Prototypes tested with citizens before money goes into build."
+      },
+      {
+       "title": "Procurement-ready",
+       "text": "We can engage through [your frameworks or contract routes]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a discovery call",
+       "text": "Send the form with your department and the programme in question."
+      },
+      {
+       "title": "Talk through the challenge",
+       "text": "We listen, ask questions and share what we have seen work."
+      },
+      {
+       "title": "Get a written proposal",
+       "text": "If it fits, you receive scope, team and fee for approval."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Departments we have worked with",
+     "text": "Add 2-3 short case summaries you are allowed to publish, with department type and outcome described in words, and the frameworks you are actually listed on.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can you work under our procurement rules?",
+       "text": "Tell us the route you use. We will confirm if we are eligible under [your frameworks]."
+      },
+      {
+       "title": "Do your staff have the right vetting?",
+       "text": "We confirm [your vetting levels] per person before work starts."
+      },
+      {
+       "title": "How quickly can a team start?",
+       "text": "Usually [start time] after contract signature."
+      },
+      {
+       "title": "Do you replace our team or work with them?",
+       "text": "We work alongside your staff and hand over skills as we go."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A discovery call costs nothing",
+     "text": "No proposal is sent unless you ask for one. We reply [within 2 working days].",
+     "button": "Book my discovery call"
+    },
+    {
+     "type": "form",
+     "heading": "Book a discovery call for your programme",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my discovery call",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "government_23.government.customs_authorities": [
+  {
+   "key": "request_clearance_quote",
+   "goal": "Request a customs clearance quote",
+   "title": "Customs clearance for importers and exporters: declarations, tariff codes and duty checks",
+   "description": "Customs declarations, tariff classification and duty checks for importers and exporters. Send your shipment details and get a clearance quote.",
+   "thanks": "We will check your shipment details and reply [within 1 working day] with a quote and the documents we need, such as invoice, packing list and origin proof. If goods are already waiting at the port, call us at [your phone] as well.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Goods cleared through customs without the hold-ups",
+     "text": "For importers and exporters who want declarations done right first time. Send your shipment details for a clearance quote, no obligation.",
+     "button": "Get my clearance quote"
+    },
+    {
+     "type": "text",
+     "heading": "Why shipments get stuck at the border",
+     "text": "A wrong tariff code or a missing origin certificate, and your container sits at the port collecting storage charges. Duty bills arrive that nobody expected.\n\nYour forwarder blames the broker, the broker blames the paperwork, and your customer waits."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Tariff codes checked before filing",
+       "text": "Each product is classified and the reasoning recorded, so you can reuse it on the next shipment."
+      },
+      {
+       "title": "Duty and tax shown up front",
+       "text": "You see the expected duty and import tax before the goods arrive."
+      },
+      {
+       "title": "Document check before departure",
+       "text": "We review invoice, packing list and origin papers while the goods are still in transit."
+      },
+      {
+       "title": "Status you can see",
+       "text": "You know when the declaration is lodged, queried and released."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send shipment details",
+       "text": "Use the form for goods, origin, destination and arrival date."
+      },
+      {
+       "title": "Get your quote and document list",
+       "text": "We confirm the fee and exactly which papers we need."
+      },
+      {
+       "title": "Goods released",
+       "text": "We lodge the declaration, handle queries and tell you the moment goods are free."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Importers who use us",
+     "text": "Add 2-3 quotes from importers or exporters with first name, company type and the goods they move, plus your rating on Google.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can you help with goods already held at the port?",
+       "text": "Yes. Call [your phone] and send the form, and we will look at it first."
+      },
+      {
+       "title": "Do you handle regular shipments?",
+       "text": "Yes. Regular importers can set up [your account terms]."
+      },
+      {
+       "title": "Which ports and borders do you cover?",
+       "text": "[your ports and border points]."
+      },
+      {
+       "title": "Can you tell us the duty before we buy?",
+       "text": "We can give an estimate based on the product and origin, and the final figure depends on what customs accepts."
+      },
+      {
+       "title": "What does a clearance cost?",
+       "text": "It depends on the number of lines and the procedure. We quote in writing before we file."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get a quote before your goods arrive",
+     "text": "No obligation, and you know the fee and papers in advance. We reply [within 1 working day].",
+     "button": "Get my clearance quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a customs clearance quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my clearance quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "government_23.government.government_agencies": [
+  {
+   "key": "book_demo",
+   "goal": "Book a case management demo",
+   "title": "Case management for government agencies: applications, decisions and records in one system",
+   "description": "Software and setup support for agencies that handle applications, permits, inspections or benefits casework. Book a demo using your own case types.",
+   "thanks": "We will contact you [within 2 working days] to plan a demo with your team. Send a blank copy of one of your forms or case files and we will build the demo around it.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Every case moving, every decision on record",
+     "text": "For agency managers who run casework, applications or inspections. Book a demo built on your own case types, with no commitment.",
+     "button": "Book my demo"
+    },
+    {
+     "type": "text",
+     "heading": "Where agency casework slows down",
+     "text": "Cases arrive by email, post and phone, and get logged in three places. Staff spend hours finding the last action on a file.\n\nWhen a complaint or audit comes in, rebuilding the history of a decision takes days."
+    },
+    {
+     "type": "features",
+     "heading": "What your team gets",
+     "items": [
+      {
+       "title": "One queue for every channel",
+       "text": "Online, email and paper cases land in one queue with due dates."
+      },
+      {
+       "title": "Decisions recorded with reasons",
+       "text": "Each step logs who did what and why, ready for appeals and audit."
+      },
+      {
+       "title": "Workload you can see",
+       "text": "Managers see backlog and ageing by team and case type."
+      },
+      {
+       "title": "Updates applicants can follow",
+       "text": "Applicants can check status without calling your office."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book the demo",
+       "text": "Send the form with your agency type and main case types."
+      },
+      {
+       "title": "See your cases in it",
+       "text": "We show the system using your forms and steps."
+      },
+      {
+       "title": "Run a pilot",
+       "text": "Try it on one case type before deciding further."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Agencies using the system",
+     "text": "Add 1-2 quotes from agency managers who agree to be named by role, and the security or hosting standards the system actually meets.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can it follow our legal process steps?",
+       "text": "Yes. Steps, deadlines and approvals are set to match [your procedures]."
+      },
+      {
+       "title": "Where is the data hosted?",
+       "text": "[your hosting options]. We go through your data protection needs before setup."
+      },
+      {
+       "title": "Can we move old cases across?",
+       "text": "Yes, from [supported systems] or spreadsheets, after a data check with you."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on users and case volumes. We quote in writing after the demo."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See it with your own forms first",
+     "text": "The demo is free and binds you to nothing. We reply [within 2 working days].",
+     "button": "Book my demo"
+    },
+    {
+     "type": "form",
+     "heading": "Book a demo with your case types",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my demo",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "government_23.government.local_administration": [
+  {
+   "key": "request_permit_help",
+   "goal": "Get help with a permit or licence",
+   "title": "Local permits and licences handled for you: planning, trading and premises applications",
+   "description": "We prepare and follow up local administration applications for businesses and residents: permits, licences and registrations. Tell us what you need.",
+   "thanks": "We will look at your request and reply [within 1 working day] with the documents needed, the likely steps at the local office and our fee. You decide before anything is filed.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Your permit filed right, without queues at the local office",
+     "text": "For businesses and residents who need a local permit, licence or registration. Tell us what you need and get a clear checklist and fee first.",
+     "button": "Get help with my permit"
+    },
+    {
+     "type": "text",
+     "heading": "Why local applications drag on",
+     "text": "The office wants a form you did not know existed, or a document stamped in a different way. Each trip means another week.\n\nNobody tells you where your file is, and the deadline for your opening or move does not wait."
+    },
+    {
+     "type": "features",
+     "heading": "What we do for you",
+     "items": [
+      {
+       "title": "A checklist before you start",
+       "text": "You know every document and fee the local office will ask for."
+      },
+      {
+       "title": "Forms filled and checked",
+       "text": "We prepare the application so it is complete when it is lodged."
+      },
+      {
+       "title": "Follow-up with the office",
+       "text": "We chase progress and answer queries so you do not have to."
+      },
+      {
+       "title": "Clear status updates",
+       "text": "You hear from us at each step, with the next expected date."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Tell us what you need",
+       "text": "Use the form to describe the permit or licence and your location."
+      },
+      {
+       "title": "Get checklist and fee",
+       "text": "We reply with documents needed, steps and our fee."
+      },
+      {
+       "title": "We file and follow up",
+       "text": "We lodge the application and keep you posted until the decision."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "People we have helped",
+     "text": "Add 2-3 quotes from clients with first name and town, the permit they needed, and your rating on Google.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can you guarantee approval?",
+       "text": "No. The decision belongs to the local office. We make sure your application is complete and correct."
+      },
+      {
+       "title": "Which areas do you cover?",
+       "text": "[your area served]."
+      },
+      {
+       "title": "How long will it take?",
+       "text": "It depends on the office and permit type. We tell you the usual time when we reply."
+      },
+      {
+       "title": "What do you charge?",
+       "text": "A fixed fee per application, confirmed before we start. Official fees are separate."
+      },
+      {
+       "title": "What if the office asks for more?",
+       "text": "We tell you right away and help you get it."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask now, decide when you see the fee",
+     "text": "No obligation until you approve. We reply [within 1 working day].",
+     "button": "Get help with my permit"
+    },
+    {
+     "type": "form",
+     "heading": "Tell us which permit you need",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Get help with my permit",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "government_23.government.municipal_government": [
+  {
+   "key": "book_demo",
+   "goal": "Book a demo for your municipality",
+   "title": "Municipal service requests, local fees and council records in one system",
+   "description": "Software for town halls and municipalities: resident requests, local fees, permits and council records. Book a demo for your municipality.",
+   "thanks": "We will contact you [within 2 working days] to set a demo date with your clerk or service manager. Tell us which services cause the most calls and we will start the demo there.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Residents get answers and your staff get their day back",
+     "text": "For town clerks and municipal service managers. Book a demo focused on your busiest resident services, with no obligation.",
+     "button": "Book my demo"
+    },
+    {
+     "type": "text",
+     "heading": "What municipal teams deal with every day",
+     "text": "Residents report potholes and missed bins by phone, email and at the desk, and requests get lost between departments. Fee payments are matched by hand.\n\nCouncil papers and decisions live in folders only one person knows."
+    },
+    {
+     "type": "features",
+     "heading": "What your town hall gets",
+     "items": [
+      {
+       "title": "One place for resident requests",
+       "text": "Reports from phone, web and counter go to the right department with a due date."
+      },
+      {
+       "title": "Local fees tracked",
+       "text": "Permit, market and service fees are billed and matched to payments."
+      },
+      {
+       "title": "Council records you can find",
+       "text": "Agendas, minutes and decisions are stored and searchable."
+      },
+      {
+       "title": "Status updates for residents",
+       "text": "Residents get a reference and can see progress on their request."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book the demo",
+       "text": "Send the form with your municipality size and busiest services."
+      },
+      {
+       "title": "See your services in it",
+       "text": "We demo using requests and fees shaped like yours."
+      },
+      {
+       "title": "Start small",
+       "text": "Begin with one service and add more when your staff are ready."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Towns already using it",
+     "text": "Add 1-2 quotes from clerks or mayors who agree to be named with their town, and the data protection standard the system actually meets.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is it suitable for a small municipality?",
+       "text": "Yes. You can start with [number of users] and a few services."
+      },
+      {
+       "title": "Can residents use it on their phone?",
+       "text": "Yes, request forms work on phones and computers."
+      },
+      {
+       "title": "Where is the data kept?",
+       "text": "[your hosting options], in line with [your data protection rules]."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on population and services used. We quote in writing after the demo."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A demo costs your council nothing",
+     "text": "See it, ask questions, then decide. We reply [within 2 working days].",
+     "button": "Book my demo"
+    },
+    {
+     "type": "form",
+     "heading": "Book a demo for your town hall",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my demo",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "government_23.government.public_authorities": [
+  {
+   "key": "book_compliance_review",
+   "goal": "Book a compliance review",
+   "title": "Public authority governance: procurement, transparency and audit readiness",
+   "description": "Support for public bodies and authorities with procurement rules, information requests and audit readiness. Book a compliance review.",
+   "thanks": "We will reply [within 2 working days] to agree the scope of the review and which records we need to see. You receive a written summary of findings and a prioritised action list.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Ready for the auditor, the board and the public",
+     "text": "For public bodies, boards and authorities that must show their decisions stand up. Book a compliance review with a clear action list at the end.",
+     "button": "Book my review"
+    },
+    {
+     "type": "text",
+     "heading": "Where public bodies get caught out",
+     "text": "A contract was awarded without the right paperwork. An information request goes past its deadline because nobody logged it.\n\nThe audit letter arrives, and the team spends weeks rebuilding records that should already exist."
+    },
+    {
+     "type": "features",
+     "heading": "What the review covers",
+     "items": [
+      {
+       "title": "Procurement files checked",
+       "text": "We sample awards against your procurement rules and show what is missing."
+      },
+      {
+       "title": "Information request handling",
+       "text": "We review how requests are logged, tracked and answered on time."
+      },
+      {
+       "title": "Decision records",
+       "text": "We check that board and officer decisions are recorded with reasons."
+      },
+      {
+       "title": "A plan your team can follow",
+       "text": "Every finding has an owner, a fix and a suggested date."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book the review",
+       "text": "Send the form with your authority type and main concern."
+      },
+      {
+       "title": "We review your records",
+       "text": "Our team samples files, on site or remotely, with your staff."
+      },
+      {
+       "title": "Get findings and actions",
+       "text": "A written summary and a prioritised list to take to your board."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Bodies we have supported",
+     "text": "Add short quotes from clients who agree to be named by role and authority type.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is this an official audit?",
+       "text": "No. It is an independent review to help you prepare. It does not replace your statutory audit."
+      },
+      {
+       "title": "How much staff time does it need?",
+       "text": "Usually [hours] from your team for interviews and file access."
+      },
+      {
+       "title": "Will our records stay confidential?",
+       "text": "Yes. We follow [your confidentiality terms] and sign your agreement if needed."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on scope. We confirm a fixed fee in writing first."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Find gaps before someone else does",
+     "text": "A scoping call costs nothing. We reply [within 2 working days].",
+     "button": "Book my review"
+    },
+    {
+     "type": "form",
+     "heading": "Book a compliance review",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my review",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "government_23.government.regional_government": [
+  {
+   "key": "book_strategy_call",
+   "goal": "Book a strategy call",
+   "title": "Regional development planning and funding bids for regional governments",
+   "description": "Strategy, funding bids and programme delivery for regional governments and development bodies. Book a strategy call about your region's priorities.",
+   "thanks": "We will reply [within 2 working days] to set up a call with you and your programme lead. Share any current regional strategy or funding call you are working on and we will read it first.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Win the funding your region needs and deliver it on time",
+     "text": "For regional governments and development bodies. Book a strategy call about your priorities and funding pipeline, no obligation.",
+     "button": "Book my strategy call"
+    },
+    {
+     "type": "text",
+     "heading": "Why regional programmes stall",
+     "text": "Funding calls open with short deadlines, and bids are written in a rush by stretched teams. Once money is won, reporting to the funder becomes a second job.\n\nProjects across districts compete instead of adding up."
+    },
+    {
+     "type": "features",
+     "heading": "How we help your region",
+     "items": [
+      {
+       "title": "A pipeline of ready projects",
+       "text": "Projects scoped in advance, so you can bid fast when a call opens."
+      },
+      {
+       "title": "Bids that match the funder's criteria",
+       "text": "Each section mapped to what the funder scores."
+      },
+      {
+       "title": "Reporting built in from day one",
+       "text": "Indicators and evidence collected as projects run."
+      },
+      {
+       "title": "Districts working to one plan",
+       "text": "Shared priorities agreed across municipalities in the region."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book the call",
+       "text": "Send the form with your region and current priorities."
+      },
+      {
+       "title": "Review your pipeline",
+       "text": "We discuss your strategy, open calls and gaps."
+      },
+      {
+       "title": "Agree support",
+       "text": "If useful, get a written proposal for bid or delivery support."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Regions we have worked with",
+     "text": "Add 2-3 short case summaries you can publish, with region type and the type of funding involved, described in words.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can you guarantee funding?",
+       "text": "No. Funders decide. We help you submit strong, compliant bids."
+      },
+      {
+       "title": "Which funding sources do you know?",
+       "text": "[the funding programmes you work with]."
+      },
+      {
+       "title": "Do you work on site?",
+       "text": "[your working model]. Most work mixes visits and remote sessions."
+      },
+      {
+       "title": "How is your work priced?",
+       "text": "Fixed fee per bid or per phase, confirmed in writing."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A strategy call costs nothing",
+     "text": "No proposal unless you ask for one. We reply [within 2 working days].",
+     "button": "Book my strategy call"
+    },
+    {
+     "type": "form",
+     "heading": "Book a strategy call for your region",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my strategy call",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "government_23.government.regulatory_authorities": [
+  {
+   "key": "book_licensing_review",
+   "goal": "Book a licensing review",
+   "title": "Regulatory licensing and compliance support for regulated businesses",
+   "description": "Help preparing licence applications, regulator submissions and inspection readiness for regulated businesses. Book a licensing review.",
+   "thanks": "We will reply [within 1 working day] to understand your licence or inspection and agree a review date. You then get a written list of gaps against the regulator's requirements.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Your licence application ready for the regulator's questions",
+     "text": "For firms applying for, renewing or defending a regulatory licence. Book a review of your application or inspection readiness, no obligation.",
+     "button": "Book my review"
+    },
+    {
+     "type": "text",
+     "heading": "Why regulator dealings go badly",
+     "text": "The regulator's guidance is long and changes often, and your application comes back with a list of questions. Inspections land at short notice.\n\nEach round of back and forth delays the licence you need to trade."
+    },
+    {
+     "type": "features",
+     "heading": "What the review gives you",
+     "items": [
+      {
+       "title": "Requirements mapped to your evidence",
+       "text": "Each requirement the regulator sets is matched to a document or process you hold."
+      },
+      {
+       "title": "Gaps found before submission",
+       "text": "You see what is missing while you still have time to fix it."
+      },
+      {
+       "title": "Inspection run-through",
+       "text": "We walk through likely inspection questions with your team."
+      },
+      {
+       "title": "Records kept in order",
+       "text": "A simple register of policies, owners and review dates."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book the review",
+       "text": "Send the form with your sector, regulator and deadline."
+      },
+      {
+       "title": "We review your file",
+       "text": "We go through your application or compliance records."
+      },
+      {
+       "title": "Fix and submit",
+       "text": "Use our written gap list to complete your submission."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Firms we have helped",
+     "text": "Add 2-3 quotes from clients with role and sector, and your advisers' [your qualifications] exactly as held.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can you guarantee the licence?",
+       "text": "No. The regulator decides. We help you submit a complete, clear application."
+      },
+      {
+       "title": "Which regulators do you work with?",
+       "text": "[the regulators and sectors you cover]."
+      },
+      {
+       "title": "Is this legal advice?",
+       "text": "[your position on legal advice]. Where a lawyer is needed, we will say so."
+      },
+      {
+       "title": "What does a review cost?",
+       "text": "Fixed fee per scope, confirmed before we start."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Know your gaps before the regulator does",
+     "text": "A first call is free and binds you to nothing. We reply [within 1 working day].",
+     "button": "Book my review"
+    },
+    {
+     "type": "form",
+     "heading": "Book a licensing review",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my review",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "government_23.government.tax_authorities": [
+  {
+   "key": "book_tax_review",
+   "goal": "Book a tax enquiry review",
+   "title": "Help with tax authority letters, enquiries and audits for small businesses",
+   "description": "Support for small businesses facing a tax authority letter, enquiry or audit. Book a review of your case with a qualified adviser.",
+   "thanks": "We will reply [within 1 working day] to arrange a call. Have the tax authority letter and any deadline to hand. If your deadline is within days, say so in the message and we will look at it first.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A letter from the tax office, handled calmly and on time",
+     "text": "For small business owners who received a tax enquiry, audit notice or penalty. Book a review of your case, with no obligation to continue.",
+     "button": "Book my review"
+    },
+    {
+     "type": "text",
+     "heading": "Why tax letters cause so much stress",
+     "text": "The letter is written in official language and gives a short deadline. You are not sure which records they want, or what you are allowed to say.\n\nAnswering alone risks giving more than asked, or missing what matters."
+    },
+    {
+     "type": "features",
+     "heading": "How we help",
+     "items": [
+      {
+       "title": "Your letter explained in plain words",
+       "text": "We tell you what is being asked and by when."
+      },
+      {
+       "title": "Records gathered in the right form",
+       "text": "We list what to send and help you organise it."
+      },
+      {
+       "title": "Replies written for you",
+       "text": "We prepare responses and, where allowed, deal with the tax office for you."
+      },
+      {
+       "title": "Deadlines tracked",
+       "text": "Every date in your case is logged so nothing slips."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book the review",
+       "text": "Send the form with a short description and your deadline."
+      },
+      {
+       "title": "Talk to an adviser",
+       "text": "We go through the letter and your options on a call."
+      },
+      {
+       "title": "We handle the next steps",
+       "text": "If you go ahead, we prepare and send the replies."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Clients we have helped",
+     "text": "Add 2-3 quotes from business owners with first name and trade, your rating on Google, and your advisers' [your qualifications].",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can you make the penalty go away?",
+       "text": "We cannot promise an outcome. We make sure your side is presented fully and on time."
+      },
+      {
+       "title": "What if the deadline is very close?",
+       "text": "Tell us the date in the form. We will say quickly if we can help in time."
+      },
+      {
+       "title": "Do you only deal with businesses?",
+       "text": "[the clients you serve]."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "We quote a fee for your case after the first review call."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "The first review is free",
+     "text": "You decide after hearing your options. We reply [within 1 working day].",
+     "button": "Book my review"
+    },
+    {
+     "type": "form",
+     "heading": "Book a review of your tax letter",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my review",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "government_23.international_organizations.development_agencies": [
+  {
+   "key": "request_proposal",
+   "goal": "Request a project proposal",
+   "title": "Implementation partner for development agency projects: field delivery and reporting",
+   "description": "Field implementation, monitoring and donor reporting for development agency projects. Request a proposal for your programme or call for tenders.",
+   "thanks": "We will review your terms of reference and reply [within 3 working days] with questions or a short expression of interest. A full technical and financial proposal follows if the fit is right.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Projects delivered in the field and reported the way donors expect",
+     "text": "For development agency programme officers looking for an implementation partner. Share your terms of reference and request a proposal.",
+     "button": "Request my proposal"
+    },
+    {
+     "type": "text",
+     "heading": "Why field delivery falls short",
+     "text": "Partners promise reach on paper, then struggle once teams are on the ground. Indicators are collected late or not at all.\n\nYou end up writing donor reports from fragments, and the next funding round is at risk."
+    },
+    {
+     "type": "features",
+     "heading": "What we bring to your project",
+     "items": [
+      {
+       "title": "Field teams that know the area",
+       "text": "Local staff in [your countries or regions] with community relationships already in place."
+      },
+      {
+       "title": "Monitoring from day one",
+       "text": "Indicators set in the inception phase and collected through the project."
+      },
+      {
+       "title": "Donor-ready reporting",
+       "text": "Narrative and financial reports in the format your agency requires."
+      },
+      {
+       "title": "Clear budget control",
+       "text": "Spending tracked by budget line, so variances show early."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Share your terms of reference",
+       "text": "Use the form with the programme, country and deadline."
+      },
+      {
+       "title": "Receive our response",
+       "text": "We confirm fit, questions and a timeline for a full proposal."
+      },
+      {
+       "title": "Start the project",
+       "text": "On award, we agree an inception plan and begin."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Programmes we have delivered",
+     "text": "Add 2-3 short project summaries you are allowed to publish, with country, donor type and what was delivered, in words.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which countries do you work in?",
+       "text": "[your countries]."
+      },
+      {
+       "title": "Are you registered locally?",
+       "text": "[your registration status]. Tell us the country and we confirm."
+      },
+      {
+       "title": "Can you partner with other firms on a bid?",
+       "text": "Yes, as lead or partner, depending on the call."
+      },
+      {
+       "title": "How do you handle safeguarding?",
+       "text": "We follow [your safeguarding policy] and share it with every proposal."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask for a proposal with no obligation",
+     "text": "We only proceed if the fit is right for both sides. We reply [within 3 working days].",
+     "button": "Request my proposal"
+    },
+    {
+     "type": "form",
+     "heading": "Request a proposal for your programme",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Request my proposal",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "government_23.international_organizations.intergovernmental_organizations": [
+  {
+   "key": "book_capability_call",
+   "goal": "Book a capability call",
+   "title": "Services for intergovernmental organisations: conferences, translation and secretariat support",
+   "description": "Conference logistics, multilingual documentation and secretariat support for intergovernmental meetings. Book a capability call for your next session.",
+   "thanks": "We will reply [within 2 working days] to set up a call with your conference or secretariat officer. Share the meeting dates and languages and we will come prepared.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Member state meetings that run on time in every language",
+     "text": "For secretariats and conference officers at intergovernmental organisations. Book a capability call about your next session, no commitment.",
+     "button": "Book my call"
+    },
+    {
+     "type": "text",
+     "heading": "What makes intergovernmental meetings hard",
+     "text": "Documents must be ready in several official languages before delegations arrive. Last-minute changes to the agenda ripple through every version.\n\nRoom bookings, accreditation and interpretation sit with different suppliers who do not talk to each other."
+    },
+    {
+     "type": "features",
+     "heading": "What we take off your desk",
+     "items": [
+      {
+       "title": "Documents in every language on time",
+       "text": "Translation and formatting of session papers, with version control across languages."
+      },
+      {
+       "title": "Accreditation and delegate lists",
+       "text": "Registration of delegations, badges and seating handled in one place."
+      },
+      {
+       "title": "One contact for logistics",
+       "text": "Venue, interpretation booths and equipment coordinated by one team."
+      },
+      {
+       "title": "Records after the meeting",
+       "text": "Summary records and decisions compiled to your format."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a call",
+       "text": "Send the form with your organisation, meeting dates and languages."
+      },
+      {
+       "title": "Plan the session",
+       "text": "We agree services, timeline and points of contact."
+      },
+      {
+       "title": "Run the meeting",
+       "text": "Our team works with your secretariat before, during and after."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Sessions we have supported",
+     "text": "Add short summaries of meetings you can name, with organisation type and languages handled.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which languages do you cover?",
+       "text": "[your languages]."
+      },
+      {
+       "title": "Can you work under our procurement rules?",
+       "text": "Yes. Tell us the process and we will follow it."
+      },
+      {
+       "title": "Can you handle hybrid meetings?",
+       "text": "[your hybrid meeting options]."
+      },
+      {
+       "title": "How is pricing set?",
+       "text": "By services and meeting size. We quote in writing."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A call commits you to nothing",
+     "text": "Talk through the session, then decide. We reply [within 2 working days].",
+     "button": "Book my call"
+    },
+    {
+     "type": "form",
+     "heading": "Book a capability call for your next meeting",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my call",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "government_23.international_organizations.international_aid_agencies": [
+  {
+   "key": "request_supply_quote",
+   "goal": "Request a relief supply quote",
+   "title": "Humanitarian relief supplies and logistics for aid agencies",
+   "description": "Sourcing, warehousing and delivery of relief items for international aid agencies and NGOs. Request a quote for your emergency or planned response.",
+   "thanks": "We will reply [within 1 working day] with availability, lead times and a quote. For an active emergency, add your phone number and mark it urgent so we call you first.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Relief items on the ground when people need them",
+     "text": "For aid agency procurement and logistics officers. Request a quote for relief supplies and delivery to your area of operation.",
+     "button": "Get my supply quote"
+    },
+    {
+     "type": "text",
+     "heading": "Why relief supply chains break",
+     "text": "Stock promised by a supplier is not there when the emergency hits. Items arrive without the specs or documents customs needs.\n\nYour teams on the ground wait while trucks sit at a border."
+    },
+    {
+     "type": "features",
+     "heading": "What we provide",
+     "items": [
+      {
+       "title": "Stock checked before we quote",
+       "text": "Quotes are based on items we hold or have confirmed with makers."
+      },
+      {
+       "title": "Items to your specifications",
+       "text": "Kits and items packed to [the specifications you work to]."
+      },
+      {
+       "title": "Paperwork ready for customs",
+       "text": "Shipping and donation documents prepared for fast clearance."
+      },
+      {
+       "title": "Delivery tracked to the hub",
+       "text": "You see each consignment until it reaches your warehouse."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your requirement",
+       "text": "Use the form for items, quantities, destination and deadline."
+      },
+      {
+       "title": "Get availability and price",
+       "text": "We confirm stock, lead time and delivery cost."
+      },
+      {
+       "title": "Receive the goods",
+       "text": "We ship and track until your team signs for them."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Agencies we supply",
+     "text": "Add short quotes from logistics officers who agree to be named by role, and any supplier registrations you actually hold.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can you respond to sudden emergencies?",
+       "text": "Tell us the deadline. We will say honestly what stock and transport we can move in that time."
+      },
+      {
+       "title": "Do you deliver to remote areas?",
+       "text": "[your delivery reach]. We can also hand over at the nearest port or airport."
+      },
+      {
+       "title": "Can you hold stock for us?",
+       "text": "Yes, in [your warehouse locations], under an agreed arrangement."
+      },
+      {
+       "title": "Are your prices fixed?",
+       "text": "Quotes are valid for [validity period], subject to freight changes we tell you about."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get a quote now, decide fast",
+     "text": "No obligation. We reply [within 1 working day], faster for urgent requests.",
+     "button": "Get my supply quote"
+    },
+    {
+     "type": "form",
+     "heading": "Request a relief supply quote",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my supply quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "government_23.international_organizations.multilateral_institutions": [
+  {
+   "key": "book_advisory_call",
+   "goal": "Book an advisory call",
+   "title": "Project preparation for multilateral bank financing: feasibility, safeguards and procurement",
+   "description": "Feasibility studies, environmental and social safeguards and procurement support for projects seeking multilateral financing. Book an advisory call.",
+   "thanks": "We will reply [within 2 working days] to arrange a call with your project team. Share the concept note or project brief if you have one, and we will read it before we talk.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get your project ready for multilateral financing",
+     "text": "For ministries, utilities and project sponsors seeking loans or grants from multilateral institutions. Book an advisory call on your project, no obligation.",
+     "button": "Book my advisory call"
+    },
+    {
+     "type": "text",
+     "heading": "Why projects stall before financing",
+     "text": "The lender asks for a feasibility study, safeguards plans and a procurement plan, each in its own format. Gaps found at appraisal push approval back by months.\n\nYour team learns the lender's rules on the job, while the project waits."
+    },
+    {
+     "type": "features",
+     "heading": "How we prepare your project",
+     "items": [
+      {
+       "title": "Feasibility that answers the lender's questions",
+       "text": "Technical, economic and financial analysis set out the way appraisal teams review it."
+      },
+      {
+       "title": "Safeguards planned early",
+       "text": "Environmental and social assessments started in time, not after design is fixed."
+      },
+      {
+       "title": "A procurement plan that fits the rules",
+       "text": "Packages and methods aligned to [the lender's procurement framework]."
+      },
+      {
+       "title": "Readiness checklist",
+       "text": "A single list of what the lender needs, with owners and dates."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a call",
+       "text": "Send the form with your project, sector and target lender."
+      },
+      {
+       "title": "Review readiness",
+       "text": "We go through what you have and what the lender will ask for."
+      },
+      {
+       "title": "Agree support",
+       "text": "Receive a proposal for the studies or support you need."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Projects we have prepared",
+     "text": "Add 2-3 short summaries you can publish, with sector, country and lender type, described in words.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can you guarantee the loan is approved?",
+       "text": "No. The institution decides. We help you present a complete, well-prepared project."
+      },
+      {
+       "title": "Which lenders do you know?",
+       "text": "[the institutions you work with]."
+      },
+      {
+       "title": "Can you work alongside our consultants?",
+       "text": "Yes, we can fill specific gaps or lead the preparation."
+      },
+      {
+       "title": "How are fees set?",
+       "text": "By scope of studies. We confirm in writing before work starts."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A first call costs nothing",
+     "text": "Find out how ready your project is, then decide. We reply [within 2 working days].",
+     "button": "Book my advisory call"
+    },
+    {
+     "type": "form",
+     "heading": "Book an advisory call on your project",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my advisory call",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "government_23.international_organizations.regional_development_organizations": [
+  {
+   "key": "request_partnership_call",
+   "goal": "Request a partnership call",
+   "title": "Cross-border regional programmes: design, partner coordination and results reporting",
+   "description": "Programme design, partner coordination and results reporting for regional development organisations working across several countries. Request a partnership call.",
+   "thanks": "We will reply [within 2 working days] to set a call with your programme team. Tell us the countries and theme involved so we bring the right people.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "One regional programme, every country pulling the same way",
+     "text": "For regional development organisations running programmes across borders. Request a call about your programme and how we can support it.",
+     "button": "Request my call"
+    },
+    {
+     "type": "text",
+     "heading": "Why multi-country programmes get stuck",
+     "text": "Each member country has its own priorities, ministries and reporting habits. Agreeing a joint plan takes many meetings, and results arrive in different formats.\n\nThe regional picture your board needs is always a quarter late."
+    },
+    {
+     "type": "features",
+     "heading": "How we support regional programmes",
+     "items": [
+      {
+       "title": "Joint plans agreed faster",
+       "text": "Facilitated workshops that turn country priorities into one results framework."
+      },
+      {
+       "title": "Partners coordinated in one place",
+       "text": "Activities, focal points and deadlines tracked across countries."
+      },
+      {
+       "title": "Results that add up",
+       "text": "Shared indicators and templates so country data rolls into regional reports."
+      },
+      {
+       "title": "Support in [your languages]",
+       "text": "Materials and meetings in the working languages of your region."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request a call",
+       "text": "Send the form with your organisation, theme and countries."
+      },
+      {
+       "title": "Discuss your programme",
+       "text": "We review your current design and coordination challenges."
+      },
+      {
+       "title": "Agree a scope",
+       "text": "Receive a written proposal if you want support."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Regional programmes we have supported",
+     "text": "Add short summaries you can publish, naming the region and theme, and quotes from programme managers by role.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which regions do you work in?",
+       "text": "[your regions]."
+      },
+      {
+       "title": "Can you work through our member states' systems?",
+       "text": "Yes. We adapt to the reporting systems each country already uses."
+      },
+      {
+       "title": "Do you provide staff on the ground?",
+       "text": "[your staffing model]."
+      },
+      {
+       "title": "How is the work priced?",
+       "text": "By phase and scope, confirmed in writing."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A call commits you to nothing",
+     "text": "Share your challenge, then decide. We reply [within 2 working days].",
+     "button": "Request my call"
+    },
+    {
+     "type": "form",
+     "heading": "Request a partnership call",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Request my call",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "government_23.public_services.civil_services": [
+  {
+   "key": "book_training_call",
+   "goal": "Book a training needs call",
+   "title": "Civil service training: leadership, policy writing and digital skills for public servants",
+   "description": "Training programmes for civil service departments: new managers, policy writing, project delivery and digital skills. Book a call to scope your training needs.",
+   "thanks": "We will reply [within 2 working days] to set a call with your learning lead. Tell us the grades and number of staff involved so we can suggest a format.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Public servants who can lead, write and deliver",
+     "text": "For HR and learning leads in civil service departments. Book a call to scope training for your staff, with no obligation.",
+     "button": "Book my call"
+    },
+    {
+     "type": "text",
+     "heading": "Why civil service training often misses",
+     "text": "Courses are generic and use private sector examples your staff cannot relate to. People attend, then go back to the same ways of working.\n\nNobody measures whether briefings got clearer or projects ran better."
+    },
+    {
+     "type": "features",
+     "heading": "What your staff get",
+     "items": [
+      {
+       "title": "Examples from public service",
+       "text": "Exercises built on briefings, consultations and programmes like the ones your staff handle."
+      },
+      {
+       "title": "Learning applied at work",
+       "text": "Each course ends with a task staff apply to their real work, reviewed by a coach."
+      },
+      {
+       "title": "Flexible formats",
+       "text": "In person, online or blended, timed around your business cycle."
+      },
+      {
+       "title": "Simple reporting to HR",
+       "text": "Attendance and feedback summarised for your learning records."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book the call",
+       "text": "Send the form with your department and the skills you want to build."
+      },
+      {
+       "title": "Agree the programme",
+       "text": "We propose content, format and dates for your approval."
+      },
+      {
+       "title": "Train and follow up",
+       "text": "Staff take the course, apply it, and we report back."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Departments we have trained",
+     "text": "Add 2-3 quotes from learning leads or participants named by role, and any accreditation your courses actually hold.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can you tailor content to our department?",
+       "text": "Yes. We adapt cases and examples to your work."
+      },
+      {
+       "title": "Is the training accredited?",
+       "text": "[your accreditation status]."
+      },
+      {
+       "title": "What group sizes work best?",
+       "text": "Usually [group size] per session."
+      },
+      {
+       "title": "How is it priced?",
+       "text": "Per course or per programme, quoted in writing."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Scoping is free",
+     "text": "We only propose a programme if it fits. We reply [within 2 working days].",
+     "button": "Book my call"
+    },
+    {
+     "type": "form",
+     "heading": "Book a training needs call",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my call",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "government_23.public_services.emergency_services": [
+  {
+   "key": "request_equipment_quote",
+   "goal": "Request an equipment and servicing quote",
+   "title": "Emergency services equipment supply and servicing for fire, ambulance and rescue teams",
+   "description": "Supply, inspection and servicing of equipment for fire, ambulance and rescue services. Request a quote and a service schedule for your fleet or station.",
+   "thanks": "We will reply [within 1 working day] with a quote and proposed service schedule. If equipment is out of service now, add your phone number and mark it urgent so we call you.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Equipment ready every time the call comes",
+     "text": "For fire, ambulance and rescue managers who need kit inspected, serviced and replaced on time. Request a quote, no obligation.",
+     "button": "Get my quote"
+    },
+    {
+     "type": "text",
+     "heading": "What emergency teams worry about",
+     "text": "Inspection dates for breathing sets, defibrillators or rescue tools are tracked in a spreadsheet someone forgets to update. Kit goes for repair and nobody knows when it comes back.\n\nWhen an audit or a call-out reveals a gap, it is already too late."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Every item on a service schedule",
+       "text": "Each piece of equipment logged with its next inspection date and history."
+      },
+      {
+       "title": "Reminders before due dates",
+       "text": "Your station is told [your reminder lead time] before anything falls due."
+      },
+      {
+       "title": "Loan kit during repairs",
+       "text": "Replacement items while yours are away, where available."
+      },
+      {
+       "title": "Records ready for inspection",
+       "text": "Service certificates and test results kept per item."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send your equipment list",
+       "text": "Use the form to tell us your station or fleet and kit types."
+      },
+      {
+       "title": "Get quote and schedule",
+       "text": "We confirm prices and a service calendar."
+      },
+      {
+       "title": "Stay ready",
+       "text": "We inspect, service and record on schedule."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Services we already support",
+     "text": "Add 2-3 quotes from station or fleet managers named by role and area, and the manufacturer approvals your technicians actually hold.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do you cover our area?",
+       "text": "[your service area]."
+      },
+      {
+       "title": "Can you service our existing brands?",
+       "text": "Tell us the brands. We will confirm which ones we are approved for."
+      },
+      {
+       "title": "How fast can you respond to a breakdown?",
+       "text": "It depends on location and kit. We state response times in the quote."
+      },
+      {
+       "title": "Do you supply new equipment too?",
+       "text": "[your supply range]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Get a quote before the next inspection is due",
+     "text": "No obligation. We reply [within 1 working day], sooner for urgent requests.",
+     "button": "Get my quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a quote for your equipment",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Get my quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "government_23.public_services.public_education": [
+  {
+   "key": "book_school_demo",
+   "goal": "Book a demo for your school",
+   "title": "Attendance, timetables and parent contact for public schools in one system",
+   "description": "School management software for public schools: attendance, timetables, grades and parent messages. Book a demo for your school or district.",
+   "thanks": "We will reply [within 2 working days] to arrange a demo outside teaching hours. Tell us your school size and current system and we will show how your data would move across.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Less admin for teachers, clearer updates for parents",
+     "text": "For head teachers, school business managers and district leads. Book a demo for your school, with no commitment.",
+     "button": "Book my demo"
+    },
+    {
+     "type": "text",
+     "heading": "Where school time disappears",
+     "text": "Teachers take registers on paper that someone then types in. Parents miss letters that never leave a school bag.\n\nReport cards mean evenings spent copying grades between files."
+    },
+    {
+     "type": "features",
+     "heading": "What your school gets",
+     "items": [
+      {
+       "title": "Registers in seconds",
+       "text": "Teachers mark attendance on any device, and absences alert the office at once."
+      },
+      {
+       "title": "Parents told directly",
+       "text": "Messages and notices reach parents by app, email or text."
+      },
+      {
+       "title": "Grades in one place",
+       "text": "Marks entered once flow into reports for each student."
+      },
+      {
+       "title": "Timetables that update everywhere",
+       "text": "Room and teacher changes show for staff and students straight away."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book the demo",
+       "text": "Send the form with your school or district and size."
+      },
+      {
+       "title": "See your school in it",
+       "text": "We demo with sample data shaped like your timetable."
+      },
+      {
+       "title": "Start with one term",
+       "text": "Run a pilot term before a wider rollout."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Schools using it",
+     "text": "Add 2-3 quotes from head teachers or office staff with first name and school, and the student data protection standard the system actually meets.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is student data safe?",
+       "text": "Data is stored under [your data protection rules], with access by role."
+      },
+      {
+       "title": "Can we import from our current system?",
+       "text": "Yes, from [supported systems] or spreadsheets."
+      },
+      {
+       "title": "How much training do staff need?",
+       "text": "Usually [training time]. We run sessions on site or online."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on student numbers. We quote in writing after the demo."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A demo costs your school nothing",
+     "text": "See it, ask questions, then decide. We reply [within 2 working days].",
+     "button": "Book my demo"
+    },
+    {
+     "type": "form",
+     "heading": "Book a demo for your school",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my demo",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "government_23.public_services.public_healthcare": [
+  {
+   "key": "book_demo",
+   "goal": "Book a demo for your clinic or hospital",
+   "title": "Patient flow, appointments and waiting lists for public health clinics and hospitals",
+   "description": "Software and setup support for public clinics and hospitals: appointments, referrals and waiting list management. Book a demo for your facility.",
+   "thanks": "We will reply [within 2 working days] to arrange a demo with your operations or patient services lead. Clinical decisions stay with your staff; the system supports scheduling and records only.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Shorter waits and fewer missed appointments",
+     "text": "For managers of public clinics and hospitals who run appointments, referrals and waiting lists. Book a demo for your facility, no commitment.",
+     "button": "Book my demo"
+    },
+    {
+     "type": "text",
+     "heading": "Where patient flow breaks down",
+     "text": "Referrals arrive by fax, email and post, and some never reach a waiting list. Patients miss appointments because reminders never went out.\n\nManagers cannot see how long people are really waiting, by service or by site."
+    },
+    {
+     "type": "features",
+     "heading": "What your facility gets",
+     "items": [
+      {
+       "title": "Every referral logged",
+       "text": "Referrals from all channels land in one list with dates and priority set by your clinicians."
+      },
+      {
+       "title": "Reminders that reduce no-shows",
+       "text": "Patients get text or email reminders and can confirm or cancel."
+      },
+      {
+       "title": "Waiting lists you can see",
+       "text": "Waits by service and site, updated daily."
+      },
+      {
+       "title": "Access by role",
+       "text": "Reception, clinical and management staff see only what their role needs."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book the demo",
+       "text": "Send the form with your facility type and main services."
+      },
+      {
+       "title": "See your flow in it",
+       "text": "We demo using clinics and referral routes like yours."
+      },
+      {
+       "title": "Pilot one service",
+       "text": "Start with one clinic before a wider rollout."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Facilities using it",
+     "text": "Add 1-2 quotes from operations managers named by role and facility type, and the health data standards the system actually meets.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is patient data protected?",
+       "text": "Data is handled under [your health data rules], with access logging."
+      },
+      {
+       "title": "Does it make clinical decisions?",
+       "text": "No. Priority and care decisions stay with your [your qualifications] staff."
+      },
+      {
+       "title": "Can it link to our patient records system?",
+       "text": "Tell us what you use. We will confirm [supported integrations]."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on sites and users. We quote in writing after the demo."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A demo commits your facility to nothing",
+     "text": "See it first, then decide. We reply [within 2 working days].",
+     "button": "Book my demo"
+    },
+    {
+     "type": "form",
+     "heading": "Book a demo for your facility",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my demo",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "government_23.public_services.public_infrastructure": [
+  {
+   "key": "book_asset_survey",
+   "goal": "Book an asset survey",
+   "title": "Condition surveys and maintenance plans for roads, bridges and public buildings",
+   "description": "Asset condition surveys and planned maintenance programmes for public infrastructure owners. Book a survey of your roads, bridges or buildings.",
+   "thanks": "We will reply [within 2 working days] to agree the assets in scope, access and timing. After the survey you get condition ratings, photos and a costed maintenance plan in priority order.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Know which assets need work first, before they fail",
+     "text": "For infrastructure managers in councils and public bodies. Book a condition survey and get a prioritised maintenance plan.",
+     "button": "Book my survey"
+    },
+    {
+     "type": "text",
+     "heading": "Why maintenance budgets get spent in the wrong places",
+     "text": "Repairs follow complaints instead of condition, so small defects grow into closures. Inspection records sit in old reports nobody can search.\n\nWhen you ask for budget, you cannot show what will happen if the work waits."
+    },
+    {
+     "type": "features",
+     "heading": "What the survey gives you",
+     "items": [
+      {
+       "title": "Condition rated for every asset",
+       "text": "Each road section, structure or building rated on a consistent scale, with photos."
+      },
+      {
+       "title": "A plan in priority order",
+       "text": "Works ranked by risk and condition, so budgets go where they matter."
+      },
+      {
+       "title": "Records you can search",
+       "text": "Survey results stored by asset and location, ready for the next inspection."
+      },
+      {
+       "title": "Evidence for budget bids",
+       "text": "Clear options showing what happens if work is done now or later."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book the survey",
+       "text": "Send the form with the asset types and area."
+      },
+      {
+       "title": "We inspect on site",
+       "text": "Our surveyors assess each asset, following your access and traffic rules."
+      },
+      {
+       "title": "Get your plan",
+       "text": "Receive condition data and a prioritised maintenance plan."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Owners we have surveyed for",
+     "text": "Add 2-3 quotes from infrastructure managers named by role and authority, and the professional memberships your surveyors actually hold.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What types of assets do you survey?",
+       "text": "[your asset types]."
+      },
+      {
+       "title": "Do you need road closures?",
+       "text": "Usually not. Where needed, we plan them with your traffic team."
+      },
+      {
+       "title": "Can you use our existing asset list?",
+       "text": "Yes, we build on your current register."
+      },
+      {
+       "title": "How is the survey priced?",
+       "text": "By number and type of assets. We confirm in writing first."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Agree the scope before you commit",
+     "text": "Scope and fee in writing first, no obligation. We reply [within 2 working days].",
+     "button": "Book my survey"
+    },
+    {
+     "type": "form",
+     "heading": "Book a survey of your assets",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my survey",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "government_23.public_services.public_transportation": [
+  {
+   "key": "request_operations_review",
+   "goal": "Request an operations review",
+   "title": "Bus and transit operations: scheduling, fleet maintenance and passenger information",
+   "description": "Scheduling, fleet maintenance and passenger information support for public transport operators. Request a review of your network operations.",
+   "thanks": "We will reply [within 2 working days] to agree what the review covers, such as routes, depot or fleet. You receive written findings and options after we look at your data and visit a depot.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Buses that run on time, with fewer breakdowns on the road",
+     "text": "For public transport operators and transit authorities. Request a review of your schedules, fleet and passenger information.",
+     "button": "Request my review"
+    },
+    {
+     "type": "text",
+     "heading": "What costs transit operators the most",
+     "text": "Timetables were set years ago and no longer match traffic or demand. Vehicles break down on route because maintenance is planned by calendar, not condition.\n\nPassengers wait at stops without knowing when the next bus comes."
+    },
+    {
+     "type": "features",
+     "heading": "What the review looks at",
+     "items": [
+      {
+       "title": "Schedules matched to real running times",
+       "text": "We compare timetables with actual trip times and show where to adjust."
+      },
+      {
+       "title": "Maintenance planned before failures",
+       "text": "Defect history used to plan work before vehicles break down in service."
+      },
+      {
+       "title": "Driver rostering",
+       "text": "Shifts checked against duty rules and service needs."
+      },
+      {
+       "title": "Passenger information",
+       "text": "Ways to give riders reliable arrival times at stops and online."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request the review",
+       "text": "Send the form with your network size and main concern."
+      },
+      {
+       "title": "Share data and visit",
+       "text": "We review schedule and fleet data and visit a depot."
+      },
+      {
+       "title": "Get findings",
+       "text": "Receive options ranked by impact and cost."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Operators we have worked with",
+     "text": "Add 2-3 quotes from operations or fleet managers named by role and network.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do you need our live vehicle data?",
+       "text": "It helps. If you do not have it, we work from [alternative data sources]."
+      },
+      {
+       "title": "Does the review cover rail?",
+       "text": "[the modes you cover]."
+      },
+      {
+       "title": "Will drivers and unions be involved?",
+       "text": "We recommend it, and agree how with you first."
+      },
+      {
+       "title": "How is it priced?",
+       "text": "By network size. We confirm a fixed fee before we start."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask for a review with no obligation",
+     "text": "Scope and fee are agreed in writing first. We reply [within 2 working days].",
+     "button": "Request my review"
+    },
+    {
+     "type": "form",
+     "heading": "Request an operations review",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Request my review",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "government_23.public_services.public_utilities": [
+  {
+   "key": "book_demo",
+   "goal": "Book a billing and field service demo",
+   "title": "Meter reading, billing and field work orders for water, power and gas utilities",
+   "description": "Billing, metering and field service software for public and municipal utilities. Book a demo using your own tariffs and work order types.",
+   "thanks": "We will reply [within 2 working days] to plan a demo with your billing and operations leads. Send your tariff sheet and we will set the demo up with it.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Accurate bills, faster repairs, fewer customer complaints",
+     "text": "For water, power and gas utilities run by municipalities or public bodies. Book a demo built on your own tariffs, no commitment.",
+     "button": "Book my demo"
+    },
+    {
+     "type": "text",
+     "heading": "Where utilities lose money and trust",
+     "text": "Estimated reads lead to bills customers dispute. Leak and outage reports pass through several desks before a crew is sent.\n\nCollections teams chase accounts with data that is weeks old."
+    },
+    {
+     "type": "features",
+     "heading": "What your utility gets",
+     "items": [
+      {
+       "title": "Reads to bills without retyping",
+       "text": "Meter reads, manual or smart, flow straight into billing against your tariffs."
+      },
+      {
+       "title": "Work orders to the right crew",
+       "text": "Faults are logged, assigned and closed on a mobile app with photos."
+      },
+      {
+       "title": "Customer accounts in one view",
+       "text": "Bills, payments, readings and complaints together."
+      },
+      {
+       "title": "Arrears you can act on",
+       "text": "Aged balances and payment plans tracked daily."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book the demo",
+       "text": "Send the form with the services you supply and number of connections."
+      },
+      {
+       "title": "See your tariffs in it",
+       "text": "We demo with your tariff structure and work order types."
+      },
+      {
+       "title": "Plan a phased start",
+       "text": "Start with billing or field service and add the other later."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Utilities already using it",
+     "text": "Add 1-2 quotes from billing or operations managers named by role and utility type.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can it handle our tariff structure?",
+       "text": "Most tariffs, including tiered and seasonal ones. Send yours and we will confirm."
+      },
+      {
+       "title": "Does it work with smart meters?",
+       "text": "Yes, with [supported meter systems]. Manual reads are supported too."
+      },
+      {
+       "title": "Can we move our customer data across?",
+       "text": "Yes, after a data check with your team."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on connections and modules. We quote in writing after the demo."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See it with your tariffs first",
+     "text": "A demo is free and binds you to nothing. We reply [within 2 working days].",
+     "button": "Book my demo"
+    },
+    {
+     "type": "form",
+     "heading": "Book a demo for your utility",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my demo",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "government_23.public_services.social_welfare": [
+  {
+   "key": "book_demo",
+   "goal": "Book a casework demo",
+   "title": "Casework and benefits tracking for social welfare offices and community services",
+   "description": "Case management for social welfare offices and community service providers: assessments, support plans, payments and visits. Book a demo for your team.",
+   "thanks": "We will reply [within 2 working days] to set up a demo with your casework lead. We show the system with sample cases only; no client data is needed for the demo.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Caseworkers spending time with people, not paperwork",
+     "text": "For social welfare managers and community service providers. Book a demo built around your assessments and support plans.",
+     "button": "Book my demo"
+    },
+    {
+     "type": "text",
+     "heading": "What weighs caseworkers down",
+     "text": "Notes from home visits are written up hours later, and the next worker cannot find them. Benefit payments and support plans live in separate systems.\n\nWhen a family's situation changes, nobody sees the full picture in time."
+    },
+    {
+     "type": "features",
+     "heading": "What your team gets",
+     "items": [
+      {
+       "title": "One record per household",
+       "text": "Assessments, plans, visits and payments in a single history."
+      },
+      {
+       "title": "Notes captured on visits",
+       "text": "Caseworkers record notes on a phone or tablet, even offline."
+      },
+      {
+       "title": "Reviews never missed",
+       "text": "Plan reviews and safeguarding checks flagged before they are due."
+      },
+      {
+       "title": "Sharing with consent",
+       "text": "Information shared with partner agencies only as [your consent rules] allow."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book the demo",
+       "text": "Send the form with your service type and team size."
+      },
+      {
+       "title": "See your process in it",
+       "text": "We demo using sample cases shaped like your assessments."
+      },
+      {
+       "title": "Pilot with one team",
+       "text": "Start small and expand when your staff are ready."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "Teams using it",
+     "text": "Add 1-2 quotes from casework managers named by role and service type, and the data protection standards the system actually meets.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How is sensitive client data protected?",
+       "text": "Data is stored under [your data protection rules], with role-based access and audit trails."
+      },
+      {
+       "title": "Can it handle benefit payments?",
+       "text": "[your payment features]. Payments can also link to your existing system."
+      },
+      {
+       "title": "Does it work offline on home visits?",
+       "text": "Yes, notes sync when the device reconnects."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "It depends on users and services. We quote in writing after the demo."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A demo commits you to nothing",
+     "text": "See it first, then decide. We reply [within 2 working days].",
+     "button": "Book my demo"
+    },
+    {
+     "type": "form",
+     "heading": "Book a casework demo",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "company",
+      "message"
+     ],
+     "button": "Book my demo",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ]
+}

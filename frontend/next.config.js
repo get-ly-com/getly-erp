@@ -24,18 +24,12 @@ const CSP = [
 const isProd = process.env.NODE_ENV === 'production';
 
 /** @type {import('next').NextConfig} */
-const nextConfig = { typescript: { ignoreBuildErrors: true },
+const nextConfig = {
   reactStrictMode: true,
-  // On-premises builds (GETLY_ONPREM=1): a self-contained server for scripts/onprem/release.mjs, in its own folder
-  // Types are checked by the Vercel build of the same commit; a local dev server's stale .next/dev types would fail this one
-  ...(process.env.GETLY_ONPREM ? { output: 'standalone', distDir: '.next-onprem', typescript: { ignoreBuildErrors: true } } : {}),
   // proxy.ts handles trailing slashes, so get-ly.com/store/... (which adds them) can pass shop pages on to this app
   skipTrailingSlashRedirect: true,
   env: {
-    // Backend API base URL - set via environment variable
-    // Local: http://localhost:8080
-    // Production: set NEXT_PUBLIC_API_BASE_URL in Vercel environment
-    NEXT_PUBLIC_API_BASE_URL: process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8080',
+    NEXT_PUBLIC_API_BASE_URL: process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3000',
     NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
     NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
   },
@@ -99,4 +93,3 @@ const nextConfig = { typescript: { ignoreBuildErrors: true },
 };
 
 module.exports = nextConfig;
-

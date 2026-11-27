@@ -1,0 +1,36 @@
+P = dict(
+    short='cable', Short='Cable', things='cable assemblies', Things='Cable assemblies',
+    inv_check='drawing numbers, lengths or quantities', work='harness builds',
+    floor='the harness bench', ref='drawing number', job='harness build',
+    agreement='cable supply agreement', renew_items='drawings, part numbers or call-off volumes',
+    team='from the cutting machines to the test boards',
+    reviewers='Panel builders and OEMs choosing a harness maker', review_on='drawing checks, test results and delivery times',
+    hope='We hope every harness fitted first time.',
+    welcome='We will check your drawing, confirm the build date and keep the build on file for repeat orders.',
+    wb_subject='Any harness builds coming up?',
+    win_back='If you have a new machine, panel or repeat run on the way, send the drawing or the last part number and we will quote it.',
+    lead_kind='panel builder or OEM', ft_subject='Cable assemblies for {lead_company}',
+    ft_line='builds cut cable and wiring harnesses to drawing for businesses in that position.',
+    ft_send='a drawing or sample',
+    offer_act='Send a drawing or part number to use it.',
+    quote_items='lengths, connectors, labels, quantity or lead time',
+    next_step='we will check the drawing and book the build',
+    call_title='Harness review call', engineer='our harness engineer',
+    call_topic='your drawing',
+    recall_why='A short review keeps your drawings, revisions and call-off volumes up to date.',
+    remind_bring='Please have the drawing and current revision to hand.',
+    packed='tested, labelled, bagged',
+)
+
+T = {
+'trade_faq': ('Harness buyer questions', [
+ "Can you work from a sample instead of a drawing? Yes. Send the sample and we draw it up for you to approve before we build.",
+ "How long does a harness run take? Standard builds take [your lead time]. Connector shortages can stretch this, and we tell you early.",
+ "Do you supply bulk cable too? We supply [your bulk cable range] cut to length as well as assemblies.",
+ "What if an assembly fails? Send it back with the fault noted. We check it and repair or replace under [your warranty terms].",
+ "Do you ship harnesses outside our region? We ship to [your shipping regions]. Send the delivery address and we include freight and packing in the quote."]),
+'trade_welcome': ('Welcome, in your words', 'Cable assemblies built to your drawing, labelled',
+ "Hello {name},\n\nWe make cut cable and wiring harnesses for OEMs, panel builders and installers. Send your drawing or BOM and we will send a priced quote.\n\nWhat you get with us:\n- Built to your drawing: Lengths, connectors, pinouts and labels follow your drawing, and we ask rather than guess.\n- Every assembly tested: Ask about [your testing method] so faults are caught before the box is sealed.\n- Small and repeat runs: Batches from [your minimum order], with your build kept on file for repeats.\n- Labelled for the installer: Wire markers and bag labels match your schematic, so fitting goes faster.\n\nReply any time with a question.\n\n{company}"),
+'send_distributor_and_project_cable_agreements': ('Send: cable supply agreement', 'Your cable supply agreement summary',
+ "Hello {name},\n\nHere is a summary of your distributor or project cable agreement with us:\n\nCustomer: {f:customer}\nContract type: {f:contract_type}\nContract value: {f:contract_value}\nEffective from: {f:effective_from}\nRenewal due: {f:renewal_due}\nKey obligations: {f:key_terms}\nNotice period: {f:notice}\nSigned by both parties: {f:signed}\n\nIf anything differs from your copy, reply and we will correct it.\n\n{company}"),
+}

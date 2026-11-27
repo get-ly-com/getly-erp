@@ -1,0 +1,5161 @@
+{
+ "education_14.early_education.daycare": [
+  {
+   "key": "book_tour",
+   "goal": "Book a daycare tour",
+   "title": "Daycare with real updates, flexible days and a tour before you commit",
+   "description": "Full and part-time daycare for babies and toddlers. Book a tour, see the rooms and meet the carers before you decide.",
+   "thanks": "Thanks. We will call you [within 1 working day] to pick a tour time that suits you. Bring your child if you like, and any questions about days, meals or settling in.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Childcare you can trust while you are at work",
+     "text": "For working parents of babies and toddlers in [your area]. Full or part days, and you see the rooms and meet the carers before you sign anything.",
+     "button": "Book my tour"
+    },
+    {
+     "type": "text",
+     "heading": "Finding care should not feel like a gamble",
+     "text": "You drop your child off and hear almost nothing until pickup. You are left guessing about naps, meals and how the day really went.\n\nWaiting lists run for months, and the days on offer rarely match your work pattern."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "You know how the day went",
+       "text": "Carers log naps, meals, nappies and activities so you get a short daily update [by app or note]."
+      },
+      {
+       "title": "Days that fit your job",
+       "text": "Choose [your session options], and ask about swapping days when your shifts change."
+      },
+      {
+       "title": "A calm settling-in",
+       "text": "Short settling sessions with the same key carer, so your child gets used to one familiar face first."
+      },
+      {
+       "title": "Food you can check",
+       "text": "The weekly menu is shared in advance, and allergies are recorded and shown to every carer in the room."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your child's age and the days you need."
+      },
+      {
+       "title": "Visit the rooms",
+       "text": "Tour the daycare, meet the key carers and ask anything."
+      },
+      {
+       "title": "Plan the start",
+       "text": "Agree a start date and settling sessions, then your place is held."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What parents say",
+     "text": "Add 2-3 short quotes from current parents with first name and child's age, plus photos of the rooms and garden (no children's faces without consent) and a link to your latest inspection report.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does it cost?",
+       "text": "Fees depend on age and days. Our current rates are [your fee list], and we explain any funded hours you may be able to use."
+      },
+      {
+       "title": "Is there a waiting list?",
+       "text": "Places for [age group] open at [your intake times]. Send the form and we will tell you honestly how long the wait is."
+      },
+      {
+       "title": "Who looks after my child?",
+       "text": "Every room is led by staff with [your qualifications], at the ratios your local rules require."
+      },
+      {
+       "title": "What if my child is unwell?",
+       "text": "Our illness policy is [your policy]. We call you straight away if your child becomes unwell during the day."
+      },
+      {
+       "title": "What are your hours?",
+       "text": "We open [your opening hours], [your days]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Seeing it costs you nothing",
+     "text": "A tour comes with no obligation and no deposit. We reply [within 1 working day].",
+     "button": "Book my tour"
+    },
+    {
+     "type": "form",
+     "heading": "Book a daycare tour",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my tour",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "education_14.early_education.early_childhood_education": [
+  {
+   "key": "book_visit",
+   "goal": "Book a learning visit",
+   "title": "Early learning through play, planned around how your child grows",
+   "description": "Play-based early learning for children aged [age range]. Visit, see a session and talk through your child's next steps.",
+   "thanks": "Thanks. A teacher will contact you [within 1 working day] to arrange a visit during a real session, so you can watch how the children learn.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Your child learning through play, every single day",
+     "text": "For families of children aged [age range] who want more than minding. Visit during a live session before you decide.",
+     "button": "Book my visit"
+    },
+    {
+     "type": "text",
+     "heading": "Most care stops at keeping children busy",
+     "text": "You want your child to grow in speech, confidence and early numbers, yet many settings only fill time with screens or free play without a plan.\n\nAnd you rarely hear what your child is actually learning or what comes next."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "A plan for your child",
+       "text": "Teachers note what your child can do now and plan the next small step in language, movement and social play."
+      },
+      {
+       "title": "Progress you can see",
+       "text": "You get [termly] learning stories with photos and examples of your child's work."
+      },
+      {
+       "title": "Ready for school",
+       "text": "Early letters, sounds, counting and self-care are built into play so the move to school feels familiar."
+      },
+      {
+       "title": "Parents in the loop",
+       "text": "Short parent meetings each [term] to share progress and ideas for home."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Share your child's age and what you hope they gain."
+      },
+      {
+       "title": "Watch a session",
+       "text": "Visit during real learning time and meet the teachers."
+      },
+      {
+       "title": "Start with a plan",
+       "text": "We agree a start date and record your child's starting point."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What parents say",
+     "text": "Add 2-3 quotes from parents about changes they noticed in their child, with first name, plus sample (anonymised) learning stories and your inspection report link.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What ages do you take?",
+       "text": "We welcome children aged [age range]."
+      },
+      {
+       "title": "Is this the same as daycare?",
+       "text": "Care is included, but every day follows a learning plan led by staff with [your qualifications]."
+      },
+      {
+       "title": "What are the fees?",
+       "text": "Fees are [your fee list]. Ask us about any funded hours that may apply."
+      },
+      {
+       "title": "How do you handle different needs?",
+       "text": "We talk with you first and adapt activities. Tell us about any support your child already has."
+      },
+      {
+       "title": "When can my child start?",
+       "text": "Our next intake is [your intake dates]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Come and see learning in action",
+     "text": "No obligation and no deposit to visit. We reply [within 1 working day].",
+     "button": "Book my visit"
+    },
+    {
+     "type": "form",
+     "heading": "Book a learning visit",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my visit",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "education_14.early_education.kindergarten": [
+  {
+   "key": "register_interest",
+   "goal": "Register for kindergarten",
+   "title": "Kindergarten places for [year]: a confident first year before school",
+   "description": "Kindergarten for children aged [age range]. Register your interest for [year] and join an open morning.",
+   "thanks": "Thanks. We will send you open morning dates and the enrolment pack [within 2 working days]. Places are offered under our admissions policy.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A confident, happy start before big school",
+     "text": "For parents choosing a kindergarten for [year]. Register interest now and come to an open morning with your child.",
+     "button": "Register my interest"
+    },
+    {
+     "type": "text",
+     "heading": "The year before school matters",
+     "text": "You worry your child will arrive at school unsure how to sit in a group, follow a routine or hold a pencil.\n\nAnd enrolment dates are easy to miss when every kindergarten runs its own timetable."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "School routines, gently",
+       "text": "Circle time, tidy-up and small group tasks build the habits children need in a classroom."
+      },
+      {
+       "title": "Early reading and numbers",
+       "text": "Phonics games, stories and counting play each day at your child's pace."
+      },
+      {
+       "title": "Friendships that grow",
+       "text": "Small groups help children learn to share, take turns and solve small conflicts."
+      },
+      {
+       "title": "A clear handover to school",
+       "text": "We share a short summary of your child's progress with you before they move on."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Register interest",
+       "text": "Send the form with your child's birth date."
+      },
+      {
+       "title": "Visit an open morning",
+       "text": "Meet the teachers and see the classroom."
+      },
+      {
+       "title": "Receive an offer",
+       "text": "We confirm a place under our admissions policy and send next steps."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What parents say",
+     "text": "Add 2-3 quotes from parents whose children moved on to school, with first name, plus photos of the classroom and your inspection report link.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "When does enrolment close?",
+       "text": "Applications for [year] close on [your closing date]."
+      },
+      {
+       "title": "What are the hours?",
+       "text": "Sessions run [your session times]."
+      },
+      {
+       "title": "How much does it cost?",
+       "text": "Fees are [your fee list]. Ask about any funding your family may be entitled to."
+      },
+      {
+       "title": "How are places offered?",
+       "text": "We follow our admissions policy: [your criteria]."
+      },
+      {
+       "title": "Does my child need to be toilet trained?",
+       "text": "Tell us where your child is. We support families and explain our approach at the open morning."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Registering keeps your options open",
+     "text": "Registering interest is free and does not commit you. We reply [within 2 working days].",
+     "button": "Register my interest"
+    },
+    {
+     "type": "form",
+     "heading": "Register for kindergarten",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Register my interest",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "education_14.early_education.nurseries": [
+  {
+   "key": "book_tour",
+   "goal": "Book a nursery visit",
+   "title": "A nursery where your baby is known by name, from the first day",
+   "description": "Nursery care for babies and young children from [age]. Visit, meet the key person and see the baby room.",
+   "thanks": "Thanks. We will call you [within 1 working day] to arrange a visit. Feel free to bring your baby and your routine notes.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Leave your baby with people who know their routine",
+     "text": "For parents returning to work with babies from [age]. Visit the baby room and meet your key person before you choose.",
+     "button": "Book my visit"
+    },
+    {
+     "type": "text",
+     "heading": "Going back to work is hard enough",
+     "text": "You worry the nursery will not follow your baby's feeds and sleeps, and that a new face will greet you every week.\n\nAnd it is hard to judge a nursery from a website."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "One key person",
+       "text": "Your baby has a named key person who learns their routine and is your first contact."
+      },
+      {
+       "title": "Your routine, followed",
+       "text": "We follow your feeding, sleep and comfort routine, and update it as your baby grows."
+      },
+      {
+       "title": "A calm baby room",
+       "text": "A separate quiet space for sleep and a safe floor area for crawling and early steps."
+      },
+      {
+       "title": "A daily record",
+       "text": "Feeds, sleeps and nappies are written down and shared with you [daily]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your baby's age and start date."
+      },
+      {
+       "title": "Visit the baby room",
+       "text": "Meet the key person and see where your baby will sleep."
+      },
+      {
+       "title": "Settle in",
+       "text": "Plan short settling visits before your return to work."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What parents say",
+     "text": "Add 2-3 quotes from parents of babies, with first name, photos of the baby room and sleep area, and your inspection report link.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "From what age do you take babies?",
+       "text": "We take babies from [age]."
+      },
+      {
+       "title": "What are your fees?",
+       "text": "Fees are [your fee list], with [your options] for part-time."
+      },
+      {
+       "title": "Do you provide milk and food?",
+       "text": "We provide [what you provide]. Parents supply [what parents bring]."
+      },
+      {
+       "title": "What ratios do you work to?",
+       "text": "We work to the ratios set by [your local rules], with staff holding [your qualifications]."
+      },
+      {
+       "title": "How long is settling in?",
+       "text": "Usually [your settling period], at a pace that suits your baby."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Visiting is free and without pressure",
+     "text": "No obligation, no deposit. We reply [within 1 working day].",
+     "button": "Book my visit"
+    },
+    {
+     "type": "form",
+     "heading": "Book a nursery visit",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my visit",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "education_14.early_education.preschools": [
+  {
+   "key": "book_visit",
+   "goal": "Book a preschool visit",
+   "title": "Preschool sessions that build friends, focus and school readiness",
+   "description": "Preschool for children aged [age range] in morning or afternoon sessions. Book a visit and see a session.",
+   "thanks": "Thanks. We will be in touch [within 1 working day] with visit times. Your child is welcome to join in while you watch.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get your child ready for school, one session at a time",
+     "text": "For families with children aged [age range] who want short, structured sessions. Visit and let your child try a session first.",
+     "button": "Book my visit"
+    },
+    {
+     "type": "text",
+     "heading": "Short sessions, big questions",
+     "text": "You want your child to mix with others and get used to a routine, but full days feel too much right now.\n\nMany settings only offer full days, or leave you unsure what happens in each session."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Sessions that suit you",
+       "text": "Morning or afternoon sessions on [your days], so your child builds up gradually."
+      },
+      {
+       "title": "Group skills",
+       "text": "Listening, turn-taking and simple group games each session."
+      },
+      {
+       "title": "Hands-on learning",
+       "text": "Painting, building, outdoor play and early sounds woven into every session."
+      },
+      {
+       "title": "Termly update",
+       "text": "A short note on how your child is getting on each [term]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your child's age and preferred sessions."
+      },
+      {
+       "title": "Try a session",
+       "text": "Visit with your child and watch them join in."
+      },
+      {
+       "title": "Pick your sessions",
+       "text": "Choose days and a start date that work for your family."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What parents say",
+     "text": "Add 2-3 quotes from parents with first name, photos of activities and outdoor space, and your inspection report link.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How long is a session?",
+       "text": "Sessions run [your session times]."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "Each session costs [your price]. Ask about any funded hours."
+      },
+      {
+       "title": "Can my child do just a few sessions?",
+       "text": "Yes, the minimum is [your minimum sessions]."
+      },
+      {
+       "title": "Who runs the sessions?",
+       "text": "Staff with [your qualifications], led by [your lead role]."
+      },
+      {
+       "title": "Do you close in school holidays?",
+       "text": "We follow [your term dates]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Try before you commit",
+     "text": "Visiting is free and has no obligation. We reply [within 1 working day].",
+     "button": "Book my visit"
+    },
+    {
+     "type": "form",
+     "heading": "Book a preschool visit",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my visit",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "education_14.education_technology.ai_tutoring": [
+  {
+   "key": "start_trial",
+   "goal": "Start a free tutoring trial",
+   "title": "AI tutoring that explains each step until your child gets it",
+   "description": "An AI tutor for [subjects] and [age range] that walks through each problem step by step, with progress reports for parents.",
+   "thanks": "Thanks. We will email your trial access [within 1 working day], with a short guide to set up your child's profile and first topic.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Homework help that explains, not just answers",
+     "text": "For students aged [age range] stuck on [subjects]. Try it free for [trial length], no card needed.",
+     "button": "Start my free trial"
+    },
+    {
+     "type": "text",
+     "heading": "Help that gives the answer teaches nothing",
+     "text": "When your child is stuck at night, search results and apps just show the final answer. They copy it and learn nothing.\n\nA human tutor every evening is expensive, and you cannot see what is actually improving."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Hints before answers",
+       "text": "The tutor asks guiding questions and only shows the next step when your child needs it."
+      },
+      {
+       "title": "Practice that adapts",
+       "text": "Questions get easier or harder based on how your child answers, topic by topic."
+      },
+      {
+       "title": "Reports for parents",
+       "text": "A [weekly] summary shows topics practised, time spent and where your child still struggles."
+      },
+      {
+       "title": "Kept on schoolwork",
+       "text": "Conversations stay on study topics and parents can review sessions at any time."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your child's age and subjects."
+      },
+      {
+       "title": "Set up the profile",
+       "text": "Pick the curriculum and topics they are working on now."
+      },
+      {
+       "title": "Start learning",
+       "text": "Your child starts sessions and you get the first report."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What families say",
+     "text": "Add 2-3 quotes from parents or students with first name and school year, plus a short screen recording of a real tutoring session.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Will my child just get the answers?",
+       "text": "The tutor is set to guide with hints first. You can review sessions to see how it helps."
+      },
+      {
+       "title": "Which curriculum do you follow?",
+       "text": "We cover [your curricula and subjects]."
+      },
+      {
+       "title": "What does it cost after the trial?",
+       "text": "Plans are [your pricing]. You can cancel before the trial ends."
+      },
+      {
+       "title": "How is my child's data handled?",
+       "text": "We follow [your privacy policy] and do not show ads to students."
+      },
+      {
+       "title": "Does it replace a teacher?",
+       "text": "No. It helps with practice and homework alongside school."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Try it free, cancel anytime",
+     "text": "No card needed for the trial. Access arrives [within 1 working day].",
+     "button": "Start my free trial"
+    },
+    {
+     "type": "form",
+     "heading": "Start a free tutoring trial",
+     "fields": [
+      "name",
+      "email",
+      "message"
+     ],
+     "button": "Start my free trial",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "education_14.education_technology.digital_assessments": [
+  {
+   "key": "book_demo",
+   "goal": "Book a demo",
+   "title": "Online assessments that mark themselves and show what students missed",
+   "description": "Digital assessment for schools and training providers: build tests, deliver them securely and get question-level results.",
+   "thanks": "Thanks. We will contact you [within 1 working day] to book a demo using a sample of your own questions.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Spend less time marking and more time teaching",
+     "text": "For schools, colleges and training teams running regular tests. See a demo built on your own question types.",
+     "button": "Book my demo"
+    },
+    {
+     "type": "text",
+     "heading": "Paper tests eat your week",
+     "text": "Printing, collecting and marking take hours, and results arrive too late to change what you teach next.\n\nGeneric quiz tools break under exam conditions and give you scores without telling you which skills were missed."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Auto-marking",
+       "text": "Objective questions mark instantly, and written answers go into a fast marking queue with rubrics."
+      },
+      {
+       "title": "Results by skill",
+       "text": "Reports show which questions and skills each class missed, so reteaching is targeted."
+      },
+      {
+       "title": "Exam conditions",
+       "text": "Timed windows, locked browser options and randomised questions for [your test types]."
+      },
+      {
+       "title": "Works with your systems",
+       "text": "Import class lists and export grades to [your LMS or MIS]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your organisation and how you test today."
+      },
+      {
+       "title": "See a live demo",
+       "text": "We walk through a test built from your sample questions."
+      },
+      {
+       "title": "Run a pilot",
+       "text": "Try it with one class or cohort before rolling out."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What schools say",
+     "text": "Add 2-3 quotes from heads of department or assessment leads with role and institution type, plus a screenshot of an anonymised results report.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How is pricing set?",
+       "text": "Pricing depends on learner numbers. We share [your pricing model] after the demo."
+      },
+      {
+       "title": "Can students cheat?",
+       "text": "We offer [your integrity features]. No online system removes risk completely, so we help you choose settings."
+      },
+      {
+       "title": "Where is data stored?",
+       "text": "Data is hosted in [your hosting region] under [your data policy]."
+      },
+      {
+       "title": "How long does set-up take?",
+       "text": "Most teams run a first test within [your typical set-up time]."
+      },
+      {
+       "title": "Can we import existing questions?",
+       "text": "Yes, from [supported formats]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A demo, not a sales pitch",
+     "text": "No obligation. We reply [within 1 working day] and work with your questions.",
+     "button": "Book my demo"
+    },
+    {
+     "type": "form",
+     "heading": "Book an assessment demo",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Book my demo",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "education_14.education_technology.e_learning_marketplaces": [
+  {
+   "key": "apply_instructor",
+   "goal": "Apply to teach",
+   "title": "Sell your course to learners already looking for it",
+   "description": "A course marketplace where instructors publish, price and sell courses to learners searching for [your topics].",
+   "thanks": "Thanks. We will review your application and reply [within 3 working days] with next steps for setting up your first course.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Turn what you know into a course people buy",
+     "text": "For experts and trainers in [your topics]. Apply to teach, publish your course and reach learners without building your own site.",
+     "button": "Start my teacher application"
+    },
+    {
+     "type": "text",
+     "heading": "Selling a course alone is slow",
+     "text": "You record a great course, then spend months on websites, payments and ads with few sales to show for it.\n\nBig platforms bury new instructors under thousands of similar courses."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Learners already here",
+       "text": "Your course is listed where learners in [your topics] browse and search."
+      },
+      {
+       "title": "Payments handled",
+       "text": "We take payments, issue receipts and pay out to you [your payout schedule]."
+      },
+      {
+       "title": "Help with launch",
+       "text": "A course page review and launch tips so your listing is clear and complete."
+      },
+      {
+       "title": "You own your content",
+       "text": "You keep the rights to your material under [your instructor terms]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Apply to teach",
+       "text": "Send the form with your topic and experience."
+      },
+      {
+       "title": "Build your course",
+       "text": "Upload lessons and set your price with our guide."
+      },
+      {
+       "title": "Go live",
+       "text": "We review the course and publish it to learners."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What instructors say",
+     "text": "Add 2-3 quotes from instructors with first name and topic, plus screenshots of real course pages.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does it cost to join?",
+       "text": "Joining is [your fee]. Our revenue share is [your split]."
+      },
+      {
+       "title": "Who sets the price?",
+       "text": "You do, within [your pricing rules]."
+      },
+      {
+       "title": "What topics do you accept?",
+       "text": "We focus on [your categories]."
+      },
+      {
+       "title": "How do I get paid?",
+       "text": "Payouts go out [your payout schedule] by [payment methods]."
+      },
+      {
+       "title": "Can I sell elsewhere too?",
+       "text": "Check [your exclusivity terms]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Applying is free",
+     "text": "No commitment until your course goes live. We reply [within 3 working days].",
+     "button": "Start my teacher application"
+    },
+    {
+     "type": "form",
+     "heading": "Apply to teach",
+     "fields": [
+      "name",
+      "email",
+      "message"
+     ],
+     "button": "Start my teacher application",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "education_14.education_technology.educational_content": [
+  {
+   "key": "request_samples",
+   "goal": "Request sample lessons",
+   "title": "Ready-made lessons your teachers can use tomorrow morning",
+   "description": "Curriculum-aligned lessons, worksheets and videos for [subjects and stages]. Request free samples for your school.",
+   "thanks": "Thanks. We will email sample lessons for the subjects you chose [within 1 working day], with an option to book a short call about your school's needs.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Lesson planning done, so teachers can teach",
+     "text": "For schools and departments teaching [subjects]. Request free sample units matched to your curriculum.",
+     "button": "Send my samples"
+    },
+    {
+     "type": "text",
+     "heading": "Teachers plan late into the night",
+     "text": "Your staff rebuild the same lessons every year, hunting for resources that fit the curriculum.\n\nFree material online is patchy, often off-spec and rarely matches the way you teach."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Matched to your curriculum",
+       "text": "Units follow [your curricula], with objectives mapped lesson by lesson."
+      },
+      {
+       "title": "Everything in one pack",
+       "text": "Slides, worksheets, answers and short videos for each lesson."
+      },
+      {
+       "title": "Easy to adapt",
+       "text": "Editable files so teachers can change pace and examples for their class."
+      },
+      {
+       "title": "Support for every learner",
+       "text": "Extension and support versions of key tasks."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request samples",
+       "text": "Tell us your subjects and year groups."
+      },
+      {
+       "title": "Try them in class",
+       "text": "Teach the sample lessons with your own students."
+      },
+      {
+       "title": "Choose a plan",
+       "text": "Pick the subjects you want for your school."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What teachers say",
+     "text": "Add 2-3 quotes from teachers or heads of department with role and school type, plus images of sample pages.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which subjects do you cover?",
+       "text": "We cover [your subjects and stages]."
+      },
+      {
+       "title": "Can teachers edit the materials?",
+       "text": "Yes, files come in [your formats]."
+      },
+      {
+       "title": "How is pricing set?",
+       "text": "Pricing is [your pricing model], per school or department."
+      },
+      {
+       "title": "Are materials kept up to date?",
+       "text": "We review content when [your update policy]."
+      },
+      {
+       "title": "Do we need special software?",
+       "text": "No, materials open in [common tools]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Samples are free to keep",
+     "text": "No obligation. Samples arrive [within 1 working day].",
+     "button": "Send my samples"
+    },
+    {
+     "type": "form",
+     "heading": "Request sample lessons",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "message"
+     ],
+     "button": "Send my samples",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "education_14.education_technology.educational_software": [
+  {
+   "key": "book_demo",
+   "goal": "Book a demo",
+   "title": "School software that teachers actually open every day",
+   "description": "Software for schools to plan, teach and track [your core use]. Book a demo for your team.",
+   "thanks": "Thanks. We will call or email [within 1 working day] to book a demo and ask about the tools you use now.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Tools that save teachers time instead of adding clicks",
+     "text": "For school leaders choosing software for [your core use]. Book a demo and see it in a real lesson flow.",
+     "button": "Book my demo"
+    },
+    {
+     "type": "text",
+     "heading": "Another login nobody uses",
+     "text": "Schools buy software that looks great in a sales meeting, then teachers abandon it within a term.\n\nData ends up split across tools that do not talk to each other."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Fast for teachers",
+       "text": "Common tasks take a few clicks and work on [devices]."
+      },
+      {
+       "title": "Joins your systems",
+       "text": "Sync with [your MIS, SSO and LMS options] so class lists stay current."
+      },
+      {
+       "title": "Training included",
+       "text": "Staff onboarding sessions and short guides for each role."
+      },
+      {
+       "title": "Clear reports for leaders",
+       "text": "See usage and outcomes by class and year."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Share your school size and goals."
+      },
+      {
+       "title": "See a tailored demo",
+       "text": "We show the features that matter to your staff."
+      },
+      {
+       "title": "Pilot with a group",
+       "text": "Start with a small team and review results."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What schools say",
+     "text": "Add 2-3 quotes from school leaders with role and school type, plus a short product video.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does it cost?",
+       "text": "Pricing depends on [your pricing model]. We share it after the demo."
+      },
+      {
+       "title": "Is student data safe?",
+       "text": "We follow [your privacy and security policies]."
+      },
+      {
+       "title": "How long does set-up take?",
+       "text": "Usually [your set-up time]."
+      },
+      {
+       "title": "Can we cancel?",
+       "text": "Contract terms are [your terms]."
+      },
+      {
+       "title": "Which devices work?",
+       "text": "[Supported devices and browsers]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See it before you decide",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Book my demo"
+    },
+    {
+     "type": "form",
+     "heading": "Book a software demo",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Book my demo",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "education_14.education_technology.learning_management_systems": [
+  {
+   "key": "book_demo",
+   "goal": "Book an LMS demo",
+   "title": "An LMS that gets your courses online and learners finishing them",
+   "description": "Learning management system for schools, colleges and training teams. Book a demo with your course structure.",
+   "thanks": "Thanks. We will reply [within 1 working day] to book a demo and ask how you run courses today.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Courses, enrolments and completions in one place",
+     "text": "For training managers and academic teams moving courses online. Book a demo built around your programmes.",
+     "button": "Book my demo"
+    },
+    {
+     "type": "text",
+     "heading": "Spreadsheets and email are not a learning system",
+     "text": "You track enrolments in spreadsheets, chase learners by email, and cannot prove who completed what.\n\nOld LMS tools are clunky, so learners log in once and never return."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Enrol in bulk",
+       "text": "Import learners, assign courses by group and set due dates."
+      },
+      {
+       "title": "Completion tracking",
+       "text": "See progress, scores and certificates for audits and reports."
+      },
+      {
+       "title": "Simple for learners",
+       "text": "Clean course pages that work on phones."
+      },
+      {
+       "title": "Bring your content",
+       "text": "Upload [supported formats] or build courses inside."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us about your learners and courses."
+      },
+      {
+       "title": "See your setup",
+       "text": "We demo with a sample of your course structure."
+      },
+      {
+       "title": "Migrate and launch",
+       "text": "We help you move content and enrol learners."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What clients say",
+     "text": "Add 2-3 quotes from training managers with role and sector, plus a screenshot of a completion report.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How is pricing set?",
+       "text": "By [your pricing model]."
+      },
+      {
+       "title": "Can we move our existing courses?",
+       "text": "Yes, we import [supported formats] and help with migration."
+      },
+      {
+       "title": "Does it support compliance training?",
+       "text": "You can set due dates, reminders and certificates to support your process."
+      },
+      {
+       "title": "Where is data hosted?",
+       "text": "In [your hosting region]."
+      },
+      {
+       "title": "How long until launch?",
+       "text": "Typically [your launch time]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A demo built on your courses",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Book my demo"
+    },
+    {
+     "type": "form",
+     "heading": "Book an LMS demo",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Book my demo",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "education_14.education_technology.online_learning_platforms": [
+  {
+   "key": "start_trial",
+   "goal": "Start learning free",
+   "title": "Learn [subject] online at your own pace, around your life",
+   "description": "Online courses in [subjects] with short lessons, practice and feedback. Start free and learn on any device.",
+   "thanks": "Thanks. Check your email for your login [within a few minutes]. Your first lessons are ready to start.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Learn a new skill in the time you actually have",
+     "text": "For adults who want to learn [subjects] around work and family. Start free, no card needed.",
+     "button": "Start my free course"
+    },
+    {
+     "type": "text",
+     "heading": "Most online courses are left half-finished",
+     "text": "Long videos, no feedback and nobody checking in make it easy to drift away by week two.\n\nAnd it is hard to know which course is worth paying for before you start."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Short lessons",
+       "text": "Lessons fit in [your lesson length], so you can learn on a commute or lunch break."
+      },
+      {
+       "title": "Practice with feedback",
+       "text": "Exercises after each lesson show you what to fix."
+      },
+      {
+       "title": "Track your progress",
+       "text": "See what you have finished and what is next."
+      },
+      {
+       "title": "Learn anywhere",
+       "text": "Works on phone, tablet and laptop, and saves your place."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Sign up free",
+       "text": "Send the form and get your login."
+      },
+      {
+       "title": "Pick a course",
+       "text": "Choose your level and start the first lesson."
+      },
+      {
+       "title": "Keep going",
+       "text": "Complete lessons and practice at your pace."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What learners say",
+     "text": "Add 2-3 quotes from learners with first name and the course they took, plus a short preview of a real lesson.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What is free?",
+       "text": "[What is included in the free tier]."
+      },
+      {
+       "title": "How much are paid plans?",
+       "text": "[Your pricing]. You can cancel at any time."
+      },
+      {
+       "title": "Do I get a certificate?",
+       "text": "[Your certificate policy]."
+      },
+      {
+       "title": "How long does a course take?",
+       "text": "Most courses take [typical length] at a few hours a week."
+      },
+      {
+       "title": "Can I try before paying?",
+       "text": "Yes, start with the free lessons."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Start now, decide later",
+     "text": "Free to start, no card needed.",
+     "button": "Start my free course"
+    },
+    {
+     "type": "form",
+     "heading": "Start learning free",
+     "fields": [
+      "name",
+      "email"
+     ],
+     "button": "Start my free course",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "education_14.education_technology.virtual_classrooms": [
+  {
+   "key": "book_demo",
+   "goal": "Book a demo",
+   "title": "Live online classes that feel like a real classroom",
+   "description": "Virtual classroom software for teachers and training providers: whiteboard, breakout groups, attendance and recordings in one room.",
+   "thanks": "Thanks. We will email [within 1 working day] to set up a live demo where you can teach a short sample lesson yourself.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Teach live online without juggling five apps",
+     "text": "For schools, tutors and trainers running live online classes. Try the room in a live demo.",
+     "button": "Book my demo"
+    },
+    {
+     "type": "text",
+     "heading": "Video calls were not built for teaching",
+     "text": "You switch between a call, a whiteboard, a chat and a spreadsheet for attendance, and students drift off camera.\n\nYou cannot easily split into groups or check who is following."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Built-in whiteboard",
+       "text": "Write, draw and share files in the same room."
+      },
+      {
+       "title": "Breakout groups",
+       "text": "Split the class into groups and drop in on each."
+      },
+      {
+       "title": "Attendance taken for you",
+       "text": "Join times and participation are logged automatically."
+      },
+      {
+       "title": "Recordings for revision",
+       "text": "Students can rewatch lessons where [your recording policy] allows."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us how many learners you teach live."
+      },
+      {
+       "title": "Try the room",
+       "text": "Run a short sample class in a live demo."
+      },
+      {
+       "title": "Launch your classes",
+       "text": "Schedule classes and invite learners."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What teachers say",
+     "text": "Add 2-3 quotes from teachers or trainers with role, plus a short clip of a real class (with consent).",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does it cost?",
+       "text": "[Your pricing model]."
+      },
+      {
+       "title": "Do students need to install anything?",
+       "text": "Students join from [supported browsers and apps]."
+      },
+      {
+       "title": "How many students per class?",
+       "text": "Up to [your limit]."
+      },
+      {
+       "title": "Is it secure?",
+       "text": "Classes use [your security features], under [your privacy policy]."
+      },
+      {
+       "title": "Can I use it with our LMS?",
+       "text": "Integrations: [your integrations]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Try it live, no strings",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Book my demo"
+    },
+    {
+     "type": "form",
+     "heading": "Book a classroom demo",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Book my demo",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "education_14.higher_education.business_schools": [
+  {
+   "key": "request_brochure",
+   "goal": "Request the programme brochure",
+   "title": "Business programmes built around your career, with a brochure and adviser call",
+   "description": "MBA and business programmes in [formats]. Request the brochure and talk to an admissions adviser about fit, fees and timing.",
+   "thanks": "Thanks. The brochure is on its way by email. An admissions adviser will contact you [within 2 working days] to answer questions about entry, fees and study format.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Move up in your career without guessing which programme fits",
+     "text": "For working professionals looking at an MBA or business master's. Get the brochure and a call with an admissions adviser, no application needed.",
+     "button": "Send my brochure"
+    },
+    {
+     "type": "text",
+     "heading": "Choosing a business programme is a big bet",
+     "text": "Rankings and glossy ads all look the same, and you cannot tell how a programme fits around your job.\n\nFees are high, and it is hard to get straight answers on schedules, entry and what graduates actually do next."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Formats that fit work",
+       "text": "[Full-time, part-time, executive or online] options with class times listed up front."
+      },
+      {
+       "title": "Real business cases",
+       "text": "Modules built around case work, team projects and [your live client projects]."
+      },
+      {
+       "title": "Career support",
+       "text": "One-to-one career coaching and access to [your employer network]."
+      },
+      {
+       "title": "Straight answers on cost",
+       "text": "A clear fee breakdown and information on [your scholarships and payment plans]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request the brochure",
+       "text": "Send the form and tell us your goals."
+      },
+      {
+       "title": "Talk to an adviser",
+       "text": "Discuss entry, format and funding on a short call."
+      },
+      {
+       "title": "Apply when ready",
+       "text": "Submit your application before [your deadline]."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What graduates say",
+     "text": "Add 2-3 quotes from alumni with first name, programme and current role, plus your accreditation logos only if you hold them.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What are the fees?",
+       "text": "Fees for [year] are [your fees]. Ask about [your scholarships]."
+      },
+      {
+       "title": "Do I need a GMAT?",
+       "text": "Entry requirements are [your requirements]. An adviser can review your profile."
+      },
+      {
+       "title": "Can I study while working?",
+       "text": "Yes, through [your part-time or online options]."
+      },
+      {
+       "title": "When are the intakes?",
+       "text": "We start in [your intake months]."
+      },
+      {
+       "title": "What support is there after graduating?",
+       "text": "[Your alumni and careers services]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask questions before you apply",
+     "text": "Requesting a brochure is free and does not start an application. We reply [within 2 working days].",
+     "button": "Send my brochure"
+    },
+    {
+     "type": "form",
+     "heading": "Request the brochure",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Send my brochure",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "education_14.higher_education.colleges": [
+  {
+   "key": "book_open_day",
+   "goal": "Book an open day",
+   "title": "Find your course and see the campus at our next open day",
+   "description": "Courses in [subject areas] for school leavers and adults. Book an open day, meet tutors and see where you would study.",
+   "thanks": "Thanks. Your open day place is booked. We will email the schedule and directions [within 1 working day]. Bring a parent or friend if you like.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Find the course that leads where you want to go",
+     "text": "For school leavers and adults returning to study. Book a place at our next open day and talk to the tutors who teach the course.",
+     "button": "Book my open day"
+    },
+    {
+     "type": "text",
+     "heading": "Picking a course from a prospectus is hard",
+     "text": "Course pages all sound alike, and you cannot tell what a week of study actually looks like.\n\nYou also have questions on entry grades, travel and funding that a website never quite answers."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Talk to tutors",
+       "text": "Meet the staff who teach your course and ask about assignments and timetables."
+      },
+      {
+       "title": "See the facilities",
+       "text": "Visit workshops, labs and studios for [your subject areas]."
+      },
+      {
+       "title": "Funding help",
+       "text": "Advisers explain [your funding and support options] on the day."
+      },
+      {
+       "title": "Entry advice",
+       "text": "Find out which course level fits your current grades."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book your place",
+       "text": "Send the form and pick your subject area."
+      },
+      {
+       "title": "Visit on the day",
+       "text": "Tour the campus and meet tutors."
+      },
+      {
+       "title": "Apply",
+       "text": "Submit your application online when you are ready."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What students say",
+     "text": "Add 2-3 quotes from current students with first name and course, plus photos of real workshops and classrooms.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What courses do you offer?",
+       "text": "Courses in [your subject areas], at [your levels]."
+      },
+      {
+       "title": "What grades do I need?",
+       "text": "Each course lists entry requirements. Typical entry is [your typical entry]."
+      },
+      {
+       "title": "Is there funding for adults?",
+       "text": "Ask about [your funding options]."
+      },
+      {
+       "title": "Where is the campus?",
+       "text": "We are at [your address], near [your transport links]."
+      },
+      {
+       "title": "Can I visit outside open days?",
+       "text": "Yes, book a [campus tour] at [your times]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Open days are free",
+     "text": "No commitment to apply. We confirm your place [within 1 working day].",
+     "button": "Book my open day"
+    },
+    {
+     "type": "form",
+     "heading": "Book an open day",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my open day",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "education_14.higher_education.engineering_schools": [
+  {
+   "key": "book_open_day",
+   "goal": "Book a campus visit",
+   "title": "Engineering degrees with real labs, real projects and industry links",
+   "description": "Engineering programmes in [disciplines]. Book a campus visit to see the labs and talk to engineering faculty.",
+   "thanks": "Thanks. We will email visit dates [within 2 working days], including a lab tour and a talk with faculty in your chosen discipline.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Build things that matter from your first year",
+     "text": "For students choosing an engineering degree in [disciplines]. Visit the labs and talk to faculty before you apply.",
+     "button": "Book my campus visit"
+    },
+    {
+     "type": "text",
+     "heading": "Too much theory, too little building",
+     "text": "Many engineering courses spend years on lectures before you touch real equipment.\n\nAnd it is hard to know which discipline suits you, or how a degree connects to an actual engineering job."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Lab time early",
+       "text": "Hands-on lab and workshop sessions from [year of study]."
+      },
+      {
+       "title": "Team design projects",
+       "text": "Build and test projects in teams, as engineers do at work."
+      },
+      {
+       "title": "Industry links",
+       "text": "Placements and projects with [your industry partners]."
+      },
+      {
+       "title": "Help choosing a path",
+       "text": "A common first year in [your structure] before you specialise."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a visit",
+       "text": "Send the form with your interests."
+      },
+      {
+       "title": "Tour the labs",
+       "text": "See equipment and student projects, and meet faculty."
+      },
+      {
+       "title": "Apply",
+       "text": "Apply before [your deadline] with our admissions guide."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What students say",
+     "text": "Add 2-3 quotes from students or graduates with first name and discipline, photos of labs and student projects, and accreditation only if you hold it.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What are the entry requirements?",
+       "text": "Typically [your requirements], including maths and science."
+      },
+      {
+       "title": "Which disciplines can I study?",
+       "text": "[Your disciplines]."
+      },
+      {
+       "title": "Are placements included?",
+       "text": "[Your placement options]."
+      },
+      {
+       "title": "What are the fees?",
+       "text": "[Your fees]. Ask about [your scholarships]."
+      },
+      {
+       "title": "Is the degree accredited?",
+       "text": "[Your accreditation status]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See the labs first",
+     "text": "Visiting is free and does not commit you. We reply [within 2 working days].",
+     "button": "Book my campus visit"
+    },
+    {
+     "type": "form",
+     "heading": "Book a campus visit",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my campus visit",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "education_14.higher_education.medical_schools": [
+  {
+   "key": "request_info",
+   "goal": "Request admissions information",
+   "title": "Medical school admissions: clear entry requirements and the steps to apply",
+   "description": "Medicine and health programmes at [your institution]. Request admissions information and an invitation to our next information session.",
+   "thanks": "Thanks. We will email admissions information and information session dates [within 2 working days]. Admissions staff can answer questions on entry and selection.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Know exactly what it takes to apply to medicine",
+     "text": "For students and graduates planning to study medicine. Get clear admissions information and join an information session.",
+     "button": "Send my information"
+    },
+    {
+     "type": "text",
+     "heading": "The route into medicine is confusing",
+     "text": "Entry tests, interviews, work experience and deadlines vary between schools, and missing one step can cost a year.\n\nAnd it is hard to get honest guidance on whether your profile fits."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Clear entry steps",
+       "text": "A plain timeline of tests, deadlines and interviews for [year]."
+      },
+      {
+       "title": "Information sessions",
+       "text": "Hear from admissions staff and ask about selection."
+      },
+      {
+       "title": "Clinical learning",
+       "text": "See how clinical placements are organised with [your partner hospitals]."
+      },
+      {
+       "title": "Student support",
+       "text": "Learn about [your wellbeing and academic support]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request information",
+       "text": "Send the form with your current stage."
+      },
+      {
+       "title": "Join a session",
+       "text": "Attend an information session online or on campus."
+      },
+      {
+       "title": "Apply",
+       "text": "Submit your application through [your application route]."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What students say",
+     "text": "Add 2-3 quotes from current students with first name and year, plus photos of teaching facilities. Do not add claims about pass rates unless published officially.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What grades do I need?",
+       "text": "Entry requirements are [your requirements]."
+      },
+      {
+       "title": "Is there an entry test?",
+       "text": "Applicants take [your required tests]."
+      },
+      {
+       "title": "Can graduates apply?",
+       "text": "[Your graduate entry route]."
+      },
+      {
+       "title": "What are the fees?",
+       "text": "[Your fees and funding information]."
+      },
+      {
+       "title": "When is the deadline?",
+       "text": "[Your application deadline]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Information first, decisions later",
+     "text": "Requesting information does not start an application. We reply [within 2 working days].",
+     "button": "Send my information"
+    },
+    {
+     "type": "form",
+     "heading": "Request admissions information",
+     "fields": [
+      "name",
+      "email",
+      "message"
+     ],
+     "button": "Send my information",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "education_14.higher_education.online_universities": [
+  {
+   "key": "request_info",
+   "goal": "Talk to an enrolment adviser",
+   "title": "Earn an accredited degree online, around your job and family",
+   "description": "Online degrees in [subject areas] with flexible study. Talk to an enrolment adviser about entry, fees and start dates.",
+   "thanks": "Thanks. An enrolment adviser will contact you [within 1 working day] to talk through your options and next start date.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A degree that fits around the life you already have",
+     "text": "For working adults who want a degree without moving or quitting their job. Speak to an adviser before you commit.",
+     "button": "Book my adviser call"
+    },
+    {
+     "type": "text",
+     "heading": "Studying while working feels impossible",
+     "text": "Fixed lecture times clash with work and family, and you worry about falling behind with no one to ask.\n\nAnd you want to be sure an online degree carries the same weight with employers."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Study on your schedule",
+       "text": "Recorded lectures and weekly deadlines rather than fixed class times."
+      },
+      {
+       "title": "A named tutor",
+       "text": "A personal tutor for questions and feedback through your course."
+      },
+      {
+       "title": "Multiple start dates",
+       "text": "Start in [your start months], not just once a year."
+      },
+      {
+       "title": "Clear status",
+       "text": "Details of [your accreditation] given up front."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the subject and level you are interested in."
+      },
+      {
+       "title": "Talk to an adviser",
+       "text": "Check entry, fees and study load on a call."
+      },
+      {
+       "title": "Enrol",
+       "text": "Complete enrolment and start your first module."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What students say",
+     "text": "Add 2-3 quotes from students or graduates with first name, course and how they fit study around work, plus your accreditation details.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is the degree recognised?",
+       "text": "[Your accreditation and recognition details]."
+      },
+      {
+       "title": "How many hours a week?",
+       "text": "Most students study [your typical hours] per week."
+      },
+      {
+       "title": "What are the fees?",
+       "text": "[Your fees] with [your payment options]."
+      },
+      {
+       "title": "Do I need prior qualifications?",
+       "text": "Entry requirements are [your requirements]."
+      },
+      {
+       "title": "Are there exams in person?",
+       "text": "[Your assessment format]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Ask everything before enrolling",
+     "text": "No obligation. An adviser replies [within 1 working day].",
+     "button": "Book my adviser call"
+    },
+    {
+     "type": "form",
+     "heading": "Talk to an enrolment adviser",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my adviser call",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "education_14.higher_education.research_institutions": [
+  {
+   "key": "discuss_partnership",
+   "goal": "Discuss a research partnership",
+   "title": "Research partnerships that turn your problem into a funded project",
+   "description": "Contract research, collaborative projects and facility access in [research areas]. Talk to our partnerships team.",
+   "thanks": "Thanks. Our partnerships team will reply [within 3 working days] and suggest a call with researchers working closest to your question.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get expert researchers working on your hardest problem",
+     "text": "For companies and public bodies needing research in [research areas]. Tell us your question and we match you with the right team.",
+     "button": "Discuss my project"
+    },
+    {
+     "type": "text",
+     "heading": "Finding the right research partner takes months",
+     "text": "You know a lab somewhere could help, but working out who, and how to contract them, goes round in circles.\n\nIP terms, timelines and costs are unclear until far too late."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Matched to the right lab",
+       "text": "We connect you with researchers working in [your field]."
+      },
+      {
+       "title": "Clear contracting",
+       "text": "Standard agreements for contract research, collaboration and IP under [your policy]."
+      },
+      {
+       "title": "Facility access",
+       "text": "Use of [your specialist facilities and equipment]."
+      },
+      {
+       "title": "Funding routes",
+       "text": "Help to explore [your co-funding and grant schemes]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Describe your research question in a few lines."
+      },
+      {
+       "title": "Meet the researchers",
+       "text": "A scoping call with the relevant team."
+      },
+      {
+       "title": "Agree the project",
+       "text": "Scope, cost and terms are set before work starts."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What partners say",
+     "text": "Add 2-3 short partner case summaries with organisation type and the question addressed, approved by the partner, plus links to published outputs.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How are projects priced?",
+       "text": "Costs are scoped per project under [your costing policy]."
+      },
+      {
+       "title": "Who owns the IP?",
+       "text": "IP is agreed in the contract under [your IP policy]."
+      },
+      {
+       "title": "How long do projects take?",
+       "text": "It depends on scope. We give a timeline before signing."
+      },
+      {
+       "title": "Can small companies work with you?",
+       "text": "Yes. We work with organisations of all sizes."
+      },
+      {
+       "title": "Can we just use your equipment?",
+       "text": "Facility access is available for [your facilities]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A scoping call costs nothing",
+     "text": "No commitment until terms are agreed. We reply [within 3 working days].",
+     "button": "Discuss my project"
+    },
+    {
+     "type": "form",
+     "heading": "Discuss a research partnership",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Discuss my project",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "education_14.higher_education.universities": [
+  {
+   "key": "book_open_day",
+   "goal": "Book an open day",
+   "title": "Find your degree at an open day: subjects, campus and student life",
+   "description": "Undergraduate and postgraduate degrees in [subject areas]. Book an open day to meet academics and see campus.",
+   "thanks": "Thanks. Your place is booked. We will email the programme, subject talks and a campus map [within 1 working day].",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Choose the right degree after seeing it for yourself",
+     "text": "For students and parents comparing universities. Book an open day to attend subject talks and tour campus and housing.",
+     "button": "Book my open day"
+    },
+    {
+     "type": "text",
+     "heading": "League tables do not tell you how it feels",
+     "text": "Prospectuses look alike, and you cannot judge teaching, housing or student life from a webpage.\n\nAnd you still have questions about entry grades and costs that need a real person."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Subject talks",
+       "text": "Hear from academics who teach the course and ask about modules."
+      },
+      {
+       "title": "Housing tours",
+       "text": "See [your accommodation options] and ask about costs."
+      },
+      {
+       "title": "Student life",
+       "text": "Meet current students and clubs."
+      },
+      {
+       "title": "Admissions and funding",
+       "text": "Talk to advisers about entry and [your scholarships]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book your place",
+       "text": "Send the form and pick your subjects."
+      },
+      {
+       "title": "Visit on the day",
+       "text": "Attend talks and tour campus."
+      },
+      {
+       "title": "Apply",
+       "text": "Apply through [your application route] before [your deadline]."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What students say",
+     "text": "Add 2-3 quotes from current students with first name and course, plus real campus photos.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "When is the next open day?",
+       "text": "[Your open day dates]."
+      },
+      {
+       "title": "Can parents come?",
+       "text": "Yes, guests are welcome."
+      },
+      {
+       "title": "What are the entry requirements?",
+       "text": "Each course lists them. Typical offers are [your typical offers]."
+      },
+      {
+       "title": "What does it cost to study?",
+       "text": "Tuition is [your fees]. Ask about [your funding]."
+      },
+      {
+       "title": "Is accommodation guaranteed?",
+       "text": "[Your accommodation policy]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Open days are free",
+     "text": "No commitment. We confirm your place [within 1 working day].",
+     "button": "Book my open day"
+    },
+    {
+     "type": "form",
+     "heading": "Book an open day",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my open day",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "education_14.primary_secondary_education.international_schools": [
+  {
+   "key": "book_tour",
+   "goal": "Book a school tour",
+   "title": "An international school where your child settles fast after a move",
+   "description": "International curriculum for ages [age range] in [your city]. Book a tour and talk to admissions about your move dates.",
+   "thanks": "Thanks. Admissions will contact you [within 1 working day] to arrange a tour or video call, and explain which documents to prepare.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A smooth school start for your family, wherever you move",
+     "text": "For relocating families with children aged [age range]. Book a tour, in person or by video, and plan entry around your move.",
+     "button": "Book my tour"
+    },
+    {
+     "type": "text",
+     "heading": "Moving countries puts school at the centre of everything",
+     "text": "You need a place that matches your child's curriculum, and enrolment dates rarely line up with a job move.\n\nYou also worry how your child will cope with a new language and new friends."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Curriculum continuity",
+       "text": "Teaching in [your curriculum], so your child can pick up where they left off."
+      },
+      {
+       "title": "Mid-year entry",
+       "text": "Admissions all year where space allows, with placement checks."
+      },
+      {
+       "title": "Language support",
+       "text": "[Your language support] for children still learning the language of instruction."
+      },
+      {
+       "title": "A buddy from day one",
+       "text": "New students are paired with a classmate for their first weeks."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Share your child's age, current school and move date."
+      },
+      {
+       "title": "Tour or video call",
+       "text": "See the school and meet admissions."
+      },
+      {
+       "title": "Apply and assess",
+       "text": "Submit documents and join a placement session."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What families say",
+     "text": "Add 2-3 quotes from relocated parents with first name and home country, plus your accreditation and curriculum details only if held.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which curriculum do you teach?",
+       "text": "[Your curriculum]."
+      },
+      {
+       "title": "Can my child join mid-year?",
+       "text": "Yes, if a place is free in their year group."
+      },
+      {
+       "title": "What are the fees?",
+       "text": "[Your fees], plus [your one-time fees]."
+      },
+      {
+       "title": "Is there school transport?",
+       "text": "[Your transport options]."
+      },
+      {
+       "title": "What documents do I need?",
+       "text": "Usually [your required documents]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Plan your move with no pressure",
+     "text": "A tour or call is free and does not commit you. We reply [within 1 working day].",
+     "button": "Book my tour"
+    },
+    {
+     "type": "form",
+     "heading": "Book a school tour",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my tour",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "education_14.primary_secondary_education.middle_schools": [
+  {
+   "key": "book_tour",
+   "goal": "Book a school tour",
+   "title": "Middle school that keeps your child curious, organised and supported",
+   "description": "Middle school for ages [age range]. Book a tour to see classrooms and meet the head of year.",
+   "thanks": "Thanks. We will call you [within 1 working day] to arrange a tour during the school day.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Help your child thrive in the in-between years",
+     "text": "For parents of children aged [age range] moving up from primary. Tour the school and meet the head of year.",
+     "button": "Book my tour"
+    },
+    {
+     "type": "text",
+     "heading": "The middle years are a big jump",
+     "text": "More teachers, more homework and new friendships can leave children overwhelmed or switched off.\n\nAnd parents often hear little until a problem becomes serious."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "A head of year who knows them",
+       "text": "Each year group has a named lead who tracks progress and wellbeing."
+      },
+      {
+       "title": "Study habits taught",
+       "text": "Planners, revision skills and homework routines taught in class."
+      },
+      {
+       "title": "Clubs and activities",
+       "text": "[Your clubs and sports] to build friendships and interests."
+      },
+      {
+       "title": "Regular updates",
+       "text": "Reports each [term] and parent meetings to share progress."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your child's age and current school."
+      },
+      {
+       "title": "Tour the school",
+       "text": "See lessons in action and ask questions."
+      },
+      {
+       "title": "Apply",
+       "text": "Submit an application under [your admissions policy]."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What families say",
+     "text": "Add 2-3 quotes from parents and students with first name and year, plus photos of classrooms and clubs and your latest inspection report link.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How do you handle the move from primary?",
+       "text": "[Your transition programme]."
+      },
+      {
+       "title": "How much homework is set?",
+       "text": "Usually [your homework policy]."
+      },
+      {
+       "title": "What about bullying?",
+       "text": "We follow [your anti-bullying policy] and act on every report."
+      },
+      {
+       "title": "Are there fees?",
+       "text": "[Your fees or state-funded status]."
+      },
+      {
+       "title": "How are places offered?",
+       "text": "Under [your admissions criteria]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See it on a normal day",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Book my tour"
+    },
+    {
+     "type": "form",
+     "heading": "Book a school tour",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my tour",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "education_14.primary_secondary_education.primary_schools": [
+  {
+   "key": "book_tour",
+   "goal": "Book a school tour",
+   "title": "A primary school where your child loves to learn and feels safe",
+   "description": "Primary education for ages [age range]. Book a tour, see classrooms and ask about admissions.",
+   "thanks": "Thanks. We will be in touch [within 1 working day] to arrange a tour with the head teacher or admissions lead.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A happy, confident start to your child's school years",
+     "text": "For parents choosing a primary school for [year of entry]. Visit during a normal school day before you apply.",
+     "button": "Book my tour"
+    },
+    {
+     "type": "text",
+     "heading": "You only choose a first school once",
+     "text": "Every school says it is caring, and you cannot tell from a website how teachers actually work with young children.\n\nAdmissions dates and rules can also be hard to follow."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Strong basics",
+       "text": "Daily reading, phonics and maths built into each day."
+      },
+      {
+       "title": "Small steps in Reception",
+       "text": "A gentle start with [your settling-in approach]."
+      },
+      {
+       "title": "Outdoor learning",
+       "text": "Play and learning outside on [your outdoor space]."
+      },
+      {
+       "title": "Parents welcome",
+       "text": "Termly meetings, class updates and ways to get involved."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your child's birth date and entry year."
+      },
+      {
+       "title": "Tour the school",
+       "text": "Meet staff and see children learning."
+      },
+      {
+       "title": "Apply",
+       "text": "Apply by [your deadline] under [your admissions process]."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What families say",
+     "text": "Add 2-3 quotes from parents with first name and child's year, plus photos of classrooms and outdoor areas and your inspection report link.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "When do I apply?",
+       "text": "Applications for [year] close on [your deadline]."
+      },
+      {
+       "title": "Is there before and after-school care?",
+       "text": "[Your wraparound care]."
+      },
+      {
+       "title": "How are places decided?",
+       "text": "[Your admissions criteria]."
+      },
+      {
+       "title": "What are the class sizes?",
+       "text": "Classes are [your class sizes]."
+      },
+      {
+       "title": "Are there costs?",
+       "text": "[Your fees or costs for trips and uniform]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Visit before you decide",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Book my tour"
+    },
+    {
+     "type": "form",
+     "heading": "Book a school tour",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my tour",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "education_14.primary_secondary_education.private_schools": [
+  {
+   "key": "book_tour",
+   "goal": "Book a private tour",
+   "title": "Small classes and real attention for your child: book a private tour",
+   "description": "Independent school for ages [age range]. Book a private tour with the head or admissions team.",
+   "thanks": "Thanks. Admissions will contact you [within 1 working day] to arrange a private tour and send our prospectus and fee information.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "An education shaped around your child",
+     "text": "For families who want small classes and close attention for children aged [age range]. Book a private tour at a time that suits you.",
+     "button": "Book my tour"
+    },
+    {
+     "type": "text",
+     "heading": "Paying fees means you expect more",
+     "text": "You want to know your child will be known, stretched and supported, not just one more name in a big class.\n\nYou also need clear facts on fees, scholarships and entry before you commit."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Small classes",
+       "text": "Classes of up to [your class size], so teachers know each child well."
+      },
+      {
+       "title": "Stretch and support",
+       "text": "Extension work and [your learning support] to match each child."
+      },
+      {
+       "title": "Wide activities",
+       "text": "[Your sports, music and arts programme]."
+      },
+      {
+       "title": "Clear fees",
+       "text": "Fees, extras and [your bursary options] explained up front."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request a tour",
+       "text": "Send the form with your child's age."
+      },
+      {
+       "title": "Private tour",
+       "text": "Meet the head and see lessons in progress."
+      },
+      {
+       "title": "Assessment and offer",
+       "text": "Join an entry assessment, then receive a decision."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What families say",
+     "text": "Add 2-3 quotes from parents with first name, plus photos of facilities and your inspection report link.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What are the fees?",
+       "text": "Fees for [year] are [your fees]."
+      },
+      {
+       "title": "Are there scholarships or bursaries?",
+       "text": "[Your scholarship and bursary details]."
+      },
+      {
+       "title": "Is there an entry test?",
+       "text": "[Your entry assessment]."
+      },
+      {
+       "title": "Do you offer transport?",
+       "text": "[Your transport options]."
+      },
+      {
+       "title": "Can my child join mid-year?",
+       "text": "Where a place is free, yes."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A private tour with no obligation",
+     "text": "No commitment. We reply [within 1 working day].",
+     "button": "Book my tour"
+    },
+    {
+     "type": "form",
+     "heading": "Book a private tour",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my tour",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "education_14.primary_secondary_education.public_schools": [
+  {
+   "key": "register_interest",
+   "goal": "Join an open evening",
+   "title": "Get to know your local school before you apply for a place",
+   "description": "State-funded education for ages [age range] in [your area]. Join an open evening and get help with the admissions process.",
+   "thanks": "Thanks. We will email open evening dates and admissions guidance [within 2 working days].",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Know your local school before you apply",
+     "text": "For families living in [your area] applying for a place in [year]. Join an open evening and ask our staff anything.",
+     "button": "Save my place"
+    },
+    {
+     "type": "text",
+     "heading": "Applying for a school place can feel like a maze",
+     "text": "Deadlines, catchment rules and forms are run by the local authority, and it is easy to miss a step.\n\nAnd you want to see the school for yourself before you rank it."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Open evenings",
+       "text": "Tour classrooms and meet teachers and students."
+      },
+      {
+       "title": "Admissions help",
+       "text": "Staff explain [your local admissions process] and key dates."
+      },
+      {
+       "title": "Broad curriculum",
+       "text": "[Your subjects, clubs and pathways]."
+      },
+      {
+       "title": "Support for every child",
+       "text": "[Your learning support and pastoral care]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your child's age and entry year."
+      },
+      {
+       "title": "Attend an open evening",
+       "text": "Visit the school and ask questions."
+      },
+      {
+       "title": "Apply through the council",
+       "text": "Submit your application by [your deadline]."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What families say",
+     "text": "Add 2-3 quotes from parents and students with first name, plus your latest inspection report link and photos of classrooms.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How do I apply?",
+       "text": "Applications go through [your local authority] by [your deadline]."
+      },
+      {
+       "title": "Do you have a catchment area?",
+       "text": "[Your admissions criteria]."
+      },
+      {
+       "title": "Are there any costs?",
+       "text": "Tuition is free. Costs may include [uniform, trips]."
+      },
+      {
+       "title": "Is there transport?",
+       "text": "[Your transport options]."
+      },
+      {
+       "title": "Can I visit at another time?",
+       "text": "Yes, contact us to arrange [your visit options]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Free and open to all families",
+     "text": "No obligation. We reply [within 2 working days].",
+     "button": "Save my place"
+    },
+    {
+     "type": "form",
+     "heading": "Join an open evening",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Save my place",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "education_14.primary_secondary_education.secondary_schools": [
+  {
+   "key": "book_open_day",
+   "goal": "Book an open evening",
+   "title": "Secondary school with clear pathways to exams, college and work",
+   "description": "Secondary education for ages [age range]. Book a place at an open evening and hear how we support each pathway.",
+   "thanks": "Thanks. We will email your open evening booking and admissions dates [within 1 working day].",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Prepare your teen for exams and the next step",
+     "text": "For families of children aged [age range] choosing a secondary school. Visit an open evening and meet subject teachers.",
+     "button": "Book my place"
+    },
+    {
+     "type": "text",
+     "heading": "The teenage years are high stakes",
+     "text": "Exam choices, peer pressure and motivation dips can all knock a teenager off course.\n\nParents often get little warning until results day."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Exam support",
+       "text": "Revision sessions and mock exams before [your exams]."
+      },
+      {
+       "title": "Subject choice guidance",
+       "text": "One-to-one advice on [your options process]."
+      },
+      {
+       "title": "Careers advice",
+       "text": "Talks, work experience and college guidance."
+      },
+      {
+       "title": "Pastoral care",
+       "text": "A tutor and head of year who track progress and wellbeing."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book your place",
+       "text": "Send the form with your child's year."
+      },
+      {
+       "title": "Attend the evening",
+       "text": "Meet staff, see departments, ask questions."
+      },
+      {
+       "title": "Apply",
+       "text": "Apply by [your deadline]."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What families say",
+     "text": "Add 2-3 quotes from parents and students with first name, plus your published exam results only if officially released, and your inspection report link.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How do you support exam years?",
+       "text": "[Your exam support]."
+      },
+      {
+       "title": "What subjects are offered?",
+       "text": "[Your subject list]."
+      },
+      {
+       "title": "How do you handle behaviour?",
+       "text": "We follow [your behaviour policy]."
+      },
+      {
+       "title": "Is there a sixth form?",
+       "text": "[Your sixth form details]."
+      },
+      {
+       "title": "What are the costs?",
+       "text": "[Your fees or costs]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Come and look around",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Book my place"
+    },
+    {
+     "type": "form",
+     "heading": "Book an open evening",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my place",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "education_14.primary_secondary_education.special_education": [
+  {
+   "key": "book_visit",
+   "goal": "Arrange a visit",
+   "title": "A school that adapts to your child, with specialist support every day",
+   "description": "Specialist education for children and young people with [needs you support]. Arrange a visit and talk to our team.",
+   "thanks": "Thanks. Our admissions lead will call you [within 2 working days] for an initial chat and to arrange a visit at a quiet time.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Your child understood, supported and learning",
+     "text": "For families of children with [needs you support] looking for a specialist setting. Visit at a quiet time and talk to our team.",
+     "button": "Arrange my visit"
+    },
+    {
+     "type": "text",
+     "heading": "Mainstream settings have not worked out",
+     "text": "You have fought for support, and your child still struggles in big classes or busy corridors.\n\nPlacement processes are long, and it is hard to find a school that truly understands your child."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Small, calm classes",
+       "text": "Small groups with [your staff ratios] in calm rooms."
+      },
+      {
+       "title": "Therapies on site",
+       "text": "Access to [your therapy services] as part of the school day."
+      },
+      {
+       "title": "Individual plans",
+       "text": "Learning built around your child's plan and goals."
+      },
+      {
+       "title": "Close contact with home",
+       "text": "Daily communication [method] and regular reviews."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us about your child and their needs."
+      },
+      {
+       "title": "Visit and talk",
+       "text": "A quiet visit and a conversation with our team."
+      },
+      {
+       "title": "Plan a placement",
+       "text": "We work with you and [your local authority] on next steps."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What families say",
+     "text": "Add 2-3 quotes from parents with first name, approved for use, plus your inspection report link and photos of sensory rooms and classrooms.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What needs do you support?",
+       "text": "We support [needs you support]."
+      },
+      {
+       "title": "How are places funded?",
+       "text": "Most places are funded through [your funding route]."
+      },
+      {
+       "title": "Do you need a support plan?",
+       "text": "[Your entry requirements]."
+      },
+      {
+       "title": "Who are your staff?",
+       "text": "Teachers and therapists with [your qualifications]."
+      },
+      {
+       "title": "Can my child try a visit first?",
+       "text": "Yes, we arrange visits that suit your child."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A first conversation, at your pace",
+     "text": "No obligation. We reply [within 2 working days].",
+     "button": "Arrange my visit"
+    },
+    {
+     "type": "form",
+     "heading": "Arrange a visit",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Arrange my visit",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "education_14.specialized_education.aviation_training": [
+  {
+   "key": "book_discovery",
+   "goal": "Book a discovery flight",
+   "title": "Start your pilot training with a discovery flight and a clear training plan",
+   "description": "Pilot training from first lesson to [licence types]. Book a discovery flight and get a training plan with costs set out.",
+   "thanks": "Thanks. We will call you [within 1 working day] to book your discovery flight, check weather options and explain the medical you will need.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Fly the aircraft yourself on your first lesson",
+     "text": "For people who want to fly, for a career or for fun. Book a discovery flight with an instructor and get a step-by-step licence plan.",
+     "button": "Book my flight"
+    },
+    {
+     "type": "text",
+     "heading": "Flight training costs can spiral",
+     "text": "You hear horror stories of students paying far more than quoted because of cancelled slots, aircraft downtime and unclear hour counts.\n\nAnd it is hard to know which licence path fits your goal."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "A clear licence plan",
+       "text": "A written plan from first lesson to [licence types], with expected hours listed."
+      },
+      {
+       "title": "Booking you can rely on",
+       "text": "Online slot booking and [your aircraft availability approach]."
+      },
+      {
+       "title": "Ground school included",
+       "text": "Theory lessons and exam prep for [your exams]."
+      },
+      {
+       "title": "Logged progress",
+       "text": "Every flight is logged with instructor notes so you see what is next."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your goal and availability."
+      },
+      {
+       "title": "Fly with an instructor",
+       "text": "Take the controls on a discovery flight."
+      },
+      {
+       "title": "Start your plan",
+       "text": "Book your medical and first block of lessons."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What students say",
+     "text": "Add 2-3 quotes from students with first name and the licence they earned, plus photos of your aircraft and simulator.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does a licence cost?",
+       "text": "Costs depend on hours flown. Our current rates are [your rates]."
+      },
+      {
+       "title": "Do I need a medical?",
+       "text": "Yes, a [medical class] is required before solo flight."
+      },
+      {
+       "title": "How long does training take?",
+       "text": "It depends on how often you fly and the weather. We explain typical timelines."
+      },
+      {
+       "title": "What age can I start?",
+       "text": "From [your minimum age]."
+      },
+      {
+       "title": "What if weather cancels my lesson?",
+       "text": "We rebook at no charge under [your cancellation policy]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Your first flight, no strings",
+     "text": "A discovery flight does not commit you to a course. We reply [within 1 working day].",
+     "button": "Book my flight"
+    },
+    {
+     "type": "form",
+     "heading": "Book a discovery flight",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my flight",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "education_14.specialized_education.coding_academies": [
+  {
+   "key": "book_call",
+   "goal": "Book an admissions call",
+   "title": "Learn to code with live mentors and portfolio projects employers can see",
+   "description": "Coding courses in [languages and tracks], full-time or part-time. Book a call to check fit, schedule and cost.",
+   "thanks": "Thanks. An admissions adviser will email [within 1 working day] to book a call and send a short free coding exercise.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Go from beginner to building real apps",
+     "text": "For career changers and beginners who want to code. Book a call to see if the [track] fits your goals.",
+     "button": "Book my call"
+    },
+    {
+     "type": "text",
+     "heading": "Tutorials alone do not get you hired",
+     "text": "You finish online videos but freeze when facing a blank file, and your portfolio is a pile of half-done clones.\n\nBootcamp ads promise a lot, and it is hard to tell what you really get."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Live mentors",
+       "text": "Code reviews and help sessions with working developers."
+      },
+      {
+       "title": "Real projects",
+       "text": "Build [number of] portfolio projects you can show employers."
+      },
+      {
+       "title": "Part-time option",
+       "text": "Evening and weekend classes for people in work."
+      },
+      {
+       "title": "Career support",
+       "text": "CV reviews, mock interviews and [your career services]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a call",
+       "text": "Send the form and tell us your goals."
+      },
+      {
+       "title": "Try a free exercise",
+       "text": "Complete a short coding task to check fit."
+      },
+      {
+       "title": "Enrol",
+       "text": "Choose your start date and plan."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What graduates say",
+     "text": "Add 2-3 quotes from graduates with first name and their project or new role, plus links to graduate portfolios. Publish job outcome data only if independently audited.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do I need any experience?",
+       "text": "No. [Your prerequisites]."
+      },
+      {
+       "title": "How much does it cost?",
+       "text": "[Your fees] with [payment plans]."
+      },
+      {
+       "title": "Is a job guaranteed?",
+       "text": "No. We support your job search but cannot promise a job."
+      },
+      {
+       "title": "How many hours a week?",
+       "text": "Full-time is about [hours], part-time about [hours]."
+      },
+      {
+       "title": "What languages do you teach?",
+       "text": "[Your languages and frameworks]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A call, not a commitment",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Book my call"
+    },
+    {
+     "type": "form",
+     "heading": "Book an admissions call",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my call",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "education_14.specialized_education.entrepreneurship_education": [
+  {
+   "key": "apply_cohort",
+   "goal": "Apply for the next cohort",
+   "title": "Turn your business idea into a tested plan with a founder cohort",
+   "description": "An entrepreneurship programme for early founders: weekly sessions, mentors and a peer cohort. Apply for the [month] cohort.",
+   "thanks": "Thanks. We will review your application and reply [within 3 working days]. Shortlisted founders get a short call with the programme lead.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Test your business idea before you spend your savings",
+     "text": "For first-time founders and small business owners. Apply for our [length] programme and build your plan with mentors and peers.",
+     "button": "Apply for my place"
+    },
+    {
+     "type": "text",
+     "heading": "Starting alone is lonely and costly",
+     "text": "You spend months building before talking to a single customer, and advice online conflicts.\n\nYou have no one to sanity-check pricing, numbers or your pitch."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Customer testing first",
+       "text": "Weekly tasks to talk to real buyers and test demand."
+      },
+      {
+       "title": "Numbers that add up",
+       "text": "Build pricing, costs and a cash plan you understand."
+      },
+      {
+       "title": "Mentors who have done it",
+       "text": "Sessions with [your mentor profile]."
+      },
+      {
+       "title": "A founder cohort",
+       "text": "Peers who share progress and hold you to deadlines."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Apply",
+       "text": "Send the form with your idea."
+      },
+      {
+       "title": "Short call",
+       "text": "Talk with the programme lead."
+      },
+      {
+       "title": "Join the cohort",
+       "text": "Start weekly sessions from [start date]."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What founders say",
+     "text": "Add 2-3 quotes from past participants with first name and business, plus short case notes on what they tested.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does it cost?",
+       "text": "[Your fee or funding]."
+      },
+      {
+       "title": "Do I need a business already?",
+       "text": "No. An idea and time each week is enough."
+      },
+      {
+       "title": "How much time is needed?",
+       "text": "About [hours] per week."
+      },
+      {
+       "title": "Is it online or in person?",
+       "text": "[Your format]."
+      },
+      {
+       "title": "Do you take equity?",
+       "text": "[Your equity terms]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Applying is free",
+     "text": "No commitment until you accept a place. We reply [within 3 working days].",
+     "button": "Apply for my place"
+    },
+    {
+     "type": "form",
+     "heading": "Apply for the next cohort",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Apply for my place",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "education_14.specialized_education.financial_training": [
+  {
+   "key": "request_outline",
+   "goal": "Get the course outline",
+   "title": "Finance training that makes your team confident with numbers",
+   "description": "Practical courses in [topics such as accounting, financial modelling, budgeting] for individuals and teams. Get the outline and dates.",
+   "thanks": "Thanks. We will email the course outline and next dates [within 1 working day]. For team bookings, we will offer a short call.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Read the numbers and make better business decisions",
+     "text": "For managers, analysts and owners who work with budgets and reports. Get the full course outline and upcoming dates.",
+     "button": "Send my outline"
+    },
+    {
+     "type": "text",
+     "heading": "Spreadsheets you cannot trust",
+     "text": "You or your team build forecasts and budgets by trial and error, and nobody is quite sure the formulas are right.\n\nGeneric courses are too theoretical to use at work on Monday."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Hands-on exercises",
+       "text": "Work on realistic company cases in [your tools]."
+      },
+      {
+       "title": "Course for your level",
+       "text": "From reading statements to [advanced topics]."
+      },
+      {
+       "title": "Team options",
+       "text": "Private sessions for your team using your own templates."
+      },
+      {
+       "title": "Exam preparation",
+       "text": "Support for [your exams] where relevant."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Get the outline",
+       "text": "Send the form with your topic."
+      },
+      {
+       "title": "Pick a date",
+       "text": "Choose a public date or a private session."
+      },
+      {
+       "title": "Train and apply",
+       "text": "Attend and take the templates back to work."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What learners say",
+     "text": "Add 2-3 quotes from attendees with first name, role and company type, plus a sample page of course material.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much does it cost?",
+       "text": "[Your prices] per person or per team."
+      },
+      {
+       "title": "Is this financial advice?",
+       "text": "No. It is training on methods and tools, not advice on your money."
+      },
+      {
+       "title": "Online or in person?",
+       "text": "[Your formats]."
+      },
+      {
+       "title": "Do I get a certificate?",
+       "text": "[Your certificate details]."
+      },
+      {
+       "title": "What level do I need?",
+       "text": "Each course lists [prerequisites]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "See the outline first",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Send my outline"
+    },
+    {
+     "type": "form",
+     "heading": "Get the course outline",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Send my outline",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "education_14.specialized_education.healthcare_training": [
+  {
+   "key": "check_dates",
+   "goal": "Check course dates",
+   "title": "Healthcare training with hands-on practice and courses that fit around shifts",
+   "description": "Courses in [topics such as first aid, care skills, clinical updates] for healthcare and care staff. Check dates and book places.",
+   "thanks": "Thanks. We will email dates, venue details and joining instructions [within 1 working day]. Managers booking for teams will get a group option.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Keep your clinical skills sharp around your shifts",
+     "text": "For care workers, nurses and healthcare teams needing [your courses]. Check dates that fit your rota.",
+     "button": "Check my dates"
+    },
+    {
+     "type": "text",
+     "heading": "Training is hard to fit into a rota",
+     "text": "Courses run on weekdays you cannot get off, and online modules give no hands-on practice.\n\nManagers lose track of who is due a refresher."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Hands-on practice",
+       "text": "Practical sessions on [your equipment and scenarios]."
+      },
+      {
+       "title": "Dates around shifts",
+       "text": "Courses on [your scheduling options]."
+      },
+      {
+       "title": "Group bookings",
+       "text": "On-site training for teams at your workplace."
+      },
+      {
+       "title": "Refresher reminders",
+       "text": "Reminders before [certificate or refresher] dates."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the course and number of people."
+      },
+      {
+       "title": "Pick your date",
+       "text": "Choose a public or on-site session."
+      },
+      {
+       "title": "Attend and get records",
+       "text": "Complete training and receive [your certificate details]."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What learners say",
+     "text": "Add 2-3 quotes from attendees or care managers with first name and role, plus details of [your accreditations] only if held.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Are your courses accredited?",
+       "text": "[Your accreditation details]."
+      },
+      {
+       "title": "Who teaches?",
+       "text": "Trainers with [your qualifications]."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "[Your prices]."
+      },
+      {
+       "title": "Can you train at our site?",
+       "text": "Yes, for groups of [minimum size]."
+      },
+      {
+       "title": "What if I miss the session?",
+       "text": "We move you to another date under [your policy]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Hold a place with no obligation",
+     "text": "We reply [within 1 working day] with dates.",
+     "button": "Check my dates"
+    },
+    {
+     "type": "form",
+     "heading": "Check course dates",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Check my dates",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "education_14.specialized_education.maritime_training": [
+  {
+   "key": "check_dates",
+   "goal": "Check course dates",
+   "title": "Maritime courses that keep you sailing on time",
+   "description": "Maritime safety and certification courses in [course list]. Check dates and book before your next contract.",
+   "thanks": "Thanks. We will email course dates, kit list and venue details [within 1 working day].",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get certified before your next contract starts",
+     "text": "For seafarers, crew and yacht staff needing [course list]. See dates that fit between contracts.",
+     "button": "Check my dates"
+    },
+    {
+     "type": "text",
+     "heading": "Expired tickets cost you work",
+     "text": "A certificate expiring between contracts can keep you onshore, and course dates rarely match your leave.\n\nYou need training that is recognised where you work."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Dates between contracts",
+       "text": "Frequent intakes for [your key courses]."
+      },
+      {
+       "title": "Practical drills",
+       "text": "Sea survival, firefighting and [your scenarios] on real equipment."
+      },
+      {
+       "title": "Booking support",
+       "text": "Help to plan courses before certificate expiry dates."
+      },
+      {
+       "title": "Company bookings",
+       "text": "Crew groups booked and invoiced to your company."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us the courses you need and when."
+      },
+      {
+       "title": "Confirm your place",
+       "text": "We hold a seat and send joining info."
+      },
+      {
+       "title": "Train and certify",
+       "text": "Complete the course and receive [your certificate details]."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What crew say",
+     "text": "Add 2-3 quotes from crew with first name and role, plus [your recognitions and approvals] only if held.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Which courses do you run?",
+       "text": "[Your course list]."
+      },
+      {
+       "title": "Are certificates recognised?",
+       "text": "[Your approval details]."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "[Your prices]."
+      },
+      {
+       "title": "Is accommodation available?",
+       "text": "[Your accommodation options]."
+      },
+      {
+       "title": "Can I reschedule?",
+       "text": "Under [your rescheduling policy]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Check availability now",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Check my dates"
+    },
+    {
+     "type": "form",
+     "heading": "Check course dates",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Check my dates",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "education_14.specialized_education.robotics_education": [
+  {
+   "key": "book_trial",
+   "goal": "Book a trial class",
+   "title": "Robotics classes where kids build, code and test real robots",
+   "description": "Robotics and coding classes for ages [age range]. Book a trial class and let your child build their first robot.",
+   "thanks": "Thanks. We will email trial class times [within 1 working day]. All kit is provided, so your child just needs to bring curiosity.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Your child building robots instead of just watching screens",
+     "text": "For children aged [age range] who love to make things. Book a trial class, all kit provided.",
+     "button": "Book my trial"
+    },
+    {
+     "type": "text",
+     "heading": "Screen time with nothing to show",
+     "text": "Your child spends hours on games but rarely gets to build or solve real problems.\n\nSchool rarely has time or kit for hands-on robotics."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Build every session",
+       "text": "Children build and program a robot in each class."
+      },
+      {
+       "title": "Coding that makes sense",
+       "text": "Code moves something real, so ideas click faster."
+      },
+      {
+       "title": "Teamwork",
+       "text": "Small teams solve challenges together."
+      },
+      {
+       "title": "Competitions",
+       "text": "Optional entry to [your competitions]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your child's age."
+      },
+      {
+       "title": "Try a class",
+       "text": "Your child joins a trial session."
+      },
+      {
+       "title": "Join a term",
+       "text": "Pick a class day for the term."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What parents say",
+     "text": "Add 2-3 quotes from parents with first name and child's age, plus videos of student robots.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What ages do you teach?",
+       "text": "[Your age range]."
+      },
+      {
+       "title": "Do they need experience?",
+       "text": "No. Groups are set by age and level."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "[Your term fees]."
+      },
+      {
+       "title": "Is kit provided?",
+       "text": "Yes, all kit is supplied in class."
+      },
+      {
+       "title": "Do you run holiday camps?",
+       "text": "[Your camp dates]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Try a class first",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Book my trial"
+    },
+    {
+     "type": "form",
+     "heading": "Book a trial class",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my trial",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "education_14.specialized_education.special_needs_education": [
+  {
+   "key": "book_assessment",
+   "goal": "Book an initial consultation",
+   "title": "Tailored learning support that works with how your child learns",
+   "description": "One-to-one and small group learning support for children with [needs you support]. Book an initial consultation.",
+   "thanks": "Thanks. We will call you [within 2 working days] to talk about your child and arrange an initial consultation.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Learning support that finally fits your child",
+     "text": "For parents of children with [needs you support]. Book an initial consultation to discuss goals and a plan.",
+     "button": "Book my consultation"
+    },
+    {
+     "type": "text",
+     "heading": "Generic tutoring does not work",
+     "text": "Your child has tried extra lessons that moved too fast or ignored how they learn best.\n\nYou are tired of reports that point out problems with no plan to help."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Plan built on your child",
+       "text": "We review existing reports and set clear, small goals."
+      },
+      {
+       "title": "Methods that suit them",
+       "text": "Multisensory and structured approaches led by staff with [your qualifications]."
+      },
+      {
+       "title": "Regular feedback",
+       "text": "Short progress notes after [each session or block]."
+      },
+      {
+       "title": "Work with school",
+       "text": "With your consent, we share strategies with teachers."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us about your child and concerns."
+      },
+      {
+       "title": "Initial consultation",
+       "text": "Meet us and discuss goals and options."
+      },
+      {
+       "title": "Start sessions",
+       "text": "Begin with a plan reviewed every [period]."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What parents say",
+     "text": "Add 2-3 quotes from parents with first name, approved for use. Avoid claims about outcomes or diagnoses.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Do you diagnose conditions?",
+       "text": "No. We support learning. Diagnosis is for [qualified professionals]."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "[Your session prices]."
+      },
+      {
+       "title": "Do you need a report first?",
+       "text": "No, but please share any you have."
+      },
+      {
+       "title": "Online or in person?",
+       "text": "[Your formats]."
+      },
+      {
+       "title": "How often are sessions?",
+       "text": "Usually [your typical frequency]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Start with a conversation",
+     "text": "No obligation. We reply [within 2 working days].",
+     "button": "Book my consultation"
+    },
+    {
+     "type": "form",
+     "heading": "Book an initial consultation",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my consultation",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "education_14.vocational_professional_training.apprenticeships": [
+  {
+   "key": "apply",
+   "goal": "Apply for an apprenticeship",
+   "title": "Earn while you learn with an apprenticeship in [trade]",
+   "description": "Paid apprenticeships in [trades] with training and an employer placement. Apply or ask how it works.",
+   "thanks": "Thanks. Our team will contact you [within 2 working days] to talk through open places and the next steps to apply.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Get paid while you learn a trade",
+     "text": "For school leavers and career changers wanting [trades]. Apply now and we match you with an employer.",
+     "button": "Start my application"
+    },
+    {
+     "type": "text",
+     "heading": "College or a job: why not both?",
+     "text": "You want to earn money now, but also a qualification that leads to a real career.\n\nFinding an employer willing to train you is hard on your own."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Real wage",
+       "text": "Paid work from day one under [your wage terms]."
+      },
+      {
+       "title": "Training built in",
+       "text": "Off-the-job training at [your training centre or format]."
+      },
+      {
+       "title": "Employer matching",
+       "text": "We match you with employers in [your area]."
+      },
+      {
+       "title": "A recognised qualification",
+       "text": "Work toward [your qualification]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Apply",
+       "text": "Send the form with your interests."
+      },
+      {
+       "title": "Meet employers",
+       "text": "Interview with an employer looking for apprentices."
+      },
+      {
+       "title": "Start work and training",
+       "text": "Begin on the job and in training."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What apprentices say",
+     "text": "Add 2-3 quotes from current or past apprentices with first name and trade, plus employer logos only with permission.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Who can apply?",
+       "text": "[Your eligibility rules]."
+      },
+      {
+       "title": "How much will I earn?",
+       "text": "Pay is set by the employer under [your wage terms]."
+      },
+      {
+       "title": "How long does it last?",
+       "text": "Usually [your duration]."
+      },
+      {
+       "title": "Does it cost me anything?",
+       "text": "[Your fee policy]."
+      },
+      {
+       "title": "What if I do not get a placement?",
+       "text": "We keep you on our list and share new places as they open."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Applying costs nothing",
+     "text": "No commitment until you accept a placement. We reply [within 2 working days].",
+     "button": "Start my application"
+    },
+    {
+     "type": "form",
+     "heading": "Apply for an apprenticeship",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Start my application",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "education_14.vocational_professional_training.corporate_training": [
+  {
+   "key": "request_proposal",
+   "goal": "Get a training proposal",
+   "title": "Staff training designed around the skills your team actually lacks",
+   "description": "Tailored corporate training in [topics]. Tell us your goals and we send a training proposal.",
+   "thanks": "Thanks. We will reply [within 2 working days] to arrange a short scoping call, then send a proposal with format and pricing.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Close your team's skill gaps without wasted days",
+     "text": "For HR and operations managers planning team training. Share your goals and get a proposal, not a brochure.",
+     "button": "Get my proposal"
+    },
+    {
+     "type": "text",
+     "heading": "Generic courses waste time",
+     "text": "Off-the-shelf training rarely fits your systems, and staff forget it by the next week.\n\nYou also need to show leadership what changed after the spend."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Built from a needs check",
+       "text": "We review your goals and current gaps before planning."
+      },
+      {
+       "title": "Your examples",
+       "text": "Exercises use your processes, tools and cases."
+      },
+      {
+       "title": "Flexible delivery",
+       "text": "On-site, online or blended to fit shifts."
+      },
+      {
+       "title": "Clear follow-up",
+       "text": "Attendance records and follow-up tasks after training."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your team size and training goals."
+      },
+      {
+       "title": "Scoping call",
+       "text": "Agree outcomes, format and timing."
+      },
+      {
+       "title": "Receive a proposal",
+       "text": "Get a plan and price to approve."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What clients say",
+     "text": "Add 2-3 quotes from HR or team leads with role and company type, plus a short summary of a past programme.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How is it priced?",
+       "text": "Per day, per head or per programme: [your pricing model]."
+      },
+      {
+       "title": "Can you train on our site?",
+       "text": "Yes, in [your area]."
+      },
+      {
+       "title": "How soon can you start?",
+       "text": "Usually within [your lead time]."
+      },
+      {
+       "title": "Can content be branded?",
+       "text": "Yes, on request."
+      },
+      {
+       "title": "What topics do you cover?",
+       "text": "[Your topics]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Scoping is free",
+     "text": "No obligation. We reply [within 2 working days].",
+     "button": "Get my proposal"
+    },
+    {
+     "type": "form",
+     "heading": "Get a training proposal",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my proposal",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "education_14.vocational_professional_training.driving_schools": [
+  {
+   "key": "book_lesson",
+   "goal": "Book a first lesson",
+   "title": "Pass your driving test with calm, patient lessons near you",
+   "description": "Driving lessons in [your area] for beginners and nervous drivers. Book your first lesson, pick-up from home or work.",
+   "thanks": "Thanks. Your instructor will call or message you [within 1 working day] to book your first lesson and pickup point.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Drive with confidence and pass your test",
+     "text": "For learner drivers in [your area], including nervous beginners. Book a first lesson with pickup from home, school or work.",
+     "button": "Book my lesson"
+    },
+    {
+     "type": "text",
+     "heading": "Driving lessons can feel stressful and slow",
+     "text": "Instructors cancel, lessons feel rushed, and you are not sure when you will be test-ready.\n\nTest slots are hard to get, so wasted lessons cost money and time."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Patient instructors",
+       "text": "Calm lessons that go at your pace."
+      },
+      {
+       "title": "Pickup where it suits",
+       "text": "From home, school or work in [your area]."
+      },
+      {
+       "title": "Progress tracker",
+       "text": "See which skills you have covered and what is next."
+      },
+      {
+       "title": "Test-route practice",
+       "text": "Practise on roads around [your test centre]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your experience and availability."
+      },
+      {
+       "title": "First lesson",
+       "text": "Meet your instructor and start driving."
+      },
+      {
+       "title": "Plan to test",
+       "text": "Book regular lessons and test when ready."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What learners say",
+     "text": "Add 2-3 quotes from learners with first name and town, plus your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much are lessons?",
+       "text": "Lessons are [your prices], with [block options]."
+      },
+      {
+       "title": "Manual or automatic?",
+       "text": "[Your options]."
+      },
+      {
+       "title": "How many lessons will I need?",
+       "text": "It varies by learner. Your instructor will give an honest view after a few lessons."
+      },
+      {
+       "title": "Do you cover my area?",
+       "text": "We cover [your area]."
+      },
+      {
+       "title": "What is the cancellation policy?",
+       "text": "[Your notice period]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Start with one lesson",
+     "text": "No block booking required. We reply [within 1 working day].",
+     "button": "Book my lesson"
+    },
+    {
+     "type": "form",
+     "heading": "Book a first lesson",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my lesson",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "education_14.vocational_professional_training.it_training": [
+  {
+   "key": "request_outline",
+   "goal": "Get course dates",
+   "title": "IT training and certification prep with labs you can practise on",
+   "description": "IT courses in [topics such as cloud, networks, security] with hands-on labs. Get dates and outlines for you or your team.",
+   "thanks": "Thanks. We will email course dates and outlines [within 1 working day]. Team managers can request a private session.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Pass your IT certification with real hands-on labs",
+     "text": "For IT staff and career changers preparing for [certifications]. Get the course outline and next dates.",
+     "button": "Send my dates"
+    },
+    {
+     "type": "text",
+     "heading": "Studying alone stalls",
+     "text": "Videos and books do not teach you to fix a broken config under pressure.\n\nAnd exam vouchers are costly if you fail."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Live labs",
+       "text": "Practice environments for [your platforms]."
+      },
+      {
+       "title": "Exam prep",
+       "text": "Practice exams and topic reviews for [certifications]."
+      },
+      {
+       "title": "Instructor support",
+       "text": "Ask questions live and get help with labs."
+      },
+      {
+       "title": "Team training",
+       "text": "Private classes for teams."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Get dates",
+       "text": "Send the form with your course interest."
+      },
+      {
+       "title": "Book a seat",
+       "text": "Pick a date that works."
+      },
+      {
+       "title": "Train and test",
+       "text": "Complete labs and book your exam."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What learners say",
+     "text": "Add 2-3 quotes from learners with first name and the certification they passed, plus any vendor partner status only if held.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is the exam included?",
+       "text": "[Your exam voucher policy]."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "[Your prices]."
+      },
+      {
+       "title": "Online or classroom?",
+       "text": "[Your formats]."
+      },
+      {
+       "title": "What if I fail the exam?",
+       "text": "[Your retake support]."
+      },
+      {
+       "title": "Do I need experience?",
+       "text": "[Prerequisites]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "No obligation to book",
+     "text": "We reply [within 1 working day].",
+     "button": "Send my dates"
+    },
+    {
+     "type": "form",
+     "heading": "Get course dates",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Send my dates",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "education_14.vocational_professional_training.language_training": [
+  {
+   "key": "level_test",
+   "goal": "Take a free level check",
+   "title": "Speak [language] with confidence at work and while travelling",
+   "description": "[Language] courses for adults and teams, online or in class. Take a free level check and get matched to the right class.",
+   "thanks": "Thanks. We will email your level check link [within 1 working day]. A teacher then suggests the right class and times.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Speak with confidence, not phrasebook panic",
+     "text": "For adults and teams learning [languages]. Take a free level check and join a class at your level.",
+     "button": "Check my level"
+    },
+    {
+     "type": "text",
+     "heading": "Apps do not make you speak",
+     "text": "You can tap through lessons but freeze in real conversation.\n\nGroup classes at the wrong level either bore you or lose you."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Placed at your level",
+       "text": "A short check and chat puts you in the right class."
+      },
+      {
+       "title": "Speaking every lesson",
+       "text": "Small groups with plenty of time to talk."
+      },
+      {
+       "title": "Flexible times",
+       "text": "Evening, weekend and online classes."
+      },
+      {
+       "title": "Work-focused options",
+       "text": "Business [language] for meetings, emails and calls."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your language and goals."
+      },
+      {
+       "title": "Level check",
+       "text": "Complete a short test and chat with a teacher."
+      },
+      {
+       "title": "Join a class",
+       "text": "Start at your level."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What learners say",
+     "text": "Add 2-3 quotes from learners with first name and goal, plus a short clip of a real class (with consent).",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How much are courses?",
+       "text": "[Your prices]."
+      },
+      {
+       "title": "How big are classes?",
+       "text": "Up to [your class size]."
+      },
+      {
+       "title": "Can I take an exam?",
+       "text": "We prepare for [your exams]."
+      },
+      {
+       "title": "Can I learn one-to-one?",
+       "text": "Yes, [your private lesson options]."
+      },
+      {
+       "title": "Do you train company teams?",
+       "text": "Yes, on-site or online."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "The level check is free",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Check my level"
+    },
+    {
+     "type": "form",
+     "heading": "Take a free level check",
+     "fields": [
+      "name",
+      "email",
+      "phone"
+     ],
+     "button": "Check my level",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "education_14.vocational_professional_training.leadership_development": [
+  {
+   "key": "book_call",
+   "goal": "Book a discovery call",
+   "title": "Leadership development for managers who are new to leading people",
+   "description": "Leadership programmes and coaching for new and mid-level managers. Book a discovery call to scope your needs.",
+   "thanks": "Thanks. We will reply [within 2 working days] to book a discovery call about your managers and goals.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Turn good specialists into managers people follow",
+     "text": "For HR leaders and business owners developing new managers. Book a call to discuss a programme for your team.",
+     "button": "Book my call"
+    },
+    {
+     "type": "text",
+     "heading": "Promoted, then left to sink",
+     "text": "Your best specialists become managers without training, and struggle with feedback, delegation and difficult conversations.\n\nOne-day workshops are forgotten within a month."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Practical skills",
+       "text": "Feedback, delegation, one-to-ones and difficult conversations practised in sessions."
+      },
+      {
+       "title": "Spaced over time",
+       "text": "Modules spread over [your programme length] with tasks between sessions."
+      },
+      {
+       "title": "One-to-one coaching",
+       "text": "Optional coaching by [your coach credentials]."
+      },
+      {
+       "title": "Peer learning",
+       "text": "Managers share real cases in small groups."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a call",
+       "text": "Send the form with your team context."
+      },
+      {
+       "title": "Scope the programme",
+       "text": "Agree goals, format and timing."
+      },
+      {
+       "title": "Start",
+       "text": "Launch with your first cohort."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What clients say",
+     "text": "Add 2-3 quotes from HR or senior leaders with role and company type, plus a sample programme outline.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "How is it priced?",
+       "text": "[Your pricing model]."
+      },
+      {
+       "title": "How long is a programme?",
+       "text": "Usually [your programme length]."
+      },
+      {
+       "title": "Can it be online?",
+       "text": "Yes, [your formats]."
+      },
+      {
+       "title": "Who are the facilitators?",
+       "text": "[Your facilitator backgrounds]."
+      },
+      {
+       "title": "How do we measure impact?",
+       "text": "We agree measures with you at the start."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A call, not a pitch",
+     "text": "No obligation. We reply [within 2 working days].",
+     "button": "Book my call"
+    },
+    {
+     "type": "form",
+     "heading": "Book a discovery call",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Book my call",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "education_14.vocational_professional_training.professional_certification": [
+  {
+   "key": "request_outline",
+   "goal": "Get the exam prep plan",
+   "title": "Pass your professional exam with a clear study plan and mock tests",
+   "description": "Exam preparation for [certifications]. Get the course outline, study plan and next start dates.",
+   "thanks": "Thanks. We will email the outline, study plan and dates [within 1 working day].",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "A study plan that gets you to exam day ready",
+     "text": "For professionals preparing for [certifications]. Get the course outline and study plan sent to you.",
+     "button": "Send my plan"
+    },
+    {
+     "type": "text",
+     "heading": "Studying around a full-time job is hard",
+     "text": "You buy the textbook, then fall behind with no structure or feedback.\n\nYou do not know if you are ready until it is too late."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Week-by-week plan",
+       "text": "A study timetable mapped to [exam syllabus]."
+      },
+      {
+       "title": "Mock exams",
+       "text": "Timed practice papers with feedback."
+      },
+      {
+       "title": "Tutor support",
+       "text": "Ask tutors about tricky topics."
+      },
+      {
+       "title": "Flexible format",
+       "text": "Live classes or self-study with check-ins."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Get the plan",
+       "text": "Send the form with your exam."
+      },
+      {
+       "title": "Enrol",
+       "text": "Choose your format and start date."
+      },
+      {
+       "title": "Study and sit",
+       "text": "Follow the plan and book your exam."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What learners say",
+     "text": "Add 2-3 quotes from learners with first name and certification passed. Publish pass rates only if verified.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does it cost?",
+       "text": "[Your prices]."
+      },
+      {
+       "title": "Is the exam fee included?",
+       "text": "[Your exam fee policy]."
+      },
+      {
+       "title": "How long should I study?",
+       "text": "Most learners study [typical length]."
+      },
+      {
+       "title": "What if I fail?",
+       "text": "[Your resit support]."
+      },
+      {
+       "title": "Is this an official provider?",
+       "text": "[Your status with the awarding body]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "No obligation",
+     "text": "We reply [within 1 working day].",
+     "button": "Send my plan"
+    },
+    {
+     "type": "form",
+     "heading": "Get the exam prep plan",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Send my plan",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "education_14.vocational_professional_training.safety_training": [
+  {
+   "key": "request_quote",
+   "goal": "Get a training quote",
+   "title": "Workplace safety training your team needs, delivered on your site",
+   "description": "Safety courses in [topics such as first aid, manual handling, fire safety, working at height]. Get a quote for your team.",
+   "thanks": "Thanks. We will reply [within 1 working day] with available dates and a quote for your group.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Keep your crew trained, safe and on site",
+     "text": "For site managers and HR teams who need staff trained in [topics]. Get a quote for on-site or open courses.",
+     "button": "Get my quote"
+    },
+    {
+     "type": "text",
+     "heading": "Training records get messy",
+     "text": "Certificates expire without warning, and pulling a crew off site for a full day hurts the schedule.\n\nYou need courses that fit how your site really works."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Training on your site",
+       "text": "Trainers come to you with all kit."
+      },
+      {
+       "title": "Practical sessions",
+       "text": "Scenarios built around your work."
+      },
+      {
+       "title": "Expiry reminders",
+       "text": "We remind you before certificates expire."
+      },
+      {
+       "title": "Clear records",
+       "text": "Certificates and attendance lists for your files."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Request a quote",
+       "text": "Tell us the course and group size."
+      },
+      {
+       "title": "Pick dates",
+       "text": "Choose on-site or public dates."
+      },
+      {
+       "title": "Train and certify",
+       "text": "Staff complete training and receive [your certificate details]."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What clients say",
+     "text": "Add 2-3 quotes from site or HR managers with role and company type, plus [your accreditations] only if held.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Is the course accredited?",
+       "text": "[Your accreditation]."
+      },
+      {
+       "title": "What does it cost?",
+       "text": "Quotes depend on course and numbers."
+      },
+      {
+       "title": "Do you train at weekends?",
+       "text": "[Your availability]."
+      },
+      {
+       "title": "How many per course?",
+       "text": "Up to [your group size]."
+      },
+      {
+       "title": "What areas do you cover?",
+       "text": "[Your area]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "A quote with no obligation",
+     "text": "We reply [within 1 working day].",
+     "button": "Get my quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a training quote",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "education_14.vocational_professional_training.technical_training": [
+  {
+   "key": "request_quote",
+   "goal": "Get a training quote",
+   "title": "Hands-on technical training on the equipment your team uses",
+   "description": "Technical courses in [topics such as PLCs, hydraulics, electrical, maintenance]. Get a quote for your team.",
+   "thanks": "Thanks. We will reply [within 2 working days] to discuss your equipment and send a quote.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Fewer breakdowns because your techs know the kit",
+     "text": "For maintenance and operations managers training technicians on [equipment]. Get a training quote.",
+     "button": "Get my quote"
+    },
+    {
+     "type": "text",
+     "heading": "Skills gaps cause downtime",
+     "text": "When only one person can fix a machine, every absence becomes a risk.\n\nGeneric courses do not cover the equipment on your floor."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Your equipment",
+       "text": "Training built around [your equipment types]."
+      },
+      {
+       "title": "Hands-on rigs",
+       "text": "Practice on training rigs or your own machines."
+      },
+      {
+       "title": "Fault-finding focus",
+       "text": "Step-by-step diagnosis and safe repair methods."
+      },
+      {
+       "title": "Skills records",
+       "text": "Track who is trained on what."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Describe your team and equipment."
+      },
+      {
+       "title": "Scope the course",
+       "text": "Agree content and dates."
+      },
+      {
+       "title": "Train",
+       "text": "Deliver training on site or at our centre."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What clients say",
+     "text": "Add 2-3 quotes from maintenance managers with role and sector, plus photos of training rigs.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "Can you train on our machines?",
+       "text": "Yes, where safe to do so."
+      },
+      {
+       "title": "How is pricing set?",
+       "text": "[Your pricing model]."
+      },
+      {
+       "title": "How long are courses?",
+       "text": "[Your course lengths]."
+      },
+      {
+       "title": "Do trainees get certificates?",
+       "text": "[Your certificate details]."
+      },
+      {
+       "title": "Do you travel?",
+       "text": "We cover [your area]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Scoping is free",
+     "text": "No obligation. We reply [within 2 working days].",
+     "button": "Get my quote"
+    },
+    {
+     "type": "form",
+     "heading": "Get a training quote",
+     "fields": [
+      "name",
+      "email",
+      "company",
+      "phone",
+      "message"
+     ],
+     "button": "Get my quote",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "education_14.vocational_professional_training.trade_schools": [
+  {
+   "key": "book_open_day",
+   "goal": "Book a workshop visit",
+   "title": "Learn a skilled trade in our workshops and get job-ready",
+   "description": "Trade courses in [trades such as electrical, plumbing, carpentry, welding]. Book a workshop visit and talk to instructors.",
+   "thanks": "Thanks. We will email visit times [within 1 working day] and the entry requirements for your chosen trade.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Learn a trade with your hands, not just from books",
+     "text": "For school leavers and adults switching careers into [trades]. Visit our workshops and meet the instructors.",
+     "button": "Book my visit"
+    },
+    {
+     "type": "text",
+     "heading": "You want a trade, not a desk",
+     "text": "You want practical work with steady demand, but do not know where to start or which course leads to work.\n\nSome courses spend too long in classrooms and not enough on tools."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "Workshop time",
+       "text": "Most learning happens in [your workshops] on real tools."
+      },
+      {
+       "title": "Instructors from the trade",
+       "text": "Teaching staff with [your instructor background]."
+      },
+      {
+       "title": "Recognised qualifications",
+       "text": "Courses lead to [your qualifications]."
+      },
+      {
+       "title": "Job links",
+       "text": "Help finding [placements or employers]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Book a visit",
+       "text": "Send the form with your trade."
+      },
+      {
+       "title": "Tour the workshops",
+       "text": "See equipment and ask questions."
+      },
+      {
+       "title": "Enrol",
+       "text": "Pick a start date and course."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What students say",
+     "text": "Add 2-3 quotes from students or graduates with first name and trade, plus photos of the workshops.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does it cost?",
+       "text": "[Your fees] with [funding options]."
+      },
+      {
+       "title": "Do I need experience?",
+       "text": "No, beginner courses start from the basics."
+      },
+      {
+       "title": "How long are courses?",
+       "text": "[Your course lengths]."
+      },
+      {
+       "title": "Will I get a job?",
+       "text": "We support your search but cannot promise employment."
+      },
+      {
+       "title": "When can I start?",
+       "text": "[Your start dates]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "Visiting is free",
+     "text": "No obligation. We reply [within 1 working day].",
+     "button": "Book my visit"
+    },
+    {
+     "type": "form",
+     "heading": "Book a workshop visit",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my visit",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ],
+ "education_14.vocational_professional_training.tutoring_centres": [
+  {
+   "key": "book_assessment",
+   "goal": "Book a free assessment",
+   "title": "Tutoring that finds the gaps and fills them, one subject at a time",
+   "description": "Tutoring in [subjects] for ages [age range] in small groups or one-to-one. Book a free assessment to start.",
+   "thanks": "Thanks. We will call you [within 1 working day] to book your child's free assessment at a time after school.",
+   "blocks": [
+    {
+     "type": "hero",
+     "heading": "Better grades starting with the right gaps",
+     "text": "For parents of students aged [age range] who are falling behind or want to stretch. Book a free assessment first.",
+     "button": "Book my assessment"
+    },
+    {
+     "type": "text",
+     "heading": "Extra homework is not the answer",
+     "text": "Your child is struggling but nobody has pinned down exactly where the gaps are.\n\nTutors without a plan go over what your child already knows."
+    },
+    {
+     "type": "features",
+     "heading": "What you get",
+     "items": [
+      {
+       "title": "A starting assessment",
+       "text": "We find the specific topics holding your child back."
+      },
+      {
+       "title": "Small groups",
+       "text": "Groups of up to [your group size] or one-to-one."
+      },
+      {
+       "title": "Progress reports",
+       "text": "Updates every [period] on topics mastered."
+      },
+      {
+       "title": "Exam preparation",
+       "text": "Practice for [your exams]."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "heading": "How it works",
+     "items": [
+      {
+       "title": "Send the form",
+       "text": "Tell us your child's age and subject."
+      },
+      {
+       "title": "Free assessment",
+       "text": "Your child completes a short assessment."
+      },
+      {
+       "title": "Start sessions",
+       "text": "Begin a plan built on the results."
+      }
+     ]
+    },
+    {
+     "type": "proof",
+     "heading": "What parents say",
+     "text": "Add 2-3 quotes from parents with first name and child's school year, plus your Google rating.",
+     "items": []
+    },
+    {
+     "type": "faq",
+     "heading": "Questions people ask first",
+     "items": [
+      {
+       "title": "What does it cost?",
+       "text": "[Your prices]."
+      },
+      {
+       "title": "Which subjects do you cover?",
+       "text": "[Your subjects]."
+      },
+      {
+       "title": "How often are sessions?",
+       "text": "Usually [frequency]."
+      },
+      {
+       "title": "Can you guarantee grades?",
+       "text": "No. We focus on closing gaps and building confidence."
+      },
+      {
+       "title": "Where are you?",
+       "text": "At [your address], open [your hours]."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "heading": "The assessment is free",
+     "text": "No obligation to enrol. We reply [within 1 working day].",
+     "button": "Book my assessment"
+    },
+    {
+     "type": "form",
+     "heading": "Book a free assessment",
+     "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+     ],
+     "button": "Book my assessment",
+     "consent": "Email me news and offers. You can unsubscribe at any time."
+    }
+   ]
+  }
+ ]
+}
