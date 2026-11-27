@@ -189,6 +189,107 @@ app.get('/api/me', requireUser, async (req, res, next) => {
   }
 });
 
+// Admin Seed Data Endpoint
+app.post('/api/admin/seed', express.json(), async (req, res) => {
+  const adminKey = process.env.ADMIN_SEED_KEY;
+  const providedKey = req.headers['x-admin-key'];
+
+  if (!adminKey || !providedKey || adminKey !== providedKey) {
+    return res.status(403).json({ error: 'Admin key required' });
+  }
+
+  try {
+    const db = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY, {
+      auth: { persistSession: false, autoRefreshToken: false }
+    });
+
+    console.log('🌱 Starting demo data seeding...');
+
+    // 1. Create demo tenant
+    const { data: tenant, error: tenantError } = await db
+      .from('tenants')
+      .insert([{ name: 'Demo Company', country_id: 1, timezone: 'UTC' }])
+      .select()
+      .single();
+
+    if (tenantError && !tenantError.message.includes('duplicate')) {
+      throw tenantError;
+    }
+
+    const tenantId = tenant?.id || (await db
+      .from('tenants')
+      .select('id')
+      .eq('name', 'Demo Company')
+      .single()).data?.id;
+
+    console.log('✅ Demo Company created:', tenantId);
+
+    // 2. Seed sample projects
+    const projects = [];
+    for (let i = 1; i <= 10; i++) {
+      projects.push({
+        tenant_id: tenantId,
+        name: `Demo Project ${i}`,
+        status: ['planning', 'in_progress', 'completed'][i % 3],
+        budget: Math.random() * 500000,
+        priority: ['low', 'medium', 'high'][i % 3]
+      });
+    }
+
+    const { data: projectsData } = await db.from('projects').insert(projects).select();
+    console.log('✅ Projects created:', projectsData?.length || 0);
+
+    // 3. Seed inventory
+    const inventory = [];
+    for (let i = 1; i <= 15; i++) {
+      inventory.push({
+        tenant_id: tenantId,
+        name: `Product ${i}`,
+        sku: `SKU-${String(i).padStart(5, '0')}`,
+        quantity: Math.floor(Math.random() * 1000) + 10,
+        price: Math.random() * 1000,
+        category: ['Electronics', 'Software', 'Services'][i % 3]
+      });
+    }
+
+    const { data: inventoryData } = await db.from('inventory_items').insert(inventory).select().catch(() => ({ data: [] }));
+    console.log('✅ Inventory items created:', inventoryData?.length || 0);
+
+    // 4. Seed team members
+    const teamMembers = [];
+    const names = ['John', 'Jane', 'Bob', 'Alice', 'Charlie'];
+    for (let i = 1; i <= 10; i++) {
+      teamMembers.push({
+        tenant_id: tenantId,
+        first_name: names[i % 5],
+        last_name: 'Demo',
+        email: `team${i}@demo.get-ly.com`,
+        role: ['Manager', 'Sales', 'Support'][i % 3],
+        status: 'active'
+      });
+    }
+
+    const { data: teamData } = await db.from('team_members').insert(teamMembers).select().catch(() => ({ data: [] }));
+    console.log('✅ Team members created:', teamData?.length || 0);
+
+    console.log('✅ Demo data seeding complete!');
+
+    res.json({
+      success: true,
+      message: 'Demo data seeded successfully',
+      company: { id: tenantId, name: 'Demo Company' },
+      stats: {
+        projects: projectsData?.length || 0,
+        inventory: inventoryData?.length || 0,
+        team: teamData?.length || 0
+      }
+    });
+  } catch (error) {
+    console.error('❌ Seeding error:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
 app.post('/api/tenants', requireUser, express.json(), async (req, res) => {
   const { data, error } = await req.db.rpc('create_tenant', { company_name: req.body?.name });
   forgetMemberships();
