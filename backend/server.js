@@ -237,13 +237,14 @@ app.post('/api/auth/login', express.json(), async (req, res, next) => {
 
 // Admin Seed Data Endpoint (for demo data population)
 app.post('/api/admin/seed', express.json(), async (req, res) => {
-  // Allow seeding for demo purposes (can be restricted with ADMIN_SEED_KEY env var)
+  // Fail closed: seeding writes with the service role key, so it is off
+  // unless ADMIN_SEED_KEY is set and the caller sends the same value.
   const adminKey = process.env.ADMIN_SEED_KEY;
-  if (adminKey) {
-    const providedKey = req.headers['x-admin-key'];
-    if (!providedKey || adminKey !== providedKey) {
-      return res.status(403).json({ error: 'Admin key required' });
-    }
+  const providedKey = req.headers['x-admin-key'];
+  const a = Buffer.from(typeof providedKey === 'string' ? providedKey : '');
+  const b = Buffer.from(adminKey || '');
+  if (!adminKey || a.length !== b.length || !require('crypto').timingSafeEqual(a, b)) {
+    return res.status(403).json({ error: 'Admin key required' });
   }
 
   try {
