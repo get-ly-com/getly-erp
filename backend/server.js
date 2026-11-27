@@ -189,6 +189,52 @@ app.get('/api/me', requireUser, async (req, res, next) => {
   }
 });
 
+// Auth Login Endpoint
+app.post('/api/auth/login', express.json(), async (req, res, next) => {
+  try {
+    const { email, password } = req.body;
+
+    if (!email || !password) {
+      return res.status(400).json({ error: 'Email and password required' });
+    }
+
+    const db = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_ANON_KEY, {
+      auth: { persistSession: false, autoRefreshToken: false }
+    });
+
+    // Authenticate with Supabase
+    const { data, error } = await db.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) {
+      return res.status(401).json({ error: error.message || 'Invalid credentials' });
+    }
+
+    if (!data.session || !data.user) {
+      return res.status(401).json({ error: 'Login failed' });
+    }
+
+    // Return session token and user info
+    res.json({
+      success: true,
+      user: {
+        id: data.user.id,
+        email: data.user.email
+      },
+      session: {
+        access_token: data.session.access_token,
+        refresh_token: data.session.refresh_token,
+        expires_in: data.session.expires_in,
+        expires_at: data.session.expires_at
+      }
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
 // Admin Seed Data Endpoint (for demo data population)
 app.post('/api/admin/seed', express.json(), async (req, res) => {
   // Allow seeding for demo purposes (can be restricted with ADMIN_SEED_KEY env var)
