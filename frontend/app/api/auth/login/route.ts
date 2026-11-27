@@ -12,8 +12,11 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Get the backend URL from environment
-    const backendUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8080';
+    // Get the backend URL - use server-side environment variable if available
+    // Falls back to NEXT_PUBLIC_API_BASE_URL for client-side compatibility
+    const backendUrl = process.env.BACKEND_API_URL ||
+                       process.env.NEXT_PUBLIC_API_BASE_URL ||
+                       'http://localhost:8080';
 
     // Call the backend auth endpoint
     const response = await fetch(`${backendUrl}/api/auth/login`, {

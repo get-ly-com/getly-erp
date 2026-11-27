@@ -32,7 +32,10 @@ const nextConfig = { typescript: { ignoreBuildErrors: true },
   // proxy.ts handles trailing slashes, so get-ly.com/store/... (which adds them) can pass shop pages on to this app
   skipTrailingSlashRedirect: true,
   env: {
-    NEXT_PUBLIC_API_BASE_URL: process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3000',
+    // Backend API base URL - set via environment variable
+    // Local: http://localhost:8080
+    // Production: set NEXT_PUBLIC_API_BASE_URL in Vercel environment
+    NEXT_PUBLIC_API_BASE_URL: process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8080',
     NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
     NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
   },
