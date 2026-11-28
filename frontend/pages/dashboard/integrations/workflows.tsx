@@ -7,6 +7,7 @@ import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import { confirmDialog } from '@/components/ConfirmDialog';
+import { Labels, WorkflowTestRun, WorkflowVersions, untestedSinceChange, workflowSafetyAvailable } from '@/components/WorkflowSafety';
 
 // Workflows: "when this happens, and these hold, do this". Runs in the database on every event; rules only.
 
@@ -31,6 +32,7 @@ const OPS: [string, string][] = [['equals', 'is'], ['not_equals', 'is not'], ['c
 const ROLES = ['owner', 'admin', 'accountant', 'member', 'viewer'];
 const NEW: Draft = { id: null, name: '', event_type: 'invoice.created', conditions: [], actions: [{ type: 'notify', roles: ['owner'], users: [], title: '', body: '', link: '' }], is_active: true, webhook_secret: '', has_secret: false };
 const nice = (k: string) => k.replace(/_/g, ' ');
+const LABELS: Labels = { event: (t) => EVENT_LABEL[t] || t, op: Object.fromEntries(OPS) };
 
 export default function WorkflowsPage() {
   return <AppShell><Workflows /></AppShell>;
@@ -41,6 +43,10 @@ function Workflows() {
   const [error, setError] = useState('');
   const [draft, setDraft] = useState<Draft | null>(null);
   const { busy, run } = useSubmit();
+  // Version history and test runs (migration 1637); hidden until that is applied.
+  const [safety, setSafety] = useState(false);
+  const [panel, setPanel] = useState<{ kind: 'history' | 'test'; w: Workflow } | null>(null);
+  useEffect(() => { workflowSafetyAvailable().then(setSafety); }, []);
 
   const load = useCallback(async () => {
     try { setData(await rpc<Overview>('core', 'workflows_overview')); setError(''); } catch (e: any) { setError(e.message); }
@@ -61,6 +67,8 @@ function Workflows() {
     });
   };
   const toggle = (w: Workflow) => run(async () => {
+    if (!w.is_active && safety && (await untestedSinceChange(w.id))
+      && !(await confirmDialog(`Turn on “${w.name}” without a test run?`, { detail: 'It has not had a test run since it was last changed. A test run shows what it would do with recent real events, without sending anything.', confirmLabel: 'Turn on anyway' }))) return;
     try { await rpc('core', 'workflow_save', { p_id: w.id, p_data: { ...w, is_active: !w.is_active } }); await load(); } catch (e: any) { setError(e.message); }
   });
   const remove = (w: Workflow) => run(async () => {
@@ -80,7 +88,7 @@ function Workflows() {
       <IntegrationsNav />
       <div className="page-head">
         <div><h1>Workflows</h1><p className="muted">When something happens in Get-ly, tell the right people or send it to another app. Runs the moment it happens.</p></div>
-        {!draft && <button type="button" className="primary" onClick={() => setDraft(NEW)}>New workflow</button>}
+        {!draft && <button type="button" className="primary" onClick={() => setDraft({ ...NEW, is_active: !safety })}>New workflow</button>}
       </div>
       <ErrorNotice message={error} />
 
@@ -149,6 +157,7 @@ function Workflows() {
           </div>
 
           <label className="check"><input type="checkbox" checked={draft.is_active} onChange={(e) => setDraft({ ...draft, is_active: e.target.checked })} /> On</label>
+          {safety && <p className="muted small" style={{ margin: 0 }}>Safer: save it switched off, use Test run to see what it would do with recent real events, then turn it on. Every save is kept in History.</p>}
           <div className="row-actions">
             <button type="submit" className="primary" disabled={busy}>{busy ? 'Saving…' : 'Save workflow'}</button>
             <button type="button" className="ghost" onClick={() => setDraft(null)}>Cancel</button>
@@ -157,7 +166,7 @@ function Workflows() {
       )}
 
       <div className="card table-wrap">
-        {data.workflows.length === 0 ? <EmptyState compact title="No workflows yet" line="For example: when a quote is accepted, tell every admin." action={{ label: 'New workflow', onClick: () => setDraft(NEW) }} /> : (
+        {data.workflows.length === 0 ? <EmptyState compact title="No workflows yet" line="For example: when a quote is accepted, tell every admin." action={{ label: 'New workflow', onClick: () => setDraft({ ...NEW, is_active: !safety }) }} /> : (
           <table>
             <thead><tr><th>Workflow</th><th>When</th><th className="num">Runs</th><th>Last run</th><th /></tr></thead>
             <tbody>{data.workflows.map((w) => (
@@ -168,6 +177,8 @@ function Workflows() {
                 <td className="small">{w.last_run_at ? dateTime(w.last_run_at) : '—'}</td>
                 <td className="num" style={{ whiteSpace: 'nowrap' }}>
                   <button type="button" className="ghost small" onClick={() => setDraft({ ...w, webhook_secret: '', actions: w.actions.map((a: any) => (a.type === 'notify' ? { roles: [], users: [], body: '', link: '', ...a } : a)) })}>Edit</button>
+                  {safety && <button type="button" className="ghost small" onClick={() => setPanel({ kind: 'test', w })}>Test run</button>}
+                  {safety && <button type="button" className="ghost small" onClick={() => setPanel({ kind: 'history', w })}>History</button>}
                   <button type="button" className="ghost small" disabled={busy} onClick={() => toggle(w)}>{w.is_active ? 'Turn off' : 'Turn on'}</button>
                   <button type="button" className="ghost small" disabled={busy} onClick={() => remove(w)}>Delete</button>
                 </td>
@@ -176,6 +187,9 @@ function Workflows() {
           </table>
         )}
       </div>
+
+      {panel?.kind === 'history' && <WorkflowVersions workflowId={panel.w.id} name={panel.w.name} labels={LABELS} onClose={() => setPanel(null)} onRestored={load} />}
+      {panel?.kind === 'test' && <WorkflowTestRun workflowId={panel.w.id} name={panel.w.name} labels={LABELS} onClose={() => setPanel(null)} />}
 
       {data.runs.length > 0 && (
         <div className="card">
