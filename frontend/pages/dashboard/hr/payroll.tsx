@@ -8,6 +8,7 @@ import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import { PayStepper, monthName } from '@/components/HrForms';
 import HrNav from '@/components/HrNav';
+import PayrollConfidenceNotice from '@/components/PayrollConfidenceNotice';
 import Modal from '@/components/Modal';
 import PayCorrections from '@/components/PayCorrections';
 import Skeleton, { SkeletonTable } from '@/components/Skeleton';
@@ -62,6 +63,7 @@ function PayrollApp() {
           <button className="primary" onClick={() => setCreating(true)}>New pay run</button>
         </div>
       </div>
+      <PayrollConfidenceNotice />
       {error && <ErrorNotice message={error} onRetry={() => window.location.reload()} />}
 
       {runs && runs.length > 1 && (() => {

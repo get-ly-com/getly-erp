@@ -8,6 +8,7 @@ import { celebrate } from '@/components/Celebrate';
 import EmptyState from '@/components/EmptyState';
 import { PayStepper, PersonCell, fullName, monthName } from '@/components/HrForms';
 import HrNav from '@/components/HrNav';
+import PayrollConfidenceNotice from '@/components/PayrollConfidenceNotice';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
 import PayRunFiles from '@/components/PayRunFiles';
@@ -120,6 +121,7 @@ function PayRunApp() {
           <PayStepper status={run.status} large />
         </div>
         <p className="muted" style={{ margin: 0 }}>{next}</p>
+        <PayrollConfidenceNotice />
         <div className="row-actions" style={{ justifyContent: 'flex-start' }}>
           <button onClick={exportCsv}>Download CSV</button>
           {draft && (
