@@ -10,6 +10,7 @@ import { accessApi, ACTIONS, Grant, RoleDraft, SCOPES, TIERS } from '@/lib/acces
 import useSubmit from '@/lib/useSubmit';
 import a from '@/styles/access.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
+import SecurityPosture from '@/components/SecurityPosture';
 
 // Access Brain: roles, people, controls, reviews and the access log for the open company.
 export default function Access() {
@@ -133,6 +134,8 @@ function BrainTab({ data }: Ctx) {
         <div className={a.kpi}><strong>{data.requests.filter((r: any) => r.status === 'pending').length}</strong><span>Requests waiting</span></div>
         <div className={a.kpi}><strong className={critical ? a.no : ''}>{findings ? findings.length : '…'}</strong><span>Things the brain flagged</span></div>
       </div>
+
+      <SecurityPosture />
 
       <div className="card">
         <div className={a.section}>
