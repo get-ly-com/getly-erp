@@ -1,0 +1,41 @@
+# Type-check and unit tests on every push and pull request. Needs no secrets and no database.
+# Left out on purpose:
+#  - frontend/tests/nfe-brazil.test.mts: imports tests/fixtures/nfe-cert.ts, which is not in the repo
+#    (lost in the rollback), so the file cannot load. Put it back in once the fixture is restored.
+#  - integrations/zapier/test: a separate package outside the workspaces with no lockfile (jest + nock).
+#  - Role/report gates in scripts/deploy.mjs: they run against the live database with a key.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install (root workspace lockfile)
+        run: npm ci --no-audit --no-fund
+
+      - name: Type-check frontend
+        run: npx tsc --noEmit -p frontend
+
+      - name: Unit tests
+        working-directory: frontend
+        run: node --import ./tests/_alias.mjs --test $(ls tests/*.test.mts tests/*.test.mjs | grep -v 'nfe-brazil')
