@@ -11,6 +11,7 @@ import Modal from '@/components/Modal';
 import {
   ApplicantForm, HireForm, InterviewForm, JobForm, OfferForm, ScorecardForm
 } from '@/components/RecruitForms';
+import { CriteriaModal, Match, ScreeningSection, matchText } from '@/components/ScreeningChecklist';
 import Skeleton, { SkeletonText } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, isUuid, queryId } from '@/lib/api';
@@ -35,9 +36,17 @@ function JobApp() {
   const [adding, setAdding] = useState(false);
   const [over, setOver] = useState<string | null>(null);
   const [templates, setTemplates] = useState<any[]>([]);
+  // Screening checklist (1584). Null when it is not set up in the database: the board then looks as before.
+  const [matches, setMatches] = useState<{ criteria: number; matches: Record<string, Match> } | null>(null);
+  const [criteriaOpen, setCriteriaOpen] = useState(false);
+  const [bestFirst, setBestFirst] = useState(false);
 
+  const loadMatches = () => {
+    if (id) rpc('hr', 'job_matches', { p_job: id }).then(setMatches).catch(() => setMatches(null));
+  };
   const load = async () => {
     if (!id) return;
+    loadMatches();
     try {
       setBoard(await rpc('hr', 'job_board', { p_job: id }));
       setError('');
@@ -121,7 +130,12 @@ function JobApp() {
 
   const job = board.job;
   const manager = board.is_manager;
-  const byStage = (stage: string) => board.applicants.filter((row: any) => row.stage === stage);
+  const matchOf = (applicantId: string) => matches?.matches?.[applicantId];
+  const byStage = (stage: string) => {
+    const rows = board.applicants.filter((row: any) => row.stage === stage);
+    if (!bestFirst) return rows;
+    return [...rows].sort((a: any, b: any) => (matchOf(b.id)?.pct ?? -1) - (matchOf(a.id)?.pct ?? -1));
+  };
 
   return (
     <div className="stack">
@@ -141,6 +155,7 @@ function JobApp() {
           <div className="row-actions">
             {job.status === 'open' && board.careers_slug && <a className="button always" href={`/careers/${board.careers_slug}/${job.id}`} target="_blank" rel="noreferrer"><Icon name="external" size={14} /> Careers page</a>}
             <button onClick={() => setEditing(true)}>Edit</button>
+            {matches && <button onClick={() => setCriteriaOpen(true)}>{matches.criteria ? `What this job needs (${matches.criteria})` : 'What this job needs'}</button>}
             {job.status !== 'open' && <button onClick={() => setStatus('open')}>Open job</button>}
             {job.status === 'open' && <button onClick={() => setStatus('closed')}>Close job</button>}
             {job.status === 'draft' && board.applicants.length === 0 && <button className="danger" onClick={remove}>Delete</button>}
@@ -162,6 +177,13 @@ function JobApp() {
         );
       })()}
 
+      {matches && matches.criteria > 0 && board.applicants.length > 1 && (
+        <label className="small" style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+          <input type="checkbox" checked={bestFirst} onChange={(e) => setBestFirst(e.target.checked)} style={{ width: 'auto' }} />
+          Best match first
+        </label>
+      )}
+
       <div className={s.board} aria-label="Applicants by stage">
         {STAGES.map((stage) => (
           <section key={stage.key} className={`${s.column} ${over === stage.key ? s.over : ''}`}
@@ -175,6 +197,8 @@ function JobApp() {
                 <span className={s.cardMeta}>
                   <span>{daysSince(person.stage_changed_at) === 0 ? 'Today' : `${daysSince(person.stage_changed_at)}d here`}</span>
                   {person.score && <span>Score {person.score}</span>}
+                  {matchText(matchOf(person.id)) && <span>{matchText(matchOf(person.id))}</span>}
+                  {(matchOf(person.id)?.missing_required ?? 0) > 0 && <span>{matchOf(person.id)!.missing_required} must-have missing</span>}
                   {person.has_cv && <span>CV</span>}
                   {person.offer && <span>Offer {person.offer}</span>}
                 </span>
@@ -190,15 +214,17 @@ function JobApp() {
       <ApplicantDrawer applicantId={openId} templates={templates} onClose={() => {
         setOpenId(null);
         if (router.query.applicant) router.replace(`/dashboard/hr/recruitment/${id}`, undefined, { shallow: true });
-      }} onChanged={load} onMove={move} />
-      {editing && <JobForm job={job} onClose={() => setEditing(false)} onSaved={async () => { setEditing(false); await load(); }} />}
+      }} onChanged={load} onMove={move} onEditList={() => setCriteriaOpen(true)} screeningKey={matches?.criteria} />
+      {criteriaOpen && <CriteriaModal jobId={job.id} onClose={() => setCriteriaOpen(false)} onSaved={() => { setCriteriaOpen(false); loadMatches(); }} />}
+      {editing &&<JobForm job={job} onClose={() => setEditing(false)} onSaved={async () => { setEditing(false); await load(); }} />}
       {adding && <ApplicantForm jobId={job.id} onClose={() => setAdding(false)} onSaved={async () => { setAdding(false); await load(); }} />}
     </div>
   );
 }
 
-function ApplicantDrawer({ applicantId, templates, onClose, onChanged, onMove }: {
+function ApplicantDrawer({ applicantId, templates, onClose, onChanged, onMove, onEditList, screeningKey }: {
   applicantId: string | null; templates: any[]; onClose: () => void; onChanged: () => void; onMove: (id: string, stage: string) => Promise<void>;
+  onEditList: () => void; screeningKey?: number;
 }) {
   const router = useRouter();
   const [detail, setDetail] = useState<any>(null);
@@ -307,6 +333,8 @@ function ApplicantDrawer({ applicantId, templates, onClose, onChanged, onMove }:
                 </div>
               </section>
             )}
+
+            <ScreeningSection key={`${person.id}-${screeningKey ?? 0}`} applicantId={person.id} manager={!!manager} onEditList={onEditList} onChanged={onChanged} />
 
             <section className="stack" style={{ gap: 8 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
