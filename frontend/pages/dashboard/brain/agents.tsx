@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import AgentProfiles from '@/components/AgentProfiles';
 import AppShell, { useAccount } from '@/components/AppShell';
 import { celebrate } from '@/components/Celebrate';
 import Drawer from '@/components/Drawer';
@@ -95,7 +96,7 @@ const STATUS_PILL: Record<Proposal['status'], string> = { pending: 'pending', ap
 const STATUS_TEXT: Record<Proposal['status'], string> = { pending: 'Waiting for you', approved: 'Approved', done: 'Done', rejected: 'Turned down', failed: 'Didn’t work', expired: 'Replaced' };
 const ACTION_TEXT: Record<string, string> = {
   proposed: 'Prepared a proposal', ran: 'Ran and found nothing', approved: 'Approved', rejected: 'Turned down', done: 'Carried out',
-  failed: 'Couldn’t carry it out', replaced: 'Replaced by a newer run', settings: 'Settings changed', limits: 'Limits changed', 'supplier chosen': 'Chose a supplier'
+  failed: 'Couldn’t carry it out', replaced: 'Replaced by a newer run', settings: 'Settings changed', limits: 'Limits changed', profile: 'Owner or profile changed', 'supplier chosen': 'Chose a supplier'
 };
 const when = (v: string) => new Date(v).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
 
@@ -201,6 +202,7 @@ function Agents() {
       </div>
 
       {data && <Performance data={data} />}
+      {data && <AgentProfiles family="brain" />}
 
       <Card title="Waiting for approval" aside={pending.length ? `${pending.length} ${pending.length === 1 ? 'proposal' : 'proposals'}` : undefined}>
         {!data && <Skeleton height={80} />}
