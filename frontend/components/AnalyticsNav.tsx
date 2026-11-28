@@ -24,7 +24,8 @@ export const SECTIONS = [
   { name: 'Alerts', path: '/dashboard/analytics/alerts' },
   { name: 'Plans', path: '/dashboard/analytics/plans' },
   { name: 'Variance', path: '/dashboard/analytics/variance' },
-  { name: 'Forecast', path: '/dashboard/analytics/forecast' }
+  { name: 'Forecast', path: '/dashboard/analytics/forecast' },
+  { name: 'Process timing', path: '/dashboard/analytics/processes' }
 ];
 
 export default function AnalyticsNav() {
