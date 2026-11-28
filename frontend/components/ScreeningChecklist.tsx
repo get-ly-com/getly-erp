@@ -4,6 +4,9 @@ import Modal from '@/components/Modal';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
+import s from '@/styles/people.module.css';
+
+const WARN = { margin: 0, color: 'var(--warn)', background: 'var(--warn-soft)', border: '1px solid color-mix(in srgb, var(--warn) 25%, transparent)' };
 
 export type Match = { total: number; checked: number; met: number; missing_required: number; pct: number | null };
 
@@ -143,13 +146,13 @@ export function ScreeningSection({ applicantId, manager, onEditList, onChanged }
         <p className="muted small" style={{ margin: 0 }}>{manager ? 'List what this job needs, then tick what each applicant meets.' : 'No list for this job yet. An owner or admin can add one.'}</p>
       ) : (
         <>
-          {match.missing_required > 0 && <p className="notice" style={{ margin: 0 }}>Missing {match.missing_required === 1 ? 'one must-have' : `${match.missing_required} must-haves`}.</p>}
+          {match.missing_required > 0 && <p className="notice" role="status" style={WARN}>Missing {match.missing_required === 1 ? 'one must-have' : `${match.missing_required} must-haves`}.</p>}
           {match.checked < match.total && <p className="muted small" style={{ margin: 0 }}>{match.total - match.checked} of {match.total} not checked yet. They count as not met.</p>}
           {data.items.map((item: any) => (
             <div key={item.id} style={{ display: 'grid', gap: 4 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
                 <span>{item.label} <span className="muted small">{item.kind === 'required' ? 'Must have' : 'Nice to have'}</span></span>
-                <span role="group" aria-label={item.label} style={{ display: 'flex', gap: 4 }}>
+                <span role="group" aria-label={item.label} className={s.stageRow} style={{ gap: 4 }}>
                   {STATES.map((state) => (
                     <button key={String(state.value)} type="button" className="small" disabled={busy}
                       aria-pressed={item.met === state.value || (state.value === null && item.met == null)}
