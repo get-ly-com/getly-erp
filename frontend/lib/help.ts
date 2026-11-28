@@ -75,8 +75,20 @@ export const statusApi = {
       p_id: i.id || null, p_title: i.title, p_impact: i.impact, p_components: i.components, p_status: i.status, p_message: i.message || null
     }),
   deleteUpdate: (id: string) => call('platform_status_update_delete', { p_id: id }),
-  deleteIncident: (id: string) => call('platform_status_incident_delete', { p_id: id })
+  deleteIncident: (id: string) => call('platform_status_incident_delete', { p_id: id }),
+  // Platform admins only (migration 1638)
+  failures: (days = 7) => call<FailureFeed>('platform_failure_feed', { p_days: days })
 };
+
+export type FailureRow = {
+  source: 'cron' | 'http' | 'webhook' | 'message' | 'check'; name: string; failures: number;
+  first_at: string; last_at: string; last_error: string | null;
+};
+export type AutoIncident = {
+  incident_id: string; component: string; started_at: string; recovered_at: string | null;
+  resolved_at: string | null; duration_seconds: number | null; first_error: string | null;
+};
+export type FailureFeed = { since: string; days: number; rows: FailureRow[]; auto_incidents: AutoIncident[] };
 
 export const INCIDENT_STATUS: Record<Incident['status'], string> = {
   investigating: 'Investigating', identified: 'Cause found', monitoring: 'Fix in place, watching', resolved: 'Resolved'
