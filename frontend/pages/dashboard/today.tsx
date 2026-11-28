@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import BrainTodayCard from '@/components/BrainTodayCard';
 import BusinessPulse from '@/components/BusinessPulse';
+import CountryPackChanges from '@/components/CountryPackChanges';
 import IndustryStart from '@/components/IndustryStart';
 import MyWork from '@/components/MyWork';
 import { celebrate } from '@/components/Celebrate';
@@ -114,6 +115,7 @@ function TodayPage() {
           {/* Staff see their own work first; owners and admins see it under their approvals */}
           {!account?.isManager && tenant && <MyWork tenant={tenant} />}
           <Approvals inbox={inbox} marks={marks} />
+          {tenant && <CountryPackChanges variant="notice" reloadKey={tenant} />}
           {account?.isManager && tenant && <MyWork tenant={tenant} />}
           {account?.isManager && tenant && <GoLiveCard tenant={tenant} />}
           {tenant && <EdgeCard tenant={tenant} />}
