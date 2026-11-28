@@ -18,6 +18,7 @@ end $$;
 drop schema if exists guard cascade;
 
 delete from supabase_migrations.schema_migrations
- where name in ('1581_onprem_guard', '1582_onprem_guard_cvm', '1583_onprem_guard_approved_images');
+ where name in ('1581_onprem_guard', '1582_onprem_guard_cvm', '1583_onprem_guard_approved_images',
+                '1581_1583_onprem_guard'); -- re-applied as one batch on 2026-11-28
 
 notify pgrst, 'reload schema';
