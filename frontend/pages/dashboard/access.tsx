@@ -10,6 +10,7 @@ import { accessApi, ACTIONS, Grant, RoleDraft, SCOPES, TIERS } from '@/lib/acces
 import useSubmit from '@/lib/useSubmit';
 import a from '@/styles/access.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
+import AccessWhoCan from '@/components/AccessWhoCan';
 
 // Access Brain: roles, people, controls, reviews and the access log for the open company.
 export default function Access() {
@@ -183,6 +184,8 @@ function BrainTab({ data }: Ctx) {
             </div>
           )}
         </div>
+
+        <AccessWhoCan catalogue={data.catalogue} initialKey="accounting.approve" />
       </div>
     </div>
   );
