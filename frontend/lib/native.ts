@@ -246,7 +246,17 @@ const LIVE_HOSTS = /^(api\.)?get-ly\.com$/i;
  *   getly://dashboard/sales/invoices?id=5   -> /dashboard/sales/invoices?id=5
  *   getly:///dashboard/today                -> /dashboard/today
  *   https://api.get-ly.com/portal/x    -> /portal/x
+ * Old /saas/... links (the app's earlier address) become /dashboard/..., the same page the website
+ * redirects them to. Opening it directly also works with no signal, because the phone keeps its
+ * saved copy under /dashboard/...; a redirect needs the network.
  */
+/** /saas and /saas/x are the app's old addresses; the website redirects them to /dashboard/today and /dashboard/x. */
+export function fromOldAddress(path: string): string {
+  if (path === '/saas' || path === '/saas/') return '/dashboard/today';
+  if (path.startsWith('/saas/')) return `/dashboard/${path.slice(6)}`;
+  return path;
+}
+
 export function linkToPath(link: string): string | null {
   try {
     const url = new URL(link);
@@ -255,7 +265,7 @@ export function linkToPath(link: string): string | null {
     else if (url.protocol === 'https:' && LIVE_HOSTS.test(url.hostname)) path = url.pathname || '/';
     else return null;
     if (!path.startsWith('/') || path.startsWith('//')) return null;
-    return `${path}${url.search}${url.hash}`;
+    return `${fromOldAddress(path)}${url.search}${url.hash}`;
   } catch {
     return null;
   }
@@ -277,7 +287,7 @@ export function startNativeShell(navigate: (path: string) => void = (p) => windo
   const stops: (() => void)[] = [];
 
   const open = (link?: string) => {
-    const path = link ? linkToPath(link) || (link.startsWith('/') && !link.startsWith('//') ? link : null) : null;
+    const path = link ? linkToPath(link) || (link.startsWith('/') && !link.startsWith('//') ? fromOldAddress(link) : null) : null;
     if (path) navigate(path);
   };
 

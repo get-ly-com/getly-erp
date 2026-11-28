@@ -4,6 +4,7 @@
       {
         "appIDs": ["REPLACE_WITH_TEAM_ID.com.getly.app"],
         "components": [
+          { "/": "/dashboard/*" },
           { "/": "/saas/*" },
           { "/": "/portal/*" },
           { "/": "/pay/*" }
