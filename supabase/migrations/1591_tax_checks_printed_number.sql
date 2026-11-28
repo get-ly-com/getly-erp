@@ -180,7 +180,7 @@ begin
     'status', case when v_printed is not null then 'ok' when v_first_doc is not null then 'fail' when v_taxno is not null then 'review' else 'info' end,
     'count', case when v_printed is null then 1 else 0 end,
     'finding', case when v_printed is not null then 'Your tax number prints on your documents.'
-      when v_taxno is not null then 'Your tax number is saved for e-invoicing, but it is not in your document settings, so it does not print on your invoices.'
+      when v_taxno is not null then 'Your tax number is saved (in settings or for e-invoicing), but it is not in your document settings, so it does not print on your invoices.'
       when v_first_doc is not null then 'You charge or reclaim tax but no company tax number is saved, so it can''t print on your invoices.'
       else 'No company tax number saved. Add it once you are registered.' end,
     'examples', '[]'::jsonb, 'link', '/dashboard/setup/documents');
