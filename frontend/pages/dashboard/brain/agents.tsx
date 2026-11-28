@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import AgentProfiles from '@/components/AgentProfiles';
+import AgentOrg from '@/components/AgentOrg';
 import AppShell, { useAccount } from '@/components/AppShell';
 import { celebrate } from '@/components/Celebrate';
 import Drawer from '@/components/Drawer';
@@ -203,6 +204,7 @@ function Agents() {
 
       {data && <Performance data={data} />}
       {data && <AgentProfiles family="brain" />}
+      {data && <AgentOrg />}
 
       <Card title="Waiting for approval" aside={pending.length ? `${pending.length} ${pending.length === 1 ? 'proposal' : 'proposals'}` : undefined}>
         {!data && <Skeleton height={80} />}
