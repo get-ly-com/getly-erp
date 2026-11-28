@@ -37,8 +37,13 @@ const native = await import('../lib/native.ts');
 
 // --- Links ------------------------------------------------------------------------------------
 test('getly:// and https links become page paths; others are refused', () => {
-  assert.equal(native.linkToPath('getly://saas/sales/invoices?id=5'), '/saas/sales/invoices?id=5');
-  assert.equal(native.linkToPath('getly:///saas/today'), '/saas/today');
+  assert.equal(native.linkToPath('getly://dashboard/sales/invoices?id=5'), '/dashboard/sales/invoices?id=5');
+  assert.equal(native.linkToPath('getly:///dashboard/today'), '/dashboard/today');
+  // Old /saas addresses open the /dashboard page directly (works offline, no redirect needed)
+  assert.equal(native.linkToPath('getly://saas/sales/invoices?id=5'), '/dashboard/sales/invoices?id=5');
+  assert.equal(native.linkToPath('getly:///saas/today'), '/dashboard/today');
+  assert.equal(native.linkToPath('https://api.get-ly.com/saas'), '/dashboard/today');
+  assert.equal(native.linkToPath('https://api.get-ly.com/saasy/x'), '/saasy/x');
   assert.equal(native.linkToPath('https://api.get-ly.com/portal/abc#top'), '/portal/abc#top');
   assert.equal(native.linkToPath('https://get-ly.com/pricing'), '/pricing');
   assert.equal(native.linkToPath('https://evil.example/saas/today'), null);
@@ -157,7 +162,7 @@ test('app: shell opens launch links, tapped links and notification taps', async 
   events.get('App.appUrlOpen')!({ url: 'https://api.get-ly.com/saas/today' });
   events.get('App.appUrlOpen')!({ url: 'https://evil.example/x' });
   events.get('PushNotifications.pushNotificationActionPerformed')!({ notification: { data: { link: '/saas/approvals' } } });
-  assert.deepEqual(went, ['/saas/field/my-jobs', '/saas/today', '/saas/approvals']);
+  assert.deepEqual(went, ['/dashboard/field/my-jobs', '/dashboard/today', '/dashboard/approvals']);
   stop();
   assert.equal(events.has('App.appUrlOpen'), false);
 });

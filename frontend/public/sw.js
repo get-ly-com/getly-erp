@@ -75,6 +75,13 @@ const noteSuccess = () => {
   }
 };
 
+// The app moved from /saas to /dashboard (see redirects in next.config.js)
+const movedPath = (pathname) => {
+  if (pathname === '/saas' || pathname === '/saas/') return '/dashboard/today';
+  if (pathname.startsWith('/saas/')) return '/dashboard/' + pathname.slice(6);
+  return null;
+};
+
 async function networkFirstPage(request) {
   const cache = await caches.open(PAGE_CACHE);
   try {
@@ -92,6 +99,13 @@ async function networkFirstPage(request) {
     const url = new URL(request.url);
     const copy = await cache.match(url.origin + url.pathname);
     if (copy) return copy;
+    // An old /saas/... address (a bookmark, an emailed link, an older phone app) is a redirect to
+    // /dashboard/..., which needs the network, so open the saved copy of the page it points to
+    const moved = movedPath(url.pathname);
+    if (moved) {
+      const movedCopy = await cache.match(url.origin + moved);
+      if (movedCopy) return movedCopy;
+    }
     const offline = await caches.match('/offline.html');
     return offline || new Response('You are offline.', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
   }

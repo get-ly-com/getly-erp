@@ -10,8 +10,8 @@ sheet for files, native notifications and links that open the right page.
 |---|---|
 | App id | `com.getly.app` |
 | Name | Get-ly |
-| Opens | `https://api.get-ly.com/saas/today` |
-| Link scheme | `getly://saas/...` (any page), and `https://api.get-ly.com/saas/…`, `/portal/…`, `/pay/…` once the founder publishes the link files below |
+| Opens | `https://api.get-ly.com/dashboard/today` |
+| Link scheme | `getly://dashboard/...` (any page), and `https://api.get-ly.com/dashboard/…`, `/portal/…`, `/pay/…` once the founder publishes the link files below. Old `/saas/…` links still open the matching `/dashboard/…` page |
 | Android | 7.0 (API 24) and later, built against API 36 |
 | iOS | 15 and later (Capacitor 8 minimum) |
 
@@ -50,7 +50,7 @@ can call it without checking where they run. It uses the bridge the shell inject
 | `shareLink(url, title)` | share sheet | Web Share, else copy to clipboard |
 | `networkStatus()`, `onNetworkChange(fn)` | the phone's own status, Wi-Fi / mobile data | `navigator.onLine` and online/offline events |
 | `enableNativePush()` | asks permission, returns the Firebase (Android) or Apple (iOS) push token | `null` (use `lib/push.ts` Web Push) |
-| `linkToPath(link)` | `getly://saas/x` and Get-ly https links to `/saas/x`; anything else refused | same |
+| `linkToPath(link)` | `getly://dashboard/x` and Get-ly https links to `/dashboard/x` (old `/saas/x` becomes `/dashboard/x`, so it opens offline too); anything else refused | same |
 | `startNativeShell(navigate)` | links, Android back button, notification taps, and `<a download>` files go to the share sheet | does nothing |
 
 `startNativeShell` is started from `pages/_app.tsx` only when `window.Capacitor` exists. Existing
@@ -81,7 +81,7 @@ with platform 36, build-tools 36, platform-tools). They are outside the repo.
 ```powershell
 $env:JAVA_HOME = 'C:\Users\usman\android-build\jdk21'
 $env:ANDROID_HOME = 'C:\Users\usman\android-build\sdk'
-cd C:\Users\usman\Documents\multi-saas-production\mobile
+cd D:\multi-saas-production\mobile
 npm install
 npx cap sync android
 cd android

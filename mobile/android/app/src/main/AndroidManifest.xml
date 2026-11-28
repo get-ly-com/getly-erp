@@ -19,7 +19,7 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
-            <!-- getly://saas/... opens that page in the app -->
+            <!-- getly://dashboard/... opens that page in the app (old getly://saas/... links still work) -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -33,6 +33,7 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="api.get-ly.com" android:pathPrefix="/dashboard" />
                 <data android:scheme="https" android:host="api.get-ly.com" android:pathPrefix="/saas" />
                 <data android:scheme="https" android:host="api.get-ly.com" android:pathPrefix="/portal" />
                 <data android:scheme="https" android:host="api.get-ly.com" android:pathPrefix="/pay" />
