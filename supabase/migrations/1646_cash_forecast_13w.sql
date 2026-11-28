@@ -225,7 +225,7 @@ CREATE OR REPLACE FUNCTION planning.cash_shortfall(p_tenant uuid)
 AS $function$
 DECLARE
   fc JSONB := accounting.cash_forecast_13w_detail(p_tenant);
-  br JSONB := fc->'breach'; wk JSONB; w JSONB; cur TEXT := fc->>'currency';
+  br JSONB := nullif(fc->'breach', 'null'::jsonb); wk JSONB; w JSONB; cur TEXT := fc->>'currency';  -- no breach comes back as JSON null, not SQL NULL
   v_min NUMERIC := coalesce((fc->>'min_cash')::numeric, 0);
   threshold NUMERIC; gap NUMERIC; low NUMERIC; bad_weeks INT; why TEXT;
   items JSONB := '[]'::jsonb; risk NUMERIC := 0; delayable NUMERIC := 0; skey TEXT;
@@ -343,7 +343,7 @@ BEGIN
   fc := accounting.cash_forecast_13w_detail(p_tenant);
   v_cash := (fc->>'opening_cash')::numeric;
   v_proj := (SELECT (x->>'closing')::numeric FROM jsonb_array_elements(fc->'weeks') x WHERE (x->>'week')::int = 2);
-  br := fc->'breach';
+  br := nullif(fc->'breach', 'null'::jsonb);  -- no breach comes back as JSON null, not SQL NULL
   IF br IS NOT NULL THEN
     SELECT x INTO wk FROM jsonb_array_elements(fc->'weeks') x WHERE (x->>'week')::int = (br->>'week')::int;
     SELECT y INTO top FROM jsonb_array_elements(wk->'why') y WHERE (y->>'amount')::numeric < 0 ORDER BY (y->>'amount')::numeric LIMIT 1;
