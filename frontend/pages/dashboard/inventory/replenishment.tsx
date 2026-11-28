@@ -13,6 +13,7 @@ import Modal from '@/components/Modal';
 import { call, ops, qty, useProcure } from '@/components/OpsKit';
 import { DemandChart, StockMaths } from '@/components/PlanMaths';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
+import SupplyGaps from '@/components/SupplyGaps';
 import { toast } from '@/components/Toast';
 import { api, money } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
@@ -107,6 +108,8 @@ function PlanApp() {
           </div>
         </>
       )}
+
+      <SupplyGaps onOpenItem={(id) => { setOpenId(id); setFilter('all'); }} />
 
       <p className="muted small">
         Safety stock covers the swings in demand during the supplier's lead time, at the service level you choose. When stock on hand plus on order and already
