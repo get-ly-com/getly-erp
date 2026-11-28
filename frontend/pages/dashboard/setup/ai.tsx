@@ -1,6 +1,7 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
+import ModelRouting from '@/components/ModelRouting';
 import { Card, Stat } from '@/components/PlanningKit';
 import { SkeletonStats } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -191,6 +192,8 @@ function AiSettings() {
           </table></div>
         </Card>
       )}
+
+      <ModelRouting />
 
       <Card title="Which features use AI">
         <ul className="plain">

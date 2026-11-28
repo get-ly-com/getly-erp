@@ -51,7 +51,32 @@ export async function testKey(key: string): Promise<void> {
   if (!r.ok) throw new RouteError(`Anthropic answered ${r.status} while checking the key. Try again shortly.`, 502);
 }
 
-export type AiGate = { mode: 'own_key' | 'getly'; call: (body: Record<string, any>) => Promise<Reply> };
+export type AiGate = { mode: 'own_key' | 'getly'; model: string; task: string | null; call: (body: Record<string, any>) => Promise<Reply> };
+
+// Model routing (migration 3000): core.ai_route picks the model for this feature from the company's policy, or
+// refuses (keep data inside, way of reaching a model not allowed, no model for the task). Before 3000 is applied
+// the function does not exist and the old behaviour stays: claude-haiku-5-5.
+const ROUTE_REFUSED: Record<string, string> = {
+  local_only: 'Your company keeps its data inside: AI that sends data to an outside provider is off. A self-hosted model can be saved in Settings → AI, but Get-ly can’t call one yet, so this feature uses its rules.',
+  channel_blocked: 'Your company’s AI policy doesn’t allow this way of reaching a model. Change “Model routing” in Settings → AI.',
+  no_model: 'No connected model can do this kind of task. Change its task type in Settings → AI → Model routing.',
+  model_unfit: 'The model chosen for this feature can’t do its task type. Pick another in Settings → AI → Model routing.'
+};
+
+async function routeFor(db: any, tenant: string, feature: string): Promise<{ model: string | null; task: string | null }> {
+  const { data: route, error } = await db.schema('core').rpc('ai_route', { p_tenant: tenant, p_feature: feature });
+  if (error) {
+    // Not installed yet: same default as before routing existed
+    if (error.code === 'PGRST202' || error.code === '42883') return { model: null, task: null };
+    throw new RouteError(error.message || 'Couldn’t check the AI routing', error.code === '42501' ? 403 : 400);
+  }
+  if (!route?.allowed) {
+    if (route?.reason === 'off') throw new RouteError(AI_OFF(Boolean(route?.can_manage)), 403);
+    const why = ROUTE_REFUSED[String(route?.reason)] || 'Your company’s AI policy doesn’t allow this feature to use a model.';
+    throw new RouteError(route?.can_manage ? why : `${why.replace(/ (Change|Pick) .*$/, '')} Ask the owner or an admin to check Settings → AI.`, 403);
+  }
+  return { model: route.model ? String(route.model) : null, task: route.task ? String(route.task) : null };
+}
 
 export const AI_OFF = (canManage: boolean) =>
   `This feature uses AI, which is off for your company. ${canManage ? 'Turn it on in Settings → AI: use your own Anthropic key, or Get-ly AI.' : 'Ask the owner or an admin to turn it on in Settings → AI.'}`;
@@ -69,15 +94,19 @@ export async function aiFor(db: any, tenant: string, feature: string): Promise<A
     throw new RouteError(AI_OFF(Boolean(gate?.can_manage)), 403);
   }
   const mode = gate.mode as 'own_key' | 'getly';
+  const route = await routeFor(db, tenant, feature);
   const key = mode === 'own_key' ? openKey(String(gate.key_cipher || '')) : process.env.ANTHROPIC_API_KEY;
   if (!key) throw new RouteError('Get-ly AI isn’t available on this server right now. Use your own key in Settings → AI.', 503);
-  const model = GETLY_MODEL;
+  // Get-ly AI is always Haiku 5.5, whatever the route says (founder rule); own keys may use the model routed for the feature
+  const model = mode === 'getly' ? GETLY_MODEL : route.model || GETLY_MODEL;
   const record = async (input: number, output: number) => {
     const { error: e } = await db.schema('core').rpc('ai_record', { p_tenant: tenant, p_feature: feature, p_model: model, p_input: input, p_output: output });
     if (e) console.error('AI meter failed:', feature, e.message);
   };
   return {
     mode,
+    model,
+    task: route.task,
     call: async (body) => {
       // Haiku 5.5 thinks by default; keep these short tasks cheap unless a feature asks for more
       const req = { ...body, output_config: { effort: 'low', ...(body.output_config || {}) } };
