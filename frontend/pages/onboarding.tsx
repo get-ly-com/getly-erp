@@ -110,6 +110,7 @@ export default function Onboarding() {
   const [overview, setOverview] = useState<Overview | null>(null);
   const [search, setSearch] = useState('');
   const [country, setCountry] = useState('');
+  const [taxNumber, setTaxNumber] = useState('');
   const [industry, setIndustry] = useState('');
   const [template, setTemplate] = useState<{ code: string; name: string } | null>(null);
   const [modules, setModules] = useState<string[]>(ALWAYS);
@@ -378,6 +379,7 @@ export default function Onboarding() {
       try { await fn(); settle('ok'); } catch (err: any) { settle('bad'); say(err.message || 'Failed', 'bad'); }
     };
     if (country) await task(`Installing ${countryName} taxes, chart of accounts and holidays`, () => rpc('accounting', 'install_country_pack', { p_country: country }));
+    if (taxNumber.trim()) await task(`Saving your ${taxLabel} for invoices`, () => rpc('accounting', 'set_tax_number', { p_tax_number: taxNumber.trim() }));
     if (template) await task(`Setting up GET-LY for ${template.name}: products, accounts and best practices`, () => rpc('accounting', 'install_industry_template', { p_code: template.code }));
     else if (industry) await task(`Adding the ${industryName} playbook`, () => rpc('accounting', 'install_industry_pack', { p_code: industry }));
     await task(found ? `Teaching the Brain about ${found.profile.name || name} and ${found.competitors.length} ${found.competitors.length === 1 ? 'competitor' : 'competitors'}` : 'Saving your company profile', async () => {
@@ -425,6 +427,8 @@ export default function Onboarding() {
   useEffect(() => { if (done) track('install_done', { tally, modules, ai: made }); }, [done]);
 
   const countryName = overview?.countries.find((c) => c.country === country)?.name || country;
+  const taxLabel = country === 'AE' ? 'Tax Registration Number (TRN)' : ['SA', 'GB', 'BH', 'OM', 'EG'].includes(country) ? 'VAT number' : 'tax or VAT number';
+  const taxNumberProblem = country === 'AE' && taxNumber.trim() !== '' && !/^\d{15}$/.test(taxNumber.replace(/\s/g, '')) ? 'A UAE TRN is 15 digits.' : '';
   const industryName = overview?.industries.find((i) => i.code === industry)?.name || industry;
   const okCount = log.filter((l) => l.state === 'ok').length;
 
@@ -622,6 +626,14 @@ export default function Onboarding() {
                   ))}
                   {countries.length === 0 && <p className="muted" style={{ padding: 14 }}>No country matches.</p>}
                 </div>
+                {country && (
+                  <label style={{ display: 'block', marginTop: 14 }}>
+                    {taxLabel.charAt(0).toUpperCase() + taxLabel.slice(1)} (optional)
+                    <input value={taxNumber} maxLength={40} inputMode={country === 'AE' ? 'numeric' : undefined}
+                      onChange={(e) => setTaxNumber(e.target.value)} placeholder="Printed on your invoices. Leave empty if you aren't registered." />
+                    {taxNumberProblem && <span className="muted small">{taxNumberProblem}</span>}
+                  </label>
+                )}
               </>
             )}
 

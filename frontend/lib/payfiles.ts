@@ -57,6 +57,26 @@ export const payFileIssues = (files: any, kind: 'sepa' | 'iso' | 'nacha'): PayFi
   return issues;
 };
 
+// UAE WPS SIF: what agents reject before upload (MOHRE IDs, 9-digit routing codes, AE IBAN or salary card)
+export const uaeSifIssues = (files: any): PayFileIssue[] => {
+  const issues: PayFileIssue[] = [];
+  const company = files.company || {};
+  const digits = (value: unknown) => String(value || '').replace(/\s/g, '');
+  if (!/^\d{13}$/.test(digits(company.establishment_id))) issues.push({ name: 'Company', problem: 'needs the 13-digit MOHRE establishment (employer) ID' });
+  if (!/^\d{9}$/.test(digits(company.bank_code))) issues.push({ name: 'Company', problem: 'needs your bank\'s 9-digit routing code (agent ID) as the bank code' });
+  if (files.currency !== 'AED') issues.push({ name: 'Company', problem: `keeps its books in ${files.currency}; the UAE file pays in AED, so set AED as the base currency` });
+  for (const line of paid(files)) {
+    const id = digits(line.national_id);
+    if (!/^\d{14}$/.test(id)) {
+      issues.push({ name: line.name, problem: /^784\d{12}$/.test(id) ? 'has an Emirates ID; the file needs the 14-digit labour card personal number' : 'needs the 14-digit labour card personal number' });
+    }
+    if (!/^\d{9}$/.test(digits(line.bank_code))) issues.push({ name: line.name, problem: 'needs the 9-digit routing code of their bank or exchange house' });
+    const account = digits(line.iban).toUpperCase();
+    if (!/^AE\d{21}$/.test(account) && !/^\d{16}$/.test(account)) issues.push({ name: line.name, problem: 'needs an AE IBAN (23 characters) or a 16-digit salary card number' });
+  }
+  return issues;
+};
+
 const agent = (code: unknown, currency: string) => {
   const value = compact(code);
   if (!value) return '';

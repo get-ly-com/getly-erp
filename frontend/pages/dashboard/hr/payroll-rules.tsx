@@ -1014,8 +1014,13 @@ function ProfileForm({ row, packs, onClose, onSaved }: { row: any; packs: any[];
         <div className={s.section}>
           <h3>Identity and bank, for the payment file</h3>
           <div className={s.fields}>
-            <label>{country === 'SA' ? 'National ID or Iqama number' : country === 'AE' ? 'Labour card (person) ID' : country === 'GB' ? 'National Insurance number' : 'Employee ID'}
-              <input maxLength={40} value={form.national_id} onChange={(e) => set('national_id', e.target.value)} /></label>
+            <label>{country === 'SA' ? 'National ID or Iqama number' : country === 'AE' ? 'Labour card personal number (14 digits)' : country === 'GB' ? 'National Insurance number' : 'Employee ID'}
+              <input maxLength={40} value={form.national_id} onChange={(e) => set('national_id', e.target.value)}
+                inputMode={country === 'AE' ? 'numeric' : undefined} placeholder={country === 'AE' ? 'From the MOHRE labour card, not the Emirates ID' : undefined} />
+              {country === 'AE' && form.national_id.trim() !== '' && !/^\d{14}$/.test(form.national_id.trim()) && (
+                <span className="muted small">{/^784/.test(form.national_id.replace(/\D/g, '')) ? 'This looks like an Emirates ID. The salary file needs the 14-digit labour card personal number.' : 'The UAE salary file needs exactly 14 digits.'}</span>
+              )}
+            </label>
             <label>Bank name<input maxLength={80} value={form.bank_name} onChange={(e) => set('bank_name', e.target.value)} /></label>
             <label>Bank code<input maxLength={20} value={form.bank_code} onChange={(e) => set('bank_code', e.target.value)} /></label>
             <label>IBAN<input maxLength={40} value={form.iban} onChange={(e) => set('iban', e.target.value.toUpperCase())} /></label>
