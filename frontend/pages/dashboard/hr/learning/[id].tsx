@@ -6,6 +6,7 @@ import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import HrNav from '@/components/HrNav';
 import { AssignForm, CourseForm, LessonForm, QuestionForm } from '@/components/LearningForms';
+import { QuestionResultLine, QuizResultsNote, QuizSummary, useQuizResults } from '@/components/QuizResults';
 import Skeleton, { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate, queryId } from '@/lib/api';
@@ -39,6 +40,7 @@ function CourseApp() {
     }
   };
   useEffect(() => { load(); }, [id]);
+  const results = useQuizResults(id, data);
 
   const { busy, run } = useSubmit();
   const act = (work: () => Promise<unknown>, done?: string, question?: string) => run(async () => {
@@ -143,6 +145,7 @@ function CourseApp() {
       {tab === 'quiz' && (
         <div className="stack">
           {!course.pass_mark && <p className="notice">This course has no pass mark, so the quiz is not used. Set a pass mark in Settings to turn it on.</p>}
+          <QuizSummary data={results} />
           {data.questions.length === 0 ? (
             <div className="card"><EmptyState icon="check" title="No questions yet" line="A few multiple choice questions help people check they understood."
               action={{ label: 'Add question', onClick: () => setForm({ kind: 'question' }) }} /></div>
@@ -162,8 +165,10 @@ function CourseApp() {
                       <li key={j} style={{ fontWeight: j === question.answer ? 600 : 400 }}>{option}{j === question.answer && <span className="badge done" style={{ marginLeft: 8 }}>Right answer</span>}</li>
                     ))}
                   </ol>
+                  <QuestionResultLine row={results?.questions.find((row) => row.id === question.id)} />
                 </div>
               ))}
+              <QuizResultsNote data={results} />
             </div>
           )}
           {data.questions.length > 0 && <div><button onClick={() => setForm({ kind: 'question' })}>Add question</button></div>}
