@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
+import ReminderResults from '@/components/ReminderResults';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
@@ -198,6 +199,8 @@ function TemplatesApp() {
             <div className="card"><span className="stat-label">Written for your trade or sector</span><span className="stat-value">{specific}</span><span className="muted">The rest suit any business</span></div>
             <div className="card"><span className="stat-label">Your own versions</span><span className="stat-value">{saved}</span><span className="muted">{page.can_edit ? 'Edit any template to save one' : 'Managers can save versions'}</span></div>
           </div>
+
+          {(!moduleFilter || moduleFilter === 'accounting') && <ReminderResults />}
 
           <div className={styles.filters}>
             <label className="sr-only" htmlFor="tpl-search">Find a template</label>
