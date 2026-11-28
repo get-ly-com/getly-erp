@@ -6,6 +6,7 @@ import Icon from '@/components/Icon';
 import Skeleton from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { api, formatDate } from '@/lib/api';
+import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import ErrorNotice from '@/components/ErrorNotice';
 import s from '@/styles/settings.module.css';
@@ -28,11 +29,19 @@ function TeamApp() {
   const [form, setForm] = useState({ email: '', role: 'accountant' });
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
+  // Joined dates, who invited whom, and lapsed invites (owners and admins). Stays empty if it cannot load.
+  const [roster, setRoster] = useState<any>(null);
 
   const load = async () => {
     try {
-      setTeam(await api.get('/api/team'));
+      const data: any = await api.get('/api/team');
+      setTeam(data);
       setError('');
+      if (['owner', 'admin'].includes(data?.role)) {
+        setRoster(await rpc('public', 'team_roster').catch(() => null));
+      } else {
+        setRoster(null);
+      }
     } catch (err: any) {
       setError(err.message);
     }
@@ -61,6 +70,11 @@ function TeamApp() {
       setForm({ ...form, email: '' });
     });
   };
+
+  const inviteAgain = (item: any) => run(async () => {
+    await api.post('/api/team/invites', { email: item.email, role: item.role });
+    toast.success('Invite saved again', { detail: `${item.email} has 14 more days to sign up. No email is sent.` });
+  });
 
   const remove = async (member: any) => {
     if ((await confirmDialog(`Remove ${member.email} from the company?`))) {
@@ -96,6 +110,8 @@ function TeamApp() {
   const manager = ['owner', 'admin'].includes(team.role);
   const soon = Date.now() + 3 * 86400000;
   const expiring = team.invites.filter((item: any) => new Date(item.expires_at).getTime() < soon);
+  const details = new Map<string, any>((roster?.members || []).map((row: any) => [row.user_id, row]));
+  const lapsed: any[] = manager ? roster?.lapsed || [] : [];
 
   return (
     <div className="stack">
@@ -142,6 +158,7 @@ function TeamApp() {
                   <span className={`${s.avatar} ${s[`tone${toneOf(member.email)}`] || ''}`} aria-hidden="true">{initials(member.email)}</span>
                   <span className={s.rowText}>
                     <strong>{member.email}{member.is_me && <span className="muted" style={{ fontWeight: 400 }}> (you)</span>}</strong>
+                    {details.has(member.user_id) && <span>{memberLine(details.get(member.user_id))}</span>}
                   </span>
                   <span className={s.rowActions}>
                     {editable ? (
@@ -176,6 +193,32 @@ function TeamApp() {
             ))}
           </ul>
         </div>
+
+        {lapsed.length > 0 && (
+          <div className={s.section}>
+            <div className={s.sectionText}>
+              <h2>Invites that lapsed</h2>
+              <p>These people did not sign up within 14 days. Invite them again if they still need access. Shown for 60 days.</p>
+            </div>
+            <ul className={s.list}>
+              {lapsed.map((item: any) => (
+                <li key={item.email} className={s.row}>
+                  <span className={`${s.avatar} ${s.pending}`} aria-hidden="true"><Icon name="clock" size={15} /></span>
+                  <span className={s.rowText}>
+                    <strong>{item.email}</strong>
+                    <span>Lapsed {formatDate(item.expired_at)}{item.invited_by ? ` · invited by ${item.invited_by}` : ''}</span>
+                  </span>
+                  <span className={s.rowActions}>
+                    <span className={s.role}>{item.role}</span>
+                    {item.can_resend
+                      ? <button className="ghost small" disabled={busy} aria-label={`Invite ${item.email} again`} onClick={() => inviteAgain(item)}>Invite again</button>
+                      : <span className="muted">Only the owner can invite an admin</span>}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         {manager && (
           <div className={s.section}>
@@ -216,6 +259,13 @@ function TeamApp() {
 }
 
 const label = (role: string) => role.charAt(0).toUpperCase() + role.slice(1);
+
+// "Joined 3/11/2026 · invited by sam@x.com · last signed in 20/11/2026"
+const memberLine = (row: any) => [
+  `Joined ${formatDate(row.joined_at)}`,
+  row.invited_by ? `invited by ${row.invited_by}` : '',
+  row.last_sign_in ? `last signed in ${formatDate(row.last_sign_in)}` : 'has not signed in yet'
+].filter(Boolean).join(' · ');
 
 // "sam.jones@x.com" becomes "SJ"
 const initials = (email: string) => {
