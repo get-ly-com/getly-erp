@@ -12,6 +12,7 @@ import a from '@/styles/access.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
 import AccessWhoCan from '@/components/AccessWhoCan';
 import SecurityPosture from '@/components/SecurityPosture';
+import AccessLevelsAlerts from '@/components/AccessLevelsAlerts';
 
 // Access Brain: roles, people, controls, reviews and the access log for the open company.
 export default function Access() {
@@ -137,6 +138,8 @@ function BrainTab({ data }: Ctx) {
       </div>
 
       <SecurityPosture />
+
+      <AccessLevelsAlerts />
 
       <div className="card">
         <div className={a.section}>
