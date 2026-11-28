@@ -1,15 +1,22 @@
 #!/usr/bin/env node
-// Deploy api.get-ly.com, but only after the role access tests pass.
-//   node scripts/deploy.mjs            run the role tests, then deploy to production
-//   node scripts/deploy.mjs --check    run the role tests only
-//   node scripts/deploy.mjs --head     deploy only committed code (clean checkout of HEAD); use this while
-//                                      other sessions have unfinished files in the folder
+// Deploy the frontend, but only after the role access tests pass.
+// PREVIEW IS THE DEFAULT (founder rule 2026-11-28): production stays on the known-good version and new work
+// goes out as a preview link. Production changes only when the founder asks for that promotion.
+//   node scripts/deploy.mjs                      run the tests, then deploy a PREVIEW (app.get-ly.com unchanged)
+//   node scripts/deploy.mjs --check              run the tests only
+//   node scripts/deploy.mjs --head               preview of committed code only (clean checkout of HEAD); use this
+//                                                while other sessions have unfinished files in the folder
+//   node scripts/deploy.mjs --head --production  promote to production; only when the founder asked for it
+//
+// Every deploy records a rollback point: a git tag daily/YYYY-MM-DD on the deployed commit (moved to the day's
+// latest deploy) and a line in <git dir>/getly-rollback-points.jsonl with the deploy URL. A production deploy
+// also records which deployment was live before, with the command to put it back.
 //
 // The tests live in the database (migration 486). This asks for a fresh run through
 // public.role_tests_gate(p_key) with the site's public key and the private ROLE_TESTS_KEY from
 // frontend/.env.local: no database password or service key is needed on this machine. If any check fails, nothing is deployed.
-import { execSync } from 'node:child_process';
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmdirSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs';
+import { execSync, spawnSync } from 'node:child_process';
+import { appendFileSync, copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmdirSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -26,8 +33,45 @@ function env(name) {
   }
 }
 
+const production = process.argv.includes('--production') || process.argv.includes('--prod');
+const gitDir = () => execSync('git rev-parse --path-format=absolute --git-common-dir', { cwd: root }).toString().trim();
+
+// What app.get-ly.com serves right now, so a production deploy can always be undone
+function liveProduction() {
+  const r = spawnSync('vercel inspect https://app.get-ly.com', { cwd: root, shell: true, encoding: 'utf8' });
+  const out = `${r.stdout || ''}\n${r.stderr || ''}`;
+  return { id: out.match(/\bdpl_[A-Za-z0-9]+/)?.[0] || null, url: out.match(/https:\/\/[a-z0-9-]+\.vercel\.app/)?.[0] || null };
+}
+
+// Run vercel deploy (preview, or production with --production); returns the deployment URL it printed
+function vercelDeploy(cwd) {
+  const cmd = `vercel deploy${production ? ' --prod' : ''} --yes --archive=tgz`;
+  const r = spawnSync(cmd, { cwd, shell: true, encoding: 'utf8', stdio: ['inherit', 'pipe', 'inherit'] });
+  if (r.stdout) process.stdout.write(r.stdout);
+  if (r.status !== 0) throw new Error(`vercel deploy exited with ${r.status}`);
+  return (r.stdout || '').match(/https:\/\/[^\s"]+\.vercel\.app/g)?.pop() || null;
+}
+
+function recordRollbackPoint(commit, url, previous) {
+  const day = new Date().toISOString().slice(0, 10);
+  const entry = { at: new Date().toISOString(), day, target: production ? 'production' : 'preview', commit, url, previous_production: previous };
+  try { appendFileSync(join(gitDir(), 'getly-rollback-points.jsonl'), `${JSON.stringify(entry)}\n`); } catch (err) { console.warn(`Could not write the rollback log: ${err.message}`); }
+  if (commit) {
+    try {
+      execSync(`git tag -f -a daily/${day} ${commit} -m "${entry.target} deploy ${url || ''}"`, { cwd: root, stdio: 'ignore' });
+      console.log(`Rollback point: tag daily/${day} -> ${commit} (push it with: git push origin daily/${day} --force)`);
+    } catch (err) { console.warn(`Could not tag daily/${day}: ${err.message}`); }
+  }
+  if (production && previous?.id) {
+    console.log(`Before this deploy production was ${previous.id}. To put it back, point app.get-ly.com, api.get-ly.com and multi-saas-frontend.vercel.app at that deployment again (vercel alias set ${previous.url || previous.id} <domain>).`);
+  }
+}
+
 // Exit by setting the code, not process.exit(): on Windows, exiting right after fetch() can crash Node
 async function main() {
+  console.log(production
+    ? 'Target: PRODUCTION (app.get-ly.com / api.get-ly.com will change). Only run this when the founder asked for it.'
+    : 'Target: preview (production stays as it is). Add --production only when the founder asks to promote.');
   const url = env('NEXT_PUBLIC_SUPABASE_URL');
   const key = env('NEXT_PUBLIC_SUPABASE_ANON_KEY');
   const gateKey = env('ROLE_TESTS_KEY'); // private deploy gate key (migration 943); never commit it
@@ -106,8 +150,14 @@ async function main() {
   if (process.argv.includes('--check')) return 0;
 
   if (!process.argv.includes('--head')) {
-    console.log('Deploying to production…');
-    execSync('vercel deploy --prod --yes --archive=tgz', { cwd: root, stdio: 'inherit' });
+    const previous = production ? liveProduction() : null;
+    console.log(production ? 'Deploying the working folder to production…' : 'Deploying the working folder as a preview…');
+    const url = vercelDeploy(root);
+    // The working folder may hold uncommitted files, so tag HEAD but say so
+    let commit = null;
+    try { commit = execSync('git rev-parse --short HEAD', { cwd: root }).toString().trim(); } catch { /* not a git checkout */ }
+    recordRollbackPoint(commit, url, previous);
+    if (url) console.log(`${production ? 'Production' : 'Preview'} deployment: ${url}`);
     return 0;
   }
 
@@ -150,8 +200,11 @@ async function main() {
       console.error(`Type check of committed code failed. Not deploying:\n${out.split('\n').filter((l) => l.includes('error TS')).slice(0, 15).join('\n')}`);
       return 1;
     }
-    console.log(`Deploying committed HEAD ${head} to production…`);
-    execSync('vercel deploy --prod --yes --archive=tgz', { cwd: dir, stdio: 'inherit' });
+    const previous = production ? liveProduction() : null;
+    console.log(`Deploying committed HEAD ${head} ${production ? 'to production' : 'as a preview'}…`);
+    const url = vercelDeploy(dir);
+    recordRollbackPoint(head, url, previous);
+    if (url) console.log(`${production ? 'Production' : 'Preview'} deployment: ${url}`);
   } finally {
     // Remove the node_modules junction itself first, so nothing below can ever reach the real packages
     try { rmdirSync(join(dir, 'node_modules')); } catch { /* not created */ }
