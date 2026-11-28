@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useState } from 'react';
+import MeetingAgenda from '@/components/MeetingAgenda';
 import MeetingRecorder, { Recording } from '@/components/MeetingRecorder';
 import Modal from '@/components/Modal';
 import { toast } from '@/components/Toast';
@@ -142,6 +143,7 @@ ${result.notes}` : result.notes).slice(0, 2000));
 
   return (
     <Modal title={`Notes and actions: ${meeting.title}`} onClose={onClose}>
+      <MeetingAgenda meetingId={meeting.id} />
       <form className="stack" onSubmit={save}>
         {error && <p className="error">{error}</p>}
         <details className={styles.aiDraft} open={record || undefined}>
