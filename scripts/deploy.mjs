@@ -8,9 +8,9 @@
 //                                                while other sessions have unfinished files in the folder
 //   node scripts/deploy.mjs --head --production  promote to production; only when the founder asked for it
 //
-// Every deploy records a rollback point: a git tag daily/YYYY-MM-DD on the deployed commit (moved to the day's
-// latest deploy) and a line in <git dir>/getly-rollback-points.jsonl with the deploy URL. A production deploy
-// also records which deployment was live before, with the command to put it back.
+// Every deploy adds a line to <git dir>/getly-rollback-points.jsonl with the commit and deploy URL. A production
+// deploy also tags daily/YYYY-MM-DD on the commit it shipped (the day's latest production version) and records
+// which deployment was live before, with the command to put it back.
 //
 // The tests live in the database (migration 486). This asks for a fresh run through
 // public.role_tests_gate(p_key) with the site's public key and the private ROLE_TESTS_KEY from
@@ -56,7 +56,8 @@ function recordRollbackPoint(commit, url, previous) {
   const day = new Date().toISOString().slice(0, 10);
   const entry = { at: new Date().toISOString(), day, target: production ? 'production' : 'preview', commit, url, previous_production: previous };
   try { appendFileSync(join(gitDir(), 'getly-rollback-points.jsonl'), `${JSON.stringify(entry)}\n`); } catch (err) { console.warn(`Could not write the rollback log: ${err.message}`); }
-  if (commit) {
+  // Only production moves the daily tag: it marks what was live that day. Previews are logged above only.
+  if (commit && production) {
     try {
       execSync(`git tag -f -a daily/${day} ${commit} -m "${entry.target} deploy ${url || ''}"`, { cwd: root, stdio: 'ignore' });
       console.log(`Rollback point: tag daily/${day} -> ${commit} (push it with: git push origin daily/${day} --force)`);
