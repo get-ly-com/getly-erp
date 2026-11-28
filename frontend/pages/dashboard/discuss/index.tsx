@@ -605,6 +605,34 @@ function Conversation({ channel, title, stream, pinned, people, me, companyRole,
     }
   };
 
+  // Messages you've saved for later in this conversation. Stays null (and the save button hidden)
+  // if saving isn't available, e.g. before migration 1615 is applied.
+  const [saved, setSaved] = useState<Set<number> | null>(null);
+  const router = useRouter();
+  useEffect(() => {
+    let live = true;
+    setSaved(null);
+    rpc<number[]>('discuss', 'saved_in', { p_channel: channel.id })
+      .then((ids) => { if (live) setSaved(new Set((ids || []).map(Number))); })
+      .catch(() => { if (live) setSaved(null); });
+    return () => { live = false; };
+  }, [channel.id]);
+  const toggleSaved = async (m: Message) => {
+    if (!saved) return;
+    const was = saved.has(m.id);
+    try {
+      await rpc('discuss', was ? 'unsave_message' : 'save_message', { p_message: m.id });
+      setSaved((cur) => {
+        const next = new Set(cur || []);
+        if (was) next.delete(m.id); else next.add(m.id);
+        return next;
+      });
+      toast.success(was ? 'Removed from Saved' : 'Saved for later', was ? undefined : { action: { label: 'Open Saved', onClick: () => { router.push('/dashboard/discuss/saved'); } } });
+    } catch (err: any) {
+      toast.error('That didn’t work', { detail: err.message });
+    }
+  };
+
   const lastMine = [...list].reverse().find((m) => m.user_id === me && m.kind === 'text' && m.id > 0);
   const firstUnread = list.find((m) => m.id > readMark && m.kind === 'text' && m.user_id !== me && m.id > 0)?.id;
 
@@ -681,6 +709,8 @@ function Conversation({ channel, title, stream, pinned, people, me, companyRole,
                       onSelect={() => setSelected((cur) => (cur === m.id ? null : m.id))}
                       onReact={(emoji) => act('toggle_reaction', { p_message: m.id, p_emoji: emoji })}
                       onPin={() => act('set_pin', { p_message: m.id, p_pinned: !m.pinned }, m.pinned ? 'Unpinned' : 'Pinned to this conversation')}
+                      saved={saved ? saved.has(m.id) : null}
+                      onToggleSaved={() => toggleSaved(m)}
                       onEdit={() => setEditing(m.id)}
                       onCancelEdit={() => setEditing(null)}
                       onSaveEdit={async (text) => { await act('edit_message', { p_message: m.id, p_body: toWire(text, Array.from(people.values())) }); setEditing(null); }}
@@ -742,9 +772,9 @@ function Conversation({ channel, title, stream, pinned, people, me, companyRole,
   );
 }
 
-function MessageRow({ message: m, grouped, people, me, flash, selected, editing, canAct, canDelete, onSelect, onReact, onPin, onEdit, onCancelEdit, onSaveEdit, onDelete, onRetry }: {
+function MessageRow({ message: m, grouped, people, me, flash, selected, editing, canAct, canDelete, onSelect, onReact, onPin, saved, onToggleSaved, onEdit, onCancelEdit, onSaveEdit, onDelete, onRetry }: {
   message: Message; grouped: boolean; people: Map<string, Person>; me: string; flash: boolean; selected: boolean; editing: boolean;
-  canAct: boolean; canDelete: boolean;
+  canAct: boolean; canDelete: boolean; saved: boolean | null; onToggleSaved: () => void;
   onSelect: () => void; onReact: (emoji: string) => void; onPin: () => void; onEdit: () => void; onCancelEdit: () => void;
   onSaveEdit: (text: string) => Promise<void>; onDelete: () => void; onRetry: () => void;
 }) {
@@ -810,6 +840,11 @@ function MessageRow({ message: m, grouped, people, me, flash, selected, editing,
             )}
           </span>
           <button type="button" className={s.tool} aria-label={m.pinned ? 'Unpin message' : 'Pin message'} title={m.pinned ? 'Unpin' : 'Pin'} onClick={onPin}><Glyph name="pin" size={16} /></button>
+          {saved !== null && (
+            <button type="button" className={s.tool} aria-pressed={saved} aria-label={saved ? 'Remove from Saved' : 'Save for later'} title={saved ? 'Remove from Saved' : 'Save for later'} onClick={onToggleSaved}>
+              <Glyph name={saved ? 'bookmarkFilled' : 'bookmark'} size={16} />
+            </button>
+          )}
           {mine && <button type="button" className={s.tool} aria-label="Edit message" title="Edit" onClick={onEdit}><Glyph name="pencil" size={16} /></button>}
           {canDelete && <button type="button" className={`${s.tool} ${s.toolDanger}`} aria-label="Delete message" title="Delete" onClick={onDelete}><Glyph name="trash" size={16} /></button>}
         </div>
