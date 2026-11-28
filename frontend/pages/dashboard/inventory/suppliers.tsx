@@ -8,6 +8,7 @@ import EmptyState from '@/components/EmptyState';
 import InventoryNav, { Attention, SearchBox } from '@/components/InventoryNav';
 import Segmented from '@/components/ui/Segmented';
 import Stat from '@/components/ui/Stat';
+import Supplier360 from '@/components/Supplier360';
 import styles from '@/styles/inventory.module.css';
 import Modal from '@/components/Modal';
 import { ScoreBadge, call, ops, pct, qty, useProcure } from '@/components/OpsKit';
@@ -123,14 +124,16 @@ function SuppliersApp() {
       <Drawer open={!!viewing} title={viewing?.name} subtitle={viewing?.notes} onClose={() => setViewing(null)}
         footer={viewing && <button className="primary" onClick={() => { setEditing(viewing); setViewing(null); }}>Set lead time</button>}>
         {viewing && (
-          <dl className="stack">
-            <div><dt className="muted small">Score</dt><dd><ScoreBadge score={viewing.score} /></dd></div>
-            <div><dt className="muted small">On time</dt><dd>{viewing.on_time_pct === null ? 'No data' : pct(viewing.on_time_pct)} ({viewing.deliveries} deliveries)</dd></div>
-            <div><dt className="muted small">Lead time</dt><dd>{viewing.lead_days ? `${viewing.lead_days} days` : 'Not set'}</dd></div>
-            <div><dt className="muted small">Returns</dt><dd>{viewing.return_pct == null ? 'No data' : pct(viewing.return_pct)}</dd></div>
-            <div><dt className="muted small">Spend</dt><dd>{money(viewing.spend)} across {viewing.orders} orders</dd></div>
-            <div><dd><Link href="/dashboard/accounting/vendors">Open vendors in Accounting</Link></dd></div>
-          </dl>
+          <Supplier360 vendorId={viewing.vendor_id} fallback={
+            <dl className="stack">
+              <div><dt className="muted small">Score</dt><dd><ScoreBadge score={viewing.score} /></dd></div>
+              <div><dt className="muted small">On time</dt><dd>{viewing.on_time_pct === null ? 'No data' : pct(viewing.on_time_pct)} ({viewing.deliveries} deliveries)</dd></div>
+              <div><dt className="muted small">Lead time</dt><dd>{viewing.lead_days ? `${viewing.lead_days} days` : 'Not set'}</dd></div>
+              <div><dt className="muted small">Returns</dt><dd>{viewing.return_pct == null ? 'No data' : pct(viewing.return_pct)}</dd></div>
+              <div><dt className="muted small">Spend</dt><dd>{money(viewing.spend)} across {viewing.orders} orders</dd></div>
+              <div><dd><Link href="/dashboard/accounting/vendors">Open vendors in Accounting</Link></dd></div>
+            </dl>
+          } />
         )}
       </Drawer>
 
