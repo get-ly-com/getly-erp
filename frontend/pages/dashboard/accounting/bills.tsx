@@ -26,6 +26,7 @@ import SavedViews, { Filters } from '@/components/SavedViews';
 import BulkBar, { BulkAction, BulkResult, useSelection } from '@/components/BulkBar';
 import k from '@/styles/accounting.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
+import BillMatch from '@/components/BillMatch';
 
 const blankLine = { description: '', account_id: '', amount: '', tax_rate_id: '', cost_center_id: '' };
 const blankBill = { vendor_id: '', vendor_ref: '', bill_date: '', due_date: '', notes: '', currency: '', exchange_rate: '1', line_items: [blankLine] };
@@ -321,6 +322,7 @@ function BillsApp() {
               pill={<StatusPill status={shownStatus(open)} />}
               paidShare={open.status === 'draft' || open.status === 'void' || !Number(open.amount) ? undefined : Number(open.amount_paid) / Number(open.amount)}
             />
+            {open.status !== 'void' && <BillMatch billId={open.id} />}
 
             <Facts items={[
               ['Vendor', open.vendor?.name],
