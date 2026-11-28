@@ -17,6 +17,7 @@ import { toast } from '@/components/Toast';
 import { api, formatDate, money, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 import { confirmDialog } from '@/components/ConfirmDialog';
+import { PriceHistorySection, PriceNotes } from '@/components/PriceHistory';
 
 export default function Requests() {
   return <AppShell><RequestsApp /></AppShell>;
@@ -329,6 +330,7 @@ function RequestDrawer({ row, vendors, canApprove, onClose, onEdit, onChanged }:
               </table>
             </div>
           </DrawerSection>
+          {['draft', 'pending', 'approved', 'rejected'].includes(row.status) && <PriceHistorySection lines={row.lines} />}
           {budget.length > 0 && (
             <DrawerSection title={`Budget for ${new Date(`${(row.needed_by || today()).slice(0, 7)}-01T00:00:00`).toLocaleDateString(undefined, { month: 'long', year: 'numeric' })}`}>
               <BudgetCheck rows={budget} />
@@ -526,6 +528,7 @@ function RequestForm({ initial, items, vendors, accounts, centers, onClose, onSa
           ))}
           <div><button type="button" className="link" onClick={() => set('lines', [...form.lines, { ...blankLine }])}>+ Add a line</button></div>
         </div>
+        <PriceNotes lines={form.lines} items={items} />
         <div className={ops.spread}>
           <span className="muted">Estimated total</span>
           <strong style={{ fontSize: 'var(--text-lg)' }}>{money(total)}</strong>
