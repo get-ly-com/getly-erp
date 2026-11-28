@@ -21,6 +21,16 @@ export default function FieldAgreements() {
 
 const STATUS: Record<string, [string, string]> = { active: ['active', 'Active'], paused: ['waiting', 'Paused'], ended: ['cancelled', 'Ended'] };
 const every = (months: number) => (months === 1 ? 'Every month' : months === 12 ? 'Every year' : months === 3 ? 'Every quarter' : `Every ${months} months`);
+// ISO weekdays: 1 = Monday … 7 = Sunday
+const WEEKDAYS: [number, string][] = [[1, 'Mon'], [2, 'Tue'], [3, 'Wed'], [4, 'Thu'], [5, 'Fri'], [6, 'Sat'], [7, 'Sun']];
+const onDays = (days: number[]) => {
+  const list = [...days].sort((a, b) => a - b);
+  if (list.length === 7) return 'Every day';
+  if (list.join() === '1,2,3,4,5') return 'Mon to Fri';
+  if (list.join() === '1,2,3,4,5,6') return 'Mon to Sat';
+  return `Every ${list.map((d) => WEEKDAYS[d - 1][1]).join(', ')}`;
+};
+const howOften = (row: any) => (row.visit_days?.length ? onDays(row.visit_days) : every(row.every_months));
 const hours = (value?: number | null) => (!value ? null : value % 24 === 0 && value >= 48 ? `${value / 24} days` : `${value} h`);
 
 // Service contracts that plan visits by themselves and set response and fix targets
@@ -152,7 +162,7 @@ function AgreementsApp() {
                   <span className={s.jobNumber}>{row.customer_name}{row.job_type ? ` · ${row.job_type}` : ''}</span>
                 </div>
                 <div className={s.cell}>
-                  <span>{every(row.every_months)}</span>
+                  <span>{howOften(row)}</span>
                   <span className={s.cellSub}>{row.status === 'active' ? `Next visit ${formatDate(row.next_visit)}` : row.ends_on ? `Ends ${formatDate(row.ends_on)}` : '—'}</span>
                 </div>
                 <div className={`${s.cell} ${s.hideSm}`}>
@@ -198,6 +208,7 @@ function AgreementForm({ agreement, jobTypes, onClose, onSaved }: { agreement: a
     site_address: blank(agreement?.site_address),
     job_type_id: blank(agreement?.job_type_id),
     every_months: blank(agreement?.every_months ?? 12),
+    visit_days: (agreement?.visit_days || []) as number[],
     next_visit: blank(agreement?.next_visit),
     ends_on: blank(agreement?.ends_on),
     response_hours: blank(agreement?.response_hours),
@@ -223,7 +234,7 @@ function AgreementForm({ agreement, jobTypes, onClose, onSaved }: { agreement: a
     event.preventDefault();
     return run(async () => {
       try {
-        await rpc('field', 'save_agreement', { p_agreement: agreement?.id || null, p_data: form });
+        await rpc('field', 'save_agreement', { p_agreement: agreement?.id || null, p_data: { ...form, visit_days: form.visit_days.length ? form.visit_days : null } });
         toast.success(agreement ? 'Agreement saved' : 'Agreement created', { detail: `${form.title}. Use “Plan upcoming visits” to add the next jobs.` });
         await onSaved();
         onClose();
@@ -255,11 +266,29 @@ function AgreementForm({ agreement, jobTypes, onClose, onSaved }: { agreement: a
           <label>Phone<input type="tel" maxLength={40} value={form.customer_phone} onChange={(e) => set('customer_phone', e.target.value)} placeholder={form.customer_id ? 'From the customer if empty' : ''} /></label>
           <label>Email<input type="email" maxLength={254} value={form.customer_email} onChange={(e) => set('customer_email', e.target.value)} placeholder={form.customer_id ? 'From the customer if empty' : ''} /></label>
           <label>How often
-            <select value={form.every_months} onChange={(e) => set('every_months', e.target.value)}>
+            <select value={form.visit_days.length ? 'days' : form.every_months}
+              onChange={(e) => (e.target.value === 'days'
+                ? set('visit_days', [1, 2, 3, 4, 5])
+                : setForm((current) => ({ ...current, visit_days: [], every_months: e.target.value })))}>
+              <option value="days">On chosen weekdays (daily or weekly)</option>
               {[1, 2, 3, 4, 6, 12, 24].map((n) => <option key={n} value={n}>{every(n)}</option>)}
               {![1, 2, 3, 4, 6, 12, 24].includes(Number(form.every_months)) && <option value={form.every_months}>{every(Number(form.every_months))}</option>}
             </select>
           </label>
+          {form.visit_days.length > 0 && (
+            <fieldset style={{ gridColumn: '1 / -1', border: 0, padding: 0, margin: 0 }}>
+              <legend>Visit on</legend>
+              <div className={s.pills}>
+                {WEEKDAYS.map(([day, name]) => (
+                  <label key={day} className={s.inlineCheck}>
+                    <input type="checkbox" checked={form.visit_days.includes(day)}
+                      disabled={form.visit_days.length === 1 && form.visit_days.includes(day)}
+                      onChange={(e) => set('visit_days', e.target.checked ? [...form.visit_days, day].sort((a, b) => a - b) : form.visit_days.filter((d) => d !== day))} /> {name}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          )}
           <label>Next visit<input type="date" required value={form.next_visit} onChange={(e) => set('next_visit', e.target.value)} /></label>
           <label>Ends (optional)<input type="date" value={form.ends_on} min={form.next_visit || undefined} onChange={(e) => set('ends_on', e.target.value)} /></label>
           <label>Respond within (hours)<input type="number" min="1" max="2160" value={form.response_hours} onChange={(e) => set('response_hours', e.target.value)} placeholder="No target" /></label>
