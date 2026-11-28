@@ -5,6 +5,7 @@ import AppShell from '@/components/AppShell';
 import { DocumentFooter, DocumentPrintStyle, DocumentSeller, useDocumentBranding } from '@/components/BrandedDocument';
 import { PayStepper, monthName } from '@/components/HrForms';
 import HrNav from '@/components/HrNav';
+import PayrollConfidenceNotice from '@/components/PayrollConfidenceNotice';
 import Icon from '@/components/Icon';
 import Skeleton from '@/components/Skeleton';
 import { api, formatDate, money, queryId } from '@/lib/api';
@@ -97,6 +98,7 @@ function PayslipApp() {
             <dt>Period</dt><dd>{formatDate(run.period_start)}{run.period_end ? ` to ${formatDate(run.period_end)}` : ''}</dd>
           </dl>
         </header>
+        <PayrollConfidenceNotice />
 
         <div className={styles.slipBody}>
           <section className={styles.slipCol}>
