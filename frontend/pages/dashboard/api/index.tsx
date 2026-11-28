@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
+import ApiKeyChecks from '@/components/ApiKeyChecks';
 import ErrorNotice from '@/components/ErrorNotice';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
@@ -213,6 +214,7 @@ function Keys({ overview, billing, reload, setError }: { overview: any; billing:
           </form>
         </div>
       </div>
+      <ApiKeyChecks refreshKey={overview.api_keys.map((k: any) => `${k.id}:${k.revoked_at ? 1 : 0}`).join(',')} />
       <p className="sr-only" role="status" aria-live="polite">{overview.api_keys.filter((k: any) => !k.revoked_at).length} active keys of {overview.api_keys.length}</p>
       <div className="card table-wrap">
         <table>
