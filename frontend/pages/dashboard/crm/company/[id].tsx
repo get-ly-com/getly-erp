@@ -7,6 +7,7 @@ import CrmNav from '@/components/CrmNav';
 import { TagChips, useTags } from '@/components/Tags';
 import { CompanyForm, ContactForm, DealForm } from '@/components/CrmForms';
 import { CustomValues } from '@/components/CustomFields';
+import Customer360 from '@/components/Customer360';
 import { RecordHeader, RecordSkeleton, StatTile } from '@/components/CrmRecord';
 import EmptyState from '@/components/EmptyState';
 import { toast } from '@/components/Toast';
@@ -119,6 +120,7 @@ function CompanyApp() {
             <StatTile label="Open deals" icon="deal" value={money(openValue)} note={`${deals.filter((deal) => deal.stage?.kind === 'open').length} in progress`} />
             <StatTile label="Won so far" icon="paid" tone="good" value={money(wonValue)} note={`${deals.filter((deal) => deal.stage?.kind === 'won').length} won`} />
           </div>
+          <Customer360 companyId={company.id} />
           {company.notes && <div className="card wrap">{company.notes}</div>}
           <CustomValues entity="company" values={company.custom} />
           <div className="card table-wrap">
