@@ -49,6 +49,23 @@ export const helpApi = {
   adminSupport: (url: string, label: string) => call<HelpSupport>('platform_help_settings_save', { p_support_url: url || null, p_support_label: label || null })
 };
 
+// "Was this helpful?" on help articles and Help searches that found nothing (migration 1610). Until that migration is
+// applied these calls fail, and the UI that uses them hides itself.
+export type HelpVote = { helpful: boolean | null; note: string | null };
+export type HelpFeedbackReport = {
+  articles: { slug: string; title: string; category: string; yes: number; no: number; last_at: string }[];
+  notes: { slug: string; title: string; helpful: boolean; note: string; at: string }[];
+  misses: { query: string; hits: number; first_at: string; last_at: string }[];
+};
+export const helpFeedbackApi = {
+  mine: (slug: string) => call<HelpVote>('help_feedback_mine', { p_slug: slug }),
+  save: (slug: string, helpful: boolean | null, note?: string) =>
+    call<HelpVote>('help_feedback_save', { p_slug: slug, p_helpful: helpful, p_note: note?.trim() || null }),
+  searchMiss: (query: string) => call<boolean>('help_search_miss', { p_query: query }),
+  adminReport: () => call<HelpFeedbackReport>('platform_help_feedback'),
+  adminClearMiss: (query: string) => call<number>('platform_help_miss_clear', { p_query: query })
+};
+
 export const statusApi = {
   // Callable without signing in
   public: () => call<StatusPublic>('status_public'),

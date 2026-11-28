@@ -1,5 +1,6 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import HelpMarkdown from '@/components/HelpMarkdown';
+import PlatformHelpFeedback from '@/components/PlatformHelpFeedback';
 import Skeleton from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { formatDate } from '@/lib/api';
@@ -122,6 +123,8 @@ export default function PlatformHelpAdmin() {
           </div>
         </div>
       )}
+
+      {!edit && <PlatformHelpFeedback onWrite={(title) => setEdit({ ...BLANK, title: title.charAt(0).toUpperCase() + title.slice(1) })} />}
 
       <form className="card" onSubmit={saveLink}>
         <div className={a.section}>

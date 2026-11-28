@@ -35,6 +35,14 @@
 .article code { background: var(--hover); padding: 1px 5px; border-radius: var(--r-xs); font-family: var(--font-mono); font-size: 13px; }
 .article a { color: var(--link); }
 
+/* Was this helpful? (migration 1610) */
+.feedback { border-top: 1px solid var(--border); padding-top: 12px; display: grid; gap: 8px; }
+.feedback p { margin: 0; }
+.feedbackRow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.feedbackRow span { font-weight: 600; margin-right: 4px; }
+.feedbackNote { display: grid; gap: 8px; }
+.feedbackNote label { display: grid; gap: 4px; }
+
 /* Platform admin editor */
 .editor { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .editor textarea { min-height: 320px; font-family: var(--font-mono); font-size: 13px; }
