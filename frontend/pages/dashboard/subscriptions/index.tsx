@@ -14,6 +14,7 @@ import { rpc } from '@/lib/db';
 import s from '@/styles/subscriptions.module.css';
 import { BarChart } from '@/components/ui/DataViz';
 import Segmented from '@/components/ui/Segmented';
+import BillingForecast from '@/components/BillingForecast';
 
 export default function SubscriptionsOverview() {
   return <AppShell><OverviewApp /></AppShell>;
@@ -296,6 +297,8 @@ function OverviewApp() {
               )}
             </section>
           </div>
+
+          <BillingForecast />
 
           {cohorts.length > 0 && (
             <section className="card" aria-labelledby="cohorts" style={{ display: 'grid', gap: 12 }}>
