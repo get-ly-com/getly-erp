@@ -25,6 +25,7 @@ import { count } from '@/lib/format';
 import useSubmit from '@/lib/useSubmit';
 import styles from '@/styles/inventory.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
+import { OriginBadge, useOrigins } from '@/components/OriginBadge';
 
 const blankItem = {
   sku: '', name: '', barcode: '', unit: 'units', category_id: '', vendor_id: '',
@@ -51,6 +52,7 @@ export default function Inventory() {
 function InventoryApp() {
   const [items, setItems] = useState<any[]>([]);
   const listFields = useListFields('item', items.map((item) => item.id));
+  const origins = useOrigins('item', items.map((item) => item.id));
   const committed = useCommitted(items);
   const [places, setPlaces] = useState<any[]>([]);
   const [categories, setCategories] = useState<any[]>([]);
@@ -307,7 +309,7 @@ function InventoryApp() {
                     </td>
                   )}
                   <td className="wrap">
-                    <div className={styles.itemName}>{item.name}</div>
+                    <div className={styles.itemName}>{item.name}<OriginBadge origin={origins[item.id]} /></div>
                     {item.category && <span className="muted small">{item.category.name}</span>}
                   </td>
                   <td className={styles.hideSm}><span className={styles.sku}>{item.sku}</span></td>

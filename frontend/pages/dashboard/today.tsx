@@ -5,6 +5,7 @@ import BrainTodayCard from '@/components/BrainTodayCard';
 import BusinessPulse from '@/components/BusinessPulse';
 import IndustryStart from '@/components/IndustryStart';
 import MyWork from '@/components/MyWork';
+import { SampleDataBanner } from '@/components/OriginBadge';
 import { celebrate } from '@/components/Celebrate';
 import EdgeCard from '@/components/EdgeCard';
 import EmptyState from '@/components/EmptyState';
@@ -98,6 +99,7 @@ function TodayPage() {
         </button>
       </header>
 
+      {tenant && <SampleDataBanner key={tenant} />}
       {tenant && <BusinessPulse tenant={tenant} />}
       {tenant && <IndustryStart tenant={tenant} />}
 

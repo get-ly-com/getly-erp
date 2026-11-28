@@ -14,6 +14,7 @@ import { api } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import { ListFieldCells, ListFieldHeads, RecordFieldInputs, useListFields, useRecordFields } from '@/components/RecordCustomFields';
 import useSubmit from '@/lib/useSubmit';
+import { OriginBadge, useOrigins } from '@/components/OriginBadge';
 
 const blank = { name: '', email: '', phone: '', address: '', tax_number: '', credit_limit: '' };
 
@@ -34,6 +35,7 @@ export default function PartyList({ title, noun, path, balanceLabel, statementPa
   const canEdit = account?.canEdit !== false;
   const [rows, setRows] = useState<any[]>([]);
   const listFields = useListFields(noun === 'customer' ? 'customer' : 'vendor', rows.map((r) => r.id));
+  const origins = useOrigins(noun === 'customer' ? 'customer' : 'vendor', rows.map((r) => r.id));
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [form, setForm] = useState<any>(null);
@@ -113,6 +115,7 @@ export default function PartyList({ title, noun, path, balanceLabel, statementPa
                   <td className="wrap">
                     <button type="button" className={`${styles.rowTitle} always`} onClick={() => setOpenId(row.id)}>{row.name}</button>
                     {!row.is_active && <> <StatusPill status="inactive" /></>}
+                    <OriginBadge origin={origins[row.id]} />
                     {isCustomer && overLimit(row) && <> <span className="badge overdue">Over limit</span></>}
                   </td>
                   <td>{row.email || <span className="muted">None</span>}</td>

@@ -18,6 +18,7 @@ import { rpc } from '@/lib/db';
 import SavedViews, { Filters } from '@/components/SavedViews';
 import BulkBar, { BulkAction, BulkResult, useSelection } from '@/components/BulkBar';
 import styles from '@/styles/hr.module.css';
+import { OriginBadge, useOrigins } from '@/components/OriginBadge';
 
 export default function People() {
   return <AppShell><PeopleApp /></AppShell>;
@@ -44,6 +45,7 @@ function PeopleApp() {
   const [me, setMe] = useState<any>(null);
   const [people, setPeople] = useState<any[]>([]);
   const listFields = useListFields('employee', people.map((person) => person.id));
+  const origins = useOrigins('employee', people.map((person) => person.id));
   const [upcoming, setUpcoming] = useState<any[]>([]);
   const [search, setSearch] = useState('');
   const [department, setDepartment] = useState('');
@@ -272,7 +274,7 @@ function PeopleApp() {
                         <input type="checkbox" aria-label={`Select ${fullName(person)}`} checked={selection.has(person.id)} onChange={() => selection.toggle(person.id)} />
                       </td>
                     )}
-                    <td className="wrap"><PersonCell person={person} sub={person.email || `#${person.employee_number}`} /></td>
+                    <td className="wrap"><PersonCell person={person} sub={person.email || `#${person.employee_number}`} /><OriginBadge origin={origins[person.id]} /></td>
                     <td className="wrap">
                       <div>{person.job_title || <span className="muted">No job title</span>}</div>
                       <span className="muted small">{EMPLOYMENT_TYPES[person.employment_type]}</span>

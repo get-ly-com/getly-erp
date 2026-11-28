@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { EstimateBadge } from '@/components/OriginBadge';
 import Icon from '@/components/Icon';
 import ErrorNotice from '@/components/ErrorNotice';
 import Segmented from '@/components/ui/Segmented';
@@ -86,7 +87,7 @@ export function ForecastCard() {
   return (
     <section className={`card ${s.glanceCard}`} aria-labelledby="forecast-title">
       <div className={s.glanceHead}>
-        <h3 id="forecast-title">Cash forecast</h3>
+        <h3 id="forecast-title">Cash forecast <EstimateBadge /></h3>
         <Segmented size="sm" label="How far ahead" value={String(days) as '30' | '60' | '90'}
           options={[{ value: '30', label: '30 days' }, { value: '60', label: '60 days' }, { value: '90', label: '90 days' }]}
           onChange={(v) => setDays(Number(v))} />
@@ -160,7 +161,7 @@ export function WhatIf() {
   return (
     <section className={`card ${s.glanceCard}`} aria-labelledby="whatif-title">
       <div className={s.glanceHead}>
-        <h3 id="whatif-title">What if…</h3>
+        <h3 id="whatif-title">What if… <EstimateBadge /></h3>
         {changed && <button type="button" className="ghost small always" onClick={() => setInputs(START)}>Reset</button>}
       </div>
       <div className={s.sliders}>

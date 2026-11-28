@@ -2,6 +2,7 @@
 // and which ones stop billing in that window. Same rules as the billing run, nothing is written.
 // Hides itself if the function is missing or errors, so the page is unchanged until the migration runs.
 import Link from 'next/link';
+import { EstimateBadge } from '@/components/OriginBadge';
 import { useEffect, useState } from 'react';
 import { BarChart } from '@/components/ui/DataViz';
 import Segmented from '@/components/ui/Segmented';
@@ -52,7 +53,7 @@ export default function BillingForecast() {
   return (
     <section className="card" aria-labelledby="billing-forecast" style={{ display: 'grid', gap: 12 }}>
       <div className={s.panelHead}>
-        <h2 id="billing-forecast" style={{ margin: 0, fontSize: 'var(--text-md)' }}>Billing forecast</h2>
+        <h2 id="billing-forecast" style={{ margin: 0, fontSize: 'var(--text-md)' }}>Billing forecast <EstimateBadge /></h2>
         <span className="muted small">What your running subscriptions will invoice, from their plans, dates, coupons and credit</span>
       </div>
 
