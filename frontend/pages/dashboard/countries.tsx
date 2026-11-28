@@ -11,6 +11,7 @@ import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import styles from '@/styles/core.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
+import CountryRuleCheck from '@/components/CountryRuleCheck';
 
 export default function Countries() {
   return <AppShell><CountriesApp /></AppShell>;
@@ -106,6 +107,8 @@ function CountriesApp() {
             <div className="card"><span className="stat-label">Still to set up</span><span className="stat-value">{gaps}</span><span className="muted">Tax, e-invoicing, payroll or per diems</span></div>
             <div className="card"><span className="stat-label">Countries with a pack</span><span className="stat-value">{packs.length}</span><span className="muted">More are added each release</span></div>
           </div>
+
+          <CountryRuleCheck reloadKey={packs} />
 
           {canChange && mine.some((p) => p.tax_return_every) && (
             <div className="card">
