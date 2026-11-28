@@ -13,6 +13,7 @@ import useSubmit from '@/lib/useSubmit';
 import { industryCatalog, setIndustryCache, type Catalog, type CatalogIndustry, type MyIndustry } from '@/lib/industry';
 import ist from '@/styles/industry.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
+import SetupCheck from '@/components/SetupCheck';
 
 export default function Setup() {
   return <AppShell><Wizard /></AppShell>;
@@ -233,6 +234,7 @@ function Wizard() {
               ))}
             </ul>
           </div>
+          <SetupCheck refresh={data} />
           <div className="actions">
             <Link href="/dashboard/setup/import" className="button">Import opening balances</Link>
             <Link href="/dashboard/accounting/bank-feeds" className="button ghost">Connect your bank</Link>
