@@ -4,6 +4,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import { CountryDetails, IndustryDetails, StatusBadge } from '@/components/PackDetails';
 import EmptyState from '@/components/EmptyState';
+import PackHistory from '@/components/PackHistory';
+import PackInstaller from '@/components/PackInstaller';
 import { SkeletonTable } from '@/components/Skeleton';
 import { rpc } from '@/lib/db';
 import { countryPack, industryPack, type CountryPack, type IndustryPack, type Overview } from '@/lib/packs';
@@ -15,7 +17,8 @@ export default function Packs() {
 function Browser() {
   const [data, setData] = useState<Overview | null>(null);
   const [error, setError] = useState('');
-  const [tab, setTab] = useState<'country' | 'industry'>('country');
+  const [tab, setTab] = useState<'country' | 'industry' | 'history'>('country');
+  const [changes, setChanges] = useState(0);
   const [search, setSearch] = useState('');
   const [open, setOpen] = useState('');
   const [cPack, setCPack] = useState<CountryPack | null>(null);
@@ -33,7 +36,7 @@ function Browser() {
 
   useEffect(() => {
     setCPack(null); setIPack(null);
-    if (!open) return;
+    if (!open || tab === 'history') return;
     (tab === 'country' ? countryPack(open).then(setCPack) : industryPack(open).then(setIPack)).catch((err) => setError(err.message));
   }, [open, tab]);
 
@@ -60,6 +63,7 @@ function Browser() {
       <div className="tabs" role="tablist">
         <button type="button" className={tab === 'country' ? 'active' : ''} onClick={() => { setTab('country'); setOpen(''); }}>Countries</button>
         <button type="button" className={tab === 'industry' ? 'active' : ''} onClick={() => { setTab('industry'); setOpen(''); }}>Industries</button>
+        <button type="button" className={tab === 'history' ? 'active' : ''} onClick={() => { setTab('history'); setOpen(''); }}>History</button>
       </div>
 
       {error && <ErrorNotice message={error} />}
@@ -106,6 +110,8 @@ function Browser() {
 
       {open && tab === 'country' && (cPack ? <CountryDetails pack={cPack} full /> : <SkeletonTable rows={5} columns={3} />)}
       {open && tab === 'industry' && (iPack ? <IndustryDetails pack={iPack} /> : <SkeletonTable rows={4} columns={3} />)}
+      {open && tab !== 'history' && <PackInstaller kind={tab} code={open} onChanged={() => { load(); setChanges((n) => n + 1); }} />}
+      {tab === 'history' && <PackHistory refresh={changes} onChanged={load} />}
     </div>
   );
 }
