@@ -114,7 +114,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const plan = use ? checkPlan({ tool: use.name, ...(use.input || {}) }) : null;
     // Pages outside the list are dropped, whatever the model said
     const safePlan = plan && plan.tool === 'navigate' && !PAGES.includes(plan.path.split('?')[0]) ? null : plan;
-    res.json({ plan: safePlan, ai: 'on', model: GETLY_MODEL, reply: safePlan ? undefined : textOf(reply.content).slice(0, 300), ms: Date.now() - started });
+    res.json({ plan: safePlan, ai: 'on', model: ai.model || GETLY_MODEL, reply: safePlan ? undefined : textOf(reply.content).slice(0, 300), ms: Date.now() - started });
   } catch (err) {
     sendError(res, err);
   }

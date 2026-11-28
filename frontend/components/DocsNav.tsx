@@ -8,7 +8,8 @@ export const SECTIONS = [
   { name: 'Renewals', path: '/dashboard/docs/contracts/renewals' },
   { name: 'Clauses and templates', path: '/dashboard/docs/contracts/templates' },
   { name: 'E-sign', path: '/dashboard/docs/sign' },
-  { name: 'Requests', path: '/dashboard/docs/requests' }
+  { name: 'Requests', path: '/dashboard/docs/requests' },
+  { name: 'Search everything', path: '/dashboard/docs/search' }
 ];
 
 export default function DocsNav() {
