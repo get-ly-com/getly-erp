@@ -7,6 +7,7 @@ import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
 import Skeleton, { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
+import GroupEntitiesPanel, { IntercompanyInvoiceNote, useGroupOverviewReady } from '@/components/GroupEntitiesPanel';
 import { api, formatDate, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
 import { confirmDialog } from '@/components/ConfirmDialog';
@@ -22,6 +23,7 @@ function GroupApp() {
   const [overview, setOverview] = useState<any>(null);
   const [tab, setTab] = useState(TABS[0]);
   const [error, setError] = useState('');
+  const tabs = useGroupOverviewReady() ? ['Overview', ...TABS] : TABS;
 
   const load = async () => {
     try {
@@ -49,8 +51,9 @@ function GroupApp() {
       {overview?.group && overview.access && (
         <>
           <div className="tabs no-print" role="tablist" aria-label="Company group">
-            {TABS.map((name) => <button key={name} role="tab" aria-selected={name === tab} className={name === tab ? 'active' : ''} onClick={() => setTab(name)}>{name}</button>)}
+            {tabs.map((name) => <button key={name} role="tab" aria-selected={name === tab} className={name === tab ? 'active' : ''} onClick={() => setTab(name)}>{name}</button>)}
           </div>
+          {tab === 'Overview' && <GroupEntitiesPanel companies={overview.companies} onChanged={load} />}
           {tab === 'Companies' && <Companies overview={overview} onSaved={load} />}
           {tab === 'Intercompany' && <Intercompany overview={overview} onSaved={load} />}
           {tab === 'Profit and loss' && <GroupProfit overview={overview} />}
@@ -426,6 +429,7 @@ function GroupProfit({ overview }: { overview: any }) {
         <label>To<input type="date" value={to} onChange={(e) => e.target.value && setTo(e.target.value)} /></label>
       </div>
       {error && <ErrorNotice message={error} />}
+      <IntercompanyInvoiceNote from={from} to={to} />
       <div className="card table-wrap">
         <h2>{group.name} · Consolidated profit and loss</h2>
         <p className="muted">{formatDate(from)} to {formatDate(to)}, in {group.currency}</p>
@@ -463,6 +467,7 @@ function GroupBalance({ overview }: { overview: any }) {
         <label>As of<input type="date" value={asOf} onChange={(e) => e.target.value && setAsOf(e.target.value)} /></label>
       </div>
       {error && <ErrorNotice message={error} />}
+      <IntercompanyInvoiceNote to={asOf} />
       <div className="card table-wrap">
         <h2>{group.name} · Consolidated balance sheet</h2>
         <p className="muted">As of {formatDate(asOf)}, in {group.currency}</p>
