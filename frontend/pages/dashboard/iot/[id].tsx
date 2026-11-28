@@ -6,6 +6,7 @@ import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import Icon from '@/components/Icon';
 import AlertList from '@/components/IotAlerts';
+import DeviceHealth from '@/components/IotHealth';
 import { DeviceForm, KeyModal, RuleForm } from '@/components/IotForms';
 import { DeviceStatus, HistoryChart, KIND_LABELS, PracticeTag, ago, dateTime, metricLabel, ruleSentence, usePoll, useNow, withUnit } from '@/components/IotKit';
 import IotNav from '@/components/IotNav';
@@ -288,6 +289,8 @@ function IotDeviceApp() {
           </div>
         </>
       )}
+
+      {metrics.length > 0 && <DeviceHealth deviceId={device.id} refreshKey={detail} />}
 
       <div className={s.columns}>
         <section className="card" aria-labelledby="rules-head">
