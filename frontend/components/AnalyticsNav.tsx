@@ -11,6 +11,7 @@ export const SECTIONS = [
   { name: 'Weekly review', path: '/dashboard/analytics/review' },
   { name: 'Reports', path: '/dashboard/analytics/reports' },
   { name: 'Diagnostic', path: '/dashboard/analytics/diagnostic' },
+  { name: 'Lead to cash', path: '/dashboard/analytics/flow' },
   { name: 'Customer profit', path: '/dashboard/analytics/customer-profit' },
   { name: 'Cost cut', path: '/dashboard/analytics/cost-cut' },
   { name: 'Pricing', path: '/dashboard/analytics/pricing' },
