@@ -10,6 +10,7 @@ import { formatDate, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import { confirmDialog } from '@/components/ConfirmDialog';
+import SelfApprovalSetting from '@/components/SelfApprovalSetting';
 
 export default function SegregationOfDuties() {
   return <AppShell><Sod /></AppShell>;
@@ -84,6 +85,7 @@ function Sod() {
       <AccountingNav />
       <PageHead title="Segregation of duties" line="Who may do what in finance, which combinations are risky, where the same person did both sides of a transaction, and the controls that cover it." />
       <ErrorNotice message={error} onRetry={() => { load(); }} />
+      <SelfApprovalSetting />
 
       {(data.violations.length > 0 || serious > 0 || weak > 0 || untested > 0) && (
         <div className={`card ${styles.attention}`} role="note" aria-label="Needs attention">
