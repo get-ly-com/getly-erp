@@ -42,6 +42,22 @@ function Bars({ c }: { c: StatusComponent }) {
   );
 }
 
+// Share of checks that passed over the last N days, from the same daily counts the bars use. Today counts as day 1.
+function windowPct(c: StatusComponent, days: number) {
+  let up = 0;
+  let total = 0;
+  c.days.slice(-days).forEach(([, u, t]) => { up += u; total += t; });
+  return total ? `${pct(up, total)}%` : 'no data';
+}
+
+function Availability({ c }: { c: StatusComponent }) {
+  return (
+    <p className={`${s.muted} ${s.small}`} style={{ margin: '4px 0 0' }}>
+      Checks passed: {[7, 30, 90].map((d) => `${d} days ${windowPct(c, d)}`).join(' · ')}
+    </p>
+  );
+}
+
 function IncidentCard({ i, names }: { i: Incident; names: Record<string, string> }) {
   return (
     <article className={`${s.incident} ${i.status === 'resolved' ? '' : s[`impact_${i.impact}`] || ''}`}>
@@ -136,6 +152,7 @@ export default function Status() {
                 <span className={`${s.state} ${c.state === 'up' ? s.ok : c.state === 'down' ? s.bad : s.none}`}>{STATE_LABEL[c.state]}</span>
               </div>
               <Bars c={c} />
+              <Availability c={c} />
               <div className={`${s.row} ${s.muted} ${s.small}`}>
                 <span className={s.wide}>90 days ago</span>
                 <span className={s.narrow}>30 days ago</span>
@@ -170,7 +187,8 @@ export default function Status() {
             <li>A check that gets no answer within 3 minutes counts as failed. A day with no checks at all shows as no data, not as up.</li>
             <li>{data?.measured_since ? `Checks started on ${dayLabel(data.measured_since.slice(0, 10))}, so days before that have no data.` : 'Checks have only just started.'}</li>
             <li>Email and card payment checks only show that the provider we use answers. They cannot prove that a given email or payment went through.</li>
-            <li>Incidents are written by our team. We do not promise a level of uptime.</li>
+            <li>The 7, 30 and 90 day figures are passed checks divided by all checks in those days, counting today. Days with no checks are left out, not counted as up.</li>
+            <li>An incident opens by itself when a component fails 3 checks in a row, and closes by itself after 2 checks in a row pass. Our team writes the other incidents and updates. We do not promise a level of uptime.</li>
           </ul>
           {data && <p className={`${s.muted} ${s.small}`}>Updated {when(data.generated_at)}. This page refreshes every minute.</p>}
         </section>

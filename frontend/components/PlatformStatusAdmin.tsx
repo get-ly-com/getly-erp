@@ -1,4 +1,5 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
+import PlatformFailureFeed from '@/components/PlatformFailureFeed';
 import Skeleton from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { INCIDENT_IMPACT, INCIDENT_STATUS, Incident, statusApi } from '@/lib/help';
@@ -42,7 +43,7 @@ export default function PlatformStatusAdmin() {
           <p className="muted" style={{ margin: 0 }}>
             Health checks {data.cron ? 'run every 5 minutes' : <strong>are not scheduled</strong>}.
             {' '}{data.last_check ? `Last result ${when(data.last_check)}.` : 'No results yet.'}
-            {' '}Anyone can see the page at <a href="/status" target="_blank" rel="noopener noreferrer">/status</a>. Incidents you post show there straight away.
+            {' '}Anyone can see the page at <a href="/status" target="_blank" rel="noopener noreferrer">/status</a>. Incidents you post show there straight away. An incident also opens by itself when a component fails 3 checks in a row, and resolves after 2 passing checks.
           </p>
           {!form && <div><button className="primary" onClick={() => setForm({ ...BLANK })}>Post an incident</button></div>}
         </div>
@@ -82,6 +83,8 @@ export default function PlatformStatusAdmin() {
           </div>
         </form>
       )}
+
+      <PlatformFailureFeed names={names} />
 
       <div className="card">
         <div className={a.section}>
