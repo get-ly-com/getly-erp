@@ -56,8 +56,9 @@ const restoreCached = () => {
   } catch { /* unreadable: load normally */ }
 };
 
-// The sidebar is drawn again on every page, so where it was scrolled is kept here
-let sidebarScroll = 0;
+// The sidebar scroll position is tracked per module, not globally
+// This prevents the sidebar from scrolling when switching between modules
+let sidebarScrollMap: Record<string, number> = {};
 // Whether this account is a platform admin (asked once per page load; the link only shows for them)
 let platformAdmin: boolean | null = null;
 const COLLAPSED_KEY = 'getly:sidebar-collapsed';
@@ -289,8 +290,11 @@ function Sidebar({ me, collapsed, onNavigate, onHelp }: { me: Me; collapsed: boo
   const section = sectionFor(pathname, current);
 
   useIsoLayoutEffect(() => {
-    if (scroller.current) scroller.current.scrollTop = sidebarScroll;
-  }, []);
+    if (scroller.current) {
+      const moduleKey = current?.key || 'default';
+      scroller.current.scrollTop = sidebarScrollMap[moduleKey] || 0;
+    }
+  }, [current?.key]);
 
   // Modules the company chose in the Setup Assistant come first; the rest fold away under "More"
   const chosen = useFocusModules(me.tenant.id);
@@ -364,7 +368,10 @@ function Sidebar({ me, collapsed, onNavigate, onHelp }: { me: Me; collapsed: boo
 
       <SetupBar tenantId={me.tenant.id} onNavigate={onNavigate} />
 
-      <nav className="sidebar-nav" ref={scroller} onScroll={(e) => { sidebarScroll = e.currentTarget.scrollTop; }}>
+      <nav className="sidebar-nav" ref={scroller} onScroll={(e) => {
+        const moduleKey = current?.key || 'default';
+        sidebarScrollMap[moduleKey] = e.currentTarget.scrollTop;
+      }}>
         <div className="side-group" key="top"><ul>{topGroup.items.map(link)}</ul></div>
         {focusList.length > 0 && (
           <div className="side-group" key="focus">
