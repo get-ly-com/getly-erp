@@ -12,6 +12,7 @@ import Skeleton from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import Segmented from '@/components/ui/Segmented';
 import { api } from '@/lib/api';
+import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/video.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
@@ -30,6 +31,27 @@ function MeetingsApp() {
   const [outcome, setOutcome] = useState<any>(null);
   const [search, setSearch] = useState('');
   const [counts, setCounts] = useState<{ upcoming?: number; past?: number }>({});
+  // Getly's own call room is used only when the server has LiveKit keys and the room functions exist.
+  // Otherwise every button opens the meeting's Jitsi link exactly as before.
+  const [getlyRoom, setGetlyRoom] = useState(false);
+
+  useEffect(() => {
+    let live = true;
+    fetch('/api/meetings/token').then((r) => r.json()).then(async (j) => {
+      if (!j?.livekit) return;
+      try {
+        await rpc('scheduler', 'meeting_room', { p_meeting: '00000000-0000-0000-0000-000000000000' });
+      } catch (err: any) {
+        if (err?.status === 501) return; // the room functions aren't there yet
+      }
+      if (live) setGetlyRoom(true);
+    }).catch(() => undefined);
+    return () => { live = false; };
+  }, []);
+
+  // Meetings from a Scheduler booking keep their Jitsi link: the customer already has it.
+  const usesRoom = (meeting: any) => getlyRoom && !meeting.booking_id;
+  const joinUrl = (meeting: any) => (usesRoom(meeting) ? `/dashboard/video/room/${meeting.id}` : meeting.room_url);
 
   const load = async () => {
     try {
@@ -58,8 +80,9 @@ function MeetingsApp() {
     if (tab) tab.opener = null;
     try {
       const meeting = await api.post('/api/video/meetings/now', {});
-      if (tab) tab.location.href = meeting.room_url;
-      else window.location.href = meeting.room_url;
+      const url = joinUrl(meeting);
+      if (tab) tab.location.href = url;
+      else window.location.href = url;
       load();
     } catch (err: any) {
       tab?.close();
@@ -78,13 +101,29 @@ function MeetingsApp() {
     }
   });
 
-  const copyLink = async (meeting: any) => {
+  // With the Getly room on, the link to share is the meeting's guest link (made on first copy).
+  // People whose role can't make one get the members' room link instead.
+  const shareUrl = async (meeting: any) => {
+    if (!usesRoom(meeting)) return meeting.room_url;
     try {
-      await navigator.clipboard.writeText(meeting.room_url);
+      const link = await rpc<any>('scheduler', 'set_meeting_guest_link', { p_meeting: meeting.id, p_action: 'create' });
+      if (link?.code && link.active) return `${window.location.origin}/meet/${link.code}`;
+      toast.error('The guest link for this meeting is turned off', { detail: 'Turn it on from the meeting room to share it.' });
+      return '';
+    } catch {
+      return `${window.location.origin}/dashboard/video/room/${meeting.id}`;
+    }
+  };
+
+  const copyLink = async (meeting: any) => {
+    const url = await shareUrl(meeting);
+    if (!url) return;
+    try {
+      await navigator.clipboard.writeText(url);
       setCopied(meeting.id);
       setTimeout(() => setCopied((current) => (current === meeting.id ? '' : current)), 2000);
     } catch {
-      window.prompt('Copy this link', meeting.room_url);
+      window.prompt('Copy this link', url);
     }
   };
 
@@ -123,7 +162,7 @@ function MeetingsApp() {
             <p>{dayLabel(next.local_date, true)} at {next.start_time} · {next.duration_minutes} min
               {live.length > 1 ? ` · ${live.length} meetings are live` : ''}{todayCount ? ` · ${todayCount} today` : ''}</p>
           </div>
-          <a className="button always" href={next.room_url} target="_blank" rel="noopener noreferrer" aria-label={`Join ${next.title} (opens in a new tab)`}><Icon name="meetings" size={16} />Join</a>
+          <a className="button always" href={joinUrl(next)} target="_blank" rel="noopener noreferrer" aria-label={`Join ${next.title} (opens in a new tab)`}><Icon name="meetings" size={16} />Join</a>
         </section>
       )}
 
@@ -217,9 +256,9 @@ function MeetingsApp() {
                     <button type="button" className="small always" aria-label={`Record ${meeting.title}`} onClick={() => setOutcome({ ...meeting, record: true })} title="Record the call from this browser, then get a transcript and notes"><Icon name="meetings" size={14} />Record</button>
                     <button type="button" className="small always" aria-label={`Notes and actions for ${meeting.title}`} onClick={() => setOutcome(meeting)}><Icon name="docs" size={14} />Notes and actions</button>
                     <button type="button" className="small always" onClick={() => copyLink(meeting)} aria-label={copied === meeting.id ? 'Link copied' : `Copy the link to ${meeting.title}`}>
-                      <Icon name={copied === meeting.id ? 'check' : 'copy'} size={14} />{copied === meeting.id ? 'Copied' : 'Copy link'}
+                      <Icon name={copied === meeting.id ? 'check' : 'copy'} size={14} />{copied === meeting.id ? 'Copied' : usesRoom(meeting) ? 'Copy guest link' : 'Copy link'}
                     </button>
-                    <a className="button always" href={meeting.room_url} target="_blank" rel="noopener noreferrer" aria-label={`Join ${meeting.title} (opens in a new tab)`}><Icon name="meetings" size={16} />Join</a>
+                    <a className="button always" href={joinUrl(meeting)} target="_blank" rel="noopener noreferrer" aria-label={`Join ${meeting.title} (opens in a new tab)`}><Icon name="meetings" size={16} />Join</a>
                   </div>
                 )}
               </article>
@@ -228,7 +267,9 @@ function MeetingsApp() {
         </div>
       )}
 
-      <p className="muted small">Calls run on Jitsi Meet, a free video service. Anyone with a meeting&apos;s link can join, so share it only with the people you invite. Video bookings from <Link href="/dashboard/scheduler">Scheduler</Link> show here too.</p>
+      {getlyRoom
+        ? <p className="muted small">Calls run in Getly Meetings, in the browser. Guests join from the meeting&apos;s guest link with no account, so share it only with the people you invite. Video bookings from <Link href="/dashboard/scheduler">Scheduler</Link> show here too and keep their Jitsi Meet link.</p>
+        : <p className="muted small">Calls run on Jitsi Meet, a free video service. Anyone with a meeting&apos;s link can join, so share it only with the people you invite. Video bookings from <Link href="/dashboard/scheduler">Scheduler</Link> show here too.</p>}
 
       {outcome && <MeetingOutcome meeting={outcome} record={!!outcome.record} onClose={() => setOutcome(null)} />}
       {editing && setup && <MeetingForm initial={editing} timeZone={setup.settings.time_zone} onClose={() => setEditing(null)} onSaved={load} />}

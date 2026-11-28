@@ -1,0 +1,209 @@
+/* Getly Meetings call room: the LiveKit parts wear Getly's colours, no third-party branding. */
+
+.page {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: var(--s-3);
+  min-height: calc(100vh - 120px);
+}
+
+.public {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  padding: var(--s-4);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: var(--s-4);
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.brandMark {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--r-md);
+  background: var(--accent);
+  color: var(--signal);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-3);
+  min-height: 0;
+}
+
+.layout.withSide {
+  grid-template-columns: minmax(0, 1fr) 340px;
+}
+
+@media (max-width: 900px) {
+  .layout.withSide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.stage[data-lk-theme] {
+  --lk-bg: #16140f;
+  --lk-bg2: #221f18;
+  --lk-bg3: #2e2a20;
+  --lk-bg4: #3a352a;
+  --lk-bg5: #4a463c;
+  --lk-fg: #fcfbf7;
+  --lk-fg2: #f0ede4;
+  --lk-accent-bg: #ffe14d;
+  --lk-accent-fg: #16140f;
+  --lk-accent2: #ffe98a;
+  --lk-accent3: #fff7cc;
+  --lk-control-bg: #2e2a20;
+  --lk-control-hover-bg: #3a352a;
+  --lk-control-active-bg: #4a463c;
+  --lk-control-active-hover-bg: #5a5548;
+  --lk-danger: #c8372f;
+  --lk-border-radius: var(--r-lg);
+  --lk-font-family: inherit;
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  position: relative;
+  min-height: 520px;
+  height: calc(100vh - 190px);
+  background: var(--lk-bg);
+}
+
+.prejoin {
+  border-radius: var(--r-xl);
+  background: #16140f;
+  color: #fcfbf7;
+  padding: var(--s-6) var(--s-4);
+  display: grid;
+  justify-items: center;
+  gap: var(--s-3);
+}
+
+.prejoin :global(.lk-prejoin) {
+  width: 100%;
+  max-width: 560px;
+}
+
+.notice {
+  border-radius: var(--r-lg);
+  padding: var(--s-3) var(--s-4);
+  background: var(--warn-soft);
+  color: var(--warn);
+  max-width: 560px;
+  width: 100%;
+}
+
+.ended {
+  border-radius: var(--r-xl);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: var(--s-7) var(--s-4);
+  display: grid;
+  justify-items: center;
+  gap: var(--s-3);
+  text-align: center;
+}
+
+.side {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  padding: var(--s-4);
+  display: grid;
+  align-content: start;
+  gap: var(--s-4);
+  overflow-y: auto;
+  max-height: calc(100vh - 190px);
+}
+
+.clock {
+  display: grid;
+  gap: var(--s-1);
+}
+
+.clockBig {
+  font-size: 1.6rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.wrap {
+  border-radius: var(--r-md);
+  padding: var(--s-2) var(--s-3);
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.over {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.topic {
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: var(--s-3);
+  display: grid;
+  gap: var(--s-2);
+}
+
+.topicNow {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-sm);
+}
+
+.topicDone {
+  opacity: 0.7;
+}
+
+.topicHead {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-2);
+  align-items: baseline;
+}
+
+.timer {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  align-items: center;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-2);
+}
