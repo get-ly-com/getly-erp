@@ -27,6 +27,7 @@ import PreparedNote from '@/components/PreparedNote';
 import Segmented from '@/components/ui/Segmented';
 import k from '@/styles/accounting.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
+import { OriginBadge, useOrigins } from '@/components/OriginBadge';
 
 const blankLine = { description: '', quantity: '1', unit_price: '', tax_rate_id: '' };
 // New lines start on the company's standard rate (the highest active one, e.g. UAE VAT 5%) so tax is not forgotten
@@ -87,6 +88,7 @@ function AccountingApp() {
   const [filter, setFilter] = useState<Filter>('all');
   const [q, setQ] = useState('');
   const [invoices, setInvoices] = useState<any[]>([]);
+  const origins = useOrigins('invoice', invoices.map((invoice) => invoice.id));
   const [expenses, setExpenses] = useState<any[]>([]);
   const [summary, setSummary] = useState<any>(null);
   const [accounts, setAccounts] = useState<any[]>([]);
@@ -276,6 +278,7 @@ function AccountingApp() {
                       {canEdit && <td className="pick"><input type="checkbox" aria-label={`Select ${invoice.invoice_number}`} checked={selection.has(invoice.id)} onChange={() => selection.toggle(invoice.id)} /></td>}
                       <td>
                         <button type="button" className={`${styles.rowTitle} always`} onClick={() => setOpenId(invoice.id)}>{invoice.invoice_number}</button>
+                        <OriginBadge origin={origins[invoice.id]} />
                         <span className={styles.rowSub}>{formatDate(invoice.invoice_date)}</span>
                       </td>
                       <td className="wrap">{invoice.customer_name}</td>

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { EstimateBadge } from '@/components/OriginBadge';
 import { useEffect, useRef, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import { celebrate } from '@/components/Celebrate';
@@ -194,7 +195,7 @@ function TodayApp() {
           <section className="card" aria-labelledby="forecast-title">
             <div className={styles.cardHead}>
               <div>
-                <h2 id="forecast-title">Forecast, next three months</h2>
+                <h2 id="forecast-title">Forecast, next three months <EstimateBadge /></h2>
                 <p className="muted">Weighted value of deals expected to close.</p>
               </div>
               <Link href="/dashboard/crm/forecast" className="button ghost small always">Full forecast</Link>

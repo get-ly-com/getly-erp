@@ -1,4 +1,5 @@
 import { Fragment } from 'react';
+import { EstimateBadge } from '@/components/OriginBadge';
 import type { Commentary } from '@/lib/boardPack';
 
 // The board pack itself, used in the app and on the shared link. Prints cleanly to PDF
@@ -161,7 +162,7 @@ export default function BoardPackView({ data, commentary }: { data: any; comment
       </section>
 
       <section>
-        <h2>13-week cash forecast</h2>
+        <h2>13-week cash forecast <EstimateBadge /></h2>
         <div className="bars" aria-label="Forecast closing cash by week">
           {weeks.map((w) => {
             const v = Number(w.closing); const h = `${(Math.abs(v) / maxAbs) * 50}%`;

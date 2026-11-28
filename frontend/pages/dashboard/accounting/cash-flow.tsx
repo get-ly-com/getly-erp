@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { EstimateBadge } from '@/components/OriginBadge';
 import AccountingNav from '@/components/AccountingNav';
 import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -253,7 +254,7 @@ function ForecastView() {
         </div>
       )}
       <div className="card">
-        <h2>13-week cash forecast</h2>
+        <h2>13-week cash forecast <EstimateBadge /></h2>
         <p className="muted">{formatDate(data.start)} to {formatDate(data.end)} · {data.currency}. Starts from today's cash of {money(data.opening_cash)}.
           Customer and supplier balances are placed in the week they fall due (overdue items in week 1). Payroll is estimated
           at {money(data.payroll_estimate)} a month from recent pay runs.</p>

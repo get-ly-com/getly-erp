@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { EstimateBadge } from '@/components/OriginBadge';
 import { ChangeEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import AnalyticsNav, { Attention, AttentionItem, ChartTable } from '@/components/AnalyticsNav';
 import a from '@/styles/analytics.module.css';
@@ -68,7 +69,7 @@ function ForecastApp() {
   const head = (
     <div className="page-head">
       <div>
-        <h1>Forecast</h1>
+        <h1>Forecast <EstimateBadge /></h1>
         {answer || <p className="muted">Sales for the next 12 months from your history and your pipeline, with how sure it can be.</p>}
       </div>
       {manager && <button onClick={() => setImporting(true)}>Import past months</button>}
