@@ -7,6 +7,7 @@ import FieldNav from '@/components/FieldNav';
 import { GLYPHS, Glyph, useOverview } from '@/components/FieldParts';
 import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
+import PlanCandidates from '@/components/PlanCandidates';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import Segmented from '@/components/ui/Segmented';
@@ -33,6 +34,7 @@ function AgreementsApp() {
   const [editing, setEditing] = useState<any | null>(null);
   const [show, setShow] = useState<'all' | 'trouble' | 'active' | 'paused' | 'ended'>('all');
   const [search, setSearch] = useState('');
+  const [saves, setSaves] = useState(0);
   const { busy, run } = useSubmit();
 
   const load = async () => {
@@ -88,6 +90,8 @@ function AgreementsApp() {
       </div>
 
       <ErrorNotice message={error} onRetry={() => load()} />
+
+      <PlanCandidates canOffer={manager} refreshKey={saves} onOffer={(draft) => setEditing(draft)} />
 
       {!rows ? (error ? null : <SkeletonStats count={3} />) : rows.length > 0 && (
         <div className={s.tiles}>
@@ -174,7 +178,7 @@ function AgreementsApp() {
         </div>
       )}
 
-      {editing && <AgreementForm agreement={editing.id ? editing : null} jobTypes={overview?.job_types || []} onClose={() => setEditing(null)} onSaved={load} />}
+      {editing && <AgreementForm agreement={editing.id ? editing : null} draft={editing.id ? null : editing} jobTypes={overview?.job_types || []} onClose={() => setEditing(null)} onSaved={async () => { setSaves((n) => n + 1); await load(); }} />}
     </div>
   );
 }
@@ -187,21 +191,23 @@ function addDaysLocal(day: string, count: number) {
 
 const blank = (value: any) => (value === null || value === undefined ? '' : String(value));
 
-function AgreementForm({ agreement, jobTypes, onClose, onSaved }: { agreement: any | null; jobTypes: any[]; onClose: () => void; onSaved: () => void }) {
+function AgreementForm({ agreement, draft, jobTypes, onClose, onSaved }: { agreement: any | null; draft?: any; jobTypes: any[]; onClose: () => void; onSaved: () => void }) {
   const [customers, setCustomers] = useState<any[]>([]);
+  // An existing agreement, or a new one prefilled from "Customers to offer an agreement"
+  const seed = agreement || draft || null;
   const [form, setForm] = useState({
-    title: blank(agreement?.title),
-    customer_id: blank(agreement?.customer_id),
-    customer_name: agreement?.customer_id ? '' : blank(agreement?.customer_name),
-    customer_phone: blank(agreement?.customer_phone),
-    customer_email: blank(agreement?.customer_email),
-    site_address: blank(agreement?.site_address),
-    job_type_id: blank(agreement?.job_type_id),
-    every_months: blank(agreement?.every_months ?? 12),
-    next_visit: blank(agreement?.next_visit),
-    ends_on: blank(agreement?.ends_on),
-    response_hours: blank(agreement?.response_hours),
-    resolution_hours: blank(agreement?.resolution_hours),
+    title: blank(seed?.title),
+    customer_id: blank(seed?.customer_id),
+    customer_name: seed?.customer_id ? '' : blank(seed?.customer_name),
+    customer_phone: blank(seed?.customer_phone),
+    customer_email: blank(seed?.customer_email),
+    site_address: blank(seed?.site_address),
+    job_type_id: blank(seed?.job_type_id),
+    every_months: blank(seed?.every_months ?? 12),
+    next_visit: blank(seed?.next_visit),
+    ends_on: blank(seed?.ends_on),
+    response_hours: blank(seed?.response_hours),
+    resolution_hours: blank(seed?.resolution_hours),
     bill_visits: agreement ? !!agreement.bill_visits : true,
     status: agreement?.status || 'active',
     notes: blank(agreement?.notes)
