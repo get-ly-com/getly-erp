@@ -9,6 +9,7 @@ import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import k from '@/styles/accounting.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
+import CloseChecklist from '@/components/CloseChecklist';
 
 export default function ClosePage() {
   return <AppShell><MonthEndClose /></AppShell>;
@@ -108,6 +109,8 @@ function MonthEndClose() {
       </div>
 
       {error && <ErrorNotice message={error} onRetry={load} />}
+
+      <CloseChecklist month={month} />
 
       {period && !closed && (tasksLeft > 0 || recsLeft > 0 || fluxLeft > 0 || stale > 0) && (
         <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
