@@ -3,6 +3,7 @@ import { ChangeEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import AnalyticsNav, { Attention, AttentionItem, ChartTable } from '@/components/AnalyticsNav';
 import a from '@/styles/analytics.module.css';
 import AppShell, { useAccount } from '@/components/AppShell';
+import BusinessSimulator from '@/components/BusinessSimulator';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import Modal from '@/components/Modal';
@@ -81,6 +82,7 @@ function ForecastApp() {
         <AnalyticsNav />{head}
         <div className="card"><EmptyState icon="analytics" title="Not enough history yet" line="A forecast needs at least two closed months of sales. Bring in monthly totals from your old system to start sooner."
           action={manager ? { label: 'Import past months', onClick: () => setImporting(true) } : undefined} /></div>
+        <BusinessSimulator canEdit={!!account?.canEdit} />
         {importing && <HistoryImport onClose={() => setImporting(false)} onDone={load} />}
       </div>
     );
@@ -228,6 +230,8 @@ function ForecastApp() {
         </div>
         {Number(data.undated.deals) > 0 && <p className={p.source}>{data.undated.deals} open deals ({money(data.undated.weighted, base)} weighted) have no expected close date, so they aren’t in any month. Add dates in CRM to count them.</p>}
       </Card>
+
+      <BusinessSimulator canEdit={!!account?.canEdit} />
 
       {importing && <HistoryImport onClose={() => setImporting(false)} onDone={load} />}
     </div>
