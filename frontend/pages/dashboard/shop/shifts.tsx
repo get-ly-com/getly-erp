@@ -4,6 +4,7 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import ShopNav, { Attention, amount, cents } from '@/components/ShopNav';
+import PosSalesReport from '@/components/PosSalesReport';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
@@ -159,6 +160,8 @@ function ShiftsApp() {
             </div>
           )}
       </section>
+
+      <PosSalesReport />
     </div>
   );
 }
