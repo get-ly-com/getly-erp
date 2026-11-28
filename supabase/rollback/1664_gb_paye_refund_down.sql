@@ -63,7 +63,7 @@ $n$    UNION ALL
     -- 1151: take-home refunds$n$]
   ];
   FOR i IN REVERSE array_length(pairs, 1) .. 1 LOOP
-    f := pairs[i][1]; o := pairs[i][3]; x := pairs[i][2];
+    f := pairs[i][1]; o := replace(pairs[i][3], E'', ''); x := replace(pairs[i][2], E'', '');  -- CRLF checkouts
     d := pg_get_functiondef(f::regprocedure);
     IF (length(d) - length(replace(d, o, ''))) / length(o) <> 1 THEN
       RAISE EXCEPTION '1664 undo: change % does not match % exactly once', i, f;
