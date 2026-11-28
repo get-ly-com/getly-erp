@@ -7,6 +7,7 @@ import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import { confirmDialog } from '@/components/ConfirmDialog';
+import DescribeWorkflow, { describeAvailable } from '@/components/DescribeWorkflow';
 import { Labels, WorkflowTestRun, WorkflowVersions, untestedSinceChange, workflowSafetyAvailable } from '@/components/WorkflowSafety';
 
 // Workflows: "when this happens, and these hold, do this". Runs in the database on every event; rules only.
@@ -47,6 +48,10 @@ function Workflows() {
   const [safety, setSafety] = useState(false);
   const [panel, setPanel] = useState<{ kind: 'history' | 'test'; w: Workflow } | null>(null);
   useEffect(() => { workflowSafetyAvailable().then(setSafety); }, []);
+  // "Describe it" (migration 1652); hidden until that is applied.
+  const [describe, setDescribe] = useState(false);
+  const [describeKey, setDescribeKey] = useState(0);
+  useEffect(() => { describeAvailable().then(setDescribe); }, []);
 
   const load = useCallback(async () => {
     try { setData(await rpc<Overview>('core', 'workflows_overview')); setError(''); } catch (e: any) { setError(e.message); }
@@ -91,6 +96,8 @@ function Workflows() {
         {!draft && <button type="button" className="primary" onClick={() => setDraft({ ...NEW, is_active: !safety })}>New workflow</button>}
       </div>
       <ErrorNotice message={error} />
+
+      {describe && safety && !draft && <DescribeWorkflow key={describeKey} onSaved={load} onTest={(id, name) => setPanel({ kind: 'test', w: { id, name } as Workflow })} />}
 
       {draft && (
         <form className="card stack" onSubmit={save}>
@@ -189,7 +196,7 @@ function Workflows() {
       </div>
 
       {panel?.kind === 'history' && <WorkflowVersions workflowId={panel.w.id} name={panel.w.name} labels={LABELS} onClose={() => setPanel(null)} onRestored={load} />}
-      {panel?.kind === 'test' && <WorkflowTestRun workflowId={panel.w.id} name={panel.w.name} labels={LABELS} onClose={() => setPanel(null)} />}
+      {panel?.kind === 'test' && <WorkflowTestRun workflowId={panel.w.id} name={panel.w.name} labels={LABELS} onClose={() => { setPanel(null); setDescribeKey((k) => k + 1); }} />}
 
       {data.runs.length > 0 && (
         <div className="card">
