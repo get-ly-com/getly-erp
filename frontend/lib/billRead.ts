@@ -1,14 +1,14 @@
 // Server only. Zero data entry: files that arrive without a signed-in user (forwarded email, WhatsApp)
 // are stored in the private 'bill-inbox' bucket with the service role, read with Claude vision using
-// structured output, and saved to the bill inbox review queue (migrations 107 + 210).
+// structured output when the company opted in to AI (Settings → AI), and saved to the bill inbox review queue
+// (migrations 107 + 210).
 // Same schema and clean-up as backend/services/accounting-service/bill-capture.js, so both paths agree.
-// Env: SUPABASE_SERVICE_ROLE_KEY, ANTHROPIC_API_KEY, BILL_CAPTURE_MODEL (default claude-sonnet-5-5).
-import { aiKey, usageLimitMessage } from '@/lib/claude';
+// Env: SUPABASE_SERVICE_ROLE_KEY. The model and key come from the company's AI choice (lib/aiGate).
+import { aiForServer, textOf } from '@/lib/aiGate';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { randomUUID } from 'crypto';
 
 export const MAX_BYTES = 10 * 1024 * 1024;
-const MODEL = () => process.env.BILL_CAPTURE_MODEL || 'claude-sonnet-5-5';
 
 export const serviceDb = (): SupabaseClient | null => {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -111,43 +111,33 @@ export function clean(raw: string): Read | null {
   return { kind: p.document_type === 'receipt' ? 'expense' : 'bill', fields, confidence };
 }
 
-export async function readDocument(bytes: Buffer, type: string): Promise<{ read: Read | null; error: string | null }> {
-  const key = aiKey();
-  if (!key) return { read: null, error: 'AI reading is not set up yet' };
+// AI reading happens only when the company switched AI on in Settings → AI (aiForServer checks the opt-in, the
+// monthly cap and meters the call). Otherwise the file waits in the inbox for someone to type the details in.
+export const AI_OFF_READ = 'AI reading is off for this company, so this document was not read. Open it and type the details in, or turn AI on in Settings → AI.';
+
+export async function readDocument(tenant: string, bytes: Buffer, type: string): Promise<{ read: Read | null; error: string | null }> {
+  const ai = await aiForServer(tenant, 'bill_reading');
+  if (!ai) return { read: null, error: AI_OFF_READ };
   const source = { type: 'base64', media_type: type, data: bytes.toString('base64') };
-  const body: Record<string, any> = {
-    model: MODEL(),
-    max_tokens: 4000,
-    output_config: { format: { type: 'json_schema', schema: SCHEMA } },
-    messages: [{ role: 'user', content: [
-      type === 'application/pdf' ? { type: 'document', source } : { type: 'image', source },
-      { type: 'text', text: PROMPT }
-    ] }]
-  };
-  for (const plain of [false, true]) {
-    const payload = plain ? (({ output_config, ...rest }) => rest)(body) : body;
-    try {
-      const r = await fetch('https://api.anthropic.com/v1/messages', {
-        method: 'POST',
-        headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-        body: JSON.stringify(payload),
-        signal: AbortSignal.timeout(90000)
-      });
-      const json: any = await r.json().catch(() => null);
-      const limited = usageLimitMessage(r.status, json);
-      if (limited) { console.error('Bill read API error: usage limit'); return { read: null, error: limited }; }
-      if (r.status === 400 && !plain) continue;
-      if (!r.ok) { console.error('Bill read API error:', r.status, json?.error?.type || ''); return { read: null, error: 'The AI reader couldn’t read this document' }; }
-      if (json?.stop_reason === 'refusal') return { read: null, error: 'Nothing could be read from this document' };
-      const reply = (json?.content || []).filter((b: any) => b.type === 'text').map((b: any) => b.text).join('\n');
-      const read = clean(reply);
-      return { read, error: read ? null : 'Nothing could be read from this document' };
-    } catch (e: any) {
-      console.error('Bill read failed:', e?.name || 'network error');
-      return { read: null, error: 'The AI reader couldn’t be reached' };
-    }
+  try {
+    // send() retries once without structured output if the API rejects it
+    const reply = await ai.call({
+      max_tokens: 4000,
+      output_config: { format: { type: 'json_schema', schema: SCHEMA } },
+      messages: [{ role: 'user', content: [
+        type === 'application/pdf' ? { type: 'document', source } : { type: 'image', source },
+        { type: 'text', text: PROMPT }
+      ] }]
+    }, { timeoutMs: 90000 });
+    const read = clean(textOf(reply.content));
+    return { read, error: read ? null : 'Nothing could be read from this document' };
+  } catch (e: any) {
+    const msg = String(e?.message || '');
+    if (msg === 'refused') return { read: null, error: 'Nothing could be read from this document' };
+    if (/usage limit/i.test(msg)) return { read: null, error: msg };
+    console.error('Bill read failed:', e?.name || 'error');
+    return { read: null, error: 'The AI reader couldn’t read this document' };
   }
-  return { read: null, error: 'The AI reader couldn’t read this document' };
 }
 
 // Stores one file for a company, adds it to the inbox, reads it, saves the result. Returns the capture id.
@@ -164,7 +154,7 @@ export async function fileInbound(db: SupabaseClient, tenant: string, file: { na
   const added = await acc.rpc('bill_capture_srv_add', { p_tenant: tenant, p_path: path, p_name: file.name || safe, p_source: source, p_sender: sender || null, p_kind: 'bill' });
   if (added.error) throw new Error('inbox add failed');
   const id = (added.data as any).id as string;
-  const { read, error } = await readDocument(file.bytes, type);
+  const { read, error } = await readDocument(tenant, file.bytes, type);
   await acc.rpc('bill_capture_srv_save', { p_tenant: tenant, p_capture: id, p_data: read?.fields ?? null, p_confidence: read?.confidence ?? null, p_error: error });
   if (read?.kind === 'expense') await acc.from('bill_captures').update({ kind: 'expense' }).eq('id', id).eq('tenant_id', tenant);
   return { id };

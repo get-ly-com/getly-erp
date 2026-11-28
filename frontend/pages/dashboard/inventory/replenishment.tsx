@@ -38,6 +38,13 @@ function PlanApp() {
   const [needed, setNeeded] = useState('');
   const [search, setSearch] = useState('');
   const { busy, run } = useSubmit();
+  // Order lines left out of "on order" because their quantity isn't a number (migration 1633). Hidden when unavailable.
+  const [skipped, setSkipped] = useState<{ lines: number; orders: string[]; bills: string[] } | null>(null);
+
+  useEffect(() => {
+    if (!data) return;
+    call<{ lines: number; orders: string[]; bills: string[] }>('on_order_skipped').then(setSkipped).catch(() => setSkipped(null));
+  }, [data]);
 
   useEffect(() => {
     api.get('/api/accounting/vendors').then((list) => setVendors(list.filter((v: any) => v.is_active !== false))).catch(() => setVendors([]));
@@ -92,6 +99,14 @@ function PlanApp() {
       </PageHead>
       <InventoryNav />
       <ErrorNotice title="Could not load the plan" message={error} onRetry={reload} />
+      {skipped && Number(skipped.lines) > 0 && (
+        <p className="muted small" role="note">
+          {skipped.lines} {Number(skipped.lines) === 1 ? 'order line has a quantity that is' : 'order lines have a quantity that is'} not a number, so{' '}
+          {Number(skipped.lines) === 1 ? 'it is' : 'they are'} not counted as on order
+          {skipped.orders?.length ? ` (purchase orders ${skipped.orders.slice(0, 5).join(', ')}${skipped.orders.length > 5 ? '…' : ''})` : ''}
+          {skipped.bills?.length ? ` (bills ${skipped.bills.slice(0, 5).join(', ')}${skipped.bills.length > 5 ? '…' : ''})` : ''}. Fix the quantity to include {Number(skipped.lines) === 1 ? 'it' : 'them'}.
+        </p>
+      )}
       <p className="sr-only" role="status" aria-live="polite">{data ? `${shown.length} ${shown.length === 1 ? 'item' : 'items'} shown` : 'Loading the plan'}</p>
 
       {!data ? <SkeletonStats count={4} /> : (

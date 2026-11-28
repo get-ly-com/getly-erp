@@ -1,12 +1,12 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { QUESTIONS, Result, cleanParams, isQuestion, plainAnswer, route, tools } from '@/lib/askCatalogue';
-import { MODEL, aiConnected, claude, textOf } from '@/lib/claude';
+import { GETLY_MODEL, aiIfOn, textOf } from '@/lib/aiGate';
 import { RouteError, call, limit, sendError, signedIn, subOf } from '@/lib/serverDb';
 
 // POST /api/intelligence/ask  { tenant, question }
 // 1. The database checks the person belongs to the company (planning.ask_context).
-// 2. A model (when one is connected and this isn't the demo) picks ONE question from the fixed
-//    catalogue and its parameters. Without a model, keyword rules pick it.
+// 2. A model (only when the company switched AI on in Settings → AI, and this isn't the demo) picks ONE
+//    question from the fixed catalogue and its parameters. Without it, keyword rules pick it.
 // 3. planning.ask runs that question's own SQL, as the person, for that company only.
 // 4. The model words the answer from those rows alone; without a model a template does.
 // The rows go back with the answer, so the person can see exactly where each number came from.
@@ -39,7 +39,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     limit(subOf(token) || token.slice(-16), 20);
 
     const context = await call<any>(db, 'ask_context', { p_tenant: tenant });
-    const useModel = aiConnected() && !context.is_demo;
+    // The company's own AI opt-in (aiFor: own key or Get-ly AI, capped and metered); never the platform key
+    const gate = context.is_demo ? null : await aiIfOn(db, tenant, 'ask_question');
+    const useModel = Boolean(gate);
     const ai: 'on' | 'off' | 'demo' = useModel ? 'on' : context.is_demo ? 'demo' : 'off';
 
     let key: string | null = picked;
@@ -48,7 +50,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
     if (!key && useModel) {
       try {
-        const reply = await claude({
+        const reply = await gate!.call({
           max_tokens: 1024,
           output_config: { effort: 'low' },
           system: PICK_SYSTEM(context.today, context.company, context.sees_pay),
@@ -74,7 +76,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     if (!key) {
       return res.json({
         answer: modelNote || `I can answer questions about: ${QUESTIONS.map((q) => q.title.toLowerCase()).join('; ')}. Try one of those.`,
-        result: null, ai, model: useModel ? MODEL() : null
+        result: null, ai, model: useModel ? GETLY_MODEL : null
       });
     }
 
@@ -83,7 +85,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     let worded: 'model' | 'template' = 'template';
     if (useModel) {
       try {
-        const reply = await claude({
+        const reply = await gate!.call({
           max_tokens: 600,
           output_config: { effort: 'low' },
           system: ANSWER_SYSTEM,
@@ -98,7 +100,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         // The template answer stands
       }
     }
-    res.json({ answer, worded, result, ai, model: useModel ? MODEL() : null });
+    res.json({ answer, worded, result, ai, model: useModel ? GETLY_MODEL : null });
   } catch (err) {
     sendError(res, err);
   }

@@ -274,12 +274,13 @@ const buildSnapshot = async (rpc, todoLoader) => {
 // Models that can hand a declined request to another model on Anthropic's side
 const FALLBACK_MODELS = /^claude-(sonnet-5-5|opus-5-5|opus-5|fable-5-1)$/;
 
-const notSwitchedOn = () => userError('The assistant isn’t switched on yet. Ask whoever runs Get-ly for your company to turn it on.', 503);
+const notSwitchedOn = () => userError('The assistant uses AI, which is off for your company. An owner or admin can turn it on in Settings → AI.', 503);
 
 // Calls the Messages API and returns the reply's text. A 400 (an optional setting the API doesn't
 // accept) is asked once more as a plain request. Only the status and error type are ever logged.
-const callClaude = async (body, { model, label = 'Assistant', timeoutMs = 60000, plain = false } = {}) => {
-  const key = process.env.ANTHROPIC_API_KEY;
+// key and onUsage come from the company's AI gate (./ai-gate: its own key or Get-ly AI, metered); there is no
+// fallback to the server's key, so without the company's opt-in there is no call.
+const callClaude = async (body, { model, label = 'Assistant', timeoutMs = 60000, plain = false, key, onUsage } = {}) => {
   if (!key) throw notSwitchedOn();
   const fallback = !plain && FALLBACK_MODELS.test(model);
   if (plain) {
@@ -311,11 +312,12 @@ const callClaude = async (body, { model, label = 'Assistant', timeoutMs = 60000,
   }
 
   const payload = await response.json().catch(() => null);
+  if (payload?.usage && onUsage) await onUsage(payload.usage);
   if (!response.ok) {
     console.error(`${label} API error:`, response.status, payload?.error?.type || '');
     if (response.status === 401 || response.status === 403) throw notSwitchedOn();
     if (response.status === 429 || response.status === 529) throw userError('The assistant is busy right now. Please try again in a minute.', 503);
-    if (response.status === 400 && !plain) return callClaude(body, { model, label, timeoutMs, plain: true });
+    if (response.status === 400 && !plain) return callClaude(body, { model, label, timeoutMs, plain: true, key, onUsage });
     throw userError('The assistant couldn’t answer that. Please try again.', 502);
   }
   if (payload?.stop_reason === 'refusal') throw userError('The assistant can’t help with that one.', 422);

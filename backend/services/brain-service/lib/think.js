@@ -2,7 +2,8 @@
 // Every idea is saved as pending. Nothing changes in the business until an owner or admin approves.
 
 const { buildSnapshot, callClaude, userError, formatMoney, plural } = require('./business');
-const { brainService, companyFacts, companyNumbers } = require('./db');
+const { brainService, companyFacts, companyNumbers, service } = require('./db');
+const aiGate = require('./ai-gate');
 const { forecastCash, todoFromFacts, owedOf } = require('./numbers');
 const { runRules } = require('./rules');
 const { catalogText, ACTION_TYPES } = require('./catalog');
@@ -10,7 +11,6 @@ const { checkIdea, numbersIn, CATEGORIES, AI_METRICS } = require('./ideas');
 
 const THINK_EVERY_MINUTES = 10;
 const MAX_AI_IDEAS = 5;
-const MODEL = () => process.env.BRAIN_MODEL || 'claude-haiku-4-5';
 
 // Payroll totals are only for owners and admins, and ideas can be read by everyone in the company,
 // so the Brain never sees them.
@@ -160,8 +160,12 @@ const parseReply = (reply) => {
 };
 
 // Asks Claude for ideas. Returns { ideas, notes, status }.
-const aiIdeas = async ({ facts, snapshot, forecast, findings, open, learnings, profile }) => {
-  if (!process.env.ANTHROPIC_API_KEY) return { ideas: [], notes: ['The AI part is off (no ANTHROPIC_API_KEY), so only the built-in checks ran.'], status: 'off' };
+// Only when the company switched AI on in Settings → AI (its own key or Get-ly AI, capped and metered through
+// accounting.ai_srv_begin / ai_srv_record, migration 1633). Otherwise only the built-in checks run.
+const aiIdeas = async ({ tenantId, facts, snapshot, forecast, findings, open, learnings, profile }) => {
+  let gate = null;
+  try { gate = await aiGate.beginServer(service(), tenantId, 'brain_ideas'); } catch { gate = null; }
+  if (!gate) return { ideas: [], notes: ['AI is off for this company (Settings → AI), so only the built-in checks ran.'], status: 'off' };
   const references = referenceRecords(facts);
   const context = {
     company: facts.company,
@@ -205,7 +209,7 @@ const aiIdeas = async ({ facts, snapshot, forecast, findings, open, learnings, p
       output_config: { effort: 'medium', format: { type: 'json_schema', schema: IDEAS_SCHEMA } },
       system: SYSTEM,
       messages: [{ role: 'user', content: prompt }]
-    }, { model: MODEL(), label: 'Brain', timeoutMs: 120000 });
+    }, { model: gate.model, key: gate.key, onUsage: gate.usage, label: 'Brain', timeoutMs: 120000 });
   } catch (error) {
     return { ideas: [], notes: [`The AI part couldn’t run this time (${error.message}) so only the built-in checks ran.`], status: 'failed' };
   }
@@ -270,7 +274,7 @@ const think = async (tenantId, { trigger = 'app', source = 'app' } = {}) => {
 
   for (const finding of findings) keep(await save(tenantId, finding));
 
-  const ai = await aiIdeas({ facts, snapshot, forecast, findings, open: [...open, ...created], learnings: history.learnings, profile });
+  const ai = await aiIdeas({ tenantId, facts, snapshot, forecast, findings, open: [...open, ...created], learnings: history.learnings, profile });
   notes.push(...ai.notes);
   for (const idea of ai.ideas) keep(await save(tenantId, idea));
 

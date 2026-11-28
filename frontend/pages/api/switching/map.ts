@@ -1,11 +1,12 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
-import { aiConnected, claude, textOf } from '@/lib/claude';
+import { aiFor, textOf, type AiGate } from '@/lib/aiGate';
 import { call, limit, RouteError, sendError, signedIn, subOf } from '@/lib/serverDb';
 import { fieldList, TARGETS, type Target } from '@/lib/switching';
 
 // Claude reads the headers and a few rows of each file the rules weren't sure about, and says what
 // the file is and which column holds what. Only those samples leave the browser, never whole files.
-// Needs ANTHROPIC_API_KEY; without it the page keeps the rule-based matching and says so.
+// Only when the company switched AI on in Settings → AI (aiFor: own key or Get-ly AI, capped and metered);
+// otherwise the page keeps the rule-based matching and says why.
 
 type FileSample = { name: string; headers: string[]; rows: string[][]; above?: string[] };
 
@@ -16,10 +17,15 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   if (req.method !== 'POST') return res.status(405).json({ error: 'Use POST' });
   try {
     const { token, tenant, db } = signedIn(req);
-    if (!aiConnected()) throw new RouteError('Columns were matched by rules (AI is switched off in Get-ly for now). Check the matches before importing.', 503);
     limit(`switch-map:${subOf(token)}`, 20);
     // Only members of the company get to spend its AI calls
     await call(db, 'switch_imports_list', { p_tenant: tenant });
+    let ai: AiGate;
+    try {
+      ai = await aiFor(db, tenant, 'import_mapping');
+    } catch (err: any) {
+      throw new RouteError(`Columns were matched by rules. ${err?.message || 'AI is off for your company.'} Check the matches before importing.`, 503);
+    }
 
     const files: FileSample[] = (Array.isArray(req.body?.files) ? req.body.files : []).slice(0, 12).map((f: any) => ({
       name: cap(f?.name, 120),
@@ -51,7 +57,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       ].filter(Boolean).join('\n'))
     ].join('\n');
 
-    const reply = await claude({ max_tokens: 2000, messages: [{ role: 'user', content: prompt }] });
+    const reply = await ai.call({ max_tokens: 2000, messages: [{ role: 'user', content: prompt }] });
     const text = textOf(reply.content);
     const json = JSON.parse((/\{[\s\S]*\}/.exec(text) || ['{}'])[0]);
     const known = new Set<string>(TARGETS.map((t) => t.id));

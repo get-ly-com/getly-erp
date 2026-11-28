@@ -1,6 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { createClient } from '@supabase/supabase-js';
 import { MorningData, MorningExtra, linksFor, renderMorning, whatsappText, writeNote } from '@/lib/morning';
+import { aiForServer, aiIfOn } from '@/lib/aiGate';
 import { RouteError, appOrigin, call as pcall, limit, sendError, signedIn, subOf } from '@/lib/serverDb';
 import { noStore } from '@/lib/serverRpc';
 import { GRAPH_VERSION, sameSecret, serverKey } from '@/lib/waServer';
@@ -49,7 +50,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       const data = await pcall<MorningData>(db, 'morning_preview_data', { p_tenant: tenant });
       // Yesterday and the week ahead (migration 1608); left out if it isn't there or fails
       const extra = await pcall<MorningExtra>(db, 'morning_yesterday', { p_tenant: tenant }).catch(() => null);
-      const note = await writeNote(data, extra);
+      // AI wording only when the company opted in (Settings → AI); otherwise the rule-based paragraph
+      const note = await writeNote(data, extra, await aiIfOn(db, tenant, 'morning_note'));
       const email = renderMorning(data, note.text, linksFor(data, site), site, extra);
       if (req.body?.mode !== 'send') return res.status(200).json({ ...email, ai: note.ai, data });
       if (!key) throw new RouteError('Email sending isn’t switched on for this server yet', 503);
@@ -78,7 +80,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       try {
         const data = await rpc<MorningData>('morning_srv_data', { p_tenant: item.tenant, p_user: item.user });
         const extra = await rpc<MorningExtra>('morning_srv_yesterday', { p_tenant: item.tenant, p_user: item.user }).catch(() => null);
-        const note = await writeNote(data, extra);
+        const note = await writeNote(data, extra, await aiForServer(item.tenant, 'morning_note'));
         const email = renderMorning(data, note.text, linksFor(data, site), site, extra);
         const wa = item.whatsapp && item.phone ? await sendWhatsapp(item.phone, whatsappText(data, note.text, site)) : false;
         const sent = await rpc<{ status: string }>('morning_srv_send', { p_run: item.run, p_subject: email.subject, p_html: email.html, p_text: email.text, p_channel: wa ? 'email+whatsapp' : 'email' });

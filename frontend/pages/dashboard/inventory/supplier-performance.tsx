@@ -14,26 +14,39 @@ import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import styles from '@/styles/inventory.module.css';
 
+// procure.supplier_scorecard (migration 1633): every measure is null when the company's records don't show it
 interface SupplierPerformance {
   vendor_id: string;
-  vendor_name: string;
-  score: number;
-  on_time_pct: number;
-  quality_score: number;
-  price_variance_pct: number;
-  lead_days: number;
-  observed_lead_days: number;
+  name: string;
+  vendor_name?: string;
+  score: number | null;
+  on_time_pct: number | null;
+  quality_score: number | null;
+  return_pct?: number | null;
+  price_variance_pct: number | null;
+  lead_days: number | null;
+  observed_lead_days: number | null;
   deliveries: number;
+  timed_deliveries?: number;
   orders: number;
   spend: number;
   rejected: number;
   received: number;
+  quality_from?: 'receipts' | 'bills' | null;
+  price_lines?: number;
   quotes_won: number;
   quotes: number;
-  risk_level: string;
-  last_delivery: string;
-  rating: number;
+  quotes_invited?: number;
+  quote_response_pct?: number | null;
+  risk_level: string | null;
+  last_delivery: string | null;
+  score_basis?: string | null;
+  not_enough_data?: string | null;
 }
+
+const nameOf = (s: SupplierPerformance) => s.name || s.vendor_name || 'Supplier';
+const has = (v: unknown) => v !== null && v !== undefined;
+const NO_DATA = 'Not enough data';
 
 export default function SupplierPerformance() {
   return <AppShell><SupplierPerformanceApp /></AppShell>;
@@ -63,8 +76,9 @@ function SupplierPerformanceApp() {
     }
   };
 
-  const atRisk = suppliers.filter(s => Number(s.score) < 70 || Number(s.on_time_pct) < 85);
-  const excellent = suppliers.filter(s => Number(s.score) >= 85 && Number(s.on_time_pct) >= 95);
+  const atRisk = suppliers.filter(s => (has(s.score) && Number(s.score) < 70) || (has(s.on_time_pct) && Number(s.on_time_pct) < 85));
+  const excellent = suppliers.filter(s => has(s.score) && Number(s.score) >= 85 && (!has(s.on_time_pct) || Number(s.on_time_pct) >= 95));
+  const scored = suppliers.filter(s => has(s.score));
 
   const filtered = suppliers.filter(s => {
     if (filter === 'at-risk') return atRisk.includes(s);
@@ -72,17 +86,22 @@ function SupplierPerformanceApp() {
     return true;
   });
 
-  const avgScore = suppliers.length > 0
-    ? (suppliers.reduce((sum, s) => sum + Number(s.score || 0), 0) / suppliers.length).toFixed(0)
-    : 0;
+  const avgScore = scored.length > 0
+    ? (scored.reduce((sum, s) => sum + Number(s.score), 0) / scored.length).toFixed(0)
+    : '—';
 
   return (
     <div className={`stack ${styles.screen}`}>
       <InventoryNav />
       <PageHead
         title="Supplier Performance"
-        line="Complete performance scorecard for all suppliers: on-time delivery, quality, pricing, and risk assessment."
+        line="How each supplier did over the last 12 months, worked out from your own orders, goods received, returns and quotes."
       />
+      <p className="muted small">
+        On time: deliveries on or before the promised or expected date. Quality: units accepted after rejections at goods-in and returns
+        to the supplier. Price: order prices against what the same supplier charged for the same item before. The score uses only the
+        measures that have data; where there is nothing to go on it says so instead of guessing.
+      </p>
 
       {error && <ErrorNotice title="Could not load suppliers" message={error} onRetry={loadData} />}
 
@@ -105,7 +124,7 @@ function SupplierPerformanceApp() {
             <div className={styles.stat}>
               <span className="muted small">Average score</span>
               <span className={styles.amount}>{avgScore}</span>
-              <span className="muted small">{suppliers.length} suppliers</span>
+              <span className="muted small">{scored.length} of {suppliers.length} suppliers have enough data</span>
             </div>
             <div className={styles.stat}>
               <span className="muted small">At risk</span>
@@ -166,7 +185,7 @@ function SupplierPerformanceApp() {
                   key={supplier.vendor_id}
                   onClick={() => setViewing(supplier)}
                   style={{ cursor: 'pointer' }}
-                  aria-label={`Open ${supplier.vendor_name}`}
+                  aria-label={`Open ${nameOf(supplier)}`}
                   tabIndex={0}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
@@ -176,25 +195,25 @@ function SupplierPerformanceApp() {
                   }}
                 >
                   <td>
-                    <span className={styles.title}>{supplier.vendor_name}</span>
+                    <span className={styles.title}>{nameOf(supplier)}</span>
                     <span className={styles.sub}>
                       {money(supplier.spend)} spent, {supplier.orders} orders
                     </span>
                   </td>
                   <td className="num">
-                    <ScoreBadge score={Number(supplier.score)} />
+                    <ScoreBadge score={supplier.score} />
                   </td>
                   <td className="num">
-                    {pct(supplier.on_time_pct)}
+                    {has(supplier.on_time_pct) ? pct(supplier.on_time_pct) : <span className="muted">{NO_DATA}</span>}
                     <span className={styles.sub}>{supplier.deliveries} deliveries</span>
                   </td>
                   <td className="num">
-                    {pct(100 - Number(supplier.quality_score || 0))}
-                    <span className={styles.sub}>{supplier.rejected} of {supplier.received} rejected</span>
+                    {has(supplier.quality_score) ? `${pct(supplier.quality_score)} accepted` : <span className="muted">{NO_DATA}</span>}
+                    {Number(supplier.received) > 0 && <span className={styles.sub}>{supplier.rejected} of {supplier.received} units rejected or returned</span>}
                   </td>
                   <td className="num">
-                    {supplier.price_variance_pct === null
-                      ? <span className="muted">No bills</span>
+                    {!has(supplier.price_variance_pct)
+                      ? <span className="muted">{NO_DATA}</span>
                       : <span className={Number(supplier.price_variance_pct) > 0 ? 'danger' : 'accent'}>
                           {Number(supplier.price_variance_pct) > 0 ? '+' : ''}{pct(supplier.price_variance_pct, 2)}
                         </span>
@@ -220,16 +239,19 @@ function SupplierPerformanceApp() {
   );
 }
 
-function ScoreBadge({ score }: { score: number }) {
-  const tone = score >= 85 ? 'accent' : score >= 65 ? 'warning' : 'danger';
+function ScoreBadge({ score }: { score: number | null }) {
+  if (!has(score)) return <span className="muted small">{NO_DATA}</span>;
+  const n = Number(score);
+  const tone = n >= 85 ? 'accent' : n >= 65 ? 'warning' : 'danger';
   return (
-    <span className={`badge ${tone}`} title={`Score ${score} out of 100`}>
-      {Math.round(score)}
+    <span className={`badge ${tone}`} title={`Score ${n} out of 100`}>
+      {Math.round(n)}
     </span>
   );
 }
 
-function RiskBadge({ risk }: { risk: string }) {
+function RiskBadge({ risk }: { risk: string | null }) {
+  if (!risk) return <span className="muted small">{NO_DATA}</span>;
   const toneMap: Record<string, string> = {
     green: 'accent',
     yellow: 'warning',
@@ -243,13 +265,14 @@ function RiskBadge({ risk }: { risk: string }) {
 }
 
 function SupplierDetailDrawer({ supplier, onClose }: { supplier: SupplierPerformance; onClose: () => void }) {
+  const name = nameOf(supplier);
   return (
     <Drawer
       open={!!supplier}
-      title={supplier.vendor_name}
+      title={name}
       onClose={onClose}
       footer={
-        <Link href={`/dashboard/accounting/vendors?search=${encodeURIComponent(supplier.vendor_name)}`}>
+        <Link href={`/dashboard/accounting/vendors?search=${encodeURIComponent(name)}`}>
           <button className="primary">View vendor</button>
         </Link>
       }
@@ -258,48 +281,58 @@ function SupplierDetailDrawer({ supplier, onClose }: { supplier: SupplierPerform
         <div>
           <dt className="muted small">Overall score</dt>
           <dd>
-            <ScoreBadge score={Number(supplier.score)} />
-            <span className={styles.sub}>Composite of on-time (50%), quality (30%), price (20%)</span>
+            <ScoreBadge score={supplier.score} />
+            <span className={styles.sub}>
+              {supplier.score_basis ? `From ${supplier.score_basis} (weights on time 50%, returns 30%, price 20%, spread over what has data).` : 'On time 50%, returns 30%, price 20%, using only measures that have data.'}
+              {supplier.not_enough_data ? ` Not enough data yet for: ${supplier.not_enough_data}.` : ''}
+            </span>
           </dd>
         </div>
 
         <div>
           <dt className="muted small">On-time delivery</dt>
           <dd>
-            {pct(supplier.on_time_pct)}
-            <span className={styles.sub}>{supplier.deliveries} deliveries tracked</span>
+            {has(supplier.on_time_pct) ? pct(supplier.on_time_pct) : NO_DATA}
+            <span className={styles.sub}>
+              {has(supplier.timed_deliveries) ? `${supplier.timed_deliveries} of ${supplier.deliveries} deliveries had a promised or expected date` : `${supplier.deliveries} deliveries`}
+            </span>
           </dd>
         </div>
 
         <div>
-          <dt className="muted small">Quality score</dt>
+          <dt className="muted small">Quality</dt>
           <dd>
-            {pct(100 - Number(supplier.quality_score || 0))} acceptable
-            <span className={styles.sub}>{supplier.rejected} units rejected of {supplier.received} received</span>
+            {has(supplier.quality_score) ? `${pct(supplier.quality_score)} of units accepted` : NO_DATA}
+            {Number(supplier.received) > 0 && (
+              <span className={styles.sub}>
+                {supplier.rejected} rejected or returned of {supplier.received} {supplier.quality_from === 'bills' ? 'billed (no goods receipts recorded)' : 'received'}
+              </span>
+            )}
           </dd>
         </div>
 
         <div>
-          <dt className="muted small">Price vs order</dt>
+          <dt className="muted small">Price vs earlier orders</dt>
           <dd>
-            {supplier.price_variance_pct === null
-              ? 'No bill data'
+            {!has(supplier.price_variance_pct)
+              ? `${NO_DATA}: no item bought from this supplier more than once`
               : <span className={Number(supplier.price_variance_pct) > 0 ? 'danger' : 'accent'}>
                   {Number(supplier.price_variance_pct) > 0 ? '+' : ''}{pct(supplier.price_variance_pct, 2)}
                 </span>
             }
+            {Number(supplier.price_lines) > 0 && <span className={styles.sub}>{supplier.price_lines} order lines compared</span>}
           </dd>
         </div>
 
         <div>
           <dt className="muted small">Lead time</dt>
           <dd>
-            {supplier.lead_days} days (target)
-            {supplier.observed_lead_days && (
+            {has(supplier.lead_days) ? `${supplier.lead_days} days (agreed)` : 'Not set'}
+            {has(supplier.observed_lead_days) && (
               <span className={styles.sub}>
                 {supplier.observed_lead_days} days in practice
-                {Number(supplier.observed_lead_days) > Number(supplier.lead_days) && (
-                  <span className="warning"> {Number(supplier.observed_lead_days) - Number(supplier.lead_days)} days slower</span>
+                {has(supplier.lead_days) && Number(supplier.observed_lead_days) > Number(supplier.lead_days) && (
+                  <span className="warning"> {qty(Number(supplier.observed_lead_days) - Number(supplier.lead_days))} days slower</span>
                 )}
               </span>
             )}
@@ -315,9 +348,12 @@ function SupplierDetailDrawer({ supplier, onClose }: { supplier: SupplierPerform
         </div>
 
         <div>
-          <dt className="muted small">Quote performance</dt>
+          <dt className="muted small">Quotes</dt>
           <dd>
-            {supplier.quotes ? `${supplier.quotes_won} of ${supplier.quotes} quotes won (${Math.round((Number(supplier.quotes_won) / Number(supplier.quotes)) * 100)}%)` : 'No quote history'}
+            {supplier.quotes ? `${supplier.quotes_won} of ${supplier.quotes} quotes won` : 'No quotes in the last 12 months'}
+            {has(supplier.quote_response_pct) && (
+              <span className={styles.sub}>Answered {pct(supplier.quote_response_pct)} of {supplier.quotes_invited} requests for quotes</span>
+            )}
           </dd>
         </div>
 

@@ -27,7 +27,7 @@ export type Reply = { content: Block[]; stop_reason: string; usage: Usage };
 
 // One Messages API call with a given key and model. Used by claude() (server key, AI_ENABLED) and by
 // lib/aiGate.ts (per-company opt-in: the company's own key or Get-ly AI).
-export async function send(key: string, model: string, body: Record<string, any>, plain = false): Promise<Reply> {
+export async function send(key: string, model: string, body: Record<string, any>, plain = false, timeoutMs = 30000): Promise<Reply> {
   const fallback = !plain && FALLBACK_MODELS.test(model);
   const payload: Record<string, any> = { model, ...body };
   if (fallback) payload.fallbacks = 'default';
@@ -47,7 +47,7 @@ export async function send(key: string, model: string, body: Record<string, any>
       ...(fallback ? { 'anthropic-beta': 'server-side-fallback-2026-07-01' } : {})
     },
     body: JSON.stringify(payload),
-    signal: AbortSignal.timeout(30000)
+    signal: AbortSignal.timeout(timeoutMs)
   });
   const json = await response.json().catch(() => null);
   if (!response.ok) {
@@ -55,7 +55,7 @@ export async function send(key: string, model: string, body: Record<string, any>
     const limited = usageLimitMessage(response.status, json);
     if (limited) throw new Error(limited);
     if (response.status === 401) throw new Error('The API key was refused. Check it in Settings → AI.');
-    if (response.status === 400 && !plain) return send(key, model, body, true);
+    if (response.status === 400 && !plain) return send(key, model, body, true, timeoutMs);
     throw new Error(`model ${response.status}`);
   }
   const usage: Usage = { input_tokens: Number(json?.usage?.input_tokens || 0) + Number(json?.usage?.cache_read_input_tokens || 0) + Number(json?.usage?.cache_creation_input_tokens || 0),

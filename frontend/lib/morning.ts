@@ -1,9 +1,11 @@
 // Server only: the owner's morning summary. The numbers come from planning.morning_build (worked out
-// as the person it goes to). Claude writes a short plain-English opening from those numbers; the
+// as the person it goes to). When the company opted in to AI, Claude writes a short plain-English opening from
+// those numbers (otherwise a rule-based paragraph does); the
 // lists underneath are drawn straight from the database so every figure in the email is exact.
 // Each pending agent proposal gets signed Approve / Reject links (HMAC, short-lived, single use).
 import { createHmac, randomBytes } from 'node:crypto';
-import { aiConnected, claude, textOf } from './claude';
+import { textOf } from './claude';
+import type { AiGate } from './aiGate';
 import { sameSecret } from './waServer';
 
 export type MorningData = {
@@ -94,10 +96,12 @@ Use only the numbers in the JSON you are given; never invent or round differentl
 Lead with the most urgent money matter (a cash shortfall first, then overdue customers or bills due), then what is waiting for approval, then today's tasks. Mention yesterday's figures only if they are given.
 If nothing is urgent say so briefly.`;
 
-export async function writeNote(d: MorningData, x?: MorningExtra | null): Promise<{ text: string; ai: boolean }> {
-  if (!aiConnected()) return { text: plainNote(d, x), ai: false };
+// ai: the company's AI gate (aiFor / aiForServer). Without one (the company has not switched AI on in
+// Settings → AI) the opening is the plain rule-based paragraph; the platform key is never used here.
+export async function writeNote(d: MorningData, x?: MorningExtra | null, ai?: AiGate | null): Promise<{ text: string; ai: boolean }> {
+  if (!ai) return { text: plainNote(d, x), ai: false };
   try {
-    const reply = await claude({
+    const reply = await ai.call({
       max_tokens: 400,
       system: SYSTEM,
       messages: [{ role: 'user', content: JSON.stringify({

@@ -7,10 +7,11 @@
 // which the Business Brain (brain-service) shares.
 
 const {
-  userError, isoDay, addDays, round2, notSwitchedOn,
+  userError, isoDay, addDays, round2,
   overdueItems, bankMatchItems, runningOutItems, chatItems, leaveItems, payRunItems, quietDealItems,
   rankActions, monthBounds, buildSnapshot, QUIET_DEAL_DAYS, callClaude: claude
 } = require('./business');
+const aiGate = require('./ai-gate');
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -193,8 +194,8 @@ const gatherActions = async (req) => {
 };
 
 // ---- Claude ----
-const MODEL = () => process.env.ANTHROPIC_MODEL || 'claude-haiku-4-5';
-const callClaude = (body) => claude(body, { model: MODEL(), label: 'Assistant' });
+// Only with the company's own AI opt-in (Settings → AI); ai comes from aiGate.begin
+const callClaude = (ai, body) => claude(body, { model: ai.model, key: ai.key, onUsage: ai.usage, label: 'Assistant' });
 
 // ---- Ask ----
 // The company's key numbers, read through the same database functions as the dashboard
@@ -215,13 +216,13 @@ const askHandler = (rpc) => async (req, res, sendError) => {
     const question = typeof req.body?.question === 'string' ? req.body.question.trim() : '';
     if (!question) throw userError('Type a question first');
     if (question.length > MAX_QUESTION) throw userError(`Keep your question under ${MAX_QUESTION} characters`);
-    if (!process.env.ANTHROPIC_API_KEY) throw notSwitchedOn();
     askLimit(userIdOf(req.headers.authorization) || req.headers.authorization);
+    const ai = await aiGate.begin(req.db, req.tenantId, 'assistant_ask');
 
     const data = await snapshot(req, (name, params) => rpc(req, name, params));
     const profile = await req.db.schema('accounting').rpc('company_profile', { p_tenant: req.tenantId }).then(({ data: row }) => row).catch(() => null);
     if (profile) data.company_profile = { website: profile.website, ...profile.profile, competitors: (profile.competitors || []).slice(0, 8), edge: profile.edge };
-    const answer = await callClaude({
+    const answer = await callClaude(ai, {
       max_tokens: 800,
       output_config: { effort: 'low' },
       system: ASK_SYSTEM,
@@ -292,7 +293,7 @@ const receiptHandler = async (req, res, sendError) => {
   try {
     const role = await membership(req);
     if (role === 'viewer') throw userError('You can look around this company but not add expenses', 403);
-    if (!process.env.ANTHROPIC_API_KEY) throw notSwitchedOn();
+    const ai = await aiGate.begin(req.db, req.tenantId, 'receipt_reading');
 
     let image = typeof req.body?.image === 'string' ? req.body.image.trim() : '';
     image = image.replace(/^data:[^;,]+;base64,/, '');
@@ -308,7 +309,7 @@ const receiptHandler = async (req, res, sendError) => {
     receiptLimit(userIdOf(req.headers.authorization) || req.headers.authorization);
     const currency = await baseCurrency(req).catch(() => null);
 
-    const reply = await callClaude({
+    const reply = await callClaude(ai, {
       max_tokens: 400,
       output_config: { effort: 'low', format: { type: 'json_schema', schema: RECEIPT_SCHEMA } },
       messages: [{
