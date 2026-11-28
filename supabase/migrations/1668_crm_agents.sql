@@ -430,7 +430,7 @@ begin
   return jsonb_build_object('ok', true, 'agent', 'renewal_quote', 'quotes', v_made, 'left', v_left,
     'emails_queued', v_sent, 'queued', v_queued,
     'message', jsonb_array_length(v_made) || ' renewal quote' || case when jsonb_array_length(v_made) = 1 then '' else 's' end
-      || ' saved as drafts; ' || v_sent || case when v_sent = 1 then ' email' else ' emails' end || ' queued to send from your messaging hub'
+      || case when jsonb_array_length(v_made) = 1 then ' saved as a draft; ' else ' saved as drafts; ' end || v_sent || case when v_sent = 1 then ' email' else ' emails' end || ' queued to send from your messaging hub'
       || case when jsonb_array_length(v_left) > 0 then '; ' || jsonb_array_length(v_left) || ' left alone' else '' end || '.');
 end;
 $function$;
