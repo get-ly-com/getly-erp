@@ -6,6 +6,7 @@
 import { createCipheriv, createDecipheriv, createHash, hkdfSync, randomBytes } from 'crypto';
 import { send, textOf, type Reply } from '@/lib/claude';
 import { RouteError } from '@/lib/serverDb';
+import { createClient } from '@supabase/supabase-js';
 
 export const GETLY_MODEL = 'claude-haiku-5-5';
 
@@ -51,7 +52,7 @@ export async function testKey(key: string): Promise<void> {
   if (!r.ok) throw new RouteError(`Anthropic answered ${r.status} while checking the key. Try again shortly.`, 502);
 }
 
-export type AiGate = { mode: 'own_key' | 'getly'; call: (body: Record<string, any>) => Promise<Reply> };
+export type AiGate = { mode: 'own_key' | 'getly'; call: (body: Record<string, any>, opts?: { timeoutMs?: number }) => Promise<Reply> };
 
 export const AI_OFF = (canManage: boolean) =>
   `This feature uses AI, which is off for your company. ${canManage ? 'Turn it on in Settings → AI: use your own Anthropic key, or Get-ly AI.' : 'Ask the owner or an admin to turn it on in Settings → AI.'}`;
@@ -68,21 +69,25 @@ export async function aiFor(db: any, tenant: string, feature: string): Promise<A
     if (gate?.reason === 'billing_failed') throw new RouteError(`The last Get-ly AI bill could not be charged. ${ask ? `${ask}update` : 'Update'} the card in Developer API → Billing.`, 402);
     throw new RouteError(AI_OFF(Boolean(gate?.can_manage)), 403);
   }
+  return opened(gate, feature, async (input, output) => {
+    const { error: e } = await db.schema('core').rpc('ai_record', { p_tenant: tenant, p_feature: feature, p_model: GETLY_MODEL, p_input: input, p_output: output });
+    if (e) console.error('AI meter failed:', feature, e.message);
+  });
+}
+
+// An allowed gate answer -> a metered caller (the company's own key, or Get-ly AI on our key)
+function opened(gate: any, feature: string, record: (input: number, output: number) => Promise<void>): AiGate {
   const mode = gate.mode as 'own_key' | 'getly';
   const key = mode === 'own_key' ? openKey(String(gate.key_cipher || '')) : process.env.ANTHROPIC_API_KEY;
   if (!key) throw new RouteError('Get-ly AI isn’t available on this server right now. Use your own key in Settings → AI.', 503);
   const model = GETLY_MODEL;
-  const record = async (input: number, output: number) => {
-    const { error: e } = await db.schema('core').rpc('ai_record', { p_tenant: tenant, p_feature: feature, p_model: model, p_input: input, p_output: output });
-    if (e) console.error('AI meter failed:', feature, e.message);
-  };
   return {
     mode,
-    call: async (body) => {
+    call: async (body, opts) => {
       // Haiku 5.5 thinks by default; keep these short tasks cheap unless a feature asks for more
       const req = { ...body, output_config: { effort: 'low', ...(body.output_config || {}) } };
       try {
-        const reply = await send(key, model, req);
+        const reply = await send(key, model, req, false, opts?.timeoutMs);
         await record(reply.usage.input_tokens, reply.usage.output_tokens);
         return reply;
       } catch (err: any) {
@@ -91,6 +96,33 @@ export async function aiFor(db: any, tenant: string, feature: string): Promise<A
       }
     }
   };
+}
+
+// For server work with no signed-in person (bills arriving by email or WhatsApp, the scheduled morning email).
+// Same opt-in, cap and metering as aiFor, through accounting.ai_srv_begin / ai_srv_record (migration 1633,
+// service role only). Returns null whenever AI may not be used (company not opted in, cap reached, card missing,
+// functions not there yet, no service key), so the caller keeps to its rules-only path. Never falls back to our key.
+export async function aiForServer(tenant: string, feature: string): Promise<AiGate | null> {
+  if (process.env.AI_OPTIN_DISABLED === 'true' || !tenant) return null;
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const service = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !service) return null;
+  const acc = createClient(url, service, { auth: { persistSession: false, autoRefreshToken: false } }).schema('accounting');
+  const { data: gate, error } = await acc.rpc('ai_srv_begin', { p_tenant: tenant, p_feature: feature });
+  if (error || !(gate as any)?.allowed) return null;
+  try {
+    return opened(gate, feature, async (input, output) => {
+      const { error: e } = await acc.rpc('ai_srv_record', { p_tenant: tenant, p_feature: feature, p_model: GETLY_MODEL, p_input: input, p_output: output });
+      if (e) console.error('AI meter failed:', feature, e.message);
+    });
+  } catch {
+    return null;
+  }
+}
+
+// Same as aiFor, but answers null instead of throwing, for features that have a rules-only path to fall back on
+export async function aiIfOn(db: any, tenant: string, feature: string): Promise<AiGate | null> {
+  try { return await aiFor(db, tenant, feature); } catch { return null; }
 }
 
 export { textOf };

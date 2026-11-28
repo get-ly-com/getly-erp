@@ -1,13 +1,15 @@
 // Bill inbox: reads an uploaded supplier bill (PDF, JPEG or PNG) with Claude and saves what it found.
 // The file is already in the private 'bill-inbox' bucket (uploaded by the page as the signed-in user).
 // Matching, duplicates and the review queue live in the database (supabase-migration-107-bill-capture.sql).
-// Needs ANTHROPIC_API_KEY on this service; BILL_CAPTURE_MODEL overrides the model.
+// AI reading runs only when the company switched AI on in Settings → AI (its own key or Get-ly AI, checked, capped
+// and metered by ./ai-gate, the same rules as frontend/lib/aiGate.ts). Otherwise it answers with a clear message
+// and the person types the details in; the platform key is never used without the company's opt-in.
+const aiGate = require('./ai-gate');
 
 const MAX_BYTES = 10 * 1024 * 1024;
-const MODEL = () => process.env.BILL_CAPTURE_MODEL || 'claude-sonnet-5-5';
 
 const userError = (message, status = 400) => Object.assign(new Error(message), { status });
-const notConfigured = () => userError('Reading bills with AI is not configured yet. Ask your admin to add the AI key, or type the details in by hand.', 501);
+const notConfigured = () => userError('Reading bills with AI is off for your company. Turn it on in Settings → AI, or type the details in by hand.', 403);
 
 const num = { type: ['number', 'null'] };
 const str = { type: ['string', 'null'] };
@@ -60,8 +62,9 @@ const sniff = (bytes) => {
   return null;
 };
 
-const callClaude = async (body, plain = false) => {
-  const key = process.env.ANTHROPIC_API_KEY;
+// ai: the company's gate from aiGate.begin (key, model, usage meter)
+const callClaude = async (ai, body, plain = false) => {
+  const key = ai?.key;
   if (!key) throw notConfigured();
   const send = plain ? (({ output_config, ...rest }) => rest)(body) : body;
   let response;
@@ -69,7 +72,7 @@ const callClaude = async (body, plain = false) => {
     response = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-      body: JSON.stringify({ model: MODEL(), ...send }),
+      body: JSON.stringify({ model: ai.model, ...send }),
       signal: AbortSignal.timeout(90000)
     });
   } catch (error) {
@@ -77,11 +80,12 @@ const callClaude = async (body, plain = false) => {
     throw userError('The AI reader couldn’t be reached. Please try again in a moment.', 502);
   }
   const payload = await response.json().catch(() => null);
+  if (payload?.usage) await ai.usage(payload.usage);
   if (!response.ok) {
     console.error('Bill capture API error:', response.status, payload?.error?.type || '');
-    if (response.status === 401 || response.status === 403) throw notConfigured();
+    if (response.status === 401 || response.status === 403) throw userError('The AI key was refused. Check it in Settings → AI, or type the details in by hand.', 503);
     if (response.status === 429 || response.status === 529) throw userError('The AI reader is busy right now. Please try again in a minute.', 503);
-    if (response.status === 400 && !plain) return callClaude(body, true);
+    if (response.status === 400 && !plain) return callClaude(ai, body, true);
     throw userError('The AI reader couldn’t read that document. Please try again.', 502);
   }
   if (payload?.stop_reason === 'refusal') return '';
@@ -141,7 +145,8 @@ module.exports = (app, { sendError, UUID }) => {
       const { data: capture, error } = await accounting.rpc('bill_capture_get', { p_tenant: req.tenantId, p_capture: req.params.id });
       if (error) throw error;
       if (['created', 'rejected'].includes(capture.status)) throw userError('This bill has already been dealt with');
-      if (!process.env.ANTHROPIC_API_KEY) throw notConfigured();
+      // The company's own AI opt-in (throws a clear 402/403/503 message when AI is off, capped or unpaid)
+      const ai = await aiGate.begin(req.db, req.tenantId, 'bill_reading');
 
       // Read as the signed-in user, so storage rules decide access
       const { data: file, error: fileError } = await req.db.storage.from('bill-inbox').download(capture.storage_path);
@@ -152,7 +157,7 @@ module.exports = (app, { sendError, UUID }) => {
       if (!type) throw userError('Only PDF, JPEG and PNG files can be read');
 
       const source = { type: 'base64', media_type: type, data: bytes.toString('base64') };
-      const reply = await callClaude({
+      const reply = await callClaude(ai, {
         max_tokens: 4000,
         output_config: { format: { type: 'json_schema', schema: SCHEMA } },
         messages: [{

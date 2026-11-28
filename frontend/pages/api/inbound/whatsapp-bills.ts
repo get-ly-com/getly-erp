@@ -5,7 +5,7 @@ import { fileInbound, serviceDb } from '@/lib/billRead';
 // Getly's own WhatsApp number for bills (behind BILL_CAPTURE_WHATSAPP=1). A person whose number a company
 // manager has linked on the bill inbox page sends a photo or PDF; it lands in that company's review queue.
 // Meta Cloud API webhook: GET verifies with WA_BILLS_VERIFY_TOKEN, POST is signed with WA_BILLS_APP_SECRET.
-// Media is fetched with WA_BILLS_TOKEN. Needs SUPABASE_SERVICE_ROLE_KEY and ANTHROPIC_API_KEY too.
+// Media is fetched with WA_BILLS_TOKEN. Needs SUPABASE_SERVICE_ROLE_KEY; files are read with AI only when the company opted in (Settings → AI).
 
 export const config = { api: { bodyParser: false }, maxDuration: 300 };
 const GRAPH = 'https://graph.facebook.com/v21.0';

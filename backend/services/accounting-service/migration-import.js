@@ -1,8 +1,8 @@
 // Data migration: works out what an export from another system is and how its columns map to ours.
 // Only the header row and the first 20 rows are sent to Claude. Staging, checks, import and undo live in the
-// database (supabase-migration-118-migration-import.sql). Needs ANTHROPIC_API_KEY; MIGRATION_IMPORT_MODEL overrides the model.
-
-const MODEL = () => process.env.MIGRATION_IMPORT_MODEL || 'claude-sonnet-5-5';
+// database (supabase-migration-118-migration-import.sql). The AI step runs only when the company switched AI on in
+// Settings → AI (./ai-gate, same rules as frontend/lib/aiGate.ts); otherwise the person matches the columns by hand.
+const aiGate = require('./ai-gate');
 const SAMPLE_ROWS = 20;
 
 const SOURCES = ['quickbooks', 'xero', 'tally', 'sage', 'zoho', 'sap_b1', 'odoo', 'excel'];
@@ -19,7 +19,7 @@ const FIELDS = {
 const DATASETS = Object.keys(FIELDS);
 
 const userError = (message, status = 400) => Object.assign(new Error(message), { status });
-const notConfigured = () => userError('AI mapping is not configured yet. Ask your admin to add the AI key, or match the columns by hand.', 501);
+const notConfigured = () => userError('AI mapping is off for your company, or its AI key was refused. Check Settings → AI, or match the columns by hand.', 403);
 
 const score = { type: 'number' };
 const nstr = { type: ['string', 'null'] };
@@ -54,8 +54,9 @@ const SCHEMA = {
   additionalProperties: false
 };
 
-const callClaude = async (body, plain = false) => {
-  const key = process.env.ANTHROPIC_API_KEY;
+// ai: the company's gate from aiGate.begin (key, model, usage meter)
+const callClaude = async (ai, body, plain = false) => {
+  const key = ai?.key;
   if (!key) throw notConfigured();
   const send = plain ? (({ output_config, ...rest }) => rest)(body) : body;
   let response;
@@ -63,7 +64,7 @@ const callClaude = async (body, plain = false) => {
     response = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-      body: JSON.stringify({ model: MODEL(), ...send }),
+      body: JSON.stringify({ model: ai.model, ...send }),
       signal: AbortSignal.timeout(60000)
     });
   } catch (error) {
@@ -71,11 +72,12 @@ const callClaude = async (body, plain = false) => {
     throw userError('The AI helper couldn’t be reached. Please try again, or match the columns by hand.', 502);
   }
   const payload = await response.json().catch(() => null);
+  if (payload?.usage) await ai.usage(payload.usage);
   if (!response.ok) {
     console.error('Migration mapping API error:', response.status, payload?.error?.type || '');
     if (response.status === 401 || response.status === 403) throw notConfigured();
     if (response.status === 429 || response.status === 529) throw userError('The AI helper is busy right now. Please try again in a minute.', 503);
-    if (response.status === 400 && !plain) return callClaude(body, true);
+    if (response.status === 400 && !plain) return callClaude(ai, body, true);
     throw userError('The AI helper couldn’t read that file. Match the columns by hand.', 502);
   }
   if (payload?.stop_reason === 'refusal') return '';
@@ -125,7 +127,8 @@ module.exports = (app, { sendError }) => {
       if (!headers.length) throw userError('Send the header row');
       const rows = (Array.isArray(req.body?.rows) ? req.body.rows : []).slice(0, SAMPLE_ROWS)
         .map((r) => (Array.isArray(r) ? r.slice(0, headers.length).map(cell) : []));
-      if (!process.env.ANTHROPIC_API_KEY) throw notConfigured();
+      // The company's own AI opt-in (throws a clear message when AI is off, capped or unpaid)
+      const ai = await aiGate.begin(req.db, req.tenantId, 'import_mapping');
 
       // Our chart of accounts, read as the signed-in user, so the AI can map their accounts to our codes
       const { data: accounts, error } = await req.db.schema('accounting').from('accounts')
@@ -148,7 +151,7 @@ module.exports = (app, { sendError }) => {
         `First ${rows.length} rows: ${JSON.stringify(rows)}`
       ].filter(Boolean).join('\n');
 
-      const reply = await callClaude({
+      const reply = await callClaude(ai, {
         max_tokens: 4000,
         output_config: { format: { type: 'json_schema', schema: SCHEMA } },
         messages: [{ role: 'user', content: prompt }]

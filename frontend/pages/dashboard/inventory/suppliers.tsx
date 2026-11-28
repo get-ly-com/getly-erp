@@ -8,6 +8,7 @@ import EmptyState from '@/components/EmptyState';
 import InventoryNav, { Attention, SearchBox } from '@/components/InventoryNav';
 import Segmented from '@/components/ui/Segmented';
 import Stat from '@/components/ui/Stat';
+import Supplier360 from '@/components/Supplier360';
 import styles from '@/styles/inventory.module.css';
 import Modal from '@/components/Modal';
 import { ScoreBadge, call, ops, pct, qty, useProcure } from '@/components/OpsKit';
@@ -74,8 +75,10 @@ function SuppliersApp() {
         </>
       )}
       <p className="muted small">
-        Over the last 12 months. On time means delivered by the order's expected date (or the order date plus the supplier's lead time). Price is what the
-        bills charged against the order prices. Returns are units rejected when goods came in. The score is half on time, 30% returns and 20% price.
+        Over the last 12 months. On time means delivered by the date the supplier promised, else the order's expected date (or the order date plus the
+        supplier's lead time). Price is what each order paid against what the same supplier charged for the same item on earlier orders. Returns are units
+        rejected when goods came in plus units sent back to the supplier. The score is half on time, 30% returns and 20% price, using only the measures
+        that have data; "No data" means there is nothing to go on yet.
       </p>
 
       {!data ? <SkeletonTable rows={4} columns={8} /> : data.length === 0 ? (
@@ -104,10 +107,10 @@ function SuppliersApp() {
                     {row.observed_lead_days !== null && <span className={ops.sub}>{qty(row.observed_lead_days)} days in practice</span>}
                   </td>
                   <td className={`num ${styles.hideMd}`}>
-                    {row.price_variance_pct === null ? <span className="muted">No bills</span>
+                    {row.price_variance_pct == null ? <span className="muted">No data</span>
                       : <span className={Number(row.price_variance_pct) > 0 ? ops.bad : ops.ok}>{Number(row.price_variance_pct) > 0 ? '+' : ''}{pct(row.price_variance_pct, 2)}</span>}
                   </td>
-                  <td className={`num ${styles.hideMd}`}><Meter value={row.return_pct === null ? null : Number(row.return_pct)} invert />{Number(row.rejected) > 0 && <span className={ops.sub}>{qty(row.rejected)} of {qty(row.received)} units</span>}</td>
+                  <td className={`num ${styles.hideMd}`}><Meter value={row.return_pct == null ? null : Number(row.return_pct)} invert />{Number(row.rejected) > 0 && <span className={ops.sub}>{qty(row.rejected)} of {qty(row.received)} units</span>}</td>
                   <td className={`num ${styles.hideMd}`}>{row.quotes ? `${row.quotes_won} of ${row.quotes}` : <span className="muted">None</span>}</td>
                   <td className={`num ${styles.hideSm}`}>{money(row.spend)}<span className={ops.sub}>{row.orders} {row.orders === 1 ? 'order' : 'orders'}</span></td>
                   <td className={styles.hideSm}><div className="row-actions"><button type="button" className="small" aria-label={`Set lead time for ${row.name}`} onClick={() => setEditing(row)}>Lead time</button></div></td>
@@ -121,14 +124,16 @@ function SuppliersApp() {
       <Drawer open={!!viewing} title={viewing?.name} subtitle={viewing?.notes} onClose={() => setViewing(null)}
         footer={viewing && <button className="primary" onClick={() => { setEditing(viewing); setViewing(null); }}>Set lead time</button>}>
         {viewing && (
-          <dl className="stack">
-            <div><dt className="muted small">Score</dt><dd><ScoreBadge score={viewing.score} /></dd></div>
-            <div><dt className="muted small">On time</dt><dd>{viewing.on_time_pct === null ? 'No data' : pct(viewing.on_time_pct)} ({viewing.deliveries} deliveries)</dd></div>
-            <div><dt className="muted small">Lead time</dt><dd>{viewing.lead_days ? `${viewing.lead_days} days` : 'Not set'}</dd></div>
-            <div><dt className="muted small">Returns</dt><dd>{viewing.return_pct === null ? 'No data' : pct(viewing.return_pct)}</dd></div>
-            <div><dt className="muted small">Spend</dt><dd>{money(viewing.spend)} across {viewing.orders} orders</dd></div>
-            <div><dd><Link href="/dashboard/accounting/vendors">Open vendors in Accounting</Link></dd></div>
-          </dl>
+          <Supplier360 vendorId={viewing.vendor_id} fallback={
+            <dl className="stack">
+              <div><dt className="muted small">Score</dt><dd><ScoreBadge score={viewing.score} /></dd></div>
+              <div><dt className="muted small">On time</dt><dd>{viewing.on_time_pct === null ? 'No data' : pct(viewing.on_time_pct)} ({viewing.deliveries} deliveries)</dd></div>
+              <div><dt className="muted small">Lead time</dt><dd>{viewing.lead_days ? `${viewing.lead_days} days` : 'Not set'}</dd></div>
+              <div><dt className="muted small">Returns</dt><dd>{viewing.return_pct == null ? 'No data' : pct(viewing.return_pct)}</dd></div>
+              <div><dt className="muted small">Spend</dt><dd>{money(viewing.spend)} across {viewing.orders} orders</dd></div>
+              <div><dd><Link href="/dashboard/accounting/vendors">Open vendors in Accounting</Link></dd></div>
+            </dl>
+          } />
         )}
       </Drawer>
 
