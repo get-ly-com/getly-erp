@@ -9,6 +9,7 @@ import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import Icon from '@/components/Icon';
+import ProposalEvidence from '@/components/ProposalEvidence';
 import { Card } from '@/components/PlanningKit';
 import Skeleton from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -245,6 +246,7 @@ function Agents() {
                 {openPast.decided_at && <div><dt className="muted small">Decided</dt><dd>{when(openPast.decided_at)}{openPast.decided_by_email ? ` by ${openPast.decided_by_email}` : ''}</dd></div>}
               </dl>
             )}
+            {openPast && <ProposalEvidence key={openPast.id} proposalId={openPast.id} />}
           </Drawer>
         </Card>
       )}
@@ -745,6 +747,7 @@ function ProposalView({ first, proposal: x, base, manager, vendors, emailConnect
           })}
         </ul>
       )}
+      <ProposalEvidence proposalId={x.id} />
       {x.agent === 'cash' && x.items[0] && (
         <dl className={p.kv}>
           <div><dt>Spare cash to put to work</dt><dd>{money(x.items[0].amount, currency)}</dd></div>
