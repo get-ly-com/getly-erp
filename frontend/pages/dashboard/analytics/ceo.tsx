@@ -4,6 +4,7 @@ import AnalyticsNav, { Attention, AttentionItem, Delta } from '@/components/Anal
 import AppShell, { useAccount } from '@/components/AppShell';
 import { AskWhy, WhyAnswers } from '@/components/CeoAskWhy';
 import CeoBookQuality from '@/components/CeoBookQuality';
+import CeoDataQuality from '@/components/CeoDataQuality';
 import CeoPlan from '@/components/CeoPlan';
 import CeoProfitPools from '@/components/CeoProfitPools';
 import CeoReports from '@/components/CeoReports';
@@ -192,6 +193,8 @@ function CeoApp() {
       <GoLiveCard />
 
       <CeoBookQuality />
+
+      <CeoDataQuality />
 
       <CeoPlan />
 
