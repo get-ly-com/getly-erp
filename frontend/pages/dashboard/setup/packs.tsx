@@ -52,7 +52,7 @@ function Browser() {
       <div className="page-head">
         <div>
           <h1>Country and industry packs</h1>
-          <p className="muted">{data.countries.length} countries ({verified} verified by a partner accountant) and {data.industries.length} industries. Starter packs are written from public sources and should be checked before you rely on them.</p>
+          <p className="muted">{data.countries.length} countries ({verified} checked against official sources) and {data.industries.length} industries. Starter packs are written from public sources and should be checked before you rely on them.</p>
         </div>
         <div className="actions"><Link href="/dashboard/setup" className="button">Set up my company</Link></div>
       </div>
