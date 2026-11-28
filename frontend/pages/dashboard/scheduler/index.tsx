@@ -3,6 +3,7 @@ import { useRouter } from 'next/router';
 import { CSSProperties, useEffect, useRef, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import BookingClashes from '@/components/BookingClashes';
 import Icon from '@/components/Icon';
 import { BookingDetails, NewBooking } from '@/components/SchedulerForms';
 import SchedulerNav, { LOCATIONS, addDays, dayLabel, weekStart } from '@/components/SchedulerNav';
@@ -137,6 +138,8 @@ function Bookings() {
           <Link href="/dashboard/scheduler/hours">set opening hours</Link>. Then share your booking link from <Link href="/dashboard/scheduler/settings">Settings</Link>.
         </p>
       )}
+
+      <BookingClashes refreshKey={data} onOpen={setOpen} onMoved={load} />
 
       {unmarked.length > 0 && data.can_edit && (
         <section className={s.attention} aria-labelledby="sched-attention">
