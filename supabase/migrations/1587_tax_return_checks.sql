@@ -41,6 +41,7 @@ declare
   ended int := 0;
   v_draft uuid;
   v_taxno text;
+  v_printed text;
 begin
   perform einvoice.require_viewer(p_tenant);
   base := accounting.base_currency(p_tenant);
@@ -171,16 +172,19 @@ begin
     'examples', ex, 'link', null);
 
   ---------------------------------------------------------------- 3. Company tax number
+  -- Printed documents take the number from document branding only; settings and the e-invoicing
+  -- profile hold copies that do not print.
+  select nullif(btrim(b.tax_number), '') into v_printed from accounting.document_branding b where b.tenant_id = p_tenant;
   select coalesce(nullif(btrim(s.tax_number), ''),
-                  (select nullif(btrim(b.tax_number), '') from accounting.document_branding b where b.tenant_id = p_tenant),
                   (select nullif(btrim(p.vat_number), '') from einvoice.profiles p where p.tenant_id = p_tenant
                      order by p.updated_at desc nulls last limit 1))
     into v_taxno
   from (select 1) one left join accounting.settings s on s.tenant_id = p_tenant;
-  checks := checks || jsonb_build_object('key', 'own_tax_number', 'title', 'Your company tax number is on file',
-    'status', case when v_taxno is not null then 'ok' when v_first_doc is not null then 'fail' else 'info' end,
-    'count', case when v_taxno is null then 1 else 0 end,
-    'finding', case when v_taxno is not null then 'Your tax number is on file and prints on your documents.'
+  checks := checks || jsonb_build_object('key', 'own_tax_number', 'title', 'Your company tax number prints on your documents',
+    'status', case when v_printed is not null then 'ok' when v_first_doc is not null then 'fail' when v_taxno is not null then 'review' else 'info' end,
+    'count', case when v_printed is null then 1 else 0 end,
+    'finding', case when v_printed is not null then 'Your tax number prints on your documents.'
+      when v_taxno is not null then 'Your tax number is saved for e-invoicing, but it is not in your document settings, so it does not print on your invoices.'
       when v_first_doc is not null then 'You charge or reclaim tax but no company tax number is saved, so it can''t print on your invoices.'
       else 'No company tax number saved. Add it once you are registered.' end,
     'examples', '[]'::jsonb, 'link', '/dashboard/setup/documents');
