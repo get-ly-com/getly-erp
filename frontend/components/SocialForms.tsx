@@ -7,6 +7,7 @@ import { getSupabase } from '@/lib/supabase';
 import useSubmit from '@/lib/useSubmit';
 import ss from '@/styles/social.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
+import { NextSlotButton } from '@/components/SocialPostingSchedule';
 
 // A small tile with the platform's initial, in its own colour, so posts read at a glance
 export function PlatformMark({ platform, large = false }: { platform: string; large?: boolean }) {
@@ -222,7 +223,9 @@ export function PostForm({ overview, accounts, post, startDate, onClose, onSaved
       <form onSubmit={submit}>
         <div className="form-grid">
           <label>Name (only your team sees this)<input required maxLength={200} value={form.title} onChange={(e) => set('title', e.target.value)} /></label>
-          <label>Date and time<input type="datetime-local" value={form.scheduled_at} onChange={(e) => set('scheduled_at', e.target.value)} /></label>
+          <label>Date and time<input type="datetime-local" value={form.scheduled_at} onChange={(e) => set('scheduled_at', e.target.value)} />
+            <NextSlotButton postId={post?.id} onPick={(iso) => set('scheduled_at', toLocalInput(iso))} />
+          </label>
           <label>Looked after by
             <select value={form.assigned_to} onChange={(e) => set('assigned_to', e.target.value)}>
               <option value="">No one yet</option>

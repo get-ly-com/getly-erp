@@ -3,6 +3,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import AppShell from '@/components/AppShell';
 import Skeleton from '@/components/Skeleton';
 import SocialNav from '@/components/SocialNav';
+import PostingSchedule from '@/components/SocialPostingSchedule';
 import { toast } from '@/components/Toast';
 import { fileSize } from '@/components/SocialForms';
 import { api } from '@/lib/api';
@@ -109,6 +110,8 @@ function Settings() {
           <p className="muted">Only owners and admins can change these settings.</p>
         )}
       </form>
+
+      <PostingSchedule />
 
       <div className="card">
         <h2>Image space</h2>
