@@ -277,10 +277,10 @@ function AgreementForm({ agreement, jobTypes, onClose, onSaved }: { agreement: a
           </label>
           {form.visit_days.length > 0 && (
             <fieldset style={{ gridColumn: '1 / -1', border: 0, padding: 0, margin: 0 }}>
-              <legend>Visit on</legend>
-              <div className={s.pills}>
+              <legend style={{ fontWeight: 500, marginBottom: 6 }}>Visit on</legend>
+              <div className={s.days}>
                 {WEEKDAYS.map(([day, name]) => (
-                  <label key={day} className={s.inlineCheck}>
+                  <label key={day}>
                     <input type="checkbox" checked={form.visit_days.includes(day)}
                       disabled={form.visit_days.length === 1 && form.visit_days.includes(day)}
                       onChange={(e) => set('visit_days', e.target.checked ? [...form.visit_days, day].sort((a, b) => a - b) : form.visit_days.filter((d) => d !== day))} /> {name}
