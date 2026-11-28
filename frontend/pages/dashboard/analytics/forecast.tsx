@@ -3,6 +3,7 @@ import { ChangeEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import AnalyticsNav, { Attention, AttentionItem, ChartTable } from '@/components/AnalyticsNav';
 import a from '@/styles/analytics.module.css';
 import AppShell, { useAccount } from '@/components/AppShell';
+import CashForecast13w from '@/components/CashForecast13w';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import Modal from '@/components/Modal';
@@ -228,6 +229,8 @@ function ForecastApp() {
         </div>
         {Number(data.undated.deals) > 0 && <p className={p.source}>{data.undated.deals} open deals ({money(data.undated.weighted, base)} weighted) have no expected close date, so they aren’t in any month. Add dates in CRM to count them.</p>}
       </Card>
+
+      <CashForecast13w />
 
       {importing && <HistoryImport onClose={() => setImporting(false)} onDone={load} />}
     </div>
