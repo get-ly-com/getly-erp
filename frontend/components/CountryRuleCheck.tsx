@@ -42,7 +42,7 @@ export default function CountryRuleCheck({ reloadKey }: { reloadKey?: unknown })
   const total = rows.reduce((n, r) => n + r.diffs.length, 0);
 
   return (
-    <section className="card" aria-labelledby="rule-check-title">
+    <section className="card" id="rule-check" aria-labelledby="rule-check-title">
       <div className={styles.head}>
         <div>
           <h2 id="rule-check-title">Rule check</h2>
