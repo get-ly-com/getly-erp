@@ -326,6 +326,8 @@ begin
                   case when jsonb_typeof(cp.pack->'payroll'->'right_to_work') = 'array' then cp.pack->'payroll'->'right_to_work' end)
     into v_rtw from accounting.country_packs cp where cp.country = v_country and cp.status = 'verified';
   v_rtw_note := case when v_country is null then 'No home country set, so no right-to-work checks were added'
+                     when not exists (select 1 from accounting.country_packs cp where cp.country = v_country and cp.status = 'verified')
+                       then 'The ' || v_country || ' country pack is not verified, so no right-to-work checks were added'
                      when v_rtw is null or jsonb_array_length(v_rtw) = 0 then 'The ' || v_country || ' country pack lists no right-to-work documents, so none were added' end;
 
   for e in
