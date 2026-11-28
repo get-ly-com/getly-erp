@@ -11,11 +11,18 @@ export type RoleDraft = {
   mfa_required?: boolean; grants: Grant[]; fields: FieldRule[];
 };
 
+export type WhoCan = {
+  key: string; label: string | null; sensitive: boolean | null; allowed: number; total: number;
+  people: { user_id: string; email: string | null; base_role: string; allowed: boolean; why: string; sources: string[]; scopes: string[] }[];
+};
+
 export const accessApi = {
   overview: () => call('access_overview'),
   me: () => call('access_me'),
   can: (key: string) => call<boolean>('access_can', { p_key: key }),
   explain: (user: string, key: string) => call('access_explain', { p_user: user, p_key: key }),
+  // Every person in the company against one permission, with the reason (migration 1606, read-only)
+  whoCan: (key: string) => call<WhoCan>('access_who_can', { p_key: key }),
   viewAs: (user: string) => call<any[]>('access_view_as', { p_user: user }),
   saveRole: (role: RoleDraft) => call<string>('access_save_role', { p_role: role }),
   deleteRole: (id: string) => call('access_delete_role', { p_role: id }),
