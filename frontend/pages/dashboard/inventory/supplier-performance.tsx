@@ -7,6 +7,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Drawer from '@/components/Drawer';
 import { SkeletonTable } from '@/components/Skeleton';
+import SupplierDelayImpact from '@/components/SupplierDelayImpact';
 import { pct, qty } from '@/components/OpsKit';
 import { money } from '@/lib/api';
 import { toast } from '@/components/Toast';
@@ -334,6 +335,7 @@ function SupplierDetailDrawer({ supplier, onClose }: { supplier: SupplierPerform
           </div>
         )}
       </dl>
+      <SupplierDelayImpact vendorId={supplier.vendor_id} />
     </Drawer>
   );
 }
