@@ -16,6 +16,7 @@ import { money } from '@/lib/planning';
 import { PortfolioData } from '@/lib/portfolio';
 import { Market, Overview, cockpitWeeks, forecast } from '@/lib/treasury';
 import useSubmit from '@/lib/useSubmit';
+import BillMatch from '@/components/BillMatch';
 import p from '@/styles/planning.module.css';
 import b from '@/styles/brain.module.css';
 
@@ -560,6 +561,7 @@ function ProposalView({ first, proposal: x, base, manager, vendors, emailConnect
                         {i.status === 'draft' ? 'Draft' : 'Unpaid'} · billed {i.bill_date ? new Date(`${String(i.bill_date).slice(0, 10)}T00:00:00`).toLocaleDateString() : ''}{i.due_date ? ` · due ${new Date(`${String(i.due_date).slice(0, 10)}T00:00:00`).toLocaleDateString()}` : ''}
                       </div>
                       {(Array.isArray(i.reasons) ? i.reasons : []).map((r: string, k: number) => <div key={k} className="small">{r}</div>)}
+                      {i.bill_id && <BillMatch billId={i.bill_id} />}
                     </>
                   )}
                   {x.agent === 'margin' && (
