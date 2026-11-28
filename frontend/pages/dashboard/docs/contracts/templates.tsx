@@ -15,6 +15,7 @@ import { KIND_LABEL, errorText } from '@/lib/revenue';
 import useSubmit from '@/lib/useSubmit';
 import r from '@/styles/revenue.module.css';
 import type { Clm } from './index';
+import { PlaybookModal, playbookSummary, usePlaybook } from '@/components/ClausePlaybook';
 
 export default function ContractTemplates() {
   return <AppShell><TemplatesApp /></AppShell>;
@@ -23,7 +24,12 @@ export default function ContractTemplates() {
 const STANDARD = ['company', 'counterparty', 'start_date', 'end_date', 'value', 'notice_days', 'renewal_months'];
 
 function TemplatesApp() {
-  const canEdit = useAccount()?.canEdit !== false;
+  const account = useAccount();
+  const canEdit = account?.canEdit !== false;
+  const isManager = account?.isManager === true;
+  // Clause playbook (migration 1598). Stays null and hidden until it exists.
+  const { playbook, reload: reloadPlaybook } = usePlaybook();
+  const [playbookFor, setPlaybookFor] = useState<Clm['clauses'][number] | null>(null);
   const [data, setData] = useState<Clm | null>(null);
   const [error, setError] = useState('');
   const [tab, setTab] = useState<'templates' | 'clauses'>('templates');
@@ -129,11 +135,13 @@ function TemplatesApp() {
             <tbody>
               {clauses.map((c) => (
                 <tr key={c.id}>
-                  <td><strong>{c.title}</strong>{!c.is_active && <> <span className="badge inactive">Off</span></>}<div className={`muted small ${d.showSm}`}>{c.category}</div></td>
+                  <td><strong>{c.title}</strong>{!c.is_active && <> <span className="badge inactive">Off</span></>}<div className={`muted small ${d.showSm}`}>{c.category}</div>
+                    {playbook && playbookSummary(playbook[c.id]) && <div className="muted small">{playbookSummary(playbook[c.id])}</div>}</td>
                   <td className={d.hideSm}>{c.category}</td>
                   <td className={`wrap small ${d.hideSm}`}>{c.body.length > 180 ? `${c.body.slice(0, 180)}…` : c.body}</td>
                   <td className="num">{c.used_in}{c.used_in === 0 && c.is_active && <div className="muted small">Not used</div>}</td>
-                  <td>{canEdit && <button className="small" aria-label={`Edit clause ${c.title}`} onClick={() => setEditing({ kind: 'clause', row: c })}>Edit</button>}</td>
+                  <td><div className="row-actions">{canEdit && <button className="small" aria-label={`Edit clause ${c.title}`} onClick={() => setEditing({ kind: 'clause', row: c })}>Edit</button>}
+                    {playbook && isManager && <button className="small" aria-label={`Playbook for ${c.title}`} onClick={() => setPlaybookFor(c)}>Playbook</button>}</div></td>
                 </tr>
               ))}
             </tbody>
@@ -143,6 +151,7 @@ function TemplatesApp() {
 
       {editing?.kind === 'clause' && <ClauseForm row={editing.row} onClose={() => setEditing(null)} onSaved={load} />}
       {editing?.kind === 'template' && <TemplateForm data={data} row={editing.row} onClose={() => setEditing(null)} onSaved={load} />}
+      {playbookFor && playbook && <PlaybookModal clause={playbookFor} entry={playbook[playbookFor.id]} onClose={() => setPlaybookFor(null)} onSaved={reloadPlaybook} />}
     </div>
   );
 }

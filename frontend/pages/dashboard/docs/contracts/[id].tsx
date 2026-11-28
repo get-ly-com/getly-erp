@@ -18,6 +18,7 @@ import Icon from '@/components/Icon';
 import { SIGNER_STATUS } from '@/components/DocsUi';
 import { contractLabel, type Clm, type KeyDate } from './index';
 import { confirmDialog } from '@/components/ConfirmDialog';
+import { ClauseCheck } from '@/components/ClausePlaybook';
 
 export default function ContractPage() {
   return <AppShell><ContractApp /></AppShell>;
@@ -228,6 +229,8 @@ function ContractApp() {
           </div>
         ) : c.body ? <Paper text={c.body} /> : <p className="muted">No text yet. Edit the text to write it.</p>}
       </section>
+
+      {c.template_id && <ClauseCheck contractId={c.id} version={c.version} />}
 
       <div className={`${r.grid} no-print`}>
         <section className="card">
