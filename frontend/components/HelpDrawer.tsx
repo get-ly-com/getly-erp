@@ -2,10 +2,11 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useRef, useState } from 'react';
 import Drawer from '@/components/Drawer';
+import HelpArticleFeedback from '@/components/HelpArticleFeedback';
 import HelpMarkdown from '@/components/HelpMarkdown';
 import Icon from '@/components/Icon';
 import Skeleton from '@/components/Skeleton';
-import { HelpArticle, HelpCard, HelpForPage, helpApi } from '@/lib/help';
+import { HelpArticle, HelpCard, HelpForPage, helpApi, helpFeedbackApi } from '@/lib/help';
 import s from '@/styles/help.module.css';
 
 // Help for using Get-ly itself (migration 892), opened from Help in the app shell. It shows the articles for the page
@@ -39,6 +40,15 @@ export default function HelpDrawer({ open, onClose, onShortcuts }: { open: boole
     }, 250);
     return () => { live = false; clearTimeout(timer); };
   }, [query]);
+
+  // A search that still finds nothing after a short pause is logged (no user is stored) so admins know what help to
+  // write next (migration 1610). Errors are ignored: before that migration this call simply fails.
+  useEffect(() => {
+    const q = query.trim();
+    if (!results || results.length > 0 || q.length < 3) return;
+    const timer = setTimeout(() => { helpFeedbackApi.searchMiss(q).catch(() => undefined); }, 1500);
+    return () => clearTimeout(timer);
+  }, [results, query]);
 
   const show = async (slug: string) => {
     setOpening(slug);
@@ -99,6 +109,7 @@ export default function HelpDrawer({ open, onClose, onShortcuts }: { open: boole
         <div className={s.stack}>
           <button type="button" className={s.back} onClick={() => setArticle(null)}><Icon name="chevron-left" size={15} /> All help</button>
           <HelpMarkdown source={article.body} onNavigate={onClose} />
+          <HelpArticleFeedback slug={article.slug} />
           {article.related.length > 0 && (
             <section className={s.section}>
               <h3>Related</h3>
