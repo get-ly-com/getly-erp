@@ -4,6 +4,7 @@ import AnalyticsNav, { Attention, AttentionItem, ChartTable } from '@/components
 import a from '@/styles/analytics.module.css';
 import AppShell, { useAccount } from '@/components/AppShell';
 import CashForecast13w from '@/components/CashForecast13w';
+import BusinessSimulator from '@/components/BusinessSimulator';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import Modal from '@/components/Modal';
@@ -82,6 +83,7 @@ function ForecastApp() {
         <AnalyticsNav />{head}
         <div className="card"><EmptyState icon="analytics" title="Not enough history yet" line="A forecast needs at least two closed months of sales. Bring in monthly totals from your old system to start sooner."
           action={manager ? { label: 'Import past months', onClick: () => setImporting(true) } : undefined} /></div>
+        <BusinessSimulator canEdit={!!account?.canEdit} />
         {importing && <HistoryImport onClose={() => setImporting(false)} onDone={load} />}
       </div>
     );
@@ -231,6 +233,7 @@ function ForecastApp() {
       </Card>
 
       <CashForecast13w />
+      <BusinessSimulator canEdit={!!account?.canEdit} />
 
       {importing && <HistoryImport onClose={() => setImporting(false)} onDone={load} />}
     </div>
