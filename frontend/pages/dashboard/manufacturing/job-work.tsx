@@ -5,6 +5,7 @@ import ErrorNotice from '@/components/ErrorNotice';
 import Segmented from '@/components/ui/Segmented';
 import Modal from '@/components/Modal';
 import ManufacturingNav from '@/components/ManufacturingNav';
+import JobWorkComparison from '@/components/JobWorkComparison';
 import { Attention, ItemSelect, qty, ref, text, useLookups, withCount } from '@/components/MfgKit';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
@@ -117,6 +118,7 @@ function JobWorkApp() {
           </table>
         </div>
       )}
+      {orders && orders.length > 0 && <JobWorkComparison reloadKey={orders} />}
       {form && <JobForm job={form.id ? form : undefined} vendors={vendors} lookups={lookups} onClose={() => setForm(null)} onSaved={load} />}
       {open && <JobDetail job={open} canEdit={!!canEdit} lookups={lookups} onEdit={() => { setForm(open); setOpen(null); }} onClose={() => setOpen(null)} onChanged={load} />}
     </div>
