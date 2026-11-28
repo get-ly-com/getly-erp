@@ -13,7 +13,7 @@ export type MorningData = {
   cash: { kind: string; amount: number; detail: string; currency?: string; closing?: number; lowest?: number; opening_cash?: number; week_start?: string; customer?: string }[];
   owed: { name: string; total: number; overdue: number; over_60: number }[];
   owed_total: number; overdue_total: number;
-  proposals: { id: string; agent: string; title: string; summary: string; total: number | null; currency: string | null; items: number }[];
+  proposals: { id: string; agent: string; title: string; summary: string; total: number | null; currency: string | null; items: number; expires_soon?: boolean }[];
   tasks: { title: string; due_date: string; priority: string; overdue: boolean }[];
 };
 
@@ -217,9 +217,10 @@ export function renderMorning(d: MorningData, note: string, links: Links, origin
       parts.push(`<div style="border:1px solid ${LINE};border-radius:8px;padding:12px;margin:8px 0">
         <div style="font-size:14px;font-weight:600;color:${INK}">${esc(p.title)}${esc(amount)}</div>
         <div style="font-size:13px;color:${MUTED};margin:4px 0 10px">${esc(p.summary)}</div>
+        ${p.expires_soon ? `<div style="font-size:12px;color:${RED};margin:-6px 0 10px">Decide today: the agent's next run (06:15 UTC) may replace this.</div>` : ''}
         ${l ? `<a href="${esc(l.approve)}" style="display:inline-block;background:${GREEN};color:#fff;text-decoration:none;padding:8px 16px;border-radius:6px;font-size:13px;font-weight:600;margin-right:8px">Approve</a><a href="${esc(l.reject)}" style="display:inline-block;background:#fff;color:${RED};border:1px solid ${RED};text-decoration:none;padding:7px 16px;border-radius:6px;font-size:13px;font-weight:600">Reject</a>` : ''}
       </div>`);
-      text.push(`- ${p.title}${amount}`, l ? `  Approve: ${l.approve}\n  Reject: ${l.reject}` : '');
+      text.push(`- ${p.title}${amount}${p.expires_soon ? ' (decide today)' : ''}`, l ? `  Approve: ${l.approve}\n  Reject: ${l.reject}` : '');
     });
     if (d.proposals.length > 10) parts.push(muted(`And ${d.proposals.length - 10} more in Get-ly.`));
     parts.push(muted(`Links work once and expire after ${LINK_HOURS()} hours.`));
