@@ -1,8 +1,8 @@
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { rpc } from '@/lib/db';
 import { compactMoney, count } from '@/lib/format';
-import { industryKpis, setIndustryCache, useIndustry, type IndustryKpi, type MyIndustry } from '@/lib/industry';
+import { industryKpiGoals, industryKpis, setIndustryCache, setIndustryKpiGoal, useIndustry, type IndustryKpi, type KpiGoals, type MyIndustry } from '@/lib/industry';
 import styles from '@/styles/industry.module.css';
 
 // The company's industry on Today: its numbers that matter, worked out from its own data, and the go-live
@@ -73,9 +73,9 @@ function Checklist({ tenant, industry }: { tenant: string; industry: MyIndustry 
   );
 }
 
-const show = (k: IndustryKpi) => {
-  const v = Number(k.value);
-  switch (k.unit) {
+const show = (k: IndustryKpi) => fmt(k.unit, Number(k.value));
+const fmt = (unit: IndustryKpi['unit'], v: number) => {
+  switch (unit) {
     case 'money': return compactMoney(v);
     case 'percent': return `${v.toLocaleString(undefined, { maximumFractionDigits: 1 })}%`;
     case 'days': return `${v.toLocaleString(undefined, { maximumFractionDigits: 1 })} ${v === 1 ? 'day' : 'days'}`;
@@ -88,9 +88,13 @@ const show = (k: IndustryKpi) => {
 
 function IndustryNumbers({ tenant, industry }: { tenant: string; industry: MyIndustry }) {
   const [kpis, setKpis] = useState<IndustryKpi[] | null>(null);
+  // Targets are optional: if they can't load (e.g. migration 1604 not applied), the panel shows numbers only.
+  const [goals, setGoals] = useState<KpiGoals | null>(null);
+  const loadGoals = () => industryKpiGoals().then(setGoals, () => setGoals(null));
   useEffect(() => {
     let live = true;
     industryKpis().then((k) => { if (live) setKpis(k); }, () => { if (live) setKpis([]); });
+    industryKpiGoals().then((g) => { if (live) setGoals(g); }, () => { if (live) setGoals(null); });
     return () => { live = false; };
   }, [tenant, industry.code]);
 
@@ -106,10 +110,76 @@ function IndustryNumbers({ tenant, industry }: { tenant: string; industry: MyInd
               ? <strong className={styles.kpiValue}>{show(k)}</strong>
               : <strong className={`${styles.kpiValue} ${styles.kpiNone}`}>{k.tracked ? 'No data yet' : '—'}</strong>}
             <span className={styles.muted}>{k.tracked ? k.period : (k.note || 'Not tracked yet')}</span>
+            {goals && k.tracked && k.measure && <KpiGoal kpi={k} goals={goals} onSaved={loadGoals} />}
           </li>
         ))}
       </ul>
     </section>
+  );
+}
+
+// The company's own target for one number, how it stands against it, and the value about a month ago. Rules only.
+function KpiGoal({ kpi, goals, onSaved }: { kpi: IndustryKpi; goals: KpiGoals; onSaved: () => void }) {
+  const measure = kpi.measure as string;
+  const target = goals.goals[measure];
+  const ago = goals.month_ago[measure];
+  const value = kpi.value === null ? null : Number(kpi.value);
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+
+  const hasTarget = target !== undefined && target !== null;
+  let standing: { text: string; good: boolean } | null = null;
+  if (hasTarget && value !== null && kpi.higher_is_better !== null) {
+    const met = kpi.higher_is_better ? value >= Number(target) : value <= Number(target);
+    standing = met ? { text: 'On target', good: true } : { text: kpi.higher_is_better ? 'Below target' : 'Above target', good: false };
+  }
+  let moved = '';
+  if (ago !== undefined && ago !== null && value !== null) {
+    const a = Number(ago);
+    moved = value === a ? 'Same as a month ago' : `${value > a ? 'Up' : 'Down'} from ${fmt(kpi.unit, a)} a month ago`;
+  }
+
+  const save = async (next: number | null) => {
+    setBusy(true); setError('');
+    try { await setIndustryKpiGoal(measure, next); setEditing(false); onSaved(); }
+    catch (e: any) { setError(e?.message || 'Could not save the target'); }
+    finally { setBusy(false); }
+  };
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    const n = Number(draft.replace(/,/g, '').trim());
+    if (!draft.trim() || !Number.isFinite(n)) { setError('Enter a number'); return; }
+    save(n);
+  };
+
+  return (
+    <>
+      {moved && <span className={styles.muted}>{moved}</span>}
+      {hasTarget && !editing && (
+        <span className={styles.muted}>
+          Target {fmt(kpi.unit, Number(target))}
+          {standing && <> · <span style={{ color: standing.good ? 'var(--good)' : 'var(--warn)' }}>{standing.text}</span></>}
+        </span>
+      )}
+      {goals.can_edit && !editing && (
+        <button type="button" className="link small always" style={{ justifySelf: 'start' }}
+          onClick={() => { setDraft(hasTarget ? String(target) : ''); setError(''); setEditing(true); }}>
+          {hasTarget ? 'Change target' : 'Set a target'}
+        </button>
+      )}
+      {editing && (
+        <form onSubmit={submit} style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
+          <input type="text" inputMode="decimal" value={draft} onChange={(e) => setDraft(e.target.value)} disabled={busy}
+            aria-label={`Target for ${kpi.label}`} style={{ width: 100 }} autoFocus />
+          <button type="submit" className="button small" disabled={busy}>Save</button>
+          {hasTarget && <button type="button" className="link small always" disabled={busy} onClick={() => save(null)}>Remove</button>}
+          <button type="button" className="link small always" disabled={busy} onClick={() => setEditing(false)}>Cancel</button>
+        </form>
+      )}
+      {error && <span className={styles.muted} role="alert" style={{ color: 'var(--danger)' }}>{error}</span>}
+    </>
   );
 }
 

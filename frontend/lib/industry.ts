@@ -10,11 +10,17 @@ export type Words = { customer: string; customers: string; item: string; items: 
 export type Step = { step: number; title: string; done: boolean; href?: string | null; auto?: boolean; manual?: boolean };
 
 export type IndustryKpi = {
-  label: string; tracked: boolean; value: number | null; unit: 'money' | 'percent' | 'count' | 'days' | 'hours' | 'minutes' | 'number' | null;
+  label: string; measure?: string | null; tracked: boolean; value: number | null; unit: 'money' | 'percent' | 'count' | 'days' | 'hours' | 'minutes' | 'number' | null;
   period: string | null; description: string | null; higher_is_better: boolean | null; note: string | null;
 };
 
 export const industryKpis = () => rpc<IndustryKpi[]>('core', 'industry_kpis');
+
+// The company's own targets for those numbers, and each value from about a month ago (migration 1604).
+export type KpiGoals = { can_edit: boolean; goals: Record<string, number>; month_ago: Record<string, number> };
+export const industryKpiGoals = () => rpc<KpiGoals>('core', 'industry_kpi_goals_list');
+export const setIndustryKpiGoal = (measure: string, target: number | null) =>
+  rpc('core', 'set_industry_kpi_goal', { p_measure: measure, p_target: target });
 export type MyIndustry = {
   code: string | null; name?: string; sector?: string; vocabulary?: Words; kpis?: string[]; roles?: string[];
   modules?: string[]; coming?: string[]; hidden?: boolean; checklist?: Step[];
