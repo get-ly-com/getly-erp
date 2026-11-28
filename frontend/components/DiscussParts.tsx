@@ -40,12 +40,14 @@ const GLYPHS: Record<string, string> = {
   trash: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',
   send: 'M4 12l16-8-6 16-2.5-6.5zM11.5 13.5L20 4',
   mute: 'M4 10v4h3l5 4V6L7 10zM16 9l5 6M21 9l-5 6',
+  bookmark: 'M6.5 4h11a.5.5 0 0 1 .5.5V21l-6-4.2L6 21V4.5a.5.5 0 0 1 .5-.5z',
+  bookmarkFilled: 'M6.5 4h11a.5.5 0 0 1 .5.5V21l-6-4.2L6 21V4.5a.5.5 0 0 1 .5-.5z',
   people: 'M9 11a3.5 3.5 0 1 0 0-7a3.5 3.5 0 1 0 0 7zM2.5 20c.6-3.4 3.2-5.5 6.5-5.5s5.9 2.1 6.5 5.5M16 4.3a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.7.8 2.8 2.6 3 5.2'
 };
 
 export function Glyph({ name, size = 16 }: { name: string; size?: number }) {
   return (
-    <svg className="icon" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"
+    <svg className="icon" width={size} height={size} viewBox="0 0 24 24" fill={name.endsWith('Filled') ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.8"
       strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={GLYPHS[name]} /></svg>
   );
 }
