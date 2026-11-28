@@ -10,6 +10,7 @@ import { Avatar, Avatars, BILLING_LABELS, BudgetMeter, Health, PRIORITY_LABELS, 
 import ProjectsNav from '@/components/ProjectsNav';
 import ProjectTimeline from '@/components/ProjectTimeline';
 import ProjectClientShare from '@/components/ProjectClientShare';
+import ProjectForecast from '@/components/ProjectForecast';
 import RepeatTask from '@/components/RepeatTask';
 import { SkeletonStats, SkeletonText } from '@/components/Skeleton';
 import Segmented from '@/components/ui/Segmented';
@@ -187,6 +188,8 @@ function ProjectApp() {
           ]} note={behind ? 'Work is behind the calendar. Look at late and unassigned tasks first.' : 'Work is keeping pace with the calendar.'} />
         </div>
       )}
+
+      <ProjectForecast projectId={project.id} refreshKey={`${stats.hours || 0}-${stats.tasks_done || 0}-${project.budget_hours || ''}-${project.budget_amount || ''}-${project.end_date || ''}-${project.status}`} />
 
       <div className={s.toolbar}>
         <Segmented label="View" value={view} onChange={setView}
