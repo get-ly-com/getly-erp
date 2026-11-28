@@ -10,6 +10,20 @@ const { plural, userError } = require('./business');
 
 const DAY = 24 * 60 * 60 * 1000;
 
+// Autonomy level for one Business Brain step (migration 3020). Below L3 the step is held, except
+// drafts-only steps at L2. Before the migration exists the function is missing and nothing changes;
+// any other error holds the step rather than running it unchecked.
+const stepAllowed = async (tenantId, type) => {
+  try {
+    const answer = await brainService('autonomy_step_allowed', { p_tenant: tenantId, p_agent: 'brain', p_kind: type });
+    return answer?.allowed === false ? { allowed: false, reason: answer.reason } : { allowed: true };
+  } catch (problem) {
+    const missing = problem?.code === 'PGRST202' || /Could not find the function/i.test(String(problem?.message || ''));
+    if (missing) return { allowed: true };
+    return { allowed: false, reason: 'Held: the autonomy level could not be checked. Try again later.' };
+  }
+};
+
 const decide = async (ctx, proposalId, decision, note) => {
   // Make sure it belongs to the company the person is working in
   await brainAs(ctx.authorization)('get_proposal', { p_tenant: ctx.tenantId, p_proposal: proposalId });
@@ -27,13 +41,19 @@ const carryOut = async (ctx, approved) => {
     let status = 'done';
     let result = null;
     let error = null;
-    try {
-      if (!entry) throw new Error('This step is no longer something the Brain can do.');
-      const params = entry.check(action.params || {});
-      result = await entry.run(runCtx, params);
-    } catch (problem) {
-      status = 'failed';
-      error = String(problem?.message || 'That step didn’t work.').slice(0, 1000);
+    const gate = entry ? await stepAllowed(ctx.tenantId, action.type) : { allowed: true };
+    if (!gate.allowed) {
+      status = 'skipped';
+      error = String(gate.reason || 'Held by the autonomy level.').slice(0, 1000);
+    } else {
+      try {
+        if (!entry) throw new Error('This step is no longer something the Brain can do.');
+        const params = entry.check(action.params || {});
+        result = await entry.run(runCtx, params);
+      } catch (problem) {
+        status = 'failed';
+        error = String(problem?.message || 'That step didn’t work.').slice(0, 1000);
+      }
     }
     await brainService('record_run', {
       p_tenant: ctx.tenantId, p_proposal: approved.id, p_position: position, p_action: action.type,
@@ -43,7 +63,7 @@ const carryOut = async (ctx, approved) => {
       action: action.type,
       label: entry?.label || action.label || action.type,
       status,
-      message: status === 'done' ? result?.message : `Didn’t work: ${error}`,
+      message: status === 'done' ? result?.message : status === 'skipped' ? error : `Didn’t work: ${error}`,
       link: result?.link || null,
       whatsapp_link: result?.whatsapp_link || null
     });

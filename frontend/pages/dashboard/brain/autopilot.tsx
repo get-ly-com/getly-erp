@@ -13,6 +13,7 @@ import { rpc } from '@/lib/db';
 import { money } from '@/lib/planning';
 import useSubmit from '@/lib/useSubmit';
 import { ALL_ACTIONS, LEVEL_INFO, Level, MODULES, Risk, earnedLevel } from '@/lib/autonomy';
+import AutonomyLevels from '@/components/AutonomyLevels';
 
 // Earned Autonomy. An agent doesn't get auto-run because someone flips a switch: it earns it.
 // Every proposal a person approves untouched builds trust; every edit, skip or rejection costs it.
@@ -161,6 +162,8 @@ function Autopilot() {
         <Stat label="Value handled by agents" value={data ? money(handled, base) : null} />
         <Stat label="Hours of prep saved" value={data ? `${hours} h` : null} />
       </div>
+
+      <AutonomyLevels />
 
       <Card title="Autonomy ladder" aside={`Promotion needs ${MIN_DECISIONS}+ decisions, trust ${MIN_TRUST}+ and ${MIN_STREAK} clean approvals in a row`}>
         {!data ? <Skeleton height={120} /> : rows.every((r) => r.decided === 0) ? (
