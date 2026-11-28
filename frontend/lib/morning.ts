@@ -15,6 +15,28 @@ export type MorningData = {
   tasks: { title: string; due_date: string; priority: string; overdue: boolean }[];
 };
 
+// Yesterday and the week ahead (planning.morning_yesterday, migration 1608). Optional: when the
+// function isn't there yet or fails, the email is exactly as before. Money parts are present only
+// for owners and admins.
+type Sum = { count: number; total: number; usual?: number };
+export type MorningExtra = {
+  date: string; weekday: string; today: string; money_visible: boolean; currency: string;
+  invoiced?: Sum; received?: Sum; paid_out?: Sum;
+  bills_due?: { count: number; total: number; late_count: number; items: { vendor: string; number: string | null; due_date: string; amount: number; late: boolean }[] };
+  payroll?: { pay_date: string; net: number };
+  won: { count: number; total: number | null; titles: string[] };
+  low_stock: { count: number; items: { name: string; quantity: number; reorder_level: number }[] };
+  tickets: { unanswered: number; late: number };
+};
+
+// "Above / below a usual Friday" only when there is a usual to compare with and the gap is real
+const vsUsual = (s: Sum | undefined, weekday: string, cur: string) => {
+  if (!s || !s.usual || s.usual <= 0) return '';
+  const pct = Math.round(((s.total - s.usual) / s.usual) * 100);
+  if (Math.abs(pct) < 10) return ` About the same as a usual ${weekday}.`;
+  return ` A usual ${weekday} is about ${fmt(s.usual, cur)}.`;
+};
+
 // ---- Signed links ---------------------------------------------------------------------------
 // MORNING_LINK_SECRET signs the links; without it a key is derived from the server key.
 const linkSecret = () => {
@@ -53,11 +75,13 @@ export const fmt = (n: number | null | undefined, currency: string) => {
   catch { return `${Math.round(Number(n || 0)).toLocaleString('en')} ${currency}`; }
 };
 
-function plainNote(d: MorningData) {
+function plainNote(d: MorningData, x?: MorningExtra | null) {
   const out: string[] = [];
   const short = d.cash.find((c) => c.kind === 'shortfall');
   if (short) out.push(`Cash runs short in the week of ${short.week_start}: you need about ${fmt(short.amount, d.currency)} more to stay above zero.`);
   else out.push('No cash shortfall is forecast in the next 13 weeks.');
+  if (x?.received && x.invoiced) out.push(`Yesterday you invoiced ${fmt(x.invoiced.total, x.currency)} and received ${fmt(x.received.total, x.currency)}.`);
+  if (x?.bills_due?.count) out.push(`${x.bills_due.count} bill${x.bills_due.count === 1 ? '' : 's'} worth ${fmt(x.bills_due.total, x.currency)} ${x.bills_due.count === 1 ? 'is' : 'are'} due in the next 7 days or already late.`);
   if (d.overdue_total > 0) out.push(`Customers owe ${fmt(d.owed_total, d.currency)}, of which ${fmt(d.overdue_total, d.currency)} is overdue${d.owed[0]?.overdue ? ` (most from ${d.owed[0].name})` : ''}.`);
   if (d.proposals.length) out.push(`${d.proposals.length} thing${d.proposals.length === 1 ? ' is' : 's are'} waiting for your yes or no below.`);
   if (d.tasks.length) out.push(`You have ${d.tasks.length} task${d.tasks.length === 1 ? '' : 's'} due today or late.`);
@@ -67,11 +91,11 @@ function plainNote(d: MorningData) {
 const SYSTEM = `You write the first paragraph of a small-business owner's morning email.
 Use only the numbers in the JSON you are given; never invent or round differently than whole currency units.
 3 to 5 short sentences, plain words, no jargon, no greeting, no sign-off, no lists, no markdown.
-Lead with the most urgent money matter (a cash shortfall first, then overdue customers), then what is waiting for approval, then today's tasks.
+Lead with the most urgent money matter (a cash shortfall first, then overdue customers or bills due), then what is waiting for approval, then today's tasks. Mention yesterday's figures only if they are given.
 If nothing is urgent say so briefly.`;
 
-export async function writeNote(d: MorningData): Promise<{ text: string; ai: boolean }> {
-  if (!aiConnected()) return { text: plainNote(d), ai: false };
+export async function writeNote(d: MorningData, x?: MorningExtra | null): Promise<{ text: string; ai: boolean }> {
+  if (!aiConnected()) return { text: plainNote(d, x), ai: false };
   try {
     const reply = await claude({
       max_tokens: 400,
@@ -81,13 +105,15 @@ export async function writeNote(d: MorningData): Promise<{ text: string; ai: boo
         cash: d.cash.slice(0, 4).map(({ kind, amount, detail }) => ({ kind, amount, detail })),
         owed_total: d.owed_total, overdue_total: d.overdue_total, top_owing: d.owed.slice(0, 3),
         waiting_for_approval: d.proposals.map((p) => ({ title: p.title, amount: ['close', 'triage', 'chase'].includes(p.agent) ? null : p.total })),
-        tasks_due: d.tasks.map((t) => ({ title: t.title, late: t.overdue }))
+        tasks_due: d.tasks.map((t) => ({ title: t.title, late: t.overdue })),
+        ...(x ? { yesterday: { invoiced: x.invoiced?.total, received: x.received?.total, deals_won: x.won.count },
+                  bills_due_7_days: x.bills_due ? { count: x.bills_due.count, total: x.bills_due.total } : undefined } : {})
       }) }]
     });
     const text = textOf(reply.content).replace(/\s+/g, ' ').trim();
-    return text ? { text: text.slice(0, 1200), ai: true } : { text: plainNote(d), ai: false };
+    return text ? { text: text.slice(0, 1200), ai: true } : { text: plainNote(d, x), ai: false };
   } catch {
-    return { text: plainNote(d), ai: false };
+    return { text: plainNote(d, x), ai: false };
   }
 }
 
@@ -108,7 +134,7 @@ export function linksFor(d: MorningData, origin: string): Links {
   return out;
 }
 
-export function renderMorning(d: MorningData, note: string, links: Links, origin: string) {
+export function renderMorning(d: MorningData, note: string, links: Links, origin: string, x?: MorningExtra | null) {
   const cur = d.currency;
   const h = (t: string) => `<h2 style="font-size:15px;margin:24px 0 8px;color:${INK}">${esc(t)}</h2>`;
   const muted = (t: string) => `<p style="font-size:13px;color:${MUTED};margin:4px 0">${esc(t)}</p>`;
@@ -119,6 +145,21 @@ export function renderMorning(d: MorningData, note: string, links: Links, origin
 
   parts.push(`<p style="font-size:15px;line-height:1.55;color:${INK};margin:0 0 8px">${esc(note)}</p>`);
   text.push(note, '');
+
+  // Yesterday (1608): only what the person may see; skipped when there is nothing to say
+  if (x) {
+    const xc = x.currency || cur;
+    const lines: string[] = [];
+    if (x.invoiced) lines.push(`Invoiced ${fmt(x.invoiced.total, xc)} across ${x.invoiced.count} invoice${x.invoiced.count === 1 ? '' : 's'}.${vsUsual(x.invoiced, x.weekday, xc)}`);
+    if (x.received) lines.push(`Received ${fmt(x.received.total, xc)} from customers (${x.received.count} payment${x.received.count === 1 ? '' : 's'}).${vsUsual(x.received, x.weekday, xc)}`);
+    if (x.paid_out?.count) lines.push(`Paid ${fmt(x.paid_out.total, xc)} to suppliers (${x.paid_out.count} payment${x.paid_out.count === 1 ? '' : 's'}).`);
+    if (x.won.count) lines.push(`Won ${x.won.count} deal${x.won.count === 1 ? '' : 's'}${x.won.total ? ` worth ${fmt(x.won.total, xc)}` : ''}: ${x.won.titles.join(', ')}${x.won.count > x.won.titles.length ? ' and more' : ''}.`);
+    if (lines.length) {
+      parts.push(h(`Yesterday (${x.weekday})`));
+      lines.forEach((l) => parts.push(`<p style="font-size:14px;color:${INK};margin:4px 0">${esc(l)}</p>`));
+      text.push(`YESTERDAY (${x.weekday.toUpperCase()})`, ...lines.map((l) => `- ${l}`), '');
+    }
+  }
 
   parts.push(h('Cash'));
   text.push('CASH');
@@ -131,6 +172,26 @@ export function renderMorning(d: MorningData, note: string, links: Links, origin
     text.push('No shortfall forecast in the next 13 weeks.');
   }
   risks.forEach((r) => { parts.push(muted(r.detail)); text.push(`- ${r.detail}`); });
+
+  // Coming up (1608): bills due in the next 7 days, and payroll
+  if (x && (x.bills_due?.count || x.payroll)) {
+    const xc = x.currency || cur;
+    parts.push(h('Coming up this week'));
+    text.push('', 'COMING UP THIS WEEK');
+    if (x.payroll) {
+      const l = `Payroll of ${fmt(x.payroll.net, xc)} is due on ${x.payroll.pay_date}.`;
+      parts.push(`<p style="font-size:14px;color:${INK};margin:4px 0">${esc(l)}</p>`); text.push(`- ${l}`);
+    }
+    if (x.bills_due?.count) {
+      const b = x.bills_due;
+      parts.push(`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-size:13px">
+      <tr><th align="left" style="padding:6px;border-bottom:1px solid ${LINE};color:${MUTED}">Bill to pay</th><th align="left" style="padding:6px;border-bottom:1px solid ${LINE};color:${MUTED}">Due</th><th align="right" style="padding:6px;border-bottom:1px solid ${LINE};color:${MUTED}">Amount</th></tr>
+      ${b.items.map((i) => `<tr><td style="padding:6px;border-bottom:1px solid ${LINE}">${esc(i.vendor)}${i.number ? ` <span style="color:${MUTED}">${esc(i.number)}</span>` : ''}</td><td style="padding:6px;border-bottom:1px solid ${LINE};color:${i.late ? RED : INK}">${esc(i.due_date)}${i.late ? ' (late)' : ''}</td><td align="right" style="padding:6px;border-bottom:1px solid ${LINE}">${esc(fmt(i.amount, xc))}</td></tr>`).join('')}
+    </table>`, muted(`In all: ${b.count} bill${b.count === 1 ? '' : 's'}, ${fmt(b.total, xc)}${b.late_count ? `, ${b.late_count} already late` : ''}.`));
+      b.items.forEach((i) => text.push(`- ${i.vendor}${i.number ? ` ${i.number}` : ''}: ${fmt(i.amount, xc)} due ${i.due_date}${i.late ? ' (late)' : ''}`));
+      if (b.count > b.items.length) text.push(`  and ${b.count - b.items.length} more`);
+    }
+  }
 
   parts.push(h('Who owes you'));
   text.push('', 'WHO OWES YOU');
@@ -166,6 +227,21 @@ export function renderMorning(d: MorningData, note: string, links: Links, origin
     parts.push(`<ul style="padding-left:18px;margin:4px 0;font-size:13px;color:${INK}">${d.tasks.slice(0, 15).map((t) => `<li style="margin:3px 0">${esc(t.title)}${t.overdue ? ` <span style="color:${RED}">(late, due ${esc(t.due_date)})</span>` : ''}</li>`).join('')}</ul>`);
     d.tasks.slice(0, 15).forEach((t) => text.push(`- ${t.title}${t.overdue ? ` (late, due ${t.due_date})` : ''}`));
   } else { parts.push(muted('No tasks due today.')); text.push('No tasks due today.'); }
+
+  // Also worth a look (1608): low stock and customers waiting for a first reply
+  if (x && (x.low_stock.count || x.tickets.unanswered)) {
+    parts.push(h('Also worth a look'));
+    text.push('', 'ALSO WORTH A LOOK');
+    if (x.low_stock.count) {
+      const names = x.low_stock.items.map((i) => `${i.name} (${i.quantity} left)`).join(', ');
+      const l = `${x.low_stock.count} item${x.low_stock.count === 1 ? ' is' : 's are'} at or below the reorder level: ${names}${x.low_stock.count > x.low_stock.items.length ? ' and more' : ''}.`;
+      parts.push(muted(l)); text.push(`- ${l}`);
+    }
+    if (x.tickets.unanswered) {
+      const l = `${x.tickets.unanswered} support ticket${x.tickets.unanswered === 1 ? ' is' : 's are'} waiting for a first reply${x.tickets.late ? `, ${x.tickets.late} past the reply time` : ''}.`;
+      parts.push(muted(l)); text.push(`- ${l}`);
+    }
+  }
 
   const subject = short
     ? `${d.company}: cash short by ${fmt(short.amount, cur)}${d.proposals.length ? `, ${d.proposals.length} to approve` : ''}`
