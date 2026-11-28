@@ -84,6 +84,35 @@ export const recommend = (d: Dna, ctx: Ctx, known: Set<string>): Rec[] => {
   return recs.sort((a, b) => rank.indexOf(b.tier) - rank.indexOf(a.tier));
 };
 
+// Switching modules on and off respects `needs`.
+// The modules `key` needs (and what those need) that are not in `on`.
+export const missingNeeds = (key: string, on: string[]): string[] => {
+  const out: string[] = [];
+  const walk = (k: string) => {
+    for (const need of MODULES.find((m) => m.key === k)?.needs || []) {
+      if (need === key || out.includes(need)) continue;
+      if (!on.includes(need)) out.push(need);
+      walk(need);
+    }
+  };
+  walk(key);
+  return out;
+};
+
+// The modules in `on` that need `key`, directly or through another module.
+export const neededBy = (key: string, on: string[]): string[] => {
+  const out: string[] = [];
+  const walk = (k: string) => {
+    for (const m of MODULES) {
+      if (m.key === key || out.includes(m.key) || !(m.needs || []).includes(k)) continue;
+      if (on.includes(m.key)) out.push(m.key);
+      walk(m.key);
+    }
+  };
+  walk(key);
+  return out;
+};
+
 // Questions about problems, not features. Each one is only asked when its answer changes the setup.
 export type Question = { id: string; ask: string; options: [string, string][]; when: (d: Dna) => boolean };
 export const QUESTIONS: Question[] = [
