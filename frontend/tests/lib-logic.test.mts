@@ -12,6 +12,7 @@ import { verifyStripeSignature } from '../lib/issuing.ts';
 import { unzip, safePath, ZipError } from '../lib/unzip.ts';
 import { whatsappNumber, whatsappLink } from '../lib/whatsapp.ts';
 import { count, plural, compactMoney, monthRange } from '../lib/format.ts';
+import { missingNeeds, neededBy } from '../lib/modules.ts';
 
 test('minor units: cents for most currencies, whole units for zero-decimal ones', () => {
   assert.equal(minor(12.34, 'USD'), 1234);
@@ -143,4 +144,14 @@ test('number and money helpers', () => {
   const [from, to] = monthRange(0);
   assert.match(from, /^\d{4}-\d{2}-01$/);
   assert.ok(to >= from);
+});
+
+test('module needs: turning on offers what is missing, turning off lists who needs it', () => {
+  assert.deepEqual(missingNeeds('revenue', ['crm']), ['accounting']);
+  assert.deepEqual(missingNeeds('revenue', ['accounting']), []);
+  assert.deepEqual(missingNeeds('manufacturing', []), ['inventory']);
+  assert.deepEqual(missingNeeds('crm', []), []);
+  assert.deepEqual(neededBy('accounting', ['accounting', 'revenue', 'finance', 'crm']).sort(), ['finance', 'revenue']);
+  assert.deepEqual(neededBy('accounting', ['accounting', 'crm']), []);
+  assert.deepEqual(neededBy('inventory', ['inventory', 'manufacturing']), ['manufacturing']);
 });

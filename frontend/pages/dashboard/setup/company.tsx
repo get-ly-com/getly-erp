@@ -11,6 +11,7 @@ import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { type CompanyProfile, type Competitor, saveProfile, useCompanyProfile, useFocusModules } from '@/lib/companyProfile';
 import { rpc } from '@/lib/db';
+import { switchModule } from '@/lib/moduleSwitch';
 import { NAV_GROUPS } from '@/lib/nav';
 import { getSupabase } from '@/lib/supabase';
 
@@ -180,7 +181,7 @@ function Profile() {
             const on = draft.modules.includes(m.key);
             return (
               <label key={m.key} className={on ? 'is-on' : ''}>
-                <input type="checkbox" checked={on} disabled={!canEdit} onChange={() => edit((d) => ({ ...d, modules: on ? d.modules.filter((k) => k !== m.key) : [...d.modules, m.key] }))} />
+                <input type="checkbox" checked={on} disabled={!canEdit} onChange={async () => { const modules = await switchModule(m.key, draft.modules); if (modules !== draft.modules) edit((d) => ({ ...d, modules })); }} />
                 {m.name}
               </label>
             );

@@ -14,6 +14,7 @@ import { EMPTY_DNA, QUESTIONS, TIER_LABEL, applyAnswer, recommend, type Dna, typ
 import type { Overview } from '@/lib/packs';
 import { setPrefill } from '@/lib/prefill';
 import { setFocusModules } from '@/lib/companyProfile';
+import { switchModule } from '@/lib/moduleSwitch';
 import { getSupabase } from '@/lib/supabase';
 import s from '@/styles/onboarding.module.css';
 
@@ -324,7 +325,7 @@ export default function Onboarding() {
     setModules(Array.from(new Set([...ALWAYS, ...extra.filter((k) => known.has(k))])));
   };
 
-  const toggle = (key: string) => { setTouched(true); setModules((m) => (m.includes(key) ? m.filter((k) => k !== key) : [...m, key])); };
+  const toggle = async (key: string) => { const next = await switchModule(key, modules); if (next === modules) return false; setTouched(true); setModules(next); return true; };
 
   // Rules turn the Business DNA into a tier and a reason per module; the owner accepts or rejects each
   const recs = useMemo(() => {
@@ -685,7 +686,7 @@ export default function Onboarding() {
                         <li key={x.key} className={`${s.rec} ${on ? s.recOn : ''}`}>
                           <Icon name={p.icon} size={20} />
                           <span><strong>{p.name}</strong> <em className={s[`t_${x.tier}`]}>{TIER_LABEL[x.tier]}</em><small>{x.why}. {x.does}.</small></span>
-                          <button type="button" className={on ? 'ghost' : 'primary'} aria-pressed={on} onClick={() => { toggle(x.key); track(on ? 'module_rejected' : 'module_accepted', { key: x.key, tier: x.tier }); }}>{on ? 'On' : 'Add'}</button>
+                          <button type="button" className={on ? 'ghost' : 'primary'} aria-pressed={on} onClick={async () => { if (await toggle(x.key)) track(on ? 'module_rejected' : 'module_accepted', { key: x.key, tier: x.tier }); }}>{on ? 'On' : 'Add'}</button>
                         </li>
                       );
                     })}
