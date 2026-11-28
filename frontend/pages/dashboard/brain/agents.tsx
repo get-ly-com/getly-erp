@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import AgentProfiles from '@/components/AgentProfiles';
 import AppShell, { useAccount } from '@/components/AppShell';
+import CollectionsDrafts from '@/components/CollectionsDrafts';
 import { celebrate } from '@/components/Celebrate';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
@@ -448,6 +449,8 @@ function ProposalView({ first, proposal: x, base, manager, vendors, emailConnect
   const [skip, setSkip] = useState<string[]>([]);
   const [note, setNote] = useState('');
   const [reason, setReason] = useState('');
+  // Collections: one draft per customer (migration 1643) replaces the per-invoice list and Approve button when it loads
+  const [drafts, setDrafts] = useState(false);
   const busy = useSubmit();
   const currency = x.currency || base;
   const total = useMemo(() => x.items.filter((i) => !skip.includes(i.key) && (x.agent !== 'purchasing' || i.vendor_id)).reduce((s, i) => s + Number(i.base_amount ?? i.amount ?? 0), 0), [x, skip]);
@@ -488,9 +491,10 @@ function ProposalView({ first, proposal: x, base, manager, vendors, emailConnect
         {x.agent !== 'close' && x.agent !== 'triage' && x.agent !== 'stock' && x.agent !== 'ship' && (!isRegistry(x.agent) || Number(x.total) > 0) && <strong className="num">{money(x.agent === 'cash' || x.agent === 'banking' || x.agent === 'bills' || x.agent === 'expenses' || x.agent === 'payroll' || x.agent === 'credit' || x.agent === 'chase' || x.agent === 'renewals' || x.agent === 'quotes' || x.agent === 'season' || x.agent === 'winback' || x.agent === 'margin' || x.agent === 'billcheck' || x.agent === 'prepay' || x.agent === 'markdown' || x.agent === 'payready' || x.agent === 'cashwatch' || isRegistry(x.agent) ? x.total : total, currency)}</strong>}
       </div>
       <p className="small" style={{ margin: 0 }}>{x.summary}</p>
-      {x.agent === 'collections' && <p className="muted small" style={{ margin: 0 }}>{emailConnected && !isDemo ? 'Approving sends these by email.' : `Email ${isDemo ? 'is off in the demo' : 'isn’t connected'}, so approving logs a follow-up for each customer and sends nothing.`}</p>}
+      {x.agent === 'collections' && x.status === 'pending' && <CollectionsDrafts proposalId={x.id} manager={manager} onReady={setDrafts} onDone={onChanged} />}
+      {x.agent === 'collections' && !drafts && <p className="muted small" style={{ margin: 0 }}>{emailConnected && !isDemo ? 'Approving sends these by email.' : `Email ${isDemo ? 'is off in the demo' : 'isn’t connected'}, so approving logs a follow-up for each customer and sends nothing.`}</p>}
 
-      {x.agent !== 'cash' && (
+      {x.agent !== 'cash' && !drafts && (
         <ul className={p.itemList}>
           {x.items.map((i) => {
             const skipped = skip.includes(i.key);
@@ -746,7 +750,7 @@ function ProposalView({ first, proposal: x, base, manager, vendors, emailConnect
         </dl>
       )}
 
-      {manager ? (
+      {drafts ? null : manager ? (
         <div className="stack" style={{ gap: 8 }}>
           {(
             <label className="small">If you turn it down, why? The agent learns from this
