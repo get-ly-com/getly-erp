@@ -2,6 +2,7 @@ import Link from 'next/link';
 import ErrorNotice from '@/components/ErrorNotice';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
+import BotReport from '@/components/BotReport';
 import ChatNav, { timeText } from '@/components/ChatNav';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
@@ -116,6 +117,10 @@ function Answers() {
       )}
 
       <TryBot />
+
+      {!loading && !error && (
+        <BotReport onEdit={canEdit ? (id) => { const row = answers.find((a) => a.id === id); if (row) setEditing(row); } : undefined} />
+      )}
 
       {missed.length > 0 && (
         <div className="card">
