@@ -265,7 +265,7 @@ function Rates({ data, canEdit, onSaved }: { data: Overview; canEdit: boolean; o
                 {data.categories.map((c) => <option key={c.id} value={c.code}>{c.name}</option>)}
               </select>
             </label>
-            <label>Rate (%)<input required type="number" min="0" max="100" step="0.001" value={form.rate} onChange={(e) => setForm({ ...form, rate: e.target.value })} /></label>
+            <label>Rate (%)<input required type="number" min="0" max="1000" step="0.001" value={form.rate} onChange={(e) => setForm({ ...form, rate: e.target.value })} /></label>
             <label>Effective from<input type="date" value={form.effective_from} onChange={(e) => setForm({ ...form, effective_from: e.target.value })} /></label>
             <label>Note<input value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} /></label>
           </div>

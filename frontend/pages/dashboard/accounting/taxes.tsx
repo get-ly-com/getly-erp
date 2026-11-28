@@ -135,7 +135,7 @@ function RateForm({ onClose, onSaved }: { onClose: () => void; onSaved: () => vo
       <form onSubmit={submit}>
         <div className="form-grid">
           <label>Name<input required value={form.name} onChange={(e) => set('name', e.target.value)} /></label>
-          <label>Rate (%)<input required type="number" min="0" max="100" step="0.001" value={form.rate} onChange={(e) => set('rate', e.target.value)} /></label>
+          <label>Rate (%)<input required type="number" min="0" max="1000" step="0.001" value={form.rate} onChange={(e) => set('rate', e.target.value)} /></label>
         </div>
         <ErrorNotice message={error} />
         <div className="form-actions">
