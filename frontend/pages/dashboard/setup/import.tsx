@@ -8,6 +8,7 @@ import { DATE_FORMATS, downloadCsv, guessDateFormat, parseCsv, parseStatementDat
 import { rows as readRows, rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import { confirmDialog } from '@/components/ConfirmDialog';
+import MigrationTieOut from '@/components/MigrationTieOut';
 
 // Moving in from another system: AI reads the first rows of an export and suggests the mapping, the person checks
 // it, then the database checks everything and imports in batches that can be undone. Simple lists can also go
@@ -511,7 +512,12 @@ function Migration() {
                   <td className="wrap">{b.file_name}<div className="muted small">Cut-over {b.cutover_date}{b.created_by ? ` · ${b.created_by}` : ''}</div></td>
                   <td className="num">{b.imported.toLocaleString()} / {b.row_count.toLocaleString()}</td>
                   <td>{STATUS[b.status] || b.status}</td>
-                  <td>{['imported', 'importing', 'staged', 'validated'].includes(b.status) && <button className="small" disabled={busy} onClick={() => undo(b)}>{b.status === 'imported' || b.status === 'importing' ? 'Undo' : 'Discard'}</button>}</td>
+                  <td>
+                    <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
+                      {b.dataset === 'trial_balance' && b.status === 'imported' && <MigrationTieOut batchId={b.id} />}
+                      {['imported', 'importing', 'staged', 'validated'].includes(b.status) && <button className="small" disabled={busy} onClick={() => undo(b)}>{b.status === 'imported' || b.status === 'importing' ? 'Undo' : 'Discard'}</button>}
+                    </div>
+                  </td>
                 </tr>
               ))}
               {!history.length && <tr><td colSpan={7} className="empty">No imports yet</td></tr>}
