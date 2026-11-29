@@ -405,24 +405,6 @@ function RequestForm({ companies, limit, currency, busy, onClose, onSubmit }: {
   );
 }
 
-// On the Company group P&L and balance sheet tabs: those reports remove Due from / Due to balances and intercompany
-// charges, but not intercompany invoices. Shown only when the group has intercompany invoices in the period.
-export function IntercompanyInvoiceNote({ from, to }: { from?: string; to: string }) {
-  const [count, setCount] = useState(0);
-  useEffect(() => {
-    rpc<any[]>('accounting', 'intercompany_invoice_list')
-      .then((list) => setCount((list || []).filter((i) => i.invoice_status !== 'void' && i.date <= to && (!from || i.date >= from)).length))
-      .catch(() => setCount(0));
-  }, [from, to]);
-  if (!count) return null;
-  return (
-    <p className={`card ${styles.attention}`} role="note" style={{ margin: 0 }}>
-      {count} intercompany invoice{count === 1 ? ' is' : 's are'} in this period. This report still shows {count === 1 ? 'it' : 'them'} in revenue, costs,
-      receivables and payables. For group figures with {count === 1 ? 'it' : 'them'} removed, open <a href="/dashboard/accounting/consolidation">Consolidation</a> from the parent company.
-    </p>
-  );
-}
-
 // True once the group overview functions exist (migration 3060), so the page can add its Overview tab.
 export function useGroupOverviewReady() {
   const [ready, setReady] = useState(false);
