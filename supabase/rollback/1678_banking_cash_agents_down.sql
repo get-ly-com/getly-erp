@@ -1,0 +1,20 @@
+-- Undo 1678 (banking and cash agents). Bank lines posted, bank rules saved and to-dos added by approvals stay;
+-- they are ordinary records (unmatch a line or switch off a rule in Banking).
+delete from planning.agent_registry where key in ('bank_post_unmatched', 'bank_rule_suggest', 'idle_cash', 'fx_exposure');
+drop function if exists planning.approve_bank_post_unmatched(uuid, uuid);
+drop function if exists planning.approve_bank_rule_suggest(uuid, uuid);
+drop function if exists planning.approve_idle_cash(uuid, uuid);
+drop function if exists planning.approve_fx_exposure(uuid, uuid);
+drop function if exists planning.scan_bank_post_unmatched(uuid);
+drop function if exists planning.scan_bank_rule_suggest(uuid);
+drop function if exists planning.scan_idle_cash(uuid);
+drop function if exists planning.scan_fx_exposure(uuid);
+drop function if exists planning.bank_post_candidates(uuid);
+drop function if exists planning.bank_rule_candidates(uuid);
+drop function if exists planning.idle_cash_check(uuid);
+drop function if exists planning.fx_exposure_check(uuid);
+drop function if exists planning.bank_posted_history(uuid);
+drop function if exists planning.bankcash_proposal(uuid, uuid, text, boolean);
+drop function if exists planning.bank_payee_key(text);
+delete from supabase_migrations.schema_migrations where name = '1678_banking_cash_agents';
+notify pgrst, 'reload schema';
