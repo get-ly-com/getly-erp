@@ -88,7 +88,7 @@ export default function KnowledgeSearch() {
                   <span><span className="badge">{SOURCE[h.source]}</span> <Link href={h.link}><b>{h.title}</b></Link></span>
                   {h.snippet && <Snippet text={h.snippet} />}
                   <span className="muted small">
-                    {[h.detail, `matched in ${h.matched}`, h.updated_at ? `updated ${formatDate(h.updated_at)}` : null].filter(Boolean).join(' · ')}
+                    {[h.detail ? String(h.detail).replace(/_/g, ' ') : null, `matched in ${h.matched}`, h.updated_at ? `updated ${formatDate(h.updated_at)}` : null].filter(Boolean).join(' · ')}
                   </span>
                 </li>
               ))}

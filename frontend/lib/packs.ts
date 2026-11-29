@@ -28,7 +28,7 @@ export type CountryPack = {
   invoice_requirements?: string[];
   payroll?: { social_security?: { name: string; employer_pct: number | null; employee_pct: number | null }[]; end_of_service?: string | null; income_tax?: string | null };
   holidays?: { date: string; name: string }[];
-  sources?: string[];
+  sources?: (string | { url: string; checked?: string | null })[];
   verify_notes?: string[];
 };
 

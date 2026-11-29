@@ -56,7 +56,7 @@ export default function Diagnose({ data, picked, onPick, onPlan }: {
       <div className="grid-4" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 12 }}>
         <Stat label="Profit, last 90 days" value={money(sm.profit_90d, cur)} tone={sm.profit_90d < 0 ? 'bad' : 'good'}
           note={`${money(sm.profit_prev_90d, cur)} in the 90 days before`} />
-        <Stat label="Sales, last 90 days" value={money(sm.sales_90d, cur)} note={`${money(sm.sales_prev_90d, cur)} in the 90 days before`} />
+        <Stat label="Sales earned, last 90 days" value={money(sm.sales_90d, cur)} note={`${money(sm.sales_prev_90d, cur)} in the 90 days before`} />
         <Stat label="Gross margin" value={sm.gross_margin_pct === null ? 'Not booked' : `${sm.gross_margin_pct}%`}
           note={sm.gross_margin_prev_pct === null ? 'No cost of sales booked before' : `${sm.gross_margin_prev_pct}% before`} />
         <Stat label="Found below" value={money(profitTotal, cur)} note={`profit lost, plus ${money(cashTotal, cur)} of cash tied up`} />

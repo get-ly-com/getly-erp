@@ -12,7 +12,7 @@ import useSubmit from '@/lib/useSubmit';
 type Day = { day: string; sales: number; invoices: number; cash_in: number; cash_out: number; ar: number; ap: number; stock_value: number; headcount: number; payroll: number | null };
 
 const METRICS: { key: keyof Day; label: string; kind: 'flow' | 'balance'; money: boolean; payroll?: boolean }[] = [
-  { key: 'sales', label: 'Sales (net of tax)', kind: 'flow', money: true },
+  { key: 'sales', label: 'Invoiced (net of tax)', kind: 'flow', money: true },
   { key: 'cash_in', label: 'Cash in', kind: 'flow', money: true },
   { key: 'cash_out', label: 'Cash out', kind: 'flow', money: true },
   { key: 'ar', label: 'Customers owe you (end of day)', kind: 'balance', money: true },
@@ -119,7 +119,7 @@ export default function DailyRollupPanel() {
           </svg>
           <div className="table-wrap">
             <table>
-              <thead><tr><th>Day</th><th className="num">Sales</th><th className="num">Cash in</th><th className="num">Cash out</th><th className="num">Owed to you</th><th className="num">You owe</th><th className="num">Staff</th></tr></thead>
+              <thead><tr><th>Day</th><th className="num">Invoiced</th><th className="num">Cash in</th><th className="num">Cash out</th><th className="num">Owed to you</th><th className="num">You owe</th><th className="num">Staff</th></tr></thead>
               <tbody>
                 {rows.slice(-14).reverse().map((r) => {
                   const money = (v: number) => new Intl.NumberFormat(undefined, { style: 'currency', currency: data.currency || 'USD', maximumFractionDigits: 0 }).format(Number(v));

@@ -107,7 +107,7 @@ export default function Simulate() {
     <div className="stack">
       <Card title="Your numbers today" aside={<span className="muted small">Last 90 days, as a monthly average</span>}>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 12 }}>
-          <Stat label="Sales a month" value={money(b.monthly.revenue, cur)} />
+          <Stat label="Sales earned a month" value={money(b.monthly.revenue, cur)} />
           <Stat label="Cost of sales a month" value={money(b.monthly.cost_of_sales, cur)} note={b.gross_margin_pct === null ? undefined : `${b.gross_margin_pct}% gross margin`} />
           <Stat label="Payroll a month" value={money(b.monthly.payroll, cur)} note={`${b.headcount} active ${b.headcount === 1 ? 'employee' : 'employees'}`} />
           <Stat label="Other costs a month" value={money(Number(b.monthly.other_costs) + Number(b.monthly.depreciation), cur)} />
