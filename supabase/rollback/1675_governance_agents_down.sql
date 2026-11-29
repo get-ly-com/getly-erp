@@ -1,0 +1,20 @@
+-- Undo 1675 (governance agents). To-dos, fixed assets and reclass journals already created by approvals stay;
+-- they are ordinary records handled through their own screens (reverse a journal from the journal page).
+delete from planning.agent_registry where key in ('policy_review_draft', 'sod_fix', 'dq_fix_list', 'asset_capitalise');
+drop function if exists planning.approve_policy_review_draft(uuid, uuid);
+drop function if exists planning.approve_sod_fix(uuid, uuid);
+drop function if exists planning.approve_dq_fix_list(uuid, uuid);
+drop function if exists planning.approve_asset_capitalise(uuid, uuid);
+drop function if exists planning.scan_policy_review_draft(uuid);
+drop function if exists planning.scan_sod_fix(uuid);
+drop function if exists planning.scan_dq_fix_list(uuid);
+drop function if exists planning.scan_asset_capitalise(uuid);
+drop function if exists planning.policy_review_candidates(uuid);
+drop function if exists planning.sod_fix_candidates(uuid);
+drop function if exists planning.dq_fix_candidates(uuid);
+drop function if exists planning.asset_cap_candidates(uuid);
+drop function if exists planning.asset_cap_threshold(uuid);
+drop function if exists planning.gov_without_open_tasks(uuid, jsonb);
+drop function if exists planning.gov_proposal(uuid, uuid, text);
+delete from supabase_migrations.schema_migrations where name = '1675_governance_agents';
+notify pgrst, 'reload schema';
