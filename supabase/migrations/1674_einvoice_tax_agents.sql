@@ -346,6 +346,8 @@ begin
       todo := todo || jsonb_build_object('key', it->>'key', 'task', left('Redo ZATCA onboarding (' || d.environment || ')', 200),
         'why', 'E-invoice ' || coalesce(d.number, '') || ' failed because ZATCA did not accept the certificate. Resend it after onboarding.',
         'link', '/dashboard/accounting/e-invoicing', 'due_in_days', 1);
+    elsif d.status = 'failed' and need is null and d.next_attempt_at <= now() then
+      skipped := skipped || jsonb_build_object('number', d.number, 'reason', 'Already waiting in the send queue');
     elsif d.status = 'failed' and need is null then
       perform einvoice.retry_document(p_tenant, d.id);
       requeued := requeued || jsonb_build_object('number', d.number, 'doc_id', d.id, 'status', 'queued');
