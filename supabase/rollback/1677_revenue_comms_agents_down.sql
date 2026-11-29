@@ -1,0 +1,21 @@
+-- Undo 1677 (revenue comms agents). Draft campaigns, to-dos, queued emails and carts marked emailed by approvals stay; they are ordinary records.
+delete from planning.agent_registry where key in ('campaign_draft', 'churn_save_offer', 'abandoned_cart', 'dunning_retry');
+drop function if exists planning.approve_campaign_draft(uuid, uuid);
+drop function if exists planning.approve_churn_save_offer(uuid, uuid);
+drop function if exists planning.approve_abandoned_cart(uuid, uuid);
+drop function if exists planning.approve_dunning_retry(uuid, uuid);
+drop function if exists planning.scan_campaign_draft(uuid);
+drop function if exists planning.scan_churn_save_offer(uuid);
+drop function if exists planning.scan_abandoned_cart(uuid);
+drop function if exists planning.scan_dunning_retry(uuid);
+drop function if exists planning.campaign_draft_candidates(uuid);
+drop function if exists planning.churn_save_offer_candidates(uuid);
+drop function if exists planning.abandoned_cart_candidates(uuid);
+drop function if exists planning.dunning_retry_candidates(uuid);
+drop function if exists planning.rev_queue_email(uuid, uuid, text, text, text, text, text, text);
+drop function if exists planning.rev_opt_in_country(text);
+drop function if exists planning.rev_email_subscribed(uuid, text);
+drop function if exists planning.rev_email_ok(uuid, text);
+drop function if exists planning.rev_proposal(uuid, uuid, text);
+delete from supabase_migrations.schema_migrations where name = '1677_revenue_comms_agents';
+notify pgrst, 'reload schema';
