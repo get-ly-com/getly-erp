@@ -6,7 +6,7 @@ const call = <T = any>(name: string, params: Record<string, unknown> = {}) => rp
 
 export type PlatformUser = {
   id: string; email: string; created_at: string; last_sign_in_at: string | null; confirmed: boolean; suspended: boolean;
-  two_step: boolean; platform_admin: boolean; companies: { tenant_id: string; name: string; role: string; active: boolean }[];
+  two_step: boolean; platform_admin: boolean; company_limit?: number | null; owned?: number; companies: { tenant_id: string; name: string; role: string; active: boolean }[];
 };
 
 export const platformApi = {
@@ -24,6 +24,8 @@ export const platformApi = {
   admins: () => call<any[]>('platform_admins'),
   audit: () => call<any[]>('platform_audit', { p_limit: 200 }),
   suspendUser: (user: string, suspended: boolean, reason?: string) => call('platform_set_user_suspended', { p_user: user, p_suspended: suspended, p_reason: reason || null }),
+  // How many companies one person may own (migration 3070); null puts them back on the default of 100
+  setCompanyLimit: (user: string, limit: number | null, reason?: string) => call('platform_set_company_limit', { p_user: user, p_limit: limit, p_reason: reason || null }),
   signOutUser: (user: string) => call('platform_sign_out_user', { p_user: user }),
   setPassword: (user: string, password: string) => call('platform_set_user_password', { p_user: user, p_password: password }),
   setCompanyActive: (tenant: string, active: boolean, reason?: string) => call('platform_set_company_active', { p_tenant: tenant, p_active: active, p_reason: reason || null }),

@@ -227,7 +227,8 @@ function UsersTab() {
                   </td>
                   <td>{u.companies.length === 0 ? <span className="muted">none</span> : u.companies.map((c) => (
                     <div key={c.tenant_id}>{c.name} <span className="muted">· {c.role}{c.active ? '' : ' · suspended'}</span></div>
-                  ))}</td>
+                  ))}
+                    {u.owned !== undefined && <div className="muted small">Owns {u.owned} of {u.company_limit == null ? 'no limit' : u.company_limit}</div>}</td>
                   <td>{formatDate(u.created_at)}</td>
                   <td>{u.last_sign_in_at ? formatDate(u.last_sign_in_at) : <span className="muted">never</span>}</td>
                   <td><span className={`badge ${u.suspended ? 'rejected' : 'approved'}`}>{u.suspended ? 'suspended' : 'active'}</span></td>
@@ -236,6 +237,14 @@ function UsersTab() {
                       <span className="row-actions">
                         <button className="small ghost" disabled={busy} onClick={() => setPw({ user: u, password: '', confirm: '' })}>Set password</button>
                         <button className="small ghost" disabled={busy} onClick={() => act(() => platformApi.signOutUser(u.id), 'Signed out everywhere')}>Sign out</button>
+                        <button className="small ghost" disabled={busy}
+                          onClick={() => {
+                            const v = window.prompt(`How many companies may ${u.email} own? Now ${u.company_limit ?? 'no limit'}. Leave empty for the default (100).`, String(u.company_limit ?? ''));
+                            if (v === null) return;
+                            const n = v.trim() === '' ? null : Number(v);
+                            if (n !== null && (!Number.isInteger(n) || n < 1 || n > 10000)) { toast.error('Enter a whole number from 1 to 10,000'); return; }
+                            act(() => platformApi.setCompanyLimit(u.id, n), 'Company limit saved');
+                          }}>Company limit</button>
                         {u.suspended ? (
                           <button className="small ghost" disabled={busy} onClick={() => act(() => platformApi.suspendUser(u.id, false), 'User reinstated')}>Reinstate</button>
                         ) : (
