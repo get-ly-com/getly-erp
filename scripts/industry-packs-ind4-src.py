@@ -32,6 +32,7 @@ W = {
     "assets": ("Register fixed assets", "/saas/accounting/assets"),
     "recruit": ("Track candidates", "/saas/hr/recruitment"),
     "contracts": ("Store client contracts", "/saas/projects/contracts"),
+    "agreements": ("Store service contracts", "/saas/field/agreements"),
 }
 
 
@@ -64,7 +65,7 @@ packs = [
     P("equipment_rental", "Equipment and tool rental", "Services", "Rentals out and back, deposits, servicing and damage charges.", ("Customer", "Customers", "Equipment", "Equipment"), ["Utilisation %", "Items out", "Overdue returns", "Repairs pending"], ["Depot manager", "Counter staff", "Technician"], ["serial", "rent", "maint", "deliv", "inv"], []),
     P("travel_agency", "Travel agency and tour operator", "Services", "Trip quotes, bookings, supplier payments and customer instalments.", ("Traveller", "Travellers", "Trip", "Trips"), ["Trips booked", "Margin %", "Supplier balance", "Deposits held"], ["Agency manager", "Travel consultant", "Accounts"], ["cust", "quote", "proj", "bills", "inv"], ["Flight and hotel supplier feeds"]),
     P("recruitment", "Recruitment and staffing", "Professional services", "Client jobs, candidate pipeline, placements, temp timesheets and billing.", ("Client", "Clients", "Placement", "Placements"), ["Open roles", "Placements this month", "Temp hours billed", "Fee income"], ["Director", "Recruiter", "Payroll officer"], ["cust", "recruit", "contracts", "time", "inv", "pay"], []),
-    P("cleaning_facility", "Cleaning and facility management", "Services", "Site contracts, crew rosters, recurring visits, supplies and monthly billing.", ("Client", "Clients", "Site", "Sites"), ["Active sites", "Visits done", "Crew hours", "Supplies cost %"], ["Operations manager", "Supervisor", "Cleaner"], ["contracts", "plans", "jobs", "att", "stock", "pay"], ["Site checklists with photos"]),
+    P("cleaning_facility", "Cleaning and facility management", "Services", "Site contracts, crew rosters, recurring visits, supplies and monthly billing.", ("Client", "Clients", "Site", "Sites"), ["Active sites", "Visits done", "Crew hours", "Supplies cost %"], ["Operations manager", "Supervisor", "Cleaner"], ["agreements", "plans", "jobs", "att", "stock", "pay"], ["Site checklists with photos"]),
     P("waste_recycling", "Waste and recycling", "Services", "Collection routes, bins, weighed loads, recycled stock and customer billing.", ("Customer", "Customers", "Load", "Loads"), ["Collections today", "Tonnes collected", "Recycled stock", "Overdue bills"], ["Operations manager", "Route planner", "Driver"], ["plans", "jobs", "fleet", "stock", "inv"], ["Weighbridge tickets"]),
     P("photography_studio", "Photography and studio", "Services", "Shoot bookings, packages, deposits, edits and print sales.", ("Client", "Clients", "Shoot", "Shoots"), ["Shoots booked", "Deposits held", "Edits pending", "Average package"], ["Owner", "Photographer", "Editor"], ["cust", "book", "quote", "proj", "inv"], ["Client gallery delivery"]),
     P("car_rental", "Car rental", "Transport", "Fleet, rental agreements, deposits, servicing and damage charges.", ("Renter", "Renters", "Car", "Cars"), ["Fleet utilisation %", "Cars out", "Overdue returns", "Cars in service"], ["Branch manager", "Rental agent", "Mechanic"], ["fleet", "rent", "maint", "inv", "staff"], ["Damage check-out and check-in photos"]),

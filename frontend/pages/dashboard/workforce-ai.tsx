@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import AgentProfiles from '@/components/AgentProfiles';
+import AiEmployees from '@/components/AiEmployees';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -272,6 +273,7 @@ function WorkforceAiApp() {
       </section>
 
       <AgentProfiles family="workforce" />
+      <AiEmployees />
     </div>
   );
 }

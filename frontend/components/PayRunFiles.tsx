@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
-import { nachaAch, pain001, payFileIssues } from '@/lib/payfiles';
+import { nachaAch, pain001, payFileIssues, uaeSifIssues } from '@/lib/payfiles';
 import { bahrainWps, kuwaitWps, bankCsv, cash, countryLabel, downloadText, filingFor, omanWps, qatarSif, qatarSifName, saudiWps, uaeSif } from '@/lib/people';
 import s from '@/styles/people.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
@@ -59,7 +59,7 @@ export default function PayRunFiles({ run }: { run: any }) {
   const isWps = WPS_ORDER.includes(wps);
   const company = files.company || {};
   const missingCompany = ['OM', 'QA'].includes(wps) && (!company.establishment_id || !company.bank_code || !company.iban);
-  const issues = ['sepa', 'iso', 'nacha'].includes(wps) ? payFileIssues(files, wps as 'sepa' | 'iso' | 'nacha') : [];
+  const issues = ['sepa', 'iso', 'nacha'].includes(wps) ? payFileIssues(files, wps as 'sepa' | 'iso' | 'nacha') : wps === 'AE' ? uaeSifIssues(files) : [];
   const sepaBlocked = wps === 'sepa' && files.currency !== 'EUR';
 
   const download = async (kind: string) => {
@@ -113,7 +113,7 @@ export default function PayRunFiles({ run }: { run: any }) {
           Add them in <Link href="/dashboard/hr/payroll-rules">Payroll rules</Link>, under Company and bank.
         </p>
       )}
-      {(isWps || wps === 'csv') && (missingBank.length > 0 || (isWps && missingId.length > 0)) && (
+      {(isWps || wps === 'csv') && (missingBank.length > 0 || (isWps && wps !== 'AE' && missingId.length > 0)) && wps !== 'AE' && (
         <p className="notice" style={{ margin: 0 }}>
           {missingBank.length > 0 && <>No IBAN or account yet for {missingBank.map((line: any) => line.name).join(', ')}. </>}
           {isWps && missingId.length > 0 && <>No ID number for {missingId.map((line: any) => line.name).join(', ')}. </>}

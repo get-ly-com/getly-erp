@@ -17,7 +17,8 @@ export const SECTIONS = [
   { name: 'API guide', path: '/dashboard/integrations/api' },
   { name: 'Sandbox', path: '/dashboard/integrations/sandbox' },
   { name: 'Single sign-on', path: '/dashboard/integrations/sso' },
-  { name: 'Background jobs', path: '/dashboard/integrations/jobs' }
+  { name: 'Background jobs', path: '/dashboard/integrations/jobs' },
+  { name: 'Platform', path: '/dashboard/integrations/platform' }
 ];
 
 export const EVENTS = [

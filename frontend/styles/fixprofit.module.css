@@ -1,0 +1,28 @@
+/* Fix profit page (migration 3030) */
+.steps { display: flex; gap: 6px; flex-wrap: wrap; }
+.step { border: 1px solid var(--border); background: var(--surface); color: var(--text-2); border-radius: 999px; padding: 6px 14px; font-size: var(--text-sm); cursor: pointer; }
+.step:hover { border-color: var(--border-strong); color: var(--text); }
+.stepOn { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.stepNum { font-variant-numeric: tabular-nums; margin-right: 6px; opacity: 0.8; }
+
+.cause { border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; background: var(--surface); display: grid; gap: 8px; }
+.causeHead { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
+.causeTitle { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; }
+.money { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+.kind { font-size: var(--text-xs); border-radius: 999px; padding: 1px 8px; border: 1px solid var(--border); color: var(--text-2); margin-left: 8px; font-weight: 500; }
+.kindCash { background: var(--warn-soft); border-color: transparent; color: var(--warn); }
+.kindProfit { background: var(--danger-soft); border-color: transparent; color: var(--danger); }
+.evidence { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: var(--text-sm); }
+.evidence li { display: flex; justify-content: space-between; gap: 12px; border-top: 1px dashed var(--border); padding-top: 4px; }
+.evNote { color: var(--text-2); margin-left: 6px; }
+
+.form { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.form label { display: grid; gap: 4px; font-size: var(--text-sm); color: var(--text-2); }
+.form input, .form select { width: 100%; }
+
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: var(--text-sm); color: var(--text-2); }
+.warn { margin: 0; color: var(--warn); background: var(--warn-soft); border-radius: 8px; padding: 8px 12px; font-size: var(--text-sm); }
+.good { color: var(--good); }
+.bad { color: var(--bad); }
+.summary { white-space: pre-wrap; background: var(--surface-2); border-radius: 8px; padding: 12px 14px; margin: 0; }
+.planRow { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; display: grid; gap: 10px; }

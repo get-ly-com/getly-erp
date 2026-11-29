@@ -3,7 +3,7 @@ import { pct } from '@/lib/packs';
 
 export function StatusBadge({ status, by }: { status: string; by?: string | null }) {
   return status === 'verified'
-    ? <span className="badge active">Verified{by ? ` by ${by}` : ''}</span>
+    ? <span className="badge active">{by && !/^claude-/.test(by) ? `Verified by ${by}` : 'Checked against official sources'}</span>
     : <span className="badge pending">Starter — verify with your accountant</span>;
 }
 
@@ -73,7 +73,13 @@ export function CountryDetails({ pack, full = false }: { pack: CountryPack; full
       {full && (pack.sources || []).length > 0 && (
         <div className="card">
           <h3>Sources</h3>
-          <ul>{pack.sources!.map((s) => <li key={s}><a href={s} target="_blank" rel="noreferrer">{s}</a></li>)}</ul>
+          <ul>{pack.sources!.map((s, i) => {
+            // Older packs list plain links; newer ones add the date each source was checked
+            const url = typeof s === 'string' ? s : s?.url;
+            if (!url) return null;
+            const checked = typeof s === 'string' ? null : s.checked;
+            return <li key={`${url}-${i}`}><a href={url} target="_blank" rel="noreferrer">{url}</a>{checked ? <span className="muted"> · checked {checked}</span> : null}</li>;
+          })}</ul>
         </div>
       )}
     </div>

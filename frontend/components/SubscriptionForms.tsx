@@ -601,7 +601,14 @@ export function PlanForm({ plan, currency, onClose, onSaved }: { plan?: any; cur
   const set = (key: string, value: any) => setForm((current) => ({ ...current, [key]: value }));
 
   useEffect(() => {
-    api.get('/api/accounting/tax-rates').then((list) => setTaxes(list || [])).catch(() => setTaxes([]));
+    api.get('/api/accounting/tax-rates').then((list) => {
+      const rows = list || [];
+      setTaxes(rows);
+      // A new plan starts on the standard (highest) rate, so VAT-registered companies don't bill without VAT by accident
+      const standard = rows.filter((row: any) => row.is_active !== false && Number(row.rate) > 0)
+        .sort((a: any, b: any) => Number(b.rate) - Number(a.rate))[0];
+      if (!plan && standard) setForm((current) => (current.tax_rate_id ? current : { ...current, tax_rate_id: standard.id }));
+    }).catch(() => setTaxes([]));
   }, []);
 
   const { busy, run } = useSubmit();
@@ -657,6 +664,7 @@ export function PlanForm({ plan, currency, onClose, onSaved }: { plan?: any; cur
                 <option value="">No tax</option>
                 {taxes.map((row) => <option key={row.id} value={row.id}>{row.name}{row.rate !== undefined ? ` (${Number(row.rate)}%)` : ''}</option>)}
               </select>
+              {!form.tax_rate_id && <span className="muted small">Invoices from this plan will have no VAT or sales tax.</span>}
             </label>
           )}
           <label style={{ gridColumn: '1 / -1' }}>Description<textarea rows={2} maxLength={1000} value={form.description} onChange={(e) => set('description', e.target.value)} placeholder="What the customer gets each time" /></label>

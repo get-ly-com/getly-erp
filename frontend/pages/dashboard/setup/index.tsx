@@ -1,4 +1,5 @@
 import ErrorNotice from '@/components/ErrorNotice';
+import DeploymentChoice from '@/components/DeploymentChoice';
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { openRow } from '@/components/GovKit';
@@ -260,6 +261,7 @@ function Wizard() {
           )}
         </div>
       )}
+      <DeploymentChoice />
     </div>
   );
 }
