@@ -104,6 +104,14 @@ const countryName = (pack: any) => COUNTRIES[pack.country] || pack.country_name 
 // Packs made from a country pack carry a list of social insurance lines instead of hand-built fields
 const isGeneric = (params: any) => Array.isArray(params?.social);
 
+// Income tax sources from the country pack: plain links, or { url, checked } in newer packs. Anything else is skipped
+// so one odd entry can never break the page (the Packs page crashed on exactly that).
+const taxSources = (list: unknown): string[] =>
+  (Array.isArray(list) ? list : [])
+    .map((s: any) => (typeof s === 'string' ? s : typeof s?.url === 'string' ? s.url : ''))
+    .filter((u) => /^https?:\/\//i.test(u));
+const siteName = (url: string) => { try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return url.slice(0, 40); } };
+
 // Plain names for what changed between a pack and Get-ly's latest figures (hr.rule_pack_latest)
 const CHANGE_NAMES: Record<string, string> = {
   social: 'social insurance', brackets: 'tax bands', credit: 'tax credit', allowance: 'allowance', options: 'questions for each person',
@@ -607,11 +615,11 @@ function GenericRules({ params, currency, list, setList, setParams }: {
       <div className={s.section}>
         <h3>Income tax{params.income_tax?.tax_year ? `, ${params.income_tax.tax_year}` : ''}</h3>
         {params.income_tax?.basis && <p className="muted small" style={{ margin: 0 }}>{params.income_tax.basis}</p>}
-        {Array.isArray(params.income_tax?.sources) && params.income_tax.sources.length > 0 && (
+        {taxSources(params.income_tax?.sources).length > 0 && (
           <p className="muted small" style={{ margin: 0 }}>
             Starting figures checked{params.income_tax.checked_on ? ` on ${formatDate(params.income_tax.checked_on)}` : ''} against{' '}
-            {params.income_tax.sources.map((url: string, i: number) => (
-              <span key={url}>{i > 0 ? ', ' : ''}<a href={url} target="_blank" rel="noreferrer">{new URL(url).hostname.replace(/^www\./, '')}</a></span>
+            {taxSources(params.income_tax.sources).map((url, i) => (
+              <span key={`${url}-${i}`}>{i > 0 ? ', ' : ''}<a href={url} target="_blank" rel="noreferrer">{siteName(url)}</a></span>
             ))}.
           </p>
         )}
