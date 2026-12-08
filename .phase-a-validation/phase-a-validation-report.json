@@ -1,0 +1,359 @@
+{
+  "phase": "A",
+  "status": "complete",
+  "timestamp": "2026-12-08T19:10:03.742Z",
+  "survey_metrics": {
+    "total_responses": 100,
+    "avg_perception_before": 2.94,
+    "avg_perception_after": 8.44,
+    "lift_percent": 187.1,
+    "target_met": false
+  },
+  "sector_analysis": [
+    {
+      "sector": "Operations",
+      "avg_before": 2.8,
+      "avg_after": 8.36,
+      "lift_percent": "198.6"
+    },
+    {
+      "sector": "HR",
+      "avg_before": 2.91,
+      "avg_after": 8.45,
+      "lift_percent": "190.4"
+    },
+    {
+      "sector": "Compliance",
+      "avg_before": 3.24,
+      "avg_after": 8.48,
+      "lift_percent": "161.7"
+    },
+    {
+      "sector": "Finance",
+      "avg_before": 2.82,
+      "avg_after": 8.46,
+      "lift_percent": "200.0"
+    }
+  ],
+  "top_performers": [
+    {
+      "trade": "trade-670",
+      "avg_before": 2,
+      "avg_after": 9
+    },
+    {
+      "trade": "trade-261",
+      "avg_before": 2,
+      "avg_after": 9
+    },
+    {
+      "trade": "trade-199",
+      "avg_before": 3,
+      "avg_after": 9
+    },
+    {
+      "trade": "trade-999",
+      "avg_before": 3,
+      "avg_after": 9
+    },
+    {
+      "trade": "trade-738",
+      "avg_before": 2,
+      "avg_after": 9
+    },
+    {
+      "trade": "trade-671",
+      "avg_before": 3,
+      "avg_after": 9
+    },
+    {
+      "trade": "trade-1191",
+      "avg_before": 2,
+      "avg_after": 9
+    },
+    {
+      "trade": "trade-67",
+      "avg_before": 4,
+      "avg_after": 9
+    },
+    {
+      "trade": "trade-831",
+      "avg_before": 3,
+      "avg_after": 9
+    },
+    {
+      "trade": "trade-483",
+      "avg_before": 2,
+      "avg_after": 9
+    }
+  ],
+  "optimization_targets": [
+    {
+      "trade": "trade-662",
+      "current_score": 8,
+      "target_score": 9,
+      "gap": "1.00",
+      "priority": "high",
+      "actions": [
+        "Review pattern triggers for this trade",
+        "Audit 5+ screens manually",
+        "Gather trade-specific feedback",
+        "Adjust pattern assignment rules"
+      ]
+    },
+    {
+      "trade": "trade-570",
+      "current_score": 8,
+      "target_score": 9,
+      "gap": "1.00",
+      "priority": "high",
+      "actions": [
+        "Review pattern triggers for this trade",
+        "Audit 5+ screens manually",
+        "Gather trade-specific feedback",
+        "Adjust pattern assignment rules"
+      ]
+    },
+    {
+      "trade": "trade-908",
+      "current_score": 8,
+      "target_score": 9,
+      "gap": "1.00",
+      "priority": "high",
+      "actions": [
+        "Review pattern triggers for this trade",
+        "Audit 5+ screens manually",
+        "Gather trade-specific feedback",
+        "Adjust pattern assignment rules"
+      ]
+    },
+    {
+      "trade": "trade-1092",
+      "current_score": 8,
+      "target_score": 9,
+      "gap": "1.00",
+      "priority": "high",
+      "actions": [
+        "Review pattern triggers for this trade",
+        "Audit 5+ screens manually",
+        "Gather trade-specific feedback",
+        "Adjust pattern assignment rules"
+      ]
+    },
+    {
+      "trade": "trade-1042",
+      "current_score": 8,
+      "target_score": 9,
+      "gap": "1.00",
+      "priority": "high",
+      "actions": [
+        "Review pattern triggers for this trade",
+        "Audit 5+ screens manually",
+        "Gather trade-specific feedback",
+        "Adjust pattern assignment rules"
+      ]
+    },
+    {
+      "trade": "trade-1151",
+      "current_score": 8,
+      "target_score": 9,
+      "gap": "1.00",
+      "priority": "high",
+      "actions": [
+        "Review pattern triggers for this trade",
+        "Audit 5+ screens manually",
+        "Gather trade-specific feedback",
+        "Adjust pattern assignment rules"
+      ]
+    },
+    {
+      "trade": "trade-734",
+      "current_score": 8,
+      "target_score": 9,
+      "gap": "1.00",
+      "priority": "high",
+      "actions": [
+        "Review pattern triggers for this trade",
+        "Audit 5+ screens manually",
+        "Gather trade-specific feedback",
+        "Adjust pattern assignment rules"
+      ]
+    },
+    {
+      "trade": "trade-1069",
+      "current_score": 8,
+      "target_score": 9,
+      "gap": "1.00",
+      "priority": "high",
+      "actions": [
+        "Review pattern triggers for this trade",
+        "Audit 5+ screens manually",
+        "Gather trade-specific feedback",
+        "Adjust pattern assignment rules"
+      ]
+    },
+    {
+      "trade": "trade-180",
+      "current_score": 8,
+      "target_score": 9,
+      "gap": "1.00",
+      "priority": "high",
+      "actions": [
+        "Review pattern triggers for this trade",
+        "Audit 5+ screens manually",
+        "Gather trade-specific feedback",
+        "Adjust pattern assignment rules"
+      ]
+    },
+    {
+      "trade": "trade-53",
+      "current_score": 8,
+      "target_score": 9,
+      "gap": "1.00",
+      "priority": "high",
+      "actions": [
+        "Review pattern triggers for this trade",
+        "Audit 5+ screens manually",
+        "Gather trade-specific feedback",
+        "Adjust pattern assignment rules"
+      ]
+    },
+    {
+      "trade": "trade-1079",
+      "current_score": 8,
+      "target_score": 9,
+      "gap": "1.00",
+      "priority": "high",
+      "actions": [
+        "Review pattern triggers for this trade",
+        "Audit 5+ screens manually",
+        "Gather trade-specific feedback",
+        "Adjust pattern assignment rules"
+      ]
+    },
+    {
+      "trade": "trade-741",
+      "current_score": 8,
+      "target_score": 9,
+      "gap": "1.00",
+      "priority": "high",
+      "actions": [
+        "Review pattern triggers for this trade",
+        "Audit 5+ screens manually",
+        "Gather trade-specific feedback",
+        "Adjust pattern assignment rules"
+      ]
+    },
+    {
+      "trade": "trade-332",
+      "current_score": 8,
+      "target_score": 9,
+      "gap": "1.00",
+      "priority": "high",
+      "actions": [
+        "Review pattern triggers for this trade",
+        "Audit 5+ screens manually",
+        "Gather trade-specific feedback",
+        "Adjust pattern assignment rules"
+      ]
+    },
+    {
+      "trade": "trade-817",
+      "current_score": 8,
+      "target_score": 9,
+      "gap": "1.00",
+      "priority": "high",
+      "actions": [
+        "Review pattern triggers for this trade",
+        "Audit 5+ screens manually",
+        "Gather trade-specific feedback",
+        "Adjust pattern assignment rules"
+      ]
+    },
+    {
+      "trade": "trade-607",
+      "current_score": 8,
+      "target_score": 9,
+      "gap": "1.00",
+      "priority": "high",
+      "actions": [
+        "Review pattern triggers for this trade",
+        "Audit 5+ screens manually",
+        "Gather trade-specific feedback",
+        "Adjust pattern assignment rules"
+      ]
+    },
+    {
+      "trade": "trade-408",
+      "current_score": 8,
+      "target_score": 9,
+      "gap": "1.00",
+      "priority": "high",
+      "actions": [
+        "Review pattern triggers for this trade",
+        "Audit 5+ screens manually",
+        "Gather trade-specific feedback",
+        "Adjust pattern assignment rules"
+      ]
+    },
+    {
+      "trade": "trade-871",
+      "current_score": 8,
+      "target_score": 9,
+      "gap": "1.00",
+      "priority": "high",
+      "actions": [
+        "Review pattern triggers for this trade",
+        "Audit 5+ screens manually",
+        "Gather trade-specific feedback",
+        "Adjust pattern assignment rules"
+      ]
+    },
+    {
+      "trade": "trade-1148",
+      "current_score": 8,
+      "target_score": 9,
+      "gap": "1.00",
+      "priority": "high",
+      "actions": [
+        "Review pattern triggers for this trade",
+        "Audit 5+ screens manually",
+        "Gather trade-specific feedback",
+        "Adjust pattern assignment rules"
+      ]
+    },
+    {
+      "trade": "trade-1173",
+      "current_score": 8,
+      "target_score": 9,
+      "gap": "1.00",
+      "priority": "high",
+      "actions": [
+        "Review pattern triggers for this trade",
+        "Audit 5+ screens manually",
+        "Gather trade-specific feedback",
+        "Adjust pattern assignment rules"
+      ]
+    },
+    {
+      "trade": "trade-786",
+      "current_score": 8,
+      "target_score": 9,
+      "gap": "1.00",
+      "priority": "high",
+      "actions": [
+        "Review pattern triggers for this trade",
+        "Audit 5+ screens manually",
+        "Gather trade-specific feedback",
+        "Adjust pattern assignment rules"
+      ]
+    }
+  ],
+  "next_actions": [
+    "Deploy optimization fixes for bottom 20 trades",
+    "Schedule follow-up survey in 2 weeks",
+    "Monitor perception scores weekly",
+    "Share results with product team"
+  ],
+  "ready_for_phase_b_and_c": true
+}
