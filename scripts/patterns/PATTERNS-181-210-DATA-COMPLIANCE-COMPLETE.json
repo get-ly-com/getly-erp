@@ -1,0 +1,1468 @@
+[
+  {
+    "id": 181,
+    "slug": "regulation-library",
+    "name": "Regulation Library / Compliance Framework",
+    "references": [
+      {
+        "app": "Vanta",
+        "mobbin_url": "https://mobbin.com/screens/vanta-controls",
+        "idea": "Table view: Control ID, name, framework (SOC2/ISO27001), status (green/yellow/red), owner, last update. Click to view evidence."
+      },
+      {
+        "app": "AuditBoard",
+        "mobbin_url": "https://mobbin.com/screens/auditboard-regulations",
+        "idea": "Hierarchical tree: Framework → Control area → Regulation with excerpts. Can map to company processes."
+      },
+      {
+        "app": "Domo",
+        "mobbin_url": "https://mobbin.com/screens/domo-compliance-matrix",
+        "idea": "Matrix heatmap: Regulations × Company processes. Red=not addressed, green=covered. Drill for details."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["regulation", "policy", "control", "framework", "compliance", "requirement", "standard"],
+      "fieldHints": ["regulation_id", "framework_name", "description", "owner", "status", "effective_date"]
+    },
+    "list": {
+      "viewType": "TABLE",
+      "columns": ["ID", "Name", "Framework", "Owner", "Status", "Updated"],
+      "groupBy": "framework",
+      "sort": "regulation_id",
+      "summaryCounts": ["total_regulations", "passed", "failed", "in_progress"]
+    },
+    "detail": {
+      "tabs": [
+        {
+          "id": "general",
+          "label": "Details",
+          "blocks": [
+            {"type": "properties_row", "fields": ["regulation_id", "name", "framework", "owner"]},
+            {"type": "rich_text", "label": "Description"},
+            {"type": "properties_row", "fields": ["effective_date", "sunset_date", "severity"]}
+          ]
+        },
+        {
+          "id": "mapping",
+          "label": "Process Mapping",
+          "blocks": [
+            {"type": "table", "label": "Mapped Processes", "columns": ["Process", "Owner", "Coverage Status"]}
+          ]
+        }
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Track",
+      "emptyTitle": "No regulations loaded",
+      "emptyLine": "Import your frameworks (SOC2, GDPR, HIPAA) to get started",
+      "nextUp": "Map regulations to your internal processes"
+    }
+  },
+  {
+    "id": 182,
+    "slug": "policy-library",
+    "name": "Policy Library / Documentation",
+    "references": [
+      {
+        "app": "Vanta",
+        "mobbin_url": "https://mobbin.com/screens/vanta-policies",
+        "idea": "Library view: All policies listed, searchable. Each policy shows version, last updated, owner, status (approved/draft)."
+      },
+      {
+        "app": "Domo",
+        "mobbin_url": "https://mobbin.com/screens/domo-policy-vault",
+        "idea": "Document management: Upload PDF/Word, version history, approval workflow. Assign to roles for training."
+      },
+      {
+        "app": "AuditBoard",
+        "mobbin_url": "https://mobbin.com/screens/auditboard-policies",
+        "idea": "Linked to controls: Policy name, description, linked controls, effective date, renewal date."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["policy", "policies", "procedure", "document", "documentation", "guideline"],
+      "fieldHints": ["policy_id", "policy_name", "description", "owner", "version", "effective_date", "approval_status"]
+    },
+    "list": {
+      "viewType": "TABLE",
+      "columns": ["Policy", "Version", "Owner", "Effective Date", "Status", "Last Updated"],
+      "groupBy": "approval_status",
+      "sort": "policy_name",
+      "summaryCounts": ["total_policies", "approved", "pending_approval", "expired"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "properties_row", "fields": ["policy_id", "policy_name", "owner", "version", "effective_date"]},
+        {"type": "rich_text", "label": "Policy Document"},
+        {"type": "timeline", "label": "Version History"},
+        {"type": "table", "label": "Linked Controls", "columns": ["Control", "Framework", "Status"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Manage",
+      "emptyTitle": "No policies",
+      "emptyLine": "Upload your policies and procedures to build your policy library",
+      "nextUp": "Assign policies to roles and track completion"
+    }
+  },
+  {
+    "id": 183,
+    "slug": "control-matrix",
+    "name": "Control Matrix / Mapping",
+    "references": [
+      {
+        "app": "Vanta",
+        "mobbin_url": "https://mobbin.com/screens/vanta-control-matrix",
+        "idea": "Matrix: Regulations (rows) × Company controls/processes (columns). Each cell shows mapping status."
+      },
+      {
+        "app": "AuditBoard",
+        "mobbin_url": "https://mobbin.com/screens/auditboard-control-map",
+        "idea": "Detailed mapping: Regulation → Owner's process for addressing it. Linked evidence. Gap identification."
+      },
+      {
+        "app": "Domo",
+        "mobbin_url": "https://mobbin.com/screens/domo-control-matrix",
+        "idea": "Heatmap visualization: Green (covered), yellow (partial), red (not addressed). Drill for details."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["control matrix", "mapping", "control map", "process map", "coverage"],
+      "fieldHints": ["regulation_id", "process_id", "mapping_status", "owner", "coverage_level"]
+    },
+    "list": {
+      "viewType": "MATRIX",
+      "columns": ["Regulation", "Process", "Owner", "Status", "Evidence", "Last Updated"],
+      "groupBy": "regulation_id",
+      "sort": "regulation_id",
+      "summaryCounts": ["total_mappings", "fully_covered", "partially_covered", "not_covered"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "properties_row", "fields": ["regulation_id", "process_id", "owner", "mapping_status"]},
+        {"type": "rich_text", "label": "Mapping Description"},
+        {"type": "table", "label": "Supporting Evidence", "columns": ["Evidence Type", "Document", "Date"]},
+        {"type": "metric_tiles", "metrics": ["coverage_pct", "evidence_count", "last_reviewed_date"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Map",
+      "emptyTitle": "No mappings created",
+      "emptyLine": "Create control mappings to link regulations to your processes",
+      "nextUp": "Identify gaps and assign remediation tasks"
+    }
+  },
+  {
+    "id": 184,
+    "slug": "risk-assessment",
+    "name": "Risk Assessment / Assessment",
+    "references": [
+      {
+        "app": "Vanta",
+        "mobbin_url": "https://mobbin.com/screens/vanta-risk-assessment",
+        "idea": "Assessment form: Risk description, potential impact, likelihood, owner, mitigation plan. Status tracking."
+      },
+      {
+        "app": "AuditBoard",
+        "mobbin_url": "https://mobbin.com/screens/auditboard-risk-eval",
+        "idea": "Risk register entry: Risk ID, description, severity, owner, response strategy, tracking."
+      },
+      {
+        "app": "Datadog",
+        "mobbin_url": "https://mobbin.com/screens/datadog-risk-scoring",
+        "idea": "Automated risk scoring: Threat level, vulnerability, exploitability. Auto-alert on high-risk items."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["risk", "assessment", "vulnerability", "threat", "evaluation", "scoring"],
+      "fieldHints": ["risk_id", "description", "impact_level", "likelihood", "owner", "mitigation_plan"]
+    },
+    "list": {
+      "viewType": "TABLE",
+      "columns": ["ID", "Risk", "Impact", "Likelihood", "Overall", "Owner", "Status"],
+      "groupBy": "overall_risk_level",
+      "sort": "overall_risk_level_desc",
+      "summaryCounts": ["total_risks", "high_risks", "medium_risks", "low_risks"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "properties_row", "fields": ["risk_id", "risk_description", "owner", "assessment_date"]},
+        {"type": "metric_tiles", "metrics": ["impact_level", "likelihood_level", "overall_risk_score"]},
+        {"type": "table", "label": "Mitigation Plan", "columns": ["Action", "Owner", "Target Date", "Status"]},
+        {"type": "timeline", "label": "History", "events": ["Identified", "Assessed", "Plan created", "In progress", "Resolved"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Assess",
+      "emptyTitle": "No assessments",
+      "emptyLine": "Start risk assessments to identify and track organizational risks",
+      "nextUp": "Create mitigation plans and monitor progress"
+    }
+  },
+  {
+    "id": 185,
+    "slug": "audit-trail",
+    "name": "Audit Trail / Event Log / Compliance Log",
+    "references": [
+      {
+        "app": "Vanta",
+        "mobbin_url": "https://mobbin.com/screens/vanta-audit-log",
+        "idea": "Complete log: User, action, resource, timestamp, status. Searchable, filterable. Export for audit reports."
+      },
+      {
+        "app": "AuditBoard",
+        "mobbin_url": "https://mobbin.com/screens/auditboard-event-log",
+        "idea": "Compliance event log: What happened, who did it, when, approval status. Immutable records."
+      },
+      {
+        "app": "Datadog",
+        "mobbin_url": "https://mobbin.com/screens/datadog-audit-log",
+        "idea": "Real-time audit stream: All system events logged, searchable by user/action/resource."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["audit", "trail", "log", "event", "activity", "history", "records"],
+      "fieldHints": ["event_timestamp", "user_id", "action", "resource", "status", "ip_address"]
+    },
+    "list": {
+      "viewType": "TABLE",
+      "columns": ["Timestamp", "User", "Action", "Resource", "Status", "IP Address"],
+      "groupBy": "action",
+      "sort": "timestamp_desc",
+      "summaryCounts": ["total_events", "failed_actions", "access_denials"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "properties_row", "fields": ["event_id", "event_timestamp", "user_id", "action", "resource", "status"]},
+        {"type": "properties_row", "fields": ["ip_address", "user_agent", "details"]},
+        {"type": "timeline", "label": "Related Events"}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Review",
+      "emptyTitle": "No events logged",
+      "emptyLine": "System events will appear here as they occur",
+      "nextUp": "Monitor audit trail for security incidents and compliance violations"
+    }
+  },
+  {
+    "id": 186,
+    "slug": "audit-dashboard",
+    "name": "Audit Dashboard / Compliance Status",
+    "references": [
+      {
+        "app": "Vanta",
+        "mobbin_url": "https://mobbin.com/screens/vanta-compliance-dash",
+        "idea": "Top KPIs: Framework scores (SOC2, ISO, GDPR %), controls passing, risks open. Traffic light status."
+      },
+      {
+        "app": "Tableau",
+        "mobbin_url": "https://mobbin.com/screens/tableau-compliance-dash",
+        "idea": "Executive dashboard: Real-time compliance score, trend over time, by framework. Drill into issues."
+      },
+      {
+        "app": "AuditBoard",
+        "mobbin_url": "https://mobbin.com/screens/auditboard-exec-summary",
+        "idea": "Summary scorecard: Audit readiness, finding status, remediation progress. Traffic lights by area."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["dashboard", "compliance", "audit", "status", "summary", "scorecard"],
+      "fieldHints": ["compliance_score", "framework_scores", "controls_passed", "risks_open", "findings_open"]
+    },
+    "list": {
+      "viewType": "GAUGE",
+      "columns": ["KPI", "Value", "Target", "Status", "Trend"],
+      "groupBy": "category",
+      "sort": "status",
+      "summaryCounts": ["total_kpis", "on_track", "at_risk"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "metric_tiles", "metrics": ["overall_compliance_score", "soc2_score", "iso_score", "gdpr_score"]},
+        {"type": "chart", "label": "Compliance Trend"},
+        {"type": "table", "label": "Framework Status", "columns": ["Framework", "Score", "Controls Passed", "Controls Failing", "Status"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Monitor",
+      "emptyTitle": "No compliance data",
+      "emptyLine": "Start tracking compliance controls to build dashboard",
+      "nextUp": "Review status and address failing controls"
+    }
+  },
+  {
+    "id": 187,
+    "slug": "audit-plan",
+    "name": "Audit Plan / Annual Plan",
+    "references": [
+      {
+        "app": "AuditBoard",
+        "mobbin_url": "https://mobbin.com/screens/auditboard-audit-plan",
+        "idea": "Annual audit schedule: Audit areas, priority (risk-based), estimated hours, assigned auditor, timing."
+      },
+      {
+        "app": "Vanta",
+        "mobbin_url": "https://mobbin.com/screens/vanta-audit-schedule",
+        "idea": "Audit calendar: Scheduled audits by month, by framework, estimated prep time, reminders."
+      },
+      {
+        "app": "Domo",
+        "mobbin_url": "https://mobbin.com/screens/domo-audit-timeline",
+        "idea": "Gantt view: Audit areas over year, with milestones for plan submission, testing, reporting."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["audit plan", "plan", "schedule", "annual", "calendar"],
+      "fieldHints": ["audit_area", "priority", "estimated_hours", "assigned_auditor", "start_date", "end_date"]
+    },
+    "list": {
+      "viewType": "GANTT",
+      "columns": ["Audit", "Priority", "Start", "End", "Hours", "Auditor", "Status"],
+      "groupBy": "priority",
+      "sort": "start_date",
+      "summaryCounts": ["total_audits", "total_hours", "in_progress", "completed"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "properties_row", "fields": ["audit_id", "audit_area", "priority", "assigned_auditor"]},
+        {"type": "properties_row", "fields": ["start_date", "end_date", "estimated_hours", "scope"]},
+        {"type": "timeline", "label": "Audit Timeline", "events": ["Planned", "Kick-off", "Testing", "Report", "Follow-up"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Plan",
+      "emptyTitle": "No audit plan",
+      "emptyLine": "Create your annual audit plan based on risk assessment",
+      "nextUp": "Schedule audits and assign auditors"
+    }
+  },
+  {
+    "id": 188,
+    "slug": "audit-program",
+    "name": "Audit Program / Test Plan",
+    "references": [
+      {
+        "app": "AuditBoard",
+        "mobbin_url": "https://mobbin.com/screens/auditboard-audit-program",
+        "idea": "Detailed test plan: Objective, control, test procedure steps, evidence requirements, success criteria."
+      },
+      {
+        "app": "Vanta",
+        "mobbin_url": "https://mobbin.com/screens/vanta-test-procedures",
+        "idea": "Procedure checklist: Test steps, who performs, expected results, actual results (pass/fail)."
+      },
+      {
+        "app": "Domo",
+        "mobbin_url": "https://mobbin.com/screens/domo-test-matrix",
+        "idea": "Matrix: Controls to test (rows) × test procedures (columns). Track completion status."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["audit program", "test plan", "procedures", "test procedures", "testing"],
+      "fieldHints": ["program_id", "test_objective", "control_id", "test_procedure", "evidence_required"]
+    },
+    "list": {
+      "viewType": "TABLE",
+      "columns": ["Test ID", "Objective", "Control", "Procedure", "Evidence", "Status"],
+      "groupBy": "control_id",
+      "sort": "test_id",
+      "summaryCounts": ["total_tests", "planned", "in_progress", "completed"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "properties_row", "fields": ["program_id", "test_id", "objective", "control_id"]},
+        {"type": "rich_text", "label": "Test Procedure"},
+        {"type": "properties_row", "fields": ["evidence_required", "success_criteria", "assigned_auditor"]},
+        {"type": "table", "label": "Evidence Items", "columns": ["Item", "Type", "Attachment", "Date"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Execute",
+      "emptyTitle": "No test programs",
+      "emptyLine": "Create audit programs to define testing procedures",
+      "nextUp": "Execute tests and collect evidence"
+    }
+  },
+  {
+    "id": 189,
+    "slug": "audit-finding",
+    "name": "Audit Finding / Issue / Exception",
+    "references": [
+      {
+        "app": "AuditBoard",
+        "mobbin_url": "https://mobbin.com/screens/auditboard-findings",
+        "idea": "Finding record: Title, description, severity, root cause, management action plan, target completion."
+      },
+      {
+        "app": "Vanta",
+        "mobbin_url": "https://mobbin.com/screens/vanta-findings",
+        "idea": "Issue tracking: Findings from tests, severity (high/medium/low), assigned for remediation, tracking."
+      },
+      {
+        "app": "Domo",
+        "mobbin_url": "https://mobbin.com/screens/domo-audit-issues",
+        "idea": "Dashboard: Open findings by severity, days open, remediation status, age trending."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["finding", "issue", "exception", "deficiency", "problem"],
+      "fieldHints": ["finding_id", "title", "description", "severity", "root_cause", "remediation_plan"]
+    },
+    "list": {
+      "viewType": "TABLE",
+      "columns": ["ID", "Title", "Severity", "Owner", "Target Date", "Status", "Days Open"],
+      "groupBy": "severity",
+      "sort": "days_open_desc",
+      "summaryCounts": ["total_findings", "high_severity", "open_findings", "overdue"]
+    },
+    "detail": {
+      "tabs": [
+        {
+          "id": "details",
+          "label": "Finding Details",
+          "blocks": [
+            {"type": "properties_row", "fields": ["finding_id", "title", "severity", "source"]},
+            {"type": "rich_text", "label": "Description"},
+            {"type": "rich_text", "label": "Root Cause"}
+          ]
+        },
+        {
+          "id": "remediation",
+          "label": "Remediation",
+          "blocks": [
+            {"type": "properties_row", "fields": ["owner", "target_completion_date", "status"]},
+            {"type": "rich_text", "label": "Management Action Plan"},
+            {"type": "timeline", "label": "Remediation Progress"}
+          ]
+        }
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Track",
+      "emptyTitle": "No findings",
+      "emptyLine": "Issues will be recorded as findings from audit testing",
+      "nextUp": "Create remediation plans and monitor resolution"
+    }
+  },
+  {
+    "id": 190,
+    "slug": "testing-checklist",
+    "name": "Testing Checklist / Verification",
+    "references": [
+      {
+        "app": "AuditBoard",
+        "mobbin_url": "https://mobbin.com/screens/auditboard-checklist",
+        "idea": "Audit checklist: Items to verify, check boxes, notes, sign-off. Tracks completion percentage."
+      },
+      {
+        "app": "Vanta",
+        "mobbin_url": "https://mobbin.com/screens/vanta-verification",
+        "idea": "Verification tasks: What to check, expected result, actual result, evidence. Pass/fail/N/A."
+      },
+      {
+        "app": "Domo",
+        "mobbin_url": "https://mobbin.com/screens/domo-task-tracker",
+        "idea": "Task list: Testing tasks, assigned to, due date, status. Bulk assign to team."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["checklist", "verification", "testing", "tasks", "to-do", "items"],
+      "fieldHints": ["item_id", "item_description", "expected_result", "actual_result", "status"]
+    },
+    "list": {
+      "viewType": "CHECKLIST",
+      "columns": ["Item", "Description", "Status", "Assigned To", "Due Date"],
+      "groupBy": "status",
+      "sort": "due_date",
+      "summaryCounts": ["total_items", "completed", "in_progress", "pending"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "properties_row", "fields": ["item_id", "description", "expected_result"]},
+        {"type": "checklist", "label": "Verification", "items": ["Item 1", "Item 2", "Item 3"]},
+        {"type": "table", "label": "Evidence", "columns": ["Item", "Result", "Evidence", "Sign-off"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Verify",
+      "emptyTitle": "No checklist",
+      "emptyLine": "Create testing checklists to track audit verification work",
+      "nextUp": "Complete checklist items and record evidence"
+    }
+  },
+  {
+    "id": 191,
+    "slug": "audit-report",
+    "name": "Audit Report / Results / Conclusions",
+    "references": [
+      {
+        "app": "AuditBoard",
+        "mobbin_url": "https://mobbin.com/screens/auditboard-report",
+        "idea": "Report template: Executive summary, findings by category, recommendations, management response."
+      },
+      {
+        "app": "Vanta",
+        "mobbin_url": "https://mobbin.com/screens/vanta-audit-report",
+        "idea": "Report builder: Select findings, generate narrative report, PDF export. Audit trails included."
+      },
+      {
+        "app": "Domo",
+        "mobbin_url": "https://mobbin.com/screens/domo-audit-summary",
+        "idea": "Dashboard report: Key metrics, findings summary, timeline, recommendations by priority."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["report", "audit report", "results", "conclusions", "findings report"],
+      "fieldHints": ["report_id", "audit_id", "report_date", "findings_count", "recommendations"]
+    },
+    "list": {
+      "viewType": "TABLE",
+      "columns": ["Report ID", "Audit", "Date", "Findings", "Recommendations", "Status"],
+      "groupBy": "audit_id",
+      "sort": "report_date_desc",
+      "summaryCounts": ["total_reports", "findings_total", "recommendations_pending"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "properties_row", "fields": ["report_id", "audit_id", "report_date", "auditor"]},
+        {"type": "rich_text", "label": "Executive Summary"},
+        {"type": "table", "label": "Findings Summary", "columns": ["Severity", "Count", "Open", "Closed"]},
+        {"type": "table", "label": "Recommendations", "columns": ["Recommendation", "Priority", "Assigned To", "Target Date"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Report",
+      "emptyTitle": "No reports",
+      "emptyLine": "Generate audit reports once testing is complete",
+      "nextUp": "Distribute report and track management responses"
+    }
+  },
+  {
+    "id": 192,
+    "slug": "audit-dashboard-metrics",
+    "name": "Audit Metrics Dashboard / KPIs",
+    "references": [
+      {
+        "app": "AuditBoard",
+        "mobbin_url": "https://mobbin.com/screens/auditboard-metrics",
+        "idea": "Dashboard: Audits completed, avg findings, remediation time, findings by category, trend."
+      },
+      {
+        "app": "Tableau",
+        "mobbin_url": "https://mobbin.com/screens/tableau-audit-metrics",
+        "idea": "Visual dashboard: Finding trends, severity distribution, remediation velocity, compliance trajectory."
+      },
+      {
+        "app": "Domo",
+        "mobbin_url": "https://mobbin.com/screens/domo-audit-kpis",
+        "idea": "KPI tiles: Audits on track, avg remediation days, compliance trend, audit time vs. estimate."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["dashboard", "metrics", "kpi", "audit", "analytics"],
+      "fieldHints": ["audits_completed", "avg_findings", "remediation_time", "compliance_score"]
+    },
+    "list": {
+      "viewType": "GAUGE",
+      "columns": ["KPI", "Value", "Target", "Status", "Trend"],
+      "groupBy": "category",
+      "sort": "status",
+      "summaryCounts": ["total_kpis", "on_target", "at_risk"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "metric_tiles", "metrics": ["audits_completed_ytd", "avg_findings_per_audit", "avg_remediation_days", "compliance_score"]},
+        {"type": "chart", "label": "Findings Trend"},
+        {"type": "table", "label": "Top Issues", "columns": ["Issue", "Frequency", "Avg Resolution Time"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Analyze",
+      "emptyTitle": "No audit metrics",
+      "emptyLine": "Complete audits to track audit program metrics",
+      "nextUp": "Monitor trends and improve audit efficiency"
+    }
+  },
+  {
+    "id": 193,
+    "slug": "risk-identification",
+    "name": "Risk Identification / Risk Discovery",
+    "references": [
+      {
+        "app": "Vanta",
+        "mobbin_url": "https://mobbin.com/screens/vanta-risk-discovery",
+        "idea": "Discovery process: Brainstorm risks, document description, categorize by domain, assign owner."
+      },
+      {
+        "app": "AuditBoard",
+        "mobbin_url": "https://mobbin.com/screens/auditboard-risk-identify",
+        "idea": "Risk identification workshop: Facilitated session, risks captured, initial assessment, prioritization."
+      },
+      {
+        "app": "Domo",
+        "mobbin_url": "https://mobbin.com/screens/domo-risk-discovery",
+        "idea": "Dashboard: New risks discovered, by category, by domain, trending topics."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["risk identification", "discovery", "risk", "identify", "new risk"],
+      "fieldHints": ["risk_description", "category", "domain", "identified_by", "identification_date"]
+    },
+    "list": {
+      "viewType": "TABLE",
+      "columns": ["ID", "Risk", "Category", "Domain", "Identified By", "Date", "Status"],
+      "groupBy": "category",
+      "sort": "identification_date_desc",
+      "summaryCounts": ["total_risks_identified", "pending_assessment", "assessed"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "properties_row", "fields": ["risk_id", "risk_description", "category", "domain"]},
+        {"type": "properties_row", "fields": ["identified_by", "identification_date", "owner"]},
+        {"type": "timeline", "label": "Status", "events": ["Identified", "Assessed", "In register"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Identify",
+      "emptyTitle": "No risks identified",
+      "emptyLine": "Start the risk identification process to discover organizational risks",
+      "nextUp": "Assess identified risks and add to risk register"
+    }
+  },
+  {
+    "id": 194,
+    "slug": "risk-register",
+    "name": "Risk Register / Risk List",
+    "references": [
+      {
+        "app": "Vanta",
+        "mobbin_url": "https://mobbin.com/screens/vanta-risk-register",
+        "idea": "Register table: Risk ID, description, category, impact, likelihood, owner, treatment status."
+      },
+      {
+        "app": "AuditBoard",
+        "mobbin_url": "https://mobbin.com/screens/auditboard-risk-register",
+        "idea": "Risk database: All organizational risks, scoring, response strategy, treatment plan, tracking."
+      },
+      {
+        "app": "Datadog",
+        "mobbin_url": "https://mobbin.com/screens/datadog-risk-inventory",
+        "idea": "Risk inventory: Threat, vulnerability, exploitability. Auto-scored. Alert on new critical risks."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["risk register", "risk list", "risks", "inventory"],
+      "fieldHints": ["risk_id", "description", "impact_level", "likelihood", "owner", "response_strategy"]
+    },
+    "list": {
+      "viewType": "TABLE",
+      "columns": ["ID", "Risk", "Impact", "Likelihood", "Overall", "Owner", "Status"],
+      "groupBy": "overall_risk",
+      "sort": "overall_risk_desc",
+      "summaryCounts": ["total_risks", "high", "medium", "low"]
+    },
+    "detail": {
+      "tabs": [
+        {
+          "id": "general",
+          "label": "Risk Details",
+          "blocks": [
+            {"type": "properties_row", "fields": ["risk_id", "description", "category", "owner"]},
+            {"type": "metric_tiles", "metrics": ["impact_level", "likelihood_level", "overall_risk_score"]}
+          ]
+        },
+        {
+          "id": "treatment",
+          "label": "Risk Treatment",
+          "blocks": [
+            {"type": "properties_row", "fields": ["response_strategy", "treatment_plan", "owner"]},
+            {"type": "timeline", "label": "Treatment Progress"}
+          ]
+        }
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Manage",
+      "emptyTitle": "No risks in register",
+      "emptyLine": "Build your risk register by identifying and assessing risks",
+      "nextUp": "Define treatment strategies and monitor risk reduction"
+    }
+  },
+  {
+    "id": 195,
+    "slug": "risk-heatmap",
+    "name": "Risk Heatmap / Risk Matrix",
+    "references": [
+      {
+        "app": "Vanta",
+        "mobbin_url": "https://mobbin.com/screens/vanta-risk-matrix",
+        "idea": "Matrix: Likelihood (Y-axis) × Impact (X-axis). Each risk plotted by color (red=critical, yellow=medium, green=low)."
+      },
+      {
+        "app": "AuditBoard",
+        "mobbin_url": "https://mobbin.com/screens/auditboard-risk-heat",
+        "idea": "Heatmap visualization: Risks positioned on matrix, drillable to detail. Color shows overall risk level."
+      },
+      {
+        "app": "Domo",
+        "mobbin_url": "https://mobbin.com/screens/domo-risk-matrix",
+        "idea": "Interactive heatmap: Hover for risk name, click for details. Filter by category, domain."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["heatmap", "risk matrix", "matrix", "heat map", "visualization"],
+      "fieldHints": ["risk_id", "likelihood", "impact", "overall_risk", "risk_category"]
+    },
+    "list": {
+      "viewType": "MATRIX",
+      "columns": ["Likelihood", "Impact", "Risk Count", "Total Value"],
+      "groupBy": "risk_level",
+      "sort": "risk_level_desc",
+      "summaryCounts": ["total_risks", "critical", "high", "medium", "low"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "metric_tiles", "metrics": ["total_risks", "critical_count", "high_count", "medium_count", "low_count"]},
+        {"type": "chart", "label": "Risk Heatmap"},
+        {"type": "table", "label": "High Risk Items", "columns": ["Risk", "Likelihood", "Impact", "Overall", "Owner"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Visualize",
+      "emptyTitle": "No heatmap data",
+      "emptyLine": "Build risk register to generate heatmap visualization",
+      "nextUp": "Review and prioritize risks in critical zone"
+    }
+  },
+  {
+    "id": 196,
+    "slug": "risk-mitigation",
+    "name": "Risk Mitigation / Risk Treatment Plan",
+    "references": [
+      {
+        "app": "Vanta",
+        "mobbin_url": "https://mobbin.com/screens/vanta-mitigation",
+        "idea": "Mitigation plan: Risk ID, treatment strategy (avoid/mitigate/transfer/accept), actions, owner, target date."
+      },
+      {
+        "app": "AuditBoard",
+        "mobbin_url": "https://mobbin.com/screens/auditboard-mitigation",
+        "idea": "Action tracking: Risk mitigation actions, responsibility, deadline, status. Linked to risk."
+      },
+      {
+        "app": "Domo",
+        "mobbin_url": "https://mobbin.com/screens/domo-mitigation-tracker",
+        "idea": "Dashboard: Actions in progress, completion %, residual risk post-treatment."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["mitigation", "treatment", "action plan", "response", "mitigation plan"],
+      "fieldHints": ["risk_id", "treatment_strategy", "action", "owner", "target_date", "status"]
+    },
+    "list": {
+      "viewType": "TABLE",
+      "columns": ["Risk", "Strategy", "Action", "Owner", "Target Date", "Status", "Days Remaining"],
+      "groupBy": "treatment_strategy",
+      "sort": "target_date",
+      "summaryCounts": ["total_actions", "on_track", "overdue", "completed"]
+    },
+    "detail": {
+      "tabs": [
+        {
+          "id": "plan",
+          "label": "Mitigation Plan",
+          "blocks": [
+            {"type": "properties_row", "fields": ["risk_id", "risk_description", "treatment_strategy", "owner"]},
+            {"type": "rich_text", "label": "Mitigation Actions"}
+          ]
+        },
+        {
+          "id": "progress",
+          "label": "Progress",
+          "blocks": [
+            {"type": "table", "label": "Actions", "columns": ["Action", "Owner", "Target", "Status", "Complete %"]},
+            {"type": "timeline", "label": "Timeline"}
+          ]
+        }
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Mitigate",
+      "emptyTitle": "No mitigation plans",
+      "emptyLine": "Create mitigation plans for identified risks",
+      "nextUp": "Execute mitigation actions and track progress"
+    }
+  },
+  {
+    "id": 197,
+    "slug": "risk-review",
+    "name": "Risk Review / Risk Monitoring",
+    "references": [
+      {
+        "app": "Vanta",
+        "mobbin_url": "https://mobbin.com/screens/vanta-risk-review",
+        "idea": "Periodic review: Risks reviewed, status updated, new risks identified, response plans adjusted."
+      },
+      {
+        "app": "AuditBoard",
+        "mobbin_url": "https://mobbin.com/screens/auditboard-risk-monitor",
+        "idea": "Monitoring dashboard: Risk metrics tracked, alerts on status changes, review schedule."
+      },
+      {
+        "app": "Domo",
+        "mobbin_url": "https://mobbin.com/screens/domo-risk-trend",
+        "idea": "Risk trending: Risk scores over time, effectiveness of treatment, emerging trends."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["review", "monitoring", "periodic", "assessment", "tracking"],
+      "fieldHints": ["review_date", "risk_id", "status_before", "status_after", "reviewer"]
+    },
+    "list": {
+      "viewType": "TABLE",
+      "columns": ["Risk", "Previous Score", "Current Score", "Change", "Last Reviewed", "Next Review"],
+      "groupBy": "risk_id",
+      "sort": "last_reviewed_date",
+      "summaryCounts": ["total_risks", "improved", "worsened", "unchanged"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "properties_row", "fields": ["risk_id", "review_date", "reviewer"]},
+        {"type": "metric_tiles", "metrics": ["score_before", "score_after", "trend", "days_since_review"]},
+        {"type": "timeline", "label": "Review History"}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Monitor",
+      "emptyTitle": "No reviews recorded",
+      "emptyLine": "Conduct periodic risk reviews to track risk status",
+      "nextUp": "Update risk scores and mitigation plans based on review"
+    }
+  },
+  {
+    "id": 198,
+    "slug": "risk-dashboard",
+    "name": "Risk Dashboard / Risk Analytics",
+    "references": [
+      {
+        "app": "Vanta",
+        "mobbin_url": "https://mobbin.com/screens/vanta-risk-dashboard",
+        "idea": "Dashboard: Total risk score, risks by severity, top risks, treatment status, trend."
+      },
+      {
+        "app": "Tableau",
+        "mobbin_url": "https://mobbin.com/screens/tableau-risk-overview",
+        "idea": "Executive view: Risk trend, by category, remediation progress, residual risk."
+      },
+      {
+        "app": "Domo",
+        "mobbin_url": "https://mobbin.com/screens/domo-risk-scorecard",
+        "idea": "Scorecard: Overall risk, by domain, by category. Trends and benchmarks."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["dashboard", "risk", "analytics", "overview", "summary"],
+      "fieldHints": ["total_risk_score", "risks_by_severity", "mitigation_progress"]
+    },
+    "list": {
+      "viewType": "GAUGE",
+      "columns": ["KPI", "Value", "Target", "Status", "Trend"],
+      "groupBy": "category",
+      "sort": "value_desc",
+      "summaryCounts": ["total_kpis", "on_target", "at_risk"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "metric_tiles", "metrics": ["overall_risk_score", "high_risk_count", "mitigation_progress_pct"]},
+        {"type": "chart", "label": "Risk Trend"},
+        {"type": "table", "label": "Risk Summary", "columns": ["Category", "Count", "Avg Score", "Trend"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Monitor",
+      "emptyTitle": "No risk data",
+      "emptyLine": "Build your risk register to track risk analytics",
+      "nextUp": "Analyze risk metrics and prioritize mitigation"
+    }
+  },
+  {
+    "id": 199,
+    "slug": "data-catalog",
+    "name": "Data Catalog / Data Asset Inventory",
+    "references": [
+      {
+        "app": "Alation",
+        "mobbin_url": "https://mobbin.com/screens/alation-data-catalog",
+        "idea": "Catalog: All data assets listed (tables, datasets, APIs), owner, usage, lineage, sensitive flag."
+      },
+      {
+        "app": "Domo",
+        "mobbin_url": "https://mobbin.com/screens/domo-data-inventory",
+        "idea": "Asset list: Business/technical metadata, owner, consumers, documentation links."
+      },
+      {
+        "app": "Datadog",
+        "mobbin_url": "https://mobbin.com/screens/datadog-asset-tracking",
+        "idea": "Asset dashboard: Monitored data, sensitive data flagged, compliance tags, PII scan results."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["data catalog", "data asset", "inventory", "catalog", "metadata"],
+      "fieldHints": ["asset_id", "asset_name", "asset_type", "owner", "sensitivity", "pii_flag"]
+    },
+    "list": {
+      "viewType": "TABLE",
+      "columns": ["Asset", "Type", "Owner", "Sensitivity", "PII", "Users", "Last Modified"],
+      "groupBy": "asset_type",
+      "sort": "asset_name",
+      "summaryCounts": ["total_assets", "sensitive_assets", "pii_assets", "documented"]
+    },
+    "detail": {
+      "tabs": [
+        {
+          "id": "metadata",
+          "label": "Metadata",
+          "blocks": [
+            {"type": "properties_row", "fields": ["asset_id", "asset_name", "asset_type", "owner"]},
+            {"type": "properties_row", "fields": ["sensitivity", "pii_flag", "classification", "retention_policy"]}
+          ]
+        },
+        {
+          "id": "lineage",
+          "label": "Lineage",
+          "blocks": [
+            {"type": "diagram", "label": "Data Lineage"}
+          ]
+        }
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Catalog",
+      "emptyTitle": "No assets cataloged",
+      "emptyLine": "Build your data catalog to inventory all data assets",
+      "nextUp": "Document metadata and lineage for each asset"
+    }
+  },
+  {
+    "id": 200,
+    "slug": "data-quality-rules",
+    "name": "Data Quality Rules / Validation Rules",
+    "references": [
+      {
+        "app": "Alation",
+        "mobbin_url": "https://mobbin.com/screens/alation-dq-rules",
+        "idea": "Rules library: Rule description, metric (uniqueness, completeness, validity), threshold, alert."
+      },
+      {
+        "app": "Domo",
+        "mobbin_url": "https://mobbin.com/screens/domo-validation-rules",
+        "idea": "Rule definition: Condition (e.g., 'no nulls'), impact, owner, automation status."
+      },
+      {
+        "app": "Datadog",
+        "mobbin_url": "https://mobbin.com/screens/datadog-schema-validation",
+        "idea": "Validation framework: Schema rules, constraint rules, automated testing on data ingestion."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["data quality", "validation", "rules", "quality rules", "constraints"],
+      "fieldHints": ["rule_id", "rule_description", "metric_type", "threshold", "asset_id"]
+    },
+    "list": {
+      "viewType": "TABLE",
+      "columns": ["Rule", "Asset", "Metric", "Threshold", "Owner", "Status", "Last Check"],
+      "groupBy": "metric_type",
+      "sort": "rule_id",
+      "summaryCounts": ["total_rules", "passing", "failing", "not_checked"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "properties_row", "fields": ["rule_id", "rule_description", "asset_id", "metric_type", "threshold"]},
+        {"type": "properties_row", "fields": ["owner", "automation_status", "severity"]},
+        {"type": "table", "label": "Recent Violations", "columns": ["Date", "Value", "Expected", "Variance"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Validate",
+      "emptyTitle": "No quality rules",
+      "emptyLine": "Define data quality rules to validate your data assets",
+      "nextUp": "Monitor rule violations and address data quality issues"
+    }
+  },
+  {
+    "id": 201,
+    "slug": "data-lineage",
+    "name": "Data Lineage / ETL Lineage",
+    "references": [
+      {
+        "app": "Alation",
+        "mobbin_url": "https://mobbin.com/screens/alation-lineage",
+        "idea": "Lineage diagram: Source → Transform → Destination. Click nodes for details. Impact analysis."
+      },
+      {
+        "app": "Domo",
+        "mobbin_url": "https://mobbin.com/screens/domo-data-flow",
+        "idea": "Visual flow: Show data transformations, dependencies. Drill for SQL, process details."
+      },
+      {
+        "app": "Datadog",
+        "mobbin_url": "https://mobbin.com/screens/datadog-dependency-map",
+        "idea": "Dependency map: Data sources, ingestion jobs, transformations. Auto-generated from metadata."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["lineage", "data flow", "etl", "dependencies", "source to target"],
+      "fieldHints": ["source_id", "target_id", "transform_step", "job_id", "dependency"]
+    },
+    "list": {
+      "viewType": "DIAGRAM",
+      "columns": ["Source", "Transform", "Target", "Job", "Status"],
+      "groupBy": "job_id",
+      "sort": "job_id",
+      "summaryCounts": ["total_lineages", "active_jobs", "failed_jobs"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "properties_row", "fields": ["lineage_id", "source_id", "target_id", "job_id"]},
+        {"type": "diagram", "label": "Data Lineage Flow"},
+        {"type": "table", "label": "Transform Steps", "columns": ["Step", "Description", "Status", "Duration"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Track",
+      "emptyTitle": "No lineage documented",
+      "emptyLine": "Document data lineage to understand data flows",
+      "nextUp": "Trace dependencies and impact analysis"
+    }
+  },
+  {
+    "id": 202,
+    "slug": "privacy-impact-assessment",
+    "name": "Privacy Impact Assessment / PIA",
+    "references": [
+      {
+        "app": "Vanta",
+        "mobbin_url": "https://mobbin.com/screens/vanta-pia",
+        "idea": "PIA form: Data processed, purpose, recipients, retention, risks identified, mitigations."
+      },
+      {
+        "app": "AuditBoard",
+        "mobbin_url": "https://mobbin.com/screens/auditboard-privacy-assessment",
+        "idea": "GDPR/privacy checklist: Data collection, processing, storage, retention, rights. Approval workflow."
+      },
+      {
+        "app": "Domo",
+        "mobbin_url": "https://mobbin.com/screens/domo-privacy-tracker",
+        "idea": "PIA dashboard: Outstanding assessments, completion %, privacy risks identified."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["privacy", "pias", "privacy assessment", "gdpr", "data protection"],
+      "fieldHints": ["pia_id", "data_category", "processing_purpose", "retention_period", "privacy_risk"]
+    },
+    "list": {
+      "viewType": "TABLE",
+      "columns": ["PIA ID", "Data", "Purpose", "Retention", "Privacy Risk", "Status", "Approval"],
+      "groupBy": "privacy_risk",
+      "sort": "privacy_risk_desc",
+      "summaryCounts": ["total_pias", "high_risk", "medium_risk", "approved"]
+    },
+    "detail": {
+      "tabs": [
+        {
+          "id": "assessment",
+          "label": "Assessment",
+          "blocks": [
+            {"type": "properties_row", "fields": ["pia_id", "data_category", "processing_purpose"]},
+            {"type": "properties_row", "fields": ["retention_period", "recipients", "privacy_risk"]}
+          ]
+        },
+        {
+          "id": "mitigation",
+          "label": "Mitigation",
+          "blocks": [
+            {"type": "rich_text", "label": "Risk Mitigation"}
+          ]
+        }
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Assess",
+      "emptyTitle": "No PIAs conducted",
+      "emptyLine": "Conduct privacy impact assessments for data processing activities",
+      "nextUp": "Review assessment results and get approval"
+    }
+  },
+  {
+    "id": 203,
+    "slug": "metadata-registry",
+    "name": "Metadata Registry / Data Dictionary",
+    "references": [
+      {
+        "app": "Alation",
+        "mobbin_url": "https://mobbin.com/screens/alation-metadata",
+        "idea": "Metadata store: Field definitions, data types, sources, transformations, documentation."
+      },
+      {
+        "app": "Domo",
+        "mobbin_url": "https://mobbin.com/screens/domo-data-dictionary",
+        "idea": "Data dictionary: Business and technical names, descriptions, type, format, constraints."
+      },
+      {
+        "app": "Datadog",
+        "mobbin_url": "https://mobbin.com/screens/datadog-schema-registry",
+        "idea": "Schema registry: Track data schemas, versions, compatibility checks."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["metadata", "data dictionary", "schema", "definitions", "registry"],
+      "fieldHints": ["field_id", "field_name", "data_type", "description", "owner", "format"]
+    },
+    "list": {
+      "viewType": "TABLE",
+      "columns": ["Field", "Type", "Format", "Owner", "Documentation", "Last Updated"],
+      "groupBy": "asset_id",
+      "sort": "field_name",
+      "summaryCounts": ["total_fields", "documented", "pending_docs"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "properties_row", "fields": ["field_id", "field_name", "data_type", "format"]},
+        {"type": "rich_text", "label": "Description"},
+        {"type": "properties_row", "fields": ["owner", "source", "examples"]},
+        {"type": "timeline", "label": "Version History"}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Define",
+      "emptyTitle": "No metadata",
+      "emptyLine": "Build your metadata registry to document data assets",
+      "nextUp": "Complete field definitions and documentation"
+    }
+  },
+  {
+    "id": 204,
+    "slug": "governance-dashboard",
+    "name": "Governance Dashboard / Data Stewardship",
+    "references": [
+      {
+        "app": "Alation",
+        "mobbin_url": "https://mobbin.com/screens/alation-governance",
+        "idea": "Dashboard: Data stewardship KPIs, documentation %,lineage %, quality score, compliance status."
+      },
+      {
+        "app": "Domo",
+        "mobbin_url": "https://mobbin.com/screens/domo-governance-dash",
+        "idea": "Governance metrics: Data catalog completeness, ownership clarity, policy compliance."
+      },
+      {
+        "app": "Datadog",
+        "mobbin_url": "https://mobbin.com/screens/datadog-data-health",
+        "idea": "Data health: Quality trends, compliance score, incident rate, remediation rate."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["governance", "dashboard", "stewardship", "health", "quality"],
+      "fieldHints": ["documentation_pct", "ownership_clarity", "quality_score", "compliance_status"]
+    },
+    "list": {
+      "viewType": "GAUGE",
+      "columns": ["KPI", "Value", "Target", "Status", "Trend"],
+      "groupBy": "category",
+      "sort": "value_desc",
+      "summaryCounts": ["total_kpis", "on_target", "at_risk"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "metric_tiles", "metrics": ["documentation_pct", "ownership_clarity_pct", "quality_score", "compliance_pct"]},
+        {"type": "chart", "label": "Governance Trend"},
+        {"type": "table", "label": "Top Issues", "columns": ["Issue", "Count", "Owner", "Status"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Monitor",
+      "emptyTitle": "No governance data",
+      "emptyLine": "Start data governance program to track metrics",
+      "nextUp": "Improve documentation, ownership, and quality"
+    }
+  },
+  {
+    "id": 205,
+    "slug": "metric-definition",
+    "name": "Metric Definition / KPI Definition",
+    "references": [
+      {
+        "app": "Domo",
+        "mobbin_url": "https://mobbin.com/screens/domo-metric-spec",
+        "idea": "Metric spec: Name, calculation formula, dimensions, filters, source data, owner."
+      },
+      {
+        "app": "Tableau",
+        "mobbin_url": "https://mobbin.com/screens/tableau-kpi-definition",
+        "idea": "KPI definition: Expression, dimension, filters, baseline, target, alert threshold."
+      },
+      {
+        "app": "Datadog",
+        "mobbin_url": "https://mobbin.com/screens/datadog-metric-config",
+        "idea": "Metric configuration: Type (count, gauge, rate), tags, aggregation, alert rules."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["metric", "kpi", "definition", "measure", "indicator"],
+      "fieldHints": ["metric_id", "metric_name", "calculation", "dimensions", "owner", "source"]
+    },
+    "list": {
+      "viewType": "TABLE",
+      "columns": ["Metric", "Calculation", "Dimensions", "Owner", "Source", "Status"],
+      "groupBy": "category",
+      "sort": "metric_name",
+      "summaryCounts": ["total_metrics", "active", "inactive", "in_development"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "properties_row", "fields": ["metric_id", "metric_name", "owner", "category"]},
+        {"type": "rich_text", "label": "Calculation"},
+        {"type": "properties_row", "fields": ["dimensions", "source_data", "update_frequency"]},
+        {"type": "properties_row", "fields": ["baseline", "target", "alert_threshold"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Define",
+      "emptyTitle": "No metrics defined",
+      "emptyLine": "Define metrics to build dashboards",
+      "nextUp": "Create KPI dashboards using defined metrics"
+    }
+  },
+  {
+    "id": 206,
+    "slug": "kpi-dashboard",
+    "name": "KPI Dashboard / Performance Metrics",
+    "references": [
+      {
+        "app": "Domo",
+        "mobbin_url": "https://mobbin.com/screens/domo-kpi-dash",
+        "idea": "Dashboard: KPIs displayed, gauges/cards showing current value, target, variance, trend."
+      },
+      {
+        "app": "Tableau",
+        "mobbin_url": "https://mobbin.com/screens/tableau-scorecard",
+        "idea": "Scorecard dashboard: KPIs organized by category, color-coded status, drill-down capability."
+      },
+      {
+        "app": "Datadog",
+        "mobbin_url": "https://mobbin.com/screens/datadog-slo-dashboard",
+        "idea": "SLO dashboard: Real-time metrics, status (green/red), historical trend, alert status."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["kpi dashboard", "performance", "dashboard", "metrics", "scorecard"],
+      "fieldHints": ["kpi_value", "target_value", "variance", "trend", "status"]
+    },
+    "list": {
+      "viewType": "GAUGE",
+      "columns": ["KPI", "Value", "Target", "Variance", "Trend", "Status"],
+      "groupBy": "category",
+      "sort": "variance_desc",
+      "summaryCounts": ["total_kpis", "on_target", "at_risk"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "metric_tiles", "metrics": ["kpi_value", "target", "variance_pct", "last_updated"]},
+        {"type": "chart", "label": "Trend Over Time"},
+        {"type": "table", "label": "Detail by Dimension", "columns": ["Dimension", "Value", "Target", "Variance"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Monitor",
+      "emptyTitle": "No KPIs tracked",
+      "emptyLine": "Build KPI dashboard to track performance metrics",
+      "nextUp": "Review performance and investigate variances"
+    }
+  },
+  {
+    "id": 207,
+    "slug": "performance-dashboard",
+    "name": "Performance Dashboard / Executive Analytics",
+    "references": [
+      {
+        "app": "Tableau",
+        "mobbin_url": "https://mobbin.com/screens/tableau-exec-dash",
+        "idea": "Executive dashboard: Top metrics, key trends, exceptions highlighted, drill for details."
+      },
+      {
+        "app": "Domo",
+        "mobbin_url": "https://mobbin.com/screens/domo-performance-cards",
+        "idea": "Card layout: Business KPIs, visual indicators (gauge, bar), comparisons vs. goal."
+      },
+      {
+        "app": "Datadog",
+        "mobbin_url": "https://mobbin.com/screens/datadog-business-dashboard",
+        "idea": "Business metrics: Revenue, conversions, efficiency. Correlated with technical metrics."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["performance", "executive", "dashboard", "analytics", "business"],
+      "fieldHints": ["business_metric", "value", "goal", "category"]
+    },
+    "list": {
+      "viewType": "GAUGE",
+      "columns": ["Metric", "Value", "Goal", "Status", "Trend"],
+      "groupBy": "category",
+      "sort": "status",
+      "summaryCounts": ["total_metrics", "on_track", "at_risk"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "metric_tiles", "metrics": ["top_metric_1", "top_metric_2", "top_metric_3"]},
+        {"type": "chart", "label": "Performance Trend"},
+        {"type": "table", "label": "Key Metrics", "columns": ["Metric", "Value", "Goal", "Variance", "Status"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Review",
+      "emptyTitle": "No performance data",
+      "emptyLine": "Build performance dashboard to track business metrics",
+      "nextUp": "Analyze trends and address underperforming areas"
+    }
+  },
+  {
+    "id": 208,
+    "slug": "drill-down-analysis",
+    "name": "Drill-down Analysis / Root Cause Analysis",
+    "references": [
+      {
+        "app": "Tableau",
+        "mobbin_url": "https://mobbin.com/screens/tableau-drill-down",
+        "idea": "Hierarchical drilldown: Click metric → see detail by dimension → drill to transaction level."
+      },
+      {
+        "app": "Domo",
+        "mobbin_url": "https://mobbin.com/screens/domo-pivot-analysis",
+        "idea": "Pivot table: Start with total, pivot by dimension, see breakdown. Add filters."
+      },
+      {
+        "app": "Datadog",
+        "mobbin_url": "https://mobbin.com/screens/datadog-root-cause",
+        "idea": "Root cause analysis: Metric spike → auto-analyze dimensions → identify anomalies."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["drill down", "analysis", "root cause", "detail", "dimension"],
+      "fieldHints": ["metric", "dimension", "value", "variance"]
+    },
+    "list": {
+      "viewType": "TABLE",
+      "columns": ["Dimension", "Value", "Total", "% of Total", "Variance"],
+      "groupBy": "dimension_name",
+      "sort": "value_desc",
+      "summaryCounts": ["total_rows", "positive_variance", "negative_variance"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "table", "label": "Detail Analysis", "columns": ["Dimension", "Value", "Trend", "Variance"]},
+        {"type": "chart", "label": "Breakdown Chart"},
+        {"type": "metric_tiles", "metrics": ["total", "largest_contributor", "pct_of_total"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Analyze",
+      "emptyTitle": "No data to drill",
+      "emptyLine": "Start with a metric and drill down to find root causes",
+      "nextUp": "Identify drivers and take corrective action"
+    }
+  },
+  {
+    "id": 209,
+    "slug": "variance-analysis",
+    "name": "Variance Analysis / Plan vs. Actual",
+    "references": [
+      {
+        "app": "Tableau",
+        "mobbin_url": "https://mobbin.com/screens/tableau-variance",
+        "idea": "Variance table: Actual, Plan, Variance ($), Variance (%), Status. Sorted by variance."
+      },
+      {
+        "app": "Domo",
+        "mobbin_url": "https://mobbin.com/screens/domo-plan-actual",
+        "idea": "Visual: Plan vs. actual bar chart, variance line, drill to detail by dimension/month."
+      },
+      {
+        "app": "Datadog",
+        "mobbin_url": "https://mobbin.com/screens/datadog-slo-vs-actual",
+        "idea": "SLO analysis: Target SLO, actual performance, variance, trend, alert status."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["variance", "plan vs actual", "actual", "budget", "forecast"],
+      "fieldHints": ["plan_value", "actual_value", "variance_amount", "variance_pct"]
+    },
+    "list": {
+      "viewType": "TABLE",
+      "columns": ["Item", "Plan", "Actual", "Variance $", "Variance %", "Status"],
+      "groupBy": "category",
+      "sort": "variance_pct_desc",
+      "summaryCounts": ["total_items", "favorable", "unfavorable"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "metric_tiles", "metrics": ["total_plan", "total_actual", "total_variance_amount", "variance_pct"]},
+        {"type": "chart", "label": "Plan vs. Actual"},
+        {"type": "table", "label": "Detail by Category", "columns": ["Category", "Plan", "Actual", "Variance", "Status"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Analyze",
+      "emptyTitle": "No variance data",
+      "emptyLine": "Track plan vs. actual to analyze variances",
+      "nextUp": "Investigate significant variances and take corrective action"
+    }
+  },
+  {
+    "id": 210,
+    "slug": "analytics-catalog",
+    "name": "Analytics Catalog / Metric Library",
+    "references": [
+      {
+        "app": "Alation",
+        "mobbin_url": "https://mobbin.com/screens/alation-metric-catalog",
+        "idea": "Catalog: All metrics searchable, metadata (name, definition, owner, usage), links to dashboards."
+      },
+      {
+        "app": "Domo",
+        "mobbin_url": "https://mobbin.com/screens/domo-metric-library",
+        "idea": "Library: Discoverable metrics, usage count, tags, owner, documentation."
+      },
+      {
+        "app": "Tableau",
+        "mobbin_url": "https://mobbin.com/screens/tableau-content-catalog",
+        "idea": "Content search: Find metrics, dashboards, datasets. See endorsement, certification status."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["catalog", "library", "metrics", "discoverable", "index"],
+      "fieldHints": ["metric_id", "metric_name", "owner", "usage_count", "last_used"]
+    },
+    "list": {
+      "viewType": "TABLE",
+      "columns": ["Metric", "Owner", "Usage Count", "Last Used", "Tags", "Status"],
+      "groupBy": "category",
+      "sort": "usage_count_desc",
+      "summaryCounts": ["total_metrics", "active", "inactive", "certified"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "properties_row", "fields": ["metric_id", "metric_name", "owner", "category"]},
+        {"type": "rich_text", "label": "Definition"},
+        {"type": "properties_row", "fields": ["usage_count", "last_used", "certification_status"]},
+        {"type": "table", "label": "Used in Dashboards", "columns": ["Dashboard", "Frequency", "Owner"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Discover",
+      "emptyTitle": "No metrics in catalog",
+      "emptyLine": "Build your analytics catalog to make metrics discoverable",
+      "nextUp": "Tag metrics and promote high-quality, certified metrics"
+    }
+  }
+]

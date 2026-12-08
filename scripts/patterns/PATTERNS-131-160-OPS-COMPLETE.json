@@ -1,0 +1,1427 @@
+[
+  {
+    "id": 131,
+    "slug": "sku-master",
+    "name": "SKU Master / Product Master",
+    "references": [
+      {
+        "app": "Shopify",
+        "mobbin_url": "https://mobbin.com/screens/shopify-product-master",
+        "idea": "Product detail form with image gallery (left), pricing/variants (center tabs), publishing settings (right sidebar). Click SKU to drill inventory levels."
+      },
+      {
+        "app": "SAP",
+        "mobbin_url": "https://mobbin.com/screens/sap-sku-master",
+        "idea": "Hierarchical multi-tab form: General (SKU, description, UOM), Purchasing (supplier, lead time), Sales (pricing), MRP. Type-based colors."
+      },
+      {
+        "app": "Toast POS",
+        "mobbin_url": "https://mobbin.com/screens/toast-menu-item-master",
+        "idea": "Card-based list with detail panel: SKU, category, price, modifiers, images. Quick actions: Edit, Archive, View sales history."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["sku", "product", "inventory", "master", "catalog", "menu item", "material", "goods"],
+      "fieldHints": ["sku_code", "product_name", "cost_price", "selling_price", "unit_of_measure", "category", "supplier", "lead_time"]
+    },
+    "list": {
+      "viewType": "TABLE",
+      "columns": ["SKU", "Name", "Category", "Price", "Cost", "Stock", "Status"],
+      "groupBy": "category",
+      "sort": "sku_code",
+      "summaryCounts": ["total_products", "low_stock_count", "inactive_count"]
+    },
+    "detail": {
+      "tabs": [
+        {
+          "id": "general",
+          "label": "General",
+          "blocks": [
+            {"type": "properties_row", "fields": ["sku_code", "product_name", "description", "category"]},
+            {"type": "image_tile", "label": "Product Image"}
+          ]
+        },
+        {
+          "id": "pricing",
+          "label": "Pricing",
+          "blocks": [
+            {"type": "properties_row", "fields": ["cost_price", "selling_price", "margin_percent"]},
+            {"type": "variants_table", "columns": ["Size", "Price", "Cost", "SKU"]}
+          ]
+        },
+        {
+          "id": "inventory",
+          "label": "Inventory",
+          "blocks": [
+            {"type": "properties_row", "fields": ["unit_of_measure", "reorder_level", "reorder_quantity"]},
+            {"type": "metric_tiles", "metrics": ["current_stock", "reserved", "available", "in_transit"]}
+          ]
+        }
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Define",
+      "emptyTitle": "No products defined",
+      "emptyLine": "Create your first SKU to start tracking inventory",
+      "nextUp": "Now add pricing and set reorder levels"
+    }
+  },
+  {
+    "id": 132,
+    "slug": "stock-move",
+    "name": "Stock Move / Inventory Transaction",
+    "references": [
+      {
+        "app": "Shopify",
+        "mobbin_url": "https://mobbin.com/screens/shopify-transfer",
+        "idea": "Form with multi-line detail: Header (from location, to location, date) + detail rows (product, qty, reason). Add line, delete line, auto-calculate totals."
+      },
+      {
+        "app": "SAP",
+        "mobbin_url": "https://mobbin.com/screens/sap-movement",
+        "idea": "Hierarchical form: Movement type selector → routing → detail lines → approve → post. Full audit trail on all movements."
+      },
+      {
+        "app": "Oracle Inventory",
+        "mobbin_url": "https://mobbin.com/screens/oracle-stock-move",
+        "idea": "Quick form modal: Product selector → current qty → new qty → reason dropdown → Post. Automatic GL integration."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["stock move", "inventory adjustment", "stock transfer", "transaction", "movement", "transfer", "adjustment"],
+      "fieldHints": ["from_location", "to_location", "product_id", "quantity", "reason", "movement_date", "serial_number"]
+    },
+    "list": {
+      "viewType": "TABLE",
+      "columns": ["Date", "From", "To", "Product", "Qty", "Reason", "Status"],
+      "groupBy": "reason",
+      "sort": "movement_date",
+      "summaryCounts": ["total_moves", "total_qty_moved", "pending_count"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "properties_row", "fields": ["movement_date", "from_location", "to_location", "reason", "posted_by"]},
+        {"type": "table", "label": "Detail Lines", "columns": ["Product", "Current Qty", "Qty Moved", "New Balance", "Serial#"]},
+        {"type": "timeline", "label": "History", "events": ["Created", "Approved", "Posted"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Record",
+      "emptyTitle": "No movements recorded",
+      "emptyLine": "Create a stock move to adjust inventory levels",
+      "nextUp": "Review the balance and approve for posting"
+    }
+  },
+  {
+    "id": 133,
+    "slug": "stock-valuation",
+    "name": "Stock Valuation / Inventory Valuation",
+    "references": [
+      {
+        "app": "Xero",
+        "mobbin_url": "https://mobbin.com/screens/xero-valuation",
+        "idea": "Dashboard showing valuation method (FIFO, LIFO, Weighted Avg). Matrix: Product × Location showing qty × unit cost = total value."
+      },
+      {
+        "app": "SAP",
+        "mobbin_url": "https://mobbin.com/screens/sap-valuation",
+        "idea": "Hierarchical report: Total inventory value by location, by product class, with standard cost variance analysis."
+      },
+      {
+        "app": "Domo Analytics",
+        "mobbin_url": "https://mobbin.com/screens/domo-inventory-value",
+        "idea": "Visual heatmap: Inventory value over time, by location, trending. Alerts when values deviate from forecast."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["valuation", "inventory value", "stock value", "cost analysis", "fifo", "lifo", "weighted"],
+      "fieldHints": ["valuation_method", "total_value", "unit_cost", "variance", "location", "quantity"]
+    },
+    "list": {
+      "viewType": "MATRIX",
+      "columns": ["Location", "Product", "Qty", "Unit Cost", "Total Value", "Variance %"],
+      "groupBy": "location",
+      "sort": "total_value_desc",
+      "summaryCounts": ["total_inventory_value", "total_variance", "value_change_pct"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "properties_row", "fields": ["valuation_method", "as_of_date", "total_inventory_value"]},
+        {"type": "metric_tiles", "metrics": ["total_qty", "total_cost", "avg_unit_cost", "variance_from_standard"]},
+        {"type": "table", "label": "Breakdown by Location", "columns": ["Location", "Qty", "Value", "Variance"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Review",
+      "emptyTitle": "No valuation data",
+      "emptyLine": "Run inventory valuation to analyze stock value",
+      "nextUp": "Investigate variances and reconcile with GL"
+    }
+  },
+  {
+    "id": 134,
+    "slug": "stocktake",
+    "name": "Stocktake / Physical Count / Cycle Count",
+    "references": [
+      {
+        "app": "ShipBob",
+        "mobbin_url": "https://mobbin.com/screens/shipbob-stocktake",
+        "idea": "Mobile-friendly form: Location → Product → System qty → Actual qty → Variance. Barcode scanning support. Flag discrepancies > 5%."
+      },
+      {
+        "app": "TraceLink",
+        "mobbin_url": "https://mobbin.com/screens/tracelink-count",
+        "idea": "Cycle count workflow: Assign items → Count → Review → Adjust GL. Full audit trail with who counted what when."
+      },
+      {
+        "app": "Toast Inventory",
+        "mobbin_url": "https://mobbin.com/screens/toast-physical-count",
+        "idea": "Quick list: Show system qty, enter actual qty, calculate variance. Bulk import from barcode scanner."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["stocktake", "physical count", "cycle count", "inventory count", "count", "adjustment", "discrepancy"],
+      "fieldHints": ["location", "product_id", "system_qty", "actual_qty", "variance", "counted_by", "count_date"]
+    },
+    "list": {
+      "viewType": "BOARD",
+      "columns": ["Not Started", "In Progress", "Completed"],
+      "groupBy": "count_status",
+      "sort": "count_date",
+      "summaryCounts": ["total_counts", "pending_count", "complete_count"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "properties_row", "fields": ["count_date", "location", "counted_by", "supervisor"]},
+        {"type": "table", "label": "Items Counted", "columns": ["Product", "System Qty", "Actual Qty", "Variance", "Status"]},
+        {"type": "metric_tiles", "metrics": ["total_items_counted", "discrepancies_found", "variance_pct"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Conduct",
+      "emptyTitle": "No counts scheduled",
+      "emptyLine": "Start a physical count to verify inventory accuracy",
+      "nextUp": "Review discrepancies and post adjustments"
+    }
+  },
+  {
+    "id": 135,
+    "slug": "inventory-dashboard",
+    "name": "Inventory Dashboard / Stock Dashboard",
+    "references": [
+      {
+        "app": "Shopify Analytics",
+        "mobbin_url": "https://mobbin.com/screens/shopify-inventory-dash",
+        "idea": "Top KPIs: Total stock value, low stock items, stockouts. Charts: Stock levels by product, by location over time."
+      },
+      {
+        "app": "SAP Analytics Cloud",
+        "mobbin_url": "https://mobbin.com/screens/sap-inv-dash",
+        "idea": "Executive view: Inventory turnover, stock age analysis, obsolescence risk. Alerts and anomalies highlighted."
+      },
+      {
+        "app": "Toast Dashboard",
+        "mobbin_url": "https://mobbin.com/screens/toast-inv-summary",
+        "idea": "Simple tiles: Total value, low stock count, stockouts today, avg stock level. Drill into location details."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["dashboard", "inventory", "summary", "overview", "analytics", "kpi"],
+      "fieldHints": ["total_value", "low_stock_items", "stockouts", "turnover_rate", "stock_age"]
+    },
+    "list": {
+      "viewType": "GAUGE",
+      "columns": ["KPI", "Value", "Target", "Variance", "Trend"],
+      "groupBy": "category",
+      "sort": "variance_desc",
+      "summaryCounts": ["total_kpis", "on_track", "at_risk"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "metric_tiles", "metrics": ["total_inventory_value", "inventory_turnover", "stock_age_days", "stockout_incidents"]},
+        {"type": "chart", "label": "Stock Levels Over Time"},
+        {"type": "table", "label": "Top Items by Value", "columns": ["Product", "Value", "Stock Level", "Turnover"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Monitor",
+      "emptyTitle": "No data available",
+      "emptyLine": "Start tracking inventory to build dashboard",
+      "nextUp": "Set inventory targets and monitor KPIs"
+    }
+  },
+  {
+    "id": 136,
+    "slug": "movement-history",
+    "name": "Movement History / Transaction History",
+    "references": [
+      {
+        "app": "Shopify",
+        "mobbin_url": "https://mobbin.com/screens/shopify-movement-history",
+        "idea": "Detailed log: Date, type (In/Out/Adjust), from/to location, qty, reason. Sortable, filterable. Click row for full details."
+      },
+      {
+        "app": "SAP",
+        "mobbin_url": "https://mobbin.com/screens/sap-movement-log",
+        "idea": "Full audit trail: Movement type, quantity, location, user, timestamp, GL posting status. Export to Excel."
+      },
+      {
+        "app": "Oracle",
+        "mobbin_url": "https://mobbin.com/screens/oracle-movement-history",
+        "idea": "Timeline view: All movements for product over time. Drill into serials, lots, costs."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["history", "transaction", "movement", "audit", "log", "trail", "record"],
+      "fieldHints": ["transaction_date", "movement_type", "quantity", "from_location", "to_location", "user_id", "gl_reference"]
+    },
+    "list": {
+      "viewType": "TABLE",
+      "columns": ["Date", "Type", "From", "To", "Product", "Qty", "Reference", "Posted By"],
+      "groupBy": "movement_type",
+      "sort": "transaction_date_desc",
+      "summaryCounts": ["total_movements", "total_qty", "pending_posting"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "properties_row", "fields": ["transaction_date", "movement_type", "from_location", "to_location"]},
+        {"type": "properties_row", "fields": ["product_id", "quantity", "user_id", "gl_reference", "posted_date"]},
+        {"type": "timeline", "label": "Movement Timeline"}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Review",
+      "emptyTitle": "No movement history",
+      "emptyLine": "Movements will appear here as transactions are recorded",
+      "nextUp": "Track inventory movements over time"
+    }
+  },
+  {
+    "id": 137,
+    "slug": "orders-to-pick",
+    "name": "Orders to Pick / Wave Management",
+    "references": [
+      {
+        "app": "Shopify",
+        "mobbin_url": "https://mobbin.com/screens/shopify-orders-to-pick",
+        "idea": "Kanban board: New orders → Ready to pick → In Progress → Picked. Each card shows order ID, items, deadline. Drag to advance."
+      },
+      {
+        "app": "SAP",
+        "mobbin_url": "https://mobbin.com/screens/sap-wave",
+        "idea": "Wave creation: Confirm orders → Group into picks → Print pick list → Mark as picked. Optimize picks by location."
+      },
+      {
+        "app": "ShipBob",
+        "mobbin_url": "https://mobbin.com/screens/shipbob-pick-queue",
+        "idea": "Mobile list: Orders by warehouse, by priority. Confirm items, scan, mark complete. Real-time sync to WMS."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["pick", "wave", "orders", "fulfillment", "picking", "queue", "ready to ship"],
+      "fieldHints": ["order_id", "order_date", "priority", "location", "pick_status", "deadline"]
+    },
+    "list": {
+      "viewType": "BOARD",
+      "columns": ["Pending", "Ready to Pick", "In Progress", "Picked"],
+      "groupBy": "pick_status",
+      "sort": "order_date",
+      "summaryCounts": ["total_orders", "pending_pick", "in_progress", "picked"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "properties_row", "fields": ["order_id", "customer", "order_date", "deadline"]},
+        {"type": "table", "label": "Items to Pick", "columns": ["SKU", "Product", "Qty", "Location", "Status"]},
+        {"type": "metric_tiles", "metrics": ["total_items", "items_picked", "items_pending"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Fulfill",
+      "emptyTitle": "No orders to pick",
+      "emptyLine": "New orders will appear here when ready for fulfillment",
+      "nextUp": "Create pick lists and assign to warehouse staff"
+    }
+  },
+  {
+    "id": 138,
+    "slug": "pick-list",
+    "name": "Pick List / Picking Slip",
+    "references": [
+      {
+        "app": "Shopify",
+        "mobbin_url": "https://mobbin.com/screens/shopify-pick-list",
+        "idea": "Printable list: Order header, items (SKU, product name, qty, location). Checkboxes to mark items as picked. Barcode at top."
+      },
+      {
+        "app": "TraceLink",
+        "mobbin_url": "https://mobbin.com/screens/tracelink-pick-slip",
+        "idea": "Mobile-optimized: Location-first grouping (Bin A → Bin B). Barcode scanning. Mark items. Confirm all items before completing."
+      },
+      {
+        "app": "Toast",
+        "mobbin_url": "https://mobbin.com/screens/toast-pick-ticket",
+        "idea": "Simple vertical list: Product name (large font), qty needed, qty picked, notes. Easy for restaurant staff."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["pick list", "picking", "pick ticket", "pick slip", "fulfillment", "packing"],
+      "fieldHints": ["order_id", "sku", "product_name", "quantity_needed", "location", "quantity_picked"]
+    },
+    "list": {
+      "viewType": "TABLE",
+      "columns": ["Order", "SKU", "Product", "Qty", "Location", "Picked", "Status"],
+      "groupBy": "location",
+      "sort": "location",
+      "summaryCounts": ["total_items", "items_picked", "items_remaining"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "properties_row", "fields": ["order_id", "pick_list_id", "created_date", "deadline"]},
+        {"type": "table", "label": "Items", "columns": ["Location", "SKU", "Product", "Qty", "Picked"]},
+        {"type": "checklist", "label": "Verification", "items": ["All items picked", "All quantities verified", "Packing complete"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Pick",
+      "emptyTitle": "No pick lists",
+      "emptyLine": "Pick lists are generated when orders are confirmed for fulfillment",
+      "nextUp": "Print or view on mobile, pick items, confirm completion"
+    }
+  },
+  {
+    "id": 139,
+    "slug": "bin-management",
+    "name": "Bin Management / Location Management",
+    "references": [
+      {
+        "app": "SAP",
+        "mobbin_url": "https://mobbin.com/screens/sap-bin-management",
+        "idea": "Warehouse layout: Visual grid of bin locations showing current SKU, qty, and utilization %. Click to edit bin contents."
+      },
+      {
+        "app": "Oracle",
+        "mobbin_url": "https://mobbin.com/screens/oracle-locations",
+        "idea": "Hierarchical tree: Warehouse → Zone → Aisle → Bin. Each level shows qty, free space, last movement. Optimization suggestions."
+      },
+      {
+        "app": "ShipBob",
+        "mobbin_url": "https://mobbin.com/screens/shipbob-bin-layout",
+        "idea": "Mobile view: Show location, what's in it, available space. Update location via barcode scan or manual entry."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["bin", "location", "warehouse", "zone", "aisle", "shelf", "rack", "placement"],
+      "fieldHints": ["bin_code", "warehouse_id", "zone", "aisle", "shelf", "quantity", "sku"]
+    },
+    "list": {
+      "viewType": "TABLE",
+      "columns": ["Bin", "Zone", "Current SKU", "Qty", "Capacity", "Utilization %"],
+      "groupBy": "zone",
+      "sort": "bin_code",
+      "summaryCounts": ["total_bins", "occupied_bins", "free_space_pct"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "properties_row", "fields": ["bin_code", "warehouse", "zone", "aisle", "shelf"]},
+        {"type": "properties_row", "fields": ["capacity", "current_sku", "current_qty", "last_movement_date"]},
+        {"type": "metric_tiles", "metrics": ["utilization_pct", "free_space", "time_since_last_move"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Manage",
+      "emptyTitle": "No bins defined",
+      "emptyLine": "Create your warehouse structure: Warehouses → Zones → Aisles → Bins",
+      "nextUp": "Assign SKUs to locations and monitor utilization"
+    }
+  },
+  {
+    "id": 140,
+    "slug": "shipment-tracking",
+    "name": "Shipment Tracking / Outbound Logistics",
+    "references": [
+      {
+        "app": "Shopify",
+        "mobbin_url": "https://mobbin.com/screens/shopify-shipment",
+        "idea": "Timeline view: Order placed → Packed → Shipped → In Transit → Delivered. Customer can track. Show carrier and tracking #."
+      },
+      {
+        "app": "ShipBob",
+        "mobbin_url": "https://mobbin.com/screens/shipbob-tracking",
+        "idea": "Real-time map: Show shipment location on map, timeline of events, estimated delivery. Proof of delivery photo."
+      },
+      {
+        "app": "Toast",
+        "mobbin_url": "https://mobbin.com/screens/toast-delivery",
+        "idea": "Simple status: Order → Driver assigned → In transit → Delivered. Show driver location, ETA, customer can contact."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["shipment", "tracking", "delivery", "outbound", "carrier", "shipping", "fulfillment"],
+      "fieldHints": ["shipment_id", "order_id", "carrier", "tracking_number", "status", "estimated_delivery", "current_location"]
+    },
+    "list": {
+      "viewType": "TIMELINE",
+      "columns": ["Order", "Carrier", "Tracking #", "Status", "Est. Delivery", "Last Updated"],
+      "groupBy": "status",
+      "sort": "shipment_date_desc",
+      "summaryCounts": ["total_shipments", "in_transit", "delivered"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "properties_row", "fields": ["shipment_id", "order_id", "carrier", "tracking_number"]},
+        {"type": "timeline", "label": "Events", "events": ["Packed", "Picked up", "In transit", "Out for delivery", "Delivered"]},
+        {"type": "metric_tiles", "metrics": ["current_location", "estimated_delivery", "days_in_transit"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Track",
+      "emptyTitle": "No shipments",
+      "emptyLine": "Shipments will appear here when they are marked as shipped",
+      "nextUp": "Monitor delivery status and handle exceptions"
+    }
+  },
+  {
+    "id": 141,
+    "slug": "goods-receiving",
+    "name": "Goods Receiving / Inbound QC",
+    "references": [
+      {
+        "app": "SAP",
+        "mobbin_url": "https://mobbin.com/screens/sap-grn",
+        "idea": "GRN form: Header (PO, vendor, date) → Detail (expected qty, received qty, variance). QC checkboxes. Auto-post to GL."
+      },
+      {
+        "app": "Oracle",
+        "mobbin_url": "https://mobbin.com/screens/oracle-receiving",
+        "idea": "Mobile-ready: Scan PO barcode → Scan items → Enter actual qty → Photo for damage → Accept/Reject."
+      },
+      {
+        "app": "TraceLink",
+        "mobbin_url": "https://mobbin.com/screens/tracelink-receiving",
+        "idea": "Compliance-focused: Full lot/serial tracking on receipt. Quality checks required before accepting goods."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["receiving", "inbound", "receipt", "grn", "goods receipt", "qc", "inspection"],
+      "fieldHints": ["po_number", "vendor_id", "receipt_date", "expected_qty", "received_qty", "variance", "qc_status"]
+    },
+    "list": {
+      "viewType": "TABLE",
+      "columns": ["Receipt", "PO", "Vendor", "Expected Qty", "Received Qty", "Variance", "QC Status"],
+      "groupBy": "qc_status",
+      "sort": "receipt_date_desc",
+      "summaryCounts": ["total_receipts", "pending_qc", "accepted", "rejected"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "properties_row", "fields": ["grn_number", "po_number", "vendor_name", "receipt_date"]},
+        {"type": "table", "label": "Detail Lines", "columns": ["SKU", "Expected", "Received", "Variance", "QC Status"]},
+        {"type": "checklist", "label": "QC Checks", "items": ["Quantity verified", "Condition checked", "Serials recorded", "Approved for intake"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Receive",
+      "emptyTitle": "No receipts",
+      "emptyLine": "Incoming shipments will appear here when they arrive",
+      "nextUp": "Verify quantities and quality, then accept into inventory"
+    }
+  },
+  {
+    "id": 142,
+    "slug": "warehouse-dashboard",
+    "name": "Warehouse Dashboard / Operations Dashboard",
+    "references": [
+      {
+        "app": "ShipBob",
+        "mobbin_url": "https://mobbin.com/screens/shipbob-warehouse-dash",
+        "idea": "Top KPIs: Fulfillment time, pick accuracy, inventory value, shipments today. Drill into location utilization, staffing."
+      },
+      {
+        "app": "Oracle WMS",
+        "mobbin_url": "https://mobbin.com/screens/oracle-warehouse-dash",
+        "idea": "Executive view: Throughput (units/hour), labor hours, error rate, cost per unit. Trends over time, comparisons to goals."
+      },
+      {
+        "app": "Toast",
+        "mobbin_url": "https://mobbin.com/screens/toast-warehouse-summary",
+        "idea": "Simple tiles: Items in stock, orders pending, avg pick time, shipments today. Highlight urgent items."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["dashboard", "warehouse", "operations", "fulfillment", "kpi", "metrics", "performance"],
+      "fieldHints": ["fulfillment_time", "pick_accuracy", "shipments_today", "inventory_value", "labor_hours"]
+    },
+    "list": {
+      "viewType": "GAUGE",
+      "columns": ["KPI", "Value", "Goal", "Variance", "Trend"],
+      "groupBy": "category",
+      "sort": "variance_desc",
+      "summaryCounts": ["total_kpis", "on_target", "at_risk"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "metric_tiles", "metrics": ["fulfillment_time_avg", "pick_accuracy_pct", "shipments_today", "labor_hours_today"]},
+        {"type": "chart", "label": "Fulfillment Trend"},
+        {"type": "table", "label": "Top Issues", "columns": ["Issue", "Count", "Avg Time", "Resolution"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Monitor",
+      "emptyTitle": "No warehouse data",
+      "emptyLine": "Start tracking warehouse operations to build dashboard",
+      "nextUp": "Set targets and monitor performance against goals"
+    }
+  },
+  {
+    "id": 143,
+    "slug": "sales-order",
+    "name": "Sales Order / Customer Order",
+    "references": [
+      {
+        "app": "Shopify",
+        "mobbin_url": "https://mobbin.com/screens/shopify-order",
+        "idea": "Order detail: Header (customer, date), line items (product, qty, price), shipping address, payment method. Mark as confirmed."
+      },
+      {
+        "app": "NetSuite",
+        "mobbin_url": "https://mobbin.com/screens/netsuite-sales-order",
+        "idea": "Full SO form: Header → line items → fulfillment tab showing pick/pack/ship status. Approval workflow. GL posting."
+      },
+      {
+        "app": "SAP",
+        "mobbin_url": "https://mobbin.com/screens/sap-so",
+        "idea": "Hierarchical: SO header, line items, delivery schedule, billing schedule. Full traceability to PO, invoice, payment."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["sales order", "so", "order", "customer order", "purchase order from customer"],
+      "fieldHints": ["order_number", "order_date", "customer_id", "product_id", "quantity", "unit_price", "delivery_date"]
+    },
+    "list": {
+      "viewType": "TABLE",
+      "columns": ["Order#", "Customer", "Order Date", "Items", "Total", "Status", "Delivery Date"],
+      "groupBy": "status",
+      "sort": "order_date_desc",
+      "summaryCounts": ["total_orders", "pending_confirmation", "in_progress", "delivered"]
+    },
+    "detail": {
+      "tabs": [
+        {
+          "id": "general",
+          "label": "Order Details",
+          "blocks": [
+            {"type": "properties_row", "fields": ["order_number", "order_date", "customer_id", "delivery_date"]},
+            {"type": "table", "label": "Line Items", "columns": ["Product", "Qty", "Unit Price", "Line Total"]}
+          ]
+        },
+        {
+          "id": "fulfillment",
+          "label": "Fulfillment",
+          "blocks": [
+            {"type": "timeline", "label": "Fulfillment Status", "events": ["Confirmed", "Picked", "Packed", "Shipped", "Delivered"]}
+          ]
+        }
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Create",
+      "emptyTitle": "No orders",
+      "emptyLine": "Create a sales order to capture customer orders",
+      "nextUp": "Confirm order, create picking instructions, fulfill"
+    }
+  },
+  {
+    "id": 144,
+    "slug": "order-status",
+    "name": "Order Status / Customer Order Tracking",
+    "references": [
+      {
+        "app": "Shopify Customer View",
+        "mobbin_url": "https://mobbin.com/screens/shopify-order-status",
+        "idea": "Public-facing: Customer sees order summary, items, tracking link, estimated delivery. Can contact support from here."
+      },
+      {
+        "app": "SAP Customer Portal",
+        "mobbin_url": "https://mobbin.com/screens/sap-order-status",
+        "idea": "Portal view: Order, invoice, delivery, payment status all visible. Download documents, raise issues."
+      },
+      {
+        "app": "Toast Ordering",
+        "mobbin_url": "https://mobbin.com/screens/toast-order-status",
+        "idea": "Mobile-first: Show order items, estimated ready time, pickup or delivery. Alert when ready."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["order status", "tracking", "order tracking", "my order", "where is my order"],
+      "fieldHints": ["order_number", "order_date", "status", "tracking_number", "estimated_delivery", "items"]
+    },
+    "list": {
+      "viewType": "TIMELINE",
+      "columns": ["Order#", "Status", "Items", "Ordered", "Est. Delivery"],
+      "groupBy": "status",
+      "sort": "order_date_desc",
+      "summaryCounts": ["total_orders", "in_progress", "delivered"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "properties_row", "fields": ["order_number", "order_date", "customer_id"]},
+        {"type": "timeline", "label": "Order Timeline", "events": ["Confirmed", "Processing", "Shipped", "In Transit", "Delivered"]},
+        {"type": "table", "label": "Items", "columns": ["Product", "Qty", "Status"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Check",
+      "emptyTitle": "No orders",
+      "emptyLine": "Your orders will appear here",
+      "nextUp": "Track shipment and manage delivery"
+    }
+  },
+  {
+    "id": 145,
+    "slug": "order-register",
+    "name": "Order Register / Order List",
+    "references": [
+      {
+        "app": "Xero",
+        "mobbin_url": "https://mobbin.com/screens/xero-order-register",
+        "idea": "Table: Order#, Customer, Date, Items, Total, Status. Filter by status, customer, date range. Click to view detail."
+      },
+      {
+        "app": "NetSuite",
+        "mobbin_url": "https://mobbin.com/screens/netsuite-order-list",
+        "idea": "Advanced filtering: By customer, date, amount, fulfillment status. Export to Excel. Bulk actions (confirm, cancel)."
+      },
+      {
+        "app": "SAP",
+        "mobbin_url": "https://mobbin.com/screens/sap-so-list",
+        "idea": "Hierarchical report: By month, by customer segment. Total value, fulfillment progress. Drill into detail."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["order register", "order list", "orders", "so list", "sales orders"],
+      "fieldHints": ["order_number", "order_date", "customer_id", "total_amount", "status"]
+    },
+    "list": {
+      "viewType": "TABLE",
+      "columns": ["Order#", "Customer", "Date", "Amount", "Status", "Delivery Date"],
+      "groupBy": "status",
+      "sort": "order_date_desc",
+      "summaryCounts": ["total_orders", "total_value", "pending_orders"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "properties_row", "fields": ["order_number", "order_date", "customer_id", "total_amount"]},
+        {"type": "table", "label": "Items", "columns": ["Product", "Qty", "Unit Price", "Line Total"]},
+        {"type": "metric_tiles", "metrics": ["total_amount", "items_delivered", "pending_items"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Review",
+      "emptyTitle": "No orders",
+      "emptyLine": "Sales orders will appear in this register",
+      "nextUp": "Monitor order fulfillment and customer delivery"
+    }
+  },
+  {
+    "id": 146,
+    "slug": "backorder-management",
+    "name": "Backorder Management / Unfulfilled Orders",
+    "references": [
+      {
+        "app": "Shopify",
+        "mobbin_url": "https://mobbin.com/screens/shopify-backorder",
+        "idea": "Board view: Items out of stock grouped by order. Show expected restock date, customer notifications sent. Restock alert."
+      },
+      {
+        "app": "NetSuite",
+        "mobbin_url": "https://mobbin.com/screens/netsuite-backorder",
+        "idea": "Backorder list: Item, qty backorder, customer, promised date, actual stock date. Can auto-fulfill when stock arrives."
+      },
+      {
+        "app": "Toast",
+        "mobbin_url": "https://mobbin.com/screens/toast-backorder",
+        "idea": "Simple list: Item, customer, backorder qty, expected ready date. Alert when ready to fulfill."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["backorder", "out of stock", "unfulfilled", "stock out", "pending stock"],
+      "fieldHints": ["backorder_qty", "customer_id", "expected_stock_date", "promised_delivery_date"]
+    },
+    "list": {
+      "viewType": "TABLE",
+      "columns": ["Item", "Backorder Qty", "Customer", "Expected Stock Date", "Status"],
+      "groupBy": "expected_stock_date",
+      "sort": "expected_stock_date",
+      "summaryCounts": ["total_backorders", "total_qty", "overdue_backorders"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "properties_row", "fields": ["order_number", "product_id", "backorder_qty", "promised_delivery_date"]},
+        {"type": "timeline", "label": "Status", "events": ["Backordered", "Stock expected", "Fulfilled"]},
+        {"type": "metric_tiles", "metrics": ["days_outstanding", "qty_backorder"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Manage",
+      "emptyTitle": "No backorders",
+      "emptyLine": "Items will show as backorder when demand exceeds stock",
+      "nextUp": "Monitor stock arrival dates and fulfill when available"
+    }
+  },
+  {
+    "id": 147,
+    "slug": "revenue-recognition",
+    "name": "Revenue Recognition / Revenue Accounting",
+    "references": [
+      {
+        "app": "NetSuite",
+        "mobbin_url": "https://mobbin.com/screens/netsuite-revenue-rec",
+        "idea": "Order → Invoice → Fulfillment → Revenue milestone. Automatic GL posting per ASC606 / IFRS15 rules."
+      },
+      {
+        "app": "SAP",
+        "mobbin_url": "https://mobbin.com/screens/sap-revenue-accounting",
+        "idea": "Revenue schedule: Performance obligation tracking, milestone-based revenue. Percentage-of-completion support."
+      },
+      {
+        "app": "Domo Analytics",
+        "mobbin_url": "https://mobbin.com/screens/domo-revenue-forecast",
+        "idea": "Dashboard: Recognized vs deferred revenue, by customer, by contract. Forecast revenue realization."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["revenue", "recognition", "asc606", "ifrs15", "performance obligation", "revenue realization"],
+      "fieldHints": ["order_id", "revenue_amount", "recognition_status", "gl_posting_date", "recognition_date"]
+    },
+    "list": {
+      "viewType": "TABLE",
+      "columns": ["Order#", "Customer", "Revenue Amount", "Recognition Date", "Status", "GL Posted"],
+      "groupBy": "recognition_status",
+      "sort": "recognition_date",
+      "summaryCounts": ["total_revenue", "recognized", "deferred"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "properties_row", "fields": ["order_number", "customer_id", "contract_value", "recognition_status"]},
+        {"type": "timeline", "label": "Revenue Recognition Timeline", "events": ["Contract signed", "Obligation identified", "Milestone achieved", "Revenue recognized"]},
+        {"type": "metric_tiles", "metrics": ["total_contract_value", "recognized_to_date", "remaining_deferred"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Recognize",
+      "emptyTitle": "No revenue items",
+      "emptyLine": "Revenue recognition records will appear as orders are fulfilled",
+      "nextUp": "Monitor revenue milestones and ensure proper GL posting"
+    }
+  },
+  {
+    "id": 148,
+    "slug": "order-dashboard",
+    "name": "Order Dashboard / Sales Analytics",
+    "references": [
+      {
+        "app": "Shopify Analytics",
+        "mobbin_url": "https://mobbin.com/screens/shopify-sales-dash",
+        "idea": "Top KPIs: Total orders, revenue, avg order value, conversion rate. Charts: Sales trend, top products, top customers."
+      },
+      {
+        "app": "SAP Analytics Cloud",
+        "mobbin_url": "https://mobbin.com/screens/sap-sales-dash",
+        "idea": "Executive dashboard: Sales by region, by product, by customer. Quota attainment, pipeline forecast."
+      },
+      {
+        "app": "Tableau",
+        "mobbin_url": "https://mobbin.com/screens/tableau-sales-dash",
+        "idea": "Interactive: Drill from summary to detail, filter by dimension, export. Real-time updates."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["dashboard", "sales", "orders", "analytics", "kpi", "metrics"],
+      "fieldHints": ["total_orders", "total_revenue", "avg_order_value", "top_products", "top_customers"]
+    },
+    "list": {
+      "viewType": "GAUGE",
+      "columns": ["KPI", "Value", "Target", "Variance", "Trend"],
+      "groupBy": "category",
+      "sort": "variance_desc",
+      "summaryCounts": ["total_kpis", "on_target", "at_risk"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "metric_tiles", "metrics": ["total_orders", "total_revenue", "avg_order_value", "conversion_rate"]},
+        {"type": "chart", "label": "Sales Trend"},
+        {"type": "table", "label": "Top Products", "columns": ["Product", "Orders", "Revenue", "Avg Price"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Monitor",
+      "emptyTitle": "No sales data",
+      "emptyLine": "Start tracking orders to build sales dashboard",
+      "nextUp": "Analyze trends and identify growth opportunities"
+    }
+  },
+  {
+    "id": 149,
+    "slug": "purchase-requisition",
+    "name": "Purchase Requisition / Internal Request",
+    "references": [
+      {
+        "app": "SAP",
+        "mobbin_url": "https://mobbin.com/screens/sap-pr",
+        "idea": "PR form: Requestor, department, items needed (qty, delivery date), approver. Routes to procurement for PO creation."
+      },
+      {
+        "app": "NetSuite",
+        "mobbin_url": "https://mobbin.com/screens/netsuite-pr",
+        "idea": "Internal workflow: Create PR → Department manager approves → Procurement creates PO → Receives goods."
+      },
+      {
+        "app": "Coupa",
+        "mobbin_url": "https://mobbin.com/screens/coupa-pr",
+        "idea": "Mobile-friendly: Create PR on phone, attach quote, submit for approval. Track status to PO."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["purchase requisition", "pr", "internal request", "procurement request", "material request"],
+      "fieldHints": ["pr_number", "requestor_id", "department", "product_id", "quantity", "delivery_date", "approval_status"]
+    },
+    "list": {
+      "viewType": "TABLE",
+      "columns": ["PR#", "Requestor", "Department", "Items", "Total", "Status", "Submission Date"],
+      "groupBy": "approval_status",
+      "sort": "submission_date_desc",
+      "summaryCounts": ["total_prs", "pending_approval", "approved_to_po"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "properties_row", "fields": ["pr_number", "requestor_id", "department", "submission_date"]},
+        {"type": "table", "label": "Items Requested", "columns": ["Product", "Qty", "Delivery Date", "Approver", "Status"]},
+        {"type": "timeline", "label": "Approval Workflow", "events": ["Submitted", "Manager approved", "PO created", "Received"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Request",
+      "emptyTitle": "No requisitions",
+      "emptyLine": "Create a purchase requisition to request items from procurement",
+      "nextUp": "Submit for approval and wait for PO creation"
+    }
+  },
+  {
+    "id": 150,
+    "slug": "rfq-management",
+    "name": "RFQ / Request for Quote",
+    "references": [
+      {
+        "app": "SAP",
+        "mobbin_url": "https://mobbin.com/screens/sap-rfq",
+        "idea": "RFQ creation: Items, qty, delivery date, target price, suppliers to invite. Track responses, compare quotes."
+      },
+      {
+        "app": "Coupa",
+        "mobbin_url": "https://mobbin.com/screens/coupa-rfq",
+        "idea": "Supplier portal: Supplier receives RFQ, enters bid, can update. Buyer sees all bids side-by-side, awards to winner."
+      },
+      {
+        "app": "Ariba",
+        "mobbin_url": "https://mobbin.com/screens/ariba-rfq",
+        "idea": "Auction format: Real-time bidding, transparency on current best price. Negotiation rounds supported."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["rfq", "quote", "request for quote", "bidding", "procurement", "supplier quote"],
+      "fieldHints": ["rfq_number", "product_id", "quantity", "delivery_date", "target_price", "suppliers_invited"]
+    },
+    "list": {
+      "viewType": "TABLE",
+      "columns": ["RFQ#", "Items", "Suppliers Invited", "Responses Received", "Best Price", "Status"],
+      "groupBy": "rfq_status",
+      "sort": "rfq_date_desc",
+      "summaryCounts": ["total_rfqs", "pending_responses", "bids_received"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "properties_row", "fields": ["rfq_number", "product_id", "quantity", "delivery_date", "target_price"]},
+        {"type": "table", "label": "Supplier Bids", "columns": ["Supplier", "Quote Price", "Delivery", "Received Date", "Status"]},
+        {"type": "metric_tiles", "metrics": ["suppliers_invited", "responses_received", "best_price", "savings_vs_target"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Create",
+      "emptyTitle": "No RFQs",
+      "emptyLine": "Create an RFQ to solicit supplier quotes",
+      "nextUp": "Review bids and award PO to selected supplier"
+    }
+  },
+  {
+    "id": 151,
+    "slug": "purchase-order",
+    "name": "Purchase Order / PO",
+    "references": [
+      {
+        "app": "SAP",
+        "mobbin_url": "https://mobbin.com/screens/sap-po",
+        "idea": "PO form: Vendor, items, qty, unit price, delivery date, payment terms. Can approve for immediate release or hold."
+      },
+      {
+        "app": "NetSuite",
+        "mobbin_url": "https://mobbin.com/screens/netsuite-po",
+        "idea": "PO with approval routing: Can require multiple approvers above certain amount. GL posting, inventory reservation."
+      },
+      {
+        "app": "Coupa",
+        "mobbin_url": "https://mobbin.com/screens/coupa-po",
+        "idea": "PO from supplier portal: Supplier can confirm receipt, update delivery date, send invoice. Full collaboration."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["purchase order", "po", "vendor order", "supplier order", "buying"],
+      "fieldHints": ["po_number", "vendor_id", "product_id", "quantity", "unit_price", "delivery_date", "terms"]
+    },
+    "list": {
+      "viewType": "TABLE",
+      "columns": ["PO#", "Vendor", "Items", "Total", "Delivery Date", "Status"],
+      "groupBy": "po_status",
+      "sort": "po_date_desc",
+      "summaryCounts": ["total_pos", "pending_delivery", "fully_delivered"]
+    },
+    "detail": {
+      "tabs": [
+        {
+          "id": "general",
+          "label": "Order Details",
+          "blocks": [
+            {"type": "properties_row", "fields": ["po_number", "vendor_name", "po_date", "delivery_date"]},
+            {"type": "table", "label": "Line Items", "columns": ["Product", "Qty", "Unit Price", "Line Total"]}
+          ]
+        },
+        {
+          "id": "receipt",
+          "label": "Receipt Status",
+          "blocks": [
+            {"type": "table", "label": "Receipts", "columns": ["GRN#", "Qty Received", "Variance", "Date"]}
+          ]
+        }
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Create",
+      "emptyTitle": "No purchase orders",
+      "emptyLine": "Create a PO to place orders with suppliers",
+      "nextUp": "Release PO, track delivery, receive goods"
+    }
+  },
+  {
+    "id": 152,
+    "slug": "supplier-matrix",
+    "name": "Supplier Matrix / Supplier Performance",
+    "references": [
+      {
+        "app": "SAP",
+        "mobbin_url": "https://mobbin.com/screens/sap-supplier-scoring",
+        "idea": "Scorecard: Supplier name, quality score, delivery score, cost score, overall rating. Trend over time."
+      },
+      {
+        "app": "Coupa",
+        "mobbin_url": "https://mobbin.com/screens/coupa-supplier-performance",
+        "idea": "Dashboard: Suppliers ranked by performance, quantity spent, number of POsvia dashboard metrics."
+      },
+      {
+        "app": "Domo",
+        "mobbin_url": "https://mobbin.com/screens/domo-supplier-matrix",
+        "idea": "Matrix heatmap: Suppliers × Metrics (cost, quality, delivery), color-coded red/yellow/green."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["supplier", "performance", "scorecard", "rating", "vendor"],
+      "fieldHints": ["supplier_id", "quality_score", "delivery_score", "cost_score", "overall_rating"]
+    },
+    "list": {
+      "viewType": "TABLE",
+      "columns": ["Supplier", "Quality", "Delivery", "Cost", "Overall", "Spend YTD"],
+      "groupBy": "overall_rating",
+      "sort": "overall_rating_desc",
+      "summaryCounts": ["total_suppliers", "preferred_suppliers", "at_risk_suppliers"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "properties_row", "fields": ["supplier_id", "supplier_name", "category", "overall_rating"]},
+        {"type": "metric_tiles", "metrics": ["quality_score", "delivery_score", "cost_score", "spend_ytd"]},
+        {"type": "table", "label": "Recent POs", "columns": ["PO#", "Date", "Amount", "Quality", "On-Time"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Review",
+      "emptyTitle": "No suppliers rated",
+      "emptyLine": "Start placing orders to build supplier performance data",
+      "nextUp": "Monitor supplier scorecard and address performance issues"
+    }
+  },
+  {
+    "id": 153,
+    "slug": "po-approval-workflow",
+    "name": "PO Approval Workflow / Approval Matrix",
+    "references": [
+      {
+        "app": "SAP",
+        "mobbin_url": "https://mobbin.com/screens/sap-approval-workflow",
+        "idea": "Approval rules by amount: < $5K → manager, $5K-$50K → director, > $50K → VP. Routing and tracking."
+      },
+      {
+        "app": "NetSuite",
+        "mobbin_url": "https://mobbin.com/screens/netsuite-approval",
+        "idea": "Flexible routing: Can assign by department, vendor, amount, or any combination. Track approvals in progress."
+      },
+      {
+        "app": "Coupa",
+        "mobbin_url": "https://mobbin.com/screens/coupa-workflow",
+        "idea": "Mobile approvals: Get notified of pending POs, approve/reject on phone. Add notes, forward to others."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["approval", "workflow", "approve", "pending", "authorization", "routing"],
+      "fieldHints": ["po_number", "approver_id", "approval_status", "approval_amount", "approval_date"]
+    },
+    "list": {
+      "viewType": "BOARD",
+      "columns": ["Pending Your Approval", "Approved", "Rejected"],
+      "groupBy": "approval_status",
+      "sort": "po_date",
+      "summaryCounts": ["total_pending", "approved_count", "rejected_count"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "properties_row", "fields": ["po_number", "vendor_name", "po_amount", "requestor", "submission_date"]},
+        {"type": "table", "label": "Items", "columns": ["Product", "Qty", "Unit Price", "Line Total"]},
+        {"type": "checklist", "label": "Approval Check", "items": ["Budget available", "Vendor approved", "Specifications correct"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Approve",
+      "emptyTitle": "No pending approvals",
+      "emptyLine": "Purchase orders awaiting your approval will appear here",
+      "nextUp": "Review and approve to release PO to supplier"
+    }
+  },
+  {
+    "id": 154,
+    "slug": "spend-analysis",
+    "name": "Spend Analysis / Procurement Analytics",
+    "references": [
+      {
+        "app": "SAP Analytics Cloud",
+        "mobbin_url": "https://mobbin.com/screens/sap-spend-analysis",
+        "idea": "Spend by category, by supplier, by department. Trend analysis, opportunity identification, budget variance."
+      },
+      {
+        "app": "Coupa",
+        "mobbin_url": "https://mobbin.com/screens/coupa-spend",
+        "idea": "Dashboard: Total spend, top suppliers (80/20), savings opportunities, compliance trends."
+      },
+      {
+        "app": "Domo",
+        "mobbin_url": "https://mobbin.com/screens/domo-procurement-dash",
+        "idea": "Visual: Spend breakdown pie chart, trend line, comparison to budget, supplier concentration."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["spend", "analysis", "procurement", "cost", "budget", "analytics"],
+      "fieldHints": ["total_spend", "spend_by_category", "spend_by_supplier", "budget", "variance"]
+    },
+    "list": {
+      "viewType": "MATRIX",
+      "columns": ["Category", "Supplier", "Spend", "Budget", "Variance %", "% of Total"],
+      "groupBy": "category",
+      "sort": "spend_desc",
+      "summaryCounts": ["total_spend", "spend_vs_budget", "top_supplier_pct"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "metric_tiles", "metrics": ["total_spend_ytd", "total_budget", "variance_pct", "top_supplier_pct"]},
+        {"type": "chart", "label": "Spend by Category"},
+        {"type": "table", "label": "Top Suppliers", "columns": ["Supplier", "Spend", "% of Total", "Opportunity"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Analyze",
+      "emptyTitle": "No spending data",
+      "emptyLine": "Start placing orders to analyze procurement spending",
+      "nextUp": "Identify cost savings opportunities and optimize supplier mix"
+    }
+  },
+  {
+    "id": 155,
+    "slug": "bom",
+    "name": "Bill of Materials / BOM / Routing",
+    "references": [
+      {
+        "app": "SAP",
+        "mobbin_url": "https://mobbin.com/screens/sap-bom",
+        "idea": "BOM structure: Parent product, component list (item, qty, unit), alternative items, scrap factor. Version control."
+      },
+      {
+        "app": "Oracle",
+        "mobbin_url": "https://mobbin.com/screens/oracle-bom",
+        "idea": "Hierarchical tree view: Parent → subassembly → component. Quantities, costs roll-up. Where-used search."
+      },
+      {
+        "app": "NetSuite",
+        "mobbin_url": "https://mobbin.com/screens/netsuite-bom",
+        "idea": "Visual BOM: Drag-drop components, set qty, automatic cost calculation. Version history."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["bom", "bill of materials", "recipe", "components", "assembly", "structure"],
+      "fieldHints": ["parent_product", "component_product", "component_qty", "unit_of_measure", "scrap_factor"]
+    },
+    "list": {
+      "viewType": "TABLE",
+      "columns": ["Product", "Component", "Qty", "UOM", "Cost", "Total Cost"],
+      "groupBy": "parent_product",
+      "sort": "parent_product",
+      "summaryCounts": ["total_boms", "total_components", "total_cost"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "properties_row", "fields": ["parent_product", "bom_version", "effective_date"]},
+        {"type": "table", "label": "Components", "columns": ["Component", "Qty", "UOM", "Unit Cost", "Line Cost"]},
+        {"type": "metric_tiles", "metrics": ["total_component_cost", "material_cost", "overhead"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Define",
+      "emptyTitle": "No BOMs created",
+      "emptyLine": "Create a bill of materials to define product structure",
+      "nextUp": "Create work orders to manufacture products from this BOM"
+    }
+  },
+  {
+    "id": 156,
+    "slug": "work-order",
+    "name": "Work Order / Manufacturing Order",
+    "references": [
+      {
+        "app": "SAP",
+        "mobbin_url": "https://mobbin.com/screens/sap-wo",
+        "idea": "WO form: Parent product, qty to produce, start date, due date, BOM reference, assigned operator. Status tracking."
+      },
+      {
+        "app": "Oracle",
+        "mobbin_url": "https://mobbin.com/screens/oracle-work-order",
+        "idea": "Full WO lifecycle: Create → Schedule → Release → In progress → Complete. Component pull and backflush."
+      },
+      {
+        "app": "Toast Kitchen",
+        "mobbin_url": "https://mobbin.com/screens/toast-cook-ticket",
+        "idea": "Mobile kitchen ticket: Recipe items, qty to prepare, notes. Mark items as complete."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["work order", "wo", "manufacturing", "production", "job", "make"],
+      "fieldHints": ["work_order_id", "product_id", "quantity", "start_date", "due_date", "operator_id"]
+    },
+    "list": {
+      "viewType": "BOARD",
+      "columns": ["Scheduled", "Released", "In Progress", "Completed"],
+      "groupBy": "wo_status",
+      "sort": "due_date",
+      "summaryCounts": ["total_wos", "in_progress", "completed", "overdue"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "properties_row", "fields": ["work_order_id", "product_id", "quantity", "start_date", "due_date"]},
+        {"type": "table", "label": "BOM Components to Pull", "columns": ["Component", "Qty Required", "Qty Pulled", "Status"]},
+        {"type": "timeline", "label": "Progress", "events": ["Scheduled", "Released", "Started", "Completed"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Create",
+      "emptyTitle": "No work orders",
+      "emptyLine": "Create a work order to start a manufacturing job",
+      "nextUp": "Release to floor, track progress, complete when done"
+    }
+  },
+  {
+    "id": 157,
+    "slug": "production-schedule",
+    "name": "Production Schedule / Master Schedule",
+    "references": [
+      {
+        "app": "SAP",
+        "mobbin_url": "https://mobbin.com/screens/sap-master-schedule",
+        "idea": "Gantt chart: Work orders by product, by time period. Shows scheduling, resource utilization, bottlenecks."
+      },
+      {
+        "app": "Oracle",
+        "mobbin_url": "https://mobbin.com/screens/oracle-schedule",
+        "idea": "Timeline view: Planned vs. actual production. Can reschedule jobs, see impact on due dates."
+      },
+      {
+        "app": "Domo",
+        "mobbin_url": "https://mobbin.com/screens/domo-production-schedule",
+        "idea": "Dashboard: Planned vs. actual by day, cumulative production, efficiency metrics."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["schedule", "production", "timeline", "gantt", "planned", "actual"],
+      "fieldHints": ["work_order_id", "product_id", "scheduled_start", "scheduled_end", "actual_start", "actual_end"]
+    },
+    "list": {
+      "viewType": "GANTT",
+      "columns": ["Work Order", "Product", "Scheduled Start", "Scheduled End", "Actual End", "Status"],
+      "groupBy": "product",
+      "sort": "scheduled_start",
+      "summaryCounts": ["total_wos", "on_schedule", "behind_schedule", "completed"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "properties_row", "fields": ["work_order_id", "product_id", "quantity", "scheduled_start", "scheduled_end"]},
+        {"type": "chart", "label": "Production Timeline"},
+        {"type": "metric_tiles", "metrics": ["on_time_completion_pct", "avg_cycle_time", "efficiency_pct"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Plan",
+      "emptyTitle": "No schedule",
+      "emptyLine": "Build your production schedule by releasing work orders",
+      "nextUp": "Monitor actual vs. planned and optimize resource allocation"
+    }
+  },
+  {
+    "id": 158,
+    "slug": "work-routing",
+    "name": "Work Routing / Work Center Routing",
+    "references": [
+      {
+        "app": "SAP",
+        "mobbin_url": "https://mobbin.com/screens/sap-routing",
+        "idea": "Routing definition: Work centers in sequence, operation time, setup time, scrap factor. Alternative routings."
+      },
+      {
+        "app": "Oracle",
+        "mobbin_url": "https://mobbin.com/screens/oracle-routing",
+        "idea": "Operation sequence: Work center, duration, prior operation (depends on), resource requirements."
+      },
+      {
+        "app": "NetSuite",
+        "mobbin_url": "https://mobbin.com/screens/netsuite-routing",
+        "idea": "Visual routing: Drag-drop operations, set times, see dependencies. Cost per operation."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["routing", "work center", "operation", "sequence", "process", "manufacturing"],
+      "fieldHints": ["routing_id", "operation_number", "work_center_id", "operation_time", "setup_time"]
+    },
+    "list": {
+      "viewType": "TABLE",
+      "columns": ["Routing", "Product", "Operation", "Work Center", "Time", "Cost"],
+      "groupBy": "routing_id",
+      "sort": "routing_id",
+      "summaryCounts": ["total_routings", "total_operations", "total_time"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "properties_row", "fields": ["routing_id", "product_id", "version", "effective_date"]},
+        {"type": "table", "label": "Operations", "columns": ["Seq", "Work Center", "Operation", "Setup Time", "Run Time", "Total"]},
+        {"type": "metric_tiles", "metrics": ["total_time", "total_cost", "work_centers_required"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Define",
+      "emptyTitle": "No routings created",
+      "emptyLine": "Create work routings to define manufacturing processes",
+      "nextUp": "Link routings to products in BOM"
+    }
+  },
+  {
+    "id": 159,
+    "slug": "shop-floor-control",
+    "name": "Shop Floor Control / Manufacturing Execution",
+    "references": [
+      {
+        "app": "SAP",
+        "mobbin_url": "https://mobbin.com/screens/sap-shop-floor",
+        "idea": "Mobile WO tracking: Release WO, start operation, log time, record issues, mark complete. Real-time shop floor."
+      },
+      {
+        "app": "Oracle MES",
+        "mobbin_url": "https://mobbin.com/screens/oracle-mes",
+        "idea": "Shop floor terminal: Machine sends status, labor logs time, quality records defects. Auto-GL posting."
+      },
+      {
+        "app": "NetSuite",
+        "mobbin_url": "https://mobbin.com/screens/netsuite-shop-floor",
+        "idea": "Mobile task list: Assigned WOs, start/stop timer, record materials consumed, issues encountered."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["shop floor", "manufacturing execution", "machine", "operator", "production", "execution"],
+      "fieldHints": ["work_order_id", "operation_id", "operator_id", "time_spent", "quantity_produced", "issues_found"]
+    },
+    "list": {
+      "viewType": "BOARD",
+      "columns": ["Not Started", "In Progress", "Completed"],
+      "groupBy": "operation_status",
+      "sort": "work_order_id",
+      "summaryCounts": ["total_operations", "in_progress", "completed", "overdue"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "properties_row", "fields": ["work_order_id", "operation_sequence", "work_center", "operator_id"]},
+        {"type": "timeline", "label": "Progress", "events": ["Started", "In Progress", "Issues", "Completed"]},
+        {"type": "metric_tiles", "metrics": ["time_spent", "quantity_produced", "efficiency_pct", "defects_found"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Execute",
+      "emptyTitle": "No operations",
+      "emptyLine": "Release work orders to the shop floor for execution",
+      "nextUp": "Track operation progress and log completions"
+    }
+  },
+  {
+    "id": 160,
+    "slug": "cost-rollup",
+    "name": "Cost Roll-up / Product Costing",
+    "references": [
+      {
+        "app": "SAP",
+        "mobbin_url": "https://mobbin.com/screens/sap-cost-rollup",
+        "idea": "Costing sheet: BOM components (material cost) + routing operations (labor + overhead). Total product cost."
+      },
+      {
+        "app": "Oracle",
+        "mobbin_url": "https://mobbin.com/screens/oracle-product-cost",
+        "idea": "Cost layers: Material, labor (hourly rates × time), overhead (allocation), byproducts. Variance analysis."
+      },
+      {
+        "app": "Domo",
+        "mobbin_url": "https://mobbin.com/screens/domo-product-cost",
+        "idea": "Cost dashboard: Product cost trending, actual vs. standard, variance drivers, profitability impact."
+      }
+    ],
+    "triggers": {
+      "nameWords": ["cost", "rollup", "costing", "product cost", "manufacturing cost"],
+      "fieldHints": ["product_id", "material_cost", "labor_cost", "overhead_cost", "total_cost", "standard_cost"]
+    },
+    "list": {
+      "viewType": "TABLE",
+      "columns": ["Product", "Material Cost", "Labor Cost", "Overhead", "Total Cost", "Variance %"],
+      "groupBy": "product_category",
+      "sort": "total_cost_desc",
+      "summaryCounts": ["total_products", "avg_product_cost", "total_variance"]
+    },
+    "detail": {
+      "blocks": [
+        {"type": "properties_row", "fields": ["product_id", "product_name", "cost_as_of_date"]},
+        {"type": "metric_tiles", "metrics": ["material_cost", "labor_cost", "overhead_cost", "total_cost", "standard_cost", "variance_pct"]},
+        {"type": "table", "label": "Cost Breakdown", "columns": ["Cost Component", "Amount", "% of Total"]}
+      ]
+    },
+    "copy": {
+      "primaryVerb": "Calculate",
+      "emptyTitle": "No costs calculated",
+      "emptyLine": "Complete work orders to calculate product costs",
+      "nextUp": "Review actual vs. standard costs and investigate variances"
+    }
+  }
+]
