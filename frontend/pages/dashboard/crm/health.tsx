@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
-import AppShell from '@/components/AppShell';
+import AppShell, { useWords } from '@/components/AppShell';
 import CrmNav from '@/components/CrmNav';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
@@ -62,6 +62,7 @@ type Tab = 'customers' | 'nps' | 'scoring';
 type BandFilter = 'all' | 'critical' | 'at_risk' | 'healthy';
 
 function Health() {
+  const words = useWords();
   const [tab, setTab] = useState<Tab>('customers');
   const [data, setData] = useState<Overview | null>(null);
   const [error, setError] = useState('');
@@ -81,15 +82,15 @@ function Health() {
       <CrmNav />
       <div className="page-head">
         <div>
-          <h1>Customer health</h1>
+          <h1>{words.customer} health</h1>
           <p className="muted">Who is happy, who is drifting, and why. Scores update every day from orders, support, payments and NPS.</p>
         </div>
       </div>
       <Tabs<Tab> value={tab} onChange={setTab} options={[
-        { id: 'customers', label: 'Customers' }, { id: 'nps', label: 'NPS surveys' }, { id: 'scoring', label: 'Scoring' }
+        { id: 'customers', label: words.customers }, { id: 'nps', label: 'NPS surveys' }, { id: 'scoring', label: 'Scoring' }
       ]} />
-      <ErrorNotice title="Customer health didn’t load" message={error} onRetry={load} />
-      {!data && !error && <div className="stack" role="status" aria-label="Loading customer health"><SkeletonStats count={4} /><SkeletonTable rows={6} columns={6} /></div>}
+      <ErrorNotice title={`${words.customer} health didn’t load`} message={error} onRetry={load} />
+      {!data && !error && <div className="stack" role="status" aria-label={`Loading ${words.customer.toLowerCase()} health`}><SkeletonStats count={4} /><SkeletonTable rows={6} columns={6} /></div>}
       {data && tab === 'customers' && <Customers data={data} />}
       {data && tab === 'nps' && <Nps onChanged={load} />}
       {data && tab === 'scoring' && <Scoring data={data} onSaved={load} />}

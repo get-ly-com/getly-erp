@@ -16,7 +16,7 @@ import { useLanguage } from '@/localization/useLanguage';
 import { openCompany, rememberCompany, savedCompanyId } from '@/lib/api';
 import { boot } from '@/lib/boot';
 import { useFocusModules } from '@/lib/companyProfile';
-import { industryCatalog, type CatalogIndustry } from '@/lib/industry';
+import { industryCatalog, useIndustry, wordsOf, type CatalogIndustry } from '@/lib/industry';
 import { industryPack } from '@/lib/packs';
 import { explainModuleFor } from '@/lib/explain';
 import { canSee, useAllowedModules } from '@/lib/navAccess';
@@ -34,6 +34,10 @@ type Me = { user: { email: string }; tenant: Company; tenants: Company[] };
 type Account = { me: Me; tenantId: string; role: string; canEdit: boolean; isManager: boolean };
 const AccountContext = createContext<Account | null>(null);
 export const useAccount = () => useContext(AccountContext);
+
+// The current company's industry words (Patient/Guest/Member/... instead of Customer), for any
+// page inside the shell. Falls back to the generic defaults outside the shell or before load.
+export const useWords = () => wordsOf(useIndustry(useAccount()?.tenantId || ''));
 
 // Each page wraps itself in the shell, so the account is kept here between pages.
 // A page shown after the first then draws at once and checks the account again quietly.

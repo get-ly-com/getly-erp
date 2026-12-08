@@ -26,11 +26,14 @@ export const saveCreditLimit = (customer: string, value: unknown) => {
   return rpc('accounting', 'customer_set_credit_limit', { p_customer: customer, p_limit: limit });
 };
 
-type Props = { title: string; noun: string; path: string; balanceLabel: string; statementPath?: string };
+// `noun` stays 'customer'/'vendor' and drives all behavior (credit limits, invoices vs bills).
+// `label`/`labelPlural` are display-only, so a clinic can see "Patient"/"Patients" here while the
+// logic underneath still treats them exactly like any other customer.
+type Props = { title: string; noun: string; label?: string; labelPlural?: string; path: string; balanceLabel: string; statementPath?: string };
 
 const settled = (value: unknown) => Math.round(Number(value || 0) * 100) === 0;
 
-export default function PartyList({ title, noun, path, balanceLabel, statementPath }: Props) {
+export default function PartyList({ title, noun, label, labelPlural, path, balanceLabel, statementPath }: Props) {
   const account = useAccount();
   const canEdit = account?.canEdit !== false;
   const [rows, setRows] = useState<any[]>([]);
@@ -42,6 +45,9 @@ export default function PartyList({ title, noun, path, balanceLabel, statementPa
   const [openId, setOpenId] = useState('');
   const isCustomer = noun === 'customer';
   const documents = isCustomer ? 'invoices' : 'bills';
+  const singular = label || (isCustomer ? 'Customer' : 'Vendor');
+  const plural = labelPlural || `${singular}s`;
+  const lower = singular.toLowerCase();
 
   const load = async () => {
     try {
@@ -89,7 +95,7 @@ export default function PartyList({ title, noun, path, balanceLabel, statementPa
         title={title}
         line={rows.length > 0 ? (isCustomer ? `${owing.length} of ${rows.length} owe you money${over.length ? `, ${over.length} over their credit limit` : ''}` : `You owe ${owing.length} of ${rows.length}`) : undefined}
       >
-        <button className="primary" onClick={() => setForm(blank)}>New {noun}</button>
+        <button className="primary" onClick={() => setForm(blank)}>New {lower}</button>
       </PageHead>
 
       {error && <p className="error">{error}</p>}
@@ -98,9 +104,9 @@ export default function PartyList({ title, noun, path, balanceLabel, statementPa
         <div className="card">
           <EmptyState
             icon="contact"
-            title={`No ${noun}s yet`}
+            title={`No ${plural.toLowerCase()} yet`}
             line={isCustomer ? 'Add the people and companies you bill. Their balance and statement live here.' : 'Add the suppliers who send you bills, so you always know what you owe.'}
-            action={canEdit ? { label: `Add a ${noun}`, onClick: () => setForm(blank) } : undefined}
+            action={canEdit ? { label: `Add a ${lower}`, onClick: () => setForm(blank) } : undefined}
           />
         </div>
       ) : (
@@ -137,13 +143,13 @@ export default function PartyList({ title, noun, path, balanceLabel, statementPa
       <Drawer
         open={Boolean(open)}
         title={open?.name}
-        subtitle={open ? (open.is_active ? (isCustomer ? 'Customer' : 'Vendor') : `Inactive ${noun}`) : undefined}
+        subtitle={open ? (open.is_active ? singular : `Inactive ${lower}`) : undefined}
         onClose={() => setOpenId('')}
         footer={open && (
           <>
             {statementPath && <Link className="button" href={`${statementPath}?customer=${open.id}`}>Statement</Link>}
             {canEdit && <button disabled={busy} onClick={() => setActive(open, !open.is_active)}>{open.is_active ? 'Deactivate' : 'Reactivate'}</button>}
-            {canEdit && <button className="primary" onClick={() => { setOpenId(''); edit(open); }}>Edit {noun}</button>}
+            {canEdit && <button className="primary" onClick={() => { setOpenId(''); edit(open); }}>Edit {lower}</button>}
           </>
         )}
       >
@@ -170,12 +176,12 @@ export default function PartyList({ title, noun, path, balanceLabel, statementPa
         )}
       </Drawer>
 
-      {form && <PartyForm initial={form} noun={noun} path={path} onClose={() => setForm(null)} onSaved={load} />}
+      {form && <PartyForm initial={form} noun={noun} label={lower} path={path} onClose={() => setForm(null)} onSaved={load} />}
     </div>
   );
 }
 
-function PartyForm({ initial, noun, path, onClose, onSaved }: { initial: any; noun: string; path: string; onClose: () => void; onSaved: () => void }) {
+function PartyForm({ initial, noun, label, path, onClose, onSaved }: { initial: any; noun: string; label: string; path: string; onClose: () => void; onSaved: () => void }) {
   const [form, setForm] = useState<any>(initial);
   const [error, setError] = useState('');
   const set = (field: string, value: string) => setForm({ ...form, [field]: value });
@@ -203,7 +209,7 @@ function PartyForm({ initial, noun, path, onClose, onSaved }: { initial: any; no
   };
 
   return (
-    <Modal title={form.id ? `Edit ${noun}` : `New ${noun}`} onClose={onClose}>
+    <Modal title={form.id ? `Edit ${label}` : `New ${label}`} onClose={onClose}>
       <form onSubmit={submit}>
         <div className="form-grid">
           <label>Name<input required value={form.name} onChange={(e) => set('name', e.target.value)} /></label>

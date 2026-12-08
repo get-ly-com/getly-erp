@@ -58,6 +58,15 @@ export function wordsOf(industry: MyIndustry | null | undefined): Words {
   return { ...DEFAULT_WORDS, ...(industry?.vocabulary || {}) };
 }
 
+// Words.project (and 'order', 'kpi' labels, etc.) has no plural counterpart like customer/item do,
+// because the pack data only supplies the singular (Job, Property, Class, Programme...). Regular
+// English pluralization, for the few words that need more than a trailing 's' (Property, Class, Batch).
+export function pluralize(word: string): string {
+  if (/[sxz]$|[cs]h$/i.test(word)) return `${word}es`;
+  if (/[^aeiou]y$/i.test(word)) return `${word.slice(0, -1)}ies`;
+  return `${word}s`;
+}
+
 export type CatalogIndustry = {
   code: string; name: string; sector: string; summary: string; readiness: 'ready' | 'core_ready';
   coming: string[]; modules: string[]; customers: string | null;

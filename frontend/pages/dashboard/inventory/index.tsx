@@ -1,6 +1,6 @@
 import { FormEvent, KeyboardEvent, MouseEvent, useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
-import AppShell, { useAccount } from '@/components/AppShell';
+import AppShell, { useAccount, useWords } from '@/components/AppShell';
 import SavedViews, { Filters } from '@/components/SavedViews';
 import BulkBar, { BulkAction, BulkResult, useSelection } from '@/components/BulkBar';
 import { rpc } from '@/lib/db';
@@ -50,6 +50,9 @@ export default function Inventory() {
 }
 
 function InventoryApp() {
+  const words = useWords();
+  const itemWord = words.item.toLowerCase();
+  const itemsWord = words.items.toLowerCase();
   const [items, setItems] = useState<any[]>([]);
   const listFields = useListFields('item', items.map((item) => item.id));
   const origins = useOrigins('item', items.map((item) => item.id));
@@ -102,7 +105,7 @@ function InventoryApp() {
       await api.delete(`/api/inventory/items/${item.id}`);
       setOpen(null);
       await load();
-      toast.success('Item deleted', { detail: item.name });
+      toast.success(`${words.item} deleted`, { detail: item.name });
     } catch (err: any) {
       toast.error('Could not delete', { detail: err.message });
     }
@@ -201,22 +204,22 @@ function InventoryApp() {
       <div className="page-head">
         <div>
           <h1>Inventory</h1>
-          <p className="muted">{loading ? '\u00a0' : `${count(items.length)} items, ${money(costValue)} at cost`}</p>
+          <p className="muted">{loading ? '\u00a0' : `${count(items.length)} ${itemsWord}, ${money(costValue)} at cost`}</p>
         </div>
         <div className="row-actions">
           <button type="button" onClick={() => setManagingCategories(true)}>Categories</button>
-          <button type="button" className="primary" onClick={() => setItemForm({ ...blankItem })}>New item</button>
+          <button type="button" className="primary" onClick={() => setItemForm({ ...blankItem })}>New {itemWord}</button>
         </div>
       </div>
       <InventoryNav />
 
       <ErrorNotice title="Could not load inventory" message={error} onRetry={() => load()} />
-      <p className="sr-only" role="status" aria-live="polite">{loading ? 'Loading items' : `${visible.length} ${visible.length === 1 ? 'item' : 'items'} shown`}</p>
+      <p className="sr-only" role="status" aria-live="polite">{loading ? `Loading ${itemsWord}` : `${visible.length} ${visible.length === 1 ? itemWord : itemsWord} shown`}</p>
 
       {loading ? <SkeletonStats count={4} /> : items.length > 0 && (
         <>
           <Attention
-            clear="Every item is above its reorder level and has a cost."
+            clear={`Every ${itemWord} is above its reorder level and has a cost.`}
             tone={outCount > 0 ? 'bad' : 'warn'}
             points={[
               outCount > 0 && { label: `${count(outCount)} out of stock`, action: 'Show', onClick: () => setLevel('out') },
@@ -226,7 +229,7 @@ function InventoryApp() {
             ]} />
           <div className={styles.statRow}>
             <Stat label="Stock value at cost" value={money(costValue)} note="Matches the Inventory account" />
-            <Stat label="Items" value={count(items.length)} note={`${categories.length} ${categories.length === 1 ? 'category' : 'categories'}`} />
+            <Stat label={words.items} value={count(items.length)} note={`${categories.length} ${categories.length === 1 ? 'category' : 'categories'}`} />
             <Stat label="At selling price" value={money(priceValue)} note={priceValue > costValue && costValue > 0 ? `${money(priceValue - costValue)} above cost` : 'Where a price is set'} />
             <Stat label="Low or out of stock" value={count(lowCount)} tone={outCount > 0 ? 'bad' : lowCount > 0 ? 'warn' : 'good'}
               note={lowCount > 0 ? `${count(outCount)} out, ${count(lowCount - outCount)} low` : 'All stocked up'} />
@@ -239,14 +242,14 @@ function InventoryApp() {
         </>
       )}
 
-      <form className={styles.toolbar} onSubmit={lookUp} role="search" aria-label="Find items">
+      <form className={styles.toolbar} onSubmit={lookUp} role="search" aria-label={`Find ${itemsWord}`}>
         <label className={styles.grow}>Scan or type a barcode
           <span className="scan-box">
             <input placeholder="Barcode or SKU, then Enter" value={scan} onChange={(e) => setScan(e.target.value)} />
             <ScanWithCamera onCode={scannedWithCamera} label="Camera" />
           </span>
         </label>
-        <SearchBox value={search} onChange={setSearch} label="Search items" placeholder="Name, SKU or barcode" />
+        <SearchBox value={search} onChange={setSearch} label={`Search ${itemsWord}`} placeholder="Name, SKU or barcode" />
         <label>Category
           <select value={category} onChange={(e) => setCategory(e.target.value)}>
             <option value="">All categories</option>
@@ -274,13 +277,13 @@ function InventoryApp() {
         {filtered && <button type="button" className="small ghost always" onClick={clearFilters}>Clear filters</button>}
       </div>
 
-      <BulkBar entity="item" nouns={['item', 'items']} selected={selection.selected} onClear={selection.clear} actions={bulkActions}
+      <BulkBar entity="item" nouns={[itemWord, itemsWord]} selected={selection.selected} onClear={selection.clear} actions={bulkActions}
         run={runBulk} onDone={async (message) => { toast.success('Done', { detail: message }); await load(); }} />
 
       {loading ? <SkeletonTable rows={8} columns={6} /> : items.length === 0 ? (
         <div className="card">
-          <EmptyState icon="inventory" title="No items yet" line="Add what you sell or keep on the shelf, and we track stock and its value as it moves."
-            action={{ label: 'New item', onClick: () => setItemForm({ ...blankItem }) }} />
+          <EmptyState icon="inventory" title={`No ${itemsWord} yet`} line="Add what you sell or keep on the shelf, and we track stock and its value as it moves."
+            action={{ label: `New ${itemWord}`, onClick: () => setItemForm({ ...blankItem }) }} />
         </div>
       ) : visible.length === 0 ? (
         <div className="card">
@@ -295,7 +298,7 @@ function InventoryApp() {
             <thead>
               <tr>
                 {canEdit && <th className="pick"><input type="checkbox" aria-label="Select all shown" checked={selection.all} onChange={selection.toggleAll} /></th>}
-                <th>Item</th><th className={styles.hideSm}>SKU</th>
+                <th>{words.item}</th><th className={styles.hideSm}>SKU</th>
                 <th>{placeName ? `At ${placeName}` : 'Stock'}</th>
                 <th className={`num ${styles.hideSm}`}>Average cost</th><th className="num">Value</th><th className={`num ${styles.hideMd}`}>Price</th><th className={`num ${styles.hideMd}`}>Margin</th><ListFieldHeads list={listFields} /><th><span className="sr-only">Actions</span></th>
               </tr>
@@ -349,7 +352,7 @@ function InventoryApp() {
 
       {itemForm && (
         <ItemForm initial={itemForm} categories={categories} suppliers={suppliers} places={activePlaces}
-          onClose={() => setItemForm(null)} onSaved={async () => { await load(); toast.success(itemForm.id ? 'Item saved' : 'Item added', { detail: itemForm.name }); }} />
+          onClose={() => setItemForm(null)} onSaved={async () => { await load(); toast.success(itemForm.id ? `${words.item} saved` : `${words.item} added`, { detail: itemForm.name }); }} />
       )}
       {adjusting && (
         <AdjustForm item={adjusting} places={places} onClose={() => setAdjusting(null)}

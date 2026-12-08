@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { KeyboardEvent, useEffect, useId, useRef, useState } from 'react';
+import { useWords } from '@/components/AppShell';
 import { api } from '@/lib/api';
 import styles from '@/styles/crm.module.css';
 
@@ -13,7 +14,7 @@ export const SECTIONS = [
   { name: 'Contacts', path: '/dashboard/crm/contacts' },
   { name: 'Companies', path: '/dashboard/crm/companies' },
   { name: 'Account plans', path: '/dashboard/crm/account-plans' },
-  { name: 'Customer health', path: '/dashboard/crm/health' },
+  { name: 'Customer health', path: '/dashboard/crm/health' }, // label is swapped for the industry's word at render time
   { name: 'Quotes', path: '/dashboard/crm/quotes' },
   { name: 'Onboarding', path: '/dashboard/crm/onboarding' },
   { name: 'Pricing', path: '/dashboard/crm/pricing' },
@@ -30,6 +31,8 @@ type Hit = { id: string; label: string; kind: string; href: string };
 
 export default function CrmNav() {
   const { pathname, push } = useRouter();
+  const words = useWords();
+  const label = (name: string, path: string) => (path === '/dashboard/crm/health' ? `${words.customer} health` : name);
   const listId = useId();
   const box = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState('');
@@ -94,7 +97,7 @@ export default function CrmNav() {
       <nav className={`subnav ${styles.crmSubnav}`} aria-label="CRM sections">
         {SECTIONS.map(({ name, path }) => {
           const here = pathname === path;
-          return <Link key={path} href={path} className={here ? 'active' : ''} aria-current={here ? 'page' : undefined}>{name}</Link>;
+          return <Link key={path} href={path} className={here ? 'active' : ''} aria-current={here ? 'page' : undefined}>{label(name, path)}</Link>;
         })}
       </nav>
       <div className={`crm-search ${styles.crmSearch}`} ref={box}>
