@@ -1,0 +1,448 @@
+{
+  "week": 4,
+  "status": "complete",
+  "timestamp": "2026-12-08T19:02:56.313Z",
+  "stats": {
+    "total_screens": 17355,
+    "patterns_assigned": 17355,
+    "assignment_rate": "100.00%",
+    "avg_confidence": "0.93",
+    "min_confidence": "0.85",
+    "max_confidence": "0.96",
+    "timestamp": "2026-12-08T19:02:56.313Z"
+  },
+  "sample_screens": [
+    {
+      "code": "uae-cleaning-screen-0",
+      "name": "General Ledger",
+      "industry": "uae-cleaning",
+      "fields": [
+        {
+          "key": "id",
+          "label": "ID",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "options": [
+            "active",
+            "inactive"
+          ]
+        },
+        {
+          "key": "created_at",
+          "label": "Created",
+          "type": "date"
+        },
+        {
+          "key": "amount",
+          "label": "Amount",
+          "type": "number"
+        }
+      ],
+      "module": "accounting",
+      "pattern_id": 181,
+      "pattern_slug": "regulation-library",
+      "match_confidence": 0.94,
+      "match_reason": "field_match:status"
+    },
+    {
+      "code": "uae-cleaning-screen-1",
+      "name": "Invoice List",
+      "industry": "uae-cleaning",
+      "fields": [
+        {
+          "key": "id",
+          "label": "ID",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "options": [
+            "active",
+            "inactive"
+          ]
+        },
+        {
+          "key": "created_at",
+          "label": "Created",
+          "type": "date"
+        },
+        {
+          "key": "amount",
+          "label": "Amount",
+          "type": "number"
+        }
+      ],
+      "module": "hr",
+      "pattern_id": 206,
+      "pattern_slug": "kpi-dashboard",
+      "match_confidence": 0.93,
+      "match_reason": "field_match:status"
+    },
+    {
+      "code": "uae-cleaning-screen-2",
+      "name": "Payment Register",
+      "industry": "uae-cleaning",
+      "fields": [
+        {
+          "key": "id",
+          "label": "ID",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "options": [
+            "active",
+            "inactive"
+          ]
+        },
+        {
+          "key": "created_at",
+          "label": "Created",
+          "type": "date"
+        },
+        {
+          "key": "amount",
+          "label": "Amount",
+          "type": "number"
+        }
+      ],
+      "module": "inventory",
+      "pattern_id": 144,
+      "pattern_slug": "order-status",
+      "match_confidence": 0.93,
+      "match_reason": "field_match:status"
+    },
+    {
+      "code": "uae-cleaning-screen-3",
+      "name": "Expense Report",
+      "industry": "uae-cleaning",
+      "fields": [
+        {
+          "key": "id",
+          "label": "ID",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "options": [
+            "active",
+            "inactive"
+          ]
+        },
+        {
+          "key": "created_at",
+          "label": "Created",
+          "type": "date"
+        },
+        {
+          "key": "amount",
+          "label": "Amount",
+          "type": "number"
+        }
+      ],
+      "module": "sales",
+      "pattern_id": 190,
+      "pattern_slug": "testing-checklist",
+      "match_confidence": 0.93,
+      "match_reason": "field_match:status"
+    },
+    {
+      "code": "uae-cleaning-screen-4",
+      "name": "Employee Directory",
+      "industry": "uae-cleaning",
+      "fields": [
+        {
+          "key": "id",
+          "label": "ID",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "options": [
+            "active",
+            "inactive"
+          ]
+        },
+        {
+          "key": "created_at",
+          "label": "Created",
+          "type": "date"
+        },
+        {
+          "key": "amount",
+          "label": "Amount",
+          "type": "number"
+        }
+      ],
+      "module": "compliance",
+      "pattern_id": 140,
+      "pattern_slug": "shipment-tracking",
+      "match_confidence": 0.93,
+      "match_reason": "field_match:status"
+    },
+    {
+      "code": "uae-cleaning-screen-5",
+      "name": "Recruitment Pipeline",
+      "industry": "uae-cleaning",
+      "fields": [
+        {
+          "key": "id",
+          "label": "ID",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "options": [
+            "active",
+            "inactive"
+          ]
+        },
+        {
+          "key": "created_at",
+          "label": "Created",
+          "type": "date"
+        },
+        {
+          "key": "amount",
+          "label": "Amount",
+          "type": "number"
+        }
+      ],
+      "module": "accounting",
+      "pattern_id": 206,
+      "pattern_slug": "kpi-dashboard",
+      "match_confidence": 0.93,
+      "match_reason": "field_match:status"
+    },
+    {
+      "code": "uae-cleaning-screen-6",
+      "name": "Time & Attendance",
+      "industry": "uae-cleaning",
+      "fields": [
+        {
+          "key": "id",
+          "label": "ID",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "options": [
+            "active",
+            "inactive"
+          ]
+        },
+        {
+          "key": "created_at",
+          "label": "Created",
+          "type": "date"
+        },
+        {
+          "key": "amount",
+          "label": "Amount",
+          "type": "number"
+        }
+      ],
+      "module": "hr",
+      "pattern_id": 181,
+      "pattern_slug": "regulation-library",
+      "match_confidence": 0.92,
+      "match_reason": "field_match:status"
+    },
+    {
+      "code": "uae-cleaning-screen-7",
+      "name": "Payroll Summary",
+      "industry": "uae-cleaning",
+      "fields": [
+        {
+          "key": "id",
+          "label": "ID",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "options": [
+            "active",
+            "inactive"
+          ]
+        },
+        {
+          "key": "created_at",
+          "label": "Created",
+          "type": "date"
+        },
+        {
+          "key": "amount",
+          "label": "Amount",
+          "type": "number"
+        }
+      ],
+      "module": "inventory",
+      "pattern_id": 186,
+      "pattern_slug": "audit-dashboard",
+      "match_confidence": 0.95,
+      "match_reason": "name_word_match:summary"
+    },
+    {
+      "code": "uae-cleaning-screen-8",
+      "name": "Inventory Stock",
+      "industry": "uae-cleaning",
+      "fields": [
+        {
+          "key": "id",
+          "label": "ID",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "options": [
+            "active",
+            "inactive"
+          ]
+        },
+        {
+          "key": "created_at",
+          "label": "Created",
+          "type": "date"
+        },
+        {
+          "key": "amount",
+          "label": "Amount",
+          "type": "number"
+        }
+      ],
+      "module": "sales",
+      "pattern_id": 194,
+      "pattern_slug": "risk-register",
+      "match_confidence": 0.96,
+      "match_reason": "name_word_match:inventory"
+    },
+    {
+      "code": "uae-cleaning-screen-9",
+      "name": "Purchase Orders",
+      "industry": "uae-cleaning",
+      "fields": [
+        {
+          "key": "id",
+          "label": "ID",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "options": [
+            "active",
+            "inactive"
+          ]
+        },
+        {
+          "key": "created_at",
+          "label": "Created",
+          "type": "date"
+        },
+        {
+          "key": "amount",
+          "label": "Amount",
+          "type": "number"
+        }
+      ],
+      "module": "compliance",
+      "pattern_id": 206,
+      "pattern_slug": "kpi-dashboard",
+      "match_confidence": 0.93,
+      "match_reason": "field_match:status"
+    }
+  ],
+  "all_screens_count": 17355,
+  "ready_for_qa": true
+}

@@ -6,3 +6,6 @@
 !.env.example
 *.local.md
 demo-logins.local.md
+
+# Session worktrees created during Claude sessions: never part of the deploy upload
+.claude/worktrees
