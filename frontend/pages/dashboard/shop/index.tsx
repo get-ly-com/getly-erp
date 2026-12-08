@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
-import AppShell, { useAccount } from '@/components/AppShell';
+import AppShell, { useAccount, useWords } from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
+import { pluralize } from '@/lib/industry';
 import ShopListingCheck from '@/components/ShopListingCheck';
 import ShopNav, { StatusBadge, UnpaidBadge, amount, money0 } from '@/components/ShopNav';
 import Stat from '@/components/ui/Stat';
@@ -20,6 +21,7 @@ export default function ShopOverview() {
 
 function OverviewApp() {
   const account = useAccount();
+  const words = useWords();
   const [data, setData] = useState<any>(null);
   const [setup, setSetup] = useState<any>(null);
   const [error, setError] = useState('');
@@ -109,7 +111,7 @@ function OverviewApp() {
       <div className="stats">
         <Stat label="Online today" value={amount(today.online_sales, cur)} note={today.online_orders === 1 ? '1 order' : `${today.online_orders || 0} orders`} />
         <Stat label="In store today" value={amount(today.store_sales, cur)} note={`${today.store_sales_count === 1 ? '1 sale' : `${today.store_sales_count || 0} sales`}${Number(data.refunds_today) > 0 ? `, ${amount(data.refunds_today, cur)} refunded` : ''}`} />
-        <Stat href="/dashboard/shop/orders?status=to_ship" label="Orders to ship" value={data.to_ship} tone={data.to_ship > 0 ? 'warn' : 'good'} note={data.unpaid ? `${data.unpaid} not paid yet` : 'Everything is paid'} />
+        <Stat href="/dashboard/shop/orders?status=to_ship" label={`${pluralize(words.order)} to ship`} value={data.to_ship} tone={data.to_ship > 0 ? 'warn' : 'good'} note={data.unpaid ? `${data.unpaid} not paid yet` : 'Everything is paid'} />
         <Stat href="/dashboard/shop/shifts" label="Register" value={data.shift ? 'Open' : 'Closed'} note={data.shift ? `${amount(data.shift.expected_cash, cur)} expected in the drawer` : 'Open it with a float to take sales'} />
       </div>
 
@@ -171,7 +173,7 @@ function OverviewApp() {
           : (
             <div className="table-wrap">
               <table>
-                <thead><tr><th>Order</th><th>Customer</th><th className={s.hidePhone}>Where</th><th>Status</th><th className="num">Total</th></tr></thead>
+                <thead><tr><th>{words.order}</th><th>{words.customer}</th><th className={s.hidePhone}>Where</th><th>Status</th><th className="num">Total</th></tr></thead>
                 <tbody>
                   {data.recent.map((o: any) => (
                     <tr key={o.id}>

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
-import AppShell, { useAccount } from '@/components/AppShell';
+import AppShell, { useAccount, useWords } from '@/components/AppShell';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -31,6 +31,7 @@ const FILTERS = [
 function FieldJobsApp() {
   const router = useRouter();
   const canEdit = useAccount()?.canEdit;
+  const words = useWords();
   const { overview, error: overviewError, reload } = useOverview();
   const [jobs, setJobs] = useState<any[] | null>(null);
   const [error, setError] = useState('');
@@ -219,7 +220,7 @@ function FieldJobsApp() {
           <div className="stack">
             <div className={s.pills}><Priority priority={preview.priority} /><SlaPill sla={preview.sla} /><JobStatus status={preview.status} /></div>
             <dl className={s.previewList}>
-              <dt>Customer</dt><dd>{preview.customer_name || '-'}</dd>
+              <dt>{words.customer}</dt><dd>{preview.customer_name || '-'}</dd>
               <dt>Address</dt><dd>{preview.site_address || 'No address'}</dd>
               <dt>When</dt><dd>{when(preview).main}{when(preview).sub ? ` · ${when(preview).sub}` : ''}</dd>
               <dt>Technician</dt><dd>{preview.technician || 'No one yet'}</dd>

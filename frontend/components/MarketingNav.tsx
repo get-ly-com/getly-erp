@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
+import { useWords } from '@/components/AppShell';
 import m from '@/styles/marketing.module.css';
 
 // Marketing: email and WhatsApp campaigns, landing pages, attribution and the customer portal.
@@ -36,11 +37,13 @@ const centre = (el: HTMLAnchorElement | null) => {
 
 export default function MarketingNav() {
   const { pathname } = useRouter();
+  const words = useWords();
   const active = (path: string) =>
     pathname === path
     || (path === '/dashboard/marketing' && pathname.startsWith('/dashboard/marketing/campaign'))
     || (path === '/dashboard/marketing/pages' && pathname.startsWith('/dashboard/marketing/page/'))
     || (path === '/dashboard/marketing/whatsapp' && pathname.startsWith('/dashboard/marketing/whatsapp/'));
+  const label = (name: string, path: string) => (path === '/dashboard/marketing/portal' ? `${words.customer} portal` : name);
   return (
     <nav className={`subnav ${m.nav}`} aria-label="Marketing sections">
       {SECTIONS.map(({ name, path }) => {
@@ -48,7 +51,7 @@ export default function MarketingNav() {
         return (
           <Link key={path} href={path} className={on ? 'active' : ''} aria-current={on ? 'page' : undefined}
             ref={on ? centre : undefined}>
-            {name}
+            {label(name, path)}
           </Link>
         );
       })}

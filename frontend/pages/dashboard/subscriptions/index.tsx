@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useMemo, useState } from 'react';
 import ErrorNotice from '@/components/ErrorNotice';
-import AppShell, { useAccount } from '@/components/AppShell';
+import AppShell, { useAccount, useWords } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
 import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
@@ -43,6 +43,7 @@ const monthName = (key: string, style: 'short' | 'long' = 'short') => {
 function OverviewApp() {
   const router = useRouter();
   const canEdit = useAccount()?.canEdit;
+  const words = useWords();
   const [span, setSpan] = useState<'6' | '12'>('12');
   const [month, setMonth] = useState(today().slice(0, 7));
   const [metrics, setMetrics] = useState<any>(null);
@@ -142,7 +143,7 @@ function OverviewApp() {
           <div className={s.tile}>
             <span className={s.tileLabel}><Icon name="analytics" size={15} /> Annual run rate</span>
             <span className={s.tileValue}>{money(metrics.arr, cur)}</span>
-            <span className={s.tileNote}>{metrics.paying_customers} paying customer{metrics.paying_customers === 1 ? '' : 's'}{metrics.arpu ? ` · ${money(metrics.arpu, cur)} each` : ''}</span>
+            <span className={s.tileNote}>{metrics.paying_customers} paying {metrics.paying_customers === 1 ? words.customer.toLowerCase() : words.customers.toLowerCase()}{metrics.arpu ? ` · ${money(metrics.arpu, cur)} each` : ''}</span>
           </div>
           <Link href="/dashboard/subscriptions/list" className={s.tile}>
             <span className={s.tileLabel}><Icon name="check" size={15} /> Running subscriptions</span>
@@ -166,9 +167,9 @@ function OverviewApp() {
           )}
           {metrics.ltv && (
             <div className={s.tile}>
-              <span className={s.tileLabel}><Icon name="star" size={15} /> Customer lifetime value</span>
+              <span className={s.tileLabel}><Icon name="star" size={15} /> {words.customer} lifetime value</span>
               <span className={s.tileValue}>{money(metrics.ltv, cur)}</span>
-              <span className={s.tileNote}>Average revenue per customer over their lifetime</span>
+              <span className={s.tileNote}>Average revenue per {words.customer.toLowerCase()} over their lifetime</span>
             </div>
           )}
         </div>
@@ -177,7 +178,7 @@ function OverviewApp() {
       {empty ? (
         <div className="card">
           <EmptyState icon="money" title="No subscriptions yet"
-            line="Make a plan for what you sell on repeat, then subscribe a customer. Invoices, MRR and churn take care of themselves."
+            line={`Make a plan for what you sell on repeat, then subscribe a ${words.customer.toLowerCase()}. Invoices, MRR and churn take care of themselves.`}
             action={canEdit ? { label: 'New plan', href: '/dashboard/subscriptions/plans?new=1' } : undefined}
             secondary={canEdit ? { label: 'New subscription', onClick: () => setAdding(true) } : undefined} />
         </div>
@@ -224,7 +225,7 @@ function OverviewApp() {
             ) : (
               <div className="table-wrap">
                 <table className={s.collapse}>
-                  <thead><tr><th>Customer</th><th className={s.lo}>Invoice</th><th className="num">Owed</th><th>Late by</th><th>Next step</th></tr></thead>
+                  <thead><tr><th>{words.customer}</th><th className={s.lo}>Invoice</th><th className="num">Owed</th><th>Late by</th><th>Next step</th></tr></thead>
                   <tbody>
                     {lateRows.map((row) => (
                       <tr key={row.invoice_id}>
@@ -282,7 +283,7 @@ function OverviewApp() {
             </section>
 
             <section className={`card ${s.panel}`} aria-labelledby="why-leave">
-              <h2 id="why-leave">Why customers leave</h2>
+              <h2 id="why-leave">Why {words.customers.toLowerCase()} leave</h2>
               {reasons.length === 0 ? (
                 <p className="muted" style={{ margin: 0 }}>Nobody has cancelled in the last 12 months.</p>
               ) : (
