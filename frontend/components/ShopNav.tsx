@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useRef } from 'react';
+import { useWords } from '@/components/AppShell';
+import { pluralize } from '@/lib/industry';
 import { qrSvgPath } from '@/lib/qr';
 import s from '@/styles/shop.module.css';
 
@@ -59,14 +61,17 @@ export const SECTIONS = [
 export default function ShopNav() {
   const { pathname } = useRouter();
   const nav = useRef<HTMLElement>(null);
+  const words = useWords();
   // On a phone the sections scroll sideways in one row; keep the current one in view.
   useEffect(() => {
     nav.current?.querySelector<HTMLElement>('[aria-current="page"]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
   }, [pathname]);
+  const label = (name: string, path: string) =>
+    path === '/dashboard/shop/orders' ? pluralize(words.order) : path === '/dashboard/shop/customers' ? words.customers : name;
   return (
     <nav ref={nav} className={`subnav ${s.shopNav}`} aria-label="Shop">
       {SECTIONS.map(({ name, path }) => (
-        <Link key={path} href={path} className={pathname === path ? 'active' : ''} aria-current={pathname === path ? 'page' : undefined}>{name}</Link>
+        <Link key={path} href={path} className={pathname === path ? 'active' : ''} aria-current={pathname === path ? 'page' : undefined}>{label(name, path)}</Link>
       ))}
     </nav>
   );

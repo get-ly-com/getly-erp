@@ -4,7 +4,7 @@ import { useRouter } from 'next/router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ShareBar } from '@/components/ui/DataViz';
 import Segmented from '@/components/ui/Segmented';
-import AppShell, { useAccount } from '@/components/AppShell';
+import AppShell, { useAccount, useWords } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Drawer from '@/components/Drawer';
 import RevenueContractForm from '@/components/RevenueContractForm';
@@ -35,6 +35,7 @@ export const rcLabel = (n: number) => `RC-${String(n).padStart(4, '0')}`;
 function RevenueApp() {
   const router = useRouter();
   const canEdit = useAccount()?.canEdit !== false;
+  const words = useWords();
   const [data, setData] = useState<Overview | null>(null);
   const [error, setError] = useState('');
   const [adding, setAdding] = useState(false);
@@ -143,7 +144,7 @@ function RevenueApp() {
         <div className="card table-wrap">
           <div className={r.toolbar}>
             <label className={r.search}><span className="sr-only">Search contracts</span>
-              <input type="search" placeholder="Search number, name or customer" value={q} onChange={(e) => setQ(e.target.value)} /></label>
+              <input type="search" placeholder={`Search number, name or ${words.customer.toLowerCase()}`} value={q} onChange={(e) => setQ(e.target.value)} /></label>
             <Segmented label="Show contracts" size="sm" value={show} onChange={setShow} options={[
               { value: 'all', label: `All ${data.contracts.length}` },
               { value: 'post', label: `To post ${toPost}` },
@@ -156,7 +157,7 @@ function RevenueApp() {
               action={{ label: 'Clear filters', onClick: () => { setQ(''); setShow('all'); } }} />
           ) : (
           <table className={r.collapse}>
-            <thead><tr><th>Contract</th><th>Customer</th><th className={r.lo}>Starts</th><th className={`num ${r.lo}`}>Obligations</th><th className="num">Price</th><th className={`num ${r.lo}`}>Billed</th><th className="num">Earned</th><th className={r.lo}>Progress</th><th>Status</th></tr></thead>
+            <thead><tr><th>Contract</th><th>{words.customer}</th><th className={r.lo}>Starts</th><th className={`num ${r.lo}`}>Obligations</th><th className="num">Price</th><th className={`num ${r.lo}`}>Billed</th><th className="num">Earned</th><th className={r.lo}>Progress</th><th>Status</th></tr></thead>
             <tbody>
               {list.map((c) => {
                 const [cls, label] = pill(RC_STATUS, c.status);

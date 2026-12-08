@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
+import { useWords } from '@/components/AppShell';
+import { pluralize } from '@/lib/industry';
 
 export const SECTIONS = [
   { name: 'Contracts', path: '/dashboard/revenue' },
@@ -13,12 +15,14 @@ export const SECTIONS = [
 
 export default function RevenueNav() {
   const { pathname } = useRouter();
+  const words = useWords();
   // A contract's own page belongs to the list
   const current = pathname.startsWith('/dashboard/revenue/contracts/') ? '/dashboard/revenue' : pathname;
+  const label = (name: string, path: string) => (path === '/dashboard/revenue/orders' ? pluralize(words.order) : name);
   return (
     <nav className="subnav" aria-label="Revenue">
       {SECTIONS.map(({ name, path }) => (
-        <Link key={path} href={path} className={current === path ? 'active' : ''} aria-current={current === path ? 'page' : undefined}>{name}</Link>
+        <Link key={path} href={path} className={current === path ? 'active' : ''} aria-current={current === path ? 'page' : undefined}>{label(name, path)}</Link>
       ))}
     </nav>
   );

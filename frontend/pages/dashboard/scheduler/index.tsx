@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { CSSProperties, useEffect, useRef, useState } from 'react';
-import AppShell from '@/components/AppShell';
+import AppShell, { useWords } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import BookingClashes from '@/components/BookingClashes';
 import Icon from '@/components/Icon';
@@ -22,6 +22,7 @@ const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 function Bookings() {
   const router = useRouter();
+  const words = useWords();
   const [data, setData] = useState<any>(null);
   const [calendar, setCalendar] = useState<any>(null);
   const [view, setView] = useState<'week' | 'day'>('week');
@@ -174,7 +175,7 @@ function Bookings() {
           </div>
           <div className={`${s.filters} ${s.phoneTargets}`}>
             <Segmented label="View" value={view} onChange={setView} options={[{ value: 'week', label: 'Week' }, { value: 'day', label: 'Day' }]} />
-            <input type="search" aria-label="Search bookings by customer, service or staff" placeholder="Search bookings" value={query} onChange={(e) => setQuery(e.target.value)} />
+            <input type="search" aria-label={`Search bookings by ${words.customer.toLowerCase()}, service or staff`} placeholder="Search bookings" value={query} onChange={(e) => setQuery(e.target.value)} />
             <select aria-label="Whose bookings" value={staff} onChange={(e) => setStaff(e.target.value)}>
               <option value="">Everyone</option>
               {data.staff.filter((row: any) => row.set_up).map((row: any) => (
@@ -251,7 +252,7 @@ function Bookings() {
                 action={{ label: 'Clear filters', onClick: clearFilters }} />
             ) :
             <EmptyState compact icon="scheduler" title="Nothing booked on this day"
-              line={data.can_edit ? 'A free day. Add a booking, or share your booking link so customers can pick a time.' : 'A free day for the team.'}
+              line={data.can_edit ? `A free day. Add a booking, or share your booking link so ${words.customers.toLowerCase()} can pick a time.` : 'A free day for the team.'}
               action={data.can_edit ? { label: 'New booking', onClick: () => setAdding(true) } : undefined} />
           ) : (
             <ul className={s.agenda} aria-label="Bookings on this day">
