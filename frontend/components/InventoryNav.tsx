@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
+import { useWords } from '@/components/AppShell';
 import styles from '@/styles/inventory.module.css';
 
 // Inventory is grouped, like Accounting: stock, buying, shipping and planning
@@ -67,7 +68,9 @@ const matches = (pathname: string, path: string) =>
 
 export default function InventoryNav() {
   const { pathname } = useRouter();
+  const words = useWords();
   const current = GROUPS.find(({ sections }) => sections.some(({ path }) => matches(pathname, path))) || GROUPS[0];
+  const label = (name: string, path: string) => (path === '/dashboard/inventory' ? words.items : name);
   return (
     <div>
       <nav className="subnav groups" aria-label="Inventory areas">
@@ -77,7 +80,7 @@ export default function InventoryNav() {
       </nav>
       <nav className="subnav" aria-label={current.name}>
         {current.sections.map(({ name, path }) => (
-          <Link key={path} href={path} className={matches(pathname, path) ? 'active' : ''}>{name}</Link>
+          <Link key={path} href={path} className={matches(pathname, path) ? 'active' : ''}>{label(name, path)}</Link>
         ))}
       </nav>
     </div>

@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import { currentTenantId } from '@/lib/db';
-import { useIndustry } from '@/lib/industry';
+import { useIndustry, wordsOf } from '@/lib/industry';
 
 export const GROUPS: { name: string; only?: string; sections: { name: string; path: string; only?: string }[] }[] = [
   {
@@ -168,12 +168,15 @@ export default function AccountingNav() {
   const { pathname } = useRouter();
   const [tenant, setTenant] = useState('');
   useEffect(() => { currentTenantId().then(setTenant, () => undefined); }, []);
-  const code = useIndustry(tenant)?.code || null;
+  const industry = useIndustry(tenant);
+  const code = industry?.code || null;
+  const words = wordsOf(industry);
   const fits = (item: { only?: string; path?: string; sections?: { path: string }[] }) =>
     !item.only || !code || FOR[item.only]?.includes(code)
     || item.path === pathname || Boolean(item.sections?.some(({ path }) => path === pathname));
   const groups = GROUPS.filter(fits).map((g) => ({ ...g, sections: g.sections.filter(fits) }));
   const current = groups.find(({ sections }) => sections.some(({ path }) => path === pathname)) || groups[0];
+  const label = (name: string, path: string) => (path === '/dashboard/accounting/customers' ? words.customers : name);
 
   return (
     <div>
@@ -184,7 +187,7 @@ export default function AccountingNav() {
       </nav>
       <nav className="subnav" aria-label={current.name}>
         {current.sections.map(({ name, path }) => (
-          <Link key={path} href={path} className={pathname === path ? 'active' : ''}>{name}</Link>
+          <Link key={path} href={path} className={pathname === path ? 'active' : ''}>{label(name, path)}</Link>
         ))}
       </nav>
     </div>

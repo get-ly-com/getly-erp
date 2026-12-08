@@ -1,8 +1,10 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
+import { useWords } from '@/components/AppShell';
+import { pluralize } from '@/lib/industry';
 
 export const SECTIONS = [
-  { name: 'Projects', path: '/dashboard/projects' },
+  { name: 'Projects', path: '/dashboard/projects' }, // label is swapped for the industry's word at render time
   { name: 'My tasks', path: '/dashboard/projects/my-tasks' },
   { name: 'Timesheet', path: '/dashboard/projects/timesheet' },
   { name: 'Workload', path: '/dashboard/projects/workload' },
@@ -25,12 +27,14 @@ export const SECTIONS = [
 
 export default function ProjectsNav() {
   const { pathname } = useRouter();
+  const words = useWords();
   // A project's own page belongs to the list
   const current = pathname === '/dashboard/projects/[id]' ? '/dashboard/projects' : pathname;
+  const label = (name: string, path: string) => (path === '/dashboard/projects' ? pluralize(words.project) : name);
   return (
     <nav className="subnav">
       {SECTIONS.map(({ name, path }) => (
-        <Link key={path} href={path} className={current === path ? 'active' : ''}>{name}</Link>
+        <Link key={path} href={path} className={current === path ? 'active' : ''}>{label(name, path)}</Link>
       ))}
     </nav>
   );

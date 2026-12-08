@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useMemo, useState } from 'react';
-import AppShell, { useAccount } from '@/components/AppShell';
+import AppShell, { useAccount, useWords } from '@/components/AppShell';
+import { pluralize } from '@/lib/industry';
 import Drawer from '@/components/Drawer';
 import ErrorNotice from '@/components/ErrorNotice';
 import EmptyState from '@/components/EmptyState';
@@ -32,6 +33,9 @@ const isAttention = (row: any) => OPEN.includes(row.status) && ['at_risk', 'over
 
 function ProjectsApp() {
   const router = useRouter();
+  const words = useWords();
+  const project = words.project.toLowerCase();
+  const projects_ = pluralize(words.project);
   const canEdit = useAccount()?.canEdit;
   const [projects, setProjects] = useState<any[] | null>(null);
   const [summary, setSummary] = useState<any>(null);
@@ -99,13 +103,13 @@ function ProjectsApp() {
       <ProjectsNav />
       <div className="page-head">
         <div>
-          <h1>Projects</h1>
+          <h1>{projects_}</h1>
           <p className="muted">Plan the work, track every hour against it, and turn approved time into invoices.</p>
         </div>
         {canEdit && (
           <div style={{ display: 'flex', gap: 'var(--s-2)', flexWrap: 'wrap' }}>
             <Link href="/dashboard/projects/templates" className="button">From a template or copy</Link>
-            <button className="primary" onClick={() => setAdding(true)}><Icon name="plus" size={16} /> New project</button>
+            <button className="primary" onClick={() => setAdding(true)}><Icon name="plus" size={16} /> New {project}</button>
           </div>
         )}
       </div>
@@ -115,8 +119,8 @@ function ProjectsApp() {
       {summary && (
         <p className={s.headline} aria-live="polite">
           {attention || summary.overdue_count || lateProjects
-            ? <>{attention} project{attention === 1 ? '' : 's'} need{attention === 1 ? 's' : ''} attention, {summary.overdue_count || 0} task{summary.overdue_count === 1 ? ' is' : 's are'} overdue{lateProjects ? `, ${lateProjects} past the end date` : ''}.</>
-            : <>All {summary.open_projects} open projects are on track.</>}
+            ? <>{attention} {attention === 1 ? project : pluralize(project)} need{attention === 1 ? 's' : ''} attention, {summary.overdue_count || 0} task{summary.overdue_count === 1 ? ' is' : 's are'} overdue{lateProjects ? `, ${lateProjects} past the end date` : ''}.</>
+            : <>All {summary.open_projects} open {pluralize(project)} are on track.</>}
         </p>
       )}
       {summary && attention > 0 && show !== 'attention' && (
@@ -174,7 +178,7 @@ function ProjectsApp() {
         <div className="card table-wrap">
           <table>
             <thead>
-              <tr><th scope="col">Project</th><th scope="col" className={s.hideSm}>Customer</th><th scope="col" className={s.hideSm}>Lead</th><th scope="col" className={s.hideSm}>Status</th><th scope="col">Health</th><th scope="col">Progress</th><th scope="col" className={s.hideSm}>Hours</th><th scope="col" className={s.hideSm}>Due</th></tr>
+              <tr><th scope="col">{words.project}</th><th scope="col" className={s.hideSm}>{words.customer}</th><th scope="col" className={s.hideSm}>Lead</th><th scope="col" className={s.hideSm}>Status</th><th scope="col">Health</th><th scope="col">Progress</th><th scope="col" className={s.hideSm}>Hours</th><th scope="col" className={s.hideSm}>Due</th></tr>
             </thead>
             <tbody>
               {shown.map((row) => {
