@@ -31,7 +31,17 @@
       "investigation",
       "whistleblow",
       "harassment",
-      "appeal"
+      "appeal",
+      "misconduct",
+      "malpractice",
+      "integrity case",
+      "fraud case",
+      "piracy",
+      "infringement",
+      "hardship case",
+      "repossession",
+      "legal assistance",
+      "whistleblowing"
     ],
     "fieldHints": [
       "complainant|raised by",

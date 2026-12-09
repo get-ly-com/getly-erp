@@ -27,7 +27,8 @@
       "insurance claim",
       "guarantee claim",
       "warranty claim",
-      "damage claim"
+      "damage claim",
+      "large loss"
     ],
     "fieldHints": [
       "claim.*(amount|value)|amount claimed",

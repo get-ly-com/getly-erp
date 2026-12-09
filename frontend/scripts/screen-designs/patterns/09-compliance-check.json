@@ -38,7 +38,8 @@
       "kyc",
       "aml",
       "certification check",
-      "accreditation"
+      "accreditation",
+      "call screening"
     ],
     "fieldHints": [
       "compliant|non.?compliant",

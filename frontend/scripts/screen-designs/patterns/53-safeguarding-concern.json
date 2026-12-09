@@ -27,7 +27,10 @@
       "adult safeguarding",
       "safeguarding referral",
       "safeguarding log",
-      "safeguarding case"
+      "safeguarding case",
+      "psea",
+      "child protection case",
+      "safeguarding report"
     ],
     "fieldHints": [
       "concern type|category",

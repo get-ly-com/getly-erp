@@ -65,7 +65,7 @@ for (const [trade, list] of Object.entries(data)) {
     const P = d.pattern;
     byPat[P.slug] = (byPat[P.slug] || 0) + 1;
     byView[P.list.view] = (byView[P.list.view] || 0) + 1;
-    const sing = (w) => (w.length <= 3 ? w : w.endsWith('ies') ? w.slice(0, -3) + 'y' : /(ss|us|is)$/.test(w) ? w : w.endsWith('s') ? w.slice(0, -1) : w);
+    const sing = (w) => (w.length <= 3 ? w : w.endsWith('ies') ? w.slice(0, -3) + 'y' : /(ch|sh|x)es$/.test(w) ? w.slice(0, -2) : /(ss|us|is)$/.test(w) ? w : w.endsWith('s') ? w.slice(0, -1) : w);
     const nrm = (x) => ' ' + x.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(' ').map(sing).join(' ') + ' ';
     const nm = nrm(s.name);
     if (P.triggers.nameWords.some((w) => nm.includes(nrm(w)))) viaName++;

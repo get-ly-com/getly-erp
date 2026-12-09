@@ -183,7 +183,9 @@ export const PATTERNS: Pattern[] = [
     "opening check",
     "closing check",
     "quality test",
-    "accuracy check"
+    "accuracy check",
+    "condition report",
+    "review batch"
    ],
    "fieldHints": [
     "pass|fail",
@@ -667,7 +669,8 @@ export const PATTERNS: Pattern[] = [
     "kyc",
     "aml",
     "certification check",
-    "accreditation"
+    "accreditation",
+    "call screening"
    ],
    "fieldHints": [
     "compliant|non.?compliant",
@@ -824,7 +827,8 @@ export const PATTERNS: Pattern[] = [
     "patient feedback",
     "guest feedback",
     "concern raised",
-    "comments and complaints"
+    "comments and complaints",
+    "damp and mould"
    ],
    "fieldHints": [
     "complain",
@@ -901,7 +905,39 @@ export const PATTERNS: Pattern[] = [
     "outage",
     "breach log",
     "safety event",
-    "production incident"
+    "production incident",
+    "occurrence report",
+    "abuse report",
+    "misuse",
+    "use of force",
+    "suspicious activity",
+    "suspicious transaction",
+    "strike report",
+    "damage report",
+    "collision report",
+    "breakage report",
+    "misfire",
+    "error report",
+    "disease report",
+    "failure report",
+    "false alarm",
+    "lost child",
+    "lost card",
+    "breach report",
+    "harm report",
+    "scam report",
+    "spam report",
+    "impersonation",
+    "unsafe product",
+    "robbery",
+    "security event",
+    "medical emergency",
+    "incident case",
+    "trust and safety",
+    "air safety",
+    "user safety",
+    "child safety",
+    "safety occurrence"
    ],
    "fieldHints": [
     "severity|seriousness",
@@ -975,7 +1011,8 @@ export const PATTERNS: Pattern[] = [
     "insurance claim",
     "guarantee claim",
     "warranty claim",
-    "damage claim"
+    "damage claim",
+    "large loss"
    ],
    "fieldHints": [
     "claim.*(amount|value)|amount claimed",
@@ -1051,7 +1088,36 @@ export const PATTERNS: Pattern[] = [
     "maintenance request",
     "job ticket",
     "service ticket",
-    "tickets"
+    "tickets",
+    "concierge request",
+    "butler request",
+    "checkout request",
+    "meal request",
+    "travel request",
+    "facility request",
+    "task request",
+    "quote request",
+    "feature request",
+    "customisation request",
+    "design request",
+    "dashboard request",
+    "integration request",
+    "support request",
+    "support case",
+    "rework request",
+    "interview request",
+    "report request",
+    "file request",
+    "porting request",
+    "terminal request",
+    "activation request",
+    "key request",
+    "transaction request",
+    "flight request",
+    "formulary request",
+    "scan request",
+    "transfer request",
+    "planning request"
    ],
    "fieldHints": [
     "priority",
@@ -1425,7 +1491,17 @@ export const PATTERNS: Pattern[] = [
     "investigation",
     "whistleblow",
     "harassment",
-    "appeal"
+    "appeal",
+    "misconduct",
+    "malpractice",
+    "integrity case",
+    "fraud case",
+    "piracy",
+    "infringement",
+    "hardship case",
+    "repossession",
+    "legal assistance",
+    "whistleblowing"
    ],
    "fieldHints": [
     "complainant|raised by",
@@ -3216,7 +3292,9 @@ export const PATTERNS: Pattern[] = [
     "pressure log",
     "ph log",
     "dissolved oxygen",
-    "portfolio at risk"
+    "portfolio at risk",
+    "brand safety",
+    "brand safety report"
    ],
    "fieldHints": [
     "reading|level|value|ppm|mg|ph",
@@ -3891,7 +3969,32 @@ export const PATTERNS: Pattern[] = [
     "freedom of information",
     "right to information",
     "erasure request",
-    "dsar"
+    "dsar",
+    "access request",
+    "deletion request",
+    "export request",
+    "retention request",
+    "processing request",
+    "rights request",
+    "footage request",
+    "enforcement request",
+    "intercept request",
+    "correction request",
+    "release request",
+    "opt out request",
+    "device id request",
+    "removal request",
+    "do not call",
+    "legal request",
+    "abuse request",
+    "security request",
+    "recording request",
+    "recontact request",
+    "traveller request",
+    "sharing request",
+    "foi",
+    "eir request",
+    "third party request"
    ],
    "fieldHints": [
     "respond by|deadline|due",
@@ -4034,7 +4137,10 @@ export const PATTERNS: Pattern[] = [
     "adult safeguarding",
     "safeguarding referral",
     "safeguarding log",
-    "safeguarding case"
+    "safeguarding case",
+    "psea",
+    "child protection case",
+    "safeguarding report"
    ],
    "fieldHints": [
     "concern type|category",

@@ -32,7 +32,9 @@
       "pressure log",
       "ph log",
       "dissolved oxygen",
-      "portfolio at risk"
+      "portfolio at risk",
+      "brand safety",
+      "brand safety report"
     ],
     "fieldHints": [
       "reading|level|value|ppm|mg|ph",

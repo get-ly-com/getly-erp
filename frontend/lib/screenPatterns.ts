@@ -28,7 +28,8 @@ const FALLBACK: Record<string, string> = {
 };
 
 // Lower-case, words only, each word singular, so "risk assessments" matches the trigger "risk assessment".
-const sing = (w: string) => (w.length <= 3 ? w : w.endsWith('ies') ? `${w.slice(0, -3)}y` : /(ss|us|is)$/.test(w) ? w : w.endsWith('s') ? w.slice(0, -1) : w);
+// "batches" -> "batch", "dispatches" -> "dispatch", "taxes" -> "tax" (a plain -s strip would leave "batche").
+const sing = (w: string) => (w.length <= 3 ? w : w.endsWith('ies') ? `${w.slice(0, -3)}y` : /(ch|sh|x)es$/.test(w) ? w.slice(0, -2) : /(ss|us|is)$/.test(w) ? w : w.endsWith('s') ? w.slice(0, -1) : w);
 const norm = (s: string) => ` ${s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(' ').map(sing).join(' ')} `;
 
 // Score every pattern: a phrase in the last two words of the name counts most, anywhere in the name next,

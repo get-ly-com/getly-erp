@@ -38,7 +38,9 @@
       "opening check",
       "closing check",
       "quality test",
-      "accuracy check"
+      "accuracy check",
+      "condition report",
+      "review batch"
     ],
     "fieldHints": [
       "pass|fail",
