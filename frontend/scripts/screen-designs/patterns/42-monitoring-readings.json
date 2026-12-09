@@ -34,7 +34,8 @@
       "dissolved oxygen",
       "portfolio at risk",
       "brand safety",
-      "brand safety report"
+      "brand safety report",
+      "venting record"
     ],
     "fieldHints": [
       "reading|level|value|ppm|mg|ph",

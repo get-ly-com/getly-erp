@@ -1,0 +1,92 @@
+{
+  "id": 56,
+  "slug": "test-result",
+  "name": "Measured test / pass-fail result (product, material, system tests)",
+  "references": [
+    {
+      "app": "Vapi",
+      "mobbin_url": "https://mobbin.com/screens/e230707c-5c90-4236-a93c-b1c776737e05",
+      "idea": "Run summary as four tiles: total tests, passed, failed in red, and a score percentage"
+    },
+    {
+      "app": "Adaline",
+      "mobbin_url": "https://mobbin.com/screens/fcdd8f81-bf0f-4413-a606-3c4aa1107a1f",
+      "idea": "Passed / failed counts above a trend line, then one row per test with a Passed chip and the measured value against the required one"
+    },
+    {
+      "app": "Cursor",
+      "mobbin_url": "https://mobbin.com/screens/4a0bd545-b53f-4eb2-9f3c-e1ae795699df",
+      "idea": "Run history table with Succeeded / Failed chips and small success counts for the last day and week"
+    },
+    {
+      "app": "Postman",
+      "mobbin_url": "https://mobbin.com/screens/f009c86c-c5df-4f73-9ea6-c3b14cd0e3b4",
+      "idea": "Inside a run, each check listed with PASS / FAIL beside it and the run's totals in a header strip"
+    }
+  ],
+  "triggers": {
+    "nameWords": [
+      "test",
+      "tests",
+      "testing",
+      "test run",
+      "performance test",
+      "integrity test",
+      "proficiency testing"
+    ],
+    "fieldHints": [
+      "passed|failed|result|pass",
+      "tested|test date|date tested",
+      "limit|target|spec|rating|standard",
+      "reading|value|%|bar|psi|mm|kn"
+    ]
+  },
+  "list": {
+    "view": "chart",
+    "groupBy": "month",
+    "sort": "newest"
+  },
+  "summary": [
+    {
+      "label": "Pass rate",
+      "calc": "pass_rate"
+    },
+    {
+      "label": "Failed",
+      "calc": "failed"
+    },
+    {
+      "label": "Latest result",
+      "calc": "latest_metric"
+    },
+    {
+      "label": "Tests this week",
+      "calc": "this_week"
+    }
+  ],
+  "detail": {
+    "blocks": [
+      "properties_row",
+      "metric_tiles",
+      "facts",
+      "notes",
+      "photos",
+      "signatures",
+      "history"
+    ]
+  },
+  "form": {
+    "style": "sections",
+    "first": "measure"
+  },
+  "stages": [
+    "Tested",
+    "Reviewed"
+  ],
+  "copy": {
+    "primaryVerb": "Log test",
+    "emptyTitle": "No tests logged",
+    "emptyLine": "Log each test with its measured result to see the pass rate and spot drift before it fails.",
+    "nextUp": "This test failed. Record the cause and the retest."
+  }
+}

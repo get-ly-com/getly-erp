@@ -97,7 +97,8 @@ export const PATTERNS: Pattern[] = [
     "fire audit",
     "stock audit",
     "mock audit",
-    "audit file"
+    "audit file",
+    "control test"
    ],
    "fieldHints": [
     "score|%|percent",
@@ -271,7 +272,9 @@ export const PATTERNS: Pattern[] = [
     "disease screening",
     "donor screening",
     "health screening",
-    "test order"
+    "test order",
+    "tower test",
+    "test schedule"
    ],
    "fieldHints": [
     "result|reading|value",
@@ -670,7 +673,8 @@ export const PATTERNS: Pattern[] = [
     "aml",
     "certification check",
     "accreditation",
-    "call screening"
+    "call screening",
+    "control testing"
    ],
    "fieldHints": [
     "compliant|non.?compliant",
@@ -828,7 +832,8 @@ export const PATTERNS: Pattern[] = [
     "guest feedback",
     "concern raised",
     "comments and complaints",
-    "damp and mould"
+    "damp and mould",
+    "re-test"
    ],
    "fieldHints": [
     "complain",
@@ -1820,7 +1825,8 @@ export const PATTERNS: Pattern[] = [
     "ship certificates",
     "safeguarding check",
     "dbs check",
-    "vetting check"
+    "vetting check",
+    "qualification"
    ],
    "fieldHints": [
     "expir|valid until|renewal",
@@ -1891,7 +1897,8 @@ export const PATTERNS: Pattern[] = [
     "street works permit",
     "filming permit",
     "site permit",
-    "switching order"
+    "switching order",
+    "testing permit"
    ],
    "fieldHints": [
     "issued|valid from|start",
@@ -2742,7 +2749,8 @@ export const PATTERNS: Pattern[] = [
     "hire bookings",
     "session bookings",
     "seat reservations",
-    "callout bookings"
+    "callout bookings",
+    "test session"
    ],
    "fieldHints": [
     "booked by|guest|client",
@@ -3294,7 +3302,8 @@ export const PATTERNS: Pattern[] = [
     "dissolved oxygen",
     "portfolio at risk",
     "brand safety",
-    "brand safety report"
+    "brand safety report",
+    "venting record"
    ],
    "fieldHints": [
     "reading|level|value|ppm|mg|ph",
@@ -4357,6 +4366,76 @@ export const PATTERNS: Pattern[] = [
    "emptyTitle": "No reports scheduled",
    "emptyLine": "Add each report you owe, with who it is for and when it is due, so none goes out late.",
    "nextUp": "Due soon. Finish the draft and send it."
+  }
+ },
+ {
+  "id": 56,
+  "slug": "test-result",
+  "name": "Measured test / pass-fail result (product, material, system tests)",
+  "triggers": {
+   "nameWords": [
+    "test",
+    "tests",
+    "testing",
+    "test run",
+    "performance test",
+    "integrity test",
+    "proficiency testing"
+   ],
+   "fieldHints": [
+    "passed|failed|result|pass",
+    "tested|test date|date tested",
+    "limit|target|spec|rating|standard",
+    "reading|value|%|bar|psi|mm|kn"
+   ]
+  },
+  "list": {
+   "view": "chart",
+   "groupBy": "month",
+   "sort": "newest"
+  },
+  "summary": [
+   {
+    "label": "Pass rate",
+    "calc": "pass_rate"
+   },
+   {
+    "label": "Failed",
+    "calc": "failed"
+   },
+   {
+    "label": "Latest result",
+    "calc": "latest_metric"
+   },
+   {
+    "label": "Tests this week",
+    "calc": "this_week"
+   }
+  ],
+  "detail": {
+   "blocks": [
+    "properties_row",
+    "metric_tiles",
+    "facts",
+    "notes",
+    "photos",
+    "signatures",
+    "history"
+   ]
+  },
+  "form": {
+   "style": "sections",
+   "first": "measure"
+  },
+  "stages": [
+   "Tested",
+   "Reviewed"
+  ],
+  "copy": {
+   "primaryVerb": "Log test",
+   "emptyTitle": "No tests logged",
+   "emptyLine": "Log each test with its measured result to see the pass rate and spot drift before it fails.",
+   "nextUp": "This test failed. Record the cause and the retest."
   }
  }
 ];

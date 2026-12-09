@@ -42,7 +42,9 @@
       "disease screening",
       "donor screening",
       "health screening",
-      "test order"
+      "test order",
+      "tower test",
+      "test schedule"
     ],
     "fieldHints": [
       "result|reading|value",

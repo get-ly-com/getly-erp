@@ -39,7 +39,8 @@
       "aml",
       "certification check",
       "accreditation",
-      "call screening"
+      "call screening",
+      "control testing"
     ],
     "fieldHints": [
       "compliant|non.?compliant",
