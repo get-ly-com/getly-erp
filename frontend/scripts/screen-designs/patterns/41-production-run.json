@@ -30,7 +30,11 @@
       "yield",
       "run sheet",
       "production record",
-      "batch record"
+      "batch record",
+      "output",
+      "production",
+      "assembly",
+      "build"
     ],
     "fieldHints": [
       "yield",

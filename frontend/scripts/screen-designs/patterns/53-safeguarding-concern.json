@@ -26,7 +26,8 @@
       "child protection concern",
       "adult safeguarding",
       "safeguarding referral",
-      "safeguarding log"
+      "safeguarding log",
+      "safeguarding case"
     ],
     "fieldHints": [
       "concern type|category",

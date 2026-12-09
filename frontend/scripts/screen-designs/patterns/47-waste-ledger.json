@@ -32,7 +32,8 @@
       "scrap",
       "write-off",
       "manure",
-      "carcass"
+      "carcass",
+      "specified risk material"
     ],
     "fieldHints": [
       "tonnes|kg|litres|quantity",

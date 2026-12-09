@@ -32,7 +32,9 @@
       "consignment out",
       "loading",
       "weighbridge",
-      "collection"
+      "collection",
+      "purchase order",
+      "order intake"
     ],
     "fieldHints": [
       "dispatch|delivery|shipped|received",

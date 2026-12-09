@@ -31,7 +31,8 @@
       "method statement",
       "risk log",
       "threat assessment",
-      "fmea"
+      "fmea",
+      "risk"
     ],
     "fieldHints": [
       "likelihood|probability",

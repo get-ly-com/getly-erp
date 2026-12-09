@@ -4,7 +4,7 @@
     { "app": "Gusto", "mobbin_url": "https://mobbin.com/screens/fedce126-019f-47d9-aee5-fd08a1118c85?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp", "idea": "Agreement form puts template, expiration date and payment amount up front and refuses an expiry in the past" },
     { "app": "Gusto", "mobbin_url": "https://mobbin.com/screens/ee7eeffc-9a0a-4e18-b22e-7b6b1b89696e?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp", "idea": "Plain-language preview of the agreement with numbered Services and Term sections before saving" }
   ],
-  "triggers": { "nameWords": ["agreement","agreements","contract","contracts","nda","confidentiality agreement","data processing agreement","dpa","service agreement","tenancy","lease","concession","fee agreement","contract renewals"], "fieldHints": ["counterparty|party|client|supplier|tenant", "signed on|effective|start", "term|months|end|expir|renewal", "value|fee|amount|rent"] },
+  "triggers": { "nameWords": ["agreement","agreements","contract","contracts","nda","confidentiality agreement","data processing agreement","dpa","service agreement","tenancy","lease","concession","fee agreement","contract renewals","subcontract","maintenance contract"], "fieldHints": ["counterparty|party|client|supplier|tenant", "signed on|effective|start", "term|months|end|expir|renewal", "value|fee|amount|rent"] },
   "list": { "view": "timeline", "groupBy": "party", "sort": "expiry" },
   "summary": [ { "label": "Active", "calc": "valid" }, { "label": "Ending in 30 days", "calc": "ending_30" }, { "label": "Awaiting signature", "calc": "unsigned" }, { "label": "Expired", "calc": "expired" } ],
   "detail": { "blocks": ["properties_row","term_bar","facts","signatures","notes","photos","history"] },

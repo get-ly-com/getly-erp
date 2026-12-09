@@ -31,7 +31,8 @@
       "engineering change",
       "change note",
       "variation request",
-      "schema change"
+      "schema change",
+      "variation order"
     ],
     "fieldHints": [
       "impact|batches|cost|hours",

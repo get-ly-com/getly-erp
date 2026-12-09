@@ -31,7 +31,8 @@
       "5s audit",
       "fire audit",
       "stock audit",
-      "mock audit"
+      "mock audit",
+      "audit file"
     ],
     "fieldHints": [
       "score|%|percent",

@@ -18,7 +18,8 @@ export const PATTERNS: Pattern[] = [
     "method statement",
     "risk log",
     "threat assessment",
-    "fmea"
+    "fmea",
+    "risk"
    ],
    "fieldHints": [
     "likelihood|probability",
@@ -95,7 +96,8 @@ export const PATTERNS: Pattern[] = [
     "5s audit",
     "fire audit",
     "stock audit",
-    "mock audit"
+    "mock audit",
+    "audit file"
    ],
    "fieldHints": [
     "score|%|percent",
@@ -179,7 +181,9 @@ export const PATTERNS: Pattern[] = [
     "puwer",
     "equipment check",
     "opening check",
-    "closing check"
+    "closing check",
+    "quality test",
+    "accuracy check"
    ],
    "fieldHints": [
     "pass|fail",
@@ -261,7 +265,11 @@ export const PATTERNS: Pattern[] = [
     "specimen",
     "test result",
     "moisture test",
-    "brix"
+    "brix",
+    "disease screening",
+    "donor screening",
+    "health screening",
+    "test order"
    ],
    "fieldHints": [
     "result|reading|value",
@@ -419,7 +427,8 @@ export const PATTERNS: Pattern[] = [
     "first article",
     "line check",
     "finish check",
-    "packing check"
+    "packing check",
+    "production qc"
    ],
    "fieldHints": [
     "defect|reject|rework|scrap",
@@ -890,7 +899,9 @@ export const PATTERNS: Pattern[] = [
     "injuries",
     "adverse event",
     "outage",
-    "breach log"
+    "breach log",
+    "safety event",
+    "production incident"
    ],
    "fieldHints": [
     "severity|seriousness",
@@ -1565,7 +1576,18 @@ export const PATTERNS: Pattern[] = [
     "toolbox talk",
     "cpd",
     "learning",
-    "refresher"
+    "refresher",
+    "emergency drill",
+    "safety drill",
+    "rescue drill",
+    "evacuation drill",
+    "muster drill",
+    "fire drill",
+    "survival drill",
+    "egress drill",
+    "practical drill",
+    "lockdown drill",
+    "firefighting drill"
    ],
    "fieldHints": [
     "course|module|programme",
@@ -1792,7 +1814,8 @@ export const PATTERNS: Pattern[] = [
     "work at height",
     "street works permit",
     "filming permit",
-    "site permit"
+    "site permit",
+    "switching order"
    ],
    "fieldHints": [
     "issued|valid from|start",
@@ -1950,7 +1973,9 @@ export const PATTERNS: Pattern[] = [
     "lease",
     "concession",
     "fee agreement",
-    "contract renewals"
+    "contract renewals",
+    "subcontract",
+    "maintenance contract"
    ],
    "fieldHints": [
     "counterparty|party|client|supplier|tenant",
@@ -2329,7 +2354,8 @@ export const PATTERNS: Pattern[] = [
     "fault call-outs",
     "repair request",
     "defect report",
-    "villa maintenance jobs"
+    "villa maintenance jobs",
+    "maintenance"
    ],
    "fieldHints": [
     "equipment|asset|tag",
@@ -3107,7 +3133,11 @@ export const PATTERNS: Pattern[] = [
     "yield",
     "run sheet",
     "production record",
-    "batch record"
+    "batch record",
+    "output",
+    "production",
+    "assembly",
+    "build"
    ],
    "fieldHints": [
     "yield",
@@ -3185,7 +3215,8 @@ export const PATTERNS: Pattern[] = [
     "level log",
     "pressure log",
     "ph log",
-    "dissolved oxygen"
+    "dissolved oxygen",
+    "portfolio at risk"
    ],
    "fieldHints": [
     "reading|level|value|ppm|mg|ph",
@@ -3557,7 +3588,8 @@ export const PATTERNS: Pattern[] = [
     "scrap",
     "write-off",
     "manure",
-    "carcass"
+    "carcass",
+    "specified risk material"
    ],
    "fieldHints": [
     "tonnes|kg|litres|quantity",
@@ -3633,7 +3665,9 @@ export const PATTERNS: Pattern[] = [
     "consignment out",
     "loading",
     "weighbridge",
-    "collection"
+    "collection",
+    "purchase order",
+    "order intake"
    ],
    "fieldHints": [
     "dispatch|delivery|shipped|received",
@@ -3927,7 +3961,8 @@ export const PATTERNS: Pattern[] = [
     "engineering change",
     "change note",
     "variation request",
-    "schema change"
+    "schema change",
+    "variation order"
    ],
    "fieldHints": [
     "impact|batches|cost|hours",
@@ -3998,7 +4033,8 @@ export const PATTERNS: Pattern[] = [
     "child protection concern",
     "adult safeguarding",
     "safeguarding referral",
-    "safeguarding log"
+    "safeguarding log",
+    "safeguarding case"
    ],
    "fieldHints": [
     "concern type|category",
@@ -4056,6 +4092,79 @@ export const PATTERNS: Pattern[] = [
    "emptyTitle": "No concerns recorded",
    "emptyLine": "Record every concern the same day, even small ones. Patterns only show when each one is written down.",
    "nextUp": "Decide whether to refer it and record who was told."
+  }
+ },
+ {
+  "id": 54,
+  "slug": "sales-orders",
+  "name": "Sales and orders (daily ledger)",
+  "triggers": {
+   "nameWords": [
+    "sale",
+    "sales",
+    "order",
+    "orders",
+    "weighbridge sale",
+    "van sale",
+    "customer order",
+    "trade account order",
+    "wholesale order",
+    "marketplace order",
+    "online order"
+   ],
+   "fieldHints": [
+    "sold|sales|order value|sale value|amount",
+    "buyer|customer|outlet|account",
+    "price|tonnes|units|cases|bags",
+    "channel|payment"
+   ]
+  },
+  "list": {
+   "view": "ledger",
+   "groupBy": "day",
+   "sort": "newest"
+  },
+  "summary": [
+   {
+    "label": "Sales total",
+    "calc": "sum_metric"
+   },
+   {
+    "label": "Today",
+    "calc": "today"
+   },
+   {
+    "label": "This week",
+    "calc": "this_week"
+   },
+   {
+    "label": "Orders",
+    "calc": "total_records"
+   }
+  ],
+  "detail": {
+   "blocks": [
+    "properties_row",
+    "metric_tiles",
+    "facts",
+    "notes",
+    "history"
+   ]
+  },
+  "form": {
+   "style": "single",
+   "first": "who"
+  },
+  "stages": [
+   "Taken",
+   "Fulfilled",
+   "Paid"
+  ],
+  "copy": {
+   "primaryVerb": "Add sale",
+   "emptyTitle": "No sales yet",
+   "emptyLine": "Record each sale or order as it happens to see the running total build day by day.",
+   "nextUp": "Not paid yet. Chase payment or mark it settled."
   }
  }
 ];

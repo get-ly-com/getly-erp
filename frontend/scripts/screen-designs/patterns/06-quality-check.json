@@ -35,7 +35,8 @@
       "first article",
       "line check",
       "finish check",
-      "packing check"
+      "packing check",
+      "production qc"
     ],
     "fieldHints": [
       "defect|reject|rework|scrap",

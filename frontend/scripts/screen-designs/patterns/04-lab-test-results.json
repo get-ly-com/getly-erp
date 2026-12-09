@@ -38,7 +38,11 @@
       "specimen",
       "test result",
       "moisture test",
-      "brix"
+      "brix",
+      "disease screening",
+      "donor screening",
+      "health screening",
+      "test order"
     ],
     "fieldHints": [
       "result|reading|value",

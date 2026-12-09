@@ -36,7 +36,9 @@
       "puwer",
       "equipment check",
       "opening check",
-      "closing check"
+      "closing check",
+      "quality test",
+      "accuracy check"
     ],
     "fieldHints": [
       "pass|fail",

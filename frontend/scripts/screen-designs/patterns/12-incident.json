@@ -29,7 +29,9 @@
       "injuries",
       "adverse event",
       "outage",
-      "breach log"
+      "breach log",
+      "safety event",
+      "production incident"
     ],
     "fieldHints": [
       "severity|seriousness",

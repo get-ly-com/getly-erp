@@ -31,7 +31,8 @@
       "level log",
       "pressure log",
       "ph log",
-      "dissolved oxygen"
+      "dissolved oxygen",
+      "portfolio at risk"
     ],
     "fieldHints": [
       "reading|level|value|ppm|mg|ph",
