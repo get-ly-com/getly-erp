@@ -1,5 +1,9 @@
 {
-  "buildCommand": "cd frontend && npm install && npm run build",
-  "installCommand": "npm install",
-  "outputDirectory": "frontend/.next"
+  "root": "frontend",
+  "builds": [
+    {
+      "src": "next.config.js",
+      "use": "@vercel/next"
+    }
+  ]
 }
