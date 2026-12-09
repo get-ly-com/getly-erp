@@ -4272,5 +4272,91 @@ export const PATTERNS: Pattern[] = [
    "emptyLine": "Record each sale or order as it happens to see the running total build day by day.",
    "nextUp": "Not paid yet. Chase payment or mark it settled."
   }
+ },
+ {
+  "id": 55,
+  "slug": "stakeholder-report",
+  "name": "Periodic report to a client, donor, investor or family (due-date agenda)",
+  "triggers": {
+   "nameWords": [
+    "client reporting",
+    "client report",
+    "grantee reporting",
+    "donor report",
+    "grant report",
+    "funding report",
+    "investor report",
+    "investor update",
+    "trustee report",
+    "milestone report",
+    "royalty report",
+    "family update",
+    "progress update",
+    "progress report",
+    "insight report",
+    "analytics report",
+    "social value report",
+    "monitoring report",
+    "aggregate report",
+    "transition report",
+    "expert report",
+    "stakeholder report",
+    "board report"
+   ],
+   "fieldHints": [
+    "due|deadline|period end",
+    "sent|submitted|served|received|delivered|presented",
+    "donor|investor|client|grantee|funder|licensee|family|parent|court",
+    "period|month|quarter|term"
+   ]
+  },
+  "list": {
+   "view": "agenda",
+   "groupBy": "week",
+   "sort": "due"
+  },
+  "summary": [
+   {
+    "label": "Not sent yet",
+    "calc": "open"
+   },
+   {
+    "label": "Overdue",
+    "calc": "late"
+   },
+   {
+    "label": "Due this week",
+    "calc": "this_week"
+   },
+   {
+    "label": "Sent this month",
+    "calc": "done_month"
+   }
+  ],
+  "detail": {
+   "blocks": [
+    "properties_row",
+    "stepper",
+    "metric_tiles",
+    "facts",
+    "notes",
+    "history"
+   ]
+  },
+  "form": {
+   "style": "sections",
+   "first": "who"
+  },
+  "stages": [
+   "Due",
+   "Drafted",
+   "Sent"
+  ],
+  "copy": {
+   "primaryVerb": "Add report",
+   "emptyTitle": "No reports scheduled",
+   "emptyLine": "Add each report you owe, with who it is for and when it is due, so none goes out late.",
+   "nextUp": "Due soon. Finish the draft and send it."
+  }
  }
 ];

@@ -1,0 +1,103 @@
+{
+  "id": 55,
+  "slug": "stakeholder-report",
+  "name": "Periodic report to a client, donor, investor or family (due-date agenda)",
+  "references": [
+    {
+      "app": "Programa",
+      "mobbin_url": "https://mobbin.com/screens/3140bd98-b2bb-4e2a-b4bf-b7a2caa807e3",
+      "idea": "Rows split into Overdue and This week sections, overdue dates in red, one row per thing due with who it is for"
+    },
+    {
+      "app": "Xero",
+      "mobbin_url": "https://mobbin.com/screens/dd6242a7-7631-4b98-a344-6d6eb456a525",
+      "idea": "Upcoming reports due: recipient, frequency, period covered and due date, with a View report action per row"
+    },
+    {
+      "app": "Fresha",
+      "mobbin_url": "https://mobbin.com/screens/3b1a8630-7e3d-4e22-aa49-f38180943f60",
+      "idea": "Person with the date it was asked for, the date it was completed and a Not completed / Completed chip"
+    }
+  ],
+  "triggers": {
+    "nameWords": [
+      "client reporting",
+      "client report",
+      "grantee reporting",
+      "donor report",
+      "grant report",
+      "funding report",
+      "investor report",
+      "investor update",
+      "trustee report",
+      "milestone report",
+      "royalty report",
+      "family update",
+      "progress update",
+      "progress report",
+      "insight report",
+      "analytics report",
+      "social value report",
+      "monitoring report",
+      "aggregate report",
+      "transition report",
+      "expert report",
+      "stakeholder report",
+      "board report"
+    ],
+    "fieldHints": [
+      "due|deadline|period end",
+      "sent|submitted|served|received|delivered|presented",
+      "donor|investor|client|grantee|funder|licensee|family|parent|court",
+      "period|month|quarter|term"
+    ]
+  },
+  "list": {
+    "view": "agenda",
+    "groupBy": "week",
+    "sort": "due"
+  },
+  "summary": [
+    {
+      "label": "Not sent yet",
+      "calc": "open"
+    },
+    {
+      "label": "Overdue",
+      "calc": "late"
+    },
+    {
+      "label": "Due this week",
+      "calc": "this_week"
+    },
+    {
+      "label": "Sent this month",
+      "calc": "done_month"
+    }
+  ],
+  "detail": {
+    "blocks": [
+      "properties_row",
+      "stepper",
+      "metric_tiles",
+      "facts",
+      "notes",
+      "history"
+    ]
+  },
+  "form": {
+    "style": "sections",
+    "first": "who"
+  },
+  "stages": [
+    "Due",
+    "Drafted",
+    "Sent"
+  ],
+  "copy": {
+    "primaryVerb": "Add report",
+    "emptyTitle": "No reports scheduled",
+    "emptyLine": "Add each report you owe, with who it is for and when it is due, so none goes out late.",
+    "nextUp": "Due soon. Finish the draft and send it."
+  }
+}
