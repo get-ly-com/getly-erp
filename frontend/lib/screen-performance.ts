@@ -30,7 +30,7 @@ export interface ResourceTiming {
   type: string
 }
 
-export interface PerformanceBenchmark {
+export interface PerformanceBenchmarkResult {
   totalScreens: number
   averageLoadTime: number
   averageRenderTime: number
@@ -57,7 +57,7 @@ export class PerformanceBenchmark {
   /**
    * Run performance benchmarks for all screens
    */
-  async runBenchmarks(screenCount: number = 1350): Promise<PerformanceBenchmark> {
+  async runBenchmarks(screenCount: number = 1350): Promise<PerformanceBenchmarkResult> {
     console.log(`📊 Running performance benchmarks for ${screenCount} screens...`)
 
     for (let i = 0; i < screenCount; i++) {
