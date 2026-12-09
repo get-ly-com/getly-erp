@@ -1,0 +1,102 @@
+{
+  "id": 57,
+  "slug": "work-quality-review",
+  "name": "Quality or peer review of finished work (files, reports, deliverables)",
+  "references": [
+    {
+      "app": "Canva",
+      "mobbin_url": "https://mobbin.com/screens/5bc6bcff-a204-4f8f-a674-f065e5ce2c1c",
+      "idea": "Designs to review: item, submitter, reviewer, a Needs review chip, submitted and due dates"
+    },
+    {
+      "app": "Intercom",
+      "mobbin_url": "https://mobbin.com/screens/b0371ac8-53f5-4c19-8aa5-b5a8292f0228",
+      "idea": "Each reviewed answer gets a Good / Acceptable / Poor rating chip in one dense table"
+    },
+    {
+      "app": "Uxcel",
+      "mobbin_url": "https://mobbin.com/screens/84e3ee01-fb0d-43a9-bb84-d72f79ef1cb2",
+      "idea": "Person, date completed and a small coloured score badge per row"
+    },
+    {
+      "app": "Adaline",
+      "mobbin_url": "https://mobbin.com/screens/c7772c16-a82b-4605-9ae3-1d19dd9fc96f",
+      "idea": "Headline pass percentage with passed / failed counts, rows filterable by Passed or Failed"
+    }
+  ],
+  "triggers": {
+    "nameWords": [
+      "file review",
+      "quality review",
+      "peer review",
+      "editorial review",
+      "qa review",
+      "qa peer review",
+      "accuracy review",
+      "partner review",
+      "model review",
+      "preparer review",
+      "sharia review",
+      "sharia board review",
+      "discrepancy review",
+      "legal review",
+      "privilege review",
+      "content quality review",
+      "product sharia review"
+    ],
+    "fieldHints": [
+      "reviewer|reviewed by|editor",
+      "findings|errors|issues|points raised|exceptions",
+      "approved|outcome|cleared|signed off|grade",
+      "sampled|reviewed"
+    ]
+  },
+  "list": {
+    "view": "table",
+    "groupBy": "result",
+    "sort": "newest"
+  },
+  "summary": [
+    {
+      "label": "Awaiting review",
+      "calc": "open"
+    },
+    {
+      "label": "Passed",
+      "calc": "pass_rate"
+    },
+    {
+      "label": "Sent back",
+      "calc": "failed"
+    },
+    {
+      "label": "Reviewed this month",
+      "calc": "done_month"
+    }
+  ],
+  "detail": {
+    "blocks": [
+      "properties_row",
+      "metric_tiles",
+      "facts",
+      "notes",
+      "signatures",
+      "history"
+    ]
+  },
+  "form": {
+    "style": "sections",
+    "first": "who"
+  },
+  "stages": [
+    "Submitted",
+    "In review",
+    "Passed"
+  ],
+  "copy": {
+    "primaryVerb": "Log review",
+    "emptyTitle": "No reviews yet",
+    "emptyLine": "Log each review with the reviewer and what they found, to see how much work passes first time.",
+    "nextUp": "Waiting for a reviewer. Assign one so it does not hold up release."
+  }
+}

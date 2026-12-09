@@ -1,0 +1,89 @@
+{
+  "id": 58,
+  "slug": "access-review",
+  "name": "Periodic access or permission review (who can get in, what was removed)",
+  "references": [
+    {
+      "app": "Vanta",
+      "mobbin_url": "https://mobbin.com/screens/004db3d4-8d62-4185-8100-b0d49a2204eb",
+      "idea": "Accounts per system with owner, groups, Active / Deactivated status and MFA tick, filtered by system"
+    },
+    {
+      "app": "Miro",
+      "mobbin_url": "https://mobbin.com/screens/05e59db8-5f5a-4f08-ae23-292fd64fe663",
+      "idea": "One row per access, with keep (tick) and remove (cross) actions right on the row"
+    },
+    {
+      "app": "Coinbase",
+      "mobbin_url": "https://mobbin.com/screens/a2147ea5-3c8d-4995-833a-6b4cdab9fb39",
+      "idea": "Allowed devices with last seen and a Remove link per row, plus Remove all"
+    }
+  ],
+  "triggers": {
+    "nameWords": [
+      "access review",
+      "access events review",
+      "iam review",
+      "firewall rule review",
+      "segregation of duties review",
+      "permission review",
+      "credential review",
+      "app governance review",
+      "privacy and permission review"
+    ],
+    "fieldHints": [
+      "system|account|role|app|firewall|schema",
+      "reviewed|review date",
+      "removed|revoked|remediated|rotated|mitigated",
+      "users|accounts|rules|roles"
+    ]
+  },
+  "list": {
+    "view": "table",
+    "groupBy": "month",
+    "sort": "newest"
+  },
+  "summary": [
+    {
+      "label": "Not reviewed yet",
+      "calc": "open"
+    },
+    {
+      "label": "Reviewed this month",
+      "calc": "done_month"
+    },
+    {
+      "label": "Due this week",
+      "calc": "this_week"
+    },
+    {
+      "label": "Reviews",
+      "calc": "total_records"
+    }
+  ],
+  "detail": {
+    "blocks": [
+      "properties_row",
+      "metric_tiles",
+      "facts",
+      "notes",
+      "signatures",
+      "history"
+    ]
+  },
+  "form": {
+    "style": "sections",
+    "first": "who"
+  },
+  "stages": [
+    "Due",
+    "Reviewed",
+    "Signed off"
+  ],
+  "copy": {
+    "primaryVerb": "Log review",
+    "emptyTitle": "No access reviews yet",
+    "emptyLine": "Log each review with the system, how many accounts were checked and how many were removed.",
+    "nextUp": "Review due. Check who still needs access and remove the rest."
+  }
+}

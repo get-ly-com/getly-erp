@@ -4437,5 +4437,157 @@ export const PATTERNS: Pattern[] = [
    "emptyLine": "Log each test with its measured result to see the pass rate and spot drift before it fails.",
    "nextUp": "This test failed. Record the cause and the retest."
   }
+ },
+ {
+  "id": 57,
+  "slug": "work-quality-review",
+  "name": "Quality or peer review of finished work (files, reports, deliverables)",
+  "triggers": {
+   "nameWords": [
+    "file review",
+    "quality review",
+    "peer review",
+    "editorial review",
+    "qa review",
+    "qa peer review",
+    "accuracy review",
+    "partner review",
+    "model review",
+    "preparer review",
+    "sharia review",
+    "sharia board review",
+    "discrepancy review",
+    "legal review",
+    "privilege review",
+    "content quality review",
+    "product sharia review"
+   ],
+   "fieldHints": [
+    "reviewer|reviewed by|editor",
+    "findings|errors|issues|points raised|exceptions",
+    "approved|outcome|cleared|signed off|grade",
+    "sampled|reviewed"
+   ]
+  },
+  "list": {
+   "view": "table",
+   "groupBy": "result",
+   "sort": "newest"
+  },
+  "summary": [
+   {
+    "label": "Awaiting review",
+    "calc": "open"
+   },
+   {
+    "label": "Passed",
+    "calc": "pass_rate"
+   },
+   {
+    "label": "Sent back",
+    "calc": "failed"
+   },
+   {
+    "label": "Reviewed this month",
+    "calc": "done_month"
+   }
+  ],
+  "detail": {
+   "blocks": [
+    "properties_row",
+    "metric_tiles",
+    "facts",
+    "notes",
+    "signatures",
+    "history"
+   ]
+  },
+  "form": {
+   "style": "sections",
+   "first": "who"
+  },
+  "stages": [
+   "Submitted",
+   "In review",
+   "Passed"
+  ],
+  "copy": {
+   "primaryVerb": "Log review",
+   "emptyTitle": "No reviews yet",
+   "emptyLine": "Log each review with the reviewer and what they found, to see how much work passes first time.",
+   "nextUp": "Waiting for a reviewer. Assign one so it does not hold up release."
+  }
+ },
+ {
+  "id": 58,
+  "slug": "access-review",
+  "name": "Periodic access or permission review (who can get in, what was removed)",
+  "triggers": {
+   "nameWords": [
+    "access review",
+    "access events review",
+    "iam review",
+    "firewall rule review",
+    "segregation of duties review",
+    "permission review",
+    "credential review",
+    "app governance review",
+    "privacy and permission review"
+   ],
+   "fieldHints": [
+    "system|account|role|app|firewall|schema",
+    "reviewed|review date",
+    "removed|revoked|remediated|rotated|mitigated",
+    "users|accounts|rules|roles"
+   ]
+  },
+  "list": {
+   "view": "table",
+   "groupBy": "month",
+   "sort": "newest"
+  },
+  "summary": [
+   {
+    "label": "Not reviewed yet",
+    "calc": "open"
+   },
+   {
+    "label": "Reviewed this month",
+    "calc": "done_month"
+   },
+   {
+    "label": "Due this week",
+    "calc": "this_week"
+   },
+   {
+    "label": "Reviews",
+    "calc": "total_records"
+   }
+  ],
+  "detail": {
+   "blocks": [
+    "properties_row",
+    "metric_tiles",
+    "facts",
+    "notes",
+    "signatures",
+    "history"
+   ]
+  },
+  "form": {
+   "style": "sections",
+   "first": "who"
+  },
+  "stages": [
+   "Due",
+   "Reviewed",
+   "Signed off"
+  ],
+  "copy": {
+   "primaryVerb": "Log review",
+   "emptyTitle": "No access reviews yet",
+   "emptyLine": "Log each review with the system, how many accounts were checked and how many were removed.",
+   "nextUp": "Review due. Check who still needs access and remove the rest."
+  }
  }
 ];
