@@ -1,5 +1,5 @@
 {
-  "buildCommand": "npm run build --workspace=frontend",
-  "installCommand": "npm install",
+  "buildCommand": "cd frontend && npm run build",
+  "installCommand": "npm install && npm install --workspace=frontend",
   "outputDirectory": "frontend/.next"
 }
