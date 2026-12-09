@@ -63,7 +63,13 @@
       "air safety",
       "user safety",
       "child safety",
-      "safety occurrence"
+      "safety occurrence",
+      "thermal event",
+      "contamination event",
+      "safety stop event",
+      "collision avoidance event",
+      "cyber event",
+      "spills and release"
     ],
     "fieldHints": [
       "severity|seriousness",

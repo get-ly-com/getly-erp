@@ -59,7 +59,9 @@
       "formulary request",
       "scan request",
       "transfer request",
-      "planning request"
+      "planning request",
+      "bug tracker",
+      "issue tracker"
     ],
     "fieldHints": [
       "priority",

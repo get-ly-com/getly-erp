@@ -32,7 +32,14 @@
       "change note",
       "variation request",
       "schema change",
-      "variation order"
+      "variation order",
+      "software release",
+      "product release",
+      "version release",
+      "engine release",
+      "twin model release",
+      "detection model release",
+      "compensation event"
     ],
     "fieldHints": [
       "impact|batches|cost|hours",

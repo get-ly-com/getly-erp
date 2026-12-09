@@ -49,7 +49,8 @@
       "exclusion list screening",
       "sharia screening",
       "regulator return",
-      "stock data"
+      "stock data",
+      "obligations tracker"
     ],
     "fieldHints": [
       "compliant|non.?compliant",

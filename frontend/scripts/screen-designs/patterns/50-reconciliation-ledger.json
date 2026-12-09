@@ -34,7 +34,8 @@
       "settlement",
       "loss reconciliation",
       "client money",
-      "stock return"
+      "stock return",
+      "commission tracker"
     ],
     "fieldHints": [
       "period",

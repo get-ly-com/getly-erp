@@ -712,7 +712,8 @@ export const PATTERNS: Pattern[] = [
     "exclusion list screening",
     "sharia screening",
     "regulator return",
-    "stock data"
+    "stock data",
+    "obligations tracker"
    ],
    "fieldHints": [
     "compliant|non.?compliant",
@@ -993,7 +994,13 @@ export const PATTERNS: Pattern[] = [
     "air safety",
     "user safety",
     "child safety",
-    "safety occurrence"
+    "safety occurrence",
+    "thermal event",
+    "contamination event",
+    "safety stop event",
+    "collision avoidance event",
+    "cyber event",
+    "spills and release"
    ],
    "fieldHints": [
     "severity|seriousness",
@@ -1173,7 +1180,9 @@ export const PATTERNS: Pattern[] = [
     "formulary request",
     "scan request",
     "transfer request",
-    "planning request"
+    "planning request",
+    "bug tracker",
+    "issue tracker"
    ],
    "fieldHints": [
     "priority",
@@ -1632,7 +1641,10 @@ export const PATTERNS: Pattern[] = [
     "preventive action",
     "deviation",
     "deviations",
-    "8d"
+    "8d",
+    "action plan",
+    "remediation plan",
+    "nonconformity tracker"
    ],
    "fieldHints": [
     "root cause",
@@ -1724,7 +1736,8 @@ export const PATTERNS: Pattern[] = [
     "internal assessment",
     "practical assessment",
     "speaking assessment",
-    "end point assessment"
+    "end point assessment",
+    "plan exercise"
    ],
    "fieldHints": [
     "course|module|programme",
@@ -1957,7 +1970,9 @@ export const PATTERNS: Pattern[] = [
     "filming permit",
     "site permit",
     "switching order",
-    "testing permit"
+    "testing permit",
+    "lift plan",
+    "lifting plan"
    ],
    "fieldHints": [
     "issued|valid from|start",
@@ -2197,7 +2212,16 @@ export const PATTERNS: Pattern[] = [
     "privacy notice",
     "cctv notice",
     "data capture notice",
-    "call recording notice"
+    "call recording notice",
+    "property release",
+    "location release",
+    "talent release",
+    "contributor release",
+    "guest release",
+    "case study release",
+    "photo release",
+    "media release",
+    "extras release"
    ],
    "fieldHints": [
     "consent|agreed|opt",
@@ -2349,7 +2373,19 @@ export const PATTERNS: Pattern[] = [
     "supplier approval",
     "copy clearance",
     "script clearance",
-    "clip clearance"
+    "clip clearance",
+    "loan application",
+    "visa application",
+    "grant application",
+    "benefit application",
+    "planning application",
+    "scholarship application",
+    "policy application",
+    "card application",
+    "ijara application",
+    "listing application",
+    "connection application",
+    "store release"
    ],
    "fieldHints": [
     "approv|authoris|sign",
@@ -2817,7 +2853,13 @@ export const PATTERNS: Pattern[] = [
     "seat reservations",
     "callout bookings",
     "test session",
-    "onboarding session"
+    "onboarding session",
+    "community event",
+    "networking event",
+    "press event",
+    "author event",
+    "activation event",
+    "programme event"
    ],
    "fieldHints": [
     "booked by|guest|client",
@@ -4016,7 +4058,8 @@ export const PATTERNS: Pattern[] = [
     "settlement",
     "loss reconciliation",
     "client money",
-    "stock return"
+    "stock return",
+    "commission tracker"
    ],
    "fieldHints": [
     "period",
@@ -4188,7 +4231,14 @@ export const PATTERNS: Pattern[] = [
     "change note",
     "variation request",
     "schema change",
-    "variation order"
+    "variation order",
+    "software release",
+    "product release",
+    "version release",
+    "engine release",
+    "twin model release",
+    "detection model release",
+    "compensation event"
    ],
    "fieldHints": [
     "impact|batches|cost|hours",
