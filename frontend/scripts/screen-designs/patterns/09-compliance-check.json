@@ -40,7 +40,14 @@
       "certification check",
       "accreditation",
       "call screening",
-      "control testing"
+      "control testing",
+      "sanctions screening",
+      "pep screening",
+      "export control screening",
+      "export screening",
+      "restricted goods screening",
+      "exclusion list screening",
+      "sharia screening"
     ],
     "fieldHints": [
       "compliant|non.?compliant",

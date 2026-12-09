@@ -38,7 +38,10 @@
       "staff review",
       "objectives review",
       "mid-year",
-      "360"
+      "360",
+      "referee assessment",
+      "judge assessment",
+      "guide quality assessment"
     ],
     "fieldHints": [
       "rating|score|grade",

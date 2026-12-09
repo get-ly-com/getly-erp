@@ -29,7 +29,20 @@
       "asset list",
       "schedule of",
       "catalogue",
-      "directory"
+      "directory",
+      "ff and e schedule",
+      "finishes schedule",
+      "lighting schedule",
+      "room area schedule",
+      "board schedule",
+      "load schedule",
+      "riser schedule",
+      "equipment selection schedule",
+      "camera schedule",
+      "planting schedule",
+      "pipe schedule",
+      "unit schedule",
+      "property schedule"
     ],
     "fieldHints": [
       "asset tag|serial|id",

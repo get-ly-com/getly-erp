@@ -19,7 +19,19 @@ export const PATTERNS: Pattern[] = [
     "risk log",
     "threat assessment",
     "fmea",
-    "risk"
+    "risk",
+    "environmental screening",
+    "social screening",
+    "impact screening",
+    "safeguards screening",
+    "esg screening",
+    "impact assessment",
+    "privacy assessment",
+    "transfer assessment",
+    "dse assessment",
+    "ergonomic assessment",
+    "home safety assessment",
+    "security assessment"
    ],
    "fieldHints": [
     "likelihood|probability",
@@ -186,7 +198,13 @@ export const PATTERNS: Pattern[] = [
     "quality test",
     "accuracy check",
     "condition report",
-    "review batch"
+    "review batch",
+    "security screening",
+    "visitor screening",
+    "radiation screening",
+    "counterfeit part screening",
+    "product safety screening",
+    "biosecurity screening"
    ],
    "fieldHints": [
     "pass|fail",
@@ -274,7 +292,14 @@ export const PATTERNS: Pattern[] = [
     "health screening",
     "test order",
     "tower test",
-    "test schedule"
+    "test schedule",
+    "pcr run",
+    "immunohistochemistry run",
+    "sequencing run",
+    "mass spec run",
+    "pcr screening",
+    "cytology screening",
+    "external quality assessment"
    ],
    "fieldHints": [
     "result|reading|value",
@@ -511,7 +536,10 @@ export const PATTERNS: Pattern[] = [
     "staff review",
     "objectives review",
     "mid-year",
-    "360"
+    "360",
+    "referee assessment",
+    "judge assessment",
+    "guide quality assessment"
    ],
    "fieldHints": [
     "rating|score|grade",
@@ -674,7 +702,14 @@ export const PATTERNS: Pattern[] = [
     "certification check",
     "accreditation",
     "call screening",
-    "control testing"
+    "control testing",
+    "sanctions screening",
+    "pep screening",
+    "export control screening",
+    "export screening",
+    "restricted goods screening",
+    "exclusion list screening",
+    "sharia screening"
    ],
    "fieldHints": [
     "compliant|non.?compliant",
@@ -759,7 +794,19 @@ export const PATTERNS: Pattern[] = [
     "mental health assessment",
     "health assessment",
     "care assessment",
-    "examination"
+    "examination",
+    "mri safety screening",
+    "renal function screening",
+    "health and allergy screening",
+    "biometric screening",
+    "cognitive screening",
+    "adl assessment",
+    "functional assessment",
+    "initial assessment",
+    "stroke assessment",
+    "symptom assessment",
+    "nutrition assessment",
+    "posture assessment"
    ],
    "fieldHints": [
     "score|total",
@@ -1668,7 +1715,12 @@ export const PATTERNS: Pattern[] = [
     "egress drill",
     "practical drill",
     "lockdown drill",
-    "firefighting drill"
+    "firefighting drill",
+    "learner assessment",
+    "internal assessment",
+    "practical assessment",
+    "speaking assessment",
+    "end point assessment"
    ],
    "fieldHints": [
     "course|module|programme",
@@ -1826,7 +1878,9 @@ export const PATTERNS: Pattern[] = [
     "safeguarding check",
     "dbs check",
     "vetting check",
-    "qualification"
+    "qualification",
+    "insurance schedule",
+    "hull schedule"
    ],
    "fieldHints": [
     "expir|valid until|renewal",
@@ -3221,7 +3275,34 @@ export const PATTERNS: Pattern[] = [
     "output",
     "production",
     "assembly",
-    "build"
+    "build",
+    "plant run",
+    "kiln run",
+    "furnace run",
+    "extruder run",
+    "extrusion run",
+    "bioreactor run",
+    "fermenter run",
+    "cultivation run",
+    "compounding run",
+    "corrugator run",
+    "calcining run",
+    "pelleting run",
+    "sawmill run",
+    "shredder run",
+    "wash line run",
+    "flotation run",
+    "crude run",
+    "cell run",
+    "stack run",
+    "growth run",
+    "epitaxy run",
+    "wafer run",
+    "print run",
+    "product trial run",
+    "compressor station run",
+    "capture unit run",
+    "genset run"
    ],
    "fieldHints": [
     "yield",
@@ -3828,7 +3909,20 @@ export const PATTERNS: Pattern[] = [
     "asset list",
     "schedule of",
     "catalogue",
-    "directory"
+    "directory",
+    "ff and e schedule",
+    "finishes schedule",
+    "lighting schedule",
+    "room area schedule",
+    "board schedule",
+    "load schedule",
+    "riser schedule",
+    "equipment selection schedule",
+    "camera schedule",
+    "planting schedule",
+    "pipe schedule",
+    "unit schedule",
+    "property schedule"
    ],
    "fieldHints": [
     "asset tag|serial|id",
@@ -4380,7 +4474,9 @@ export const PATTERNS: Pattern[] = [
     "test run",
     "performance test",
     "integrity test",
-    "proficiency testing"
+    "proficiency testing",
+    "ci pipeline run",
+    "stress screening"
    ],
    "fieldHints": [
     "passed|failed|result|pass",

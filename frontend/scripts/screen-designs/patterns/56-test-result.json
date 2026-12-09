@@ -32,7 +32,9 @@
       "test run",
       "performance test",
       "integrity test",
-      "proficiency testing"
+      "proficiency testing",
+      "ci pipeline run",
+      "stress screening"
     ],
     "fieldHints": [
       "passed|failed|result|pass",

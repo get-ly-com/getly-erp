@@ -38,7 +38,19 @@
       "mental health assessment",
       "health assessment",
       "care assessment",
-      "examination"
+      "examination",
+      "mri safety screening",
+      "renal function screening",
+      "health and allergy screening",
+      "biometric screening",
+      "cognitive screening",
+      "adl assessment",
+      "functional assessment",
+      "initial assessment",
+      "stroke assessment",
+      "symptom assessment",
+      "nutrition assessment",
+      "posture assessment"
     ],
     "fieldHints": [
       "score|total",

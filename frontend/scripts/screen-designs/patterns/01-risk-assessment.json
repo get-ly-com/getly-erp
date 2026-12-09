@@ -32,7 +32,19 @@
       "risk log",
       "threat assessment",
       "fmea",
-      "risk"
+      "risk",
+      "environmental screening",
+      "social screening",
+      "impact screening",
+      "safeguards screening",
+      "esg screening",
+      "impact assessment",
+      "privacy assessment",
+      "transfer assessment",
+      "dse assessment",
+      "ergonomic assessment",
+      "home safety assessment",
+      "security assessment"
     ],
     "fieldHints": [
       "likelihood|probability",

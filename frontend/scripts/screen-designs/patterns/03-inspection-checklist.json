@@ -40,7 +40,13 @@
       "quality test",
       "accuracy check",
       "condition report",
-      "review batch"
+      "review batch",
+      "security screening",
+      "visitor screening",
+      "radiation screening",
+      "counterfeit part screening",
+      "product safety screening",
+      "biosecurity screening"
     ],
     "fieldHints": [
       "pass|fail",

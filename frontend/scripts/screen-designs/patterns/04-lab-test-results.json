@@ -44,7 +44,14 @@
       "health screening",
       "test order",
       "tower test",
-      "test schedule"
+      "test schedule",
+      "pcr run",
+      "immunohistochemistry run",
+      "sequencing run",
+      "mass spec run",
+      "pcr screening",
+      "cytology screening",
+      "external quality assessment"
     ],
     "fieldHints": [
       "result|reading|value",
