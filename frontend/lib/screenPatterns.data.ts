@@ -1719,7 +1719,10 @@ export const PATTERNS: Pattern[] = [
     "practising certificate",
     "insurance certificate",
     "stcw",
-    "ship certificates"
+    "ship certificates",
+    "safeguarding check",
+    "dbs check",
+    "vetting check"
    ],
    "fieldHints": [
     "expir|valid until|renewal",
@@ -3835,6 +3838,224 @@ export const PATTERNS: Pattern[] = [
    "emptyTitle": "Nothing reconciled yet",
    "emptyLine": "Pick a period, enter the expected and actual figures, and sign it off.",
    "nextUp": "There is a variance. Explain it or adjust before signing off."
+  }
+ },
+ {
+  "id": 51,
+  "slug": "statutory-request",
+  "name": "Data subject / information request (legal deadline queue)",
+  "triggers": {
+   "nameWords": [
+    "data request",
+    "subject access",
+    "subject request",
+    "privacy request",
+    "records request",
+    "cctv request",
+    "protection request",
+    "information request",
+    "freedom of information",
+    "right to information",
+    "erasure request",
+    "dsar"
+   ],
+   "fieldHints": [
+    "respond by|deadline|due",
+    "days to close|days to complete",
+    "requester|request type",
+    "exemption|legal basis|consent"
+   ]
+  },
+  "list": {
+   "view": "table",
+   "groupBy": "status",
+   "sort": "due"
+  },
+  "summary": [
+   {
+    "label": "Open requests",
+    "calc": "open"
+   },
+   {
+    "label": "Past the legal deadline",
+    "calc": "late"
+   },
+   {
+    "label": "Received this week",
+    "calc": "this_week"
+   },
+   {
+    "label": "Closed this month",
+    "calc": "done_month"
+   }
+  ],
+  "detail": {
+   "blocks": [
+    "properties_row",
+    "stepper",
+    "timeline",
+    "facts",
+    "notes",
+    "history"
+   ]
+  },
+  "form": {
+   "style": "sections",
+   "first": "who"
+  },
+  "stages": [
+   "Received",
+   "Identity checked",
+   "Gathering records",
+   "Responded"
+  ],
+  "copy": {
+   "primaryVerb": "Log request",
+   "emptyTitle": "No requests received",
+   "emptyLine": "Log each request the day it arrives so the legal response deadline is tracked from day one.",
+   "nextUp": "The response deadline is close. Send the records or record the exemption used."
+  }
+ },
+ {
+  "id": 52,
+  "slug": "change-request",
+  "name": "Change request / change control",
+  "triggers": {
+   "nameWords": [
+    "change request",
+    "change control",
+    "engineering change",
+    "change note",
+    "variation request",
+    "schema change"
+   ],
+   "fieldHints": [
+    "impact|batches|cost|hours",
+    "approv|decision",
+    "raised|requested",
+    "regulatory|filing|notified|breaking"
+   ]
+  },
+  "list": {
+   "view": "stepper",
+   "groupBy": "status",
+   "sort": "due"
+  },
+  "summary": [
+   {
+    "label": "Awaiting decision",
+    "calc": "open"
+   },
+   {
+    "label": "Overdue",
+    "calc": "late"
+   },
+   {
+    "label": "Approved this month",
+    "calc": "done_month"
+   },
+   {
+    "label": "Rejected",
+    "calc": "failed"
+   }
+  ],
+  "detail": {
+   "blocks": [
+    "properties_row",
+    "stepper",
+    "facts",
+    "signatures",
+    "notes",
+    "timeline",
+    "history"
+   ]
+  },
+  "form": {
+   "style": "sections",
+   "first": "outcome"
+  },
+  "stages": [
+   "Raised",
+   "Impact assessed",
+   "Approved",
+   "Implemented"
+  ],
+  "copy": {
+   "primaryVerb": "Raise change",
+   "emptyTitle": "No change requests",
+   "emptyLine": "Raise each change with its impact so it is assessed and signed off before anyone acts on it.",
+   "nextUp": "Assess the impact, then send it for sign-off."
+  }
+ },
+ {
+  "id": 53,
+  "slug": "safeguarding-concern",
+  "name": "Safeguarding / welfare concern (confidential)",
+  "triggers": {
+   "nameWords": [
+    "safeguarding concern",
+    "welfare concern",
+    "child protection concern",
+    "adult safeguarding",
+    "safeguarding referral",
+    "safeguarding log"
+   ],
+   "fieldHints": [
+    "concern type|category",
+    "referred|social care|regulator|notified",
+    "raised by|raised on",
+    "at risk|people involved"
+   ]
+  },
+  "list": {
+   "view": "timeline",
+   "groupBy": "month",
+   "sort": "newest"
+  },
+  "summary": [
+   {
+    "label": "Open concerns",
+    "calc": "open"
+   },
+   {
+    "label": "Overdue follow-up",
+    "calc": "late"
+   },
+   {
+    "label": "Raised this week",
+    "calc": "this_week"
+   },
+   {
+    "label": "Closed this month",
+    "calc": "done_month"
+   }
+  ],
+  "detail": {
+   "blocks": [
+    "properties_row",
+    "stepper",
+    "timeline",
+    "facts",
+    "notes",
+    "signatures",
+    "history"
+   ]
+  },
+  "form": {
+   "style": "sections",
+   "first": "who"
+  },
+  "stages": [
+   "Raised",
+   "Referred",
+   "Plan agreed",
+   "Closed"
+  ],
+  "copy": {
+   "primaryVerb": "Record concern",
+   "emptyTitle": "No concerns recorded",
+   "emptyLine": "Record every concern the same day, even small ones. Patterns only show when each one is written down.",
+   "nextUp": "Decide whether to refer it and record who was told."
   }
  }
 ];

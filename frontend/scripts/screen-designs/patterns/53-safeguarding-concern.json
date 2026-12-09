@@ -1,0 +1,88 @@
+{
+  "id": 53,
+  "slug": "safeguarding-concern",
+  "name": "Safeguarding / welfare concern (confidential)",
+  "references": [
+    {
+      "app": "Aboard",
+      "mobbin_url": "https://mobbin.com/screens/1353221d-5970-433c-8fb7-e37d071378c2",
+      "idea": "Short confidential case form: message, category and an optional contact, with a privacy note under the field"
+    },
+    {
+      "app": "Employment Hero",
+      "mobbin_url": "https://mobbin.com/screens/11f3b234-e1ca-4f4d-8c4b-691d6a6f9e82",
+      "idea": "Follow-up section asking yes/no whether it must be reported to the authorities, then prevention steps"
+    },
+    {
+      "app": "Zoom",
+      "mobbin_url": "https://mobbin.com/screens/b0f5fe0b-f36d-4e5b-9b8d-7abe6b55890e",
+      "idea": "Choose the kind of concern first from a short list of described options"
+    }
+  ],
+  "triggers": {
+    "nameWords": [
+      "safeguarding concern",
+      "welfare concern",
+      "child protection concern",
+      "adult safeguarding",
+      "safeguarding referral",
+      "safeguarding log"
+    ],
+    "fieldHints": [
+      "concern type|category",
+      "referred|social care|regulator|notified",
+      "raised by|raised on",
+      "at risk|people involved"
+    ]
+  },
+  "list": {
+    "view": "timeline",
+    "groupBy": "month",
+    "sort": "newest"
+  },
+  "summary": [
+    {
+      "label": "Open concerns",
+      "calc": "open"
+    },
+    {
+      "label": "Overdue follow-up",
+      "calc": "late"
+    },
+    {
+      "label": "Raised this week",
+      "calc": "this_week"
+    },
+    {
+      "label": "Closed this month",
+      "calc": "done_month"
+    }
+  ],
+  "detail": {
+    "blocks": [
+      "properties_row",
+      "stepper",
+      "timeline",
+      "facts",
+      "notes",
+      "signatures",
+      "history"
+    ]
+  },
+  "form": {
+    "style": "sections",
+    "first": "who"
+  },
+  "stages": [
+    "Raised",
+    "Referred",
+    "Plan agreed",
+    "Closed"
+  ],
+  "copy": {
+    "primaryVerb": "Record concern",
+    "emptyTitle": "No concerns recorded",
+    "emptyLine": "Record every concern the same day, even small ones. Patterns only show when each one is written down.",
+    "nextUp": "Decide whether to refer it and record who was told."
+  }
+}

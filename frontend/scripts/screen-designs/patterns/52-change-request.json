@@ -1,0 +1,93 @@
+{
+  "id": 52,
+  "slug": "change-request",
+  "name": "Change request / change control",
+  "references": [
+    {
+      "app": "GitBook",
+      "mobbin_url": "https://mobbin.com/screens/d26c8798-5f5e-4be6-9c48-4a2892f755f2",
+      "idea": "Numbered change request with an In review chip, reviewers row and the changes listed below"
+    },
+    {
+      "app": "Deel",
+      "mobbin_url": "https://mobbin.com/screens/04cf3d45-777b-4066-a5b2-b13598930ce7",
+      "idea": "Request list on the left, a vertical step tracker (submitted, under review) on the right"
+    },
+    {
+      "app": "Canva",
+      "mobbin_url": "https://mobbin.com/screens/5bc6bcff-a204-4f8f-a674-f065e5ce2c1c",
+      "idea": "Review queue table with submitter, reviewers, status chip and a due date chip"
+    },
+    {
+      "app": "Airwallex",
+      "mobbin_url": "https://mobbin.com/screens/eb0a451e-ecc1-474b-97fd-57dabeb9c8f2",
+      "idea": "Side panel with the key facts on top and Reject / Approve pinned to the bottom"
+    }
+  ],
+  "triggers": {
+    "nameWords": [
+      "change request",
+      "change control",
+      "engineering change",
+      "change note",
+      "variation request",
+      "schema change"
+    ],
+    "fieldHints": [
+      "impact|batches|cost|hours",
+      "approv|decision",
+      "raised|requested",
+      "regulatory|filing|notified|breaking"
+    ]
+  },
+  "list": {
+    "view": "stepper",
+    "groupBy": "status",
+    "sort": "due"
+  },
+  "summary": [
+    {
+      "label": "Awaiting decision",
+      "calc": "open"
+    },
+    {
+      "label": "Overdue",
+      "calc": "late"
+    },
+    {
+      "label": "Approved this month",
+      "calc": "done_month"
+    },
+    {
+      "label": "Rejected",
+      "calc": "failed"
+    }
+  ],
+  "detail": {
+    "blocks": [
+      "properties_row",
+      "stepper",
+      "facts",
+      "signatures",
+      "notes",
+      "timeline",
+      "history"
+    ]
+  },
+  "form": {
+    "style": "sections",
+    "first": "outcome"
+  },
+  "stages": [
+    "Raised",
+    "Impact assessed",
+    "Approved",
+    "Implemented"
+  ],
+  "copy": {
+    "primaryVerb": "Raise change",
+    "emptyTitle": "No change requests",
+    "emptyLine": "Raise each change with its impact so it is assessed and signed off before anyone acts on it.",
+    "nextUp": "Assess the impact, then send it for sign-off."
+  }
+}

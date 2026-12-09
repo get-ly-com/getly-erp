@@ -1,0 +1,98 @@
+{
+  "id": 51,
+  "slug": "statutory-request",
+  "name": "Data subject / information request (legal deadline queue)",
+  "references": [
+    {
+      "app": "Zoom",
+      "mobbin_url": "https://mobbin.com/screens/23c436a4-be16-43cd-953a-8d4a01b6ede7",
+      "idea": "Data subject requests and request history as two tabs, searchable by requester"
+    },
+    {
+      "app": "Mixpanel",
+      "mobbin_url": "https://mobbin.com/screens/3bfe3af8-23c2-461c-9c98-9908cf34c768",
+      "idea": "One row per request with request date, the date it takes effect and a countdown chip"
+    },
+    {
+      "app": "Jobber",
+      "mobbin_url": "https://mobbin.com/screens/a6fb2d6f-b990-48c4-91c0-9a4dac929ea4",
+      "idea": "Overview card counting new, in progress and overdue requests above the table"
+    },
+    {
+      "app": "Calendly",
+      "mobbin_url": "https://mobbin.com/screens/d69b2779-40ca-4b86-9eaf-f6f29262bed3",
+      "idea": "Deletion history table showing request date, who asked and status"
+    }
+  ],
+  "triggers": {
+    "nameWords": [
+      "data request",
+      "subject access",
+      "subject request",
+      "privacy request",
+      "records request",
+      "cctv request",
+      "protection request",
+      "information request",
+      "freedom of information",
+      "right to information",
+      "erasure request",
+      "dsar"
+    ],
+    "fieldHints": [
+      "respond by|deadline|due",
+      "days to close|days to complete",
+      "requester|request type",
+      "exemption|legal basis|consent"
+    ]
+  },
+  "list": {
+    "view": "table",
+    "groupBy": "status",
+    "sort": "due"
+  },
+  "summary": [
+    {
+      "label": "Open requests",
+      "calc": "open"
+    },
+    {
+      "label": "Past the legal deadline",
+      "calc": "late"
+    },
+    {
+      "label": "Received this week",
+      "calc": "this_week"
+    },
+    {
+      "label": "Closed this month",
+      "calc": "done_month"
+    }
+  ],
+  "detail": {
+    "blocks": [
+      "properties_row",
+      "stepper",
+      "timeline",
+      "facts",
+      "notes",
+      "history"
+    ]
+  },
+  "form": {
+    "style": "sections",
+    "first": "who"
+  },
+  "stages": [
+    "Received",
+    "Identity checked",
+    "Gathering records",
+    "Responded"
+  ],
+  "copy": {
+    "primaryVerb": "Log request",
+    "emptyTitle": "No requests received",
+    "emptyLine": "Log each request the day it arrives so the legal response deadline is tracked from day one.",
+    "nextUp": "The response deadline is close. Send the records or record the exemption used."
+  }
+}
