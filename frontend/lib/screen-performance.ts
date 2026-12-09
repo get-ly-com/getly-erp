@@ -161,7 +161,7 @@ export class PerformanceBenchmark {
   /**
    * Generate comprehensive benchmark report
    */
-  private generateBenchmarkReport(): PerformanceBenchmark {
+  private generateBenchmarkReport(): PerformanceBenchmarkResult {
     if (this.metrics.length === 0) {
       return {
         totalScreens: 0,

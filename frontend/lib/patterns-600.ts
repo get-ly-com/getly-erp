@@ -177,13 +177,17 @@ export function generateScreenFromPatterns(
       main: {
         region: 'center',
         patterns: patterns
-          .filter(p =>
-            [
+          .filter(p => {
+            const mainPatterns = [
               PATTERN_CATEGORIES.DASHBOARD_ANALYTICS,
               PATTERN_CATEGORIES.DATA_TABLES,
               PATTERN_CATEGORIES.CARD_GRIDS,
-            ].includes(p.category)
-          )
+              PATTERN_CATEGORIES.PRODUCT_CARDS,
+              PATTERN_CATEGORIES.LISTINGS,
+              PATTERN_CATEGORIES.ANALYTICS_DASHBOARD,
+            ]
+            return mainPatterns.includes(p.category as any)
+          })
           .map(p => p.id),
         priority: 2,
       },
