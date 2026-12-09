@@ -204,7 +204,8 @@ export const PATTERNS: Pattern[] = [
     "radiation screening",
     "counterfeit part screening",
     "product safety screening",
-    "biosecurity screening"
+    "biosecurity screening",
+    "cutover check"
    ],
    "fieldHints": [
     "pass|fail",
@@ -709,7 +710,9 @@ export const PATTERNS: Pattern[] = [
     "export screening",
     "restricted goods screening",
     "exclusion list screening",
-    "sharia screening"
+    "sharia screening",
+    "regulator return",
+    "stock data"
    ],
    "fieldHints": [
     "compliant|non.?compliant",
@@ -880,7 +883,8 @@ export const PATTERNS: Pattern[] = [
     "concern raised",
     "comments and complaints",
     "damp and mould",
-    "re-test"
+    "re-test",
+    "onboarding complaint"
    ],
    "fieldHints": [
     "complain",
@@ -1880,7 +1884,8 @@ export const PATTERNS: Pattern[] = [
     "vetting check",
     "qualification",
     "insurance schedule",
-    "hull schedule"
+    "hull schedule",
+    "security clearance"
    ],
    "fieldHints": [
     "expir|valid until|renewal",
@@ -2188,7 +2193,11 @@ export const PATTERNS: Pattern[] = [
     "data consent",
     "opt-in",
     "opt in",
-    "best interest"
+    "best interest",
+    "privacy notice",
+    "cctv notice",
+    "data capture notice",
+    "call recording notice"
    ],
    "fieldHints": [
     "consent|agreed|opt",
@@ -2337,7 +2346,10 @@ export const PATTERNS: Pattern[] = [
     "content approval",
     "client approval",
     "data access approval",
-    "supplier approval"
+    "supplier approval",
+    "copy clearance",
+    "script clearance",
+    "clip clearance"
    ],
    "fieldHints": [
     "approv|authoris|sign",
@@ -2804,7 +2816,8 @@ export const PATTERNS: Pattern[] = [
     "session bookings",
     "seat reservations",
     "callout bookings",
-    "test session"
+    "test session",
+    "onboarding session"
    ],
    "fieldHints": [
     "booked by|guest|client",
@@ -3302,7 +3315,8 @@ export const PATTERNS: Pattern[] = [
     "product trial run",
     "compressor station run",
     "capture unit run",
-    "genset run"
+    "genset run",
+    "stock prep"
    ],
    "fieldHints": [
     "yield",
@@ -3384,7 +3398,10 @@ export const PATTERNS: Pattern[] = [
     "portfolio at risk",
     "brand safety",
     "brand safety report",
-    "venting record"
+    "venting record",
+    "carbon stock",
+    "onboarding funnel",
+    "carbon stock plot"
    ],
    "fieldHints": [
     "reading|level|value|ppm|mg|ph",
@@ -3757,7 +3774,8 @@ export const PATTERNS: Pattern[] = [
     "write-off",
     "manure",
     "carcass",
-    "specified risk material"
+    "specified risk material",
+    "fallen stock"
    ],
    "fieldHints": [
     "tonnes|kg|litres|quantity",
@@ -3835,7 +3853,8 @@ export const PATTERNS: Pattern[] = [
     "weighbridge",
     "collection",
     "purchase order",
-    "order intake"
+    "order intake",
+    "stock transfer"
    ],
    "fieldHints": [
     "dispatch|delivery|shipped|received",
@@ -3996,7 +4015,8 @@ export const PATTERNS: Pattern[] = [
     "statement",
     "settlement",
     "loss reconciliation",
-    "client money"
+    "client money",
+    "stock return"
    ],
    "fieldHints": [
     "period",
@@ -4319,7 +4339,8 @@ export const PATTERNS: Pattern[] = [
     "trade account order",
     "wholesale order",
     "marketplace order",
-    "online order"
+    "online order",
+    "stock order"
    ],
    "fieldHints": [
     "sold|sales|order value|sale value|amount",
@@ -4476,7 +4497,19 @@ export const PATTERNS: Pattern[] = [
     "integrity test",
     "proficiency testing",
     "ci pipeline run",
-    "stress screening"
+    "stress screening",
+    "clean validation",
+    "autoclave validation",
+    "operator validation",
+    "tool validation",
+    "method validation",
+    "model validation",
+    "pipeline validation",
+    "function validation",
+    "release validation",
+    "clean room validation",
+    "equipment validation",
+    "safety validation"
    ],
    "fieldHints": [
     "passed|failed|result|pass",
@@ -4684,6 +4717,145 @@ export const PATTERNS: Pattern[] = [
    "emptyTitle": "No access reviews yet",
    "emptyLine": "Log each review with the system, how many accounts were checked and how many were removed.",
    "nextUp": "Review due. Check who still needs access and remove the rest."
+  }
+ },
+ {
+  "id": 59,
+  "slug": "stock-on-hand",
+  "name": "Stock on hand (items, quantities in and out, reorder level)",
+  "triggers": {
+   "nameWords": [
+    "stock",
+    "stock on hand",
+    "stock level",
+    "store inventory",
+    "tank inventory"
+   ],
+   "fieldHints": [
+    "quantity|units|on hand|in stock|tonnes|litres|pairs",
+    "received|in|issued|out|used|dispatched",
+    "reorder|minimum|par level",
+    "sku|part number|item|product"
+   ]
+  },
+  "list": {
+   "view": "table",
+   "groupBy": "none",
+   "sort": "newest"
+  },
+  "summary": [
+   {
+    "label": "Units on hand",
+    "calc": "sum_metric"
+   },
+   {
+    "label": "Items",
+    "calc": "total_records"
+   },
+   {
+    "label": "Counted this week",
+    "calc": "this_week"
+   },
+   {
+    "label": "Expiring in 30 days",
+    "calc": "expiring_30"
+   }
+  ],
+  "detail": {
+   "blocks": [
+    "properties_row",
+    "metric_tiles",
+    "facts",
+    "notes",
+    "history"
+   ]
+  },
+  "form": {
+   "style": "single",
+   "first": "measure"
+  },
+  "stages": [
+   "In stock",
+   "Low",
+   "Out"
+  ],
+  "copy": {
+   "primaryVerb": "Add stock line",
+   "emptyTitle": "No stock recorded",
+   "emptyLine": "Add each item with the quantity on hand to see what you hold and what needs reordering.",
+   "nextUp": "Running low. Reorder before it runs out."
+  }
+ },
+ {
+  "id": 60,
+  "slug": "onboarding-go-live",
+  "name": "Onboarding or rollout to go-live (client, supplier, driver, site)",
+  "triggers": {
+   "nameWords": [
+    "onboarding",
+    "client deployment",
+    "pilot deployment",
+    "module deployment",
+    "system deployment",
+    "network deployment",
+    "fleet deployment",
+    "go live"
+   ],
+   "fieldHints": [
+    "go live|go-live|start date|onboarded|activated",
+    "documents received|kyc|background check|verified|screened",
+    "trained|users|seats|licences",
+    "integration|sso|testing complete"
+   ]
+  },
+  "list": {
+   "view": "stepper",
+   "groupBy": "status",
+   "sort": "due"
+  },
+  "summary": [
+   {
+    "label": "In progress",
+    "calc": "open"
+   },
+   {
+    "label": "Live this month",
+    "calc": "done_month"
+   },
+   {
+    "label": "Going live this week",
+    "calc": "this_week"
+   },
+   {
+    "label": "Overdue",
+    "calc": "late"
+   }
+  ],
+  "detail": {
+   "blocks": [
+    "properties_row",
+    "stepper",
+    "checklist",
+    "facts",
+    "notes",
+    "history"
+   ]
+  },
+  "form": {
+   "style": "wizard",
+   "first": "who"
+  },
+  "stages": [
+   "Started",
+   "Documents in",
+   "Checked",
+   "Live"
+  ],
+  "copy": {
+   "primaryVerb": "Start onboarding",
+   "emptyTitle": "Nobody being onboarded",
+   "emptyLine": "Start an onboarding to track documents, checks and training through to go-live.",
+   "nextUp": "Waiting on documents. Chase them to keep the go-live date."
   }
  }
 ];

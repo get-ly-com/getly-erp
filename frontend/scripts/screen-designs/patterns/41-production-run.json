@@ -61,7 +61,8 @@
       "product trial run",
       "compressor station run",
       "capture unit run",
-      "genset run"
+      "genset run",
+      "stock prep"
     ],
     "fieldHints": [
       "yield",

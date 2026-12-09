@@ -34,7 +34,19 @@
       "integrity test",
       "proficiency testing",
       "ci pipeline run",
-      "stress screening"
+      "stress screening",
+      "clean validation",
+      "autoclave validation",
+      "operator validation",
+      "tool validation",
+      "method validation",
+      "model validation",
+      "pipeline validation",
+      "function validation",
+      "release validation",
+      "clean room validation",
+      "equipment validation",
+      "safety validation"
     ],
     "fieldHints": [
       "passed|failed|result|pass",

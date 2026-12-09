@@ -1,0 +1,94 @@
+{
+  "id": 60,
+  "slug": "onboarding-go-live",
+  "name": "Onboarding or rollout to go-live (client, supplier, driver, site)",
+  "references": [
+    {
+      "app": "Remote",
+      "mobbin_url": "https://mobbin.com/screens/20465b91-4ab1-4d34-8b86-5a00b1a0eb7a",
+      "idea": "List with a 1/3 progress dot per person; the side panel splits onboarding into steps with dated ticks"
+    },
+    {
+      "app": "7shifts",
+      "mobbin_url": "https://mobbin.com/screens/f987bea9-eacd-4c39-a7a2-ab5477cf2398",
+      "idea": "In progress / Completed tabs, a ring showing documents submitted (2/3) and a Review button per row"
+    },
+    {
+      "app": "Aboard",
+      "mobbin_url": "https://mobbin.com/screens/a327b346-f48e-4f04-a74a-eec92c8da036",
+      "idea": "Active onboardings as compact cards with a task bar (2 of 4) and the start date on the right"
+    },
+    {
+      "app": "Copilot",
+      "mobbin_url": "https://mobbin.com/screens/297c2971-e2d8-412d-8095-3885d993d668",
+      "idea": "Setup checklist with a percent-complete bar, done steps struck through and the next step open beside it"
+    }
+  ],
+  "triggers": {
+    "nameWords": [
+      "onboarding",
+      "client deployment",
+      "pilot deployment",
+      "module deployment",
+      "system deployment",
+      "network deployment",
+      "fleet deployment",
+      "go live"
+    ],
+    "fieldHints": [
+      "go live|go-live|start date|onboarded|activated",
+      "documents received|kyc|background check|verified|screened",
+      "trained|users|seats|licences",
+      "integration|sso|testing complete"
+    ]
+  },
+  "list": {
+    "view": "stepper",
+    "groupBy": "status",
+    "sort": "due"
+  },
+  "summary": [
+    {
+      "label": "In progress",
+      "calc": "open"
+    },
+    {
+      "label": "Live this month",
+      "calc": "done_month"
+    },
+    {
+      "label": "Going live this week",
+      "calc": "this_week"
+    },
+    {
+      "label": "Overdue",
+      "calc": "late"
+    }
+  ],
+  "detail": {
+    "blocks": [
+      "properties_row",
+      "stepper",
+      "checklist",
+      "facts",
+      "notes",
+      "history"
+    ]
+  },
+  "form": {
+    "style": "wizard",
+    "first": "who"
+  },
+  "stages": [
+    "Started",
+    "Documents in",
+    "Checked",
+    "Live"
+  ],
+  "copy": {
+    "primaryVerb": "Start onboarding",
+    "emptyTitle": "Nobody being onboarded",
+    "emptyLine": "Start an onboarding to track documents, checks and training through to go-live.",
+    "nextUp": "Waiting on documents. Chase them to keep the go-live date."
+  }
+}

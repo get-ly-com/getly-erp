@@ -36,7 +36,8 @@
       "trade account order",
       "wholesale order",
       "marketplace order",
-      "online order"
+      "online order",
+      "stock order"
     ],
     "fieldHints": [
       "sold|sales|order value|sale value|amount",

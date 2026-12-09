@@ -34,7 +34,8 @@
       "weighbridge",
       "collection",
       "purchase order",
-      "order intake"
+      "order intake",
+      "stock transfer"
     ],
     "fieldHints": [
       "dispatch|delivery|shipped|received",

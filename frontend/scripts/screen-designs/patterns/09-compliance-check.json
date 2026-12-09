@@ -47,7 +47,9 @@
       "export screening",
       "restricted goods screening",
       "exclusion list screening",
-      "sharia screening"
+      "sharia screening",
+      "regulator return",
+      "stock data"
     ],
     "fieldHints": [
       "compliant|non.?compliant",

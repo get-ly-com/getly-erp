@@ -35,7 +35,10 @@
       "portfolio at risk",
       "brand safety",
       "brand safety report",
-      "venting record"
+      "venting record",
+      "carbon stock",
+      "onboarding funnel",
+      "carbon stock plot"
     ],
     "fieldHints": [
       "reading|level|value|ppm|mg|ph",

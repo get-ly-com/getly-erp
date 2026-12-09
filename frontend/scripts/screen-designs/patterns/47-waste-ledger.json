@@ -33,7 +33,8 @@
       "write-off",
       "manure",
       "carcass",
-      "specified risk material"
+      "specified risk material",
+      "fallen stock"
     ],
     "fieldHints": [
       "tonnes|kg|litres|quantity",

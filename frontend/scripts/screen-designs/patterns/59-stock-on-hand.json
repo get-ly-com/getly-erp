@@ -1,0 +1,84 @@
+{
+  "id": 59,
+  "slug": "stock-on-hand",
+  "name": "Stock on hand (items, quantities in and out, reorder level)",
+  "references": [
+    {
+      "app": "Shopify",
+      "mobbin_url": "https://mobbin.com/screens/d9deb551-88bf-4c93-91b3-43ef6659ccef",
+      "idea": "One row per item with Unavailable, Committed, Available, On hand and Incoming as right-aligned number columns"
+    },
+    {
+      "app": "Fresha",
+      "mobbin_url": "https://mobbin.com/screens/17fb76f9-8b9d-4365-a4e3-dae35775780a",
+      "idea": "Stock on hand report dated by day, with a Total row on top, average cost, value and a Low stock level column"
+    },
+    {
+      "app": "Wix",
+      "mobbin_url": "https://mobbin.com/screens/25d37e90-93d4-415c-8969-ef0f674f9a19",
+      "idea": "Quantity edited inline on the row, or a simple In stock / Out of stock choice for untracked items"
+    }
+  ],
+  "triggers": {
+    "nameWords": [
+      "stock",
+      "stock on hand",
+      "stock level",
+      "store inventory",
+      "tank inventory"
+    ],
+    "fieldHints": [
+      "quantity|units|on hand|in stock|tonnes|litres|pairs",
+      "received|in|issued|out|used|dispatched",
+      "reorder|minimum|par level",
+      "sku|part number|item|product"
+    ]
+  },
+  "list": {
+    "view": "table",
+    "groupBy": "none",
+    "sort": "newest"
+  },
+  "summary": [
+    {
+      "label": "Units on hand",
+      "calc": "sum_metric"
+    },
+    {
+      "label": "Items",
+      "calc": "total_records"
+    },
+    {
+      "label": "Counted this week",
+      "calc": "this_week"
+    },
+    {
+      "label": "Expiring in 30 days",
+      "calc": "expiring_30"
+    }
+  ],
+  "detail": {
+    "blocks": [
+      "properties_row",
+      "metric_tiles",
+      "facts",
+      "notes",
+      "history"
+    ]
+  },
+  "form": {
+    "style": "single",
+    "first": "measure"
+  },
+  "stages": [
+    "In stock",
+    "Low",
+    "Out"
+  ],
+  "copy": {
+    "primaryVerb": "Add stock line",
+    "emptyTitle": "No stock recorded",
+    "emptyLine": "Add each item with the quantity on hand to see what you hold and what needs reordering.",
+    "nextUp": "Running low. Reorder before it runs out."
+  }
+}
