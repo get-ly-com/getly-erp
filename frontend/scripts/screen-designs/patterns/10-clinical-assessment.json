@@ -50,7 +50,9 @@
       "stroke assessment",
       "symptom assessment",
       "nutrition assessment",
-      "posture assessment"
+      "posture assessment",
+      "ecg report",
+      "eeg report"
     ],
     "fieldHints": [
       "score|total",

@@ -46,7 +46,21 @@
       "release validation",
       "clean room validation",
       "equipment validation",
-      "safety validation"
+      "safety validation",
+      "sea trial",
+      "pack trial",
+      "shelf life trial",
+      "running trial",
+      "run off trial",
+      "efficiency trial",
+      "mobility trial",
+      "locomotion trial",
+      "detection trial",
+      "formulation trial",
+      "pilot trial",
+      "moulding trial",
+      "performance trial",
+      "architecture trial"
     ],
     "fieldHints": [
       "passed|failed|result|pass",

@@ -4,7 +4,7 @@
     { "app": "Plane", "mobbin_url": "https://mobbin.com/screens/46a39686-195e-4591-ad0a-e3ac5938e67f?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp", "idea": "One properties row (state, priority, assignee, dates) on top; worklog and history tabs below for the visit trail" },
     { "app": "Square", "mobbin_url": "https://mobbin.com/screens/e4629006-2c2f-4d76-8831-14670eccf307?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp", "idea": "Week schedule by team member shows who is out on which day, used to plan technician visits" }
   ],
-  "triggers": { "nameWords": ["field service visits","service visits","site visit","home visits","pest control visits","call-out","callout","callouts","service call","installation day","meter install appointment","home survey appointment","engineer visit","maintenance visit"], "fieldHints": ["customer|client|site","address|postcode","technician|engineer","arrival|time window","visit"] },
+  "triggers": { "nameWords": ["field service visits","service visits","site visit","home visits","pest control visits","call-out","callout","callouts","service call","installation day","meter install appointment","home survey appointment","engineer visit","maintenance visit","customer visit report"], "fieldHints": ["customer|client|site","address|postcode","technician|engineer","arrival|time window","visit"] },
   "list": { "view": "agenda", "groupBy": "day", "sort": "due" },
   "summary": [ { "label": "Today", "calc": "today" }, { "label": "This week", "calc": "this_week" }, { "label": "Late", "calc": "late" }, { "label": "Unsigned", "calc": "unsigned" } ],
   "detail": { "blocks": ["properties_row","stepper","facts","checklist","photos","notes","signatures","history"] },

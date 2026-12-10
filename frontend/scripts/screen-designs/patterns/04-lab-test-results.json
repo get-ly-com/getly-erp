@@ -51,7 +51,9 @@
       "mass spec run",
       "pcr screening",
       "cytology screening",
-      "external quality assessment"
+      "external quality assessment",
+      "variant report",
+      "gem lab report"
     ],
     "fieldHints": [
       "result|reading|value",

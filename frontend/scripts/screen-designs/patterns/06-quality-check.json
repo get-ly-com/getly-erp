@@ -36,7 +36,16 @@
       "line check",
       "finish check",
       "packing check",
-      "production qc"
+      "production qc",
+      "bale grading",
+      "cheese grading",
+      "tea grading",
+      "quality grading",
+      "rack grading",
+      "timber grading",
+      "stone grading",
+      "refurbishment grading",
+      "moisture and grading"
     ],
     "fieldHints": [
       "defect|reject|rework|scrap",

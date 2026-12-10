@@ -69,7 +69,8 @@
       "safety stop event",
       "collision avoidance event",
       "cyber event",
-      "spills and release"
+      "spills and release",
+      "disengagement report"
     ],
     "fieldHints": [
       "severity|seriousness",

@@ -205,7 +205,8 @@ export const PATTERNS: Pattern[] = [
     "counterfeit part screening",
     "product safety screening",
     "biosecurity screening",
-    "cutover check"
+    "cutover check",
+    "condition grading"
    ],
    "fieldHints": [
     "pass|fail",
@@ -300,7 +301,9 @@ export const PATTERNS: Pattern[] = [
     "mass spec run",
     "pcr screening",
     "cytology screening",
-    "external quality assessment"
+    "external quality assessment",
+    "variant report",
+    "gem lab report"
    ],
    "fieldHints": [
     "result|reading|value",
@@ -377,7 +380,8 @@ export const PATTERNS: Pattern[] = [
     "torque check",
     "meter check",
     "instrument check",
-    "test equipment"
+    "test equipment",
+    "out of tolerance report"
    ],
    "fieldHints": [
     "error|deviation|offset|drift",
@@ -459,7 +463,16 @@ export const PATTERNS: Pattern[] = [
     "line check",
     "finish check",
     "packing check",
-    "production qc"
+    "production qc",
+    "bale grading",
+    "cheese grading",
+    "tea grading",
+    "quality grading",
+    "rack grading",
+    "timber grading",
+    "stone grading",
+    "refurbishment grading",
+    "moisture and grading"
    ],
    "fieldHints": [
     "defect|reject|rework|scrap",
@@ -810,7 +823,9 @@ export const PATTERNS: Pattern[] = [
     "stroke assessment",
     "symptom assessment",
     "nutrition assessment",
-    "posture assessment"
+    "posture assessment",
+    "ecg report",
+    "eeg report"
    ],
    "fieldHints": [
     "score|total",
@@ -1000,7 +1015,8 @@ export const PATTERNS: Pattern[] = [
     "safety stop event",
     "collision avoidance event",
     "cyber event",
-    "spills and release"
+    "spills and release",
+    "disengagement report"
    ],
    "fieldHints": [
     "severity|seriousness",
@@ -1566,7 +1582,8 @@ export const PATTERNS: Pattern[] = [
     "hardship case",
     "repossession",
     "legal assistance",
-    "whistleblowing"
+    "whistleblowing",
+    "integrity report"
    ],
    "fieldHints": [
     "complainant|raised by",
@@ -1737,7 +1754,8 @@ export const PATTERNS: Pattern[] = [
     "practical assessment",
     "speaking assessment",
     "end point assessment",
-    "plan exercise"
+    "plan exercise",
+    "belt grading"
    ],
    "fieldHints": [
     "course|module|programme",
@@ -2699,7 +2717,8 @@ export const PATTERNS: Pattern[] = [
     "meter install appointment",
     "home survey appointment",
     "engineer visit",
-    "maintenance visit"
+    "maintenance visit",
+    "customer visit report"
    ],
    "fieldHints": [
     "customer|client|site",
@@ -2859,7 +2878,14 @@ export const PATTERNS: Pattern[] = [
     "press event",
     "author event",
     "activation event",
-    "programme event"
+    "programme event",
+    "room allocation",
+    "cabin allocation",
+    "hostel allocation",
+    "housing allocation",
+    "parking allocation",
+    "garage allocation",
+    "gate allocation"
    ],
    "fieldHints": [
     "booked by|guest|client",
@@ -4559,7 +4585,21 @@ export const PATTERNS: Pattern[] = [
     "release validation",
     "clean room validation",
     "equipment validation",
-    "safety validation"
+    "safety validation",
+    "sea trial",
+    "pack trial",
+    "shelf life trial",
+    "running trial",
+    "run off trial",
+    "efficiency trial",
+    "mobility trial",
+    "locomotion trial",
+    "detection trial",
+    "formulation trial",
+    "pilot trial",
+    "moulding trial",
+    "performance trial",
+    "architecture trial"
    ],
    "fieldHints": [
     "passed|failed|result|pass",
