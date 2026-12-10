@@ -420,7 +420,7 @@ function Royalties({ data, reload, range }: P & { range: { from: string; to: str
   return (
     <div className="stack">
       <div className="card stack">
-        <p className="muted" style={{ margin: 0 }}>Enter each royalty, levy or tax exactly as your licence, lease or the law sets it. GET-LY does not supply rates. Posting records Royalties and Levies (expense) against Royalties and Levies Payable; pay it later as a normal bill or payment.</p>
+        <p className="muted" style={{ margin: 0 }}>Enter each royalty, levy or tax exactly as your licence, lease or the law sets it. ErpJoy does not supply rates. Posting records Royalties and Levies (expense) against Royalties and Levies Payable; pay it later as a normal bill or payment.</p>
         <div style={{ display: 'flex', justifyContent: 'flex-end' }}>{data.can_post && <button onClick={() => setEditing({ basis: 'percent_of_value', active: true })}>New rule</button>}</div>
         {data.levy_rules.length === 0 ? <p className="muted">No rules yet.</p> : (
           <div className="table-wrap"><table><thead><tr><th>Name</th><th className={ms.hideSm}>Applies to</th><th>Worked out as</th><th className={ms.hideSm}>Paid to</th><th className={ms.hideSm}>Status</th><th><span className="sr-only">Actions</span></th></tr></thead>

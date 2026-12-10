@@ -1,6 +1,6 @@
 import { openRow } from '@/components/GovKit';
 // Quick start: the first run for a new company. Three questions (country, industry, size), then
-// GET-LY installs the matching country and industry packs (taxes, currency, accounts), switches on
+// ErpJoy installs the matching country and industry packs (taxes, currency, accounts), switches on
 // only the modules and AI agents that fit, and offers to import data or load sample data.
 // Everything else stays one click away under "More modules" in the sidebar.
 import Link from 'next/link';

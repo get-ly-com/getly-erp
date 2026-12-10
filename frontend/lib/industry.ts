@@ -3,7 +3,7 @@ import { rpc } from './db';
 import { store } from './ui';
 
 // The company's industry (migration 170): the words it uses, the numbers that matter to it,
-// its go-live checklist and what it still needs that GET-LY doesn't do yet.
+// its go-live checklist and what it still needs that ErpJoy doesn't do yet.
 // Kept on this device so the app speaks the company's language from the first paint.
 
 export type Words = { customer: string; customers: string; item: string; items: string; order: string; project: string };

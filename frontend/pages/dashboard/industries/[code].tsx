@@ -51,7 +51,7 @@ function IndustryTemplate() {
     try {
       await rpc('core', 'set_classification', { p_primary: code, p_secondary: [], p_specializations: [], p_dims: {} });
       const out = await rpc<{ template_items?: number; template_accounts?: number }>('accounting', 'install_industry_template', { p_code: code });
-      toast.success(`GET-LY is set up for ${data?.name}`, { detail: `${out?.template_items || 0} products and ${out?.template_accounts || 0} accounts added. Your checklist and best practices are on Today.` });
+      toast.success(`ErpJoy is set up for ${data?.name}`, { detail: `${out?.template_items || 0} products and ${out?.template_accounts || 0} accounts added. Your checklist and best practices are on Today.` });
       router.push('/dashboard');
     } catch (err: any) { toast.error('Couldn’t set up this industry', { detail: err.message }); }
   });
@@ -70,14 +70,14 @@ function IndustryTemplate() {
           <p className="small"><Link href={`/dashboard/industries/compare?c=${data.code}`}>Compare with another industry</Link></p>
           <p className="muted">Prebuilt template: runs on the <strong>{data.pack_name || data.pack}</strong> pack{data.naics ? <> · NAICS {data.naics} · NACE {data.nace}</> : null}</p>
         </div>
-        {account?.isManager && data.pack && <button className="primary" disabled={busy} aria-busy={busy} onClick={setUp}>{busy ? 'Setting up…' : `Set up GET-LY for ${data.name.toLowerCase()}`}</button>}
+        {account?.isManager && data.pack && <button className="primary" disabled={busy} aria-busy={busy} onClick={setUp}>{busy ? 'Setting up…' : `Set up ErpJoy for ${data.name.toLowerCase()}`}</button>}
       </div>
 
       <div className={`card ${x.next}`} role="note">
         <h2 className="small">What happens next</h2>
         <p className="muted small">{account?.isManager
           ? (data.pack ? <>One click adds {t.items?.length || 0} starter {(v.items || 'products').toLowerCase()}, {t.accounts?.length || 0} ledger accounts{data.screens?.length ? <> and {data.screens.length} work screens</> : null}, then puts the {(data.workflows?.length || 0) + (t.steps?.length || 0)}-step go-live checklist on Today. Nothing is deleted; you can change everything afterwards.</> : 'This industry has no pack yet, so there is nothing to install. Pick a related industry below.')
-          : 'Ask an owner or manager to set GET-LY up for this industry.'}</p>
+          : 'Ask an owner or manager to set ErpJoy up for this industry.'}</p>
       </div>
 
       <section className="stats" aria-label="What this template adds">
@@ -151,7 +151,7 @@ function IndustryTemplate() {
         </div>
       </div>
 
-      {!!data.coming?.length && <p className="muted small"><strong>Not in GET-LY yet for this industry:</strong> {data.coming.join(' · ')}.</p>}
+      {!!data.coming?.length && <p className="muted small"><strong>Not in ErpJoy yet for this industry:</strong> {data.coming.join(' · ')}.</p>}
 
       {!!data.siblings?.length && (
         <div className="card">

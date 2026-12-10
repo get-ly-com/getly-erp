@@ -17,7 +17,7 @@ export default function IndustryStart({ tenant }: { tenant: string }) {
     return (
       <section className={styles.box}>
         <div>
-          <strong>Make GET-LY speak your industry</strong>
+          <strong>Make ErpJoy speak your industry</strong>
           <p className={styles.muted}>Pick your industry. We switch on the right apps, rename things to your words (Patients, Students, Tenants, Guests…), show the numbers that matter to you and give you a go-live checklist.</p>
         </div>
         <Link href="/dashboard/setup" className="button">Choose your industry</Link>
@@ -67,7 +67,7 @@ function Checklist({ tenant, industry }: { tenant: string; industry: MyIndustry 
         ))}
       </ul>
       {(industry.coming || []).length > 0 && (
-        <p className={styles.muted}><strong>Not in GET-LY yet for your industry:</strong> {industry.coming!.join(' · ')}. We&rsquo;re building these.</p>
+        <p className={styles.muted}><strong>Not in ErpJoy yet for your industry:</strong> {industry.coming!.join(' · ')}. We&rsquo;re building these.</p>
       )}
     </section>
   );

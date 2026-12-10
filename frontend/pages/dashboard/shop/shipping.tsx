@@ -234,7 +234,7 @@ function ShippingApp() {
       {data.couriers.length > 0 && (
         <section className="card">
           <h2>Couriers</h2>
-          <p className="muted small">{data.couriers.map((c: any) => `${c.name} (labels start ${c.awb_prefix}${c.next_awb})`).join(' · ')}. Live booking with courier systems needs their API keys, which GET-LY doesn’t hold yet: type the courier’s own tracking number when you book, or let GET-LY number it.</p>
+          <p className="muted small">{data.couriers.map((c: any) => `${c.name} (labels start ${c.awb_prefix}${c.next_awb})`).join(' · ')}. Live booking with courier systems needs their API keys, which ErpJoy doesn’t hold yet: type the courier’s own tracking number when you book, or let ErpJoy number it.</p>
         </section>
       )}
 

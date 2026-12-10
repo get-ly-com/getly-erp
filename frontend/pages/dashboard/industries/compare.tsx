@@ -10,7 +10,7 @@ import { SkeletonStats } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 
-// Two or three industries side by side: what GET-LY sets up for each (screens, products,
+// Two or three industries side by side: what ErpJoy sets up for each (screens, products,
 // accounts, numbers to watch). For a business that does more than one thing, or is choosing.
 
 type Node = { c: string; p: string | null; l: number; n: string };
@@ -86,7 +86,7 @@ export default function CompareIndustries() {
           <div>
             <nav aria-label="Breadcrumb" className="muted small"><Link href="/dashboard/industries">Industries</Link> › Compare</nav>
             <h1>Compare industries</h1>
-            <p className="muted">Put up to {MAX} industries side by side to see what GET-LY sets up for each one.</p>
+            <p className="muted">Put up to {MAX} industries side by side to see what ErpJoy sets up for each one.</p>
           </div>
         </div>
         <ErrorNotice title="Industries didn’t load" message={error} onRetry={loadNodes} />

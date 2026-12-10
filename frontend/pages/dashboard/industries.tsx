@@ -101,7 +101,7 @@ function IndustriesApp() {
       });
       if (installPack && res?.pack && primary) {
         const out = await rpc<{ template_items?: number; template_accounts?: number; practices?: number }>('accounting', 'install_industry_template', { p_code: primary });
-        toast.success(`GET-LY is set up for ${byCode.get(primary)?.n}`, { detail: `${out?.template_items || 0} starter products, ${out?.template_accounts || 0} accounts and ${out?.practices || 0} best practices added on top of the ${byCode.get(primary)?.pn} pack. See them on Today.` });
+        toast.success(`ErpJoy is set up for ${byCode.get(primary)?.n}`, { detail: `${out?.template_items || 0} starter products, ${out?.template_accounts || 0} accounts and ${out?.practices || 0} best practices added on top of the ${byCode.get(primary)?.pn} pack. See them on Today.` });
       } else toast.success('Company profile saved');
       await load();
     } catch (err: any) { toast.error('Couldn’t save the industry', { detail: err.message }); }
@@ -132,7 +132,7 @@ function IndustriesApp() {
       <div className="page-head">
         <div>
           <h1>Industries</h1>
-          <p className="muted">Every kind of business, from a one-person freelancer to a multinational: {sectors.length || 26} sectors, {subs.length || '1,300+'} sub-industries. Pick what your company does and GET-LY sets itself up for it. Size, business model and customers are separate choices, so a small builder and a global contractor share an industry but not a profile.</p>
+          <p className="muted">Every kind of business, from a one-person freelancer to a multinational: {sectors.length || 26} sectors, {subs.length || '1,300+'} sub-industries. Pick what your company does and ErpJoy sets itself up for it. Size, business model and customers are separate choices, so a small builder and a global contractor share an industry but not a profile.</p>
         </div>
         <Link className="button" href="/dashboard/industries/compare">Compare industries</Link>
       </div>
@@ -145,7 +145,7 @@ function IndustriesApp() {
           {!mainNode && (
             <div className={`card ${x.next}`} role="note">
               <h2 className="small">Next: choose your main industry</h2>
-              <p className="muted small">Search for what your company does below, or open a sector. {canChange ? 'Then press “Make main” and save, and GET-LY adds the products, accounts, screens and go-live checklist for it.' : 'Ask an owner or admin to set it.'}</p>
+              <p className="muted small">Search for what your company does below, or open a sector. {canChange ? 'Then press “Make main” and save, and ErpJoy adds the products, accounts, screens and go-live checklist for it.' : 'Ask an owner or admin to set it.'}</p>
             </div>
           )}
           <section className="stats" aria-label="Your industry profile">

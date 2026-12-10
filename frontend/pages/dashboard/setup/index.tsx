@@ -182,7 +182,7 @@ function Wizard() {
                     <strong>{i.name}</strong>
                     <span className="muted">{i.summary}</span>
                     <span className={`${ist.badge}${i.readiness === 'ready' ? ` ${ist.ready}` : ''}`}
-                      title={i.coming.length ? `Not in GET-LY yet: ${i.coming.join(', ')}` : undefined}>
+                      title={i.coming.length ? `Not in ErpJoy yet: ${i.coming.join(', ')}` : undefined}>
                       {i.readiness === 'ready' ? 'Everything ready' : `Ready · ${i.coming.length} extra ${i.coming.length === 1 ? 'feature' : 'features'} coming`}
                     </span>
                   </button>

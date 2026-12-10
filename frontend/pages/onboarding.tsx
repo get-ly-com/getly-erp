@@ -381,7 +381,7 @@ export default function Onboarding() {
     };
     if (country) await task(`Installing ${countryName} taxes, chart of accounts and holidays`, () => rpc('accounting', 'install_country_pack', { p_country: country }));
     if (taxNumber.trim()) await task(`Saving your ${taxLabel} for invoices`, () => rpc('accounting', 'set_tax_number', { p_tax_number: taxNumber.trim() }));
-    if (template) await task(`Setting up GET-LY for ${template.name}: products, accounts and best practices`, () => rpc('accounting', 'install_industry_template', { p_code: template.code }));
+    if (template) await task(`Setting up ErpJoy for ${template.name}: products, accounts and best practices`, () => rpc('accounting', 'install_industry_template', { p_code: template.code }));
     else if (industry) await task(`Adding the ${industryName} playbook`, () => rpc('accounting', 'install_industry_pack', { p_code: industry }));
     await task(found ? `Teaching the Brain about ${found.profile.name || name} and ${found.competitors.length} ${found.competitors.length === 1 ? 'competitor' : 'competitors'}` : 'Saving your company profile', async () => {
       await saveSetup(modules);

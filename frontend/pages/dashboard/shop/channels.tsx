@@ -199,7 +199,7 @@ function Connect({ channel, isAdmin, onClose, onChanged }: { channel: Channel; i
       <div className="stack">
         <div>
           <h4>Live connection to {PLATFORM[channel.platform]}</h4>
-          <p><span className="badge pending">Not connected</span> GET-LY doesn’t hold {PLATFORM[channel.platform]} partner keys yet, so orders and stock don’t flow on their own. To connect it directly you will need:</p>
+          <p><span className="badge pending">Not connected</span> ErpJoy doesn’t hold {PLATFORM[channel.platform]} partner keys yet, so orders and stock don’t flow on their own. To connect it directly you will need:</p>
           <ul>{(KEYS[channel.platform] || KEYS.other).map((k) => <li key={k}>{k}</li>)}</ul>
           <p className="muted small">Never send these keys by chat or email. When a live connection is added, they will be entered on this screen by an owner.</p>
         </div>
