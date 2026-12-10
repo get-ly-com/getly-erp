@@ -403,10 +403,47 @@ export function Matrix({ rows, rt, d, onPick, mark }: { rows: Rec[]; rt: Rt; d: 
     </div>
   );
 }
+// One-scale risk screens: each hazard (row) against its rating (columns, low to high), counts per cell.
+const ratingZone = (i: number, n: number) => (n <= 1 ? 2 : i / (n - 1) >= 0.67 ? 3 : i / (n - 1) >= 0.34 ? 2 : 1);
+function HazardGrid({ rows, rt, d, pick, onPick }: { rows: Rec[]; rt: Rt; d: FullDesign; pick: [string, string] | null; onPick: (h: string, r: string) => void }) {
+  const hf = fieldOf(rt, d.hazardKey), rf = fieldOf(rt, d.ratingKey);
+  const levels = rf?.options || [];
+  const counts = new Map<string, number>();
+  for (const r of rows) { const h = r.data?.[d.hazardKey!], v = r.data?.[d.ratingKey!]; if (h != null && h !== '' && levels.includes(String(v))) counts.set(`${h}\u0000${v}`, (counts.get(`${h}\u0000${v}`) || 0) + 1); }
+  const hazards = [...new Set([...(hf?.options || []), ...rows.map((r) => r.data?.[d.hazardKey!]).filter((h) => h != null && h !== '').map(String)])];
+  return (
+    <div className={p.matrixWrap}>
+      <div className={p.matrix} role="grid" aria-label={`${hf?.label || 'Hazard'} by ${rf?.label || 'rating'}`} style={{ gridTemplateColumns: `minmax(90px, 1.4fr) repeat(${levels.length}, minmax(0, 1fr))` }}>
+        <span />{levels.map((l) => <span key={`h${l}`} className={p.maxis}>{l}</span>)}
+        {hazards.map((h) => [
+          <span key={`r${h}`} className={cx(p.maxis, p.ellip)} style={{ display: 'block', alignSelf: 'center', textAlign: 'left' }} title={h}>{h}</span>,
+          ...levels.map((l, i) => {
+            const n = counts.get(`${h}\u0000${l}`) || 0;
+            const on = pick && pick[0] === h && pick[1] === l;
+            return n ? <button key={`${h}-${l}`} type="button" className={p.mcell} data-z={ratingZone(i, levels.length)} data-on={on ? 'true' : undefined} aria-label={`${n} ${h} rated ${l}`} onClick={() => onPick(h, l)}>{n}</button>
+              : <span key={`${h}-${l}`} className={p.mcell} data-z={ratingZone(i, levels.length)} role="gridcell" aria-label={`${h} rated ${l}: none`} />;
+          })])}
+      </div>
+      <div className={p.line2} style={{ justifyContent: 'space-between' }}><span>{hf?.label || 'Hazard'}</span><span>{rf?.label || 'Rating'} →</span></div>
+    </div>
+  );
+}
+function HazardGridView(props: VP) {
+  const { rows, rt, d } = props;
+  const [pick, setPick] = useState<[string, string] | null>(null);
+  const shown = pick ? rows.filter((r) => String(r.data?.[d.hazardKey!]) === pick[0] && String(r.data?.[d.ratingKey!]) === pick[1]) : rows;
+  return (
+    <div className={p.matrixSide}>
+      <div className={p.box} style={{ padding: 14 }}><HazardGrid rows={rows} rt={rt} d={d} pick={pick} onPick={(h, l) => setPick(pick && pick[0] === h && pick[1] === l ? null : [h, l])} />
+        {pick && <button type="button" className="ghost" style={{ marginTop: 8 }} onClick={() => setPick(null)}>Show all</button>}</div>
+      <ChecklistView {...props} rows={shown} />
+    </div>
+  );
+}
 function MatrixView(props: VP) {
   const { rows, rt, d } = props;
   const [cellPick, setCell] = useState<[number, number] | null>(null);
-  if (!d.likelihoodKey || !d.impactKey) return <ChecklistView {...props} />;
+  if (!d.likelihoodKey || !d.impactKey) return d.hazardKey && d.ratingKey ? <HazardGridView {...props} /> : <ChecklistView {...props} />;
   const lf = fieldOf(rt, d.likelihoodKey), imf = fieldOf(rt, d.impactKey);
   const shown = cellPick ? rows.filter((r) => scale(lf, r.data?.[d.likelihoodKey!]) === cellPick[0] && scale(imf, r.data?.[d.impactKey!]) === cellPick[1]) : rows;
   return (

@@ -19,7 +19,7 @@ export type Pattern = {
   stages: string[];
   copy: { primaryVerb: string; emptyTitle: string; emptyLine: string; nextUp: string };
 };
-export type FullDesign = Design & { pattern: Pattern; likelihoodKey: string | null; impactKey: string | null; targetKey: string | null; minKey: string | null; maxKey: string | null };
+export type FullDesign = Design & { pattern: Pattern; likelihoodKey: string | null; impactKey: string | null; targetKey: string | null; minKey: string | null; maxKey: string | null; hazardKey: string | null; ratingKey: string | null };
 
 // Which archetype a pattern belongs to when nothing in the name matches (fallback pattern per archetype).
 const FALLBACK: Record<string, string> = {
@@ -73,9 +73,17 @@ export function fullDesign(s: DScreen): FullDesign {
   if (!d.severityKey) d.severityKey = s.fields.find((f) => f.type === 'select' && f.key !== d.resultKey && (f.options || []).some((o) => /^(high|very high|critical|major|severe|extreme)$/i.test(o)) && (f.options || []).some((o) => /^(low|minor|negligible|very low)$/i.test(o)))?.key ?? null;
   if (d.severityKey && !d.chipKeys.includes(d.severityKey)) d.chipKeys = [d.severityKey, ...d.chipKeys].slice(0, 3);
   const likelihoodKey = find(s, /(likelihood|probability|frequency|chance)/i, 'select') ?? find(s, /(likelihood|probability|chance)/i, 'number');
-  const impactKey = s.fields.find((f) => (f.type === 'select' || f.type === 'number') && f.key !== likelihoodKey && /(impact|severity|consequence|harm|outcome if)/i.test(f.label))?.key ?? null;
+  const impactKey = s.fields.find((f) => (f.type === 'select' || f.type === 'number') && f.key !== likelihoodKey && /(impact|severity|consequence|harm|outcome if|worst outcome)/i.test(f.label))?.key ?? null;
+  // Risk screens with only one scale (a hazard plus one rating) get a hazard-by-rating heat grid
+  // instead of a 5x5 matrix, which would need a second scale the screen does not record.
+  const rateable = (f: DScreen['fields'][number]) => f.type === 'select' && (f.options || []).length >= 2;
+  const ratingKey = likelihoodKey && impactKey ? null
+    : likelihoodKey ?? s.fields.find((f) => rateable(f) && /(risk|rating|chance|likelihood|probability|severity|worst outcome|level)/i.test(f.label) && !/(who|area|category|type|class)/i.test(f.label))?.key ?? d.severityKey ?? null;
+  const hazardKey = ratingKey ? s.fields.find((f) => rateable(f) && f.key !== ratingKey && /(hazard|threat|who is at risk|people at risk|activity|area|task)/i.test(f.label))?.key ?? null : null;
   return {
     ...d, pattern,
+    hazardKey: hazardKey && ratingKey ? hazardKey : null,
+    ratingKey: hazardKey && ratingKey ? ratingKey : null,
     likelihoodKey: impactKey ? likelihoodKey : null,
     impactKey: likelihoodKey ? impactKey : null,
     targetKey: find(s, /(target|expected|planned|budget|required|agreed|sla|quota|goal)/i, 'number'),

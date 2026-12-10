@@ -80,9 +80,9 @@ for (const [trade, list] of Object.entries(data)) {
     const v = P.list.view;
     if ((v === 'chart' || v === 'ledger') && !d.metricKey) soft.push(`${where}: ${v} without a number -> table`);
     if (v === 'gauge' && !(d.metricKey && d.targetKey)) soft.push(`${where}: gauge without target -> table`);
-    if (v === 'matrix' && !(d.likelihoodKey && d.impactKey)) soft.push(`${where}: matrix without likelihood+impact -> board`);
+    if (v === 'matrix' && !(d.likelihoodKey && d.impactKey) && !(d.hazardKey && d.ratingKey)) soft.push(`${where}: matrix without likelihood+impact or hazard+rating -> checklist`);
     if (v === 'roster' && d.checkKeys.length < 2) soft.push(`${where}: roster without checks -> table`);
-    const fits = v === 'matrix' ? d.likelihoodKey && d.impactKey : v === 'gauge' ? d.metricKey && d.targetKey : v === 'chart' || v === 'ledger' ? d.metricKey : v === 'roster' ? d.checkKeys.length > 1 : v === 'agenda' || v === 'calendar' ? d.dateKey : true;
+    const fits = v === 'matrix' ? (d.likelihoodKey && d.impactKey) || (d.hazardKey && d.ratingKey) : v === 'gauge' ? d.metricKey && d.targetKey : v === 'chart' || v === 'ledger' ? d.metricKey : v === 'roster' ? d.checkKeys.length > 1 : v === 'agenda' || v === 'calendar' ? d.dateKey : true;
     if (!pick[P.slug] || (fits && !pick[P.slug].fits)) pick[P.slug] = { fits: !!fits, screen: s };
     if (d.sections.length > 1) sectioned++;
     for (const sec of d.sections) for (const f of sec.fields) { if (f.control === 'segmented') segmented++; if (f.control === 'toggle') toggles++; }
