@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
+import { NameWithAvatar } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import DirectCredits from '@/components/DirectCredits';
@@ -194,7 +195,7 @@ function Screen() {
               {subs.map((x) => (
                 <tr key={x.id}>
                   <td>{x.number}<div className="muted small">{x.environment === 'production' ? 'Production' : 'Habilitación'} · {formatDate(x.updated_at)}</div></td>
-                  <td>{x.customer || 'Consumidor final'}</td>
+                  <td>{x.customer ? <NameWithAvatar name={x.customer} /> : 'Consumidor final'}</td>
                   <td>{STATUS[x.status] || x.status}{x.errors?.length ? <div className="error small">{x.errors.slice(0, 4).map((e) => e.message || e.code).join(' · ')}</div> : null}</td>
                   <td className="small" style={{ wordBreak: 'break-all', maxWidth: 180 }}>{x.official_id || '—'}</td>
                   <td>{x.qr && <Qr text={x.qr} />}</td>

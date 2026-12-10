@@ -1,6 +1,6 @@
 import { FormEvent, useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
-import { PageHead } from '@/components/AccountingKit';
+import { NameWithAvatar, PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -112,7 +112,7 @@ function LoanProvisionsApp() {
           <table className={k.collapse}>
             <thead><tr><th>Loan</th><th>Borrower</th><th className="num">Principal left</th><th className="num">Days late</th><th className={k.lo}>Band</th><th className="num">Provision</th></tr></thead>
             <tbody>{data.loans.map((l) => (
-              <tr key={l.id}><td>{l.number}</td><td>{l.borrower}</td><td className="num">{money(l.principal_left)}</td><td className="num">{l.days > 0 ? l.days : '—'}</td><td className={k.lo}>{LABEL[l.bucket]}</td><td className="num">{money(l.provision)}</td></tr>))}
+              <tr key={l.id}><td>{l.number}</td><td><NameWithAvatar name={l.borrower} /></td><td className="num">{money(l.principal_left)}</td><td className="num">{l.days > 0 ? l.days : '—'}</td><td className={k.lo}>{LABEL[l.bucket]}</td><td className="num">{money(l.provision)}</td></tr>))}
             </tbody>
           </table>
         </div>

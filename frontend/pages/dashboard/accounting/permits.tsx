@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { FormEvent, useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
-import { Amount, PageHead } from '@/components/AccountingKit';
+import { Amount, NameWithAvatar, PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -132,7 +132,7 @@ function PermitsApp() {
                   <tr key={p.id}>
                     <td><strong>{p.number}</strong><div className="muted small">Applied {formatDate(p.applied_on)}</div></td>
                     <td className={k.lo}>{p.type}{p.site && <div className="muted small">{p.site}</div>}</td>
-                    <td>{p.applicant}</td>
+                    <td><NameWithAvatar name={p.applicant} /></td>
                     <td><span className={`badge ${p.status === 'approved' ? (p.due_for_renewal ? 'warning' : 'success') : ['rejected', 'revoked', 'expired'].includes(p.status) ? 'danger' : ''}`}>{p.due_for_renewal && p.status === 'approved' ? 'Due for renewal' : LABEL[p.status]}</span>
                       {p.decision_note && <div className="muted small">{p.decision_note}</div>}{p.reminded_at && <div className="muted small">Reminded {formatDate(p.reminded_at)}</div>}</td>
                     <td className={`small ${k.lo}`}>{p.starts_on ? `${formatDate(p.starts_on)} to ${p.expires_on ? formatDate(p.expires_on) : 'no end'}` : '—'}</td>

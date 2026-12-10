@@ -1,7 +1,7 @@
 import { FormEvent, useEffect, useState, KeyboardEvent } from 'react';
 import ErrorNotice from '@/components/ErrorNotice';
 import AccountingNav from '@/components/AccountingNav';
-import { PageHead, StatusPill, Facts, rowOpener, styles } from '@/components/AccountingKit';
+import { NameWithAvatar, PageHead, StatusPill, Facts, rowOpener, styles } from '@/components/AccountingKit';
 import Segmented from '@/components/ui/Segmented';
 import Drawer from '@/components/Drawer';
 import Link from 'next/link';
@@ -165,7 +165,7 @@ function RecurringApp() {
               {shown.map((plan) => (
                 <tr key={plan.id} {...openable(`Open recurring invoice ${plan.name}`, () => setOpen(plan))}>
                   <td className="wrap">{plan.name}</td>
-                  <td className="wrap">{plan.customer?.name}</td>
+                  <td className="wrap">{plan.customer?.name && <NameWithAvatar name={plan.customer.name} />}</td>
                   <td className={styles.lo}>{FREQUENCIES[plan.frequency] || plan.frequency}</td>
                   <td className={styles.lo}>{formatDate(plan.start_date)}</td>
                   <td className={`num ${styles.lo}`}>{plan.runs_done}</td>

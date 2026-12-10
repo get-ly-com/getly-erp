@@ -1,7 +1,7 @@
 import type React from 'react';
 import Link from 'next/link';
 import { FormEvent, useEffect, useState } from 'react';
-import { Amount, DrawerHero, Facts, PageHead, StatusPill, rowOpener, styles } from '@/components/AccountingKit';
+import { Amount, Avatar, DrawerHero, Facts, PageHead, SortTh, StatusPill, rowOpener, styles, useSort } from '@/components/AccountingKit';
 import AccountingNav from '@/components/AccountingNav';
 import Attachments from '@/components/Attachments';
 import { useAccount } from '@/components/AppShell';
@@ -87,6 +87,15 @@ export default function PartyList({ title, noun, label, labelPlural, path, balan
   const open = rows.find((row) => row.id === openId);
   const owing = rows.filter((row) => !settled(row.balance));
   const total = rows.reduce((sum, row) => sum + Number(row.balance || 0), 0);
+  const partySortValue = (row: any, key: string): any => {
+    if (key === 'name') return row.name || '';
+    if (key === 'email') return row.email || '';
+    if (key === 'phone') return row.phone || '';
+    if (key === 'credit_limit') return row.credit_limit != null ? Number(row.credit_limit) : null;
+    if (key === 'balance') return Number(row.balance || 0);
+    return null;
+  };
+  const { sorted: rowsSorted, sort: partySort, toggle: togglePartySort } = useSort(rows, partySortValue);
 
   return (
     <div className="stack">
@@ -113,16 +122,28 @@ export default function PartyList({ title, noun, label, labelPlural, path, balan
         <div className="card table-wrap">
           <table>
             <thead>
-              <tr><th>Name</th><th>Email</th><th>Phone</th>{isCustomer && <th className="num">Credit limit</th>}<ListFieldHeads list={listFields} /><th className="num">{balanceLabel}</th></tr>
+              <tr>
+                <SortTh sortKey="name" sort={partySort} onSort={togglePartySort}>Name</SortTh>
+                <SortTh sortKey="email" sort={partySort} onSort={togglePartySort}>Email</SortTh>
+                <SortTh sortKey="phone" sort={partySort} onSort={togglePartySort}>Phone</SortTh>
+                {isCustomer && <SortTh sortKey="credit_limit" sort={partySort} onSort={togglePartySort} numeric>Credit limit</SortTh>}
+                <ListFieldHeads list={listFields} />
+                <SortTh sortKey="balance" sort={partySort} onSort={togglePartySort} numeric>{balanceLabel}</SortTh>
+              </tr>
             </thead>
             <tbody>
-              {rows.map((row) => (
+              {rowsSorted.map((row) => (
                 <tr key={row.id} {...rowOpener(() => setOpenId(row.id))}>
                   <td className="wrap">
-                    <button type="button" className={`${styles.rowTitle} always`} onClick={() => setOpenId(row.id)}>{row.name}</button>
-                    {!row.is_active && <> <StatusPill status="inactive" /></>}
-                    <OriginBadge origin={origins[row.id]} />
-                    {isCustomer && overLimit(row) && <> <span className="badge overdue">Over limit</span></>}
+                    <span className={styles.avatarRow}>
+                      <Avatar name={row.name} />
+                      <span>
+                        <button type="button" className={`${styles.rowTitle} always`} onClick={() => setOpenId(row.id)}>{row.name}</button>
+                        {!row.is_active && <> <StatusPill status="inactive" /></>}
+                        <OriginBadge origin={origins[row.id]} />
+                        {isCustomer && overLimit(row) && <> <span className="badge overdue">Over limit</span></>}
+                      </span>
+                    </span>
                   </td>
                   <td>{row.email || <span className="muted">None</span>}</td>
                   <td>{row.phone || <span className="muted">None</span>}</td>

@@ -1633,3 +1633,11 @@ dialog, .modal, .drawer, [role="dialog"] { border-radius: var(--r-xl); }
    with only a gap or justify-content inline, so without this they stacked vertically. Table cells keep
    their own layout. */
 .row:not(td):not(tr) { display: flex; align-items: center; gap: var(--s-2); flex-wrap: wrap; }
+
+/* A form with a live preview of the document beside it */
+.modal.wide { max-width: 1040px; }
+.split-editor { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--s-6); align-items: start; }
+.paper-preview { position: sticky; top: 0; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface-2); padding: var(--s-4); overflow-x: auto; }
+.paper-preview p { margin: 4px 0; }
+@media (max-width: 900px) { .split-editor { grid-template-columns: minmax(0, 1fr); } .paper-preview { position: static; } }
+.modal .split-editor .form-actions { margin-right: 0; border-radius: 0 0 var(--r-xl) var(--r-xl); }

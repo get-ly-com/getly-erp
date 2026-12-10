@@ -1,6 +1,6 @@
 import { FormEvent, Fragment, useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
-import { PageHead, styles } from '@/components/AccountingKit';
+import { NameWithAvatar, PageHead, styles } from '@/components/AccountingKit';
 import ErrorNotice from '@/components/ErrorNotice';
 import Segmented from '@/components/ui/Segmented';
 import AppShell from '@/components/AppShell';
@@ -247,7 +247,7 @@ function RentRollApp() {
                 <Fragment key={u.id}>
                   <tr>
                     <td><strong>{u.property} {u.name}</strong>{u.unit_type && <div className="muted small">{u.unit_type}</div>}</td>
-                    <td>{u.lease ? <>{u.lease.tenant}<div className="muted small">Since {formatDate(u.lease.start_date)}{u.lease.end_date ? ` · ends ${formatDate(u.lease.end_date)}` : ''}</div></> : <span className="badge">Vacant</span>}</td>
+                    <td>{u.lease ? <><NameWithAvatar name={u.lease.tenant} /><div className="muted small">Since {formatDate(u.lease.start_date)}{u.lease.end_date ? ` · ends ${formatDate(u.lease.end_date)}` : ''}</div></> : <span className="badge">Vacant</span>}</td>
                     <td className="num">{u.lease ? money(u.lease.rent) : u.market_rent ? <span className="muted">asking {money(u.market_rent)}</span> : '—'}</td>
                     <td className={`num ${styles.lo}`}>{u.lease ? <>{money(u.lease.deposit_held)}{Number(u.lease.deposit_held) < Number(u.lease.deposit_required) && <div className="muted small">of {money(u.lease.deposit_required)}</div>}</> : '—'}</td>
                     <td className={`num ${styles.lo}`}>{u.lease ? money(u.lease.balance) : '—'}</td>

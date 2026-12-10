@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { FormEvent, useEffect, useState } from 'react';
-import { Amount, PageHead } from '@/components/AccountingKit';
+import { Amount, NameWithAvatar, PageHead } from '@/components/AccountingKit';
 import AccountingNav from '@/components/AccountingNav';
 import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -133,7 +133,7 @@ function FollowUpsApp() {
           <tbody>
             {rows.map((row: any) => (
               <tr key={row.customer_id}>
-                <td className="wrap">{row.name}<div className="muted">{row.overdue_count} overdue {row.overdue_count === 1 ? 'invoice' : 'invoices'}</div></td>
+                <td className="wrap"><NameWithAvatar name={row.name} /><div className="muted">{row.overdue_count} overdue {row.overdue_count === 1 ? 'invoice' : 'invoices'}</div></td>
                 <td className="num"><Amount value={row.overdue_total} currency={data.currency} strong /></td>
                 <td className={`num ${k.lo}`}>{row.oldest_days} days</td>
                 <td className={k.lo}>{row.level_name ? <span className="badge overdue">{row.level_name}</span> : <span className="muted">None yet</span>}</td>

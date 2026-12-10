@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
-import { PageHead } from '@/components/AccountingKit';
+import { NameWithAvatar, PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import { CsvButton, pct, Stat, Tabs, useAccountingData, useAction } from '@/components/IndustryKit';
 import EmptyState from '@/components/EmptyState';
@@ -79,7 +79,7 @@ function RatesApp() {
         <div className="card table-wrap">
           <table className={kit.collapse}><thead><tr><th>Reference</th><th>Address</th><th className={kit.lo}>Owner</th><th className={kit.lo}>Category</th><th className={`num ${kit.lo}`}>Valuation</th><th className="num">Yearly rates</th><th className="num">Overdue</th><th /></tr></thead>
             <tbody>{shown.map((p: any) => (
-              <tr key={p.id}><td>{p.reference}</td><td>{p.address}</td><td className={kit.lo}>{p.owner}</td><td className={kit.lo}>{p.category}{Number(p.exemption_pct) > 0 && <div className="muted small">{pct(p.exemption_pct)} relief</div>}</td>
+              <tr key={p.id}><td>{p.reference}</td><td>{p.address}</td><td className={kit.lo}><NameWithAvatar name={p.owner} /></td><td className={kit.lo}>{p.category}{Number(p.exemption_pct) > 0 && <div className="muted small">{pct(p.exemption_pct)} relief</div>}</td>
                 <td className={`num ${kit.lo}`}>{money(p.valuation)}</td><td className="num">{money(p.annual)}</td><td className="num">{Number(p.arrears) > 0 ? money(p.arrears) : '—'}</td>
                 <td>{data.can_edit && <button className="small" onClick={() => setProp(p)}>Edit</button>}</td></tr>
             ))}</tbody></table>

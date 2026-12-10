@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
-import { Amount, DrawerActions, DrawerHero, DrawerSection, Facts, FilterPills, PageHead, rowOpener } from '@/components/AccountingKit';
+import { Amount, DrawerActions, DrawerHero, DrawerSection, Facts, FilterPills, NameWithAvatar, PageHead, rowOpener } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import FieldError from '@/components/FieldError';
@@ -220,7 +220,7 @@ function InvoicesTab({ data, canEdit, onOpen, reload, goSetup }: { data: Data; c
                     <tr key={d.id} {...rowOpener(() => onOpen(d.id))}>
                       <td className={`num ${kit.lo}`}>{d.icv}</td>
                       <td><strong>{d.number}</strong><div className="muted small">{KIND[d.doc_kind]}{d.billing_reference ? ` for ${d.billing_reference}` : ''}</div></td>
-                      <td className="wrap">{d.customer_name || 'Walk-in customer'}</td>
+                      <td className="wrap"><NameWithAvatar name={d.customer_name || 'Walk-in customer'} /></td>
                       <td className={kit.lo}>{d.flow === 'clearance' ? 'Standard' : 'Simplified'}</td>
                       <td className={kit.lo}>{formatDate(d.issue_at)}</td>
                       <td className="num"><Amount value={d.total_incl} currency={d.currency || undefined} /></td>

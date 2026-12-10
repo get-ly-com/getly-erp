@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
-import { PageHead } from '@/components/AccountingKit';
+import { NameWithAvatar, PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import { Tabs, useAccountingData, useAction } from '@/components/IndustryKit';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -87,7 +87,7 @@ function ReinsuranceApp() {
         <div className="card table-wrap">
           <table><thead><tr><th>Treaty</th><th>Reinsurer</th><th>Type</th><th>Period</th><th /></tr></thead>
             <tbody>{data.treaties.map((t: any) => (
-              <tr key={t.id}><td>{t.name}<div className="muted small">{t.product_lines.join(', ') || 'All lines'}</div></td><td>{t.reinsurer}</td>
+              <tr key={t.id}><td>{t.name}<div className="muted small">{t.product_lines.join(', ') || 'All lines'}</div></td><td><NameWithAvatar name={t.reinsurer} /></td>
                 <td>{KIND[t.kind]}{t.kind === 'quota_share' && ` ${t.share}%`}{t.kind !== 'quota_share' && ` · retain ${money(t.retention)}`}</td>
                 <td>{formatDate(t.starts_on)} – {formatDate(t.ends_on)}</td>
                 <td><button className="small" onClick={() => preview({ treaty_id: t.id, from: monthStart(), to: today() })}>Bordereau</button></td></tr>
@@ -142,7 +142,7 @@ function ReinsuranceApp() {
         <div className="card table-wrap">
           <table><thead><tr><th>Broker or agent</th><th className="num">Rate</th><th /></tr></thead>
             <tbody>{data.intermediaries.map((m: any) => (
-              <tr key={m.id}><td>{m.name}<div className="muted small">{m.kind} {m.email}</div></td><td className="num">{m.default_rate}%</td>
+              <tr key={m.id}><td><NameWithAvatar name={m.name} /><div className="muted small">{m.kind} {m.email}</div></td><td className="num">{m.default_rate}%</td>
                 <td className="row" style={{ gap: 6 }}><button className="small" onClick={() => previewStmt({ id: m.id, from: monthStart(), to: today() })}>Statement</button>
                   {data.is_manager && <button className="small" onClick={() => setBroker(m)}>Edit</button>}</td></tr>
             ))}</tbody></table>
@@ -150,7 +150,7 @@ function ReinsuranceApp() {
         <div className="card table-wrap"><h2>Who sold each policy</h2>
           <table><thead><tr><th>Policy</th><th>Insured</th><th>Broker or agent</th><th className="num">Rate</th></tr></thead>
             <tbody>{data.policies.map((p: any) => (
-              <tr key={p.id}><td>{p.number}</td><td>{p.insured}</td>
+              <tr key={p.id}><td>{p.number}</td><td><NameWithAvatar name={p.insured} /></td>
                 <td>{data.is_manager ? <select value={p.intermediary_id || ''} onChange={(e) => act(() => rpc('accounting', 'set_policy_intermediary', { p_policy: p.id, p_intermediary: e.target.value || null, p_rate: null }), 'Saved')}>
                   <option value="">Direct</option>{data.intermediaries.map((m: any) => <option key={m.id} value={m.id}>{m.name}</option>)}</select> : data.intermediaries.find((m: any) => m.id === p.intermediary_id)?.name || 'Direct'}</td>
                 <td className="num">{p.commission_rate !== null ? `${p.commission_rate}%` : '—'}</td></tr>

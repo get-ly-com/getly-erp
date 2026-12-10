@@ -4,8 +4,8 @@ import PreparedNote from '@/components/PreparedNote';
 import { usePrefill } from '@/lib/prefill';
 import { FormEvent, useEffect, useState } from 'react';
 import {
-  Amount, CreateMenu, DrawerActions, DrawerHero, DrawerSection, Facts, FilterPills, PageHead, StatusPill,
-  isOverdue, rowOpener, shownStatus, styles
+  Amount, BarChart, CreateMenu, DrawerActions, DrawerHero, DrawerSection, Facts, FilterPills, InsightCard, InsightsRow,
+  NameWithAvatar, PageHead, RankedList, SortTh, StatusPill, isOverdue, rowOpener, shownStatus, styles, useSort
 } from '@/components/AccountingKit';
 import AccountingNav from '@/components/AccountingNav';
 import AppShell, { useAccount } from '@/components/AppShell';
@@ -34,6 +34,37 @@ const blankBill = { vendor_id: '', vendor_ref: '', bill_date: '', due_date: '', 
 const billBalance = (bill: any) => Number(bill.amount) - Number(bill.amount_paid);
 
 const payable = (bill: any) => bill.status === 'open' || bill.status === 'partial';
+
+// Money going out for each of the last 6 months, oldest first, for the dashboard chart.
+const monthlyExpenses = (bills: any[]) => {
+  const months: { key: string; label: string }[] = [];
+  const now = new Date();
+  for (let i = 5; i >= 0; i--) {
+    const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+    months.push({ key: `${d.getFullYear()}-${d.getMonth()}`, label: d.toLocaleDateString('en', { month: 'short' }) });
+  }
+  const totals = new Map(months.map((m) => [m.key, 0]));
+  bills.forEach((bill) => {
+    if (bill.status === 'draft' || bill.status === 'void' || !bill.bill_date) return;
+    const d = new Date(bill.bill_date);
+    const key = `${d.getFullYear()}-${d.getMonth()}`;
+    if (totals.has(key)) totals.set(key, (totals.get(key) as number) + Number(bill.amount));
+  });
+  return months.map((m) => ({ label: m.label, value: totals.get(m.key) as number }));
+};
+
+// Vendors you owe the most right now, from the bills already on the page
+const topVendorsByBalance = (bills: any[]) => {
+  const totals = new Map<string, number>();
+  bills.filter(payable).forEach((bill) => {
+    const name = bill.vendor?.name || 'Unknown vendor';
+    totals.set(name, (totals.get(name) || 0) + billBalance(bill));
+  });
+  return Array.from(totals.entries())
+    .map(([name, value]) => ({ name, value }))
+    .sort((a, b) => b.value - a.value)
+    .slice(0, 5);
+};
 
 const sharedCurrency = (rows: any[]) => {
   const codes = new Set(rows.map((row) => row.currency || ''));
@@ -181,6 +212,19 @@ function BillsApp() {
     setFilter(view.status && view.status in FILTERS ? view.status as Filter : 'all');
   };
   const runBulk = (action: string) => rpc<BulkResult>('accounting', 'bulk_bills', { p_ids: selection.selected, p_action: action });
+  const expenseTrend = monthlyExpenses(bills);
+  const topVendors = topVendorsByBalance(bills);
+  const payableCurrency = sharedCurrency(bills.filter(payable)) || undefined;
+  const billSortValue = (bill: any, key: string): any => {
+    if (key === 'bill_number') return bill.bill_number;
+    if (key === 'vendor_name') return bill.vendor?.name || '';
+    if (key === 'due_date') return bill.due_date || '';
+    if (key === 'status') return shownStatus(bill);
+    if (key === 'amount') return Number(bill.amount);
+    if (key === 'balance') return billBalance(bill);
+    return null;
+  };
+  const { sorted: shownSorted, sort: billSort, toggle: toggleBillSort } = useSort(shown, billSortValue);
 
   return (
     <div className="stack">
@@ -200,6 +244,17 @@ function BillsApp() {
 
       {error && <ErrorNotice message={error} onRetry={load} />}
 
+      {!loading && bills.length > 0 && (
+        <InsightsRow>
+          <InsightCard title="Money going out, last 6 months">
+            <BarChart data={expenseTrend} tone="warn" format={(v) => money(v, payableCurrency)} />
+          </InsightCard>
+          <InsightCard title="Vendors you owe the most">
+            {topVendors.length ? <RankedList items={topVendors.map((v) => ({ ...v, currency: payableCurrency }))} tone="warn" /> : <div className={k.insightEmpty}>You don't owe anyone right now.</div>}
+          </InsightCard>
+        </InsightsRow>
+      )}
+
       {!loading && (counts.overdue > 0 || counts.draft > 0) && (
         <div className={`card ${k.attention}`} role="note" aria-label="Needs attention">
           <strong>Needs attention</strong>
@@ -210,12 +265,15 @@ function BillsApp() {
         </div>
       )}
 
-      {!loading && bills.length > 8 && (
-        <label className={k.search}><span className="sr-only">Search bills</span>
-          <input type="search" placeholder="Search bill number, vendor or their ref" value={q} onChange={(e) => setQ(e.target.value)} /></label>
+      {!loading && bills.length > 0 && (
+        <div className={k.listToolbar}>
+          {bills.length > 8 && (
+            <label className={k.search}><span className="sr-only">Search bills</span>
+              <input type="search" placeholder="Search bill number, vendor or their ref" value={q} onChange={(e) => setQ(e.target.value)} /></label>
+          )}
+          <SavedViews entity="bill" filters={viewFilters} onApply={applyView} />
+        </div>
       )}
-
-      {!loading && bills.length > 0 && <SavedViews entity="bill" filters={viewFilters} onApply={applyView} />}
 
       {!loading && bills.length > 0 && (
         <FilterPills<Filter>
@@ -258,17 +316,26 @@ function BillsApp() {
         <div className="card table-wrap" aria-live="polite">
           <table className={k.collapse}>
             <thead>
-              <tr>{canEdit && <th className="pick"><input type="checkbox" aria-label="Select all shown" checked={selection.all} onChange={selection.toggleAll} /></th>}<th>Bill</th><th>Vendor</th><th>Due</th><th>Status</th><th className={`num ${k.lo}`}>Amount</th><th className="num">Balance</th><th /></tr>
+              <tr>
+                {canEdit && <th className="pick"><input type="checkbox" aria-label="Select all shown" checked={selection.all} onChange={selection.toggleAll} /></th>}
+                <SortTh sortKey="bill_number" sort={billSort} onSort={toggleBillSort}>Bill</SortTh>
+                <SortTh sortKey="vendor_name" sort={billSort} onSort={toggleBillSort}>Vendor</SortTh>
+                <SortTh sortKey="due_date" sort={billSort} onSort={toggleBillSort}>Due</SortTh>
+                <SortTh sortKey="status" sort={billSort} onSort={toggleBillSort}>Status</SortTh>
+                <SortTh sortKey="amount" sort={billSort} onSort={toggleBillSort} numeric className={k.lo}>Amount</SortTh>
+                <SortTh sortKey="balance" sort={billSort} onSort={toggleBillSort} numeric>Balance</SortTh>
+                <th />
+              </tr>
             </thead>
             <tbody>
-              {shown.map((bill) => (
+              {shownSorted.map((bill) => (
                 <tr key={bill.id} {...rowOpener(() => setOpenId(bill.id))}>
                   {canEdit && <td className="pick"><input type="checkbox" aria-label={`Select ${bill.bill_number}`} checked={selection.has(bill.id)} onChange={() => selection.toggle(bill.id)} /></td>}
                   <td>
                     <button type="button" className={`${styles.rowTitle} always`} onClick={() => setOpenId(bill.id)}>{bill.bill_number}</button>
                     {bill.vendor_ref && <span className={styles.rowSub}>Their ref {bill.vendor_ref}</span>}
                   </td>
-                  <td className="wrap">{bill.vendor?.name}</td>
+                  <td className="wrap">{bill.vendor?.name && <NameWithAvatar name={bill.vendor.name} />}</td>
                   <td>{formatDate(bill.due_date)}</td>
                   <td><StatusPill status={shownStatus(bill)} /></td>
                   <td className={`num ${k.lo}`}><Amount value={bill.amount} currency={bill.currency} /></td>

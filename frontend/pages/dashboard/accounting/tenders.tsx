@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
-import { PageHead } from '@/components/AccountingKit';
+import { NameWithAvatar, PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import { copyText, publicLink, useAccountingData, useAction } from '@/components/IndustryKit';
 import EmptyState from '@/components/EmptyState';
@@ -78,7 +78,7 @@ function TendersApp() {
           {t.bids && (
             <div className="table-wrap"><table className={k.collapse}><thead><tr><th>Bidder</th><th className="num">Price</th><th className={k.lo}>Submitted</th><th /></tr></thead>
               <tbody>{t.bids.map((b: any) => (
-                <tr key={b.id}><td>{b.bidder}<div className="muted small">{b.email} {b.phone} {b.tax_number}</div>{b.notes && <div className="small">{b.notes}</div>}</td>
+                <tr key={b.id}><td><NameWithAvatar name={b.bidder} /><div className="muted small">{b.email} {b.phone} {b.tax_number}</div>{b.notes && <div className="small">{b.notes}</div>}</td>
                   <td className="num">{money(b.amount)}</td><td className={k.lo}>{when(b.submitted_at)}</td>
                   <td>{b.awarded ? <strong>Awarded</strong> : data.can_edit && t.status === 'opened' && <button className="small" onClick={() => {
                     const lowest = Math.min(...t.bids.map((x: any) => Number(x.amount)));

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
+import { NameWithAvatar } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -260,7 +261,7 @@ function Gateway() {
           <tbody>
             {inbound.map((d) => (
               <tr key={d.id}>
-                <td>{d.supplier_name || '—'}<div className="small muted">{byId(d.provider)?.name || d.provider}</div></td>
+                <td>{d.supplier_name ? <NameWithAvatar name={d.supplier_name} /> : '—'}<div className="small muted">{byId(d.provider)?.name || d.provider}</div></td>
                 <td>{d.number || '—'}</td>
                 <td className="small">{d.issue_date ? formatDate(d.issue_date) : '—'}</td>
                 <td>{d.total != null ? money(d.total, d.currency || undefined) : '—'}</td>

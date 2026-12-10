@@ -1,6 +1,6 @@
 import { FormEvent, useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
-import { PageHead } from '@/components/AccountingKit';
+import { NameWithAvatar, PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -162,7 +162,7 @@ function InsuranceApp() {
             <tbody>{shown.map((p) => (
               <tr key={p.id} className={p.status === 'cancelled' ? 'muted' : ''}>
                 <td><strong>{p.number}</strong> <span className="muted small">{p.product}</span><div className="muted small">{p.instalments} instalment{p.instalments > 1 ? 's' : ''} · {Number(p.reinsurance_share)}% reinsured</div></td>
-                <td>{p.insured}</td>
+                <td><NameWithAvatar name={p.insured} /></td>
                 <td className={k.lo}>{formatDate(p.start_date)} to {formatDate(p.end_date)}{p.status === 'cancelled' && <span className="badge"> Cancelled {p.cancelled_on ? formatDate(p.cancelled_on) : ''}</span>}</td>
                 <td className={`num ${k.lo}`}>{money(p.sum_insured)}</td><td className="num">{money(p.premium)}</td><td className={`num ${k.lo}`}>{money(p.invoiced)}</td>
                 <td>{p.next_due ? formatDate(p.next_due) : '—'}</td>
@@ -185,7 +185,7 @@ function InsuranceApp() {
           <table>
             <thead><tr><th>Policy</th><th>Policyholder</th><th className="num">Invoiced</th><th className="num">Unearned</th><th className="num">Reinsurers&apos; part</th></tr></thead>
             <tbody>{upr.policies.map((p) => (
-              <tr key={p.id}><td>{p.number} <span className="muted small">{p.product}</span></td><td>{p.insured}</td><td className="num">{money(p.invoiced)}</td><td className="num">{money(p.unearned)}</td><td className="num">{money(p.reinsurer_share)}</td></tr>))}
+              <tr key={p.id}><td>{p.number} <span className="muted small">{p.product}</span></td><td><NameWithAvatar name={p.insured} /></td><td className="num">{money(p.invoiced)}</td><td className="num">{money(p.unearned)}</td><td className="num">{money(p.reinsurer_share)}</td></tr>))}
             </tbody>
           </table>
         )}

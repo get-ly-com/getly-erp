@@ -1,7 +1,7 @@
 import { FormEvent, useEffect, useState, KeyboardEvent } from 'react';
 import ErrorNotice from '@/components/ErrorNotice';
 import AccountingNav from '@/components/AccountingNav';
-import { Amount, PageHead, StatusPill, Facts, rowOpener } from '@/components/AccountingKit';
+import { Amount, NameWithAvatar, PageHead, StatusPill, Facts, SortTh, rowOpener, useSort } from '@/components/AccountingKit';
 import Drawer from '@/components/Drawer';
 import Attachments from '@/components/Attachments';
 import Link from 'next/link';
@@ -126,6 +126,15 @@ function OrdersApp() {
   const needle = q.trim().toLowerCase();
   const shown = orders.filter((order) => (status === 'all' || order.status === status)
     && (!needle || [order.po_number, order.vendor?.name, order.notes].some((v) => String(v || '').toLowerCase().includes(needle))));
+  const orderSortValue = (order: any, key: string): any => {
+    if (key === 'po_number') return order.po_number || '';
+    if (key === 'vendor_name') return order.vendor?.name || '';
+    if (key === 'order_date') return order.order_date || '';
+    if (key === 'status') return order.status;
+    if (key === 'amount') return Number(order.amount);
+    return null;
+  };
+  const { sorted: shownSorted, sort: orderSort, toggle: toggleOrderSort } = useSort(shown, orderSortValue);
 
   return (
     <div className="stack">
@@ -175,12 +184,21 @@ function OrdersApp() {
           </div>
           {shown.length === 0 ? <EmptyState compact icon="search" title="No orders match" line="Try another search or status." action={{ label: 'Clear filters', onClick: () => { setQ(''); setStatus('all'); } }} /> : (
           <table className={k.collapse}>
-            <thead><tr><th>Order</th><th>Vendor</th><th className={k.lo}>Date</th><th>Status</th><th className="num">Amount</th><th /></tr></thead>
+            <thead>
+              <tr>
+                <SortTh sortKey="po_number" sort={orderSort} onSort={toggleOrderSort}>Order</SortTh>
+                <SortTh sortKey="vendor_name" sort={orderSort} onSort={toggleOrderSort}>Vendor</SortTh>
+                <SortTh sortKey="order_date" sort={orderSort} onSort={toggleOrderSort} className={k.lo}>Date</SortTh>
+                <SortTh sortKey="status" sort={orderSort} onSort={toggleOrderSort}>Status</SortTh>
+                <SortTh sortKey="amount" sort={orderSort} onSort={toggleOrderSort} numeric>Amount</SortTh>
+                <th />
+              </tr>
+            </thead>
             <tbody>
-              {shown.map((order) => (
+              {shownSorted.map((order) => (
                 <tr key={order.id} {...openable(`Open purchase order ${order.po_number}`, () => setOpen(order))}>
                   <td>{order.po_number}</td>
-                  <td className="wrap">{order.vendor?.name}{order.decision_note && <div className="muted">{order.decision_note}</div>}</td>
+                  <td className="wrap">{order.vendor?.name && <NameWithAvatar name={order.vendor.name} />}{order.decision_note && <div className="muted">{order.decision_note}</div>}</td>
                   <td className={k.lo}>{formatDate(order.order_date)}</td>
                   <td><StatusPill status={order.status} label={order.status === 'pending' ? 'Waiting for approval' : undefined} /></td>
                   <td className="num"><Amount value={order.amount} currency={order.currency} /></td>

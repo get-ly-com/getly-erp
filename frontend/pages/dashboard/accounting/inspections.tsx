@@ -1,7 +1,7 @@
 import { plainError } from '../../../lib/plainError';
 import { useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
-import { PageHead } from '@/components/AccountingKit';
+import { NameWithAvatar, PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import { copyText, publicLink, Tabs, useAccountingData, useAction } from '@/components/IndustryKit';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -74,7 +74,7 @@ function InspectionsApp() {
         <div className="card table-wrap">
           <table className={k.collapse}><thead><tr><th>Date</th><th>Permit</th><th className={k.lo}>Visit</th><th className={k.lo}>Inspector</th><th>Status</th><th /></tr></thead>
             <tbody>{data.inspections.map((i: any) => (
-              <tr key={i.id}><td>{formatDate(i.scheduled_on)}</td><td>{i.permit}<div className="muted small">{i.site}</div></td><td className={k.lo}>{i.kind}</td><td className={k.lo}>{i.inspector || '—'}</td>
+              <tr key={i.id}><td>{formatDate(i.scheduled_on)}</td><td>{i.permit}<div className="muted small">{i.site}</div></td><td className={k.lo}>{i.kind}</td><td className={k.lo}>{i.inspector ? <NameWithAvatar name={i.inspector} /> : '—'}</td>
                 <td>{STATUS[i.status]}{i.findings && <div className="muted small">{i.findings}</div>}</td>
                 <td>{i.status === 'scheduled' && <span className="row" style={{ gap: 6 }}>
                   <button className="small" onClick={() => setResult({ id: i.id, permit: i.permit, result: 'passed' })}>Record result</button>

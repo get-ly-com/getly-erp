@@ -12,6 +12,7 @@ import k from '@/styles/accounting.module.css';
 import { toast } from '@/components/Toast';
 import { api, formatDate, money, today } from '@/lib/api';
 import useSubmit from '@/lib/useSubmit';
+import { parseJournalRows } from '@/lib/journalPaste';
 import { confirmDialog } from '@/components/ConfirmDialog';
 
 const blankLine = { account_id: '', cost_center_id: '', debit: '', credit: '' };
@@ -153,6 +154,19 @@ function EntryForm({ accounts, costCenters, onClose, onSaved }: { accounts: any[
   const [memo, setMemo] = useState('');
   const [lines, setLines] = useState([blankLine, blankLine]);
   const [error, setError] = useState('');
+  const [pasting, setPasting] = useState(false);
+  const [pasteErrors, setPasteErrors] = useState<string[]>([]);
+
+  // Nothing is added unless every row reads cleanly, so an entry is never half pasted
+  const paste = (text: string) => {
+    const { lines: rows, errors } = parseJournalRows(text, accounts);
+    setPasteErrors(errors);
+    if (errors.length || !rows.length) return;
+    const typed = lines.filter((line) => line.account_id || line.debit || line.credit);
+    const next = [...typed, ...rows];
+    setLines(next.length < 2 ? [...next, blankLine] : next);
+    setPasting(false);
+  };
 
   const setLine = (index: number, field: string, value: string) =>
     setLines(lines.map((line, i) => (i === index ? { ...line, [field]: value } : line)));
@@ -210,7 +224,14 @@ function EntryForm({ accounts, costCenters, onClose, onSaved }: { accounts: any[
             </div>
           ))}
         </div>
-        <button type="button" onClick={() => setLines([...lines, blankLine])}>Add line</button>
+        <button type="button" onClick={() => setLines([...lines, blankLine])}>Add line</button>{' '}
+        <button type="button" aria-expanded={pasting} onClick={() => { setPasting(!pasting); setPasteErrors([]); }}>Paste from a spreadsheet</button>
+        {pasting && (
+          <label>Copy three columns (account, debit, credit) and paste them here
+            <textarea rows={4} autoFocus value="" onChange={() => {}} onPaste={(e) => { e.preventDefault(); paste(e.clipboardData.getData('text')); }} placeholder={'6100\t1500\t\n1000\t\t1500'} />
+          </label>
+        )}
+        {pasteErrors.length > 0 && <ul className="error" role="alert">{pasteErrors.slice(0, 5).map((message) => <li key={message}>{message}</li>)}</ul>}
         <p>Debits <strong><Amount value={total('debit')} /></strong> · Credits <strong><Amount value={total('credit')} /></strong>{!balanced && total('debit') + total('credit') > 0 && <span className="muted"> · {money(Math.abs(total('debit') - total('credit')))} to balance</span>}</p>
         <ErrorNotice message={error} />
         <div className="form-actions">

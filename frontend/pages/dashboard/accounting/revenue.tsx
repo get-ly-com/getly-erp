@@ -1,7 +1,7 @@
 import { FormEvent, useEffect, useState, KeyboardEvent } from 'react';
 import ErrorNotice from '@/components/ErrorNotice';
 import AccountingNav from '@/components/AccountingNav';
-import { Amount, PageHead, StatusPill, styles, Facts, rowOpener } from '@/components/AccountingKit';
+import { Amount, NameWithAvatar, PageHead, StatusPill, styles, Facts, rowOpener } from '@/components/AccountingKit';
 import Drawer from '@/components/Drawer';
 import Link from 'next/link';
 import AppShell, { useAccount } from '@/components/AppShell';
@@ -149,7 +149,7 @@ function RevenueApp() {
               {schedules.map((schedule) => (
                 <tr key={schedule.id} {...openable(`Open revenue schedule for ${schedule.invoice_number}`, () => setOpen(schedule))}>
                   <td>{schedule.invoice_number}</td>
-                  <td className="wrap">{schedule.customer_name}</td>
+                  <td className="wrap">{schedule.customer_name && <NameWithAvatar name={schedule.customer_name} />}</td>
                   <td className={k.lo}>{formatDate(schedule.start_date)}</td>
                   <td className={`num ${k.lo}`}>{schedule.months}</td>
                   <td className={`num ${k.lo}`}><Amount value={schedule.total} /></td>

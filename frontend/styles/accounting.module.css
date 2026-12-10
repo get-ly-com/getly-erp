@@ -25,8 +25,16 @@
 /* Clickable list rows that open a drawer */
 .rowLink { cursor: pointer; }
 .rowLink:focus-within td { background: var(--surface-2); }
-.rowTitle { font-weight: 550; color: var(--text); padding: 0; background: none; border: 0; box-shadow: none; cursor: pointer; text-align: left; }
+.rowTitle { position: relative; font-weight: 550; color: var(--text); padding: 0 14px 0 0; background: none; border: 0; box-shadow: none; cursor: pointer; text-align: left; }
 .rowTitle:hover { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
+/* A persistent faint chevron (Mercury/Midday-style) signals every row like this opens a detail panel */
+.rowTitle::after {
+  content: ''; position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 13px; height: 13px;
+  background-color: var(--faint); opacity: 0.55; transition: opacity var(--dur-1) var(--ease-out), background-color var(--dur-1) var(--ease-out);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.rowTitle:hover::after { background-color: var(--link); opacity: 1; }
 .rowSub { display: block; color: var(--muted); font-size: var(--text-xs); margin-top: 2px; }
 
 /* Filter pills above a list */
@@ -101,10 +109,97 @@
   .statement .account:hover td { background: none !important; }
 }
 
-/* 5/5 kit: attention callout, list toolbar, phone column collapse */
-.attention { border-left: 3px solid var(--warn); }
+/* 5/5 kit: attention callout, list toolbar, phone column collapse.
+   The warning icon is drawn with a CSS mask on ::before, so every "Needs attention" card across
+   the module (80+ pages) gets it for free with no JSX changes. */
+.attention { border-left: 3px solid var(--warn); position: relative; padding-left: calc(var(--s-5) + 26px); }
+.attention::before {
+  content: ''; position: absolute; left: var(--s-5); top: 22px; width: 18px; height: 18px;
+  background-color: var(--warn);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4l9 16H3zM12 10v4M12 17h.01'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4l9 16H3zM12 10v4M12 17h.01'/%3E%3C/svg%3E") center / contain no-repeat;
+}
 .attention ul { margin: var(--s-2) 0 0; padding-left: var(--s-4); display: grid; gap: var(--s-1); }
 .listBar { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); align-items: center; justify-content: space-between; padding: var(--s-3); }
 .search { flex: 1 1 220px; max-width: 360px; }
 .search input { width: 100%; min-height: 44px; }
 @media (max-width: 720px) { .collapse .lo { display: none; } }
+
+/* Stat cards: icon chip in a tone colour + big tabular value. Hover lifts the card slightly. */
+.statCard {
+  display: flex; align-items: flex-start; gap: var(--s-3);
+  transition: transform var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out);
+}
+a.statCard:hover, .statCard[role="button"]:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+.statIcon {
+  flex: none; width: 36px; height: 36px; border-radius: var(--r-md);
+  display: grid; place-items: center;
+  background: var(--sunken); color: var(--text-2);
+}
+.statIcon.good { background: var(--good-soft); color: var(--good); }
+.statIcon.warn { background: var(--warn-soft); color: var(--warn); }
+.statIcon.danger { background: var(--danger-soft); color: var(--danger); }
+.statIcon.accent { background: var(--accent-soft); color: var(--link); }
+.statBody { display: grid; gap: 2px; min-width: 0; }
+
+/* Tiny trend line under a stat card value */
+.sparkline { display: block; width: 100%; height: 28px; margin-top: 6px; overflow: visible; }
+.sparkline polyline { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sparkGood polyline { stroke: var(--good); }
+.sparkWarn polyline { stroke: var(--warn); }
+.sparkDanger polyline { stroke: var(--danger); }
+.sparkAccent polyline { stroke: var(--link); }
+
+/* Round initials badge for a customer or vendor name in a table row. One of four tones,
+   picked deterministically from the name, so the same customer is always the same colour. */
+.avatarRow { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; min-width: 0; }
+.avatar {
+  flex: none; width: 24px; height: 24px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 10px; font-weight: 650;
+  background: var(--sunken); color: var(--text-2);
+}
+.avatar.good { background: var(--good-soft); color: var(--good); }
+.avatar.warn { background: var(--warn-soft); color: var(--warn); }
+.avatar.danger { background: var(--danger-soft); color: var(--danger); }
+.avatar.accent { background: var(--accent-soft); color: var(--link); }
+
+/* Insights row: a chart card + a ranked-list card side by side, Xero/Midday-style dashboard pattern */
+.insights { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--s-4); align-items: stretch; }
+@media (max-width: 860px) { .insights { grid-template-columns: 1fr; } }
+.insightHead { display: flex; justify-content: space-between; align-items: center; gap: var(--s-3); margin-bottom: var(--s-4); }
+.insightHead h2 { margin: 0; font-size: var(--text-md); font-weight: 650; }
+
+.barChart { display: flex; align-items: flex-end; gap: 10px; height: 160px; }
+.barCol { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; min-width: 0; }
+.barTrack { flex: 1; width: 100%; max-width: 36px; display: flex; align-items: flex-end; background: var(--sunken); border-radius: var(--r-sm); overflow: hidden; }
+.bar { width: 100%; border-radius: var(--r-sm) var(--r-sm) 0 0; transition: height var(--dur-3) var(--ease-out), filter var(--dur-1) var(--ease-out); min-height: 3px; }
+.barCol:hover .bar { filter: brightness(1.12); }
+.barLabel { font-size: var(--text-xs); color: var(--muted); font-weight: 550; }
+
+.rankedList { display: grid; gap: var(--s-3); }
+.rankedRow { display: grid; grid-template-columns: minmax(0, 1fr) 72px auto; gap: 12px; align-items: center; }
+.rankedBarWrap { height: 6px; border-radius: var(--r-full); background: var(--sunken); overflow: hidden; }
+.rankedBar { height: 100%; border-radius: inherit; transition: width var(--dur-3) var(--ease-out); }
+.insightEmpty { color: var(--muted); font-size: var(--text-sm); padding: var(--s-4) 0; text-align: center; }
+
+/* Sortable column headers, Xero/Mercury-style: label + a chevron that flips when active */
+.sortHead {
+  display: inline-flex; align-items: center; gap: 4px; background: none; border: 0; box-shadow: none;
+  padding: 0; margin: 0; font: inherit; font-weight: inherit; color: inherit; cursor: pointer;
+}
+.sortHead:hover { color: var(--text); }
+.sortIcon { display: inline-flex; color: var(--faint); transition: color var(--dur-1) var(--ease-out), transform var(--dur-1) var(--ease-out); }
+th[aria-sort]:not([aria-sort="none"]) .sortIcon { color: var(--link); }
+
+/* Compact list toolbar: search + the shared saved-views picker on one row, Mercury "Data Views"
+   style, instead of stacking as separate full-width cards. Scoped to this wrapper only, via
+   :global(), so the shared SavedViews component keeps its own look on every other module. */
+.listToolbar { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); align-items: center; }
+.listToolbar > .search { margin: 0; }
+.listToolbar :global(.saved-views) { flex: 0 0 auto; padding: 0; background: none; border: 0; gap: 10px; }
+.listToolbar :global(.saved-views label:not(.check)) { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; white-space: nowrap; }
+.listToolbar :global(.saved-views select) { min-height: 36px; padding: 5px 10px; width: auto; }

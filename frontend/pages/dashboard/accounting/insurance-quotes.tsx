@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
-import { PageHead, styles } from '@/components/AccountingKit';
+import { NameWithAvatar, PageHead, styles } from '@/components/AccountingKit';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import Segmented from '@/components/ui/Segmented';
@@ -95,7 +95,7 @@ function QuotesApp() {
           ) : data.quotes.length > 0 && (
           <table className={styles.collapse}><thead><tr><th className={styles.lo}>#</th><th>Customer</th><th className={styles.lo}>Product</th><th className={`num ${styles.lo}`}>Insured</th><th className="num">Premium</th><th>Valid to</th><th>Status</th><th /></tr></thead>
             <tbody>{shownQuotes.map((q: any) => (
-              <tr key={q.id}><td className={styles.lo}>{q.number}</td><td>{q.name}<div className="muted small">{q.email} {q.source === 'online' ? '· online' : ''}</div></td><td className={styles.lo}>{q.product}</td>
+              <tr key={q.id}><td className={styles.lo}>{q.number}</td><td><NameWithAvatar name={q.name} /><div className="muted small">{q.email} {q.source === 'online' ? '· online' : ''}</div></td><td className={styles.lo}>{q.product}</td>
                 <td className={`num ${styles.lo}`}>{money(q.sum_insured)}</td><td className="num">{money(q.premium)}<div className="muted small">{q.breakdown.factors.map((f: any) => `${f.answer} ×${f.factor}`).join(' · ')}</div></td>
                 <td>{formatDate(q.valid_until)}</td><td>{q.status}</td>
                 <td>{['quoted', 'accepted'].includes(q.status) && <span className="row" style={{ gap: 6 }}>
@@ -164,7 +164,7 @@ function QuotesApp() {
           <p className="muted small">Each policyholder can see their policies and instalments, pay online when card payments are on, and report a claim.</p>
           <table><thead><tr><th>Policyholder</th><th className="num">Policies</th><th /></tr></thead>
             <tbody>{data.holders.map((h: any) => (
-              <tr key={h.contact_id}><td>{h.name}<div className="muted small">{h.email}</div></td><td className="num">{h.policies}</td>
+              <tr key={h.contact_id}><td><NameWithAvatar name={h.name} /><div className="muted small">{h.email}</div></td><td className="num">{h.policies}</td>
                 <td className="row" style={{ gap: 6 }}>{h.link && <button className="small" onClick={() => copyText(publicLink(`/policyholder/${h.link}`))}>Copy link</button>}
                   {data.is_manager && <button className="small" onClick={async () => { if (h.link && !(await confirmDialog(`Turn off the page for ${h.name}? Their link stops working.`))) return; act(() => rpc('accounting', 'policyholder_link', { p_contact: h.contact_id, p_active: !h.link }), h.link ? 'Link turned off' : 'Page made'); }}>{h.link ? 'Turn off' : 'Make page'}</button>}</td></tr>
             ))}</tbody></table>

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { FormEvent, useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
-import { Amount, PageHead } from '@/components/AccountingKit';
+import { Amount, Avatar, PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -97,7 +97,15 @@ function DonorsApp() {
                 <thead><tr><th>Donor</th><th className={k.lo}>Type</th><th>This year</th><th className={k.lo}>All time</th><th className={k.lo}>Last gift</th><th>Gift Aid</th><th /></tr></thead>
                 <tbody>{donors.map((d) => (
                   <tr key={d.id}>
-                    <td><button className="link" onClick={() => setOpenId(d.id)}><strong>{d.name}</strong></button>{d.recurring && <span className="badge" style={{ marginLeft: 6 }}>Regular giver</span>}<div className="muted small">{d.email || d.postcode}</div></td>
+                    <td>
+                      <span className={k.avatarRow}>
+                        <Avatar name={d.name} />
+                        <span>
+                          <button className="link" onClick={() => setOpenId(d.id)}><strong>{d.name}</strong></button>{d.recurring && <span className="badge" style={{ marginLeft: 6 }}>Regular giver</span>}
+                          <div className="muted small">{d.email || d.postcode}</div>
+                        </span>
+                      </span>
+                    </td>
                     <td className={k.lo}>{KIND[d.kind]}</td>
                     <td><Amount value={d.given_year} blankZero /></td><td className={k.lo}><Amount value={d.given_total} blankZero /></td>
                     <td className={k.lo}>{d.last_gift ? formatDate(d.last_gift) : '—'}</td>

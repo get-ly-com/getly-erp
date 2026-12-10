@@ -1,6 +1,6 @@
 import { FormEvent, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
-import { PageHead } from '@/components/AccountingKit';
+import { NameWithAvatar, PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -123,7 +123,7 @@ function PettyCashApp() {
                       <td>{t.number}</td>
                       <td>{formatDate(t.txn_date)}</td>
                       <td>{KIND[t.kind]}</td>
-                      <td className="wrap">{t.payee && <strong>{t.payee}</strong>}<div className={t.payee ? 'muted small' : ''}>{t.description}</div></td>
+                      <td className="wrap">{t.payee && <NameWithAvatar name={t.payee} />}<div className={t.payee ? 'muted small' : ''}>{t.description}</div></td>
                       <td className="wrap">{t.expense_account || <span className="muted">—</span>}</td>
                       <td>{t.receipt_path ? <button type="button" className="link" onClick={() => openReceipt(t.receipt_path)}>View scan</button>
                         : t.receipt_ref ? t.receipt_ref : t.kind === 'voucher' ? <span className="badge overdue" title={t.no_receipt_reason || ''}>No receipt</span> : <span className="muted">—</span>}</td>

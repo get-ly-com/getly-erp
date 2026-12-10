@@ -3,14 +3,15 @@ import ErrorNotice from '@/components/ErrorNotice';
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useState } from 'react';
 import {
-  Amount, CreateMenu, DrawerActions, DrawerHero, DrawerSection, Facts, PageHead, StatusPill,
-  isOverdue, rowOpener, shownStatus, styles
+  Amount, BarChart, CreateMenu, DrawerActions, DrawerHero, DrawerSection, Facts, InsightCard, InsightsRow, NameWithAvatar,
+  PageHead, RankedList, SortTh, Sparkline, StatusPill, isOverdue, rowOpener, shownStatus, styles, useSort
 } from '@/components/AccountingKit';
 import AccountingNav from '@/components/AccountingNav';
 import AppShell, { useAccount } from '@/components/AppShell';
 import CurrencyFields from '@/components/CurrencyFields';
 import Drawer from '@/components/Drawer';
 import EmptyState from '@/components/EmptyState';
+import Icon from '@/components/Icon';
 import Modal from '@/components/Modal';
 import PaymentForm from '@/components/PaymentForm';
 import PaymentLinkModal from '@/components/PaymentLinkModal';
@@ -52,6 +53,38 @@ const dueNote = (invoice: any) => {
   if (days === 0) return 'Due today';
   if (days > 0) return days === 1 ? 'Due tomorrow' : `Due in ${days} days`;
   return -days === 1 ? '1 day overdue' : `${-days} days overdue`;
+};
+
+// Sent/paid/partial revenue for each of the last 6 months, oldest first, for the dashboard chart.
+// Computed from the invoices already on the page, so no extra API call is needed.
+const monthlyRevenue = (invoices: any[]) => {
+  const months: { key: string; label: string }[] = [];
+  const now = new Date();
+  for (let i = 5; i >= 0; i--) {
+    const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+    months.push({ key: `${d.getFullYear()}-${d.getMonth()}`, label: d.toLocaleDateString('en', { month: 'short' }) });
+  }
+  const totals = new Map(months.map((m) => [m.key, 0]));
+  invoices.forEach((invoice) => {
+    if (invoice.status === 'draft' || invoice.status === 'void' || !invoice.invoice_date) return;
+    const d = new Date(invoice.invoice_date);
+    const key = `${d.getFullYear()}-${d.getMonth()}`;
+    if (totals.has(key)) totals.set(key, (totals.get(key) as number) + Number(invoice.amount));
+  });
+  return months.map((m) => ({ label: m.label, value: totals.get(m.key) as number }));
+};
+
+// Customers owing the most right now (Xero-style ranked list), from the invoices already on the page
+const topCustomersByBalance = (invoices: any[]) => {
+  const totals = new Map<string, number>();
+  invoices.filter(payable).forEach((invoice) => {
+    const name = invoice.customer_name || 'Unknown customer';
+    totals.set(name, (totals.get(name) || 0) + invoiceBalance(invoice));
+  });
+  return Array.from(totals.entries())
+    .map(([name, value]) => ({ name, value }))
+    .sort((a, b) => b.value - a.value)
+    .slice(0, 5);
 };
 
 // One currency for a column total, or none when the rows mix currencies
@@ -196,6 +229,19 @@ function AccountingApp() {
   const needle = q.trim().toLowerCase();
   const shown = invoices.filter(FILTERS[filter]).filter((invoice) => !needle || [invoice.invoice_number, invoice.customer_name].some((v) => String(v || '').toLowerCase().includes(needle)));
   const counts = (Object.keys(FILTERS) as Filter[]).reduce((all, key) => ({ ...all, [key]: invoices.filter(FILTERS[key]).length }), {} as Record<Filter, number>);
+  const revenueTrend = monthlyRevenue(invoices);
+  const topCustomers = topCustomersByBalance(invoices);
+  const revenueCurrency = sharedCurrency(invoices.filter(payable)) || undefined;
+  const invoiceSortValue = (invoice: any, key: string): any => {
+    if (key === 'invoice_number') return invoice.invoice_number;
+    if (key === 'customer_name') return invoice.customer_name || '';
+    if (key === 'due_date') return invoice.due_date || '';
+    if (key === 'status') return shownStatus(invoice);
+    if (key === 'amount') return Number(invoice.amount);
+    if (key === 'balance') return invoiceBalance(invoice);
+    return null;
+  };
+  const { sorted: shownSorted, sort: invoiceSort, toggle: toggleInvoiceSort } = useSort(shown, invoiceSortValue);
   const listCurrency = sharedCurrency(shown);
   const openInvoice = invoices.find((invoice) => invoice.id === openId);
   const selection = useSelection(canEdit && tab === 'invoices' ? shown.map(({ id }) => id) : []);
@@ -221,13 +267,24 @@ function AccountingApp() {
 
       {!summary && loading ? <SkeletonStats count={6} /> : summary && (
         <div className="stats">
-          <Stat label="Revenue" value={summary.revenue} />
-          <Stat label="Customers owe you" value={summary.outstanding} />
-          <Stat label="Overdue" value={summary.overdue} onClick={Number(summary.overdue) > 0 ? () => { setTab('invoices'); setFilter('overdue'); } : undefined} />
-          <Stat label="You owe vendors" value={summary.payables} href="/dashboard/accounting/bills" />
-          <Stat label="Expenses" value={summary.totalExpenses} />
-          <Stat label="Net profit" value={summary.netProfit} />
+          <Stat icon="finance" tone="accent" label="Revenue" value={summary.revenue} trend={revenueTrend.map((m) => m.value)} />
+          <Stat icon="invoice" tone="warn" label="Customers owe you" value={summary.outstanding} />
+          <Stat icon="warn" tone="danger" label="Overdue" value={summary.overdue} onClick={Number(summary.overdue) > 0 ? () => { setTab('invoices'); setFilter('overdue'); } : undefined} />
+          <Stat icon="bank" tone="warn" label="You owe vendors" value={summary.payables} href="/dashboard/accounting/bills" />
+          <Stat icon="money" label="Expenses" value={summary.totalExpenses} />
+          <Stat icon="paid" tone="good" label="Net profit" value={summary.netProfit} />
         </div>
+      )}
+
+      {!loading && invoices.length > 0 && (
+        <InsightsRow>
+          <InsightCard title="Revenue, last 6 months">
+            <BarChart data={revenueTrend} tone="accent" format={(v) => money(v, revenueCurrency)} />
+          </InsightCard>
+          <InsightCard title="Customers owing the most">
+            {topCustomers.length ? <RankedList items={topCustomers.map((c) => ({ ...c, currency: revenueCurrency }))} tone="warn" /> : <div className={k.insightEmpty}>Nobody owes you anything right now.</div>}
+          </InsightCard>
+        </InsightsRow>
       )}
 
       {!loading && (counts.overdue > 0 || counts.draft > 0) && (
@@ -268,10 +325,19 @@ function AccountingApp() {
           <div className="card table-wrap">
             <table className={k.collapse}>
               <thead>
-                <tr>{canEdit && <th className="pick"><input type="checkbox" aria-label="Select all shown" checked={selection.all} onChange={selection.toggleAll} /></th>}<th>Invoice</th><th>Customer</th><th className={k.lo}>Due</th><th>Status</th><th className={`num ${k.lo}`}>Amount</th><th className="num">Balance</th><th /></tr>
+                <tr>
+                  {canEdit && <th className="pick"><input type="checkbox" aria-label="Select all shown" checked={selection.all} onChange={selection.toggleAll} /></th>}
+                  <SortTh sortKey="invoice_number" sort={invoiceSort} onSort={toggleInvoiceSort}>Invoice</SortTh>
+                  <SortTh sortKey="customer_name" sort={invoiceSort} onSort={toggleInvoiceSort}>Customer</SortTh>
+                  <SortTh sortKey="due_date" sort={invoiceSort} onSort={toggleInvoiceSort} className={k.lo}>Due</SortTh>
+                  <SortTh sortKey="status" sort={invoiceSort} onSort={toggleInvoiceSort}>Status</SortTh>
+                  <SortTh sortKey="amount" sort={invoiceSort} onSort={toggleInvoiceSort} numeric className={k.lo}>Amount</SortTh>
+                  <SortTh sortKey="balance" sort={invoiceSort} onSort={toggleInvoiceSort} numeric>Balance</SortTh>
+                  <th />
+                </tr>
               </thead>
               <tbody>
-                {shown.map((invoice) => {
+                {shownSorted.map((invoice) => {
                   const note = dueNote(invoice);
                   return (
                     <tr key={invoice.id} {...rowOpener(() => setOpenId(invoice.id))}>
@@ -281,7 +347,7 @@ function AccountingApp() {
                         <OriginBadge origin={origins[invoice.id]} />
                         <span className={styles.rowSub}>{formatDate(invoice.invoice_date)}</span>
                       </td>
-                      <td className="wrap">{invoice.customer_name}</td>
+                      <td className="wrap"><NameWithAvatar name={invoice.customer_name} /></td>
                       <td className={k.lo}>
                         {formatDate(invoice.due_date)}
                         {note && <span className={styles.rowSub} style={isOverdue(invoice) ? { color: 'var(--danger)' } : undefined}>{note}</span>}
@@ -545,16 +611,22 @@ function InvoiceDrawer({ invoice, canEdit, busy, onClose, onPay, onLink, onCredi
   );
 }
 
-function Stat({ label, value, onClick, href }: { label: string; value: number | string; onClick?: () => void; href?: string }) {
+function Stat({ label, value, icon, tone, trend, onClick, href }: {
+  label: string; value: number | string; icon?: string; tone?: 'good' | 'warn' | 'danger' | 'accent'; trend?: number[]; onClick?: () => void; href?: string;
+}) {
   const body = (
     <>
-      <div className="stat-label">{label}</div>
-      <div className="stat-value"><Amount value={value} /></div>
+      {icon && <span className={`${k.statIcon} ${tone ? k[tone] : ''}`}><Icon name={icon} size={18} /></span>}
+      <div className={k.statBody}>
+        <div className="stat-label">{label}</div>
+        <div className="stat-value"><Amount value={value} /></div>
+        {trend && <Sparkline values={trend} tone={tone || 'accent'} />}
+      </div>
     </>
   );
-  if (href) return <Link href={href} className="card stat-link">{body}</Link>;
-  if (onClick) return <a href="#" className="card stat-link" onClick={(event) => { event.preventDefault(); onClick(); }}>{body}</a>;
-  return <div className="card">{body}</div>;
+  if (href) return <Link href={href} className={`card stat-link ${k.statCard}`}>{body}</Link>;
+  if (onClick) return <a href="#" className={`card stat-link ${k.statCard}`} onClick={(event) => { event.preventDefault(); onClick(); }}>{body}</a>;
+  return <div className={`card ${k.statCard}`}>{body}</div>;
 }
 
 function CreditForm({ invoice, onClose, onSaved }: { invoice: any; onClose: () => void; onSaved: () => void }) {
@@ -679,7 +751,8 @@ function InvoiceForm({ initial, customers, taxRates, costCenters, onClose, onSav
   };
 
   return (
-    <Modal title={form.id ? `Edit ${form.invoice_number}` : 'New invoice'} onClose={onClose}>
+    <Modal wide title={form.id ? `Edit ${form.invoice_number}` : 'New invoice'} onClose={onClose}>
+      <div className="split-editor">
       <form onSubmit={submit}>
         <PreparedNote show={Boolean(form._prepared)} note={form._notes?.join(' ')} />
         <div className="form-grid">
@@ -735,7 +808,39 @@ function InvoiceForm({ initial, customers, taxRates, costCenters, onClose, onSav
           <button type="button" onClick={onClose}>Cancel</button>
         </div>
       </form>
+      <InvoicePreview form={form} customer={picked?.name} subtotal={subtotal} tax={tax} />
+      </div>
     </Modal>
+  );
+}
+
+// What the customer will receive, redrawn as the form is typed
+function InvoicePreview({ form, customer, subtotal, tax }: { form: any; customer?: string; subtotal: number; tax: number }) {
+  const currency = form.currency || undefined;
+  return (
+    <aside className="paper-preview" aria-label="Invoice preview">
+      <p className="muted">Preview</p>
+      <h3>{form.invoice_number || 'Draft invoice'}</h3>
+      <p><strong>{customer || 'Choose a customer'}</strong></p>
+      <p className="muted">
+        Issued {form.invoice_date ? formatDate(form.invoice_date) : 'not set'}
+        {form.due_date ? ` · Due ${formatDate(form.due_date)}` : ''}
+      </p>
+      <table>
+        <thead><tr><th>Item</th><th className="num">Qty</th><th className="num">Amount</th></tr></thead>
+        <tbody>
+          {form.line_items.map((line: any, index: number) => (
+            <tr key={index}>
+              <td className="wrap">{line.description || <span className="muted">Description</span>}</td>
+              <td className="num">{line.quantity}</td>
+              <td className="num"><Amount value={lineNet(line)} currency={currency} /></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <FormTotals subtotal={subtotal} tax={tax} currency={currency} />
+      {form.description && <p className="wrap">{form.description}</p>}
+    </aside>
   );
 }
 

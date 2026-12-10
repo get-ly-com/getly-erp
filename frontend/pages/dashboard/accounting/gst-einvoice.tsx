@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
+import { NameWithAvatar } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import { SkeletonTable } from '@/components/Skeleton';
@@ -288,7 +289,7 @@ function GstEinvoice() {
               return (
                 <tr key={s.source_type + s.id}>
                   <td>{s.source_type === 'credit_note' ? `Credit note ${s.number}` : s.number}{s.invoice_number && <div className="small muted">against {s.invoice_number}</div>}</td>
-                  <td>{formatDate(s.date)}</td><td>{s.customer || '—'}</td><td className="num">{money(s.amount, s.currency || 'INR')}</td>
+                  <td>{formatDate(s.date)}</td><td>{s.customer ? <NameWithAvatar name={s.customer} /> : '—'}</td><td className="num">{money(s.amount, s.currency || 'INR')}</td>
                   <td>{s.gst_status ? <span className={`badge ${BADGE[s.gst_status] || 'draft'}`}>{LABEL[s.gst_status] || s.gst_status}</span> : <span className="muted small">Not registered</span>}
                     {s.ewb_no && <div className="small">E-way bill {s.ewb_no}</div>}</td>
                   <td><span className="row-actions">

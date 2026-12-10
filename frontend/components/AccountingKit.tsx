@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { KeyboardEvent, MouseEvent, ReactNode, useRef, useState } from 'react';
+import { KeyboardEvent, MouseEvent, ReactNode, useMemo, useRef, useState } from 'react';
 import Icon from '@/components/Icon';
 import { money, today } from '@/lib/api';
 import { useDismiss } from '@/lib/ui';
@@ -71,6 +71,163 @@ export const statusLabel = (status: string) =>
 
 export function StatusPill({ status, label }: { status: string; label?: string }) {
   return <span className={`badge ${CLASSES[status] || status}`}>{label || statusLabel(status)}</span>;
+}
+
+// ---------- Avatar ----------
+
+const AVATAR_TONES = ['good', 'warn', 'accent', 'danger'] as const;
+
+// Deterministic colour per name, so the same customer always gets the same avatar (Notion/Linear style)
+const toneFor = (name: string) => {
+  let hash = 0;
+  for (let i = 0; i < name.length; i++) hash = (hash * 31 + name.charCodeAt(i)) >>> 0;
+  return AVATAR_TONES[hash % AVATAR_TONES.length];
+};
+
+const initialsOf = (name: string) =>
+  name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]?.toUpperCase() || '').join('') || '?';
+
+// A small round initials badge, used next to a customer or vendor name in a table row
+export function Avatar({ name }: { name: string }) {
+  return <span className={cx(s.avatar, s[toneFor(name)])}>{initialsOf(name)}</span>;
+}
+
+// The avatar plus the name, wrapped so both sit on one line and truncate together
+export function NameWithAvatar({ name }: { name: ReactNode }) {
+  const text = typeof name === 'string' ? name : '';
+  return (
+    <span className={s.avatarRow}>
+      {text && <Avatar name={text} />}
+      <span className="wrap">{name}</span>
+    </span>
+  );
+}
+
+// ---------- Sparkline ----------
+
+const SPARK_TONE = { good: 'sparkGood', warn: 'sparkWarn', danger: 'sparkDanger', accent: 'sparkAccent' } as const;
+const TONE_VAR: Record<keyof typeof SPARK_TONE, string> = { good: 'var(--good)', warn: 'var(--warn)', danger: 'var(--danger)', accent: 'var(--link)' };
+
+// A tiny trend line under a stat card. No chart library: six numbers in, one polyline out.
+export function Sparkline({ values, tone = 'accent' }: { values: number[]; tone?: keyof typeof SPARK_TONE }) {
+  if (values.length < 2 || values.every((v) => v === 0)) return null;
+  const w = 100;
+  const h = 28;
+  const max = Math.max(...values);
+  const min = Math.min(...values, 0);
+  const range = max - min || 1;
+  const step = w / (values.length - 1);
+  const points = values.map((v, i) => `${(i * step).toFixed(1)},${(h - ((v - min) / range) * h).toFixed(1)}`).join(' ');
+  return (
+    <svg className={cx(s.sparkline, s[SPARK_TONE[tone]])} viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" aria-hidden="true">
+      <polyline points={points} />
+    </svg>
+  );
+}
+
+// ---------- Bar chart ----------
+
+// A small monthly bar chart, in the spirit of Xero's "money coming in" dashboard card.
+// No chart library: a flex row of divs whose height is set inline, same design tokens as everywhere else.
+export function BarChart({ data, tone = 'accent', format }: {
+  data: { label: string; value: number }[];
+  tone?: keyof typeof SPARK_TONE;
+  format?: (value: number) => string;
+}) {
+  if (!data.length) return null;
+  const max = Math.max(...data.map((d) => d.value), 1);
+  return (
+    <div className={s.barChart}>
+      {data.map((d, i) => (
+        <div key={`${d.label}-${i}`} className={s.barCol} title={format ? format(d.value) : String(d.value)}>
+          <div className={s.barTrack}>
+            <div className={s.bar} style={{ height: `${Math.max(3, (d.value / max) * 100)}%`, background: TONE_VAR[tone] }} />
+          </div>
+          <span className={s.barLabel}>{d.label}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// ---------- Ranked list ----------
+
+// "Customers owing the most": a name, a relative bar, and a value, sorted by the caller.
+export function RankedList({ items, tone = 'warn' }: { items: { name: string; value: number; currency?: string }[]; tone?: keyof typeof SPARK_TONE }) {
+  if (!items.length) return null;
+  const max = Math.max(...items.map((i) => i.value), 1);
+  return (
+    <div className={s.rankedList}>
+      {items.map((item) => (
+        <div key={item.name} className={s.rankedRow}>
+          <NameWithAvatar name={item.name} />
+          <div className={s.rankedBarWrap}><div className={s.rankedBar} style={{ width: `${(item.value / max) * 100}%`, background: TONE_VAR[tone] }} /></div>
+          <Amount value={item.value} currency={item.currency} strong />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// ---------- Insights section ----------
+
+// Two cards side by side: a chart and a ranked list. Stacks on narrow screens.
+export function InsightsRow({ children }: { children: ReactNode }) {
+  return <div className={s.insights}>{children}</div>;
+}
+
+export function InsightCard({ title, action, children }: { title: string; action?: ReactNode; children: ReactNode }) {
+  return (
+    <div className="card">
+      <div className={s.insightHead}>
+        <h2>{title}</h2>
+        {action}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+// ---------- Sortable table headers ----------
+
+export type SortDir = 'asc' | 'desc';
+export type SortState = { key: string; dir: SortDir } | null;
+
+// Click a SortTh to sort by that column, ascending. Click again for descending, a third time clears it.
+export function useSort<T>(rows: T[], valueOf: (row: T, key: string) => any, initial: SortState = null) {
+  const [sort, setSort] = useState<SortState>(initial);
+  const sorted = useMemo(() => {
+    if (!sort) return rows;
+    const { key, dir } = sort;
+    const mult = dir === 'asc' ? 1 : -1;
+    return [...rows].sort((a, b) => {
+      const av = valueOf(a, key);
+      const bv = valueOf(b, key);
+      if (av == null && bv == null) return 0;
+      if (av == null) return 1;
+      if (bv == null) return -1;
+      if (typeof av === 'string') return av.localeCompare(bv) * mult;
+      return (av > bv ? 1 : av < bv ? -1 : 0) * mult;
+    });
+  }, [rows, sort]);
+  const toggle = (key: string) => setSort((prev) => (!prev || prev.key !== key ? { key, dir: 'asc' } : prev.dir === 'asc' ? { key, dir: 'desc' } : null));
+  return { sorted, sort, toggle };
+}
+
+export function SortTh({ sortKey, sort, onSort, numeric, className, children }: {
+  sortKey: string; sort: SortState; onSort: (key: string) => void; numeric?: boolean; className?: string; children: ReactNode;
+}) {
+  const active = sort?.key === sortKey;
+  return (
+    <th className={cx(numeric && 'num', className)} aria-sort={active ? (sort!.dir === 'asc' ? 'ascending' : 'descending') : 'none'}>
+      <button type="button" className={s.sortHead} onClick={() => onSort(sortKey)}>
+        {children}
+        <span className={s.sortIcon} style={active && sort!.dir === 'asc' ? { transform: 'rotate(180deg)' } : undefined}>
+          <Icon name={active ? 'chevron-down' : 'chevrons-up-down'} size={12} />
+        </span>
+      </button>
+    </th>
+  );
 }
 
 // An invoice or bill still owed after its due date reads as overdue, whatever its stored status
@@ -268,7 +425,7 @@ export function StatementLine({ label, code, href, values, currency, blankZero }
   return (
     <tr className={s.account}>
       <td className="wrap">{href ? <Link href={href}>{name}</Link> : name}</td>
-      {values.map((value, index) => <td key={index}><Amount value={value} currency={currency} blankZero={blankZero} /></td>)}
+      {values.map((value, index) => <td key={index} data-value={Number(value || 0)}><Amount value={value} currency={currency} blankZero={blankZero} /></td>)}
     </tr>
   );
 }
@@ -282,7 +439,7 @@ export function StatementTotal({ label, values, currency, grand }: {
   return (
     <tr className={grand ? s.grand : s.subtotal}>
       <td>{label}</td>
-      {values.map((value, index) => <td key={index}><Amount value={value} currency={currency} /></td>)}
+      {values.map((value, index) => <td key={index} data-value={Number(value || 0)}><Amount value={value} currency={currency} /></td>)}
     </tr>
   );
 }

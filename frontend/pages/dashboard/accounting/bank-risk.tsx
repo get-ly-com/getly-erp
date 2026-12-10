@@ -1,6 +1,6 @@
 import { FormEvent, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
-import { PageHead } from '@/components/AccountingKit';
+import { NameWithAvatar, PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import { pct, Stat, Tabs, useAccountingData, useAction } from '@/components/IndustryKit';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -150,7 +150,7 @@ function BankRiskApp() {
             <table className={k.collapse}>
               <thead><tr><th>Loan</th><th>Borrower</th><th className="num">Days late</th><th>Stage</th><th className="num">Exposure</th><th className={`num ${k.lo}`}>PD</th><th className={`num ${k.lo}`}>LGD</th><th className="num">ECL</th><th /></tr></thead>
               <tbody>{e.loans.map((l: any) => (
-                <tr key={l.id}><td>{l.number}</td><td>{l.borrower}</td><td className="num">{l.days || '—'}</td>
+                <tr key={l.id}><td>{l.number}</td><td><NameWithAvatar name={l.borrower} /></td><td className="num">{l.days || '—'}</td>
                   <td>{l.stage}{l.manual && <span className="muted small" title={l.reason}> (set by hand)</span>}</td>
                   <td className="num">{money(l.ead)}</td><td className={`num ${k.lo}`}>{pct(l.pd)}</td><td className={`num ${k.lo}`}>{pct(l.lgd)}</td><td className="num">{money(l.ecl)}</td>
                   <td>{e.is_manager && <button className="small" onClick={() => moveStage(l)}>Change stage</button>}</td></tr>
@@ -222,7 +222,7 @@ function BankRiskApp() {
         )}
         <div className="card table-wrap"><h2>Largest borrowers</h2>
           <table><thead><tr><th>Borrower</th><th className="num">Loans</th><th className="num">Owed</th><th className="num">Of capital</th></tr></thead>
-            <tbody>{c.large_exposures.map((x: any, i: number) => <tr key={i}><td>{x.borrower}{Number(x.of_capital) > Number(c.settings.large_exposure_pct) && <strong> · large exposure</strong>}</td><td className="num">{x.loans}</td><td className="num">{money(x.exposure)}</td><td className="num">{pct(x.of_capital)}</td></tr>)}</tbody></table>
+            <tbody>{c.large_exposures.map((x: any, i: number) => <tr key={i}><td><NameWithAvatar name={x.borrower} />{Number(x.of_capital) > Number(c.settings.large_exposure_pct) && <strong> · large exposure</strong>}</td><td className="num">{x.loans}</td><td className="num">{money(x.exposure)}</td><td className="num">{pct(x.of_capital)}</td></tr>)}</tbody></table>
         </div>
       </>}
 

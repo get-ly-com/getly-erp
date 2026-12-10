@@ -1,6 +1,6 @@
 import { FormEvent, useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
-import { Amount, PageHead } from '@/components/AccountingKit';
+import { Amount, NameWithAvatar, PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -129,7 +129,7 @@ function AwardsApp() {
               <tbody>{shown.map((a) => (
                 <tr key={a.id}>
                   <td><strong>{a.number}</strong><div className="muted small">{formatDate(a.awarded_on)}</div></td>
-                  <td>{a.recipient}{a.recipient_kind === 'individual' && <div className="muted small">Individual</div>}</td>
+                  <td><NameWithAvatar name={a.recipient} />{a.recipient_kind === 'individual' && <div className="muted small">Individual</div>}</td>
                   <td className={k.lo}>{a.purpose}{a.programme && <div className="muted small">{a.programme}</div>}</td>
                   <td className={k.lo}>{a.fund}<div className="muted small">{a.account}</div></td>
                   <td><Amount value={a.amount} /></td>

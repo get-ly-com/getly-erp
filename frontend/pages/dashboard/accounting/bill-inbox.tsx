@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
+import { NameWithAvatar } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -234,7 +235,7 @@ function Inbox() {
               {items.map((i) => (
                 <tr key={i.id}>
                   <td><button type="button" className="link always" onClick={() => setOpenId(i.id)}>{i.file_name}</button>{i.source !== 'upload' && <span className="muted"> · {i.source}</span>}{kinds[i.id] === 'expense' && <span className="muted"> · expense</span>}</td>
-                  <td>{i.vendor_name || <span className="muted">Not read</span>}{i.vendor_name && !i.vendor_matched && <span className="muted"> (new?)</span>}</td>
+                  <td>{i.vendor_name ? <NameWithAvatar name={i.vendor_name} /> : <span className="muted">Not read</span>}{i.vendor_name && !i.vendor_matched && <span className="muted"> (new?)</span>}</td>
                   <td className={kit.lo}>{i.bill_number || '—'}</td>
                   <td className={kit.lo}>{i.bill_date ? formatDate(i.bill_date) : '—'}</td>
                   <td className="num">{amountOf(i.total, i.currency)}</td>

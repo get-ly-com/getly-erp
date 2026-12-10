@@ -1,6 +1,6 @@
 import { FormEvent, Fragment, useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
-import { PageHead } from '@/components/AccountingKit';
+import { NameWithAvatar, PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -187,7 +187,7 @@ function LoansApp() {
                 <Fragment key={l.id}>
                   <tr className={l.status === 'closed' ? 'muted' : ''}>
                     <td><strong>{l.number}</strong> <span className="muted small">{l.product}</span><div className="muted small">{METHOD[l.method]} {Number(l.annual_rate)}% · {l.term_count} {FREQ[l.frequency]}</div></td>
-                    <td>{l.borrower}</td>
+                    <td>{l.borrower && <NameWithAvatar name={l.borrower} />}</td>
                     <td className={`num ${k.lo}`}>{money(l.principal)}</td>
                     <td className="num">{l.status === 'pending' ? <span className="badge">Not paid out</span> : money(l.principal_left)}</td>
                     <td className="num">{l.status === 'active' && Number(l.overdue) > 0 ? <strong>{money(l.overdue)}</strong> : '—'}</td>

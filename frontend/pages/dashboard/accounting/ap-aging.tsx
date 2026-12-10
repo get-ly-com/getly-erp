@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { PageHead, FilterPills } from '@/components/AccountingKit';
+import { NameWithAvatar, PageHead, FilterPills, SortTh, useSort } from '@/components/AccountingKit';
 import AccountingNav from '@/components/AccountingNav';
 import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -93,6 +93,17 @@ function APAgingApp() {
   });
 
   const hasOverdue = data.some(row => Number(row.overdue_amount) > 0);
+  const agingSortValue = (row: SupplierAging, key: string): any => {
+    if (key === 'vendor_name') return row.vendor_name || '';
+    if (key === 'current') return Number(row.current);
+    if (key === 'days_30') return Number(row.days_30);
+    if (key === 'days_60') return Number(row.days_60);
+    if (key === 'days_90') return Number(row.days_90);
+    if (key === 'days_over_90') return Number(row.days_over_90);
+    if (key === 'total_owed') return Number(row.total_owed);
+    return null;
+  };
+  const { sorted: filteredSorted, sort: agingSort, toggle: toggleAgingSort } = useSort(filtered, agingSortValue);
 
   return (
     <div className="stack">
@@ -163,17 +174,17 @@ function APAgingApp() {
           <table>
             <thead>
               <tr>
-                <th>Supplier</th>
-                <th className="num">Current</th>
-                <th className="num">1-30 days</th>
-                <th className="num">31-60 days</th>
-                <th className="num">61-90 days</th>
-                <th className="num">Over 90 days</th>
-                <th className="num">Total owed</th>
+                <SortTh sortKey="vendor_name" sort={agingSort} onSort={toggleAgingSort}>Supplier</SortTh>
+                <SortTh sortKey="current" sort={agingSort} onSort={toggleAgingSort} numeric>Current</SortTh>
+                <SortTh sortKey="days_30" sort={agingSort} onSort={toggleAgingSort} numeric>1-30 days</SortTh>
+                <SortTh sortKey="days_60" sort={agingSort} onSort={toggleAgingSort} numeric>31-60 days</SortTh>
+                <SortTh sortKey="days_90" sort={agingSort} onSort={toggleAgingSort} numeric>61-90 days</SortTh>
+                <SortTh sortKey="days_over_90" sort={agingSort} onSort={toggleAgingSort} numeric>Over 90 days</SortTh>
+                <SortTh sortKey="total_owed" sort={agingSort} onSort={toggleAgingSort} numeric>Total owed</SortTh>
               </tr>
             </thead>
             <tbody>
-              {filtered.map((row) => (
+              {filteredSorted.map((row) => (
                 <tr
                   key={row.vendor_id}
                   style={{ cursor: 'pointer' }}
@@ -188,7 +199,7 @@ function APAgingApp() {
                   aria-label={`Open ${row.vendor_name}`}
                 >
                   <td>
-                    <span className="wrap">{row.vendor_name}</span>
+                    <NameWithAvatar name={row.vendor_name} />
                     <span className="muted small">{row.invoice_count} invoices</span>
                   </td>
                   <td className="num" style={{ color: 'var(--accent)' }}>{money(row.current)}</td>

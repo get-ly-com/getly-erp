@@ -6,8 +6,10 @@ import {
 } from '@/components/AccountingKit';
 import AccountingNav from '@/components/AccountingNav';
 import AppShell from '@/components/AppShell';
+import { downloadCsv } from '@/components/ShopViews';
 import Skeleton from '@/components/Skeleton';
 import { api, formatDate, today } from '@/lib/api';
+import { Compare, Preset, comparisonDate, comparisonRange, mergeRows, presetRange } from '@/lib/reportPeriods';
 
 const REPORTS = [
   { id: 'profit-and-loss', name: 'Profit and loss', dates: 'range' },
@@ -18,6 +20,12 @@ const REPORTS = [
   { id: 'tax', name: 'Tax summary', dates: 'range' },
   { id: 'cost-centers', name: 'By cost center', dates: 'range' }
 ];
+
+const PRESETS: [Preset, string][] = [
+  ['this_month', 'This month'], ['last_month', 'Last month'], ['this_quarter', 'This quarter'],
+  ['last_quarter', 'Last quarter'], ['this_year', 'This year'], ['last_year', 'Last year']
+];
+const COMPARABLE = ['profit-and-loss', 'balance-sheet', 'cash-flow'];
 
 export default function Reports() {
   return <AppShell><ReportsApp /></AppShell>;
@@ -33,13 +41,30 @@ function ReportsApp() {
   const [loaded, setLoaded] = useState<{ path: string; data: any } | null>(null);
   const [error, setError] = useState('');
   const [attempt, setAttempt] = useState(0);
+  const [compare, setCompare] = useState<Compare>('none');
+  const [prior, setPrior] = useState<{ path: string; data: any } | null>(null);
 
   const report = REPORTS.find(({ id }) => id === reportId)!;
   const query = report.dates === 'range' ? `?from=${from}&to=${to}` : report.dates === 'single' ? `?as_of=${asOf}` : '';
   const cashBasis = reportId === 'profit-and-loss' && basis === 'cash';
   const path = `/api/accounting/reports/${reportId}${query}${cashBasis ? '&basis=cash' : ''}`;
+
+  const comparing = COMPARABLE.includes(reportId) && compare !== 'none';
+  let priorPath = '';
+  let priorLabel = '';
+  if (comparing && report.dates === 'range') {
+    const range = comparisonRange(from, to, compare);
+    priorPath = `/api/accounting/reports/${reportId}?from=${range.from}&to=${range.to}${cashBasis ? '&basis=cash' : ''}`;
+    priorLabel = `${formatDate(range.from)} to ${formatDate(range.to)}`;
+  } else if (comparing) {
+    const date = comparisonDate(asOf, compare);
+    priorPath = `/api/accounting/reports/${reportId}?as_of=${date}`;
+    priorLabel = formatDate(date);
+  }
+
   // Each report has its own shape, so only draw data fetched for the one on screen
-  const data = loaded?.path === path ? loaded.data : null;
+  const before = priorPath && prior?.path === priorPath ? prior.data : null;
+  const data = loaded?.path === path && (!priorPath || before) ? loaded.data : null;
 
   useEffect(() => {
     api.get('/api/me').then((me) => setCompany(me.tenant.name)).catch((err) => setError(err.message));
@@ -60,6 +85,29 @@ function ReportsApp() {
     };
   }, [path, attempt]);
 
+  useEffect(() => {
+    if (!priorPath) return;
+    let current = true;
+    api.get(priorPath)
+      .then((result) => current && setPrior({ path: priorPath, data: result }))
+      .catch((err) => current && setError(err.message));
+    return () => {
+      current = false;
+    };
+  }, [priorPath, attempt]);
+
+  const exportCsv = () => {
+    // Money cells carry the raw number, so a spreadsheet can add them up
+    const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>('[data-report] tr'))
+      .map((row) => Array.from(row.cells).map((cell) => (cell.dataset.value !== undefined
+        ? Number(cell.dataset.value)
+        : Array.from((cell.querySelector('a') || cell).childNodes).map((node) => node.textContent).join(' ').trim())))
+      .filter((row) => row.some((cell) => cell !== ''));
+    if (!rows.length) return;
+    const [header, ...body] = rows;
+    downloadCsv(`${reportId.replace('/', '-')}-${report.dates === 'range' ? `${from}-to-${to}` : report.dates === 'single' ? asOf : today()}.csv`, header.map(String), body);
+  };
+
   const period = report.dates === 'range'
     ? `${formatDate(from)} to ${formatDate(to)}`
     : report.dates === 'single' ? `As of ${formatDate(asOf)}` : `As of ${formatDate(today())}`;
@@ -68,6 +116,7 @@ function ReportsApp() {
     <div className="stack">
       <AccountingNav />
       <PageHead className="no-print" title="Reports" line="Your financial statements, ready to print or share with your accountant.">
+        <button className="always" disabled={!data} onClick={exportCsv}>Export CSV</button>
         <button className="primary always" onClick={() => window.print()}>Print or save as PDF</button>
       </PageHead>
 
@@ -81,11 +130,34 @@ function ReportsApp() {
         <div className="report-filters no-print">
           {report.dates === 'range' ? (
             <>
+              <label>Period
+                <select
+                  value={PRESETS.find(([id]) => { const r = presetRange(id, today()); return r.from === from && r.to === to; })?.[0] || ''}
+                  onChange={(e) => {
+                    if (!e.target.value) return;
+                    const range = presetRange(e.target.value as Preset, today());
+                    setFrom(range.from);
+                    setTo(range.to);
+                  }}
+                >
+                  <option value="">Custom dates</option>
+                  {PRESETS.map(([id, name]) => <option key={id} value={id}>{name}</option>)}
+                </select>
+              </label>
               <label>From<input type="date" value={from} onChange={(e) => e.target.value && setFrom(e.target.value)} /></label>
               <label>To<input type="date" value={to} onChange={(e) => e.target.value && setTo(e.target.value)} /></label>
             </>
           ) : (
             <label>As of<input type="date" value={asOf} onChange={(e) => e.target.value && setAsOf(e.target.value)} /></label>
+          )}
+          {COMPARABLE.includes(reportId) && (
+            <label>Compare with
+              <select value={compare} onChange={(e) => setCompare(e.target.value as Compare)}>
+                <option value="none">Nothing</option>
+                <option value="previous">{report.dates === 'single' ? 'Previous month end' : 'Previous period'}</option>
+                <option value="last_year">Last year</option>
+              </select>
+            </label>
           )}
           {reportId === 'profit-and-loss' && (
             <label>Basis
@@ -111,7 +183,7 @@ function ReportsApp() {
         <div className={styles.statementHead}>
           <div>
             <h2>{company ? `${company} · ` : ''}{report.name}{cashBasis && ' (cash basis)'}</h2>
-            <p className="muted">{period}</p>
+            <p className="muted">{period}{priorLabel && `, compared with ${priorLabel}`}</p>
           </div>
           {reportId === 'balance-sheet' && data && (
             <StatusPill status={data.balanced ? 'paid' : 'overdue'} label={data.balanced ? 'In balance' : 'Out of balance'} />
@@ -128,14 +200,14 @@ function ReportsApp() {
             ))}
           </div>
         ) : (
-          <>
-            {reportId === 'profit-and-loss' && <ProfitAndLoss data={data} />}
-            {reportId === 'balance-sheet' && <BalanceSheet data={data} />}
-            {reportId === 'cash-flow' && <CashFlow data={data} />}
+          <div data-report>
+            {reportId === 'profit-and-loss' && <ProfitAndLoss data={data} before={before} />}
+            {reportId === 'balance-sheet' && <BalanceSheet data={data} before={before} />}
+            {reportId === 'cash-flow' && <CashFlow data={data} before={before} />}
             {reportId.startsWith('aged') && <Aged data={data} payable={reportId === 'aged/payable'} />}
             {reportId === 'tax' && <TaxSummary data={data} />}
             {reportId === 'cost-centers' && <ByCostCenter rows={data} />}
-          </>
+          </div>
         )}
       </div>
     </div>
@@ -144,12 +216,19 @@ function ReportsApp() {
 
 const ledgerLink = (row: any) => (row.account_id ? `/dashboard/accounting/ledger?account=${row.account_id}` : undefined);
 
-function AccountRows({ rows, empty }: { rows: any[]; empty?: string }) {
-  if (!rows.length) return <StatementEmpty text={empty || 'Nothing in this period'} />;
+// With a comparison every money row reads: this period, the other period, the change
+const cells = (before: any, now: unknown, then: unknown) =>
+  before ? [Number(now), Number(then), Math.round((Number(now) - Number(then)) * 100) / 100] : [Number(now)];
+const columnsFor = (before: any) => (before ? ['', 'This period', 'Compared', 'Change'] : ['', 'Amount']);
+
+function AccountRows({ rows, previous, empty }: { rows: any[]; previous?: any[]; empty?: string }) {
+  const shown = previous ? mergeRows(rows, previous) : rows;
+  if (!shown.length) return <StatementEmpty text={empty || 'Nothing in this period'} span={previous ? 4 : 2} />;
   return (
     <>
-      {rows.map((row) => (
-        <StatementLine key={row.code || row.name} code={row.account_id ? row.code : undefined} label={row.name} href={ledgerLink(row)} values={[row.amount]} />
+      {shown.map((row) => (
+        <StatementLine key={row.code || row.name} code={row.account_id ? row.code : undefined} label={row.name} href={ledgerLink(row)}
+          values={cells(previous, row.amount, row.previous)} />
       ))}
     </>
   );
@@ -158,66 +237,82 @@ function AccountRows({ rows, empty }: { rows: any[]; empty?: string }) {
 // Matches the accounts the database counts in gross profit
 const COST_OF_SALES = ['5000', '5100'];
 
-function ProfitAndLoss({ data }: { data: any }) {
-  const hasCostOfSales = Number(data.cost_of_sales) !== 0;
+function ProfitAndLoss({ data, before }: { data: any; before: any }) {
+  const hasCostOfSales = Number(data.cost_of_sales) !== 0 || Number(before?.cost_of_sales || 0) !== 0;
+  const span = before ? 4 : 2;
+  const pick = (source: any, costOfSales: boolean) =>
+    source?.expenses.filter(({ code }: any) => COST_OF_SALES.includes(code) === costOfSales);
+  const total = (label: string, field: string, grand?: boolean) => (
+    <StatementTotal grand={grand} label={label} values={cells(before, data[field], before?.[field])} />
+  );
   return (
-    <Statement columns={['', 'Amount']}>
-      <StatementHeading title="Revenue" />
-      <AccountRows rows={data.revenue} empty="No revenue in this period" />
-      <StatementTotal label="Total revenue" values={[data.total_revenue]} />
+    <Statement columns={columnsFor(before)}>
+      <StatementHeading title="Revenue" span={span} />
+      <AccountRows rows={data.revenue} previous={before?.revenue} empty="No revenue in this period" />
+      {total('Total revenue', 'total_revenue')}
       {hasCostOfSales && (
         <>
-          <StatementHeading title="Cost of sales" />
-          <AccountRows rows={data.expenses.filter(({ code }: any) => COST_OF_SALES.includes(code))} />
-          <StatementTotal label="Gross profit" values={[data.gross_profit]} />
+          <StatementHeading title="Cost of sales" span={span} />
+          <AccountRows rows={pick(data, true)} previous={pick(before, true)} />
+          {total('Gross profit', 'gross_profit')}
         </>
       )}
-      <StatementHeading title="Expenses" />
-      <AccountRows rows={hasCostOfSales ? data.expenses.filter(({ code }: any) => !COST_OF_SALES.includes(code)) : data.expenses} empty="No expenses in this period" />
-      <StatementTotal label="Total expenses" values={[data.total_expenses]} />
-      <StatementSpacer />
-      <StatementTotal grand label={Number(data.net_income) < 0 ? 'Net loss' : 'Net income'} values={[data.net_income]} />
+      <StatementHeading title="Expenses" span={span} />
+      <AccountRows rows={hasCostOfSales ? pick(data, false) : data.expenses} previous={hasCostOfSales ? pick(before, false) : before?.expenses} empty="No expenses in this period" />
+      {total('Total expenses', 'total_expenses')}
+      <StatementSpacer span={span} />
+      {total(Number(data.net_income) < 0 ? 'Net loss' : 'Net income', 'net_income', true)}
     </Statement>
   );
 }
 
-function BalanceSheet({ data }: { data: any }) {
+function BalanceSheet({ data, before }: { data: any; before: any }) {
+  const span = before ? 4 : 2;
+  const claims = (source: any) => Number(source?.total_liabilities || 0) + Number(source?.total_equity || 0);
+  const total = (label: string, field: string, grand?: boolean) => (
+    <StatementTotal grand={grand} label={label} values={cells(before, data[field], before?.[field])} />
+  );
   return (
-    <Statement columns={['', 'Amount']}>
-      <StatementHeading title="Assets" />
-      <AccountRows rows={data.assets} empty="No assets" />
-      <StatementTotal grand label="Total assets" values={[data.total_assets]} />
-      <StatementSpacer />
-      <StatementHeading title="Liabilities" />
-      <AccountRows rows={data.liabilities} empty="No liabilities" />
-      <StatementTotal label="Total liabilities" values={[data.total_liabilities]} />
-      <StatementHeading title="Equity" />
-      <AccountRows rows={data.equity} empty="No equity accounts" />
-      <StatementLine label="Earnings to date" values={[data.earnings]} />
-      <StatementTotal label="Total equity" values={[data.total_equity]} />
-      <StatementSpacer />
-      <StatementTotal grand label="Total liabilities and equity" values={[Number(data.total_liabilities) + Number(data.total_equity)]} />
+    <Statement columns={columnsFor(before)}>
+      <StatementHeading title="Assets" span={span} />
+      <AccountRows rows={data.assets} previous={before?.assets} empty="No assets" />
+      {total('Total assets', 'total_assets', true)}
+      <StatementSpacer span={span} />
+      <StatementHeading title="Liabilities" span={span} />
+      <AccountRows rows={data.liabilities} previous={before?.liabilities} empty="No liabilities" />
+      {total('Total liabilities', 'total_liabilities')}
+      <StatementHeading title="Equity" span={span} />
+      <AccountRows rows={data.equity} previous={before?.equity} empty="No equity accounts" />
+      <StatementLine label="Earnings to date" values={cells(before, data.earnings, before?.earnings)} />
+      {total('Total equity', 'total_equity')}
+      <StatementSpacer span={span} />
+      <StatementTotal grand label="Total liabilities and equity" values={cells(before, claims(data), claims(before))} />
     </Statement>
   );
 }
 
-function CashFlow({ data }: { data: any }) {
+function CashFlow({ data, before }: { data: any; before: any }) {
+  const span = before ? 4 : 2;
+  const line = (label: string, field: string) => <StatementLine label={label} values={cells(before, data[field], before?.[field])} />;
+  const total = (label: string, field: string, grand?: boolean) => (
+    <StatementTotal grand={grand} label={label} values={cells(before, data[field], before?.[field])} />
+  );
   return (
-    <Statement columns={['', 'Amount']}>
-      <StatementHeading title="Operating activities" />
-      <AccountRows rows={data.operating} empty="No operating cash movements" />
-      <StatementTotal label="Cash from operations" values={[data.total_operating]} />
-      <StatementHeading title="Investing activities" />
-      <AccountRows rows={data.investing} empty="No investing cash movements" />
-      <StatementTotal label="Cash from investing" values={[data.total_investing]} />
-      <StatementHeading title="Financing activities" />
-      <AccountRows rows={data.financing} empty="No financing cash movements" />
-      <StatementTotal label="Cash from financing" values={[data.total_financing]} />
-      <StatementHeading title="Cash" />
-      <StatementLine label="Opening cash" values={[data.opening]} />
-      <StatementLine label="Net change" values={[data.net_change]} />
-      <StatementSpacer />
-      <StatementTotal grand label="Closing cash" values={[data.closing]} />
+    <Statement columns={columnsFor(before)}>
+      <StatementHeading title="Operating activities" span={span} />
+      <AccountRows rows={data.operating} previous={before?.operating} empty="No operating cash movements" />
+      {total('Cash from operations', 'total_operating')}
+      <StatementHeading title="Investing activities" span={span} />
+      <AccountRows rows={data.investing} previous={before?.investing} empty="No investing cash movements" />
+      {total('Cash from investing', 'total_investing')}
+      <StatementHeading title="Financing activities" span={span} />
+      <AccountRows rows={data.financing} previous={before?.financing} empty="No financing cash movements" />
+      {total('Cash from financing', 'total_financing')}
+      <StatementHeading title="Cash" span={span} />
+      {line('Opening cash', 'opening')}
+      {line('Net change', 'net_change')}
+      <StatementSpacer span={span} />
+      {total('Closing cash', 'closing', true)}
     </Statement>
   );
 }

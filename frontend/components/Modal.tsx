@@ -3,7 +3,7 @@ import { KeyboardEvent, ReactNode, useEffect, useRef } from 'react';
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 // Escape closes the dialog when onClose is given; Tab stays inside it
-export default function Modal({ title, children, onClose }: { title: string; children: ReactNode; onClose?: () => void }) {
+export default function Modal({ title, children, onClose, wide }: { title: string; children: ReactNode; onClose?: () => void; wide?: boolean }) {
   const dialog = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -43,7 +43,7 @@ export default function Modal({ title, children, onClose }: { title: string; chi
 
   return (
     <div className="modal-back">
-      <div className="modal" role="dialog" aria-modal="true" aria-label={title} tabIndex={-1} ref={dialog} onKeyDown={onKeyDown}>
+      <div className={wide ? 'modal wide' : 'modal'} role="dialog" aria-modal="true" aria-label={title} tabIndex={-1} ref={dialog} onKeyDown={onKeyDown}>
         <h2>{title}</h2>
         {children}
       </div>

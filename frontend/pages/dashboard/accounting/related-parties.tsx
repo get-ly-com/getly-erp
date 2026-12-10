@@ -2,7 +2,7 @@ import { FormEvent, useEffect, useState, KeyboardEvent } from 'react';
 import ErrorNotice from '@/components/ErrorNotice';
 import kit from '@/styles/accounting.module.css';
 import AccountingNav from '@/components/AccountingNav';
-import { PageHead, Facts, rowOpener } from '@/components/AccountingKit';
+import { NameWithAvatar, PageHead, Facts, rowOpener } from '@/components/AccountingKit';
 import Drawer from '@/components/Drawer';
 import Link from 'next/link';
 import AppShell from '@/components/AppShell';
@@ -185,7 +185,7 @@ function RelatedPartiesApp() {
             <tbody>
               {data.parties.map((p) => (
                 <tr key={p.id} {...openable(`Open related party ${p.name}`, () => setOpen(p))}>
-                  <td><strong>{p.name}</strong> <span className="muted">{RELATIONSHIP[p.relationship]}</span>{p.notes && <div className="muted">{p.notes}</div>}</td>
+                  <td><NameWithAvatar name={p.name} /> <span className="muted">{RELATIONSHIP[p.relationship]}</span>{p.notes && <div className="muted">{p.notes}</div>}</td>
                   <td className={`muted ${kit.lo}`}>{[p.customer_name && `Customer: ${p.customer_name}`, p.vendor_name && `Vendor: ${p.vendor_name}`,
                     p.employee_name && `Employee: ${p.employee_name}`].filter(Boolean).map((s) => <div key={s as string}>{s}</div>)}</td>
                   <td className="num">{money(p.sales)}</td>

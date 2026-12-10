@@ -1,6 +1,6 @@
 import { FormEvent, useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
-import { PageHead } from '@/components/AccountingKit';
+import { NameWithAvatar, PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -159,7 +159,7 @@ function ClaimsApp() {
             <tbody>{data.claims.map((c) => (
               <tr key={c.id} className={c.status === 'paid' || c.status === 'rejected' ? 'muted' : ''}>
                 <td><strong>{c.number}</strong> <span className="badge">{STATUS[c.status]}</span><div className="muted small">Policy {c.policy} · {c.description.slice(0, 80)}</div></td>
-                <td>{c.insured}</td>
+                <td><NameWithAvatar name={c.insured} /></td>
                 <td className={k.lo}>{formatDate(c.loss_date)}</td>
                 <td className="num">{c.claimed_amount == null ? '—' : money(c.claimed_amount)}</td>
                 <td className="num">{money(c.reserve)}</td>

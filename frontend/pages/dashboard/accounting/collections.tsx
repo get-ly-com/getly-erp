@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
-import { Amount, PageHead } from '@/components/AccountingKit';
+import { Amount, NameWithAvatar, PageHead } from '@/components/AccountingKit';
 import AccountingNav from '@/components/AccountingNav';
 import AppShell from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -243,7 +243,7 @@ function PromisesTab({ data, onRefresh }: any) {
           const daysUntil = Math.ceil((promiseDate.getTime() - today_date.getTime()) / (1000 * 60 * 60 * 24));
           return (
             <tr key={p.customer_id}>
-              <td>{p.name}</td>
+              <td><NameWithAvatar name={p.name} /></td>
               <td><Amount value={p.promise.amount} currency={data.currency} /></td>
               <td>{formatDate(p.promise.date)}</td>
               <td>{daysUntil}</td>
@@ -329,7 +329,7 @@ function ResultsTab({ data }: any) {
             <tbody>
               {data.payers.map((p: any) => (
                 <tr key={p.id}>
-                  <td>{p.name}</td>
+                  <td><NameWithAvatar name={p.name} /></td>
                   <td>{p.paid}</td>
                   <td>{p.avg_late}</td>
                   <td><Amount value={p.paid_amount} currency={data.currency} /></td>

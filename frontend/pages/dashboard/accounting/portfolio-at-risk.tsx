@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
-import { PageHead } from '@/components/AccountingKit';
+import { NameWithAvatar, PageHead } from '@/components/AccountingKit';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -85,7 +85,7 @@ function ParApp() {
                 <tbody>
                   {rows.map((r) => (
                     <tr key={r.id}>
-                      <td>{r.number}</td><td>{r.borrower}</td>
+                      <td>{r.number}</td><td><NameWithAvatar name={r.borrower} /></td>
                       <td className="num">{r.days > 90 ? <strong>{r.days} · over 90</strong> : r.days}</td>
                       <td className={`num ${k.lo}`}>{money(r.overdue)}</td><td className="num">{money(r.principal_left)}</td>
                     </tr>

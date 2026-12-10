@@ -1,6 +1,6 @@
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import AccountingNav from '@/components/AccountingNav';
-import { DrawerHero, DrawerSection, FilterPills, PageHead, rowOpener } from '@/components/AccountingKit';
+import { DrawerHero, DrawerSection, FilterPills, NameWithAvatar, PageHead, rowOpener } from '@/components/AccountingKit';
 import ErrorNotice from '@/components/ErrorNotice';
 import x from '@/styles/industryScreens.module.css';
 import AppShell from '@/components/AppShell';
@@ -161,7 +161,7 @@ function RecordsApp() {
         <div className="card table-wrap">
           <h2>{rt.balance.label}</h2>
           <table><thead><tr><th>{rt.link === 'item' ? 'Item' : 'Customer'}</th><th className="num">Total</th></tr></thead>
-            <tbody>{balances.map((b) => <tr key={b.customer_id}><td>{b.customer}</td><td className={`num ${x.num}`}><strong>{Number(b.balance).toLocaleString()}</strong></td></tr>)}</tbody></table>
+            <tbody>{balances.map((b) => <tr key={b.customer_id}><td><NameWithAvatar name={b.customer} /></td><td className={`num ${x.num}`}><strong>{Number(b.balance).toLocaleString()}</strong></td></tr>)}</tbody></table>
         </div>
       )}
 
@@ -597,7 +597,7 @@ function TariffPanel({ rt, canEdit, onBilled }: { rt: RecType; canEdit: boolean;
             <caption className="sr-only">Bills to raise</caption>
             <thead><tr><th scope="col">Customer</th><th scope="col" className={`num ${x.lowValue}`}>Readings</th><th scope="col" className="num">Usage</th><th scope="col" className="num">Bill</th></tr></thead>
             <tbody>{preview.customers.map((c: any) => (
-              <tr key={c.customer_id}><td>{c.customer}{Number(c.total) <= 0 && <span className="badge" style={{ marginLeft: 6 }}>No charge</span>}</td>
+              <tr key={c.customer_id}><td><NameWithAvatar name={c.customer} />{Number(c.total) <= 0 && <span className="badge" style={{ marginLeft: 6 }}>No charge</span>}</td>
                 <td className={`num ${x.lowValue}`}>{c.readings}</td><td className="num">{Number(c.usage).toLocaleString()} {tariff.unit}</td><td className="num"><strong>{fmt(c.total)}</strong></td></tr>))}</tbody>
             <tfoot><tr><th scope="row">Total</th><td className={x.lowValue} /><td /><td className="num"><strong>{fmt(total)}</strong></td></tr></tfoot>
           </table></div>

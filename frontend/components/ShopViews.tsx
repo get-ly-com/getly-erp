@@ -52,7 +52,7 @@ export function downloadCsv(filename: string, header: string[], rows: (string | 
   const cell = (v: unknown) => {
     const t = v === null || v === undefined ? '' : String(v);
     // Cells that start like a formula are written as text, so a spreadsheet never runs them
-    const safe = /^[=+\-@\t\r]/.test(t) ? `'${t}` : t;
+    const safe = typeof v === 'string' && /^[=+\-@\t\r]/.test(t) ? `'${t}` : t;
     return /[",\n\r]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
   };
   const csv = [header, ...rows].map((r) => r.map(cell).join(',')).join('\r\n');
