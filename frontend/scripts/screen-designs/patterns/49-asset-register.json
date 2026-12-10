@@ -43,7 +43,7 @@
       "pipe schedule",
       "unit schedule",
       "property schedule"
-    ],
+    ], "weakWords": ["block","list","card","sheet","entry","traveller profile"],
     "fieldHints": [
       "asset tag|serial|id",
       "location|site|system",

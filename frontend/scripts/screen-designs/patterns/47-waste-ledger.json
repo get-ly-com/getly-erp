@@ -35,7 +35,7 @@
       "carcass",
       "specified risk material",
       "fallen stock"
-    ],
+    ], "weakWords": ["sludge removal","digestate removal"],
     "fieldHints": [
       "tonnes|kg|litres|quantity",
       "waste code|ewc",

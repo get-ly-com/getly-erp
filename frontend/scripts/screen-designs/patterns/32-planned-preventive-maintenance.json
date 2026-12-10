@@ -4,7 +4,7 @@
     { "app": "Asana", "mobbin_url": "https://mobbin.com/screens/f0481985-384c-4bb1-af36-14cb2ae868de?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp", "idea": "Timeline by week with a red today line; items left of today that are not done stand out as overdue" },
     { "app": "Calendly", "mobbin_url": "https://mobbin.com/screens/cfd3b9c7-6df5-41e4-a36e-d0c52e3f64e0?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp", "idea": "Previous occurrence shown beside the picker ('Former time') so the next date is chosen relative to the last one" }
   ],
-  "triggers": { "nameWords": ["preventive maintenance","planned preventive maintenance","planned maintenance","ppm","ppm schedule","ppm work orders","servicing","service schedule","maintenance log","maintenance schedule","lift and plant room servicing","equipment servicing"], "fieldHints": ["next due","date done|serviced","checks","defects found","interval|frequency"] },
+  "triggers": { "nameWords": ["preventive maintenance","planned preventive maintenance","planned maintenance","ppm","ppm schedule","ppm work orders","servicing","service schedule","maintenance log","maintenance schedule","lift and plant room servicing","equipment servicing"], "weakWords": ["needle change","filter change"], "fieldHints": ["next due","date done|serviced","checks","defects found","interval|frequency"] },
   "list": { "view": "calendar", "groupBy": "month", "sort": "due" },
   "summary": [ { "label": "Due this week", "calc": "this_week" }, { "label": "Overdue", "calc": "late" }, { "label": "Done this month", "calc": "done_month" }, { "label": "Next due", "calc": "next_up" } ],
   "detail": { "blocks": ["properties_row","checklist","metric_tiles","facts","photos","notes","signatures","history"] },

@@ -38,7 +38,7 @@
       "marketplace order",
       "online order",
       "stock order"
-    ],
+    ], "weakWords": ["pipeline","quote"],
     "fieldHints": [
       "sold|sales|order value|sale value|amount",
       "buyer|customer|outlet|account",

@@ -53,7 +53,7 @@
       "posture assessment",
       "ecg report",
       "eeg report"
-    ],
+    ], "weakWords": ["occupational health"],
     "fieldHints": [
       "score|total",
       "pulse|heart rate|bp|blood pressure|temp|spo2|resp",

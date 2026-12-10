@@ -40,7 +40,7 @@
       "twin model release",
       "detection model release",
       "compensation event"
-    ],
+    ], "weakWords": ["management of change","change","update"],
     "fieldHints": [
       "impact|batches|cost|hours",
       "approv|decision",

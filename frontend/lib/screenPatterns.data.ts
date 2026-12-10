@@ -208,6 +208,9 @@ export const PATTERNS: Pattern[] = [
     "cutover check",
     "condition grading"
    ],
+   "weakWords": [
+    "commissioning"
+   ],
    "fieldHints": [
     "pass|fail",
     "ok|defect",
@@ -473,6 +476,9 @@ export const PATTERNS: Pattern[] = [
     "stone grading",
     "refurbishment grading",
     "moisture and grading"
+   ],
+   "weakWords": [
+    "rejection"
    ],
    "fieldHints": [
     "defect|reject|rework|scrap",
@@ -827,6 +833,9 @@ export const PATTERNS: Pattern[] = [
     "ecg report",
     "eeg report"
    ],
+   "weakWords": [
+    "occupational health"
+   ],
    "fieldHints": [
     "score|total",
     "pulse|heart rate|bp|blood pressure|temp|spo2|resp",
@@ -1017,6 +1026,11 @@ export const PATTERNS: Pattern[] = [
     "cyber event",
     "spills and release",
     "disengagement report"
+   ],
+   "weakWords": [
+    "duty of care tracking",
+    "spill",
+    "alert"
    ],
    "fieldHints": [
     "severity|seriousness",
@@ -1585,6 +1599,12 @@ export const PATTERNS: Pattern[] = [
     "whistleblowing",
     "integrity report"
    ],
+   "weakWords": [
+    "notification",
+    "referral",
+    "escalation",
+    "life event"
+   ],
    "fieldHints": [
     "complainant|raised by",
     "respondent|against",
@@ -1662,6 +1682,10 @@ export const PATTERNS: Pattern[] = [
     "action plan",
     "remediation plan",
     "nonconformity tracker"
+   ],
+   "weakWords": [
+    "finding",
+    "action"
    ],
    "fieldHints": [
     "root cause",
@@ -1756,6 +1780,9 @@ export const PATTERNS: Pattern[] = [
     "end point assessment",
     "plan exercise",
     "belt grading"
+   ],
+   "weakWords": [
+    "report card grade"
    ],
    "fieldHints": [
     "course|module|programme",
@@ -1917,6 +1944,11 @@ export const PATTERNS: Pattern[] = [
     "insurance schedule",
     "hull schedule",
     "security clearance"
+   ],
+   "weakWords": [
+    "vetting record",
+    "expiry alert",
+    "visa processing"
    ],
    "fieldHints": [
     "expir|valid until|renewal",
@@ -2151,6 +2183,10 @@ export const PATTERNS: Pattern[] = [
     "contract renewals",
     "subcontract",
     "maintenance contract"
+   ],
+   "weakWords": [
+    "engagement letter",
+    "fee letter"
    ],
    "fieldHints": [
     "counterparty|party|client|supplier|tenant",
@@ -2405,6 +2441,9 @@ export const PATTERNS: Pattern[] = [
     "connection application",
     "store release"
    ],
+   "weakWords": [
+    "submission"
+   ],
    "fieldHints": [
     "approv|authoris|sign",
     "approver|reviewer|committee",
@@ -2560,6 +2599,11 @@ export const PATTERNS: Pattern[] = [
     "villa maintenance jobs",
     "maintenance"
    ],
+   "weakWords": [
+    "fault",
+    "service record",
+    "service log"
+   ],
    "fieldHints": [
     "equipment|asset|tag",
     "priority",
@@ -2638,6 +2682,10 @@ export const PATTERNS: Pattern[] = [
     "maintenance schedule",
     "lift and plant room servicing",
     "equipment servicing"
+   ],
+   "weakWords": [
+    "needle change",
+    "filter change"
    ],
    "fieldHints": [
     "next due",
@@ -2887,6 +2935,9 @@ export const PATTERNS: Pattern[] = [
     "garage allocation",
     "gate allocation"
    ],
+   "weakWords": [
+    "rental"
+   ],
    "fieldHints": [
     "booked by|guest|client",
     "check-in|arrival|from",
@@ -2960,6 +3011,9 @@ export const PATTERNS: Pattern[] = [
     "client review meetings",
     "surgery",
     "clinic slot"
+   ],
+   "weakWords": [
+    "viewing"
    ],
    "fieldHints": [
     "appointment date|appointment time",
@@ -3037,6 +3091,9 @@ export const PATTERNS: Pattern[] = [
     "timesheet",
     "timesheets",
     "operator handover"
+   ],
+   "weakWords": [
+    "worker availability"
    ],
    "fieldHints": [
     "shift|start|finish",
@@ -3386,6 +3443,15 @@ export const PATTERNS: Pattern[] = [
     "genset run",
     "stock prep"
    ],
+   "weakWords": [
+    "harvest",
+    "run",
+    "line",
+    "filling",
+    "extraction",
+    "cutting",
+    "processing"
+   ],
    "fieldHints": [
     "yield",
     "input|placed|planned|expected",
@@ -3471,6 +3537,34 @@ export const PATTERNS: Pattern[] = [
     "onboarding funnel",
     "carbon stock plot"
    ],
+   "weakWords": [
+    "log",
+    "record",
+    "tracker",
+    "tracking",
+    "count",
+    "use",
+    "usage",
+    "reporting",
+    "discharge",
+    "carbon",
+    "profile",
+    "score",
+    "calculation",
+    "exposure",
+    "task run",
+    "progress",
+    "surveillance",
+    "utilisation",
+    "utilization",
+    "availability",
+    "health",
+    "capacity",
+    "performance",
+    "grade",
+    "quality",
+    "event"
+   ],
    "fieldHints": [
     "reading|level|value|ppm|mg|ph",
     "limit|target",
@@ -3545,6 +3639,9 @@ export const PATTERNS: Pattern[] = [
     "vaccine fridge",
     "probe",
     "walk-in"
+   ],
+   "weakWords": [
+    "cold chain log"
    ],
    "fieldHints": [
     "°c|temp|min c|max c",
@@ -3845,6 +3942,10 @@ export const PATTERNS: Pattern[] = [
     "specified risk material",
     "fallen stock"
    ],
+   "weakWords": [
+    "sludge removal",
+    "digestate removal"
+   ],
    "fieldHints": [
     "tonnes|kg|litres|quantity",
     "waste code|ewc",
@@ -3923,6 +4024,13 @@ export const PATTERNS: Pattern[] = [
     "purchase order",
     "order intake",
     "stock transfer"
+   ],
+   "weakWords": [
+    "movement record",
+    "store issue log",
+    "sds issue log",
+    "ppe issue log",
+    "tag issue log"
    ],
    "fieldHints": [
     "dispatch|delivery|shipped|received",
@@ -4011,6 +4119,14 @@ export const PATTERNS: Pattern[] = [
     "unit schedule",
     "property schedule"
    ],
+   "weakWords": [
+    "block",
+    "list",
+    "card",
+    "sheet",
+    "entry",
+    "traveller profile"
+   ],
    "fieldHints": [
     "asset tag|serial|id",
     "location|site|system",
@@ -4086,6 +4202,24 @@ export const PATTERNS: Pattern[] = [
     "client money",
     "stock return",
     "commission tracker"
+   ],
+   "weakWords": [
+    "fee",
+    "payment",
+    "credit",
+    "loan",
+    "margin call",
+    "capital call",
+    "collateral call",
+    "valuation",
+    "account",
+    "surplus distribution",
+    "prize money distribution",
+    "profit distribution",
+    "billing",
+    "invoice processing",
+    "capital line",
+    "credit line"
    ],
    "fieldHints": [
     "period",
@@ -4266,6 +4400,11 @@ export const PATTERNS: Pattern[] = [
     "detection model release",
     "compensation event"
    ],
+   "weakWords": [
+    "management of change",
+    "change",
+    "update"
+   ],
    "fieldHints": [
     "impact|batches|cost|hours",
     "approv|decision",
@@ -4418,6 +4557,10 @@ export const PATTERNS: Pattern[] = [
     "online order",
     "stock order"
    ],
+   "weakWords": [
+    "pipeline",
+    "quote"
+   ],
    "fieldHints": [
     "sold|sales|order value|sale value|amount",
     "buyer|customer|outlet|account",
@@ -4502,6 +4645,9 @@ export const PATTERNS: Pattern[] = [
     "expert report",
     "stakeholder report",
     "board report"
+   ],
+   "weakWords": [
+    "founder update"
    ],
    "fieldHints": [
     "due|deadline|period end",
@@ -4600,6 +4746,10 @@ export const PATTERNS: Pattern[] = [
     "moulding trial",
     "performance trial",
     "architecture trial"
+   ],
+   "weakWords": [
+    "result",
+    "trait development line"
    ],
    "fieldHints": [
     "passed|failed|result|pass",
@@ -4752,6 +4902,10 @@ export const PATTERNS: Pattern[] = [
     "credential review",
     "app governance review",
     "privacy and permission review"
+   ],
+   "weakWords": [
+    "privileged access",
+    "data access"
    ],
    "fieldHints": [
     "system|account|role|app|firewall|schema",

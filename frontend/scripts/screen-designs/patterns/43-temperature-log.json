@@ -33,7 +33,7 @@
       "vaccine fridge",
       "probe",
       "walk-in"
-    ],
+    ], "weakWords": ["cold chain log"],
     "fieldHints": [
       "°c|temp|min c|max c",
       "humidity|rh",

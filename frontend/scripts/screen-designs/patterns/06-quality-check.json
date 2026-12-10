@@ -46,7 +46,7 @@
       "stone grading",
       "refurbishment grading",
       "moisture and grading"
-    ],
+    ], "weakWords": ["rejection"],
     "fieldHints": [
       "defect|reject|rework|scrap",
       "qty (checked|inspected|sampled)",

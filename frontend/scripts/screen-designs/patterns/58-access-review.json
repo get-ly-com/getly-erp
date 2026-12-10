@@ -30,7 +30,7 @@
       "credential review",
       "app governance review",
       "privacy and permission review"
-    ],
+    ], "weakWords": ["privileged access","data access"],
     "fieldHints": [
       "system|account|role|app|firewall|schema",
       "reviewed|review date",

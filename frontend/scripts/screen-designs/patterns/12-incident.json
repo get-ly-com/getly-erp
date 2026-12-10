@@ -71,7 +71,7 @@
       "cyber event",
       "spills and release",
       "disengagement report"
-    ],
+    ], "weakWords": ["duty of care tracking","spill","alert"],
     "fieldHints": [
       "severity|seriousness",
       "injur",

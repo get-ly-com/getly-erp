@@ -39,7 +39,7 @@
       "action plan",
       "remediation plan",
       "nonconformity tracker"
-    ],
+    ], "weakWords": ["finding","action"],
     "fieldHints": [
       "root cause",
       "corrective|preventive",

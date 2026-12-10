@@ -39,7 +39,7 @@
       "carbon stock",
       "onboarding funnel",
       "carbon stock plot"
-    ],
+    ], "weakWords": ["log","record","tracker","tracking","count","use","usage","reporting","discharge","carbon","profile","score","calculation","exposure","task run","progress","surveillance","utilisation","utilization","availability","health","capacity","performance","grade","quality","event"],
     "fieldHints": [
       "reading|level|value|ppm|mg|ph",
       "limit|target",

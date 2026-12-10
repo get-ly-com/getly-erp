@@ -38,6 +38,7 @@ const specs = files.map((f) => {
   if (!V.style.includes(j.form?.style)) bad(`form ${j.form?.style}`);
   if ((j.references || []).length < 2) bad('fewer than 2 references');
   for (const r of j.references || []) if (!/^https:\/\/mobbin\.com\/screens\/[0-9a-f-]{36}/.test(r.mobbin_url || '')) bad(`reference url ${r.mobbin_url}`);
+  if (j.triggers?.weakWords && !Array.isArray(j.triggers.weakWords)) bad('weakWords must be a list');
   for (const h of j.triggers?.fieldHints || []) { try { new RegExp(h, 'i'); } catch { bad(`hint regex ${h}`); } }
   const { references, ...rest } = j; // references stay in the specs + report, not in the app bundle
   return { spec: rest, references };
@@ -55,7 +56,7 @@ const data = JSON.parse(readFileSync(join(here, '../public/data/industry-screens
 const errors = [], soft = [];
 const pick = {}; // one screen per pattern whose view does not fall back (for visual checks)
 const byPat = {}, byView = {}, samples = {};
-let screens = 0, fields = 0, sectioned = 0, segmented = 0, toggles = 0, viaName = 0;
+let screens = 0, fields = 0, sectioned = 0, segmented = 0, toggles = 0, viaName = 0, viaEnding = 0;
 for (const [trade, list] of Object.entries(data)) {
   for (const s of list) {
     screens++; fields += s.fields.length;
@@ -69,6 +70,7 @@ for (const [trade, list] of Object.entries(data)) {
     const nrm = (x) => ' ' + x.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(' ').map(sing).join(' ') + ' ';
     const nm = nrm(s.name);
     if (P.triggers.nameWords.some((w) => nm.includes(nrm(w)))) viaName++;
+    else if ((P.triggers.weakWords || []).some((w) => nm.endsWith(nrm(w)))) { viaName++; viaEnding++; }
     if ((samples[P.slug] ||= []).length < 4) samples[P.slug].push(`${s.name} (${trade.split('.').pop()})`);
     const placed = d.sections.flatMap((x) => x.fields.map((f) => f.key));
     if (placed.length !== s.fields.length || new Set(placed).size !== placed.length || placed.some((k) => !keys.has(k))) errors.push(`${where}: form does not place every field once`);
@@ -98,7 +100,7 @@ const report = [
   '',
   `- Screens designed: **${screens.toLocaleString()}** across ${Object.keys(data).length.toLocaleString()} trades (${fields.toLocaleString()} fields)`,
   `- Patterns: **${specs.length}**, from ${refs.length} studied Mobbin screens across ${apps.length} apps: ${apps.join(', ')}`,
-  `- Matched by screen name: ${viaName.toLocaleString()} (${pct(viaName)}); rest by field shape`,
+  `- Matched by screen name: ${viaName.toLocaleString()} (${pct(viaName)}), of which ${viaEnding.toLocaleString()} by a generic ending only; rest by field shape`,
   `- Broken designs: **${errors.length}**; views falling back for missing data: ${soft.length}`,
   `- Sectioned forms: ${sectioned.toLocaleString()}; segmented choices: ${segmented.toLocaleString()}; switches: ${toggles.toLocaleString()}`,
   '',

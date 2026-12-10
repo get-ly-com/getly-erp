@@ -11,7 +11,7 @@ export type Calc = 'open' | 'late' | 'failed' | 'done_month' | 'pass_rate' | 'in
 export type Block = 'properties_row' | 'metric_tiles' | 'checklist' | 'stepper' | 'term_bar' | 'expiry_ring' | 'matrix_cell' | 'timeline' | 'facts' | 'notes' | 'photos' | 'signatures' | 'history';
 export type Pattern = {
   id: number; slug: string; name: string;
-  triggers: { nameWords: string[]; fieldHints: string[] };
+  triggers: { nameWords: string[]; fieldHints: string[]; weakWords?: string[] };
   list: { view: PView; groupBy: string; sort: string };
   summary: { label: string; calc: Calc }[];
   detail: { blocks: Block[] };
@@ -50,6 +50,11 @@ export function patternFor(s: DScreen): Pattern {
     if (score > bestScore) { best = p; bestScore = score; }
   }
   if (best) return best;
+  // Weak words are generic endings ("log", "fees"): they decide only when no specific phrase matched,
+  // so "Incident and emergency log" stays an incident while "Chiller plant log" becomes a reading log.
+  let weak: Pattern | null = null, weakLen = 0;
+  for (const p of PATTERNS) for (const w of p.triggers.weakWords || []) { const n = norm(w); if (name.endsWith(n) && n.length > weakLen) { weak = p; weakLen = n.length; } }
+  if (weak) return weak;
   const slug = FALLBACK[archetypeOf(s)];
   return PATTERNS.find((p) => p.slug === slug) || PATTERNS[0];
 }
