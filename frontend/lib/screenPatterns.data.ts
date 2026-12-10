@@ -206,7 +206,9 @@ export const PATTERNS: Pattern[] = [
     "product safety screening",
     "biosecurity screening",
     "cutover check",
-    "condition grading"
+    "condition grading",
+    "thorough examination",
+    "loler examination"
    ],
    "weakWords": [
     "commissioning",

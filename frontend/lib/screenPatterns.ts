@@ -74,6 +74,10 @@ export function fullDesign(s: DScreen): FullDesign {
     if (old && d.columns.includes(old) && !d.columns.includes(hinted.key)) d.columns = d.columns.map((k) => (k === old ? hinted.key : k));
     else if (!d.columns.includes(hinted.key)) d.columns = [...d.columns.slice(0, 3), hinted.key];
   }
+  // A Low..Very high scale picked up as the outcome ("Risk before controls") is a severity, not a pass/fail result.
+  const sevScale = /^(very low|low|minor|negligible|moderate|medium|significant|high|very high|major|severe|critical|extreme|catastrophic)$/i;
+  const rf = d.resultKey ? s.fields.find((f) => f.key === d.resultKey) : undefined;
+  if (!d.severityKey && rf?.options?.length && rf.options.every((o) => sevScale.test(o))) { d.severityKey = rf.key; d.resultKey = null; }
   // No severity field by name: a select whose options run Low..High is the severity.
   if (!d.severityKey) d.severityKey = s.fields.find((f) => f.type === 'select' && f.key !== d.resultKey && (f.options || []).some((o) => /^(high|very high|critical|major|severe|extreme)$/i.test(o)) && (f.options || []).some((o) => /^(low|minor|negligible|very low)$/i.test(o)))?.key ?? null;
   if (d.severityKey && !d.chipKeys.includes(d.severityKey)) d.chipKeys = [d.severityKey, ...d.chipKeys].slice(0, 3);
@@ -136,6 +140,33 @@ export function stageOf(r: Rec, stages: string[]): { index: number; failed: bool
 export type SumOut = { label: string; value: string; sub?: string; tone?: 'good' | 'warn' | 'bad' };
 const fmt = (n: number) => (Math.abs(n) >= 1000 ? Math.round(n).toLocaleString() : Number(n.toFixed(2)).toLocaleString());
 
+// A tile whose data the screen does not record (a severity count with no severity field) would sit
+// there saying "no severity field": swap it for a count every screen can show, without repeating one.
+const SPARE: { label: string; calc: Calc }[] = [
+  { label: 'Open', calc: 'open' }, { label: 'Overdue', calc: 'late' }, { label: 'Closed this month', calc: 'done_month' },
+  { label: 'Due this week', calc: 'this_week' }, { label: 'Records', calc: 'total_records' },
+];
+const usable = (c: Calc, d: FullDesign) =>
+  c === 'by_severity_high' ? !!d.severityKey
+    : c === 'pass_rate' || c === 'failed' ? !!d.resultKey
+      : c === 'in_range_rate' ? !!d.metricKey && !!(d.minKey || d.maxKey)
+        : c === 'avg_metric' || c === 'sum_metric' || c === 'latest_metric' ? !!d.metricKey
+          : true;
+// Adding up a rate, percentage or temperature means nothing (yield per hectare): those are averaged.
+const rateLike = (label: string) => /(%|\/|per |rate|ratio|yield|score|temp|°|ph\b|level|grade)/i.test(label);
+export function summaryFor(d: FullDesign, metricLabel = ''): { label: string; calc: Calc }[] {
+  const want = d.pattern.summary.map((s) => (s.calc === 'sum_metric' && rateLike(metricLabel) ? { label: s.label, calc: 'avg_metric' as Calc } : s));
+  // Unusable tiles, and a second tile with the same sum (two averages), give way to a spare count.
+  const ok = want.map((s, i) => usable(s.calc, d) && want.findIndex((x) => x.calc === s.calc) === i);
+  const spare = SPARE.filter((x) => !want.some((k, i) => ok[i] && (k.calc === x.calc || (x.calc === 'late' && k.calc === 'sla_breached'))));
+  return want.map((s, i) => (ok[i] ? s : spare.shift() || s));
+}
+// Keep the layout's tile name ("Average yield") only when it shares a word with the screen's number
+// ("Yield (t/ha)"); otherwise name the real field ("Total alarms on shift", not "Hours logged").
+const GENERIC = new Set(['average', 'latest', 'total', 'this', 'month', 'period', 'logged', 'used']);
+const stems = (x: string) => x.toLowerCase().split(/[^a-z]+/).filter((w) => w.length >= 4 && !GENERIC.has(w)).map((w) => w.slice(0, 5));
+const sameMeasure = (tile: string, field: string) => { const f = new Set(stems(field)); return stems(tile).some((w) => f.has(w)); };
+
 export function summarise(rows: Rec[], d: FullDesign, metricLabel: string): SumOut[] {
   const t = today();
   const month = t.slice(0, 7);
@@ -144,7 +175,13 @@ export function summarise(rows: Rec[], d: FullDesign, metricLabel: string): SumO
   const nums = rows.map(metric).filter((n) => isFinite(n));
   const exp = (r: Rec) => daysUntil(d.archetype === 'agreement' ? (d.endKey && r.data?.[d.endKey]) : (d.dateKey && r.data?.[d.dateKey]));
   const out: SumOut[] = [];
-  for (const s of d.pattern.summary) {
+  // The layout names its measure ("Average rating"); when the screen's number is something else
+  // (hours of training), name the real field instead of claiming it is a rating.
+  const ml = metricLabel && !/^[A-Z0-9]{2,}/.test(metricLabel) ? metricLabel.charAt(0).toLowerCase() + metricLabel.slice(1) : metricLabel;
+  const keep = (s: { label: string }) => !metricLabel || sameMeasure(s.label, metricLabel);
+  const named = (s: { label: string; calc: Calc }) => (keep(s) ? s.label : `${s.calc === 'avg_metric' ? 'Average' : s.calc === 'sum_metric' ? 'Total' : 'Latest'} ${ml}`);
+  const sub = (s: { label: string }) => (keep(s) ? metricLabel : undefined);
+  for (const s of summaryFor(d, metricLabel)) {
     let v: SumOut | null = null;
     switch (s.calc) {
       case 'open': { const n = rows.filter((r) => r.status === 'open').length; v = { label: s.label, value: String(n) }; break; }
@@ -155,9 +192,9 @@ export function summarise(rows: Rec[], d: FullDesign, metricLabel: string): SumO
         v = { label: s.label, value: p == null ? '—' : `${p}%`, sub: `${judged.length} judged`, tone: p == null ? undefined : p >= 90 ? 'good' : p >= 70 ? 'warn' : 'bad' }; break; }
       case 'in_range_rate': { const j = rows.map((r) => inRange(r, d)).filter((x) => x !== null); const p = j.length ? Math.round((j.filter(Boolean).length / j.length) * 100) : null;
         v = { label: s.label, value: p == null ? '—' : `${p}%`, sub: p == null ? 'no limits set' : `${j.length} readings`, tone: p == null ? undefined : p >= 95 ? 'good' : p >= 80 ? 'warn' : 'bad' }; break; }
-      case 'avg_metric': v = { label: s.label, value: nums.length ? fmt(nums.reduce((a, b) => a + b, 0) / nums.length) : '—', sub: metricLabel }; break;
-      case 'sum_metric': v = { label: s.label, value: nums.length ? fmt(nums.reduce((a, b) => a + b, 0)) : '—', sub: metricLabel }; break;
-      case 'latest_metric': { const r = [...rows].sort((a, b) => dateOf(b, d).localeCompare(dateOf(a, d))).find((x) => isFinite(metric(x))); v = { label: s.label, value: r ? fmt(metric(r)) : '—', sub: metricLabel }; break; }
+      case 'avg_metric': v = { label: named(s), value: nums.length ? fmt(nums.reduce((a, b) => a + b, 0) / nums.length) : '—', sub: sub(s) }; break;
+      case 'sum_metric': v = { label: named(s), value: nums.length ? fmt(nums.reduce((a, b) => a + b, 0)) : '—', sub: sub(s) }; break;
+      case 'latest_metric': { const r = [...rows].sort((a, b) => dateOf(b, d).localeCompare(dateOf(a, d))).find((x) => isFinite(metric(x))); v = { label: named(s), value: r ? fmt(metric(r)) : '—', sub: sub(s) }; break; }
       case 'expiring_30': case 'ending_30': { const n = rows.filter((r) => { const x = exp(r); return x != null && x >= 0 && x <= 30; }).length; v = { label: s.label, value: String(n), tone: n ? 'warn' : undefined, sub: 'next 30 days' }; break; }
       case 'expired': { const n = rows.filter((r) => { const x = exp(r); return x != null && x < 0; }).length; v = { label: s.label, value: String(n), tone: n ? 'bad' : 'good' }; break; }
       case 'valid': case 'active_now': { const n = rows.filter((r) => { const x = exp(r); return r.status !== 'cancelled' && r.status !== 'failed' && (x == null ? r.status === 'done' || r.status === 'open' : x >= 0); }).length; v = { label: s.label, value: String(n) }; break; }

@@ -82,7 +82,7 @@ function groupKey(r: Rec, d: FullDesign, rt: Rt, by: string): string {
   if (by === 'week') { const x = new Date(day + 'T00:00:00'); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return `Week of ${x.toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}`; }
   if (by === 'month') return new Date(day + 'T00:00:00').toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
   if (by === 'status') return isLate(r) ? 'Past due' : STATUS[r.status];
-  if (by === 'severity') return d.severityKey ? String(r.data?.[d.severityKey] || 'Not rated') : 'All';
+  if (by === 'severity') return d.severityKey ? String(r.data?.[d.severityKey] || 'Not rated') : '';
   if (by === 'result') return d.resultKey ? String(r.data?.[d.resultKey] || 'No result') : (STATUS[r.status]);
   if (by === 'party') return String((d.partyKey && r.data?.[d.partyKey]) || r.customer || r.item || 'Unassigned');
   if (by === 'title') return String(headline(rt, d, r));
@@ -92,7 +92,10 @@ function groups(rows: Rec[], d: FullDesign, rt: Rt, by = d.pattern.list.groupBy)
   if (!by || by === 'none') return [['', rows]];
   const m = new Map<string, Rec[]>();
   for (const r of rows) { const k = groupKey(r, d, rt, by); if (!m.has(k)) m.set(k, []); m.get(k)!.push(r); }
-  return Array.from(m.entries());
+  const out = Array.from(m.entries());
+  // Status groups lead with what needs doing: overdue, open, then finished, then cancelled.
+  if (by === 'status') { const rank = (k: string) => { const i = ['Past due', STATUS.open, STATUS.done].indexOf(k); return i < 0 ? 9 : i; }; out.sort((a, b) => rank(a[0]) - rank(b[0])); }
+  return out;
 }
 const dayLabel = (k: string) => {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(k)) return k;
@@ -279,9 +282,11 @@ function BoardView({ rows, rt, d, onOpen }: VP) {
   const failed: Rec[] = [];
   for (const r of rows) { const s = stageOf(r, stages); if (s.failed) failed.push(r); else lanes[s.index].list.push(r); }
   if (failed.length) lanes.push({ name: 'Failed or cancelled', list: failed });
+  // Records only move open -> done, so a middle stage with no cards is a dead column: keep the first and last.
+  const shown = lanes.filter((l, i) => l.list.length || i === 0 || i === stages.length - 1);
   return (
     <div className={p.board}>
-      {lanes.map((l) => (
+      {shown.map((l) => (
         <section key={l.name} className={p.lane} aria-label={l.name}>
           <div className={p.laneHead}><span>{l.name}</span><span>{l.list.length}</span></div>
           {l.list.length === 0 ? <div className={p.laneEmpty}>Nothing here</div> : l.list.slice(0, 60).map((r) => (
@@ -404,6 +409,7 @@ export function Matrix({ rows, rt, d, onPick, mark }: { rows: Rec[]; rt: Rt; d: 
   );
 }
 // One-scale risk screens: each hazard (row) against its rating (columns, low to high), counts per cell.
+const CELL = { aspectRatio: 'auto', minHeight: 30 } as const;
 const ratingZone = (i: number, n: number) => (n <= 1 ? 2 : i / (n - 1) >= 0.67 ? 3 : i / (n - 1) >= 0.34 ? 2 : 1);
 function HazardGrid({ rows, rt, d, pick, onPick }: { rows: Rec[]; rt: Rt; d: FullDesign; pick: [string, string] | null; onPick: (h: string, r: string) => void }) {
   const hf = fieldOf(rt, d.hazardKey), rf = fieldOf(rt, d.ratingKey);
@@ -420,8 +426,8 @@ function HazardGrid({ rows, rt, d, pick, onPick }: { rows: Rec[]; rt: Rt; d: Ful
           ...levels.map((l, i) => {
             const n = counts.get(`${h}\u0000${l}`) || 0;
             const on = pick && pick[0] === h && pick[1] === l;
-            return n ? <button key={`${h}-${l}`} type="button" className={p.mcell} data-z={ratingZone(i, levels.length)} data-on={on ? 'true' : undefined} aria-label={`${n} ${h} rated ${l}`} onClick={() => onPick(h, l)}>{n}</button>
-              : <span key={`${h}-${l}`} className={p.mcell} data-z={ratingZone(i, levels.length)} role="gridcell" aria-label={`${h} rated ${l}: none`} />;
+            return n ? <button key={`${h}-${l}`} type="button" className={p.mcell} style={CELL} data-z={ratingZone(i, levels.length)} data-on={on ? 'true' : undefined} aria-label={`${n} ${h} rated ${l}`} onClick={() => onPick(h, l)}>{n}</button>
+              : <span key={`${h}-${l}`} className={p.mcell} style={CELL} data-z={ratingZone(i, levels.length)} role="gridcell" aria-label={`${h} rated ${l}: none`} />;
           })])}
       </div>
       <div className={p.line2} style={{ justifyContent: 'space-between' }}><span>{hf?.label || 'Hazard'}</span><span>{rf?.label || 'Rating'} →</span></div>

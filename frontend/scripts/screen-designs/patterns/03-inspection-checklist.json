@@ -49,7 +49,9 @@
       "biosecurity screening",
       "cutover check",
       
-      "condition grading"
+      "condition grading",
+      "thorough examination",
+      "loler examination"
     ], "weakWords": ["commissioning","round"],
     "fieldHints": [
       "pass|fail",
