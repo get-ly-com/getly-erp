@@ -87,7 +87,7 @@ test('two actions', () => {
 });
 test('plain English read-back', () => {
   const r = parseDescription('When an invoice is created and the amount is over 10,000, tell the owner');
-  assert.equal(r.plain, 'When an invoice is created, and only if amount is more than 10000, notify every owner in Get-ly (“An invoice is created”).');
+  assert.equal(r.plain, 'When an invoice is created, and only if amount is more than 10000, notify every owner in ErpJoy (“An invoice is created”).');
 });
 
 // ---- must fail (not understood, never guessed) ----
