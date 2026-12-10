@@ -1,7 +1,17 @@
 { "id": 22, "slug": "competence-matrix", "name": "Competence / skills matrix",
   "references": [
     { "app": "incident.io", "mobbin_url": "https://mobbin.com/screens/790a7e42-46d7-4614-86a7-c5e5184804f1?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp", "idea": "Team members table with tick / cross columns per capability (On-call, Response) so gaps show at a glance" },
-    { "app": "Attio", "mobbin_url": "https://mobbin.com/screens/875fe7d7-a2e0-4521-bfc8-78a654b163d9?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp", "idea": "Each person row carries a colour-dotted level (Very strong, Good, Weak) that sorts and scans like a heat column" }
+    { "app": "Attio", "mobbin_url": "https://mobbin.com/screens/875fe7d7-a2e0-4521-bfc8-78a654b163d9?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp", "idea": "Each person row carries a colour-dotted level (Very strong, Good, Weak) that sorts and scans like a heat column" },
+ {
+  "app": "Notion",
+  "mobbin_url": "https://mobbin.com/screens/0bd76f5f-9281-4d76-933e-cafe385ef965?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "idea": "Gallery of person cards, each with date, eligibility line and role and status chips, so gaps stand out at a glance"
+ },
+ {
+  "app": "Aboard",
+  "mobbin_url": "https://mobbin.com/screens/9a96c03d-c1ca-44b6-830d-e27446658f34?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "idea": "Person profile with a Skills card listing each skill and a star level, next to tasks and forms"
+ }
   ],
   "triggers": { "nameWords": ["competence","competency","competency matrix","skills matrix","skills","authorisation","authorization","operator training","qualified operators","sign-off matrix"], "fieldHints": ["skill|competen|task|machine|equipment", "level|grade|authorised|signed off", "assessor|supervisor"] },
   "list": { "view": "cards", "groupBy": "party", "sort": "expiry" },

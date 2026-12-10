@@ -209,7 +209,8 @@ export const PATTERNS: Pattern[] = [
     "condition grading"
    ],
    "weakWords": [
-    "commissioning"
+    "commissioning",
+    "round"
    ],
    "fieldHints": [
     "pass|fail",
@@ -734,6 +735,9 @@ export const PATTERNS: Pattern[] = [
     "stock data",
     "obligations tracker"
    ],
+   "weakWords": [
+    "counterfeit parts prevention"
+   ],
    "fieldHints": [
     "compliant|non.?compliant",
     "due|deadline|filed|submitted",
@@ -1030,7 +1034,8 @@ export const PATTERNS: Pattern[] = [
    "weakWords": [
     "duty of care tracking",
     "spill",
-    "alert"
+    "alert",
+    "detection"
    ],
    "fieldHints": [
     "severity|seriousness",
@@ -1213,6 +1218,10 @@ export const PATTERNS: Pattern[] = [
     "planning request",
     "bug tracker",
     "issue tracker"
+   ],
+   "weakWords": [
+    "support",
+    "call"
    ],
    "fieldHints": [
     "priority",
@@ -1603,7 +1612,12 @@ export const PATTERNS: Pattern[] = [
     "notification",
     "referral",
     "escalation",
-    "life event"
+    "life event",
+    "bereavement support",
+    "user report",
+    "case safety report",
+    "bug bounty report",
+    "fake review report"
    ],
    "fieldHints": [
     "complainant|raised by",
@@ -2186,7 +2200,8 @@ export const PATTERNS: Pattern[] = [
    ],
    "weakWords": [
     "engagement letter",
-    "fee letter"
+    "fee letter",
+    "engagement"
    ],
    "fieldHints": [
     "counterparty|party|client|supplier|tenant",
@@ -2276,6 +2291,15 @@ export const PATTERNS: Pattern[] = [
     "photo release",
     "media release",
     "extras release"
+   ],
+   "weakWords": [
+    "disclosure",
+    "data use permission",
+    "data sharing permission",
+    "publication permission",
+    "outing permission",
+    "release permission",
+    "rights and permission"
    ],
    "fieldHints": [
     "consent|agreed|opt",
@@ -2442,7 +2466,8 @@ export const PATTERNS: Pattern[] = [
     "store release"
    ],
    "weakWords": [
-    "submission"
+    "submission",
+    "deliverable"
    ],
    "fieldHints": [
     "approv|authoris|sign",
@@ -2936,7 +2961,9 @@ export const PATTERNS: Pattern[] = [
     "gate allocation"
    ],
    "weakWords": [
-    "rental"
+    "rental",
+    "hire",
+    "crew call"
    ],
    "fieldHints": [
     "booked by|guest|client",
@@ -3450,7 +3477,10 @@ export const PATTERNS: Pattern[] = [
     "filling",
     "extraction",
     "cutting",
-    "processing"
+    "processing",
+    "packing",
+    "fabrication",
+    "preparation"
    ],
    "fieldHints": [
     "yield",
@@ -3563,7 +3593,18 @@ export const PATTERNS: Pattern[] = [
     "performance",
     "grade",
     "quality",
-    "event"
+    "event",
+    "daily drilling report",
+    "daily report",
+    "storage",
+    "hour",
+    "measurement",
+    "life support",
+    "ullage report",
+    "interference report",
+    "traffic report",
+    "scouting report",
+    "crop stage report"
    ],
    "fieldHints": [
     "reading|level|value|ppm|mg|ph",
@@ -4030,7 +4071,8 @@ export const PATTERNS: Pattern[] = [
     "store issue log",
     "sds issue log",
     "ppe issue log",
-    "tag issue log"
+    "tag issue log",
+    "manifest"
    ],
    "fieldHints": [
     "dispatch|delivery|shipped|received",
@@ -4219,7 +4261,11 @@ export const PATTERNS: Pattern[] = [
     "billing",
     "invoice processing",
     "capital line",
-    "credit line"
+    "credit line",
+    "cost allocation",
+    "services allocation",
+    "payout",
+    "funding round"
    ],
    "fieldHints": [
     "period",
@@ -4321,6 +4367,9 @@ export const PATTERNS: Pattern[] = [
     "foi",
     "eir request",
     "third party request"
+   ],
+   "weakWords": [
+    "notice"
    ],
    "fieldHints": [
     "respond by|deadline|due",
@@ -4647,7 +4696,15 @@ export const PATTERNS: Pattern[] = [
     "board report"
    ],
    "weakWords": [
-    "founder update"
+    "founder update",
+    "monthly report",
+    "cost report",
+    "valuation report",
+    "recommendation report",
+    "optimisation report",
+    "covenant report",
+    "energy report",
+    "coverage report"
    ],
    "fieldHints": [
     "due|deadline|period end",
@@ -4749,7 +4806,16 @@ export const PATTERNS: Pattern[] = [
    ],
    "weakWords": [
     "result",
-    "trait development line"
+    "trait development line",
+    "bioequivalence study",
+    "stability study",
+    "time and motion study",
+    "time study",
+    "density study",
+    "doppler study",
+    "arc flash study",
+    "protection study",
+    "diary study"
    ],
    "fieldHints": [
     "passed|failed|result|pass",

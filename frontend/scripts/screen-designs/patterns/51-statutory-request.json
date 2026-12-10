@@ -63,7 +63,7 @@
       "foi",
       "eir request",
       "third party request"
-    ],
+    ], "weakWords": ["notice"],
     "fieldHints": [
       "respond by|deadline|due",
       "days to close|days to complete",

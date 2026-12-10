@@ -63,7 +63,7 @@
       "capture unit run",
       "genset run",
       "stock prep"
-    ], "weakWords": ["harvest","run","line","filling","extraction","cutting","processing"],
+    ], "weakWords": ["harvest","run","line","filling","extraction","cutting","processing","packing","fabrication","preparation"],
     "fieldHints": [
       "yield",
       "input|placed|planned|expected",

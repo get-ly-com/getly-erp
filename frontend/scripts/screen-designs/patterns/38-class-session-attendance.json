@@ -1,7 +1,17 @@
 { "id": 38, "slug": "class-session-attendance", "name": "Class / session attendance",
   "references": [
     { "app": "Airtable", "mobbin_url": "https://mobbin.com/screens/fcb71c04-9de8-47d6-9d57-ea82310f3dc2?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp", "idea": "Dense grid, one row per person, fixed name column and coloured status chips per column with an average shown in the footer" },
-    { "app": "Square", "mobbin_url": "https://mobbin.com/screens/784bbf80-5fb1-4250-af8f-5e15f49745c3?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp", "idea": "People by day columns where a filled green cell marks present or available and empty cells read as absent at a glance" }
+    { "app": "Square", "mobbin_url": "https://mobbin.com/screens/784bbf80-5fb1-4250-af8f-5e15f49745c3?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp", "idea": "People by day columns where a filled green cell marks present or available and empty cells read as absent at a glance" },
+ {
+  "app": "Wix",
+  "mobbin_url": "https://mobbin.com/screens/737d5f98-3dfd-47b8-a13a-7e3dd2a64632?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "idea": "Class schedule laid out by day columns, each session a block with time, name, staff and spots left; days without classes say so"
+ },
+ {
+  "app": "Fresha",
+  "mobbin_url": "https://mobbin.com/screens/65a2a8d4-8afa-45f6-aaef-f75eb770600a?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "idea": "Day-by-hour calendar with sessions as coloured blocks showing time, who and the service, plus a staff filter"
+ }
   ],
   "triggers": { "nameWords": ["class attendance","attendance","attendance register","contractor attendance","training sessions","training session","lesson","lessons","course registration","religious classes","phototherapy sessions","toolbox talks","briefings","check-ins"], "fieldHints": ["attended|present|absent","attendees|participants|pupils|students","session|class|lesson","trainer|teacher|instructor","duration|hours"] },
   "list": { "view": "calendar", "groupBy": "none", "sort": "newest" },

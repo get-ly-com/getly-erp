@@ -62,7 +62,7 @@
       "planning request",
       "bug tracker",
       "issue tracker"
-    ],
+    ], "weakWords": ["support","call"],
     "fieldHints": [
       "priority",
       "assign(ed|ee)|technician",

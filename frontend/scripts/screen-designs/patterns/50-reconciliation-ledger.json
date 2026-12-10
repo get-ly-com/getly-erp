@@ -36,7 +36,7 @@
       "client money",
       "stock return",
       "commission tracker"
-    ], "weakWords": ["fee","payment","credit","loan","margin call","capital call","collateral call","valuation","account","surplus distribution","prize money distribution","profit distribution","billing","invoice processing","capital line","credit line"],
+    ], "weakWords": ["fee","payment","credit","loan","margin call","capital call","collateral call","valuation","account","surplus distribution","prize money distribution","profit distribution","billing","invoice processing","capital line","credit line","cost allocation","services allocation","payout","funding round"],
     "fieldHints": [
       "period",
       "expected|book|system",

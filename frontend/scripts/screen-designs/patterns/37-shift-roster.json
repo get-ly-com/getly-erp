@@ -1,7 +1,17 @@
 { "id": 37, "slug": "shift-roster", "name": "Shift / roster",
   "references": [
     { "app": "Square", "mobbin_url": "https://mobbin.com/screens/e4629006-2c2f-4d76-8831-14670eccf307?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp", "idea": "Team member rows by day columns, each shift a coloured block with role and hours; an Open shifts row on top and hours and cost totals per person and per day" },
-    { "app": "incident.io", "mobbin_url": "https://mobbin.com/screens/1c34a494-6e07-4906-828f-b98d1f345142?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp", "idea": "On-call schedule strip with a red now marker, plus a side rail for who is on call next and cover requests" }
+    { "app": "incident.io", "mobbin_url": "https://mobbin.com/screens/1c34a494-6e07-4906-828f-b98d1f345142?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp", "idea": "On-call schedule strip with a red now marker, plus a side rail for who is on call next and cover requests" },
+ {
+  "app": "7shifts",
+  "mobbin_url": "https://mobbin.com/screens/97fbae08-4b1f-4d68-b750-347cdd2b0eb6?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "idea": "Month calendar with each day's shifts stacked as name and hours chips, location and department filters above, Today button to jump back"
+ },
+ {
+  "app": "Deputy",
+  "mobbin_url": "https://mobbin.com/screens/32524699-457e-49ea-8438-629a36bd1055?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "idea": "Week grid grouped by area with shift blocks per person, open shifts row and a legend for published, open and warning shifts"
+ }
   ],
   "triggers": { "nameWords": ["shift","shift handover","control room shift handover","rig shift report","plant shift report","roster","duty roster","driver duty roster","crew readiness roster","on-call rota","rota","timesheet","timesheets","operator handover"], "weakWords": ["worker availability"], "fieldHints": ["shift|start|finish","handed over|handover","on duty|controller|operator","hours","fatigue|rest"] },
   "list": { "view": "calendar", "groupBy": "none", "sort": "newest" },

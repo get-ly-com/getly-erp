@@ -50,7 +50,7 @@
       "cutover check",
       
       "condition grading"
-    ], "weakWords": ["commissioning"],
+    ], "weakWords": ["commissioning","round"],
     "fieldHints": [
       "pass|fail",
       "ok|defect",

@@ -51,7 +51,7 @@
       "regulator return",
       "stock data",
       "obligations tracker"
-    ],
+    ], "weakWords": ["counterfeit parts prevention"],
     "fieldHints": [
       "compliant|non.?compliant",
       "due|deadline|filed|submitted",

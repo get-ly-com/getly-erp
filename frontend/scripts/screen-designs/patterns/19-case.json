@@ -43,7 +43,7 @@
       "legal assistance",
       "whistleblowing",
       "integrity report"
-    ], "weakWords": ["notification","referral","escalation","life event"],
+    ], "weakWords": ["notification","referral","escalation","life event","bereavement support","user report","case safety report","bug bounty report","fake review report"],
     "fieldHints": [
       "complainant|raised by",
       "respondent|against",

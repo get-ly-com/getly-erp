@@ -61,7 +61,7 @@
       "moulding trial",
       "performance trial",
       "architecture trial"
-    ], "weakWords": ["result","trait development line"],
+    ], "weakWords": ["result","trait development line","bioequivalence study","stability study","time and motion study","time study","density study","doppler study","arc flash study","protection study","diary study"],
     "fieldHints": [
       "passed|failed|result|pass",
       "tested|test date|date tested",

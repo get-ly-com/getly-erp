@@ -44,7 +44,7 @@
       "expert report",
       "stakeholder report",
       "board report"
-    ], "weakWords": ["founder update"],
+    ], "weakWords": ["founder update","monthly report","cost report","valuation report","recommendation report","optimisation report","covenant report","energy report","coverage report"],
     "fieldHints": [
       "due|deadline|period end",
       "sent|submitted|served|received|delivered|presented",
