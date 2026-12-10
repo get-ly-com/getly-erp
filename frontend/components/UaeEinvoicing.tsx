@@ -80,7 +80,7 @@ export default function UaeEinvoicing({ canEdit, isManager }: { canEdit: boolean
     [!!p?.legal_id && !!p?.legal_type && (p.legal_type !== 'TL' || !!p.legal_authority), 'Your trade licence', p?.legal_id ? `${REG_TYPES.find((r) => r.id === p.legal_type)?.label || 'Registration'} ${p.legal_id}` : 'Licence number, type and the issuing authority'],
     [!!p?.emirate && !!p?.street && !!p?.city, 'Your address and emirate', p?.emirate ? `${p.street || ''}, ${p.city || ''}, ${EMIRATES.find((x) => x.id === p.emirate)?.label}` : 'Street, city and emirate'],
     [!!p?.asp && !!p?.asp_participant, 'Accredited service provider', p?.asp ? `${ASP_LABEL[p.asp]}${p.asp_participant ? '' : ': add your participant id'}` : 'Choose the provider that sends your invoices'],
-    [!!provider?.configured, 'Provider connected to Get-ly', provider ? (provider.configured ? `${provider.name} is connected` : `Waiting for Get-ly’s contract with ${provider.name}`) : 'Choose a provider first'],
+    [!!provider?.configured, 'Provider connected to ErpJoy', provider ? (provider.configured ? `${provider.name} is connected` : `Waiting for ErpJoy’s contract with ${provider.name}`) : 'Choose a provider first'],
     [custGaps.length === 0, 'Customer details', custGaps.length ? `${custGaps.length} UAE customer${custGaps.length === 1 ? '' : 's'} missing a Peppol ID or TRN, emirate or address` : 'Every UAE customer has what the format needs'],
     [results.length > 0 && failing.length === 0, 'Recent invoices', results.length === 0 ? 'No invoices or credit notes in the last 90 days to test' : `${results.length - failing.length} of ${results.length} would pass the UAE checks today`]
   ];

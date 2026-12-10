@@ -1,4 +1,4 @@
-// The Get-ly phone app (Android / iOS, built from mobile/) loads this same website inside a native
+// The ErpJoy phone app (Android / iOS, built from mobile/) loads this same website inside a native
 // shell. When the page runs there, these helpers use the phone's own camera, share sheet, network
 // status, notifications and links. Anywhere else they fall back to what the browser can do, so
 // pages can call them without checking where they run.
@@ -20,7 +20,7 @@ const bridge = (): Bridge | null => {
   return cap && typeof cap.nativePromise === 'function' && cap.isNativePlatform?.() ? cap : null;
 };
 
-/** True inside the Get-ly phone app, false in any browser (including the installed web app). */
+/** True inside the ErpJoy phone app, false in any browser (including the installed web app). */
 export const isNativeApp = () => !!bridge();
 
 export const nativePlatform = (): 'android' | 'ios' | 'web' => {
@@ -115,7 +115,7 @@ export async function takePhoto(source: PhotoSource = 'camera'): Promise<File | 
   } catch (err: any) {
     // Closing the camera is not an error to show
     if (/cancel/i.test(String(err?.message || err))) return null;
-    throw new Error('The camera could not be opened. Check that Get-ly is allowed to use the camera in your phone settings.');
+    throw new Error('The camera could not be opened. Check that ErpJoy is allowed to use the camera in your phone settings.');
   }
 }
 
@@ -151,7 +151,7 @@ export async function saveFile(blob: Blob, filename: string): Promise<void> {
 }
 
 /** Share a link (an invoice link, a payment link) with the phone's share sheet or the browser's. */
-export async function shareLink(url: string, title = 'Get-ly', text?: string): Promise<'shared' | 'copied' | 'cancelled'> {
+export async function shareLink(url: string, title = 'ErpJoy', text?: string): Promise<'shared' | 'copied' | 'cancelled'> {
   try {
     if (hasPlugin('Share')) {
       await call('Share', 'share', { title, text, url, dialogTitle: 'Send this link' });
@@ -217,7 +217,7 @@ export async function enableNativePush(): Promise<NativePushToken | null> {
   if (!hasPlugin('PushNotifications')) return null;
   let perm = await call('PushNotifications', 'checkPermissions');
   if (perm?.receive === 'prompt' || perm?.receive === 'prompt-with-rationale') perm = await call('PushNotifications', 'requestPermissions');
-  if (perm?.receive !== 'granted') throw new Error('Notifications are switched off for Get-ly. Turn them on in your phone settings, then try again.');
+  if (perm?.receive !== 'granted') throw new Error('Notifications are switched off for ErpJoy. Turn them on in your phone settings, then try again.');
   const platform = nativePlatform() as 'android' | 'ios';
   return new Promise<NativePushToken>((resolve, reject) => {
     let stopOk: () => void = () => undefined;

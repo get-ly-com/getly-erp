@@ -5,7 +5,7 @@ import p from '@/styles/public.module.css';
 
 // The page a signer opens from their signing link. It talks to the Supabase Edge Function "esign", which checks the
 // link, records the signer's real IP and browser, and (when the last person signs) makes the signed PDF with its
-// certificate of completion. Nothing here needs a Get-ly login.
+// certificate of completion. Nothing here needs a ErpJoy login.
 
 const FN = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/functions/v1/esign`;
 async function esign<T = any>(body: Record<string, unknown>): Promise<T> {
@@ -101,7 +101,7 @@ export default function SignPage() {
 
   const shell = (body: React.ReactNode) => (
     <div className={p.page}>
-      <Head><title>{info ? `Sign: ${info.title}` : 'Sign a document'} • Get-ly</title><meta name="robots" content="noindex" /></Head>
+      <Head><title>{info ? `Sign: ${info.title}` : 'Sign a document'} • ErpJoy</title><meta name="robots" content="noindex" /></Head>
       <main className={p.main} style={{ maxWidth: 860, margin: '0 auto', padding: 16 }}>{body}</main>
     </div>
   );

@@ -102,7 +102,7 @@ const STARTERS: Starter[] = [
   },
   {
     label: 'Staff alerts by text', find: (e) => e.key === 'staff.notification',
-    build: (e) => ({ name: 'Staff alerts by text', channels: ['sms'], sms_body: `${pick(e, ['title', 'subject'], '', ': ')}${pick(e, ['body', 'message', 'text']) || 'You have a new alert in Get-ly.'}` })
+    build: (e) => ({ name: 'Staff alerts by text', channels: ['sms'], sms_body: `${pick(e, ['title', 'subject'], '', ': ')}${pick(e, ['body', 'message', 'text']) || 'You have a new alert in ErpJoy.'}` })
   }
 ];
 
@@ -151,7 +151,7 @@ function Messages() {
     <div className="page-head">
       <div>
         <h1>Messages</h1>
-        <p className="muted">When something happens anywhere in Get-ly, send a text, a WhatsApp message, an email or an in-app alert. Set it up once here for the whole company.</p>
+        <p className="muted">When something happens anywhere in ErpJoy, send a text, a WhatsApp message, an email or an in-app alert. Set it up once here for the whole company.</p>
       </div>
       <div className="actions"><Link href="/dashboard/setup" className="button ghost">Back to setup</Link></div>
     </div>

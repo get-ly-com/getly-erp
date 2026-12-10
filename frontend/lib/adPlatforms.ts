@@ -70,7 +70,7 @@ const meta = {
     let id = remoteId;
     if (!id) {
       const { body } = await call(`${META}/${metaAct(c)}/customaudiences?access_token=${token}`, { ...json('POST', {}, {
-        name, subtype: 'CUSTOM', customer_file_source: 'USER_PROVIDED_ONLY', description: 'Synced from Get-ly'
+        name, subtype: 'CUSTOM', customer_file_source: 'USER_PROVIDED_ONLY', description: 'Synced from ErpJoy'
       }), what: 'Meta (new audience)' });
       id = String(body.id);
     }
@@ -105,7 +105,7 @@ const google = {
     let list = remoteId;
     if (!list) {
       const { body } = await call(`${GOOGLE}/customers/${gcid(c)}/userLists:mutate`, { ...json('POST', h, { operations: [{ create: {
-        name, description: 'Synced from Get-ly', membershipLifeSpan: 540,
+        name, description: 'Synced from ErpJoy', membershipLifeSpan: 540,
         crmBasedUserList: { uploadKeyType: 'CONTACT_INFO', dataSourceType: 'FIRST_PARTY' }
       } }] }), what: 'Google Ads (new customer list)' });
       list = String(body.results[0].resourceName);
@@ -186,7 +186,7 @@ const snapchat = {
     let id = remoteId;
     if (!id) {
       const { body } = await call(`${SNAP}/adaccounts/${c.account_id}/segments`, { ...json('POST', h, { segments: [{
-        name, description: 'Synced from Get-ly', source_type: 'FIRST_PARTY', retention_in_days: 180, ad_account_id: c.account_id
+        name, description: 'Synced from ErpJoy', source_type: 'FIRST_PARTY', retention_in_days: 180, ad_account_id: c.account_id
       }] }), what: 'Snapchat (new audience)' });
       id = String(body.segments[0].segment.id);
     }

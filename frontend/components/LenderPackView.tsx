@@ -261,7 +261,7 @@ export default function LenderPackView({ data, checks, purpose }: { data: any; c
 
       <section>
         <h2>Tax and e-invoicing</h2>
-        {!(d.tax?.returns || []).length ? <p className="note">No VAT or sales-tax returns are recorded in Get-ly for this period.</p> : (
+        {!(d.tax?.returns || []).length ? <p className="note">No VAT or sales-tax returns are recorded in ErpJoy for this period.</p> : (
           <table>
             <thead><tr><th>Return</th><th>Period</th><th>Status</th><th>Filed on</th><th>Reference</th></tr></thead>
             <tbody>{d.tax.returns.map((r: any, i: number) => <tr key={i}><td>{String(r.layout || 'VAT').replace(/_/g, ' ').toUpperCase()}</td><td>{dayLabel(r.from)} – {dayLabel(r.to)}</td>
@@ -306,7 +306,7 @@ export default function LenderPackView({ data, checks, purpose }: { data: any; c
           <thead><tr><th>Item</th><th>Who asks</th><th>In this pack</th></tr></thead>
           <tbody>{LENDER_ASKS.map((a) => <tr key={a.item}><td>{a.item}</td><td className="muted">{a.asked}</td><td>{a.inPack ? 'Yes' : 'Prepare separately'}</td></tr>)}</tbody>
         </table>
-        <p className="note">Prepared from the company&apos;s own books in Get-ly. These are management accounts: they are not audited unless the company says so. Ratio benchmarks are the usual ranges lenders quote; each lender sets its own.</p>
+        <p className="note">Prepared from the company&apos;s own books in ErpJoy. These are management accounts: they are not audited unless the company says so. Ratio benchmarks are the usual ranges lenders quote; each lender sets its own.</p>
       </section>
     </div>
   );

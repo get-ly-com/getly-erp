@@ -71,7 +71,7 @@ export function SampleDataBanner() {
         <strong>This company has sample data from the demo — clear it before real use.</strong>
         <span className="muted small">
           Records marked <span className="badge pending">Sample</span> are not real. Totals, reports and forecasts include them until they are cleared.
-          {summary.seeded + summary.edited > 0 && ' Some sample rows were added by the demo loader; ask Get-ly support to clear those.'}
+          {summary.seeded + summary.edited > 0 && ' Some sample rows were added by the demo loader; ask ErpJoy support to clear those.'}
         </span>
       </div>
       {summary.removable > 0 && <Link href="/dashboard/setup" className="button small always">Remove sample data in Setup</Link>}

@@ -34,7 +34,7 @@ export type AccountPlan = {
   sourceType: string;
   type: string | null;
   isCash: boolean;
-  code: string;           // the Get-ly code it goes to
+  code: string;           // the ErpJoy code it goes to
   action: 'create' | 'existing';
   reason: string;
 };
@@ -47,7 +47,7 @@ export type Payload = {
   invoices: { number: string; customer: string; date: string | null; due_date: string | null; balance: number }[];
   bills: { number: string; vendor: string; date: string | null; due_date: string | null; balance: number }[];
   opening: { code: string; debit: number; credit: number }[];
-  // Every old account and the Get-ly code it goes to, so a second run offers the same mapping
+  // Every old account and the ErpJoy code it goes to, so a second run offers the same mapping
   account_links: { key: string; code: string }[];
   // Which product it came from: earlier runs from the same source are matched, not repeated
   source_id: SourceId;
@@ -363,7 +363,7 @@ export const accountType = (typeText: string, nameText = ''): string | null => {
 
 const isCashAccount = (typeText: string, name: string) => /\b(bank|cash|checking|savings|current account|petty cash)\b/i.test(`${typeText} ${name}`) && !/receivable|payable|clearing|undeposited/i.test(`${typeText} ${name}`);
 
-// Accounts every Get-ly company already has. The old system's version of each goes to ours.
+// Accounts every ErpJoy company already has. The old system's version of each goes to ours.
 const ROLES: { code: string; test: (name: string, type: string) => boolean; why: string }[] = [
   { code: '1200', test: (n, t) => /accounts receivable|trade receivables?|debtors control|trade debtors|sundry debtors|^debtors$|^receivables?$/.test(n) || /accounts receivable/.test(t), why: 'receivables account' },
   { code: '2000', test: (n, t) => (/accounts payable|trade payables?|creditors control|trade creditors|sundry creditors|^creditors$|^payables?$/.test(n) || /accounts payable/.test(t)) && !/tax|vat|gst|wage|payroll|salar|interest|dividend|loan/.test(n), why: 'payables account' },
@@ -415,13 +415,13 @@ export const planAccounts = (sources: SourceAccount[], existing: ExistingAccount
     const before = links[s.key] ? byCode.get(links[s.key]) : undefined;
     if (before) return { ...base, type: before.type, isCash: false, code: before.code, action: 'existing' as const, reason: 'Where it went on your last import' };
     const role = ROLES.find((r) => r.test(n, t));
-    if (role && byCode.has(role.code)) return { ...base, type: byCode.get(role.code)!.type, isCash: false, code: role.code, action: 'existing' as const, reason: `Your ${role.why} in Get-ly` };
+    if (role && byCode.has(role.code)) return { ...base, type: byCode.get(role.code)!.type, isCash: false, code: role.code, action: 'existing' as const, reason: `Your ${role.why} in ErpJoy` };
     const same = byName.get(n);
-    if (same) return { ...base, type: same.type, code: same.code, action: 'existing' as const, reason: 'Same name in Get-ly' };
+    if (same) return { ...base, type: same.type, code: same.code, action: 'existing' as const, reason: 'Same name in ErpJoy' };
     const codeFree = s.sourceCode && !taken.has(s.sourceCode);
     if (codeFree) taken.add(s.sourceCode);
     const code = codeFree ? s.sourceCode : nextFreeCode(type || 'asset', taken);
-    return { ...base, code, action: 'create' as const, reason: s.sourceCode && !codeFree ? `Code ${s.sourceCode} is used by a Get-ly account, so this gets ${code}` : 'New account' };
+    return { ...base, code, action: 'create' as const, reason: s.sourceCode && !codeFree ? `Code ${s.sourceCode} is used by a ErpJoy account, so this gets ${code}` : 'New account' };
   });
 };
 
@@ -501,11 +501,11 @@ export const buildPlan = (files: SwitchFile[], options: PlanOptions): Plan => {
   planned.filter((a) => a.action === 'create').forEach((a) => {
     const had = createCodes.get(a.code);
     if (had) problems.push({ file: '', severity: 'error', message: `“${a.name}” and “${had.name}” would both get code ${a.code}. Change one of them below.` });
-    else if (options.existing.some((e) => e.code === a.code)) problems.push({ file: '', severity: 'error', message: `Code ${a.code} for “${a.name}” is already used in Get-ly. Change it below or point it at that account.` });
+    else if (options.existing.some((e) => e.code === a.code)) problems.push({ file: '', severity: 'error', message: `Code ${a.code} for “${a.name}” is already used in ErpJoy. Change it below or point it at that account.` });
     createCodes.set(a.code, a);
   });
 
-  // Opening balances, netted per Get-ly account
+  // Opening balances, netted per ErpJoy account
   const openingNet = new Map<string, number>();
   tb.forEach((l) => {
     const a = byKey.get(l.key);

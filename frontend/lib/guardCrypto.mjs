@@ -1,4 +1,4 @@
-// Get-ly on-premises guard: shared crypto. Node built-ins only, so the customer box needs nothing installed.
+// ErpJoy on-premises guard: shared crypto. Node built-ins only, so the customer box needs nothing installed.
 import { createHash, createPrivateKey, createPublicKey, diffieHellman, generateKeyPairSync, hkdfSync, randomBytes, sign, verify, createCipheriv, createDecipheriv } from 'node:crypto';
 
 export const sha256 = (buf) => createHash('sha256').update(buf).digest('hex');

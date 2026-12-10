@@ -583,7 +583,7 @@ const korapay: ExtraAdapter = {
 
 
 // Hubtel (Ghana) is not built: its transaction status API only answers callers whose server IP Hubtel has
-// whitelisted, and Get-ly's servers have no fixed outbound IP, so status could never be checked with the merchant's keys alone.
+// whitelisted, and ErpJoy's servers have no fixed outbound IP, so status could never be checked with the merchant's keys alone.
 
 export const ADAPTERS: Record<string, ExtraAdapter> = {
   myfatoorah, telr, ngenius, thawani, ziina, geidea, yoco, paydunya, cinetpay, fedapay, chapa, korapay

@@ -14,7 +14,7 @@ import useSubmit from '@/lib/useSubmit';
 import a from '@/styles/access.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
 
-// Platform admin panel: every user and every company on Get-ly, for the platform's own staff.
+// Platform admin panel: every user and every company on ErpJoy, for the platform's own staff.
 // Reached by URL (/dashboard/platform). Anyone not on the platform admin list sees nothing.
 export default function Platform() {
   return <AppShell><PlatformApp /></AppShell>;
@@ -46,7 +46,7 @@ function PlatformApp() {
       <div className="page-head">
         <div>
           <h1>Platform admin</h1>
-          <p className="muted">Every user and company on Get-ly. Every action here is recorded in the audit log.</p>
+          <p className="muted">Every user and company on ErpJoy. Every action here is recorded in the audit log.</p>
         </div>
       </div>
       <div className="tabs" role="tablist">
@@ -336,7 +336,7 @@ function AdminsTab() {
     <div className="card">
       <div className={a.section}>
         <h2>Platform admins</h2>
-        <p className="muted">These accounts can open this panel. They sign in with their normal Get-ly email and password.</p>
+        <p className="muted">These accounts can open this panel. They sign in with their normal ErpJoy email and password.</p>
         {rows.map((r) => (
           <div key={r.user_id} className={a.rule}>
             <strong>{r.email}</strong>{r.me && <span className="muted">(you)</span>}<span className="muted">since {formatDate(r.added_at)}</span>

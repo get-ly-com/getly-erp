@@ -715,7 +715,7 @@ async function bankingRoute<T = any>(path: string, body: Record<string, unknown>
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${data.session?.access_token || ''}` },
     body: JSON.stringify({ tenant, ...body })
-  }).catch(() => { throw new ApiError('We can’t reach Get-ly right now. Check your connection and try again.', 0); });
+  }).catch(() => { throw new ApiError('We can’t reach ErpJoy right now. Check your connection and try again.', 0); });
   const json = await response.json().catch(() => null);
   if (!response.ok) throw new ApiError(json?.error || 'That didn’t work. Please try again.', response.status);
   return json as T;
@@ -813,7 +813,7 @@ function Feeds({ onSynced }: { onSynced: (accountId?: string) => void }) {
   return (
     <>
       <div className="page-head">
-        <span className="muted">Statement lines arrive straight from your bank through Lean open banking, regulated by SAMA. Get-ly never sees your bank login.</span>
+        <span className="muted">Statement lines arrive straight from your bank through Lean open banking, regulated by SAMA. ErpJoy never sees your bank login.</span>
         <div className="row-actions">
           {linked.length > 0 && <button disabled={busy} onClick={() => sync()}>Sync all now</button>}
           {manager && <button className="primary" disabled={busy} onClick={connect}>Connect a bank</button>}

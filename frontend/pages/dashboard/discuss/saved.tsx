@@ -70,7 +70,7 @@ export default function Saved() {
 
   return (
     <AppShell>
-      <Head><title>Saved • Team chat • Get-ly</title></Head>
+      <Head><title>Saved • Team chat • ErpJoy</title></Head>
       <div className="stack">
         <div className="page-head">
           <div>

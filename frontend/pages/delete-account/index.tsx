@@ -24,11 +24,11 @@ export default function RequestAccountDeletion() {
 
   return (
     <main style={{ maxWidth: 560, margin: '64px auto', padding: '0 16px', lineHeight: 1.55 }}>
-      <Head><title>Delete your Get-ly account</title></Head>
+      <Head><title>Delete your ErpJoy account</title></Head>
       <div className="card" style={{ display: 'grid', gap: 14 }}>
-        <h1 style={{ margin: 0 }}>Delete your Get-ly account</h1>
+        <h1 style={{ margin: 0 }}>Delete your ErpJoy account</h1>
         {state === 'sent' ? (
-          <p role="status" style={{ margin: 0 }}><strong>Check your email.</strong> If {email} has a Get-ly account, we sent it a link to confirm. It works for 24 hours. Nothing is deleted until you use it.</p>
+          <p role="status" style={{ margin: 0 }}><strong>Check your email.</strong> If {email} has a ErpJoy account, we sent it a link to confirm. It works for 24 hours. Nothing is deleted until you use it.</p>
         ) : (
           <form onSubmit={submit} style={{ display: 'grid', gap: 12 }}>
             <p style={{ margin: 0 }}>Type the email you sign in with. We will email you a link to confirm, then delete your account and personal data within 30 days.</p>

@@ -1,5 +1,5 @@
 // The connector interface every Turkish special integrator (özel entegratör) adapter implements.
-// Get-ly builds and checks the UBL-TR invoice; the integrator signs it with the company's financial seal,
+// ErpJoy builds and checks the UBL-TR invoice; the integrator signs it with the company's financial seal,
 // sends it to GİB (e-Fatura) or reports it (e-Arşiv), and answers status questions.
 
 export type TrSendInput = {

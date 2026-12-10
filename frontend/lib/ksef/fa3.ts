@@ -1,9 +1,9 @@
 // Builds a Polish structured invoice in the FA(3) format (schema "FA (3)" version 1-0E, namespace
-// http://crd.gov.pl/wzor/2025/06/25/13775/) from a Get-ly invoice or credit note, ready to send to
+// http://crd.gov.pl/wzor/2025/06/25/13775/) from a ErpJoy invoice or credit note, ready to send to
 // KSeF. Sources: the official XSD schemat_FA(3)_v1-0E.xsd published in github.com/CIRFMF/ksef-docs
 // (faktury/schemy/FA) and the Ministry of Finance sample invoice-template-fa-3.xml.
 //
-// How Get-ly data maps onto FA(3):
+// How ErpJoy data maps onto FA(3):
 //   Podmiot1  the seller: the NIP, name and address saved on the KSeF settings
 //   Podmiot2  the buyer: a Polish NIP, an EU VAT number (KodUE + NrVatUE), another country's tax id
 //             (KodKraju + NrID), or BrakID=1 for a consumer with no tax id
@@ -34,7 +34,7 @@ export type Seller = {
 
 export type SourceLine = {
   name: string; quantity: number; price: number;
-  // Get-ly tax category (S standard, Z zero, ZX export, E exempt, O outside scope) and rate
+  // ErpJoy tax category (S standard, Z zero, ZX export, E exempt, O outside scope) and rate
   category: string; rate: number;
   // Optional Polish code set on the tax rate (one of the FA(3) P_12 values) and exemption legal basis
   exemption_code: string | null; exemption_reason: string | null;
@@ -242,7 +242,7 @@ export function buildFa3(seller: Seller, src: Source, opts: { now?: Date; system
     + `<Faktura xmlns="${FA3_NAMESPACE}" xmlns:etd="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2022/01/05/eD/DefinicjeTypy/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">`
     + `<Naglowek><KodFormularza kodSystemowy="${FA3_FORM.systemCode}" wersjaSchemy="${FA3_FORM.schemaVersion}">${FA3_FORM.value}</KodFormularza>`
     + `<WariantFormularza>3</WariantFormularza><DataWytworzeniaFa>${now.toISOString().replace(/\.\d{3}Z$/, 'Z')}</DataWytworzeniaFa>`
-    + `<SystemInfo>${tok(opts.systemInfo || 'Get-ly')}</SystemInfo></Naglowek>`
+    + `<SystemInfo>${tok(opts.systemInfo || 'ErpJoy')}</SystemInfo></Naglowek>`
     + `<Podmiot1><DaneIdentyfikacyjne><NIP>${nip}</NIP><Nazwa>${tok(seller.name, 512)}</Nazwa></DaneIdentyfikacyjne>`
     + `<Adres><KodKraju>PL</KodKraju><AdresL1>${tok(seller.address_l1, 512)}</AdresL1>${seller.address_l2?.trim() ? `<AdresL2>${tok(seller.address_l2, 512)}</AdresL2>` : ''}</Adres>`
     + `${contact}</Podmiot1>`

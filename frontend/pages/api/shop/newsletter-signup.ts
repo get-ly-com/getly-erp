@@ -7,7 +7,7 @@ import { overLimit } from '@/lib/serverDb';
 //   * rate limited per caller address, shared across servers
 //   * the public key only, never the service-role key; marketing.newsletter_signup checks the shop itself
 //   * no email is sent from here: welcome emails go through the shop's own sending setup, so this route
-//     can't be used to send Get-ly-branded mail to any address (security review 2026-11-25)
+//     can't be used to send ErpJoy-branded mail to any address (security review 2026-11-25)
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;

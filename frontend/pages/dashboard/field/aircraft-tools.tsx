@@ -226,7 +226,7 @@ function Passengers({ data, reload }: { data: any; reload: () => void }) {
               { key: 'fare', label: 'Fare', type: 'number' }, { key: 'pnr', label: 'Booking reference' }]}
             run={(v) => call('field', 'air_add_passenger', { p_charter: v.charter_id, p_data: v })} />
         </div>
-        <p className="muted small">E-tickets made here carry Get-ly&apos;s own numbers. They are not IATA tickets.</p>
+        <p className="muted small">E-tickets made here carry ErpJoy&apos;s own numbers. They are not IATA tickets.</p>
         <Table search="Search passengers" rows={data.passengers} empty="No passengers yet." cols={[['charter', 'Charter', undefined, true], ['name', 'Passenger'], ['seat', 'Seat', undefined, true], ['fare', 'Fare'], ['pnr', 'Booking ref', undefined, true], ['ticket_number', 'Ticket', undefined, true], ['status', 'Status'], ['source', 'From', undefined, true]]}
           actions={(p) => !p.ticket_number && <ConfirmButton label="Issue e-ticket" okText="Ticket issued" run={() => call('field', 'air_issue_ticket', { p_passenger: p.id })} onDone={reload} />} />
       </div>
@@ -250,7 +250,7 @@ function Bsp({ data, reload }: { data: any; reload: () => void }) {
       </div>
       {period && (
         <CsvImport label="Import the BSP billing statement" onDone={(r) => { setCheck(r); reload(); }}
-          hint="The billing analysis from BSPlink saved as CSV: ticket number, fare, tax, commission and net. Each line is matched to the tickets in Get-ly."
+          hint="The billing analysis from BSPlink saved as CSV: ticket number, fare, tax, commission and net. Each line is matched to the tickets in ErpJoy."
           aliases={{ ticket_number: ['ticket', 'document number', 'ticket no', 'doc number'], fare: ['fare amount', 'gross fare'], tax: ['taxes', 'tax amount'], commission: ['comm', 'std comm'], net: ['net amount', 'balance payable', 'net remit'] }}
           send={(rows) => call('field', 'air_import_bsp', { p_period: period, p_rows: rows })} />
       )}

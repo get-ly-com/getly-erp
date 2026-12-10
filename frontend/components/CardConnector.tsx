@@ -137,7 +137,7 @@ export default function CardConnector({ canManage }: { canManage: boolean }) {
           <p className="muted small">
             {c ? <>On: <strong>{c.provider === 'custom' ? `${partnerName(c.partner || 'custom')} (your own API)` : c.provider === 'test' ? 'Test simulator' : partnerName(c.provider)}</strong> in {c.mode} mode{c.has_secret ? ', key saved' : ''}.</>
               : 'Off. Customers can’t pay invoices online yet, and card payments at the till are recorded by hand.'}
-            {' '}Your customers pay into your own gateway account; Get-ly never holds the money.
+            {' '}Your customers pay into your own gateway account; ErpJoy never holds the money.
           </p>
         </div>
         {c && canManage && <button type="button" className="small ghost" disabled={busy} onClick={remove}>Turn off</button>}

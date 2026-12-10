@@ -47,17 +47,17 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       const failed = result?.status === 'blocked' || result?.status === 'failed' || !!result?.result?.error;
       const msg = failed ? (result?.result?.error || 'It couldn’t be carried out.') : result?.result?.message || result?.message || (c.a ? 'Approved and carried out.' : 'Rejected.');
       const head = failed ? (c.a ? 'Approved, but it didn’t go through' : 'Not rejected') : (c.a ? 'Approved' : 'Rejected');
-      return res.status(200).send(page('Done', `<h1>${head}</h1><p>${esc(msg)}</p><p><a href="/dashboard/brain/agents">Open Get-ly</a></p>`, failed ? 'bad' : 'ok'));
+      return res.status(200).send(page('Done', `<h1>${head}</h1><p>${esc(msg)}</p><p><a href="/dashboard/brain/agents">Open ErpJoy</a></p>`, failed ? 'bad' : 'ok'));
     }
     if (req.method !== 'GET') { res.setHeader('Allow', 'GET, POST'); return res.status(405).send(page('Not allowed', '<h1>Not allowed</h1>')); }
     const p = await rpc('morning_srv_proposal', { p_key: key, p_tenant: c.t, p_proposal: c.p });
     if (!p) return res.status(404).send(page('Not found', '<h1>Not found</h1><p>This proposal no longer exists.</p>', 'bad'));
-    if (p.status !== 'pending') return res.status(200).send(page('Already decided', `<h1>Already ${esc(p.status)}</h1><p>${esc(p.title)}</p><p><a href="/dashboard/brain/agents">Open Get-ly</a></p>`));
+    if (p.status !== 'pending') return res.status(200).send(page('Already decided', `<h1>Already ${esc(p.status)}</h1><p>${esc(p.title)}</p><p><a href="/dashboard/brain/agents">Open ErpJoy</a></p>`));
     return res.status(200).send(page(`${verb}: ${p.title}`, `<p style="margin:0;font-size:12px">${esc(p.company)}</p>
       <h1>${esc(p.title)}</h1>${p.total ? `<p><b>${esc(fmt(p.total, p.currency || 'USD'))}</b></p>` : ''}<p>${esc(p.summary)}</p>
       <form method="post"><input type="hidden" name="k" value="${esc(k)}"><button style="background:${c.a ? '#067647' : '#b42318'}">${verb}</button></form>
-      <p style="font-size:12px">This link works once. <a href="/dashboard/brain/agents">Review it in Get-ly instead</a></p>`));
+      <p style="font-size:12px">This link works once. <a href="/dashboard/brain/agents">Review it in ErpJoy instead</a></p>`));
   } catch (err: any) {
-    return res.status(400).send(page('Couldn’t do that', `<h1>Couldn’t do that</h1><p>${esc(err?.message || 'Please try again.')}</p><p><a href="/dashboard/brain/agents">Open Get-ly</a></p>`, 'bad'));
+    return res.status(400).send(page('Couldn’t do that', `<h1>Couldn’t do that</h1><p>${esc(err?.message || 'Please try again.')}</p><p><a href="/dashboard/brain/agents">Open ErpJoy</a></p>`, 'bad'));
   }
 }

@@ -8,7 +8,7 @@ import { mollieSaver } from '@/lib/cardSavers/mollie';
 export type { CardSaver, FeeCharge, Gateway } from '@/lib/cardSavers/common';
 
 // Saved cards for no-show and late-cancel fees (migrations 981 and 1040), through the company's OWN gateway.
-// Get-ly never sees a card number: the gateway's hosted page collects it, Get-ly keeps the gateway's customer
+// ErpJoy never sees a card number: the gateway's hosted page collects it, ErpJoy keeps the gateway's customer
 // and card ids plus brand and last 4, and fees are charged off-session with them. Server-side only.
 // Stripe was first (Checkout in setup mode); Adyen, Tap and Mollie have adapters in lib/cardSavers.
 // Checkout.com, Moyasar, Square and PayPal have no hosted page that saves a card without charging it, and

@@ -3,7 +3,7 @@ import { registerShopifyHooks, shopify } from '@/lib/connectorSync';
 import { RouteError, appOrigin, call, limit, sendError, signedIn, subOf } from '@/lib/serverDb';
 
 // POST /api/intelligence/shopify-stock { tenant }
-// Reads the store's locations and every product variant, and matches variants to Get-ly stock items by SKU.
+// Reads the store's locations and every product variant, and matches variants to ErpJoy stock items by SKU.
 // Nothing is saved: the page shows the matches and saves them with planning.shopify_stock_save.
 // It also makes sure the "order cancelled" webhook is there, so cancelled orders put stock back.
 
@@ -47,7 +47,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     for (const v of variants) {
       const it = norm(v.sku) ? bySku.get(norm(v.sku)) : null;
       if (it && !used.has(it.id)) { used.add(it.id); matched.push({ ...v, item_id: it.id, item_name: it.name, quantity: it.quantity }); }
-      else unmatched.push({ shopify_name: v.shopify_name, sku: v.sku, reason: !norm(v.sku) ? 'No SKU in Shopify' : it ? 'Another variant has the same SKU' : 'No Get-ly item with this SKU' });
+      else unmatched.push({ shopify_name: v.shopify_name, sku: v.sku, reason: !norm(v.sku) ? 'No SKU in Shopify' : it ? 'Another variant has the same SKU' : 'No ErpJoy item with this SKU' });
     }
 
     // Older connections were made before the cancelled-order webhook existed

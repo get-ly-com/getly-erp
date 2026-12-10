@@ -171,14 +171,14 @@ function decrypt(alg: Node, data: Buffer, password: string): Buffer {
   if (id === '1.2.840.113549.1.5.13') {          // PBES2
     const kdf = params.children[0];
     const enc = params.children[1];
-    if (oid(kdf.children[0]) !== '1.2.840.113549.1.5.12') throw new CertError('This certificate uses a key format Get-ly can’t read yet. Export it again choosing AES-256 or 3DES.');
+    if (oid(kdf.children[0]) !== '1.2.840.113549.1.5.12') throw new CertError('This certificate uses a key format ErpJoy can’t read yet. Export it again choosing AES-256 or 3DES.');
     const kp = kdf.children[1].children;
     const salt = octets(kp[0]);
     const iter = int(kp[1]);
     let prf = 'sha1';
     for (const c of kp.slice(2)) if (c.num === 16 && c.constructed) prf = PRF[oid(c.children[0])] || 'sha1';
     const cipher = AES[oid(enc.children[0])];
-    if (!cipher) throw new CertError('This certificate uses a cipher Get-ly can’t read yet. Export it again choosing AES-256 or 3DES.');
+    if (!cipher) throw new CertError('This certificate uses a cipher ErpJoy can’t read yet. Export it again choosing AES-256 or 3DES.');
     const keyLen = cipher.startsWith('aes-128') ? 16 : cipher.startsWith('aes-192') || cipher === 'des-ede3-cbc' ? 24 : 32;
     const key = pbkdf2Sync(Buffer.from(password, 'utf8'), salt, iter, keyLen, prf);
     try { const d = createDecipheriv(cipher, key, octets(enc.children[1])); return Buffer.concat([d.update(data), d.final()]); }
@@ -191,7 +191,7 @@ function decrypt(alg: Node, data: Buffer, password: string): Buffer {
     '1.2.840.113549.1.12.1.6': { cipher: 'rc2-40', key: 5, iv: 8 }
   };
   const p = pbe[id];
-  if (!p) throw new CertError('This certificate uses an encryption Get-ly can’t read yet. Export it again choosing AES-256 or 3DES.');
+  if (!p) throw new CertError('This certificate uses an encryption ErpJoy can’t read yet. Export it again choosing AES-256 or 3DES.');
   const salt = octets(params.children[0]);
   const iter = int(params.children[1]);
   const pw = bmpPassword(password);

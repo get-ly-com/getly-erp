@@ -408,7 +408,7 @@ function QuoteAskForm({ row, vendors, supplier, onClose, onDone }: { row: any; v
   return (
     <Modal title="Ask suppliers for quotes" onClose={onClose}>
       <form onSubmit={submit}>
-        <p className="muted">Choose who to ask. Get-ly doesn't email them for you: send the request your usual way, then enter each price when it comes back.</p>
+        <p className="muted">Choose who to ask. ErpJoy doesn't email them for you: send the request your usual way, then enter each price when it comes back.</p>
         <div className="stack" style={{ gap: 6 }}>
           {vendors.map((v) => (
             <label key={v.id} className={ops.row} style={{ fontWeight: 400 }}>

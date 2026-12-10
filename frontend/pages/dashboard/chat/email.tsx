@@ -278,7 +278,7 @@ function InboxSettings({ data, onClose, onSaved }: { data: any; onClose: () => v
             </div>
             <p className="muted">
               Other services can post JSON with from, to, subject, text, message_id and in_reply_to.
-              Replies go out from Get-ly’s sending address with “reply to” set to your support address, so answers come back here.
+              Replies go out from ErpJoy’s sending address with “reply to” set to your support address, so answers come back here.
               {data.inbox?.last_received_at ? ` Last email received ${timeText(data.inbox.last_received_at)}.` : ' No email received yet.'}
             </p>
             {!data.connected && <p className="muted">Email sending isn’t connected yet, so replies wait in the queue until it is.</p>}

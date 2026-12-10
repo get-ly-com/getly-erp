@@ -149,7 +149,7 @@ function TrackingSettings() {
       <label className="check"><input type="checkbox" checked={!!s.track_opens} disabled={busy || !s.can_manage} onChange={(e) => save({ track_opens: e.target.checked })} />Track opens</label>
       <p className="muted small" style={{ margin: '0 0 8px 26px' }}>Adds a tiny image to each email. Opens are a hint only: Apple Mail Privacy Protection and some company filters load it for every email, and other mail apps block it.</p>
       <label className="check"><input type="checkbox" checked={!!s.track_clicks} disabled={busy || !s.can_manage} onChange={(e) => save({ track_clicks: e.target.checked })} />Track link clicks</label>
-      <p className="muted small" style={{ margin: '0 0 8px 26px' }}>Links go through Get-ly first, then straight on. Some spam filters check links before the person sees them, which can show as a click.</p>
+      <p className="muted small" style={{ margin: '0 0 8px 26px' }}>Links go through ErpJoy first, then straight on. Some spam filters check links before the person sees them, which can show as a click.</p>
       <label className="check"><input type="checkbox" checked={!!s.detect_replies} disabled={busy || !s.can_manage} onChange={(e) => save({ detect_replies: e.target.checked })} />Look for replies</label>
       <p className="muted small" style={{ margin: '0 0 8px 26px' }}>
         A reply goes on the timeline and stops the person&apos;s sequences. Replies are found in the shared inbox (Chat, Email) and in Gmail or Outlook connected with read access.

@@ -7,7 +7,7 @@ import useSubmit from '@/lib/useSubmit';
 import p from '@/styles/planning.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
 
-// Ready-made connectors that use Get-ly's own apps, so nobody has to make a developer app:
+// Ready-made connectors that use ErpJoy's own apps, so nobody has to make a developer app:
 // bank feeds (Plaid, GoCardless), Gmail and Outlook (send as yourself) and Slack (agent
 // notifications and approvals). Each card shows "Needs keys" until the server has them.
 
@@ -31,7 +31,7 @@ function Head({ badge, name, label, pill }: { badge: string; name: string; label
 }
 
 const NeedsKeys = ({ env }: { env: string[] }) => (
-  <p className="small" style={{ margin: 0 }}>Needs keys on the server: <code>{env.join(', ')}</code>. Ask whoever runs Get-ly to add them.</p>
+  <p className="small" style={{ margin: 0 }}>Needs keys on the server: <code>{env.join(', ')}</code>. Ask whoever runs ErpJoy to add them.</p>
 );
 
 export default function ConnectedAccounts({ manager, demo }: { manager: boolean; demo: boolean }) {
@@ -49,7 +49,7 @@ export default function ConnectedAccounts({ manager, demo }: { manager: boolean;
     catch (err: any) { toast.error('Couldn’t start connecting', { detail: err.message }); }
   });
   const disconnect = (provider: string, name: string) => busy.run(async () => {
-    if (!(await confirmDialog(`Disconnect ${name}? Get-ly forgets the sign-in. Nothing already sent is changed.`))) return;
+    if (!(await confirmDialog(`Disconnect ${name}? ErpJoy forgets the sign-in. Nothing already sent is changed.`))) return;
     try { await connectApi('disconnect', { provider }); toast.success('Disconnected'); await load(); }
     catch (err: any) { toast.error('Not disconnected', { detail: err.message }); }
   });
@@ -106,7 +106,7 @@ export default function ConnectedAccounts({ manager, demo }: { manager: boolean;
       <section className={`card ${p.connector}`}>
         <Head badge="B" name="Bank feeds (Plaid, GoCardless)" label={feeds.length ? (feedErr ? 'Needs attention' : `${feeds.length} connected`) : 'Not set up'}
           pill={feeds.length ? (feedErr ? 'failed' : 'active') : 'draft'} />
-        <p className="muted small" style={{ margin: 0 }}>Bank transactions arrive in the bank-matching queue, where Get-ly suggests the invoice, bill or account for each line. Plaid covers the US and Canada; GoCardless Bank Data covers the EU and UK.</p>
+        <p className="muted small" style={{ margin: 0 }}>Bank transactions arrive in the bank-matching queue, where ErpJoy suggests the invoice, bill or account for each line. Plaid covers the US and Canada; GoCardless Bank Data covers the EU and UK.</p>
         {feeds.length > 0 && (
           <dl className={p.kv}>
             {feeds.slice(0, 3).map((f, i) => <div key={i}><dt>{f.provider === 'plaid' ? 'Plaid' : 'GoCardless'}</dt><dd>{f.institution || 'Bank'} · {f.status}</dd></div>)}

@@ -78,7 +78,7 @@ export default function ModelRouting() {
     <Card title="Model routing" aside={<span className="muted small">Which model each feature uses</span>}>
       <div style={{ display: 'grid', gap: 16 }}>
         <p className="muted small" style={{ margin: 0 }}>
-          With nothing changed here, every feature uses {s.models[0]?.label || 'Claude Haiku 5.5'}, as before. Get-ly AI always uses Claude Haiku 5.5;
+          With nothing changed here, every feature uses {s.models[0]?.label || 'Claude Haiku 5.5'}, as before. ErpJoy AI always uses Claude Haiku 5.5;
           with your own Anthropic key you can choose a different model for a feature. When a feature can’t get a model under these rules, it uses its rules instead.
         </p>
 
@@ -86,7 +86,7 @@ export default function ModelRouting() {
           <b className="small">Policy</b>
           <label className="small" style={{ display: 'flex', gap: 8, alignItems: 'flex-start' }}>
             <input type="checkbox" checked={channels.includes('getly')} onChange={() => toggle('getly')} />
-            <span>Allow Get-ly AI <span className="muted">(data goes to Anthropic through Get-ly’s account)</span></span>
+            <span>Allow ErpJoy AI <span className="muted">(data goes to Anthropic through ErpJoy’s account)</span></span>
           </label>
           <label className="small" style={{ display: 'flex', gap: 8, alignItems: 'flex-start' }}>
             <input type="checkbox" checked={channels.includes('own_key')} onChange={() => toggle('own_key')} />
@@ -99,7 +99,7 @@ export default function ModelRouting() {
           <div style={{ display: 'grid', gap: 6, maxWidth: 560 }}>
             <span className="small"><b>Self-hosted model</b> (OpenAI-compatible endpoint you run)</span>
             <span className="badge" style={{ justifySelf: 'start' }}>Not connected</span>
-            <span className="muted small">You can save the address now. Get-ly can’t call self-hosted endpoints yet, so saving it does not turn any feature on.</span>
+            <span className="muted small">You can save the address now. ErpJoy can’t call self-hosted endpoints yet, so saving it does not turn any feature on.</span>
             {manage && (
               <>
                 <input type="url" placeholder="https://llm.yourcompany.com/v1" value={url} onChange={(e) => setUrl(e.target.value)} />
@@ -133,7 +133,7 @@ export default function ModelRouting() {
                   </select>
                 </td>
                 <td className="small">
-                  {f.route.allowed ? <><b>{f.route.model}</b><span className="muted"> via {f.route.route === 'getly' ? 'Get-ly AI' : 'your key'}</span>{f.route.note && <span className="muted" style={{ display: 'block' }}>{f.route.note}</span>}</>
+                  {f.route.allowed ? <><b>{f.route.model}</b><span className="muted"> via {f.route.route === 'getly' ? 'ErpJoy AI' : 'your key'}</span>{f.route.note && <span className="muted" style={{ display: 'block' }}>{f.route.note}</span>}</>
                     : <span className="muted">{REFUSED[f.route.reason || ''] || 'Rules only'}</span>}
                 </td>
               </tr>
@@ -144,7 +144,7 @@ export default function ModelRouting() {
         <div>
           <b className="small">Models</b>
           <div className="table-wrap" style={{ overflowX: 'auto', width: 0, minWidth: '100%', marginTop: 6 }}><table>
-            <thead><tr><th>Model</th><th>Can do</th><th className="num">Your key, per million tokens in / out</th><th className="num">Get-ly AI, per million in / out</th><th>Status</th></tr></thead>
+            <thead><tr><th>Model</th><th>Can do</th><th className="num">Your key, per million tokens in / out</th><th className="num">ErpJoy AI, per million in / out</th><th>Status</th></tr></thead>
             <tbody>
               {s.models.map((m) => (
                 <tr key={m.model}>

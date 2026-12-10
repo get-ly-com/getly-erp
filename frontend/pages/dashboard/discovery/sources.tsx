@@ -43,7 +43,7 @@ async function runRoute(body: Record<string, unknown>): Promise<RunOut> {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${data.session?.access_token || ''}` },
     body: JSON.stringify({ tenant, ...body })
-  }).catch(() => { throw new ApiError('We can’t reach Get-ly right now. Check your connection and try again.', 0); });
+  }).catch(() => { throw new ApiError('We can’t reach ErpJoy right now. Check your connection and try again.', 0); });
   const json = await response.json().catch(() => null);
   if (!response.ok) throw new ApiError(json?.error || 'That didn’t work. Please try again.', response.status);
   return json as RunOut;
@@ -160,7 +160,7 @@ function DiscoverySources() {
               </tbody>
             </table>
           )}
-          <p className="muted" style={{ marginTop: 12 }}>Get-ly only uses official APIs and public feeds. It never scrapes websites that forbid it, and never LinkedIn or Facebook.</p>
+          <p className="muted" style={{ marginTop: 12 }}>ErpJoy only uses official APIs and public feeds. It never scrapes websites that forbid it, and never LinkedIn or Facebook.</p>
         </div>
       )}
 

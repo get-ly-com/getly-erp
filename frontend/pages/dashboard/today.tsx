@@ -672,7 +672,7 @@ function GettingStarted({ tenant, setup }: { tenant: string; setup: ReturnType<t
           <Ring done={setup.done} total={setup.total} />
           <div>
             <h2 id="setup-title">Getting started</h2>
-            <p className="muted">A few steps to get the most from Get-ly. Each one ticks itself when it&apos;s done.</p>
+            <p className="muted">A few steps to get the most from ErpJoy. Each one ticks itself when it&apos;s done.</p>
           </div>
         </div>
         <button type="button" className="ghost small always" onClick={() => hideSetup(tenant)}>Hide</button>

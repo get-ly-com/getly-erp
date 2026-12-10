@@ -66,7 +66,7 @@ export function readLink(token: string): { ok: true; claims: LinkClaims } | { ok
   if (!body || !sig || !sameSecret(sig, createHmac('sha256', secret).update(body).digest('base64url'))) return { ok: false, error: 'This link isn’t valid' };
   let claims: LinkClaims;
   try { claims = JSON.parse(Buffer.from(body, 'base64url').toString()); } catch { return { ok: false, error: 'This link isn’t valid' }; }
-  if (!claims.e || claims.e < Date.now() / 1000) return { ok: false, error: 'This link has expired. Open the proposal in Get-ly instead.' };
+  if (!claims.e || claims.e < Date.now() / 1000) return { ok: false, error: 'This link has expired. Open the proposal in ErpJoy instead.' };
   return { ok: true, claims };
 }
 
@@ -222,7 +222,7 @@ export function renderMorning(d: MorningData, note: string, links: Links, origin
       </div>`);
       text.push(`- ${p.title}${amount}${p.expires_soon ? ' (decide today)' : ''}`, l ? `  Approve: ${l.approve}\n  Reject: ${l.reject}` : '');
     });
-    if (d.proposals.length > 10) parts.push(muted(`And ${d.proposals.length - 10} more in Get-ly.`));
+    if (d.proposals.length > 10) parts.push(muted(`And ${d.proposals.length - 10} more in ErpJoy.`));
     parts.push(muted(`Links work once and expire after ${LINK_HOURS()} hours.`));
   } else { parts.push(muted('Nothing is waiting for you.')); text.push('Nothing is waiting for you.'); }
 
@@ -259,7 +259,7 @@ export function renderMorning(d: MorningData, note: string, links: Links, origin
     <h1 style="font-size:20px;margin:6px 0 16px;color:${INK}">Good morning${d.name ? `, ${esc(d.name)}` : ''}</h1>
     ${parts.join('\n')}
     <p style="font-size:12px;color:${MUTED};margin-top:28px;border-top:1px solid ${LINE};padding-top:12px">
-      <a href="${esc(origin)}/dashboard/today" style="color:${MUTED}">Open Get-ly</a> · <a href="${esc(origin)}/dashboard/morning" style="color:${MUTED}">Change or stop this email</a></p>
+      <a href="${esc(origin)}/dashboard/today" style="color:${MUTED}">Open ErpJoy</a> · <a href="${esc(origin)}/dashboard/morning" style="color:${MUTED}">Change or stop this email</a></p>
   </td></tr></table></td></tr></table></body></html>`;
 
   return { subject, html, text: text.filter((x) => x !== undefined).join('\n') };

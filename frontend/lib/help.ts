@@ -1,6 +1,6 @@
 import { rpc } from './db';
 
-// Product help for Get-ly users and the public status page (supabase-migration-892). None of these take a company id:
+// Product help for ErpJoy users and the public status page (supabase-migration-892). None of these take a company id:
 // help articles and the status page are the same for everyone. The platform_* calls work only for platform admins.
 const call = <T = any>(name: string, params: Record<string, unknown> = {}) => rpc<T>('public', name, params, false);
 

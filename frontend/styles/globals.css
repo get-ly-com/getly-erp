@@ -1628,3 +1628,8 @@ dialog, .modal, .drawer, [role="dialog"] { border-radius: var(--r-xl); }
   }
 }
 @media print { .explain-button, .explain-fab { display: none !important; } }
+
+/* A horizontal group (buttons, checkbox + label, small summary bits). Many screens use className="row"
+   with only a gap or justify-content inline, so without this they stacked vertically. Table cells keep
+   their own layout. */
+.row:not(td):not(tr) { display: flex; align-items: center; gap: var(--s-2); flex-wrap: wrap; }

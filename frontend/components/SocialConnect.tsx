@@ -12,7 +12,7 @@ import ss from '@/styles/social.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
 
 // "Connect Facebook / Instagram / LinkedIn / X" on the social Accounts page. Each network needs a
-// developer app (the company's own, or Get-ly's shared one). The client ID is kept in the
+// developer app (the company's own, or ErpJoy's shared one). The client ID is kept in the
 // database and the secret in Vault; sign-ins for each account are kept in Vault too.
 
 const NETWORKS: { id: Network; name: string; platforms: string[]; button: string }[] = [
@@ -104,7 +104,7 @@ export default function SocialConnect({ onChange }: { onChange?: () => void }) {
       <div>
         <h2 style={{ margin: 0 }}>Connected accounts</h2>
         <p className="muted" style={{ margin: '4px 0 0' }}>
-          Connect an account and its scheduled posts go out on their own at their time, comments arrive in the inbox every 15 minutes, and you can reply from Get-ly.
+          Connect an account and its scheduled posts go out on their own at their time, comments arrive in the inbox every 15 minutes, and you can reply from ErpJoy.
         </p>
       </div>
       {(needsReconnect.length > 0 || failed.length > 0) && (
@@ -139,7 +139,7 @@ export default function SocialConnect({ onChange }: { onChange?: () => void }) {
               )}
             </div>
             <p className="muted small" style={{ margin: 0 }}>
-              {a.company_app ? `Uses your own app (client ID ${a.company_app.client_id}).` : a.getly_app ? 'Uses Get-ly’s shared app.' : 'No app set up yet.'}{' '}
+              {a.company_app ? `Uses your own app (client ID ${a.company_app.client_id}).` : a.getly_app ? 'Uses ErpJoy’s shared app.' : 'No app set up yet.'}{' '}
               {VERIFIED[n.id].note}
             </p>
             {list.length > 0 && (
@@ -225,7 +225,7 @@ function AppSetup({ network, current, onClose, onSaved }: { network: Network; cu
         <label>Redirect URL to register
           <input readOnly value={redirect} onFocus={(e) => e.currentTarget.select()} />
         </label>
-        <p className="muted small">Permissions Get-ly asks for: {SCOPES[network].join(', ')}</p>
+        <p className="muted small">Permissions ErpJoy asks for: {SCOPES[network].join(', ')}</p>
         <div className="form-grid">
           <label>{network === 'meta' ? 'App ID' : 'Client ID'}<input required maxLength={200} value={clientId} onChange={(e) => setClientId(e.target.value)} /></label>
           <label>{network === 'meta' ? 'App secret' : 'Client secret'}

@@ -146,7 +146,7 @@ function AlertsApp() {
         </div>
       </div>
       {error && <ErrorNotice message={error} onRetry={load} />}
-      {data && !data.email_ready && <p className="notice" role="status" aria-live="polite">Email sending isn’t switched on for Get-ly yet, so alerts show on the bell only until it is.</p>}
+      {data && !data.email_ready && <p className="notice" role="status" aria-live="polite">Email sending isn’t switched on for ErpJoy yet, so alerts show on the bell only until it is.</p>}
       {data && data.hidden_rules > 0 && <p className="muted small">{data.hidden_rules} {data.hidden_rules === 1 ? 'alert watches a number' : 'alerts watch numbers'} you can’t see, so {data.hidden_rules === 1 ? 'it isn’t' : 'they aren’t'} listed.</p>}
 
       {all.length > 0 && (
@@ -425,7 +425,7 @@ function AlertForm({ data, rule, onClose, onSaved }: { data: Data; rule: Rule | 
         {form.comparison === 'change' && <p className="muted small">The first alert can come once there is a reading from a {form.baseline_period} ago to compare with.</p>}
         <fieldset style={{ border: 0, padding: 0, margin: '12px 0 0' }}>
           <legend className="small">Tell them by</legend>
-          <label className="check"><input type="checkbox" checked={form.channels.has('bell')} onChange={() => toggle('channels', 'bell')} /> The bell in Get-ly</label>
+          <label className="check"><input type="checkbox" checked={form.channels.has('bell')} onChange={() => toggle('channels', 'bell')} /> The bell in ErpJoy</label>
           <label className="check"><input type="checkbox" checked={form.channels.has('email')} onChange={() => toggle('channels', 'email')} /> Email</label>
         </fieldset>
         <fieldset style={{ border: 0, padding: 0, margin: '12px 0 0' }}>

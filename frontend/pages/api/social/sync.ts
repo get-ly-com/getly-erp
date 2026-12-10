@@ -5,7 +5,7 @@ import { noStore } from '@/lib/serverRpc';
 
 // POST /api/social/sync
 // pg_cron runs social.sync_kick() every 15 minutes. For each connected account this fetches new
-// comments on the posts Get-ly published in the last 30 days (X: mentions, paid tier only) and
+// comments on the posts ErpJoy published in the last 30 days (X: mentions, paid tier only) and
 // adds them to the inbox. social_srv_comments skips anything already there (by the network's id).
 export const config = { maxDuration: 60 };
 

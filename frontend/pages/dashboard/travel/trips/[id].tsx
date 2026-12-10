@@ -245,7 +245,7 @@ function BookDialog({ trip, busy, flightsUrl, hotelUrl, onClose, onSave }: { tri
   return (
     <Modal title="Add the booking" onClose={onClose}>
       <form onSubmit={(e) => { e.preventDefault(); onSave(ref, by); }}>
-        <p className="muted small">Get-ly doesn’t book travel itself. Book with your usual site or travel agent, then paste the booking reference here so it stays with the trip.</p>
+        <p className="muted small">ErpJoy doesn’t book travel itself. Book with your usual site or travel agent, then paste the booking reference here so it stays with the trip.</p>
         <div className={r.row} style={{ marginBottom: 'var(--s-3)' }}>
           {trip.travel_mode === 'flight' && <a className="button small" href={flightsUrl} target="_blank" rel="noopener noreferrer">Book on Google Flights</a>}
           {trip.nights > 0 && <a className="button small" href={hotelUrl} target="_blank" rel="noopener noreferrer">Book on Booking.com</a>}

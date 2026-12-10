@@ -165,7 +165,7 @@ export default function PayRunFiles({ run }: { run: any }) {
           </div>
         )}
       </div>
-      <p className="muted small" style={{ margin: 0 }}>Payroll tax filing is not done from Get-ly. Use these totals on the government portal, then record the payment under Tax and contributions owed.</p>
+      <p className="muted small" style={{ margin: 0 }}>Payroll tax filing is not done from ErpJoy. Use these totals on the government portal, then record the payment under Tax and contributions owed.</p>
     </div>
   );
 }

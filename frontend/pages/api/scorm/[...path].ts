@@ -65,7 +65,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   }
   if (req.method !== 'GET' && req.method !== 'HEAD') return fail(req, res, 405, 'Use GET');
   const parts = ([] as string[]).concat(req.query.path || []);
-  if (parts[0] !== 'k') return fail(req, res, 401, 'Open the course from Get-ly to sign in');
+  if (parts[0] !== 'k') return fail(req, res, 401, 'Open the course from ErpJoy to sign in');
   const [, sealed, tenant, course, ...rest] = parts;
   const file = safePath(rest.join('/'));
   if (!sealed || !tenant || !course || !UUID.test(tenant) || !UUID.test(course) || !file) return fail(req, res, 404, 'Not found');

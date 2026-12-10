@@ -275,7 +275,7 @@ function Tacho({ data, reload }: { data: any; reload: () => void }) {
   return (
     <div className="stack">
       <CsvImport label="Import tachograph activity" onDone={reload}
-        hint="Export driver activities as CSV from your tachograph analysis software: driver name (as in Get-ly), registration, activity (drive, work, available, rest), start and end time."
+        hint="Export driver activities as CSV from your tachograph analysis software: driver name (as in ErpJoy), registration, activity (drive, work, available, rest), start and end time."
         aliases={{ driver: ['driver name', 'name'], registration: ['reg', 'vehicle', 'plate'], activity: ['activity type', 'type'], start: ['start time', 'from', 'begin'], end: ['end time', 'to', 'finish'] }}
         send={(rows) => call('field', 'import_tacho', { p_rows: rows })} />
       <div className="card"><strong>Last 4 weeks, checked against your driving limits</strong>

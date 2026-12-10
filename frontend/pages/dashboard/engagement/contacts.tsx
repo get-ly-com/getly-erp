@@ -6,7 +6,7 @@ export default function Contacts() {
   return (
     <>
       <Head>
-        <title>Contacts • Engagement • Get-ly</title>
+        <title>Contacts • Engagement • ErpJoy</title>
       </Head>
       <EngagementNav />
 

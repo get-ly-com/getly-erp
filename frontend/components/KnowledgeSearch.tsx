@@ -88,7 +88,7 @@ export default function KnowledgeSearch() {
         <Segmented<Filter> label="Search in" size="sm" value={filter} onChange={setFilter} options={FILTERS} />
         <p className="muted small" style={{ margin: 0 }}>
           Matches words, similar titles (so small typos in a title still find it) and meaning, so a record can turn up even when it uses different words.
-          Files are searched by name and tags, and by their text once it has been read. The meaning index is built inside Get-ly; no outside AI service sees your text.
+          Files are searched by name and tags, and by their text once it has been read. The meaning index is built inside ErpJoy; no outside AI service sees your text.
           {status && status.pieces > 0 && (status.waiting > 0
             ? ` Meaning index: ${status.ready} of ${status.pieces} pieces ready, the rest within a few minutes.`
             : ' Meaning index is up to date.')}

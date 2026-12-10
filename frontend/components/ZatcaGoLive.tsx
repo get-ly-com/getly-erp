@@ -97,7 +97,7 @@ export default function ZatcaGoLive({ isManager, goTab }: { isManager: boolean; 
               </tr>))}</tbody>
           </table>
         </div>
-        <p className="muted small">Revenue used: {YEARS.map((y) => `${y} ${data.revenue[y] !== undefined ? SAR(data.revenue[y]) : 'not known'}${data.go_live.revenue[y] !== undefined ? ' (entered)' : data.books_revenue[y] !== undefined ? ' (from Get-ly)' : ''}`).join(' · ')}</p>
+        <p className="muted small">Revenue used: {YEARS.map((y) => `${y} ${data.revenue[y] !== undefined ? SAR(data.revenue[y]) : 'not known'}${data.go_live.revenue[y] !== undefined ? ' (entered)' : data.books_revenue[y] !== undefined ? ' (from ErpJoy)' : ''}`).join(' · ')}</p>
       </section>
 
       <section className="card">
@@ -133,7 +133,7 @@ export default function ZatcaGoLive({ isManager, goTab }: { isManager: boolean; 
         <h3 className={e.title}>The rules in short</h3>
         <ul className="small">
           <li><strong>Standard tax invoices (B2B)</strong> go to ZATCA for clearance first. Only the cleared invoice may be given to the customer.</li>
-          <li><strong>Simplified invoices (B2C)</strong> are given to the customer straight away and reported to ZATCA within {data.rules.reporting_hours} hours. Get-ly sends them at once and retries automatically.{data.documents.late > 0 && <strong> {data.documents.late} are late now.</strong>}</li>
+          <li><strong>Simplified invoices (B2C)</strong> are given to the customer straight away and reported to ZATCA within {data.rules.reporting_hours} hours. ErpJoy sends them at once and retries automatically.{data.documents.late > 0 && <strong> {data.documents.late} are late now.</strong>}</li>
           <li>Each invoice carries a QR code, a digital stamp, and the hash of the one before it, so the chain can’t be broken. Never delete or re-number an issued e-invoice; correct it with a credit or debit note.</li>
           <li>The production certificate (CSID) has an expiry date. Renew it before then with a new one-time password from Fatoora.</li>
           {data.rules.penalties.length > 0 && <li>Penalties: {data.rules.penalties.join('; ')}.</li>}
@@ -242,7 +242,7 @@ function Guide({ data, isManager, reload, goTab }: { data: Readiness; isManager:
         <li className={cls(3)}>{dot(3)}
           <div className={e.stepBody}>
             <h3>ZATCA checks sample documents, then issues the certificate</h3>
-            <p className="muted">Get-ly sends ZATCA a sample invoice, credit note and debit note for each kind you issue. When they pass, ZATCA issues the certificate that signs your invoices.</p>
+            <p className="muted">ErpJoy sends ZATCA a sample invoice, credit note and debit note for each kind you issue. When they pass, ZATCA issues the certificate that signs your invoices.</p>
             {isManager && at === 3 && (
               <div className={e.row}>
                 {p.status === 'compliance' && <button className="primary" disabled={!!running} onClick={() => step('checks')}>{running === 'checks' ? 'Checking…' : checks ? 'Run the checks again' : 'Run the checks'}</button>}
@@ -268,7 +268,7 @@ function Guide({ data, isManager, reload, goTab }: { data: Readiness; isManager:
         <li className={cls(5)}>{dot(5)}
           <div className={e.stepBody}>
             <h3>Go live on production</h3>
-            {live ? <p>You’re live. Every invoice you send from Get-ly is cleared or reported to ZATCA.{p.cert_expires_at ? ` The certificate is valid until ${formatDate(p.cert_expires_at)}.` : ''}</p> : (
+            {live ? <p>You’re live. Every invoice you send from ErpJoy is cleared or reported to ZATCA.{p.cert_expires_at ? ` The certificate is valid until ${formatDate(p.cert_expires_at)}.` : ''}</p> : (
               <>
                 <p className="muted">When the test run passes in simulation, switch to production and repeat steps 2 and 3 with a one-time password from the real Fatoora portal. Do it before your deadline; invoices from then on count for tax.</p>
                 {isManager && env !== 'production' && at === 5 && (env === 'simulation'
@@ -282,7 +282,7 @@ function Guide({ data, isManager, reload, goTab }: { data: Readiness; isManager:
       </ol>
       {confirmProd && (
         <Modal title="Switch to ZATCA production?" onClose={() => setConfirmProd(false)}>
-          <p>From now on every e-invoice Get-ly issues for {data.company} is legally cleared or reported to ZATCA. You’ll need a one-time password from fatoora.zatca.gov.sa to finish. The practice invoice chain from simulation is not carried over.</p>
+          <p>From now on every e-invoice ErpJoy issues for {data.company} is legally cleared or reported to ZATCA. You’ll need a one-time password from fatoora.zatca.gov.sa to finish. The practice invoice chain from simulation is not carried over.</p>
           <div className="form-actions">
             <button className="primary" disabled={!!running} onClick={() => switchTo('production')}>{running === 'switch-production' ? 'Switching…' : 'Switch to production'}</button>
             <button onClick={() => setConfirmProd(false)}>Not yet</button>
@@ -330,10 +330,10 @@ function RevenueModal({ data, onClose, onSaved }: { data: Readiness; onClose: ()
     <Modal title="Revenue and ZATCA notification" onClose={onClose}>
       <form onSubmit={submit}>
         <fieldset className="form-grid" disabled={busy}>
-          <p className={e.legend}>VAT-taxable revenue in riyals (leave blank to use Get-ly’s figure)</p>
+          <p className={e.legend}>VAT-taxable revenue in riyals (leave blank to use ErpJoy’s figure)</p>
           {YEARS.map((y) => (
             <label key={y}>{y}
-              <input inputMode="decimal" value={rev[y]} placeholder={data.books_revenue[y] !== undefined ? `Get-ly: ${data.books_revenue[y]}` : 'Not in Get-ly'} onChange={(ev) => setRev((r) => ({ ...r, [y]: ev.target.value.replace(/[^0-9.]/g, '') }))} />
+              <input inputMode="decimal" value={rev[y]} placeholder={data.books_revenue[y] !== undefined ? `ErpJoy: ${data.books_revenue[y]}` : 'Not in ErpJoy'} onChange={(ev) => setRev((r) => ({ ...r, [y]: ev.target.value.replace(/[^0-9.]/g, '') }))} />
             </label>
           ))}
           <p className={e.legend}>From ZATCA’s notification, if you have one</p>

@@ -1,7 +1,7 @@
 import crypto from 'crypto';
 import http2 from 'http2';
 
-// Server only: sends one notification to a phone running the Get-ly app (migration 1011).
+// Server only: sends one notification to a phone running the ErpJoy app (migration 1011).
 //   Android (and any Firebase token): Firebase Cloud Messaging HTTP v1, signed with a service-account key.
 //   iOS: the app's push plugin hands us Apple's own device token (64 hex characters), so those go straight to
 //        Apple Push (APNs) with a token-signing key (.p8). If the iOS app later uses Firebase tokens instead,
@@ -80,7 +80,7 @@ async function sendFirebase(item: NativeItem, sa: ServiceAccount): Promise<Nativ
     body: JSON.stringify({
       message: {
         token: item.token,
-        notification: { title: p.title || 'Get-ly', body: p.body || '' },
+        notification: { title: p.title || 'ErpJoy', body: p.body || '' },
         data: { link: p.link || '/dashboard/today', tag: p.tag || '' },
         android: { priority: 'HIGH', notification: { tag: p.tag || undefined } },
         apns: { payload: { aps: { sound: 'default', 'thread-id': 'getly' } } }
@@ -154,7 +154,7 @@ function sendApple(items: NativeItem[], cfg: NonNullable<ReturnType<typeof apnsC
         done({ id: item.id, ok: false, gone, status: String(status || 'none'), error: `Apple answered ${status || 'nothing'}${reason ? ` ${reason}` : ''}`.slice(0, 200) });
       });
       req.end(JSON.stringify({
-        aps: { alert: { title: p.title || 'Get-ly', body: p.body || '' }, sound: 'default', 'thread-id': 'getly' },
+        aps: { alert: { title: p.title || 'ErpJoy', body: p.body || '' }, sound: 'default', 'thread-id': 'getly' },
         link: p.link || '/dashboard/today',
         tag: p.tag || ''
       }));

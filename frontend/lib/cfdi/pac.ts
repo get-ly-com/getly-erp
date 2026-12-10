@@ -1,6 +1,6 @@
 // The PAC connector interface: a PAC (Proveedor Autorizado de Certificación) validates a sealed CFDI,
 // adds the Timbre Fiscal Digital and reports it to SAT. Each adapter (finkok.ts, sw.ts) maps its own
-// API to these four calls. Get-ly always seals the XML itself with the company CSD; PACs never get
+// API to these four calls. ErpJoy always seals the XML itself with the company CSD; PACs never get
 // to sign on the company's behalf, they only receive the CSD for cancellation when their API needs it.
 // Server only.
 

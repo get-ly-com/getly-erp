@@ -14,7 +14,7 @@ export async function intelligence<T = any>(path: string, body: Record<string, u
       body: JSON.stringify({ tenant, ...body })
     });
   } catch {
-    throw new ApiError('We can’t reach Get-ly right now. Check your connection and try again.', 0);
+    throw new ApiError('We can’t reach ErpJoy right now. Check your connection and try again.', 0);
   }
   const json = await response.json().catch(() => null);
   if (!response.ok) throw new ApiError(json?.error || 'That didn’t work. Please try again.', response.status);

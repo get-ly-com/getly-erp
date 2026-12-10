@@ -6,7 +6,7 @@ import { handle, HttpError, isUuid, serverKey, userClient } from '@/lib/zatca/se
 
 // France: Factur-X / CII or UBL through a registered platform (migrations 1071 and 1072, lib/frenchEinvoice.ts,
 // lib/pdpPlatform.ts). Always as the signed-in person, so every role check in the database applies:
-//   providers   the platforms Get-ly can talk to and which credentials each needs (never the values)
+//   providers   the platforms ErpJoy can talk to and which credentials each needs (never the values)
 //   credential  save or remove one credential in Vault (managers)
 //   send        build the XML, run the French checks, send it, record the flow
 //   refresh     ask the platform for the lifecycle statuses and update the flow

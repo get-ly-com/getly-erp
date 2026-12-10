@@ -160,7 +160,7 @@ function TravelApp() {
           </table>
         </div>
       )}
-      <p className={`muted small ${r.sub}`}>Booking itself happens on your usual travel site or with your agent; Get-ly keeps the approval, the booking reference and the costs.</p>
+      <p className={`muted small ${r.sub}`}>Booking itself happens on your usual travel site or with your agent; ErpJoy keeps the approval, the booking reference and the costs.</p>
 
       {adding && <TripForm employees={data.employees} onClose={() => setAdding(false)} onSaved={(id) => router.push(`/dashboard/travel/trips/${id}`)} />}
     </div>

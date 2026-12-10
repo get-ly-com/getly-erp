@@ -781,7 +781,7 @@ function ProposalView({ first, proposal: x, base, manager, vendors, emailConnect
             <button disabled={busy.busy} onClick={() => decide(false)}>Turn down</button>
             {skip.length > 0 && <span className="muted small">{skip.length} left out</span>}
           </div>
-          {x.agent === 'cash' && x.items[0]?.link && <p className="muted small" style={{ margin: 0 }}>After approving, <Link href={x.items[0].link}>place the order in Portfolio</Link>. Get-ly never moves money on its own.</p>}
+          {x.agent === 'cash' && x.items[0]?.link && <p className="muted small" style={{ margin: 0 }}>After approving, <Link href={x.items[0].link}>place the order in Portfolio</Link>. ErpJoy never moves money on its own.</p>}
         </div>
       ) : <p className="muted small" style={{ margin: 0 }}>Waiting for an owner or admin.</p>}
     </div>

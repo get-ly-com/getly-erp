@@ -29,7 +29,7 @@ type Detail = {
 };
 
 const TITLE = 'Controls and evidence';
-const LINE = 'What you do to stay in control, who owns it, how often it is tested, and the proof. Get-ly checks some of them for you from your own settings.';
+const LINE = 'What you do to stay in control, who owns it, how often it is tested, and the proof. ErpJoy checks some of them for you from your own settings.';
 const ATTENTION = ['no_evidence', 'evidence_expired', 'not_tested', 'test_overdue'];
 
 function ControlsApp() {
@@ -80,7 +80,7 @@ function ControlsApp() {
         <Stat label="Working" value={`${active.filter((c) => c.state === 'effective').length} of ${active.length}`} tone="good" note="Current evidence and a passed test" />
         <Stat label="Failing" value={active.filter((c) => c.state === 'failing').length} tone={active.some((c) => c.state === 'failing') ? 'bad' : 'good'} note="A test or automatic check failed" />
         <Stat label="Need attention" value={active.filter((c) => ATTENTION.includes(c.state)).length} tone={active.some((c) => ATTENTION.includes(c.state)) ? 'warn' : 'good'} note="Evidence missing or out of date, or a test is due" />
-        <Stat label="Checked by Get-ly" value={active.filter((c) => c.auto_check).length} note="Evidence collected automatically" />
+        <Stat label="Checked by ErpJoy" value={active.filter((c) => c.auto_check).length} note="Evidence collected automatically" />
       </div>
 
       {data.due.length > 0 && (
@@ -102,12 +102,12 @@ function ControlsApp() {
           <input type="search" aria-label="Search controls" placeholder="Search by name or C-number" value={q} onChange={(e) => setQ(e.target.value)} />
           <Segmented<Filter> label="Show controls" value={filter} onChange={setFilter} options={[
             { value: 'all', label: `All (${count('all')})` }, { value: 'attention', label: `Needs attention (${count('attention')})` }, { value: 'failing', label: `Failing (${count('failing')})` },
-            { value: 'working', label: `Working (${count('working')})` }, { value: 'auto', label: `Checked by Get-ly (${count('auto')})` }
+            { value: 'working', label: `Working (${count('working')})` }, { value: 'auto', label: `Checked by ErpJoy (${count('auto')})` }
           ]} />
           <span className="sr-only" role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'control' : 'controls'} shown</span>
         </div>
         {data.controls.length === 0 ? (
-          <EmptyState icon="check" title="No controls yet" line="Add a framework first and Get-ly sets up the controls it can check for you. Then add your own."
+          <EmptyState icon="check" title="No controls yet" line="Add a framework first and ErpJoy sets up the controls it can check for you. Then add your own."
             action={{ label: 'Go to frameworks', href: '/dashboard/governance/compliance' }} />
         ) : shown.length === 0 ? (
           <EmptyState compact icon="check" title="No controls match" line={term ? `Nothing matches “${q.trim()}” here.` : 'No controls match this filter.'} action={{ label: 'Clear filters', onClick: () => { setFilter('all'); setQ(''); } }} />
@@ -117,7 +117,7 @@ function ControlsApp() {
             <tbody>
               {shown.map((c) => (
                 <tr key={c.id} {...openRow(() => setOpenId(c.id))}>
-                  <td className="wrap"><strong>C-{String(c.ref).padStart(2, '0')}</strong> {c.title}{c.auto_check && <div className="muted small">Checked by Get-ly{c.auto?.summary ? `: ${c.auto.summary}` : ''}</div>}</td>
+                  <td className="wrap"><strong>C-{String(c.ref).padStart(2, '0')}</strong> {c.title}{c.auto_check && <div className="muted small">Checked by ErpJoy{c.auto?.summary ? `: ${c.auto.summary}` : ''}</div>}</td>
                   <td>{c.owner || <span className="muted">No owner</span>}</td>
                   <td>{c.auto_check ? <span className="muted">Every visit</span> : <>{FREQUENCY[c.frequency]}<div className="muted small">{c.last_tested_on ? `Last ${day(c.last_tested_on)}` : 'Never tested'}</div></>}</td>
                   <td className="num">{c.auto_check ? <span className="muted">Automatic</span> : <>{c.evidence_current}{c.evidence_expired > 0 && <div className="muted small">{c.evidence_expired} out of date</div>}</>}</td>
@@ -130,7 +130,7 @@ function ControlsApp() {
         )}
       </div>
 
-      <Drawer open={!!open} title={open ? `C-${String(open.ref).padStart(2, '0')} ${open.title}` : ''} subtitle={open ? `${open.owner || 'No owner'} · ${open.auto_check ? 'Checked by Get-ly' : FREQUENCY[open.frequency]}` : ''} onClose={close} width={620}
+      <Drawer open={!!open} title={open ? `C-${String(open.ref).padStart(2, '0')} ${open.title}` : ''} subtitle={open ? `${open.owner || 'No owner'} · ${open.auto_check ? 'Checked by ErpJoy' : FREQUENCY[open.frequency]}` : ''} onClose={close} width={620}
         footer={open && canEdit ? <><button onClick={() => setEditing(open)}>Edit</button></> : undefined}>
         {open && <ControlDetail control={open} canEdit={canEdit} itemsById={itemsById} fwName={fwName} onChanged={reload} />}
       </Drawer>
@@ -185,7 +185,7 @@ function ControlDetail({ control, canEdit, itemsById, fwName, onChanged }: {
 
       {control.auto && (
         <div className={g.section}>
-          <h4>What Get-ly sees right now {canEdit && <button className="small" disabled={busy} onClick={capture}>Save as evidence</button>}</h4>
+          <h4>What ErpJoy sees right now {canEdit && <button className="small" disabled={busy} onClick={capture}>Save as evidence</button>}</h4>
           <div className={g.auto}>
             <span><Pill tone={control.auto.pass ? 'good' : 'bad'}>{control.auto.pass ? 'Passing' : 'Failing'}</Pill> {control.auto.summary}</span>
             {Array.isArray(control.auto.detail?.people) && control.auto.detail.people.length > 0 && (

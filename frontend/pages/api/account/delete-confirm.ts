@@ -1,7 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { serverRpc } from '@/lib/serverRpc';
 
-// The emailed link's "Yes, delete my account" button. Files the deletion request with Get-ly (migration 1010).
+// The emailed link's "Yes, delete my account" button. Files the deletion request with ErpJoy (migration 1010).
 // POST only, so email scanners that open links can never confirm on someone's behalf.
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   res.setHeader('Cache-Control', 'no-store');

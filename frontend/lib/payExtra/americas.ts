@@ -206,7 +206,7 @@ const pagseguro: ExtraAdapter = {
 // Asaas needs a customer id (cus_...) and a customer needs a CPF/CNPJ, which a till sale doesn't have, so the
 // company picks one Asaas customer for these sales in Shop settings.
 const asaasBase = (mode: string) => (mode === 'live' ? 'https://api.asaas.com/v3' : 'https://api-sandbox.asaas.com/v3');
-const asaasHeaders = (ctx: Ctx) => json({ access_token: secretOf(ctx, 'Asaas'), 'User-Agent': 'Get-ly' });
+const asaasHeaders = (ctx: Ctx) => json({ access_token: secretOf(ctx, 'Asaas'), 'User-Agent': 'ErpJoy' });
 const asaasError = (r: { status: number; json: any }) => providerError('Asaas', { status: r.status, json: { message: r.json?.errors?.[0]?.description, ...r.json } });
 const asaas: ExtraAdapter = {
   async start(ctx, input) {
@@ -457,7 +457,7 @@ const placetopay: ExtraAdapter = {
         payment: { reference: input.reference.slice(0, 32), description: (input.description || 'Payment').slice(0, 250), amount: { currency: input.currency, total: Number(decimal(input.amount, input.currency)) } },
         expiration: new Date(Date.now() + 24 * 3600 * 1000).toISOString(),
         returnUrl: back(input), cancelUrl: back(input),
-        ipAddress: input.ip || '127.0.0.1', userAgent: 'Get-ly ERP'
+        ipAddress: input.ip || '127.0.0.1', userAgent: 'ErpJoy ERP'
       })
     });
     if (!r.ok || !r.json?.requestId || !r.json?.processUrl) throw p2pError(r);

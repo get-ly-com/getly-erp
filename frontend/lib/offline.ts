@@ -335,7 +335,7 @@ export function startOfflineSync() {
   navigator.serviceWorker?.addEventListener?.('message', (event: MessageEvent) => {
     if (event.data?.type === 'getly-sync') flushOffline(true);
   });
-  // Inside the Get-ly phone app, the phone itself says when the signal is back
+  // Inside the ErpJoy phone app, the phone itself says when the signal is back
   if ((window as any).Capacitor) {
     import('./native').then((m) => m.onNetworkChange((status) => { if (status.connected) flushOffline(true); })).catch(() => undefined);
   }

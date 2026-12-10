@@ -16,7 +16,7 @@ import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Know-your-customer, anti-money-laundering, outgoing transfers and card/ATM files, and members' own web page.
 // Live connections to a card switch, ATM network, SWIFT or a licensed screening provider plug into the files and
-// the webhook on this page; the network membership and provider contract are outside Get-ly.
+// the webhook on this page; the network membership and provider contract are outside ErpJoy.
 export default function BankCompliance() {
   return <AppShell><BankComplianceApp /></AppShell>;
 }

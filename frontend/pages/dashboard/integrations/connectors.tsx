@@ -232,7 +232,7 @@ function SetupModal({ provider, connection, origin, onClose, onSaved }: { provid
   return (
     <Modal title={`Set up ${info.name}`} onClose={onClose}>
       <form className="stack" onSubmit={save}>
-        <p className="muted" style={{ margin: 0 }}>Get-ly connects through your own {provider === 'stripe' ? 'key' : 'app'}, so your data goes straight between {info.name} and your Get-ly company.</p>
+        <p className="muted" style={{ margin: 0 }}>ErpJoy connects through your own {provider === 'stripe' ? 'key' : 'app'}, so your data goes straight between {info.name} and your ErpJoy company.</p>
         {provider === 'quickbooks' && (
           <ol className={p.steps}>
             <li>Sign in to <a href={info.console} target="_blank" rel="noreferrer">{info.consoleName}</a> and create an app with the Accounting scope.</li>
@@ -244,14 +244,14 @@ function SetupModal({ provider, connection, origin, onClose, onSaved }: { provid
           <ol className={p.steps}>
             <li>Sign in to <a href={info.console} target="_blank" rel="noreferrer">{info.consoleName}</a> and create a web app.</li>
             <li>Set the redirect URI to: <CodeBlock value={redirect} label="Redirect URI copied" /></li>
-            <li>Copy the client ID and generate a client secret, then paste both here. Get-ly asks to read contacts, items and invoices only.</li>
+            <li>Copy the client ID and generate a client secret, then paste both here. ErpJoy asks to read contacts, items and invoices only.</li>
           </ol>
         )}
         {provider === 'shopify' && (
           <ol className={p.steps}>
             <li>In <a href={info.console} target="_blank" rel="noreferrer">{info.consoleName}</a>, create an app for your store with read access to products, orders and customers, and read and write access to inventory with read access to locations (for stock sync).</li>
             <li>Set the allowed redirect URL to: <CodeBlock value={redirect} label="Redirect URL copied" /></li>
-            <li>Paste the client ID and client secret here, with your shop address. When you connect, Get-ly adds webhooks so new orders and product changes arrive by themselves, and new customers come in as leads.</li>
+            <li>Paste the client ID and client secret here, with your shop address. When you connect, ErpJoy adds webhooks so new orders and product changes arrive by themselves, and new customers come in as leads.</li>
           </ol>
         )}
         {provider === 'stripe' && (

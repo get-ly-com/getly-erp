@@ -90,7 +90,7 @@ function Network({ d, reload }: P) {
       <div className="card stack">
         <p style={{ margin: 0 }}>Each network system gets its own key and posts to <code>{origin()}/api/isp/network</code> with the key in the <code>X-Getly-Token</code> header:</p>
         <ul className="muted small" style={{ margin: 0 }}>
-          <li><strong>Cut-off and restore:</strong> a small script beside your RADIUS server or router asks for <code>{'{"action":"commands"}'}</code> every minute, applies them, then confirms with <code>{'{"action":"ack","results":[{"id":"…","ok":true}]}'}</code>. Suspending or reconnecting a line in Get-ly queues the command.</li>
+          <li><strong>Cut-off and restore:</strong> a small script beside your RADIUS server or router asks for <code>{'{"action":"commands"}'}</code> every minute, applies them, then confirms with <code>{'{"action":"ack","results":[{"id":"…","ok":true}]}'}</code>. Suspending or reconnecting a line in ErpJoy queues the command.</li>
           <li><strong>Usage:</strong> <code>{'{"action":"usage","rows":[{"username":"…","gb_used":12.5}]}'}</code> (add <code>"mode":"add"</code> to add each session).</li>
           <li><strong>Call records:</strong> <code>{'{"action":"cdr","rows":[{"a_number":"…","b_number":"…","started_at":"…","seconds":60}]}'}</code></li>
           <li><strong>Alerts:</strong> <code>{'{"action":"alert","asset":"Tower 3","state":"down"}'}</code> opens an outage; <code>"up"</code> closes it.</li>
@@ -375,7 +375,7 @@ function Ip({ d, reload }: P) {
   return (
     <div className="stack">
       {isManager && <div><button className="primary" onClick={() => setPool({ name: '', cidr: '', gateway: '', dns: '' })}>New pool</button></div>}
-      {d.pools.length === 0 ? <div className="card"><p className="muted">No pools yet. Add each address range you hand out (for example 100.64.0.0/22) and Get-ly gives each line the next free address.</p></div> : d.pools.map((p: any) => (
+      {d.pools.length === 0 ? <div className="card"><p className="muted">No pools yet. Add each address range you hand out (for example 100.64.0.0/22) and ErpJoy gives each line the next free address.</p></div> : d.pools.map((p: any) => (
         <div className="card stack" key={p.id}>
           <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
             <div><h3 style={{ margin: 0 }}>{p.name} <span className="muted">{p.cidr}</span></h3><span className="muted small">{p.used} of {p.size ?? '–'} in use{p.gateway ? ` · gateway ${p.gateway}` : ''}{p.dns ? ` · DNS ${p.dns}` : ''}</span></div>

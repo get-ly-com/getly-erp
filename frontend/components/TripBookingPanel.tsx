@@ -156,7 +156,7 @@ function BookFlight({ trip, offer, traveller, onBack, onClose, onBooked }: { tri
       <form onSubmit={book}>
         <p><strong>{offer.airline}</strong>, {cur(offer.total, offer.currency)}{offer.expires_at ? <span className="muted small"> · price held until {time(offer.expires_at)}</span> : null}</p>
         {!offer.in_policy && <p className="notice">{offer.flags.map((f) => f.reason).join('. ')}.</p>}
-        <p className="muted small">Traveller details exactly as on the passport. They go to the airline through Duffel and aren’t saved in Get-ly.</p>
+        <p className="muted small">Traveller details exactly as on the passport. They go to the airline through Duffel and aren’t saved in ErpJoy.</p>
         <div className="form-grid">
           <label>Title
             <select value={p.title} onChange={(e) => setP({ ...p, title: e.target.value })}>
@@ -227,7 +227,7 @@ function HotelSearch({ trip, staysOn, onClose }: { trip: any; staysOn: boolean; 
               ))}
             </tbody>
           </table>
-          <p className="muted small">Booking hotels from Get-ly isn’t built yet. Book in Duffel or your usual site, then add the reference with “Change booking”.</p>
+          <p className="muted small">Booking hotels from ErpJoy isn’t built yet. Book in Duffel or your usual site, then add the reference with “Change booking”.</p>
         </div>
       )}
     </Modal>

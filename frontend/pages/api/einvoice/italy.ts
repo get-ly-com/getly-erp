@@ -6,7 +6,7 @@ import { handle, HttpError, isUuid, serverKey, userClient } from '@/lib/zatca/se
 
 // Italy: FatturaPA through an SDI intermediary (migrations 1070 and 1072, lib/fatturapa.ts, lib/sdiIntermediary.ts).
 // Always as the signed-in person, so every role check in the database applies:
-//   providers   the intermediaries Get-ly can talk to and which credentials each needs (never the values)
+//   providers   the intermediaries ErpJoy can talk to and which credentials each needs (never the values)
 //   credential  save or remove one credential in Vault (managers)
 //   send        build the FatturaPA XML, run the SDI checks, send it, record it
 //   refresh     ask the intermediary for SDI's receipts and update the status

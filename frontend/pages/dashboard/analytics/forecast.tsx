@@ -150,7 +150,7 @@ function ForecastApp() {
             ...shown.map((s, i) => [monthLabel(s.month, true), money(s.revenue, base), fittedShown[i] == null ? '-' : money(fittedShown[i] as number, base), '-', '-']),
             ...f.rows.map((r) => [monthLabel(r.month, true), '-', money(r.statistical, base), money(r.blended, base), `${money(r.low, base)} to ${money(r.high, base)}`])
           ]} />
-        {historyCount > 0 && <p className={p.source}>{historyCount} of the {closed.length} months come from monthly totals imported from your old system; the rest are from your Get-ly ledger.</p>}
+        {historyCount > 0 && <p className={p.source}>{historyCount} of the {closed.length} months come from monthly totals imported from your old system; the rest are from your ErpJoy ledger.</p>}
       </Card>
 
       <div className={p.grid2}>
@@ -275,7 +275,7 @@ function HistoryImport({ onClose, onDone }: { onClose: () => void; onDone: () =>
   const save = () => saving.run(async () => {
     try {
       const result = await rpc<any>('planning', 'import_history', { p_rows: rows, p_file_name: name });
-      toast.success(`${result.months} months imported`, { detail: 'The forecast now uses them for the months before your Get-ly ledger starts.' });
+      toast.success(`${result.months} months imported`, { detail: 'The forecast now uses them for the months before your ErpJoy ledger starts.' });
       onDone(); onClose();
     } catch (err: any) { toast.error('Not imported', { detail: err.message }); }
   });
@@ -283,7 +283,7 @@ function HistoryImport({ onClose, onDone }: { onClose: () => void; onDone: () =>
   return (
     <Modal title="Import past months" onClose={onClose}>
       <div className="stack">
-        <p className="muted" style={{ margin: 0 }}>Monthly sales from before you used Get-ly let the forecast learn your seasons. Use a CSV with a month column (like 2025-01) and a revenue column; costs are optional. Months your Get-ly ledger already covers keep the ledger’s numbers.</p>
+        <p className="muted" style={{ margin: 0 }}>Monthly sales from before you used ErpJoy let the forecast learn your seasons. Use a CSV with a month column (like 2025-01) and a revenue column; costs are optional. Months your ErpJoy ledger already covers keep the ledger’s numbers.</p>
         <label>CSV file<input type="file" accept=".csv,text/csv" onChange={read} /></label>
         <ErrorNotice message={problem} />
         {rows.length > 0 && !problem && <p className="notice" role="status" aria-live="polite">{rows.length} months, {rows[0].month} to {rows[rows.length - 1].month}, total revenue {money(rows.reduce((s, x) => s + Number(x.revenue), 0))}.</p>}

@@ -131,7 +131,7 @@ function SchedulesApp() {
         </div>
       </div>
       {error && <ErrorNotice message={error} onRetry={() => { load(); }} />}
-      {data && !data.email_ready && <p className="notice" role="status" aria-live="polite">Email sending isn’t switched on for Get-ly yet, so schedules will be logged as not sent until it is.</p>}
+      {data && !data.email_ready && <p className="notice" role="status" aria-live="polite">Email sending isn’t switched on for ErpJoy yet, so schedules will be logged as not sent until it is.</p>}
 
       {all.length > 0 && (
         <Attention clear="Every schedule sent fine last time." items={problems.map((x) => ({

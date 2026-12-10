@@ -61,7 +61,7 @@ function DashboardsApp() {
               <strong>{all.length} {all.length === 1 ? 'dashboard' : 'dashboards'}, {all.reduce((s, d) => s + d.tiles, 0)} tiles</strong>
               <span>{all.filter((d) => d.shared).length} shared with the team</span>
             </p>
-          ) : <p className="muted">Put the numbers you check most on one page: totals, charts and tables from your saved reports and the questions you can ask Get-ly.</p>}
+          ) : <p className="muted">Put the numbers you check most on one page: totals, charts and tables from your saved reports and the questions you can ask ErpJoy.</p>}
         </div>
         <div className="row-actions">
           <Link href="/dashboard/analytics/schedules" className="button">Scheduled emails</Link>

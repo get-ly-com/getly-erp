@@ -218,7 +218,7 @@ export const readTallyXml = (xml: string, fileName = 'Tally'): TallyRead => {
   }
 
   if (unknown) notes.push(`${unknown} ledger${unknown === 1 ? '' : 's'} sit in groups this file doesn’t describe. Export "All Masters" (not just ledgers) so every group comes with it, or pick the type for each below.`);
-  if (stockValue) notes.push('Stock items carry an opening value in Tally. Stock quantities and values come over through a stock count in Get-ly, not here.');
+  if (stockValue) notes.push('Stock items carry an opening value in Tally. Stock quantities and values come over through a stock count in ErpJoy, not here.');
 
   const tables: TallyTable[] = [];
   if (accounts.length > 1) tables.push({ name: `${base} - chart of accounts (ledgers).csv`, rows: accounts });

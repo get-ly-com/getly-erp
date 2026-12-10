@@ -76,12 +76,12 @@ export default function TwoFactor() {
 
   return (
     <div className="auth">
-      <Head><title>Two-factor sign-in · Get-ly</title></Head>
+      <Head><title>Two-factor sign-in · ErpJoy</title></Head>
       <h1>{mode === 'enrol' ? 'Set up two-factor sign-in' : 'Enter your code'}</h1>
       {mode === 'loading' && !error && <p className="muted">One moment…</p>}
 
       {mode === 'challenge' && (
-        <p className="muted">Open your authenticator app and type the 6-digit code for Get-ly.</p>
+        <p className="muted">Open your authenticator app and type the 6-digit code for ErpJoy.</p>
       )}
 
       {mode === 'enrol' && enrol && (

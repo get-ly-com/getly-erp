@@ -31,7 +31,7 @@ async function getJson(url: string, init: RequestInit = {}) {
 }
 
 async function photon(q: string, country: string) {
-  const data = await getJson(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=8&lang=en&layer=house&layer=street`, { headers: { 'User-Agent': 'Get-ly shop checkout' } });
+  const data = await getJson(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=8&lang=en&layer=house&layer=street`, { headers: { 'User-Agent': 'ErpJoy shop checkout' } });
   const items = (data?.features || []).map((f: any, n: number) => {
     const p = f.properties || {};
     const line1 = [p.housenumber, p.street || (p.type === 'street' ? p.name : '')].filter(Boolean).join(' ') || p.name || '';

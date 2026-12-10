@@ -21,7 +21,7 @@ export type Ctx = {
 type Input = Record<string, string>;
 
 const TIMEOUT = 15000;
-const UA = 'Get-ly Discovery (+https://get-ly.com)';
+const UA = 'ErpJoy Discovery (+https://get-ly.com)';
 
 // fetch with a timeout, logged. Only fixed provider hosts reach this helper.
 async function call(ctx: Ctx, provider: string, url: string, init: RequestInit = {}, timeout = TIMEOUT): Promise<any> {
@@ -139,7 +139,7 @@ async function secEdgar(ctx: Ctx, input: Input): Promise<Result> {
   const email = ctx.contactEmail && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(ctx.contactEmail) ? ctx.contactEmail : null;
   if (!email) throw new RouteError('Add a contact email in this source’s settings. SEC asks every caller for one.');
   // SEC fair-access policy: a declared User-Agent with a contact, and no more than 10 requests a second
-  const headers = { 'User-Agent': `${(ctx.companyName || 'Get-ly customer').replace(/[^\w .&-]/g, '').slice(0, 60)} via Get-ly ${email}` };
+  const headers = { 'User-Agent': `${(ctx.companyName || 'ErpJoy customer').replace(/[^\w .&-]/g, '').slice(0, 60)} via ErpJoy ${email}` };
   const data = await call(ctx, 'SEC EDGAR', `https://efts.sec.gov/LATEST/search-index?${new URLSearchParams({ keysTyped: q })}`, { headers });
   const hits: any[] = Array.isArray(data?.hits?.hits) ? data.hits.hits : [];
   return {

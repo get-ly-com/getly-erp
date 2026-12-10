@@ -36,7 +36,7 @@ export const FILING: Record<string, { where: string; url: string; line: string }
   '': { where: 'Your tax office', url: '', line: 'People without a rule pack use the flat rates in HR settings.' }
 };
 
-// Country name for any ISO code, including packs made from Get-ly's country packs
+// Country name for any ISO code, including packs made from ErpJoy's country packs
 export const countryLabel = (code: string) => {
   if (!code) return 'Other';
   if (COUNTRIES[code]) return COUNTRIES[code];

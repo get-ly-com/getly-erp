@@ -3,7 +3,7 @@ import Modal from '@/components/Modal';
 import { partnerPost } from '@/lib/partnerApi';
 
 // Shows an issued company card's full number, expiry and CVC with Stripe's Issuing Elements.
-// The details are drawn by Stripe inside its own iframes: they never reach Get-ly's page code or server.
+// The details are drawn by Stripe inside its own iframes: they never reach ErpJoy's page code or server.
 // Steps: get the publishable key and Stripe card id (checked: cardholder or owner/admin), let Stripe.js make
 // a nonce, swap it on the server for a short-lived ephemeral key (this is logged), then mount the elements.
 // The details hide themselves after a minute.
@@ -97,7 +97,7 @@ export default function RevealCard({ card, onClose }: { card: { id: string; name
             <div><div className="muted small">CVC</div><div style={{ display: 'flex', gap: 8, alignItems: 'center' }}><div ref={cvc} style={{ minWidth: 50, minHeight: 26 }} /><div ref={copyCvc} style={{ width: 24, height: 24 }} title="Copy the CVC" /></div></div>
           </div>
           <p className="muted small" style={{ margin: 0 }}>
-            Shown by Stripe{mode === 'test' ? ' (test mode)' : ''}; Get-ly never sees these details. They hide in {left} s. This reveal is recorded.
+            Shown by Stripe{mode === 'test' ? ' (test mode)' : ''}; ErpJoy never sees these details. They hide in {left} s. This reveal is recorded.
           </p>
         </div>
         <div className="form-actions"><button type="button" onClick={onClose}>Close</button></div>

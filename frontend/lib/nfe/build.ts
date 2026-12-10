@@ -12,7 +12,7 @@ import { ibscbsItem, ibscbsTotal, IbsCbsLine, IbsCbsRates, IbsCbsTotals, IbsCbsV
 // Server only.
 
 export const NS_NFE = 'http://www.portalfiscal.inf.br/nfe';
-export const VER_PROC = 'Get-ly 1.0';
+export const VER_PROC = 'ErpJoy 1.0';
 
 export class BuildError extends Error {
   problems: string[];

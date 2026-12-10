@@ -1,6 +1,6 @@
 import type { Address, DocInput, Line, Party, TaxCategory } from './xml';
 
-// Turns a Get-ly invoice or credit note (as einvoice.srv_source returns it) and the company's ZATCA
+// Turns a ErpJoy invoice or credit note (as einvoice.srv_source returns it) and the company's ZATCA
 // profile into the document the XML builder signs. Rules from the ZATCA XML Implementation Standard:
 // standard invoices (B2B, cleared) need the buyer's name and address and a VAT number or other ID
 // (BR-KSA-42, BR-KSA-81); notes need the original invoice number (BR-KSA-56) and a reason (BR-KSA-17);

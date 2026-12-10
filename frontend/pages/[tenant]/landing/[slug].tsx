@@ -121,7 +121,7 @@ export default function PublicLandingPage() {
   return (
     <>
       <Head>
-        <title>{landing_page.title || landing_page.name} • Get-ly</title>
+        <title>{landing_page.title || landing_page.name} • ErpJoy</title>
         <meta name="description" content={landing_page.description || ''} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

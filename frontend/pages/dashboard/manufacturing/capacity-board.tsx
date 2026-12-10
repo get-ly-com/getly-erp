@@ -44,18 +44,18 @@ function CapacityBoard() {
       </div>
       <ErrorNotice message={error} />
 
-      <div className="row" style={{ gap: 12 }}>
-        <div className="card stat">
-          <div className="value">{utilizationPct}%</div>
-          <div className="label">Average utilisation</div>
+      <div className="stats">
+        <div className="card">
+          <div className="stat-label">Average utilisation</div>
+          <div className="stat-value">{utilizationPct}%</div>
         </div>
-        <div className="card stat">
-          <div className="value">{Math.round(totalBooked)}</div>
-          <div className="label">Hours booked</div>
+        <div className="card">
+          <div className="stat-label">Hours booked</div>
+          <div className="stat-value">{Math.round(totalBooked)}</div>
         </div>
-        <div className="card stat">
-          <div className="value">{Math.round(totalAvailable)}</div>
-          <div className="label">Hours available</div>
+        <div className="card">
+          <div className="stat-label">Hours available</div>
+          <div className="stat-value">{Math.round(totalAvailable)}</div>
         </div>
       </div>
 

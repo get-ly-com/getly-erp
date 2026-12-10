@@ -6,7 +6,7 @@ export default function Campaigns() {
   return (
     <>
       <Head>
-        <title>Campaigns • Engagement • Get-ly</title>
+        <title>Campaigns • Engagement • ErpJoy</title>
       </Head>
       <EngagementNav />
 

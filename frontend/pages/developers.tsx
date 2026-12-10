@@ -57,11 +57,11 @@ export default function Developers() {
   return (
     <div className={s.page}>
       <Head>
-        <title>Get-ly API for developers</title>
-        <meta name="description" content="Build on Get-ly. REST API for CRM, invoices, deals and stock. Free during beta: 10,000 reads and 1,000 writes a month." />
+        <title>ErpJoy API for developers</title>
+        <meta name="description" content="Build on ErpJoy. REST API for CRM, invoices, deals and stock. Free during beta: 10,000 reads and 1,000 writes a month." />
       </Head>
       <header className={s.top}>
-        <a className={s.brand} href="/">Get-ly <span>API</span></a>
+        <a className={s.brand} href="/">ErpJoy <span>API</span></a>
         <nav className={s.topLinks}>
           <a href="#quickstart">Quickstart</a><a href="#pricing">Pricing</a><a href="/developers/reference">Reference</a><a href="#sdk">SDK</a><a href="#try">Try it</a><a href="#errors">Errors</a>
         </nav>
@@ -71,7 +71,7 @@ export default function Developers() {
 
       <section className={s.hero}>
         <div>
-          <div className={s.eyebrow}>Get-ly Developer Platform</div>
+          <div className={s.eyebrow}>ErpJoy Developer Platform</div>
           <h1>Your business data, one API call away</h1>
           <p>Read and write CRM contacts, leads, deals, invoices and stock from your own apps. One secret key, predictable JSON, and you only pay for the calls you make.</p>
           <div className={s.actions}>
@@ -157,7 +157,7 @@ export default function Developers() {
       <TryIt />
 
       <footer className={s.foot}>
-        © {new Date().getFullYear()} Get-ly · <a href={`${APP}/dashboard/api`}>Dashboard</a> · <a href="mailto:developers@get-ly.com">developers@get-ly.com</a>
+        © {new Date().getFullYear()} ErpJoy · <a href={`${APP}/dashboard/api`}>Dashboard</a> · <a href="mailto:developers@get-ly.com">developers@get-ly.com</a>
       </footer>
     </div>
   );

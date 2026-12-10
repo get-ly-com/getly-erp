@@ -15,7 +15,7 @@ import useSubmit from '@/lib/useSubmit';
 import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Find the people at a prospect's company through your own Hunter.io account, check their
-// email, and add the right ones to CRM contacts. You pay Hunter per lookup; Get-ly adds nothing.
+// email, and add the right ones to CRM contacts. You pay Hunter per lookup; ErpJoy adds nothing.
 
 export default function DiscoveryContactsPage() {
   return <AppShell><DiscoveryContacts /></AppShell>;
@@ -46,7 +46,7 @@ async function route<T = any>(body: Record<string, unknown>): Promise<T> {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${data.session?.access_token || ''}` },
     body: JSON.stringify({ tenant, ...body })
-  }).catch(() => { throw new ApiError('We can’t reach Get-ly right now. Check your connection and try again.', 0); });
+  }).catch(() => { throw new ApiError('We can’t reach ErpJoy right now. Check your connection and try again.', 0); });
   const json = await response.json().catch(() => null);
   if (!response.ok) throw new ApiError(json?.error || 'That didn’t work. Please try again.', response.status);
   return json as T;
@@ -167,7 +167,7 @@ function DiscoveryContacts() {
               <button className="primary" disabled={busy.busy}>Connect</button>
             </form>
           ) : <p className="muted">Ask an owner or admin to connect it.</p>}
-          <p className="muted" style={{ marginTop: 12 }}>Get-ly never scrapes websites or LinkedIn. Everything comes from Hunter’s official API.</p>
+          <p className="muted" style={{ marginTop: 12 }}>ErpJoy never scrapes websites or LinkedIn. Everything comes from Hunter’s official API.</p>
         </div>
       ) : (
         <div className="card">

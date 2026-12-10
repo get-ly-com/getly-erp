@@ -145,7 +145,7 @@ export default function CountCamera({ onCode, onClose }: { onCode: (code: string
       } catch (err: any) {
         if (stopped) return;
         const name = err?.name;
-        if (name === 'NotAllowedError' || name === 'SecurityError') setProblem('Get-ly isn’t allowed to use the camera. Allow camera access in your settings, or take a photo of the barcode, or type the code.');
+        if (name === 'NotAllowedError' || name === 'SecurityError') setProblem('ErpJoy isn’t allowed to use the camera. Allow camera access in your settings, or take a photo of the barcode, or type the code.');
         else if (name === 'NotFoundError' || name === 'OverconstrainedError') setProblem('No camera was found. Type the code instead.');
         else if (name === 'NotReadableError') setProblem('Another app is using the camera. Close it and try again.');
         else if (/reader/i.test(err?.message || '')) setProblem('The barcode reader needs signal the first time. Type the code or search for the item instead.');

@@ -1,4 +1,4 @@
-// Server only. Lean open banking (Saudi Arabia and the Gulf). Get-ly's Lean app keys come from the
+// Server only. Lean open banking (Saudi Arabia and the Gulf). ErpJoy's Lean app keys come from the
 // server environment; companies never see them. Hosts default to Lean's KSA sandbox.
 //   LEAN_CLIENT_ID, LEAN_CLIENT_SECRET, LEAN_APP_TOKEN  (Lean Application Dashboard)
 //   LEAN_SANDBOX=false, LEAN_AUTH_URL, LEAN_API_URL     (production only)
@@ -28,7 +28,7 @@ export async function leanToken(scope: string): Promise<string> {
   const json = await response.json().catch(() => null);
   if (!response.ok || !json?.access_token) {
     console.error('Lean token failed:', response.status);
-    throw new RouteError('Get-ly couldn’t sign in to Lean. The bank feed keys on this server need checking.', 502);
+    throw new RouteError('ErpJoy couldn’t sign in to Lean. The bank feed keys on this server need checking.', 502);
   }
   cache.set(scope, { token: json.access_token, until: Date.now() + Number(json.expires_in || 3600) * 1000 });
   return json.access_token;

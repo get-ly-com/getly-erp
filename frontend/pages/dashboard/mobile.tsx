@@ -23,7 +23,7 @@ export default function MobileApp() {
     return (
       <main style={{ minHeight: '100vh', background: 'var(--bg)', padding: '16px' }}>
         <div style={{ maxWidth: 640, margin: '0 auto 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <strong style={{ fontSize: 'var(--text-lg)' }}>Get-ly</strong>
+          <strong style={{ fontSize: 'var(--text-lg)' }}>ErpJoy</strong>
           <button className="ghost small" onClick={() => window.location.reload()}>Reload</button>
         </div>
         <MobileHome />
@@ -122,7 +122,7 @@ function MobileAppScreen() {
           <h3 className={m.title}>Install</h3>
           {installed ? <p className="muted" style={{ marginTop: 0 }}>You’re using the installed app on this device.</p> : (
             <>
-              <p className="muted" style={{ marginTop: 0 }}>Add Get-ly to your home screen or desktop. It opens in its own window, starts on Today, and has shortcuts to clock in and to My day.</p>
+              <p className="muted" style={{ marginTop: 0 }}>Add ErpJoy to your home screen or desktop. It opens in its own window, starts on Today, and has shortcuts to clock in and to My day.</p>
               <div className={m.row}><InstallAppButton /></div>
               <ul className={m.checklist} style={{ marginTop: 'var(--s-3)' }}>
                 <li className={m.done}><strong>Android and Chrome or Edge</strong><span className="muted small">Use Install app above, or the browser menu, then Install.</span></li>

@@ -99,7 +99,7 @@ function ScreeningApp() {
       </div>
 
       <p className="muted small" style={{ margin: 0 }}>
-        Get-ly doesn’t look names up for you. Search the official lists, then record which lists you checked and what you found.
+        ErpJoy doesn’t look names up for you. Search the official lists, then record which lists you checked and what you found.
         {data.watchlists.length > 0 && <> Lists you loaded on the <Link href="/dashboard/accounting/bank-compliance">compliance page</Link> are checked as you type a name.</>}
       </p>
 

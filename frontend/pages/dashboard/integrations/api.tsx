@@ -38,7 +38,7 @@ const WEBHOOK_EVENTS = [
   { name: 'invoice.created', when: 'An invoice is created', fields: 'id, invoice_number, status, customer_id, amount, currency, invoice_date, due_date' },
   { name: 'invoice.paid', when: 'An invoice is paid in full', fields: 'The invoice fields plus amount_paid, paid_at' },
   { name: 'bill.created', when: 'A supplier bill is recorded', fields: 'id, bill_number, vendor_id, vendor_ref, status, amount, currency, bill_date, due_date' },
-  { name: 'agent.proposal', when: 'A Get-ly agent proposes an action', fields: 'id, title, category, summary, expected_impact, effort, source, status, expires_at, created_at' },
+  { name: 'agent.proposal', when: 'A ErpJoy agent proposes an action', fields: 'id, title, category, summary, expected_impact, effort, source, status, expires_at, created_at' },
   { name: 'contact.created', when: 'A CRM contact is added', fields: 'id, name, email, company_id, source' },
   { name: 'lead.created', when: 'A lead is added', fields: 'id, name, email, company_name, source, status, from_form' },
   { name: 'deal.won', when: 'A deal moves to a won stage', fields: 'id, title, value, stage_id, stage, contact_id, company_id, closed_at' },

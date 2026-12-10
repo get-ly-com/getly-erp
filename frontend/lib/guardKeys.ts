@@ -1,4 +1,4 @@
-// Public halves of Get-ly's guard keys (made by scripts/onprem/keys.mjs). Private halves never enter the repo.
+// Public halves of ErpJoy's guard keys (made by scripts/onprem/keys.mjs). Private halves never enter the repo.
 export const GUARD_RELEASE_PUB = `-----BEGIN PUBLIC KEY-----
 MCowBQYDK2VwAyEAVATejdhXWh8NuqA3m4N4e03Qh1sl+5XQ5ZotO9rYkl8=
 -----END PUBLIC KEY-----

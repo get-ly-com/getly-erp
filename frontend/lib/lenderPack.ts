@@ -60,7 +60,7 @@ export function lenderWorkbook(d: any, checks: Checks | null): XSheet[] {
   // Summary
   const summary: XCell[][] = [
     [b(`${d.company} — Lender pack`)],
-    [`Period: ${dayLabel(d.from)} to ${dayLabel(d.as_of)} (${d.months} months) · Amounts in ${cur} · Prepared ${dayLabel(d.generated_at)} from the company's books in Get-ly`],
+    [`Period: ${dayLabel(d.from)} to ${dayLabel(d.as_of)} (${d.months} months) · Amounts in ${cur} · Prepared ${dayLabel(d.generated_at)} from the company's books in ErpJoy`],
     [],
     [b('Last 12 months'), b(cur)],
     ['Revenue', n2(d.ttm?.revenue)], ['Gross profit', n2(d.ttm?.gross_profit)], ['Net profit', n2(d.ttm?.net_income)],

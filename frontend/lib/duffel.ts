@@ -1,6 +1,6 @@
 // Server side (plus pure helpers the tests use): flight and hotel booking through the company's own
 // Duffel account. Duffel holds the airline and hotel relationships and takes payment from the company's
-// Duffel balance; Get-ly only sends the search and the order with the company's token (read from Vault
+// Duffel balance; ErpJoy only sends the search and the order with the company's token (read from Vault
 // by revenue.travel_server_context).
 //
 // Request shapes follow Duffel's public API reference (Duffel-Version: v2). Not yet run against a real

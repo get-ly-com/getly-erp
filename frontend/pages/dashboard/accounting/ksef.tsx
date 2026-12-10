@@ -10,7 +10,7 @@ import useSubmit from '@/lib/useSubmit';
 import kit from '@/styles/accounting.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
 
-// Poland: KSeF (Krajowy System e-Faktur). Invoices go straight from Get-ly to the Ministry of
+// Poland: KSeF (Krajowy System e-Faktur). Invoices go straight from ErpJoy to the Ministry of
 // Finance's KSeF 2.0 as FA(3) XML and come back with a KSeF number and the UPO receipt.
 // Database: supabase-migration-995 (einvoice.ksef_*). Server: /api/einvoice/ksef and /api/einvoice/ksef-queue.
 export default function KsefPage() {

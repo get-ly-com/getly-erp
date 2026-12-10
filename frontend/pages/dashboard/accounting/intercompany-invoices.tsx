@@ -75,7 +75,7 @@ function IntercompanyApp() {
     <>
       <AccountingNav />
       <PageHead title="Intercompany invoices"
-        line="Invoice another company in your group. Get-ly books the matching bill in their books and removes both from the consolidated accounts." />
+        line="Invoice another company in your group. ErpJoy books the matching bill in their books and removes both from the consolidated accounts." />
       {noGroup && <EmptyState icon="invoice" title="This company isn’t in a group yet" line="Intercompany invoices work between companies in the same group. Set up a group first, then invoice the other companies from here." action={{ label: 'Set up a group', href: '/dashboard/accounting/group' }} />}
       {error && <ErrorNotice title={!options || !items ? 'Intercompany invoices didn’t load' : undefined} message={error} onRetry={load} />}
       {noGroup ? null : !options || !items ? (error ? null : <SkeletonTable />) : (

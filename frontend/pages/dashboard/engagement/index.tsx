@@ -9,7 +9,7 @@ import EngagementNav from '@/components/EngagementNav';
 export default function EngagementDashboard() {
   return (
     <AppShell>
-      <Head><title>Engagement • Get-ly</title></Head>
+      <Head><title>Engagement • ErpJoy</title></Head>
       <div className="page">
         <div className="page-head">
           <div>

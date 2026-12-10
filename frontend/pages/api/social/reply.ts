@@ -13,7 +13,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const { tenant, db, token } = signedIn(req);
     limit(`social-reply:${subOf(token)}`, 20);
     const srv = srvClient();
-    if (!srv) throw new RouteError('Replying from Get-ly isn’t switched on for this server yet', 503);
+    if (!srv) throw new RouteError('Replying from ErpJoy isn’t switched on for this server yet', 503);
     const begun = await db.schema('social').rpc('reply_begin', {
       p_tenant: tenant, p_item: String(req.body?.item || ''), p_text: String(req.body?.text || ''), p_done: req.body?.done !== false
     });

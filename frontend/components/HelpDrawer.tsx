@@ -9,7 +9,7 @@ import Skeleton from '@/components/Skeleton';
 import { HelpArticle, HelpCard, HelpForPage, helpApi, helpFeedbackApi } from '@/lib/help';
 import s from '@/styles/help.module.css';
 
-// Help for using Get-ly itself (migration 892), opened from Help in the app shell. It shows the articles for the page
+// Help for using ErpJoy itself (migration 892), opened from Help in the app shell. It shows the articles for the page
 // you are on first, then search, then every article by category, then how to reach support.
 export default function HelpDrawer({ open, onClose, onShortcuts }: { open: boolean; onClose: () => void; onShortcuts: () => void }) {
   const { pathname } = useRouter();
@@ -103,7 +103,7 @@ export default function HelpDrawer({ open, onClose, onShortcuts }: { open: boole
   return (
     <Drawer open={open} onClose={onClose} width={460}
       title={article ? article.title : 'Help'}
-      subtitle={article ? article.category : 'How to use Get-ly'}
+      subtitle={article ? article.category : 'How to use ErpJoy'}
       footer={<button type="button" className="ghost small" onClick={() => { onClose(); onShortcuts(); }}><Icon name="keyboard" size={15} /> Keyboard shortcuts</button>}>
       {article ? (
         <div className={s.stack}>

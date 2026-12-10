@@ -1,6 +1,6 @@
 {
-  "name": "Get-ly",
-  "short_name": "Get-ly",
+  "name": "ErpJoy",
+  "short_name": "ErpJoy",
   "description": "Accounting, CRM, inventory, HR and more for your business.",
   "id": "/saas/accounting",
   "start_url": "/dashboard/today",

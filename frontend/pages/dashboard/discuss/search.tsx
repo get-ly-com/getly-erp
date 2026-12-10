@@ -34,7 +34,7 @@ export default function SearchMessages() {
 
   return (
     <AppShell>
-      <Head><title>Search messages • Team chat • Get-ly</title></Head>
+      <Head><title>Search messages • Team chat • ErpJoy</title></Head>
       <div className="stack">
         <div className="page-head">
           <div>

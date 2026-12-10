@@ -19,5 +19,5 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
   }
   res.setHeader('Content-Type', 'application/pdf');
   res.setHeader('Content-Disposition', `inline; filename="${tracking}.pdf"`);
-  return res.status(200).send(testLabelPdf(['TEST LABEL', 'Not for shipping', `Test courier, ${name}`, `Tracking ${tracking}`, 'Made by Get-ly test mode']));
+  return res.status(200).send(testLabelPdf(['TEST LABEL', 'Not for shipping', `Test courier, ${name}`, `Tracking ${tracking}`, 'Made by ErpJoy test mode']));
 }

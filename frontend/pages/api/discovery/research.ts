@@ -249,7 +249,7 @@ async function nightly(req: NextApiRequest, res: NextApiResponse) {
   if (!key) return res.status(503).json({ error: 'Nightly research isn’t switched on for this server yet' });
   const given = String(req.headers['x-einvoice-key'] || '');
   if (!(given && sameSecret(given, key))) return res.status(403).json({ error: 'Not allowed' });
-  if (!aiConnected()) return res.status(503).json({ error: 'AI research is switched off in Get-ly for now.' });
+  if (!aiConnected()) return res.status(503).json({ error: 'AI research is switched off in ErpJoy for now.' });
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL, anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !anon) return res.status(503).json({ error: 'The database connection isn’t configured on this server' });
   const db: SupabaseClient = createClient(url, anon, { auth: { persistSession: false, autoRefreshToken: false } });

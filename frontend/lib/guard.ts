@@ -1,5 +1,5 @@
-// On-premises guard, Get-ly side: verifies a customer box, records events, issues short-lived licences.
-// The code key that unlocks the shipped app is sealed to Get-ly's unwrap key at release time and only ever
+// On-premises guard, ErpJoy side: verifies a customer box, records events, issues short-lived licences.
+// The code key that unlocks the shipped app is sealed to ErpJoy's unwrap key at release time and only ever
 // re-sealed to the box's one-boot key here, after every check passes. It is never stored anywhere.
 import type { NextApiRequest } from 'next';
 import { RouteError, clientIp, userClient } from '@/lib/serverDb';
@@ -74,7 +74,7 @@ const freshEnough = (ts: unknown) => typeof ts === 'number' && Math.abs(Date.now
 export function readManifest(body: any): Manifest {
   const m = body?.manifest as Manifest;
   if (!m || !ID.test(String(m.install_id || '')) || !verifyObj(m, body.manifest_sig, GUARD_RELEASE_PUB)) {
-    throw new RouteError('Not a Get-ly release', 403);
+    throw new RouteError('Not a ErpJoy release', 403);
   }
   return m;
 }

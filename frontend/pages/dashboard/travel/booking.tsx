@@ -95,7 +95,7 @@ function BookingApp() {
           <label className="check"><input type="checkbox" checked={form.stays} onChange={(e) => setForm({ ...form, stays: e.target.checked })} /> Hotel search (Duffel Stays)</label>
           <label className="check"><input type="checkbox" checked={form.active} onChange={(e) => setForm({ ...form, active: e.target.checked })} /> Switched on</label>
         </div>
-        <p className="muted small">Duffel turns on Stays for each account on request, so leave hotel search off until they confirm. Hotel booking from Get-ly isn’t built yet: search shows prices against your hotel caps, then book through Duffel or your usual site and add the reference to the trip.</p>
+        <p className="muted small">Duffel turns on Stays for each account on request, so leave hotel search off until they confirm. Hotel booking from ErpJoy isn’t built yet: search shows prices against your hotel caps, then book through Duffel or your usual site and add the reference to the trip.</p>
         <div className="form-actions">
           {c && <button type="button" className="danger" disabled={busy} onClick={remove}>Disconnect</button>}
           <button className="primary" disabled={busy} aria-busy={busy}>{busy ? 'Saving…' : 'Save'}</button>

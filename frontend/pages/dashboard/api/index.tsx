@@ -58,7 +58,7 @@ function Console() {
     <div className="page-head">
       <div>
         <h1>Developer API</h1>
-        <p className="muted">Pay only for what you use. Keys, usage, charges and limits for the Get-ly API.</p>
+        <p className="muted">Pay only for what you use. Keys, usage, charges and limits for the ErpJoy API.</p>
       </div>
       <a className="button" href="https://api.get-ly.com" target="_blank" rel="noreferrer"><Icon name="external" size={15} />API docs</a>
     </div>
@@ -278,7 +278,7 @@ function BillingTab({ billing, payment, reload, setError }: { billing: any; paym
     <>
       <div className="card">
         <div className={s.section}>
-          <div className={s.sectionText}><h2>Payment method</h2><p>Usage past the free tier is charged to this card on the 1st of each month. Cards are stored by Stripe, never by Get-ly.</p></div>
+          <div className={s.sectionText}><h2>Payment method</h2><p>Usage past the free tier is charged to this card on the 1st of each month. Cards are stored by Stripe, never by ErpJoy.</p></div>
           <div className={s.sectionBody}>
             {payment?.card ? (
               <div className={s.row}>

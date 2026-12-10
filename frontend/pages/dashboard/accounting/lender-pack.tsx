@@ -157,7 +157,7 @@ function LenderPacks() {
 
       {open ? <LenderPackView data={open.data} checks={open.checks} purpose={open.purpose} />
         : !error && <div className="card"><EmptyState icon="accounting" title="No lender pack yet"
-            line="Pick the last full month and how many years, then build. Get-ly checks the books first and tells you exactly what to fix before a lender sees them."
+            line="Pick the last full month and how many years, then build. ErpJoy checks the books first and tells you exactly what to fix before a lender sees them."
             action={{ label: busy ? 'Building…' : 'Build lender pack', onClick: build }} /></div>}
     </div>
   );

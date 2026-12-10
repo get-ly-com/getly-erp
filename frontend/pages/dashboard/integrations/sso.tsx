@@ -44,7 +44,7 @@ function SsoApp() {
 
   if (!ENABLED) {
     return <div className="stack"><IntegrationsNav />{head}
-      <div className="card"><p>Single sign-on isn’t switched on yet. Ask Get-ly to turn it on for your company.</p></div></div>;
+      <div className="card"><p>Single sign-on isn’t switched on yet. Ask ErpJoy to turn it on for your company.</p></div></div>;
   }
   if (saved === undefined) return <div className="stack"><IntegrationsNav />{error ? <ErrorNotice message={error} onRetry={load} /> : <IntegrationsLoading />}</div>;
 

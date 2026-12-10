@@ -15,7 +15,7 @@ import useSubmit from '@/lib/useSubmit';
 import m from '@/styles/marketing.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
 
-// SMS campaigns through the company's own Twilio account. You pay Twilio per text; Get-ly adds nothing.
+// SMS campaigns through the company's own Twilio account. You pay Twilio per text; ErpJoy adds nothing.
 // Only numbers that agreed to texts get them, every text says how to stop, and STOP replies opt out.
 
 export default function SmsPage() {
@@ -441,7 +441,7 @@ function ConnectionCard({ connection, admin, onSaved }: { connection: Connection
       <h4 style={{ marginBottom: 4 }}>STOP replies and delivery reports</h4>
       <p className="small" style={{ marginTop: 0 }}>In Twilio, open your number and set “A message comes in” to this webhook (HTTP POST):</p>
       <code style={{ wordBreak: 'break-all' }} className="small">{origin}/api/sms/webhook/{tenant || '…'}</code>
-      <p className="muted small">Delivery reports use the same address automatically. Real sending through Twilio hasn’t been tried end to end on Get-ly yet, so send a small test campaign to your own number first.</p>
+      <p className="muted small">Delivery reports use the same address automatically. Real sending through Twilio hasn’t been tried end to end on ErpJoy yet, so send a small test campaign to your own number first.</p>
     </section>
   );
 }

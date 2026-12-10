@@ -1,5 +1,5 @@
 // Server only: company card issuing through the company's own Stripe Issuing account.
-// Stripe is the licensed issuer; Get-ly sends it requests with the company's key (read from Vault by
+// Stripe is the licensed issuer; ErpJoy sends it requests with the company's key (read from Vault by
 // spend.issuing_server_context) and answers its real-time authorization webhooks.
 //
 // Built from Stripe's public Issuing API reference. Not yet run against a real Stripe account, so the

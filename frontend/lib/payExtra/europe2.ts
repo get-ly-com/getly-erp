@@ -120,7 +120,7 @@ const swedbank_pay: ExtraAdapter = {
       body: JSON.stringify({
         paymentOrder: {
           operation: 'Purchase', currency: input.currency, amount: minor(input.amount, input.currency), vatAmount: 0,
-          description: input.description.slice(0, 40) || input.reference, userAgent: 'Mozilla/5.0 (compatible; Get-ly)', language: 'en-US',
+          description: input.description.slice(0, 40) || input.reference, userAgent: 'Mozilla/5.0 (compatible; ErpJoy)', language: 'en-US',
           urls: { hostUrls: [host], completeUrl: ret, cancelUrl: ret },
           payeeInfo: {
             payeeId, payeeReference: cleanRef(input.reference, 30).replace(/-/g, '') || randomBytes(8).toString('hex'),

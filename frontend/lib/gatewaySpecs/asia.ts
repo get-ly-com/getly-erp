@@ -42,7 +42,7 @@ export const SPECS: GatewaySpec[] = [
     ],
     secretLabel: 'Collection API key',
     secretHelp: 'Dragonpay merchant dashboard, or ask Dragonpay support for your Payment Switch API key (password).',
-    testNote: 'Test mode uses test.dragonpay.ph with your test merchant ID and key. The return page is the one registered with Dragonpay; Get-ly checks the status itself. PHP or USD.'
+    testNote: 'Test mode uses test.dragonpay.ph with your test merchant ID and key. The return page is the one registered with Dragonpay; ErpJoy checks the status itself. PHP or USD.'
   },
   {
     code: 'maya', name: 'Maya', where: 'Philippines',
@@ -57,7 +57,7 @@ export const SPECS: GatewaySpec[] = [
     fields: [{ key: 'channel_id', label: 'Channel ID', pattern: '^\\d+$', help: 'LINE Pay Merchant Center → Manage Payment Integration → Manage Link Key' }],
     secretLabel: 'Channel secret key',
     secretHelp: 'LINE Pay Merchant Center → Manage Payment Integration → Manage Link Key.',
-    testNote: 'Test mode uses sandbox-api-pay.line.me with a sandbox channel from the LINE Pay developers site. TWD, THB or USD. Get-ly confirms the payment once the customer approves it.'
+    testNote: 'Test mode uses sandbox-api-pay.line.me with a sandbox channel from the LINE Pay developers site. TWD, THB or USD. ErpJoy confirms the payment once the customer approves it.'
   },
   {
     code: 'zalopay', name: 'ZaloPay', where: 'Vietnam',

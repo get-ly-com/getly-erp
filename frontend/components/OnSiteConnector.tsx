@@ -5,7 +5,7 @@ import { toast } from '@/components/Toast';
 // runs on any PC or box on the site network, reads meters, SCADA/PLC tags or networked weighbridge
 // indicators over Modbus TCP, DLMS/COSEM or a text stream, and posts the values to a connected device's key.
 // This card writes the config file from what the person picks; the device key is pasted in by them
-// (Get-ly only shows a key once, when it is made). A DLMS password, if used, is typed by them too.
+// (ErpJoy only shows a key once, when it is made). A DLMS password, if used, is typed by them too.
 
 type Meter = { id: string; name: string; iot_device_id: string | null; iot_metric: string | null; iot_kind: string | null };
 type Protocol = 'modbus' | 'dlms';
@@ -105,7 +105,7 @@ export default function OnSiteConnector({ meters, devices }: { meters: Meter[]; 
       <h3 style={{ margin: 0 }}>Connect meters on site (Modbus TCP or DLMS)</h3>
       <p className="muted">
         For meters, AMR data concentrators, inverters, PLCs or a SCADA gateway that speak Modbus TCP, and smart meters that speak DLMS/COSEM
-        (IEC 62056, over TCP or through a serial-to-Ethernet converter). The Get-ly connector runs on any computer on the same network
+        (IEC 62056, over TCP or through a serial-to-Ethernet converter). The ErpJoy connector runs on any computer on the same network
         (Windows, Mac, Linux or a Raspberry Pi with Node.js 18+), reads what you choose every minute and sends it here. It only reads,
         never writes, and keeps readings through internet outages for up to 7 days.
       </p>

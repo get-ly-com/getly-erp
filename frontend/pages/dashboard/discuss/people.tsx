@@ -57,7 +57,7 @@ function PeopleApp() {
 
   return (
     <>
-      <Head><title>People • Team chat • Get-ly</title></Head>
+      <Head><title>People • Team chat • ErpJoy</title></Head>
       <div className="stack">
         <div className="page-head">
           <div>

@@ -95,7 +95,7 @@ export function readZatcaXml(xml: string, provider: ZatcaDoc['provider'] = 'invo
   };
 }
 
-// Get-ly rounds VAT per line. When that differs from the document's VAT by a halala or two,
+// ErpJoy rounds VAT per line. When that differs from the document's VAT by a halala or two,
 // one line per VAT rate (ZATCA's own rounding) is used instead, so the books match exactly.
 export function linesForBooks(doc: ZatcaDoc): ZatcaLine[] {
   const perLine = r2(doc.lines.reduce((s, l) => s + r2(r2(l.quantity * l.unit_price) * l.percent / 100), 0));

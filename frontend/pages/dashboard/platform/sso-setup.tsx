@@ -51,7 +51,7 @@ SUPABASE_SERVICE_ROLE_KEY=[your-service-role-key]`}
 
       <div className="card stack">
         <h2 style={{ marginTop: 0 }}>4. Configure SAML provider</h2>
-        <p>Your Get-ly instance supports SAML authentication. To enable it:</p>
+        <p>Your ErpJoy instance supports SAML authentication. To enable it:</p>
         <ul>
           <li>Your company domain manager logs in to <a href="/dashboard/platform">Platform → Settings</a></li>
           <li>Under <strong>Authentication</strong>, toggle <strong>Enforce SSO</strong></li>

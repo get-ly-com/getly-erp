@@ -156,7 +156,7 @@ function SettingsApp() {
             <li>Subscribe to the <code>messages</code> field.</li>
             <li>Save the app secret on the left first. Calls without a valid signature are refused.</li>
           </ol>
-          <p className="muted small">Meta may hold back some webhooks until your app is in Live mode. Real sending through Meta hasn’t been tried end to end on Get-ly yet, so send yourself a test campaign first.</p>
+          <p className="muted small">Meta may hold back some webhooks until your app is in Live mode. Real sending through Meta hasn’t been tried end to end on ErpJoy yet, so send yourself a test campaign first.</p>
         </section>}
       </div>
     </div>

@@ -66,7 +66,7 @@ export default function CompareIndustries() {
 
   return (
     <AppShell>
-      <Head><title>Compare industries • Get-ly</title></Head>
+      <Head><title>Compare industries • ErpJoy</title></Head>
       <div className="stack">
         <div className="page-head">
           <div>

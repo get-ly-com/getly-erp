@@ -108,7 +108,7 @@ function SettingsApp() {
       ) : tab === 'technicians' ? (
         techs.length === 0 ? (
           <div className="card">
-            <EmptyState icon="team" title="No technicians yet" line="Technicians and crews go out to customers. Pick someone from your team, or add a crew without a Get-ly login, then set their hours and skills."
+            <EmptyState icon="team" title="No technicians yet" line="Technicians and crews go out to customers. Pick someone from your team, or add a crew without a ErpJoy login, then set their hours and skills."
               action={manager ? { label: 'New technician', onClick: () => setEditTech({}) } : undefined} />
           </div>
         ) : (
@@ -245,7 +245,7 @@ function TechnicianForm({ tech, overview, onClose, onSaved }: { tech: any | null
           {!tech && (
             <label style={{ gridColumn: '1 / -1' }}>Team member
               <select value={form.user_id} onChange={(e) => pickMember(e.target.value)}>
-                <option value="">No Get-ly login (a crew or worker you send to jobs)</option>
+                <option value="">No ErpJoy login (a crew or worker you send to jobs)</option>
                 {members.map((row) => <option key={row.user_id} value={row.user_id}>{row.name ? `${row.name} (${row.email})` : row.email}</option>)}
               </select>
               <span className="muted small">{form.user_id
@@ -253,7 +253,7 @@ function TechnicianForm({ tech, overview, onClose, onSaved }: { tech: any | null
                 : 'You can dispatch them and track their visits. They can’t sign in, so a manager updates their jobs.'}</span>
             </label>
           )}
-          {tech && !tech.user_id && <p className="muted small" style={{ gridColumn: '1 / -1', margin: 0 }}>No Get-ly login: a manager updates this crew’s jobs.</p>}
+          {tech && !tech.user_id && <p className="muted small" style={{ gridColumn: '1 / -1', margin: 0 }}>No ErpJoy login: a manager updates this crew’s jobs.</p>}
           <label>Name shown on jobs<input required maxLength={100} value={form.display_name} onChange={(e) => set('display_name', e.target.value)} /></label>
           <label>Phone<input type="tel" maxLength={40} value={form.phone} onChange={(e) => set('phone', e.target.value)} /></label>
           <label style={{ gridColumn: '1 / -1' }}>Skills<input value={form.skills} onChange={(e) => set('skills', e.target.value)} placeholder="Separate with commas" /></label>

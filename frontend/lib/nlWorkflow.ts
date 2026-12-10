@@ -179,7 +179,7 @@ export function describeWorkflow(w: { event_type: string; conditions: Cond[]; ac
   const when = (EVENT_LABEL[w.event_type] || w.event_type).replace(/^./, (s) => s.toLowerCase());
   const conds = w.conditions.map((c) => `${c.field.replace(/_/g, ' ')} ${OP_LABEL[c.op] || c.op}${c.value ? ` ${c.value}` : ''}`);
   const acts = w.actions.map((a) => a.type === 'webhook' ? `send the details to ${a.url}`
-    : `notify ${[...a.roles.map((r) => `every ${r}`), ...(a.users.length ? [a.users.length === 1 ? 'you' : `${a.users.length} people`] : [])].join(' and ')} in Get-ly (“${a.title}”${a.body ? `: ${a.body}` : ''})`);
+    : `notify ${[...a.roles.map((r) => `every ${r}`), ...(a.users.length ? [a.users.length === 1 ? 'you' : `${a.users.length} people`] : [])].join(' and ')} in ErpJoy (“${a.title}”${a.body ? `: ${a.body}` : ''})`);
   return `When ${when}${conds.length ? `, and only if ${conds.join(' and ')}` : ''}, ${acts.join(', then ')}.`;
 }
 
@@ -265,7 +265,7 @@ export function parseDescription(text: string, opts: { me?: string } = {}): Pars
     if (ACTION_VERB.test(c)) {
       const a = parseAction(c, quoted, opts);
       if (a) actions.push(a);
-      else if (!UNSUPPORTED.some(([re]) => re.test(c))) notUnderstood.push(`“${raw.replace(/\u0000\d+\u0000/g, '"…"')}”: not an action workflows can do (they can notify owners, admins, accountants, members or viewers in Get-ly, or send to a webhook)`);
+      else if (!UNSUPPORTED.some(([re]) => re.test(c))) notUnderstood.push(`“${raw.replace(/\u0000\d+\u0000/g, '"…"')}”: not an action workflows can do (they can notify owners, admins, accountants, members or viewers in ErpJoy, or send to a webhook)`);
       continue;
     }
     if (/^(but )?(only )?(if|where|provided)\b/.test(c) || (event && mode === 'cond')) {

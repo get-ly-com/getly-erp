@@ -103,7 +103,7 @@ export default function BarcodeScanner({ onCode, onClose }: { onCode: (code: str
         if (stopped) return;
         const name = err?.name;
         if (name === 'NotAllowedError' || name === 'SecurityError') {
-          setProblem('Get-ly isn’t allowed to use the camera. Allow camera access for this site in your browser settings, then try again. You can also type the code in the box.');
+          setProblem('ErpJoy isn’t allowed to use the camera. Allow camera access for this site in your browser settings, then try again. You can also type the code in the box.');
         } else if (name === 'NotFoundError' || name === 'OverconstrainedError') {
           setProblem('No camera was found. Type the code in the box instead.');
         } else if (name === 'NotReadableError') {

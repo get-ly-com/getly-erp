@@ -111,7 +111,7 @@ export default function CeoStrategy() {
             </ul>
           )}
         </div>
-        <p className="muted small">Get-ly does not look anything up. Everything here comes from what you enter and from your own books, so check sources and dates.</p>
+        <p className="muted small">ErpJoy does not look anything up. Everything here comes from what you enter and from your own books, so check sources and dates.</p>
       </div>
 
       <Drawer open={!!comp} title={comp?.id ? 'Edit competitor' : 'Add competitor'} onClose={() => setComp(null)}

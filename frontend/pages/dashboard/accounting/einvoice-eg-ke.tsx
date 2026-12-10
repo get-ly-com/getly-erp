@@ -155,7 +155,7 @@ function Screen() {
         <h2>1. Company details</h2>
         <p className="small muted">{scheme === 'etims'
           ? 'From your eTIMS sign-up: register at etims-sbx.kra.go.ke (test) or etims.kra.go.ke, ask for an OSCU device under Service Request, and KRA approves a device serial number for your PIN and branch.'
-          : 'From the ETA portal: register Get-ly as an ERP system under your taxpayer profile to get a client ID and secret (pre-production first). Your items need approved EGS or GS1 codes.'}</p>
+          : 'From the ETA portal: register ErpJoy as an ERP system under your taxpayer profile to get a client ID and secret (pre-production first). Your items need approved EGS or GS1 codes.'}</p>
         <div className="form-grid">
           <label>Environment<select value={f.environment} disabled={!manager} onChange={(e) => setForm({ ...form, [scheme]: { ...f, environment: e.target.value } })}>
             <option value="sandbox">{scheme === 'eta' ? 'Pre-production (test)' : 'Sandbox (test)'}</option><option value="production">Production (live)</option></select></label>
@@ -165,7 +165,7 @@ function Screen() {
           {scheme === 'eta' && <label>How invoices are signed<select value={f.settings.signer || 'manual'} disabled={!manager} onChange={(e) => set('signer', e.target.value)}>
             <option value="manual">By hand with the ETA signing tool and USB token</option>
             <option value="external">By our own signing service next to the token</option>
-            <option value="server">On the Get-ly server with a certificate file (HSM or soft certificate)</option></select></label>}
+            <option value="server">On the ErpJoy server with a certificate file (HSM or soft certificate)</option></select></label>}
           {scheme === 'eta' && f.environment === 'sandbox' && <label>Document version<select value={f.settings.version || '1.0'} disabled={!manager} onChange={(e) => set('version', e.target.value)}>
             <option value="1.0">1.0 (signed)</option><option value="0.9">0.9 (pre-production only, no signature check)</option></select></label>}
           {scheme === 'eta' && f.settings.signer === 'external' && <label>Signing service address (https)<input value={f.settings.signer_url || ''} disabled={!manager} placeholder="https://signer.example.com/sign" onChange={(e) => set('signer_url', e.target.value)} /></label>}
@@ -179,7 +179,7 @@ function Screen() {
         </div>
         {scheme === 'eta' && f.settings.signer === 'server' && <label className="stack">Signing certificate (PEM, public part)
           <textarea rows={3} value={f.settings.certificate || ''} disabled={!manager} placeholder="-----BEGIN CERTIFICATE-----" onChange={(e) => set('certificate', e.target.value)} /></label>}
-        {scheme === 'eta' && f.settings.signer === 'external' && <p className="small muted">Get-ly sends your service a POST with JSON <code>{'{ serialized, sha256, internal_id, rin }'}</code> and the token as <code>Authorization: Bearer</code>. It must answer <code>{'{ "signature": "<base64 CAdES-BES>" }'}</code>, signed with your e-seal over the serialized text.</p>}
+        {scheme === 'eta' && f.settings.signer === 'external' && <p className="small muted">ErpJoy sends your service a POST with JSON <code>{'{ serialized, sha256, internal_id, rin }'}</code> and the token as <code>Authorization: Bearer</code>. It must answer <code>{'{ "signature": "<base64 CAdES-BES>" }'}</code>, signed with your e-seal over the serialized text.</p>}
         {manager && <div className="row-actions"><button className="primary" disabled={busy} onClick={save}>Save</button></div>}
       </div>
 

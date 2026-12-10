@@ -314,7 +314,7 @@ function ChannelsTab({ data, isManager, canEdit, onChannel, onImport }: { data: 
         </div>
         <p className="muted">
           What works today: bookings come in through your webhook address or a CSV export from the channel's extranet, each one only once, and get a free room straight away.
-          Your free rooms per night are queued for each channel. Sending them out to Booking.com or Expedia needs partner access from them (see below), which Get-ly does not have yet.
+          Your free rooms per night are queued for each channel. Sending them out to Booking.com or Expedia needs partner access from them (see below), which ErpJoy does not have yet.
         </p>
         {data.channels.length === 0 ? <EmptyState compact icon="integrations" title="No channels yet" line="Add Booking.com or Expedia to take their bookings in here." action={isManager ? { label: 'Add a channel', onClick: () => onChannel({ kind: 'booking_com', name: 'Booking.com' }) } : undefined} /> : data.channels.map((c: any) => (
           <div key={c.id} className="card stack" style={{ boxShadow: 'none' }}>

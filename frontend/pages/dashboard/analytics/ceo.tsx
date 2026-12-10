@@ -531,7 +531,7 @@ const QUARTILE: Record<string, { text: string; cls: string }> = {
 const benchValue = (metric: string, v: number | null, base: string) =>
   v === null || v === undefined ? '—' : metric.endsWith('_pct') ? `${v}%` : metric === 'dso_days' ? `${v} days` : metric === 'cash_runway_months' ? `${v} months` : money(v, base);
 
-// How the company compares: other Get-ly companies (quartiles only, groups of 5 or more, nobody named) and,
+// How the company compares: other ErpJoy companies (quartiles only, groups of 5 or more, nobody named) and,
 // for every measure, a published rule-of-thumb line so there is a yardstick before 5 peers exist (migration 950)
 const VERDICT: Record<string, { text: string; cls: string }> = {
   good: { text: 'Healthy', cls: 'done' }, watch: { text: 'Watch', cls: 'pending' }, act: { text: 'Act', cls: 'overdue' }
@@ -542,7 +542,7 @@ function Benchmarks({ base }: { base: string }) {
   if (!b) return null;
   const rows = b.metrics.filter((x) => x.n || x.reference);
   const anyPeers = rows.some((x) => x.n);
-  const groupName = (x: Bench['metrics'][number]) => x.group === 'industry' ? 'your industry' : x.group === 'sector' ? `${x.group_key}` : 'real Get-ly companies';
+  const groupName = (x: Bench['metrics'][number]) => x.group === 'industry' ? 'your industry' : x.group === 'sector' ? `${x.group_key}` : 'real ErpJoy companies';
   const lineText = (x: Bench['metrics'][number]) => {
     const r = x.reference!;
     const sym = x.higher_is_better ? 'at least' : 'at most';
@@ -553,7 +553,7 @@ function Benchmarks({ base }: { base: string }) {
   const have = peers ? (b.industry ? peers.industry : peers.all) : 0;
   const need = peers?.needed ?? 5;
   return (
-    <Card title="How you compare" aside={<span className="muted small">{anyPeers ? 'Real Get-ly companies, never named, and common rule-of-thumb lines' : 'Common rule-of-thumb lines'}</span>}>
+    <Card title="How you compare" aside={<span className="muted small">{anyPeers ? 'Real ErpJoy companies, never named, and common rule-of-thumb lines' : 'Common rule-of-thumb lines'}</span>}>
       {!anyPeers && (
         <p className="small" style={{ marginBottom: 8 }}>
           <b>Not enough real companies yet ({Math.min(have, need)} of {need}{b.industry ? ' in your industry' : ''}).</b>{' '}

@@ -1,4 +1,4 @@
-// Italy: the SDI intermediaries Get-ly can send FatturaPA files through (migrations 1070 and 1072).
+// Italy: the SDI intermediaries ErpJoy can send FatturaPA files through (migrations 1070 and 1072).
 // Each company brings its own intermediary account; logins live in Vault and arrive here as `secrets`.
 // The provider ids and credential kinds must match einvoice.itfr_secret_kinds in migration 1072.
 // Sandbox first: a company's environment decides which address is used.

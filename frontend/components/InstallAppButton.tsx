@@ -44,5 +44,5 @@ export default function InstallAppButton() {
     tell();
   };
 
-  return <button className="link always" onClick={install} title="Add Get-ly to your home screen or desktop">Install app</button>;
+  return <button className="link always" onClick={install} title="Add ErpJoy to your home screen or desktop">Install app</button>;
 }

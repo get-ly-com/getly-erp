@@ -11,7 +11,7 @@ import { userClient } from '@/lib/serverDb';
 //                                    for each account: check "Authorization defaults" in the Stripe dashboard).
 //   issuing_transaction.created    - the settled charge or refund becomes a card transaction to review,
 //                                    match to a receipt and post (spend.card_transactions, status 'open').
-//   issuing_card.updated           - acknowledged only; our card status is changed from Get-ly.
+//   issuing_card.updated           - acknowledged only; our card status is changed from ErpJoy.
 // Nothing is accepted without a valid Stripe-Signature made with the endpoint's whsec_ secret (in Vault).
 
 export const config = { api: { bodyParser: false } };

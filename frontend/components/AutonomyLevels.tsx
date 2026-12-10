@@ -30,15 +30,15 @@ type Overview = {
 
 const LEVELS: { short: string; name: string; line: string }[] = [
   { short: 'L0', name: 'Observe', line: 'Runs and shows what it found. Nothing can be approved.' },
-  { short: 'L1', name: 'Recommend', line: 'You can accept a proposal as advice. Get-ly carries nothing out; you do the work.' },
+  { short: 'L1', name: 'Recommend', line: 'You can accept a proposal as advice. ErpJoy carries nothing out; you do the work.' },
   { short: 'L2', name: 'Prepare', line: 'Like L1, but actions that only make drafts (draft orders, draft bills) can run.' },
-  { short: 'L3', name: 'Execute after approval', line: 'A person approves each proposal, then Get-ly carries it out.' },
+  { short: 'L3', name: 'Execute after approval', line: 'A person approves each proposal, then ErpJoy carries it out.' },
   { short: 'L4', name: 'Execute within limits, then notify', line: 'May approve on its own inside the limits on the Agents page. Owners and admins get a notice each time.' },
   { short: 'L5', name: 'Execute fully within policy', line: 'Same limits, no notice each time. Every run still shows in the history and gets checked.' }
 ];
 const levelName = (l: number | null) => (l === null ? 'Not set' : `${LEVELS[l].short} ${LEVELS[l].name}`);
 const CLASS: Record<Kind['risk_class'], { text: string; badge: string }> = {
-  internal: { text: 'Inside Get-ly', badge: 'inactive' },
+  internal: { text: 'Inside ErpJoy', badge: 'inactive' },
   money: { text: 'Money', badge: 'rejected' },
   outside_message: { text: 'Outside message', badge: 'pending' },
   delete: { text: 'Deletes', badge: 'rejected' }
@@ -178,7 +178,7 @@ export default function AutonomyLevels() {
       </Card>
 
       {d.awaiting.length > 0 && (
-        <Card title="Waiting at L0 to L2" aside="Get-ly won’t carry these out at their level">
+        <Card title="Waiting at L0 to L2" aside="ErpJoy won’t carry these out at their level">
           <div className="table-wrap">
             <table>
               <thead><tr><th>Proposal</th><th>Level</th><th className="num">Items</th><th /></tr></thead>

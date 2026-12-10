@@ -75,7 +75,7 @@ async function route<T = any>(path: string, body: Record<string, unknown> = {}):
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${data.session?.access_token || ''}` },
     body: JSON.stringify({ tenant, ...body })
-  }).catch(() => { throw new ApiError('We can’t reach Get-ly right now. Check your connection and try again.', 0); });
+  }).catch(() => { throw new ApiError('We can’t reach ErpJoy right now. Check your connection and try again.', 0); });
   const json = await response.json().catch(() => null);
   if (!response.ok) throw new ApiError(json?.error || 'That didn’t work. Please try again.', response.status);
   return json as T;

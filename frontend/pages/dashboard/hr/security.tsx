@@ -181,7 +181,7 @@ function Patrols({ data, onDone }: { data: any; onDone: () => void }) {
     <div className="stack">
       <section className="card">
         <h2>Checkpoints</h2>
-        <p className="muted small">Print each checkpoint&rsquo;s QR and fix it on site. A guard scans it with their phone camera; it opens Get-ly and logs the patrol under their name.</p>
+        <p className="muted small">Print each checkpoint&rsquo;s QR and fix it on site. A guard scans it with their phone camera; it opens ErpJoy and logs the patrol under their name.</p>
         {data.sites.map((s: any) => (
           <div key={s.id}>
             <h3>{s.name}</h3>

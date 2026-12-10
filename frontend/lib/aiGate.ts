@@ -1,6 +1,6 @@
 // Server only. The one way an AI-only feature may call a model (migration 928).
 // AI is off unless the company switched it on in Settings → AI, choosing either its own Anthropic key
-// (billed by Anthropic to them; Get-ly charges nothing) or Get-ly AI (our key, claude-haiku-5-5, metered at 3x
+// (billed by Anthropic to them; ErpJoy charges nothing) or ErpJoy AI (our key, claude-haiku-5-5, metered at 3x
 // our provider cost, with a hard monthly cap). Every call checks the choice and cap first and meters after.
 // Features that have a rule-based path keep using rules and never come here.
 import { createCipheriv, createDecipheriv, createHash, hkdfSync, randomBytes } from 'crypto';
@@ -58,7 +58,7 @@ export type AiGate = { mode: 'own_key' | 'getly'; model: string; task: string | 
 // refuses (keep data inside, way of reaching a model not allowed, no model for the task). Before 3000 is applied
 // the function does not exist and the old behaviour stays: claude-haiku-5-5.
 const ROUTE_REFUSED: Record<string, string> = {
-  local_only: 'Your company keeps its data inside: AI that sends data to an outside provider is off. A self-hosted model can be saved in Settings → AI, but Get-ly can’t call one yet, so this feature uses its rules.',
+  local_only: 'Your company keeps its data inside: AI that sends data to an outside provider is off. A self-hosted model can be saved in Settings → AI, but ErpJoy can’t call one yet, so this feature uses its rules.',
   channel_blocked: 'Your company’s AI policy doesn’t allow this way of reaching a model. Change “Model routing” in Settings → AI.',
   no_model: 'No connected model can do this kind of task. Change its task type in Settings → AI → Model routing.',
   model_unfit: 'The model chosen for this feature can’t do its task type. Pick another in Settings → AI → Model routing.'
@@ -80,7 +80,7 @@ async function routeFor(db: any, tenant: string, feature: string): Promise<{ mod
 }
 
 export const AI_OFF = (canManage: boolean) =>
-  `This feature uses AI, which is off for your company. ${canManage ? 'Turn it on in Settings → AI: use your own Anthropic key, or Get-ly AI.' : 'Ask the owner or an admin to turn it on in Settings → AI.'}`;
+  `This feature uses AI, which is off for your company. ${canManage ? 'Turn it on in Settings → AI: use your own Anthropic key, or ErpJoy AI.' : 'Ask the owner or an admin to turn it on in Settings → AI.'}`;
 
 // Throws a RouteError (403) with a clear message when AI is off or the month's limit is used up.
 export async function aiFor(db: any, tenant: string, feature: string): Promise<AiGate> {
@@ -90,8 +90,8 @@ export async function aiFor(db: any, tenant: string, feature: string): Promise<A
   if (!gate?.allowed) {
     if (gate?.reason === 'cap') throw new RouteError(`This month’s AI limit (${gate.cap} USD) is used up. ${gate.can_manage ? 'Raise it in Settings → AI.' : 'Ask the owner or an admin to raise it in Settings → AI.'}`, 403);
     const ask = gate?.can_manage ? '' : 'Ask the owner or an admin to ';
-    if (gate?.reason === 'billing_card') throw new RouteError(`Get-ly AI is charged to a card each month and none is saved. ${ask ? `${ask}add` : 'Add'} one in Developer API → Billing, or use your own key in Settings → AI.`, 402);
-    if (gate?.reason === 'billing_failed') throw new RouteError(`The last Get-ly AI bill could not be charged. ${ask ? `${ask}update` : 'Update'} the card in Developer API → Billing.`, 402);
+    if (gate?.reason === 'billing_card') throw new RouteError(`ErpJoy AI is charged to a card each month and none is saved. ${ask ? `${ask}add` : 'Add'} one in Developer API → Billing, or use your own key in Settings → AI.`, 402);
+    if (gate?.reason === 'billing_failed') throw new RouteError(`The last ErpJoy AI bill could not be charged. ${ask ? `${ask}update` : 'Update'} the card in Developer API → Billing.`, 402);
     throw new RouteError(AI_OFF(Boolean(gate?.can_manage)), 403);
   }
   // Opt-in passed (1633 gate); now the company's model routing (3000), which may still refuse
@@ -102,13 +102,13 @@ export async function aiFor(db: any, tenant: string, feature: string): Promise<A
   });
 }
 
-// An allowed gate answer -> a metered caller (the company's own key, or Get-ly AI on our key)
+// An allowed gate answer -> a metered caller (the company's own key, or ErpJoy AI on our key)
 function opened(gate: any, feature: string, route: { model: string | null; task: string | null },
   record: (model: string, input: number, output: number) => Promise<void>): AiGate {
   const mode = gate.mode as 'own_key' | 'getly';
   const key = mode === 'own_key' ? openKey(String(gate.key_cipher || '')) : process.env.ANTHROPIC_API_KEY;
-  if (!key) throw new RouteError('Get-ly AI isn’t available on this server right now. Use your own key in Settings → AI.', 503);
-  // Get-ly AI is always Haiku 5.5, whatever the route says (founder rule); own keys may use the model routed for the feature
+  if (!key) throw new RouteError('ErpJoy AI isn’t available on this server right now. Use your own key in Settings → AI.', 503);
+  // ErpJoy AI is always Haiku 5.5, whatever the route says (founder rule); own keys may use the model routed for the feature
   const model = mode === 'getly' ? GETLY_MODEL : route.model || GETLY_MODEL;
   return {
     mode,
@@ -142,7 +142,7 @@ export async function aiForServer(tenant: string, feature: string): Promise<AiGa
   const { data: gate, error } = await acc.rpc('ai_srv_begin', { p_tenant: tenant, p_feature: feature });
   if (error || !(gate as any)?.allowed) return null;
   try {
-    // No signed-in person here, so core.ai_route (membership-checked) can't run: default model, Haiku 5.5 for Get-ly AI
+    // No signed-in person here, so core.ai_route (membership-checked) can't run: default model, Haiku 5.5 for ErpJoy AI
     return opened(gate, feature, { model: null, task: null }, async (model, input, output) => {
       const { error: e } = await acc.rpc('ai_srv_record', { p_tenant: tenant, p_feature: feature, p_model: model, p_input: input, p_output: output });
       if (e) console.error('AI meter failed:', feature, e.message);

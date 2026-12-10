@@ -117,7 +117,7 @@ export default function EditLandingPage() {
   return (
     <>
       <Head>
-        <title>Edit Landing Page • Engagement • Get-ly</title>
+        <title>Edit Landing Page • Engagement • ErpJoy</title>
       </Head>
       <EngagementNav />
 

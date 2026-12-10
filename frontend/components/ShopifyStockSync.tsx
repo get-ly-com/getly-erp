@@ -6,7 +6,7 @@ import { rpc } from '@/lib/db';
 import { partnerPost } from '@/lib/partnerApi';
 import useSubmit from '@/lib/useSubmit';
 
-// Two-way Shopify stock: Get-ly holds the count. Shopify orders take stock off here (cancelled ones put it back), and
+// Two-way Shopify stock: ErpJoy holds the count. Shopify orders take stock off here (cancelled ones put it back), and
 // every stock change here is sent to one Shopify location within a minute.
 
 type Link = { item_id: string; sku: string; name: string; quantity: number; shopify_name: string; last_pushed: number | null;
@@ -49,7 +49,7 @@ export default function ShopifyStockSync() {
         p_data: { enabled, location_id: location, location_name: loc?.name || data?.location_name || '', take_orders: takeOrders },
         p_links: match ? match.matched.map((m) => ({ item_id: m.item_id, variant_id: m.variant_id, inventory_item_id: m.inventory_item_id, shopify_name: m.shopify_name })) : null
       });
-      toast.success(enabled ? `Stock sync on for ${out.linked} product${out.linked === 1 ? '' : 's'}` : 'Stock sync paused', { detail: enabled ? 'Shopify gets Get-ly’s counts within a minute.' : undefined });
+      toast.success(enabled ? `Stock sync on for ${out.linked} product${out.linked === 1 ? '' : 's'}` : 'Stock sync paused', { detail: enabled ? 'Shopify gets ErpJoy’s counts within a minute.' : undefined });
       setMatch(null);
       await load();
     } catch (e: any) { setError(e.message); }
@@ -71,7 +71,7 @@ export default function ShopifyStockSync() {
 
       <Drawer open={open} title="Shopify stock sync" subtitle={data.shop} onClose={() => { setOpen(false); setMatch(null); }}>
         <div className="stack">
-          <p className="small">Get-ly holds the stock count. Each Shopify order takes its items off stock here, a cancelled order puts them back, and every change in Get-ly is sent to Shopify within a minute. Change stock in Get-ly: an edit in the Shopify admin is overwritten by the next update.</p>
+          <p className="small">ErpJoy holds the stock count. Each Shopify order takes its items off stock here, a cancelled order puts them back, and every change in ErpJoy is sent to Shopify within a minute. Change stock in ErpJoy: an edit in the Shopify admin is overwritten by the next update.</p>
           {error && <p className="error" role="alert">{error}</p>}
 
           {!match && (
@@ -84,23 +84,23 @@ export default function ShopifyStockSync() {
 
           {match && (
             <div className="stack">
-              <p className="small"><strong>{match.matched.length}</strong> of {match.variants} Shopify products match a Get-ly item by SKU.{match.unmatched_count ? ` ${match.unmatched_count} don’t and stay as they are in Shopify.` : ''}</p>
+              <p className="small"><strong>{match.matched.length}</strong> of {match.variants} Shopify products match a ErpJoy item by SKU.{match.unmatched_count ? ` ${match.unmatched_count} don’t and stay as they are in Shopify.` : ''}</p>
               <label>Shopify location to keep in step
                 <select value={location} onChange={(e) => setLocation(e.target.value)}>
                   {match.locations.map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}
                 </select>
               </label>
-              <label className="check"><input type="checkbox" checked={takeOrders} onChange={(e) => setTakeOrders(e.target.checked)} /> Take Shopify orders off Get-ly stock</label>
+              <label className="check"><input type="checkbox" checked={takeOrders} onChange={(e) => setTakeOrders(e.target.checked)} /> Take Shopify orders off ErpJoy stock</label>
               {match.matched.length > 0 && (
                 <div className="table-wrap"><table>
-                  <thead><tr><th>Shopify product</th><th>Get-ly item</th><th className="num">Shopify now</th><th className="num">Get-ly</th></tr></thead>
+                  <thead><tr><th>Shopify product</th><th>ErpJoy item</th><th className="num">Shopify now</th><th className="num">ErpJoy</th></tr></thead>
                   <tbody>{match.matched.slice(0, 200).map((m) => (
                     <tr key={m.variant_id}><td>{m.shopify_name}<div className="muted small">{m.sku}</div></td><td>{m.item_name}</td>
                       <td className="num">{m.shopify_quantity ?? '—'}</td><td className="num">{m.quantity}</td></tr>
                   ))}</tbody>
                 </table></div>
               )}
-              {match.matched.length > 0 && <p className="muted small">When you turn it on, Shopify’s numbers change to Get-ly’s.</p>}
+              {match.matched.length > 0 && <p className="muted small">When you turn it on, Shopify’s numbers change to ErpJoy’s.</p>}
               {match.unmatched.length > 0 && (
                 <details><summary className="small">Not matched ({match.unmatched_count})</summary>
                   <ul className="small">{match.unmatched.map((u, i) => <li key={i}>{u.shopify_name}{u.sku ? ` (${u.sku})` : ''}: {u.reason}</li>)}</ul>
@@ -115,7 +115,7 @@ export default function ShopifyStockSync() {
 
           {!match && data.links.length > 0 && (
             <div className="table-wrap"><table>
-              <thead><tr><th>Item</th><th className="num">Get-ly</th><th className="num">Sent to Shopify</th><th>Status</th></tr></thead>
+              <thead><tr><th>Item</th><th className="num">ErpJoy</th><th className="num">Sent to Shopify</th><th>Status</th></tr></thead>
               <tbody>{data.links.map((l) => (
                 <tr key={l.item_id}><td>{l.name}<div className="muted small">{l.sku}</div></td><td className="num">{l.quantity}</td>
                   <td className="num">{l.last_pushed ?? '—'}</td>

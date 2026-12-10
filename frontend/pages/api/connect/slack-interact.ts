@@ -5,7 +5,7 @@ import { serverKey } from '@/lib/zatca/server';
 
 // Slack's interactivity request URL (set it in the Slack app to https://<site>/api/connect/slack-interact).
 // Slack signs the raw body; after the check, the one-time button token decides the Brain idea as
-// the linked Get-ly person (planning.slack_act). The message is then updated with the outcome.
+// the linked ErpJoy person (planning.slack_act). The message is then updated with the outcome.
 export const config = { api: { bodyParser: false } };
 
 const readRaw = (req: NextApiRequest) => new Promise<string>((resolve, reject) => {

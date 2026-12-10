@@ -5,7 +5,7 @@ import useSubmit from '@/lib/useSubmit';
 
 // "Delete my account" (Google Play and the App Store require it inside the app).
 // Nothing is deleted here: we email a one-time link to the signed-in account's address. Confirming it files a
-// deletion request with Get-ly (migration 1010), which is carried out within 30 days. Same flow as
+// deletion request with ErpJoy (migration 1010), which is carried out within 30 days. Same flow as
 // https://get-ly.com/delete-account/ for people who can't sign in.
 export default function DeleteAccountCard() {
   const [asking, setAsking] = useState(false);
@@ -27,7 +27,7 @@ export default function DeleteAccountCard() {
     <div className="card" id="delete-account" style={{ display: 'grid', gap: 10 }}>
       <h2 style={{ margin: 0 }}>Delete my account</h2>
       <p className="muted" style={{ margin: 0 }}>
-        Ask Get-ly to delete your sign-in and personal data. We email you a link to confirm first, then do it within 30 days.
+        Ask ErpJoy to delete your sign-in and personal data. We email you a link to confirm first, then do it within 30 days.
         If you are the only owner of a company, we will ask whether to hand it over or close it.
         Records the law makes us keep, such as invoices, may stay for as long as tax rules require.{' '}
         <a href="https://get-ly.com/privacy/#delete" target="_blank" rel="noreferrer">How deletion works</a>

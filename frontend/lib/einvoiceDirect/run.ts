@@ -22,7 +22,7 @@ export type Outcome = { status: string; [k: string]: any };
 
 const isBuildError = (e: unknown) => e instanceof VfBuildError || e instanceof MdBuildError || e instanceof DianBuildError;
 const nearest = (rate: number, allowed: number[]) => allowed.reduce((best, r) => (Math.abs(r - rate) < Math.abs(best - rate) ? r : best), allowed[0]);
-/** A credit note in Get-ly holds a total and its tax; this splits it into one line at the nearest legal VAT rate */
+/** A credit note in ErpJoy holds a total and its tax; this splits it into one line at the nearest legal VAT rate */
 const creditLine = (c: CreditSrc, allowed: number[]) => {
   const net = Math.round((Number(c.amount) - Number(c.tax)) * 100) / 100;
   const rate = net > 0 ? nearest(Number(c.tax) / net * 100, allowed) : 0;
@@ -54,10 +54,10 @@ export async function runDirect(db: SupabaseClient, tenant: string, scheme: Sche
 
 // ---------------------------------------------------------------- Spain
 const vfSystem = (tenant: string): VfSystem => ({
-  producerName: process.env.VERIFACTU_PRODUCER_NAME || 'Get-ly',
+  producerName: process.env.VERIFACTU_PRODUCER_NAME || 'ErpJoy',
   ...(process.env.VERIFACTU_PRODUCER_NIF ? { producerNif: process.env.VERIFACTU_PRODUCER_NIF }
     : { producerOther: { country: process.env.VERIFACTU_PRODUCER_COUNTRY || 'GB', idType: '04', id: process.env.VERIFACTU_PRODUCER_ID || 'GETLY' } }),
-  systemName: 'Get-ly', systemId: 'GL', version: process.env.VERIFACTU_VERSION || '1.0', installation: tenant.replace(/-/g, '').slice(0, 20).toUpperCase()
+  systemName: 'ErpJoy', systemId: 'GL', version: process.env.VERIFACTU_VERSION || '1.0', installation: tenant.replace(/-/g, '').slice(0, 20).toUpperCase()
 });
 export const vfCert = (ctx: Ctx) => {
   const pfx = ctx.secrets.cert_pfx; const passphrase = ctx.secrets.cert_password || '';
@@ -210,7 +210,7 @@ async function colombia(db: SupabaseClient, tenant: string, ctx: Ctx, src: Src, 
   }
   if (env === '2' && !s.test_set_id) throw new DianBuildError('Add the TestSetId from the DIAN habilitación portal');
   if ((src.currency || 'COP') !== 'COP') throw new DianBuildError('DIAN invoices are in Colombian pesos (COP). Issue this invoice in COP.');
-  // Invoices use the next number in the authorised range; credit notes their own Get-ly number (digits only, as DIAN requires)
+  // Invoices use the next number in the authorised range; credit notes their own ErpJoy number (digits only, as DIAN requires)
   const seq = credit ? (Number(String(credit.number).replace(/\D/g, '').slice(-9)) || 1) : (claimed.seq_no || 1);
   const now = bogotaNow();
   if (ctx.is_demo) {

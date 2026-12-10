@@ -110,7 +110,7 @@ function liError(status: number, data: any): NetError {
   if (status === 401) return new NetError(`LinkedIn needs you to sign in again: ${msg}`, { reconnect: true });
   if (status === 403) return new NetError(`LinkedIn didn’t allow this. Check you’re a Page admin and the app has the Community Management API: ${msg}`, { reconnect: true });
   if (status === 429 || status >= 500) return new NetError('LinkedIn is busy right now. We’ll try again.', { retry: true });
-  if (status === 426 || /version/i.test(msg)) return new NetError(`LinkedIn no longer accepts API version ${LI_VERSION}. Get-ly needs an update.`);
+  if (status === 426 || /version/i.test(msg)) return new NetError(`LinkedIn no longer accepts API version ${LI_VERSION}. ErpJoy needs an update.`);
   return new NetError(msg);
 }
 

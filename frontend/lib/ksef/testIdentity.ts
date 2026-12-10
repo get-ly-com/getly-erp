@@ -98,7 +98,7 @@ export async function createTestToken(nip: string, companyName: string, client =
   const { body: init } = await client.call<any>('POST', '/auth/xades-signature?verifyCertificateChain=false', { bearer: null, xml });
   await client.finishAuth(init);
   const { body } = await client.call<any>('POST', '/tokens', {
-    body: { permissions: ['InvoiceWrite', 'InvoiceRead'], description: 'Get-ly ERP (test environment)' }
+    body: { permissions: ['InvoiceWrite', 'InvoiceRead'], description: 'ErpJoy ERP (test environment)' }
   });
   // The token works once KSeF has activated it, usually within seconds
   for (let i = 0; i < 15; i++) {

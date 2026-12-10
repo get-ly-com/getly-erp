@@ -10,9 +10,9 @@ import { rpc } from '@/lib/db';
 import { getSupabase } from '@/lib/supabase';
 import { platformApi } from '@/lib/platform';
 
-// Go-live checklist (migration 1114): what still stands between this company and using Get-ly for real — live
+// Go-live checklist (migration 1114): what still stands between this company and using ErpJoy for real — live
 // payment keys, a bank feed, the e-invoicing its country needs in production, staff pay details and a first pay run,
-// and real invoices. Platform admins also see which of Get-ly's own platform keys are set (names only, never values).
+// and real invoices. Platform admins also see which of ErpJoy's own platform keys are set (names only, never values).
 
 type Status = 'done' | 'test' | 'todo' | 'na';
 type Item = { area: string; key: string; title: string; status: Status; detail: string; link: string | null; country?: string | null };
@@ -56,7 +56,7 @@ function GoLive() {
       <div className="page-head">
         <div>
           <h1>Go-live checklist</h1>
-          <p className="muted">What is left before this company runs on Get-ly for real: payments, bank, tax, payroll and invoicing.</p>
+          <p className="muted">What is left before this company runs on ErpJoy for real: payments, bank, tax, payroll and invoicing.</p>
         </div>
       </div>
       {error && <ErrorNotice message={error} onRetry={load} />}
@@ -102,8 +102,8 @@ function GoLive() {
         </Card>
       )}
       {keys && (
-        <Card title="Get-ly platform keys" aside={<span className="muted small">Platform admins only · names, never values</span>}>
-          <p className="muted small">These are Get-ly&apos;s own keys on the server. Without them the matching feature can&apos;t run for any company.</p>
+        <Card title="ErpJoy platform keys" aside={<span className="muted small">Platform admins only · names, never values</span>}>
+          <p className="muted small">These are ErpJoy&apos;s own keys on the server. Without them the matching feature can&apos;t run for any company.</p>
           <table className="table">
             <tbody>{keys.map((k) => <tr key={k.name}><td style={{ width: 110 }}><span className={`badge ${k.set ? 'good' : 'bad'}`}>{k.set ? 'Set' : 'Missing'}</span></td><td><strong>{k.what}</strong><div className="muted small">{k.name}</div></td></tr>)}</tbody>
           </table>

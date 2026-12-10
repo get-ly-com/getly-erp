@@ -92,7 +92,7 @@ function Workflows() {
     <div className="stack">
       <IntegrationsNav />
       <div className="page-head">
-        <div><h1>Workflows</h1><p className="muted">When something happens in Get-ly, tell the right people or send it to another app. Runs the moment it happens.</p></div>
+        <div><h1>Workflows</h1><p className="muted">When something happens in ErpJoy, tell the right people or send it to another app. Runs the moment it happens.</p></div>
         {!draft && <button type="button" className="primary" onClick={() => setDraft({ ...NEW, is_active: !safety })}>New workflow</button>}
       </div>
       <ErrorNotice message={error} />
@@ -131,7 +131,7 @@ function Workflows() {
               <div key={i} className="card stack" style={{ padding: 12 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
                   <select aria-label="Action" value={a.type} onChange={(e) => setAct(i, e.target.value === 'webhook' ? { type: 'webhook', url: '' } : { type: 'notify', roles: ['owner'], users: [], title: '', body: '', link: '' })}>
-                    <option value="notify">Notify people in Get-ly</option>
+                    <option value="notify">Notify people in ErpJoy</option>
                     <option value="webhook">Send to another app (webhook)</option>
                   </select>
                   {draft.actions.length > 1 && <button type="button" className="ghost small" onClick={() => setDraft({ ...draft, actions: draft.actions.filter((_, n) => n !== i) })}>Remove</button>}
@@ -155,7 +155,7 @@ function Workflows() {
                     <label>Address<input required type="url" value={a.url} placeholder="https://hooks.example.com/getly" onChange={(e) => setAct(i, { url: e.target.value })} /></label>
                     <label>Signing secret {draft.has_secret ? '(saved; type a new one to change it)' : '(optional, 16+ characters)'}
                       <input type="password" autoComplete="new-password" value={draft.webhook_secret} onChange={(e) => setDraft({ ...draft, webhook_secret: e.target.value })} /></label>
-                    <p className="muted small" style={{ margin: 0 }}>Get-ly sends JSON with an X-Getly-Signature header: sha256= and the HMAC-SHA256 of the body with this secret.</p>
+                    <p className="muted small" style={{ margin: 0 }}>ErpJoy sends JSON with an X-Getly-Signature header: sha256= and the HMAC-SHA256 of the body with this secret.</p>
                   </>
                 )}
               </div>

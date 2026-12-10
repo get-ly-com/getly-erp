@@ -9,11 +9,11 @@ export default function ApiReference() {
   return (
     <div className={s.page}>
       <Head>
-        <title>Get-ly API reference</title>
-        <meta name="description" content="Every endpoint, field, error and webhook event in the Get-ly API." />
+        <title>ErpJoy API reference</title>
+        <meta name="description" content="Every endpoint, field, error and webhook event in the ErpJoy API." />
       </Head>
       <aside className={s.side}>
-        <Link href="/developers" className={s.brand}>Get-ly API</Link>
+        <Link href="/developers" className={s.brand}>ErpJoy API</Link>
         <nav>
           <a href="#auth">Authentication</a>
           <a href="#sandbox">Sandbox</a>

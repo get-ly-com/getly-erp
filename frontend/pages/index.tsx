@@ -5,7 +5,7 @@ export default function Home() {
   return (
     <>
       <Head>
-        <title>Get-ly - The Trillion Dollar Business OS</title>
+        <title>ErpJoy - The Trillion Dollar Business OS</title>
         <meta name="description" content="One platform. 46 industries. 214 countries. Unified operations for enterprise scale." />
         <link rel="icon" href="/favicon.ico" />
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=Syne:wght@600;700&display=swap" />
@@ -990,7 +990,7 @@ export default function Home() {
       <section className="cta-section">
         <div className="container">
           <h2>Ready to transform your operations?</h2>
-          <p>Join enterprises worldwide who've unified their operations on Get-ly. Get started in minutes.</p>
+          <p>Join enterprises worldwide who've unified their operations on ErpJoy. Get started in minutes.</p>
           <div className="hero-ctas" style={{ justifyContent: 'center' }}>
             <Link href="/login" className="btn btn-primary">Start Your Free Trial</Link>
             <Link href="/login" className="btn btn-secondary">Sign in</Link>
@@ -1031,7 +1031,7 @@ export default function Home() {
             </div>
           </div>
           <div className="footer-bottom">
-            <p>&copy; 2026 Get-ly. All rights reserved.</p>
+            <p>&copy; 2026 ErpJoy. All rights reserved.</p>
             <div style={{ display: 'flex', gap: '24px' }}>
               <Link href="#twitter">Twitter</Link>
               <Link href="#linkedin">LinkedIn</Link>

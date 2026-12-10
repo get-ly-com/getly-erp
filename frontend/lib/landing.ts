@@ -2,7 +2,7 @@ import { getSupabase } from '@/lib/supabase';
 
 // Where someone goes right after signing in. One decision for every way in (password, two-factor, SSO):
 //   1. the page they were trying to open (?next=), if it is a page inside the app
-//   2. Get-ly's own platform admins go to the platform panel
+//   2. ErpJoy's own platform admins go to the platform panel
 //   3. someone with no company yet goes to set one up
 //   4. everyone else goes to Today, which shows what is theirs
 // Customers and suppliers never come through here: they sign in to their company's portal with an emailed link.

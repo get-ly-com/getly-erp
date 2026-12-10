@@ -102,7 +102,7 @@ function Profile() {
       <div className="page-head">
         <div>
           <h1>Company profile</h1>
-          <p className="muted">What Get-ly knows about your business. The Brain, the Assistant and Today use it to give advice that fits your market.</p>
+          <p className="muted">What ErpJoy knows about your business. The Brain, the Assistant and Today use it to give advice that fits your market.</p>
         </div>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           {canEdit && <button type="button" className="ghost" onClick={() => setResearchOpen((v) => !v)}><Icon name="sparkle" size={16} />{profile?.profile?.summary ? 'Research again' : 'Research my company'}</button>}

@@ -80,7 +80,7 @@ function ProvisioningApp() {
             <li>Paste the token as the secret or bearer token, then test the connection and assign people.</li>
           </ol>
           <p className="muted small">
-            Each person added gets a normal invite and joins by signing in to Get-ly with that email. Turning someone off or deleting them in the identity provider
+            Each person added gets a normal invite and joins by signing in to ErpJoy with that email. Turning someone off or deleting them in the identity provider
             removes them from the company. Owners and admins can’t be removed this way. Groups aren’t synced, and no login or outside account is ever created.
           </p>
         </div>
@@ -92,7 +92,7 @@ function ProvisioningApp() {
         <div className="card table-wrap">
           {data.users.length === 0 ? <EmptyState icon="users" title="Nobody synced yet" line="Once your identity provider is connected, the people you assign show here." /> : (
             <table>
-              <thead><tr><th>Person</th><th>In the provider</th><th>In Get-ly</th><th>Updated</th><th /></tr></thead>
+              <thead><tr><th>Person</th><th>In the provider</th><th>In ErpJoy</th><th>Updated</th><th /></tr></thead>
               <tbody>
                 {data.users.map((u) => (
                   <tr key={u.id}>
@@ -155,7 +155,7 @@ function ProvisioningApp() {
       {shown && (
         <Modal title="Copy your token now" onClose={() => setShown(null)}>
           <div className={g.fields}>
-            <p style={{ margin: 0 }}>This is the only time it is shown. Get-ly keeps only a fingerprint of it.</p>
+            <p style={{ margin: 0 }}>This is the only time it is shown. ErpJoy keeps only a fingerprint of it.</p>
             <code style={{ wordBreak: 'break-all', padding: 8, border: '1px solid var(--border, #ddd)', borderRadius: 6 }}>{shown}</code>
             <div className="form-actions"><button onClick={() => copy(shown, 'Token')}>Copy token</button><button className="primary" onClick={() => setShown(null)}>Done</button></div>
           </div>

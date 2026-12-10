@@ -64,8 +64,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         const mine = links.find((l) => l.provider === provider) || links.find((l) => l.provider === 'gmail' || l.provider === 'outlook');
         if (!mine?.email) throw new RouteError('Connect Gmail or Outlook first');
         const sent = await sendAsPerson(db, tenant, {
-          to: [mine.email], subject: 'Get-ly can send email as you',
-          text: 'This test was sent by Get-ly from your own mailbox. Invoices, reminders and replies you send from Get-ly will now come from this address.'
+          to: [mine.email], subject: 'ErpJoy can send email as you',
+          text: 'This test was sent by ErpJoy from your own mailbox. Invoices, reminders and replies you send from ErpJoy will now come from this address.'
         }, mine.provider);
         return res.json({ ok: true, ...sent });
       }
@@ -84,7 +84,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         return res.json({ ok: true });
       case 'slack-test':
         limit(`slack:${subOf(token)}`, 5);
-        await slackNotify(db, tenant, ':wave: Get-ly is connected. Agent notifications and approvals will arrive in this channel.', `${origin}/dashboard/today`);
+        await slackNotify(db, tenant, ':wave: ErpJoy is connected. Agent notifications and approvals will arrive in this channel.', `${origin}/dashboard/today`);
         return res.json({ ok: true });
       case 'slack-notify':
         limit(`slack:${subOf(token)}`, 30);

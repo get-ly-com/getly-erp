@@ -389,7 +389,7 @@ const PLATFORMS: PlatformDef[] = [
     docs: 'https://developer.x.com/en/docs/x-ads-api/audiences/overview' },
   { key: 'linkedin', label: 'LinkedIn', account: 'Ad account ID', accountHint: '508123456',
     fields: [{ key: 'access_token', label: 'Access token (rw_ads, rw_dmp_segments)', secret: true },
-      { key: 'client_id', label: 'Client ID', secret: true, optional: true, hint: 'With a refresh token, Get-ly renews the access token itself' },
+      { key: 'client_id', label: 'Client ID', secret: true, optional: true, hint: 'With a refresh token, ErpJoy renews the access token itself' },
       { key: 'client_secret', label: 'Client secret', secret: true, optional: true }, { key: 'refresh_token', label: 'Refresh token', secret: true, optional: true }],
     docs: 'https://learn.microsoft.com/en-us/linkedin/marketing/matched-audiences/create-and-manage-segments' },
   { key: 'amazon', label: 'Amazon Ads', account: 'Profile ID', accountHint: 'From the Amazon Ads profiles list',
@@ -420,7 +420,7 @@ async function adsApi(body: Record<string, unknown>) {
 function AdAudiences() {
   const account = useAccount();
   const [audience, setAudience] = useState<AudienceRule>({ stages: ['engaged', 'lead'] });
-  const [name, setName] = useState('Get-ly engaged and leads');
+  const [name, setName] = useState('ErpJoy engaged and leads');
   const [result, setResult] = useState<{ matched: number; rows: { email: string | null; phone: string | null }[] } | null>(null);
   const [state, setState] = useState<{ connections: AdConn[]; syncs: AdSync[] } | null>(null);
   const [connecting, setConnecting] = useState<PlatformDef | null>(null);
@@ -482,7 +482,7 @@ function AdAudiences() {
         </div></div>
         <div className="card"><div className={m.fields}>
           <h3 className={m.title}>2. Send it to your ad accounts</h3>
-          <span className={m.hint}>Each company connects its own accounts with its own keys. Emails and phones are SHA-256 hashed before they leave Get-ly.</span>
+          <span className={m.hint}>Each company connects its own accounts with its own keys. Emails and phones are SHA-256 hashed before they leave ErpJoy.</span>
           {PLATFORMS.map((p) => {
             const c = conn(p.key);
             return (

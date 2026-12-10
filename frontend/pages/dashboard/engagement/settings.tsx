@@ -5,7 +5,7 @@ export default function EngagementSettings() {
   return (
     <>
       <Head>
-        <title>Settings • Engagement • Get-ly</title>
+        <title>Settings • Engagement • ErpJoy</title>
       </Head>
       <EngagementNav />
 

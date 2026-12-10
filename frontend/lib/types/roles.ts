@@ -1,4 +1,4 @@
-// Get-ly 11-Role Hierarchy Types
+// ErpJoy 11-Role Hierarchy Types
 
 export type RoleSlug =
   | 'super_admin'

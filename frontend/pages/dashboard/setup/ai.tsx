@@ -9,8 +9,8 @@ import { post } from '@/lib/connectClient';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 
-// Settings → AI (migration 928). AI is off by default; Get-ly works on rules. A company can switch AI on for the
-// few features that need it, with its own Anthropic key or with Get-ly AI (claude-haiku-5-5 at 3x provider cost).
+// Settings → AI (migration 928). AI is off by default; ErpJoy works on rules. A company can switch AI on for the
+// few features that need it, with its own Anthropic key or with ErpJoy AI (claude-haiku-5-5 at 3x provider cost).
 
 type Status = {
   mode: 'off' | 'own_key' | 'getly'; can_manage: boolean; has_key: boolean; key_last4: string | null;
@@ -20,7 +20,7 @@ type Status = {
   recent: { at: string; feature: string; mode: string; input: number; output: number; charge: number; provider_cost: number; by: string | null }[] | null;
   by_feature: Record<string, { calls: number; charge: number }> | null;
 };
-// Card and monthly bills (migration 1045): Get-ly AI usage is charged to the Developer API card each month
+// Card and monthly bills (migration 1045): ErpJoy AI usage is charged to the Developer API card each month
 type Billing = {
   live: boolean; card: { brand: string; last4: string; exp: string } | null; block: 'card' | 'failed' | null;
   bills: { month: string; calls: number; amount: number; status: string; url: string | null; error: string | null }[];
@@ -76,7 +76,7 @@ function AiSettings() {
   const save = () => busy.run(async () => {
     try {
       await rpc('core', 'ai_configure', { p_mode: mode, p_cap: Number(cap), p_accept_getly: mode === 'getly' && accept });
-      toast.success(mode === 'off' ? 'AI is off' : mode === 'own_key' ? 'AI is on with your own key' : 'Get-ly AI is on');
+      toast.success(mode === 'off' ? 'AI is off' : mode === 'own_key' ? 'AI is on with your own key' : 'ErpJoy AI is on');
       setAccept(false);
       await load();
     } catch (err: any) { toast.error('Not saved', { detail: err.message }); }
@@ -93,9 +93,9 @@ function AiSettings() {
       <Head />
 
       <div className="stats">
-        <Stat label="AI is" value={s.mode === 'off' ? 'Off' : s.mode === 'own_key' ? 'On, your key' : 'On, Get-ly AI'} tone={s.mode === 'off' ? undefined : 'good'} />
+        <Stat label="AI is" value={s.mode === 'off' ? 'Off' : s.mode === 'own_key' ? 'On, your key' : 'On, ErpJoy AI'} tone={s.mode === 'off' ? undefined : 'good'} />
         <Stat label="Calls this month" value={s.month.calls.toLocaleString()} />
-        <Stat label="Owed to Get-ly this month" value={usd(s.month.charge)} note={s.mode === 'own_key' ? 'Nothing: your key is billed by Anthropic' : bill?.live ? (bill.card ? `Charged to ${bill.card.brand} ••${bill.card.last4} after the month ends` : 'Charged to your card after the month ends') : 'Not charged to a card yet'} />
+        <Stat label="Owed to ErpJoy this month" value={usd(s.month.charge)} note={s.mode === 'own_key' ? 'Nothing: your key is billed by Anthropic' : bill?.live ? (bill.card ? `Charged to ${bill.card.brand} ••${bill.card.last4} after the month ends` : 'Charged to your card after the month ends') : 'Not charged to a card yet'} />
         <Stat label="Monthly limit" value={usd(s.cap, 0)} note={`${usd(Math.max(0, s.cap - s.month.counted))} left`} />
       </div>
 
@@ -108,14 +108,14 @@ function AiSettings() {
           <label className="card" style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', gap: 10, cursor: 'pointer' }}>
             <input type="radio" name="mode" checked={mode === 'own_key'} onChange={() => setMode('own_key')} />
             <span><b>Use your own Anthropic API key</b><br />
-              <span className="muted small">Anthropic bills you directly at their price; Get-ly charges nothing. Model: {s.model}. Your key is encrypted and never shown again.</span>
+              <span className="muted small">Anthropic bills you directly at their price; ErpJoy charges nothing. Model: {s.model}. Your key is encrypted and never shown again.</span>
               {s.has_key ? <span className="small" style={{ display: 'block', marginTop: 6 }}>Key saved, ending <b>{s.key_last4}</b>.</span>
                 : <span className="small" style={{ display: 'block', marginTop: 6 }}>Add your key below first.</span>}
             </span>
           </label>
           <label className="card" style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', gap: 10, cursor: 'pointer' }}>
             <input type="radio" name="mode" checked={mode === 'getly'} onChange={() => setMode('getly')} />
-            <span><b>Use Get-ly AI</b><br />
+            <span><b>Use ErpJoy AI</b><br />
               <span className="muted small">
                 No key needed. Model {s.model}. Price: {usd(s.price.input)} per million input tokens and {usd(s.price.output)} per million output tokens,
                 which is {s.price.markup}x what the same calls cost with your own key ({usd(s.price.provider_input)} / {usd(s.price.provider_output)}).
@@ -124,13 +124,13 @@ function AiSettings() {
               {bill?.live && (bill.card
                 ? <span className="small" style={{ display: 'block', marginTop: 6 }}>Billed monthly to the card on file, {bill.card.brand} ending <b>{bill.card.last4}</b>. <a href="/dashboard/api?tab=billing">Change card</a></span>
                 : <span className="small" style={{ display: 'block', marginTop: 6 }}>Needs a card: usage is charged to it after each month. <a href="/dashboard/api?tab=billing">Add a card in Developer API → Billing</a></span>)}
-              {bill?.block === 'failed' && <span className="badge overdue" style={{ display: 'inline-block', marginTop: 6 }}>Last bill could not be charged. Update the card to keep using Get-ly AI.</span>}
+              {bill?.block === 'failed' && <span className="badge overdue" style={{ display: 'inline-block', marginTop: 6 }}>Last bill could not be charged. Update the card to keep using ErpJoy AI.</span>}
             </span>
           </label>
           {mode === 'getly' && !s.terms_accepted_at && (
             <label className="small" style={{ display: 'flex', gap: 8, alignItems: 'flex-start' }}>
               <input type="checkbox" checked={accept} onChange={(e) => setAccept(e.target.checked)} />
-              <span>I understand Get-ly AI costs {s.price.markup}x what using our own key would, and that usage is charged to our card after each month, up to the monthly limit.</span>
+              <span>I understand ErpJoy AI costs {s.price.markup}x what using our own key would, and that usage is charged to our card after each month, up to the monthly limit.</span>
             </label>
           )}
           <label className="small" style={{ maxWidth: 260 }}>Monthly limit (USD)
@@ -167,7 +167,7 @@ function AiSettings() {
           )}
           {!s.recent || s.recent.length === 0 ? <p className="muted">No AI calls yet.</p> : (
             <div className="table-wrap" style={{ overflowX: 'auto', width: 0, minWidth: '100%' }}><table>
-              <thead><tr><th>When</th><th>Feature</th><th>By</th><th className="num">Tokens in</th><th className="num">Tokens out</th><th className="num">Owed to Get-ly</th></tr></thead>
+              <thead><tr><th>When</th><th>Feature</th><th>By</th><th className="num">Tokens in</th><th className="num">Tokens out</th><th className="num">Owed to ErpJoy</th></tr></thead>
               <tbody>{s.recent.map((r, i) => (
                 <tr key={i}><td>{new Date(r.at).toLocaleString()}</td><td>{FEATURES[r.feature] || r.feature}</td><td className="muted small">{r.by || ''}</td>
                   <td className="num">{r.input.toLocaleString()}</td><td className="num">{r.output.toLocaleString()}</td><td className="num">{r.mode === 'getly' ? usd(r.charge, 4) : 'Your key'}</td></tr>
@@ -178,7 +178,7 @@ function AiSettings() {
       )}
 
       {s.can_manage && bill && bill.bills.length > 0 && (
-        <Card title="Get-ly AI bills">
+        <Card title="ErpJoy AI bills">
           <div className="table-wrap" style={{ overflowX: 'auto', width: 0, minWidth: '100%' }}><table>
             <thead><tr><th>Month</th><th className="num">Calls</th><th className="num">Amount</th><th>Status</th><th></th></tr></thead>
             <tbody>{bill.bills.map((b) => (
@@ -199,7 +199,7 @@ function AiSettings() {
         <ul className="plain">
           {Object.values(FEATURES).map((f) => <li key={f}>{f}</li>)}
         </ul>
-        <p className="muted small" style={{ marginTop: 8 }}>Everything else in Get-ly, including the CEO view’s explanations, decisions and reports, works on rules and never uses AI.</p>
+        <p className="muted small" style={{ marginTop: 8 }}>Everything else in ErpJoy, including the CEO view’s explanations, decisions and reports, works on rules and never uses AI.</p>
       </Card>
     </div>
   );
@@ -207,6 +207,6 @@ function AiSettings() {
 
 function Head() {
   return (
-    <div className="page-head"><div><h1>AI</h1><p className="muted">Off by default. Switch it on only for the features that need it, with your own key or Get-ly AI.</p></div></div>
+    <div className="page-head"><div><h1>AI</h1><p className="muted">Off by default. Switch it on only for the features that need it, with your own key or ErpJoy AI.</p></div></div>
   );
 }

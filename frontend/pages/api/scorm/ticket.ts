@@ -15,7 +15,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Use POST' });
   try {
-    if (!sameOrigin(req)) throw new RouteError('Open the course from Get-ly', 403);
+    if (!sameOrigin(req)) throw new RouteError('Open the course from ErpJoy', 403);
     const token = tokenOf(req);
     if (!token) throw new RouteError('Sign in first', 401);
     const tenant = String(req.body?.tenant || '');

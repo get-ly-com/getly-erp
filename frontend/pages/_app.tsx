@@ -51,7 +51,7 @@ export default function App({ Component, pageProps }: AppProps) {
     watchSystemTheme();
     // Clock-ins and field updates made with no signal are sent when the connection is back
     startOfflineSync();
-    // Inside the Get-ly phone app: links, back button, notification taps and file saving
+    // Inside the ErpJoy phone app: links, back button, notification taps and file saving
     if ((window as any).Capacitor) import('@/lib/native').then((m) => m.startNativeShell((path) => { Router.push(path); }));
     // Only the live site gets the offline cache; in development it would hide code changes
     // Not on public shop pages: they also run on get-ly.com/store and on companies' own domains, which aren't the app
@@ -63,7 +63,7 @@ export default function App({ Component, pageProps }: AppProps) {
   return (
     <>
       <Head>
-        <title>Get-ly</title>
+        <title>ErpJoy</title>
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
       </Head>
       <style jsx global>{`

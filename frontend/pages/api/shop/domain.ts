@@ -68,6 +68,6 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   const detail = !points
     ? (cname.length || a.length ? `It points to ${[...cname, ...a].join(', ')} right now. Change it to ${apex ? `an A record ${TARGET_A}` : `a CNAME ${TARGET_CNAME}`}.` : 'No DNS record found yet. Changes can take up to an hour.')
     : connected === false ? connectNote
-    : connected === null ? 'DNS points here. Get-ly is switching on HTTPS for it.' : 'Connected with HTTPS.';
+    : connected === null ? 'DNS points here. ErpJoy is switching on HTTPS for it.' : 'Connected with HTTPS.';
   return res.status(200).json({ status, detail, cname, a, apex, target: apex ? { type: 'A', value: TARGET_A } : { type: 'CNAME', value: TARGET_CNAME } });
 }

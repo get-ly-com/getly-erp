@@ -4,7 +4,7 @@ import { RouteError, limit, sendError, signedIn, subOf } from '@/lib/serverDb';
 // POST /api/docs/sign-finalize { tenant, request }
 // Makes the signed copy and certificate of completion again for a finished request whose copy failed.
 // The person must be able to open the request (docs.sign_get checks that); the rebuild itself runs in the Supabase
-// Edge Function "esign", which only accepts it with Get-ly's server key.
+// Edge Function "esign", which only accepts it with ErpJoy's server key.
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 

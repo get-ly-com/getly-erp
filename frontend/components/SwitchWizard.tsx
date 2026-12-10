@@ -80,7 +80,7 @@ export default function SwitchWizard() {
 
   const plan = useMemo(() => (files.length ? buildPlan(files, { source, cutover, existing, overrides, links }) : null), [files, source, cutover, existing, overrides, links]);
 
-  // What the database would match from earlier runs or records already in Get-ly, before anything is saved
+  // What the database would match from earlier runs or records already in ErpJoy, before anything is saved
   useEffect(() => {
     if (!plan) { setPreview(null); return; }
     let live = true;
@@ -196,13 +196,13 @@ export default function SwitchWizard() {
     }
   });
 
-  // Each count, with what the database says is already in Get-ly (matched, not added again)
+  // Each count, with what the database says is already in ErpJoy (matched, not added again)
   const already = (n?: NewMatched | NewKept) => (n ? ('matched' in n ? n.matched : n.kept) : 0);
   const counts = plan ? [
     ['Accounts to add', plan.payload.accounts.length, 0, ''],
-    ['Customers', plan.payload.customers.length, already(preview?.customers), 'already in Get-ly'],
-    ['Vendors', plan.payload.vendors.length, already(preview?.vendors), 'already in Get-ly'],
-    ['Items', plan.payload.items.length, already(preview?.items), 'already in Get-ly'],
+    ['Customers', plan.payload.customers.length, already(preview?.customers), 'already in ErpJoy'],
+    ['Vendors', plan.payload.vendors.length, already(preview?.vendors), 'already in ErpJoy'],
+    ['Items', plan.payload.items.length, already(preview?.items), 'already in ErpJoy'],
     ['Open invoices', plan.payload.invoices.length, already(preview?.invoices), 'brought over before'],
     ['Unpaid bills', plan.payload.bills.length, already(preview?.bills), 'brought over before']
   ] as [string, number, number, string][] : [];
@@ -321,7 +321,7 @@ export default function SwitchWizard() {
               <h3 style={{ margin: 0 }}>Where each account goes</h3>
               <div className="table-wrap">
                 <table>
-                  <thead><tr><th>In {sourceInfo.label}</th><th>Type</th><th>In Get-ly</th><th className="num">Opening balance</th></tr></thead>
+                  <thead><tr><th>In {sourceInfo.label}</th><th>Type</th><th>In ErpJoy</th><th className="num">Opening balance</th></tr></thead>
                   <tbody>
                     {plan.accounts.map((a) => {
                       const line = plan.payload.opening.find((l) => l.code === a.code);
@@ -361,7 +361,7 @@ export default function SwitchWizard() {
                   </tbody>
                 </table>
               </div>
-              <p className="muted small" style={{ margin: 0 }}>Balances are debit positive, credit negative, and combined per Get-ly account. Open invoices and bills come in dated the switch day, each noting its original number and date.</p>
+              <p className="muted small" style={{ margin: 0 }}>Balances are debit positive, credit negative, and combined per ErpJoy account. Open invoices and bills come in dated the switch day, each noting its original number and date.</p>
             </>
           )}
 
@@ -376,7 +376,7 @@ export default function SwitchWizard() {
 
       {done && (
         <div className="card stack">
-          <h2 style={{ margin: 0 }}>Switched. Welcome to Get-ly.</h2>
+          <h2 style={{ margin: 0 }}>Switched. Welcome to ErpJoy.</h2>
           <div className="table-wrap">
             <table>
               <thead><tr><th>What</th><th className="num">Added</th><th className="num">Matched, already here</th><th /></tr></thead>

@@ -84,7 +84,7 @@ function Report({ d, rows, rate, setRate, group, setGroup, sort, setSort }: {
       {noCosts && (
         <div className="card" role="note">
           <strong>Costs are missing, so these margins are too high.</strong>
-          <p className="muted small">Only {t.cost_known_pct ?? 0}% of sales have a known stock cost, and there are no bills or pay runs in the last 12 months to share out. Record bills and run payroll in Get-ly (or <Link href="/dashboard/accounting/bills">add last year&apos;s bills</Link>) and this report fills in.</p>
+          <p className="muted small">Only {t.cost_known_pct ?? 0}% of sales have a known stock cost, and there are no bills or pay runs in the last 12 months to share out. Record bills and run payroll in ErpJoy (or <Link href="/dashboard/accounting/bills">add last year&apos;s bills</Link>) and this report fills in.</p>
         </div>
       )}
       <div className="stats">

@@ -79,7 +79,7 @@ function Report({ d }: { d: Result }) {
         <Stat label="Layers of management" value={String(t.layers)} note={`${d.spans.length} manager${d.spans.length === 1 ? '' : 's'}; ${t.narrow} with 1–2 reports, ${t.stretched} with 13+`} tone={t.narrow + t.stretched > 0 ? 'warn' : undefined} />
       </div>
       {pct !== null && pct >= 100 && (
-        <div className="card" role="note"><strong>You are paying more in wages than you are selling.</strong><p className="muted small">Since {t.compare_from}, payroll was {cur(t.payroll_12m)} and sales were {cur(t.sales_12m)}. Check that all sales are invoiced in Get-ly; if they are, pay or headcount needs to come down or sales up.</p></div>
+        <div className="card" role="note"><strong>You are paying more in wages than you are selling.</strong><p className="muted small">Since {t.compare_from}, payroll was {cur(t.payroll_12m)} and sales were {cur(t.sales_12m)}. Check that all sales are invoiced in ErpJoy; if they are, pay or headcount needs to come down or sales up.</p></div>
       )}
       {t.costed < t.people && <p className="muted small">{t.people - t.costed} of {t.people} people have no pay details, so the cost is understated. {t.from_payroll < t.costed ? `${t.costed - t.from_payroll} are costed from their pay profile because they have no approved pay run yet.` : ''}</p>}
 

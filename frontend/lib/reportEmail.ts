@@ -78,11 +78,11 @@ export function renderEmail(input: RenderInput) {
       </td></tr>
       ${blocks.join('')}
       <tr><td style="padding:4px 4px 0;font-size:12px;color:${MUTED}">
-        <a href="${esc(input.link)}" style="color:${BAR}">Open it in Get-ly</a> to see more.<br>
+        <a href="${esc(input.link)}" style="color:${BAR}">Open it in ErpJoy</a> to see more.<br>
         You get this because someone at ${esc(input.company)} added you to the scheduled email "${esc(input.schedule)}". They can take you off it in Analytics, Scheduled emails.
       </td></tr>
     </table>
   </td></tr></table></body></html>`;
-  const text = `${input.title} (${input.company}, ${dateLine})\n\n${texts.join('\n')}\n\nOpen it in Get-ly: ${input.link}`;
+  const text = `${input.title} (${input.company}, ${dateLine})\n\n${texts.join('\n')}\n\nOpen it in ErpJoy: ${input.link}`;
   return { subject, html, text, attachments };
 }

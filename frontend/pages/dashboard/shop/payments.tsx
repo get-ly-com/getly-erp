@@ -35,7 +35,7 @@ function PaymentsApp() {
     <div className="page-head">
       <div>
         <h1>Payments</h1>
-        <p className="muted">How shoppers pay for online orders. Cards go through your own gateway account, so the money lands with you, not with Get-ly.</p>
+        <p className="muted">How shoppers pay for online orders. Cards go through your own gateway account, so the money lands with you, not with ErpJoy.</p>
       </div>
     </div>
   );

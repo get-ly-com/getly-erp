@@ -1,4 +1,4 @@
-// Server only. Connected accounts that use Get-ly's own OAuth apps: Gmail and Outlook (each person
+// Server only. Connected accounts that use ErpJoy's own OAuth apps: Gmail and Outlook (each person
 // sends email as themselves) and Slack (agent notifications and one-tap approvals for the company).
 // Every connector is behind its env keys; without them it reports "needs keys" and does nothing.
 //
@@ -200,15 +200,15 @@ export async function slackChannels(db: SupabaseClient, tenant: string) {
 async function slackTarget(db: SupabaseClient, tenant: string) {
   const { token, saved } = await linkToken(db, tenant, 'slack');
   const channel = saved.settings?.channel_id;
-  if (!channel) throw new RouteError('Choose a Slack channel for Get-ly first');
+  if (!channel) throw new RouteError('Choose a Slack channel for ErpJoy first');
   return { token, channel };
 }
 
-// A plain notification from an agent (or anything else in Get-ly) to the company's channel
+// A plain notification from an agent (or anything else in ErpJoy) to the company's channel
 export async function slackNotify(db: SupabaseClient, tenant: string, text: string, link?: string) {
   const { token, channel } = await slackTarget(db, tenant);
   const blocks: any[] = [{ type: 'section', text: { type: 'mrkdwn', text: text.slice(0, 2900) } }];
-  if (link) blocks.push({ type: 'actions', elements: [{ type: 'button', text: { type: 'plain_text', text: 'Open in Get-ly' }, url: link }] });
+  if (link) blocks.push({ type: 'actions', elements: [{ type: 'button', text: { type: 'plain_text', text: 'Open in ErpJoy' }, url: link }] });
   try {
     await slackApi(token, 'chat.postMessage', { channel, text: text.slice(0, 2900), blocks });
     await call(db, 'link_result', { p_tenant: tenant, p_provider: 'slack', p_ok: true, p_error: null, p_result: { posted: 1, at: new Date().toISOString() } });
@@ -230,7 +230,7 @@ export async function slackSendApprovals(db: SupabaseClient, tenant: string, ori
         { type: 'actions', elements: [
           { type: 'button', style: 'primary', text: { type: 'plain_text', text: 'Approve' }, action_id: 'getly_approve', value: item.token },
           { type: 'button', style: 'danger', text: { type: 'plain_text', text: 'Reject' }, action_id: 'getly_reject', value: item.token },
-          { type: 'button', text: { type: 'plain_text', text: 'Open in Get-ly' }, url: `${origin}/dashboard/brain` }
+          { type: 'button', text: { type: 'plain_text', text: 'Open in ErpJoy' }, url: `${origin}/dashboard/brain` }
         ] }
       ]
     });

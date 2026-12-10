@@ -46,7 +46,7 @@ export default function MeetingActions() {
 
   return (
     <AppShell>
-      <Head><title>Action items • Meetings • Get-ly</title></Head>
+      <Head><title>Action items • Meetings • ErpJoy</title></Head>
       <div className="stack">
         <div className="page-head">
           <div>

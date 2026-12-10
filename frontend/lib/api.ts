@@ -90,7 +90,7 @@ const request = async (method: string, path: string, body?: unknown): Promise<an
     } catch (err) {
       if (attempt === tries) {
         throw new ApiError(method === 'GET'
-          ? 'We can’t reach Get-ly right now. Check your connection and try again.'
+          ? 'We can’t reach ErpJoy right now. Check your connection and try again.'
           : 'That may not have saved because the connection dropped. Check your connection, then look before trying again.', 0);
       }
     }

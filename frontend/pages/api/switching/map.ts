@@ -5,7 +5,7 @@ import { fieldList, TARGETS, type Target } from '@/lib/switching';
 
 // Claude reads the headers and a few rows of each file the rules weren't sure about, and says what
 // the file is and which column holds what. Only those samples leave the browser, never whole files.
-// Only when the company switched AI on in Settings → AI (aiFor: own key or Get-ly AI, capped and metered);
+// Only when the company switched AI on in Settings → AI (aiFor: own key or ErpJoy AI, capped and metered);
 // otherwise the page keeps the rule-based matching and says why.
 
 type FileSample = { name: string; headers: string[]; rows: string[][]; above?: string[] };
@@ -42,7 +42,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     }).join('\n');
 
     const prompt = [
-      `A business is moving its books to Get-ly from ${source || 'another accounting system'} (QuickBooks, Xero, Sage, Tally, Odoo or a spreadsheet).`,
+      `A business is moving its books to ErpJoy from ${source || 'another accounting system'} (QuickBooks, Xero, Sage, Tally, Odoo or a spreadsheet).`,
       'For each exported file below, say which kind of file it is and which column index (0-based) holds each field. Use -1 for a field the file does not have.',
       'Kinds and their fields (* = needed):',
       targets,

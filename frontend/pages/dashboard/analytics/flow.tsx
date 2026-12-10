@@ -41,7 +41,7 @@ const HOW: Record<string, string> = {
 
 const NOTE: Record<string, (n: number) => string> = {
   no_opportunity: (n) => `${n} lead${n === 1 ? ' was' : 's were'} marked converted without an opportunity, so the next step can't be followed. They count as moving on.`,
-  won_without_quote: (n) => `${n} opportunit${n === 1 ? 'y was' : 'ies were'} won with no quote in Get-ly, so they can't be linked to a quote. They count as moving on at the close date.`,
+  won_without_quote: (n) => `${n} opportunit${n === 1 ? 'y was' : 'ies were'} won with no quote in ErpJoy, so they can't be linked to a quote. They count as moving on at the close date.`,
   paid_at_checkout: (n) => `${n} order${n === 1 ? ' was' : 's were'} paid at checkout with no invoice. They skip the invoice stage and go straight to paid.`,
   started_here: (n) => `${n} invoice${n === 1 ? ' was' : 's were'} raised directly, not from a quote or order, so they can't be linked back to a lead or opportunity.`,
   accepted_no_invoice: (n) => `${n} accepted quote${n === 1 ? ' has' : 's have'} no sent invoice yet. Make the invoice from the quote so the sale can be followed to payment.`

@@ -27,7 +27,7 @@ function LinkCallback() {
     const [head, ...rest] = String(q.state || '').split('.');
     const [provider, mode] = head.split('-');
     if (q.error) { setState({ error: q.error_description || 'The sign-in was cancelled.', provider }); return; }
-    if (!NAMES[provider]) { setState({ error: 'This link didn’t come from a Get-ly sign-in.' }); return; }
+    if (!NAMES[provider]) { setState({ error: 'This link didn’t come from a ErpJoy sign-in.' }); return; }
     connectApi<{ ok: boolean; name: string }>('finish', { provider, mode, state: rest.join('.'), code: q.code })
       .then((r) => { setState({ ok: true, name: r.name, provider }); router.replace({ pathname: router.pathname, query: {} }, undefined, { shallow: true }); })
       .catch((err) => setState({ error: err.message, provider }));

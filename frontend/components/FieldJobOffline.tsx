@@ -31,7 +31,7 @@ export function OfflineShell({ children }: { children: React.ReactNode }) {
     <div style={{ minHeight: '100vh', background: 'var(--bg)' }}>
       <header style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 16px', borderBottom: '1px solid var(--border)', background: 'var(--surface)' }}>
         <img src="/icons/icon-192.png" alt="" width={28} height={28} style={{ borderRadius: 6 }} />
-        <strong>Get-ly</strong>
+        <strong>ErpJoy</strong>
         <span className="muted" style={{ marginLeft: 'auto', fontSize: 'var(--text-sm)' }}>Offline · the full menu comes back with signal</span>
       </header>
       <main style={{ maxWidth: 1100, margin: '0 auto', padding: 16 }}>{children}</main>

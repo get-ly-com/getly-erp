@@ -3,7 +3,7 @@ import { serverRpc } from '@/lib/serverRpc';
 
 // Public "delete my account" form (https://get-ly.com/delete-account/ and /delete-account on this app).
 // Emails a one-time confirmation link to the account's address (migration 1010). Always answers the same,
-// so it never tells anyone whether an email has a Get-ly account. Accepts JSON (fetch) or a plain form post.
+// so it never tells anyone whether an email has a ErpJoy account. Accepts JSON (fetch) or a plain form post.
 const SITE_ORIGINS = new Set(['https://get-ly.com', 'https://www.get-ly.com']);
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {

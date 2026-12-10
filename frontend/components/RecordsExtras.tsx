@@ -144,7 +144,7 @@ export function DoorPanel({ canManage }: { canManage: boolean }) {
   return (
     <div className="stack">
       <h3>Door controllers</h3>
-      <p className="muted small">Your installer sets each controller to call Get-ly&rsquo;s <code>door_check</code> with its key, the code entered and the door name. The door opens only when Get-ly answers granted.</p>
+      <p className="muted small">Your installer sets each controller to call ErpJoy&rsquo;s <code>door_check</code> with its key, the code entered and the door name. The door opens only when ErpJoy answers granted.</p>
       {(view?.devices || []).map((d) => (
         <div key={d.id} style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
           <span>{d.name}{!d.active && ' (off)'} <span className="muted small">{d.last_seen ? `last seen ${formatDate(d.last_seen)}` : 'not used yet'}{d.block_overdue_days ? ` · refuses fees ${d.block_overdue_days}+ days overdue` : ''}</span></span>

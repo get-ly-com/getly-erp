@@ -103,7 +103,7 @@ export default function TenantPortal() {
               {data.repairs.map((r) => <div key={r.number} className="small">{formatDate(r.created_at.slice(0, 10))} · {r.title} · <strong>{JOB[r.status] || r.status}</strong></div>)}
             </div>
           )}
-          <p className="muted small">Sent through Get-ly on behalf of {data.company}. Only people with this link can see this page.</p>
+          <p className="muted small">Sent through ErpJoy on behalf of {data.company}. Only people with this link can see this page.</p>
         </div>
       )}
     </main>

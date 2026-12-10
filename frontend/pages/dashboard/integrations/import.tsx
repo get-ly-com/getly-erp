@@ -196,12 +196,12 @@ function Wizard() {
             </select>
           </label>
           <p className="muted small" style={{ margin: 0 }}>{
-            kind === 'opening_balances' ? 'One balance per account on the day before you start in Get-ly. Bring what customers owe and what you owe as open invoices and bills instead, so each can be paid.'
+            kind === 'opening_balances' ? 'One balance per account on the day before you start in ErpJoy. Bring what customers owe and what you owe as open invoices and bills instead, so each can be paid.'
               : kind === 'invoices' ? 'One row per invoice still unpaid, with what is still owed. Customers are matched by name.'
                 : kind === 'bills' ? 'One row per bill you still have to pay, with what is still owed. Vendors are matched by name.'
                   : kind === 'items' ? 'Items are matched by SKU. Stock on hand comes in as opening stock at the cost you give.'
                     : kind === 'bank_lines' ? 'Lines from a bank statement, ready to match in Banking. Lines already there are skipped.'
-                      : 'Names that are already in Get-ly, or repeated in the file, are skipped.'
+                      : 'Names that are already in ErpJoy, or repeated in the file, are skipped.'
           }</p>
           <div className={`${p.drop} ${over ? p.over : ''}`} onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={onDrop}>
             <strong style={{ color: 'var(--text)' }}>Drop a CSV or Excel (.xlsx) file here</strong>
@@ -320,7 +320,7 @@ function Options({ kind, options, setOptions, banks }: {
         <label style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
           <input type="checkbox" checked={kind === 'invoices' ? options.create_customers : options.create_vendors}
             onChange={(e) => setOptions({ ...options, [kind === 'invoices' ? 'create_customers' : 'create_vendors']: e.target.checked })} />
-          Add {kind === 'invoices' ? 'customers' : 'vendors'} that aren’t in Get-ly yet
+          Add {kind === 'invoices' ? 'customers' : 'vendors'} that aren’t in ErpJoy yet
         </label>
         <label style={{ display: 'flex', gap: 8, alignItems: 'flex-start' }}>
           <input type="checkbox" checked={options.already_counted} onChange={(e) => setOptions({ ...options, already_counted: e.target.checked })} />

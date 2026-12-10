@@ -10,7 +10,7 @@ import a from '@/styles/access.module.css';
 import s from '@/styles/help.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
 
-// Platform admin: the help articles Get-ly users see in the Help drawer (migration 892), and where "Contact support"
+// Platform admin: the help articles ErpJoy users see in the Help drawer (migration 892), and where "Contact support"
 // points. Every save is written to the platform audit log.
 type Settings = { support_url: string | null; support_label: string | null; chat_on: boolean; chat_company: string | null };
 const BLANK: Partial<AdminArticle> = { title: '', slug: '', category: 'Getting started', page_path: '', body: '', sort: 100, published: true };
@@ -131,7 +131,7 @@ export default function PlatformHelpAdmin() {
           <h2>Contact support link</h2>
           <p className="muted" style={{ margin: 0 }}>
             {support ? <>The Help drawer sends people to <strong>{support.url}</strong> ({support.label}).</> : <>No support link is live, so the Help drawer points people to the Assistant and the status page.</>}
-            {' '}With no link set here, it uses the live chat of {settings?.chat_company || 'the Get-ly company'} when that chat is switched on
+            {' '}With no link set here, it uses the live chat of {settings?.chat_company || 'the ErpJoy company'} when that chat is switched on
             ({settings?.chat_on ? 'it is on' : 'it is off: switch it on in that company under Chat, Settings'}).
           </p>
           <div className={a.row}>

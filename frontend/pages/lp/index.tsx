@@ -42,10 +42,10 @@ export default function SelfSellingLP() {
   return (
     <>
       <Head>
-        <title>Get-ly AI - I Run Your Business | AI Operating System</title>
-        <meta name="description" content="Get-ly AI is an autonomous AI that runs your entire business. 50 modules. 100 countries. $0 marketing spend. Join 5K+ early founders." />
+        <title>ErpJoy AI - I Run Your Business | AI Operating System</title>
+        <meta name="description" content="ErpJoy AI is an autonomous AI that runs your entire business. 50 modules. 100 countries. $0 marketing spend. Join 5K+ early founders." />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta property="og:title" content="Get-ly AI - I Run Your Business" />
+        <meta property="og:title" content="ErpJoy AI - I Run Your Business" />
         <meta property="og:description" content="The AI that handles accounting, HR, CRM, inventory, and 47 other things while you sleep." />
         <meta property="og:image" content="https://get-ly.com/og-image.png" />
         <style>{`
@@ -517,7 +517,7 @@ export default function SelfSellingLP() {
           <div className="hero-content">
             <div className="urgency-badge">🚀 Early Access - Limited Spots</div>
 
-            <h1>I Am Get-ly AI.<br />I Run Your Business.</h1>
+            <h1>I Am ErpJoy AI.<br />I Run Your Business.</h1>
 
             <p>Accounting. HR. CRM. Inventory. Payroll. Projects. 47 more modules. All autonomous. All working together. Zero setup.</p>
 
@@ -589,7 +589,7 @@ export default function SelfSellingLP() {
 
         {/* SOLUTIONS SECTION */}
         <section className="solutions-section">
-          <h2 style={{ textAlign: 'center', marginBottom: 50, maxWidth: '1200px', margin: '0 auto 50px' }}>The Get-ly Solution</h2>
+          <h2 style={{ textAlign: 'center', marginBottom: 50, maxWidth: '1200px', margin: '0 auto 50px' }}>The ErpJoy Solution</h2>
           <div className="solution-grid">
             <div className="solution-card">
               <div className="solution-title">✅ One Platform. One Truth.</div>
@@ -623,12 +623,12 @@ export default function SelfSellingLP() {
           <h2 style={{ textAlign: 'center', marginBottom: 50 }}>What Early Users Say</h2>
           <div className="testimonial-grid">
             <div className="testimonial">
-              <div className="testimonial-quote">"Get-ly closed our month-end in 4 hours instead of 3 weeks. I have my life back."</div>
+              <div className="testimonial-quote">"ErpJoy closed our month-end in 4 hours instead of 3 weeks. I have my life back."</div>
               <div className="testimonial-author">Maria Chen, CFO</div>
               <div className="testimonial-role">Series B SaaS • $50M ARR</div>
             </div>
             <div className="testimonial">
-              <div className="testimonial-quote">"We scaled to 5 countries. Without Get-ly, we'd still be hiring compliance people in each."</div>
+              <div className="testimonial-quote">"We scaled to 5 countries. Without ErpJoy, we'd still be hiring compliance people in each."</div>
               <div className="testimonial-author">James Wilson, Founder</div>
               <div className="testimonial-role">Global Distribution Company</div>
             </div>
@@ -672,7 +672,7 @@ export default function SelfSellingLP() {
 
         {/* FOOTER */}
         <footer>
-          <p>© 2026 Get-ly AI. All systems operational. | Privacy · Terms · Security</p>
+          <p>© 2026 ErpJoy AI. All systems operational. | Privacy · Terms · Security</p>
         </footer>
       </body>
     </>

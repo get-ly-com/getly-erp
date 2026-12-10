@@ -18,7 +18,7 @@ export default function Mentions() {
 
   return (
     <AppShell>
-      <Head><title>Mentions • Team chat • Get-ly</title></Head>
+      <Head><title>Mentions • Team chat • ErpJoy</title></Head>
       <div className="stack">
         <div className="page-head">
           <div>

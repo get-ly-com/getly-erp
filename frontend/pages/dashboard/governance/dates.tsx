@@ -69,7 +69,7 @@ function DatesApp() {
         <Stat label="Done in the last year" value={done.length} tone="good" />
       </div>
       {openDates.length === 0 && done.length === 0 ? (
-        <div className="card"><EmptyState icon="clock" title="No key dates yet" line="Add the annual return, accounts filing and tax return for each company, and Get-ly reminds you before each one." action={canEdit ? { label: 'Add key date', onClick: () => setEditing('new') } : undefined} /></div>
+        <div className="card"><EmptyState icon="clock" title="No key dates yet" line="Add the annual return, accounts filing and tax return for each company, and ErpJoy reminds you before each one." action={canEdit ? { label: 'Add key date', onClick: () => setEditing('new') } : undefined} /></div>
       ) : (
         <>
           {section('Late', late, 'bad')}

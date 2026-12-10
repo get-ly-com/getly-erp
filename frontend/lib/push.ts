@@ -3,7 +3,7 @@ import { enableNativePush, isNativeApp } from './native';
 
 // Web Push on this device: approvals and alerts arrive as notifications even when the app is
 // closed. The browser asks first; the company must also have notifications switched on.
-// Inside the Get-ly phone app Web Push doesn't run, so the phone's own push token is saved instead
+// Inside the ErpJoy phone app Web Push doesn't run, so the phone's own push token is saved instead
 // (marketing.native_push_tokens, migration 1011) and /api/push/dispatch sends to it.
 
 const NATIVE_KEY = 'getly_native_push_token';
@@ -41,7 +41,7 @@ export async function currentSubscription(): Promise<{ endpoint: string } | null
 
 async function enableAppPush() {
   const native = await enableNativePush();
-  if (!native) throw new Error('This version of the Get-ly app can’t show notifications. Update the app, then try again.');
+  if (!native) throw new Error('This version of the ErpJoy app can’t show notifications. Update the app, then try again.');
   await rpc('marketing', 'native_push_register', { p_platform: native.platform, p_token: native.token });
   setNativeToken(native.token);
   return { endpoint: `app:${native.token}` };

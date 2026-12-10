@@ -64,7 +64,7 @@ function EsgApp() {
             <span className="muted small">Environmental, social and governance report</span>
             <h2>{data.company}, {year}{partial ? ' so far' : ''}</h2>
           </div>
-          <span className="muted small">Prepared {day(new Date().toISOString())} from Get-ly records</span>
+          <span className="muted small">Prepared {day(new Date().toISOString())} from ErpJoy records</span>
         </div>
 
         <section className={g.pillar}>

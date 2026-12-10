@@ -436,7 +436,7 @@ function Feeds() {
 
       <div className="card">
         <h2>Rules</h2>
-        {rules.length === 0 ? <EmptyState compact icon="inbox" title="No rules yet" line="Post a line and choose “Make a rule” to teach Get-ly." /> : (
+        {rules.length === 0 ? <EmptyState compact icon="inbox" title="No rules yet" line="Post a line and choose “Make a rule” to teach ErpJoy." /> : (
           <div className="table-wrap"><table>
             <thead><tr><th>Rule</th><th>When</th><th>Then</th><th className="num">Used</th><th /></tr></thead>
             <tbody>{rules.map((r) => (

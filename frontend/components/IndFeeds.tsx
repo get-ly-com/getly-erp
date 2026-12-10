@@ -6,7 +6,7 @@ import useSubmit from '@/lib/useSubmit';
 
 // Shared by the fishing, aquaculture and jewellery pages: CSV uploads read into objects keyed by
 // lower-case header, and the device / provider feed links (vessel tracking, water sensors, bullion rates,
-// purity testers) that push readings straight into Get-ly.
+// purity testers) that push readings straight into ErpJoy.
 
 export const readCsvObjects = (text: string): Record<string, string>[] => {
   const [head, ...body] = parseCsv(text);

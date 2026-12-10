@@ -143,7 +143,7 @@ export function buildSale(c: Canonical, s: EtimsSettings, invcNo: number, now: D
   const issued = (c.issue_date || '').replace(/-/g, '');
   const buyerPin = (c.customer_tax_number || c.buyer?.vat || '').trim().toUpperCase();
   const totals: Record<string, { taxbl: number; tax: number }> = { A: { taxbl: 0, tax: 0 }, B: { taxbl: 0, tax: 0 }, C: { taxbl: 0, tax: 0 }, D: { taxbl: 0, tax: 0 }, E: { taxbl: 0, tax: 0 } };
-  const user = (s.user_name || 'Get-ly').slice(0, 20);
+  const user = (s.user_name || 'ErpJoy').slice(0, 20);
 
   const itemList = c.lines.map((l, i) => {
     const codes = c.line_codes[i] || {};
@@ -193,7 +193,7 @@ export function buildSale(c: Canonical, s: EtimsSettings, invcNo: number, now: D
 
 // The item registration (saveItem) for one line's codes, so KRA knows the item before the sale
 export function itemRegistration(s: EtimsSettings, codes: Record<string, any>, name: string, price: number) {
-  const user = (s.user_name || 'Get-ly').slice(0, 20);
+  const user = (s.user_name || 'ErpJoy').slice(0, 20);
   const itemCd = String(codes.item_code);
   return {
     tin: s.tin, bhfId: s.bhf_id, itemCd, itemClsCd: String(codes.item_class_code), itemTyCd: itemCd.charAt(2),

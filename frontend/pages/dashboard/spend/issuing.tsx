@@ -56,7 +56,7 @@ function IssuingApp() {
   };
 
   const remove = () => run(async () => {
-    if (!(await confirmDialog('Disconnect Stripe Issuing? Cards already issued keep working in Stripe, but Get-ly will stop approving their purchases.'))) return;
+    if (!(await confirmDialog('Disconnect Stripe Issuing? Cards already issued keep working in Stripe, but ErpJoy will stop approving their purchases.'))) return;
     try {
       await rpc('spend', 'remove_issuing_connector', {});
       toast.success('Stripe Issuing disconnected');
@@ -69,7 +69,7 @@ function IssuingApp() {
     <div className="page-head">
       <div>
         <h1>Card issuing</h1>
-        <p className="muted">Give people virtual company cards with limits. Stripe Issuing, a licensed card issuer, issues the cards on your own Stripe account and charges you per card and per use. Get-ly checks every purchase against your spend policies as it happens.</p>
+        <p className="muted">Give people virtual company cards with limits. Stripe Issuing, a licensed card issuer, issues the cards on your own Stripe account and charges you per card and per use. ErpJoy checks every purchase against your spend policies as it happens.</p>
       </div>
     </div>
   );
@@ -88,7 +88,7 @@ function IssuingApp() {
         const declined = data.recent.filter((d) => !d.approved).length;
         const issues: ReactNode[] = [];
         if (!c) issues.push(<li key="c">Issuing isn’t connected. Add your Stripe secret key below to start giving out cards.</li>);
-        else if (!c.has_webhook_secret) issues.push(<li key="w">No webhook signing secret is saved, so Get-ly can’t check purchases and Stripe uses its default decision. Add it below.</li>);
+        else if (!c.has_webhook_secret) issues.push(<li key="w">No webhook signing secret is saved, so ErpJoy can’t check purchases and Stripe uses its default decision. Add it below.</li>);
         if (declined) issues.push(<li key="d"><b>{declined}</b> of the last {data.recent.length} purchases {declined === 1 ? 'was' : 'were'} declined. Check the reasons in Recent decisions.</li>);
         return <>
           <div className="stats">
@@ -121,7 +121,7 @@ function IssuingApp() {
           <label className="check"><input type="checkbox" checked={form.active} onChange={(e) => setForm({ ...form, active: e.target.checked })} /> Switched on</label>
         </div>
         {webhookUrl && (
-          <p className="small">In Stripe, add a webhook endpoint at <code>{webhookUrl}</code> with the events <code>issuing_authorization.request</code> and <code>issuing_transaction.created</code>, then paste its signing secret above. Without it, Get-ly can’t approve purchases and they fall back to your Stripe default.</p>
+          <p className="small">In Stripe, add a webhook endpoint at <code>{webhookUrl}</code> with the events <code>issuing_authorization.request</code> and <code>issuing_transaction.created</code>, then paste its signing secret above. Without it, ErpJoy can’t approve purchases and they fall back to your Stripe default.</p>
         )}
         <div className="form-actions">
           {c && <button type="button" className="danger" disabled={busy} onClick={remove}>Disconnect</button>}

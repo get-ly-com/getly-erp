@@ -10,7 +10,7 @@ import { handle, HttpError, isUuid, userClient } from '@/lib/zatca/server';
 //   send       build the PINT AE XML for an invoice or credit note, check it, send it to the company's provider, log it
 //   refresh    ask the provider for the latest status of a sent document
 //   inbound    fetch supplier e-invoices received through the provider
-// Nothing leaves the server until Get-ly has a provider contract and its keys are set (see lib/uaeAsp.ts).
+// Nothing leaves the server until ErpJoy has a provider contract and its keys are set (see lib/uaeAsp.ts).
 
 export const config = { maxDuration: 60 };
 
@@ -48,7 +48,7 @@ export default handle(async (req: NextApiRequest, res: NextApiResponse) => {
     const base = { kind, ref_id: ref, number: data.number, asp: adapter.id, environment: ctx.environment, xml };
     if (!adapter.configured()) {
       const saved = await rpc(db, 'uae_submission_save', { p_tenant: tenant, p_data: { ...base, status: 'queued',
-        error: `${adapter.name} is not connected yet: Get-ly needs its contract and keys. The document is ready and will be sent once connected.` } });
+        error: `${adapter.name} is not connected yet: ErpJoy needs its contract and keys. The document is ready and will be sent once connected.` } });
       res.status(202).json({ submission: saved, sent: false, warnings: c.warnings });
       return;
     }
@@ -82,7 +82,7 @@ export default handle(async (req: NextApiRequest, res: NextApiResponse) => {
 
   if (action === 'inbound') {
     if (!adapter) throw new HttpError(400, 'Choose your e-invoicing service provider in the UAE setup first');
-    if (!adapter.configured()) throw new HttpError(503, `${adapter.name} is not connected yet: Get-ly needs its contract and keys.`);
+    if (!adapter.configured()) throw new HttpError(503, `${adapter.name} is not connected yet: ErpJoy needs its contract and keys.`);
     const docs = await adapter.inbound(profile?.inbound_since || null, ctx);
     const r = await rpc<{ added: number }>(db, 'uae_inbound_add', { p_tenant: tenant, p_docs: docs.map((d) => ({ ...d, asp: adapter.id })) });
     res.json({ received: docs.length, added: r.added });

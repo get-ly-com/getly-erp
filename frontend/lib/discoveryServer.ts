@@ -24,7 +24,7 @@ export async function fetchPublic(raw: string): Promise<{ text: string; type: st
     await assertPublic(url);
     const response = await fetch(url, {
       redirect: 'manual',
-      headers: { 'User-Agent': 'Get-ly Discovery (+https://get-ly.com)', Accept: 'application/rss+xml, application/atom+xml, application/json, text/xml, */*' },
+      headers: { 'User-Agent': 'ErpJoy Discovery (+https://get-ly.com)', Accept: 'application/rss+xml, application/atom+xml, application/json, text/xml, */*' },
       signal: AbortSignal.timeout(15000)
     });
     if (response.status >= 300 && response.status < 400 && response.headers.get('location')) {

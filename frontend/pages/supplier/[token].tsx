@@ -112,7 +112,7 @@ export default function SupplierQuote() {
 
           {error && <p className="error">{error}</p>}
           {rfq.open && <div><button className="primary" disabled={busy}>{rfq.quote || sent !== null ? 'Update quote' : 'Send quote'}</button></div>}
-          <p className="muted small">Sent through Get-ly on behalf of {rfq.company}. Only people with this link can see this request.</p>
+          <p className="muted small">Sent through ErpJoy on behalf of {rfq.company}. Only people with this link can see this request.</p>
         </form>
       )}
     </main>

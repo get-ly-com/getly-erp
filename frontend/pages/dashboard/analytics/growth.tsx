@@ -77,7 +77,7 @@ function Report({ d }: { d: Result }) {
         <Stat label="Customers kept" value={t.retention_pct === null ? '—' : `${t.retention_pct}%`} tone={t.retention_pct !== null && t.retention_pct < 70 ? 'warn' : undefined} note={`${t.lost_customers} stopped buying, ${t.new_customers} new`} />
         <Stat label="Customers buying" value={String(t.customers)} note="In the last 6 months" />
       </div>
-      {noHistory && <p className="muted small">Your sales history in Get-ly starts within the last 6 months, so there is nothing earlier to compare with yet. Growth, kept customers and line moves fill in once you have more than 6 months of invoices (or import last year&apos;s).</p>}
+      {noHistory && <p className="muted small">Your sales history in ErpJoy starts within the last 6 months, so there is nothing earlier to compare with yet. Growth, kept customers and line moves fill in once you have more than 6 months of invoices (or import last year&apos;s).</p>}
 
       <Card title="Sales by month">
         <div style={{ display: 'flex', alignItems: 'flex-end', gap: 6, height: 140, padding: '8px 0' }} role="img" aria-label="Sales by month for the last 12 months">

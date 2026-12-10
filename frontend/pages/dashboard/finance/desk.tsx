@@ -18,7 +18,7 @@ import d from '@/styles/finance-desk.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Trading desk: the company's holdings at live prices with today's P&L, a watchlist, and orders.
-// Orders are recorded in Get-ly only (treasury.desk_orders). A market order fills at once through
+// Orders are recorded in ErpJoy only (treasury.desk_orders). A market order fills at once through
 // treasury.record_trade; a limit order fills when a refreshed price reaches the limit, checked
 // again by the database (treasury.desk_fill_order). Nothing is sent to a broker.
 
@@ -38,7 +38,7 @@ type Preset = { symbol?: string; side?: Side };
 
 const TITLE = 'Trading desk';
 const LINE = 'Today’s moves on the company’s holdings, a watchlist, and orders that update Portfolio when they fill.';
-const BROKER = 'Orders are recorded in Get-ly. Place them with your broker too.';
+const BROKER = 'Orders are recorded in ErpJoy. Place them with your broker too.';
 const REFRESH_MS = 60_000;
 
 const pct = (v: number, digits = 2, sign = true) => `${sign && v > 0 ? '+' : ''}${v.toFixed(digits)}%`;
@@ -591,7 +591,7 @@ function Orders({ orders, live, base, canEdit, reload, onOrder, title }: {
 
   return (
     <div className="card table-wrap">
-      <h3 className={s.cardTitle}>{title}<span>Recorded in Get-ly, not sent to a broker</span></h3>
+      <h3 className={s.cardTitle}>{title}<span>Recorded in ErpJoy, not sent to a broker</span></h3>
       {orders.length > 8 && (
         <div className={s.listBar}>
           <Segmented size="sm" label="Order status" value={status} onChange={setStatus} options={[
@@ -704,7 +704,7 @@ function OrderForm({ data, preset, live, onClose, onSaved }: {
   return (
     <Modal title="New order" onClose={onClose}>
       <form onSubmit={submit}>
-        <p className={d.notice}><Icon name="info" size={16} /> {BROKER} Get-ly never sends orders anywhere.</p>
+        <p className={d.notice}><Icon name="info" size={16} /> {BROKER} ErpJoy never sends orders anywhere.</p>
         <div className="form-grid">
           <label>Ticker
             <input required autoFocus={!preset.symbol} maxLength={15} value={form.symbol}

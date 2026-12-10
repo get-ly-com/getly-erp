@@ -10,7 +10,7 @@ import KeyHint from '@/components/ui/KeyHint';
 import Segmented from '@/components/ui/Segmented';
 import Stat from '@/components/ui/Stat';
 
-// Living reference for the Get-ly design system (docs/DESIGN-SYSTEM.md). No nav link: reach it at /dashboard/design.
+// Living reference for the ErpJoy design system (docs/DESIGN-SYSTEM.md). No nav link: reach it at /dashboard/design.
 // Every swatch reads the real CSS variables, so this page is always the truth.
 
 const COLOURS: [string, string[]][] = [

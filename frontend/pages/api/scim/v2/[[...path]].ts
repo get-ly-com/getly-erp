@@ -70,7 +70,7 @@ const SERVICE_CONFIG = (base: string) => ({
   documentationUri: base ? base.replace(/\/api\/scim\/v2$/, '/dashboard/setup/provisioning') : undefined,
   patch: { supported: true }, bulk: { supported: false, maxOperations: 0, maxPayloadSize: 0 },
   filter: { supported: true, maxResults: 200 }, changePassword: { supported: false }, sort: { supported: false }, etag: { supported: false },
-  authenticationSchemes: [{ type: 'oauthbearertoken', name: 'Bearer token', description: 'The provisioning token made in Get-ly under Setup > User provisioning', primary: true }],
+  authenticationSchemes: [{ type: 'oauthbearertoken', name: 'Bearer token', description: 'The provisioning token made in ErpJoy under Setup > User provisioning', primary: true }],
   meta: { resourceType: 'ServiceProviderConfig', location: `${base}/ServiceProviderConfig` }
 });
 const USER_RESOURCE = (base: string) => ({
@@ -116,8 +116,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   const auth = String(req.headers.authorization || '');
   const match = TOKEN.exec(auth);
   if (!match) {
-    res.setHeader('WWW-Authenticate', 'Bearer realm="Get-ly SCIM"');
-    return fail(res, 401, 'Send the provisioning token from Get-ly as a bearer token');
+    res.setHeader('WWW-Authenticate', 'Bearer realm="ErpJoy SCIM"');
+    return fail(res, 401, 'Send the provisioning token from ErpJoy as a bearer token');
   }
   const token = match[1].toLowerCase();
 

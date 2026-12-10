@@ -6,7 +6,7 @@ export default function Templates() {
   return (
     <>
       <Head>
-        <title>Templates • Engagement • Get-ly</title>
+        <title>Templates • Engagement • ErpJoy</title>
       </Head>
       <EngagementNav />
 

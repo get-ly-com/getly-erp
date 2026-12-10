@@ -1,5 +1,5 @@
 // Where the company runs (migration 3050). SaaS is the only self-serve option and is what every company runs on
-// today. Dedicated cloud, private cloud, on-premises and hybrid are requests the Get-ly team reviews and sets up
+// today. Dedicated cloud, private cloud, on-premises and hybrid are requests the ErpJoy team reviews and sets up
 // by hand; nothing is provisioned automatically. Hides itself when the feature is not switched on yet.
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import { confirmDialog } from '@/components/ConfirmDialog';
@@ -15,15 +15,15 @@ type Request = {
 };
 
 const MODES: { key: Mode; title: string; line: string }[] = [
-  { key: 'saas', title: 'Get-ly SaaS', line: 'Hosted and updated by Get-ly. Ready now, nothing to set up.' },
-  { key: 'dedicated_cloud', title: 'Dedicated cloud', line: 'Your own database and servers, run by Get-ly, not shared with other companies.' },
+  { key: 'saas', title: 'ErpJoy SaaS', line: 'Hosted and updated by ErpJoy. Ready now, nothing to set up.' },
+  { key: 'dedicated_cloud', title: 'Dedicated cloud', line: 'Your own database and servers, run by ErpJoy, not shared with other companies.' },
   { key: 'private_cloud', title: 'Private cloud', line: 'Runs in your own cloud account (for example AWS, Azure or Google Cloud).' },
   { key: 'on_prem', title: 'On your own servers', line: 'An encrypted build installed in your building, with licence check-ins.' },
-  { key: 'hybrid', title: 'Hybrid', line: 'Some parts on your servers, the rest on Get-ly SaaS.' }
+  { key: 'hybrid', title: 'Hybrid', line: 'Some parts on your servers, the rest on ErpJoy SaaS.' }
 ];
 const TITLE = Object.fromEntries(MODES.map((m) => [m.key, m.title])) as Record<Mode, string>;
 const STATUS: Record<Request['status'], { label: string; cls: string }> = {
-  requested: { label: 'Sent to the Get-ly team', cls: 'pending' }, in_review: { label: 'Being reviewed', cls: 'in_progress' },
+  requested: { label: 'Sent to the ErpJoy team', cls: 'pending' }, in_review: { label: 'Being reviewed', cls: 'in_progress' },
   planned: { label: 'Planned', cls: 'scheduled' }, live: { label: 'Live', cls: 'active' },
   declined: { label: 'Not possible', cls: 'failed' }, withdrawn: { label: 'Withdrawn', cls: 'cancelled' }
 };
@@ -57,7 +57,7 @@ export default function DeploymentChoice() {
     run(async () => {
       try {
         await rpc('accounting', 'deployment_request', { p_mode: pick, p_details: details, p_note: note || null });
-        toast.success('Request sent', { detail: 'The Get-ly team will contact you. Nothing changes until then.' });
+        toast.success('Request sent', { detail: 'The ErpJoy team will contact you. Nothing changes until then.' });
         setPick(null); setDetails({}); setNote('');
         load();
       } catch (err: any) { toast.error('Couldn’t send it', { detail: err.message }); }
@@ -76,7 +76,7 @@ export default function DeploymentChoice() {
       <div>
         <h3>Where your company runs</h3>
         <p className="muted small">You are on <strong>{TITLE[data.current]}</strong>. Only SaaS is self-serve. The other options are set up by the
-          Get-ly team by hand after a conversation, so choosing one sends a request; it does not move anything.</p>
+          ErpJoy team by hand after a conversation, so choosing one sends a request; it does not move anything.</p>
       </div>
       <div className="table-wrap">
         <table>
@@ -88,7 +88,7 @@ export default function DeploymentChoice() {
                   {m.key === data.current ? <span className="badge active">In use</span>
                     : m.key === 'saas' ? null
                       : <button type="button" className="ghost small" disabled={busy || !!open} onClick={() => setPick(m.key)}
-                          title={open ? 'You already have an open request' : undefined}>Ask the Get-ly team</button>}
+                          title={open ? 'You already have an open request' : undefined}>Ask the ErpJoy team</button>}
                 </td>
               </tr>
             ))}
@@ -124,7 +124,7 @@ export default function DeploymentChoice() {
                 <tr key={r.id}>
                   <td>{TITLE[r.mode]}
                     {Object.keys(r.details || {}).length > 0 && <div className="muted small">{Object.values(r.details).join(' · ')}</div>}
-                    {r.team_note && <div className="small">Get-ly team: {r.team_note}</div>}
+                    {r.team_note && <div className="small">ErpJoy team: {r.team_note}</div>}
                     {r.build && <div className="muted small">Your build: {r.build.status}, last check-in {new Date(r.build.last_seen).toLocaleString()}</div>}
                   </td>
                   <td><span className={`badge ${STATUS[r.status].cls}`}>{STATUS[r.status].label}</span></td>

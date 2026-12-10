@@ -51,18 +51,18 @@ function LiveMap() {
       </div>
       <ErrorNotice message={error} />
 
-      <div className="row" style={{ gap: 12 }}>
-        <div className="card stat">
-          <div className="value">{trips.length}</div>
-          <div className="label">Active trips</div>
+      <div className="stats">
+        <div className="card">
+          <div className="stat-label">Active trips</div>
+          <div className="stat-value">{trips.length}</div>
         </div>
-        <div className="card stat">
-          <div className="value">{data.completed_today}</div>
-          <div className="label">Completed today</div>
+        <div className="card">
+          <div className="stat-label">Completed today</div>
+          <div className="stat-value">{data.completed_today}</div>
         </div>
-        <div className="card stat">
-          <div className="value">{Math.round(trips.reduce((s, t) => s + t.speed_kmh, 0) / (trips.length || 1))}</div>
-          <div className="label">Average speed</div>
+        <div className="card">
+          <div className="stat-label">Average speed</div>
+          <div className="stat-value">{Math.round(trips.reduce((s, t) => s + t.speed_kmh, 0) / (trips.length || 1))}</div>
         </div>
       </div>
 

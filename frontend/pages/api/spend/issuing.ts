@@ -10,7 +10,7 @@ import { RouteError, limit, sendError, signedIn, subOf } from '@/lib/serverDb';
 //   { tenant, action: 'reveal', card, nonce }         ephemeral key for Stripe's Issuing Elements to show the card (logged)
 // Issues virtual company cards through the company's own Stripe Issuing account. The Stripe key is read
 // from Vault by spend.issuing_server_context, which only answers this server (EINVOICE_SERVER_KEY).
-// Card numbers and CVCs never pass through Get-ly: Stripe's Issuing Elements draw them in Stripe's own
+// Card numbers and CVCs never pass through ErpJoy: Stripe's Issuing Elements draw them in Stripe's own
 // iframes, using a short-lived ephemeral key for that one card. Only the cardholder or an owner or admin
 // can reveal a card, and each reveal is logged (spend.card_reveals).
 

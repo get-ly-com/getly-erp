@@ -53,7 +53,7 @@ function ComplianceApp() {
   const adopt = (key: string, name: string) => run(async () => {
     try {
       const id = await rpc<string>('grc', 'adopt_framework', { p_key: key });
-      toast.success(`${name} added`, { detail: 'Controls Get-ly can check for itself are already mapped.' });
+      toast.success(`${name} added`, { detail: 'Controls ErpJoy can check for itself are already mapped.' });
       setAdding(false);
       setCurrent(id);
       reload();

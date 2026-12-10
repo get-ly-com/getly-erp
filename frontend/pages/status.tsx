@@ -5,7 +5,7 @@ import { INCIDENT_IMPACT, INCIDENT_STATUS, Incident, StatusComponent, StatusPubl
 import s from '@/styles/status.module.css';
 
 // Public status page (migration 892). Everything here is measured: the results of the checks the database runs every
-// 5 minutes, and incidents posted by Get-ly staff. Like /trust, it makes no uptime promise. A day with no checks shows
+// 5 minutes, and incidents posted by ErpJoy staff. Like /trust, it makes no uptime promise. A day with no checks shows
 // as "no data", never as up, and the uptime figure is only ever passed checks divided by all checks.
 const REFRESH_MS = 60_000;
 
@@ -117,11 +117,11 @@ export default function Status() {
   return (
     <div className={s.page}>
       <Head>
-        <title>Get-ly status</title>
-        <meta name="description" content="Live check results for the Get-ly app, API, database, email and card payments, and any incidents." />
+        <title>ErpJoy status</title>
+        <meta name="description" content="Live check results for the ErpJoy app, API, database, email and card payments, and any incidents." />
       </Head>
       <header className={s.top}>
-        <Link href="/" className={s.brand}>Get-ly</Link>
+        <Link href="/" className={s.brand}>ErpJoy</Link>
         <span className={s.muted}>System status</span>
       </header>
       <main className={s.main}>

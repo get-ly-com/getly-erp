@@ -14,7 +14,7 @@ export default function Document() {
         <meta name="color-scheme" content="light dark" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-title" content="Get-ly" />
+        <meta name="apple-mobile-web-app-title" content="ErpJoy" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         {/* Sets the light or dark theme before anything paints, so there is no flash */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />

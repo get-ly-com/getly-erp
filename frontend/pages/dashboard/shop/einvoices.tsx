@@ -66,16 +66,16 @@ const COUNTRY_SCHEMES: Record<string, string[]> = {
   GR: ['mydata'], CO: ['dian'], AE: ['uae'], IT: ['italy'], FR: ['france']
 };
 
-// What Get-ly does for the country, in plain words. Dates are the published mandate dates.
+// What ErpJoy does for the country, in plain words. Dates are the published mandate dates.
 const COUNTRY_NOTE: Record<string, string> = {
-  BE: 'Belgium requires Peppol e-invoices between businesses from 1 January 2026. Get-ly makes the Peppol BIS file for each invoice (Download e-invoice on the invoice). Sending it over the Peppol network needs an access point, which you turn on in E-invoicing gateway.',
+  BE: 'Belgium requires Peppol e-invoices between businesses from 1 January 2026. ErpJoy makes the Peppol BIS file for each invoice (Download e-invoice on the invoice). Sending it over the Peppol network needs an access point, which you turn on in E-invoicing gateway.',
   DE: 'Germany has no tax authority platform: you send XRechnung or ZUGFeRD to your business customer. Issuing them is required from 1 January 2027 for businesses with more than EUR 800,000 turnover, and for everyone from 2028. Use Download e-invoice or Email as XRechnung on the invoice.',
-  PL: 'KSeF is mandatory from 1 February 2026 for the largest businesses and from 1 April 2026 for most others. Get-ly sends invoices to KSeF directly with your KSeF token.',
-  AE: 'UAE e-invoicing goes through an accredited service provider, in phases from 1 January 2027 for the largest businesses. Nothing is sent until Get-ly’s provider keys are set and your company has a provider account.',
-  SA: 'ZATCA Phase 2 applies in waves. Check your wave on the Saudi go-live tab. Get-ly signs and sends invoices to ZATCA directly once onboarding is finished.',
-  MX: 'Get-ly has the CFDI 4.0 rules, but stamping through a PAC is not connected in the app yet.',
-  TR: 'Get-ly has the e-Fatura rules, but sending is not connected in the app yet.',
-  NG: 'Get-ly has the e-invoicing rules for Nigeria, but sending is not connected in the app yet.'
+  PL: 'KSeF is mandatory from 1 February 2026 for the largest businesses and from 1 April 2026 for most others. ErpJoy sends invoices to KSeF directly with your KSeF token.',
+  AE: 'UAE e-invoicing goes through an accredited service provider, in phases from 1 January 2027 for the largest businesses. Nothing is sent until ErpJoy’s provider keys are set and your company has a provider account.',
+  SA: 'ZATCA Phase 2 applies in waves. Check your wave on the Saudi go-live tab. ErpJoy signs and sends invoices to ZATCA directly once onboarding is finished.',
+  MX: 'ErpJoy has the CFDI 4.0 rules, but stamping through a PAC is not connected in the app yet.',
+  TR: 'ErpJoy has the e-Fatura rules, but sending is not connected in the app yet.',
+  NG: 'ErpJoy has the e-invoicing rules for Nigeria, but sending is not connected in the app yet.'
 };
 
 const MANDATE: Record<string, string> = {

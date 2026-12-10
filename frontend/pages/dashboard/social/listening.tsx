@@ -19,7 +19,7 @@ import m from '@/styles/marketing.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
 
 // Social listening: brand, keyword and competitor monitors. They read what reaches the social inbox
-// (comments on posts published from Get-ly, X mentions, and mentions added by hand) and flag every
+// (comments on posts published from ErpJoy, X mentions, and mentions added by hand) and flag every
 // message that uses the words you care about, with a rough tone. New matches ring the bell.
 // Public keyword search on the networks is not connected yet. All reads and writes go through
 // social.listen_* (migration 880).
@@ -141,7 +141,7 @@ function Listening() {
       <div className="card stack" style={{ gap: 8 }}>
         <strong>Where monitors listen</strong>
         <p className="muted small" style={{ margin: 0 }}>
-          Comments on posts you publish from Get-ly to Facebook, Instagram and LinkedIn, and mentions of your X account (X Basic plan or higher),
+          Comments on posts you publish from ErpJoy to Facebook, Instagram and LinkedIn, and mentions of your X account (X Basic plan or higher),
           checked every 15 minutes, plus anything you add by hand. Searching the whole of a network for a keyword is not connected yet.
         </p>
         <div className={m.row}>
@@ -159,7 +159,7 @@ function Listening() {
 
       {data.monitors.length === 0 ? (
         <div className="card"><EmptyState icon="search" title="No monitors yet"
-          line="Add your brand name, product names, a campaign hashtag or a competitor. Get-ly checks the last 30 days straight away, then every new comment and mention."
+          line="Add your brand name, product names, a campaign hashtag or a competitor. ErpJoy checks the last 30 days straight away, then every new comment and mention."
           action={data.can_edit ? { label: 'New monitor', onClick: () => setEditing('new') } : undefined} /></div>
       ) : (
         <>
@@ -350,7 +350,7 @@ function LogMention({ onClose, onSaved }: { onClose: () => void; onSaved: () => 
   return (
     <Modal title="Add a mention" onClose={onClose}>
       <form onSubmit={save} className="stack">
-        <p className="muted small" style={{ margin: 0 }}>Found a post about you somewhere Get-ly doesn’t read, like a forum or a review site? Add it here. It goes into the inbox and your monitors check it.</p>
+        <p className="muted small" style={{ margin: 0 }}>Found a post about you somewhere ErpJoy doesn’t read, like a forum or a review site? Add it here. It goes into the inbox and your monitors check it.</p>
         <label>Who wrote it<input required maxLength={120} value={f.author_name} onChange={(e) => setF({ ...f, author_name: e.target.value })} /></label>
         <label>What they wrote<textarea required rows={4} maxLength={4000} value={f.body} onChange={(e) => setF({ ...f, body: e.target.value })} /></label>
         <label>Link<input type="url" value={f.link_url} onChange={(e) => setF({ ...f, link_url: e.target.value })} placeholder="https://" /></label>

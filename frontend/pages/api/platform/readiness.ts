@@ -1,7 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { RouteError, tokenOf, userClient } from '@/lib/serverDb';
 
-// Which of Get-ly's own platform keys are set on this server, for the Go-live checklist. Platform admins only.
+// Which of ErpJoy's own platform keys are set on this server, for the Go-live checklist. Platform admins only.
 // Returns names and true/false, never a value or any part of one.
 
 const KEYS: [string[], string][] = [
@@ -9,7 +9,7 @@ const KEYS: [string[], string][] = [
   [['GOCARDLESS_SECRET_ID', 'GOCARDLESS_SECRET_KEY'], 'Bank feeds: GoCardless (UK, Europe)'],
   [['SALTEDGE_APP_ID', 'SALTEDGE_SECRET'], 'Bank feeds: Salt Edge (worldwide)'],
   [['LEAN_CLIENT_ID', 'LEAN_CLIENT_SECRET'], 'Bank feeds: Lean (Gulf)'],
-  [['STRIPE_SECRET_KEY'], 'Get-ly billing: Stripe'],
+  [['STRIPE_SECRET_KEY'], 'ErpJoy billing: Stripe'],
   [['RESEND_API_KEY'], 'Email sending: Resend'],
   [['ANTHROPIC_API_KEY'], 'AI features: Anthropic'],
   [['EINVOICE_SERVER_KEY'], 'E-invoicing server key'],

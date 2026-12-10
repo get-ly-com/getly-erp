@@ -61,7 +61,7 @@ export default function NewLandingPage() {
   return (
     <>
       <Head>
-        <title>Create Landing Page • Engagement • Get-ly</title>
+        <title>Create Landing Page • Engagement • ErpJoy</title>
       </Head>
       <EngagementNav />
 

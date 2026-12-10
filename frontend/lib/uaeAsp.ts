@@ -1,5 +1,5 @@
 // Connectors to UAE accredited e-invoicing service providers (ASPs), corner 2 and corner 3 of the five-corner model.
-// Server only (pages/api/einvoice/uae.ts). Get-ly signs with an ASP once; the keys below are Get-ly's platform keys,
+// Server only (pages/api/einvoice/uae.ts). ErpJoy signs with an ASP once; the keys below are ErpJoy's platform keys,
 // set as server environment variables, never stored per company and never sent to the browser. Each company only
 // stores its participant id at the ASP (einvoice.uae_profiles.asp_participant).
 //
@@ -83,7 +83,7 @@ export function readUbl(xml: string): Omit<AspInbound, 'provider_ref'> {
 }
 
 const notConfigured = (a: { name: string; env: string[] }) =>
-  new AspError(`${a.name} is not connected yet. Get-ly needs a contract with ${a.name} and its keys (${a.env.join(', ')}) on the server.`, 503);
+  new AspError(`${a.name} is not connected yet. ErpJoy needs a contract with ${a.name} and its keys (${a.env.join(', ')}) on the server.`, 503);
 
 // ---------- Flick Network ----------
 
@@ -158,7 +158,7 @@ async function avalaraAuth(ctx: AspContext) {
     if (!data?.access_token) throw new AspError('Avalara did not return a sign-in token');
     avalaraToken = { key, token: data.access_token, until: Date.now() + Math.max(60, (data.expires_in || 3600) - 60) * 1000 };
   }
-  return { Authorization: `Bearer ${avalaraToken.token}`, 'avalara-version': '1.6', 'X-Avalara-Client': 'Get-ly ERP; 1.0', Accept: 'application/json' };
+  return { Authorization: `Bearer ${avalaraToken.token}`, 'avalara-version': '1.6', 'X-Avalara-Client': 'ErpJoy ERP; 1.0', Accept: 'application/json' };
 }
 
 const avalara: AspAdapter = {

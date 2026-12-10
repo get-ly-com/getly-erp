@@ -5,7 +5,7 @@ export default function Messages() {
   return (
     <>
       <Head>
-        <title>Messages • Engagement • Get-ly</title>
+        <title>Messages • Engagement • ErpJoy</title>
       </Head>
       <EngagementNav />
 

@@ -104,8 +104,8 @@ function Review() {
       </section>
 
       {since && (
-        <section className="card" aria-label="Since you started on Get-ly">
-          <h2 style={{ marginTop: 0 }}>Since you started on Get-ly</h2>
+        <section className="card" aria-label="Since you started on ErpJoy">
+          <h2 style={{ marginTop: 0 }}>Since you started on ErpJoy</h2>
           {!since.ready ? <p className="muted">{since.note}</p> : (
             <>
               <p style={{ marginTop: 0 }}>{since.summary}</p>
@@ -149,7 +149,7 @@ function Review() {
         )}
         <p className="muted small" style={{ margin: '8px 0 0' }}>
           {res.network.met_pct !== undefined
-            ? `Across ${res.network.companies} companies on Get-ly, ${res.network.met_pct}% of ${res.network.actions} closed actions met their target.`
+            ? `Across ${res.network.companies} companies on ErpJoy, ${res.network.met_pct}% of ${res.network.actions} closed actions met their target.`
             : `Results across companies appear once ${res.network.needed} companies have closed actions (${res.network.companies} so far). Until then there is no shared figure, rather than a made-up one.`}
         </p>
       </section>

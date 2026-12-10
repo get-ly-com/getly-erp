@@ -143,7 +143,7 @@ function TurnView({ turn }: { turn: Turn }) {
                 ? `, ${new Date(`${r.params.from}T00:00:00`).toLocaleDateString()} to ${new Date(`${r.params.to}T00:00:00`).toLocaleDateString()}` : ''}</span>
               <span>Source: {r.source}</span>
               <button type="button" className="link small always" aria-expanded={rows} onClick={() => setRows((v) => !v)}>{rows ? 'Hide' : 'Show'} the {r.rows.length} {r.rows.length === 1 ? 'row' : 'rows'}</button>
-              {r.link && <Link href={r.link} className="small">Open in Get-ly</Link>}
+              {r.link && <Link href={r.link} className="small">Open in ErpJoy</Link>}
             </div>
             {rows && (
               <div className={p.sourceTable}>

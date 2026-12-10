@@ -286,7 +286,7 @@ function Rates({ data, onDone }: { data: any; onDone: () => void }) {
         <label>Buy-back deduction (%)<input type="number" step="0.01" min="0" max="100" value={settings.d} onChange={(e) => setSettings({ ...settings, d: e.target.value })} /></label>
         <label>Allowed karigar wastage (%)<input type="number" step="0.01" min="0" max="100" value={settings.w} onChange={(e) => setSettings({ ...settings, w: e.target.value })} /></label>
       </div>
-      <p className="muted small">These are your shop&rsquo;s own rules. Get-ly doesn&rsquo;t set rates, hallmarking or tax rules for precious metals.</p>
+      <p className="muted small">These are your shop&rsquo;s own rules. ErpJoy doesn&rsquo;t set rates, hallmarking or tax rules for precious metals.</p>
       {problem && <p className="error">{problem}</p>}
       <div className="form-actions"><button type="button" className="primary" disabled={busy} onClick={save}>Save today&rsquo;s rates</button></div>
     </section>

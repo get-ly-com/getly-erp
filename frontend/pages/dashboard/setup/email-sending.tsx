@@ -34,14 +34,14 @@ type Data = {
 type AdminRow = Domain & { tenant_id: string; company: string; provider_domain_id: string | null; has_dkim: boolean };
 
 const STATUS: Record<Status, { label: string; badge: string; line: string }> = {
-  waiting_provider: { label: 'Waiting for Get-ly', badge: 'info', line: 'Get-ly is setting up your domain with the email service. The DKIM record appears below when that is done, usually within one working day. You can add the other records now.' },
+  waiting_provider: { label: 'Waiting for ErpJoy', badge: 'info', line: 'ErpJoy is setting up your domain with the email service. The DKIM record appears below when that is done, usually within one working day. You can add the other records now.' },
   awaiting_dns: { label: 'Add DNS records', badge: 'waiting', line: 'Add every record below at the company that hosts your domain’s DNS, then check them here. Changes can take up to a few hours to show.' },
-  dns_found: { label: 'Records found', badge: 'pending', line: 'Every record is in place. Get-ly is confirming with the email service, then your emails switch over on their own.' },
+  dns_found: { label: 'Records found', badge: 'pending', line: 'Every record is in place. ErpJoy is confirming with the email service, then your emails switch over on their own.' },
   verified: { label: 'Verified', badge: 'active', line: 'Your domain is verified. Emails to customers go from your address.' },
   failed: { label: 'Needs a fix', badge: 'failed', line: 'The email service couldn’t verify the domain. See the note below, fix the records and check again.' },
 };
 const STEPS: { key: Status; label: string }[] = [
-  { key: 'waiting_provider', label: 'Get-ly sets it up' },
+  { key: 'waiting_provider', label: 'ErpJoy sets it up' },
   { key: 'awaiting_dns', label: 'You add DNS records' },
   { key: 'dns_found', label: 'Records found' },
   { key: 'verified', label: 'Verified and in use' },
@@ -49,8 +49,8 @@ const STEPS: { key: Status; label: string }[] = [
 const EVENT_LABELS: Record<string, string> = {
   added: 'Domain added', domain_changed: 'Domain changed', address_changed: 'Address changed', dns_checked: 'DNS checked',
   provider_ready: 'Set up with the email service', status_dns_found: 'All records found', status_awaiting_dns: 'Waiting for DNS records',
-  status_waiting_provider: 'Waiting for Get-ly', status_verified: 'Verified', status_failed: 'Verification failed', paused: 'Paused',
-  resumed: 'Turned back on', test_sent: 'Test email', removed: 'Domain removed', reset: 'Reset by Get-ly',
+  status_waiting_provider: 'Waiting for ErpJoy', status_verified: 'Verified', status_failed: 'Verification failed', paused: 'Paused',
+  resumed: 'Turned back on', test_sent: 'Test email', removed: 'Domain removed', reset: 'Reset by ErpJoy',
 };
 const when = (v: string | null) => (v ? new Date(v).toLocaleString() : '');
 
@@ -95,7 +95,7 @@ function EmailSendingApp() {
     run(async () => {
       try {
         const changing = data?.domain && data.domain.domain !== form.domain.trim().toLowerCase();
-        if (changing && !(await confirmDialog(`Change the domain to ${form.domain.trim()}? Setup starts again and emails go from the shared Get-ly address until the new domain is verified.`))) return;
+        if (changing && !(await confirmDialog(`Change the domain to ${form.domain.trim()}? Setup starts again and emails go from the shared ErpJoy address until the new domain is verified.`))) return;
         take(await rpc<Data>('core', 'email_domain_save', { p_data: form }));
         setFormError('');
         toast.success(data?.domain ? 'Saved' : 'Domain added', { detail: data?.domain ? undefined : 'Add the DNS records shown below.' });
@@ -105,7 +105,7 @@ function EmailSendingApp() {
 
   const remove = async () => {
     if (!data?.domain) return;
-    if (!(await confirmDialog(`Remove ${data.domain.domain}? Emails go from the shared Get-ly address straight away. You can add it again later.`))) return;
+    if (!(await confirmDialog(`Remove ${data.domain.domain}? Emails go from the shared ErpJoy address straight away. You can add it again later.`))) return;
     act(() => rpc<Data>('core', 'email_domain_remove'), 'Domain removed');
   };
 
@@ -143,7 +143,7 @@ function EmailSendingApp() {
         <div className="card" role="note"><strong>This is a demo company</strong><p className="muted" style={{ margin: '4px 0 0' }}>Demo companies never send email, so nothing here changes what goes out.</p></div>
       )}
       {!data.email_connected && !data.demo && (
-        <div className="card" role="note"><strong>Email isn&rsquo;t connected for Get-ly yet</strong><p className="muted" style={{ margin: '4px 0 0' }}>You can set up your domain now. Emails start once sending is switched on.</p></div>
+        <div className="card" role="note"><strong>Email isn&rsquo;t connected for ErpJoy yet</strong><p className="muted" style={{ margin: '4px 0 0' }}>You can set up your domain now. Emails start once sending is switched on.</p></div>
       )}
 
       <section className="card stack">
@@ -153,7 +153,7 @@ function EmailSendingApp() {
             <p style={{ margin: '4px 0 0', fontSize: 'var(--text-lg)', wordBreak: 'break-all' }}><strong>{data.sending_from || 'Not set'}</strong></p>
             <p className="muted small" style={{ margin: '4px 0 0' }}>
               {d?.in_use ? 'Your own domain. Replies still go to the reply-to address in each area’s settings.'
-                : 'The shared Get-ly address, with your company name shown as the sender.'}
+                : 'The shared ErpJoy address, with your company name shown as the sender.'}
             </p>
           </div>
           {d && <span className={`badge ${d.paused ? 'inactive' : STATUS[d.status].badge}`}>{d.paused ? 'Paused' : STATUS[d.status].label}</span>}
@@ -201,7 +201,7 @@ function EmailSendingApp() {
             </ol>
             <p style={{ margin: 0 }}>{STATUS[d.status].line}</p>
             {d.last_error && <p className="error small" role="status" style={{ margin: 0 }}>{d.last_error}</p>}
-            {d.paused && <p className="small" style={{ margin: 0 }}>Sending from your domain is paused. Emails go from the shared Get-ly address until you turn it back on.</p>}
+            {d.paused && <p className="small" style={{ margin: 0 }}>Sending from your domain is paused. Emails go from the shared ErpJoy address until you turn it back on.</p>}
           </section>
 
           <section className="card stack">
@@ -240,7 +240,7 @@ function EmailSendingApp() {
                             <code className="small">{r.value}</code>
                             <div><button type="button" className="link always small" onClick={() => copy(r.value)}>Copy value</button></div>
                           </>
-                        ) : <span className="muted small">Shown here once Get-ly has set up your domain</span>}
+                        ) : <span className="muted small">Shown here once ErpJoy has set up your domain</span>}
                       </td>
                       <td>
                         {r.checking ? <span className="badge pending">Checking</span>
@@ -267,7 +267,7 @@ function EmailSendingApp() {
                 {d.status === 'verified' && (
                   <button type="button" className="ghost" disabled={busy}
                     onClick={() => act(() => rpc<Data>('core', 'email_domain_pause', { p_paused: !d.paused }), d.paused ? 'Sending from your domain again' : 'Paused')}>
-                    {d.paused ? 'Turn back on' : 'Pause and use the Get-ly address'}
+                    {d.paused ? 'Turn back on' : 'Pause and use the ErpJoy address'}
                   </button>
                 )}
               </div>
@@ -302,7 +302,7 @@ function EmailSendingApp() {
   );
 }
 
-// Get-ly team only: domains waiting for the email service, across every company
+// ErpJoy team only: domains waiting for the email service, across every company
 function TeamQueue({ onChange }: { onChange: () => void }) {
   const [list, setList] = useState<AdminRow[] | null>(null);
   const [error, setError] = useState('');
@@ -326,11 +326,11 @@ function TeamQueue({ onChange }: { onChange: () => void }) {
   });
 
   return (
-    <section className="card stack" aria-label="Get-ly team">
+    <section className="card stack" aria-label="ErpJoy team">
       <div>
-        <h3 style={{ margin: 0 }}>Get-ly team: domain requests</h3>
+        <h3 style={{ margin: 0 }}>ErpJoy team: domain requests</h3>
         <p className="muted small" style={{ margin: '4px 0 0' }}>
-          The email key Get-ly sends with can only send, so domains are added by hand: add the domain in the Resend dashboard,
+          The email key ErpJoy sends with can only send, so domains are added by hand: add the domain in the Resend dashboard,
           paste its DKIM value here, and mark it verified once Resend shows it as verified.
         </p>
       </div>

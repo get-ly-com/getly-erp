@@ -1,4 +1,4 @@
-// France: the registered platforms (plateformes agréées, formerly PDP) Get-ly can send Factur-X / CII or UBL through
+// France: the registered platforms (plateformes agréées, formerly PDP) ErpJoy can send Factur-X / CII or UBL through
 // (migrations 1071 and 1072). Each company brings its own platform account; its login lives in Vault and arrives
 // here as `secrets`. Provider ids and credential kinds must match einvoice.itfr_secret_kinds in migration 1072.
 // Sandbox first: a company's environment decides which address is used.

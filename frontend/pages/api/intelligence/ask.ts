@@ -39,7 +39,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     limit(subOf(token) || token.slice(-16), 20);
 
     const context = await call<any>(db, 'ask_context', { p_tenant: tenant });
-    // The company's own AI opt-in (aiFor: own key or Get-ly AI, capped and metered); never the platform key
+    // The company's own AI opt-in (aiFor: own key or ErpJoy AI, capped and metered); never the platform key
     const gate = context.is_demo ? null : await aiIfOn(db, tenant, 'ask_question');
     const useModel = Boolean(gate);
     const ai: 'on' | 'off' | 'demo' = useModel ? 'on' : context.is_demo ? 'demo' : 'off';

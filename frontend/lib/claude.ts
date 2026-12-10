@@ -7,7 +7,7 @@ export const MODEL = () => process.env.INTELLIGENCE_MODEL || 'claude-haiku-4-5';
 // Set AI_ENABLED=true on the server to switch it back on; the key alone no longer does.
 export const aiKey = () => (process.env.AI_ENABLED === 'true' ? process.env.ANTHROPIC_API_KEY : undefined);
 export const aiConnected = () => Boolean(aiKey());
-export const AI_OFF_MESSAGE = 'AI features are switched off in Get-ly for now.';
+export const AI_OFF_MESSAGE = 'AI features are switched off in ErpJoy for now.';
 
 const FALLBACK_MODELS = /^claude-(sonnet-5-5|opus-5-5|opus-5|fable-5-1)$/;
 
@@ -26,7 +26,7 @@ export type Usage = { input_tokens: number; output_tokens: number };
 export type Reply = { content: Block[]; stop_reason: string; usage: Usage };
 
 // One Messages API call with a given key and model. Used by claude() (server key, AI_ENABLED) and by
-// lib/aiGate.ts (per-company opt-in: the company's own key or Get-ly AI).
+// lib/aiGate.ts (per-company opt-in: the company's own key or ErpJoy AI).
 export async function send(key: string, model: string, body: Record<string, any>, plain = false, timeoutMs = 30000): Promise<Reply> {
   const fallback = !plain && FALLBACK_MODELS.test(model);
   const payload: Record<string, any> = { model, ...body };
