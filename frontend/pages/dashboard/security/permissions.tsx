@@ -1,10 +1,14 @@
 import ErrorNotice from '@/components/ErrorNotice';
 import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
+import EmptyState from '@/components/EmptyState';
 import Skeleton, { SkeletonStats } from '@/components/Skeleton';
+import { FilterPills } from '@/components/AccountingKit';
+import { formatDate, money } from '@/lib/api';
 import { rpc } from '@/lib/db';
+import a from '@/styles/access.module.css';
 
-// Permission Levels: READ|PREPARE|EXECUTE|APPROVE fine-grained control
+// Permission levels: read, prepare, execute and approve, per person and per kind of record
 export default function Permissions() {
   return <AppShell><PermissionsApp /></AppShell>;
 }
@@ -36,11 +40,38 @@ type ApprovalChain = {
   time_limit_hours: number;
 };
 
+type LevelFilter = 'all' | 'approve' | 'execute' | 'prepare' | 'read';
+type LevelKey = Exclude<LevelFilter, 'all'>;
+
+const hasLevel = (p: PermissionLevel, key: LevelKey) =>
+  ({ approve: p.approve_permission, execute: p.execute_permission, prepare: p.prepare_permission, read: p.read_permission })[key];
+
+const SHOWN = 50;
+const shortId = (id: string) => `${id.substring(0, 8)}…`;
+const words = (value: string) => value.replace(/_/g, ' ');
+
+const LEVELS = [
+  { name: 'Read', line: 'View records. Nothing can be changed. Every view is logged.' },
+  { name: 'Prepare', line: 'Create drafts and send them for approval. Nothing is committed yet.' },
+  { name: 'Execute', line: 'Finalise changes. Goes through an approval chain where one is set.' },
+  { name: 'Approve', line: 'Sign off on other people’s changes, within amount and count limits.' }
+];
+
+const CRITICAL = [
+  ['Payment execution', 'needs a separate manager or owner to approve'],
+  ['Payroll release', 'needs a separate owner to approve, within 24 hours'],
+  ['Tax filing', 'needs the compliance officer and the owner'],
+  ['Contract signature', 'needs the owner, within 48 hours'],
+  ['Permission escalation', 'needs the owner and a compliance review']
+];
+
 function PermissionsApp() {
   const [permissions, setPermissions] = useState<PermissionLevel[] | null>(null);
   const [chains, setChains] = useState<ApprovalChain[] | null>(null);
   const [failed, setFailed] = useState('');
   const [selectedUser, setSelectedUser] = useState<string | null>(null);
+  const [level, setLevel] = useState<LevelFilter>('all');
+  const [search, setSearch] = useState('');
 
   // Owners and admins see every grant; everyone else sees their own.
   const load = async () => {
@@ -69,162 +100,185 @@ function PermissionsApp() {
     return <div className="stack" role="status" aria-label="Loading permissions"><Skeleton width={200} height={28} /><SkeletonStats count={3} /><Skeleton width="100%" height={160} /></div>;
   }
 
-  const userList = [...new Set(permissions.map(p => p.user_id))];
-  const filteredPerms = selectedUser
-    ? permissions.filter(p => p.user_id === selectedUser && p.is_active)
-    : permissions.filter(p => p.is_active);
-
-  const permissionIcon = (has: boolean) => has ? '✓' : '✗';
+  const active = permissions.filter((p) => p.is_active);
+  const userList = [...new Set(permissions.map((p) => p.user_id))];
+  const term = search.trim().toLowerCase();
+  const byUser = selectedUser ? active.filter((p) => p.user_id === selectedUser) : active;
+  const levelCount = (key: LevelKey) => byUser.filter((p) => hasLevel(p, key)).length;
+  const filteredPerms = byUser
+    .filter((p) => level === 'all' || hasLevel(p, level))
+    .filter((p) => !term || p.resource_type.toLowerCase().includes(term) || p.user_id.toLowerCase().includes(term));
+  const selfApprove = chains.filter((c) => c.can_self_approve).length;
 
   return (
     <div className="stack">
       <div className="page-head">
         <div>
-          <h1>Permission Levels</h1>
-          <p className="muted">Fine-grained 4-level permissions: READ, PREPARE, EXECUTE, APPROVE. Self-approval forbidden on critical operations.</p>
+          <h1>Permissions</h1>
+          <p className="muted">Who can read, prepare, execute and approve each kind of record. Critical work always needs a second person to approve.</p>
         </div>
-        <span className="badge approved">{permissions.length} active permissions</span>
       </div>
 
-      {/* Permission Matrix by User */}
-      <div>
-        <h2>Permissions by User</h2>
-        <div style={{ marginBottom: '1rem', display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-          <button
-            onClick={() => setSelectedUser(null)}
-            style={{ background: selectedUser === null ? '#007bff' : '', color: selectedUser === null ? 'white' : '' }}
-          >
-            All Users ({userList.length})
-          </button>
-          {userList.slice(0, 10).map((user) => (
-            <button
-              key={user}
-              onClick={() => setSelectedUser(user)}
-              style={{ background: selectedUser === user ? '#007bff' : '', color: selectedUser === user ? 'white' : '' }}
-            >
-              {user.substring(0, 8)}...
-            </button>
+      <div className="stats">
+        <div className="card"><div className="stat-label">Active grants</div><div className="stat-value">{active.length.toLocaleString()}</div></div>
+        <div className="card"><div className="stat-label">People with grants</div><div className="stat-value">{userList.length.toLocaleString()}</div></div>
+        <div className="card"><div className="stat-label">Can approve</div><div className="stat-value">{active.filter((p) => p.approve_permission).length.toLocaleString()}</div></div>
+        <div className="card">
+          <div className="stat-label">Chains allowing self-approval</div>
+          <div className={`stat-value ${selfApprove ? a.no : ''}`}>{selfApprove.toLocaleString()}</div>
+        </div>
+      </div>
+
+      <section className="card stack">
+        <h2>Permissions by person</h2>
+        <div className={a.row}>
+          <label>
+            Person
+            <select value={selectedUser ?? ''} onChange={(e) => setSelectedUser(e.target.value || null)}>
+              <option value="">Everyone ({userList.length.toLocaleString()})</option>
+              {userList.map((user) => <option key={user} value={user}>{shortId(user)}</option>)}
+            </select>
+          </label>
+          <label>
+            Search
+            <input type="search" aria-label="Search permissions by record type or user" placeholder="Record type or user ID" value={search} onChange={(e) => setSearch(e.target.value)} />
+          </label>
+        </div>
+        <FilterPills<LevelFilter>
+          label="Filter by level"
+          value={level}
+          onChange={setLevel}
+          options={[
+            { id: 'all', label: 'All', count: byUser.length },
+            { id: 'approve', label: 'Approve', count: levelCount('approve') },
+            { id: 'execute', label: 'Execute', count: levelCount('execute') },
+            { id: 'prepare', label: 'Prepare', count: levelCount('prepare') },
+            { id: 'read', label: 'Read', count: levelCount('read') }
+          ]}
+        />
+        {filteredPerms.length === 0 ? (
+          active.length === 0
+            ? <EmptyState compact icon="team" title="No permissions granted yet" line="Grants appear here once someone is given read, prepare, execute or approve rights." />
+            : <EmptyState compact icon="search" title="No matching permissions" line="Try another person, level or search." />
+        ) : (
+          <PermissionTable rows={filteredPerms} />
+        )}
+      </section>
+
+      <ChainSection chains={chains} />
+
+      <section className="stack">
+        <h2>What each level allows</h2>
+        <div className="stats">
+          {LEVELS.map((item) => (
+            <div key={item.name} className="card">
+              <div className="stat-label">{item.name}</div>
+              <p className="small">{item.line}</p>
+            </div>
           ))}
         </div>
+      </section>
 
+      <section className="card">
+        <h2>Critical work that always needs approval</h2>
+        <ul>
+          {CRITICAL.map(([name, rule]) => <li key={name}><strong>{name}</strong> {rule}</li>)}
+        </ul>
+      </section>
+    </div>
+  );
+}
+
+function Mark({ has, label }: { has: boolean; label: string }) {
+  return <span className={has ? a.yes : a.no} aria-label={`${label}: ${has ? 'yes' : 'no'}`}>{has ? '✓' : '✗'}</span>;
+}
+
+function PermissionTable({ rows }: { rows: PermissionLevel[] }) {
+  return (
+    <>
+      <div className="table-wrap">
         <table>
           <thead>
             <tr>
               <th>User</th>
-              <th>Resource Type</th>
-              <th style={{ textAlign: 'center' }}>Read</th>
-              <th style={{ textAlign: 'center' }}>Prepare</th>
-              <th style={{ textAlign: 'center' }}>Execute</th>
-              <th style={{ textAlign: 'center' }}>Approve</th>
-              <th>Approve Limit</th>
+              <th>Record type</th>
+              <th>Read</th>
+              <th>Prepare</th>
+              <th>Execute</th>
+              <th>Approve</th>
+              <th className="num">Approval limit</th>
               <th>Expires</th>
             </tr>
           </thead>
           <tbody>
-            {filteredPerms.slice(0, 50).map((perm) => (
+            {rows.slice(0, SHOWN).map((perm) => (
               <tr key={perm.id}>
-                <td><code style={{ fontSize: '0.85em' }}>{perm.user_id.substring(0, 8)}...</code></td>
-                <td><strong>{perm.resource_type}</strong></td>
-                <td style={{ textAlign: 'center', color: perm.read_permission ? '#28a745' : '#dc3545' }}>{permissionIcon(perm.read_permission)}</td>
-                <td style={{ textAlign: 'center', color: perm.prepare_permission ? '#28a745' : '#dc3545' }}>{permissionIcon(perm.prepare_permission)}</td>
-                <td style={{ textAlign: 'center', color: perm.execute_permission ? '#28a745' : '#dc3545' }}>{permissionIcon(perm.execute_permission)}</td>
-                <td style={{ textAlign: 'center', color: perm.approve_permission ? '#28a745' : '#dc3545' }}>{permissionIcon(perm.approve_permission)}</td>
-                <td>
+                <td><code title={perm.user_id}>{shortId(perm.user_id)}</code></td>
+                <td><strong>{words(perm.resource_type)}</strong></td>
+                <td><Mark has={perm.read_permission} label="Read" /></td>
+                <td><Mark has={perm.prepare_permission} label="Prepare" /></td>
+                <td><Mark has={perm.execute_permission} label="Execute" /></td>
+                <td><Mark has={perm.approve_permission} label="Approve" /></td>
+                <td className="num">
                   {perm.approve_permission && perm.approval_limit_amount ? (
                     <>
-                      ${perm.approval_limit_amount.toLocaleString()}
-                      {perm.approval_limit_count && ` / ${perm.approval_limit_count} items`}
+                      {money(perm.approval_limit_amount)}
+                      {perm.approval_limit_count ? ` / ${perm.approval_limit_count.toLocaleString()} items` : ''}
                     </>
                   ) : (
                     <span className="muted">-</span>
                   )}
                 </td>
-                <td><small>{perm.expires_at ? new Date(perm.expires_at).toLocaleDateString() : 'Never'}</small></td>
+                <td className="small">{perm.expires_at ? formatDate(perm.expires_at) : 'Never'}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
+      {rows.length > SHOWN && <p className="muted small">Showing the first {SHOWN} of {rows.length.toLocaleString()}. Search or pick a person to narrow the list.</p>}
+    </>
+  );
+}
 
-      {/* Approval Chain Configuration */}
-      <div>
-        <h2>Approval Chain Configuration</h2>
-        <div className="card muted" style={{ marginBottom: '1rem', padding: '1rem' }}>
-          <strong>Hard Guards:</strong>
-          <ul style={{ marginTop: '0.5rem', fontSize: '0.9em' }}>
-            <li>Payments: Require separate approver (self-approval forbidden)</li>
-            <li>Payroll: Require separate approver (self-approval forbidden)</li>
-            <li>Tax Filing: Require separate approver (self-approval forbidden)</li>
-            <li>Contracts: Require separate approver (self-approval forbidden)</li>
-          </ul>
-        </div>
-
-        <table>
-          <thead>
-            <tr>
-              <th>Resource Type</th>
-              <th>Level</th>
-              <th>Required Role</th>
-              <th>Min Approvers</th>
-              <th>Self-Approve</th>
-              <th>Time Limit</th>
-            </tr>
-          </thead>
-          <tbody>
-            {chains.map((chain) => (
-              <tr key={chain.id} style={{ background: chain.can_self_approve ? '' : '#f8f9fa' }}>
-                <td><strong>{chain.resource_type}</strong></td>
-                <td>{chain.level.toUpperCase()}</td>
-                <td>{chain.required_role}</td>
-                <td>{chain.min_approval_count}</td>
-                <td>
-                  <span className={`badge ${chain.can_self_approve ? 'warning' : 'approved'}`}>
-                    {chain.can_self_approve ? 'Allowed (risky!)' : 'Forbidden'}
-                  </span>
-                </td>
-                <td>{chain.time_limit_hours} hours</td>
+function ChainSection({ chains }: { chains: ApprovalChain[] }) {
+  return (
+    <section className="card stack">
+      <h2>Approval chains</h2>
+      <p className="muted small">Payments, payroll, tax filing and contracts always need a different person to approve. Nobody can approve their own work there.</p>
+      {chains.length === 0 ? (
+        <EmptyState compact icon="governance" title="No approval chains yet" line="Install the starter rules on the Zero-trust policies page to add chains for payments, payroll and contracts." action={{ label: 'Open policies', href: '/dashboard/security/zero-trust-policies' }} />
+      ) : (
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Record type</th>
+                <th>Level</th>
+                <th>Required role</th>
+                <th className="num">Approvers needed</th>
+                <th>Self-approval</th>
+                <th className="num">Time limit</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      {/* Permission Legend */}
-      <div>
-        <h2>Permission Levels Explained</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '1rem' }}>
-          <div className="card" style={{ padding: '1rem' }}>
-            <h3>READ</h3>
-            <p><small>View records. No modifications. Audit logged.</small></p>
-          </div>
-          <div className="card" style={{ padding: '1rem' }}>
-            <h3>PREPARE</h3>
-            <p><small>Create draft records. Submit for approval. No commit to system.</small></p>
-          </div>
-          <div className="card" style={{ padding: '1rem' }}>
-            <h3>EXECUTE</h3>
-            <p><small>Finalize changes in the system. Subject to approval chain if required.</small></p>
-          </div>
-          <div className="card" style={{ padding: '1rem' }}>
-            <h3>APPROVE</h3>
-            <p><small>Authorize others' execute actions. Subject to amount/count limits.</small></p>
-          </div>
+            </thead>
+            <tbody>
+              {chains.map((chain) => (
+                <tr key={chain.id}>
+                  <td><strong>{words(chain.resource_type)}</strong></td>
+                  <td>{chain.level.charAt(0).toUpperCase() + chain.level.slice(1)}</td>
+                  <td>{words(chain.required_role)}</td>
+                  <td className="num">{chain.min_approval_count.toLocaleString()}</td>
+                  <td>
+                    <span className={`badge ${chain.can_self_approve ? 'pending' : 'active'}`}>
+                      {chain.can_self_approve ? 'Allowed' : 'Not allowed'}
+                    </span>
+                  </td>
+                  <td className="num">{chain.time_limit_hours.toLocaleString()} hours</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
-      </div>
-
-      {/* Critical Operations */}
-      <div>
-        <h2>Critical Operations Requiring Approval</h2>
-        <div className="card danger" style={{ padding: '1rem', background: '#ffe6e6' }}>
-          <ul>
-            <li><strong>Payment Execution:</strong> Requires separate manager/owner approval</li>
-            <li><strong>Payroll Release:</strong> Requires separate owner approval, 24h window</li>
-            <li><strong>Tax Filing:</strong> Requires compliance officer + owner approval</li>
-            <li><strong>Contract Signature:</strong> Requires owner approval, 48h window</li>
-            <li><strong>Permission Escalation:</strong> Requires owner + compliance review</li>
-          </ul>
-        </div>
-      </div>
-    </div>
+      )}
+    </section>
   );
 }

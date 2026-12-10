@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
+import { SortTh, useSort } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
 import { Facts, rowOpener } from '@/components/AccountingKit';
 import Drawer from '@/components/Drawer';
@@ -30,6 +31,9 @@ type Person = {
   confidence: number | null; verified: boolean | null; verify_status: string | null; linkedin: string | null; crm_contact_id: string | null;
 };
 type Target = { id: string; company: string; domain: string; score: number | null; people: number };
+
+// Sort order for the email check column: safest to send first
+const VERIFY_RANK: Record<string, number> = { valid: 0, accept_all: 1, webmail: 1, unknown: 2, disposable: 3, invalid: 3 };
 
 const STATUS: Record<string, [string, string]> = {
   valid: ['active', 'Valid'],
@@ -136,10 +140,14 @@ function DiscoveryContacts() {
     } catch (err: any) { toast.error('Not added', { detail: err.message }); }
   });
 
-  if (error) return <div className="stack"><div className="card"><ErrorNotice title="Contacts didn’t load" message={error} onRetry={load} /></div></div>;
-
   const words = domain.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '');
   const shown = (people || []).filter((p) => !words || p.domain.includes(words));
+  const table = useSort(shown, (p, key) => (key === 'name' ? (p.name || p.email).toLowerCase()
+    : key === 'confidence' ? p.confidence
+      : key === 'check' ? (p.verify_status ? VERIFY_RANK[p.verify_status] ?? 2 : null)
+        : (p.company || p.domain).toLowerCase()));
+  if (error) return <div className="stack"><div className="card"><ErrorNotice title="Contacts didn’t load" message={error} onRetry={load} /></div></div>;
+
   const toggle = (id: string) => setSelected((cur) => { const next = new Set(cur); if (next.has(id)) next.delete(id); else next.add(id); return next; });
 
   return (
@@ -152,9 +160,9 @@ function DiscoveryContacts() {
         <div className="row-actions"><Link href="/dashboard/discovery" className="button">Back to Discovery</Link></div>
       </div>
 
-      {!connector ? <Skeleton height={120} /> : !connector.connected ? (
+      {!connector ? <div role="status" aria-label="Loading Hunter connection"><Skeleton height={120} /></div> : !connector.connected ? (
         <div className="card">
-          <h2 style={{ marginTop: 0 }}>Connect Hunter.io to look people up</h2>
+          <h2>Connect Hunter.io to look people up</h2>
           <ol className="muted" style={{ paddingLeft: 18, lineHeight: 1.7 }}>
             <li>Sign in or sign up at <a href="https://hunter.io" target="_blank" rel="noopener noreferrer">hunter.io</a>. The free plan includes a few lookups a month.</li>
             <li>Open <a href="https://hunter.io/api-keys" target="_blank" rel="noopener noreferrer">API keys</a> and copy your key.</li>
@@ -176,7 +184,7 @@ function DiscoveryContacts() {
             {canEdit && <button className="primary" disabled={busy.busy || !words}>Find people</button>}
           </form>
           <p className="muted" style={{ marginTop: 8 }}>
-            Connected to Hunter · {connector.searches} searches and {connector.verifications} email checks so far
+            Connected to Hunter · {connector.searches.toLocaleString()} searches and {connector.verifications.toLocaleString()} email checks so far
             {connector.can_manage && <> · <button type="button" className="ghost small" onClick={disconnect} disabled={busy.busy}>Disconnect</button></>}
           </p>
           {connector.last_error && <ErrorNotice message={`Last lookup: ${connector.last_error}`} />}
@@ -194,7 +202,7 @@ function DiscoveryContacts() {
         </div>
       )}
 
-      {people === null ? <Skeleton height={200} /> : shown.length === 0 ? (
+      {people === null ? <div role="status" aria-label="Loading people"><Skeleton height={200} /></div> : shown.length === 0 ? (
         <div className="card">
           <EmptyState icon="search" title={people.length ? 'Nobody saved for that website yet' : 'No people yet'}
             line={connector?.connected ? 'Enter a company website above, or pick one of your prospects.' : 'Connect Hunter, then look up a company.'} />
@@ -204,15 +212,15 @@ function DiscoveryContacts() {
           {canEdit && (
             <div className="row-actions" style={{ marginBottom: 8 }}>
               <button className="primary" disabled={busy.busy || selected.size === 0} onClick={addToCrm}>Add {selected.size || ''} to CRM</button>
-              <span className="muted" role="status" aria-live="polite">{shown.length} people</span>
+              <span className="muted" role="status" aria-live="polite">{shown.length.toLocaleString()} {shown.length === 1 ? 'person' : 'people'}</span>
             </div>
           )}
           <table>
             <thead>
-              <tr>{canEdit && <th><span className="sr-only">Pick</span></th>}<th>Person</th><th>Email</th><th>Confidence</th><th>Email check</th><th>Company</th></tr>
+              <tr>{canEdit && <th><span className="sr-only">Pick</span></th>}<SortTh sortKey="name" sort={table.sort} onSort={table.toggle}>Person</SortTh><th>Email</th><SortTh sortKey="confidence" sort={table.sort} onSort={table.toggle} numeric>Confidence</SortTh><SortTh sortKey="check" sort={table.sort} onSort={table.toggle}>Email check</SortTh><SortTh sortKey="company" sort={table.sort} onSort={table.toggle}>Company</SortTh></tr>
             </thead>
             <tbody>
-              {shown.map((p) => (
+              {table.sorted.map((p) => (
                 <tr key={p.id} {...rowOpener(() => setPeek(p))} tabIndex={0} aria-label={`Open ${p.name || p.email}`} onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setPeek(p); } }}>
                   {canEdit && (
                     <td><input type="checkbox" aria-label={`Pick ${p.name || p.email}`} disabled={!!p.crm_contact_id} checked={selected.has(p.id)} onChange={() => toggle(p.id)} /></td>
@@ -223,7 +231,7 @@ function DiscoveryContacts() {
                     {p.linkedin && <div><a href={p.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></div>}
                   </td>
                   <td className="wrap">{p.email}</td>
-                  <td>{p.confidence != null ? `${p.confidence}%` : <span className="muted">·</span>}</td>
+                  <td className="num">{p.confidence != null ? `${p.confidence}%` : <span className="muted">·</span>}</td>
                   <td>
                     {p.verify_status ? <span className={`badge ${STATUS[p.verify_status]?.[0] || 'archived'}`}>{STATUS[p.verify_status]?.[1] || p.verify_status}</span>
                       : canEdit && connector?.connected ? <button type="button" className="ghost small" disabled={busy.busy} onClick={() => verify(p)}>Check email</button>

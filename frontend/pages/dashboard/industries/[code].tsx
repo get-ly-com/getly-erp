@@ -2,7 +2,9 @@ import ErrorNotice from '@/components/ErrorNotice';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
+import { SortTh, useSort } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
+import EmptyState from '@/components/EmptyState';
 import { SkeletonStats } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
@@ -37,6 +39,8 @@ function IndustryTemplate() {
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState('');
   const { busy, run } = useSubmit();
+  const items = useSort(data?.tpl?.items || [], ([n, u], key) => (key === 'unit' ? u : n));
+  const accounts = useSort(data?.tpl?.accounts || [], (a, key) => (key === 'type' ? TYPE[a.type] || a.type : a.name));
 
   const load = () => rpc<Data | null>('core', 'industry_template', { p_code: code }, false)
     .then((d) => { if (!d || !d.name) setError('That industry was not found. Pick yours from the Industries list.'); else { setData(d); setError(''); } })
@@ -77,10 +81,10 @@ function IndustryTemplate() {
       </div>
 
       <section className="stats" aria-label="What this template adds">
-        <Stat label="Starter catalogue" value={t.items?.length || 0} note="products and services" />
-        <Stat label="Ledger accounts" value={t.accounts?.length || 0} note="made for this business" />
-        <Stat label="Go-live steps" value={(data.workflows?.length || 0) + (t.steps?.length || 0)} note="checklist on Today" />
-        {!!data.screens?.length && <Stat label="Work screens" value={data.screens.length} note="records, logs and checks" />}
+        <Stat label="Starter catalogue" value={(t.items?.length || 0).toLocaleString()} note="products and services" />
+        <Stat label="Ledger accounts" value={(t.accounts?.length || 0).toLocaleString()} note="made for this business" />
+        <Stat label="Go-live steps" value={((data.workflows?.length || 0) + (t.steps?.length || 0)).toLocaleString()} note="checklist on Today" />
+        {!!data.screens?.length && <Stat label="Work screens" value={data.screens.length.toLocaleString()} note="records, logs and checks" />}
       </section>
 
       {!!data.screens?.length && data.level === 3 && (
@@ -116,16 +120,16 @@ function IndustryTemplate() {
         {!!t.items?.length && (
           <div className="card">
             <h2>{v.items || 'Products'} you start with</h2>
-            <div className="table-wrap"><table><caption className="sr-only">{v.items || 'Products'} you start with</caption><thead><tr><th scope="col">Name</th><th scope="col">Unit</th></tr></thead>
-              <tbody>{t.items.map(([n, u]) => <tr key={n}><td>{n}</td><td className="muted">{u}</td></tr>)}</tbody></table></div>
+            <div className="table-wrap"><table><caption className="sr-only">{v.items || 'Products'} you start with</caption><thead><tr><SortTh sortKey="name" sort={items.sort} onSort={items.toggle}>Name</SortTh><SortTh sortKey="unit" sort={items.sort} onSort={items.toggle}>Unit</SortTh></tr></thead>
+              <tbody>{items.sorted.map(([n, u]) => <tr key={n}><td>{n}</td><td className="muted">{u}</td></tr>)}</tbody></table></div>
             <p className="muted small">Prices start at zero. Add your own after setup.</p>
           </div>
         )}
         {!!t.accounts?.length && (
           <div className="card">
             <h2>Chart of accounts additions</h2>
-            <div className="table-wrap"><table><caption className="sr-only">Chart of accounts additions</caption><thead><tr><th scope="col">Account</th><th scope="col">Type</th></tr></thead>
-              <tbody>{t.accounts.map((a) => <tr key={a.name}><td>{a.name}</td><td className="muted">{TYPE[a.type] || a.type}</td></tr>)}</tbody></table></div>
+            <div className="table-wrap"><table><caption className="sr-only">Chart of accounts additions</caption><thead><tr><SortTh sortKey="name" sort={accounts.sort} onSort={accounts.toggle}>Account</SortTh><SortTh sortKey="type" sort={accounts.sort} onSort={accounts.toggle}>Type</SortTh></tr></thead>
+              <tbody>{accounts.sorted.map((a) => <tr key={a.name}><td>{a.name}</td><td className="muted">{TYPE[a.type] || a.type}</td></tr>)}</tbody></table></div>
           </div>
         )}
       </div>
@@ -133,6 +137,7 @@ function IndustryTemplate() {
       <div className={x.two}>
         <div className="card">
           <h2>Go-live checklist</h2>
+          {!(data.workflows?.length || t.steps?.length) && <EmptyState compact icon="check" title="No go-live steps yet" line="This industry has no checklist of its own. The general setup steps on Today still apply." />}
           <ol>
             {(data.workflows || []).map((w) => <li key={w}>{w}</li>)}
             {(t.steps || []).map((s) => <li key={s}><strong>{s}</strong> <span className="badge">Specific to this industry</span></li>)}
@@ -140,7 +145,7 @@ function IndustryTemplate() {
         </div>
         <div className="card">
           <h2>Numbers that matter</h2>
-          <ul>{(data.kpis || []).map((k) => <li key={k}>{k}</li>)}</ul>
+          {data.kpis?.length ? <ul>{data.kpis.map((k) => <li key={k}>{k}</li>)}</ul> : <EmptyState compact icon="analytics" title="No key numbers listed" line="Sales, costs and cash from your books are tracked for every industry." />}
           {!!data.roles?.length && <><h3 className="small">Roles</h3><p className="muted small">{data.roles.join(' · ')}</p></>}
           {!!Object.keys(v).length && <><h3 className="small">Your words</h3><p className="muted small">{[v.customers, v.items, v.order, v.project].filter(Boolean).join(' · ')}</p></>}
         </div>

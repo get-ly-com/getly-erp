@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import AgentProfiles from '@/components/AgentProfiles';
 import AgentOrg from '@/components/AgentOrg';
 import AgentLearning from '@/components/AgentLearning';
+import { FilterPills, SortTh, useSort } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
 import CollectionsDrafts from '@/components/CollectionsDrafts';
 import { celebrate } from '@/components/Celebrate';
@@ -112,6 +113,7 @@ function Agents() {
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState('');
   const [openPast, setOpenPast] = useState<Proposal | null>(null);
+  const [pastFilter, setPastFilter] = useState<'all' | Proposal['status']>('all');
   const [vendors, setVendors] = useState<{ id: string; name: string }[]>([]);
   const [limits, setLimits] = useState<Limits | null>(null);
   const busy = useSubmit();
@@ -159,21 +161,23 @@ function Agents() {
 
   const pending = (data?.proposals || []).filter((x) => x.status === 'pending');
   const past = (data?.proposals || []).filter((x) => x.status !== 'pending');
+  const pastShown = past.filter((x) => pastFilter === 'all' || x.status === pastFilter);
+  const pastStatuses = Array.from(new Set(past.map((x) => x.status)));
   const base = data?.base || 'USD';
 
   return (
     <div className="stack">
       <div className="page-head">
         <div>
-          <p className="muted small" style={{ margin: 0 }}><Link href="/dashboard/brain">Brain</Link></p>
+          <nav aria-label="Breadcrumb" className="muted small"><Link href="/dashboard/brain">Brain</Link></nav>
           <h1>Agents</h1>
           <p className="muted">They prepare the routine work. You approve it. Nothing is sent, ordered or moved until you do.</p>
         </div>
       </div>
 
-      {data && !manager && <p className="notice" style={{ margin: 0 }}>Only owners and admins can approve. You can run the agents and read every proposal.</p>}
+      {data && !manager && <div className="notice">Only owners and admins can approve. You can run the agents and read every proposal.</div>}
       <p className="sr-only" role="status" aria-live="polite">{busy.busy ? 'Running the agent' : data ? `${pending.length} ${pending.length === 1 ? 'proposal' : 'proposals'} waiting for approval` : ''}</p>
-      {data?.is_demo && <p className="muted small" style={{ margin: 0 }}>In the demo nothing is emailed: approving reminders logs the follow-ups so you can see what would happen.</p>}
+      {data?.is_demo && <div className="muted small">In the demo nothing is emailed: approving reminders logs the follow-ups so you can see what would happen.</div>}
 
       <div className={p.agents}>
         {(Object.keys(AGENTS) as AgentKey[]).map((key) => {
@@ -184,16 +188,16 @@ function Agents() {
           return (
             <section key={key} className={`card ${p.agent}`}>
               <h3><Icon name={a.icon} size={16} />{a.name}</h3>
-              <p className="muted small" style={{ margin: 0 }}>{a.line}</p>
+              <div className="muted small">{a.line}</div>
               {!data ? <Skeleton width="60%" height={12} /> : (
                 <>
-                  <p className="small" style={{ margin: 0 }}>
+                  <div className="small">
                     {s?.last_run ? `Last ran ${when(s.last_run)}` : 'Not run yet'}
                     {s?.auto_run && <> · <span className="badge active">Runs on its own each morning</span></>}
                     {s && !s.enabled && <> · <span className="badge inactive">Switched off</span></>}
                     {pol?.paused && <> · <span className="badge inactive">Paused</span></>}
-                  </p>
-                  {pol && <p className="muted small" style={{ margin: 0 }}>Limits: {limitLine(pol, base)}</p>}
+                  </div>
+                  {pol && <div className="muted small">Limits: {limitLine(pol, base)}</div>}
                   <div className={p.agentFoot}>
                     {canRun && <button className="small" disabled={busy.busy || (s && !s.enabled) || stopped} onClick={() => run(key)}>Run now</button>}
                     {manager && s && <AgentSettings setting={s} info={a} base={base} onSaved={load} />}
@@ -221,11 +225,14 @@ function Agents() {
 
       {past.length > 0 && (
         <Card title="Decided" aside="Last 90 days">
+          {pastStatuses.length > 1 && <FilterPills<"all" | Proposal["status"]> label="Show decided proposals" value={pastFilter} onChange={setPastFilter} options={[{ id: 'all' as const, label: 'All', count: past.length },
+            ...pastStatuses.map((st) => ({ id: st, label: STATUS_TEXT[st], count: past.filter((x) => x.status === st).length }))]} />}
+          {pastShown.length === 0 && <EmptyState compact icon="inbox" title="None with this result" line="No decided proposals in the last 90 days match this filter." action={{ label: 'Show all', onClick: () => setPastFilter('all') }} />}
           <div className="table-wrap">
             <table>
               <thead><tr><th>Proposal</th><th className={b.hideSm}>Agent</th><th>Result</th><th className={b.hideSm}>Decided</th></tr></thead>
               <tbody>
-                {past.map((x) => (
+                {pastShown.map((x) => (
                   <tr key={x.id} tabIndex={0} style={{ cursor: 'pointer' }} aria-label={`Open ${x.title}`}
                     onClick={() => setOpenPast(x)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpenPast(x); } }}>
                     <td className="wrap">{x.title}{x.auto && <span className="chip">Auto-run</span>}</td>
@@ -267,7 +274,7 @@ function Agents() {
       )}
 
       <Card title="Audit trail" aside="Every run, decision and change">
-        {!data ? <Skeleton height={60} /> : data.audit.length === 0 ? <p className="muted" style={{ margin: 0 }}>Nothing yet.</p> : (
+        {!data ? <Skeleton height={60} /> : data.audit.length === 0 ? <EmptyState compact icon="clock" title="Nothing yet" line="Every run, decision and change to an agent is listed here." /> : (
           <ul className={p.timeline}>
             {data.audit.map((e) => (
               <li key={e.id}>
@@ -301,6 +308,7 @@ function Performance({ data }: { data: Data }) {
     const last = mine.filter((x) => x.decided_at).sort((a, b) => b.decided_at!.localeCompare(a.decided_at!))[0];
     return { key, s, runs, pending: mine.filter((x) => x.status === 'pending').length, rate: decided.length ? Math.round((yes / decided.length) * 100) : null, last };
   });
+  const perf = useSort(rows, (r, key) => (key === 'agent' ? AGENTS[r.key].name : key === 'last' ? r.s?.last_run || null : key === 'runs' ? r.runs : key === 'pending' ? r.pending : r.rate));
 
   const alerts: Alert[] = [];
   for (const r of rows) {
@@ -319,14 +327,14 @@ function Performance({ data }: { data: Data }) {
       <Card title="Performance" aside="From the proposals and audit trail on this page">
         <div className="table-wrap">
           <table>
-            <thead><tr><th>Agent</th><th>Last run</th><th className="num">Runs</th><th className="num">Waiting</th><th className="num">Approval rate</th><th>Last decision</th></tr></thead>
+            <thead><tr><SortTh sortKey="agent" sort={perf.sort} onSort={perf.toggle}>Agent</SortTh><SortTh sortKey="last" sort={perf.sort} onSort={perf.toggle}>Last run</SortTh><SortTh sortKey="runs" sort={perf.sort} onSort={perf.toggle} numeric>Runs</SortTh><SortTh sortKey="pending" sort={perf.sort} onSort={perf.toggle} numeric>Waiting</SortTh><SortTh sortKey="rate" sort={perf.sort} onSort={perf.toggle} numeric>Approval rate</SortTh><th>Last decision</th></tr></thead>
             <tbody>
-              {rows.map((r) => (
+              {perf.sorted.map((r) => (
                 <tr key={r.key}>
                   <td><strong>{AGENTS[r.key].name}</strong></td>
                   <td className="muted small">{r.s?.last_run ? when(r.s.last_run) : 'Not run yet'}</td>
-                  <td className="num">{r.runs}</td>
-                  <td className="num">{r.pending}</td>
+                  <td className="num">{r.runs.toLocaleString()}</td>
+                  <td className="num">{r.pending.toLocaleString()}</td>
                   <td className="num">{r.rate === null ? '—' : `${r.rate}%`}</td>
                   <td>{r.last ? <span className={`badge ${STATUS_PILL[r.last.status]}`}>{STATUS_TEXT[r.last.status]}</span> : <span className="muted small">None yet</span>}</td>
                 </tr>
@@ -340,10 +348,10 @@ function Performance({ data }: { data: Data }) {
         {alerts.length === 0 ? <EmptyState compact tone="done" icon="inbox" title="All clear" line="Every agent is on, running and keeping up." /> : (
           <div className="stack" style={{ gap: 8 }}>
             {alerts.map((a) => (
-              <p key={a.key} className={a.tone === 'info' ? 'notice' : 'error'} style={{ margin: 0, ...(a.tone === 'warn' ? { background: 'var(--warn-soft)', color: 'var(--text)' } : {}) }}>
+              <div key={a.key} className={a.tone === 'info' ? 'notice' : 'error'} style={a.tone === 'warn' ? { background: 'var(--warn-soft)', color: 'var(--text)' } : undefined}>
                 <strong>{a.title}</strong>
-                <span className="muted small" style={{ display: 'block' }}>Agent: {a.agent}{a.at ? ` · ${when(a.at)}` : ''}</span>
-              </p>
+                <div className="muted small">Agent: {a.agent}{a.at ? ` · ${when(a.at)}` : ''}</div>
+              </div>
             ))}
           </div>
         )}
@@ -413,8 +421,8 @@ function AgentLimits({ agent, policy, base, onSaved }: { agent: AgentKey; policy
           <label className="small">Most value it may approve on its own each day ({base})<input inputMode="decimal" value={spend} onChange={(e) => setSpend(e.target.value)} placeholder="No limit" /></label>
         </>
       )}
-      <label className="small" style={{ display: 'flex', gap: 6 }}><input type="checkbox" checked={paused} onChange={(e) => setPaused(e.target.checked)} />Pause: don’t run and don’t carry out anything it prepared</label>
-      <p className="muted small" style={{ margin: 0 }}>Once saved, these limits take over from the auto-run setting. Anything held back waits for approval and is listed under “Held back by a limit”.</p>
+      <label className="small row"><input type="checkbox" checked={paused} onChange={(e) => setPaused(e.target.checked)} />Pause: don’t run and don’t carry out anything it prepared</label>
+      <div className="muted small">Once saved, these limits take over from the auto-run setting. Anything held back waits for approval and is listed under “Held back by a limit”.</div>
       <div className="row-actions"><button className="small primary" disabled={saving.busy} onClick={save}>Save limits</button><button className="small ghost" onClick={() => setOpen(false)}>Cancel</button></div>
     </div>
   );
@@ -436,12 +444,12 @@ function AgentSettings({ setting, info, base, onSaved }: { setting: Setting; inf
   });
   return (
     <div className="stack" style={{ width: '100%', gap: 8 }}>
-      <label className="small" style={{ display: 'flex', gap: 6 }}><input type="checkbox" checked={enabled} onChange={(e) => setEnabled(e.target.checked)} />Switched on</label>
+      <label className="small row"><input type="checkbox" checked={enabled} onChange={(e) => setEnabled(e.target.checked)} />Switched on</label>
       {info.auto && (
         <>
-          <label className="small" style={{ display: 'flex', gap: 6 }}><input type="checkbox" checked={auto} onChange={(e) => setAuto(e.target.checked)} />Run each morning and approve on its own, within the limit</label>
+          <label className="small row"><input type="checkbox" checked={auto} onChange={(e) => setAuto(e.target.checked)} />Run each morning and approve on its own, within the limit</label>
           <label className="small">{info.limitLabel}{setting.agent === 'purchasing' ? ` (${base})` : ''}<input inputMode="decimal" value={limit} onChange={(e) => setLimit(e.target.value)} /></label>
-          {auto && <p className="muted small" style={{ margin: 0 }}>Anything over the limit still waits for a person. Approvals made on their own are recorded as made for you.</p>}
+          {auto && <div className="muted small">Anything over the limit still waits for a person. Approvals made on their own are recorded as made for you.</div>}
         </>
       )}
       <div className="row-actions"><button className="small primary" disabled={saving.busy} onClick={save}>Save</button><button className="small ghost" onClick={() => setOpen(false)}>Cancel</button></div>
@@ -493,13 +501,13 @@ function ProposalView({ first, proposal: x, base, manager, vendors, emailConnect
       <div className={p.proposalHead}>
         <div>
           <h3>{x.title}</h3>
-          <p className="muted small" style={{ margin: '2px 0 0' }}>{AGENTS[x.agent].name} agent · {when(x.created_at)}{x.created_by_email ? `, run by ${x.created_by_email}` : ''}</p>
+          <div className="muted small">{AGENTS[x.agent].name} agent · {when(x.created_at)}{x.created_by_email ? `, run by ${x.created_by_email}` : ''}</div>
         </div>
         {x.agent !== 'close' && x.agent !== 'triage' && x.agent !== 'stock' && x.agent !== 'ship' && (!isRegistry(x.agent) || Number(x.total) > 0) && <strong className="num">{money(x.agent === 'cash' || x.agent === 'banking' || x.agent === 'bills' || x.agent === 'expenses' || x.agent === 'payroll' || x.agent === 'credit' || x.agent === 'chase' || x.agent === 'renewals' || x.agent === 'quotes' || x.agent === 'season' || x.agent === 'winback' || x.agent === 'margin' || x.agent === 'billcheck' || x.agent === 'prepay' || x.agent === 'markdown' || x.agent === 'payready' || x.agent === 'cashwatch' || isRegistry(x.agent) ? x.total : total, currency)}</strong>}
       </div>
-      <p className="small" style={{ margin: 0 }}>{x.summary}</p>
+      <div className="small">{x.summary}</div>
       {x.agent === 'collections' && x.status === 'pending' && <CollectionsDrafts proposalId={x.id} manager={manager} onReady={setDrafts} onDone={onChanged} />}
-      {x.agent === 'collections' && !drafts && <p className="muted small" style={{ margin: 0 }}>{emailConnected && !isDemo ? 'Approving sends these by email.' : `Email ${isDemo ? 'is off in the demo' : 'isn’t connected'}, so approving logs a follow-up for each customer and sends nothing.`}</p>}
+      {x.agent === 'collections' && !drafts && <div className="muted small">{emailConnected && !isDemo ? 'Approving sends these by email.' : `Email ${isDemo ? 'is off in the demo' : 'isn’t connected'}, so approving logs a follow-up for each customer and sends nothing.`}</div>}
 
       {x.agent !== 'cash' && !drafts && (
         <ul className={p.itemList}>
@@ -613,7 +621,7 @@ function ProposalView({ first, proposal: x, base, manager, vendors, emailConnect
                       <div className="muted small">
                         {i.vendor ? `From ${i.vendor}` : 'No supplier'} · {i.lead_days} days to arrive · order by {i.order_by ? new Date(`${String(i.order_by).slice(0, 10)}T00:00:00`).toLocaleDateString() : ''}
                       </div>
-                      {i.warning && <div className="small" style={{ color: 'var(--danger, #b42318)' }}>{i.warning}</div>}
+                      {i.warning && <div className="small" style={{ color: 'var(--danger)' }}>{i.warning}</div>}
                     </>
                   )}
                   {x.agent === 'quotes' && (
@@ -695,7 +703,7 @@ function ProposalView({ first, proposal: x, base, manager, vendors, emailConnect
                       <div className="muted small">
                         {i.date ? new Date(`${String(i.date).slice(0, 10)}T00:00:00`).toLocaleDateString() : ''} · {i.description}
                       </div>
-                      {Array.isArray(i.checks) && i.checks.length > 0 && <div className="small">{i.checks.map((c: string) => <span key={c} className="badge active" style={{ marginRight: 4 }}>{c}</span>)}</div>}
+                      {Array.isArray(i.checks) && i.checks.length > 0 && <div className="small row">{i.checks.map((c: string) => <span key={c} className="badge active">{c}</span>)}</div>}
                     </>
                   )}
                   {x.agent === 'bills' && (
@@ -781,9 +789,9 @@ function ProposalView({ first, proposal: x, base, manager, vendors, emailConnect
             <button disabled={busy.busy} onClick={() => decide(false)}>Turn down</button>
             {skip.length > 0 && <span className="muted small">{skip.length} left out</span>}
           </div>
-          {x.agent === 'cash' && x.items[0]?.link && <p className="muted small" style={{ margin: 0 }}>After approving, <Link href={x.items[0].link}>place the order in Portfolio</Link>. ErpJoy never moves money on its own.</p>}
+          {x.agent === 'cash' && x.items[0]?.link && <div className="muted small">After approving, <Link href={x.items[0].link}>place the order in Portfolio</Link>. ErpJoy never moves money on its own.</div>}
         </div>
-      ) : <p className="muted small" style={{ margin: 0 }}>Waiting for an owner or admin.</p>}
+      ) : <div className="muted small">Waiting for an owner or admin.</div>}
     </div>
   );
 }

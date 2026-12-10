@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import ErrorNotice from '@/components/ErrorNotice';
+import { FilterPills, SortTh, useSort } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Icon from '@/components/Icon';
@@ -117,6 +118,7 @@ function Autopilot() {
   const rows = useMemo(() => !data ? [] : (Object.keys(NAMES) as AgentKey[]).map((k) =>
     score(k, data.proposals.filter((x) => x.agent === k), data.settings.find((x) => x.agent === k))), [data]);
   const base = data?.base || 'USD';
+  const ladder = useSort(rows, (r, key) => (key === 'agent' ? NAMES[r.key].name : key === 'level' ? r.level : key === 'trust' ? r.trust : r.streak));
   const hours = Math.round(rows.reduce((t, r) => t + r.minutesSaved, 0) / 60);
   const handled = rows.reduce((t, r) => t + r.handled, 0);
   const onAuto = rows.filter((r) => r.level === 2).length;
@@ -135,7 +137,7 @@ function Autopilot() {
     <div className="stack">
       <div className="page-head">
         <div>
-          <p className="muted small" style={{ margin: 0 }}><Link href="/dashboard/brain">Brain</Link> · <Link href="/dashboard/brain/agents">Agents</Link></p>
+          <nav aria-label="Breadcrumb" className="muted small"><Link href="/dashboard/brain">Brain</Link> · <Link href="/dashboard/brain/agents">Agents</Link></nav>
           <h1>Earned autonomy</h1>
           <p className="muted">Agents earn the right to work on their own, one approved decision at a time. You approve every promotion, and you can take it back in one click.</p>
         </div>
@@ -153,27 +155,27 @@ function Autopilot() {
         )}
       </div>
 
-      {error && <ErrorNotice message={error} onRetry={() => { load(); }} />}
-      {data && !manager && <p className="notice" style={{ margin: 0 }}>Only owners and admins can promote or demote an agent.</p>}
+      <ErrorNotice title="Agents didn’t load" message={error} onRetry={() => { load(); }} />
+      {data && !manager && <div className="notice">Only owners and admins can promote or demote an agent.</div>}
       <p className="sr-only" role="status" aria-live="polite">{busy.busy ? 'Saving' : data ? `${onAuto} agents on autopilot` : ''}</p>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 12 }}>
+      <div className="stats">
         <Stat label="Agents on autopilot" value={data ? `${onAuto} of ${rows.filter((r) => NAMES[r.key].canAuto).length}` : null} />
         <Stat label="Value handled by agents" value={data ? money(handled, base) : null} />
-        <Stat label="Hours of prep saved" value={data ? `${hours} h` : null} />
+        <Stat label="Hours of prep saved" value={data ? `${hours.toLocaleString()} h` : null} />
       </div>
 
       <AutonomyLevels />
 
       <Card title="Autonomy ladder" aside={`Promotion needs ${MIN_DECISIONS}+ decisions, trust ${MIN_TRUST}+ and ${MIN_STREAK} clean approvals in a row`}>
-        {!data ? <Skeleton height={120} /> : rows.every((r) => r.decided === 0) ? (
+        {!data ? <div role="status" aria-label="Loading the autonomy ladder"><Skeleton height={120} /></div> : rows.every((r) => r.decided === 0) ? (
           <EmptyState compact icon="brain" title="No track record yet" line="Run the agents and decide on their proposals. Each untouched approval builds trust." />
         ) : (
           <div className="table-wrap">
             <table>
-              <thead><tr><th>Agent</th><th>Level</th><th className="num">Trust</th><th className={`num ${b.hideSm}`}>Streak</th><th className={`num ${b.hideSm}`}>Clean / edited / turned down</th><th className={`num ${b.hideSm}`}>Shadow replay</th><th className={`num ${b.hideSm}`}>Safe limit</th><th><span className="sr-only">Action</span></th></tr></thead>
+              <thead><tr><SortTh sortKey="agent" sort={ladder.sort} onSort={ladder.toggle}>Agent</SortTh><SortTh sortKey="level" sort={ladder.sort} onSort={ladder.toggle}>Level</SortTh><SortTh sortKey="trust" sort={ladder.sort} onSort={ladder.toggle} numeric>Trust</SortTh><SortTh sortKey="streak" sort={ladder.sort} onSort={ladder.toggle} numeric className={b.hideSm}>Streak</SortTh><th className={`num ${b.hideSm}`}>Clean / edited / turned down</th><th className={`num ${b.hideSm}`}>Shadow replay</th><th className={`num ${b.hideSm}`}>Safe limit</th><th><span className="sr-only">Action</span></th></tr></thead>
               <tbody>
-                {rows.map((r) => (
+                {ladder.sorted.map((r) => (
                   <tr key={r.key}>
                     <td><strong><Icon name={NAMES[r.key].icon} size={14} /> {NAMES[r.key].name}</strong></td>
                     <td><span className={`badge ${r.level === 2 ? 'active' : r.level === 1 ? 'approved' : 'inactive'}`}>{NAMES[r.key].canAuto ? LEVELS[r.level] : 'Always asks you'}</span></td>
@@ -195,9 +197,9 @@ function Autopilot() {
       </Card>
 
       {rows.some((r) => r.demote) && (
-        <p className="error" role="alert" style={{ margin: 0 }}>
+        <div className="error" role="alert">
           <strong>Trust dropped.</strong> {rows.filter((r) => r.demote).map((r) => NAMES[r.key].name).join(', ')} is on autopilot but its latest decisions were edited or turned down. Taking autonomy back is recommended.
-        </p>
+        </div>
       )}
 
       {data && <Learning manager={manager} />}
@@ -234,27 +236,27 @@ function ModuleMap({ rows }: { rows: Row[] }) {
   return (
     <>
       <Card title="The ladder" aside="Every level is earned, and every step up needs your approval">
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 8 }}>
+        <div className="stats">
           {([0, 1, 2, 3, 4, 5] as Level[]).map((l) => (
-            <div key={l} className="card" style={{ padding: 10 }}>
+            <div key={l} className="card">
               <strong className="small">{LEVEL_INFO[l].name}</strong>
-              <p className="muted small" style={{ margin: '4px 0' }}>{LEVEL_INFO[l].line}</p>
-              {l >= 2 && <p className="small" style={{ margin: 0 }}>Trust {LEVEL_INFO[l].trust}+ · {LEVEL_INFO[l].decisions}+ decisions · {LEVEL_INFO[l].streak} clean in a row</p>}
+              <div className="muted small">{LEVEL_INFO[l].line}</div>
+              {l >= 2 && <p className="small">Trust {LEVEL_INFO[l].trust}+ · {LEVEL_INFO[l].decisions}+ decisions · {LEVEL_INFO[l].streak} clean in a row</p>}
             </div>
           ))}
         </div>
       </Card>
 
       <Card title="Autonomy map: every module" aside={`${ALL_ACTIONS.length} actions in ${MODULES.length} modules · ${full} can reach full autopilot · ${count('critical')} always need a person`}>
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 10 }}>
-          <select value={mod} onChange={(e) => setMod(e.target.value)}>
+        <div className="row" style={{ marginBottom: 'var(--s-3)' }}>
+          <select aria-label="Module" value={mod} onChange={(e) => setMod(e.target.value)}>
             <option value="all">All modules</option>
             {MODULES.map((m) => <option key={m.key} value={m.key}>{m.name}</option>)}
           </select>
-          <select value={risk} onChange={(e) => setRisk(e.target.value as any)}>
-            <option value="all">Any risk</option>
-            {(['low', 'medium', 'high', 'critical'] as Risk[]).map((r) => <option key={r} value={r}>{r[0].toUpperCase() + r.slice(1)} risk ({count(r)})</option>)}
-          </select>
+          <FilterPills<'all' | Risk> label="Risk" value={risk} onChange={setRisk} options={[
+            { id: 'all' as const, label: 'Any risk', count: ALL_ACTIONS.length },
+            ...(['low', 'medium', 'high', 'critical'] as Risk[]).map((r) => ({ id: r, label: `${r[0].toUpperCase() + r.slice(1)} risk`, count: count(r) }))
+          ]} />
         </div>
         <p className="sr-only" role="status" aria-live="polite">{list.reduce((t, m) => t + m.actions.length, 0)} actions shown in {list.length} modules</p>
         <div className="table-wrap">
@@ -337,15 +339,15 @@ function Learning({ manager }: { manager: boolean }) {
   const reasons = Object.entries(d.reasons).sort((a, b) => b[1] - a[1]);
   const maxW = Math.max(1, ...d.weekly.map((w) => w.measured));
   return (
-    <Card title="What the agents learned" aside={`${inUse.length} lessons in use · applied ${applied} times`}>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12, marginBottom: 12 }}>
+    <Card title="What the agents learned" aside={`${inUse.length.toLocaleString()} lessons in use · applied ${applied.toLocaleString()} times`}>
+      <div className="stats" style={{ marginBottom: 'var(--s-3)' }}>
         <div>
-          <p className="muted small" style={{ margin: 0 }}>Results: did it work?</p>
-          {d.outcomes.length === 0 ? <p className="small" style={{ margin: 0 }}>Measured each morning, 3 to 14 days after the agent acts: was the invoice paid, the stock back above its reorder level, the close item cleared?</p> :
+          <div className="muted small">Results: did it work?</div>
+          {d.outcomes.length === 0 ? <div className="small">Measured each morning, 3 to 14 days after the agent acts: was the invoice paid, the stock back above its reorder level, the close item cleared?</div> :
             d.outcomes.map((o) => (
-              <p key={o.agent} className="small" style={{ margin: 0 }}>
+              <div key={o.agent} className="small">
                 <strong>{Math.round((o.worked / Math.max(1, o.measured)) * 100)}%</strong> of {o.agent} actions worked ({o.worked} of {o.measured}){o.avg_days !== null ? `, paid in ${o.avg_days} days on average` : ''}
-              </p>
+              </div>
             ))}
           {d.weekly.length > 1 && (
             <div style={{ display: 'flex', alignItems: 'flex-end', gap: 3, height: 40, marginTop: 6 }} aria-label="Share that worked, by week">
@@ -358,9 +360,9 @@ function Learning({ manager }: { manager: boolean }) {
           )}
         </div>
         <div>
-          <p className="muted small" style={{ margin: 0 }}>Why proposals get turned down</p>
-          {reasons.length === 0 ? <p className="small" style={{ margin: 0 }}>Pick a reason when you turn one down, and it shows here.</p> :
-            reasons.map(([k, n]) => <p key={k} className="small" style={{ margin: 0 }}>{REASONS[k] || k}: <strong>{n}</strong></p>)}
+          <div className="muted small">Why proposals get turned down</div>
+          {reasons.length === 0 ? <div className="small">Pick a reason when you turn one down, and it shows here.</div> :
+            reasons.map(([k, n]) => <div key={k} className="small">{REASONS[k] || k}: <strong>{n.toLocaleString()}</strong></div>)}
         </div>
       </div>
       {d.lessons.length === 0 ? (
@@ -368,14 +370,14 @@ function Learning({ manager }: { manager: boolean }) {
       ) : (
         <div className="table-wrap">
           <table>
-            <thead><tr><th>Lesson</th><th>Agent</th><th>Status</th><th className="num">Used</th><th /></tr></thead>
+            <thead><tr><th>Lesson</th><th>Agent</th><th>Status</th><th className="num">Used</th><th><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>
               {d.lessons.map((l) => (
                 <tr key={l.id}>
                   <td className="small">{lessonText(l)}</td>
                   <td className="small">{l.agent}</td>
                   <td><span className={`badge ${LESSON_BADGE[l.status]}`}>{l.kind === 'ineffective' && l.status === 'active' ? 'Suggestion' : LESSON_STATUS[l.status]}</span></td>
-                  <td className="num">{l.applied}</td>
+                  <td className="num">{l.applied.toLocaleString()}</td>
                   <td>{manager && (
                     <div className="row-actions">
                       {l.status !== 'off' && <button className="small ghost" disabled={busy.busy} onClick={() => setStatus(l, 'off')}>Switch off</button>}

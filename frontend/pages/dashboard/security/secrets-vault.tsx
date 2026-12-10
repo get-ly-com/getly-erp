@@ -1,13 +1,17 @@
 import ErrorNotice from '@/components/ErrorNotice';
 import { FormEvent, useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
+import EmptyState from '@/components/EmptyState';
 import Skeleton, { SkeletonStats } from '@/components/Skeleton';
+import { FilterPills } from '@/components/AccountingKit';
+import { confirmDialog } from '@/components/ConfirmDialog';
 import { toast } from '@/components/Toast';
+import { formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import a from '@/styles/access.module.css';
 
-// Secrets Vault: Encrypted API keys and rotation management
+// Secrets vault: encrypted API keys and when each one is due to be rotated
 export default function SecretsVault() {
   return <AppShell><VaultApp /></AppShell>;
 }
@@ -36,6 +40,24 @@ type AccessRow = {
   created_at: string;
 };
 
+type DueFilter = 'all' | 'overdue' | 'soon';
+
+const DUE_SOON_DAYS = 7;
+const words = (value: string) => value.replace(/_/g, ' ');
+const days = (n: number) => `${Math.abs(n).toLocaleString()} ${Math.abs(n) === 1 ? 'day' : 'days'}`;
+const isOverdue = (s: Secret) => s.days_until_rotation <= 0;
+const isSoon = (s: Secret) => s.days_until_rotation > 0 && s.days_until_rotation <= DUE_SOON_DAYS;
+
+const PRACTICES = [
+  ['Never log secrets', 'keys are encrypted at rest in the vault; only a fingerprint is kept here'],
+  ['Rotate every 90 days', 'this page shows what is overdue or due within 7 days'],
+  ['Revoke old keys', 'after rotating here, revoke the old key at the provider'],
+  ['One key per service', 'each integration gets its own API key'],
+  ['Every change is recorded', 'each stored or rotated secret is logged with user, time and IP'],
+  ['Keep environments apart', 'test keys stay separate from production'],
+  ['If a key leaks', 'rotate straight away with the reason “Compromise suspected”']
+];
+
 function VaultApp() {
   const [secrets, setSecrets] = useState<Secret[] | null>(null);
   const [failed, setFailed] = useState('');
@@ -47,6 +69,8 @@ function VaultApp() {
   const [secretType, setSecretType] = useState('api_key');
   const [environment, setEnvironment] = useState('test');
   const [secretValue, setSecretValue] = useState('');
+  const [due, setDue] = useState<DueFilter>('all');
+  const [search, setSearch] = useState('');
   const { busy, run: once } = useSubmit();
 
   const load = async () => {
@@ -83,8 +107,15 @@ function VaultApp() {
   };
 
   // Replaces the stored value and restarts the rotation clock. The old key must still be revoked at the provider.
-  const rotateSecret = (event: FormEvent, secretId: number) => {
+  const rotateSecret = async (event: FormEvent, secretId: number) => {
     event.preventDefault();
+    const target = secrets?.find((s) => s.id === secretId);
+    const ok = await confirmDialog(`Replace the stored ${target ? `${target.service_name} (${target.environment})` : ''} secret?`, {
+      detail: 'The old value is overwritten and can’t be recovered here. Anything still using it will stop working once you revoke it at the provider.',
+      confirmLabel: 'Rotate secret',
+      danger: true
+    });
+    if (!ok) return;
     once(async () => {
       try {
         await rpc('grc', 'zt_rotate_secret', {
@@ -106,7 +137,7 @@ function VaultApp() {
   if (failed && !secrets) {
     return (
       <div className="stack">
-        <div className="page-head"><div><h1>Secrets Vault</h1></div></div>
+        <div className="page-head"><div><h1>Secrets vault</h1></div></div>
         <ErrorNotice title="Secrets didn't load" message={failed} onRetry={retry} />
       </div>
     );
@@ -116,206 +147,221 @@ function VaultApp() {
     return <div className="stack" role="status" aria-label="Loading secrets"><Skeleton width={200} height={28} /><SkeletonStats count={3} /><Skeleton width="100%" height={160} /></div>;
   }
 
-  const needsRotation = secrets.filter(s => s.days_until_rotation <= 7 && s.days_until_rotation > 0);
-  const overdue = secrets.filter(s => s.days_until_rotation <= 0);
+  const active = secrets.filter((s) => s.is_active);
+  const needsRotation = secrets.filter(isSoon);
+  const overdue = secrets.filter(isOverdue);
+  const term = search.trim().toLowerCase();
+  const shown = active
+    .filter((s) => due === 'all' || (due === 'overdue' ? isOverdue(s) : isSoon(s)))
+    .filter((s) => !term || `${s.service_name} ${s.secret_type} ${s.environment} ${s.key_prefix}`.toLowerCase().includes(term));
+  const rotating = rotationDialog !== null ? secrets.find((s) => s.id === rotationDialog) : undefined;
 
   return (
     <div className="stack">
       <div className="page-head">
         <div>
-          <h1>Secrets Vault</h1>
-          <p className="muted">API keys and secrets stored encrypted in the vault. Rotation due every 90 days by default. Values are never shown or logged.</p>
-        </div>
-        <div style={{ display: 'flex', gap: '0.5rem' }}>
-          <span className={`badge ${overdue.length > 0 ? 'danger' : 'muted'}`}>{overdue.length} overdue</span>
-          <span className={`badge ${needsRotation.length > 0 ? 'warning' : 'muted'}`}>{needsRotation.length} due soon</span>
+          <h1>Secrets vault</h1>
+          <p className="muted">API keys and secrets, stored encrypted. Rotation is due every 90 days by default. Values are never shown or logged.</p>
         </div>
       </div>
 
-      {/* Rotation Status */}
-      {overdue.length > 0 && (
-        <div className="card danger" style={{ background: '#ffe6e6', padding: '1rem' }}>
-          <strong>Rotation Overdue:</strong>
-          <ul style={{ marginTop: '0.5rem' }}>
-            {overdue.map(s => (
-              <li key={s.id}>{s.service_name} ({s.environment}) - {Math.abs(s.days_until_rotation)} days overdue</li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      {needsRotation.length > 0 && (
-        <div className="card warning" style={{ background: '#fffce6', padding: '1rem' }}>
-          <strong>Rotation Due Soon:</strong>
-          <ul style={{ marginTop: '0.5rem' }}>
-            {needsRotation.map(s => (
-              <li key={s.id}>{s.service_name} ({s.environment}) - {s.days_until_rotation} days</li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      {/* Active Secrets */}
-      <div>
-        <h2>Active Secrets</h2>
-        <table>
-          <thead>
-            <tr>
-              <th>Service</th>
-              <th>Type</th>
-              <th>Environment</th>
-              <th>Key Prefix</th>
-              <th>Last Rotated</th>
-              <th>Next Rotation</th>
-              <th>Days Until Rotation</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody>
-            {secrets.filter(s => s.is_active).map((secret) => (
-              <tr key={secret.id} style={{ background: secret.days_until_rotation <= 0 ? '#fff5f5' : secret.days_until_rotation <= 7 ? '#fffef0' : '' }}>
-                <td><strong>{secret.service_name}</strong></td>
-                <td>{secret.secret_type}</td>
-                <td><span className={`badge ${secret.environment === 'production' ? 'danger' : 'info'}`}>{secret.environment}</span></td>
-                <td><code style={{ fontSize: '0.85em' }}>{secret.key_prefix}</code></td>
-                <td><small>{new Date(secret.last_rotated_at).toLocaleDateString()}</small></td>
-                <td><small>{new Date(secret.next_rotation_at).toLocaleDateString()}</small></td>
-                <td>
-                  <strong className={
-                    secret.days_until_rotation <= 0 ? 'danger' :
-                    secret.days_until_rotation <= 7 ? 'warning' :
-                    ''
-                  }>
-                    {secret.days_until_rotation} days
-                  </strong>
-                </td>
-                <td>
-                  <button
-                    type="button"
-                    onClick={() => { setRotationDialog(secret.id); setRotationValue(''); }}
-                    style={{ fontSize: '0.9em', padding: '0.25rem 0.5rem' }}
-                  >
-                    Rotate
-                  </button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <div className="stats">
+        <div className="card"><div className="stat-label">Active secrets</div><div className="stat-value">{active.length.toLocaleString()}</div></div>
+        <div className="card"><div className="stat-label">Rotation overdue</div><div className={`stat-value ${overdue.length ? a.no : ''}`}>{overdue.length.toLocaleString()}</div></div>
+        <div className="card"><div className="stat-label">Due within {DUE_SOON_DAYS} days</div><div className="stat-value">{needsRotation.length.toLocaleString()}</div></div>
+        <div className="card"><div className="stat-label">Production keys</div><div className="stat-value">{active.filter((s) => s.environment === 'production').length.toLocaleString()}</div></div>
       </div>
 
-      {/* Add Secret */}
-      <div>
-        <h2>Store a Secret</h2>
-        <form onSubmit={addSecret} className={a.form}>
-          <div className={a.field}>
-            <label>Service</label>
-            <input type="text" placeholder="e.g., stripe" value={service} onChange={(e) => setService(e.target.value)} required />
-          </div>
-          <div className={a.field}>
-            <label>Type</label>
-            <select value={secretType} onChange={(e) => setSecretType(e.target.value)}>
-              <option value="api_key">API key</option>
-              <option value="webhook_secret">Webhook secret</option>
-              <option value="oauth_token">OAuth token</option>
-              <option value="private_key">Private key</option>
-            </select>
-          </div>
-          <div className={a.field}>
-            <label>Environment</label>
-            <select value={environment} onChange={(e) => setEnvironment(e.target.value)}>
-              <option value="test">Test</option>
-              <option value="staging">Staging</option>
-              <option value="production">Production</option>
-            </select>
-          </div>
-          <div className={a.field}>
-            <label>Secret Value</label>
-            <input type="password" autoComplete="off" value={secretValue} onChange={(e) => setSecretValue(e.target.value)} required minLength={8} />
-          </div>
-          <button type="submit" disabled={busy}>{busy ? 'Storing...' : 'Store Secret'}</button>
-        </form>
-      </div>
-
-      {/* Rotation Dialog */}
-      {rotationDialog !== null && (
-        <div className="card" style={{ padding: '1rem', background: '#f9f9f9', marginTop: '1rem' }}>
-          <h3>Rotate Secret</h3>
-          <form onSubmit={(e) => rotateSecret(e, rotationDialog)} className={a.form}>
-            <div className={a.field}>
-              <label>Rotation Reason</label>
-              <select value={rotationReason} onChange={(e) => setRotationReason(e.target.value)}>
-                <option value="">Select reason...</option>
-                <option value="scheduled">Scheduled rotation</option>
-                <option value="compromise_suspected">Compromise suspected</option>
-                <option value="employee_departure">Employee departure</option>
-                <option value="manual">Manual rotation</option>
-              </select>
-            </div>
-            <div className={a.field}>
-              <label>New Secret Value</label>
-              <input type="password" autoComplete="off" value={rotationValue} onChange={(e) => setRotationValue(e.target.value)} required minLength={8} />
-            </div>
-            <div style={{ display: 'flex', gap: '0.5rem' }}>
-              <button type="submit" disabled={busy || !rotationReason || rotationValue.length < 8}>
-                {busy ? 'Processing...' : 'Confirm Rotation'}
-              </button>
-              <button type="button" onClick={() => setRotationDialog(null)}>
-                Cancel
-              </button>
-            </div>
-            <p className="muted" style={{ marginTop: '0.5rem', fontSize: '0.9em' }}>
-              Create the new key at the provider first, paste it here, then revoke the old key at the provider.
-            </p>
-          </form>
-        </div>
-      )}
-
-      {/* Security Best Practices */}
-      <div>
-        <h2>Secrets Management Best Practices</h2>
-        <div className="card" style={{ padding: '1rem', background: '#f0f8ff' }}>
+      {(overdue.length > 0 || needsRotation.length > 0) && (
+        <section className="card stack" role="status">
+          <h2>Needs rotating</h2>
           <ul>
-            <li><strong>Never log secrets:</strong> Keys are encrypted at rest in the vault; only a fingerprint is kept here</li>
-            <li><strong>Rotate every 90 days:</strong> This page shows what is overdue or due within 7 days</li>
-            <li><strong>Revoke old keys:</strong> After rotating here, revoke the old key at the provider</li>
-            <li><strong>Unique keys per service:</strong> Each integration gets its own API key</li>
-            <li><strong>Audit all changes:</strong> Every stored or rotated secret is logged with user, time and IP</li>
-            <li><strong>Environment separation:</strong> Test keys separate from production</li>
-            <li><strong>Compromise response:</strong> Rotate immediately with reason "Compromise suspected"</li>
-          </ul>
-        </div>
-      </div>
-
-      {/* Access Log */}
-      <div>
-        <h2>Recent Secret Access</h2>
-        <p className="muted">Only owners and admins can see this page. Every change is logged.</p>
-        <table>
-          <thead>
-            <tr>
-              <th>Service</th>
-              <th>Action</th>
-              <th>User</th>
-              <th>Time</th>
-            </tr>
-          </thead>
-          <tbody>
-            {accessLog.length === 0 ? (
-              <tr>
-                <td colSpan={4} style={{ textAlign: 'center', padding: '2rem' }} className="muted">No secret activity yet.</td>
-              </tr>
-            ) : accessLog.map((row) => (
-              <tr key={row.id}>
-                <td>{row.service_name} ({row.environment})</td>
-                <td>{row.action}{row.reason ? ` (${row.reason.replace(/_/g, ' ')})` : ''}</td>
-                <td><code style={{ fontSize: '0.85em' }}>{row.user_id ? `${row.user_id.substring(0, 8)}...` : '-'}</code></td>
-                <td><small>{new Date(row.created_at).toLocaleString()}</small></td>
-              </tr>
+            {overdue.map((s) => (
+              <li key={s.id}><strong>{s.service_name}</strong> ({s.environment}) <span className="badge overdue">{days(s.days_until_rotation)} overdue</span></li>
             ))}
-          </tbody>
-        </table>
-      </div>
+            {needsRotation.map((s) => (
+              <li key={s.id}><strong>{s.service_name}</strong> ({s.environment}) <span className="badge due">Due in {days(s.days_until_rotation)}</span></li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section className="card stack">
+        <h2>Active secrets</h2>
+        {active.length === 0 ? (
+          <EmptyState compact icon="settings" title="No secrets stored yet" line="Store your first API key below. Only a short prefix is ever shown." />
+        ) : (
+          <>
+            <div className={a.row}>
+              <label>
+                Search
+                <input type="search" aria-label="Search secrets" placeholder="Service, type, environment or prefix" value={search} onChange={(e) => setSearch(e.target.value)} />
+              </label>
+            </div>
+            <FilterPills<DueFilter>
+              label="Filter by rotation"
+              value={due}
+              onChange={setDue}
+              options={[
+                { id: 'all', label: 'All', count: active.length },
+                { id: 'overdue', label: 'Overdue', count: active.filter(isOverdue).length },
+                { id: 'soon', label: 'Due soon', count: active.filter(isSoon).length }
+              ]}
+            />
+            {shown.length === 0
+              ? <EmptyState compact icon="search" title="No matching secrets" line="Try another filter or search." />
+              : <SecretTable rows={shown} onRotate={(id) => { setRotationDialog(id); setRotationValue(''); }} />}
+          </>
+        )}
+      </section>
+
+      {rotationDialog !== null && (
+        <section className="card stack" aria-labelledby="rotate-title">
+          <h2 id="rotate-title">Rotate {rotating ? `${rotating.service_name} (${rotating.environment})` : 'secret'}</h2>
+          <form onSubmit={(e) => rotateSecret(e, rotationDialog)} className="stack">
+            <div className="form-grid">
+              <label>
+                Reason
+                <select value={rotationReason} onChange={(e) => setRotationReason(e.target.value)} required>
+                  <option value="">Choose a reason…</option>
+                  <option value="scheduled">Scheduled rotation</option>
+                  <option value="compromise_suspected">Compromise suspected</option>
+                  <option value="employee_departure">Employee departure</option>
+                  <option value="manual">Manual rotation</option>
+                </select>
+              </label>
+              <label>
+                New secret value
+                <input type="password" autoComplete="off" value={rotationValue} onChange={(e) => setRotationValue(e.target.value)} required minLength={8} />
+              </label>
+            </div>
+            <p className="muted small">Create the new key at the provider first, paste it here, then revoke the old key at the provider.</p>
+            <div className="row-actions">
+              <button type="button" className="ghost" onClick={() => setRotationDialog(null)}>Cancel</button>
+              <button type="submit" className="primary" disabled={busy || !rotationReason || rotationValue.length < 8}>
+                {busy ? 'Rotating…' : 'Rotate secret'}
+              </button>
+            </div>
+          </form>
+        </section>
+      )}
+
+      <section className="card stack">
+        <h2>Store a secret</h2>
+        <form onSubmit={addSecret} className="stack">
+          <div className="form-grid">
+            <label>
+              Service
+              <input type="text" placeholder="e.g. stripe" value={service} onChange={(e) => setService(e.target.value)} required />
+            </label>
+            <label>
+              Type
+              <select value={secretType} onChange={(e) => setSecretType(e.target.value)}>
+                <option value="api_key">API key</option>
+                <option value="webhook_secret">Webhook secret</option>
+                <option value="oauth_token">OAuth token</option>
+                <option value="private_key">Private key</option>
+              </select>
+            </label>
+            <label>
+              Environment
+              <select value={environment} onChange={(e) => setEnvironment(e.target.value)}>
+                <option value="test">Test</option>
+                <option value="staging">Staging</option>
+                <option value="production">Production</option>
+              </select>
+            </label>
+            <label>
+              Secret value
+              <input type="password" autoComplete="off" value={secretValue} onChange={(e) => setSecretValue(e.target.value)} required minLength={8} />
+            </label>
+          </div>
+          <div><button type="submit" className="primary" disabled={busy}>{busy ? 'Storing…' : 'Store secret'}</button></div>
+        </form>
+      </section>
+
+      <section className="card stack">
+        <h2>Recent secret activity</h2>
+        <p className="muted small">Only owners and admins can see this page. Every change is logged.</p>
+        {accessLog.length === 0
+          ? <EmptyState compact icon="clock" title="No secret activity yet" line="Each time a secret is stored or rotated, it is recorded here." />
+          : <AccessTable rows={accessLog} />}
+      </section>
+
+      <section className="card">
+        <h2>Good practice</h2>
+        <ul>{PRACTICES.map(([name, line]) => <li key={name}><strong>{name}:</strong> {line}</li>)}</ul>
+      </section>
+    </div>
+  );
+}
+
+function SecretTable({ rows, onRotate }: { rows: Secret[]; onRotate: (id: number) => void }) {
+  return (
+    <div className="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Service</th>
+            <th>Type</th>
+            <th>Environment</th>
+            <th>Key prefix</th>
+            <th>Last rotated</th>
+            <th>Next rotation</th>
+            <th>Status</th>
+            <th><span className="sr-only">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((secret) => (
+            <tr key={secret.id}>
+              <td><strong>{secret.service_name}</strong></td>
+              <td>{words(secret.secret_type)}</td>
+              <td><span className={`badge ${secret.environment === 'production' ? 'urgent' : 'info'}`}>{secret.environment}</span></td>
+              <td><code className="small">{secret.key_prefix}</code></td>
+              <td className="small">{formatDate(secret.last_rotated_at)}</td>
+              <td className="small">{formatDate(secret.next_rotation_at)}</td>
+              <td>
+                {isOverdue(secret)
+                  ? <span className="badge overdue">{days(secret.days_until_rotation)} overdue</span>
+                  : <span className={`badge ${isSoon(secret) ? 'due' : 'active'}`}>{days(secret.days_until_rotation)} left</span>}
+              </td>
+              <td>
+                <div className="row-actions">
+                  <button type="button" onClick={() => onRotate(secret.id)} aria-label={`Rotate ${secret.service_name} ${secret.environment} secret`}>Rotate</button>
+                </div>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function AccessTable({ rows }: { rows: AccessRow[] }) {
+  return (
+    <div className="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Service</th>
+            <th>Action</th>
+            <th>User</th>
+            <th>Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row.id}>
+              <td>{row.service_name} <span className="muted">({row.environment})</span></td>
+              <td>{row.action}{row.reason ? ` (${words(row.reason)})` : ''}</td>
+              <td><code className="small" title={row.user_id}>{row.user_id ? `${row.user_id.substring(0, 8)}…` : '-'}</code></td>
+              <td className="small">{new Date(row.created_at).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }

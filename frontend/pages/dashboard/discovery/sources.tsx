@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
+import { FilterPills } from '@/components/AccountingKit';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
@@ -56,6 +57,7 @@ function DiscoverySources() {
   const [error, setError] = useState('');
   const [editing, setEditing] = useState<SourceDef | null>(null);
   const [running, setRunning] = useState<SourceDef | null>(null);
+  const [callFilter, setCallFilter] = useState<'all' | 'failed' | 'test'>('all');
   const busy = useSubmit();
 
   const load = useCallback(async () => {
@@ -67,6 +69,7 @@ function DiscoverySources() {
   if (error) return <div className="stack"><div className="card"><ErrorNotice title="Sources didn’t load" message={error} onRetry={load} /></div></div>;
 
   const rowOf = (code: string) => state?.connectors.find((c) => c.code === code);
+  const shownCalls = (state?.calls || []).filter((c) => callFilter === 'all' || (callFilter === 'failed' ? !c.ok : c.is_test));
 
   const toggle = (def: SourceDef, on: boolean) => busy.run(async () => {
     try {
@@ -95,10 +98,10 @@ function DiscoverySources() {
         <div className="row-actions"><Link href="/dashboard/discovery" className="button">Back to Discovery</Link></div>
       </div>
 
-      {!state ? <Skeleton height={300} /> : GROUPS.map((group) => (
+      {!state ? <div role="status" aria-label="Loading data sources"><Skeleton height={300} /></div> : GROUPS.map((group) => (
         <div className="card" key={group.id}>
-          <h2 style={{ marginTop: 0 }}>{group.title}</h2>
-          <p className="muted" style={{ marginTop: -6 }}>{group.line}</p>
+          <h2>{group.title}</h2>
+          <p className="muted">{group.line}</p>
           <div className="table-wrap">
             <table>
               <thead><tr><th>Source</th><th>Cost</th><th>Today</th><th>Last run</th><th><span className="sr-only">Actions</span></th></tr></thead>
@@ -113,14 +116,14 @@ function DiscoverySources() {
                         {row?.is_active ? <span className="badge active">On</span> : <span className="badge archived">Off</span>}
                         {!def.verified && <> <span className="badge new" title={def.verifyNote}>Unverified</span></>}
                         <div className="muted">{def.finds}</div>
-                        {!def.verified && def.verifyNote && <div className="muted" style={{ fontSize: 12 }}>{def.verifyNote}</div>}
+                        {!def.verified && def.verifyNote && <div className="muted small">{def.verifyNote}</div>}
                         {row?.last_error && <ErrorNotice message={`Last run: ${row.last_error}`} />}
                       </td>
-                      <td><span className={`badge ${COST[def.cost][0]}`}>{COST[def.cost][1]}</span><div className="muted" style={{ fontSize: 12 }}>{def.costNote}</div></td>
-                      <td>{row ? `${row.used_today} of ${row.daily_cap}` : <span className="muted">Not set up</span>}</td>
+                      <td><span className={`badge ${COST[def.cost][0]}`}>{COST[def.cost][1]}</span><div className="muted small">{def.costNote}</div></td>
+                      <td>{row ? `${row.used_today.toLocaleString()} of ${row.daily_cap.toLocaleString()}` : <span className="muted">Not set up</span>}</td>
                       <td>
                         {when(row?.last_run_at || null)}
-                        {row?.last_found != null && <div className="muted">{row.last_found} found · {row.found_total} in total</div>}
+                        {row?.last_found != null && <div className="muted">{row.last_found.toLocaleString()} found · {row.found_total.toLocaleString()} in total</div>}
                       </td>
                       <td>
                         <div className="row-actions" style={{ flexWrap: 'wrap' }}>
@@ -142,13 +145,22 @@ function DiscoverySources() {
       ))}
 
       {state && (
-        <div className="card table-wrap">
-          <h2 style={{ marginTop: 0 }}>Recent calls</h2>
-          {state.calls.length === 0 ? <p className="muted">Nothing yet. Every call to an outside service is listed here.</p> : (
-            <table>
+        <div className="card">
+          <h2>Recent calls</h2>
+          {state.calls.length > 0 && (
+            <FilterPills<'all' | 'failed' | 'test'> label="Show calls" value={callFilter} onChange={setCallFilter} options={[
+              { id: 'all', label: 'All', count: state.calls.length },
+              { id: 'failed', label: 'Failed', count: state.calls.filter((c) => !c.ok).length },
+              { id: 'test', label: 'Tests', count: state.calls.filter((c) => c.is_test).length }
+            ]} />
+          )}
+          {state.calls.length === 0 ? <EmptyState compact icon="clock" title="No calls yet" line="Every call to an outside service is listed here once a source runs or is tested." /> : shownCalls.length === 0 ? (
+            <EmptyState compact tone="done" icon="check" title={callFilter === 'failed' ? 'No failed calls' : 'No test calls'} line="Nothing in the recent calls matches this filter." action={{ label: 'Show all calls', onClick: () => setCallFilter('all') }} />
+          ) : (
+            <div className="table-wrap"><table>
               <thead><tr><th>When</th><th>Source</th><th>Service</th><th>Result</th><th>Time</th></tr></thead>
               <tbody>
-                {state.calls.map((c, i) => (
+                {shownCalls.map((c, i) => (
                   <tr key={i}>
                     <td>{when(c.at)}</td>
                     <td>{SOURCES.find((s) => s.code === c.code)?.name || c.code}{c.is_test && <span className="muted"> · test</span>}</td>
@@ -158,9 +170,9 @@ function DiscoverySources() {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
           )}
-          <p className="muted" style={{ marginTop: 12 }}>ErpJoy only uses official APIs and public feeds. It never scrapes websites that forbid it, and never LinkedIn or Facebook.</p>
+          <p className="muted">ErpJoy only uses official APIs and public feeds. It never scrapes websites that forbid it, and never LinkedIn or Facebook.</p>
         </div>
       )}
 
@@ -211,21 +223,21 @@ function SettingsForm({ def, row, onClose, onSaved }: { def: SourceDef; row?: Ro
             <label>{def.keyLabel || 'API key'}{row?.has_key ? ' (saved, leave empty to keep it)' : ''}
               <input type="password" autoComplete="off" value={key} onChange={(e) => setKey(e.target.value)} placeholder={row?.has_key ? '••••••••' : 'Paste your key'} required={!row?.has_key} />
             </label>
-            <p className="muted" style={{ fontSize: 13 }}>{def.keyHelp} {def.keyUrl && <a href={def.keyUrl} target="_blank" rel="noopener noreferrer">Get a key</a>}</p>
+            <p className="muted small">{def.keyHelp} {def.keyUrl && <a href={def.keyUrl} target="_blank" rel="noopener noreferrer">Get a key</a>}</p>
           </>
         )}
         <div className="form-grid">
           {fields.map((f) => (
             <label key={f.name}>{f.label}
               {f.multiline
-                ? <textarea rows={4} value={values[f.name] || ''} placeholder={f.placeholder} onChange={(e) => setValues((v) => ({ ...v, [f.name]: e.target.value }))} />
-                : <input value={values[f.name] || ''} placeholder={f.placeholder} onChange={(e) => setValues((v) => ({ ...v, [f.name]: e.target.value }))} />}
-              {f.help && <span className="muted" style={{ fontSize: 12 }}>{f.help}</span>}
+                ? <textarea rows={4} aria-label={f.label} value={values[f.name] || ''} placeholder={f.placeholder} onChange={(e) => setValues((v) => ({ ...v, [f.name]: e.target.value }))} />
+                : <input aria-label={f.label} value={values[f.name] || ''} placeholder={f.placeholder} onChange={(e) => setValues((v) => ({ ...v, [f.name]: e.target.value }))} />}
+              {f.help && <span className="muted small">{f.help}</span>}
             </label>
           ))}
           <label>Most runs a day
-            <input type="number" min={0} max={5000} value={cap} onChange={(e) => setCap(e.target.value)} />
-            <span className="muted" style={{ fontSize: 12 }}>Tests count too. {def.cost === 'your_key' ? 'This keeps your provider bill in check.' : 'This keeps us polite to a free service.'}</span>
+            <input type="number" inputMode="numeric" min={0} max={5000} value={cap} onChange={(e) => setCap(e.target.value)} />
+            <span className="muted small">Tests count too. {def.cost === 'your_key' ? 'This keeps your provider bill in check.' : 'This keeps us polite to a free service.'}</span>
           </label>
         </div>
         <ErrorNotice message={error} />
@@ -252,8 +264,8 @@ function RunForm({ def, row, onClose, onDone }: { def: SourceDef; row?: Row; onC
       try {
         const result = await runRoute({ code: def.code, action: 'run', input: values });
         setOut(result);
-        if (result.contacts_saved != null) toast.success(`${result.contacts_saved} ${result.contacts_saved === 1 ? 'person' : 'people'} saved`, { detail: 'They are on the Find people page.' });
-        else toast.success(`${result.found} found, ${result.added} new`, { detail: result.evidence ? `${result.evidence} pieces of evidence saved.` : undefined });
+        if (result.contacts_saved != null) toast.success(`${result.contacts_saved.toLocaleString()} ${result.contacts_saved === 1 ? 'person' : 'people'} saved`, { detail: 'They are on the Find people page.' });
+        else toast.success(`${result.found.toLocaleString()} found, ${result.added.toLocaleString()} new`, { detail: result.evidence ? `${result.evidence} pieces of evidence saved.` : undefined });
       } catch (err: any) { setError(err.message); }
       onDone();
     });
@@ -266,12 +278,12 @@ function RunForm({ def, row, onClose, onDone }: { def: SourceDef; row?: Row; onC
           {def.fields.map((f) => (
             <label key={f.name}>{f.label}
               {f.multiline
-                ? <textarea rows={4} value={values[f.name] || ''} placeholder={f.placeholder} onChange={(e) => setValues((v) => ({ ...v, [f.name]: e.target.value }))} />
-                : <input value={values[f.name] || ''} placeholder={f.placeholder} onChange={(e) => setValues((v) => ({ ...v, [f.name]: e.target.value }))} />}
+                ? <textarea rows={4} aria-label={f.label} value={values[f.name] || ''} placeholder={f.placeholder} onChange={(e) => setValues((v) => ({ ...v, [f.name]: e.target.value }))} />
+                : <input aria-label={f.label} value={values[f.name] || ''} placeholder={f.placeholder} onChange={(e) => setValues((v) => ({ ...v, [f.name]: e.target.value }))} />}
             </label>
           ))}
         </div>
-        {def.cost === 'your_key' && <p className="muted" style={{ fontSize: 13 }}>This uses credits on your {def.name} account.</p>}
+        {def.cost === 'your_key' && <p className="muted small">This uses credits on your {def.name} account.</p>}
         <ErrorNotice message={error} />
         {out && (
           <div style={{ marginTop: 8 }} role="status" aria-live="polite">

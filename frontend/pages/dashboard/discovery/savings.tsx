@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
+import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
+import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
 import { getBaseCurrency } from '@/lib/api';
 import { downloadCsv } from '@/lib/csv';
@@ -166,6 +168,7 @@ function DiscoverySavings() {
   const [saved, setSaved] = useState<Saved[] | null>(null);
   const [savingOn, setSavingOn] = useState(true);
   const [loadError, setLoadError] = useState('');
+  const [find, setFind] = useState('');
   const [preparedOn] = useState(() => new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' }));
   const busy = useSubmit();
 
@@ -177,6 +180,11 @@ function DiscoverySavings() {
   const setApp = (id: string, patch: Partial<AppRow>) => setForm((cur) => ({ ...cur, apps: cur.apps.map((a) => (a.id === id ? { ...a, ...patch } : a)) }));
   const addApp = (kind: Kind) => setForm((cur) => ({ ...cur, apps: [...cur.apps, appRow(kind, KINDS.find((k) => k.kind === kind)?.example || '')] }));
   const removeApp = (id: string) => setForm((cur) => ({ ...cur, apps: cur.apps.filter((a) => a.id !== id) }));
+
+  const shownSaved = useMemo(() => {
+    const q = find.trim().toLowerCase();
+    return (saved || []).filter((s) => !q || `${s.prospect} ${s.created_by || ''}`.toLowerCase().includes(q));
+  }, [saved, find]);
 
   const load = useCallback(async () => {
     try {
@@ -282,7 +290,7 @@ function DiscoverySavings() {
       </div>
 
       <div className={`card ${css.noPrint}`}>
-        <h2 style={{ marginTop: 0 }}>Prospect</h2>
+        <h2>Prospect</h2>
         <div className="form-grid">
           <label>Prospect name<input value={form.prospect} onChange={(e) => set('prospect', e.target.value)} placeholder="Company name" maxLength={200} /></label>
           <label>Currency<input value={form.currency} onChange={(e) => set('currency', e.target.value.toUpperCase().slice(0, 3))} placeholder="USD" maxLength={3} aria-describedby="currency-hint" /></label>
@@ -291,7 +299,7 @@ function DiscoverySavings() {
       </div>
 
       <div className={`card ${css.noPrint}`}>
-        <h2 style={{ marginTop: 0 }}>Their store platform</h2>
+        <h2>Their store platform</h2>
         <div className="form-grid">
           <label>Platform and plan<input value={form.platformName} onChange={(e) => set('platformName', e.target.value)} placeholder="Shopify Basic" /></label>
           <label>Plan fee per month<input inputMode="decimal" value={form.platformFee} onChange={(e) => set('platformFee', e.target.value)} placeholder="0" /></label>
@@ -311,7 +319,7 @@ function DiscoverySavings() {
       </div>
 
       <div className={`card ${css.noPrint}`}>
-        <h2 style={{ marginTop: 0 }}>Their apps</h2>
+        <h2>Their apps</h2>
         {form.apps.length === 0 && <p className="muted">No apps yet. Add the ones they pay for each month.</p>}
         {form.apps.map((a) => (
           <div key={a.id} className={css.appRow}>
@@ -334,7 +342,7 @@ function DiscoverySavings() {
       </div>
 
       <div className={`card ${css.noPrint}`}>
-        <h2 style={{ marginTop: 0 }}>Time spent matching things up</h2>
+        <h2>Time spent matching things up</h2>
         <div className="form-grid">
           <label>Hours per month today<input inputMode="decimal" value={form.hours} onChange={(e) => set('hours', e.target.value)} placeholder="0" /></label>
           <label>Cost per hour<input inputMode="decimal" value={form.hourlyCost} onChange={(e) => set('hourlyCost', e.target.value)} placeholder="0" /></label>
@@ -344,7 +352,7 @@ function DiscoverySavings() {
       </div>
 
       <div className={`card ${css.noPrint}`}>
-        <h2 style={{ marginTop: 0 }}>Overselling (optional)</h2>
+        <h2>Overselling (optional)</h2>
         <div className="form-grid">
           <label>Orders lost per month<input inputMode="decimal" value={form.lostOrders} onChange={(e) => set('lostOrders', e.target.value)} placeholder="0" /></label>
           <label>Average margin per order<input inputMode="decimal" value={form.margin} onChange={(e) => set('margin', e.target.value)} placeholder="0" /></label>
@@ -354,7 +362,7 @@ function DiscoverySavings() {
       </div>
 
       <div className={`card ${css.noPrint}`}>
-        <h2 style={{ marginTop: 0 }}>ErpJoy quote</h2>
+        <h2>ErpJoy quote</h2>
         <div className="form-grid">
           <label>Quoted price per month<input inputMode="decimal" value={form.getlyMonthly} onChange={(e) => set('getlyMonthly', e.target.value)} placeholder="Type your quote" required /></label>
           <label>One-off setup<input inputMode="decimal" value={form.getlySetup} onChange={(e) => set('getlySetup', e.target.value)} placeholder="0" /></label>
@@ -363,7 +371,7 @@ function DiscoverySavings() {
       </div>
 
       <div className={`card ${css.result}`} aria-live="polite">
-        <h2 style={{ marginTop: 0 }}>Result <span className="muted small">(estimate)</span></h2>
+        <h2>Result <span className="muted small">(estimate)</span></h2>
         {noQuote && <p className="muted no-print">Type the ErpJoy price you are quoting to see the full comparison.</p>}
         <div className="stats">
           <div className="card"><span className="stat-label">Today, per month</span><span className="stat-value">{money(r.today)}</span><span className="muted">{money(r.yearlyToday)} a year</span></div>
@@ -375,7 +383,7 @@ function DiscoverySavings() {
       </div>
 
       <div className={`card table-wrap ${css.result}`}>
-        <h2 style={{ marginTop: 0 }}>Line by line, per month</h2>
+        <h2>Line by line, per month</h2>
         <table>
           <thead>
             <tr><th>Line</th><th className="num">Today</th><th className="num">With ErpJoy</th><th className="num">Saving</th><th>Basis</th></tr>
@@ -407,7 +415,7 @@ function DiscoverySavings() {
       </div>
 
       <div className={`card ${css.result}`}>
-        <h2 style={{ marginTop: 0 }}>Notes and sources</h2>
+        <h2>Notes and sources</h2>
         <ol className={`${css.notes} small`}>
           <li>Shopify adds 2% on Basic, 1% on Shopify and 0.6% on Advanced when a store uses a third-party card gateway. Source: Fena, summarising Shopify’s own docs, <a href={SOURCES.shopify} target="_blank" rel="noopener noreferrer">fena.co</a>. Rates change, so check the prospect’s current plan.</li>
           <li>54% of e-commerce businesses say their books and stock don’t match. Source: Webgility, Ecommerce accounting report 2026, <a href={SOURCES.webgility} target="_blank" rel="noopener noreferrer">webgility.com</a>. This is vendor research: Webgility sells accounting sync software.</li>
@@ -427,19 +435,28 @@ function DiscoverySavings() {
         {!savingOn ? (
           <p className="muted">Saving quotes isn’t switched on yet. Print or download a CSV to keep this one.</p>
         ) : saved === null ? (
-          <p className="muted">Loading…</p>
+          loadError ? null : <div role="status" aria-label="Loading saved quotes"><SkeletonTable rows={3} columns={4} /></div>
         ) : saved.length === 0 ? (
-          <p className="muted">No saved quotes yet.</p>
+          <EmptyState compact icon="quote" title="No saved quotes yet" line={canEdit ? 'Fill in the prospect and your quote above, then press Save quote to keep it here.' : 'Quotes saved by your team show here.'} />
         ) : (
+          <>
+          {saved.length > 5 && (
+            <label className="no-print">Find a saved quote
+              <input type="search" value={find} onChange={(e) => setFind(e.target.value)} placeholder="Prospect or person" />
+            </label>
+          )}
+          {shownSaved.length === 0 ? (
+            <EmptyState compact icon="search" title="No saved quotes match" line={`Nothing matches "${find.trim()}".`} action={{ label: 'Clear search', onClick: () => setFind('') }} />
+          ) : (
           <div className="table-wrap">
             <table>
               <thead><tr><th>Prospect</th><th className="num">Saving per month</th><th>Updated</th><th>By</th><th><span className="sr-only">Actions</span></th></tr></thead>
               <tbody>
-                {saved.map((q) => (
+                {shownSaved.map((q) => (
                   <tr key={q.id}>
                     <td className="wrap"><strong>{q.prospect}</strong>{quoteId === q.id && <span className="badge active" style={{ marginLeft: 6 }}>Open</span>}</td>
                     <td className="num">{fmt(num(q.summary?.monthly_saving), q.currency || currency)}</td>
-                    <td>{new Date(q.updated_at).toLocaleDateString()}</td>
+                    <td>{new Date(q.updated_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}</td>
                     <td className="wrap">{q.created_by || <span className="muted">·</span>}</td>
                     <td>
                       <div className="row-actions">
@@ -452,6 +469,8 @@ function DiscoverySavings() {
               </tbody>
             </table>
           </div>
+          )}
+          </>
         )}
       </div>
     </div>
