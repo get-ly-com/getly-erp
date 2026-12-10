@@ -5,7 +5,7 @@
     { "app": "Vanta", "mobbin_url": "https://mobbin.com/screens/e6dd67af-62df-470e-8240-f01b7d46768f?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp", "idea": "'Launch policies and procedures 4 of 4 complete' counter turns the rollout into a visible completion count" }
   ],
   "triggers": { "nameWords": ["policy attestation","policy attestations","attestation","acknowledgement","acknowledgment","read and sign","policy sign-off","code of conduct","declaration","policy read"], "fieldHints": ["policy|document|version", "staff|employees|headcount", "attested|acknowledged|signed|read", "due date|deadline"] },
-  "list": { "view": "gauge", "groupBy": "title", "sort": "due" },
+  "list": { "view": "agenda", "groupBy": "title", "sort": "due" },
   "summary": [ { "label": "Attestation rate", "calc": "pass_rate" }, { "label": "Still to sign", "calc": "unsigned" }, { "label": "Overdue", "calc": "late" }, { "label": "Due this week", "calc": "this_week" } ],
   "detail": { "blocks": ["properties_row","metric_tiles","checklist","signatures","facts","notes","history"] },
   "form": { "style": "single", "first": "checks" },

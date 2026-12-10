@@ -4,7 +4,7 @@
     { "app": "Attio", "mobbin_url": "https://mobbin.com/screens/875fe7d7-a2e0-4521-bfc8-78a654b163d9?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp", "idea": "Each person row carries a colour-dotted level (Very strong, Good, Weak) that sorts and scans like a heat column" }
   ],
   "triggers": { "nameWords": ["competence","competency","competency matrix","skills matrix","skills","authorisation","authorization","operator training","qualified operators","sign-off matrix"], "fieldHints": ["skill|competen|task|machine|equipment", "level|grade|authorised|signed off", "assessor|supervisor"] },
-  "list": { "view": "roster", "groupBy": "party", "sort": "newest" },
+  "list": { "view": "cards", "groupBy": "party", "sort": "expiry" },
   "summary": [ { "label": "Authorised", "calc": "valid" }, { "label": "Gaps open", "calc": "open" }, { "label": "Expiring in 30 days", "calc": "expiring_30" }, { "label": "Expired", "calc": "expired" } ],
   "detail": { "blocks": ["properties_row","metric_tiles","checklist","expiry_ring","facts","notes","signatures","history"] },
   "form": { "style": "sections", "first": "who" },

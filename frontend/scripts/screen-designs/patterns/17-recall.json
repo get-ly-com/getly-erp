@@ -39,7 +39,7 @@
     ]
   },
   "list": {
-    "view": "gauge",
+    "view": "stepper",
     "groupBy": "status",
     "sort": "newest"
   },

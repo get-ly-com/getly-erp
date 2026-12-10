@@ -4,7 +4,7 @@
     { "app": "Square", "mobbin_url": "https://mobbin.com/screens/784bbf80-5fb1-4250-af8f-5e15f49745c3?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp", "idea": "People by day columns where a filled green cell marks present or available and empty cells read as absent at a glance" }
   ],
   "triggers": { "nameWords": ["class attendance","attendance","attendance register","contractor attendance","training sessions","training session","lesson","lessons","course registration","religious classes","phototherapy sessions","toolbox talks","briefings","check-ins"], "fieldHints": ["attended|present|absent","attendees|participants|pupils|students","session|class|lesson","trainer|teacher|instructor","duration|hours"] },
-  "list": { "view": "roster", "groupBy": "title", "sort": "newest" },
+  "list": { "view": "calendar", "groupBy": "none", "sort": "newest" },
   "summary": [ { "label": "Sessions this week", "calc": "this_week" }, { "label": "Attendance rate", "calc": "pass_rate" }, { "label": "Avg attendees", "calc": "avg_metric" }, { "label": "Sessions", "calc": "total_records" } ],
   "detail": { "blocks": ["properties_row","metric_tiles","checklist","facts","notes","signatures","history"] },
   "form": { "style": "single", "first": "who" },

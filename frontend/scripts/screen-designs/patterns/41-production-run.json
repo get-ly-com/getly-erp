@@ -72,7 +72,7 @@
     ]
   },
   "list": {
-    "view": "gauge",
+    "view": "chart",
     "groupBy": "week",
     "sort": "newest"
   },

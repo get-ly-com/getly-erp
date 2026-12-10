@@ -564,8 +564,8 @@ export const PATTERNS: Pattern[] = [
    ]
   },
   "list": {
-   "view": "roster",
-   "groupBy": "party",
+   "view": "stepper",
+   "groupBy": "status",
    "sort": "due"
   },
   "summary": [
@@ -1429,7 +1429,7 @@ export const PATTERNS: Pattern[] = [
    ]
   },
   "list": {
-   "view": "gauge",
+   "view": "stepper",
    "groupBy": "status",
    "sort": "newest"
   },
@@ -1841,9 +1841,9 @@ export const PATTERNS: Pattern[] = [
    ]
   },
   "list": {
-   "view": "roster",
+   "view": "cards",
    "groupBy": "party",
-   "sort": "newest"
+   "sort": "expiry"
   },
   "summary": [
    {
@@ -2324,7 +2324,7 @@ export const PATTERNS: Pattern[] = [
    ]
   },
   "list": {
-   "view": "gauge",
+   "view": "chart",
    "groupBy": "party",
    "sort": "newest"
   },
@@ -2488,7 +2488,7 @@ export const PATTERNS: Pattern[] = [
    ]
   },
   "list": {
-   "view": "gauge",
+   "view": "agenda",
    "groupBy": "title",
    "sort": "due"
   },
@@ -3047,8 +3047,8 @@ export const PATTERNS: Pattern[] = [
    ]
   },
   "list": {
-   "view": "roster",
-   "groupBy": "week",
+   "view": "calendar",
+   "groupBy": "none",
    "sort": "newest"
   },
   "summary": [
@@ -3126,8 +3126,8 @@ export const PATTERNS: Pattern[] = [
    ]
   },
   "list": {
-   "view": "roster",
-   "groupBy": "title",
+   "view": "calendar",
+   "groupBy": "none",
    "sort": "newest"
   },
   "summary": [
@@ -3394,7 +3394,7 @@ export const PATTERNS: Pattern[] = [
    ]
   },
   "list": {
-   "view": "gauge",
+   "view": "chart",
    "groupBy": "week",
    "sort": "newest"
   },
