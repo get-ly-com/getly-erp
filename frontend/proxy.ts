@@ -7,7 +7,7 @@ import { NextRequest, NextResponse } from 'next/server';
 //  * Trailing slashes: get-ly.com (a static site that adds them) passes /store/... on to this app, so shop paths with
 //    a trailing slash are served as they are; everything else is redirected to the address without it, as before.
 
-const APP_HOSTS = /^(app\.get-ly\.com|api\.get-ly\.com|get-ly\.com|www\.get-ly\.com|localhost|127\.0\.0\.1|[a-z0-9-]+\.vercel\.app)(:\d+)?$/i;
+const APP_HOSTS = /^(app\.erpjoy\.com|api\.erpjoy\.com|erpjoy\.com|www\.erpjoy\.com|app\.get-ly\.com|api\.get-ly\.com|get-ly\.com|www\.get-ly\.com|localhost|127\.0\.0\.1|[a-z0-9-]+\.vercel\.app)(:\d+)?$/i;
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const SUPABASE_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
