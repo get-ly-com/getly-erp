@@ -573,7 +573,11 @@ export function PatternForm({ rt, d, data, onSet, children, step, setStep }: { r
   const style = d.pattern.form.style;
   let sections = d.sections;
   if (style === 'single') sections = [{ title: '', fields: d.sections.flatMap((s) => s.fields) }];
-  const wizard = style === 'wizard' && sections.length > 1;
+  // A wizard only earns its clicks on a long form: under 8 fields it is one page with sections,
+  // and on a long form a step with fewer than 3 fields folds into the step before it.
+  const total = sections.reduce((n, s) => n + s.fields.length, 0);
+  if (style === 'wizard') sections = sections.reduce<typeof sections>((acc, s) => (acc.length && s.fields.length < 3 ? [...acc.slice(0, -1), { ...acc[acc.length - 1], fields: [...acc[acc.length - 1].fields, ...s.fields] }] : [...acc, s]), []);
+  const wizard = style === 'wizard' && sections.length > 1 && total >= 8;
   const visible = wizard ? [sections[Math.min(step, sections.length - 1)]] : sections;
   const control = (k: string, c: string, width: string) => {
     const f = fieldOf(rt, k)!;
@@ -602,7 +606,7 @@ export function PatternForm({ rt, d, data, onSet, children, step, setStep }: { r
         return (
           <fieldset key={i} className={p.fsec}>
             {s.title && !wizard && <legend>{s.title}</legend>}
-            <div className={p.fgrid}>{s.fields.map((f) => control(f.key, f.control, f.width))}</div>
+            {s.fields.some((f) => f.control !== 'toggle') && <div className={p.fgrid}>{s.fields.map((f) => control(f.key, f.control, f.width))}</div>}
             {toggles.length > 0 && <div className={p.switchList}>{toggles.map((f) => { const fd = fieldOf(rt, f.key)!; return (
               <label key={f.key} className={p.switch}><span>{fd.label}</span><input type="checkbox" role="switch" checked={!!data?.[f.key]} onChange={(e) => onSet(f.key, e.target.checked)} /></label>); })}</div>}
           </fieldset>);

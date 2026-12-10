@@ -183,6 +183,9 @@ export function designScreen(s: DScreen): Design {
     work: ['who', 'when', 'outcome', 'checks', 'measure', 'notes'],
     register: ['who', 'outcome', 'measure', 'when', 'checks', 'notes'],
   };
+  // A lone outcome, date or measure joins the details section rather than mislabelling the one before it
+  // (a risk rating under "Measurements"); the checklist and notes keep their own sections.
+  if (groups.who.length) for (const g of ['when', 'outcome', 'measure']) if (groups[g].length === 1) { groups.who.push(...groups[g]); groups[g] = []; }
   let sections: Section[] = ORDER[a].filter((g) => groups[g].length).map((g) => ({ title: TITLES[g], fields: groups[g] }));
   // Tiny groups read better merged: a lone field joins the section before it (never the checklist).
   sections = sections.reduce<Section[]>((out, sec) => {
