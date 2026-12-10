@@ -1,4 +1,4 @@
-import { FormEvent, useCallback, useEffect, useState } from 'react';
+import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
@@ -10,6 +10,9 @@ import { LoadState, MethodSelect, Tabs } from '@/components/SectorKit';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import { confirmDialog } from '@/components/ConfirmDialog';
+import { SortTh, useSort } from '@/components/AccountingKit';
+import { formatDate } from '@/lib/api';
+import { count } from '@/lib/format';
 
 export default function ShopCarWash() {
   return <AppShell><CarWashApp /></AppShell>;
@@ -38,8 +41,8 @@ function CarWashApp() {
             data.packages.length === 0 && { label: 'No wash packages yet, so cars can’t be added', onClick: () => setView('setup'), cta: 'Add one', tone: 'danger' }
           ]} />
           <div className="stats">
-            <Stat label="In the queue" value={data.queue.filter((q: any) => q.status !== 'paid').length} />
-            <Stat label="Cars done today" value={data.today_cars} />
+            <Stat label="In the queue" value={count(data.queue.filter((q: any) => q.status !== 'paid').length)} />
+            <Stat label="Cars done today" value={count(data.today_cars)} />
             <Stat label="Taken today" value={amount(data.today_takings, data.currency)} note="Not counting cards and memberships" />
           </div>
           <Tabs panelId="car-wash-panel" label="Car wash" value={view} onChange={setView} tabs={[['queue', 'Queue board'], ['cards', 'Cards and memberships'], ['setup', 'Packages and plans']]} />
@@ -83,14 +86,14 @@ function Queue({ data, onDone }: { data: any; onDone: () => void }) {
           <label style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}><input type="checkbox" checked={f.sms} onChange={(e) => setF({ ...f, sms: e.target.checked })} /> Text me when it&apos;s ready</label>
           <div className="form-actions"><button className="primary" disabled={busy}>Add to queue</button></div>
         </form>
-        {problem && <p className="error">{problem}</p>}
+        {problem && <p className="error" role="alert">{problem}</p>}
       </section>
       <div className="stats">
         {COLUMNS.map(([k, label]) => {
           const cars = data.queue.filter((q: any) => q.status === k);
           return (
             <section className="card stack" key={k}>
-              <h2>{label} ({cars.length})</h2>
+              <h2>{label} ({count(cars.length)})</h2>
               {cars.length === 0 && <p className="muted small">None</p>}
               {cars.map((q: any) => (
                 <div key={q.id} className="card">
@@ -139,7 +142,7 @@ function Settle({ car, data, onClose, onSaved }: { car: any; data: any; onClose:
           <label>How<select value={how} onChange={(e) => setHow(e.target.value)}><option value="pay">Pay now</option><option value="card">Punch card or membership</option></select></label>
           {how === 'pay' ? <MethodSelect value={method} onChange={setMethod} /> : <label>Card code<input required value={code} onChange={(e) => setCode(e.target.value)} placeholder="W..." /></label>}
         </div>
-        {problem && <p className="error">{problem}</p>}
+        {problem && <p className="error" role="alert">{problem}</p>}
         <div className="form-actions"><button className="primary" disabled={busy}>Settle</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>
@@ -151,6 +154,12 @@ function Cards({ data, onDone }: { data: any; onDone: () => void }) {
   const [problem, setProblem] = useState('');
   const { busy, run } = useSubmit();
   const plan = data.plans.find((p: any) => p.id === f.plan);
+  const [find, setFind] = useState('');
+  const shown = useMemo(() => {
+    const q = find.trim().toLowerCase();
+    return q ? data.cards.filter((c: any) => [c.code, c.customer, c.phone, c.plate].some((v) => String(v || '').toLowerCase().includes(q))) : data.cards;
+  }, [data.cards, find]);
+  const { sorted, sort, toggle } = useSort<any>(shown, (c, key) => (key === 'left' ? (c.kind === 'unlimited' ? Infinity : Number(c.washes_left)) : key === 'valid' ? c.valid_to : c[key]));
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     if (!(await confirmDialog(`Sell ${plan?.name} to ${f.name} for ${amount(plan?.price, data.currency)}?`))) return;
@@ -171,18 +180,21 @@ function Cards({ data, onDone }: { data: any; onDone: () => void }) {
               <label>Vehicle (blank for any)<input value={f.plate} onChange={(e) => setF({ ...f, plate: e.target.value })} /></label>
               <MethodSelect value={f.method} onChange={(v) => setF({ ...f, method: v })} />
             </div>
-            {problem && <p className="error">{problem}</p>}
+            {problem && <p className="error" role="alert">{problem}</p>}
             <div className="form-actions"><button className="primary" disabled={busy}>Sell</button></div>
           </form>
         )}
       </section>
-      <section className="card">
-        {data.cards.length === 0 ? <EmptyState compact icon="inbox" title="No cards yet" /> : (
-          <div className={`table-wrap ${shopCss.hide3} ${shopCss.hide4} ${shopCss.hide6}`}><table>
-            <thead><tr><th>Code</th><th>Customer</th><th>Plan</th><th>Vehicle</th><th className="num">Washes left</th><th>Valid to</th><th /></tr></thead>
-            <tbody>{data.cards.map((c: any) => <tr key={c.id}><td>{c.code}</td><td>{c.customer}<div className="muted small">{c.phone || ''}</div></td><td>{c.plan}</td><td>{c.plate || 'Any'}</td><td className="num">{c.kind === 'unlimited' ? 'Unlimited' : c.washes_left}</td><td>{c.valid_to}</td><td>{c.usable ? <span className="badge paid">Usable</span> : <span className="badge">Used up</span>}</td></tr>)}</tbody>
-          </table></div>
-        )}
+      <section className="card stack">
+        {data.cards.length === 0 ? <EmptyState compact icon="inbox" title="No cards yet" line="Cards and memberships you sell show up here." /> : <>
+          <label>Find a card<input type="search" value={find} onChange={(e) => setFind(e.target.value)} placeholder="Code, customer, phone or vehicle" /></label>
+          {sorted.length === 0 ? <EmptyState compact icon="search" title="No card matches" line={`Nothing matches "${find}".`} action={{ label: 'Clear search', onClick: () => setFind('') }} /> : (
+            <div className={`table-wrap ${shopCss.hide3} ${shopCss.hide4} ${shopCss.hide6}`}><table>
+              <thead><tr><SortTh sortKey="code" sort={sort} onSort={toggle}>Code</SortTh><SortTh sortKey="customer" sort={sort} onSort={toggle}>Customer</SortTh><th>Plan</th><th>Vehicle</th><SortTh sortKey="left" sort={sort} onSort={toggle} numeric>Washes left</SortTh><SortTh sortKey="valid" sort={sort} onSort={toggle}>Valid to</SortTh><th><span className="sr-only">Status</span></th></tr></thead>
+              <tbody>{sorted.map((c: any) => <tr key={c.id}><td>{c.code}</td><td>{c.customer}<div className="muted small">{c.phone || ''}</div></td><td>{c.plan}</td><td>{c.plate || 'Any'}</td><td className="num">{c.kind === 'unlimited' ? 'Unlimited' : count(c.washes_left)}</td><td>{formatDate(c.valid_to)}</td><td>{c.usable ? <span className="badge paid">Usable</span> : <span className="badge">Used up</span>}</td></tr>)}</tbody>
+            </table></div>
+          )}
+        </>}
       </section>
     </div>
   );
@@ -203,8 +215,8 @@ function Setup({ data, onDone }: { data: any; onDone: () => void }) {
         <ul>{data.packages.map((p: any) => <li key={p.id}>{p.name}: {amount(p.price, data.currency)}, about {p.minutes} min</li>)}</ul>
         <form onSubmit={addPkg} className="form-grid">
           <label>Name<input required value={pkg.name} onChange={(e) => setPkg({ ...pkg, name: e.target.value })} placeholder="Full valet" /></label>
-          <label>Price<input required type="number" step="0.01" min="0" value={pkg.price} onChange={(e) => setPkg({ ...pkg, price: e.target.value })} /></label>
-          <label>Minutes<input type="number" min="1" value={pkg.minutes} onChange={(e) => setPkg({ ...pkg, minutes: e.target.value })} /></label>
+          <label>Price<input required type="number" inputMode="decimal" step="0.01" min="0" value={pkg.price} onChange={(e) => setPkg({ ...pkg, price: e.target.value })} /></label>
+          <label>Minutes<input type="number" inputMode="numeric" min="1" value={pkg.minutes} onChange={(e) => setPkg({ ...pkg, minutes: e.target.value })} /></label>
           <div className="form-actions"><button disabled={busy}>Add package</button></div>
         </form>
       </section>
@@ -214,15 +226,15 @@ function Setup({ data, onDone }: { data: any; onDone: () => void }) {
         <form onSubmit={addPlan} className="form-grid">
           <label>Name<input required value={plan.name} onChange={(e) => setPlan({ ...plan, name: e.target.value })} placeholder="10-wash card" /></label>
           <label>Type<select value={plan.kind} onChange={(e) => setPlan({ ...plan, kind: e.target.value })}><option value="punch">Punch card</option><option value="unlimited">Unlimited membership</option></select></label>
-          {plan.kind === 'punch' && <label>Washes<input type="number" min="1" value={plan.washes} onChange={(e) => setPlan({ ...plan, washes: e.target.value })} /></label>}
-          <label>Valid for (days)<input type="number" min="1" value={plan.days} onChange={(e) => setPlan({ ...plan, days: e.target.value })} /></label>
-          <label>Price<input required type="number" step="0.01" min="0" value={plan.price} onChange={(e) => setPlan({ ...plan, price: e.target.value })} /></label>
+          {plan.kind === 'punch' && <label>Washes<input type="number" inputMode="numeric" min="1" value={plan.washes} onChange={(e) => setPlan({ ...plan, washes: e.target.value })} /></label>}
+          <label>Valid for (days)<input type="number" inputMode="numeric" min="1" value={plan.days} onChange={(e) => setPlan({ ...plan, days: e.target.value })} /></label>
+          <label>Price<input required type="number" inputMode="decimal" step="0.01" min="0" value={plan.price} onChange={(e) => setPlan({ ...plan, price: e.target.value })} /></label>
           <label>Covers<select value={plan.pkg} onChange={(e) => setPlan({ ...plan, pkg: e.target.value })}><option value="">Any package</option>{data.packages.map((p: any) => <option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
           <div className="form-actions"><button disabled={busy}>Add plan</button></div>
         </form>
         <p className="muted small">Card and membership sales are booked as income when sold.</p>
       </section>
-      {problem && <p className="error">{problem}</p>}
+      {problem && <p className="error" role="alert">{problem}</p>}
     </div>
   );
 }

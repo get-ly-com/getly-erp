@@ -1,7 +1,11 @@
-import { FormEvent, useCallback, useEffect, useState } from 'react';
+import { CSSProperties, FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import { SkeletonTable } from '@/components/Skeleton';
+import EmptyState from '@/components/EmptyState';
+import Stat from '@/components/ui/Stat';
+import { FilterPills, useSort, SortTh } from '@/components/AccountingKit';
+import { formatDate } from '@/lib/api';
 import { toast } from '@/components/Toast';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
@@ -32,6 +36,9 @@ const countryForJurisdiction = (text: string, countries: { code: string; name: s
   const alias = JURISDICTION_ALIASES.find(([pattern]) => pattern.test(text));
   return alias ? alias[1] : '';
 };
+const STATUS_BADGE: Record<string, string> = { paid: 'paid', accepted: 'accepted', submitted: 'sent', ready: 'pending', draft: 'new', overdue: 'overdue' };
+type Show = 'all' | 'open' | 'overdue' | 'filed';
+const GROUP_BOX: CSSProperties = { padding: 'var(--s-4, 1rem)', border: '1px solid var(--border)', borderRadius: 8, minWidth: 0 };
 const BLANK_FILING = { jurisdiction: '', period: '', tax_type: 'income', due_date: '', amount_due: '', notes: '' };
 
 function TaxFilingApp() {
@@ -51,6 +58,16 @@ function TaxFilingApp() {
   const [checklistFilingId, setChecklistFilingId] = useState('');
   const [ticks, setTicks] = useState<Record<string, { at: string; by: string }>>({});
   const { busy, run } = useSubmit();
+  const [loaded, setLoaded] = useState(false);
+  const [query, setQuery] = useState('');
+  const [show, setShow] = useState<Show>('all');
+  const isOpen = (f: any) => OPEN_STATUSES.includes(f.status);
+  const listed = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return filings.filter((f) => (show === 'all' || (show === 'overdue' ? f.is_overdue : show === 'open' ? isOpen(f) : !isOpen(f)))
+      && (!q || `${f.jurisdiction} ${taxLabel(f.tax_type)} ${f.period} ${f.status}`.toLowerCase().includes(q)));
+  }, [filings, query, show]);
+  const { sorted, sort, toggle } = useSort(listed, (f: any, key) => (key === 'amount_due' ? (f.amount_due == null ? null : Number(f.amount_due)) : key === 'tax_type' ? taxLabel(f.tax_type) : f[key]));
 
   const loadChecklist = useCallback(async (country: string) => {
     try {
@@ -141,6 +158,7 @@ function TaxFilingApp() {
       const result = await rpc('hr', 'tax_filings_upcoming');
       setFilings(result || []);
       setError('');
+      setLoaded(true);
     } catch (err: any) {
       setError(err.message);
     }
@@ -171,19 +189,6 @@ function TaxFilingApp() {
     });
   };
 
-  const statusColor = (status: string, isOverdue: boolean) => {
-    if (isOverdue) return '#F44336';
-    switch (status) {
-      case 'paid': return '#4CAF50';
-      case 'accepted': return '#4CAF50';
-      case 'submitted': return '#2196F3';
-      case 'ready': return '#FF9800';
-      case 'draft': return '#9E9E9E';
-      case 'overdue': return '#F44336';
-      default: return '#999';
-    }
-  };
-
   const head = (
     <div className="page-head">
       <div>
@@ -198,177 +203,152 @@ function TaxFilingApp() {
     <section className="card">
       <h3>New tax filing</h3>
       <form onSubmit={addFiling} className="stack">
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
-          <div>
-            <label>Tax authority or region</label>
+        <div className="form-grid">
+          <label>Tax authority or region
             <input list="tax-jurisdictions" value={draft.jurisdiction} onChange={set('jurisdiction')} placeholder="Pick or type one" required />
             <datalist id="tax-jurisdictions">
               {JURISDICTIONS.map((j) => <option key={j} value={j} />)}
             </datalist>
-          </div>
-          <div>
-            <label>Tax type</label>
+          </label>
+          <label>Tax type
             <select value={draft.tax_type} onChange={set('tax_type')}>
               {TAX_TYPES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
             </select>
-          </div>
-          <div>
-            <label>Period</label>
-            <input value={draft.period} onChange={set('period')} placeholder="e.g., Q4 2026 or Nov 2026" required />
-          </div>
-          <div>
-            <label>Due date</label>
-            <input type="date" value={draft.due_date} onChange={set('due_date')} required />
-          </div>
-          <div>
-            <label>Amount due (optional)</label>
-            <input type="number" min="0" step="0.01" value={draft.amount_due} onChange={set('amount_due')} placeholder="0.00" />
-          </div>
+          </label>
+          <label>Period<input value={draft.period} onChange={set('period')} placeholder="e.g., Q4 2026 or Nov 2026" required /></label>
+          <label>Due date<input type="date" value={draft.due_date} onChange={set('due_date')} required /></label>
+          <label>Amount due (optional)<input type="number" inputMode="decimal" min="0" step="0.01" value={draft.amount_due} onChange={set('amount_due')} placeholder="0.00" /></label>
         </div>
-        <div>
-          <label>Notes</label>
-          <textarea rows={2} value={draft.notes} onChange={set('notes')} placeholder="Anything the person filing needs to know" />
-        </div>
-        {addProblem && <div style={{ color: '#d32f2f' }}>{addProblem}</div>}
-        <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end' }}>
-          <button type="button" onClick={() => { setAdding(false); setDraft(BLANK_FILING); }}>Cancel</button>
-          <button type="submit" disabled={busy} className="primary">{busy ? 'Adding...' : 'Add filing'}</button>
+        <label>Notes<textarea rows={2} value={draft.notes} onChange={set('notes')} placeholder="Anything the person filing needs to know" /></label>
+        {addProblem && <p className="error" role="alert">{addProblem}</p>}
+        <div className="actions">
+          <button type="button" className="ghost" onClick={() => { setAdding(false); setDraft(BLANK_FILING); }}>Cancel</button>
+          <button type="submit" disabled={busy} className="primary">{busy ? 'Adding…' : 'Add filing'}</button>
         </div>
       </form>
     </section>
   );
 
-  if (error) return <div className="stack">{head}<ErrorNotice title="Filings didn't load" message={error} onRetry={load} /></div>;
-  if (!filings) return <div className="stack">{head}<SkeletonTable rows={6} columns={5} /></div>;
+  if (error) return <div className="stack">{head}<ErrorNotice title="Filings didn’t load" message={error} onRetry={load} /></div>;
+  if (!loaded) return <div className="stack">{head}<div role="status" aria-label="Loading tax filings"><SkeletonTable rows={6} columns={5} /></div></div>;
+
+  const completed = filings.filter((f) => f.status === 'paid' || f.status === 'accepted').length;
+  const pending = filings.filter((f) => isOpen(f) && !f.is_overdue).length;
+  const overdue = filings.filter((f) => f.is_overdue).length;
 
   return (
     <div className="stack">
       {head}
 
+      <div className="stats">
+        <Stat label="Completed" value={completed.toLocaleString()} tone={completed > 0 ? 'good' : undefined} />
+        <Stat label="Pending" value={pending.toLocaleString()} tone={pending > 0 ? 'warn' : undefined} />
+        <Stat label="Overdue" value={overdue.toLocaleString()} tone={overdue > 0 ? 'bad' : undefined} />
+      </div>
+
       {addForm}
 
       {showForm && selectedFiling && (
         <section className="card">
-          <h3>Submit Filing: {selectedFiling.jurisdiction} - {taxLabel(selectedFiling.tax_type)}</h3>
+          <h3>Submit filing: {selectedFiling.jurisdiction} · {taxLabel(selectedFiling.tax_type)}</h3>
           <form onSubmit={submitFiling} className="stack">
-            <div>
-              <label>Filing Reference Number</label>
-              <input
-                type="text"
-                value={selectedFiling.filing_reference || ''}
-                onChange={(e) => setSelectedFiling({ ...selectedFiling, filing_reference: e.target.value })}
-                placeholder="e.g., 1234567890"
-                required
-              />
-            </div>
-            <div>
-              <label>Evidence/Confirmation URL</label>
-              <input
-                type="url"
-                value={selectedFiling.evidence_url || ''}
-                onChange={(e) => setSelectedFiling({ ...selectedFiling, evidence_url: e.target.value })}
-                placeholder="Link to filed confirmation"
-              />
-            </div>
-            <div>
-              <label>Notes</label>
-              <textarea
-                rows={3}
-                value={selectedFiling.notes || ''}
-                onChange={(e) => setSelectedFiling({ ...selectedFiling, notes: e.target.value })}
-                placeholder="Any additional notes about this filing"
-              />
-            </div>
-            {problem && <div style={{ color: '#d32f2f' }}>{problem}</div>}
-            <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end' }}>
-              <button type="button" onClick={() => { setShowForm(false); setSelectedFiling(null); }}>Cancel</button>
-              <button type="submit" disabled={busy} className="primary">
-                {busy ? 'Submitting...' : 'Mark as Submitted'}
-              </button>
+            <label>Filing reference number
+              <input type="text" value={selectedFiling.filing_reference || ''} onChange={(e) => setSelectedFiling({ ...selectedFiling, filing_reference: e.target.value })} placeholder="e.g., 1234567890" required />
+            </label>
+            <label>Evidence or confirmation URL
+              <input type="url" value={selectedFiling.evidence_url || ''} onChange={(e) => setSelectedFiling({ ...selectedFiling, evidence_url: e.target.value })} placeholder="Link to filed confirmation" />
+            </label>
+            <label>Notes
+              <textarea rows={3} value={selectedFiling.notes || ''} onChange={(e) => setSelectedFiling({ ...selectedFiling, notes: e.target.value })} placeholder="Any additional notes about this filing" />
+            </label>
+            {problem && <p className="error" role="alert">{problem}</p>}
+            <div className="actions">
+              <button type="button" className="ghost" onClick={() => { setShowForm(false); setSelectedFiling(null); }}>Cancel</button>
+              <button type="submit" disabled={busy} className="primary">{busy ? 'Submitting…' : 'Mark as submitted'}</button>
             </div>
           </form>
         </section>
       )}
 
-      <section className="card">
-        <h3>Filing Calendar</h3>
+      <section className="card stack">
+        <h3>Filing calendar</h3>
         {filings.length === 0 ? (
-          <p className="muted">No filings on the calendar yet.{canEdit ? ' Use Add filing to put your first return on the calendar.' : ''}</p>
+          <EmptyState compact icon="scheduler" title="No filings on the calendar yet" line={canEdit ? 'Put your first return on the calendar and ErpJoy counts down to its due date.' : 'An editor adds the returns to file.'}
+            action={canEdit ? { label: 'Add filing', onClick: () => { setAdding(true); setAddProblem(''); } } : undefined} />
         ) : (
-          <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-            <thead>
-              <tr>
-                <th style={{ padding: '0.75rem', textAlign: 'left', borderBottom: '2px solid #ddd' }}>Jurisdiction</th>
-                <th style={{ padding: '0.75rem', textAlign: 'left', borderBottom: '2px solid #ddd' }}>Tax Type</th>
-                <th style={{ padding: '0.75rem', textAlign: 'left', borderBottom: '2px solid #ddd' }}>Period</th>
-                <th style={{ padding: '0.75rem', textAlign: 'center', borderBottom: '2px solid #ddd' }}>Due Date</th>
-                <th style={{ padding: '0.75rem', textAlign: 'center', borderBottom: '2px solid #ddd' }}>Status</th>
-                <th style={{ padding: '0.75rem', textAlign: 'right', borderBottom: '2px solid #ddd' }}>Amount Due</th>
-                <th style={{ padding: '0.75rem', textAlign: 'center', borderBottom: '2px solid #ddd' }}>Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filings.map((filing: any) => (
-                <tr key={filing.id} style={{ borderBottom: '1px solid #eee', backgroundColor: filing.is_overdue ? '#FFF5F5' : undefined }}>
-                  <td style={{ padding: '0.75rem' }}><strong>{filing.jurisdiction}</strong></td>
-                  <td style={{ padding: '0.75rem' }}>{taxLabel(filing.tax_type)}</td>
-                  <td style={{ padding: '0.75rem' }}>{filing.period}</td>
-                  <td style={{ padding: '0.75rem', textAlign: 'center' }}>
-                    {filing.due_date}
-                    <div style={{ fontSize: '0.75rem', color: '#666', marginTop: '0.25rem' }}>
-                      {filing.is_overdue ? '⚠️ OVERDUE' : `${filing.days_until_due} days`}
-                    </div>
-                  </td>
-                  <td style={{ padding: '0.75rem', textAlign: 'center' }}>
-                    <span style={{
-                      display: 'inline-block',
-                      padding: '0.25rem 0.75rem',
-                      borderRadius: '12px',
-                      fontSize: '0.875rem',
-                      backgroundColor: statusColor(filing.status, filing.is_overdue) + '20',
-                      color: statusColor(filing.status, filing.is_overdue),
-                      fontWeight: filing.is_overdue ? 'bold' : 'normal'
-                    }}>
-                      {filing.status}
-                    </span>
-                  </td>
-                  <td style={{ padding: '0.75rem', textAlign: 'right' }}>
-                    {filing.amount_due ? Number(filing.amount_due).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '—'}
-                  </td>
-                  <td style={{ padding: '0.75rem', textAlign: 'center' }}>
-                    {canEdit && OPEN_STATUSES.includes(filing.status) && (
-                      <button
-                        onClick={() => {
-                          setSelectedFiling({ ...filing, filing_reference: '', evidence_url: '', notes: '' });
-                          setShowForm(true);
-                        }}
-                        style={{ padding: '0.5rem 1rem', fontSize: '0.875rem' }}
-                      >
-                        Submit
-                      </button>
-                    )}
-                    {!OPEN_STATUSES.includes(filing.status) && (
-                      <span style={{ fontSize: '0.875rem', color: '#666' }}>Filed</span>
-                    )}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <>
+            <label className="muted small">Find a filing<input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Authority, tax type or period" /></label>
+            <FilterPills<Show> label="Show filings" value={show} onChange={setShow} options={[
+              { id: 'all', label: 'All', count: filings.length },
+              { id: 'open', label: 'To file', count: filings.filter(isOpen).length },
+              { id: 'overdue', label: 'Overdue', count: overdue },
+              { id: 'filed', label: 'Filed', count: filings.filter((f) => !isOpen(f)).length }
+            ]} />
+            {sorted.length === 0 ? (
+              <EmptyState compact tone={show === 'overdue' && !query ? 'done' : 'plain'} icon="search" title={show === 'overdue' && !query ? 'Nothing overdue' : 'No filings match'}
+                line={query ? `Nothing matches “${query}” in this view.` : undefined} action={{ label: 'Show all', onClick: () => { setQuery(''); setShow('all'); } }} />
+            ) : (
+              <div className="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <SortTh sortKey="jurisdiction" sort={sort} onSort={toggle}>Jurisdiction</SortTh>
+                      <SortTh sortKey="tax_type" sort={sort} onSort={toggle}>Tax type</SortTh>
+                      <SortTh sortKey="period" sort={sort} onSort={toggle}>Period</SortTh>
+                      <SortTh sortKey="due_date" sort={sort} onSort={toggle}>Due date</SortTh>
+                      <SortTh sortKey="status" sort={sort} onSort={toggle}>Status</SortTh>
+                      <SortTh numeric sortKey="amount_due" sort={sort} onSort={toggle}>Amount due</SortTh>
+                      <th><span className="sr-only">Actions</span></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {sorted.map((filing: any) => (
+                      <tr key={filing.id}>
+                        <td><strong>{filing.jurisdiction}</strong></td>
+                        <td>{taxLabel(filing.tax_type)}</td>
+                        <td>{filing.period}</td>
+                        <td>
+                          {filing.due_date ? formatDate(filing.due_date) : '—'}
+                          {isOpen(filing) && (
+                            <div className="muted small">
+                              {filing.is_overdue ? <span className="badge overdue">Overdue</span> : `${Number(filing.days_until_due).toLocaleString()} ${Number(filing.days_until_due) === 1 ? 'day' : 'days'} left`}
+                            </div>
+                          )}
+                        </td>
+                        <td><span className={`badge ${filing.is_overdue ? 'overdue' : STATUS_BADGE[filing.status] || ''}`}>{filing.status}</span></td>
+                        <td className="num">
+                          {filing.amount_due ? Number(filing.amount_due).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '—'}
+                        </td>
+                        <td>
+                          {canEdit && isOpen(filing) && (
+                            <button type="button" className="small" aria-label={`Submit ${filing.jurisdiction} ${taxLabel(filing.tax_type)} for ${filing.period}`}
+                              onClick={() => { setSelectedFiling({ ...filing, filing_reference: '', evidence_url: '', notes: '' }); setShowForm(true); }}>
+                              Submit
+                            </button>
+                          )}
+                          {!isOpen(filing) && <span className="muted small">Filed</span>}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </>
         )}
       </section>
 
       <section className="card stack">
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'flex-end', justifyContent: 'space-between' }}>
-          <div style={{ minWidth: 0 }}>
-            <h3 style={{ margin: 0 }}>Filing checklist{checklist?.country_name ? ` for ${checklist.country_name}` : ''}</h3>
-            <p className="muted" style={{ margin: '0.25rem 0 0' }}>
+        <div className="page-head">
+          <div>
+            <h3>Filing checklist{checklist?.country_name ? ` for ${checklist.country_name}` : ''}</h3>
+            <p className="muted">
               Built from the {checklist?.country_name || 'country'} tax pack{checklist && !checklist.verified ? ' (not yet verified, so check with a local adviser)' : ''}.
             </p>
           </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
+          <div className="row-actions">
             {filings.length > 0 && (
-              <label style={{ minWidth: 220 }}>
+              <label>
                 Filing
                 <select value={checklistFilingId} onChange={(e) => setChecklistFilingId(e.target.value)}>
                   {filings.map((f: any) => (
@@ -378,7 +358,7 @@ function TaxFilingApp() {
               </label>
             )}
             {checklist?.countries && (
-              <label style={{ minWidth: 200 }}>
+              <label>
                 Country
                 <select value={checklist.country} onChange={(e) => setChecklistCountry(e.target.value)}>
                   {checklist.countries.map((c: any) => <option key={c.code} value={c.code}>{c.name}</option>)}
@@ -388,12 +368,12 @@ function TaxFilingApp() {
           </div>
         </div>
         {!checklistFilingId && (
-          <p className="muted" style={{ margin: 0 }}>
+          <p className="muted">
             {canEdit ? 'Add a filing above to start ticking steps off. Ticks are saved against each filing.' : 'Steps can be ticked off once a filing is on the calendar.'}
           </p>
         )}
-        {checklistError && <ErrorNotice title="Checklist didn't load" message={checklistError} onRetry={() => loadChecklist(checklistCountry)} />}
-        {!checklist && !checklistError && <SkeletonTable rows={3} columns={3} />}
+        {checklistError && <ErrorNotice title="Checklist didn’t load" message={checklistError} onRetry={() => loadChecklist(checklistCountry)} />}
+        {!checklist && !checklistError && <div role="status" aria-label="Loading checklist"><SkeletonTable rows={3} columns={3} /></div>}
         {checklist && (() => {
           const filing = filings.find((f: any) => f.id === checklistFilingId);
           const matches = (key: string) => {
@@ -406,39 +386,28 @@ function TaxFilingApp() {
           };
           const shown = checklist.groups.filter((g: any) => matches(g.key));
           const groups = shown.length ? shown : checklist.groups;
+          if (groups.length === 0) return <EmptyState compact icon="docs" title="No checklist for this country yet" line="Pick another country, or check the filing steps with a local adviser." />;
           return (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '1rem' }}>
+            <div className="form-grid" aria-live="polite">
               {groups.map((group: any) => {
                 const done = group.steps.filter((step: string) => ticks[`${group.key}|${step}`]).length;
                 return (
-                  <div key={group.key} style={{ padding: '1rem', border: '1px solid var(--border, #e5e5e5)', borderRadius: '8px', minWidth: 0 }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem' }}>
-                      <h4 style={{ margin: 0 }}>{group.title}</h4>
-                      <span className="muted" style={{ fontSize: '0.8rem', whiteSpace: 'nowrap' }}>{done}/{group.steps.length}</span>
+                  <div key={group.key} className="stack" style={GROUP_BOX}>
+                    <div className="page-head">
+                      <h4>{group.title}</h4>
+                      <span className={`badge ${done === group.steps.length && done > 0 ? 'done' : ''}`}>{done.toLocaleString()} of {group.steps.length.toLocaleString()}</span>
                     </div>
-                    <div className="muted" style={{ fontSize: '0.8rem', marginTop: '0.25rem' }}>
-                      {[group.frequency, group.due].filter(Boolean).join(' · ')}
-                    </div>
-                    {group.detail && <p style={{ fontSize: '0.85rem', margin: '0.5rem 0 0' }}>{group.detail}</p>}
-                    <div style={{ marginTop: '0.75rem', display: 'grid', gap: '0.4rem' }}>
+                    <div className="muted small">{[group.frequency, group.due].filter(Boolean).join(' · ')}</div>
+                    {group.detail && <p className="small">{group.detail}</p>}
+                    <div className="stack">
                       {group.steps.map((step: string) => {
                         const tick = ticks[`${group.key}|${step}`];
                         return (
-                          <label key={step} style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-start', fontWeight: 'normal' }}>
-                            <input
-                              type="checkbox"
-                              checked={!!tick}
-                              disabled={!canEdit || !checklistFilingId}
-                              onChange={(e) => toggleStep(group.key, step, e.target.checked)}
-                              style={{ marginTop: '0.2rem' }}
-                            />
+                          <label key={step} className="check">
+                            <input type="checkbox" checked={!!tick} disabled={!canEdit || !checklistFilingId} onChange={(e) => toggleStep(group.key, step, e.target.checked)} />
                             <span>
-                              <span style={{ textDecoration: tick ? 'line-through' : undefined }}>{step}</span>
-                              {tick && (
-                                <span className="muted" style={{ display: 'block', fontSize: '0.75rem' }}>
-                                  {tick.by}{tick.at ? ` · ${new Date(tick.at).toLocaleDateString()}` : ''}
-                                </span>
-                              )}
+                              {tick ? <s>{step}</s> : step}
+                              {tick && <span className="muted small"> · {tick.by}{tick.at ? `, ${formatDate(tick.at)}` : ''}</span>}
                             </span>
                           </label>
                         );
@@ -450,30 +419,6 @@ function TaxFilingApp() {
             </div>
           );
         })()}
-      </section>
-
-      <section className="card">
-        <h3>Filing Summary</h3>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '1rem' }}>
-          <div style={{ padding: '1rem', borderRadius: '4px', backgroundColor: '#E8F5E9' }}>
-            <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#4CAF50' }}>
-              {filings.filter(f => f.status === 'paid' || f.status === 'accepted').length}
-            </div>
-            <div style={{ fontSize: '0.875rem', color: '#2E7D32' }}>Completed</div>
-          </div>
-          <div style={{ padding: '1rem', borderRadius: '4px', backgroundColor: '#FFF3E0' }}>
-            <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#FF9800' }}>
-              {filings.filter(f => OPEN_STATUSES.includes(f.status) && !f.is_overdue).length}
-            </div>
-            <div style={{ fontSize: '0.875rem', color: '#E65100' }}>Pending</div>
-          </div>
-          <div style={{ padding: '1rem', borderRadius: '4px', backgroundColor: '#FFEBEE' }}>
-            <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#F44336' }}>
-              {filings.filter(f => f.is_overdue).length}
-            </div>
-            <div style={{ fontSize: '0.875rem', color: '#C62828' }}>Overdue</div>
-          </div>
-        </div>
       </section>
     </div>
   );

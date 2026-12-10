@@ -1,12 +1,12 @@
 import Link from 'next/link';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import AddToPlan from '@/components/AddToPlan';
 import AnalyticsNav from '@/components/AnalyticsNav';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import { Card, Stat } from '@/components/PlanningKit';
-import { SkeletonStats } from '@/components/Skeleton';
+import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { rpc } from '@/lib/db';
 import { money } from '@/lib/planning';
 
@@ -41,15 +41,26 @@ function CustomerProfit() {
   const [group, setGroup] = useState<Group | 'all'>('all');
   const [sort, setSort] = useState<'profit' | 'margin' | 'sales'>('profit');
 
+  const [query, setQuery] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState('');
+  const recalc = useRef(false); // set when the person changes the cost of money, so the status line says it was recalculated
+
   const load = useCallback(async (r: number) => {
-    try { setData(await rpc<Result>('analytics', 'customer_profit', { p_rate: r })); setError(''); } catch (err: any) { setError(err.message); }
+    setBusy(true);
+    try {
+      setData(await rpc<Result>('analytics', 'customer_profit', { p_rate: r })); setError('');
+      if (recalc.current) setNotice(`Recalculated at ${r}% a year`);
+    } catch (err: any) { setError(err.message); setNotice(''); } finally { setBusy(false); recalc.current = false; }
   }, []);
+  const changeRate = (r: number) => { recalc.current = true; setNotice(''); setRate(r); };
   useEffect(() => { if (account?.tenantId) load(rate); }, [account?.tenantId, load, rate]);
 
   const rows = useMemo(() => {
-    const list = (data?.customers || []).filter((r) => group === 'all' || r.group === group);
+    const q = query.trim().toLowerCase();
+    const list = (data?.customers || []).filter((r) => (group === 'all' || r.group === group) && (!q || r.customer.toLowerCase().includes(q)));
     return [...list].sort((a, b) => sort === 'margin' ? (a.margin ?? 0) - (b.margin ?? 0) : sort === 'sales' ? b.sales - a.sales : a.profit - b.profit);
-  }, [data, group, sort]);
+  }, [data, group, sort, query]);
 
   return (
     <div className="stack">
@@ -59,19 +70,22 @@ function CustomerProfit() {
           <h1>Profit by customer</h1>
           <p className="muted">Which customers make you money and which cost you money, once cost of goods, a share of overheads and staff, credit notes and slow payment are counted. Last 12 months.</p>
         </div>
-        {data && data.customers.length > 0 && <button type="button" className="no-print" onClick={() => window.print()}>Print or save as PDF</button>}
+        <div className="row no-print">
+          <span className="muted small" role="status" aria-live="polite">{busy && data ? 'Recalculating…' : notice}</span>
+          {data && data.customers.length > 0 && <button type="button" onClick={() => window.print()}>Print or save as PDF</button>}
+        </div>
       </div>
       {error && <ErrorNotice message={error} onRetry={() => load(rate)} />}
-      {!data && !error && <SkeletonStats />}
+      {!data && !error && <div role="status" aria-label="Loading profit by customer"><SkeletonStats /><SkeletonTable rows={6} columns={6} /></div>}
       {data && data.customers.length === 0 && <EmptyState icon="insights" title="No sales in the last 12 months" line="Profit by customer needs sent or paid invoices from the last 12 months." />}
-      {data && data.customers.length > 0 && <Report d={data} rows={rows} rate={rate} setRate={setRate} group={group} setGroup={setGroup} sort={sort} setSort={setSort} />}
+      {data && data.customers.length > 0 && <Report d={data} rows={rows} rate={rate} setRate={changeRate} group={group} setGroup={setGroup} sort={sort} setSort={setSort} query={query} setQuery={setQuery} />}
     </div>
   );
 }
 
-function Report({ d, rows, rate, setRate, group, setGroup, sort, setSort }: {
+function Report({ d, rows, rate, setRate, group, setGroup, sort, setSort, query, setQuery }: {
   d: Result; rows: Row[]; rate: number; setRate: (n: number) => void; group: Group | 'all'; setGroup: (g: Group | 'all') => void;
-  sort: 'profit' | 'margin' | 'sales'; setSort: (s: 'profit' | 'margin' | 'sales') => void;
+  sort: 'profit' | 'margin' | 'sales'; setSort: (s: 'profit' | 'margin' | 'sales') => void; query: string; setQuery: (q: string) => void;
 }) {
   const t = d.totals;
   const cur = (v: number | null | undefined) => money(v ?? 0, d.base);
@@ -89,16 +103,16 @@ function Report({ d, rows, rate, setRate, group, setGroup, sort, setSort }: {
       )}
       <div className="stats">
         <Stat label="Profit after customer costs" value={cur(t.profit)} note={`${t.margin ?? 0}% of ${cur(t.sales)} sales`} tone={(t.profit ?? 0) < 0 ? 'bad' : undefined} />
-        <Stat label="Customers losing you money" value={String(t.losing ?? 0)} tone={(t.losing ?? 0) > 0 ? 'bad' : 'good'} note={(t.losing ?? 0) > 0 ? `${cur(t.losing_amount)} lost on them` : 'None'} />
+        <Stat label="Customers losing you money" value={(t.losing ?? 0).toLocaleString()} tone={(t.losing ?? 0) > 0 ? 'bad' : 'good'} note={(t.losing ?? 0) > 0 ? `${cur(t.losing_amount)} lost on them` : 'None'} />
         <Stat label="Cost of waiting for payment" value={cur(t.waiting)} note={`Cash tied up past due dates, at ${d.rate}% a year`} />
         <Stat label="Cost known exactly" value={`${t.cost_known_pct ?? 0}%`} note="Of sales with a booked stock cost; the rest carry a shared cost" tone={(t.cost_known_pct ?? 0) < 50 ? 'warn' : undefined} />
       </div>
 
       {!noCosts && <div className="stats">
         {GROUPS.map((g) => (
-          <button key={g.key} type="button" className="card" style={{ textAlign: 'left', cursor: 'pointer', outline: group === g.key ? '2px solid var(--accent, currentColor)' : undefined }}
+          <button key={g.key} type="button" className="card" style={{ textAlign: 'left', cursor: 'pointer', outline: group === g.key ? '2px solid var(--accent)' : undefined }}
             aria-pressed={group === g.key} onClick={() => setGroup(group === g.key ? 'all' : g.key)}>
-            <span className="stat-label">{g.name} · {counts[g.key].length}</span>
+            <span className="stat-label">{g.name} · {counts[g.key].length.toLocaleString()}</span>
             <span className="stat-value">{cur(counts[g.key].reduce((s, r) => s + r.profit, 0))}</span>
             <span className="muted small">{d.groups[g.key]}</span>
           </button>
@@ -121,45 +135,52 @@ function Report({ d, rows, rate, setRate, group, setGroup, sort, setSort }: {
 
       <Card title={group === 'all' ? 'Every customer' : `${GROUPS.find((g) => g.key === group)?.name} customers`}
         aside={(
-          <span className="no-print" style={{ display: 'inline-flex', gap: 8, alignItems: 'center' }}>
-            <label className="small">Sort
-              <select value={sort} onChange={(e) => setSort(e.target.value as any)} style={{ marginLeft: 4 }}>
+          <span className="row no-print">
+            <input type="search" className="small" aria-label="Find a customer" placeholder="Find a customer" value={query} onChange={(e) => setQuery(e.target.value)} />
+            <label className="small">Sort{' '}
+              <select value={sort} onChange={(e) => setSort(e.target.value as any)}>
                 <option value="profit">Least profit first</option><option value="margin">Lowest margin first</option><option value="sales">Biggest sales first</option>
               </select>
             </label>
-            <label className="small">Cost of money
-              <select value={rate} onChange={(e) => setRate(Number(e.target.value))} style={{ marginLeft: 4 }}>
+            <label className="small">Cost of money{' '}
+              <select value={rate} onChange={(e) => setRate(Number(e.target.value))}>
                 {RATES.map((r) => <option key={r} value={r}>{r}% a year</option>)}
               </select>
             </label>
           </span>
         )}>
-        <div style={{ overflowX: 'auto' }}>
+        {rows.length === 0 ? (
+          <EmptyState compact icon="search_off" title="No customers match"
+            line={query ? `Nothing matches "${query}"${group === 'all' ? '' : ' in this group'}.` : 'No customers in this group.'}
+            action={{ label: 'Show every customer', onClick: () => { setQuery(''); setGroup('all'); } }} />
+        ) : (
+        <div className="table-wrap">
           <table className="table">
             <thead>
               <tr>
-                <th>Customer</th><th style={{ textAlign: 'right' }}>Sales</th><th style={{ textAlign: 'right' }}>Cost of goods</th>
-                <th style={{ textAlign: 'right' }}>Shared cost</th><th style={{ textAlign: 'right' }}>Credits and write-offs</th>
-                <th style={{ textAlign: 'right' }}>Waiting</th><th style={{ textAlign: 'right' }}>Profit</th><th style={{ textAlign: 'right' }}>Margin</th><th>Group</th>
+                <th>Customer</th><th className="num">Sales</th><th className="num">Cost of goods</th>
+                <th className="num">Shared cost</th><th className="num">Credits and write-offs</th>
+                <th className="num">Waiting</th><th className="num">Profit</th><th className="num">Margin</th><th>Group</th>
               </tr>
             </thead>
             <tbody>
               {rows.map((r) => (
                 <tr key={r.customer}>
-                  <td>{r.customer}<div className="muted small">{r.invoices} invoice{r.invoices === 1 ? '' : 's'} · {r.share}% of sales{r.avg_days_late > 0 ? ` · pays ${r.avg_days_late} days late` : ''}</div></td>
-                  <td style={{ textAlign: 'right' }}>{cur(r.sales)}</td>
-                  <td style={{ textAlign: 'right' }}>{cur(r.cogs)}</td>
-                  <td style={{ textAlign: 'right' }}>{cur(r.shared)}</td>
-                  <td style={{ textAlign: 'right' }}>{cur(r.credits + r.writeoffs)}</td>
-                  <td style={{ textAlign: 'right' }}>{cur(r.waiting)}</td>
-                  <td style={{ textAlign: 'right', fontWeight: 600, color: r.profit < 0 ? 'var(--danger, #b42318)' : undefined }}>{cur(r.profit)}</td>
-                  <td style={{ textAlign: 'right' }}>{r.margin === null ? '—' : `${r.margin}%`}</td>
+                  <td>{r.customer}<div className="muted small">{r.invoices.toLocaleString()} invoice{r.invoices === 1 ? '' : 's'} · {r.share}% of sales{r.avg_days_late > 0 ? ` · pays ${r.avg_days_late} days late` : ''}</div></td>
+                  <td className="num">{cur(r.sales)}</td>
+                  <td className="num">{cur(r.cogs)}</td>
+                  <td className="num">{cur(r.shared)}</td>
+                  <td className="num">{cur(r.credits + r.writeoffs)}</td>
+                  <td className="num">{cur(r.waiting)}</td>
+                  <td className="num" style={{ fontWeight: 600, color: r.profit < 0 ? 'var(--bad)' : undefined }}>{cur(r.profit)}</td>
+                  <td className="num">{r.margin === null ? '—' : `${r.margin}%`}</td>
                   <td>{GROUPS.find((g) => g.key === r.group)?.name}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
+        )}
       </Card>
 
       <Card title="How this is worked out" aside={<span className="muted small">As of {d.as_of}, in {d.base}</span>}>

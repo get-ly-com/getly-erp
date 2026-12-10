@@ -1,11 +1,13 @@
-import { FormEvent, useCallback, useEffect, useState } from 'react';
+import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
+import { useSort, SortTh } from '@/components/AccountingKit';
 import Modal from '@/components/Modal';
 import { SkeletonTable } from '@/components/Skeleton';
 import SubscriptionsNav from '@/components/SubscriptionsNav';
 import { toast } from '@/components/Toast';
-import { money } from '@/lib/api';
+import { formatDate, money } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import s from '@/styles/subscriptions.module.css';
@@ -16,6 +18,8 @@ export default function Franchise() {
 }
 
 const lastMonth = () => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - 1); return d.toISOString().slice(0, 7); };
+const monthLabel = (m: string) => new Date(`${m}-01T12:00:00`).toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+const pct = (v: any) => Number(v).toLocaleString(undefined, { maximumFractionDigits: 3 });
 const RESULT: Record<string, string> = {
   will_invoice: 'Will be invoiced', invoiced: 'Invoiced', already_invoiced: 'Already invoiced', no_sales_report: 'Waiting for sales report', nothing_due: 'Nothing due'
 };
@@ -33,6 +37,13 @@ function FranchiseApp() {
     try { setData(await rpc('billing', 'franchise_data', { p_period: `${month}-01` })); setError(''); } catch (err: any) { setError(err.message); }
   }, [month]);
   useEffect(() => { load(); }, [load]);
+  const [query, setQuery] = useState('');
+  const found = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const all: any[] = data?.franchisees || [];
+    return q ? all.filter((f) => `${f.name} ${f.territory || ''} ${f.invoice_number || ''}`.toLowerCase().includes(q)) : all;
+  }, [data, query]);
+  const { sorted, sort, toggle } = useSort<any>(found, (f, key) => (key === 'sales' ? (f.sales == null ? null : Number(f.sales)) : key === 'invoiced' ? Number(f.invoiced || 0) : f[key]));
 
   const head = (
     <div className="page-head">
@@ -47,8 +58,8 @@ function FranchiseApp() {
       </div>
     </div>
   );
-  if (error) return <div className="stack"><SubscriptionsNav />{head}<div className="card"><EmptyState icon="error" title="Franchise royalties didn’t load" line={error} action={{ label: 'Try again', onClick: load }} /></div></div>;
-  if (!data) return <div className="stack"><SubscriptionsNav />{head}<SkeletonTable rows={4} columns={6} /></div>;
+  if (error) return <div className="stack"><SubscriptionsNav />{head}<ErrorNotice title="Franchise royalties didn’t load" message={error} onRetry={load} /></div>;
+  if (!data) return <div className="stack"><SubscriptionsNav />{head}<div role="status" aria-label="Loading franchise royalties"><SkeletonTable rows={4} columns={6} /></div></div>;
   const cur = data.currency;
 
   return (
@@ -61,7 +72,7 @@ function FranchiseApp() {
         const todo = live.filter((f: any) => !f.invoice_number);
         return <>
           <div className="stats">
-            <div className="card"><span className="stat-label">Invoiced this month</span><span className="stat-value">{money(live.reduce((sum: number, f: any) => sum + Number(f.invoiced || 0), 0), cur)}</span><span className="muted">{live.length - todo.length} of {live.length} franchisees</span></div>
+            <div className="card"><span className="stat-label">Invoiced this month</span><span className="stat-value">{money(live.reduce((sum: number, f: any) => sum + Number(f.invoiced || 0), 0), cur)}</span><span className="muted">{(live.length - todo.length).toLocaleString()} of {live.length.toLocaleString()} franchisees</span></div>
             <div className="card"><span className="stat-label">Sales reported</span><span className="stat-value">{money(live.reduce((sum: number, f: any) => sum + Number(f.sales || 0), 0), cur)}</span></div>
           </div>
           {missing.length > 0 && (
@@ -76,27 +87,32 @@ function FranchiseApp() {
         {data.franchisees.length === 0
           ? <EmptyState compact title="No franchisees yet" line="Add each franchisee with the fees in their agreement." action={isAdmin ? { label: 'Add a franchisee', onClick: () => setOpen({ kind: 'agreement' }) } : undefined} />
           : (
+            <div className="stack">
+            {data.franchisees.length > 5 && <label className="muted small">Find a franchisee<input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Name, territory or invoice" /></label>}
+            {sorted.length === 0 ? <EmptyState compact icon="search" title="No franchisees match" line={`Nothing matches “${query}”.`} action={{ label: 'Clear search', onClick: () => setQuery('') }} /> : (
             <div className="table-wrap">
               <table className={s.collapse}>
-                <thead><tr><th>Franchisee</th><th className={s.lo}>Agreement</th><th className="num">Sales reported</th><th>This month</th><th /></tr></thead>
+                <thead><tr><SortTh sortKey="name" sort={sort} onSort={toggle}>Franchisee</SortTh><th className={s.lo}>Agreement</th><SortTh numeric sortKey="sales" sort={sort} onSort={toggle}>Sales reported</SortTh><SortTh sortKey="invoiced" sort={sort} onSort={toggle}>This month</SortTh><th><span className="sr-only">Actions</span></th></tr></thead>
                 <tbody>
-                  {data.franchisees.map((f: any) => (
+                  {sorted.map((f: any) => (
                     <tr key={f.id}>
                       <td><strong>{f.name}</strong>{f.territory && <div className="muted small">{f.territory}</div>}</td>
                       <td className={`small ${s.lo}`}>
-                        {[Number(f.royalty_pct) > 0 && `${Number(f.royalty_pct)}% royalty`, Number(f.marketing_pct) > 0 && `${Number(f.marketing_pct)}% marketing`, Number(f.fixed_fee) > 0 && `${money(f.fixed_fee, cur)} fixed`].filter(Boolean).join(' + ')}
-                        <div className="muted">From {f.starts_on}{f.ends_on ? ` to ${f.ends_on}` : ''}{!f.is_active && ' · Stopped'}</div>
+                        {[Number(f.royalty_pct) > 0 && `${pct(f.royalty_pct)}% royalty`, Number(f.marketing_pct) > 0 && `${pct(f.marketing_pct)}% marketing`, Number(f.fixed_fee) > 0 && `${money(f.fixed_fee, cur)} fixed`].filter(Boolean).join(' + ')}
+                        <div className="muted">From {formatDate(f.starts_on)}{f.ends_on ? ` to ${formatDate(f.ends_on)}` : ''}{!f.is_active && ' · Stopped'}</div>
                       </td>
                       <td className="num">{f.sales != null ? money(f.sales, cur) : <span className="muted">Not reported</span>}</td>
                       <td>{f.invoice_number ? <span className="badge paid">{f.invoice_number} · {money(f.invoiced, cur)}</span> : f.in_term ? <span className="badge pending">Not invoiced</span> : <span className="muted small">Outside agreement</span>}</td>
                       <td style={{ whiteSpace: 'nowrap' }}>
-                        {canEdit && !f.invoice_number && <button type="button" className="small" onClick={() => setOpen({ kind: 'sales', row: f })}>{f.sales != null ? 'Change sales' : 'Enter sales'}</button>}
-                        {isAdmin && <button type="button" className="small" onClick={() => setOpen({ kind: 'agreement', row: f })}>Edit</button>}
+                        {canEdit && !f.invoice_number && <button type="button" className="small" aria-label={`${f.sales != null ? 'Change' : 'Enter'} sales for ${f.name}`} onClick={() => setOpen({ kind: 'sales', row: f })}>{f.sales != null ? 'Change sales' : 'Enter sales'}</button>}
+                        {isAdmin && <button type="button" className="small" aria-label={`Edit agreement for ${f.name}`} onClick={() => setOpen({ kind: 'agreement', row: f })}>Edit</button>}
                       </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
+            </div>
+            )}
             </div>
           )}
         <p className="muted small">A franchisee with a percent fee is only invoiced once their sales for the month are in. Each franchisee is invoiced at most once a month.</p>
@@ -136,16 +152,16 @@ function Agreement({ row, customers, onClose, onDone }: { row?: any; customers: 
             <label>Email for invoices<input type="email" value={form.new_email} onChange={(e) => set('new_email', e.target.value)} /></label>
           </>}
           <label>Territory<input value={form.territory} onChange={(e) => set('territory', e.target.value)} maxLength={120} placeholder="Optional" /></label>
-          <label>Royalty % of sales<input type="number" step="0.001" min={0} max={100} value={form.royalty_pct} onChange={(e) => set('royalty_pct', e.target.value)} /></label>
-          <label>Marketing fund % of sales<input type="number" step="0.001" min={0} max={100} value={form.marketing_pct} onChange={(e) => set('marketing_pct', e.target.value)} /></label>
-          <label>Fixed monthly fee<input type="number" step="0.01" min={0} value={form.fixed_fee} onChange={(e) => set('fixed_fee', e.target.value)} /></label>
+          <label>Royalty % of sales<input type="number" inputMode="decimal" step="0.001" min={0} max={100} value={form.royalty_pct} onChange={(e) => set('royalty_pct', e.target.value)} /></label>
+          <label>Marketing fund % of sales<input type="number" inputMode="decimal" step="0.001" min={0} max={100} value={form.marketing_pct} onChange={(e) => set('marketing_pct', e.target.value)} /></label>
+          <label>Fixed monthly fee<input type="number" inputMode="decimal" step="0.01" min={0} value={form.fixed_fee} onChange={(e) => set('fixed_fee', e.target.value)} /></label>
           <label>Fixed fee wording<input value={form.fixed_fee_label} onChange={(e) => set('fixed_fee_label', e.target.value)} maxLength={80} /></label>
-          <label>Days to pay<input type="number" min={0} max={120} value={form.due_days} onChange={(e) => set('due_days', e.target.value)} /></label>
+          <label>Days to pay<input type="number" inputMode="numeric" min={0} max={120} value={form.due_days} onChange={(e) => set('due_days', e.target.value)} /></label>
           <label>Starts<input type="date" value={form.starts_on} onChange={(e) => set('starts_on', e.target.value)} required /></label>
           <label>Ends<input type="date" value={form.ends_on} onChange={(e) => set('ends_on', e.target.value)} /></label>
           {row && <label className="check"><input type="checkbox" checked={form.is_active} onChange={(e) => set('is_active', e.target.checked)} /> Billing this franchisee</label>}
         </div>
-        {problem && <p className="error">{problem}</p>}
+        {problem && <p className="error" role="alert">{problem}</p>}
         <div className="form-actions"><button type="submit" className="primary" disabled={busy}>{busy ? 'Saving…' : 'Save agreement'}</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>
@@ -166,14 +182,14 @@ function Sales({ row, month, currency, onClose, onDone }: { row: any; month: str
     });
   };
   return (
-    <Modal title={`${row.name} sales for ${month}`} onClose={onClose}>
+    <Modal title={`${row.name} sales for ${monthLabel(month)}`} onClose={onClose}>
       <form onSubmit={submit}>
         <div className="form-grid">
-          <label>Sales reported<input type="number" step="0.01" min={0} value={sales} onChange={(e) => setSales(e.target.value)} required autoFocus /></label>
+          <label>Sales reported<input type="number" inputMode="decimal" step="0.01" min={0} value={sales} onChange={(e) => setSales(e.target.value)} required autoFocus /></label>
           <label>Note<input value={note} onChange={(e) => setNote(e.target.value)} maxLength={300} placeholder="Optional, for example the report they sent" /></label>
         </div>
         <p className="muted small">That makes {money(n * Number(row.royalty_pct) / 100, currency)} royalty{Number(row.marketing_pct) > 0 && ` and ${money(n * Number(row.marketing_pct) / 100, currency)} marketing`}{Number(row.fixed_fee) > 0 && `, plus ${money(row.fixed_fee, currency)} fixed`}.</p>
-        {problem && <p className="error">{problem}</p>}
+        {problem && <p className="error" role="alert">{problem}</p>}
         <div className="form-actions"><button type="submit" className="primary" disabled={busy}>{busy ? 'Saving…' : 'Save sales'}</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>
@@ -196,9 +212,9 @@ function Run({ month, currency, isAdmin, onClose, onDone }: { month: string; cur
     });
   };
   return (
-    <Modal title={`Invoice franchise fees for ${month}`} onClose={onClose}>
+    <Modal title={`Invoice franchise fees for ${monthLabel(month)}`} onClose={onClose}>
       <div className="stack">
-        {!preview ? (problem ? <p className="error">{problem}</p> : <SkeletonTable rows={3} columns={4} />) : (
+        {!preview ? (problem ? <p className="error" role="alert">{problem}</p> : <SkeletonTable rows={3} columns={4} />) : (
           <>
             {preview.rows.length === 0 ? <p>No franchisee has an agreement covering this month.</p> : (
               <div className="table-wrap">
@@ -220,7 +236,7 @@ function Run({ month, currency, isAdmin, onClose, onDone }: { month: string; cur
               </div>
             )}
             {!isAdmin && due.length > 0 && <p className="muted small">An owner or admin raises the invoices.</p>}
-            {problem && <p className="error">{problem}</p>}
+            {problem && <p className="error" role="alert">{problem}</p>}
           </>
         )}
         <div className="form-actions">

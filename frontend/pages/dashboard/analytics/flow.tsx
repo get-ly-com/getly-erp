@@ -2,9 +2,11 @@ import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import AnalyticsNav from '@/components/AnalyticsNav';
 import AppShell, { useAccount } from '@/components/AppShell';
+import { SortTh, useSort } from '@/components/AccountingKit';
 import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
 import { Card, Stat } from '@/components/PlanningKit';
-import { SkeletonStats } from '@/components/Skeleton';
+import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { rpc } from '@/lib/db';
 import { money } from '@/lib/planning';
 
@@ -59,9 +61,13 @@ function FlowView() {
   const account = useAccount();
   const [period, setPeriod] = useState(90);
   const [data, setData] = useState<Flow | null>(null);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState('');
+  const [busy, setBusy] = useState(false);
   const load = useCallback(async () => {
-    try { setData(await rpc<Flow>('analytics', 'lead_to_cash', { p_days: period })); setFailed(false); } catch { setFailed(true); }
+    setBusy(true);
+    try { setData(await rpc<Flow>('analytics', 'lead_to_cash', { p_days: period })); setFailed(''); }
+    catch (err: any) { setFailed(err?.message || 'Not available'); }
+    finally { setBusy(false); }
   }, [period]);
   useEffect(() => { if (account?.tenantId) load(); }, [account?.tenantId, load]);
 
@@ -74,15 +80,18 @@ function FlowView() {
           <p className="muted">How your sales move from lead to money in the bank, where they slow down, and what is stuck right now.</p>
         </div>
         {!failed && (
+          <div className="row">
+          <span className="muted small" role="status" aria-live="polite">{busy && data ? 'Updating…' : data ? `Showing the last ${data.days.toLocaleString()} days` : ''}</span>
           <label className="small">Period{' '}
             <select value={period} onChange={(e) => setPeriod(Number(e.target.value))}>
               {PERIODS.map((p) => <option key={p} value={p}>Last {p} days</option>)}
             </select>
           </label>
+          </div>
         )}
       </div>
-      {failed && <p className="muted">This view is not available for your account yet. Owners, admins and accountants can open it once it is switched on.</p>}
-      {!data && !failed && <SkeletonStats />}
+      {failed && <ErrorNotice title="Lead to cash is not available for your account yet. Owners, admins and accountants can open it once it is switched on." message={failed} onRetry={load} />}
+      {!data && !failed && <div role="status" aria-label="Loading lead to cash"><SkeletonStats count={3} /><SkeletonTable rows={6} columns={7} /></div>}
       {data && !failed && !data.has_data && (
         <EmptyState icon="conversion_path" title="Nothing to follow yet" line="This view reads your CRM leads, opportunities and quotes, shop orders and invoices."
           action={{ label: 'Add a lead', href: '/dashboard/crm/leads' }} />
@@ -97,7 +106,7 @@ function Change({ now, before, unit = '', upIsGood = true }: { now: number | nul
   const diff = Math.round((now - before) * 10) / 10;
   if (diff === 0) return <span className="muted small">same as before</span>;
   const good = diff > 0 === upIsGood;
-  return <span className={`badge ${good ? 'done' : 'danger'}`}>{diff > 0 ? '+' : ''}{diff.toLocaleString()}{unit} vs before</span>;
+  return <span className={`badge ${good ? 'done' : 'overdue'}`}>{diff > 0 ? '+' : ''}{diff.toLocaleString()}{unit} vs before</span>;
 }
 
 function Report({ d }: { d: Flow }) {
@@ -111,33 +120,33 @@ function Report({ d }: { d: Flow }) {
     <>
       <div className="stats">
         <Stat label="Biggest leak" value={d.leak ? d.leak.name : 'None found'} tone={d.leak ? 'warn' : 'good'}
-          note={d.leak ? `${d.leak.lost} lost and ${d.leak.stuck} stuck of ${d.leak.entered} that came in` : 'Nothing lost or stuck from this period'} />
+          note={d.leak ? `${d.leak.lost.toLocaleString()} lost and ${d.leak.stuck.toLocaleString()} stuck of ${d.leak.entered.toLocaleString()} that came in` : 'Nothing lost or stuck from this period'} />
         <Stat label="Stuck right now" value={stuckTotal.toLocaleString()} tone={stuckTotal ? 'warn' : 'good'} note="Open longer than usual, overdue, or quote expired" />
         <Stat label="Paid in the period" value={paid ? money(paid.amount ?? 0, d.base) : '-'}
           note={paid ? <>{paid.entered} payment{paid.entered === 1 ? '' : 's'} · before: {money(paid.prev.amount ?? 0, d.base)}</> : undefined} />
       </div>
 
       <Card title="The flow, stage by stage" aside={<span className="muted small">{d.from} to {d.to}, compared with {d.prev_from} to {d.from}</span>}>
-        <div style={{ overflowX: 'auto' }}>
+        <div className="table-wrap">
           <table className="table">
             <thead>
-              <tr><th>Stage</th><th style={{ textAlign: 'right' }}>Came in</th><th style={{ textAlign: 'right' }}>Moved on</th><th style={{ textAlign: 'right' }}>Lost</th><th style={{ textAlign: 'right' }}>Still open</th><th>Median days in stage</th><th style={{ textAlign: 'right' }}>Stuck now</th></tr>
+              <tr><th>Stage</th><th className="num">Came in</th><th className="num">Moved on</th><th className="num">Lost</th><th className="num">Still open</th><th>Median days in stage</th><th className="num">Stuck now</th></tr>
             </thead>
             <tbody>
               {d.stages.map((s) => (
                 <tr key={s.key}>
                   <td>
-                    <strong>{s.name}</strong>{d.leak?.key === s.key && <> <span className="badge danger">Biggest leak</span></>}
-                    <div style={{ height: 4, marginTop: 4, width: `${Math.max((s.entered / max) * 100, 1)}%`, background: 'currentColor', opacity: 0.25, borderRadius: 2 }} />
+                    <strong>{s.name}</strong>{d.leak?.key === s.key && <> <span className="badge overdue">Biggest leak</span></>}
+                    <div aria-hidden="true" style={{ height: 4, marginTop: 4, width: `${Math.max((s.entered / max) * 100, 1)}%`, background: 'var(--accent)', opacity: 0.35, borderRadius: 2 }} />
                   </td>
-                  <td style={{ textAlign: 'right' }}>{s.entered}<div className="muted small">before: {s.prev.entered}</div></td>
-                  <td style={{ textAlign: 'right' }}>
+                  <td className="num">{s.entered.toLocaleString()}<div className="muted small">before: {s.prev.entered.toLocaleString()}</div></td>
+                  <td className="num">
                     {s.stage < 6 ? <>{s.moved} {s.conversion !== null && <span className="muted small">({s.conversion}%)</span>}<div><Change now={s.conversion} before={s.prev.conversion} unit=" pts" /></div></> : <span className="muted small">End of the flow</span>}
                   </td>
-                  <td style={{ textAlign: 'right' }}>{s.stage < 6 ? s.lost : ''}</td>
-                  <td style={{ textAlign: 'right' }}>{s.stage < 6 ? s.open : ''}</td>
+                  <td className="num">{s.stage < 6 ? s.lost : ''}</td>
+                  <td className="num">{s.stage < 6 ? s.open : ''}</td>
                   <td>{s.stage < 6 ? <>{days(s.median_days)}<div><Change now={s.median_days} before={s.prev.median_days} unit=" days" upIsGood={false} /></div></> : ''}</td>
-                  <td style={{ textAlign: 'right' }}>{s.stage < 6 ? s.stuck_count : ''}</td>
+                  <td className="num">{s.stage < 6 ? s.stuck_count : ''}</td>
                 </tr>
               ))}
             </tbody>
@@ -149,20 +158,7 @@ function Report({ d }: { d: Flow }) {
       {flow.filter((s) => s.stuck_count > 0).map((s) => (
         <Card key={s.key} title={`Stuck in ${s.name.toLowerCase()}: ${s.stuck_count}`}
           aside={<span className="muted small">{s.key === 'invoice' ? 'Past the due date, or no due date and' : 'Open'} longer than {s.stuck_after_days} days{s.usual_days !== null ? ` (usual: ${days(s.usual_days)})` : ''}</span>}>
-          <div style={{ overflowX: 'auto' }}>
-            <table className="table">
-              <tbody>
-                {s.stuck.map((item) => (
-                  <tr key={item.id}>
-                    <td><Link href={item.link}>{item.label}</Link></td>
-                    <td><span className="badge danger">{WHY[item.why]}</span></td>
-                    <td className="muted small">{item.days} day{item.days === 1 ? '' : 's'} in this stage{item.due && item.why !== 'longer_than_usual' ? ` · ${item.why === 'overdue' ? 'due' : 'valid until'} ${item.due}` : ''}</td>
-                    <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>{item.amount !== null ? fmt(item.amount, item.currency) : ''}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <StuckTable items={s.stuck} fmt={fmt} />
           {s.stuck_count > s.stuck.length && <p className="muted small">Showing the {s.stuck.length} oldest of {s.stuck_count}.</p>}
         </Card>
       ))}
@@ -183,5 +179,34 @@ function Report({ d }: { d: Flow }) {
         <p className="muted small">Only your own company&apos;s records are used. No AI. <Link href="/dashboard/analytics/ceo" className="no-print">CEO view</Link> · <Link href="/dashboard/crm/reports" className="no-print">CRM reports</Link></p>
       </Card>
     </>
+  );
+}
+
+// What is stuck in one stage, sortable by name, reason, days waiting or amount (oldest first by default)
+function StuckTable({ items, fmt }: { items: StuckItem[]; fmt: (v: number | null, cur: string | null) => string }) {
+  const { sorted, sort, toggle } = useSort<StuckItem>(items, (item, k) => (k === 'why' ? WHY[item.why] : item[k as keyof StuckItem]));
+  return (
+    <div className="table-wrap">
+      <table className="table">
+        <thead>
+          <tr>
+            <SortTh sortKey="label" sort={sort} onSort={toggle}>Record</SortTh>
+            <SortTh sortKey="why" sort={sort} onSort={toggle}>Why</SortTh>
+            <SortTh sortKey="days" sort={sort} onSort={toggle}>Waiting</SortTh>
+            <SortTh sortKey="amount" sort={sort} onSort={toggle} numeric>Amount</SortTh>
+          </tr>
+        </thead>
+        <tbody>
+          {sorted.map((item) => (
+            <tr key={item.id}>
+              <td><Link href={item.link}>{item.label}</Link></td>
+              <td><span className="badge overdue">{WHY[item.why]}</span></td>
+              <td className="muted small">{item.days.toLocaleString()} day{item.days === 1 ? '' : 's'} in this stage{item.due && item.why !== 'longer_than_usual' ? ` · ${item.why === 'overdue' ? 'due' : 'valid until'} ${item.due}` : ''}</td>
+              <td className="num" style={{ whiteSpace: 'nowrap' }}>{item.amount !== null ? fmt(item.amount, item.currency) : ''}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }

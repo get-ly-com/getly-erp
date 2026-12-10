@@ -1,10 +1,13 @@
-import { FormEvent, useCallback, useEffect, useState } from 'react';
+import { CSSProperties, FormEvent, useCallback, useEffect, useState } from 'react';
 import AppShell, { useAccount } from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import ModelRouting from '@/components/ModelRouting';
 import { Card, Stat } from '@/components/PlanningKit';
 import { SkeletonStats } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
+import { confirmDialog } from '@/components/ConfirmDialog';
+import EmptyState from '@/components/EmptyState';
+import { useSort, SortTh } from '@/components/AccountingKit';
 import { post } from '@/lib/connectClient';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
@@ -31,6 +34,9 @@ const FEATURES: Record<string, string> = {
   marketing_copy: 'Marketing: writing suggestions', marketing_assistant: 'Marketing: segment and journey assistant',
   meeting_notes: 'Meetings: notes and actions from a transcript', lead_scoring: 'Discovery: lead scoring', bank_matching: 'Banking: smart matching'
 };
+const OPTION_STYLE: CSSProperties = { display: 'grid', gridTemplateColumns: 'auto 1fr', gap: 10, cursor: 'pointer' };
+const NOTE_STYLE: CSSProperties = { display: 'block', marginTop: 6 };
+const TABLE_WRAP_STYLE: CSSProperties = { overflowX: 'auto', width: 0, minWidth: '100%' };
 const usd = (v: number, d = 2) => new Intl.NumberFormat(undefined, { style: 'currency', currency: 'USD', minimumFractionDigits: d, maximumFractionDigits: Math.max(d, 4) }).format(Number(v) || 0);
 
 export default function AiSettingsPage() {
@@ -48,6 +54,8 @@ function AiSettings() {
   const [key, setKey] = useState('');
   const busy = useSubmit();
 
+  const recent = s?.recent || [];
+  const recentSort = useSort(recent, (r, k) => (k === 'feature' ? (FEATURES[r.feature] || r.feature) : (r as any)[k]));
   const load = useCallback(async () => {
     try {
       const [r, b] = await Promise.all([rpc<Status>('core', 'ai_status'), rpc<Billing>('core', 'ai_billing').catch(() => null)]);
@@ -68,12 +76,24 @@ function AiSettings() {
     });
   };
 
-  const removeKey = () => busy.run(async () => {
+  const removeKey = async () => {
+    const stops = s?.mode === 'own_key';
+    if (!(await confirmDialog(`Remove the key ending ${s?.key_last4 || ''}?${stops ? ' AI is set to use your own key, so AI features stop until you add a key or switch mode.' : ''} The key cannot be shown again; you would paste it in fresh.`, { confirmLabel: 'Remove key' }))) return;
+    removeKeyNow();
+  };
+  const removeKeyNow = () => busy.run(async () => {
     try { await rpc('core', 'ai_remove_key'); toast.success('Key removed'); await load(); }
     catch (err: any) { toast.error('Not removed', { detail: err.message }); }
   });
 
-  const save = () => busy.run(async () => {
+  const save = async () => {
+    if (mode === 'getly' && s?.mode !== 'getly'
+      && !(await confirmDialog(`Switch on ErpJoy AI? Usage costs ${s?.price.markup}x the provider price and is charged to your card after each month, up to ${usd(Number(cap) || 0, 0)} a month.`, { confirmLabel: 'Switch on ErpJoy AI' }))) return;
+    if (s && Number(cap) > Number(s.cap) && mode === 'getly'
+      && !(await confirmDialog(`Raise the monthly AI limit from ${usd(s.cap, 0)} to ${usd(Number(cap) || 0, 0)}? You could be charged up to the new amount.`, { confirmLabel: 'Raise limit' }))) return;
+    saveNow();
+  };
+  const saveNow = () => busy.run(async () => {
     try {
       await rpc('core', 'ai_configure', { p_mode: mode, p_cap: Number(cap), p_accept_getly: mode === 'getly' && accept });
       toast.success(mode === 'off' ? 'AI is off' : mode === 'own_key' ? 'AI is on with your own key' : 'ErpJoy AI is on');
@@ -83,7 +103,7 @@ function AiSettings() {
   });
 
   if (error) return <div className="stack"><Head /><ErrorNotice message={error} onRetry={load} /></div>;
-  if (!s) return <div className="stack"><Head /><SkeletonStats /></div>;
+  if (!s) return <div className="stack"><Head /><div role="status" aria-label="Loading AI settings"><SkeletonStats /></div></div>;
   const canSave = s.can_manage && !busy.busy && (mode !== 'own_key' || s.has_key) && (mode !== 'getly' || accept || !!s.terms_accepted_at);
   const changed = mode !== s.mode || Number(cap) !== Number(s.cap);
   const per1k = (inTok: number, outTok: number, p = s.price) => (inTok * p.input + outTok * p.output) / 1_000_000;
@@ -101,19 +121,19 @@ function AiSettings() {
 
       <Card title="How AI works for your company">
         <fieldset disabled={!s.can_manage || busy.busy} style={{ border: 0, padding: 0, margin: 0, display: 'grid', gap: 12 }}>
-          <label className="card" style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', gap: 10, cursor: 'pointer' }}>
+          <label className="card" style={OPTION_STYLE}>
             <input type="radio" name="mode" checked={mode === 'off'} onChange={() => setMode('off')} />
             <span><b>Off (recommended)</b><br /><span className="muted small">Everything that works on rules keeps working. Features that need AI say so and stay off.</span></span>
           </label>
-          <label className="card" style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', gap: 10, cursor: 'pointer' }}>
+          <label className="card" style={OPTION_STYLE}>
             <input type="radio" name="mode" checked={mode === 'own_key'} onChange={() => setMode('own_key')} />
             <span><b>Use your own Anthropic API key</b><br />
               <span className="muted small">Anthropic bills you directly at their price; ErpJoy charges nothing. Model: {s.model}. Your key is encrypted and never shown again.</span>
-              {s.has_key ? <span className="small" style={{ display: 'block', marginTop: 6 }}>Key saved, ending <b>{s.key_last4}</b>.</span>
-                : <span className="small" style={{ display: 'block', marginTop: 6 }}>Add your key below first.</span>}
+              {s.has_key ? <span className="small" style={NOTE_STYLE}>Key saved, ending <b>{s.key_last4}</b>.</span>
+                : <span className="small" style={NOTE_STYLE}>Add your key below first.</span>}
             </span>
           </label>
-          <label className="card" style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', gap: 10, cursor: 'pointer' }}>
+          <label className="card" style={OPTION_STYLE}>
             <input type="radio" name="mode" checked={mode === 'getly'} onChange={() => setMode('getly')} />
             <span><b>Use ErpJoy AI</b><br />
               <span className="muted small">
@@ -122,8 +142,8 @@ function AiSettings() {
                 A typical request (2,000 tokens in, 500 out) costs about {usd(per1k(2000, 500), 4)}.
               </span>
               {bill?.live && (bill.card
-                ? <span className="small" style={{ display: 'block', marginTop: 6 }}>Billed monthly to the card on file, {bill.card.brand} ending <b>{bill.card.last4}</b>. <a href="/dashboard/api?tab=billing">Change card</a></span>
-                : <span className="small" style={{ display: 'block', marginTop: 6 }}>Needs a card: usage is charged to it after each month. <a href="/dashboard/api?tab=billing">Add a card in Developer API → Billing</a></span>)}
+                ? <span className="small" style={NOTE_STYLE}>Billed monthly to the card on file, {bill.card.brand} ending <b>{bill.card.last4}</b>. <a href="/dashboard/api?tab=billing">Change card</a></span>
+                : <span className="small" style={NOTE_STYLE}>Needs a card: usage is charged to it after each month. <a href="/dashboard/api?tab=billing">Add a card in Developer API → Billing</a></span>)}
               {bill?.block === 'failed' && <span className="badge overdue" style={{ display: 'inline-block', marginTop: 6 }}>Last bill could not be charged. Update the card to keep using ErpJoy AI.</span>}
             </span>
           </label>
@@ -134,7 +154,7 @@ function AiSettings() {
             </label>
           )}
           <label className="small" style={{ maxWidth: 260 }}>Monthly limit (USD)
-            <input type="number" min={0} max={10000} step={1} value={cap} onChange={(e) => setCap(e.target.value)} />
+            <input type="number" inputMode="numeric" min={0} max={10000} step={1} value={cap} onChange={(e) => setCap(e.target.value)} />
             <span className="muted">AI stops for the rest of the month when this is reached.</span>
           </label>
           {s.can_manage ? (
@@ -159,17 +179,17 @@ function AiSettings() {
       )}
 
       {s.can_manage && (
-        <Card title="Usage this month" aside={<span className="muted small">{s.month.calls} calls</span>}>
+        <Card title="Usage this month" aside={<span className="muted small">{s.month.calls.toLocaleString()} calls</span>}>
           {s.by_feature && Object.keys(s.by_feature).length > 0 && (
             <ul className="plain" style={{ marginBottom: 12 }}>
-              {Object.entries(s.by_feature).map(([f, v]) => <li key={f}>{FEATURES[f] || f}: {v.calls} calls, {usd(v.charge, 4)} owed</li>)}
+              {Object.entries(s.by_feature).map(([f, v]) => <li key={f}>{FEATURES[f] || f}: {v.calls.toLocaleString()} calls, {usd(v.charge, 4)} owed</li>)}
             </ul>
           )}
-          {!s.recent || s.recent.length === 0 ? <p className="muted">No AI calls yet.</p> : (
-            <div className="table-wrap" style={{ overflowX: 'auto', width: 0, minWidth: '100%' }}><table>
-              <thead><tr><th>When</th><th>Feature</th><th>By</th><th className="num">Tokens in</th><th className="num">Tokens out</th><th className="num">Owed to ErpJoy</th></tr></thead>
-              <tbody>{s.recent.map((r, i) => (
-                <tr key={i}><td>{new Date(r.at).toLocaleString()}</td><td>{FEATURES[r.feature] || r.feature}</td><td className="muted small">{r.by || ''}</td>
+          {recent.length === 0 ? <EmptyState compact icon="sparkle" title="No AI calls yet" line={s.mode === 'off' ? 'AI is off, so nothing is used or charged.' : 'Calls show here as soon as a feature uses AI.'} /> : (
+            <div className="table-wrap" style={TABLE_WRAP_STYLE}><table>
+              <thead><tr><SortTh sortKey="at" sort={recentSort.sort} onSort={recentSort.toggle}>When</SortTh><SortTh sortKey="feature" sort={recentSort.sort} onSort={recentSort.toggle}>Feature</SortTh><SortTh sortKey="by" sort={recentSort.sort} onSort={recentSort.toggle}>By</SortTh><SortTh numeric sortKey="input" sort={recentSort.sort} onSort={recentSort.toggle}>Tokens in</SortTh><SortTh numeric sortKey="output" sort={recentSort.sort} onSort={recentSort.toggle}>Tokens out</SortTh><SortTh numeric sortKey="charge" sort={recentSort.sort} onSort={recentSort.toggle}>Owed to ErpJoy</SortTh></tr></thead>
+              <tbody>{recentSort.sorted.map((r, i) => (
+                <tr key={i}><td>{new Date(r.at).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}</td><td>{FEATURES[r.feature] || r.feature}</td><td className="muted small">{r.by || ''}</td>
                   <td className="num">{r.input.toLocaleString()}</td><td className="num">{r.output.toLocaleString()}</td><td className="num">{r.mode === 'getly' ? usd(r.charge, 4) : 'Your key'}</td></tr>
               ))}</tbody>
             </table></div>
@@ -179,7 +199,7 @@ function AiSettings() {
 
       {s.can_manage && bill && bill.bills.length > 0 && (
         <Card title="ErpJoy AI bills">
-          <div className="table-wrap" style={{ overflowX: 'auto', width: 0, minWidth: '100%' }}><table>
+          <div className="table-wrap" style={TABLE_WRAP_STYLE}><table>
             <thead><tr><th>Month</th><th className="num">Calls</th><th className="num">Amount</th><th>Status</th><th></th></tr></thead>
             <tbody>{bill.bills.map((b) => (
               <tr key={b.month}>

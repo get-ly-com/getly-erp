@@ -1,9 +1,12 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import st from '@/styles/school.module.css';
 import Segmented from '@/components/ui/Segmented';
 import AppShell from '@/components/AppShell';
 import SchoolNav from '@/components/SchoolNav';
-import { LoadState } from '@/components/SectorKit';
+import ErrorNotice from '@/components/ErrorNotice';
+import EmptyState from '@/components/EmptyState';
+import { SkeletonTable } from '@/components/Skeleton';
+import { useSort, SortTh } from '@/components/AccountingKit';
 import { toast } from '@/components/Toast';
 import { today } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -31,7 +34,15 @@ function CoverApp() {
   const act = (task: () => Promise<any>, done: (r: any) => string, fail: string) => run(async () => {
     try { const r = await task(); toast.success(done(r)); await load(); } catch (err: any) { toast.error(fail, { detail: err.message }); }
   });
+  const [query, setQuery] = useState('');
   const uncovered = data ? data.lessons.filter((l) => !l.substitute_id).length : 0;
+  const lessons = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const all = data?.lessons || [];
+    return q ? all.filter((l) => [l.period, l.class, l.subject, l.teacher, l.substitute, l.room].some((v) => (v || '').toLowerCase().includes(q))) : all;
+  }, [data, query]);
+  const { sorted, sort, toggle } = useSort(lessons, (l, key) => (key === 'period' ? l.starts_at : key === 'covered' ? (l.substitute || '') : (l as any)[key]));
+  const dayLabel = new Date(`${day}T12:00:00`).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
   return (
     <div className="stack">
       <SchoolNav />
@@ -43,15 +54,22 @@ function CoverApp() {
           <label>Day<input type="date" value={day} onChange={(e) => setDay(e.target.value)} /></label>
         </div>
       </div>
-      <LoadState error={error} data={data} reload={load} what="Cover">
-        {data && (
+      {error ? <ErrorNotice title="Cover didn’t load" message={error} onRetry={load} />
+        : !data ? <div role="status" aria-label="Loading cover"><SkeletonTable rows={5} columns={5} /></div>
+        : (
+
           <>
+            <div className="stats">
+              <div className="card"><div className="stat-label">Away {day === today() ? 'today' : 'on ' + dayLabel}</div><div className="stat-value">{data.away.length.toLocaleString()}</div></div>
+              <div className="card"><div className="stat-label">Lessons to cover</div><div className="stat-value">{data.lessons.length.toLocaleString()}</div></div>
+              <div className="card"><div className="stat-label">Not covered yet</div><div className="stat-value">{uncovered.toLocaleString()}</div></div>
+            </div>
             <section className="card stack">
-              <h2>Away on this day</h2>
-              {data.away.length === 0 ? <p className="muted">Nobody is marked away.</p> : (
+              <h2>Away on {dayLabel}</h2>
+              {data.away.length === 0 ? <EmptyState compact tone="done" icon="team" title="Nobody is marked away" line={data.can_admin ? 'Choose a teacher below if someone is off.' : 'Every teacher is in.'} /> : (
                 <ul>{data.away.map((a) => (
                   <li key={a.id}>{a.teacher}{a.reason ? ` (${a.reason})` : ''}
-                    {data.can_admin && <button className="ghost small" disabled={busy} onClick={() => act(() => rpc('learning', 'school_absence_set', { p_teacher: a.teacher_id, p_day: day, p_reason: null, p_remove: true }), () => 'No longer away', 'Could not change it')}>Back in</button>}</li>
+                    {data.can_admin && <button className="ghost small" disabled={busy} aria-label={`Mark ${a.teacher} back in`} onClick={() => act(() => rpc('learning', 'school_absence_set', { p_teacher: a.teacher_id, p_day: day, p_reason: null, p_remove: true }), () => 'No longer away', 'Could not change it')}>Back in</button>}</li>
                 ))}</ul>
               )}
               {data.can_admin && (
@@ -67,10 +85,13 @@ function CoverApp() {
                 <h2>Lessons to cover {uncovered > 0 ? <span className="badge overdue">{uncovered} not covered</span> : data.lessons.length > 0 && <span className="badge done">All covered</span>}</h2>
                 {data.can_admin && uncovered > 0 && <button className="primary" disabled={busy} onClick={() => act(() => rpc('learning', 'school_cover_auto', { p_day: day }), (r) => `${r.covered} lessons covered${r.no_one_free ? `, ${r.no_one_free} with nobody free` : ''}`, 'Could not fill the cover')}>Fill cover automatically</button>}
               </div>
-              {data.lessons.length === 0 ? <p className="muted">No lessons need cover. Mark a teacher away above and their lessons show here.</p> : (
+              {data.lessons.length === 0 ? <EmptyState compact icon="scheduler" title="No lessons need cover" line="Mark a teacher away above and their lessons show here." /> : (
+                <>
+                <label className="muted small">Find a lesson<input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Class, subject or teacher" /></label>
+                {sorted.length === 0 ? <EmptyState compact icon="search" title="No lessons match" line={`Nothing matches “${query}”.`} action={{ label: 'Clear search', onClick: () => setQuery('') }} /> : (
                 <div className="table-wrap"><table>
-                  <thead><tr><th>Period</th><th>Class</th><th className={st.wide}>Subject</th><th className={st.wide}>Usual teacher</th><th>Covered by</th></tr></thead>
-                  <tbody>{data.lessons.map((l) => (
+                  <thead><tr><SortTh sortKey="period" sort={sort} onSort={toggle}>Period</SortTh><SortTh sortKey="class" sort={sort} onSort={toggle}>Class</SortTh><SortTh className={st.wide} sortKey="subject" sort={sort} onSort={toggle}>Subject</SortTh><SortTh className={st.wide} sortKey="teacher" sort={sort} onSort={toggle}>Usual teacher</SortTh><SortTh sortKey="covered" sort={sort} onSort={toggle}>Covered by</SortTh></tr></thead>
+                  <tbody>{sorted.map((l) => (
                     <tr key={l.timetable_id}>
                       <td>{l.period}<div className="muted small">{l.starts_at}</div></td><td>{l.class}</td><td className={st.wide}>{l.subject || '—'}{l.room && <div className="muted small">{l.room}</div>}</td><td className={st.wide}>{l.teacher}</td>
                       <td>{data.can_admin ? (
@@ -83,11 +104,12 @@ function CoverApp() {
                     </tr>
                   ))}</tbody>
                 </table></div>
+                )}
+                </>
               )}
             </section>
           </>
         )}
-      </LoadState>
     </div>
   );
 }

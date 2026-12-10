@@ -3,10 +3,11 @@ import { useCallback, useEffect, useState } from 'react';
 import AddToPlan from '@/components/AddToPlan';
 import AnalyticsNav from '@/components/AnalyticsNav';
 import AppShell, { useAccount } from '@/components/AppShell';
+import { FilterPills, SortTh, useSort } from '@/components/AccountingKit';
 import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
 import { Card, Stat } from '@/components/PlanningKit';
-import { SkeletonStats } from '@/components/Skeleton';
+import { SkeletonStats, SkeletonTable } from '@/components/Skeleton';
 import { rpc } from '@/lib/db';
 import { money } from '@/lib/planning';
 
@@ -38,8 +39,15 @@ function Growth() {
   const account = useAccount();
   const [data, setData] = useState<Result | null>(null);
   const [error, setError] = useState('');
-  const load = useCallback(async () => {
-    try { setData(await rpc<Result>('analytics', 'growth_plan')); setError(''); } catch (err: any) { setError(err.message); }
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState('');
+  // manual = the Refresh button or Try again; the status line then says when the figures were worked out
+  const load = useCallback(async (manual = false) => {
+    setBusy(true);
+    try {
+      setData(await rpc<Result>('analytics', 'growth_plan')); setError('');
+      if (manual) setNotice(`Updated at ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`);
+    } catch (err: any) { setError(err.message); setNotice(''); } finally { setBusy(false); }
   }, []);
   useEffect(() => { if (account?.tenantId) load(); }, [account?.tenantId, load]);
 
@@ -51,10 +59,14 @@ function Growth() {
           <h1>Growth plan</h1>
           <p className="muted">Where your sales growth comes from, which lines to push or fix, and what to do next. The last 6 months against the 6 before.</p>
         </div>
-        {data?.enough_data && <button type="button" className="no-print" onClick={() => window.print()}>Print or save as PDF</button>}
+        <div className="row no-print">
+          <span className="muted small" role="status" aria-live="polite">{busy && data ? 'Refreshing…' : notice}</span>
+          {data && <button type="button" disabled={busy} onClick={() => load(true)}>Refresh</button>}
+          {data?.enough_data && <button type="button" onClick={() => window.print()}>Print or save as PDF</button>}
+        </div>
       </div>
-      {error && <ErrorNotice message={error} onRetry={load} />}
-      {!data && !error && <SkeletonStats />}
+      {error && <ErrorNotice message={error} onRetry={() => load(true)} />}
+      {!data && !error && <div role="status" aria-label="Loading the growth plan"><SkeletonStats /><SkeletonTable rows={5} /></div>}
       {data && !data.enough_data && <EmptyState icon="trending_up" title="No sales in the last 12 months" line="The growth plan reads your sent and paid invoices." />}
       {data?.enough_data && <Report d={data} />}
     </div>
@@ -74,8 +86,8 @@ function Report({ d }: { d: Result }) {
       <div className="stats">
         <Stat label="Sales, last 6 months" value={cur(t.recent)} note={noHistory ? 'No sales in the 6 months before' : `${cur(t.earlier)} the 6 months before`} />
         <Stat label="Growth" value={t.growth_pct === null ? '—' : `${t.growth_pct > 0 ? '+' : ''}${t.growth_pct}%`} tone={t.growth_pct === null ? undefined : t.growth_pct < 0 ? 'bad' : 'good'} />
-        <Stat label="Customers kept" value={t.retention_pct === null ? '—' : `${t.retention_pct}%`} tone={t.retention_pct !== null && t.retention_pct < 70 ? 'warn' : undefined} note={`${t.lost_customers} stopped buying, ${t.new_customers} new`} />
-        <Stat label="Customers buying" value={String(t.customers)} note="In the last 6 months" />
+        <Stat label="Customers kept" value={t.retention_pct === null ? '—' : `${t.retention_pct}%`} tone={t.retention_pct !== null && t.retention_pct < 70 ? 'warn' : undefined} note={`${t.lost_customers.toLocaleString()} stopped buying, ${t.new_customers.toLocaleString()} new`} />
+        <Stat label="Customers buying" value={t.customers.toLocaleString()} note="In the last 6 months" />
       </div>
       {noHistory && <p className="muted small">Your sales history in ErpJoy starts within the last 6 months, so there is nothing earlier to compare with yet. Growth, kept customers and line moves fill in once you have more than 6 months of invoices (or import last year&apos;s).</p>}
 
@@ -83,7 +95,7 @@ function Report({ d }: { d: Result }) {
         <div style={{ display: 'flex', alignItems: 'flex-end', gap: 6, height: 140, padding: '8px 0' }} role="img" aria-label="Sales by month for the last 12 months">
           {d.months.map((mo) => (
             <div key={mo.month} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4, height: '100%', justifyContent: 'flex-end' }} title={`${mo.month}: ${cur(mo.sales)}`}>
-              <div style={{ width: '100%', height: `${Math.max(mo.sales / top * 100, mo.sales > 0 ? 2 : 0)}%`, background: 'currentColor', opacity: 0.35, borderRadius: 3 }} />
+              <div style={{ width: '100%', height: `${Math.max(mo.sales / top * 100, mo.sales > 0 ? 2 : 0)}%`, background: 'var(--accent)', opacity: 0.55, borderRadius: 3 }} />
               <span className="muted" style={{ fontSize: 10 }}>{mo.month.slice(5)}</span>
             </div>
           ))}
@@ -92,41 +104,31 @@ function Report({ d }: { d: Result }) {
 
       {!noHistory && (
         <Card title="What moved your sales">
-          <table className="table">
+          <div className="table-wrap"><table className="table">
             <tbody>
-              <tr><td>The 6 months before</td><td style={{ textAlign: 'right' }}>{cur(d.bridge.earlier)}</td></tr>
-              <tr><td>New customers</td><td style={{ textAlign: 'right' }}>{signed(d.bridge.new)}</td></tr>
-              <tr><td>Existing customers buying more</td><td style={{ textAlign: 'right' }}>{signed(d.bridge.up)}</td></tr>
-              <tr><td>Existing customers buying less</td><td style={{ textAlign: 'right' }}>{signed(d.bridge.down)}</td></tr>
-              <tr><td>Customers who stopped buying</td><td style={{ textAlign: 'right' }}>{signed(d.bridge.lost)}</td></tr>
-              <tr><td><strong>The last 6 months</strong></td><td style={{ textAlign: 'right' }}><strong>{cur(d.bridge.recent)}</strong></td></tr>
+              <tr><td>The 6 months before</td><td className="num">{cur(d.bridge.earlier)}</td></tr>
+              <tr><td>New customers</td><td className="num">{signed(d.bridge.new)}</td></tr>
+              <tr><td>Existing customers buying more</td><td className="num">{signed(d.bridge.up)}</td></tr>
+              <tr><td>Existing customers buying less</td><td className="num">{signed(d.bridge.down)}</td></tr>
+              <tr><td>Customers who stopped buying</td><td className="num">{signed(d.bridge.lost)}</td></tr>
+              <tr><td><strong>The last 6 months</strong></td><td className="num"><strong>{cur(d.bridge.recent)}</strong></td></tr>
             </tbody>
-          </table>
+          </table></div>
         </Card>
       )}
 
       {d.lost.length > 0 && (
         <Card title="Customers who stopped buying" aside={<span className="muted small">Biggest first</span>}>
-          <table className="table">
-            <tbody>{d.lost.map((c) => <tr key={c.customer}><td>{c.customer}</td><td className="muted small">last invoice {c.last_invoice}</td><td style={{ textAlign: 'right' }}>{cur(c.earlier)} before</td></tr>)}</tbody>
-          </table>
+          <div className="table-wrap"><table className="table">
+            <tbody>{d.lost.map((c) => <tr key={c.customer}><td>{c.customer}</td><td className="muted small">last invoice {c.last_invoice}</td><td className="num">{cur(c.earlier)} before</td></tr>)}</tbody>
+          </table></div>
         </Card>
       )}
 
       {d.lines.length > 0 && (
         <Card title="Product lines">
           <p className="muted small">Grow: up 10% or more. Keep: within 10%. Fix: down 10%+ and a big line. Review: down 10%+ and small. New: no sales in the 6 months before.</p>
-          <div style={{ overflowX: 'auto' }}>
-            <table className="table">
-              <thead><tr><th>Line</th><th style={{ textAlign: 'right' }}>Last 6 months</th><th style={{ textAlign: 'right' }}>6 months before</th><th style={{ textAlign: 'right' }}>Change</th><th style={{ textAlign: 'right' }}>Customers</th><th>Move</th></tr></thead>
-              <tbody>
-                {d.lines.map((l) => (
-                  <tr key={l.line}><td>{l.line}</td><td style={{ textAlign: 'right' }}>{cur(l.recent)}</td><td style={{ textAlign: 'right' }}>{cur(l.earlier)}</td>
-                    <td style={{ textAlign: 'right' }}>{l.growth === null ? '—' : `${l.growth > 0 ? '+' : ''}${l.growth}%`}</td><td style={{ textAlign: 'right' }}>{l.customers}</td><td>{MOVES[l.move]}</td></tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <LineTable lines={d.lines} cur={cur} />
         </Card>
       )}
 
@@ -161,6 +163,43 @@ function Report({ d }: { d: Result }) {
       )}
 
       <p className="muted small">As of {d.as_of}, in {d.base}, sales before tax. <Link href="/dashboard/analytics/customer-profit" className="no-print">Profit by customer</Link> · <Link href="/dashboard/analytics/toolkit?f=bcg" className="no-print">BCG matrix</Link></p>
+    </>
+  );
+}
+
+type MoveFilter = Move | 'all';
+const pctChange = (v: number | null) => (v === null ? '—' : `${v > 0 ? '+' : ''}${v}%`);
+
+// Product lines, filterable by move (grow, keep, fix...) and sortable by any column
+function LineTable({ lines, cur }: { lines: Line[]; cur: (v: number | null | undefined) => string }) {
+  const [move, setMove] = useState<MoveFilter>('all');
+  const shown = move === 'all' ? lines : lines.filter((l) => l.move === move);
+  const { sorted, sort, toggle } = useSort<Line>(shown, (l, k) => l[k as keyof Line]);
+  const present = (Object.keys(MOVES) as Move[]).filter((k) => lines.some((l) => l.move === k));
+  const options = [{ id: 'all' as MoveFilter, label: 'All', count: lines.length }, ...present.map((k) => ({ id: k as MoveFilter, label: MOVES[k], count: lines.filter((l) => l.move === k).length }))];
+  return (
+    <>
+      {present.length > 1 && <div className="no-print"><FilterPills<MoveFilter> label="Show lines by move" value={move} options={options} onChange={setMove} /></div>}
+      <div className="table-wrap">
+        <table className="table">
+          <thead>
+            <tr>
+              <SortTh sortKey="line" sort={sort} onSort={toggle}>Line</SortTh>
+              <SortTh sortKey="recent" sort={sort} onSort={toggle} numeric>Last 6 months</SortTh>
+              <SortTh sortKey="earlier" sort={sort} onSort={toggle} numeric>6 months before</SortTh>
+              <SortTh sortKey="growth" sort={sort} onSort={toggle} numeric>Change</SortTh>
+              <SortTh sortKey="customers" sort={sort} onSort={toggle} numeric>Customers</SortTh>
+              <SortTh sortKey="move" sort={sort} onSort={toggle}>Move</SortTh>
+            </tr>
+          </thead>
+          <tbody>
+            {sorted.map((l) => (
+              <tr key={l.line}><td>{l.line}</td><td className="num">{cur(l.recent)}</td><td className="num">{cur(l.earlier)}</td>
+                <td className="num">{pctChange(l.growth)}</td><td className="num">{l.customers.toLocaleString()}</td><td>{MOVES[l.move]}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </>
   );
 }

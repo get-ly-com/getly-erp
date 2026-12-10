@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { CompareBars } from '@/components/ui/DataViz';
 import ErrorNotice from '@/components/ErrorNotice';
 import AppShell from '@/components/AppShell';
@@ -8,6 +8,7 @@ import { BusTexts, BusTracking } from '@/components/SchoolExtra';
 import SchoolNav from '@/components/SchoolNav';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
+import { confirmDialog } from '@/components/ConfirmDialog';
 import { money } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
@@ -23,6 +24,8 @@ type Route = { id: string; name: string; vehicle: string | null; driver: string 
 type Data = { can_admin: boolean; currency: string; routes: Route[]; students: { contact_id: string; name: string; class: string }[]; bills: { month: string; count: number; total: number }[] };
 
 const thisMonth = () => new Date().toISOString().slice(0, 7);
+const monthLabel = (v: string) => new Date(`${v.slice(0, 7)}-01T12:00:00`).toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+const n = (v: number) => Number(v || 0).toLocaleString();
 
 function TransportApp() {
   const [data, setData] = useState<Data | null>(null);
@@ -54,7 +57,17 @@ function TransportApp() {
     } catch (err: any) { toast.error('Could not bill transport', { detail: err.message }); }
   });
 
-  const riders = data ? data.routes.reduce((n, r) => n + r.students.length, 0) : 0;
+  const riders = data ? data.routes.reduce((sum, r) => sum + r.students.length, 0) : 0;
+  const [query, setQuery] = useState('');
+  const routes = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const all = data?.routes || [];
+    return q ? all.filter((r) => [r.name, r.vehicle, r.driver, ...r.stops.map((s) => s.name), ...r.students.map((s) => s.name)].some((v) => (v || '').toLowerCase().includes(q))) : all;
+  }, [data, query]);
+  const takeOff = async (s: Rider, route: Route) => {
+    if (!(await confirmDialog(`Take ${s.name} off ${route.name}? They stop getting a transport bill from next month.`, { confirmLabel: 'Take off transport' }))) return;
+    save('school_assign_transport', { p_contact: s.contact_id, p_route: null, p_stop: null }, `${s.name} taken off transport`, () => {});
+  };
   const onRoute = new Map((data?.routes || []).flatMap((r) => r.students.map((s) => [s.contact_id, r.name] as const)));
 
   return (
@@ -75,22 +88,26 @@ function TransportApp() {
         )}
       </div>
       {error && <ErrorNotice message={error} onRetry={load} />}
-      {!data ? (error ? null : <SkeletonTable rows={5} columns={4} />) : (
+      {!data ? (error ? null : <div role="status" aria-label="Loading transport"><SkeletonTable rows={5} columns={4} /></div>) : (
         <>
           <div className="stats">
-            <div className="card"><div className="stat-label">Routes running</div><div className="stat-value">{data.routes.filter((r) => r.is_active).length}</div></div>
-            <div className="card"><div className="stat-label">Students on transport</div><div className="stat-value">{riders}</div></div>
-            <div className="card"><div className="stat-label">Billed last month run</div><div className="stat-value">{data.bills[0] ? money(data.bills[0].total, data.currency) : '—'}</div>{data.bills[0] && <div className="muted small">{data.bills[0].count} students, {data.bills[0].month.slice(0, 7)}</div>}</div>
+            <div className="card"><div className="stat-label">Routes running</div><div className="stat-value">{n(data.routes.filter((r) => r.is_active).length)}</div></div>
+            <div className="card"><div className="stat-label">Students on transport</div><div className="stat-value">{n(riders)}</div></div>
+            <div className="card"><div className="stat-label">Billed last month run</div><div className="stat-value">{data.bills[0] ? money(data.bills[0].total, data.currency) : '—'}</div>{data.bills[0] && <div className="muted small">{n(data.bills[0].count)} students, {monthLabel(data.bills[0].month)}</div>}</div>
           </div>
           {data.routes.length === 0 ? (
             <div className="card"><EmptyState icon="field" title="No routes yet" line="Add a route with its vehicle, driver, seats and monthly fee, then its stops."
               action={data.can_admin ? { label: 'Add a route', onClick: () => setRouteForm({ name: '', monthly_fee: '', capacity: '' }) } : undefined} /></div>
-          ) : data.routes.map((r) => (
+          ) : (
+          <>
+          {data.routes.length > 1 && <label className="muted small">Find a route, stop or student<input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Route, driver, stop or student" /></label>}
+          {routes.length === 0 && <div className="card"><EmptyState compact icon="search" title="Nothing matches" line={`No route, stop or student matches “${query}”.`} action={{ label: 'Clear search', onClick: () => setQuery('') }} /></div>}
+          {routes.map((r) => (
             <section key={r.id} className="card stack">
               <div className="page-head">
                 <div>
                   <h2>{r.name} {!r.is_active && <span className="badge inactive">Not running</span>}{r.capacity && r.students.length >= r.capacity ? <span className="badge overdue">Full</span> : r.capacity && r.students.length >= r.capacity * 0.9 ? <span className="badge pending">Nearly full</span> : null}</h2>
-                  <p className="muted small">{[r.vehicle, r.driver && `Driver ${r.driver}${r.driver_phone ? ` (${r.driver_phone})` : ''}`, `${r.students.length}${r.capacity ? ` of ${r.capacity}` : ''} seats taken`, `${money(r.monthly_fee, data.currency)} a month`].filter(Boolean).join(' · ')}</p>
+                  <p className="muted small">{[r.vehicle, r.driver && `Driver ${r.driver}${r.driver_phone ? ` (${r.driver_phone})` : ''}`, `${n(r.students.length)}${r.capacity ? ` of ${n(r.capacity)}` : ''} seats taken`, `${money(r.monthly_fee, data.currency)} a month`].filter(Boolean).join(' · ')}</p>
                 </div>
                 <div className="row-actions">
                   {r.is_active && <button aria-label={`Add a student to ${r.name}`} disabled={!!r.capacity && r.students.length >= r.capacity} title={r.capacity && r.students.length >= r.capacity ? 'Every seat is taken' : undefined} onClick={() => setAssign({ route: r, contact: '', stop: r.stops[0]?.id || '' })}>Add a student</button>}
@@ -98,7 +115,7 @@ function TransportApp() {
                   {data.can_admin && <button className="ghost" aria-label={`Edit route ${r.name}`} onClick={() => setRouteForm({ ...r, monthly_fee: String(r.monthly_fee), capacity: r.capacity ? String(r.capacity) : '' })}>Edit route</button>}
                 </div>
               </div>
-              {r.capacity ? <CompareBars rows={[{ label: 'Seats taken', pct: (r.students.length / r.capacity) * 100, tone: r.students.length >= r.capacity ? 'danger' : r.students.length >= r.capacity * 0.9 ? 'warn' : 'accent' }]} note={`${r.students.length} of ${r.capacity} seats`} /> : null}
+              {r.capacity ? <CompareBars rows={[{ label: 'Seats taken', pct: (r.students.length / r.capacity) * 100, tone: r.students.length >= r.capacity ? 'danger' : r.students.length >= r.capacity * 0.9 ? 'warn' : 'accent' }]} note={`${n(r.students.length)} of ${n(r.capacity)} seats`} /> : null}
               <div className="form-grid">
                 <div>
                   <h3>Stops</h3>
@@ -106,7 +123,7 @@ function TransportApp() {
                     <ol>
                       {r.stops.map((s) => (
                         <li key={s.id}>
-                          <strong>{s.name}</strong> <span className="muted small">{[s.pickup_time && `pickup ${s.pickup_time}`, s.drop_time && `drop ${s.drop_time}`, s.monthly_fee !== null && `${money(s.monthly_fee, data.currency)} a month`, `${s.students} riding`].filter(Boolean).join(' · ')}</span>
+                          <strong>{s.name}</strong> <span className="muted small">{[s.pickup_time && `pickup ${s.pickup_time}`, s.drop_time && `drop ${s.drop_time}`, s.monthly_fee !== null && `${money(s.monthly_fee, data.currency)} a month`, `${n(s.students)} riding`].filter(Boolean).join(' · ')}</span>
                           {data.can_admin && <button className="ghost small" aria-label={`Edit stop ${s.name}`} onClick={() => setStopForm({ ...s, route_id: r.id, monthly_fee: s.monthly_fee === null ? '' : String(s.monthly_fee) })}>Edit</button>}
                         </li>
                       ))}
@@ -124,7 +141,7 @@ function TransportApp() {
                               <td>{s.name}{!s.has_fee_account && <div className="muted small">No fee account yet</div>}</td>
                               <td className="muted">{s.stop || 'Any stop'}</td>
                               <td>{money(s.fee, data.currency)}</td>
-                              <td><button className="ghost small" disabled={busy} onClick={() => save('school_assign_transport', { p_contact: s.contact_id, p_route: null, p_stop: null }, `${s.name} taken off transport`, () => {})}>Remove</button></td>
+                              <td><button className="ghost small" disabled={busy} aria-label={`Take ${s.name} off ${r.name}`} onClick={() => takeOff(s, r)}>Remove</button></td>
                             </tr>
                           ))}
                         </tbody>
@@ -135,6 +152,8 @@ function TransportApp() {
               </div>
             </section>
           ))}
+          </>
+          )}
         </>
       )}
 
@@ -146,8 +165,8 @@ function TransportApp() {
               <label>Vehicle<input value={routeForm.vehicle || ''} onChange={(e) => setRouteForm({ ...routeForm, vehicle: e.target.value })} placeholder="Bus LEB-1234" /></label>
               <label>Driver<input value={routeForm.driver || ''} onChange={(e) => setRouteForm({ ...routeForm, driver: e.target.value })} /></label>
               <label>Driver’s phone<input value={routeForm.driver_phone || ''} onChange={(e) => setRouteForm({ ...routeForm, driver_phone: e.target.value })} /></label>
-              <label>Seats<input type="number" min="1" value={routeForm.capacity || ''} onChange={(e) => setRouteForm({ ...routeForm, capacity: e.target.value })} /></label>
-              <label>Monthly fee<input type="number" min="0" step="0.01" value={routeForm.monthly_fee || ''} onChange={(e) => setRouteForm({ ...routeForm, monthly_fee: e.target.value })} /></label>
+              <label>Seats<input type="number" inputMode="numeric" min="1" value={routeForm.capacity || ''} onChange={(e) => setRouteForm({ ...routeForm, capacity: e.target.value })} /></label>
+              <label>Monthly fee<input type="number" inputMode="decimal" min="0" step="0.01" value={routeForm.monthly_fee || ''} onChange={(e) => setRouteForm({ ...routeForm, monthly_fee: e.target.value })} /></label>
               {routeForm.id && <label className="checkbox"><input type="checkbox" checked={routeForm.is_active !== false} onChange={(e) => setRouteForm({ ...routeForm, is_active: e.target.checked })} />Route is running</label>}
             </div>
             <div className="actions"><button className="primary" disabled={busy}>Save</button><button type="button" className="ghost" onClick={() => setRouteForm(null)}>Cancel</button></div>
@@ -162,7 +181,7 @@ function TransportApp() {
               <label>Name<input required value={stopForm.name || ''} onChange={(e) => setStopForm({ ...stopForm, name: e.target.value })} /></label>
               <label>Pickup<input type="time" value={stopForm.pickup_time || ''} onChange={(e) => setStopForm({ ...stopForm, pickup_time: e.target.value })} /></label>
               <label>Drop-off<input type="time" value={stopForm.drop_time || ''} onChange={(e) => setStopForm({ ...stopForm, drop_time: e.target.value })} /></label>
-              <label>Fee for this stop<input type="number" min="0" step="0.01" value={stopForm.monthly_fee || ''} onChange={(e) => setStopForm({ ...stopForm, monthly_fee: e.target.value })} placeholder="Route fee" /></label>
+              <label>Fee for this stop<input type="number" inputMode="decimal" min="0" step="0.01" value={stopForm.monthly_fee || ''} onChange={(e) => setStopForm({ ...stopForm, monthly_fee: e.target.value })} placeholder="Route fee" /></label>
             </div>
             <div className="actions"><button className="primary" disabled={busy}>Save</button><button type="button" className="ghost" onClick={() => setStopForm(null)}>Cancel</button></div>
           </form>

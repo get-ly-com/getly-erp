@@ -1,4 +1,4 @@
-import { FormEvent, useCallback, useEffect, useState } from 'react';
+import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import Modal from '@/components/Modal';
@@ -12,6 +12,15 @@ import { LoadState, MethodSelect, QrCode, Tabs, when } from '@/components/Sector
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import { confirmDialog } from '@/components/ConfirmDialog';
+import { SortTh, useSort } from '@/components/AccountingKit';
+import { formatDate } from '@/lib/api';
+import { count } from '@/lib/format';
+
+// Rows whose listed fields contain the search text (case-insensitive)
+const matching = (list: any[], q: string, keys: string[]) => {
+  const text = q.trim().toLowerCase();
+  return text ? list.filter((row) => keys.some((k) => String(row[k] ?? '').toLowerCase().includes(text))) : list;
+};
 
 export default function ShopParking() {
   return <AppShell><ParkingApp /></AppShell>;
@@ -34,22 +43,22 @@ function ParkingApp() {
       <LoadState error={error} data={data} reload={load} what="Parking">
         {data && <>
           {data.lots.length > 0 && <Attention clear="Every car park has space and no pass ends this week." items={[
-            ...data.lots.filter((l: any) => l.capacity > 0 && l.inside / l.capacity >= 0.9).map((l: any) => ({ label: `${l.name} is ${l.inside >= l.capacity ? 'full' : 'almost full'} (${l.inside} of ${l.capacity})`, tone: l.inside >= l.capacity ? 'danger' as const : 'warn' as const })),
+            ...data.lots.filter((l: any) => l.capacity > 0 && l.inside / l.capacity >= 0.9).map((l: any) => ({ label: `${l.name} is ${l.inside >= l.capacity ? 'full' : 'almost full'} (${count(l.inside)} of ${count(l.capacity)})`, tone: l.inside >= l.capacity ? 'danger' as const : 'warn' as const })),
             (() => { const n = data.passes.filter((p: any) => p.active && p.valid_to && new Date(p.valid_to).getTime() - Date.now() < 7 * 864e5).length; return n > 0 && { label: `${n} monthly ${n === 1 ? 'pass ends' : 'passes end'} within 7 days`, onClick: () => setView('passes'), cta: 'Renew', tone: 'warn' as const }; })()
           ]} />}
           {data.lots.length > 0 && (
             <section className="card" aria-label="How full each car park is">
               <h2 className={shopCss.title}>How full <span className="muted small">Cars inside now</span></h2>
-              <CompareBars rows={data.lots.map((l: any) => ({ label: `${l.name} · ${l.inside}/${l.capacity}`, pct: l.capacity ? (100 * l.inside) / l.capacity : 0, tone: l.capacity && l.inside / l.capacity >= 0.9 ? 'danger' : 'accent' }))} />
+              <CompareBars rows={data.lots.map((l: any) => ({ label: `${l.name} · ${count(l.inside)}/${count(l.capacity)}`, pct: l.capacity ? (100 * l.inside) / l.capacity : 0, tone: l.capacity && l.inside / l.capacity >= 0.9 ? 'danger' : 'accent' }))} />
             </section>
           )}
           <div className="stats">
             {data.lots.map((l: any) => (
-              <Stat key={l.id} label={`${l.name} today`} value={amount(l.today_takings, data.currency)} note={`${l.today_exits} exits`} />
+              <Stat key={l.id} label={`${l.name} today`} value={amount(l.today_takings, data.currency)} note={`${count(l.today_exits)} exits`} />
             ))}
           </div>
           {data.lots.length === 0 && <div className="card"><EmptyState compact icon="inbox" title="Add your car park first" line="Set the spaces and the tariff." action={data.can_manage ? { label: 'Add a car park', onClick: () => setView('lots') } : undefined} /></div>}
-          <Tabs panelId="parking-panel" label="Parking" value={view} onChange={setView} tabs={[['gate', 'Gate'], ['inside', `Inside (${data.inside.length})`], ['passes', 'Monthly passes'], ['lots', 'Car parks and tariffs']]} />
+          <Tabs panelId="parking-panel" label="Parking" value={view} onChange={setView} tabs={[['gate', 'Gate'], ['inside', `Inside (${count(data.inside.length)})`], ['passes', 'Monthly passes'], ['lots', 'Car parks and tariffs']]} />
           <div role="tabpanel" id="parking-panel" aria-labelledby={`parking-panel-tab-${view}`}>
             {view === 'gate' && <Gate data={data} onDone={load} />}
             {view === 'inside' && <Inside data={data} />}
@@ -106,7 +115,7 @@ function Gate({ data, onDone }: { data: any; onDone: () => void }) {
       <section className="card">
         <h2>Entry</h2>
         <form onSubmit={enter} className="form-grid">
-          <label>Car park<select value={lot} onChange={(e) => setLot(e.target.value)}>{data.lots.map((l: any) => <option key={l.id} value={l.id}>{l.name} ({l.capacity - l.inside} free)</option>)}</select></label>
+          <label>Car park<select value={lot} onChange={(e) => setLot(e.target.value)}>{data.lots.map((l: any) => <option key={l.id} value={l.id}>{l.name} ({count(l.capacity - l.inside)} free)</option>)}</select></label>
           <label>Vehicle number<input value={plate} onChange={(e) => setPlate(e.target.value)} placeholder="Optional" /></label>
           <div className="form-actions"><button className="primary" disabled={busy || !lot}>Issue ticket</button></div>
         </form>
@@ -133,18 +142,26 @@ function Gate({ data, onDone }: { data: any; onDone: () => void }) {
           </div>
         ))}
       </section>
-      {problem && <p className="error">{problem}</p>}
+      {problem && <p className="error" role="alert">{problem}</p>}
     </div>
   );
 }
 
 function Inside({ data }: { data: any }) {
-  if (data.inside.length === 0) return <section className="card"><EmptyState compact icon="inbox" title="No vehicles inside" /></section>;
+  const [find, setFind] = useState('');
+  const shown = useMemo(() => matching(data.inside, find, ['code', 'plate', 'lot']), [data.inside, find]);
+  const { sorted, sort, toggle } = useSort<any>(shown, (t, key) => t[key]);
+  if (data.inside.length === 0) return <section className="card"><EmptyState compact icon="inbox" title="No vehicles inside" line="Tickets issued at the gate show here until the car leaves." /></section>;
   return (
-    <section className="card"><div className={`table-wrap ${shopCss.hide3}`}><table>
-      <thead><tr><th>Ticket</th><th>Vehicle</th><th>Car park</th><th>In since</th></tr></thead>
-      <tbody>{data.inside.map((t: any) => <tr key={t.id}><td>{t.code}</td><td>{t.plate || ''}</td><td>{t.lot}</td><td>{when(t.entered_at)}</td></tr>)}</tbody>
-    </table></div></section>
+    <section className="card stack">
+      <label>Find a vehicle<input type="search" value={find} onChange={(e) => setFind(e.target.value)} placeholder="Ticket, vehicle or car park" /></label>
+      {sorted.length === 0 ? <EmptyState compact icon="search" title="No vehicle matches" line={`Nothing inside matches "${find}".`} action={{ label: 'Clear search', onClick: () => setFind('') }} /> : (
+        <div className={`table-wrap ${shopCss.hide3}`}><table>
+          <thead><tr><SortTh sortKey="code" sort={sort} onSort={toggle}>Ticket</SortTh><SortTh sortKey="plate" sort={sort} onSort={toggle}>Vehicle</SortTh><SortTh sortKey="lot" sort={sort} onSort={toggle}>Car park</SortTh><SortTh sortKey="entered_at" sort={sort} onSort={toggle}>In since</SortTh></tr></thead>
+          <tbody>{sorted.map((t: any) => <tr key={t.id}><td>{t.code}</td><td>{t.plate || ''}</td><td>{t.lot}</td><td>{when(t.entered_at)}</td></tr>)}</tbody>
+        </table></div>
+      )}
+    </section>
   );
 }
 
@@ -153,6 +170,8 @@ function Passes({ data, onDone }: { data: any; onDone: () => void }) {
   const month = new Date(new Date(today).getTime() + 29 * 86400000).toISOString().slice(0, 10);
   const [f, setF] = useState({ lot: data.lots[0]?.id || '', plate: '', holder: '', phone: '', from: today, to: month, price: '', method: 'cash' });
   const [problem, setProblem] = useState('');
+  const [find, setFind] = useState('');
+  const shown = useMemo(() => matching(data.passes, find, ['plate', 'holder', 'phone', 'lot']), [data.passes, find]);
   const { busy, run } = useSubmit();
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -173,20 +192,23 @@ function Passes({ data, onDone }: { data: any; onDone: () => void }) {
             <label>Phone<input value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} /></label>
             <label>From<input type="date" required value={f.from} onChange={(e) => setF({ ...f, from: e.target.value })} /></label>
             <label>To<input type="date" required value={f.to} onChange={(e) => setF({ ...f, to: e.target.value })} /></label>
-            <label>Price ({data.currency})<input type="number" step="0.01" min="0" required value={f.price} onChange={(e) => setF({ ...f, price: e.target.value })} /></label>
+            <label>Price ({data.currency})<input type="number" inputMode="decimal" step="0.01" min="0" required value={f.price} onChange={(e) => setF({ ...f, price: e.target.value })} /></label>
             <MethodSelect value={f.method} onChange={(v) => setF({ ...f, method: v })} />
           </div>
-          {problem && <p className="error">{problem}</p>}
+          {problem && <p className="error" role="alert">{problem}</p>}
           <div className="form-actions"><button className="primary" disabled={busy || !f.lot}>Sell pass</button></div>
         </form>
       </section>
-      <section className="card">
-        {data.passes.length === 0 ? <EmptyState compact icon="inbox" title="No passes yet" /> : (
-          <div className={`table-wrap ${shopCss.hide2} ${shopCss.hide3}`}><table>
-            <thead><tr><th>Vehicle</th><th>Holder</th><th>Car park</th><th>Valid</th><th className="num">Price</th><th /></tr></thead>
-            <tbody>{data.passes.map((p: any) => <tr key={p.id}><td>{p.plate}</td><td>{p.holder}<div className="muted small">{p.phone || ''}</div></td><td>{p.lot}</td><td>{p.valid_from} to {p.valid_to}</td><td className="num">{amount(p.price, data.currency)}</td><td>{p.active ? <span className="badge paid">Active</span> : <span className="badge">Ended</span>}</td></tr>)}</tbody>
-          </table></div>
-        )}
+      <section className="card stack">
+        {data.passes.length === 0 ? <EmptyState compact icon="inbox" title="No passes yet" line="Monthly passes you sell show up here." /> : <>
+          <label>Find a pass<input type="search" value={find} onChange={(e) => setFind(e.target.value)} placeholder="Vehicle, holder, phone or car park" /></label>
+          {shown.length === 0 ? <EmptyState compact icon="search" title="No pass matches" line={`Nothing matches "${find}".`} action={{ label: 'Clear search', onClick: () => setFind('') }} /> : (
+            <div className={`table-wrap ${shopCss.hide2} ${shopCss.hide3}`}><table>
+              <thead><tr><th>Vehicle</th><th>Holder</th><th>Car park</th><th>Valid</th><th className="num">Price</th><th><span className="sr-only">Status</span></th></tr></thead>
+              <tbody>{shown.map((p: any) => <tr key={p.id}><td>{p.plate}</td><td>{p.holder}<div className="muted small">{p.phone || ''}</div></td><td>{p.lot}</td><td>{formatDate(p.valid_from)} to {formatDate(p.valid_to)}</td><td className="num">{amount(p.price, data.currency)}</td><td>{p.active ? <span className="badge paid">Active</span> : <span className="badge">Ended</span>}</td></tr>)}</tbody>
+            </table></div>
+          )}
+        </>}
       </section>
     </div>
   );
@@ -200,7 +222,7 @@ function Lots({ data, onDone }: { data: any; onDone: () => void }) {
       {data.lots.length === 0 ? <EmptyState compact icon="inbox" title="No car parks yet" /> : (
         <div className={`table-wrap ${shopCss.hide4} ${shopCss.hide5}`}><table>
           <thead><tr><th>Name</th><th className="num">Spaces</th><th className="num">Per hour</th><th className="num">Day cap</th><th className="num">Free minutes</th><th /></tr></thead>
-          <tbody>{data.lots.map((l: any) => <tr key={l.id}><td>{l.name}</td><td className="num">{l.capacity}</td><td className="num">{amount(l.hourly_rate, data.currency)}</td><td className="num">{l.daily_max == null ? 'None' : amount(l.daily_max, data.currency)}</td><td className="num">{l.grace_minutes}</td>
+          <tbody>{data.lots.map((l: any) => <tr key={l.id}><td>{l.name}</td><td className="num">{count(l.capacity)}</td><td className="num">{amount(l.hourly_rate, data.currency)}</td><td className="num">{l.daily_max == null ? 'None' : amount(l.daily_max, data.currency)}</td><td className="num">{count(l.grace_minutes)}</td>
             <td>{data.can_manage && <button type="button" className="small" onClick={() => setEdit({ ...l, daily_max: l.daily_max ?? '' })}>Edit</button>}</td></tr>)}</tbody>
         </table></div>
       )}
@@ -226,12 +248,12 @@ function LotForm({ lot, onClose, onSaved }: { lot: any; onClose: () => void; onS
       <form onSubmit={submit}>
         <div className="form-grid">
           <label>Name<input required value={f.name} onChange={set('name')} /></label>
-          <label>Spaces<input required type="number" min="1" value={f.capacity} onChange={set('capacity')} /></label>
-          <label>Per hour<input required type="number" step="0.01" min="0" value={f.hourly_rate} onChange={set('hourly_rate')} /></label>
-          <label>Day cap (blank for none)<input type="number" step="0.01" min="0" value={f.daily_max} onChange={set('daily_max')} /></label>
-          <label>Free minutes<input type="number" min="0" value={f.grace_minutes} onChange={set('grace_minutes')} /></label>
+          <label>Spaces<input required type="number" inputMode="numeric" min="1" value={f.capacity} onChange={set('capacity')} /></label>
+          <label>Per hour<input required type="number" inputMode="decimal" step="0.01" min="0" value={f.hourly_rate} onChange={set('hourly_rate')} /></label>
+          <label>Day cap (blank for none)<input type="number" inputMode="decimal" step="0.01" min="0" value={f.daily_max} onChange={set('daily_max')} /></label>
+          <label>Free minutes<input type="number" inputMode="numeric" min="0" value={f.grace_minutes} onChange={set('grace_minutes')} /></label>
         </div>
-        {problem && <p className="error">{problem}</p>}
+        {problem && <p className="error" role="alert">{problem}</p>}
         <div className="form-actions"><button className="primary" disabled={busy}>Save</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>

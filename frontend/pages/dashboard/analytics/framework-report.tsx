@@ -4,7 +4,9 @@ import { Fragment, useEffect, useState } from 'react';
 import AddToPlan, { PlanItem } from '@/components/AddToPlan';
 import AnalyticsNav from '@/components/AnalyticsNav';
 import AppShell, { useAccount } from '@/components/AppShell';
+import EmptyState from '@/components/EmptyState';
 import ErrorNotice from '@/components/ErrorNotice';
+import Skeleton, { SkeletonText } from '@/components/Skeleton';
 import { rpc } from '@/lib/db';
 import { analyse, FwData, sameFramework } from '@/lib/frameworkReport';
 import { money } from '@/lib/planning';
@@ -32,6 +34,7 @@ function FrameworkReports() {
   const [fws, setFws] = useState<FwData[]>([]);
   const [total, setTotal] = useState(0);
   const [error, setError] = useState('');
+  const [attempt, setAttempt] = useState(0); // bumped by Try again to fetch the report once more
 
   useEffect(() => {
     if (!account?.tenantId || !router.isReady || !which) return;
@@ -56,7 +59,7 @@ function FrameworkReports() {
       } catch (err: any) { if (live) setError(err.message); }
     })();
     return () => { live = false; };
-  }, [account?.tenantId, router.isReady, which]);
+  }, [account?.tenantId, router.isReady, which, attempt]);
 
   const base = review?.base || 'USD';
   const m = (v: number) => money(v, base);
@@ -65,9 +68,18 @@ function FrameworkReports() {
   return (
     <div className="stack">
       <div className="no-print"><AnalyticsNav /></div>
-      {error && <ErrorNotice message={error} onRetry={() => router.replace(router.asPath)} />}
-      {!which && <div className="card"><p>Pick a framework on the <Link href="/dashboard/analytics/toolkit">toolkit</Link>, or open the <Link href="/dashboard/analytics/framework-report?f=all">board pack of every framework</Link>.</p></div>}
-      {which && (!review || !fws.length) && !error && <div className="card"><p className="muted">Writing the report from your boards and books…</p></div>}
+      {error && <ErrorNotice message={error} onRetry={() => setAttempt((n) => n + 1)} />}
+      {!which && (
+        <EmptyState icon="description" title="Pick a framework first" line="Choose one on the consulting toolkit for its report, or open the board pack with every framework."
+          action={{ label: 'Open the toolkit', href: '/dashboard/analytics/toolkit' }} secondary={{ label: 'Board pack: every framework', href: '/dashboard/analytics/framework-report?f=all' }} />
+      )}
+      {which && (!review || !fws.length) && !error && (
+        <div className="card" role="status" aria-label="Writing the report">
+          <p className="muted">Writing the report from your boards and books…</p>
+          <Skeleton height={28} width="60%" />
+          <SkeletonText lines={5} />
+        </div>
+      )}
       {review && fws.length > 0 && (
         <article className={d.doc}>
           <div className={`${d.bar} no-print`}>
@@ -75,14 +87,15 @@ function FrameworkReports() {
             <span style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
               {!pack && <Link className="btn ghost small" href="/dashboard/analytics/framework-report?f=all">Board pack: every framework</Link>}
               <Link className="btn ghost small" href="/dashboard/analytics/strategic-review">Strategic Review</Link>
-              <button type="button" className="btn small" disabled={fws.length < total} onClick={() => window.print()}>{fws.length < total ? `Loading ${fws.length} of ${total}…` : 'Print or save as PDF'}</button>
+              <button type="button" className="btn small" disabled={fws.length < total} onClick={() => window.print()}>{fws.length < total ? `Loading ${fws.length.toLocaleString()} of ${total.toLocaleString()}…` : 'Print or save as PDF'}</button>
             </span>
+            <span className="sr-only" role="status" aria-live="polite">{fws.length < total ? `${fws.length.toLocaleString()} of ${total.toLocaleString()} frameworks ready` : `${total === 1 ? 'Report' : `All ${total.toLocaleString()} frameworks`} ready`}</span>
           </div>
 
           {pack && (
             <header className={d.cover}>
               <p className={d.eyebrow}>Board pack · {review.company}</p>
-              <h1>{total} frameworks, one business</h1>
+              <h1>{total.toLocaleString()} frameworks, one business</h1>
               <p className={d.coverMeta}>As of {new Date(review.as_of).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })} · built from your boards and books · figures in {base}</p>
               <p className={d.answer}>Each page gives one framework&apos;s answer, what it means and the moves it supports. The ranked plan across all of them is in the Strategic Review.</p>
             </header>

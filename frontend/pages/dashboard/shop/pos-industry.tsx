@@ -7,6 +7,7 @@ import ShopNav from '@/components/ShopNav';
 import { toast } from '@/components/Toast';
 import { LoadState } from '@/components/SectorKit';
 import { rpc } from '@/lib/db';
+import { count } from '@/lib/format';
 import { delayLabel } from '@/lib/msgClient';
 import { FEATURE_INFO, PosIndustry, PosProfile, featureTitle, parseFeatures } from '@/lib/posIndustry';
 import useSubmit from '@/lib/useSubmit';
@@ -103,11 +104,11 @@ function PosIndustryApp() {
                   ))}
                 </div>
                 <p className="muted small" style={{ margin: 0 }}>
-                  {(profile.quick_keys || []).length} quick {(profile.quick_keys || []).length === 1 ? 'key' : 'keys'}
-                  {' · '}{profile.followups_installed || 0} follow-up {profile.followups_installed === 1 ? 'message' : 'messages'} set up
-                  {(profile.features_off || []).length > 0 && <> · {(profile.features_off || []).length} turned off</>}
-                  {Number(profile.open_tickets) > 0 && <> · <Link href="/dashboard/shop/tickets">{profile.open_tickets} open {profile.open_tickets === 1 ? 'ticket' : 'tickets'}</Link></>}
-                  {Number(profile.rentals_out) > 0 && <> · <Link href="/dashboard/shop/tickets">{profile.rentals_out} {profile.rentals_out === 1 ? 'rental' : 'rentals'} out</Link></>}
+                  {count((profile.quick_keys || []).length)} quick {(profile.quick_keys || []).length === 1 ? 'key' : 'keys'}
+                  {' · '}{count(profile.followups_installed)} follow-up {profile.followups_installed === 1 ? 'message' : 'messages'} set up
+                  {(profile.features_off || []).length > 0 && <> · {count((profile.features_off || []).length)} turned off</>}
+                  {Number(profile.open_tickets) > 0 && <> · <Link href="/dashboard/shop/tickets">{count(profile.open_tickets)} open {profile.open_tickets === 1 ? 'ticket' : 'tickets'}</Link></>}
+                  {Number(profile.rentals_out) > 0 && <> · <Link href="/dashboard/shop/tickets">{count(profile.rentals_out)} {profile.rentals_out === 1 ? 'rental' : 'rentals'} out</Link></>}
                 </p>
                 <div><button type="button" className="small" onClick={() => choose(current.code)}>{canEdit ? 'Change settings' : 'See settings'}</button></div>
               </div>
@@ -136,8 +137,8 @@ function PosIndustryApp() {
               <label>Search<input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="e.g. bakery, phone repair, tailor" /></label>
               <label>Type of business
                 <select value={sector} onChange={(e) => setSector(e.target.value)}>
-                  <option value="">All {list.length} industries</option>
-                  {sectors.map((x) => <option key={x} value={x}>{x} ({list.filter((i) => i.sector === x).length})</option>)}
+                  <option value="">All {count(list.length)} industries</option>
+                  {sectors.map((x) => <option key={x} value={x}>{x} ({count(list.filter((i) => i.sector === x).length)})</option>)}
                 </select>
               </label>
             </div>
@@ -146,7 +147,7 @@ function PosIndustryApp() {
                 action={{ label: 'Clear search', onClick: () => { setQ(''); setSector(''); } }} />
             ) : grouped.map((g) => (
               <div key={g.name}>
-                <h3 className={s.section}>{g.name} <span className="muted small">{g.items.length}</span></h3>
+                <h3 className={s.section}>{g.name} <span className="muted small">{count(g.items.length)}</span></h3>
                 <div className={s.tiles} style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))' }}>
                   {g.items.map((i) => {
                     const feats = parseFeatures(i.features);
@@ -158,7 +159,7 @@ function PosIndustryApp() {
                         <strong>{i.name}{isCurrent && <> <span className="badge active">Current</span></>}</strong>
                         <small>
                           {feats.length === 0 ? 'Standard till' : feats.slice(0, 3).map((f) => FEATURE_INFO[f.code]?.label || f.code).join(' · ')}
-                          {feats.length > 3 && ` · +${feats.length - 3} more`}
+                          {feats.length > 3 && ` · +${count(feats.length - 3)} more`}
                         </small>
                       </button>
                     );
@@ -185,6 +186,7 @@ function IndustryPanel({ industry, profile, canEdit, justSaved, onClose, onSaved
   }));
   const [newKey, setNewKey] = useState('');
   const [problem, setProblem] = useState('');
+  const [saveFailed, setSaveFailed] = useState(false);
   const { busy, run } = useSubmit();
   const features = parseFeatures(industry.features);
   const followups = industry.followup_details || [];
@@ -195,7 +197,7 @@ function IndustryPanel({ industry, profile, canEdit, justSaved, onClose, onSaved
     e.preventDefault();
     const name = newKey.trim();
     if (!name) return;
-    if (draft.keys.length >= MAX_KEYS) { setProblem(`You can have up to ${MAX_KEYS} quick keys. Remove one first.`); return; }
+    if (draft.keys.length >= MAX_KEYS) { setSaveFailed(false); setProblem(`You can have up to ${MAX_KEYS} quick keys. Remove one first.`); return; }
     if (draft.keys.some((k) => k.toLowerCase() === name.toLowerCase())) { setNewKey(''); return; }
     setDraft((d) => ({ ...d, keys: [...d.keys, name] }));
     setNewKey('');
@@ -205,6 +207,7 @@ function IndustryPanel({ industry, profile, canEdit, justSaved, onClose, onSaved
 
   const save = () => run(async () => {
     setProblem('');
+    setSaveFailed(false);
     try {
       const result = await rpc<PosProfile>('commerce', 'pos_profile_set', {
         p_code: industry.code,
@@ -221,6 +224,7 @@ function IndustryPanel({ industry, profile, canEdit, justSaved, onClose, onSaved
       });
     } catch (err: any) {
       setProblem(err.message);
+      setSaveFailed(true);
     }
   });
 
@@ -235,7 +239,7 @@ function IndustryPanel({ industry, profile, canEdit, justSaved, onClose, onSaved
       </div>
 
       {justSaved && (
-        <p className="notice" style={{ margin: 0 }}>
+        <p className="notice" role="status" style={{ margin: 0 }}>
           Saved. <Link href="/dashboard/shop/register">Open the register</Link> to see the new quick keys and tools, or <Link href="/dashboard/setup/messages">check the messages in Setup → Messages</Link>.
         </p>
       )}
@@ -267,7 +271,7 @@ function IndustryPanel({ industry, profile, canEdit, justSaved, onClose, onSaved
         </div>
 
         <div>
-          <h3 className={s.title}>Quick keys <span className="muted small">{draft.keys.length} of {MAX_KEYS}</span></h3>
+          <h3 className={s.title}>Quick keys <span className="muted small">{count(draft.keys.length)} of {count(MAX_KEYS)}</span></h3>
           <p className="muted small" style={{ marginTop: 0 }}>Buttons at the top of the register for the things you sell most. They match products by name.</p>
           {draft.keys.length === 0 ? <p className="muted small">No quick keys yet.</p> : (
             <div className={s.quick}>
@@ -291,12 +295,12 @@ function IndustryPanel({ industry, profile, canEdit, justSaved, onClose, onSaved
             <textarea rows={2} maxLength={300} value={draft.note} onChange={(e) => setDraft({ ...draft, note: e.target.value })} placeholder="e.g. Thank you for shopping with us" />
           </label>
           <p className="muted small" style={{ gridColumn: '1 / -1', margin: 0 }}>
-            Usual return window for this industry: {industry.return_days ? `${industry.return_days} ${industry.return_days === 1 ? 'day' : 'days'}` : 'no returns'}. Your own return rules are set under <Link href="/dashboard/shop/returns">Returns</Link>.
+            Usual return window for this industry: {industry.return_days ? `${count(industry.return_days)} ${industry.return_days === 1 ? 'day' : 'days'}` : 'no returns'}. Your own return rules are set under <Link href="/dashboard/shop/returns">Returns</Link>.
           </p>
         </div>
 
         <div>
-          <h3 className={s.title}>Follow-up messages <span className="muted small">{followups.length}</span></h3>
+          <h3 className={s.title}>Follow-up messages <span className="muted small">{count(followups.length)}</span></h3>
           {followups.length === 0 ? <p className="muted small" style={{ margin: 0 }}>This industry has no follow-up messages.</p> : (
             <>
               <ul className={s.rows}>
@@ -324,7 +328,7 @@ function IndustryPanel({ industry, profile, canEdit, justSaved, onClose, onSaved
         </div>
       </fieldset>
 
-      <ErrorNotice message={problem} />
+      <ErrorNotice title={saveFailed ? 'The till setup didn’t save' : undefined} message={problem} onRetry={saveFailed ? save : undefined} />
       {canEdit && (
         <div className="form-actions">
           <button type="button" className="primary" disabled={busy} onClick={save}>{isCurrent ? 'Save changes' : `Use ${industry.name}`}</button>

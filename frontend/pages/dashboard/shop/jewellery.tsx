@@ -10,6 +10,15 @@ import { LoadState, MethodSelect, Tabs, grams, when } from '@/components/SectorK
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import { confirmDialog } from '@/components/ConfirmDialog';
+import { SortTh, useSort } from '@/components/AccountingKit';
+import { formatDate } from '@/lib/api';
+
+// Rows whose listed fields contain the search text (case-insensitive)
+const matching = (list: any[], q: string, keys: string[]) => {
+  const text = q.trim().toLowerCase();
+  return text ? list.filter((row) => keys.some((k) => String(row[k] ?? '').toLowerCase().includes(text))) : list;
+};
+const pieceValue = (i: any, key: string) => (key === 'price' ? Number(i.status === 'sold' ? i.sold_price : i.price?.total ?? NaN) : key === 'tag' || key === 'name' ? i[key] : Number(i[key]));
 
 export default function ShopJewellery() {
   return <AppShell><JewelleryApp /></AppShell>;
@@ -136,13 +145,13 @@ function Sell({ data, onDone }: { data: any; onDone: () => void }) {
       {old.on && (
         <div className="form-grid">
           <label>Karat they say<input value={old.karat} onChange={(e) => setOld({ ...old, karat: e.target.value })} /></label>
-          <label>Weight (g)<input type="number" step="0.001" min="0" value={old.gross_weight} onChange={(e) => setOld({ ...old, gross_weight: e.target.value })} /></label>
-          <label>Tested purity (%)<input type="number" step="0.01" min="0" max="100" value={old.purity_pct} onChange={(e) => setOld({ ...old, purity_pct: e.target.value })} /></label>
+          <label>Weight (g)<input type="number" inputMode="decimal" step="0.001" min="0" value={old.gross_weight} onChange={(e) => setOld({ ...old, gross_weight: e.target.value })} /></label>
+          <label>Tested purity (%)<input type="number" inputMode="decimal" step="0.01" min="0" max="100" value={old.purity_pct} onChange={(e) => setOld({ ...old, purity_pct: e.target.value })} /></label>
           <p className="muted small" style={{ gridColumn: '1 / -1' }}>{quote?.error ? <span className="error">{quote.error}</span> : quote ? `${grams(quote.fine_weight)} fine at ${amount(quote.pure_rate, cur)}/g, less ${quote.deduction_pct}% = ${amount(quote.value, cur)}` : 'Enter the weight and tested purity.'}</p>
         </div>
       )}
       <p><strong>Total {amount(total, cur)}</strong>{oldValue > 0 && <> · old gold −{amount(oldValue, cur)} · <strong>collect {amount(total - oldValue, cur)}</strong></>}</p>
-      {problem && <p className="error">{problem}</p>}
+      {problem && <p className="error" role="alert">{problem}</p>}
       <div className="form-actions"><button type="button" className="primary" disabled={busy || pieces.length === 0 || missing.length > 0} onClick={sell}>Complete sale</button></div>
     </section>
   );
@@ -152,7 +161,10 @@ function Stock({ data, onDone }: { data: any; onDone: () => void }) {
   const [adding, setAdding] = useState(false);
   const [adjust, setAdjust] = useState(false);
   const [show, setShow] = useState<'in_stock' | 'sold'>('in_stock');
+  const [find, setFind] = useState('');
   const list = data.items.filter((i: any) => i.status === show);
+  const found = matching(list, find, ['tag', 'name', 'karat', 'metal']);
+  const { sorted, sort, toggle } = useSort<any>(found, pieceValue);
   return (
     <div className="stack">
       <section className="card">
@@ -168,17 +180,20 @@ function Stock({ data, onDone }: { data: any; onDone: () => void }) {
         <div className="page-head"><h2>Pieces</h2><button type="button" className="primary" onClick={() => setAdding(true)}>Add a piece</button></div>
         <Tabs panelId="jewellery-pieces-panel" label="Pieces" value={show} onChange={setShow} tabs={[['in_stock', 'In stock'], ['sold', 'Sold']]} />
         <div role="tabpanel" id="jewellery-pieces-panel" aria-labelledby={`jewellery-pieces-panel-tab-${show}`}>
-        {list.length === 0 ? <EmptyState compact icon="inbox" title="Nothing here" line="Pieces you add or receive from karigars show up here." /> : (
+        {list.length === 0 ? <EmptyState compact icon="inbox" title={show === 'sold' ? 'No pieces sold yet' : 'No pieces in stock yet'} line="Pieces you add or receive from karigars show up here." /> : <>
+          <label>Find a piece<input type="search" value={find} onChange={(e) => setFind(e.target.value)} placeholder="Tag, name, karat or metal" /></label>
+          {sorted.length === 0 ? <EmptyState compact icon="search" title="No piece matches" line={`Nothing matches "${find}".`} action={{ label: 'Clear search', onClick: () => setFind('') }} /> : (
           <div className={`table-wrap ${shopCss.hide3} ${shopCss.hide5} ${shopCss.hide6}`}><table>
-            <thead><tr><th>Tag</th><th>Piece</th><th className="num">Gross</th><th className="num">Net</th><th>Making</th><th className="num">Stones</th><th className="num">{show === 'sold' ? 'Sold for' : 'Price today'}</th></tr></thead>
-            <tbody>{list.map((i: any) => (
+            <thead><tr><SortTh sortKey="tag" sort={sort} onSort={toggle}>Tag</SortTh><SortTh sortKey="name" sort={sort} onSort={toggle}>Piece</SortTh><SortTh sortKey="gross_weight" sort={sort} onSort={toggle} numeric>Gross</SortTh><SortTh sortKey="net_weight" sort={sort} onSort={toggle} numeric>Net</SortTh><th>Making</th><SortTh sortKey="stone_value" sort={sort} onSort={toggle} numeric>Stones</SortTh><SortTh sortKey="price" sort={sort} onSort={toggle} numeric>{show === 'sold' ? 'Sold for' : 'Price today'}</SortTh></tr></thead>
+            <tbody>{sorted.map((i: any) => (
               <tr key={i.id}><td>{i.tag}</td><td>{i.name}<div className="muted small">{i.karat} {i.metal}</div></td><td className="num">{grams(i.gross_weight)}</td><td className="num">{grams(i.net_weight)}</td>
                 <td>{i.making_kind === 'per_gram' ? `${amount(i.making_value, data.currency)}/g` : i.making_kind === 'percent' ? `${i.making_value}% of metal` : amount(i.making_value, data.currency)}</td>
                 <td className="num">{amount(i.stone_value, data.currency)}</td>
                 <td className="num">{show === 'sold' ? amount(i.sold_price, data.currency) : i.price ? amount(i.price.total, data.currency) : <span className="muted">No rate</span>}</td></tr>
             ))}</tbody>
           </table></div>
-        )}
+          )}
+        </>}
         </div>
       </section>
       {adding && <PieceForm currency={data.currency} onClose={() => setAdding(false)} onSaved={() => { setAdding(false); onDone(); }} />}
@@ -206,15 +221,15 @@ function PieceForm({ currency, onClose, onSaved }: { currency: string; onClose: 
           <label>Tag (blank to make one)<input value={f.tag} onChange={set('tag')} /></label>
           <label>Metal<select value={f.metal} onChange={set('metal')}>{METALS.map((m) => <option key={m} value={m}>{m}</option>)}</select></label>
           <label>Karat or fineness<input required value={f.karat} onChange={set('karat')} /></label>
-          <label>Gross weight (g)<input required type="number" step="0.001" min="0.001" value={f.gross_weight} onChange={set('gross_weight')} /></label>
-          <label>Net metal weight (g)<input type="number" step="0.001" min="0.001" value={f.net_weight} onChange={set('net_weight')} placeholder="Same as gross" /></label>
+          <label>Gross weight (g)<input required type="number" inputMode="decimal" step="0.001" min="0.001" value={f.gross_weight} onChange={set('gross_weight')} /></label>
+          <label>Net metal weight (g)<input type="number" inputMode="decimal" step="0.001" min="0.001" value={f.net_weight} onChange={set('net_weight')} placeholder="Same as gross" /></label>
           <label>Making charge<select value={f.making_kind} onChange={set('making_kind')}><option value="per_gram">Per gram</option><option value="fixed">Fixed amount</option><option value="percent">Percent of metal value</option></select></label>
-          <label>Making ({f.making_kind === 'percent' ? '%' : currency})<input type="number" step="0.01" min="0" value={f.making_value} onChange={set('making_value')} /></label>
-          <label>Stone value ({currency})<input type="number" step="0.01" min="0" value={f.stone_value} onChange={set('stone_value')} /></label>
-          <label>Cost to you ({currency})<input type="number" step="0.01" min="0" value={f.cost_value} onChange={set('cost_value')} /></label>
+          <label>Making ({f.making_kind === 'percent' ? '%' : currency})<input type="number" inputMode="decimal" step="0.01" min="0" value={f.making_value} onChange={set('making_value')} /></label>
+          <label>Stone value ({currency})<input type="number" inputMode="decimal" step="0.01" min="0" value={f.stone_value} onChange={set('stone_value')} /></label>
+          <label>Cost to you ({currency})<input type="number" inputMode="decimal" step="0.01" min="0" value={f.cost_value} onChange={set('cost_value')} /></label>
         </div>
         <p className="muted small">The cost moves to cost of sales when the piece sells. Record the purchase itself as a bill in Accounting.</p>
-        {problem && <p className="error">{problem}</p>}
+        {problem && <p className="error" role="alert">{problem}</p>}
         <div className="form-actions"><button className="primary" disabled={busy}>Add piece</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>
@@ -238,11 +253,11 @@ function MetalAdjust({ onClose, onSaved }: { onClose: () => void; onSaved: () =>
           <label>Type<select value={f.kind} onChange={(e) => setF({ ...f, kind: e.target.value })}><option value="opening">Opening stock</option><option value="purchase">Bought bars or grain</option><option value="adjust">Correction (use minus to take out)</option></select></label>
           <label>Metal<select value={f.metal} onChange={(e) => setF({ ...f, metal: e.target.value })}>{METALS.map((m) => <option key={m} value={m}>{m}</option>)}</select></label>
           <label>Karat<input required value={f.karat} onChange={(e) => setF({ ...f, karat: e.target.value })} /></label>
-          <label>Grams<input required type="number" step="0.001" value={f.grams} onChange={(e) => setF({ ...f, grams: e.target.value })} /></label>
+          <label>Grams<input required type="number" inputMode="decimal" step="0.001" value={f.grams} onChange={(e) => setF({ ...f, grams: e.target.value })} /></label>
           <label style={{ gridColumn: '1 / -1' }}>Note<input value={f.note} onChange={(e) => setF({ ...f, note: e.target.value })} /></label>
         </div>
         <p className="muted small">This changes grams only. Book the money side (a supplier bill for bars) in Accounting.</p>
-        {problem && <p className="error">{problem}</p>}
+        {problem && <p className="error" role="alert">{problem}</p>}
         <div className="form-actions"><button className="primary" disabled={busy}>Save</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>
@@ -275,19 +290,19 @@ function Rates({ data, onDone }: { data: any; onDone: () => void }) {
           <tr key={i}>
             <td><select value={r.metal} onChange={(e) => setRow(i, 'metal', e.target.value)}>{METALS.map((m) => <option key={m} value={m}>{m}</option>)}</select></td>
             <td><input value={r.karat} onChange={(e) => setRow(i, 'karat', e.target.value)} size={6} /></td>
-            <td><input type="number" step="0.1" value={r.purity} onChange={(e) => setRow(i, 'purity', e.target.value)} /></td>
-            <td><input type="number" step="0.01" min="0" value={r.sell_rate} onChange={(e) => setRow(i, 'sell_rate', e.target.value)} /></td>
-            <td><input type="number" step="0.01" min="0" value={r.buy_rate} onChange={(e) => setRow(i, 'buy_rate', e.target.value)} /></td>
+            <td><input type="number" inputMode="decimal" step="0.1" value={r.purity} onChange={(e) => setRow(i, 'purity', e.target.value)} /></td>
+            <td><input type="number" inputMode="decimal" step="0.01" min="0" value={r.sell_rate} onChange={(e) => setRow(i, 'sell_rate', e.target.value)} /></td>
+            <td><input type="number" inputMode="decimal" step="0.01" min="0" value={r.buy_rate} onChange={(e) => setRow(i, 'buy_rate', e.target.value)} /></td>
           </tr>
         ))}</tbody>
       </table></div>
       <div><button type="button" className="small" onClick={() => setRows([...rows, { metal: 'gold', karat: '', purity: '', sell_rate: '', buy_rate: '' }])}>Add a karat</button></div>
       <div className="form-grid">
-        <label>Buy-back deduction (%)<input type="number" step="0.01" min="0" max="100" value={settings.d} onChange={(e) => setSettings({ ...settings, d: e.target.value })} /></label>
-        <label>Allowed karigar wastage (%)<input type="number" step="0.01" min="0" max="100" value={settings.w} onChange={(e) => setSettings({ ...settings, w: e.target.value })} /></label>
+        <label>Buy-back deduction (%)<input type="number" inputMode="decimal" step="0.01" min="0" max="100" value={settings.d} onChange={(e) => setSettings({ ...settings, d: e.target.value })} /></label>
+        <label>Allowed karigar wastage (%)<input type="number" inputMode="decimal" step="0.01" min="0" max="100" value={settings.w} onChange={(e) => setSettings({ ...settings, w: e.target.value })} /></label>
       </div>
       <p className="muted small">These are your shop&rsquo;s own rules. ErpJoy doesn&rsquo;t set rates, hallmarking or tax rules for precious metals.</p>
-      {problem && <p className="error">{problem}</p>}
+      {problem && <p className="error" role="alert">{problem}</p>}
       <div className="form-actions"><button type="button" className="primary" disabled={busy} onClick={save}>Save today&rsquo;s rates</button></div>
     </section>
   );
@@ -325,12 +340,12 @@ function OldGold({ data, onDone }: { data: any; onDone: () => void }) {
             <label>Phone<input value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} /></label>
             <label>Metal<select value={f.metal} onChange={(e) => setF({ ...f, metal: e.target.value })}>{METALS.map((m) => <option key={m} value={m}>{m}</option>)}</select></label>
             <label>Karat<input required value={f.karat} onChange={(e) => setF({ ...f, karat: e.target.value })} /></label>
-            <label>Weight (g)<input required type="number" step="0.001" min="0.001" value={f.gross} onChange={(e) => setF({ ...f, gross: e.target.value })} /></label>
-            <label>Tested purity (%)<input required type="number" step="0.01" min="0.01" max="100" value={f.purity} onChange={(e) => setF({ ...f, purity: e.target.value })} /></label>
+            <label>Weight (g)<input required type="number" inputMode="decimal" step="0.001" min="0.001" value={f.gross} onChange={(e) => setF({ ...f, gross: e.target.value })} /></label>
+            <label>Tested purity (%)<input required type="number" inputMode="decimal" step="0.01" min="0.01" max="100" value={f.purity} onChange={(e) => setF({ ...f, purity: e.target.value })} /></label>
             <MethodSelect label="Paid out by" value={f.method} onChange={(v) => setF({ ...f, method: v })} />
           </div>
           <p>{quote?.error ? <span className="error">{quote.error}</span> : quote ? <>{grams(quote.fine_weight)} fine × {amount(quote.pure_rate, cur)}/g (from {quote.based_on}), less {quote.deduction_pct}% = <strong>{amount(quote.value, cur)}</strong></> : <span className="muted">Value shows once you enter the weight and purity.</span>}</p>
-          {problem && <p className="error">{problem}</p>}
+          {problem && <p className="error" role="alert">{problem}</p>}
           <div className="form-actions"><button className="primary" disabled={busy || !quote || !!quote.error}>Buy and pay out</button></div>
         </form>
       </section>
@@ -358,7 +373,7 @@ function Karigar({ data, onDone }: { data: any; onDone: () => void }) {
         <div className={`table-wrap ${shopCss.hide3} ${shopCss.hide4} ${shopCss.hide7}`}><table>
           <thead><tr><th>Job</th><th>Karigar</th><th>Work</th><th className="num">Issued</th><th className="num">Pieces</th><th className="num">Returned</th><th className="num">Wastage</th><th /></tr></thead>
           <tbody>{data.jobs.map((j: any) => (
-            <tr key={j.id}><td>K-{j.number}<div className="muted small">{j.karat} {j.metal}</div></td><td>{j.karigar}</td><td>{j.work || ''}{j.due_date ? <div className="muted small">Due {j.due_date}</div> : null}</td>
+            <tr key={j.id}><td>K-{j.number}<div className="muted small">{j.karat} {j.metal}</div></td><td>{j.karigar}</td><td>{j.work || ''}{j.due_date ? <div className="muted small">Due {formatDate(j.due_date)}</div> : null}</td>
               <td className="num">{grams(j.issued_grams)}</td><td className="num">{j.status === 'received' ? grams(j.pieces_grams) : ''}</td><td className="num">{j.status === 'received' ? grams(j.returned_grams) : ''}</td>
               <td className="num">{j.status === 'received' ? <span className={Number(j.wastage_grams) > Number(j.issued_grams) * Number(j.allowed_wastage_pct) / 100 ? 'error' : ''}>{grams(j.wastage_grams)}</span> : <span className="muted small">allowed {j.allowed_wastage_pct}%</span>}</td>
               <td>{j.status === 'issued' ? <button type="button" className="small" onClick={() => setReceiving(j)}>Receive</button> : <span className="badge paid">Received</span>}</td></tr>
@@ -389,11 +404,11 @@ function IssueForm({ data, onClose, onSaved }: { data: any; onClose: () => void;
           <label>Karigar<select value={f.vendor} onChange={(e) => setF({ ...f, vendor: e.target.value })}>{data.karigars.map((k: any) => <option key={k.id} value={k.id}>{k.name}</option>)}</select></label>
           <label>Metal<select value={f.metal} onChange={(e) => setF({ ...f, metal: e.target.value })}>{METALS.map((m) => <option key={m} value={m}>{m}</option>)}</select></label>
           <label>Karat<input required value={f.karat} onChange={(e) => setF({ ...f, karat: e.target.value })} /></label>
-          <label>Grams (you hold {grams(held)})<input required type="number" step="0.001" min="0.001" value={f.grams} onChange={(e) => setF({ ...f, grams: e.target.value })} /></label>
+          <label>Grams (you hold {grams(held)})<input required type="number" inputMode="decimal" step="0.001" min="0.001" value={f.grams} onChange={(e) => setF({ ...f, grams: e.target.value })} /></label>
           <label>Work<input value={f.work} onChange={(e) => setF({ ...f, work: e.target.value })} placeholder="6 bangles" /></label>
           <label>Due back<input type="date" value={f.due} onChange={(e) => setF({ ...f, due: e.target.value })} /></label>
         </div>
-        {problem && <p className="error">{problem}</p>}
+        {problem && <p className="error" role="alert">{problem}</p>}
         <div className="form-actions"><button className="primary" disabled={busy}>Issue</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>
@@ -428,20 +443,20 @@ function ReceiveForm({ job, currency, onClose, onSaved }: { job: any; currency: 
         {pieces.map((p, i) => (
           <div className="form-grid" key={i}>
             <label>Piece name<input value={p.name} onChange={(e) => setP(i, 'name', e.target.value)} /></label>
-            <label>Gross (g)<input type="number" step="0.001" min="0" value={p.gross_weight} onChange={(e) => setP(i, 'gross_weight', e.target.value)} /></label>
-            <label>Net metal (g)<input type="number" step="0.001" min="0" value={p.net_weight} onChange={(e) => setP(i, 'net_weight', e.target.value)} placeholder="Same" /></label>
-            <label>Making per gram ({currency})<input type="number" step="0.01" min="0" value={p.making_value} onChange={(e) => setP(i, 'making_value', e.target.value)} /></label>
+            <label>Gross (g)<input type="number" inputMode="decimal" step="0.001" min="0" value={p.gross_weight} onChange={(e) => setP(i, 'gross_weight', e.target.value)} /></label>
+            <label>Net metal (g)<input type="number" inputMode="decimal" step="0.001" min="0" value={p.net_weight} onChange={(e) => setP(i, 'net_weight', e.target.value)} placeholder="Same" /></label>
+            <label>Making per gram ({currency})<input type="number" inputMode="decimal" step="0.01" min="0" value={p.making_value} onChange={(e) => setP(i, 'making_value', e.target.value)} /></label>
           </div>
         ))}
         <button type="button" className="small" onClick={() => setPieces([...pieces, { name: '', gross_weight: '', net_weight: '', making_kind: 'per_gram', making_value: '', stone_value: '' }])}>Add another piece</button>
         <div className="form-grid">
-          <label>Loose metal returned (g)<input type="number" step="0.001" min="0" value={ret} onChange={(e) => setRet(e.target.value)} /></label>
-          <label>Labour charge ({currency})<input type="number" step="0.01" min="0" value={labour} onChange={(e) => setLabour(e.target.value)} /></label>
+          <label>Loose metal returned (g)<input type="number" inputMode="decimal" step="0.001" min="0" value={ret} onChange={(e) => setRet(e.target.value)} /></label>
+          <label>Labour charge ({currency})<input type="number" inputMode="decimal" step="0.01" min="0" value={labour} onChange={(e) => setLabour(e.target.value)} /></label>
         </div>
         <p>Wastage: <strong className={waste > allowed ? 'error' : ''}>{grams(waste)}</strong>{waste > allowed && ' (over the allowed amount)'}</p>
         {waste > allowed && <label className="check"><input type="checkbox" checked={accept} onChange={(e) => setAccept(e.target.checked)} /> Accept the extra wastage</label>}
         <p className="muted small">Labour becomes a bill from the karigar and is added to the pieces&rsquo; cost. Wastage is written off at the rate the metal was issued.</p>
-        {problem && <p className="error">{problem}</p>}
+        {problem && <p className="error" role="alert">{problem}</p>}
         <div className="form-actions"><button className="primary" disabled={busy || waste < 0}>Receive</button><button type="button" onClick={onClose}>Cancel</button></div>
       </form>
     </Modal>

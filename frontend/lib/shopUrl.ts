@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 
 // Where the public shop lives, so links keep the address the shopper came in on:
-//   app.get-ly.com/shop/<slug>   the original address
-//   get-ly.com/store/<slug>      the public address (get-ly.com passes /store on to this app)
+//   app.erpjoy.com/shop/<slug>   the public address (also the old app.get-ly.com)
+//   /store/<slug>                older links, mapped to /shop by proxy.ts
 //   shop.brand.com               the company's own domain (proxy.ts maps the host to the shop)
-export const APP_HOSTS = /^(app\.get-ly\.com|api\.get-ly\.com|get-ly\.com|www\.get-ly\.com|localhost|127\.0\.0\.1|[a-z0-9-]+\.vercel\.app)(:\d+)?$/i;
+export const APP_HOSTS = /^(app\.erpjoy\.com|api\.erpjoy\.com|erpjoy\.com|www\.erpjoy\.com|app\.get-ly\.com|api\.get-ly\.com|get-ly\.com|www\.get-ly\.com|localhost|127\.0\.0\.1|[a-z0-9-]+\.vercel\.app)(:\d+)?$/i;
 
 export function shopBaseFor(slug: string, host: string, pathname: string) {
   if (pathname.startsWith('/store/')) return `/store/${slug}`;
@@ -23,4 +23,4 @@ export function useShopBase(slug: string) {
 
 // The public link to share for a shop
 export const publicShopUrl = (slug: string, domain?: string | null, live?: boolean) =>
-  domain && live ? `https://${domain}` : `https://get-ly.com/store/${slug}`;
+  domain && live ? `https://${domain}` : `https://app.erpjoy.com/shop/${slug}`;

@@ -1,11 +1,14 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import st from '@/styles/school.module.css';
 import EmptyState from '@/components/EmptyState';
 import Segmented from '@/components/ui/Segmented';
 import AppShell from '@/components/AppShell';
 import Modal from '@/components/Modal';
 import SchoolNav from '@/components/SchoolNav';
-import { LoadState } from '@/components/SectorKit';
+import ErrorNotice from '@/components/ErrorNotice';
+import { SkeletonTable } from '@/components/Skeleton';
+import { confirmDialog } from '@/components/ConfirmDialog';
+import { useSort, SortTh } from '@/components/AccountingKit';
 import { toast } from '@/components/Toast';
 import { formatDate } from '@/lib/api';
 import { rpc } from '@/lib/db';
@@ -40,7 +43,22 @@ function AdmissionsApp() {
 
   const apps: any[] = data?.applications || [];
   const inStage = (key: string) => apps.filter((a) => (key === 'open' ? ['new', 'test_booked', 'offered'].includes(a.status) : a.status === key));
-  const listed = stage === 'all' ? apps : inStage(stage);
+  const [query, setQuery] = useState('');
+  const staged = stage === 'all' ? apps : inStage(stage);
+  const searched = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return q ? staged.filter((a) => [a.number, a.child_name, a.parent_name, a.email, a.phone, a.applying_for].some((v) => String(v || '').toLowerCase().includes(q))) : staged;
+  }, [staged, query]);
+  const { sorted: listed, sort, toggle } = useSort(searched, (a, key) => (key === 'test' ? (a.test_score ?? null) : a[key]));
+  const saveSettings = async () => {
+    if (settings?.new_link && !(await confirmDialog('Make a new form link? The old link stops working for anyone who already has it.', { confirmLabel: 'Make new link' }))) return;
+    act(() => rpc('learning', 'school_admission_settings_save', { p_data: settings }), 'Saved', 'Could not save', () => setSettings(null));
+  };
+  const saveApplication = async () => {
+    if (open && ['rejected', 'withdrawn'].includes(form.status) && form.status !== open.status
+      && !(await confirmDialog(`Mark ${open.child_name}'s application as ${STATUS[form.status].label.toLowerCase()}? It leaves the in-progress list.`, { confirmLabel: STATUS[form.status].label }))) return;
+    act(() => rpc('learning', 'school_application_update', { p_id: open.id, p_data: { ...form, test_at: iso(form.test_at), class_id: undefined, roll_no: undefined } }), 'Application updated', 'Could not update', () => setOpen(null));
+  };
   const fresh = inStage('new').length;
   return (
     <div className="stack">
@@ -49,8 +67,9 @@ function AdmissionsApp() {
         <div><h1>Admissions</h1><p className="muted">Parents apply online. Book an entrance test, record the score, offer a place and enrol the child (with their parent link) in one step.</p></div>
         {data?.can_admin && <button onClick={() => setSettings({ is_open: data.settings?.is_open ?? true, intro: data.settings?.intro || '', grades: data.settings?.grades || '' })}>{data.settings ? 'Form settings' : 'Turn on online admissions'}</button>}
       </div>
-      <LoadState error={error} data={data} reload={load} what="Admissions">
-        {data && (
+      {error ? <ErrorNotice title="Admissions didn’t load" message={error} onRetry={load} />
+        : !data ? <div role="status" aria-label="Loading admissions"><SkeletonTable rows={5} columns={6} /></div>
+        : (
           <>
             {link && (
               <section className="card stack">
@@ -72,17 +91,19 @@ function AdmissionsApp() {
                     { value: 'all', label: `All ${apps.length}` }
                   ]} />
                 </div>
-                {listed.length === 0 ? (
-                  <EmptyState compact icon="search" title="None at this stage" line="Try another stage." action={{ label: 'Show all', onClick: () => setStage('all') }} />
+                <label className="muted small">Find an application<input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Child, parent, number or phone" /></label>
+                {listed.length === 0 ? (query
+                  ? <EmptyState compact icon="search" title="No applications match" line={`Nothing at this stage matches “${query}”.`} action={{ label: 'Clear search', onClick: () => setQuery('') }} />
+                  : <EmptyState compact icon="search" title="None at this stage" line="Try another stage." action={{ label: 'Show all', onClick: () => setStage('all') }} />
                 ) : (
                 <div className="table-wrap"><table>
-                  <thead><tr><th className={st.wide}>#</th><th>Child</th><th className={st.wide}>For</th><th className={st.wide}>Parent</th><th className={st.wide}>Test</th><th>Status</th><th className={st.wide}>Applied</th></tr></thead>
+                  <thead><tr><SortTh className={st.wide} sortKey="number" sort={sort} onSort={toggle}>#</SortTh><SortTh sortKey="child_name" sort={sort} onSort={toggle}>Child</SortTh><SortTh className={st.wide} sortKey="applying_for" sort={sort} onSort={toggle}>For</SortTh><SortTh className={st.wide} sortKey="parent_name" sort={sort} onSort={toggle}>Parent</SortTh><SortTh className={st.wide} sortKey="test" sort={sort} onSort={toggle} numeric>Test</SortTh><SortTh sortKey="status" sort={sort} onSort={toggle}>Status</SortTh><SortTh className={st.wide} sortKey="created_at" sort={sort} onSort={toggle}>Applied</SortTh></tr></thead>
                   <tbody>{listed.map((a: any) => (
                     <tr key={a.id} onClick={() => show(a)} tabIndex={0} aria-label={`Open application ${a.number}, ${a.child_name}`} className={st.clickRow}
                       onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(a); } }}>
                       <td className={st.wide}>{a.number}</td><td>{a.child_name}{a.date_of_birth && <div className="muted small">born {formatDate(a.date_of_birth)}</div>}</td><td className={st.wide}>{a.applying_for || '—'}</td>
                       <td className={st.wide}>{a.parent_name}<div className="muted small">{[a.email, a.phone].filter(Boolean).join(', ')}</div></td>
-                      <td className={st.wide}>{a.test_score !== null ? `${Number(a.test_score)}${a.test_max ? ` / ${Number(a.test_max)}` : ''}` : a.test_at ? new Date(a.test_at).toLocaleString() : '—'}</td>
+                      <td className={st.wide}>{a.test_score !== null ? `${Number(a.test_score).toLocaleString()}${a.test_max ? ` / ${Number(a.test_max).toLocaleString()}` : ''}` : a.test_at ? new Date(a.test_at).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) : '—'}</td>
                       <td><span className={`badge ${STATUS[a.status].badge}`}>{STATUS[a.status].label}</span>{a.class && <div className="muted small">{a.class}</div>}</td>
                       <td className={st.wide}>{formatDate(a.created_at)}</td>
                     </tr>
@@ -94,11 +115,10 @@ function AdmissionsApp() {
             </section>
           </>
         )}
-      </LoadState>
 
       {settings && (
         <Modal title="Online admissions" onClose={() => setSettings(null)}>
-          <form className="stack" onSubmit={(e) => { e.preventDefault(); act(() => rpc('learning', 'school_admission_settings_save', { p_data: settings }), 'Saved', 'Could not save', () => setSettings(null)); }}>
+          <form className="stack" onSubmit={(e) => { e.preventDefault(); saveSettings(); }}>
             <label className="checkbox"><input type="checkbox" checked={!!settings.is_open} onChange={(e) => setSettings({ ...settings, is_open: e.target.checked })} />Taking applications</label>
             <label>Welcome text<textarea rows={3} value={settings.intro} onChange={(e) => setSettings({ ...settings, intro: e.target.value })} placeholder="Admissions for the new school year are open…" /></label>
             <label>Classes parents can apply for<input value={settings.grades} onChange={(e) => setSettings({ ...settings, grades: e.target.value })} placeholder="Nursery, Grade 1, Grade 2" /></label>
@@ -115,13 +135,13 @@ function AdmissionsApp() {
             {open.notes && <p>{open.notes}</p>}
             {data?.can_admin && open.status !== 'enrolled' && (
               <>
-                <form className="form-grid" onSubmit={(e) => { e.preventDefault(); act(() => rpc('learning', 'school_application_update', { p_id: open.id, p_data: { ...form, test_at: iso(form.test_at), class_id: undefined, roll_no: undefined } }), 'Application updated', 'Could not update', () => setOpen(null)); }}>
+                <form className="form-grid" onSubmit={(e) => { e.preventDefault(); saveApplication(); }}>
                   <label>Stage<select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}>
                     {['new', 'test_booked', 'offered', 'rejected', 'withdrawn'].map((s) => <option key={s} value={s}>{STATUS[s].label}</option>)}
                   </select></label>
                   <label>Entrance test<input type="datetime-local" value={form.test_at} onChange={(e) => setForm({ ...form, test_at: e.target.value })} /></label>
-                  <label>Score<input type="number" min="0" step="0.5" value={form.test_score} onChange={(e) => setForm({ ...form, test_score: e.target.value })} /></label>
-                  <label>Out of<input type="number" min="0" step="0.5" value={form.test_max} onChange={(e) => setForm({ ...form, test_max: e.target.value })} /></label>
+                  <label>Score<input type="number" inputMode="decimal" min="0" step="0.5" value={form.test_score} onChange={(e) => setForm({ ...form, test_score: e.target.value })} /></label>
+                  <label>Out of<input type="number" inputMode="decimal" min="0" step="0.5" value={form.test_max} onChange={(e) => setForm({ ...form, test_max: e.target.value })} /></label>
                   <label>Test notes<input value={form.test_notes} onChange={(e) => setForm({ ...form, test_notes: e.target.value })} /></label>
                   <div className="actions"><button disabled={busy}>Save</button></div>
                 </form>

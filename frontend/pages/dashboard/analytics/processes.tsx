@@ -2,6 +2,10 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import AnalyticsNav from '@/components/AnalyticsNav';
+import { SortTh, useSort } from '@/components/AccountingKit';
+import EmptyState from '@/components/EmptyState';
+import ErrorNotice from '@/components/ErrorNotice';
+import { SkeletonTable } from '@/components/Skeleton';
 import { rpc } from '@/lib/db';
 
 // Process timing (migration 1650): how long each step of purchasing, expense claims, support tickets and leave
@@ -43,16 +47,23 @@ export default function ProcessesPage() {
   const [data, setData] = useState<Result | null>(null);
   const [failed, setFailed] = useState('');
   const [loading, setLoading] = useState(true);
+  const [notice, setNotice] = useState('');
+  const [attempt, setAttempt] = useState(0); // bumped by Try again to run the same request once more
+  const label = PROCESSES.find((p) => p.key === process)?.label || process;
 
   useEffect(() => {
     let live = true;
     setLoading(true);
     rpc<Result>('analytics', 'process_mining', { p_process: process, p_days: days })
-      .then((r) => { if (live) { setData(r); setFailed(''); } })
-      .catch((e) => { if (live) { setData(null); setFailed(e?.message || 'Not available'); } })
+      .then((r) => {
+        if (!live) return;
+        setData(r); setFailed('');
+        setNotice(`${label}, last ${r.days.toLocaleString()} days: ${r.steps.length.toLocaleString()} steps, ${r.stuck.length.toLocaleString()} stuck now`);
+      })
+      .catch((e) => { if (live) { setData(null); setFailed(e?.message || 'Not available'); setNotice(''); } })
       .finally(() => { if (live) setLoading(false); });
     return () => { live = false; };
-  }, [process, days]);
+  }, [process, days, attempt, label]);
 
   return (
     <AppShell>
@@ -65,10 +76,10 @@ export default function ProcessesPage() {
         </div>
         <AnalyticsNav />
         {failed ? (
-          <div className="card"><p className="muted">Process timing is not available for your account yet.</p></div>
+          <ErrorNotice title="Process timing is not available for your account yet." message={failed} onRetry={() => setAttempt((n) => n + 1)} />
         ) : (
           <>
-            <div className="row" role="group" aria-label="Process" style={{ gap: 8, flexWrap: 'wrap' }}>
+            <div className="row" role="group" aria-label="Process">
               {PROCESSES.map((p) => (
                 <button key={p.key} type="button" className={p.key === process ? 'btn primary' : 'btn'} aria-pressed={p.key === process}
                   onClick={() => setProcess(p.key)}>{p.label}</button>
@@ -78,8 +89,9 @@ export default function ProcessesPage() {
                 <option value={90}>Last 90 days vs 90 before</option>
                 <option value={180}>Last 180 days vs 180 before</option>
               </select>
+              <span className="muted small" role="status" aria-live="polite">{loading ? 'Loading…' : notice}</span>
             </div>
-            {loading && !data ? <div className="card"><p className="muted">Loading…</p></div> : data && (
+            {loading && !data ? <div className="card" role="status" aria-label="Loading process timing"><SkeletonTable rows={5} columns={9} /></div> : data && (
               <>
                 {data.recommendations.length > 0 && (
                   <div className="card">
@@ -87,12 +99,12 @@ export default function ProcessesPage() {
                     <ul>{data.recommendations.map((r, i) => <li key={i}>{r.text}</li>)}</ul>
                   </div>
                 )}
-                <div className="card table-wrap">
+                <div className="card table-wrap" aria-busy={loading}>
                   <h2>Steps</h2>
-                  {data.steps.length === 0 ? <p className="muted">No records for this process yet.</p> : (
-                    <table>
+                  {data.steps.length === 0 ? <EmptyState compact icon="schedule" title={`No ${label.toLowerCase()} records yet`} line="Steps and timings appear once records with start and end dates exist." /> : (
+                    <table className="table">
                       <thead>
-                        <tr><th>Step</th><th>Finished</th><th>Median wait</th><th>Slowest 10% over</th><th>Before</th><th>Waiting now</th><th>Stuck</th><th>Sent back</th><th>Share of waiting</th></tr>
+                        <tr><th>Step</th><th className="num">Finished</th><th>Median wait</th><th>Slowest 10% over</th><th>Before</th><th className="num">Waiting now</th><th className="num">Stuck</th><th className="num">Sent back</th><th>Share of waiting</th></tr>
                       </thead>
                       <tbody>
                         {data.steps.map((s) => {
@@ -102,15 +114,15 @@ export default function ProcessesPage() {
                           return (
                             <tr key={s.step}>
                               <td>{s.step}. {s.name}{top ? <strong> · bottleneck</strong> : null}</td>
-                              <td>{s.done}</td>
+                              <td className="num">{s.done.toLocaleString()}</td>
                               <td>{time(s.median_hours)}</td>
                               <td>{time(s.p90_hours)}</td>
-                              <td>{s.prev_done ? `${time(s.prev_median_hours)} (${s.prev_done}) ${change(s.median_hours, s.prev_median_hours)}` : '—'}</td>
-                              <td>{s.open}</td>
-                              <td>{s.stuck === null ? <span className="muted" title="Needs 3 finished cases">—</span> : s.stuck}</td>
-                              <td>{s.rework}</td>
+                              <td>{s.prev_done ? `${time(s.prev_median_hours)} (${s.prev_done.toLocaleString()}) ${change(s.median_hours, s.prev_median_hours)}` : '—'}</td>
+                              <td className="num">{s.open.toLocaleString()}</td>
+                              <td className="num">{s.stuck === null ? <span className="muted" title="Needs 3 finished cases">—</span> : s.stuck.toLocaleString()}</td>
+                              <td className="num">{s.rework.toLocaleString()}</td>
                               <td>
-                                <span aria-hidden="true" style={{ display: 'inline-block', width: `${share}px`, maxWidth: 100, height: 8, background: 'currentColor', opacity: top ? 0.9 : 0.35, marginRight: 6 }} />
+                                <span aria-hidden="true" style={{ display: 'inline-block', width: `${share}px`, maxWidth: 100, height: 8, background: top ? 'var(--warn)' : 'var(--accent)', opacity: top ? 0.9 : 0.45, marginRight: 6 }} />
                                 {share}%
                               </td>
                             </tr>
@@ -122,36 +134,19 @@ export default function ProcessesPage() {
                   <p className="muted small">
                     Finished and median cover the last {data.days} days; Before is the {data.days} days before that. Stuck means waiting longer
                     than 90% of finished cases at that step, and at least a day. {data.not_available}
-                    {data.bad_dates > 0 ? ` ${data.bad_dates} records with an end date before their start date are left out.` : ''}
+                    {data.bad_dates > 0 ? ` ${data.bad_dates.toLocaleString()} records with an end date before their start date are left out.` : ''}
                   </p>
                 </div>
-                <div className="card table-wrap">
+                <div className="card">
                   <h2>Stuck now</h2>
-                  {data.stuck.length === 0 ? <p className="muted">Nothing is waiting longer than usual.</p> : (
-                    <table>
-                      <thead><tr><th>Case</th><th>Step</th><th>Waiting</th><th>Usually under</th>{data.show_money && <th>Amount</th>}<th>With</th></tr></thead>
-                      <tbody>
-                        {data.stuck.map((c) => (
-                          <tr key={`${c.step}-${c.id}`}>
-                            <td><Link href={c.link}>{c.label}</Link></td>
-                            <td>{c.step_name}</td>
-                            <td>{time(c.waiting_hours)}</td>
-                            <td>{time(c.usual_hours)}</td>
-                            {data.show_money && <td>{c.amount === null ? '—' : Number(c.amount).toLocaleString()}</td>}
-                            <td>{c.holder || '—'}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  )}
+                  {data.stuck.length === 0
+                    ? <EmptyState compact tone="done" icon="check_circle" title="Nothing is stuck" line="Nothing is waiting longer than usual." />
+                    : <StuckTable rows={data.stuck} showMoney={data.show_money} />}
                 </div>
                 {data.holders.length > 0 && (
-                  <div className="card table-wrap">
+                  <div className="card">
                     <h2>Who holds waiting cases</h2>
-                    <table>
-                      <thead><tr><th>Person</th><th>Waiting</th><th>Oldest</th></tr></thead>
-                      <tbody>{data.holders.map((h) => <tr key={h.holder}><td>{h.holder}</td><td>{h.open}</td><td>{time(h.oldest_hours)}</td></tr>)}</tbody>
-                    </table>
+                    <HolderTable rows={data.holders} />
                   </div>
                 )}
               </>
@@ -160,5 +155,58 @@ export default function ProcessesPage() {
         )}
       </div>
     </AppShell>
+  );
+}
+
+// Cases waiting longer than usual, longest wait first until a header is clicked
+function StuckTable({ rows, showMoney }: { rows: Stuck[]; showMoney: boolean }) {
+  const { sorted, sort, toggle } = useSort<Stuck>(rows, (r, k) => r[k as keyof Stuck]);
+  return (
+    <div className="table-wrap">
+      <table className="table">
+        <thead>
+          <tr>
+            <SortTh sortKey="label" sort={sort} onSort={toggle}>Case</SortTh>
+            <SortTh sortKey="step_name" sort={sort} onSort={toggle}>Step</SortTh>
+            <SortTh sortKey="waiting_hours" sort={sort} onSort={toggle}>Waiting</SortTh>
+            <SortTh sortKey="usual_hours" sort={sort} onSort={toggle}>Usually under</SortTh>
+            {showMoney && <SortTh sortKey="amount" sort={sort} onSort={toggle} numeric>Amount</SortTh>}
+            <SortTh sortKey="holder" sort={sort} onSort={toggle}>With</SortTh>
+          </tr>
+        </thead>
+        <tbody>
+          {sorted.map((c) => (
+            <tr key={`${c.step}-${c.id}`}>
+              <td><Link href={c.link}>{c.label}</Link></td>
+              <td>{c.step_name}</td>
+              <td>{time(c.waiting_hours)}</td>
+              <td>{time(c.usual_hours)}</td>
+              {showMoney && <td className="num">{c.amount === null ? '—' : Number(c.amount).toLocaleString()}</td>}
+              <td>{c.holder || '—'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+type Holder = Result['holders'][number];
+
+function HolderTable({ rows }: { rows: Holder[] }) {
+  const { sorted, sort, toggle } = useSort<Holder>(rows, (r, k) => r[k as keyof Holder]);
+  return (
+    <div className="table-wrap">
+      <table className="table">
+        <thead>
+          <tr>
+            <SortTh sortKey="holder" sort={sort} onSort={toggle}>Person</SortTh>
+            <SortTh sortKey="open" sort={sort} onSort={toggle} numeric>Waiting</SortTh>
+            <SortTh sortKey="oldest_hours" sort={sort} onSort={toggle}>Oldest</SortTh>
+          </tr>
+        </thead>
+        <tbody>{sorted.map((h) => <tr key={h.holder}><td>{h.holder}</td><td className="num">{h.open.toLocaleString()}</td><td>{time(h.oldest_hours)}</td></tr>)}</tbody>
+      </table>
+    </div>
   );
 }

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import AppShell from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
 import { CsvPicker, FeedLinks } from '@/components/IndFeeds';
@@ -8,6 +8,7 @@ import ShopNav, { Attention, amount } from '@/components/ShopNav';
 import { LoadState, MethodSelect, QrCode, Tabs, grams, when } from '@/components/SectorKit';
 import { toast } from '@/components/Toast';
 import { formatDate } from '@/lib/api';
+import { count } from '@/lib/format';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
 import { confirmDialog } from '@/components/ConfirmDialog';
@@ -20,6 +21,11 @@ export default function JewelleryMore() {
 
 type View = 'hallmark' | 'schemes' | 'orders' | 'tax' | 'rates' | 'purity';
 const num = (v: any) => Number(v || 0);
+// Rows whose listed fields contain the search text (case-insensitive)
+const matching = (list: any[], q: string, keys: string[]) => {
+  const text = q.trim().toLowerCase();
+  return text ? list.filter((row) => keys.some((k) => String(row[k] ?? '').toLowerCase().includes(text))) : list;
+};
 
 function JewelleryMoreApp() {
   const [data, setData] = useState<any>(null);
@@ -62,7 +68,7 @@ function JewelleryMoreApp() {
   );
 }
 
-const HM: Record<string, [string, string]> = { none: ['', 'Not hallmarked'], sent: ['warning', 'At the centre'], hallmarked: ['success', 'Hallmarked'], rejected: ['danger', 'Rejected'] };
+const HM: Record<string, [string, string]> = { none: ['', 'Not hallmarked'], sent: ['sent', 'At the centre'], hallmarked: ['paid', 'Hallmarked'], rejected: ['rejected', 'Rejected'] };
 
 // ---------- Hallmarking and tags ----------
 function Hallmark({ data, onDone }: { data: any; onDone: () => void }) {
@@ -72,6 +78,8 @@ function Hallmark({ data, onDone }: { data: any; onDone: () => void }) {
   const [huid, setHuid] = useState<any>(null);
   const [tags, setTags] = useState<any[] | null>(null);
   const { busy, run } = useSubmit();
+  const [find, setFind] = useState('');
+  const shown = useMemo(() => matching(data.items, find, ['tag', 'name', 'karat', 'metal', 'huid']), [data.items, find]);
   const toggle = (id: string) => setPicked(picked.includes(id) ? picked.filter((x) => x !== id) : [...picked, id]);
   const printTags = async () => { try { setTags(await rpc('commerce', 'jw_tags', { p_items: picked })); } catch (err: any) { toast.error(err.message); } };
   if (data.items.length === 0) return <div className="card"><EmptyState compact icon="money" title="No pieces in stock" line="Add pieces on the Sell and stock page first." /></div>;
@@ -81,22 +89,25 @@ function Hallmark({ data, onDone }: { data: any; onDone: () => void }) {
       <div className="card" style={{ display: 'flex', gap: 8, alignItems: 'flex-end', flexWrap: 'wrap' }}>
         <label className="field" style={{ flex: 1, minWidth: 200 }}><span>Hallmarking centre</span><input value={centre} onChange={(e) => setCentre(e.target.value)} placeholder="Name of the assaying and hallmarking centre" /></label>
         <button disabled={busy || sendable.length === 0 || !centre} onClick={() => run(async () => {
-          try { const r: any = await rpc('commerce', 'jw_hallmark_send', { p_items: sendable, p_centre: centre }); toast.success(`Batch ${r.number}: ${r.pieces} pieces sent`); setPicked([]); onDone(); } catch (err: any) { toast.error(err.message); }
+          try { const r: any = await rpc('commerce', 'jw_hallmark_send', { p_items: sendable, p_centre: centre }); toast.success(`Batch ${r.number}: ${count(r.pieces)} pieces sent`); setPicked([]); onDone(); } catch (err: any) { toast.error(err.message); }
         })}>Send {sendable.length || ''} to the centre</button>
         <button className="primary" disabled={picked.length === 0} onClick={printTags}>Print {picked.length || ''} tags</button>
       </div>
-      <div className="card table-wrap"><table><thead><tr><th><input type="checkbox" aria-label="Pick all" checked={picked.length === data.items.length} onChange={(e) => setPicked(e.target.checked ? data.items.map((i: any) => i.id) : [])} /></th><th>Tag</th><th>Piece</th><th>Karat</th><th style={{ textAlign: 'right' }}>Net</th><th>HUID</th><th>Hallmark</th><th /></tr></thead>
-        <tbody>{data.items.map((i: any) => (
-          <tr key={i.id}><td><input type="checkbox" checked={picked.includes(i.id)} onChange={() => toggle(i.id)} /></td><td>{i.tag}</td><td>{i.name}</td><td>{i.karat} {i.metal}</td><td style={{ textAlign: 'right' }}>{grams(i.net_weight)}</td>
+      <label>Find a piece<input type="search" value={find} onChange={(e) => setFind(e.target.value)} placeholder="Tag, name, karat or HUID" /></label>
+      {shown.length === 0 ? <div className="card"><EmptyState compact icon="search" title="No piece matches" line={`Nothing matches "${find}".`} action={{ label: 'Clear search', onClick: () => setFind('') }} /></div> : (
+      <div className="card table-wrap"><table><thead><tr><th><input type="checkbox" aria-label="Pick all shown pieces" checked={shown.every((i: any) => picked.includes(i.id))} onChange={(e) => setPicked(e.target.checked ? Array.from(new Set([...picked, ...shown.map((i: any) => i.id)])) : picked.filter((id) => !shown.some((i: any) => i.id === id)))} /></th><th>Tag</th><th>Piece</th><th>Karat</th><th className="num">Net</th><th>HUID</th><th>Hallmark</th><th /></tr></thead>
+        <tbody>{shown.map((i: any) => (
+          <tr key={i.id}><td><input type="checkbox" aria-label={`Pick ${i.tag}`} checked={picked.includes(i.id)} onChange={() => toggle(i.id)} /></td><td>{i.tag}</td><td>{i.name}</td><td>{i.karat} {i.metal}</td><td className="num">{grams(i.net_weight)}</td>
             <td>{i.huid || '—'}</td><td><span className={`badge ${HM[i.hallmark_status][0]}`}>{HM[i.hallmark_status][1]}</span></td>
-            <td style={{ textAlign: 'right' }}>{i.hallmark_status !== 'sent' && <button className="link" onClick={() => setHuid(i)}>{i.huid ? 'Change HUID' : 'Enter HUID'}</button>}</td></tr>
+            <td className="num">{i.hallmark_status !== 'sent' && <button className="link" onClick={() => setHuid(i)}>{i.huid ? 'Change HUID' : 'Enter HUID'}</button>}</td></tr>
         ))}</tbody></table></div>
+      )}
       {data.batches.length > 0 && (
-        <div className="card table-wrap"><table><thead><tr><th>Batch</th><th>Centre</th><th>Sent</th><th style={{ textAlign: 'right' }}>Pieces</th><th>Status</th><th style={{ textAlign: 'right' }}>Charges</th><th /></tr></thead>
+        <div className="card table-wrap"><table><thead><tr><th>Batch</th><th>Centre</th><th>Sent</th><th className="num">Pieces</th><th>Status</th><th className="num">Charges</th><th /></tr></thead>
           <tbody>{data.batches.map((b: any) => (
-            <tr key={b.id}><td>{b.number}</td><td>{b.centre}</td><td>{formatDate(b.sent_on)}</td><td style={{ textAlign: 'right' }}>{b.pieces}</td><td>{b.status === 'sent' ? 'At the centre' : `Back ${formatDate(b.received_on)}`}</td>
-              <td style={{ textAlign: 'right' }}>{b.charges != null ? amount(b.charges, data.currency) : '—'}</td>
-              <td style={{ textAlign: 'right' }}>{b.status === 'sent' && <button className="link" onClick={() => setReceive(b)}>Record results</button>}</td></tr>
+            <tr key={b.id}><td>{b.number}</td><td>{b.centre}</td><td>{formatDate(b.sent_on)}</td><td className="num">{count(b.pieces)}</td><td>{b.status === 'sent' ? 'At the centre' : `Back ${formatDate(b.received_on)}`}</td>
+              <td className="num">{b.charges != null ? amount(b.charges, data.currency) : '—'}</td>
+              <td className="num">{b.status === 'sent' && <button className="link" onClick={() => setReceive(b)}>Record results</button>}</td></tr>
           ))}</tbody></table></div>
       )}
       {receive && <ReceiveBatch batch={receive} items={data.items.filter((i: any) => i.hallmark_batch_id === receive.id && i.hallmark_status === 'sent')} onClose={() => setReceive(null)} onSaved={onDone} />}
@@ -123,8 +134,8 @@ function ReceiveBatch({ batch, items, onClose, onSaved }: { batch: any; items: a
             <label style={{ display: 'flex', gap: 6 }}><input type="checkbox" checked={!res[i.id].passed} onChange={(e) => setRes({ ...res, [i.id]: { ...res[i.id], passed: !e.target.checked } })} />Rejected by the centre</label>
           </div>
         ))}
-        <label className="field"><span>Centre&rsquo;s charges (optional, enter the bill itself in Accounting)</span><input type="number" min="0" step="any" value={charges} onChange={(e) => setCharges(e.target.value)} /></label>
-        <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Save results</button></div>
+        <label className="field"><span>Centre&rsquo;s charges (optional, enter the bill itself in Accounting)</span><input type="number" inputMode="decimal" min="0" step="any" value={charges} onChange={(e) => setCharges(e.target.value)} /></label>
+        <div className="form-actions"><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Save results</button></div>
       </form>
     </Modal>
   );
@@ -139,7 +150,7 @@ function HuidForm({ item, onClose, onSaved }: { item: any; onClose: () => void; 
         try { await rpc('commerce', 'jw_huid_set', { p_item: item.id, p_huid: v }); toast.success('HUID saved'); onSaved(); onClose(); } catch (err: any) { toast.error(err.message); }
       }); }}>
         <label className="field"><span>HUID (6 letters or numbers)</span><input required maxLength={6} value={v} onChange={(e) => setV(e.target.value.toUpperCase())} /></label>
-        <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Save</button></div>
+        <div className="form-actions"><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Save</button></div>
       </form>
     </Modal>
   );
@@ -149,8 +160,9 @@ function TagSheet({ tags, currency, onClose }: { tags: any[]; currency: string; 
   return (
     <Modal title={`${tags.length} tags`} onClose={onClose}>
       <div className="print-area" style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+        {/* Printed swing tags stay black on white whatever the screen theme is */}
         {tags.map((t) => (
-          <div key={t.id} style={{ border: '1px dashed #999', padding: 6, width: 220, display: 'flex', gap: 6, alignItems: 'center', background: '#fff', color: '#000', fontSize: 11 }}>
+          <div key={t.id} style={{ border: '1px dashed gray', padding: 6, width: 220, display: 'flex', gap: 6, alignItems: 'center', background: 'white', color: 'black', fontSize: 11 }}>
             <QrCode value={t.huid ? `${t.tag}|${t.huid}` : t.tag} size={64} />
             <div>
               <strong>{t.tag}</strong><div>{t.name}</div><div>{t.karat} {t.metal}</div>
@@ -161,7 +173,7 @@ function TagSheet({ tags, currency, onClose }: { tags: any[]; currency: string; 
           </div>
         ))}
       </div>
-      <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', marginTop: 12 }}><button onClick={() => window.print()}>Print</button><button className="primary" onClick={onClose}>Done</button></div>
+      <div className="form-actions"><button type="button" onClick={() => window.print()}>Print</button><button className="primary" onClick={onClose}>Done</button></div>
     </Modal>
   );
 }
@@ -178,23 +190,23 @@ function Schemes({ data, onDone }: { data: any; onDone: () => void }) {
   });
   return (
     <div className="stack">
-      <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
+      <div className="form-actions">
         {data.can_manage && <button onClick={() => setScheme({ mode: 'weight', karat: '22K', months: 11, bonus_instalments: 1 })}>New scheme</button>}
         <button className="primary" disabled={!data.schemes.some((s: any) => s.active)} onClick={() => setJoin(true)}>Enrol a customer</button>
       </div>
       {data.schemes.length === 0 ? <div className="card"><EmptyState compact icon="money" title="No schemes yet" line="Customers pay a fixed amount each month. By weight, each payment buys gold at that day's rate; by value, the shop adds a bonus instalment at the end. They redeem it against a purchase." /></div> : (
-        <div className="card table-wrap"><table><thead><tr><th>Scheme</th><th>Type</th><th style={{ textAlign: 'right' }}>Months</th><th style={{ textAlign: 'right' }}>Bonus</th><th /></tr></thead>
-          <tbody>{data.schemes.map((s: any) => <tr key={s.id}><td><strong>{s.name}</strong>{!s.active && <span className="muted"> (closed to new members)</span>}</td><td>{s.mode === 'weight' ? `By weight, ${s.karat} ${s.metal}` : 'By value'}</td><td style={{ textAlign: 'right' }}>{s.months}</td><td style={{ textAlign: 'right' }}>{num(s.bonus_instalments)} instalment(s)</td><td style={{ textAlign: 'right' }}>{data.can_manage && <button className="link" onClick={() => setScheme(s)}>Edit</button>}</td></tr>)}</tbody></table></div>
+        <div className="card table-wrap"><table><thead><tr><th>Scheme</th><th>Type</th><th className="num">Months</th><th className="num">Bonus</th><th /></tr></thead>
+          <tbody>{data.schemes.map((s: any) => <tr key={s.id}><td><strong>{s.name}</strong>{!s.active && <span className="muted"> (closed to new members)</span>}</td><td>{s.mode === 'weight' ? `By weight, ${s.karat} ${s.metal}` : 'By value'}</td><td className="num">{count(s.months)}</td><td className="num">{num(s.bonus_instalments)} instalment(s)</td><td className="num">{data.can_manage && <button className="link" onClick={() => setScheme(s)}>Edit</button>}</td></tr>)}</tbody></table></div>
       )}
       {data.scheme_accounts.length > 0 && (
-        <div className="card table-wrap"><table><thead><tr><th>Account</th><th>Customer</th><th>Scheme</th><th style={{ textAlign: 'right' }}>Paid</th><th style={{ textAlign: 'right' }}>Gold saved</th><th style={{ textAlign: 'right' }}>Worth today</th><th>Status</th><th /></tr></thead>
+        <div className="card table-wrap"><table><thead><tr><th>Account</th><th>Customer</th><th>Scheme</th><th className="num">Paid</th><th className="num">Gold saved</th><th className="num">Worth today</th><th>Status</th><th /></tr></thead>
           <tbody>{data.scheme_accounts.map((a: any) => (
             <tr key={a.id}><td>S-{a.number}</td><td>{a.customer}<div className="muted small">{a.phone}</div></td><td>{a.scheme}</td>
-              <td style={{ textAlign: 'right' }}>{amount(a.paid, data.currency)}<div className="muted small">{a.instalments} of {a.months}</div></td>
-              <td style={{ textAlign: 'right' }}>{a.mode === 'weight' ? grams(a.grams) : '—'}</td>
-              <td style={{ textAlign: 'right' }}>{a.value_today != null ? amount(a.value_today, data.currency) : <span className="muted">Enter today&rsquo;s rate</span>}</td>
-              <td>{a.status === 'open' ? (a.complete ? <span className="badge success">Ready to redeem</span> : 'Paying') : a.status === 'redeemed' ? `Redeemed ${amount(a.redeemed_value, data.currency)}` : 'Closed'}</td>
-              <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>{a.status === 'open' && <><button className="link" onClick={() => setPay(a)}>Take payment</button>{data.can_manage && <>{' '}<button className="link" disabled={busy} onClick={() => close(a)}>Close and refund</button></>}</>}</td></tr>
+              <td className="num">{amount(a.paid, data.currency)}<div className="muted small">{count(a.instalments)} of {count(a.months)}</div></td>
+              <td className="num">{a.mode === 'weight' ? grams(a.grams) : '—'}</td>
+              <td className="num">{a.value_today != null ? amount(a.value_today, data.currency) : <span className="muted">Enter today&rsquo;s rate</span>}</td>
+              <td>{a.status === 'open' ? (a.complete ? <span className="badge paid">Ready to redeem</span> : 'Paying') : a.status === 'redeemed' ? `Redeemed ${amount(a.redeemed_value, data.currency)}` : 'Closed'}</td>
+              <td className="num" style={{ whiteSpace: 'nowrap' }}>{a.status === 'open' && <><button className="link" onClick={() => setPay(a)}>Take payment</button>{data.can_manage && <>{' '}<button className="link" disabled={busy} onClick={() => close(a)}>Close and refund</button></>}</>}</td></tr>
           ))}</tbody></table></div>
       )}
       <p className="muted small">When a customer is ready to buy, use &ldquo;Sell with a scheme&rdquo; below: the scheme&rsquo;s value comes off the sale and they pay the rest.</p>
@@ -222,7 +234,7 @@ function RedeemSale({ data, onDone }: { data: any; onDone: () => void }) {
         <MethodSelect value={method} onChange={setMethod} label="The rest paid by" />
       </div>
       {a && <div className="field"><span>Pieces</span>{data.items.map((i: any) => <label key={i.id} style={{ display: 'flex', gap: 6 }}><input type="checkbox" checked={picked.includes(i.id)} onChange={() => setPicked(picked.includes(i.id) ? picked.filter((x) => x !== i.id) : [...picked, i.id])} />{i.tag}, {i.name}, {grams(i.net_weight)}</label>)}</div>}
-      <div style={{ display: 'flex', justifyContent: 'flex-end' }}><button className="primary" disabled={busy || !a || picked.length === 0} onClick={() => run(async () => {
+      <div className="form-actions"><button className="primary" disabled={busy || !a || picked.length === 0} onClick={() => run(async () => {
         if (!(await confirmDialog(`Sell ${picked.length} piece(s) to ${a.customer}, using scheme S-${a.number}?`))) return;
         try {
           const r: any = await rpc('commerce', 'jw_sell_full', { p_items: picked, p_customer_name: a.customer, p_phone: a.phone, p_method: method, p_old_gold: null, p_confirm: true, p_scheme_account: a.id, p_order: null, p_extra_lines: null });
@@ -246,11 +258,11 @@ function SchemeForm({ row, onClose, onSaved }: { row: any; onClose: () => void; 
         <label className="field"><span>How it works</span><select value={f.mode} onChange={set('mode')}><option value="weight">By weight: each payment buys gold at that day&rsquo;s rate</option><option value="value">By value: money saved plus a bonus</option></select></label>
         {f.mode === 'weight' && <div className="grid two"><label className="field"><span>Metal</span><select value={f.metal} onChange={set('metal')}><option value="gold">Gold</option><option value="silver">Silver</option><option value="platinum">Platinum</option></select></label><label className="field"><span>Karat</span><input value={f.karat} onChange={set('karat')} /></label></div>}
         <div className="grid two">
-          <label className="field"><span>Monthly instalments</span><input type="number" min="1" max="60" required value={f.months} onChange={set('months')} /></label>
-          <label className="field"><span>Bonus (instalments the shop adds at the end)</span><input type="number" min="0" step="any" value={f.bonus_instalments} onChange={set('bonus_instalments')} /></label>
+          <label className="field"><span>Monthly instalments</span><input type="number" inputMode="numeric" min="1" max="60" required value={f.months} onChange={set('months')} /></label>
+          <label className="field"><span>Bonus (instalments the shop adds at the end)</span><input type="number" inputMode="decimal" min="0" step="any" value={f.bonus_instalments} onChange={set('bonus_instalments')} /></label>
         </div>
         <label style={{ display: 'flex', gap: 8 }}><input type="checkbox" checked={f.active} onChange={set('active')} />Open to new members</label>
-        <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Save</button></div>
+        <div className="form-actions"><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Save</button></div>
       </form>
     </Modal>
   );
@@ -266,8 +278,8 @@ function JoinForm({ schemes, onClose, onSaved }: { schemes: any[]; onClose: () =
       }); }}>
         <label className="field"><span>Scheme</span><select value={f.scheme} onChange={(e) => setF({ ...f, scheme: e.target.value })}>{schemes.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
         <div className="grid two"><label className="field"><span>Customer name</span><input required value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></label><label className="field"><span>Phone</span><input value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} /></label></div>
-        <label className="field"><span>Monthly amount</span><input type="number" min="1" step="any" required value={f.monthly} onChange={(e) => setF({ ...f, monthly: e.target.value })} /></label>
-        <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Enrol</button></div>
+        <label className="field"><span>Monthly amount</span><input type="number" inputMode="decimal" min="1" step="any" required value={f.monthly} onChange={(e) => setF({ ...f, monthly: e.target.value })} /></label>
+        <div className="form-actions"><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Enrol</button></div>
       </form>
     </Modal>
   );
@@ -282,17 +294,17 @@ function PayForm({ account, currency, onClose, onSaved }: { account: any; curren
       <form className="stack" onSubmit={(e) => { e.preventDefault(); run(async () => {
         try { const r: any = await rpc('commerce', 'jw_scheme_pay', { p_account: account.id, p_amount: Number(amt), p_method: method }); toast.success(r.grams ? `${amount(Number(amt), currency)} taken, ${grams(r.grams)} added` : `${amount(Number(amt), currency)} taken`); onSaved(); onClose(); } catch (err: any) { toast.error(err.message); }
       }); }}>
-        <label className="field"><span>Amount</span><input type="number" min="1" step="any" required value={amt} onChange={(e) => setAmt(e.target.value)} /></label>
+        <label className="field"><span>Amount</span><input type="number" inputMode="decimal" min="1" step="any" required value={amt} onChange={(e) => setAmt(e.target.value)} /></label>
         <MethodSelect value={method} onChange={setMethod} />
         <p className="muted small">The money is held as a customer deposit until the scheme is redeemed.</p>
-        <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Take payment</button></div>
+        <div className="form-actions"><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Take payment</button></div>
       </form>
     </Modal>
   );
 }
 
 // ---------- Repairs and custom orders ----------
-const ORDER_STATUS: Record<string, [string, string]> = { received: ['', 'Taken in'], in_work: ['warning', 'Being made'], ready: ['success', 'Ready to collect'], delivered: ['', 'Delivered'], cancelled: ['danger', 'Cancelled'] };
+const ORDER_STATUS: Record<string, [string, string]> = { received: ['new', 'Taken in'], in_work: ['in_progress', 'Being made'], ready: ['done', 'Ready to collect'], delivered: ['delivered', 'Delivered'], cancelled: ['cancelled', 'Cancelled'] };
 
 function Orders({ data, onDone }: { data: any; onDone: () => void }) {
   const [add, setAdd] = useState<string | null>(null);
@@ -301,26 +313,33 @@ function Orders({ data, onDone }: { data: any; onDone: () => void }) {
   const { busy, run } = useSubmit();
   const move = (o: any, status: string, job?: string) => run(async () => {
     if (status === 'cancelled' && !(await confirmDialog(`Cancel order J-${o.number}${num(o.advance_paid) ? ` and refund the advance of ${amount(o.advance_paid, data.currency)}` : ''}?`))) return;
-    try { await rpc('commerce', 'jw_order_status', { p_order: o.id, p_status: status, p_karigar_job: job || null }); onDone(); } catch (err: any) { toast.error(err.message); }
+    try { await rpc('commerce', 'jw_order_status', { p_order: o.id, p_status: status, p_karigar_job: job || null }); toast.success(`Order J-${o.number}: ${ORDER_STATUS[status]?.[1] || status}`); onDone(); } catch (err: any) { toast.error(err.message); }
   });
+  const [find, setFind] = useState('');
+  const shown = useMemo(() => matching(data.orders, find, ['number', 'customer', 'phone', 'description']), [data.orders, find]);
   return (
     <div className="stack">
-      <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}><button onClick={() => setAdd('repair')}>Take in a repair</button><button className="primary" onClick={() => setAdd('custom')}>New custom order</button></div>
+      <div className="form-actions"><button onClick={() => setAdd('repair')}>Take in a repair</button><button className="primary" onClick={() => setAdd('custom')}>New custom order</button></div>
       {data.orders.length === 0 ? <div className="card"><EmptyState compact icon="money" title="No repairs or orders" line="Take in a repair or a made-to-order piece, collect an advance, follow it through the karigar and bill it on delivery." /></div> : (
-        <div className="card table-wrap"><table><thead><tr><th>No.</th><th>Customer</th><th>Work</th><th>Due</th><th style={{ textAlign: 'right' }}>Estimate</th><th style={{ textAlign: 'right' }}>Advance</th><th>Status</th><th /></tr></thead>
-          <tbody>{data.orders.map((o: any) => (
+        <>
+        <label>Find an order<input type="search" value={find} onChange={(e) => setFind(e.target.value)} placeholder="Number, customer, phone or work" /></label>
+        {shown.length === 0 ? <div className="card"><EmptyState compact icon="search" title="No order matches" line={`Nothing matches "${find}".`} action={{ label: 'Clear search', onClick: () => setFind('') }} /></div> : (
+        <div className="card table-wrap"><table><thead><tr><th>No.</th><th>Customer</th><th>Work</th><th>Due</th><th className="num">Estimate</th><th className="num">Advance</th><th>Status</th><th /></tr></thead>
+          <tbody>{shown.map((o: any) => (
             <tr key={o.id}><td>J-{o.number}<div className="muted small">{o.kind === 'repair' ? 'Repair' : 'Custom'}</div></td><td>{o.customer}<div className="muted small">{o.phone}</div></td>
               <td>{o.description}{o.received_grams && <div className="muted small">Customer&rsquo;s metal: {grams(o.received_grams)} {o.karat}</div>}{o.karigar_job_number && <div className="muted small">Karigar job K-{o.karigar_job_number}</div>}</td>
-              <td>{o.due_date ? formatDate(o.due_date) : '—'}</td><td style={{ textAlign: 'right' }}>{o.estimate != null ? amount(o.estimate, data.currency) : '—'}</td>
-              <td style={{ textAlign: 'right' }}>{amount(o.advance_paid, data.currency)}</td>
+              <td>{o.due_date ? formatDate(o.due_date) : '—'}</td><td className="num">{o.estimate != null ? amount(o.estimate, data.currency) : '—'}</td>
+              <td className="num">{amount(o.advance_paid, data.currency)}</td>
               <td><span className={`badge ${ORDER_STATUS[o.status][0]}`}>{ORDER_STATUS[o.status][1]}</span>{o.status === 'delivered' && o.charge != null && <div className="muted small">Billed {amount(o.charge, data.currency)}</div>}</td>
-              <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>{!['delivered', 'cancelled'].includes(o.status) && <>
+              <td className="num" style={{ whiteSpace: 'nowrap' }}>{!['delivered', 'cancelled'].includes(o.status) && <>
                 <button className="link" onClick={() => setAdv(o)}>Advance</button>{' '}
                 {o.status === 'received' && <><select aria-label="Send to karigar" value="" disabled={busy} onChange={(e) => move(o, 'in_work', e.target.value || undefined)} style={{ width: 'auto' }}><option value="">Start work…</option><option value="">No karigar job</option>{data.jobs.filter((j: any) => j.status === 'issued').map((j: any) => <option key={j.id} value={j.id}>Karigar job K-{j.number}</option>)}</select>{' '}</>}
                 {o.status === 'in_work' && <><button className="link" disabled={busy} onClick={() => move(o, 'ready')}>Mark ready</button>{' '}</>}
                 <button className="link" onClick={() => setDeliver(o)}>Deliver</button>{' '}
                 <button className="link" disabled={busy} onClick={() => move(o, 'cancelled')}>Cancel</button></>}</td></tr>
           ))}</tbody></table></div>
+        )}
+        </>
       )}
       {add && <OrderForm kind={add} onClose={() => setAdd(null)} onSaved={onDone} />}
       {adv && <AdvanceForm order={adv} currency={data.currency} onClose={() => setAdv(null)} onSaved={onDone} />}
@@ -343,12 +362,12 @@ function OrderForm({ kind, onClose, onSaved }: { kind: string; onClose: () => vo
         <div className="grid two">
           <label className="field"><span>Metal</span><select value={f.metal} onChange={set('metal')}><option value="gold">Gold</option><option value="silver">Silver</option><option value="platinum">Platinum</option></select></label>
           <label className="field"><span>Karat</span><input value={f.karat} onChange={set('karat')} /></label>
-          {kind === 'repair' && <label className="field"><span>Weight of the customer&rsquo;s piece (g)</span><input type="number" min="0" step="any" value={f.received_grams} onChange={set('received_grams')} /></label>}
-          <label className="field"><span>Estimate</span><input type="number" min="0" step="any" value={f.estimate} onChange={set('estimate')} /></label>
+          {kind === 'repair' && <label className="field"><span>Weight of the customer&rsquo;s piece (g)</span><input type="number" inputMode="decimal" min="0" step="any" value={f.received_grams} onChange={set('received_grams')} /></label>}
+          <label className="field"><span>Estimate</span><input type="number" inputMode="decimal" min="0" step="any" value={f.estimate} onChange={set('estimate')} /></label>
           <label className="field"><span>Promised by</span><input type="date" value={f.due_date} onChange={set('due_date')} /></label>
         </div>
         <label className="field"><span>Notes</span><textarea value={f.notes} onChange={set('notes')} /></label>
-        <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Save</button></div>
+        <div className="form-actions"><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Save</button></div>
       </form>
     </Modal>
   );
@@ -363,9 +382,9 @@ function AdvanceForm({ order, currency, onClose, onSaved }: { order: any; curren
       <form className="stack" onSubmit={(e) => { e.preventDefault(); run(async () => {
         try { await rpc('commerce', 'jw_order_advance', { p_order: order.id, p_amount: Number(amt), p_method: method }); toast.success(`${amount(Number(amt), currency)} advance taken`); onSaved(); onClose(); } catch (err: any) { toast.error(err.message); }
       }); }}>
-        <label className="field"><span>Amount</span><input type="number" min="1" step="any" required value={amt} onChange={(e) => setAmt(e.target.value)} /></label>
+        <label className="field"><span>Amount</span><input type="number" inputMode="decimal" min="1" step="any" required value={amt} onChange={(e) => setAmt(e.target.value)} /></label>
         <MethodSelect value={method} onChange={setMethod} />
-        <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Take advance</button></div>
+        <div className="form-actions"><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy}>Take advance</button></div>
       </form>
     </Modal>
   );
@@ -384,11 +403,11 @@ function DeliverForm({ order, data, onClose, onSaved }: { order: any; data: any;
           toast.success(`${r.invoice_number}: ${amount(r.amount, data.currency)}, advance used ${amount(r.advance_used, data.currency)}, collect ${amount(r.to_collect, data.currency)}`); onSaved(); onClose();
         } catch (err: any) { toast.error(err.message); }
       }); }}>
-        <label className="field"><span>{order.kind === 'repair' ? 'Repair charge' : 'Labour or design charge (optional)'}</span><input type="number" min="0" step="any" value={charge} onChange={(e) => setCharge(e.target.value)} /></label>
+        <label className="field"><span>{order.kind === 'repair' ? 'Repair charge' : 'Labour or design charge (optional)'}</span><input type="number" inputMode="decimal" min="0" step="any" value={charge} onChange={(e) => setCharge(e.target.value)} /></label>
         {order.kind === 'custom' && <div className="field"><span>Finished piece from stock (sold at today&rsquo;s rate)</span>{data.items.map((i: any) => <label key={i.id} style={{ display: 'flex', gap: 6 }}><input type="checkbox" checked={picked.includes(i.id)} onChange={() => setPicked(picked.includes(i.id) ? picked.filter((x) => x !== i.id) : [...picked, i.id])} />{i.tag}, {i.name}, {grams(i.net_weight)}</label>)}</div>}
         <MethodSelect value={method} onChange={setMethod} label="Balance paid by" />
         <p className="muted small">The advance of {amount(order.advance_paid, data.currency)} comes off the bill. Tax uses the codes on the Tax tab.</p>
-        <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy || (!charge && picked.length === 0)}>Deliver and bill</button></div>
+        <div className="form-actions"><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy || (!charge && picked.length === 0)}>Deliver and bill</button></div>
       </form>
     </Modal>
   );
@@ -411,7 +430,7 @@ function Tax({ data, onDone }: { data: any; onDone: () => void }) {
         {pick('stone_tax_rate_id', 'Stones', 'Stone and diamond value on a piece')}
         {pick('repair_tax_rate_id', 'Repairs', 'Repair charges')}
       </div>
-      <div style={{ display: 'flex', justifyContent: 'flex-end' }}><button className="primary" disabled={busy} onClick={() => run(async () => {
+      <div className="form-actions"><button className="primary" disabled={busy} onClick={() => run(async () => {
         try { await rpc('commerce', 'jw_tax_save', { p_data: f }); toast.success('Tax codes saved'); onDone(); } catch (err: any) { toast.error(err.message); }
       })}>Save</button></div>
     </div>
@@ -427,16 +446,16 @@ function RateFeed({ data, onDone }: { data: any; onDone: () => void }) {
   });
   return (
     <div className="stack">
-      <div className="card table-wrap"><table><thead><tr><th>Today</th><th style={{ textAlign: 'right' }}>Purity</th><th style={{ textAlign: 'right' }}>We sell at</th><th style={{ textAlign: 'right' }}>We buy at</th><th>From</th><th>Set</th></tr></thead>
-        <tbody>{data.rates.length === 0 ? <tr><td colSpan={6} className="muted">No rates for today yet.</td></tr> : data.rates.map((r: any) => <tr key={r.id}><td>{r.karat} {r.metal}</td><td style={{ textAlign: 'right' }}>{(num(r.purity) * 100).toFixed(1)}%</td><td style={{ textAlign: 'right' }}>{amount(r.sell_rate, data.currency)}</td><td style={{ textAlign: 'right' }}>{amount(r.buy_rate, data.currency)}</td><td>{({ manual: 'By hand', csv: 'File', feed: 'Rate feed' } as any)[r.source] || r.source}</td><td>{when(r.created_at)}</td></tr>)}</tbody></table></div>
+      <div className="card table-wrap"><table><thead><tr><th>Today</th><th className="num">Purity</th><th className="num">We sell at</th><th className="num">We buy at</th><th>From</th><th>Set</th></tr></thead>
+        <tbody>{data.rates.length === 0 ? <tr><td colSpan={6}><EmptyState compact icon="money" title="No rates for today yet" line="Upload a rates file, connect a feed, or enter them on the Sell and stock page." /></td></tr> : data.rates.map((r: any) => <tr key={r.id}><td>{r.karat} {r.metal}</td><td className="num">{(num(r.purity) * 100).toFixed(1)}%</td><td className="num">{amount(r.sell_rate, data.currency)}</td><td className="num">{amount(r.buy_rate, data.currency)}</td><td>{({ manual: 'By hand', csv: 'File', feed: 'Rate feed' } as any)[r.source] || r.source}</td><td>{when(r.created_at)}</td></tr>)}</tbody></table></div>
       {data.can_manage && (
         <div className="card stack">
           <p className="muted">When a feed or file gives the spot price of pure metal, your selling and buying rates are worked out from it with these margins.</p>
           <div className="grid two">
-            <label className="field"><span>Add to spot when selling (%)</span><input type="number" step="any" value={f.feed_sell_markup_pct} onChange={(e) => setF({ ...f, feed_sell_markup_pct: e.target.value })} /></label>
-            <label className="field"><span>Take off spot when buying (%)</span><input type="number" step="any" value={f.feed_buy_discount_pct} onChange={(e) => setF({ ...f, feed_buy_discount_pct: e.target.value })} /></label>
+            <label className="field"><span>Add to spot when selling (%)</span><input type="number" inputMode="decimal" step="any" value={f.feed_sell_markup_pct} onChange={(e) => setF({ ...f, feed_sell_markup_pct: e.target.value })} /></label>
+            <label className="field"><span>Take off spot when buying (%)</span><input type="number" inputMode="decimal" step="any" value={f.feed_buy_discount_pct} onChange={(e) => setF({ ...f, feed_buy_discount_pct: e.target.value })} /></label>
           </div>
-          <div style={{ display: 'flex', justifyContent: 'flex-end' }}><button disabled={busy} onClick={() => run(async () => {
+          <div className="form-actions"><button disabled={busy} onClick={() => run(async () => {
             try { await rpc('commerce', 'jw_tax_save', { p_data: { ...data.settings, ...f } }); toast.success('Margins saved'); onDone(); } catch (err: any) { toast.error(err.message); }
           })}>Save margins</button></div>
           <CsvPicker label="Upload today's rates (CSV)" columns="metal, karat, purity, and either rate (spot per gram of pure metal) or sell_rate and buy_rate" onRows={(r) => r.length && upload(r)} />
@@ -462,19 +481,19 @@ function Purity({ data, onDone }: { data: any; onDone: () => void }) {
         <form className="grid two" onSubmit={(e) => { e.preventDefault(); add([f]); }}>
           <label className="field"><span>Sample or customer reference</span><input value={f.sample_ref} onChange={(e) => setF({ ...f, sample_ref: e.target.value })} /></label>
           <label className="field"><span>Tester</span><input value={f.device} onChange={(e) => setF({ ...f, device: e.target.value })} placeholder="e.g. XRF machine" /></label>
-          <label className="field"><span>Gold %</span><input type="number" min="0" max="100" step="any" value={f.gold_pct} onChange={(e) => setF({ ...f, gold_pct: e.target.value })} /></label>
-          <label className="field"><span>Silver %</span><input type="number" min="0" max="100" step="any" value={f.silver_pct} onChange={(e) => setF({ ...f, silver_pct: e.target.value })} /></label>
-          <label className="field"><span>Copper %</span><input type="number" min="0" max="100" step="any" value={f.copper_pct} onChange={(e) => setF({ ...f, copper_pct: e.target.value })} /></label>
-          <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'flex-end' }}><button className="primary" disabled={busy}>Add</button></div>
+          <label className="field"><span>Gold %</span><input type="number" inputMode="decimal" min="0" max="100" step="any" value={f.gold_pct} onChange={(e) => setF({ ...f, gold_pct: e.target.value })} /></label>
+          <label className="field"><span>Silver %</span><input type="number" inputMode="decimal" min="0" max="100" step="any" value={f.silver_pct} onChange={(e) => setF({ ...f, silver_pct: e.target.value })} /></label>
+          <label className="field"><span>Copper %</span><input type="number" inputMode="decimal" min="0" max="100" step="any" value={f.copper_pct} onChange={(e) => setF({ ...f, copper_pct: e.target.value })} /></label>
+          <div className="form-actions"><button className="primary" disabled={busy}>Add</button></div>
         </form>
         <CsvPicker label="Or upload the tester's export (CSV)" columns="sample_ref, device, gold_pct, silver_pct, copper_pct, tested_at (other columns are kept)" onRows={(r) => r.length && add(r)} />
       </div>
       {data.tests.length > 0 && (
-        <div className="card table-wrap"><table><thead><tr><th>Tested</th><th>Reference</th><th>Tester</th><th style={{ textAlign: 'right' }}>Gold</th><th style={{ textAlign: 'right' }}>Silver</th><th style={{ textAlign: 'right' }}>Copper</th><th>From</th><th /></tr></thead>
+        <div className="card table-wrap"><table><thead><tr><th>Tested</th><th>Reference</th><th>Tester</th><th className="num">Gold</th><th className="num">Silver</th><th className="num">Copper</th><th>From</th><th /></tr></thead>
           <tbody>{data.tests.map((t: any) => (
-            <tr key={t.id}><td>{when(t.tested_at)}</td><td>{t.sample_ref || '—'}</td><td>{t.device || '—'}</td><td style={{ textAlign: 'right' }}>{t.gold_pct != null ? `${t.gold_pct}%` : '—'}</td><td style={{ textAlign: 'right' }}>{t.silver_pct != null ? `${t.silver_pct}%` : '—'}</td><td style={{ textAlign: 'right' }}>{t.copper_pct != null ? `${t.copper_pct}%` : '—'}</td>
+            <tr key={t.id}><td>{when(t.tested_at)}</td><td>{t.sample_ref || '—'}</td><td>{t.device || '—'}</td><td className="num">{t.gold_pct != null ? `${t.gold_pct}%` : '—'}</td><td className="num">{t.silver_pct != null ? `${t.silver_pct}%` : '—'}</td><td className="num">{t.copper_pct != null ? `${t.copper_pct}%` : '—'}</td>
               <td>{({ manual: 'By hand', csv: 'File', feed: 'Tester' } as any)[t.source]}</td>
-              <td style={{ textAlign: 'right' }}>{t.buyback_id ? <span className="muted">Used on a buy-back</span> : num(t.gold_pct) > 0 && <button className="link" onClick={() => setBuy(t)}>Buy this gold</button>}</td></tr>
+              <td className="num">{t.buyback_id ? <span className="muted">Used on a buy-back</span> : num(t.gold_pct) > 0 && <button className="link" onClick={() => setBuy(t)}>Buy this gold</button>}</td></tr>
           ))}</tbody></table></div>
       )}
       <FeedLinks feed="purity" canManage={data.can_manage} />
@@ -498,10 +517,10 @@ function BuyTested({ test, currency, onClose, onSaved }: { test: any; currency: 
         try { const r: any = await rpc('commerce', 'jw_buyback_tested', { p_test: test.id, p_customer_name: f.name, p_phone: f.phone, p_karat: f.karat, p_gross: Number(f.gross), p_method: method, p_confirm: true }); toast.success(`Bought for ${amount(r.value, currency)}`); onSaved(); onClose(); } catch (err: any) { toast.error(err.message); }
       }); }}>
         <div className="grid two"><label className="field"><span>Seller&rsquo;s name</span><input required value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></label><label className="field"><span>Phone</span><input value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} /></label>
-          <label className="field"><span>Weight (g)</span><input type="number" min="0" step="any" required value={f.gross} onChange={(e) => setF({ ...f, gross: e.target.value })} /></label><label className="field"><span>Keep in stock as</span><input value={f.karat} onChange={(e) => setF({ ...f, karat: e.target.value })} /></label></div>
+          <label className="field"><span>Weight (g)</span><input type="number" inputMode="decimal" min="0" step="any" required value={f.gross} onChange={(e) => setF({ ...f, gross: e.target.value })} /></label><label className="field"><span>Keep in stock as</span><input value={f.karat} onChange={(e) => setF({ ...f, karat: e.target.value })} /></label></div>
         <MethodSelect value={method} onChange={setMethod} label="Paid out by" />
         {quote && (quote.error ? <p className="muted">{quote.error}</p> : <p>Pure gold {grams(quote.fine_weight)} × {amount(quote.pure_rate, currency)}{num(quote.deduction_pct) ? ` less ${quote.deduction_pct}%` : ''} = <strong>{amount(quote.value, currency)}</strong></p>)}
-        <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy || !quote || quote.error}>Buy</button></div>
+        <div className="form-actions"><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={busy || !quote || quote.error}>Buy</button></div>
       </form>
     </Modal>
   );

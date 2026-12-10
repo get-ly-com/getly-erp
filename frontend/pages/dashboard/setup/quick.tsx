@@ -7,6 +7,9 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import ErrorNotice from '@/components/ErrorNotice';
+import EmptyState from '@/components/EmptyState';
+import Skeleton from '@/components/Skeleton';
+import { toast } from '@/components/Toast';
 import { api, rememberCompany } from '@/lib/api';
 import { saveProfile, setFocusModules } from '@/lib/companyProfile';
 import { rpc } from '@/lib/db';
@@ -19,6 +22,7 @@ const SIZES: [string, string][] = [['1', 'Just me'], ['2-10', '2 to 10 people'],
 // Every company gets the money basics; the pack adds what its industry needs
 const BASE = ['finance', 'accounting'];
 const MAX_MODULES = 8;
+const LINK_CARD = { display: 'block' } as const;
 
 // Pure: the short module list for this company, in sidebar order
 function pickModules(packModules: string[], size: string): string[] {
@@ -59,8 +63,9 @@ export default function QuickStart() {
         if (me?.tenant?.id && router.query.new !== '1') { setTenant(me.tenant.id); setName(me.tenant.name || ''); rememberCompany(me.tenant.id); }
       }).catch(() => undefined).finally(() => setReady(true));
     });
-    industryCatalog().then(setCatalog).catch((e) => setError(e.message));
+    loadCatalog();
   }, [router.isReady]);
+  const loadCatalog = () => industryCatalog().then(setCatalog).catch((e) => setError(e.message));
 
   const loadOverview = async () => {
     const d = await rpc<Overview>('accounting', 'setup_overview');
@@ -72,6 +77,12 @@ export default function QuickStart() {
     return d;
   };
   useEffect(() => { if (tenant) loadOverview().catch((e) => setError(e.message)); }, [tenant]);
+  // Try again re-fetches whatever has not loaded yet; for a failed save the person just presses the button again
+  const retry = () => {
+    setError('');
+    if (!catalog) loadCatalog();
+    if (tenant && !overview) loadOverview().catch((e) => setError(e.message));
+  };
 
   const countries = useMemo(() => {
     const q = cSearch.trim().toLowerCase();
@@ -90,17 +101,19 @@ export default function QuickStart() {
       const company = await api.post('/api/tenants', { name: name.trim() });
       rememberCompany(company.id);
       setTenant(company.id);
+      toast.success(`${name.trim()} created`);
     } catch (err: any) { setError(err.message || 'Could not create the company'); }
     setBusy(false);
   };
 
   const install = async () => {
     setBusy(true); setError(''); setLog([]); setStep(3);
+    let failed = 0;
     const say = (text: string) => setLog((l) => [...l, { text }]);
     const mark = (ok: boolean, text?: string) => setLog((l) => l.map((x, i) => (i === l.length - 1 ? { ...x, ok, bad: !ok, text: text || x.text } : x)));
     const step = async <T,>(text: string, fn: () => Promise<T>): Promise<T | null> => {
       say(text);
-      try { const r = await fn(); mark(true); return r; } catch (err: any) { mark(false, `${text}: ${err.message || 'failed'}`); return null; }
+      try { const r = await fn(); mark(true); return r; } catch (err: any) { failed += 1; mark(false, `${text}: ${err.message || 'failed'}`); return null; }
     };
     const pack = catalog?.industries.find((i) => i.code === industry);
     const modules = pickModules(pack?.modules || [], size);
@@ -120,17 +133,20 @@ export default function QuickStart() {
     const cur = typeof res?.base_currency === 'string' ? res.base_currency.replace(/^(set to|kept) /, '') : undefined;
     setSummary({ modules, agents: agents?.on || [], currency: cur });
     setBusy(false);
+    if (failed) toast.info('Set up with some gaps', { detail: `${failed} ${failed === 1 ? 'step' : 'steps'} did not finish. You can redo them from Setup.` });
+    else toast.success('Your company is set up');
   };
 
   const sample = async () => {
     setBusy(true); setError('');
     try {
       await rpc('accounting', 'load_sample_data');
+      toast.success('Sample data loaded');
       window.location.assign('/dashboard/finance');
     } catch (err: any) { setError(err.message || 'Could not load sample data'); setBusy(false); }
   };
 
-  if (!ready) return <main className="stack" style={{ maxWidth: 720, margin: '48px auto', padding: 16 }} aria-busy="true"><p className="muted">Loading…</p></main>;
+  if (!ready) return <main className="stack" style={{ maxWidth: 720, margin: '48px auto', padding: 16 }} aria-busy="true"><div role="status" aria-label="Loading quick start" className="stack"><Skeleton height={20} width="40%" /><Skeleton height={120} /></div></main>;
 
   const label = (key: string) => ALL_PRODUCTS.find((p) => p.key === key)?.name || key;
   const progress = tenant ? step + 1 : 0;
@@ -143,7 +159,7 @@ export default function QuickStart() {
         {tenant && step < 3 && <p className="muted">Three questions. We set up taxes, currency, accounts and the right modules for you. You can change any of it later.</p>}
       </div>
 
-      {error && <ErrorNotice message={error} />}
+      {error && <ErrorNotice message={error} onRetry={retry} />}
 
       {!tenant && (
         <form className="card stack" onSubmit={createCompany}>
@@ -163,8 +179,9 @@ export default function QuickStart() {
                   <td>{c.name}</td><td className="muted">{c.currency || ''}</td>
                 </tr>
               ))}
-              {!overview && <tr><td className="muted">Loading countries…</td></tr>}
             </tbody></table>
+            {!overview && <div role="status" aria-label="Loading countries" className="stack"><Skeleton height={18} /><Skeleton height={18} /><Skeleton height={18} /></div>}
+            {overview && countries.length === 0 && <EmptyState compact icon="search" title="No countries match" line={`Nothing matches “${cSearch}”.`} action={{ label: 'Clear search', onClick: () => setCSearch('') }} />}
           </div>
           <div className="actions"><button type="button" disabled={!country} onClick={() => setStep(1)}>Next</button></div>
         </div>
@@ -177,11 +194,12 @@ export default function QuickStart() {
             {industries.map((i) => (
               <button key={i.code} type="button" className="card" aria-pressed={i.code === industry} onClick={() => setIndustry(i.code)}
                 style={{ textAlign: 'left', outline: i.code === industry ? '2px solid var(--accent)' : undefined, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', justifyContent: 'flex-start', gap: 4, height: 'auto', minHeight: 0, whiteSpace: 'normal', lineHeight: 1.35 }}>
-                <strong>{i.name}</strong><span className="muted" style={{ fontSize: 13 }}>{i.summary}</span>
+                <strong>{i.name}</strong><span className="muted small">{i.summary}</span>
               </button>
             ))}
-            {!catalog && <p className="muted">Loading industries…</p>}
+            {!catalog && <div role="status" aria-label="Loading industries" className="stack"><Skeleton height={60} /><Skeleton height={60} /></div>}
           </div>
+          {catalog && industries.length === 0 && <EmptyState compact icon="search" title="No industries match" line={`Nothing matches “${iSearch}”. Try a broader word, or skip this step.`} action={{ label: 'Clear search', onClick: () => setISearch('') }} />}
           <div className="actions">
             <button type="button" className="ghost" onClick={() => setStep(0)}>Back</button>
             <button type="button" onClick={() => setStep(2)}>{industry ? 'Next' : 'Skip'}</button>
@@ -215,18 +233,18 @@ export default function QuickStart() {
             <>
               <div className="card">
                 <p><strong>Your modules:</strong> {summary.modules.map(label).join(', ')}. The rest are under “More modules” in the sidebar.</p>
-                {summary.agents.length > 0 && <p><strong>AI agents on:</strong> {summary.agents.length} (they only suggest; you approve everything).</p>}
+                {summary.agents.length > 0 && <p><strong>AI agents on:</strong> {summary.agents.length.toLocaleString()} (they only suggest; you approve everything).</p>}
                 {summary.currency && <p><strong>Base currency:</strong> {summary.currency}</p>}
               </div>
               <h2>Get your data in</h2>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12 }}>
-                <Link href="/dashboard/setup/import" className="card" style={{ display: 'block' }}>
+                <Link href="/dashboard/setup/import" className="card" style={LINK_CARD}>
                   <strong>Import my data</strong><p className="muted">Customers, suppliers, items and opening balances from a spreadsheet, QuickBooks, Xero and more.</p>
                 </Link>
                 <button type="button" className="card" style={{ textAlign: 'left' }} disabled={busy} onClick={sample}>
                   <strong>{busy ? 'Loading…' : 'Try it with sample data'}</strong><p className="muted">A few sample customers, invoices and expenses. Remove them in one click from Setup.</p>
                 </button>
-                <Link href="/dashboard/finance" className="card" style={{ display: 'block' }}>
+                <Link href="/dashboard/finance" className="card" style={LINK_CARD}>
                   <strong>Start empty</strong><p className="muted">Go straight to your Finance cockpit.</p>
                 </Link>
               </div>
@@ -235,7 +253,7 @@ export default function QuickStart() {
         </div>
       )}
 
-      {!summary && <p className="muted" style={{ fontSize: 13 }}>Need more control? Use the <Link href="/onboarding">full Setup Assistant</Link>.</p>}
+      {!summary && <p className="muted small">Need more control? Use the <Link href="/onboarding">full Setup Assistant</Link>.</p>}
     </main>
   );
 }

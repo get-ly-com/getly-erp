@@ -14,6 +14,8 @@ import { CHANNEL_LABELS, OUTBOX_STATUS, delayLabel, pushMessages } from '@/lib/m
 import useSubmit from '@/lib/useSubmit';
 import c from '@/styles/core.module.css';
 import { confirmDialog } from '@/components/ConfirmDialog';
+import EmptyState from '@/components/EmptyState';
+import { FilterPills } from '@/components/AccountingKit';
 
 export default function MessagesPage() {
   return <AppShell><Messages /></AppShell>;
@@ -45,6 +47,11 @@ const MODULE_LABELS: Record<string, string> = {
 };
 const moduleLabel = (key: string) => MODULE_LABELS[key] || (key ? key.charAt(0).toUpperCase() + key.slice(1).replace(/[_-]/g, ' ') : 'Other');
 const STATUS_BADGE: Record<string, string> = { sent: 'paid', delivered: 'paid', queued: 'pending', sending: 'pending', failed: 'overdue', skipped: 'void' };
+const NO_MARGIN = { margin: 0 } as const;
+const TIGHT = { gap: 4 } as const;
+const SUB_LINE = { margin: '4px 0 0' } as const;
+type RecentFilter = 'all' | 'sent' | 'waiting' | 'failed';
+const RECENT_GROUP: Record<string, RecentFilter> = { sent: 'sent', delivered: 'sent', queued: 'waiting', sending: 'waiting', failed: 'failed', skipped: 'failed' };
 const MAX_DELAY = 525600; // one year in minutes
 const when = (value?: string | null) =>
   value ? new Date(value).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '-';
@@ -130,6 +137,21 @@ function Messages() {
     });
     return out;
   }, [events]);
+  const [find, setFind] = useState('');
+  const [recentFilter, setRecentFilter] = useState<RecentFilter>('all');
+  const shownGroups = useMemo(() => {
+    const q = find.trim().toLowerCase();
+    if (!q) return groups;
+    return groups.map((g) => ({ ...g, events: moduleLabel(g.module).toLowerCase().includes(q) ? g.events
+      : g.events.filter((e) => `${e.label} ${e.hint} ${(data?.rules || []).filter((r) => r.event_key === e.key).map((r) => r.name).join(' ')}`.toLowerCase().includes(q)) }))
+      .filter((g) => g.events.length > 0);
+  }, [groups, find, data]);
+  const recentCounts = useMemo(() => {
+    const out: Record<RecentFilter, number> = { all: 0, sent: 0, waiting: 0, failed: 0 };
+    (data?.recent || []).forEach((m) => { out.all += 1; const k = RECENT_GROUP[m.status]; if (k) out[k] += 1; });
+    return out;
+  }, [data]);
+  const shownRecent = useMemo(() => (data?.recent || []).filter((m) => recentFilter === 'all' || RECENT_GROUP[m.status] === recentFilter), [data, recentFilter]);
 
   const toggle = (rule: Rule) => run(async () => {
     try {
@@ -189,25 +211,25 @@ function Messages() {
       {head}
 
       <section className="card stack" aria-labelledby="msg-conn">
-        <h3 id="msg-conn" style={{ margin: 0 }}>How messages go out</h3>
+        <h3 id="msg-conn" style={NO_MARGIN}>How messages go out</h3>
         <div className={c.grid} style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))' }}>
-          <div className="stack" style={{ gap: 4 }}>
+          <div className="stack" style={TIGHT}>
             <strong>SMS (Twilio)</strong>
             <div>{connLine(sms)}</div>
             <Link href="/dashboard/marketing/sms" className="small">{sms ? 'Twilio settings' : 'Connect Twilio'}</Link>
           </div>
-          <div className="stack" style={{ gap: 4 }}>
+          <div className="stack" style={TIGHT}>
             <strong>WhatsApp{whatsapp?.provider ? ` (${whatsapp.provider === 'waboom' ? 'Waboom' : 'Meta'})` : ''}</strong>
             <div>{connLine(whatsapp)}</div>
             <Link href="/dashboard/marketing/whatsapp/settings" className="small">{whatsapp ? 'WhatsApp settings' : 'Connect WhatsApp'}</Link>
           </div>
-          <div className="stack" style={{ gap: 4 }}>
+          <div className="stack" style={TIGHT}>
             <strong>Email</strong>
             <div className="muted small">Uses the company’s email sending.</div>
             <Link href="/dashboard/setup/email-sending" className="small">Email sending settings</Link>
           </div>
         </div>
-        <p className="muted small" style={{ margin: 0 }}>
+        <p className="muted small" style={NO_MARGIN}>
           {anyTest ? 'Test mode simulates sends: messages show below marked “test” but nobody gets them. ' : ''}
           Texts and WhatsApp messages are paid to your own provider. Customers who opted out of texts are skipped.
         </p>
@@ -224,8 +246,8 @@ function Messages() {
       {visibleRules.length === 0 && canEdit && starters.length > 0 && (
         <section className="card stack" aria-labelledby="msg-start">
           <div>
-            <h3 id="msg-start" style={{ margin: 0 }}>Starter messages</h3>
-            <p className="muted small" style={{ margin: '4px 0 0' }}>Pick one to open it ready to go. You can change the words before you save.</p>
+            <h3 id="msg-start" style={NO_MARGIN}>Starter messages</h3>
+            <p className="muted small" style={SUB_LINE}>Pick one to open it ready to go. You can change the words before you save.</p>
           </div>
           <div className={c.actions}>
             {starters.map(({ s, e }) => (
@@ -235,9 +257,13 @@ function Messages() {
         </section>
       )}
 
-      {groups.map((g) => (
+      <label className="muted small">Find a message or event<input type="search" value={find} onChange={(e) => setFind(e.target.value)} placeholder="e.g. invoice, booking, order shipped" /></label>
+      {shownGroups.length === 0 && (
+        <div className="card"><EmptyState compact icon="search" title={find ? 'Nothing matches' : 'No events to message on yet'} line={find ? `No event or message matches “${find}”.` : 'Events appear here as modules are switched on.'} action={find ? { label: 'Clear search', onClick: () => setFind('') } : undefined} /></div>
+      )}
+      {shownGroups.map((g) => (
         <section className="card stack" key={g.module} aria-labelledby={`msg-${g.module}`}>
-          <h3 id={`msg-${g.module}`} style={{ margin: 0 }}>{moduleLabel(g.module)}</h3>
+          <h3 id={`msg-${g.module}`} style={NO_MARGIN}>{moduleLabel(g.module)}</h3>
           {g.events.map((e) => {
             const rules = visibleRules.filter((r) => r.event_key === e.key);
             return (
@@ -263,7 +289,7 @@ function Messages() {
                             </td>
                             <td><span className={c.chips}>{r.channels.map((ch) => <span key={ch} className="chip">{CHANNEL_LABELS[ch] || ch}</span>)}</span></td>
                             <td className="small">{delayLabel(r.delay_minutes)}</td>
-                            <td className="num">{r.sent_30d || 0} sent{r.failed_30d ? <span className="error small"> · {r.failed_30d} didn’t send</span> : ''}</td>
+                            <td className="num">{(r.sent_30d || 0).toLocaleString()} sent{r.failed_30d ? <span className="error small"> · {r.failed_30d.toLocaleString()} didn’t send</span> : ''}</td>
                             <td>
                               <label className="check" style={{ marginTop: 0, whiteSpace: 'nowrap' }}>
                                 <input type="checkbox" checked={r.active} disabled={!canEdit || busy} onChange={() => toggle(r)} aria-label={`${r.name} turned on`} />
@@ -291,13 +317,19 @@ function Messages() {
 
       <section className="card">
         <h3 style={{ marginTop: 0 }}>Recent messages</h3>
-        {data.recent.length === 0 ? <p className="muted" style={{ margin: 0 }}>Nothing has been sent yet.</p> : (
+        {data.recent.length === 0 ? <EmptyState compact icon="chat" title="Nothing has been sent yet" line="Messages show here as soon as a rule above sends one." /> : (
+          <div className="stack">
+          <FilterPills<RecentFilter> label="Show recent messages" value={recentFilter} onChange={setRecentFilter} options={[
+            { id: 'all', label: 'All', count: recentCounts.all }, { id: 'sent', label: 'Sent', count: recentCounts.sent },
+            { id: 'waiting', label: 'Waiting', count: recentCounts.waiting }, { id: 'failed', label: 'Didn’t send', count: recentCounts.failed }
+          ]} />
+          {shownRecent.length === 0 ? <EmptyState compact tone={recentFilter === 'failed' ? 'done' : 'plain'} icon="inbox" title={recentFilter === 'failed' ? 'Every message went out' : 'None in this group'} action={{ label: 'Show all', onClick: () => setRecentFilter('all') }} /> : (
           <div className="table-wrap">
             <table>
               <caption className="sr-only">Recent messages</caption>
               <thead><tr><th scope="col">When</th><th scope="col">What happened</th><th scope="col">By</th><th scope="col">To</th><th scope="col">Message</th><th scope="col">Status</th></tr></thead>
               <tbody>
-                {data.recent.map((m) => {
+                {shownRecent.map((m) => {
                   const later = m.status === 'queued' && m.next_attempt_at && new Date(m.next_attempt_at).getTime() > Date.now();
                   return (
                     <tr key={m.id}>
@@ -317,6 +349,8 @@ function Messages() {
                 })}
               </tbody>
             </table>
+          </div>
+          )}
           </div>
         )}
       </section>
@@ -426,7 +460,7 @@ function RuleEditor({ rule, events, templates, onClose, onSaved }: {
           <label>Name<input required maxLength={120} value={form.name} onChange={(e) => set({ name: e.target.value })} placeholder="Only your team sees this" /></label>
         </div>
         {event && (
-          <p className="muted small" style={{ margin: 0 }}>
+          <p className="muted small" style={NO_MARGIN}>
             {event.hint ? `${event.hint} ` : ''}
             {staff ? 'Staff messages go to the person concerned, such as the person assigned, or to owners and admins when there is nobody else.' : 'Goes to the customer, using the number or email on their record.'}
           </p>
@@ -449,7 +483,7 @@ function RuleEditor({ rule, events, templates, onClose, onSaved }: {
 
         <div className="form-grid">
           <label>Wait before sending
-            <input type="number" min="0" step="1" value={amount} onChange={(e) => setAmount(e.target.value)} />
+            <input type="number" inputMode="numeric" min="0" step="1" value={amount} onChange={(e) => setAmount(e.target.value)} />
           </label>
           <label>&nbsp;
             <select value={unit} onChange={(e) => setUnit(e.target.value as keyof typeof per)} aria-label="Wait unit">
@@ -459,7 +493,7 @@ function RuleEditor({ rule, events, templates, onClose, onSaved }: {
             </select>
           </label>
         </div>
-        <p className="muted small" style={{ margin: 0 }}>{minutes > 0 ? delayLabel(minutes) : 'Sends right away'}. Up to one year.</p>
+        <p className="muted small" style={NO_MARGIN}>{minutes > 0 ? delayLabel(minutes) : 'Sends right away'}. Up to one year.</p>
 
         {placeholderChips}
 
@@ -485,7 +519,7 @@ function RuleEditor({ rule, events, templates, onClose, onSaved }: {
           templates.length === 0 ? (
             <div className="card" role="note">
               <strong>No approved WhatsApp templates yet</strong>
-              <p className="muted small" style={{ margin: '4px 0 0' }}>
+              <p className="muted small" style={SUB_LINE}>
                 WhatsApp only lets businesses start a chat with an approved template. <Link href="/dashboard/marketing/whatsapp/templates">Add a template</Link>, then come back and pick it here.
               </p>
             </div>
@@ -549,7 +583,7 @@ function TestForm({ rule, onClose, onDone }: { rule: Rule; onClose: () => void; 
   return (
     <Modal title={`Test ${rule.name}`} onClose={onClose}>
       <form onSubmit={submit} className="stack">
-        <p className="muted small" style={{ margin: 0 }}>Sends this message now with sample details. In test mode it is simulated and nobody gets it.</p>
+        <p className="muted small" style={NO_MARGIN}>Sends this message now with sample details. In test mode it is simulated and nobody gets it.</p>
         {wantsPhone && <label>Mobile number<input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+1 415 555 0100" /></label>}
         {wantsEmail && <label>Email<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" /></label>}
         {!wantsPhone && !wantsEmail && (

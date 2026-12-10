@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { FormEvent, useEffect, useState } from 'react';
+import { CSSProperties, FormEvent, useEffect, useState } from 'react';
 import ErrorNotice from '@/components/ErrorNotice';
 import AppShell, { useAccount } from '@/components/AppShell';
 import EmptyState from '@/components/EmptyState';
@@ -12,6 +12,8 @@ import {
 } from '@/components/SubscriptionForms';
 import SubscriptionsNav from '@/components/SubscriptionsNav';
 import { toast } from '@/components/Toast';
+import { confirmDialog } from '@/components/ConfirmDialog';
+import { useSort, SortTh } from '@/components/AccountingKit';
 import { formatDate, money, queryId, today } from '@/lib/api';
 import { rpc } from '@/lib/db';
 import useSubmit from '@/lib/useSubmit';
@@ -41,6 +43,9 @@ const EVENTS: Record<string, [string, string]> = {
   coupon_applied: ['Coupon added', 'good'],
   coupon_removed: ['Coupon removed', 'warn']
 };
+
+const SECTION_STYLE: CSSProperties = { display: 'grid', gap: 12 };
+const TITLE_STYLE: CSSProperties = { margin: 0, fontSize: 'var(--text-md)' };
 
 const ACTOR: Record<string, string> = { team: 'by your team', customer: 'by the customer', billing: 'automatically' };
 
@@ -90,13 +95,15 @@ function SubscriptionApp() {
     load();
   }, [subId]);
 
+  const invoiceSort = useSort<any>(detail?.invoices || [], (row, key) => (key === 'amount' || key === 'balance' ? Number(row[key] || 0) : row[key]));
+
   if (!detail) {
     return (
       <div className="stack">
         <SubscriptionsNav />
         {error ? (
           <><ErrorNotice title="Could not open this subscription" message={error} onRetry={load} /><Link href="/dashboard/subscriptions/list">Back to subscriptions</Link></>
-        ) : <SkeletonStats count={4} />}
+        ) : <div role="status" aria-label="Loading subscription"><SkeletonStats count={4} /></div>}
       </div>
     );
   }
@@ -115,7 +122,11 @@ function SubscriptionApp() {
   const discount = coupon?.active;
   const mrrAfter = Number(coupon?.mrr_after_discount ?? sub.mrr);
 
-  const removeCoupon = () => run(async () => {
+  const removeCoupon = async () => {
+    if (!(await confirmDialog(`Remove the coupon from ${sub.customer_name}'s subscription? Bills go back to the full price from the next one.`, { confirmLabel: 'Remove coupon' }))) return;
+    removeCouponNow();
+  };
+  const removeCouponNow = () => run(async () => {
     try {
       await rpc('billing', 'remove_coupon', { p_sub: sub.id });
       toast.success('Coupon removed', { detail: 'Bills go back to the full price from the next one.' });
@@ -229,9 +240,9 @@ function SubscriptionApp() {
 
       <div className={s.grid2}>
         <div className="stack">
-          <section className="card" aria-labelledby="plans-title" style={{ display: 'grid', gap: 12 }}>
+          <section className="card" aria-labelledby="plans-title" style={SECTION_STYLE}>
             <div className={s.panelHead}>
-              <h2 id="plans-title" style={{ margin: 0, fontSize: 'var(--text-md)' }}>Plans</h2>
+              <h2 id="plans-title" style={TITLE_STYLE}>Plans</h2>
               {canEdit && running && !sub.cancel_at_period_end && <button type="button" className="small ghost" onClick={() => setOpen('change')}>Change</button>}
             </div>
             <div className="table-wrap">
@@ -267,9 +278,9 @@ function SubscriptionApp() {
           </section>
 
           {addons.length > 0 && (
-            <section className="card" aria-labelledby="usage-title" style={{ display: 'grid', gap: 12 }}>
+            <section className="card" aria-labelledby="usage-title" style={SECTION_STYLE}>
               <div className={s.panelHead}>
-                <h2 id="usage-title" style={{ margin: 0, fontSize: 'var(--text-md)' }}>Usage</h2>
+                <h2 id="usage-title" style={TITLE_STYLE}>Usage</h2>
                 {canEdit && !ended && <button type="button" className="small" onClick={() => setOpen('usage')}><Icon name="plus" size={14} /> Record usage</button>}
               </div>
               <div className={s.planFacts}>
@@ -299,8 +310,8 @@ function SubscriptionApp() {
             </section>
           )}
 
-          <section className="card" aria-labelledby="invoices-title" style={{ display: 'grid', gap: 12 }}>
-            <h2 id="invoices-title" style={{ margin: 0, fontSize: 'var(--text-md)' }}>Invoices</h2>
+          <section className="card" aria-labelledby="invoices-title" style={SECTION_STYLE}>
+            <h2 id="invoices-title" style={TITLE_STYLE}>Invoices</h2>
             {invoices.length === 0 ? (
               <EmptyState compact icon="invoice" title="No invoices yet"
                 line={isDue ? 'This subscription is due. Use Bill due on the Subscriptions page to create its invoice.' : `The first one is created on ${formatDate(sub.next_billing_date)}.`}
@@ -308,9 +319,9 @@ function SubscriptionApp() {
             ) : (
               <div className="table-wrap">
                 <table className={s.collapse}>
-                  <thead><tr><th>Invoice</th><th className={s.lo}>Period</th><th>Status</th><th className="num">Amount</th><th className="num">Owed</th><th /></tr></thead>
+                  <thead><tr><SortTh sortKey="invoice_date" sort={invoiceSort.sort} onSort={invoiceSort.toggle}>Invoice</SortTh><SortTh className={s.lo} sortKey="period_start" sort={invoiceSort.sort} onSort={invoiceSort.toggle}>Period</SortTh><SortTh sortKey="status" sort={invoiceSort.sort} onSort={invoiceSort.toggle}>Status</SortTh><SortTh numeric sortKey="amount" sort={invoiceSort.sort} onSort={invoiceSort.toggle}>Amount</SortTh><SortTh numeric sortKey="balance" sort={invoiceSort.sort} onSort={invoiceSort.toggle}>Owed</SortTh><th><span className="sr-only">Actions</span></th></tr></thead>
                   <tbody>
-                    {invoices.map((row) => (
+                    {invoiceSort.sorted.map((row) => (
                       <tr key={row.id}>
                         <td>{row.invoice_number}<div className={s.sub}>{formatDate(row.invoice_date)}{row.kind === 'proration' ? ' · plan change' : ''}</div></td>
                         <td className={`wrap ${s.lo}`}>{row.period_start ? `${formatDate(row.period_start)} → ${formatDate(row.period_end)}` : '—'}</td>
@@ -328,8 +339,8 @@ function SubscriptionApp() {
         </div>
 
         <div className="stack">
-          <section className="card" aria-labelledby="history-title" style={{ display: 'grid', gap: 12 }}>
-            <h2 id="history-title" style={{ margin: 0, fontSize: 'var(--text-md)' }}>History</h2>
+          <section className="card" aria-labelledby="history-title" style={SECTION_STYLE}>
+            <h2 id="history-title" style={TITLE_STYLE}>History</h2>
             <ol className={s.timeline}>
               {events.map((event) => {
                 const [label, tone] = EVENTS[event.kind] || [humanize(event.kind), ''];
@@ -354,7 +365,7 @@ function SubscriptionApp() {
 
           {sub.notes && (
             <section className="card" aria-labelledby="notes-title" style={{ display: 'grid', gap: 8 }}>
-              <h2 id="notes-title" style={{ margin: 0, fontSize: 'var(--text-md)' }}>Notes</h2>
+              <h2 id="notes-title" style={TITLE_STYLE}>Notes</h2>
               <p style={{ margin: 0, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{sub.notes}</p>
             </section>
           )}

@@ -7,7 +7,10 @@ import ShopNav from '@/components/ShopNav';
 import Stat from '@/components/ui/Stat';
 import { SkeletonTable } from '@/components/Skeleton';
 import { toast } from '@/components/Toast';
+import { SortTh, useSort } from '@/components/AccountingKit';
 import { rpc } from '@/lib/db';
+import { formatDate } from '@/lib/api';
+import { count } from '@/lib/format';
 import { publicShopUrl as shopUrl } from '@/lib/shopUrl';
 import useSubmit from '@/lib/useSubmit';
 import { confirmDialog } from '@/components/ConfirmDialog';
@@ -58,7 +61,7 @@ function SeoApp() {
     </div>
   );
   if (error) return <div className="stack"><ShopNav />{head}<ErrorNotice title="SEO didn’t load" message={error} onRetry={load} /></div>;
-  if (!data) return <div className="stack"><ShopNav />{head}<SkeletonTable rows={5} columns={3} /></div>;
+  if (!data) return <div className="stack"><ShopNav />{head}<div role="status" aria-label="Loading SEO"><SkeletonTable rows={5} columns={3} /></div></div>;
 
   const graded = data.products.map((p) => grade(p.seo_title || '', p.seo_description || ''));
   const avg = graded.length ? Math.round(graded.reduce((s, g) => s + g.score, 0) / graded.length) : 0;
@@ -71,9 +74,9 @@ function SeoApp() {
       {head}
       <div className="stats">
         <Stat label="Search score" value={graded.length ? `${avg}/100` : '-'} tone={avg >= 75 ? 'good' : avg ? 'warn' : undefined} note="Average over your online products" />
-        <Stat label="Need work" value={graded.filter((g) => g.score < 75).length} note="Products with a missing or badly sized title or description" />
-        <Stat label="Keywords tracked" value={data.keywords.length} />
-        <Stat label="On Google’s first page" value={tracked.length ? top10 : '-'} note="Keywords last seen at 1 to 10" />
+        <Stat label="Need work" value={count(graded.filter((g) => g.score < 75).length)} note="Products with a missing or badly sized title or description" />
+        <Stat label="Keywords tracked" value={count(data.keywords.length)} />
+        <Stat label="On Google’s first page" value={tracked.length ? count(top10) : '-'} note="Keywords last seen at 1 to 10" />
       </div>
       <div className="tabs" role="tablist" aria-label="SEO">
         {TABS.map(([key, label]) => <button key={key} type="button" role="tab" aria-selected={tab === key} className={tab === key ? 'active' : ''} onClick={() => setTab(key)}>{label}</button>)}
@@ -88,10 +91,10 @@ function SeoApp() {
 
 function Preview({ url, title, desc }: { url: string; title: string; desc: string }) {
   return (
-    <div style={{ fontFamily: 'Arial, sans-serif', maxWidth: 600, padding: 12, border: '1px solid var(--border)', borderRadius: 10, background: 'var(--surface, #fff)' }} aria-label="Google preview">
+    <div style={{ fontFamily: 'Arial, sans-serif', maxWidth: 600, padding: 12, border: '1px solid var(--border)', borderRadius: 10, background: 'var(--surface)' }} aria-label="Google preview">
       <div style={{ fontSize: 12, color: 'var(--muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{url}</div>
-      <div style={{ fontSize: 19, color: '#1a0dab', lineHeight: 1.3, margin: '2px 0' }}>{title.length > 60 ? `${title.slice(0, 58)}...` : title}</div>
-      <div style={{ fontSize: 13.5, color: 'var(--text)', lineHeight: 1.5 }}>{desc.length > 160 ? `${desc.slice(0, 157)}...` : desc || 'Google will pick text from the page.'}</div>
+      <div style={{ fontSize: 19, color: 'var(--accent)', lineHeight: 1.3, margin: '2px 0' }}>{title.length > 60 ? `${title.slice(0, 58)}…` : title}</div>
+      <div style={{ fontSize: 13.5, color: 'var(--text)', lineHeight: 1.5 }}>{desc.length > 160 ? `${desc.slice(0, 157)}…` : desc || 'Google will pick text from the page.'}</div>
     </div>
   );
 }
@@ -100,9 +103,13 @@ function Products({ data, canEdit, onSaved }: { data: Data; canEdit: boolean; on
   const [openId, setOpenId] = useState('');
   const [form, setForm] = useState({ title: '', desc: '' });
   const [only, setOnly] = useState(true);
+  const [find, setFind] = useState('');
   const { busy, run } = useSubmit();
   const base = data.shop.slug ? shopUrl(data.shop.slug) : '';
-  const list = data.products.filter((p) => !only || grade(p.seo_title || '', p.seo_description || '').score < 75);
+  const term = find.trim().toLowerCase();
+  const list = data.products
+    .filter((p) => !only || grade(p.seo_title || '', p.seo_description || '').score < 75)
+    .filter((p) => !term || [p.name, p.seo_title, p.seo_description].some((v) => String(v || '').toLowerCase().includes(term)));
   if (!data.products.length) return <EmptyState icon="item" title="No products on the shop yet" line="Put products online in Shop > Products first." action={{ label: 'Products', href: '/dashboard/shop/products' }} />;
   const save = (e: FormEvent, p: P) => {
     e.preventDefault();
@@ -113,8 +120,13 @@ function Products({ data, canEdit, onSaved }: { data: Data; canEdit: boolean; on
   };
   return (
     <section className="card stack">
-      <label className="small" style={{ display: 'flex', gap: 8, alignItems: 'center' }}><input type="checkbox" checked={only} onChange={(e) => setOnly(e.target.checked)} /> Only show products that need work</label>
-      {list.length === 0 && <p className="muted" style={{ margin: 0 }}>Every product has a good title and description.</p>}
+      <div className="form-grid">
+        <label>Find a product<input type="search" value={find} onChange={(e) => setFind(e.target.value)} placeholder="Name, search title or description" /></label>
+        <label className="small" style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><input type="checkbox" checked={only} onChange={(e) => setOnly(e.target.checked)} /> Only show products that need work</label>
+      </div>
+      {list.length === 0 && (term
+        ? <EmptyState compact icon="search" title="No product matches" line={`Nothing matches "${find}".`} action={{ label: 'Clear search', onClick: () => setFind('') }} />
+        : <EmptyState compact tone="done" icon="search" title="Every product is ready for Google" line="Each one has a well-sized title and description." />)}
       {list.map((p) => {
         const g = grade(p.seo_title || '', p.seo_description || '');
         const editing = openId === p.id;
@@ -130,9 +142,9 @@ function Products({ data, canEdit, onSaved }: { data: Data; canEdit: boolean; on
             {g.notes.length > 0 && <ul className="muted small" style={{ margin: 0, paddingLeft: 18 }}>{g.notes.map((n) => <li key={n}>{n}</li>)}</ul>}
             {editing ? (
               <form onSubmit={(e) => save(e, p)} className="form-grid">
-                <label style={{ gridColumn: '1 / -1' }}>Search title <span className="muted small">{form.title.length}/60</span><input maxLength={70} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} /></label>
-                <label style={{ gridColumn: '1 / -1' }}>Search description <span className="muted small">{form.desc.length}/160</span><textarea rows={3} maxLength={320} value={form.desc} onChange={(e) => setForm({ ...form, desc: e.target.value })} /></label>
-                <div style={{ display: 'flex', gap: 8 }}>
+                <label style={{ gridColumn: '1 / -1' }}>Search title <span className="muted small" aria-live="polite">{form.title.length}/60</span><input maxLength={70} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} /></label>
+                <label style={{ gridColumn: '1 / -1' }}>Search description <span className="muted small" aria-live="polite">{form.desc.length}/160</span><textarea rows={3} maxLength={320} value={form.desc} onChange={(e) => setForm({ ...form, desc: e.target.value })} /></label>
+                <div className="form-actions">
                   <button type="submit" className="primary" disabled={busy}>Save</button>
                   <button type="button" onClick={() => setOpenId('')}>Cancel</button>
                   {!form.desc && p.description && <button type="button" onClick={() => setForm({ ...form, desc: p.description!.replace(/\s+/g, ' ').slice(0, 157) })}>Use product description</button>}
@@ -157,7 +169,12 @@ function Spark({ points }: { points: { on: string; position: number | null }[] }
 function Keywords({ data, canEdit, onSaved }: { data: Data; canEdit: boolean; onSaved: () => void }) {
   const [form, setForm] = useState({ keyword: '', target_url: '' });
   const [log, setLog] = useState<Record<string, string>>({});
+  const [find, setFind] = useState('');
   const { busy, run } = useSubmit();
+  const lastPos = (k: K) => k.positions[k.positions.length - 1]?.position ?? null;
+  const term = find.trim().toLowerCase();
+  const found = data.keywords.filter((k) => !term || k.keyword.toLowerCase().includes(term) || String(k.target_url || '').toLowerCase().includes(term));
+  const { sorted, sort, toggle } = useSort<K>(found, (k, key) => (key === 'position' ? lastPos(k) : key === 'on_page' ? k.on_page : k.keyword));
   const add = (e: FormEvent) => {
     e.preventDefault();
     run(async () => {
@@ -172,7 +189,7 @@ function Keywords({ data, canEdit, onSaved }: { data: Data; canEdit: boolean; on
   });
   const remove = (k: K) => run(async () => {
     if (!(await confirmDialog(`Stop tracking “${k.keyword}”? Its history goes too.`))) return;
-    try { await rpc('commerce', 'seo_keyword_delete', { p_id: k.id }); onSaved(); } catch (err: any) { toast.error('Not removed', { detail: err.message }); }
+    try { await rpc('commerce', 'seo_keyword_delete', { p_id: k.id }); toast.success('Stopped tracking', { detail: k.keyword }); onSaved(); } catch (err: any) { toast.error('Not removed', { detail: err.message }); }
   });
   return (
     <section className="card stack">
@@ -184,23 +201,26 @@ function Keywords({ data, canEdit, onSaved }: { data: Data; canEdit: boolean; on
           <div><button type="submit" className="primary" disabled={busy}>Track keyword</button></div>
         </form>
       )}
-      {data.keywords.length === 0 ? <EmptyState compact icon="search" title="No keywords yet" line="Add the words shoppers would type to find you, or pick from Keyword ideas." /> : (
+      {data.keywords.length > 0 && <label>Find a keyword<input type="search" value={find} onChange={(e) => setFind(e.target.value)} placeholder="Keyword or page" /></label>}
+      {data.keywords.length === 0 ? <EmptyState compact icon="search" title="No keywords yet" line="Add the words shoppers would type to find you, or pick from Keyword ideas." /> : sorted.length === 0 ? (
+        <EmptyState compact icon="search" title="No keyword matches" line={`Nothing matches "${find}".`} action={{ label: 'Clear search', onClick: () => setFind('') }} />
+      ) : (
         <div className="table-wrap">
           <table>
-            <thead><tr><th>Keyword</th><th>Last position</th><th>Trend</th><th>On your products</th><th>Log today</th><th /></tr></thead>
+            <thead><tr><SortTh sortKey="keyword" sort={sort} onSort={toggle}>Keyword</SortTh><SortTh sortKey="position" sort={sort} onSort={toggle}>Last position</SortTh><th>Trend</th><SortTh sortKey="on_page" sort={sort} onSort={toggle}>On your products</SortTh><th>Log today</th><th><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>
-              {data.keywords.map((k) => {
+              {sorted.map((k) => {
                 const last = k.positions[k.positions.length - 1];
                 const prev = k.positions[k.positions.length - 2];
                 const move = last?.position && prev?.position ? prev.position - last.position : 0;
                 return (
                   <tr key={k.id}>
                     <td><strong>{k.keyword}</strong>{k.target_url && <div className="muted small">{k.target_url}</div>}</td>
-                    <td>{last ? (last.position ? `#${last.position}` : 'Not found') : '-'}{move !== 0 && <span className="muted small"> ({move > 0 ? `up ${move}` : `down ${-move}`})</span>}{last && <div className="muted small">{last.on}</div>}</td>
+                    <td>{last ? (last.position ? `#${last.position}` : 'Not found') : '-'}{move !== 0 && <span className="muted small"> ({move > 0 ? `up ${move}` : `down ${-move}`})</span>}{last && <div className="muted small">{formatDate(last.on)}</div>}</td>
                     <td><Spark points={k.positions} /></td>
-                    <td>{k.on_page > 0 ? `${k.on_page} ${k.on_page === 1 ? 'product' : 'products'}` : <span className="muted">Not used yet</span>}</td>
-                    <td><span style={{ display: 'flex', gap: 6 }}><input aria-label={`Position for ${k.keyword}`} type="number" min="1" max="500" style={{ width: 80 }} placeholder="#" value={log[k.id] || ''} onChange={(e) => setLog({ ...log, [k.id]: e.target.value })} /><button type="button" onClick={() => logIt(k)} disabled={busy}>Log</button></span></td>
-                    <td>{canEdit && <button type="button" onClick={() => remove(k)} disabled={busy}>Remove</button>}</td>
+                    <td>{k.on_page > 0 ? `${count(k.on_page)} ${k.on_page === 1 ? 'product' : 'products'}` : <span className="muted">Not used yet</span>}</td>
+                    <td><span className="row-actions" style={{ justifyContent: 'flex-start' }}><input aria-label={`Position for ${k.keyword}`} type="number" inputMode="numeric" min="1" max="500" style={{ width: 80 }} placeholder="#" value={log[k.id] || ''} onChange={(e) => setLog({ ...log, [k.id]: e.target.value })} /><button type="button" onClick={() => logIt(k)} disabled={busy}>Log</button></span></td>
+                    <td>{canEdit && <button type="button" className="danger" aria-label={`Stop tracking ${k.keyword}`} onClick={() => remove(k)} disabled={busy}>Remove</button>}</td>
                   </tr>
                 );
               })}
@@ -224,7 +244,7 @@ function Ideas({ data, canEdit, onSaved }: { data: Data; canEdit: boolean; onSav
       {data.ideas.length === 0 ? <EmptyState compact icon="search" title="No ideas yet" line="Ideas appear once you have products online and shoppers start searching your shop." /> : (
         <div className="table-wrap">
           <table>
-            <thead><tr><th>Keyword</th><th>Why</th><th /></tr></thead>
+            <thead><tr><th>Keyword</th><th>Why</th><th><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>{data.ideas.map((i) => <tr key={i.keyword}><td>{i.keyword}</td><td className="muted">{i.source}</td><td>{canEdit && <button type="button" onClick={() => track(i.keyword)} disabled={busy}>Track</button>}</td></tr>)}</tbody>
           </table>
         </div>
@@ -243,7 +263,7 @@ function Countries({ data, canEdit, onSaved }: { data: Data; canEdit: boolean; o
       catch (err: any) { toast.error('Not saved', { detail: err.message }); }
     });
   };
-  const example = useMemo(() => data.shop.slug ? shopUrl(data.shop.slug) : 'https://get-ly.com/store/myshop', [data.shop.slug]);
+  const example = useMemo(() => data.shop.slug ? shopUrl(data.shop.slug) : 'https://shop.example.com', [data.shop.slug]);
   return (
     <section className="card stack">
       <p className="muted" style={{ margin: 0 }}>Selling through more than one site, like one for the UAE and one for the UK? List each site and its language and country, so Google shows shoppers the right one. Include this shop too. To send visitors to their country’s site automatically, use <Link href="/dashboard/shop/geo">Geo rules</Link>.</p>
@@ -257,7 +277,7 @@ function Countries({ data, canEdit, onSaved }: { data: Data; canEdit: boolean; o
         ))}
         <p className="muted small" style={{ margin: 0 }}>Codes look like en (English anywhere), en-GB (English, UK), ar-AE (Arabic, UAE), or x-default (the site for everyone else).</p>
         {canEdit && (
-          <div style={{ display: 'flex', gap: 8 }}>
+          <div className="form-actions">
             <button type="button" onClick={() => setRows([...rows, { lang: rows.length ? '' : 'x-default', url: rows.length ? '' : example }])}>Add a site</button>
             <button type="submit" className="primary" disabled={busy}>Save</button>
           </div>
