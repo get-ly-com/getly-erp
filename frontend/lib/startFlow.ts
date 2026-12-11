@@ -59,7 +59,7 @@ export type Brief = {
 export function briefNote(b: Brief, painLabel: (key: string) => string, moduleName: (key: string) => string): string {
   return [
     `${b.trade_name || 'Business type not picked'} in ${b.country_name || b.country || 'an unknown country'}`,
-    `Size: ${b.size} people, ${b.locations} location${b.locations === '1' ? '' : 's'}`,
+    `Size: ${b.size === 'Just me' ? 'just the owner' : `${b.size} people`}, ${b.locations} location${b.locations === '1' ? '' : 's'}`,
     `Fix first: ${b.pains.map(painLabel).join('; ') || 'not given'}`,
     `Uses today: ${b.tools.join(', ') || 'not given'}`,
     `Kept on: ${b.modules.map(moduleName).join(', ')}`,
