@@ -59,3 +59,6 @@ export function isOn(key: string | undefined, state: ModuleState | null): boolea
 
 export const isProductOn = (product: Pick<NavProduct, 'key' | 'path' | 'alias'>, state: ModuleState | null) =>
   isOn(moduleKeyOf(product), state);
+
+// Every company gets these (core.base_modules, migration 4500): no need to recommend or list them
+export const BASICS = new Set(['access', 'analytics', 'assistant', 'countries', 'discuss', 'docs', 'import', 'industries', 'integrations', 'mobile', 'morning', 'security', 'setup', 'team', 'templates', 'today']);

@@ -4,7 +4,7 @@ import AppShell, { useAccount } from '@/components/AppShell';
 import ErrorNotice from '@/components/ErrorNotice';
 import { toast } from '@/components/Toast';
 import { SkeletonTable } from '@/components/Skeleton';
-import { loadModules, setModuleState, useModuleState, type ModuleState } from '@/lib/installedModules';
+import { BASICS, loadModules, setModuleState, useModuleState, type ModuleState } from '@/lib/installedModules';
 import { MODULES } from '@/lib/modules';
 import { switchModule } from '@/lib/moduleSwitch';
 import { NAV_ADMIN, NAV_FOOT, NAV_GROUPS, type NavProduct } from '@/lib/nav';
@@ -21,9 +21,6 @@ const GROUPS: { label: string; items: NavProduct[] }[] = [
   ...NAV_GROUPS.map((g) => ({ label: g.label || 'Start', items: g.items.filter((p) => !p.alias) })),
   { label: 'Admin', items: [...NAV_ADMIN, ...NAV_FOOT] }
 ];
-
-// Every company gets these (core.base_modules, migration 4500), so marking them "Recommended" is noise.
-const BASICS = new Set(['access', 'analytics', 'assistant', 'countries', 'discuss', 'docs', 'import', 'industries', 'integrations', 'mobile', 'morning', 'security', 'setup', 'team', 'templates', 'today']);
 
 const same = (a: string[], b: string[]) => a.length === b.length && a.every((k) => b.includes(k));
 
