@@ -27,7 +27,9 @@ const doesOf = (key: string) => MODULES.find((m) => m.key === key)?.does || '';
 
 type Country = { country: string; name: string };
 type Invite = { id: string; company: string; role: string };
-type Task = { text: string; state: 'wait' | 'ok' | 'bad' };
+type Task = { text: string; state: 'wait' | 'ok' | 'bad'; why?: string };
+// What each setup step is called on screen, keyed as core.start_setup reports them
+const SETUP_STEPS: Record<string, string> = { country: 'Local tax, accounts and holidays', trade: 'Your trade\'s templates', profile: 'What you want to fix first' };
 
 export default function Start() {
   const router = useRouter();
@@ -55,6 +57,7 @@ export default function Start() {
   const [bestTime, setBestTime] = useState<string>(BEST_TIMES[0]);
   const [tenantId, setTenantId] = useState('');
   const [tasks, setTasks] = useState<Task[]>([]);
+  const [setupIssues, setSetupIssues] = useState<string[]>([]);
   const [sent, setSent] = useState(false);
 
   const track = (event: string, data: Record<string, unknown> = {}) => {
@@ -114,7 +117,11 @@ export default function Start() {
   const settle = (state: Task['state']) => setTasks((t) => t.map((x, i) => (i === t.length - 1 ? { ...x, state } : x)));
   const task = async (text: string, fn: () => Promise<unknown>, required = false) => {
     say(text);
-    try { await fn(); settle('ok'); } catch (err: any) { settle('bad'); if (required) throw err; }
+    try { await fn(); settle('ok'); } catch (err: any) {
+      setTasks((t) => t.map((x, i) => (i === t.length - 1 ? { ...x, state: 'bad', why: err?.message || 'Didn\'t finish' } : x)));
+      track('setup_step_failed', { step: text, message: String(err?.message || '').slice(0, 120) });
+      if (required) throw err;
+    }
   };
 
   const brief = (): Brief & { note: string } => {
@@ -139,13 +146,23 @@ export default function Start() {
         await task(`Creating ${company.trim()}`, async () => { id = (await api.post('/api/tenants', { name: company.trim() })).id; }, true);
         setTenantId(id);
         rememberCompany(id);
-        if (country) await task('Setting up local tax, accounts and holidays', () => rpc('accounting', 'install_country_pack', { p_tenant: id, p_country: country }));
-        if (trade) await task(`Setting up ErpJoy for ${trade.name}`, () => rpc('accounting', 'install_industry_template', { p_tenant: id, p_code: trade.code }));
-        await task('Saving what you want to fix first', () => rpc('accounting', 'save_company_profile', { p_tenant: id, p_data: {
-          website: '', competitors: [], edge: {}, sources: [], modules: kept, team_size: size,
-          profile: { name: company.trim(), industry_type: trade?.code || null, priority: pains[0] || null, pains, locations, tools,
-            plan_30_60_90: chosen[0]?.plan || null }
-        } }));
+        // One call: a new owner hasn't set up two-step sign-in yet, and start_setup is the only way in for these steps
+        await task(`Setting up ErpJoy for ${trade?.name || company.trim()} in ${countries.find((c) => c.country === country)?.name || 'your country'}`, async () => {
+          const { data, error: e } = await getSupabase().schema('core').rpc('start_setup', {
+            p_tenant: id, p_country: country || null, p_trade: trade?.code || null,
+            p_profile: {
+              website: '', competitors: [], edge: {}, sources: [], modules: kept, team_size: size,
+              profile: { name: company.trim(), industry_type: trade?.code || null, priority: pains[0] || null, pains, locations, tools,
+                plan_30_60_90: chosen[0]?.plan || null }
+            }
+          });
+          if (e) throw e;
+          const failed = Object.entries((data || {}) as Record<string, string>).filter(([, result]) => result !== 'ok');
+          if (failed.length) {
+            setSetupIssues(failed.map(([key]) => SETUP_STEPS[key] || key));
+            throw new Error(failed.map(([key, why]) => `${SETUP_STEPS[key] || key}: ${why}`).join('; '));
+          }
+        });
         await task(`Switching on ${kept.length} modules`, async () => {
           await getSupabase().schema('core').rpc('set_modules', { p_tenant: id, p_on: [...BASICS, ...kept] }).then(({ error: e }) => { if (e) throw e; });
           setFocusModules(id, kept);
@@ -185,6 +202,11 @@ export default function Start() {
                 <div className={s.glyph}><Icon name="paid" size={28} /></div>
                 <h1 className={s.h}>Your price is on its way</h1>
                 <p className={s.sub}>A specialist will contact you {phone.trim() ? 'on WhatsApp' : 'by email'} within one business day, in the {bestTime.toLowerCase()}, with a price for {company.trim()}. Your ErpJoy is ready now, so you can look around while you wait.</p>
+                {setupIssues.length > 0 && (
+                  <p className={s.card} role="alert" style={{ marginTop: 12 }}>
+                    Some of your setup didn't finish: {setupIssues.join(', ')}. Our specialist will see this, or you can finish it on <Link href="/dashboard/setup/company">Setup › Company</Link>.
+                  </p>
+                )}
               </>
             ) : step === 0 ? (
               <>
@@ -257,7 +279,7 @@ export default function Start() {
                 <Choice legend="Best time to reach you" options={BEST_TIMES} value={[bestTime]} onPick={setBestTime} />
                 {tasks.length > 0 && (
                   <ul className={s.log} style={{ marginTop: 12 }}>
-                    {tasks.map((t, i) => <li key={i} className={t.state === 'ok' ? s.ok : ''}><span aria-hidden>{t.state === 'ok' ? '✓' : t.state === 'bad' ? '!' : '…'}</span><span>{t.text}</span></li>)}
+                    {tasks.map((t, i) => <li key={i} className={t.state === 'ok' ? s.ok : ''}><span aria-hidden>{t.state === 'ok' ? '✓' : t.state === 'bad' ? '!' : '…'}</span><span>{t.text}{t.why && <><br /><small>{t.why}</small></>}</span></li>)}
                   </ul>
                 )}
               </>
