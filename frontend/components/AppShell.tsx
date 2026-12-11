@@ -20,6 +20,8 @@ import { industryCatalog, useIndustry, wordsOf, type CatalogIndustry } from '@/l
 import { industryPack } from '@/lib/packs';
 import { explainModuleFor } from '@/lib/explain';
 import { canSee, useAllowedModules } from '@/lib/navAccess';
+import { isProductOn, useModuleState } from '@/lib/installedModules';
+import ModuleGate from '@/components/ModuleOff';
 import { ALL_PRODUCTS, NAV_ADMIN, NAV_FOOT, NAV_GROUPS, NavProduct, PAGE_INDEX, groupFor, productFor, sectionFor } from '@/lib/nav';
 import { finishSetup, useSetup } from '@/lib/setup';
 import { getSupabase } from '@/lib/supabase';
@@ -272,7 +274,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
         <div className="shell-body">
           <TopBar me={me} onToggle={toggleSidebar} drawer={drawer} onHelp={showHelp} onHelpDrawer={showHelpDrawer} onSignOut={signOut} />
           <div className="shell-scroll">
-            <main id="main" tabIndex={-1} className={`page ${role === 'viewer' ? 'read-only' : ''}`}><SupportBanner />{children}<ModuleTemplates tenantId={me.tenant.id} /></main>
+            <main id="main" tabIndex={-1} className={`page ${role === 'viewer' ? 'read-only' : ''}`}><SupportBanner /><ModuleGate tenantId={me.tenant.id} role={role}>{children}</ModuleGate><ModuleTemplates tenantId={me.tenant.id} /></main>
           </div>
         </div>
       </div>
@@ -305,12 +307,14 @@ function Sidebar({ me, collapsed, onNavigate, onHelp }: { me: Me; collapsed: boo
   const [showMore, setShowMore] = useState(false);
   useEffect(() => { try { setShowMore(window.localStorage.getItem(MORE_KEY) === '1'); } catch { /* preference only */ } }, []);
   const toggleMore = () => { const next = !showMore; setShowMore(next); try { window.localStorage.setItem(MORE_KEY, next ? '1' : '0'); } catch { /* preference only */ } };
-  // Only modules this person's role can open
+  // Only modules the company has switched on that this person's role can open
   const allowed = useAllowedModules(me.tenant.id);
+  const modState = useModuleState(me.tenant.id);
+  const shows = (p: NavProduct) => canSee(p.key, allowed) && isProductOn(p, modState);
   const [topGroupAll, ...restAll] = NAV_GROUPS;
-  const topGroup = { ...topGroupAll, items: topGroupAll.items.filter((p) => canSee(p.key, allowed)) };
-  const restGroups = restAll.map((g) => ({ ...g, items: g.items.filter((p) => canSee(p.key, allowed)) }));
-  const adminLinks = NAV_ADMIN.filter((p) => canSee(p.key, allowed));
+  const topGroup = { ...topGroupAll, items: topGroupAll.items.filter(shows) };
+  const restGroups = restAll.map((g) => ({ ...g, items: g.items.filter(shows) }));
+  const adminLinks = NAV_ADMIN.filter(shows);
   const focusList = chosen.length
     ? chosen.map((key) => restGroups.flatMap((g) => g.items).find((p) => p.key === key)).filter((p): p is NavProduct => !!p)
     : [];
@@ -391,7 +395,7 @@ function Sidebar({ me, collapsed, onNavigate, onHelp }: { me: Me; collapsed: boo
             </ul>
           </div>
         )}
-        {moreOpen && <IndustriesGroup collapsed={collapsed} onNavigate={onNavigate} allowed={allowed} />}
+        {moreOpen && <IndustriesGroup collapsed={collapsed} onNavigate={onNavigate} shows={shows} />}
         {moreOpen && others.map((group) => (
           <div className="side-group" key={group.label}>
             <div className="side-group-label">{group.label}</div>
@@ -453,7 +457,7 @@ function SupportBanner() {
 }
 
 // Every industry pack, grouped by sector; an industry expands to its own pages and modules
-function IndustriesGroup({ collapsed, onNavigate, allowed }: { collapsed: boolean; onNavigate: () => void; allowed: Set<string> | null }) {
+function IndustriesGroup({ collapsed, onNavigate, shows }: { collapsed: boolean; onNavigate: () => void; shows: (p: NavProduct) => boolean }) {
   const { asPath } = useRouter();
   const [list, setList] = useState<CatalogIndustry[]>(industryList || []);
   const [open, setOpen] = useState(false);
@@ -495,9 +499,9 @@ function IndustriesGroup({ collapsed, onNavigate, allowed }: { collapsed: boolea
   const here = (href: string) => asPath === href || asPath.split('?')[0] === href;
 
   const industryItems = (i: CatalogIndustry) => {
-    // only the modules and pages this person's role can open
-    const modules = i.modules.map((key) => ALL_PRODUCTS.find((p) => p.key === key)).filter((p): p is NavProduct => !!p && canSee(p.key, allowed));
-    const pages = (pagesAll || []).filter((w) => { const owner = productFor(w.href.split('?')[0]); return !owner || canSee(owner.key, allowed); });
+    // only switched-on modules and pages this person's role can open
+    const modules = i.modules.map((key) => ALL_PRODUCTS.find((p) => p.key === key)).filter((p): p is NavProduct => !!p && shows(p));
+    const pages = (pagesAll || []).filter((w) => { const owner = productFor(w.href.split('?')[0]); return !owner || shows(owner); });
     // several checklist steps share one page; light up only the first
     const links = [...(pages || []).map((w) => w.href), ...modules.map((p) => p.path)];
     const activeAt = links.findIndex(here);
