@@ -143,7 +143,7 @@ Total: 2,569 functions checked, 837 cross-company links checked, 0 cross-company
 
 
 ## Product decisions raised (not changed)
-- Spend: card transactions post gross to expense, no input-VAT split (statement lines carry no VAT).
+- Spend: (card VAT fixed by 5100: the reviewer marks VAT per charge; posting splits it to 2100.)
 - Workforce: (contractor-bill VAT fixed by 5160: suppliers with a tax number get the default rate.) Engagement contract picker reads missing `procurement.contracts`, so it always shows "not available".
 - Procurement: `bill_match` reports a draft bill as `pay_ready`. (The call-off VAT gap is fixed by 5051.)
 - 5050 fills the default rate even for unregistered suppliers; bills stay drafts and can be corrected.
@@ -165,3 +165,7 @@ Status 2026-12-12: 5000, 5020 and 5050 were APPLIED LIVE (one batch migration `m
 | 5160_workforce_bill_vat_registered.sql | see git log | Contractor bills get the default VAT rate when the supplier record has a tax number (TRN); individuals without one stay VAT-free | Companies billing VAT-registered agencies or contractors from External workforce | 4903 (live) |
 
 5160 rolled-back test (Test Cool Air HVAC): agency with TRN, milestone 4,000 -> BILL-0001 4,000 + 200 = 4,200 at 5%; individual without TRN, 2,500 -> BILL-0002 2,500 + 0; approving both posts Dr 6000 6,500 / Dr 2100 200 / Cr 2000 6,700; TB 6,700 = 6,700; applying twice patches once. 5160 APPLIED LIVE 2026-12-12 as `workforce_bill_vat_registered_5160`.
+
+| 5100_spend_card_vat.sql + frontend/pages/dashboard/spend/transactions.tsx, frontend/lib/spend.ts | see git log | Card charges can carry a VAT rate (VAT picker on Spend > Transactions); posting splits gross into net expense + input VAT on 2100; no rate = unchanged | Companies posting card spend in VAT countries; screen change needs a frontend deploy | 4903 not needed |
+
+5100 rolled-back test (Test Cool Air HVAC): 105 at 5% -> 6000 Dr 100 / 2100 Dr 5; 50 no rate -> 6000 Dr 50; refund -21 at 5% -> 6000 Cr 20 / 2100 Cr 1; rule-posted 210 at 5% -> 6000 Dr 200 / 2100 Dr 10; card 2520 Cr 365 / Dr 21; TB 386 = 386; unpost reverses cleanly; VAT change on a posted charge refused; overview returns tax_rate_id; applying twice patches once. 5100 committed only, NOT live.
