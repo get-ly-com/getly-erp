@@ -144,7 +144,7 @@ Total: 2,569 functions checked, 837 cross-company links checked, 0 cross-company
 
 ## Product decisions raised (not changed)
 - Spend: card transactions post gross to expense, no input-VAT split (statement lines carry no VAT).
-- Workforce: contractor bills carry no VAT; VAT-registered agencies would need 5% input VAT. Engagement contract picker reads missing `procurement.contracts`, so it always shows "not available".
+- Workforce: (contractor-bill VAT fixed by 5160: suppliers with a tax number get the default rate.) Engagement contract picker reads missing `procurement.contracts`, so it always shows "not available".
 - Procurement: `bill_match` reports a draft bill as `pay_ready`. (The call-off VAT gap is fixed by 5051.)
 - 5050 fills the default rate even for unregistered suppliers; bills stay drafts and can be corrected.
 - Low-risk tenant checks: `docs.link_add` and `einvoice.uae_submission_save` accept ids without checking the company (no data exposure).
@@ -161,3 +161,7 @@ Total: 2,569 functions checked, 837 cross-company links checked, 0 cross-company
 Status 2026-12-12: 5000, 5020 and 5050 were APPLIED LIVE (one batch migration `module_check_5000_5020_5050`); 5051 APPLIED LIVE as `procure_calloff_default_vat_5051`. Nothing is waiting.
 
 5051 rolled-back test (Test Cool Air HVAC): before, call-off PO-0001 = 1,000 with no tax rate; after, PO 1,050, BILL-0001 1,000 + 50 = 1,050, approve posts Dr 6000 1,000 / Dr 2100 50 / Cr 2000 1,050, TB 1,050 = 1,050; applying twice patches once.
+
+| 5160_workforce_bill_vat_registered.sql | see git log | Contractor bills get the default VAT rate when the supplier record has a tax number (TRN); individuals without one stay VAT-free | Companies billing VAT-registered agencies or contractors from External workforce | 4903 (live) |
+
+5160 rolled-back test (Test Cool Air HVAC): agency with TRN, milestone 4,000 -> BILL-0001 4,000 + 200 = 4,200 at 5%; individual without TRN, 2,500 -> BILL-0002 2,500 + 0; approving both posts Dr 6000 6,500 / Dr 2100 200 / Cr 2000 6,700; TB 6,700 = 6,700; applying twice patches once. 5160 is committed only, NOT live.
