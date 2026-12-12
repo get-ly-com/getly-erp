@@ -42,8 +42,9 @@ const REGISTRY = ['mfglate', 'projburn', 'fieldgaps', 'bookings', 'mktdeliver', 
 type RegistryKey = typeof REGISTRY[number];
 const isRegistry = (a: string): a is RegistryKey => (REGISTRY as readonly string[]).includes(a);
 type Setting = { agent: AgentKey; enabled: boolean; auto_run: boolean; spend_limit: number | null; last_run: string | null };
+// items and summary come only with pending proposals; decided ones carry item_count instead (4696).
 type Proposal = {
-  id: string; agent: AgentKey; title: string; summary: string; items: any[]; total: number; currency: string | null;
+  id: string; agent: AgentKey; title: string; summary: string; items: any[]; item_count?: number; total: number; currency: string | null;
   status: 'pending' | 'approved' | 'rejected' | 'done' | 'failed' | 'expired'; created_at: string; executed_at: string | null; created_by_email: string | null;
   decided_by_email: string | null; decided_at: string | null; decision_note: string | null; skipped: string[]; auto: boolean; result: any;
 };
