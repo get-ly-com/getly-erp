@@ -113,7 +113,7 @@ function MyWork() {
 
       {saved && <AiStaff saved={saved} />}
 
-      <Card title="Your to-dos" aside={data ? plural(data.counts.open, 'open') : undefined}>
+      <Card title="Your to-dos" aside={data ? `${data.counts.open.toLocaleString()} open` : undefined}>
         {data && data.todos.length > 0 && (
           <FilterPills<Filter> label="Show to-dos" value={filter} onChange={setFilter} options={[
             { id: 'all', label: 'All', count: data.todos.length },
