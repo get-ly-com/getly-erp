@@ -670,6 +670,11 @@ function ImportApp() {
             {summary.failed.length > 0 && (
               <button type="button" className="small always" style={{ marginTop: 8 }} onClick={downloadFailed}>Download rows not imported</button>
             )}
+            {summary.added > 0 && (
+              <p className="small" style={{ marginTop: 12 }}>
+                Your AI staff can check what you just brought in. <Link href="/dashboard/brain/staff?run=1">See what they find →</Link>
+              </p>
+            )}
           </EmptyState>
         </div>
       )}
