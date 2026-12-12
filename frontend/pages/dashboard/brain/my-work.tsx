@@ -199,7 +199,7 @@ function MyWork() {
 function AiStaff({ saved }: { saved: Saved }) {
   const tasks = saved.prepared + saved.finished;
   return (
-    <Card title="Your AI staff this month" aside={`About ${saved.hours.toLocaleString()} h saved`}>
+    <Card title="Your AI staff this month" aside={<Link href="/dashboard/brain/staff">About {saved.hours.toLocaleString()} h saved · see all 27</Link>}>
       {tasks === 0 ? (
         <EmptyState compact icon="sparkle" title="No work counted yet" line="When you approve what the agents prepared, or they finish work inside your limits, the time it saved shows here." />
       ) : (
