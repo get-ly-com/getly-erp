@@ -1459,6 +1459,12 @@ a.crumb:hover { background: var(--hover); color: var(--text); }
 .company-profile .cp-mods { display: flex; flex-wrap: wrap; gap: 6px; }
 .company-profile .cp-mods label { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 999px; cursor: pointer; }
 .company-profile .cp-mods label.is-on { border-color: var(--accent); background: var(--accent-soft, var(--hover)); }
+/* Setup > Modules */
+.module-picker { display: flex; flex-wrap: wrap; gap: 6px; }
+.module-picker label { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 999px; cursor: pointer; }
+.module-picker label.is-on { border-color: var(--accent); background: var(--accent-soft, var(--hover)); }
+.module-picker label:has(input:disabled) { cursor: default; }
+.module-picker input { width: auto; }
 @media (max-width: 640px) { .company-profile .cp-comp { grid-template-columns: 1fr; } }
 
 /* 9. Polish v2 (2026-11-14) ------------------------------------------------- */
