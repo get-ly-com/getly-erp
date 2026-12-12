@@ -164,4 +164,4 @@ Status 2026-12-12: 5000, 5020 and 5050 were APPLIED LIVE (one batch migration `m
 
 | 5160_workforce_bill_vat_registered.sql | see git log | Contractor bills get the default VAT rate when the supplier record has a tax number (TRN); individuals without one stay VAT-free | Companies billing VAT-registered agencies or contractors from External workforce | 4903 (live) |
 
-5160 rolled-back test (Test Cool Air HVAC): agency with TRN, milestone 4,000 -> BILL-0001 4,000 + 200 = 4,200 at 5%; individual without TRN, 2,500 -> BILL-0002 2,500 + 0; approving both posts Dr 6000 6,500 / Dr 2100 200 / Cr 2000 6,700; TB 6,700 = 6,700; applying twice patches once. 5160 is committed only, NOT live.
+5160 rolled-back test (Test Cool Air HVAC): agency with TRN, milestone 4,000 -> BILL-0001 4,000 + 200 = 4,200 at 5%; individual without TRN, 2,500 -> BILL-0002 2,500 + 0; approving both posts Dr 6000 6,500 / Dr 2100 200 / Cr 2000 6,700; TB 6,700 = 6,700; applying twice patches once. 5160 APPLIED LIVE 2026-12-12 as `workforce_bill_vat_registered_5160`.
