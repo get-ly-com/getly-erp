@@ -30,7 +30,8 @@ export default function AutopilotPage() {
 type AgentKey = 'collections' | 'purchasing' | 'banking' | 'triage' | 'bills' | 'expenses' | 'payroll' | 'credit' | 'stock' | 'chase' | 'renewals' | 'quotes' | 'season' | 'ship' | 'winback' | 'margin' | 'billcheck' | 'prepay' | 'markdown' | 'payready' | 'cashwatch' | 'close' | 'cash';
 type Setting = { agent: AgentKey; enabled: boolean; auto_run: boolean; spend_limit: number | null; last_run: string | null };
 type Proposal = {
-  id: string; agent: AgentKey; title: string; total: number; items: any[]; status: string; created_at: string;
+  // Decided proposals carry item_count instead of items (4696); pending ones carry both.
+  id: string; agent: AgentKey; title: string; total: number; items?: any[]; item_count?: number; status: string; created_at: string;
   decided_at: string | null; decision_note: string | null; skipped: string[]; auto: boolean;
 };
 type Data = { role: string; base: string; settings: Setting[]; proposals: Proposal[] };
@@ -98,7 +99,7 @@ function score(key: AgentKey, list: Proposal[], s?: Setting): Row {
   const level: 0 | 1 | 2 = s?.auto_run ? 2 : eligible ? 1 : 0;
   const demote = !!s?.auto_run && (streak === 0 && decided.length > 0 || (trust ?? 100) < MIN_TRUST - 10);
   const handled = decided.filter((x) => x.status === 'done' || x.status === 'approved').reduce((t, x) => t + (Number(x.total) || 0), 0);
-  const items = decided.filter((x) => x.status !== 'rejected').reduce((t, x) => t + (x.items?.length || 1), 0);
+  const items = decided.filter((x) => x.status !== 'rejected').reduce((t, x) => t + ((x.item_count ?? x.items?.length) || 1), 0);
   return { key, s, decided: decided.length, clean, edited, rejected, trust, streak, level, suggestedLimit, shadowMatch, shadowN: shadow.length, handled, minutesSaved: items * MINUTES_PER_ITEM, demote };
 }
 
