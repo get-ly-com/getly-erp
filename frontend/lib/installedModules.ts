@@ -1,0 +1,64 @@
+import { useEffect, useState } from 'react';
+import { getSupabase } from './supabase';
+import { productFor, type NavProduct } from './nav';
+
+// Which modules a company has switched on (core.my_modules: its own switches, else its industry pack).
+// Modules that are off leave the menu and search, and their pages say so. A company with no industry
+// and no switches sees everything, and if the lookup fails everything shows rather than nothing.
+
+export type ModuleState = {
+  mode: 'all' | 'tailored';
+  source: string;
+  modules: string[];
+  hidden: string[];
+  pack: string | null;
+  recommended: string[] | null;
+  locked: string[];
+};
+
+const cache = new Map<string, ModuleState | null>();
+const listeners = new Set<(tenantId: string) => void>();
+// The command palette has no company of its own, so it reads the one the shell loaded last
+let latest: ModuleState | null = null;
+
+export const latestModules = () => latest;
+
+export function setModuleState(tenantId: string, state: ModuleState | null) {
+  cache.set(tenantId, state);
+  latest = state;
+  listeners.forEach((fn) => fn(tenantId));
+}
+
+export async function loadModules(tenantId: string): Promise<ModuleState | null> {
+  const { data, error } = await getSupabase().schema('core').rpc('my_modules', { p_tenant: tenantId });
+  const state = !error && data && Array.isArray(data.hidden) ? (data as ModuleState) : null;
+  setModuleState(tenantId, state);
+  return state;
+}
+
+export function useModuleState(tenantId: string): ModuleState | null {
+  const [state, setState] = useState<ModuleState | null>(cache.get(tenantId) ?? null);
+  useEffect(() => {
+    const onChange = (id: string) => { if (id === tenantId) setState(cache.get(id) ?? null); };
+    listeners.add(onChange);
+    if (cache.has(tenantId)) { latest = cache.get(tenantId) ?? null; setState(latest); }
+    else loadModules(tenantId).catch(() => setModuleState(tenantId, null));
+    return () => { listeners.delete(onChange); };
+  }, [tenantId]);
+  return state;
+}
+
+// The module a menu item belongs to. Shortcut items (POS, Tax...) follow the module whose page they open.
+export const moduleKeyOf = (product: Pick<NavProduct, 'key' | 'path' | 'alias'>): string | undefined =>
+  product.alias ? productFor(product.path)?.key : product.key;
+
+export function isOn(key: string | undefined, state: ModuleState | null): boolean {
+  if (!key || !state || state.mode === 'all') return true;
+  return !state.hidden.includes(key);
+}
+
+export const isProductOn = (product: Pick<NavProduct, 'key' | 'path' | 'alias'>, state: ModuleState | null) =>
+  isOn(moduleKeyOf(product), state);
+
+// Every company gets these (core.base_modules, migration 4500): no need to recommend or list them
+export const BASICS = new Set(['access', 'analytics', 'assistant', 'countries', 'discuss', 'docs', 'import', 'industries', 'integrations', 'mobile', 'morning', 'security', 'setup', 'team', 'templates', 'today']);

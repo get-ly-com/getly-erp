@@ -16,6 +16,7 @@ import { setPrefill } from '@/lib/prefill';
 import { setFocusModules } from '@/lib/companyProfile';
 import { switchModule } from '@/lib/moduleSwitch';
 import { getSupabase } from '@/lib/supabase';
+import { GENERAL_PAINS } from '@/lib/startFlow';
 import s from '@/styles/onboarding.module.css';
 
 // Twelve screens grouped into seven phases. Each phase takes the method one top firm is known for.
@@ -30,23 +31,7 @@ const PHASES: { name: string; from: string; screens: number[] }[] = [
   { name: 'Mission Control', from: 'Bain', screens: [11] }
 ];
 // The one problem to fix first. It adds the modules that fix it and shapes the 30/60/90 plan.
-type Pain = { key: string; label: string; line: string; modules: string[]; plan: [string, string, string] };
-const PAINS: Pain[] = [
-  { key: 'cash', label: 'Cash flow', line: 'Money in arrives later than money out', modules: ['finance', 'accounting', 'revenue'],
-    plan: ['See every bank balance and unpaid invoice in one place', 'Cut the time it takes customers to pay', 'A 13-week cash forecast you trust'] },
-  { key: 'paid', label: 'Getting paid', line: 'Invoices go out late or get chased by hand', modules: ['accounting', 'revenue', 'crm'],
-    plan: ['Every invoice sent the day the work is done', 'Automatic reminders on every overdue invoice', 'Fewer than 10% of invoices paid late'] },
-  { key: 'stock', label: 'Stock and orders', line: 'Running out, over-ordering or losing track', modules: ['inventory', 'spend'],
-    plan: ['Every item counted and priced', 'Reorder points on your top sellers', 'Fewer stock-outs and less dead stock'] },
-  { key: 'sales', label: 'Growth and sales', line: 'Not enough new customers or deals slip', modules: ['crm', 'marketing', 'revenue'],
-    plan: ['Every lead and deal in one pipeline', 'A follow-up on every open deal each week', 'A sales forecast you can plan around'] },
-  { key: 'people', label: 'People and payroll', line: 'Hiring, leave, payroll and timesheets take too long', modules: ['hr', 'workforce'],
-    plan: ['Everyone in People, with contracts and leave', 'Payroll run in Getly', 'Approvals and timesheets on mobile'] },
-  { key: 'control', label: 'Control and compliance', line: 'Tax, audit or approvals keep you up at night', modules: ['accounting', 'governance'],
-    plan: ['Tax set up for your country, with a filing calendar', 'Approvals and an audit trail on spending', 'Month-end closed in days, not weeks'] },
-  { key: 'visibility', label: 'Knowing the numbers', line: 'Reports are late, in spreadsheets or missing', modules: ['analytics', 'finance'],
-    plan: ['A live dashboard of the numbers that matter', 'A weekly business summary every Monday', 'A board pack in one click'] }
-];
+const PAINS = GENERAL_PAINS;
 // What the country pack switches on, shown as a checklist on the Compliance screen
 const CONTROLS = ['VAT / GST / sales tax rates and returns', 'Local chart of accounts', 'Payroll rules and public holidays', 'Audit trail on every change', 'Approvals and segregation of duties', 'E-invoicing where the law requires it'];
 // What the AI can set up during install. Each one is listed afterwards and can be undone.
