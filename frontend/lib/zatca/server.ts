@@ -3,11 +3,12 @@ import { timingSafeEqual } from 'crypto';
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { readResult, retryable, submit, type ZatcaResult } from './api';
 import type { Environment } from './certs';
+import { serviceKey, type ServerService } from '../serverKeys';
 
 // Shared plumbing for the e-invoicing API routes (pages/api/einvoice). Every database call goes
 // through the einvoice.srv_* functions, which refuse to run without the server key, and which are
 // called as the signed-in user so their role in the company is checked as well. The server key
-// (EINVOICE_SERVER_KEY) matches the Vault secret 'einvoice_server_key'. Private keys and CSID
+// is SERVER_KEY_EINVOICE; its SHA-256 is in sysadmin.server_keys (migrations 3212, 3213). Private keys and CSID
 // secrets come back from the database only to this server code and never go to the browser.
 // Server only.
 
@@ -19,16 +20,17 @@ export class HttpError extends Error {
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export const isUuid = (v: unknown): v is string => typeof v === 'string' && UUID.test(v);
 
-export function serverKey(): string {
-  const key = process.env.EINVOICE_SERVER_KEY || '';
-  if (key.length < 32) throw new HttpError(503, 'E-invoicing isn’t switched on for this server yet. An administrator needs to set EINVOICE_SERVER_KEY.');
+// The p_key for a service's database functions (lib/serverKeys). Throws 503 when none is set.
+export function serverKey(service: ServerService = 'einvoice'): string {
+  const key = serviceKey(service);
+  if (!key) throw new HttpError(503, 'E-invoicing isn’t switched on for this server yet. An administrator needs to set SERVER_KEY_EINVOICE.');
   return key;
 }
 
 export const sameSecret = (a: string, b: string) => {
-  const x = Buffer.from(a);
-  const y = Buffer.from(b);
-  return x.length === y.length && timingSafeEqual(x, y);
+  const x = Buffer.from(a || '');
+  const y = Buffer.from(b || '');
+  return x.length > 0 && x.length === y.length && timingSafeEqual(x, y);
 };
 
 const base = () => {

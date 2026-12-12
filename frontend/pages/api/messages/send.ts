@@ -3,6 +3,7 @@ import { RouteError, appOrigin, limit, sendError, signedIn, subOf } from '@/lib/
 import { noStore } from '@/lib/serverRpc';
 import { processMessageQueue } from '@/lib/msgServer';
 import { sameSecret, serverKey } from '@/lib/waServer';
+import { wakeKey } from '@/lib/serverKeys';
 
 // POST /api/messages/send
 // Works the messaging hub queue (core.msg_outbox): SMS through each company's own Twilio account,
@@ -17,13 +18,14 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   noStore(res);
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return res.status(405).json({ error: 'Use POST' }); }
   try {
-    const key = serverKey();
+    const key = serverKey('messaging');
+    const wake = wakeKey();
     if (!key) throw new RouteError('Message sending isn’t switched on for this server yet', 503);
     const origin = appOrigin(req);
 
     const header = String(req.headers['x-einvoice-key'] || '');
     if (header) {
-      if (!sameSecret(header, key)) throw new RouteError('Not allowed', 403);
+      if (!sameSecret(header, wake)) throw new RouteError('Not allowed', 403);
       return res.status(200).json(await processMessageQueue(key, null, origin, 45000));
     }
 

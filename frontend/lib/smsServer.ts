@@ -1,6 +1,6 @@
 // Server only: SMS campaign sending through each company's own Twilio account, and Twilio's
 // webhook signature check. The database functions (marketing.sms_srv_*) need the server key
-// (EINVOICE_SERVER_KEY), so the browser can never reach them or the auth token they hand out.
+// (the messaging key, lib/serverKeys), so the browser can never reach them or the auth token they hand out.
 import { createHmac, randomUUID } from 'node:crypto';
 import { serverRpc } from './serverRpc';
 import { sameSecret } from './waServer';

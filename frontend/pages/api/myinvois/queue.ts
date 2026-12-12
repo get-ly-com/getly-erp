@@ -1,6 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { handle, HttpError, sameSecret, serverKey, serviceClient } from '@/lib/zatca/server';
 import { Claimed, MyContext, mySrv, pollClaimed, sendClaimed } from '@/lib/myinvois/server';
+import { wakeKey } from '@/lib/serverKeys';
 
 // The MyInvois queue. einvoice.my_kick (pg_cron, every minute) wakes this with the X-Einvoice-Key
 // header when something is waiting: submitted documents whose validation result is due to be read,
@@ -9,10 +10,11 @@ import { Claimed, MyContext, mySrv, pollClaimed, sendClaimed } from '@/lib/myinv
 export const config = { maxDuration: 60 };
 
 export default handle(async (req: NextApiRequest, res: NextApiResponse) => {
-  const key = serverKey();
+  serverKey(); // 503 when e-invoicing isn't set up on this server
+  const wake = wakeKey();
   const given = String(req.headers['x-einvoice-key'] || '');
   const cron = process.env.CRON_SECRET && sameSecret(String(req.headers.authorization || ''), `Bearer ${process.env.CRON_SECRET}`);
-  if (!(given && sameSecret(given, key)) && !cron) throw new HttpError(401, 'Not allowed');
+  if (!(given && sameSecret(given, wake)) && !cron) throw new HttpError(401, 'Not allowed');
 
   const db = serviceClient();
   const started = Date.now();

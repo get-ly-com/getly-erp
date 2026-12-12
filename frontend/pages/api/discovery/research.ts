@@ -1,9 +1,10 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
-import { aiConnected, usageLimitMessage, aiKey } from '@/lib/claude';
+import { researchAiConnected as aiConnected, usageLimitMessage, researchAiKey as aiKey } from '@/lib/claude';
 import { RouteError, limit, sendError, signedIn, subOf } from '@/lib/serverDb';
 import { dcall } from '@/lib/discoveryServer';
-import { sameSecret, serverKey } from '@/lib/waServer';
+import { sameSecret } from '@/lib/waServer';
+import { serviceKey, wakeKey } from '@/lib/serverKeys';
 
 // POST /api/discovery/research
 //   signed in:  { tenant, mode?: 'research' | 'watch' | 'new' }  -> { found, added, merged, in_crm, dropped, searches, cost }
@@ -245,18 +246,21 @@ const finishArgs = (o: Outcome) => ({
 });
 
 async function nightly(req: NextApiRequest, res: NextApiResponse) {
-  const key = serverKey();
+  const key = wakeKey();
   if (!key) return res.status(503).json({ error: 'Nightly research isn’t switched on for this server yet' });
   const given = String(req.headers['x-einvoice-key'] || '');
   if (!(given && sameSecret(given, key))) return res.status(403).json({ error: 'Not allowed' });
   if (!aiConnected()) return res.status(503).json({ error: 'AI research is switched off in ErpJoy for now.' });
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL, anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !anon) return res.status(503).json({ error: 'The database connection isn’t configured on this server' });
+  // The shared key only wakes this route; the database accepts the discovery service's own key (3212/3213)
+  const dbKey = serviceKey('discovery');
+  if (!dbKey) return res.status(503).json({ error: 'SERVER_KEY_DISCOVERY isn’t set on this server' });
   const db: SupabaseClient = createClient(url, anon, { auth: { persistSession: false, autoRefreshToken: false } });
-  const ctx = await dcall<Ctx | null>(db, 'research_srv_next', { p_key: key });
+  const ctx = await dcall<Ctx | null>(db, 'research_srv_next', { p_key: dbKey });
   if (!ctx) return res.status(200).json({ due: 0 });
   const outcome = await research(ctx);
-  const saved = await dcall(db, 'research_srv_finish', { p_key: key, p_tenant: ctx.tenant, p_run: ctx.run, ...finishArgs(outcome) });
+  const saved = await dcall(db, 'research_srv_finish', { p_key: dbKey, p_tenant: ctx.tenant, p_run: ctx.run, ...finishArgs(outcome) });
   return res.status(200).json({ due: 1, mode: ctx.mode, ...(saved as object) });
 }
 

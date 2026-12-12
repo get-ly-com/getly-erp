@@ -30,7 +30,7 @@ type Context = { verify_token: string; phone_number_id: string | null; app_secre
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   res.setHeader('Cache-Control', 'no-store');
   const tenant = String(req.query.tenant || '');
-  const key = serverKey();
+  const key = serverKey('messaging');
   if (!UUID.test(tenant)) return res.status(404).send('Not found');
   if (!key) return res.status(503).send('Not set up');
   if (req.method !== 'GET' && req.method !== 'POST') { res.setHeader('Allow', 'GET, POST'); return res.status(405).send('Use GET or POST'); }

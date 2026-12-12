@@ -1,7 +1,7 @@
 // Server only: the mobile money live feed. Payments to a company's M-Pesa paybill or till arrive
 // as Safaricom Daraja C2B callbacks; MTN MoMo collections are requests to pay whose result MoMo
 // posts back. Both are recorded through the accounting.mm_srv_* database functions, which need the
-// server key (EINVOICE_SERVER_KEY), so the browser never sees a company's keys.
+// payments server key (lib/serverKeys), so the browser never sees a company's keys.
 //
 // Sources (checked 2026-11-22; notes in the side-session notes, mobile-money-api-research.md):
 //   Daraja: oauth/v1/generate, mpesa/c2b/v2/registerurl, mpesa/c2b/v2/simulate (sandbox only).
@@ -20,7 +20,7 @@ import { clientIp } from '@/lib/serverDb';
 import { HttpError, serverKey } from '@/lib/zatca/server';
 
 export async function mmSrv<T = any>(db: SupabaseClient, name: string, params: Record<string, unknown>): Promise<T> {
-  const { data, error } = await db.schema('accounting').rpc(name, { p_key: serverKey(), ...params });
+  const { data, error } = await db.schema('accounting').rpc(name, { p_key: serverKey('payments'), ...params });
   if (error) {
     const status = error.code === '42501' ? 403 : error.code === 'P0001' ? 400 : error.code === 'PGRST301' ? 401 : 500;
     throw new HttpError(status, status === 500 ? 'Something went wrong talking to the database. Please try again.' : error.message);

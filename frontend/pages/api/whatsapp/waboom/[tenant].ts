@@ -35,7 +35,7 @@ function findWhatsApp(v: unknown, depth = 0): any {
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   res.setHeader('Cache-Control', 'no-store');
   const tenant = String(req.query.tenant || '');
-  const key = serverKey();
+  const key = serverKey('messaging');
   if (!UUID.test(tenant)) return res.status(404).send('Not found');
   if (!key) return res.status(503).send('Not set up');
   if (req.method !== 'POST' && req.method !== 'GET') { res.setHeader('Allow', 'GET, POST'); return res.status(405).send('Use POST'); }

@@ -7,6 +7,11 @@ export const MODEL = () => process.env.INTELLIGENCE_MODEL || 'claude-haiku-4-5';
 // Set AI_ENABLED=true on the server to switch it back on; the key alone no longer does.
 export const aiKey = () => (process.env.AI_ENABLED === 'true' ? process.env.ANTHROPIC_API_KEY : undefined);
 export const aiConnected = () => Boolean(aiKey());
+// Discovery prospect research only (founder, 2026-12-12): AI_RESEARCH_ENABLED=true switches AI on for
+// that one route while every other AI feature stays off. Its spend is capped per tenant in the database.
+export const researchAiKey = () =>
+  (process.env.AI_ENABLED === 'true' || process.env.AI_RESEARCH_ENABLED === 'true' ? process.env.ANTHROPIC_API_KEY : undefined);
+export const researchAiConnected = () => Boolean(researchAiKey());
 export const AI_OFF_MESSAGE = 'AI features are switched off in ErpJoy for now.';
 
 const FALLBACK_MODELS = /^claude-(sonnet-5-5|opus-5-5|opus-5|fable-5-1)$/;

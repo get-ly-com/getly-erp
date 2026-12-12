@@ -2,6 +2,7 @@ import type { NextApiRequest, NextApiResponse } from 'next';
 import { RouteError, limit, sendError, signedIn, subOf } from '@/lib/serverDb';
 import { noStore } from '@/lib/serverRpc';
 import { processQueue, sameSecret, serverKey } from '@/lib/waServer';
+import { wakeKey } from '@/lib/serverKeys';
 
 // POST /api/whatsapp/send
 // Works the WhatsApp campaign queue: claims due messages, sends them through Meta's Graph API
@@ -17,12 +18,13 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   noStore(res);
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return res.status(405).json({ error: 'Use POST' }); }
   try {
-    const key = serverKey();
+    const key = serverKey('messaging');
+    const wake = wakeKey();
     if (!key) throw new RouteError('WhatsApp sending isn’t switched on for this server yet', 503);
 
     const header = String(req.headers['x-einvoice-key'] || '');
     if (header) {
-      if (!sameSecret(header, key)) throw new RouteError('Not allowed', 403);
+      if (!sameSecret(header, wake)) throw new RouteError('Not allowed', 403);
       return res.status(200).json(await processQueue(key, null, 45000));
     }
 

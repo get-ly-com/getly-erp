@@ -17,7 +17,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   noStore(res);
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return res.status(405).json({ error: 'Use POST' }); }
   try {
-    const key = serverKey();
+    const key = serverKey('messaging');
     if (!key) throw new RouteError('Ad syncing isn’t switched on for this server yet', 503);
     const { token, tenant, db } = signedIn(req);
     limit(`ads:${subOf(token)}`, 10);

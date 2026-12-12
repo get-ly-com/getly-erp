@@ -3,6 +3,7 @@ import { MorningData, linksFor, renderMorning, writeNote } from '@/lib/morning';
 import { appOrigin } from '@/lib/serverDb';
 import { noStore } from '@/lib/serverRpc';
 import { sameSecret, serverKey } from '@/lib/waServer';
+import { wakeKey } from '@/lib/serverKeys';
 
 // GET /api/morning/preview?tenant=<id>&user=<id>
 // Renders one person's morning email as a web page without sending it, for support and local
@@ -10,10 +11,11 @@ import { sameSecret, serverKey } from '@/lib/waServer';
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   noStore(res);
-  const key = serverKey();
+  const key = serverKey('automations');
+  const wake = wakeKey();
   const dev = process.env.NODE_ENV === 'development';
   const given = String(req.headers['x-einvoice-key'] || '');
-  if (!key || (!dev && !sameSecret(given, key))) return res.status(403).json({ error: 'Not allowed' });
+  if (!key || (!dev && !sameSecret(given, wake))) return res.status(403).json({ error: 'Not allowed' });
   const base = (process.env.NEXT_PUBLIC_SUPABASE_URL || '').replace(/\/+$/, '');
   const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
   const r = await fetch(`${base}/rest/v1/rpc/morning_srv_data`, {
