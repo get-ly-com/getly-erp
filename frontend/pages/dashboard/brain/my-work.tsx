@@ -32,6 +32,8 @@ type Data = {
   counts: { open: number; overdue: number; today: number; proposals: number };
 };
 type Filter = 'all' | 'overdue' | 'today' | 'agents';
+type Role = { role: string; label: string; tasks: number; finished: number; hours: number; top: { agent: string; name: string; tasks: number; hours: number }[] };
+type Saved = { from: string; to: string; hours: number; prepared: number; finished: number; on_its_own: number; roles: Role[] };
 
 const LIMIT_TEXT: Record<LimitAgent, { name: string; rule: string }> = {
   timesheet_approve: { name: 'Timesheets', rule: 'Approves submitted hours while the project stays inside its budget hours. Never your own time. Optional cap on hours per person per project.' },
@@ -45,6 +47,7 @@ function MyWork() {
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState('');
   const [filter, setFilter] = useState<Filter>('all');
+  const [saved, setSaved] = useState<Saved | null>(null);
   const busy = useSubmit();
 
   const load = useCallback(() => {
@@ -52,6 +55,10 @@ function MyWork() {
     return rpc<Data>('planning', 'my_work').then(setData, (err: any) => setError(err?.message || 'Something went wrong'));
   }, []);
   useEffect(() => { if (tenant) load(); }, [tenant, load]);
+  useEffect(() => {
+    if (!tenant) return;
+    rpc<Saved>('planning', 'hours_saved', { p_from: null, p_to: null }).then(setSaved, () => setSaved(null));
+  }, [tenant]);
 
   const todos = useMemo(() => (data?.todos || []).filter((t) =>
     filter === 'all' ? true : filter === 'overdue' ? t.overdue : filter === 'today' ? t.today : Boolean(t.agent)), [data, filter]);
@@ -103,6 +110,8 @@ function MyWork() {
         {data?.manager !== false && <Stat label="Waiting for your decision" value={data ? String(data.counts.proposals) : null} />}
         <Stat label="Done for you this week" value={data ? String(data.done_for_you.reduce((n, d) => n + Math.max(d.did.length, 1), 0)) : null} />
       </div>
+
+      {saved && <AiStaff saved={saved} />}
 
       <Card title="Your to-dos" aside={data ? plural(data.counts.open, 'open') : undefined}>
         {data && data.todos.length > 0 && (
@@ -183,6 +192,31 @@ function MyWork() {
 
       {data?.owner && data.limits && <Limits limits={data.limits} onSaved={load} />}
     </div>
+  );
+}
+
+// Hours-saved ledger (planning.hours_saved, migration 4908). Minutes per task are estimates, and the card says so.
+function AiStaff({ saved }: { saved: Saved }) {
+  const tasks = saved.prepared + saved.finished;
+  return (
+    <Card title="Your AI staff this month" aside={`About ${saved.hours.toLocaleString()} h saved`}>
+      {tasks === 0 ? (
+        <EmptyState compact icon="sparkle" title="No work counted yet" line="When you approve what the agents prepared, or they finish work inside your limits, the time it saved shows here." />
+      ) : (
+        <>
+          <div className="stats">
+            {saved.roles.map((r) => (
+              <UiStat key={r.role} label={r.label} value={`${r.hours.toLocaleString()} h`}
+                note={`${plural(r.tasks, 'task')}${r.finished ? ` · ${r.finished} finished on its own` : ''}${r.top[0] ? ` · most: ${r.top[0].name}` : ''}`} />
+            ))}
+          </div>
+          <p className="muted small" style={{ marginBottom: 0 }}>
+            {plural(saved.prepared, 'task')} prepared for a person{saved.finished ? `, ${saved.finished} finished by agents inside your limits` : ''}, since {formatDate(saved.from)}.
+            Hours are estimates: a few minutes for each task a person would otherwise find and prepare by hand. Turned-down and undone work counts nothing.
+          </p>
+        </>
+      )}
+    </Card>
   );
 }
 
