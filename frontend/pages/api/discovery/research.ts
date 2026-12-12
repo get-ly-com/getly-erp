@@ -252,11 +252,14 @@ async function nightly(req: NextApiRequest, res: NextApiResponse) {
   if (!aiConnected()) return res.status(503).json({ error: 'AI research is switched off in ErpJoy for now.' });
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL, anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !anon) return res.status(503).json({ error: 'The database connection isn’t configured on this server' });
+  // The shared key only wakes this route; the database accepts the discovery service's own key (3212/3213)
+  const dbKey = process.env.SERVER_KEY_DISCOVERY || '';
+  if (dbKey.length < 32) return res.status(503).json({ error: 'SERVER_KEY_DISCOVERY isn’t set on this server' });
   const db: SupabaseClient = createClient(url, anon, { auth: { persistSession: false, autoRefreshToken: false } });
-  const ctx = await dcall<Ctx | null>(db, 'research_srv_next', { p_key: key });
+  const ctx = await dcall<Ctx | null>(db, 'research_srv_next', { p_key: dbKey });
   if (!ctx) return res.status(200).json({ due: 0 });
   const outcome = await research(ctx);
-  const saved = await dcall(db, 'research_srv_finish', { p_key: key, p_tenant: ctx.tenant, p_run: ctx.run, ...finishArgs(outcome) });
+  const saved = await dcall(db, 'research_srv_finish', { p_key: dbKey, p_tenant: ctx.tenant, p_run: ctx.run, ...finishArgs(outcome) });
   return res.status(200).json({ due: 1, mode: ctx.mode, ...(saved as object) });
 }
 
