@@ -1,6 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
-import { aiConnected, usageLimitMessage, aiKey } from '@/lib/claude';
+import { researchAiConnected as aiConnected, usageLimitMessage, researchAiKey as aiKey } from '@/lib/claude';
 import { RouteError, limit, sendError, signedIn, subOf } from '@/lib/serverDb';
 import { dcall } from '@/lib/discoveryServer';
 import { sameSecret, serverKey } from '@/lib/waServer';
