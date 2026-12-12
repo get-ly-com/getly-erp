@@ -145,7 +145,7 @@ Total: 2,569 functions checked, 837 cross-company links checked, 0 cross-company
 ## Product decisions raised (not changed)
 - Spend: card transactions post gross to expense, no input-VAT split (statement lines carry no VAT).
 - Workforce: contractor bills carry no VAT; VAT-registered agencies would need 5% input VAT. Engagement contract picker reads missing `procurement.contracts`, so it always shows "not available".
-- Procurement: `procure.create_calloff` has the same missing-VAT gap as 5050 (not fixed, low traffic); `bill_match` reports a draft bill as `pay_ready`.
+- Procurement: `bill_match` reports a draft bill as `pay_ready`. (The call-off VAT gap is fixed by 5051.)
 - 5050 fills the default rate even for unregistered suppliers; bills stay drafts and can be corrected.
 - Low-risk tenant checks: `docs.link_add` and `einvoice.uae_submission_save` accept ids without checking the company (no data exposure).
 
@@ -156,3 +156,8 @@ Total: 2,569 functions checked, 837 cross-company links checked, 0 cross-company
 | 5000_module_check_projects.sql | de0e26cb7 | Milestone, time, retention-release and progress-claim invoices get the default VAT rate; retention line uses the claim's rate | Every company invoicing from Projects (project pages, /dashboard/projects/contracts) with a shop default or single active tax rate | 4903 (now live) |
 | 5020_module_check_learning.sql | 861f93ad9 | School timetable "rebuild with clear" no longer fails; delete scoped to company | Every company using the school timetable (/dashboard/school) | - |
 | 5050_module_check_procure.sql | 4afb81795 | POs from approved purchase requests and awarded RFQs (and their bills) get the default VAT rate | Every company raising POs from requests/RFQs with a default or single active tax rate | 4903 (now live) |
+| 5051_procure_calloff_default_vat.sql | see git log | Call-off POs from blanket orders (and their bills) get the default VAT rate when the blanket line has none | Every company calling off blanket orders whose lines lack a tax rate (all 6 lines in prod today carry one) | 4903 (live) |
+
+Status 2026-12-12: 5000, 5020 and 5050 were APPLIED LIVE (one batch migration `module_check_5000_5020_5050`). 5051 is committed only.
+
+5051 rolled-back test (Test Cool Air HVAC): before, call-off PO-0001 = 1,000 with no tax rate; after, PO 1,050, BILL-0001 1,000 + 50 = 1,050, approve posts Dr 6000 1,000 / Dr 2100 50 / Cr 2000 1,050, TB 1,050 = 1,050; applying twice patches once.
